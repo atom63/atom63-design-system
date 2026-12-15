@@ -1,5 +1,23 @@
 # @atom63/ui-foundation
 
+## 0.2.0-beta.34
+
+### Patch Changes
+
+- [#836](https://github.com/atom63/atom63-design-system/pull/836) [`a4dee6c`](https://github.com/atom63/atom63-design-system/commit/a4dee6c87d7408ca8a90d7bc49b2ff631c941325) Thanks [@atom63](https://github.com/atom63)! - AlertDialog takes a `container`: the alert dialog renders into that element and covers only it, traps focus in the popup, and leaves the page scrolling and in reach (so the popup no longer claims `aria-modal`, and it does not stick to the bottom on a phone). A confirmation that belongs to one region, such as a chat panel, no longer needs a hand-built popup around the AlertDialog parts.
+  
+  A new `part-within-root` rule in `@atom63/eslint-plugin` reports a part placed outside the root its recipe styles it under, such as an `AlertDialogHeader` inside a hand-built `DialogPrimitive.Popup` or a `CardTitle` inside a `DialogPopup`. Since beta.45 the recipes style parts only inside their root's class, so such a part renders unstyled. It is on in `recommended`.
+
+## 0.2.0-beta.33
+
+### Minor Changes
+
+- [#832](https://github.com/atom63/atom63-design-system/pull/832) [`f9a5914`](https://github.com/atom63/atom63-design-system/commit/f9a591496cc5e3db29c2e3358b93fd192647b346) Thanks [@atom63](https://github.com/atom63)! - Themes come from a registry of folders: each theme is `packages/design/tokens/themes/<id>/` (`theme.json` with its name, summary, default and mode split; `theme.resolver.json`; `theme.native.css`), and every list of themes is generated from those folders. `@atom63/ui-foundation` exports `themeRegistry`, `themeIds` and `defaultThemeId`, which set the `theme` personalization axis; `THEME_OPTIONS` in `@atom63/ui-react/theme` and the starter's theme picker read their labels from it. `@atom63/styles` generates `./themes` and the `./themes/<id>` exports from the folders; `./themes` now imports retro before terminal (the registry order). No theme's values change.
+
+### Patch Changes
+
+- [#827](https://github.com/atom63/atom63-design-system/pull/827) [`e15c181`](https://github.com/atom63/atom63-design-system/commit/e15c1811a6c675843b616d834f639f903b037226) Thanks [@atom63](https://github.com/atom63)! - The component contracts are now generated from the `contract` block of each component's spec in `packages/design`; the generated modules name that source. No API change.
+
 ## 0.2.0-beta.32
 
 ### Minor Changes

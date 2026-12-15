@@ -84,7 +84,7 @@ version for coding agents.
   vault63, `30 Resources/Design/2026-12-14 Design System & Product References.md`
   ([atom63/vault63](https://github.com/atom63/vault63)). Read it when looking for prior art; borrow the idea,
   then build it from this system's tokens and components, and add new finds there, not here.
-- **Changesets:** a change to a published package (`@atom63/styles`, `@atom63/ui-foundation`,
+- **Changesets:** a change to a published package (`@atom63/design`, `@atom63/styles`, `@atom63/ui-foundation`,
   `@atom63/ui-react`, `@atom63/mdx`, `@atom63/inform`, `@atom63/agent`, `@atom63/widgets`,
   `@atom63/cli`, `@atom63/create`, `@atom63/eslint-plugin`, `@atom63/demo-recorder`; the list is `scripts/design-system/published-packages.mjs`) needs
   `pnpm changeset`; tooling-only changes need `pnpm changeset --empty`.

@@ -1,5 +1,11 @@
 # @atom63/cli
 
+## 0.1.0-beta.31
+
+### Patch Changes
+
+- [#841](https://github.com/atom63/atom63-design-system/pull/841) [`6a24872`](https://github.com/atom63/atom63-design-system/commit/6a24872669fce42b9def42612b773c229f1de004) Thanks [@atom63](https://github.com/atom63)! - Ship the regenerated agent index: it now answers with the purpose-named mix scale, the theme registry and the 44px touch press from the latest release.
+
 ## 0.1.0-beta.30
 
 ### Patch Changes

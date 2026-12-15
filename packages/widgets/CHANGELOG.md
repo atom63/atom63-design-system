@@ -1,5 +1,13 @@
 # @atom63/widgets
 
+## 0.1.0-beta.21
+
+### Patch Changes
+
+- [#823](https://github.com/atom63/atom63-design-system/pull/823) [`3243947`](https://github.com/atom63/atom63-design-system/commit/32439474a3682458b74966f94ec4e9e1aea0db8c) Thanks [@atom63](https://github.com/atom63)! - Add the purpose-named mix scale: 25 `--a63-mix-*` weights (tone wash, fill, edge and strong; state hover, active and fade; ink lean, wash, faint and soft; edge faint and soft; focus soft and edge; veil faint, default and strong; fill quiet; shadow and shadow faint; media plate, edge and shadow). Every `color-mix()` in the system's own stylesheets and recipes now reads one of them instead of a literal weight (197 literals in 47 values before), and a recipe with a literal mix weight fails validation. Tone wash and ink wash are stronger in dark mode, where the same weight reads half as strong. Visible change is small (at most 21/255 in one channel): dark alerts, callouts and feedback states wash a little stronger, and prose admonitions draw their edge at the same weight as Alert.
+
+- [#831](https://github.com/atom63/atom63-design-system/pull/831) [`448f219`](https://github.com/atom63/atom63-design-system/commit/448f219130fc3f766d3638553c480d4052fec533) Thanks [@atom63](https://github.com/atom63)! - `WidgetViewport` measures every viewport on the page through one shared `ResizeObserver` and reads all of them before writing any scale. It no longer measures synchronously in a layout effect, so a page of widgets pays one layout on its first frame instead of one per widget.
+
 ## 0.1.0-beta.20
 
 ### Patch Changes

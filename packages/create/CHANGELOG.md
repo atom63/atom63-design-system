@@ -1,5 +1,18 @@
 # @atom63/create
 
+## 0.1.0-beta.23
+
+### Patch Changes
+
+- Updated dependencies [[`6a24872`](https://github.com/atom63/atom63-design-system/commit/6a24872669fce42b9def42612b773c229f1de004)]:
+  - @atom63/cli@0.1.0-beta.31
+
+## 0.1.0-beta.22
+
+### Patch Changes
+
+- [#832](https://github.com/atom63/atom63-design-system/pull/832) [`f9a5914`](https://github.com/atom63/atom63-design-system/commit/f9a591496cc5e3db29c2e3358b93fd192647b346) Thanks [@atom63](https://github.com/atom63)! - Themes come from a registry of folders: each theme is `packages/design/tokens/themes/<id>/` (`theme.json` with its name, summary, default and mode split; `theme.resolver.json`; `theme.native.css`), and every list of themes is generated from those folders. `@atom63/ui-foundation` exports `themeRegistry`, `themeIds` and `defaultThemeId`, which set the `theme` personalization axis; `THEME_OPTIONS` in `@atom63/ui-react/theme` and the starter's theme picker read their labels from it. `@atom63/styles` generates `./themes` and the `./themes/<id>` exports from the folders; `./themes` now imports retro before terminal (the registry order). No theme's values change.
+
 ## 0.1.0-beta.21
 
 ### Patch Changes

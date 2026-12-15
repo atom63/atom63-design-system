@@ -6,7 +6,7 @@
  * choice when none has the same value), the Tailwind
  * color roles, each component contract's deprecated prop values, and the parts
  * each contract requires inside another, with the aliases ui-react exports
- * for either name.
+ * for either name, and the parts each recipe styles only inside its root.
  *
  * Usage: node scripts/generate-data.mjs [--check]
  */
@@ -156,6 +156,54 @@ for (const name of readdirSync(contractsDir)
   }
 }
 
+/* Parts a recipe styles only inside its root's class (`.a63-AlertDialog-popup
+   .a63-AlertDialog-header`), from each binding: the root and the part are the
+   ui-react functions that put that class on their element. A part function that
+   renders any component's root class (a Toggle in a ToggleGroup) stands alone,
+   so it is not scoped. */
+const functionsWithClass = new Map()
+for (const file of walk(uiReact).filter(f => /\.tsx$/.test(f) && !/\.(stories|test)\./.test(f))) {
+  for (const { name: functionName, body } of exportedFunctions(file)) {
+    for (const [, className] of body.matchAll(/['"`](a63-[A-Z][\w-]*)['"`\s]/g)) {
+      const names = functionsWithClass.get(className) ?? new Set()
+      names.add(functionName)
+      functionsWithClass.set(className, names)
+    }
+  }
+}
+const bindings = walk(uiReact)
+  .filter(f => f.endsWith('.binding.json'))
+  .sort()
+  .map(file => JSON.parse(readFileSync(file, 'utf8')))
+  .filter(binding => typeof binding.root === 'string')
+  .map(binding => ({ ...binding, rootClass: binding.root.match(/^\.(a63-[\w-]+)/)?.[1] }))
+const rootClasses = new Set(bindings.map(binding => binding.rootClass))
+const rootFunctions = new Set(
+  [...rootClasses].flatMap(rootClass => [...(functionsWithClass.get(rootClass) ?? [])])
+)
+const scopedParts = []
+const seenScopes = new Set()
+for (const binding of bindings) {
+  const { rootClass } = binding
+  const roots = [...(rootClass ? (functionsWithClass.get(rootClass) ?? []) : [])].sort()
+  if (!rootClass || roots.length === 0) continue
+  for (const selector of Object.values(binding.parts ?? {})) {
+    const partClass = typeof selector === 'string' ? selector.match(/^ \.(a63-[\w-]+)$/)?.[1] : null
+    if (!partClass || rootClasses.has(partClass)) continue
+    const parts = [...(functionsWithClass.get(partClass) ?? [])]
+      .filter(part => !rootFunctions.has(part))
+      .sort()
+    const key = `${rootClass} ${parts.join(' ')}`
+    if (parts.length === 0 || seenScopes.has(key)) continue
+    seenScopes.add(key)
+    scopedParts.push({
+      part: parts.flatMap(part => withAliases(part)),
+      within: roots.flatMap(root => withAliases(root)),
+      rootClass,
+    })
+  }
+}
+
 const data = {
   generatedBy: 'packages/eslint-plugin/scripts/generate-data.mjs',
   knownTokens: [...known].sort(),
@@ -165,6 +213,7 @@ const data = {
   publicHints: hints,
   deprecatedValues: sortedDeprecatedValues,
   requiredParts,
+  scopedParts,
 }
 const text = `${JSON.stringify(data, null, 2)}\n`
 

@@ -7,6 +7,7 @@ export type {
   AgentRuntime,
   CreateAgentRuntimeOptions,
 } from './runtime'
+export { applyPartEvent, getPendingApprovals, hasContent } from './parts'
 export { AgentTransportError } from './transport'
 export type {
   AgentRunRequest,
@@ -15,16 +16,24 @@ export type {
   AgentTransportMessage,
 } from './transport'
 export type {
+  AgentApprovalResponse,
+  AgentDataPart,
   AgentErrorCode,
+  AgentFilePart,
   AgentInput,
   AgentMessage,
   AgentMessagePart,
   AgentMessageRole,
   AgentMessageStatus,
   AgentPublicError,
+  AgentReasoningPart,
   AgentRunOutcome,
   AgentRunResult,
   AgentRuntimeState,
   AgentRuntimeStatus,
+  AgentSourcePart,
   AgentTextPart,
+  AgentToolApproval,
+  AgentToolPart,
+  AgentToolState,
 } from './types'

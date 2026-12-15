@@ -7,6 +7,7 @@
     "packages": ["@atom63/ui-react"]
   },
   "coordinatedPackages": [
+    "@atom63/design",
     "@atom63/styles",
     "@atom63/ui-foundation",
     "@atom63/ui-react",
@@ -63,6 +64,7 @@
     ]
   },
   "runtimeDependencyPolicy": {
+    "@atom63/design": {},
     "@atom63/styles": {
       "tw-animate-css": "pin-or-reviewed-minor-before-stable"
     },
