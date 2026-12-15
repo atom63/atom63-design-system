@@ -2037,7 +2037,7 @@ export const crossRendererContracts: readonly [{
         readonly reducedMotion: "static";
     };
     readonly platformAdaptations: {
-        readonly react: readonly ["Uses an alertdialog portal with guarded outside and Escape dismissal plus explicit action and cancel controls."];
+        readonly react: readonly ["Uses an alertdialog portal with guarded outside and Escape dismissal plus explicit action and cancel controls.", "With a container, the root traps focus and covers only that element, leaving the page scrolling and in reach, so the popup does not claim aria-modal."];
     };
 }, {
     readonly id: "field";

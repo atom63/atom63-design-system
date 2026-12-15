@@ -254,7 +254,7 @@ export function AlertAction(input: React$1.ComponentProps<'div'>): React$1.React
 export function AlertDescription(input: React$1.ComponentProps<'div'>): React$1.ReactElement;
 
 // @public (undocumented)
-export const AlertDialog: typeof AlertDialogPrimitive.Root;
+export function AlertDialog<Payload = unknown>(input: AlertDialogProps<Payload>): React$1.ReactElement;
 
 // @public (undocumented)
 export function AlertDialogAction(input: AlertDialogPrimitive.Close.Props & Pick<ButtonProps, 'variant' | 'size'>): React$1.ReactElement;
@@ -301,6 +301,11 @@ export { AlertDialogPopup }
 export function AlertDialogPortal(props: AlertDialogPrimitive.Portal.Props): React$1.ReactElement;
 
 export { AlertDialogPrimitive }
+
+// @public (undocumented)
+export type AlertDialogProps<Payload = unknown> = AlertDialogPrimitive.Root.Props<Payload> & {
+    container?: AlertDialogPrimitive.Portal.Props['container'];
+};
 
 // @public (undocumented)
 export function AlertDialogTitle(input: AlertDialogPrimitive.Title.Props): React$1.ReactElement;
