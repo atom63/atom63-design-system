@@ -2615,6 +2615,9 @@ export interface CrossRendererPlatformAdaptations {
 // @public (undocumented)
 export type CrossRendererSemanticTone = 'neutral' | 'info' | 'success' | 'warning' | 'error';
 
+// @public
+export const defaultThemeId = "modern";
+
 // @public (undocumented)
 export const defaultUIEnvironment: {
     brand: "blue";
@@ -4419,7 +4422,7 @@ export const personalizationAxes: {
             readonly group: "control / field / overlay material";
             readonly tokens: "--a63-control-*, --a63-field-*, --a63-overlay-*, --a63-surface-shadow, gloss, highlight, texture";
             readonly status: "built";
-            readonly note: "modern/aqua/retro/terminal ship material overrides under [data-a63-theme]";
+            readonly note: "every theme ships material overrides under [data-a63-theme]";
         }, {
             readonly group: "foundation blur scale";
             readonly tokens: "--blur-*";
@@ -4429,7 +4432,7 @@ export const personalizationAxes: {
             readonly group: "theme value-override files";
             readonly tokens: "themes/*.css under [data-a63-theme]";
             readonly status: "built";
-            readonly note: "all four skins scaffolded: modern (identity), aqua (gel), terminal (CRT glow), retro (bevel)";
+            readonly note: "one folder per theme in packages/design/tokens/themes; themeRegistry names each and its character";
         }, {
             readonly group: "richer per-theme semantic re-skins";
             readonly tokens: "aqua/terminal surface & text overrides";
@@ -6605,6 +6608,36 @@ export const textTickerVisualArchetypes: readonly [];
 
 // @public (undocumented)
 export type Theme = (typeof themes)[number];
+
+// @public
+export const themeIds: readonly ["modern", "aqua", "retro", "terminal"];
+
+// @public
+export const themeRegistry: readonly [{
+    readonly id: "modern";
+    readonly name: "Modern";
+    readonly summary: "The default and identity theme: a light tactile highlight on filled controls.";
+    readonly default: true;
+    readonly modeSplit: false;
+}, {
+    readonly id: "aqua";
+    readonly name: "Aqua";
+    readonly summary: "Glossy gel: a top-half sheen, a specular rim, a tinted drop and a pinstripe overlay texture.";
+    readonly default: false;
+    readonly modeSplit: true;
+}, {
+    readonly id: "retro";
+    readonly name: "Retro";
+    readonly summary: "Early-web bevel: thick beveled edges, hard offset shadows and square corners.";
+    readonly default: false;
+    readonly modeSplit: false;
+}, {
+    readonly id: "terminal";
+    readonly name: "Terminal";
+    readonly summary: "Phosphor CRT: a brand-tinted glow, scanline texture and its own light and dark palette.";
+    readonly default: false;
+    readonly modeSplit: true;
+}];
 
 // @public (undocumented)
 export const themes: readonly ["modern", "aqua", "retro", "terminal"];

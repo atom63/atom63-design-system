@@ -1,5 +1,5 @@
 /*
- * Generated from packages/design/tokens/themes/modern.resolver.json by scripts/build-css-from-dtcg.mjs. Do not edit;
+ * Generated from packages/design/tokens/themes/modern/theme.resolver.json by scripts/build-css-from-dtcg.mjs. Do not edit;
  * change the DTCG source and run `pnpm --filter @atom63/styles generate:tokens`.
  *
  * Modern theme — the default.
@@ -13,7 +13,7 @@
  */
 @layer theme, base, components, utilities, a63.tokens, a63.themes;
 @layer a63.themes {
-  /* source: packages/design/tokens/themes/modern.resolver.json#/sets/01-data-a63-theme-modern */
+  /* source: packages/design/tokens/themes/modern/theme.resolver.json#/sets/01-data-a63-theme-modern */
   [data-a63-theme='modern'] {
     --a63-control-shadow: inset 0 1px 0 color-mix(in oklch, white 16%, transparent);
     --a63-control-shadow-active: inset 0 1px 0 color-mix(in oklch, black 8%, transparent);
@@ -53,14 +53,14 @@
     );
   }
 
-  /* source: packages/design/tokens/themes/modern.resolver.json#/sets/02-data-a63-theme-modern-is-dark-data-a63-mode-dark */
+  /* source: packages/design/tokens/themes/modern/theme.resolver.json#/sets/02-data-a63-theme-modern-is-dark-data-a63-mode-dark */
   [data-a63-theme='modern']:is(.dark, [data-a63-mode='dark']) {
     /* Keep the expressive directional rim, but seat the face on the darker panel
           tier so modern widgets do not read as luminous slabs in dark mode. */
     --a63-widget-background-color: color-mix(in oklab, var(--a63-surface-panel) 90%, transparent);
   }
 
-  /* source: packages/design/tokens/themes/modern.resolver.json#/sets */
+  /* source: packages/design/tokens/themes/modern/theme.resolver.json#/sets */
   [data-a63-theme='modern'],
   [data-a63-theme='modern']
     :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not(

@@ -1,5 +1,5 @@
 /*
- * Generated from packages/design/tokens/themes/retro.resolver.json by scripts/build-css-from-dtcg.mjs. Do not edit;
+ * Generated from packages/design/tokens/themes/retro/theme.resolver.json by scripts/build-css-from-dtcg.mjs. Do not edit;
  * change the DTCG source and run `pnpm --filter @atom63/styles generate:tokens`.
  *
  * Retro theme — early-web / Windows-98 chrome: thick beveled edges and hard
@@ -12,7 +12,7 @@
 @import './retro.native.css' layer(a63.themes);
 
 @layer a63.themes {
-  /* source: packages/design/tokens/themes/retro.resolver.json#/sets/01-data-a63-theme-retro */
+  /* source: packages/design/tokens/themes/retro/theme.resolver.json#/sets/01-data-a63-theme-retro */
   [data-a63-theme='retro'] {
     /* Theme-private helpers reused across contract knobs. */
     --retro-bevel-drop: 2px 2px 0 color-mix(in oklch, black 30%, transparent);
@@ -115,7 +115,7 @@
       );
   }
 
-  /* source: packages/design/tokens/themes/retro.resolver.json#/sets */
+  /* source: packages/design/tokens/themes/retro/theme.resolver.json#/sets */
   [data-a63-theme='retro'],
   [data-a63-theme='retro']
     :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not(
@@ -183,7 +183,7 @@
     --a63-widget-shadow: var(--retro-bevel-drop-md);
   }
 
-  /* source: packages/design/tokens/themes/retro.resolver.json#/sets/04-data-a63-theme-retro-radius-scope */
+  /* source: packages/design/tokens/themes/retro/theme.resolver.json#/sets/04-data-a63-theme-retro-radius-scope */
   [data-a63-theme='retro']
     [data-a63-radius]:not(
       [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']),

@@ -69,7 +69,8 @@ Full policy: [authoring-surfaces.md](./authoring-surfaces.md) ← **canonical fo
 | Change the radius or blur ladder | `packages/design/tokens/foundation/radius.tokens.json`, `effects.resolver.json` |
 | Change the type scale | `packages/design/tokens/foundation/typography.resolver.json` |
 | Change what “primary” means | `tokens/brand-action.resolver.json` / `tokens/semantics.resolver.json` |
-| Make Aqua glossier / Retro chunkier / Terminal glow | `packages/design/tokens/themes/<id>.resolver.json` |
+| Make Aqua glossier / Retro chunkier / Terminal glow | `packages/design/tokens/themes/<id>/theme.resolver.json` |
+| Add a theme | a folder `packages/design/tokens/themes/<id>/` ([theme-authoring.md](./theme-authoring.md#the-registry-is-the-folders)) |
 | Add a shared Button+Input size knob | Contract growth rule → maybe `contracts/control.tokens.json` |
 | Style a page in an app | Tailwind / shadcn roles only |
 | Wire a shared component | Recipe in `@atom63/ui-react` reading `--a63-*` |

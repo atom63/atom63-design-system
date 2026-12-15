@@ -1,3 +1,5 @@
+import type { Theme } from '@atom63/ui-foundation'
+
 /**
  * DS-native personalization model.
  *
@@ -7,7 +9,8 @@
  */
 
 export type ColorMode = 'light' | 'dark' | 'system'
-export type ThemeId = 'modern' | 'aqua' | 'retro' | 'terminal'
+/** A theme folder's id in packages/design/tokens/themes (the generated registry). */
+export type ThemeId = Theme
 export type BrandId = 'auto' | 'blue' | 'orange' | 'green' | 'pink' | 'violet' | 'rose'
 export type SurfaceId = 'gray' | 'mauve' | 'slate' | 'sage' | 'olive' | 'sand'
 export type TypeScale = 'compact' | 'normal' | 'comfortable' | 'large'

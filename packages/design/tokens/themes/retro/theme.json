@@ -1,0 +1,6 @@
+{
+  "$schema": "../../../schema/theme.schema.json",
+  "name": "Retro",
+  "summary": "Early-web bevel: thick beveled edges, hard offset shadows and square corners.",
+  "modeSplit": false
+}

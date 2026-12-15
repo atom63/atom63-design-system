@@ -22,10 +22,11 @@ import { afterEach, describe, expect, it } from 'vitest'
 
 import { Z_LAYERS } from '../../generated/z-layers.js'
 import { resetRoot } from '../test/apply-styles'
+import { themeIds } from '../test/themes'
 
 type Axes = Record<string, readonly (string | null)[]>
 
-const THEMES = [null, 'modern', 'aqua', 'retro', 'terminal'] as const
+const THEMES = [null, ...themeIds]
 const AXES = {
   theme: THEMES,
   density: [null, 'compact', 'comfortable'],

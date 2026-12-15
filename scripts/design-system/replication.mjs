@@ -38,6 +38,7 @@ import { parseArgs, promisify } from 'node:util'
 import axe from 'axe-core'
 import { chromium } from 'playwright'
 
+import { readThemes } from '../../packages/design/scripts/themes.mjs'
 import { spawnServer, stopCommand } from './lib/command.mjs'
 import { roleTokens, tokenTiers } from '../../packages/eslint-plugin/src/core/craft.mjs'
 import {
@@ -54,7 +55,7 @@ import {
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const benchDir = path.join(root, 'benchmarks/replication')
 const auditsDir = path.join(root, 'docs/design-system/audits')
-const themes = ['modern', 'aqua', 'retro', 'terminal']
+const themes = readThemes().themes.map(theme => theme.id)
 const modes = ['light', 'dark']
 
 const { values: args } = parseArgs({
