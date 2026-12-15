@@ -233,6 +233,75 @@ export const Endpoints: Story = {
   ),
 }
 
+/*
+ * A confirmation that belongs to one region: `container` covers only the panel,
+ * traps focus in the popup and leaves the page around it in reach and scrolling.
+ */
+function ContainedPanel() {
+  const panelRef = useRef<HTMLDivElement>(null)
+  return (
+    <div
+      style={{
+        display: 'grid',
+        gap: 12,
+        gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))',
+        inlineSize: '100%',
+      }}
+    >
+      <div style={cellStyle}>
+        <span style={{ color: 'var(--a63-text-secondary)', fontSize: 12 }}>Page</span>
+        <span>The page outside the panel stays in reach.</span>
+      </div>
+      <div
+        ref={panelRef}
+        style={{
+          ...cellStyle,
+          blockSize: 360,
+          isolation: 'isolate',
+          overflow: 'hidden',
+          position: 'relative',
+        }}
+      >
+        <span style={{ color: 'var(--a63-text-secondary)', fontSize: 12 }}>Chat panel</span>
+        <AlertDialog container={panelRef} defaultOpen>
+          <AlertDialogPopup initialFocus={false} size="sm">
+            <AlertDialogHeader>
+              <AlertDialogTitle>Clear chat history?</AlertDialogTitle>
+              <AlertDialogDescription>
+                This removes every message in this chat.
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel variant="outline">Cancel</AlertDialogCancel>
+              <AlertDialogAction variant="destructive">Clear</AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogPopup>
+        </AlertDialog>
+      </div>
+    </div>
+  )
+}
+
+export const Contained: Story = {
+  /* A contained alert dialog traps focus without making the page inert, so Base UI
+     brackets the popup with aria-hidden focus-guard spans that hand focus straight
+     on to the next real target; axe's aria-hidden-focus rule skips only those
+     guards, and still runs on the rest. */
+  parameters: {
+    a11y: {
+      config: {
+        rules: [
+          {
+            id: 'aria-hidden-focus',
+            selector: '[aria-hidden="true"]:not([data-base-ui-focus-guard])',
+          },
+        ],
+      },
+    },
+  },
+  render: () => <ContainedPanel />,
+}
+
 export const ContractMetadata: Story = {
   render: () => (
     <pre style={{ fontSize: 12, margin: 0, whiteSpace: 'pre-wrap' }}>
