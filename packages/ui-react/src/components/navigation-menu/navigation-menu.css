@@ -41,6 +41,34 @@
   display: none;
 }
 
+/* Touch floor: the list scrolls (overflow-x), which clips each trigger's touch
+   target at the list's edge. Pad the scroll box by the shortfall between the
+   target and the trigger, and take the same space back with a negative margin,
+   so layout does not move (ButtonGroup does the same). The padding takes no
+   presses; only the items do. On a fine pointer the pad is zero. */
+.a63-NavigationMenu-list {
+  --navigation-menu-touch-pad: max(
+    0px,
+    calc(
+      (
+          var(--a63-control-min-target) -
+            max(
+              calc(var(--a63-control-height-sm) * var(--a63-density-scale, 1)),
+              var(--a63-control-min-size)
+            )
+        ) /
+        2
+    )
+  );
+
+  padding-block: var(--navigation-menu-touch-pad);
+  margin-block: calc(-1 * var(--navigation-menu-touch-pad));
+  pointer-events: none;
+}
+.a63-NavigationMenu-list > * {
+  pointer-events: auto;
+}
+
 .a63-NavigationMenu-item {
   position: relative;
 }
@@ -48,6 +76,7 @@
 /* ── Trigger ───────────────────────────────────────────────────────────── */
 
 .a63-NavigationMenu-trigger {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -73,6 +102,16 @@
   transition:
     background-color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
     color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+}
+
+/* Touch target: a 44px press centred on the trigger, as Button does. */
+.a63-NavigationMenu-trigger::before {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  min-width: var(--a63-control-min-target);
+  min-height: var(--a63-control-min-target);
+  translate: -50% -50%;
 }
 
 .a63-NavigationMenu-trigger:focus-visible,

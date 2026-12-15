@@ -19,6 +19,7 @@
 }
 
 .a63-ChatSteps-trigger {
+  position: relative;
   display: inline-flex;
   align-self: flex-start;
   align-items: center;
@@ -27,6 +28,17 @@
   color: inherit;
   font: inherit;
   text-align: start;
+}
+
+/* Touch target: the summary line is a 28px row; on touch it answers 44px tall
+   across its width, as Input does. */
+.a63-ChatSteps-trigger::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 50%;
+  min-height: var(--a63-control-min-target);
+  translate: 0 -50%;
 }
 
 .a63-ChatSteps-icon,

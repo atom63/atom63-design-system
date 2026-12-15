@@ -25,31 +25,48 @@
 /* The list's floor uses the same pad as every other control rather than the
    inset (see the recipe's content floor): keying it to the inset made the list
    taller than a Button or SegmentedControl beside it. */
-.a63-Tabs-list {
-  position: relative;
-  isolation: isolate;
-  box-sizing: border-box;
-  display: inline-flex;
-  align-items: center;
-  width: fit-content;
+/* A row of tabs scrolls inside the scroller around the list, not in the list
+   itself: a scrolling list clipped every tab's touch target at its own edges.
+   The scroller pads its box by half the target and takes the space back with a
+   negative margin, so layout does not move and a tab's target (::before below)
+   reaches past the list; the padding takes no presses, only the list does
+   (ButtonGroup and NavigationMenu do the same). A vertical list does not
+   scroll, and its scroller leaves the layout. */
+.a63-Tabs-scroller {
+  --tabs-touch-pad: calc(var(--a63-control-min-target) / 2);
+
+  display: flex;
   max-width: 100%;
+  padding-block: var(--tabs-touch-pad);
+  margin-block: calc(-1 * var(--tabs-touch-pad));
   overflow-x: auto;
   overscroll-behavior-inline: contain;
   scrollbar-width: none;
   scroll-snap-type: inline proximity;
   touch-action: pan-x;
+  pointer-events: none;
 }
-.a63-Tabs-list::-webkit-scrollbar {
+.a63-Tabs-scroller::-webkit-scrollbar {
   display: none;
+}
+.a63-Tabs-scroller:has(> .a63-Tabs-list[data-orientation='vertical']) {
+  display: contents;
+}
+
+.a63-Tabs-list {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  width: fit-content;
+  pointer-events: auto;
 }
 
 .a63-Tabs-list[data-orientation='vertical'] {
   flex-direction: column;
   align-items: stretch;
-  max-width: none;
-  overflow: visible;
-  scroll-snap-type: none;
-  touch-action: auto;
 }
 
 /* Vertical: the track grows with its stacked tabs instead of one row. */
@@ -71,7 +88,7 @@
   z-index: 1;
   margin-bottom: 0;
 }
-.a63-Tabs:has(> .a63-Tabs-list[data-variant='attached']) {
+.a63-Tabs:has(> .a63-Tabs-scroller > .a63-Tabs-list[data-variant='attached']) {
   gap: 0;
 }
 
@@ -94,6 +111,17 @@
     color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
     background-color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
   scroll-snap-align: start;
+}
+
+/* Touch target: a tab answers 44px tall across its width, as Input does; on a
+   fine pointer the target is below its height. */
+.a63-Tabs-tab::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 50%;
+  min-height: var(--a63-control-min-target);
+  translate: 0 -50%;
 }
 
 .a63-Tabs-list[data-variant='default'] .a63-Tabs-tab::after {

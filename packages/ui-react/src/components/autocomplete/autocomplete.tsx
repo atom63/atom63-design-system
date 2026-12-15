@@ -101,6 +101,13 @@ export function AutocompleteInput({
   return (
     <AutocompletePrimitive.InputGroup
       className="a63-Autocomplete-input-group"
+      // A press on the group's own box (the touch strip in autocomplete.css) moves focus to the
+      // field, as Input's wrapper does.
+      onMouseDown={event => {
+        if (event.target !== event.currentTarget) return
+        event.preventDefault()
+        event.currentTarget.querySelector<HTMLInputElement>('.a63-Autocomplete-input')?.focus()
+      }}
       data-size={dataSize}
       data-slot="autocomplete-input-group"
       {...invalidProps}

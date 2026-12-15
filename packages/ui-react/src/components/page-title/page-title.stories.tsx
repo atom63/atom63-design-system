@@ -35,10 +35,8 @@ const meta = {
       <PageTitle {...args} />
       <ul className="m-0 grid list-none grid-cols-1 gap-2 px-[var(--a63-page-gutter)] pb-6">
         {rows.map(row => (
-          <li key={row}>
-            <a className="text-[var(--a63-text-primary)]" href={`#${row.replace(' ', '-')}`}>
-              {row}
-            </a>
+          <li className="text-[var(--a63-text-primary)]" key={row}>
+            {row}
           </li>
         ))}
       </ul>

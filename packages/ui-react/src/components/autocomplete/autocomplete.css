@@ -17,6 +17,17 @@
     var(--a63-control-min-size)
   );
 }
+/* Touch floor without inflating the rendered box, as Input does: the strip
+   above and below the field takes a 44px tap and the group moves focus to the
+   field (autocomplete.tsx); the field and the adornments sit above the strip. */
+.a63-Autocomplete-input-group::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 50%;
+  min-height: var(--a63-control-min-target);
+  translate: 0 -50%;
+}
 .a63-Autocomplete-input-group:has(:disabled) {
   opacity: 0.64;
 }
@@ -31,6 +42,7 @@
   --autocomplete-content-lh: var(--typography-sm-line-height);
   --autocomplete-content-floor: calc(var(--autocomplete-content-lh) + 2 * var(--a63-space-0_5));
 
+  position: relative;
   box-sizing: border-box;
   width: 100%;
   height: max(
@@ -154,6 +166,15 @@
   transition:
     color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
     opacity var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+}
+/* The adornment's own 44px target on touch, centred on it as Button's is. */
+.a63-Autocomplete-adornment::before {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  min-width: var(--a63-control-min-target);
+  min-height: var(--a63-control-min-target);
+  translate: -50% -50%;
 }
 /* With a trigger present, the clear button sits to its inline start, not on top of it. */
 .a63-Autocomplete-input-group:has([data-slot='autocomplete-trigger'])

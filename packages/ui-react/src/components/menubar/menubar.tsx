@@ -42,7 +42,10 @@ import {
 
 export function Menubar({ className, ...props }: MenubarPrimitive.Props): React.ReactElement {
   return (
-    <MenubarPrimitive className={cn('a63-Menubar', className)} data-slot="menubar" {...props} />
+    // The scroller scrolls a long bar, so the bar itself need not clip (menubar.css).
+    <div className="a63-Menubar-scroller" data-slot="menubar-scroller">
+      <MenubarPrimitive className={cn('a63-Menubar', className)} data-slot="menubar" {...props} />
+    </div>
   )
 }
 
