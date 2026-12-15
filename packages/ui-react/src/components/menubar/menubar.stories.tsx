@@ -1,4 +1,4 @@
-import { menubarContract, themes } from '@atom63/ui-foundation'
+import { menubarContract } from '@atom63/ui-foundation'
 import {
   Menubar,
   MenubarCheckboxItem,
@@ -13,11 +13,11 @@ import {
   MenubarSubContent,
   MenubarSubTrigger,
   MenubarTrigger,
-  UIProvider,
 } from '@atom63/ui-react'
 import '@atom63/ui-react/styles.css'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { type ComponentProps, useRef } from 'react'
+import type { ComponentProps } from 'react'
+import { PortalEndpoints, PortalThemes } from '../story-probes'
 
 const meta = {
   title: 'UI React/Menubar',
@@ -88,33 +88,13 @@ export const Playground: Story = {
 
 export const Themes: Story = {
   render: () => (
-    <div style={{ display: 'grid', gap: 12 }}>
-      {themes.map(theme =>
-        (['light', 'dark'] as const).map(mode => (
-          <ReviewCell
-            key={`${theme}-${mode}`}
-            label={`${theme} / ${mode}`}
-            mode={mode}
-            theme={theme}
-          />
-        ))
-      )}
-    </div>
+    <PortalThemes render={portalContainer => <Demo portalContainer={portalContainer} />} />
   ),
 }
 
 export const Endpoints: Story = {
   render: () => (
-    <div style={{ display: 'grid', gap: 12 }}>
-      <ReviewCell designLanguage="web" input="pointer" label="Web" />
-      <ReviewCell designLanguage="ios" input="touch" label="iOS touch" />
-      <ReviewCell
-        density="compact"
-        designLanguage="web"
-        input="pointer"
-        label="Compact extension"
-      />
-    </div>
+    <PortalEndpoints render={portalContainer => <Demo portalContainer={portalContainer} />} />
   ),
 }
 
@@ -124,30 +104,4 @@ export const ContractMetadata: Story = {
       {JSON.stringify(menubarContract, null, 2)}
     </pre>
   ),
-}
-
-type ReviewCellProps = Omit<ComponentProps<typeof UIProvider>, 'children'> & { label: string }
-
-function ReviewCell({ label, ...providerProps }: ReviewCellProps) {
-  const portalContainerRef = useRef<HTMLDivElement>(null)
-  return (
-    <UIProvider {...providerProps}>
-      <div
-        ref={portalContainerRef}
-        style={{
-          alignItems: 'center',
-          background: 'var(--a63-surface-panel)',
-          color: 'var(--a63-text-primary)',
-          display: 'flex',
-          gap: 12,
-          padding: 12,
-        }}
-      >
-        <span style={{ fontSize: 12, color: 'var(--a63-text-secondary)', width: 112 }}>
-          {label}
-        </span>
-        <Demo portalContainer={portalContainerRef} />
-      </div>
-    </UIProvider>
-  )
 }
