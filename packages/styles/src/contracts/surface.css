@@ -1,5 +1,5 @@
 /*
- * Generated from src/contracts/surface.tokens.json by scripts/build-css-from-dtcg.mjs. Do not edit;
+ * Generated from packages/design/tokens/contracts/surface.tokens.json by scripts/build-css-from-dtcg.mjs. Do not edit;
  * change the DTCG source and run `pnpm --filter @atom63/styles generate:tokens`.
  *
  * Surface contract — the STATIC, in-flow container/panel (cards, panels,
@@ -29,7 +29,7 @@
 @import './surface.native.css' layer(a63.tokens);
 
 @layer a63.tokens {
-  /* source: src/contracts/surface.tokens.json# */
+  /* source: packages/design/tokens/contracts/surface.tokens.json# */
   :root {
     /* Outer elevation — flush · bevel · drop · glow (existing lever, unchanged). */
     --a63-surface-shadow:

@@ -1,5 +1,5 @@
 /*
- * Generated from src/tokens/elevation.resolver.json by scripts/build-css-from-dtcg.mjs. Do not edit;
+ * Generated from packages/design/tokens/elevation.resolver.json by scripts/build-css-from-dtcg.mjs. Do not edit;
  * change the DTCG source and run `pnpm --filter @atom63/styles generate:tokens`.
  *
  * Elevation contract.
@@ -16,7 +16,7 @@
  */
 @layer theme, base, components, utilities, a63.tokens, a63.themes;
 @layer a63.tokens {
-  /* source: src/tokens/elevation.resolver.json#/sets/base */
+  /* source: packages/design/tokens/elevation.resolver.json#/sets/base */
   :root,
   [data-a63-theme] {
     --a63-elevation-1: var(--a63-surface-shadow);

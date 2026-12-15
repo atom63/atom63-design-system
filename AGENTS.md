@@ -8,8 +8,8 @@ version for coding agents.
 
 | Path | Contents |
 | --- | --- |
-| `packages/styles` | `@atom63/styles`: DTCG token sources (`src/tokens/*.json`) and the CSS and manifest generated from them |
-| `packages/ui-foundation` | `@atom63/ui-foundation`: component contracts (`contracts/components/<name>.json`, which generate `src/components/<name>/<name>-contract.ts`) and the cross-renderer contracts |
+| `packages/styles` | `@atom63/styles`: the CSS and manifest generated from the DTCG token sources in `packages/design/tokens` |
+| `packages/ui-foundation` | `@atom63/ui-foundation`: the component contracts generated from `packages/design` (`contracts/**` and `src/components/<name>/<name>-contract.ts`) and the cross-renderer contracts |
 | `packages/ui-react` | `@atom63/ui-react`: React components, recipes (`<name>.css`), stories and tests |
 | `packages/mdx` | `@atom63/mdx`: MDX prose components and blocks |
 | `packages/brand` | `@atom63/brand`: the ATOM63 logo components |
@@ -36,17 +36,20 @@ version for coding agents.
 - **Look things up with `pnpm atom63`** (or the `atom63` MCP server from `.mcp.json`) before
   reading source: `pnpm atom63 component dialog`, `pnpm atom63 token --a63-surface-page`.
 - **Add a component with `pnpm ds:new <name>`**, not by copying one. `pnpm ds:new <name> --dry-run …` shows what it would change.
-- **Change a token in its DTCG source**, then run `pnpm --filter @atom63/styles generate:tokens`.
-  Never edit the generated CSS or manifest by hand.
-- **Change a component contract in its JSON source**
-  (`packages/ui-foundation/contracts/components/<name>.json`), then run
-  `pnpm --filter @atom63/ui-foundation generate:contracts`. Never edit the generated
-  `*-contract.ts` or the component barrels by hand. A component with a spec in
-  `packages/design/components/<name>/` (Button so far) takes its `crossRenderer` block from there.
+- **Change a token in its DTCG source** under `packages/design/tokens` (tokens, `contracts/`, `themes/`,
+  native CSS, the public tier), then run `pnpm --filter @atom63/styles generate:tokens`, which copies the
+  sources into `packages/styles/src` and builds. Never edit those copies, the generated CSS or the
+  manifest by hand; `pnpm check:generated` fails on a copy that differs from its source.
+- **Change a component contract in its spec**: the `contract` block of
+  `packages/design/components/<name>/component.json`. Run `pnpm generate:design`, which writes
+  `packages/ui-foundation/contracts/**` (with `crossRenderer` projected from the spec), then
+  `pnpm --filter @atom63/ui-foundation generate:contracts`. Never edit anything under
+  `packages/ui-foundation/contracts`, the generated `*-contract.ts` or the component barrels by hand.
 - **Write design decisions in `packages/design`** (ADR 0010), the one code source of the design point
-  of view. It holds the agent rules, the craft rubric and Button so far: its look (`recipe.json`, which
-  generates `button.css` with `button.native.css`) and its anatomy, states, behaviour, outcomes and
-  motion (`component.json`). More layers move there phase by phase. Edit its JSON, then run
+  of view. It holds the agent rules, the craft rubric and every component's spec (`component.json`:
+  anatomy, states, behaviour, outcomes, motion and contract), with a recipe (`recipe.json`, which
+  generates the component's CSS with its `*.native.css`) for the components drawn from one, and the
+  token sources (`tokens/`). Edit its JSON, then run
   `pnpm generate:design`; `pnpm check:generated` fails when a generated file differs from its source,
   and `pnpm check:completeness` when a spec leaves a state, part, outcome test or motion unaccounted for.
 - **Regenerate instead of hand-editing** anything a `check:*` script writes: API reports
@@ -70,7 +73,7 @@ version for coding agents.
 - **Known traps:** a `ui-react` module that ends up in a `'use client'` chunk must be listed as server-safe in
   `scripts/design-system/lib/use-client.mjs`; `examples/portfolio` is generated from
   `packages/create/starter` (`pnpm generate:example:portfolio`); spring values come from
-  `packages/styles/src/motion/springs.json`; run `pnpm --filter @atom63/cli generate:index` before
+  `packages/design/tokens/motion/springs.json`; run `pnpm --filter @atom63/cli generate:index` before
   `pnpm build:registry`.
 - **Independent review:** a fresh Claude subagent by default. Ask Codex only when YZ asks for it or a second
   opinion is needed, not on every round (this overrides the Codex default in the lead skill's review step).

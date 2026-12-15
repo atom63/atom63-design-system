@@ -116,7 +116,7 @@
     "*.css"
   ],
   "scripts": {
-    "generate:tokens": "node scripts/build-css-from-dtcg.mjs && node scripts/generate-token-manifest.mjs && node scripts/generate-role-bridges.mjs && node scripts/generate-z-layers.mjs && node scripts/generate-motion.mjs",
+    "generate:tokens": "node ../design/scripts/generate.mjs --tokens-only && node scripts/build-css-from-dtcg.mjs && node scripts/generate-token-manifest.mjs && node scripts/generate-role-bridges.mjs && node scripts/generate-z-layers.mjs && node scripts/generate-motion.mjs",
     "check:tokens": "node scripts/check-token-manifest.mjs",
     "generate:roles": "node scripts/generate-role-bridges.mjs",
     "check:roles": "node scripts/generate-role-bridges.mjs --check",

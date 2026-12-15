@@ -61,18 +61,19 @@ const RECIPE_MARK = '/* @recipe: the generated recipe rules go here. */'
 
 const readJson = file => JSON.parse(readFileSync(path.join(root, file), 'utf8'))
 
-const contractsDir = 'packages/ui-foundation/contracts/components'
+/** A component's contract: the `contract` block of its spec, the one source ui-foundation's JSON is generated from. */
+export const specContract = component =>
+  readJson(`packages/design/components/${component}/component.json`).contract ?? {}
 /**
  * A component contract's lists, with the lists its contract takes from another component's
  * contract by `$ref` (ToggleGroup's tones are Toggle's) resolved beside its own.
  */
 export function contractLists(component) {
-  const { lists = {}, contract = {} } = readJson(`${contractsDir}/${component}.json`)
+  const { lists = {}, contract = {} } = specContract(component)
   const borrowed = {}
   for (const [name, value] of Object.entries(contract)) {
     const match = /^\.\/([\w-]+)\.json#\/lists\/([\w-]+)$/.exec(value?.$ref ?? '')
-    if (match && !(name in lists))
-      borrowed[name] = readJson(`${contractsDir}/${match[1]}.json`).lists[match[2]]
+    if (match && !(name in lists)) borrowed[name] = specContract(match[1]).lists[match[2]]
   }
   return { ...borrowed, ...lists }
 }
@@ -106,7 +107,7 @@ export function recipeProblems(recipe, file) {
     for (const [key, value] of Object.entries(node)) literalWeights(value, `${at}/${key}`)
   }
   literalWeights(recipe, '')
-  const { contract: defaults } = readJson(`${contractsDir}/${recipe.component}.json`)
+  const { contract: defaults } = specContract(recipe.component)
   const contract = contractLists(recipe.component)
   const listed = contract.states ?? []
   const states = new Set([

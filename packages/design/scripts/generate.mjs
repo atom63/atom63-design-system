@@ -8,7 +8,7 @@
  * formats it with the repository's Prettier config, so the result is the same
  * byte for byte on every machine.
  */
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -18,7 +18,13 @@ import * as prettier from 'prettier'
 import { parse, print } from '../lib/expression.mjs'
 import { derivationTable, renderDerivationTable } from './derivation-values.mjs'
 import { renderThemeTable, themeTables, themeValuesDir } from './theme-values.mjs'
-import { contractFile, crossRendererProjection, specComponents } from './components.mjs'
+import {
+  contractFile,
+  crossRendererProjection,
+  readJson as readRootJson,
+  specComponents,
+  specFile,
+} from './components.mjs'
 import { cellComponents, cellsOutput, cellTable, renderCellTable } from './recipe-values.mjs'
 import { conformanceOutput, renderConformance, renderersProblems } from './conformance.mjs'
 import { renderRecipes } from './recipes.mjs'
@@ -26,6 +32,19 @@ import { renderTransitions, transitionsOutput } from './transitions.mjs'
 
 const designDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const root = path.resolve(designDir, '../..')
+
+/** Every file under a directory, recursively; none when it does not exist. */
+const listFiles = dir => {
+  let entries
+  try {
+    entries = readdirSync(dir, { withFileTypes: true })
+  } catch {
+    return []
+  }
+  return entries.flatMap(entry =>
+    entry.isDirectory() ? listFiles(path.join(dir, entry.name)) : [path.join(dir, entry.name)]
+  )
+}
 
 const banner = source =>
   [
@@ -177,10 +196,75 @@ export function derivationProblems() {
   return { count, problems }
 }
 
+/**
+ * The token sources (DTCG tokens and resolvers, native CSS, the stylesheets that list them) live in
+ * packages/design/tokens; @atom63/styles builds its CSS and manifest from copies at the paths its
+ * build reads: `contracts/`, `themes/` and `motion/` under packages/styles/src, the rest under
+ * packages/styles/src/tokens.
+ */
+export const tokenSourcesDir = 'packages/design/tokens'
+const stylesSrc = 'packages/styles/src'
+const stylesCopyOf = relative =>
+  /^(contracts|themes|motion)\//.test(relative)
+    ? path.join(stylesSrc, relative)
+    : path.join(stylesSrc, 'tokens', relative)
+/** A file under the styles source that only a token source may write. */
+const isTokenSourceCopy = relative =>
+  /^packages\/styles\/src\/(tokens|contracts|themes|motion)\//.test(relative) &&
+  (/\.(tokens|resolver)\.json$|\.native\.css$/.test(relative) ||
+    /\/(native-values|public-tier|springs)\.json$/.test(relative) ||
+    /\/(index|brand|foundation)\.css$/.test(relative))
+
+function syncTokenSources(checkOnly, stale) {
+  const copies = new Map()
+  for (const file of listFiles(path.join(root, tokenSourcesDir))) {
+    const relative = path.relative(path.join(root, tokenSourcesDir), file)
+    copies.set(stylesCopyOf(relative), {
+      text: readFileSync(file, 'utf8'),
+      from: path.join(tokenSourcesDir, relative),
+    })
+  }
+  for (const dir of ['tokens', 'contracts', 'themes', 'motion'])
+    for (const file of listFiles(path.join(root, stylesSrc, dir))) {
+      const relative = path.relative(root, file)
+      if (!isTokenSourceCopy(relative) || copies.has(relative)) continue
+      if (checkOnly) stale.push(`${relative} (a token source outside ${tokenSourcesDir})`)
+      else rmSync(file)
+    }
+  for (const [relative, { text, from }] of copies) {
+    const file = path.join(root, relative)
+    let current = null
+    try {
+      current = readFileSync(file, 'utf8')
+    } catch {}
+    if (current === text) continue
+    if (checkOnly) stale.push(`${relative} (from ${from})`)
+    else {
+      mkdirSync(path.dirname(file), { recursive: true })
+      writeFileSync(file, text)
+    }
+  }
+  return copies.size
+}
+
 async function main() {
   const checkOnly = process.argv.includes('--check')
   const problems = []
   const stale = []
+  // First: every reader below (the derivation trees, the theme tables, the cells) reads the copies.
+  const tokenCopies = syncTokenSources(checkOnly, stale)
+  // `--tokens-only` (run first by @atom63/styles generate:tokens) stops after the copies.
+  if (process.argv.includes('--tokens-only') && !stale.length) {
+    console.log(`Copied ${tokenCopies} token sources from ${tokenSourcesDir}.`)
+    return
+  }
+  // Everything after this reads the copies, so a stale one is reported before it is read.
+  if (stale.length) {
+    console.error(
+      `The token sources' copies differ from packages/design/tokens. Run \`pnpm generate:design\` and commit the result; never edit a copy by hand.\n${stale.map(s => `  ${s}`).join('\n')}`
+    )
+    process.exit(1)
+  }
   for (const target of targets) {
     const result = validate(target)
     if (result.problems.length) {
@@ -261,25 +345,55 @@ async function main() {
     if (checkOnly) stale.push(`${inline.output} (from its recipe)`)
     else writeFileSync(file, next)
   }
-  // ADR 0010 Phase 3: a component spec owns its contract's cross-renderer block.
-  const specs = specComponents()
-  for (const name of specs) {
-    const file = path.join(root, contractFile(name))
-    const current = readFileSync(file, 'utf8')
-    const contract = JSON.parse(current)
-    if (!contract.crossRenderer) continue
-    contract.crossRenderer = crossRendererProjection(name, contract.crossRenderer)
-    const options = (await prettier.resolveConfig(file)) ?? {}
-    const next = await prettier.format(JSON.stringify(contract, null, 2), {
-      ...options,
-      filepath: file,
+  // A component's contract lives in its spec (the `contract` block); the files @atom63/ui-foundation
+  // generates its contract modules from are written here, with the cross-renderer block projected
+  // from the spec. The lists every contract shares, the contract schema and the cross-renderer
+  // catalog are copied from packages/design/contracts.
+  const contractOutputs = new Map()
+  for (const name of specComponents()) {
+    const { contract } = readRootJson(specFile(name))
+    if (!contract) {
+      problems.push(`${specFile(name)}: no \`contract\` block`)
+      continue
+    }
+    const body = { ...contract }
+    if (body.crossRenderer) body.crossRenderer = crossRendererProjection(name, body.crossRenderer)
+    contractOutputs.set(contractFile(name), {
+      json: { $schema: '../schema/component-intent.schema.json', component: name, ...body },
+      from: `packages/design/components/${name}/component.json`,
     })
+  }
+  for (const file of listFiles(path.join(designDir, 'contracts'))) {
+    const relative = path.relative(path.join(designDir, 'contracts'), file)
+    contractOutputs.set(path.join('packages/ui-foundation/contracts', relative), {
+      text: readFileSync(file, 'utf8'),
+      from: path.relative(root, file),
+    })
+  }
+  const contractsOut = path.join(root, 'packages/ui-foundation/contracts')
+  for (const file of listFiles(contractsOut)) {
+    const relative = path.relative(root, file)
+    if (contractOutputs.has(relative)) continue
+    if (checkOnly) stale.push(`${relative} (no source in packages/design)`)
+    else rmSync(file)
+  }
+  for (const [relative, { json, text, from }] of contractOutputs) {
+    const file = path.join(root, relative)
+    let next = text
+    if (json) {
+      const options = (await prettier.resolveConfig(file)) ?? {}
+      next = await prettier.format(JSON.stringify(json, null, 2), { ...options, filepath: file })
+    }
+    let current = null
+    try {
+      current = readFileSync(file, 'utf8')
+    } catch {}
     if (current === next) continue
-    if (checkOnly)
-      stale.push(
-        `${contractFile(name)} crossRenderer (from packages/design/components/${name}/component.json)`
-      )
-    else writeFileSync(file, next)
+    if (checkOnly) stale.push(`${relative} (from ${from})`)
+    else {
+      mkdirSync(path.dirname(file), { recursive: true })
+      writeFileSync(file, next)
+    }
   }
   // The golden cells every renderer of a recipe must reach, from the reference interpreter.
   if (!problems.length)
@@ -329,7 +443,14 @@ async function main() {
     }
   }
   const generatedCount =
-    targets.length + 1 + themeFiles + recipes.length + specs.length + cellComponents.length + 2
+    targets.length +
+    1 +
+    themeFiles +
+    recipes.length +
+    contractOutputs.size +
+    tokenCopies +
+    cellComponents.length +
+    2
   if (problems.length) {
     console.error(
       `The design source does not match its schema:\n${problems.map(p => `  ${p}`).join('\n')}`

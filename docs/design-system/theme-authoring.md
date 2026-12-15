@@ -1,10 +1,10 @@
 # Theme Authoring
 
-> **Current.** Themes are value overrides under `[data-a63-theme]` in
-> `@atom63/styles` (`packages/styles/src/themes/`). Each theme is a DTCG resolver
+> **Current.** Themes are value overrides under `[data-a63-theme]`, written in
+> `packages/design/tokens/themes/` and built into `@atom63/styles`. Each theme is a DTCG resolver
 > (`<id>.resolver.json`, one context per mode); `<id>.css` is generated from it, and
 > values DTCG cannot type sit in `<id>.native.css`. Components consume
-> `--a63-*` contracts from `packages/styles/src/contracts/` via recipes in
+> `--a63-*` contracts from `packages/design/tokens/contracts/` via recipes in
 > `@atom63/ui-react`. Older `--theme-*` / `[data-ui-theme]` docs and skins are
 > archived — see `archive/styles-skins/` and the migration banner on
 > [component-theme-contract.md](./component-theme-contract.md).
@@ -70,7 +70,8 @@ after changing a theme. A new theme also needs its generated CSS path added to
    [growth rule](./authoring-surfaces.md#css-contract-growth-rule) passes
    (second component + theme/axis need). Skin-private material stays in the theme;
    shared stops go to foundation.
-2. Override values in `packages/styles/src/themes/<id>.resolver.json` and regenerate.
+2. Override values in `packages/design/tokens/themes/<id>.resolver.json` and regenerate
+   (`pnpm --filter @atom63/styles generate:tokens` copies the sources, then builds).
 3. Ensure recipes already read the contract (or update the recipe).
 4. Cover Storybook Themes matrix + harness scenario if app chrome is involved.
 5. Update [personalization-axes.md](./personalization-axes.md) ownership notes if the axis checklist changes.
@@ -79,13 +80,13 @@ after changing a theme. A new theme also needs its generated CSS path added to
 
 A brand is one tonal ramp (`--a63-brand-50` … `--a63-brand-950`) selected by
 `[data-a63-brand="<id>"]`. Ids are `b` plus a number; the next one is `b7`. The source of
-the brand list is `packages/styles/src/tokens/brand-ramp.resolver.json`. Every other list
+the brand list is `packages/design/tokens/brand-ramp.resolver.json`. Every other list
 below is written by hand, and `pnpm check:theme-authoring` fails while any of them
 disagrees with the resolver.
 
 1. **Palette.** Add `color.brand.teal.50` … `color.brand.teal.950` (11 steps; a new brand takes a color name) to
-   `packages/styles/src/tokens/foundation/primitives.tokens.json`.
-2. **Ramp.** Add a `teal` context to `packages/styles/src/tokens/brand-ramp.resolver.json`
+   `packages/design/tokens/foundation/primitives.tokens.json`.
+2. **Ramp.** Add a `teal` context to `packages/design/tokens/brand-ramp.resolver.json`
    that maps `a63.brand.<step>` to `{color.brand.teal.<step>}`, like `blue`.
 3. **Contrast exceptions.** The base set in `brand-action.resolver.json` fills the primary
    action with step 600 and draws brand text in 600. If white on the new 600 is below 4.5:1,

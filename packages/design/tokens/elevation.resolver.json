@@ -1,0 +1,42 @@
+{
+  "version": "2025.10",
+  "description": "Elevation contract.\n\nFour depths a product may read for its own surfaces, lowest first, each an alias of\nthe shadow the components use at that depth, so it follows the theme:\n1 a resting surface (an outlined card), 2 a raised one with no border (the elevated\nCard, the raised Button), 3 a floating one (menus, popovers, dialogs), 4 a floating\nsurface lifted while it is dragged, which equals 3 unless the theme lifts it. The\n--effect-shadow-* primitives and Tailwind's shadow-* scale stay internal.\n\nThe aliases are declared again on [data-a63-theme], so a theme applied to a subtree\nresolves them against its own shadows instead of inheriting the ones :root resolved.",
+  "sets": {
+    "base": {
+      "sources": [
+        {
+          "a63": {
+            "elevation": {
+              "1": {
+                "$type": "shadow",
+                "$value": "{a63.surface.shadow}"
+              },
+              "2": {
+                "$type": "shadow",
+                "$value": "{a63.surface.raised.shadow}"
+              },
+              "3": {
+                "$type": "shadow",
+                "$value": "{a63.overlay.shadow}"
+              },
+              "4": {
+                "$type": "shadow",
+                "$value": "{a63.overlay.drag.shadow}"
+              }
+            }
+          }
+        }
+      ],
+      "$extensions": {
+        "io.atom63.css": {
+          "selector": ":root,\n[data-a63-theme]"
+        }
+      }
+    }
+  },
+  "resolutionOrder": [
+    {
+      "$ref": "#/sets/base"
+    }
+  ]
+}

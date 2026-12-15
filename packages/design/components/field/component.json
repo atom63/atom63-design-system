@@ -154,5 +154,99 @@
       ]
     }
   },
-  "motion": "none"
+  "motion": "none",
+  "contract": {
+    "maturity": "stable",
+    "lists": {
+      "orientations": ["vertical", "horizontal", "responsive"],
+      "legendVariants": ["legend", "label"],
+      "states": {
+        "values": ["rest", "invalid", "disabled"],
+        "deprecatedAliases": {
+          "default": "rest"
+        }
+      },
+      "slots": [
+        "field-set",
+        "field-legend",
+        "field-group",
+        "field",
+        "field-content",
+        "field-label",
+        "field-title",
+        "field-description",
+        "field-separator",
+        "field-separator-content",
+        "field-error"
+      ],
+      "visualArchetypes": ["field", "choice"]
+    },
+    "contract": {
+      "defaultLegendVariant": "legend",
+      "defaultOrientation": "vertical",
+      "legendVariants": {
+        "$ref": "#/lists/legendVariants"
+      },
+      "orientations": {
+        "$ref": "#/lists/orientations"
+      },
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "states": {
+        "$ref": "#/lists/states"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
+    },
+    "intent": {
+      "description": "What a form field is, independent of any platform: how its label and control are laid out, how a fieldset legend is drawn, and its chrome.",
+      "axes": {
+        "orientation": ["vertical", "horizontal", "responsive"],
+        "legend": ["legend", "label"],
+        "variant": ["default", "filled"]
+      },
+      "platforms": {
+        "web": {
+          "props": {
+            "orientation": {
+              "list": "orientations",
+              "map": {
+                "vertical": {
+                  "orientation": "vertical"
+                },
+                "horizontal": {
+                  "orientation": "horizontal"
+                },
+                "responsive": {
+                  "orientation": "responsive"
+                }
+              },
+              "extensions": {}
+            },
+            "legendVariant": {
+              "list": "legendVariants",
+              "map": {
+                "legend": {
+                  "legend": "legend"
+                },
+                "label": {
+                  "legend": "label"
+                }
+              },
+              "extensions": {}
+            }
+          }
+        }
+      }
+    },
+    "crossRenderer": {
+      "foundationAxis": "states",
+      "reactRenderer": "Field",
+      "platformAdaptations": {
+        "react": ["Uses DOM label and description relationships."]
+      }
+    }
+  }
 }

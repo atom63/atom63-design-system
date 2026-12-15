@@ -168,5 +168,48 @@
       "direction": "none",
       "reducedMotion": "static"
     }
+  },
+  "contract": {
+    "maturity": "stable",
+    "lists": {
+      "states": {
+        "values": ["empty", "query", "focus-visible", "disabled"],
+        "deprecatedAliases": {
+          "focus": "focus-visible"
+        }
+      },
+      "slots": [
+        "search-field",
+        "search-field-icon",
+        "input",
+        "search-field-clear",
+        "search-field-end"
+      ],
+      "visualArchetypes": ["field", "action"]
+    },
+    "contract": {
+      "defaultVariant": "default",
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "states": {
+        "$ref": "#/lists/states"
+      },
+      "variants": {
+        "$ref": "./input.json#/lists/variants"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
+    },
+    "crossRenderer": {
+      "foundationAxis": "states",
+      "reactRenderer": "SearchField",
+      "platformAdaptations": {
+        "react": [
+          "Uses a labeled native search input with an explicit clear button and native form submission."
+        ]
+      }
+    }
   }
 }

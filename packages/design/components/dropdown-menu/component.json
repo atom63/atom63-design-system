@@ -210,6 +210,7 @@
             "part": "item"
           },
           "from": ["open"],
+          "blockedBy": ["disabled"],
           "to": "closed",
           "emits": "action",
           "focus": "origin"
@@ -339,6 +340,110 @@
       },
       "direction": "none",
       "reducedMotion": "static"
+    }
+  },
+  "contract": {
+    "maturity": "stable",
+    "description": "Items take the `itemVariants` (default, destructive). Items, labels and submenu triggers also take a boolean `inset` (web only), a layout aid rather than an axis: it indents the row to the checkbox and radio indicator column so plain rows line up with checkable ones. Built-in icons are a check mark for checked rows and a chevron toward the inline end for submenu triggers; it mirrors in right-to-left.",
+    "lists": {
+      "itemVariants": ["default", "destructive"],
+      "states": [
+        "closed",
+        "open",
+        "highlighted",
+        "disabled",
+        "checked",
+        "unchecked",
+        "submenu-open",
+        "destructive"
+      ],
+      "slots": [
+        "dropdown-menu",
+        "dropdown-menu-trigger",
+        "dropdown-menu-group",
+        "dropdown-menu-portal",
+        "dropdown-menu-positioner",
+        "dropdown-menu-content",
+        "dropdown-menu-item",
+        "dropdown-menu-checkbox-item",
+        "dropdown-menu-radio-group",
+        "dropdown-menu-radio-item",
+        "dropdown-menu-item-indicator",
+        "dropdown-menu-label",
+        "dropdown-menu-separator",
+        "dropdown-menu-shortcut",
+        "dropdown-menu-sub",
+        "dropdown-menu-sub-trigger",
+        "dropdown-menu-sub-positioner",
+        "dropdown-menu-sub-content"
+      ],
+      "visualArchetypes": ["menu", "overlay", "trigger", "action", "choice"]
+    },
+    "composition": {
+      "requiredParts": [
+        {
+          "part": "DropdownMenuContent",
+          "within": "DropdownMenu",
+          "reason": "DropdownMenuContent holds the items; a DropdownMenu without one opens nothing."
+        }
+      ]
+    },
+    "contract": {
+      "accessibility": {
+        "pattern": "menu-button",
+        "options": {
+          "wrap": "wrap"
+        }
+      },
+      "defaultItemVariant": "default",
+      "itemVariants": {
+        "$ref": "#/lists/itemVariants"
+      },
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "states": {
+        "$ref": "#/lists/states"
+      },
+      "tones": {
+        "$ref": "./menu.json#/lists/tones"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
+    },
+    "intent": {
+      "description": "What a menu item is, independent of any platform: whether its action is destructive.",
+      "axes": {
+        "itemTone": ["neutral", "destructive"]
+      },
+      "platforms": {
+        "web": {
+          "props": {
+            "itemVariant": {
+              "list": "itemVariants",
+              "map": {
+                "default": {
+                  "itemTone": "neutral"
+                },
+                "destructive": {
+                  "itemTone": "destructive"
+                }
+              },
+              "extensions": {}
+            }
+          }
+        }
+      }
+    },
+    "crossRenderer": {
+      "foundationAxis": "states",
+      "reactRenderer": "DropdownMenu",
+      "platformAdaptations": {
+        "react": [
+          "Uses a focus-managed popup menu with keyboard navigation, checked items, submenus, and explicit destructive styling."
+        ]
+      }
     }
   }
 }

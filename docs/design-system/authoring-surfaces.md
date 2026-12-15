@@ -67,7 +67,7 @@ Skin character (including theme-private stacks)
 
 ### Shared scales → foundation
 
-Do **not** add new hex / oklch / rem / px **scales** (palette ramps, spacing, radius, type, blur ladder, generic elevation ladder) outside `packages/styles/src/tokens/foundation/*`.
+Do **not** add new hex / oklch / rem / px **scales** (palette ramps, spacing, radius, type, blur ladder, generic elevation ladder) outside `packages/design/tokens/foundation/*`.
 
 ### Theme-private material → themes
 
@@ -109,7 +109,7 @@ Prefer declaring phosphor / brand-tinted **theme** material on the theme scope (
 
 ## CSS contract growth rule
 
-Add or extend a file under `packages/styles/src/contracts/` only when **both** are true:
+Add or extend a file under `packages/design/tokens/contracts/` only when **both** are true:
 
 1. A **second** component (or a clear family) needs the same hook, and
 2. A **theme** (or design-language axis) must override that hook without forking recipes.

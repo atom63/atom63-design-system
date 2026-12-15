@@ -1,0 +1,185 @@
+{
+  "$description": "Radius foundation.\n\nThe anchor (--corner-radius) and --radius-multiplier drive a derived scale.\nThese are plain custom properties so the default, Tailwind-free build owns a\ncomplete radius scale; the Tailwind adapter (tailwind/theme.css) only\nre-exposes them as theme values, matching every other token category.",
+  "corner": {
+    "radius": {
+      "$type": "dimension",
+      "$value": {
+        "value": 10,
+        "unit": "px"
+      }
+    }
+  },
+  "radius": {
+    "multiplier": {
+      "$type": "number",
+      "$value": 1
+    },
+    "$root": {
+      "$type": "dimension",
+      "$value": "{corner.radius}",
+      "$extensions": {
+        "io.atom63.derive": {
+          "calc": {
+            "op": "*",
+            "args": [
+              { "op": "*", "args": [{ "ref": "corner.radius" }, 0.8] },
+              { "ref": "radius.multiplier" }
+            ]
+          }
+        }
+      },
+      "$description": "Tailwind default: `rounded` class (matches md)"
+    },
+    "2xs": {
+      "$type": "dimension",
+      "$value": "{corner.radius}",
+      "$extensions": {
+        "io.atom63.derive": {
+          "calc": {
+            "op": "*",
+            "args": [
+              { "op": "*", "args": [{ "ref": "corner.radius" }, 0.2] },
+              { "ref": "radius.multiplier" }
+            ]
+          }
+        }
+      },
+      "$description": "Lower scale"
+    },
+    "xs": {
+      "$type": "dimension",
+      "$value": "{corner.radius}",
+      "$extensions": {
+        "io.atom63.derive": {
+          "calc": {
+            "op": "*",
+            "args": [
+              { "op": "*", "args": [{ "ref": "corner.radius" }, 0.4] },
+              { "ref": "radius.multiplier" }
+            ]
+          }
+        }
+      }
+    },
+    "sm": {
+      "$type": "dimension",
+      "$value": "{corner.radius}",
+      "$extensions": {
+        "io.atom63.derive": {
+          "calc": {
+            "op": "*",
+            "args": [
+              { "op": "*", "args": [{ "ref": "corner.radius" }, 0.6] },
+              { "ref": "radius.multiplier" }
+            ]
+          }
+        }
+      }
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": "{corner.radius}",
+      "$extensions": {
+        "io.atom63.derive": {
+          "calc": {
+            "op": "*",
+            "args": [
+              { "op": "*", "args": [{ "ref": "corner.radius" }, 0.8] },
+              { "ref": "radius.multiplier" }
+            ]
+          }
+        }
+      }
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": "{corner.radius}",
+      "$extensions": {
+        "io.atom63.derive": {
+          "calc": {
+            "op": "*",
+            "args": [{ "ref": "corner.radius" }, { "ref": "radius.multiplier" }]
+          }
+        }
+      },
+      "$description": "The anchor"
+    },
+    "xl": {
+      "$type": "dimension",
+      "$value": "{corner.radius}",
+      "$extensions": {
+        "io.atom63.derive": {
+          "calc": {
+            "op": "*",
+            "args": [
+              { "op": "*", "args": [{ "ref": "corner.radius" }, 1.4] },
+              { "ref": "radius.multiplier" }
+            ]
+          }
+        }
+      },
+      "$description": "Upper scale"
+    },
+    "2xl": {
+      "$type": "dimension",
+      "$value": "{corner.radius}",
+      "$extensions": {
+        "io.atom63.derive": {
+          "calc": {
+            "op": "*",
+            "args": [
+              { "op": "*", "args": [{ "ref": "corner.radius" }, 1.8] },
+              { "ref": "radius.multiplier" }
+            ]
+          }
+        }
+      }
+    },
+    "3xl": {
+      "$type": "dimension",
+      "$value": "{corner.radius}",
+      "$extensions": {
+        "io.atom63.derive": {
+          "calc": {
+            "op": "*",
+            "args": [
+              { "op": "*", "args": [{ "ref": "corner.radius" }, 2.2] },
+              { "ref": "radius.multiplier" }
+            ]
+          }
+        }
+      }
+    },
+    "4xl": {
+      "$type": "dimension",
+      "$value": "{corner.radius}",
+      "$extensions": {
+        "io.atom63.derive": {
+          "calc": {
+            "op": "*",
+            "args": [
+              { "op": "*", "args": [{ "ref": "corner.radius" }, 2.6] },
+              { "ref": "radius.multiplier" }
+            ]
+          }
+        }
+      }
+    },
+    "full": {
+      "$type": "dimension",
+      "$value": "{radius.xl}",
+      "$extensions": {
+        "io.atom63.derive": { "calc": { "op": "*", "args": [{ "ref": "radius.xl" }, 2] } }
+      },
+      "$description": "Soft “full” = 2× md (already includes the multiplier). Stays on the same\npersonalization curve as the rest of the scale instead of a fixed 9999px\npill that ignores subtle/none/round wrap."
+    },
+    "pill": {
+      "$type": "dimension",
+      "$value": {
+        "value": 9999,
+        "unit": "px"
+      },
+      "$description": "True pill: a fixed 9999px that makes any box a circle or capsule at any size\nand on every radius axis value. Use it where a component promises a circle\nor pill (round buttons, avatars, switches, radios, dots); use --radius-full\nfor a large corner that follows the radius axis."
+    }
+  }
+}

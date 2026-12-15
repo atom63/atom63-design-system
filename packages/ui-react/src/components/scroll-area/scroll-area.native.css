@@ -149,8 +149,29 @@
 
 /* @recipe: the generated recipe rules go here. */
 
-:is([data-a63-input='touch'], [data-input='touch']) .a63-ScrollArea {
-  --scroll-area-scrollbar-size: 0.75rem;
+/* Touch widens where the thumb answers a drag, not the thumb it draws (decision 2026-12-14:
+   visual size follows the design language, the input only adds hit area). A clear band 2px
+   past each long edge makes the 8px thumb a 12px target, out to the scrollbar's margin. */
+:is([data-a63-input='touch'], [data-input='touch'])
+  .a63-ScrollArea-scrollbar[data-orientation='vertical']
+  .a63-ScrollArea-thumb::before,
+:is([data-a63-input='touch'], [data-input='touch'])
+  .a63-ScrollArea-scrollbar[data-orientation='horizontal']
+  .a63-ScrollArea-thumb::before {
+  content: '';
+  position: absolute;
+}
+:is([data-a63-input='touch'], [data-input='touch'])
+  .a63-ScrollArea-scrollbar[data-orientation='vertical']
+  .a63-ScrollArea-thumb::before {
+  inset-block: 0;
+  inset-inline: -0.125rem;
+}
+:is([data-a63-input='touch'], [data-input='touch'])
+  .a63-ScrollArea-scrollbar[data-orientation='horizontal']
+  .a63-ScrollArea-thumb::before {
+  inset-block: -0.125rem;
+  inset-inline: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {

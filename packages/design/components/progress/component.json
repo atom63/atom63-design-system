@@ -139,5 +139,71 @@
       "direction": "leading-to-trailing",
       "reducedMotion": "static"
     }
+  },
+  "contract": {
+    "maturity": "stable",
+    "lists": {
+      "states": ["indeterminate", "progressing", "complete"],
+      "tones": ["accent", "neutral"],
+      "valueTones": ["neutral", "muted"],
+      "slots": [
+        "progress",
+        "progress-label",
+        "progress-track",
+        "progress-indicator",
+        "progress-value"
+      ],
+      "visualArchetypes": ["range"]
+    },
+    "contract": {
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "defaultTone": "neutral",
+      "defaultValueTone": "neutral",
+      "states": {
+        "$ref": "#/lists/states"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      },
+      "tones": {
+        "$ref": "#/lists/tones"
+      },
+      "valueTones": {
+        "$ref": "#/lists/valueTones"
+      }
+    },
+    "intent": {
+      "description": "What a progress bar is, independent of any platform: the colour of its indicator.",
+      "axes": {
+        "tone": ["accent", "neutral"]
+      },
+      "platforms": {
+        "web": {
+          "props": {
+            "tone": {
+              "list": "tones",
+              "map": {
+                "accent": {
+                  "tone": "accent"
+                },
+                "neutral": {
+                  "tone": "neutral"
+                }
+              },
+              "extensions": {}
+            }
+          }
+        }
+      }
+    },
+    "crossRenderer": {
+      "foundationAxis": "states",
+      "reactRenderer": "Progress",
+      "platformAdaptations": {
+        "react": ["May use a custom CSS indicator that follows web geometry."]
+      }
+    }
   }
 }

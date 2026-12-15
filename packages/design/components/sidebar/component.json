@@ -203,5 +203,93 @@
       "direction": "none",
       "reducedMotion": "static"
     }
+  },
+  "contract": {
+    "maturity": "stable",
+    "description": "Faithful to prod @atom63/ui sidebar.tsx: the Sidebar has three variant unions (side / variant / collapsible) plus the two menu-button ramps (variant + size) and the sub-button size ramp. The many structural parts each get a data-slot; these are enumerated as the contract's slots so consumers can target them. The side is logical: 'left' is the inline start, so the sidebar sits on the right under dir=\"rtl\" ('right' is the inline end). Menu buttons and sub-buttons take tone (neutral/accent) for their active state: neutral is the hover plate with primary text, accent the opt-in primary wash with accent text.",
+    "lists": {
+      "sides": ["left", "right"],
+      "variants": ["sidebar", "floating", "inset", "plain"],
+      "collapsibles": ["offcanvas", "icon", "none"],
+      "menuButtonVariants": ["default", "outline"],
+      "menuButtonSizes": {
+        "values": ["sm", "md", "lg"],
+        "deprecatedAliases": {
+          "default": "md"
+        }
+      },
+      "menuButtonTones": ["neutral", "accent"],
+      "menuSubButtonSizes": ["sm", "md"],
+      "states": ["expanded", "collapsed"],
+      "slots": [
+        "sidebar-wrapper",
+        "sidebar",
+        "sidebar-gap",
+        "sidebar-container",
+        "sidebar-inner",
+        "sidebar-trigger",
+        "sidebar-rail",
+        "sidebar-inset",
+        "sidebar-input",
+        "sidebar-header",
+        "sidebar-footer",
+        "sidebar-separator",
+        "sidebar-content",
+        "sidebar-group",
+        "sidebar-group-label",
+        "sidebar-group-action",
+        "sidebar-group-content",
+        "sidebar-menu",
+        "sidebar-menu-item",
+        "sidebar-menu-button",
+        "sidebar-menu-row",
+        "sidebar-menu-action",
+        "sidebar-menu-badge",
+        "sidebar-menu-skeleton",
+        "sidebar-menu-sub",
+        "sidebar-menu-sub-item",
+        "sidebar-menu-sub-button"
+      ],
+      "visualArchetypes": ["surface", "action", "field", "trigger"]
+    },
+    "contract": {
+      "defaultSide": "left",
+      "defaultVariant": "sidebar",
+      "defaultCollapsible": "offcanvas",
+      "defaultMenuButtonVariant": "default",
+      "defaultMenuButtonSize": "md",
+      "defaultMenuButtonTone": "neutral",
+      "defaultMenuSubButtonSize": "md",
+      "sides": {
+        "$ref": "#/lists/sides"
+      },
+      "variants": {
+        "$ref": "#/lists/variants"
+      },
+      "collapsibles": {
+        "$ref": "#/lists/collapsibles"
+      },
+      "menuButtonVariants": {
+        "$ref": "#/lists/menuButtonVariants"
+      },
+      "menuButtonSizes": {
+        "$ref": "#/lists/menuButtonSizes"
+      },
+      "menuSubButtonSizes": {
+        "$ref": "#/lists/menuSubButtonSizes"
+      },
+      "states": {
+        "$ref": "#/lists/states"
+      },
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      },
+      "menuButtonTones": {
+        "$ref": "#/lists/menuButtonTones"
+      }
+    }
   }
 }
