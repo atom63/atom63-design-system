@@ -120,7 +120,11 @@ function measureDeadScroll(tolerance) {
 async function checkPage({ page, errors, label, url, viewport, exclude, minMainWidth }) {
   const problems = []
   errors.length = 0
-  await page.goto(url, { waitUntil: 'networkidle' })
+  // Wait for the network to go quiet, but not forever: with several pages open
+  // at once, a page that loads hundreds of chunks (the block gallery) can take
+  // longer than a navigation timeout to get there. It is checked either way.
+  await page.goto(url, { waitUntil: 'load', timeout: 60_000 })
+  await page.waitForLoadState('networkidle', { timeout: 30_000 }).catch(() => {})
   // A page that renders its content after the network goes quiet (a long page
   // such as the changelog) can still be empty after a fixed delay when the
   // runner is busy, so wait for its h1 first. A page that never renders one
