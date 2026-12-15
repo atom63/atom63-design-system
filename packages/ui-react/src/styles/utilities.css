@@ -236,6 +236,9 @@
       max-width: 96rem;
     }
   }
+  .-m-1 {
+    margin: calc(var(--spacing) * -1);
+  }
   .m-0 {
     margin: 0px;
   }
@@ -498,6 +501,9 @@
   .max-w-7xl {
     max-width: var(--container-7xl);
   }
+  .max-w-\[calc\(100\%\+--spacing\(2\)\)\] {
+    max-width: calc(100% + calc(var(--spacing) * 2));
+  }
   .max-w-\[calc\(100\%-1\.5rem\)\] {
     max-width: calc(100% - 1.5rem);
   }
@@ -732,6 +738,9 @@
   }
   .rounded-\[calc\(var\(--radius-lg\)\+2px\)\] {
     border-radius: calc(var(--radius-lg) + 2px);
+  }
+  .rounded-\[inherit\] {
+    border-radius: inherit;
   }
   .rounded-full {
     border-radius: var(--radius-pill);
