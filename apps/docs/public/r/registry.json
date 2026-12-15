@@ -576,7 +576,7 @@
       "name": "chat-panel",
       "type": "registry:block",
       "title": "Chat panel",
-      "description": "An AI assistant beside the product: a side panel with a header, the transcript (user bubbles, plain assistant replies with tool steps, typing dots and copy and feedback actions), a start screen with suggestion chips when the conversation is empty, and the composer with send and stop and the AI disclaimer. `ChatThread` is the same conversation without the panel, for a full page. Wire it to `@atom63/agent` or any runtime through props.",
+      "description": "An AI assistant beside the product: a side panel with a header, the transcript (user bubbles with their attachments, plain assistant replies with thinking and tool steps, approval requests, sources, typing dots and copy and feedback actions), a start screen with suggestion chips when the conversation is empty, and the composer with send and stop and the AI disclaimer. `ChatThread` is the same conversation without the panel, for a full page. Wire it to `@atom63/agent` or any runtime through props.",
       "dependencies": [
         "@atom63/ui-foundation",
         "@atom63/ui-react",
