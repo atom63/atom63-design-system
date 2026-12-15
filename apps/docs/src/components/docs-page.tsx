@@ -14,6 +14,7 @@ import {
   DocPageFooterNav,
 } from './doc-page-chrome'
 import { ComponentContractSection } from './component-contract-section'
+import { ComponentSpecSection } from './component-spec-section'
 import { ComponentReferenceUtilities } from './component-reference-utilities'
 
 type DocsPageProps = {
@@ -84,9 +85,10 @@ export function DocsPage({ area, slug }: DocsPageProps) {
                 <MDXContentProvider>
                   <Suspense fallback={<MdxPageSkeleton showRail={false} variant="docs" />}>
                     <MdxPage />
-                    {/* An authored component page ends like a generated one: contract, import, related. */}
+                    {/* An authored component page ends like a generated one: design spec, contract, import, related. */}
                     {authoredComponentSlug ? (
                       <>
+                        <ComponentSpecSection componentSlug={authoredComponentSlug} />
                         <ComponentContractSection componentSlug={authoredComponentSlug} />
                         <ComponentReferenceUtilities componentSlug={authoredComponentSlug} />
                       </>

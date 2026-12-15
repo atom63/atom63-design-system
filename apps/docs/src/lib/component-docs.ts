@@ -1,5 +1,6 @@
 import { componentAccessibilityMarkdown } from './component-accessibility'
 import { componentContractMarkdown } from './component-contract'
+import { type ComponentSpecSource, componentSpecMarkdown } from './component-spec'
 import {
   componentCatalogGroupForSlug,
   componentCatalogItems,
@@ -216,7 +217,12 @@ function markdownExportList(names: readonly string[]): string {
   return names.length > 0 ? names.map(name => `\`${name}\``).join(', ') : 'None.'
 }
 
-export function componentReferenceMarkdown(slug: string, uiReactIndexSource: string): string {
+/** The generated tail of a component page: design spec, usage, API, contract and related. */
+export function componentReferenceMarkdown(
+  slug: string,
+  uiReactIndexSource: string,
+  spec?: ComponentSpecSource
+): string {
   const doc = getComponentDoc(slug)
   if (!doc) {
     return ''
@@ -227,8 +233,9 @@ export function componentReferenceMarkdown(slug: string, uiReactIndexSource: str
     .join('\n')
   const exports = componentExportSurface(slug, uiReactIndexSource)
   const contract = componentContractMarkdown(slug)
+  const design = spec ? `${componentSpecMarkdown(spec)}\n\n` : ''
 
-  return `## Usage
+  return `${design}## Usage
 
 \`\`\`tsx
 import { ${doc.usageExports.join(', ')} } from '${doc.item.importPath}'
@@ -247,7 +254,11 @@ ${contract ? `\n${contract}\n` : ''}
 ${related}`
 }
 
-export function componentDocMarkdown(slug: string, uiReactIndexSource: string): string {
+export function componentDocMarkdown(
+  slug: string,
+  uiReactIndexSource: string,
+  spec?: ComponentSpecSource
+): string {
   const doc = getComponentDoc(slug)
   if (!doc) {
     return ''
@@ -257,7 +268,7 @@ export function componentDocMarkdown(slug: string, uiReactIndexSource: string): 
   const guidance = doc.guidance.map(item => `- ${item}`).join('\n')
   const axisGuidance = componentAxisGuidanceSectionMarkdown(slug)
   const accessibility = componentAccessibilityMarkdown(slug)
-  const reference = componentReferenceMarkdown(slug, uiReactIndexSource)
+  const reference = componentReferenceMarkdown(slug, uiReactIndexSource, spec)
 
   return `# ${doc.label}
 
