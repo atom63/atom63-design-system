@@ -1846,8 +1846,55 @@ export type CollapsibleVisualArchetype = (typeof collapsibleVisualArchetypes)[nu
 // @public (undocumented)
 export const collapsibleVisualArchetypes: readonly ["trigger"];
 
+// @public (undocumented)
+export interface ComboboxContract {
+    // (undocumented)
+    defaultSize: ComboboxSize;
+    // (undocumented)
+    sizes: readonly ComboboxSize[];
+    // (undocumented)
+    slots: readonly ComboboxSlot[];
+    // (undocumented)
+    states: readonly ComboboxState[];
+    // (undocumented)
+    visualArchetypes: readonly ComboboxVisualArchetype[];
+}
+
+// @public (undocumented)
+export const comboboxContract: {
+    defaultSize: "md";
+    sizes: readonly ["sm", "md", "lg"];
+    slots: readonly ["combobox-input-group", "combobox-input", "combobox-trigger", "combobox-icon", "combobox-clear", "combobox-chips", "combobox-chip", "combobox-chip-remove", "combobox-positioner", "combobox-surface", "combobox-popup", "combobox-list", "combobox-item", "combobox-item-indicator", "combobox-group", "combobox-group-label", "combobox-separator", "combobox-empty"];
+    states: readonly ["closed", "open", "highlighted", "selected", "hover", "disabled", "empty", "invalid"];
+    visualArchetypes: readonly ["field", "trigger", "overlay", "menu"];
+};
+
 // @public
 export const comboboxSelectOnlyPattern: A11yPatternContract;
+
+// @public (undocumented)
+export type ComboboxSize = (typeof comboboxSizes)[number];
+
+// @public (undocumented)
+export const comboboxSizes: readonly ["sm", "md", "lg"];
+
+// @public (undocumented)
+export type ComboboxSlot = (typeof comboboxSlots)[number];
+
+// @public (undocumented)
+export const comboboxSlots: readonly ["combobox-input-group", "combobox-input", "combobox-trigger", "combobox-icon", "combobox-clear", "combobox-chips", "combobox-chip", "combobox-chip-remove", "combobox-positioner", "combobox-surface", "combobox-popup", "combobox-list", "combobox-item", "combobox-item-indicator", "combobox-group", "combobox-group-label", "combobox-separator", "combobox-empty"];
+
+// @public (undocumented)
+export type ComboboxState = (typeof comboboxStates)[number];
+
+// @public (undocumented)
+export const comboboxStates: readonly ["closed", "open", "highlighted", "selected", "hover", "disabled", "empty", "invalid"];
+
+// @public (undocumented)
+export type ComboboxVisualArchetype = (typeof comboboxVisualArchetypes)[number];
+
+// @public (undocumented)
+export const comboboxVisualArchetypes: readonly ["field", "trigger", "overlay", "menu"];
 
 // @public (undocumented)
 export interface CommandContract {
@@ -7138,7 +7185,7 @@ export const visualArchetypes: {
         readonly id: "field";
         readonly label: "Field controls";
         readonly description: "Editable or field-like data-entry surfaces.";
-        readonly components: readonly ["Input", "Textarea", "InputOTP", "SelectTrigger", "AutocompleteInput", "Form", "ChatComposer", "NumberField", "PropertyRow", "FileDropzone"];
+        readonly components: readonly ["Input", "Textarea", "InputOTP", "SelectTrigger", "AutocompleteInput", "Form", "ChatComposer", "NumberField", "PropertyRow", "FileDropzone", "Combobox"];
         readonly contracts: readonly ["control", "field", "trigger"];
     };
     readonly range: {

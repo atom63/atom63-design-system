@@ -651,6 +651,20 @@ export type {
   EmptyVisualArchetype,
 } from './components/empty'
 export {
+  comboboxContract,
+  comboboxSizes,
+  comboboxSlots,
+  comboboxStates,
+  comboboxVisualArchetypes,
+} from './components/combobox/combobox-contract'
+export type {
+  ComboboxContract,
+  ComboboxSize,
+  ComboboxSlot,
+  ComboboxState,
+  ComboboxVisualArchetype,
+} from './components/combobox/combobox-contract'
+export {
   feedbackStateContract,
   feedbackStateKinds,
   feedbackStateSizes,

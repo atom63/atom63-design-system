@@ -1,0 +1,191 @@
+/*
+ * Combobox recipe — the FIELD archetype with a MENU popup. The single-value field,
+ * the trigger and clear adornments, the popup plate and the rows are Autocomplete's
+ * and the menu's classes (combobox.tsx); this file holds only the deltas:
+ *   - the clear button beside the trigger (Autocomplete keys that on its own slots);
+ *   - the chips frame for several values, drawn as the same field (border, fill,
+ *     field shadow, focus ring, danger edge) around chips and a bare text box;
+ *   - the remove button inside a chip.
+ * Tokens only: no literal colors, logical directions, focus on :focus-visible.
+ */
+
+/* ── Single value: clear beside the trigger ─────────────────────────────── */
+
+.a63-Combobox-input-group:has([data-slot='combobox-clear']) .a63-Autocomplete-input {
+  padding-inline-end: calc(2 * var(--autocomplete-adornment-size) + var(--a63-space-0_5));
+}
+.a63-Combobox-input-group [data-slot='combobox-clear'],
+.a63-Combobox-chips [data-slot='combobox-clear'] {
+  inset-inline-end: calc(var(--a63-space-0_5) + var(--autocomplete-adornment-size));
+}
+
+/* ── Several values: the chips frame ────────────────────────────────────── */
+
+.a63-Combobox-chips {
+  --combobox-border: var(--a63-border-input);
+  --combobox-focus-border: var(--a63-action-primary);
+  --combobox-focus-ring: var(--a63-control-focus-ring-color, var(--a63-focus-ring));
+  --combobox-height: max(
+    calc(var(--a63-control-height-md) * var(--a63-density-scale, 1)),
+    var(--a63-control-min-size)
+  );
+  --autocomplete-adornment-size: max(
+    calc(var(--a63-control-height-sm) * var(--a63-density-scale, 1)),
+    var(--a63-control-min-size)
+  );
+
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--a63-spacing-tight);
+  width: 100%;
+  min-height: var(--combobox-height);
+  padding-block: var(--a63-spacing-tight);
+  padding-inline: var(--a63-spacing-tight) calc(var(--autocomplete-adornment-size) + var(--a63-space-1));
+  border: var(--a63-control-border-width) solid var(--combobox-border);
+  border-radius: var(--a63-control-radius);
+  background: var(--a63-surface-control);
+  box-shadow: var(--a63-field-shadow);
+  color: var(--a63-text-primary);
+  font-family: var(--a63-control-font-family);
+  cursor: text;
+  transition: border-color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+}
+.a63-Combobox-chips:has([data-slot='combobox-clear']) {
+  padding-inline-end: calc(2 * var(--autocomplete-adornment-size) + var(--a63-space-1));
+}
+.a63-Combobox-chips[data-size='sm'] {
+  --combobox-height: max(
+    calc(var(--a63-control-height-sm) * var(--a63-density-scale, 1)),
+    var(--a63-control-min-size)
+  );
+  padding-block: calc(var(--a63-spacing-tight) / 2);
+}
+.a63-Combobox-chips[data-size='lg'] {
+  --combobox-height: max(
+    calc(var(--a63-control-height-lg) * var(--a63-density-scale, 1)),
+    var(--a63-control-min-size-lg, var(--a63-control-min-size))
+  );
+  padding-inline-start: var(--a63-spacing-item);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .a63-Combobox-chips:hover:not([data-disabled]) {
+    border-color: color-mix(
+      in oklch,
+      var(--combobox-border),
+      var(--a63-text-primary) var(--a63-mix-ink-lean)
+    );
+  }
+}
+
+/* The text box inside takes the focus; the frame draws the ring for it. */
+.a63-Combobox-chips:has(.a63-Combobox-chips-input:focus-visible) {
+  border-color: var(--combobox-focus-border);
+  outline: var(--a63-control-focus-ring-width) solid var(--combobox-focus-ring);
+}
+
+.a63-Combobox-chips[data-invalid],
+.a63-Combobox-chips:has([aria-invalid='true']) {
+  --combobox-border: var(--a63-border-danger);
+  --combobox-focus-border: var(--a63-status-danger);
+  --combobox-focus-ring: var(--a63-status-danger);
+}
+
+.a63-Combobox-chips[data-disabled] {
+  opacity: 0.64;
+  cursor: default;
+}
+
+.a63-Combobox-chips-list {
+  display: contents;
+}
+
+.a63-Combobox-chips-input {
+  flex: 1 1 4rem;
+  min-width: 4rem;
+  /* One line of text, the height of a chip, so wrapped rows keep one rhythm. */
+  height: var(--typography-sm-line-height);
+  padding: 0;
+  padding-inline-start: var(--a63-spacing-tight);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: max(var(--a63-control-font-size-md), var(--a63-editable-font-size-min, 0px));
+  line-height: var(--typography-sm-line-height);
+  appearance: none;
+  outline: none;
+}
+.a63-Combobox-chips[data-size='sm'] .a63-Combobox-chips-input {
+  height: var(--typography-xs-line-height);
+  font-size: max(var(--a63-control-font-size-sm), var(--a63-editable-font-size-min, 0px));
+  line-height: var(--typography-xs-line-height);
+}
+.a63-Combobox-chips[data-size='lg'] .a63-Combobox-chips-input {
+  height: var(--typography-base-line-height);
+  font-size: max(var(--a63-control-font-size-lg), var(--a63-editable-font-size-min, 0px));
+  line-height: var(--typography-base-line-height);
+}
+.a63-Combobox-chips-input::placeholder {
+  color: var(--a63-text-tertiary);
+}
+
+/* ── Chip ───────────────────────────────────────────────────────────────── */
+
+.a63-Combobox-chip {
+  max-width: 100%;
+  padding-inline-end: 0;
+  cursor: default;
+  outline: none;
+}
+/* Arrow keys move focus between chips; the focused chip draws the ring. */
+.a63-Combobox-chip:focus-visible,
+.a63-Combobox-chip[data-highlighted] {
+  outline: var(--a63-control-focus-ring-width) solid var(--a63-focus-ring);
+  outline-offset: 1px;
+}
+
+.a63-Combobox-chip-remove {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 1.25em;
+  height: 1.25em;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: inherit;
+  opacity: 0.64;
+  cursor: pointer;
+  outline: none;
+  transition: opacity var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+}
+/* Its 44px target on touch, centred on it as Button's is. */
+.a63-Combobox-chip-remove::before {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  min-width: var(--a63-control-min-target);
+  min-height: var(--a63-control-min-target);
+  translate: -50% -50%;
+}
+.a63-Combobox-chip-remove:focus-visible {
+  opacity: 1;
+  outline: var(--a63-control-focus-ring-width) solid var(--a63-focus-ring);
+}
+@media (hover: hover) {
+  .a63-Combobox-chip-remove:hover {
+    opacity: 1;
+  }
+}
+.a63-Combobox-chip-remove svg {
+  width: 0.875em;
+  height: 0.875em;
+  pointer-events: none;
+}

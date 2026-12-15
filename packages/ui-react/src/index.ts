@@ -179,6 +179,34 @@ export type {
   CollapsibleTriggerProps,
 } from './components/collapsible'
 export {
+  Combobox,
+  ComboboxChip,
+  ComboboxChipRemove,
+  ComboboxChips,
+  ComboboxChipsInput,
+  ComboboxClear,
+  ComboboxCollection,
+  ComboboxEmpty,
+  ComboboxGroup,
+  ComboboxGroupLabel,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList,
+  ComboboxPopup,
+  ComboboxPrimitive,
+  ComboboxSeparator,
+  ComboboxTrigger,
+  ComboboxValue,
+  useComboboxFilter,
+} from './components/combobox'
+export type {
+  ComboboxChipProps,
+  ComboboxChipsProps,
+  ComboboxInputProps,
+  ComboboxItemProps,
+  ComboboxPopupProps,
+} from './components/combobox'
+export {
   Command,
   CommandCollection,
   CommandCreateHandle,

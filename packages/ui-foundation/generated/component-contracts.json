@@ -1377,6 +1377,44 @@
       "tokenSlots": [],
       "visualArchetypes": ["trigger"]
     },
+    "combobox": {
+      "source": "packages/ui-foundation/contracts/components/combobox.json",
+      "exportName": "comboboxContract",
+      "maturity": "preview",
+      "axes": [{ "name": "sizes", "values": ["sm", "md", "lg"], "default": "md" }],
+      "slots": [
+        "combobox-input-group",
+        "combobox-input",
+        "combobox-trigger",
+        "combobox-icon",
+        "combobox-clear",
+        "combobox-chips",
+        "combobox-chip",
+        "combobox-chip-remove",
+        "combobox-positioner",
+        "combobox-surface",
+        "combobox-popup",
+        "combobox-list",
+        "combobox-item",
+        "combobox-item-indicator",
+        "combobox-group",
+        "combobox-group-label",
+        "combobox-separator",
+        "combobox-empty"
+      ],
+      "states": [
+        "closed",
+        "open",
+        "highlighted",
+        "selected",
+        "hover",
+        "disabled",
+        "empty",
+        "invalid"
+      ],
+      "tokenSlots": [],
+      "visualArchetypes": ["field", "trigger", "overlay", "menu"]
+    },
     "command": {
       "source": "packages/ui-foundation/contracts/components/command.json",
       "exportName": "commandContract",

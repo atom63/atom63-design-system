@@ -327,6 +327,22 @@ const componentDefinitions: Record<string, ComponentDefinition> = {
       'Use it for a single optional region; use Accordion when several disclosures form a set.',
     usageExports: ['Collapsible', 'CollapsibleTrigger', 'CollapsibleContent'],
   },
+  combobox: {
+    relatedSlugs: ['autocomplete', 'select', 'badge'],
+    summary: 'Combobox picks one or several values from a list that typing filters.',
+    usage:
+      'Use it when the list is too long to scan and the value must be one of its items; use Autocomplete when free text is allowed and Select when scanning is enough.',
+    usageExports: [
+      'Combobox',
+      'ComboboxInput',
+      'ComboboxChips',
+      'ComboboxChip',
+      'ComboboxChipsInput',
+      'ComboboxPopup',
+      'ComboboxList',
+      'ComboboxItem',
+    ],
+  },
   command: {
     relatedSlugs: ['autocomplete', 'dialog', 'kbd'],
     summary:
@@ -948,6 +964,7 @@ export const componentCatalogGroups = [
       'calendar',
       'chat-composer',
       'checkbox',
+      'combobox',
       'field',
       'file-dropzone',
       'form',
