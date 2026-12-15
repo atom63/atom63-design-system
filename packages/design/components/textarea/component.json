@@ -155,5 +155,108 @@
       "direction": "none",
       "reducedMotion": "static"
     }
+  },
+  "contract": {
+    "maturity": "stable",
+    "lists": {
+      "sizes": ["sm", "md", "lg"],
+      "variants": {
+        "description": "Field chrome, the same axis as Input's so a form's multi-line field matches its single-line ones. default: the outlined form field. filled: a muted fill with no resting border. plain: no border or fill and a separator below, for a field inside a menu, popover or composer.",
+        "values": ["default", "filled", "plain"]
+      },
+      "states": {
+        "values": ["rest", "hover", "focus-visible", "disabled", "invalid"],
+        "deprecatedAliases": {
+          "focus": "focus-visible"
+        }
+      },
+      "slots": ["textarea-control", "textarea"],
+      "tokenSlots": [
+        "field.background",
+        "field.border",
+        "field.radius",
+        "field.shadow",
+        "field.focusRing",
+        "field.focusBorder",
+        "field.paddingInline",
+        "field.paddingBlock",
+        "field.fontSize",
+        "field.minHeight"
+      ],
+      "visualArchetypes": ["field"]
+    },
+    "contract": {
+      "defaultSize": "md",
+      "defaultVariant": "default",
+      "sizes": {
+        "$ref": "#/lists/sizes"
+      },
+      "variants": {
+        "$ref": "#/lists/variants"
+      },
+      "states": {
+        "$ref": "#/lists/states"
+      },
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "tokenSlots": {
+        "$ref": "#/lists/tokenSlots"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
+    },
+    "intent": {
+      "description": "What a multi-line text field is, independent of any platform: its size and its chrome.",
+      "axes": {
+        "size": ["sm", "md", "lg"],
+        "variant": ["default", "filled"]
+      },
+      "platforms": {
+        "web": {
+          "props": {
+            "size": {
+              "list": "sizes",
+              "map": {
+                "sm": {
+                  "size": "sm"
+                },
+                "md": {
+                  "size": "md"
+                },
+                "lg": {
+                  "size": "lg"
+                }
+              },
+              "extensions": {}
+            },
+            "variant": {
+              "list": "variants",
+              "map": {
+                "default": {
+                  "variant": "default"
+                },
+                "filled": {
+                  "variant": "filled"
+                }
+              },
+              "extensions": {
+                "plain": {
+                  "description": "No border or fill and a separator below, for a field inside a menu, popover or composer."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "crossRenderer": {
+      "foundationAxis": "states",
+      "reactRenderer": "Textarea",
+      "platformAdaptations": {
+        "react": ["Uses native browser textarea scrolling and selection."]
+      }
+    }
   }
 }

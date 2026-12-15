@@ -104,5 +104,67 @@
       ]
     }
   },
-  "motion": "none"
+  "motion": "none",
+  "contract": {
+    "maturity": "stable",
+    "description": "Faithful to prod @atom63/ui alert.tsx: a status callout with a default (neutral) variant plus four semantic tones. Visually, Alert is a static content/status surface; interactive controls only appear inside its action slot.",
+    "lists": {
+      "variants": ["default", "error", "info", "success", "warning"],
+      "slots": ["alert", "alert-icon", "alert-title", "alert-description", "alert-action"],
+      "visualArchetypes": ["surface"]
+    },
+    "contract": {
+      "defaultVariant": "default",
+      "variants": {
+        "$ref": "#/lists/variants"
+      },
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
+    },
+    "intent": {
+      "description": "What an alert says, independent of any platform: its status tone.",
+      "axes": {
+        "tone": ["info", "success", "warning", "error"]
+      },
+      "platforms": {
+        "web": {
+          "props": {
+            "variant": {
+              "list": "variants",
+              "map": {
+                "error": {
+                  "tone": "error"
+                },
+                "info": {
+                  "tone": "info"
+                },
+                "success": {
+                  "tone": "success"
+                },
+                "warning": {
+                  "tone": "warning"
+                }
+              },
+              "extensions": {
+                "default": {
+                  "description": "A neutral alert with no status. Web-only."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "crossRenderer": {
+      "foundationAxis": "variants",
+      "reactRenderer": "Alert",
+      "platformAdaptations": {
+        "react": ["Uses a web status-callout surface with composable slots."]
+      }
+    }
+  }
 }

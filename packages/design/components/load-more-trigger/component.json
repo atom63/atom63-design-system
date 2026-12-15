@@ -172,5 +172,82 @@
       "direction": "none",
       "reducedMotion": "static"
     }
+  },
+  "contract": {
+    "maturity": "stable",
+    "lists": {
+      "variants": ["default", "minimal", "prominent"],
+      "states": {
+        "values": ["rest", "loading", "failed", "exhausted", "hidden", "custom"],
+        "deprecatedAliases": {
+          "idle": "rest"
+        }
+      },
+      "slots": [
+        "load-more-trigger",
+        "load-more-trigger-message",
+        "load-more-trigger-icon",
+        "load-more-trigger-spinner",
+        "load-more-trigger-action"
+      ],
+      "visualArchetypes": ["surface", "action"]
+    },
+    "contract": {
+      "defaultVariant": "default",
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "states": {
+        "$ref": "#/lists/states"
+      },
+      "variants": {
+        "$ref": "#/lists/variants"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
+    },
+    "intent": {
+      "description": "What a load-more trigger is, independent of any platform: how prominently it is drawn.",
+      "axes": {
+        "emphasis": ["default", "minimal", "prominent"]
+      },
+      "platforms": {
+        "web": {
+          "props": {
+            "variant": {
+              "list": "variants",
+              "map": {
+                "default": {
+                  "emphasis": "default"
+                },
+                "minimal": {
+                  "emphasis": "minimal"
+                },
+                "prominent": {
+                  "emphasis": "prominent"
+                }
+              },
+              "extensions": {}
+            }
+          }
+        }
+      }
+    },
+    "crossRenderer": {
+      "foundationAxis": "states",
+      "reactRenderer": "LoadMoreTrigger",
+      "stateTones": {
+        "rest": "neutral",
+        "loading": "info",
+        "failed": "error",
+        "exhausted": "success"
+      },
+      "platformAdaptations": {
+        "react": [
+          "IntersectionObserver may trigger loading while the explicit state renderer remains visible."
+        ]
+      }
+    }
   }
 }

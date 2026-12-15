@@ -1,9 +1,10 @@
 /**
  * Scaffold a new web component and wire it into every registry the checks
  * read, then regenerate the audit files. The component starts presentational
- * (a sized, token-styled block); shape it from there. The foundation contract
- * is written as JSON (packages/ui-foundation/contracts/components/<slug>.json)
- * and its TypeScript is generated from it.
+ * (a sized, token-styled block); shape it from there. Its spec, which holds
+ * the foundation contract in its `contract` block, is written to
+ * packages/design/components/<slug>/component.json; the contract JSON and its
+ * TypeScript are generated from it.
  *
  * Usage:
  *   pnpm ds:new <slug> --archetype <id> --category <id> --summary <text>
@@ -32,7 +33,7 @@ import {
   componentFile,
   componentIndexFile,
   componentNames,
-  contractSource,
+  specSource,
   foundationExportBlock,
   foundationFamily,
   insertCatalogDefinition,
@@ -83,7 +84,7 @@ const paths = {
   reactPackage: 'packages/ui-react/package.json',
   recipes: 'packages/ui-react/src/styles/recipes.css',
   catalog: 'apps/docs/src/lib/component-catalog.ts',
-  contract: `packages/ui-foundation/contracts/components/${slug}.json`,
+  spec: `packages/design/components/${slug}/component.json`,
   component: `packages/ui-react/src/components/${slug}`,
   changeset: `.changeset/add-${slug}.md`,
 }
@@ -155,7 +156,7 @@ try {
 }
 
 const created = new Map([
-  [paths.contract, contractSource(names, values.archetype)],
+  [paths.spec, specSource(names, values.archetype, values.summary)],
   [`${paths.component}/index.ts`, componentIndexFile(names)],
   [`${paths.component}/${slug}.tsx`, componentFile(names)],
   [`${paths.component}/${slug}.css`, recipeFile(names, values.archetype)],
@@ -183,7 +184,8 @@ const run = (command, args) => {
 }
 
 run('pnpm', ['exec', 'prettier', '--write', ...edits.keys(), ...created.keys()])
-// The generated TypeScript contracts follow the JSON source.
+// The spec writes the contract JSON; the generated TypeScript contracts follow it.
+run('node', ['packages/design/scripts/generate.mjs'])
 run('node', ['scripts/generate-component-contracts.mjs'])
 
 if (!values['no-generate']) {
@@ -196,9 +198,9 @@ if (!values['no-generate']) {
 
 process.stdout.write(`
 Scaffolded ${pascal}. Next:
-  1. Shape the contract in packages/ui-foundation/contracts/components/${slug}.json (then run
-     \`pnpm --filter @atom63/ui-foundation generate:contracts\`), the component, recipe and
-     stories (search for TODO(ds:new)).
+  1. Shape the spec and its contract in packages/design/components/${slug}/component.json (then
+     run \`pnpm generate:design\` and \`pnpm --filter @atom63/ui-foundation generate:contracts\`),
+     the component, recipe and stories (search for TODO(ds:new)).
   2. Rerun \`pnpm api:report\` after the API settles.
   3. Push, then run the visual workflow with "update" on the branch to record baselines.
   4. Optional: a hand-written page at apps/docs/src/pages/component-${slug}.mdx.

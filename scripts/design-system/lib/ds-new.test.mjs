@@ -8,13 +8,13 @@ import {
   catalogCategories,
   catalogSlugs,
   componentNames,
-  contractSource,
   foundationFamily,
   insertCatalogDefinition,
   insertCatalogGroupSlug,
   insertExportBlock,
   insertRecipeExport,
   reactFamily,
+  specSource,
 } from './ds-new.mjs'
 
 describe('componentNames', () => {
@@ -195,6 +195,6 @@ describe('contract', () => {
   const names = { slug: 'stat-meter', camel: 'statMeter', pascal: 'StatMeter' }
 
   it('starts the contract as a preview component', () => {
-    assert.equal(JSON.parse(contractSource(names, 'marker')).maturity, 'preview')
+    assert.equal(JSON.parse(specSource(names, 'marker', 'A summary.')).contract.maturity, 'preview')
   })
 })

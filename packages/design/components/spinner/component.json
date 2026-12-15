@@ -55,5 +55,24 @@
       "direction": "none",
       "reducedMotion": "static"
     }
+  },
+  "contract": {
+    "maturity": "stable",
+    "lists": {
+      "states": ["loading", "reduced-motion"],
+      "slots": ["spinner"],
+      "visualArchetypes": []
+    },
+    "contract": {
+      "states": {
+        "$ref": "#/lists/states"
+      },
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
+    }
   }
 }

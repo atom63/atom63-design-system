@@ -165,5 +165,74 @@
       ]
     }
   },
-  "motion": "none"
+  "motion": "none",
+  "contract": {
+    "maturity": "stable",
+    "description": "Empty is a composed low-emphasis state surface. EmptyMedia carries its only variant axis; EmptyErrorDetail adds a disclosure action inside that surface.",
+    "lists": {
+      "mediaVariants": ["default", "icon"],
+      "slots": [
+        "empty",
+        "empty-header",
+        "empty-icon",
+        "empty-title",
+        "empty-description",
+        "empty-content",
+        "empty-error-detail",
+        "empty-error-toggle",
+        "empty-error-box",
+        "empty-error-text",
+        "empty-error-copy"
+      ],
+      "states": ["empty", "error", "collapsed", "expanded"],
+      "visualArchetypes": ["surface", "action"]
+    },
+    "contract": {
+      "defaultMediaVariant": "default",
+      "mediaVariants": {
+        "$ref": "#/lists/mediaVariants"
+      },
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "states": {
+        "$ref": "#/lists/states"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
+    },
+    "intent": {
+      "description": "What an empty state is, independent of any platform: how its media is drawn and its tone.",
+      "axes": {
+        "media": ["default", "icon"],
+        "tone": ["neutral", "error"]
+      },
+      "platforms": {
+        "web": {
+          "props": {
+            "mediaVariant": {
+              "list": "mediaVariants",
+              "map": {
+                "default": {
+                  "media": "default"
+                },
+                "icon": {
+                  "media": "icon"
+                }
+              },
+              "extensions": {}
+            }
+          }
+        }
+      }
+    },
+    "crossRenderer": {
+      "foundationAxis": "states",
+      "reactRenderer": "Empty",
+      "platformAdaptations": {
+        "react": ["Uses composable Empty slots for illustration, copy, and action."]
+      }
+    }
+  }
 }

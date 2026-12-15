@@ -188,5 +188,83 @@
       "direction": "none",
       "reducedMotion": "static"
     }
+  },
+  "contract": {
+    "maturity": "stable",
+    "lists": {
+      "sizes": ["sm", "md"],
+      "indicators": ["visible", "hidden"],
+      "states": ["unchecked", "checked", "focus-visible", "disabled", "invalid"],
+      "slots": ["radio-group", "radio", "radio-indicator"],
+      "visualArchetypes": ["choice"]
+    },
+    "contract": {
+      "accessibility": {
+        "pattern": "radio"
+      },
+      "defaultSize": "md",
+      "defaultIndicator": "visible",
+      "sizes": {
+        "$ref": "#/lists/sizes"
+      },
+      "states": {
+        "$ref": "#/lists/states"
+      },
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      },
+      "indicators": {
+        "$ref": "#/lists/indicators"
+      }
+    },
+    "intent": {
+      "description": "What a radio is, independent of any platform: its size and whether its indicator is drawn.",
+      "axes": {
+        "size": ["sm", "md"],
+        "indicator": ["visible", "hidden"]
+      },
+      "platforms": {
+        "web": {
+          "props": {
+            "size": {
+              "list": "sizes",
+              "map": {
+                "sm": {
+                  "size": "sm"
+                },
+                "md": {
+                  "size": "md"
+                }
+              },
+              "extensions": {}
+            },
+            "indicator": {
+              "list": "indicators",
+              "map": {
+                "visible": {
+                  "indicator": "visible"
+                },
+                "hidden": {
+                  "indicator": "hidden"
+                }
+              },
+              "extensions": {}
+            }
+          }
+        }
+      }
+    },
+    "crossRenderer": {
+      "foundationAxis": "states",
+      "reactRenderer": "RadioGroup / Radio",
+      "platformAdaptations": {
+        "react": [
+          "Uses radiogroup and radio semantics with circular indicators and keyboard movement."
+        ]
+      }
+    }
   }
 }

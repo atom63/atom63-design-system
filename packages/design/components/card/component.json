@@ -224,5 +224,114 @@
       "direction": "none",
       "reducedMotion": "static"
     }
+  },
+  "contract": {
+    "maturity": "stable",
+    "lists": {
+      "variants": ["default", "filled", "elevated", "ghost", "interactive", "overlay"],
+      "paddings": ["none", "sm", "md", "lg"],
+      "contentPaddings": ["none", "xs", "sm", "md", "lg"],
+      "lineClamps": [1, 2, 3],
+      "labelTones": ["neutral", "muted"],
+      "titleSizes": ["md", "lg"],
+      "slots": [
+        "card",
+        "card-header",
+        "card-label",
+        "card-media",
+        "card-media-overlay",
+        "card-media-overlay-image",
+        "card-media-overlay-scrim",
+        "card-media-overlay-top-end",
+        "card-media-overlay-top-right",
+        "card-media-overlay-bottom",
+        "card-media-overlay-icon-button",
+        "card-content",
+        "card-title",
+        "card-description",
+        "card-tags",
+        "card-footer",
+        "card-action",
+        "card-cursor-label"
+      ],
+      "states": ["rest", "hover", "pressed", "focus-visible", "interactive", "cursor-active"],
+      "visualArchetypes": ["surface"]
+    },
+    "contract": {
+      "defaultVariant": "default",
+      "defaultLabelTone": "neutral",
+      "defaultTitleSize": "md",
+      "variants": {
+        "$ref": "#/lists/variants"
+      },
+      "paddings": {
+        "$ref": "#/lists/paddings"
+      },
+      "contentPaddings": {
+        "$ref": "#/lists/contentPaddings"
+      },
+      "lineClamps": {
+        "$ref": "#/lists/lineClamps"
+      },
+      "labelTones": {
+        "$ref": "#/lists/labelTones"
+      },
+      "titleSizes": {
+        "$ref": "#/lists/titleSizes"
+      },
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "states": {
+        "$ref": "#/lists/states"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
+    },
+    "intent": {
+      "description": "What a card surface is, independent of any platform: how its boundary is drawn. Ghost, interactive and overlay are web extensions.",
+      "axes": {
+        "variant": ["default", "filled", "elevated"]
+      },
+      "platforms": {
+        "web": {
+          "props": {
+            "variant": {
+              "list": "variants",
+              "map": {
+                "default": {
+                  "variant": "default"
+                },
+                "filled": {
+                  "variant": "filled"
+                },
+                "elevated": {
+                  "variant": "elevated"
+                }
+              },
+              "extensions": {
+                "ghost": {
+                  "description": "No boundary, for a card inside another surface. Web-only."
+                },
+                "interactive": {
+                  "description": "A whole-card action with hover and press feedback. Web-only."
+                },
+                "overlay": {
+                  "description": "Media with content drawn over it on the on-media tokens. Web-only."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "crossRenderer": {
+      "foundationAxis": "states",
+      "reactRenderer": "Card",
+      "platformAdaptations": {
+        "react": ["Hover and focus-visible may communicate interactivity."]
+      }
+    }
   }
 }

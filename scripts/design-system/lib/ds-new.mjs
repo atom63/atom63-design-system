@@ -151,26 +151,60 @@ export function insertCatalogGroupSlug(source, category, slug) {
 
 /* ── Files ───────────────────────────────────────────────────────────────── */
 
-/** The JSON source of the foundation contract; the generator writes the TypeScript from it. */
-export function contractSource({ slug }, archetype) {
+/**
+ * The component's spec in packages/design: the one source of its contract (the `contract` block,
+ * which `pnpm generate:design` writes to ui-foundation/contracts for the TypeScript generator) and a
+ * first, minimal design point of view that passes `pnpm check:completeness` as scaffolded.
+ */
+export function specSource({ slug, pascal }, archetype, summary) {
   const ref = key => ({ $ref: `#/lists/${key}` })
+  const test = name => ({
+    renderer: 'react',
+    file: `packages/ui-react/src/components/${slug}/${slug}.test.tsx`,
+    name,
+  })
   const source = {
-    $schema: '../schema/component-intent.schema.json',
+    $schema: '../../schema/component.schema.json',
     component: slug,
-    // A new component is shown as Preview in the docs catalog until it is marked stable.
-    maturity: 'preview',
-    lists: {
-      sizes: ['sm', 'md'],
-      slots: [slug],
-      states: ['rest'],
-      visualArchetypes: [archetype],
+    intent: summary,
+    anatomy: {
+      root: { role: `The ${pascal}: its slot and size.`, presence: 'always' },
     },
+    states: {
+      precedence: ['rest'],
+      values: { rest: { description: `The ${pascal} at rest.`, drawn: 'base', required: true } },
+    },
+    behavior: {
+      render: {
+        description: `It renders its slot at the size asked for, \`md\` unless set.`,
+        states: ['rest'],
+        outcomes: ['renders-at-its-size'],
+      },
+    },
+    outcomes: {
+      'renders-at-its-size': {
+        kind: 'shared',
+        description: 'It carries its slot and the contract default size, or the size given.',
+        tests: [test('renders its slot with the default size'), test('applies the given size')],
+      },
+    },
+    motion: 'none',
     contract: {
-      defaultSize: 'md',
-      sizes: ref('sizes'),
-      slots: ref('slots'),
-      states: ref('states'),
-      visualArchetypes: ref('visualArchetypes'),
+      // A new component is shown as Preview in the docs catalog until it is marked stable.
+      maturity: 'preview',
+      lists: {
+        sizes: ['sm', 'md'],
+        slots: [slug],
+        states: ['rest'],
+        visualArchetypes: [archetype],
+      },
+      contract: {
+        defaultSize: 'md',
+        sizes: ref('sizes'),
+        slots: ref('slots'),
+        states: ref('states'),
+        visualArchetypes: ref('visualArchetypes'),
+      },
     },
   }
   return `${JSON.stringify(source, null, 2)}

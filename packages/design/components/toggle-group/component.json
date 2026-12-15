@@ -157,5 +157,104 @@
       ]
     }
   },
-  "motion": "none"
+  "motion": "none",
+  "contract": {
+    "maturity": "stable",
+    "description": "`segmented` (default) welds the items into one bar; `pills` draws each item as a separate filled capsule with a gap, for filter rows such as Playlists / Artists / Albums; `ghost` leaves the items as plain text and gives only the selected one a soft fill, for quiet filters in a toolbar such as All / Read / Unread.",
+    "lists": {
+      "variants": ["segmented", "pills", "ghost"],
+      "orientations": ["horizontal", "vertical"],
+      "selectionModes": ["single", "multiple"],
+      "states": {
+        "values": ["rest", "hover", "focus-visible", "selected", "disabled"],
+        "deprecatedAliases": {
+          "focus": "focus-visible"
+        }
+      },
+      "slots": ["toggle-group", "toggle-group-item", "toggle-group-separator"],
+      "tokenSlots": [
+        "segment.gap",
+        "segment.radius",
+        "segment.background",
+        "segment.gloss",
+        "segment.trackBorder",
+        "segment.seam",
+        "segment.selectedBackground",
+        "segment.selectedForeground",
+        "segment.selectedGloss",
+        "segment.selectedShadow",
+        "segment.primaryBackground",
+        "segment.primaryForeground",
+        "segment.primaryShadow"
+      ],
+      "visualArchetypes": ["toggle", "segment"]
+    },
+    "contract": {
+      "defaultVariant": "segmented",
+      "defaultOrientation": "horizontal",
+      "defaultSelectionMode": "single",
+      "defaultSize": "md",
+      "defaultTone": "neutral",
+      "sizes": {
+        "$ref": "./toggle.json#/lists/sizes"
+      },
+      "tones": {
+        "$ref": "./toggle.json#/lists/tones"
+      },
+      "variants": {
+        "$ref": "#/lists/variants"
+      },
+      "orientations": {
+        "$ref": "#/lists/orientations"
+      },
+      "selectionModes": {
+        "$ref": "#/lists/selectionModes"
+      },
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "states": {
+        "$ref": "#/lists/states"
+      },
+      "tokenSlots": {
+        "$ref": "#/lists/tokenSlots"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
+    },
+    "intent": {
+      "description": "What a toggle group is, independent of any platform: the direction its items run.",
+      "axes": {
+        "orientation": ["horizontal", "vertical"]
+      },
+      "platforms": {
+        "web": {
+          "props": {
+            "orientation": {
+              "list": "orientations",
+              "map": {
+                "horizontal": {
+                  "orientation": "horizontal"
+                },
+                "vertical": {
+                  "orientation": "vertical"
+                }
+              },
+              "extensions": {}
+            }
+          }
+        }
+      }
+    },
+    "crossRenderer": {
+      "foundationAxis": "states",
+      "reactRenderer": "ToggleGroup",
+      "platformAdaptations": {
+        "react": [
+          "Supports segmented, pills, and ghost recipes with horizontal or vertical layout."
+        ]
+      }
+    }
+  }
 }
