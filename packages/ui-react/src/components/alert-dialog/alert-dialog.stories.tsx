@@ -283,6 +283,22 @@ function ContainedPanel() {
 }
 
 export const Contained: Story = {
+  /* A contained alert dialog traps focus without making the page inert, so Base UI
+     brackets the popup with aria-hidden focus-guard spans that hand focus straight
+     on to the next real target; axe's aria-hidden-focus rule skips only those
+     guards, and still runs on the rest. */
+  parameters: {
+    a11y: {
+      config: {
+        rules: [
+          {
+            id: 'aria-hidden-focus',
+            selector: '[aria-hidden="true"]:not([data-base-ui-focus-guard])',
+          },
+        ],
+      },
+    },
+  },
   render: () => <ContainedPanel />,
 }
 
