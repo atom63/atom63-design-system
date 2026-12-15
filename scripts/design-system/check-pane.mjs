@@ -1,8 +1,9 @@
 /**
- * The local stand-in for CI's verify job, for a lead-harness pane before it lands (HARNESS_CHECK).
- * Runs verify's steps in verify's order and stops at the first failure. Left to CI: the project
- * starter, the pack and registry smoke tests, the Version Packages checks and the browser jobs
- * (cross-browser, visual, docs). Keep the list in step with .github/workflows/ci.yml.
+ * The local stand-in for CI's checks, packages, units and styles jobs, for a lead-harness pane before it
+ * lands (HARNESS_CHECK). Runs their steps one after another and stops at the first failure. Left to
+ * CI: the project starter, the pack and registry smoke tests, the Version Packages checks and the
+ * browser jobs (stories, cross-browser, visual, docs). Keep the list in step with
+ * .github/workflows/ci.yml.
  *
  * Usage: pnpm check:pane
  */
