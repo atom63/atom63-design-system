@@ -34,6 +34,62 @@ export interface WidgetViewportProps extends Omit<ComponentPropsWithRef<'article
   size: WidgetSize
 }
 
+interface PresentationScaleTarget {
+  canvas: HTMLElement
+  viewport: HTMLElement
+}
+
+function readPresentationScale({ viewport }: PresentationScaleTarget) {
+  const computedStyle = getComputedStyle(viewport)
+  const span = Number.parseFloat(computedStyle.getPropertyValue('--widget-span')) || 1
+  const gap = Number.parseFloat(computedStyle.getPropertyValue('--widget-gap')) || 0
+  const cellPx = (viewport.getBoundingClientRect().width - (span - 1) * gap) / span
+  return Math.min(cellPx / WIDGET_CANONICAL_CELL_PX, WIDGET_MAX_PRESENTATION_SCALE)
+}
+
+function writePresentationScale({ canvas }: PresentationScaleTarget, scale: number) {
+  canvas.style.setProperty('--widget-presentation-scale', String(scale))
+}
+
+/**
+ * Re-scale every target in two passes: read all of them, then write all of them.
+ *
+ * A write dirties layout, so measuring and writing one viewport at a time makes
+ * every later read force a fresh layout of the page. A board of a dozen tiles
+ * paid a dozen forced layouts on its first frame; read-then-write pays one.
+ */
+function updatePresentationScales(targets: Iterable<PresentationScaleTarget>) {
+  const scales: Array<[PresentationScaleTarget, number]> = []
+  for (const target of targets) scales.push([target, readPresentationScale(target)])
+  for (const [target, scale] of scales) writePresentationScale(target, scale)
+}
+
+const observedViewports = new Map<Element, PresentationScaleTarget>()
+let viewportObserver: ResizeObserver | null = null
+
+/**
+ * One `ResizeObserver` for every viewport on the page, so a single callback
+ * sees every box that changed and can batch them. Its first notification
+ * arrives after layout and before paint, so the first frame is already scaled
+ * without measuring synchronously in the layout effect.
+ */
+function observePresentationScale(target: PresentationScaleTarget) {
+  viewportObserver ??= new ResizeObserver(entries => {
+    const targets: PresentationScaleTarget[] = []
+    for (const entry of entries) {
+      const observed = observedViewports.get(entry.target)
+      if (observed) targets.push(observed)
+    }
+    updatePresentationScales(targets)
+  })
+  observedViewports.set(target.viewport, target)
+  viewportObserver.observe(target.viewport)
+  return () => {
+    observedViewports.delete(target.viewport)
+    viewportObserver?.unobserve(target.viewport)
+  }
+}
+
 function assignRef<T>(ref: Ref<T> | undefined, value: T | null) {
   if (typeof ref === 'function') {
     ref(value)
@@ -75,25 +131,16 @@ export function WidgetViewport({
     // watch: the scale is already on the canvas, from `widgetPresentationStyle`.
     if (cellPx != null) return
 
-    const updatePresentationScale = () => {
-      const computedStyle = getComputedStyle(viewport)
-      const span = Number.parseFloat(computedStyle.getPropertyValue('--widget-span')) || 1
-      const gap = Number.parseFloat(computedStyle.getPropertyValue('--widget-gap')) || 0
-      const cellPx = (viewport.getBoundingClientRect().width - (span - 1) * gap) / span
-      const scale = Math.min(cellPx / WIDGET_CANONICAL_CELL_PX, WIDGET_MAX_PRESENTATION_SCALE)
-      canvas.style.setProperty('--widget-presentation-scale', String(scale))
-    }
-
-    updatePresentationScale()
+    const target = { canvas, viewport }
 
     if (typeof ResizeObserver === 'undefined') {
-      window.addEventListener('resize', updatePresentationScale)
-      return () => window.removeEventListener('resize', updatePresentationScale)
+      const update = () => updatePresentationScales([target])
+      update()
+      window.addEventListener('resize', update)
+      return () => window.removeEventListener('resize', update)
     }
 
-    const observer = new ResizeObserver(updatePresentationScale)
-    observer.observe(viewport)
-    return () => observer.disconnect()
+    return observePresentationScale(target)
   }, [cellPx, size])
 
   const presentationStyle =
