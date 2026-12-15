@@ -108,6 +108,131 @@ export const Streaming: Story = {
   render: props => beside(<ChatPanel {...props} />),
 }
 
+/* A small gradient picture as a data URL, so the stories need no network. */
+const chart =
+  'data:image/svg+xml,' +
+  encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" fill="#e8eefc"/><path d="M4 32 14 22l8 6 14-16" fill="none" stroke="#4f7cf0" stroke-width="3"/></svg>'
+  )
+
+/* A transcript in @atom63/agent's parts: a file from the person; thinking,
+   tool calls, an answered approval and sources in the reply; then a second
+   reply waiting for the person's say. */
+const agentMessages: readonly ChatPanelMessage[] = [
+  {
+    from: 'user',
+    id: 'a1',
+    parts: [
+      { filename: 'october.png', mediaType: 'image/png', type: 'file', url: chart },
+      { text: 'Why did my spending go up this month?', type: 'text' },
+    ],
+    text: 'Why did my spending go up this month?',
+  },
+  {
+    from: 'assistant',
+    id: 'a2',
+    parts: [
+      {
+        state: 'done',
+        text: 'Compare October with September by category, then look for one-off purchases.',
+        type: 'reasoning',
+      },
+      {
+        input: { month: '2026-10' },
+        output: { count: 48 },
+        state: 'output-available',
+        toolCallId: 't1',
+        toolName: 'searchTransactions',
+        type: 'tool',
+      },
+      {
+        input: {},
+        output: {},
+        state: 'output-available',
+        toolCallId: 't2',
+        toolName: 'compareMonths',
+        type: 'tool',
+      },
+      {
+        text: 'You spent 18% more than in September: 212 on restaurants across three weekend dinners, and one train ticket on the 14th.',
+        type: 'text',
+      },
+      {
+        sourceId: 's1',
+        title: 'October statement',
+        type: 'source',
+        url: 'https://bank.example.com/statements/2026-10',
+      },
+      {
+        filename: 'budget-2026.pdf',
+        mediaType: 'application/pdf',
+        sourceId: 's2',
+        title: 'Budget 2026',
+        type: 'source',
+      },
+    ],
+    text: 'You spent 18% more than in September: 212 on restaurants across three weekend dinners, and one train ticket on the 14th.',
+  },
+  { from: 'user', id: 'a3', text: 'Set a restaurant budget of 300 for November.' },
+  {
+    from: 'assistant',
+    id: 'a4',
+    parts: [
+      {
+        approval: { id: 'ap1' },
+        input: { amount: 300, category: 'restaurants', month: '2026-11' },
+        state: 'approval-requested',
+        toolCallId: 't3',
+        toolName: 'createBudget',
+        type: 'tool',
+      },
+    ],
+    text: '',
+  },
+]
+
+const toolLabels: Record<string, string> = {
+  compareMonths: 'Compared with September',
+  createBudget: 'Create a 300 restaurant budget for November',
+  searchTransactions: 'Searched October transactions',
+}
+
+const agentArgs = {
+  ...args,
+  messages: agentMessages,
+  onApproval: noop,
+  toolLabel: (part: { toolName: string }) => toolLabels[part.toolName] ?? part.toolName,
+}
+
+/* Every agent part: a file, thinking and tools, sources, and an approval
+   waiting for the person. */
+export const AgentParts: Story = {
+  args: agentArgs,
+  render: props => beside(<ChatPanel {...props} />),
+}
+
+export const AgentPartsPhone: Story = {
+  args: agentArgs,
+  globals: phoneGlobals,
+  render: props => (
+    <div className="h-[44rem]">
+      <ChatPanel {...props} />
+    </div>
+  ),
+}
+
+export const AgentPartsThemes: Story = {
+  args: agentArgs,
+  parameters: themeMatrixParameters,
+  render: props => (
+    <ThemeMatrix>
+      <div className="border-border h-[48rem] max-w-sm border">
+        <ChatPanel {...props} />
+      </div>
+    </ThemeMatrix>
+  ),
+}
+
 export const Themes: Story = {
   args,
   parameters: themeMatrixParameters,
@@ -120,12 +245,63 @@ export const Themes: Story = {
   ),
 }
 
+const pause = () => new Promise(resolve => setTimeout(resolve, 60))
+
 /* A fake transport that streams a canned reply word by word. Type "fail" to
-   see a failed run. */
+   see a failed run, or "budget" to see thinking, a tool call that asks for
+   approval, and the run that continues once you answer. */
 const cannedTransport: AgentTransport = {
   async *stream(request) {
     const last = request.messages.at(-1)
-    yield { runId: request.runId, type: 'response-start' }
+    const { runId } = request
+    yield { runId, type: 'response-start' }
+    if (request.continuesMessageId) {
+      const tool = last?.parts.find(part => part.type === 'tool')
+      const approved = tool?.type === 'tool' && tool.approval?.approved === true
+      if (tool?.type === 'tool') {
+        await pause()
+        yield approved
+          ? {
+              output: { ok: true },
+              runId,
+              toolCallId: tool.toolCallId,
+              type: 'tool-output-available',
+            }
+          : { runId, toolCallId: tool.toolCallId, type: 'tool-output-denied' }
+      }
+      yield {
+        delta: approved
+          ? 'Done: November has a 300 restaurant budget.'
+          : 'Okay, I left your budgets alone.',
+        runId,
+        type: 'text-delta',
+      }
+      yield { runId, type: 'finish' }
+      return
+    }
+    if (last?.content.toLowerCase().includes('budget')) {
+      for (const word of 'The person wants a monthly cap on one category.'.split(/(?<= )/)) {
+        await pause()
+        yield { delta: word, runId, type: 'reasoning-delta' }
+      }
+      yield { runId, type: 'reasoning-end' }
+      const input = { amount: 300, category: 'restaurants' }
+      yield {
+        input,
+        runId,
+        toolCallId: 'budget-1',
+        toolName: 'createBudget',
+        type: 'tool-input-available',
+      }
+      yield {
+        approvalId: 'approve-budget-1',
+        runId,
+        toolCallId: 'budget-1',
+        type: 'tool-approval-request',
+      }
+      yield { runId, type: 'finish' }
+      return
+    }
     if (last?.content.toLowerCase().includes('fail')) {
       throw new AgentTransportError({
         code: 'network',
@@ -160,6 +336,7 @@ function AgentChatPanel() {
           {
             from: message.role,
             id: message.id,
+            parts: message.status === 'error' ? undefined : message.parts,
             streaming: message.status === 'streaming',
             text:
               message.status === 'error'
@@ -173,11 +350,14 @@ function AgentChatPanel() {
   return (
     <ChatPanel
       messages={panelMessages}
+      onApproval={(approvalId, approved) =>
+        void runtime.respondToApproval({ approvalId, approved })
+      }
       onNewChat={() => runtime.clear()}
       onSend={text => void runtime.send({ text })}
       onStop={() => runtime.stop()}
       status={status}
-      suggestions={['Say hello', 'Make it fail']}
+      suggestions={['Say hello', 'Set a budget', 'Make it fail']}
     />
   )
 }
