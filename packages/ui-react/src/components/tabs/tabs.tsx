@@ -50,21 +50,24 @@ export function TabsList({
 }: TabsListProps): React.ReactElement {
   const size = sizeProp === 'default' ? 'md' : sizeProp
   return (
-    <TabsPrimitive.List
-      activateOnFocus={activateOnFocus}
-      className={cn('a63-Tabs-list', className)}
-      data-size={size}
-      data-slot="tabs-list"
-      data-variant={variant}
-      {...props}
-    >
-      <TabsSizeContext.Provider value={size}>
-        {children}
-        {variant === 'attached' ? null : (
-          <TabsPrimitive.Indicator className="a63-Tabs-indicator" data-slot="tab-indicator" />
-        )}
-      </TabsSizeContext.Provider>
-    </TabsPrimitive.List>
+    // The scroller scrolls a long row of tabs, so the list itself need not clip (tabs.css).
+    <div className="a63-Tabs-scroller" data-slot="tabs-scroller">
+      <TabsPrimitive.List
+        activateOnFocus={activateOnFocus}
+        className={cn('a63-Tabs-list', className)}
+        data-size={size}
+        data-slot="tabs-list"
+        data-variant={variant}
+        {...props}
+      >
+        <TabsSizeContext.Provider value={size}>
+          {children}
+          {variant === 'attached' ? null : (
+            <TabsPrimitive.Indicator className="a63-Tabs-indicator" data-slot="tab-indicator" />
+          )}
+        </TabsSizeContext.Provider>
+      </TabsPrimitive.List>
+    </div>
   )
 }
 

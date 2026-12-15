@@ -131,6 +131,19 @@
     background-color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
 }
 
+/* Touch target: a previous or next button and a page dot answer a 44px press
+   centred on them, as Button does; on a fine pointer the target is below their
+   size. A dot's ::before is its visible mark, so the target takes ::after. */
+.a63-Carousel-nav::after,
+.a63-Carousel-dot::after {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  min-width: var(--a63-control-min-target);
+  min-height: var(--a63-control-min-target);
+  translate: -50% -50%;
+}
+
 .a63-Carousel-sr-only {
   position: absolute;
   width: 1px;

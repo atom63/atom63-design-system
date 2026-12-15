@@ -525,3 +525,101 @@ export async function runPacked(sheet, data, options) {
   const [packed, palette] = JSON.parse(strFromU8(inflateSync(figma.base64Decode(data))))
   return run(sheet, packed, palette, options)
 }
+
+// ---------------------------------------------------------------- spec sheets
+
+const SPEC_PREFIX = 'a63-spec/'
+const SPEC_W = 1120
+/** Column widths per column count: the key, a short fact, then the prose. */
+const SPEC_COLS = { 2: [200, 856], 3: [200, 300, 540] }
+const RULE = { r: 0.88, g: 0.88, b: 0.9 }
+
+function specRow(cells, widths, { name, bold = false, color = INK } = {}) {
+  const row = figma.createAutoLayout('HORIZONTAL', { name: name ?? 'row', itemSpacing: 16 })
+  row.fills = []
+  row.paddingTop = row.paddingBottom = 8
+  row.strokes = [{ type: 'SOLID', color: RULE }]
+  row.strokeTopWeight = 1
+  row.strokeBottomWeight = row.strokeLeftWeight = row.strokeRightWeight = 0
+  cells.forEach((text, i) => {
+    const t = uiText(text || '—', {
+      size: 12,
+      bold: bold || i === 0,
+      color: bold ? MUTED : color,
+      width: widths[i],
+    })
+    row.appendChild(t)
+  })
+  return row
+}
+
+/** One component's spec board (src/spec-sheets.mjs), with every row named by its address. */
+function drawSpec(sheet, meta) {
+  const b = figma.createAutoLayout('VERTICAL', {
+    name: `${SPEC_PREFIX}${sheet.component}/spec`,
+    itemSpacing: 8,
+  })
+  b.paddingLeft = b.paddingRight = b.paddingTop = b.paddingBottom = 32
+  b.cornerRadius = 12
+  b.fills = [{ type: 'SOLID', color: { r: 1, g: 1, b: 1 } }]
+  b.strokes = [{ type: 'SOLID', color: RULE }]
+  b.appendChild(uiText(`${sheet.title} — spec`, { size: 28, bold: true }))
+  const lines = [
+    `Generated from ${sheet.source} at ${meta.stamp} (${meta.date}). A projection: do not edit; regenerate.`,
+    sheet.cells
+      ? 'How it looks per look: the golden-cells boards on this page.'
+      : sheet.composes
+        ? `No recipe of its own: it composes ${sheet.composes}, whose page shows how it looks.`
+        : 'No recipe yet: this page shows the spec only. Its look comes from its parts’ components and tokens until it has golden cells.',
+    'Feedback: comment on a row (its layer name is the spec entry). Comments become source-gap issues against the spec.',
+  ]
+  for (const line of lines) b.appendChild(uiText(line, { size: 13, color: MUTED, width: SPEC_W }))
+  const intent = uiText(sheet.intent, { size: 16, width: SPEC_W })
+  intent.name = `${sheet.component} · spec/intent`
+  b.appendChild(intent)
+  for (const section of sheet.sections) {
+    const gap = figma.createFrame()
+    gap.resize(1, 16)
+    gap.fills = []
+    b.appendChild(gap)
+    b.appendChild(uiText(section.title, { size: 16, bold: true }))
+    const widths = SPEC_COLS[section.cols.length]
+    const table = figma.createAutoLayout('VERTICAL', { name: section.id, itemSpacing: 0 })
+    table.fills = []
+    table.appendChild(specRow(section.cols, widths, { name: 'columns', bold: true }))
+    for (const row of section.rows)
+      table.appendChild(
+        specRow(row.cells, widths, { name: `${sheet.component} · spec/${section.id}/${row.key}` })
+      )
+    b.appendChild(table)
+  }
+  return b
+}
+
+/**
+ * Draws spec sheets, each on its component's page (made when missing). A spec board replaces
+ * the page's previous one and sits left of the golden-cells boards, which it never touches.
+ */
+export async function runSpecs(meta, data) {
+  const sheets = JSON.parse(strFromU8(inflateSync(figma.base64Decode(data))))
+  await figma.loadFontAsync(UI)
+  await figma.loadFontAsync(UI_BOLD)
+  const drawn = []
+  for (const sheet of sheets) {
+    let page = figma.root.children.find(p => p.name === sheet.page)
+    if (!page) {
+      page = figma.createPage()
+      page.name = sheet.page
+    }
+    if (page.loadAsync) await page.loadAsync()
+    const name = `${SPEC_PREFIX}${sheet.component}/spec`
+    for (const old of topLevel(page, name)) old.remove()
+    const board = drawSpec(sheet, meta)
+    page.appendChild(board)
+    const cells = page.children.filter(n => n.name.startsWith(`${PREFIX}${sheet.component}/`))
+    board.x = cells.length ? Math.min(...cells.map(n => n.x)) - board.width - GAP : 0
+    board.y = 0
+    drawn.push({ component: sheet.component, page: page.id, board: board.id })
+  }
+  return { drawn }
+}

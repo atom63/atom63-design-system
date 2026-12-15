@@ -81,6 +81,19 @@
   transition: background-color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
 }
 
+/* Touch target: the month buttons and every day answer a 44px press centred on
+   them, as Button does. A day's ::after is the today mark, so the target takes
+   ::before; neighbouring days overlap and the later one takes the press. */
+.a63-Calendar-nav-button::before,
+.a63-Calendar-day-button::before {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  min-width: var(--a63-control-min-target);
+  min-height: var(--a63-control-min-target);
+  translate: -50% -50%;
+}
+
 .a63-Calendar-nav-button:disabled {
   pointer-events: none;
 }

@@ -18,6 +18,21 @@
   touch-action: manipulation;
 }
 
+/* Touch target: a trigger set on its own (a handle, a name) answers a 44px press
+   centred on it. One inside running text keeps the line's own height, so it does
+   not reach over the links on the lines above and below (WCAG 2.5.8 exempts it). */
+.a63-HoverCard-trigger:where(:not(p *, li *, dd *, td *, blockquote *, figcaption *)) {
+  position: relative;
+}
+.a63-HoverCard-trigger:where(:not(p *, li *, dd *, td *, blockquote *, figcaption *))::before {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  min-width: var(--a63-control-min-target);
+  min-height: var(--a63-control-min-target);
+  translate: -50% -50%;
+}
+
 .a63-HoverCard-popup {
   box-sizing: border-box;
   width: 16rem;

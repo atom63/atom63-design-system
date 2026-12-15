@@ -136,3 +136,13 @@
     animation: none;
   }
 }
+
+/* Touch target: input-otp lays its transparent input over the slots with inline
+   styles (inset 0, height 100%). On touch, stretch it to 44px tall, centred on
+   the slots, so a press just above or below them still lands in the field; the
+   input paints nothing, so the slots look the same. !important is the only way
+   past the primitive's inline style. */
+.a63-InputOTP-input {
+  inset-block: min(0px, calc((100% - var(--a63-control-min-target)) / 2)) !important;
+  height: auto !important;
+}

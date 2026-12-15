@@ -87,6 +87,19 @@
   text-decoration: none;
 }
 
+/* Touch target: the back link is a 36px row; on touch it answers 44px tall. */
+.a63-PageTitle-back {
+  position: relative;
+}
+.a63-PageTitle-back::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 50%;
+  min-height: var(--a63-control-min-target);
+  translate: 0 -50%;
+}
+
 .a63-PageTitle-back:hover {
   color: var(--a63-text-secondary);
 }
