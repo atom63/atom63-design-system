@@ -1,5 +1,5 @@
 /*
- * Generated from src/contracts/overlay.tokens.json by scripts/build-css-from-dtcg.mjs. Do not edit;
+ * Generated from packages/design/tokens/contracts/overlay.tokens.json by scripts/build-css-from-dtcg.mjs. Do not edit;
  * change the DTCG source and run `pnpm --filter @atom63/styles generate:tokens`.
  *
  * Overlay contract — the FLOATING elevated surface (menus, popovers, select
@@ -25,7 +25,7 @@
 @import './overlay.native.css' layer(a63.tokens);
 
 @layer a63.tokens {
-  /* source: src/contracts/overlay.tokens.json# */
+  /* source: packages/design/tokens/contracts/overlay.tokens.json# */
   :root {
     /* Outer elevation (existing lever, unchanged). */
     --a63-overlay-shadow:

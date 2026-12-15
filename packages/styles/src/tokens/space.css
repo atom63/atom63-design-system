@@ -1,5 +1,5 @@
 /*
- * Generated from src/tokens/space.tokens.json by scripts/build-css-from-dtcg.mjs. Do not edit;
+ * Generated from packages/design/tokens/space.tokens.json by scripts/build-css-from-dtcg.mjs. Do not edit;
  * change the DTCG source and run `pnpm --filter @atom63/styles generate:tokens`.
  *
  * Space contract.
@@ -12,7 +12,7 @@
  */
 @layer theme, base, components, utilities, a63.tokens, a63.themes;
 @layer a63.tokens {
-  /* source: src/tokens/space.tokens.json# */
+  /* source: packages/design/tokens/space.tokens.json# */
   :root {
     --a63-space-1: var(--a63-space-unit);
     --a63-space-2: calc(var(--a63-space-unit) * 2);

@@ -1,5 +1,5 @@
 /*
- * Generated from src/tokens/type-roles.resolver.json by scripts/build-css-from-dtcg.mjs. Do not edit;
+ * Generated from packages/design/tokens/type-roles.resolver.json by scripts/build-css-from-dtcg.mjs. Do not edit;
  * change the DTCG source and run `pnpm --filter @atom63/styles generate:tokens`.
  *
  * Text roles, named after the Apple HIG text styles so one intent maps to every platform. Each
@@ -19,7 +19,7 @@
  */
 @layer theme, base, components, utilities, a63.tokens, a63.themes;
 @layer a63.tokens {
-  /* source: src/tokens/type-roles.resolver.json#/sets/base */
+  /* source: packages/design/tokens/type-roles.resolver.json#/sets/base */
   :root,
   [data-window-size],
   [data-a63-type-scale],
@@ -128,7 +128,7 @@
     --a63-type-caption-2-letter-spacing: 0em;
   }
 
-  /* source: src/tokens/type-roles.resolver.json#/sets/phone */
+  /* source: packages/design/tokens/type-roles.resolver.json#/sets/phone */
   [data-a63-form-factor='phone'],
   [data-a63-form-factor='phone'] :where([data-window-size], [data-a63-type-scale]) {
     /* On a phone, prose reads at body size (17px), Apple's reading size; the lg step there is 18px. */

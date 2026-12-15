@@ -1,5 +1,5 @@
 /*
- * Generated from src/tokens/foundation/radius.tokens.json by scripts/build-css-from-dtcg.mjs. Do not edit;
+ * Generated from packages/design/tokens/foundation/radius.tokens.json by scripts/build-css-from-dtcg.mjs. Do not edit;
  * change the DTCG source and run `pnpm --filter @atom63/styles generate:tokens`.
  *
  * Radius foundation.
@@ -11,7 +11,7 @@
  */
 @layer theme, base, components, utilities, a63.tokens, a63.themes;
 @layer a63.tokens {
-  /* source: src/tokens/foundation/radius.tokens.json# */
+  /* source: packages/design/tokens/foundation/radius.tokens.json# */
   :root {
     --corner-radius: 10px;
     --radius-multiplier: 1;
