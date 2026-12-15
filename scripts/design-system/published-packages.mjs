@@ -6,6 +6,7 @@
  * publisher on npm (docs/design-system/release-automation.md).
  */
 export const publishedPackageDirs = [
+  'packages/design',
   'packages/styles',
   'packages/ui-foundation',
   'packages/ui-react',

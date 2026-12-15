@@ -9,6 +9,7 @@
     "packages": ["@atom63/ui-react"]
   },
   "coordinatedPackages": [
+    "@atom63/design",
     "@atom63/styles",
     "@atom63/ui-foundation",
     "@atom63/ui-react",
@@ -22,6 +23,13 @@
     "@atom63/demo-recorder"
   ],
   "packages": [
+    {
+      "name": "@atom63/design",
+      "version": "0.1.0-beta.0",
+      "dir": "packages/design",
+      "peerDependencies": {},
+      "dependencies": {}
+    },
     {
       "name": "@atom63/styles",
       "version": "0.1.0-beta.38",
