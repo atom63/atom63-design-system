@@ -34,9 +34,9 @@ export const AlertDialogCreateHandle: typeof AlertDialogPrimitive.createHandle =
   AlertDialogPrimitive.createHandle
 
 /** The element a contained alert dialog renders into, from `AlertDialog`'s `container`. */
-const AlertDialogContainerContext = React.createContext<
-  NonNullable<AlertDialogPrimitive.Portal.Props['container']> | null
->(null)
+const AlertDialogContainerContext = React.createContext<NonNullable<
+  AlertDialogPrimitive.Portal.Props['container']
+> | null>(null)
 
 export type AlertDialogProps<Payload = unknown> = AlertDialogPrimitive.Root.Props<Payload> & {
   /**
