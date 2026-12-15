@@ -364,7 +364,7 @@
   }
 }
 
-/* Text roles — generated from src/tokens/type-roles.resolver.json by scripts/generate-role-bridges.mjs; do not edit. */
+/* Text roles — generated from packages/design/tokens/type-roles.resolver.json by scripts/generate-role-bridges.mjs; do not edit. */
 @theme inline {
   --text-display-hero: var(--a63-type-display-hero-font-size);
   --text-display-hero--line-height: var(--a63-type-display-hero-line-height);

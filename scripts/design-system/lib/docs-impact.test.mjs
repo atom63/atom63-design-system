@@ -7,7 +7,7 @@ it('treats contracts, component sources, token sources and pattern packages as d
   assert.equal(isDocsSource('packages/ui-foundation/contracts/components/button.json'), true)
   assert.equal(isDocsSource('packages/ui-react/src/components/button/button.tsx'), true)
   assert.equal(isDocsSource('packages/ui-react/src/components/button/button.css'), true)
-  assert.equal(isDocsSource('packages/styles/src/tokens/foundation/color.json'), true)
+  assert.equal(isDocsSource('packages/design/tokens/foundation/palette.tokens.json'), true)
   assert.equal(isDocsSource('packages/inform/src/arbiter.ts'), true)
 })
 

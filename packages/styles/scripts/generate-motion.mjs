@@ -14,9 +14,11 @@ import path from 'node:path'
 import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 
+import { tokenSourceFile } from '../../design/scripts/token-sources.mjs'
+
 const packageRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const manifestPath = path.join(packageRoot, 'generated/atom63.tokens.json')
-const springsPath = path.join(packageRoot, 'src/motion/springs.json')
+const springsPath = tokenSourceFile('motion/springs.json')
 const jsPath = path.join(packageRoot, 'generated/motion.js')
 const dtsPath = path.join(packageRoot, 'generated/motion.d.ts')
 

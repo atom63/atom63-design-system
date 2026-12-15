@@ -1,7 +1,7 @@
 /**
  * Builds token CSS from DTCG source files (Design Tokens Format Module 2025.10).
  *
- * Each `src/{tokens,contracts,themes}/**\/<name>.tokens.json` produces the sibling `<name>.css`: one
+ * Each `<name>.tokens.json` under packages/design/tokens produces `src/<key>.css` (token-sources.mjs): one
  * `:root` custom property per token, named by joining the token's group path
  * with `-` (`spacing` > `1` becomes `--spacing-1`). The JSON is the source of
  * truth; the CSS is generated and must not be edited by hand.
@@ -63,7 +63,7 @@
  *
  * Values with no DTCG type (transforms, `env()`, composite shadows…) live in
  * hand-written `*.native.css` files. Every declaration there must be listed with a
- * reason in `src/tokens/native-values.json`, and every listed entry must still
+ * reason in `packages/design/tokens/native-values.json`, and every listed entry must still
  * exist; `--check` enforces both, so a new hand-written value needs a reviewed
  * entry. See docs/design-system/token-single-source.md.
  *
@@ -77,24 +77,23 @@ import { fileURLToPath } from 'node:url'
 import prettier from 'prettier'
 
 import { print, references as readsOf } from '../../design/lib/expression.mjs'
+import {
+  orderSourceKeys,
+  readTokenSourceJson,
+  sourceOfKey,
+  tokenSourceKeys,
+  tokenSourcesDir,
+} from '../../design/scripts/token-sources.mjs'
 
 const packageRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const tokensRoot = path.join(packageRoot, 'src/tokens')
+const srcRoot = path.join(packageRoot, 'src')
 
 /**
- * Where a token source under src/ is written: packages/design/tokens, which `pnpm generate:design`
- * copies to src/tokens (and src/contracts, src/themes, src/motion) for this build. Each theme is a
- * folder there (themes/<id>/theme.resolver.json), copied flat (src/themes/<id>.resolver.json).
+ * The token sources are written in packages/design/tokens and read there (token-sources.mjs). A
+ * source's path in this script is where its CSS is served, `src/<key>` with the `.css` extension
+ * (a theme folder's `themes/<id>/theme.resolver.json` builds `src/themes/<id>.css`).
  */
-export const designSourceOf = stylesRelative =>
-  stylesRelative
-    .replace(/^src\/tokens\//, 'packages/design/tokens/')
-    // A theme is a folder: src/themes/<id>.resolver.json is themes/<id>/theme.resolver.json.
-    .replace(
-      /^src\/themes\/([^/]+)\.(resolver\.json|native\.css)$/,
-      'packages/design/tokens/themes/$1/theme.$2'
-    )
-    .replace(/^src\/(contracts|motion)\//, 'packages/design/tokens/$1/')
+const keyOf = sourcePath => path.relative(srcRoot, sourcePath).split(path.sep).join('/')
 
 function formatColor(value, name) {
   const { colorSpace, components, alpha = 1 } = value
@@ -300,16 +299,6 @@ function* walk(group, trail, inheritedType) {
       yield* walk(node, [...trail, key], type)
     }
   }
-}
-
-async function findSources(directory) {
-  const found = []
-  for (const entry of await readdir(directory, { withFileTypes: true })) {
-    const entryPath = path.join(directory, entry.name)
-    if (entry.isDirectory()) found.push(...(await findSources(entryPath)))
-    else if (/\.(tokens|resolver)\.json$/.test(entry.name)) found.push(entryPath)
-  }
-  return found.sort()
 }
 
 /** Expands a source file into CSS rules: [{ selector, groups }]. */
@@ -560,10 +549,7 @@ function stopAtNestedTheme(selector) {
 
 function render(sourcePath, document, rules, knownNames) {
   // POSIX separators, so the header is the same when generated on Windows.
-  // The file is a copy; its source is written in packages/design/tokens (ADR 0010).
-  const relativeSource = designSourceOf(
-    path.relative(packageRoot, sourcePath).split(path.sep).join('/')
-  )
+  const relativeSource = `${tokenSourcesDir}/${sourceOfKey(keyOf(sourcePath))}`
   const summary = document.$description ?? document.description
   const description = summary
     ? `\n *\n${summary
@@ -685,12 +671,9 @@ function render(sourcePath, document, rules, knownNames) {
 
 const check = process.argv.includes('--check')
 const sources = []
-const sourceRoots = [
-  tokensRoot,
-  ...['src/contracts', 'src/themes'].map(dir => path.join(packageRoot, dir)),
-]
-for (const sourcePath of (await Promise.all(sourceRoots.map(findSources))).flat()) {
-  const document = JSON.parse(await readFile(sourcePath, 'utf8'))
+for (const key of orderSourceKeys(tokenSourceKeys().map(([key]) => key))) {
+  const sourcePath = path.join(srcRoot, key)
+  const document = readTokenSourceJson(key)
   sources.push([sourcePath, document, toRules(sourcePath, document)])
 }
 fillRederivedRules(sources)
@@ -1159,7 +1142,6 @@ for (const [sourcePath, document, rules] of sources) {
 }
 
 // CSS-native values: every declaration in a *.native.css file is listed with a reason.
-const srcRoot = path.join(packageRoot, 'src')
 async function findNative(directory) {
   const found = []
   for (const entry of await readdir(directory, { withFileTypes: true })) {
@@ -1169,7 +1151,7 @@ async function findNative(directory) {
   }
   return found.sort()
 }
-const nativeList = JSON.parse(await readFile(path.join(tokensRoot, 'native-values.json'), 'utf8'))
+const nativeList = readTokenSourceJson('tokens/native-values.json')
 const declaredNative = new Set()
 for (const file of await findNative(srcRoot)) {
   const css = (await readFile(file, 'utf8')).replaceAll(/\/\*[\s\S]*?\*\//g, '')

@@ -37,9 +37,11 @@ version for coding agents.
   reading source: `pnpm atom63 component dialog`, `pnpm atom63 token --a63-surface-page`.
 - **Add a component with `pnpm ds:new <name>`**, not by copying one. `pnpm ds:new <name> --dry-run …` shows what it would change.
 - **Change a token in its DTCG source** under `packages/design/tokens` (tokens, `contracts/`, `themes/`,
-  native CSS, the public tier), then run `pnpm --filter @atom63/styles generate:tokens`, which copies the
-  sources into `packages/styles/src` and builds. Never edit those copies, the generated CSS or the
-  manifest by hand; `pnpm check:generated` fails on a copy that differs from its source.
+  native CSS, the public tier), then run `pnpm --filter @atom63/styles generate:tokens`, which builds
+  the CSS and manifest from them and copies into `packages/styles/src` only what the package publishes
+  (the native stylesheets and the JSON files its exports name). Every script reads a source from
+  `packages/design/tokens`, never a copy (`packages/design/scripts/token-sources.mjs`). Never edit a
+  copy, the generated CSS or the manifest by hand; `pnpm check:generated` fails on one that differs.
 - **Change a component contract in its spec**: the `contract` block of
   `packages/design/components/<name>/component.json`. Run `pnpm generate:design`, which writes
   `packages/ui-foundation/contracts/**` (with `crossRenderer` projected from the spec), then

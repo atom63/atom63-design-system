@@ -8,7 +8,7 @@ import {
   MOTION_TRANSITION,
   motionTransition,
 } from '../../generated/motion.js'
-import springSource from './springs.json'
+import springSource from '../../../design/tokens/motion/springs.json'
 
 describe('@atom63/styles/motion', () => {
   it('has a Motion spring for every spring in springs.json', () => {
