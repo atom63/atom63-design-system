@@ -1,5 +1,17 @@
 # @atom63/agent
 
+## 0.3.0-beta.3
+
+### Minor Changes
+
+- [#842](https://github.com/atom63/atom63-design-system/pull/842) [`ae79fc6`](https://github.com/atom63/atom63-design-system/commit/ae79fc62cc550ac8932209f1b132f5043cbb290d) Thanks [@atom63](https://github.com/atom63)! - Message parts beyond text. A message now holds reasoning, tool calls, sources, files and data parts in
+  the order they streamed, from new transport events (`reasoning-delta`, `tool-input-*`,
+  `tool-approval-request`, `tool-output-*`, `source`, `file`, `data`). Tool calls that ask for approval
+  wait for `runtime.respondToApproval()`, and the last answer continues the same assistant message.
+  `send` takes `files`. Transport messages carry `parts` next to `content`. A run that ends with only a
+  tool call or reasoning now completes instead of failing as empty. `applyPartEvent`,
+  `getPendingApprovals` and `hasContent` are exported for hosts and tests.
+
 ## 0.3.0-beta.2
 
 ### Patch Changes
