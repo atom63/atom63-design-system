@@ -1,4 +1,4 @@
-import { meterContract, meterTones, themes } from '@atom63/ui-foundation'
+import { meterContract, type MeterValueTone, meterTones, themes } from '@atom63/ui-foundation'
 import {
   Meter,
   MeterIndicator,
@@ -9,6 +9,7 @@ import {
 } from '@atom63/ui-react'
 import '@atom63/ui-react/styles.css'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import type { ComponentProps } from 'react'
 
 const meta = {
   title: 'UI React/Meter',
@@ -42,13 +43,17 @@ function StorageMeter({ used, total }: { used: number; total: number }) {
   )
 }
 
-export const Playground: Story = {
-  render: args => (
+/** The Meter's props, plus the tone the Playground passes to its value readout. */
+type MeterPlaygroundArgs = ComponentProps<typeof Meter> & { valueTone?: MeterValueTone }
+
+export const Playground: StoryObj<Meta<MeterPlaygroundArgs>> = {
+  args: { value: 38, max: 50, valueTone: 'muted' },
+  render: ({ valueTone, ...args }) => (
     <div style={column}>
       <Meter {...args}>
         <div style={header}>
           <MeterLabel>Storage</MeterLabel>
-          <MeterValue tone="muted">{() => `${args.value} of ${args.max ?? 100} GB`}</MeterValue>
+          <MeterValue tone={valueTone}>{() => `${args.value} of ${args.max ?? 100} GB`}</MeterValue>
         </div>
         <MeterTrack>
           <MeterIndicator />
