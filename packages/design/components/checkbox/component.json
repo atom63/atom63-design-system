@@ -169,5 +169,37 @@
       "direction": "none",
       "reducedMotion": "static"
     }
+  },
+  "contract": {
+    "maturity": "stable",
+    "lists": {
+      "sizes": ["sm", "md"],
+      "indicators": ["visible", "hidden"],
+      "states": ["unchecked", "checked", "indeterminate", "disabled", "invalid"],
+      "slots": ["checkbox", "checkbox-indicator"],
+      "visualArchetypes": ["choice"]
+    },
+    "contract": {
+      "accessibility": {
+        "pattern": "checkbox"
+      },
+      "defaultSize": "md",
+      "defaultIndicator": "visible",
+      "sizes": {
+        "$ref": "#/lists/sizes"
+      },
+      "states": {
+        "$ref": "#/lists/states"
+      },
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      },
+      "indicators": {
+        "$ref": "#/lists/indicators"
+      }
+    }
   }
 }

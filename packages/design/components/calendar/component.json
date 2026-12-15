@@ -242,5 +242,92 @@
       "direction": "none",
       "reducedMotion": "static"
     }
+  },
+  "contract": {
+    "maturity": "stable",
+    "lists": {
+      "selectionModes": ["single", "multiple", "range"],
+      "slots": [
+        "calendar",
+        "calendar-months",
+        "calendar-month",
+        "calendar-month-caption",
+        "calendar-caption-label",
+        "calendar-nav",
+        "calendar-nav-button",
+        "calendar-chevron",
+        "calendar-dropdowns",
+        "calendar-dropdown-root",
+        "calendar-dropdown",
+        "calendar-weekday",
+        "calendar-week-number",
+        "calendar-day",
+        "calendar-day-button"
+      ],
+      "states": [
+        "rest",
+        "hover",
+        "focus-visible",
+        "today",
+        "selected",
+        "range-start",
+        "range-middle",
+        "range-end",
+        "outside",
+        "disabled"
+      ],
+      "visualArchetypes": ["surface", "action", "choice"]
+    },
+    "contract": {
+      "defaultSelectionMode": "single",
+      "selectionModes": {
+        "$ref": "#/lists/selectionModes"
+      },
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "states": {
+        "$ref": "#/lists/states"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
+    },
+    "intent": {
+      "description": "What a calendar is, independent of any platform: whether it picks one date, several or a range.",
+      "axes": {
+        "selectionMode": ["single", "multiple", "range"]
+      },
+      "platforms": {
+        "web": {
+          "props": {
+            "mode": {
+              "list": "selectionModes",
+              "map": {
+                "single": {
+                  "selectionMode": "single"
+                },
+                "multiple": {
+                  "selectionMode": "multiple"
+                },
+                "range": {
+                  "selectionMode": "range"
+                }
+              },
+              "extensions": {}
+            }
+          }
+        }
+      }
+    },
+    "crossRenderer": {
+      "foundationAxis": "states",
+      "reactRenderer": "Calendar",
+      "platformAdaptations": {
+        "react": [
+          "Uses a visible calendar grid and may support single, multiple, or range selection."
+        ]
+      }
+    }
   }
 }

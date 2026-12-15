@@ -10,7 +10,8 @@ renderer's files are generated from them. Nothing generated is edited by hand.
 | `rubric/craft-rubric.json` | `schema/craft-rubric.schema.json` | `scripts/design-system/lib/craft-rubric.generated.mjs`: the craft rubric docs page, review and judge |
 | `policies/composition.json` | `schema/composition.schema.json` | `packages/eslint-plugin/src/core/policies.generated.mjs`: the composition policies and the budgets the lint rules read (`single-primary`) |
 | `components/button/recipe.json` | `schema/recipe.schema.json` | `packages/ui-react/src/components/button/button.css`, through `button.binding.json` |
-| `components/button/component.json` | `schema/component.schema.json` | the `crossRenderer` block of `packages/ui-foundation/contracts/components/button.json` |
+| `components/<name>/component.json` (all 92) | `schema/component.schema.json` | `packages/ui-foundation/contracts/components/<name>.json` from its `contract` block, with `crossRenderer` projected from the spec; `generated/transitions.json` from its transitions |
+| `contracts/**` | `contracts/schema/component-intent.schema.json` | a copy under `packages/ui-foundation/contracts/` (the shared lists, the contract schema, the cross-renderer catalog) |
 | `components/button/recipe.json`, through `lib/recipe.mjs` | | `generated/button.cells.json`: the golden cells every renderer must draw |
 
 ## Derivation expressions

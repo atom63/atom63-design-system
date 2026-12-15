@@ -58,5 +58,24 @@
       ]
     }
   },
-  "motion": "none"
+  "motion": "none",
+  "contract": {
+    "maturity": "stable",
+    "lists": {
+      "states": ["rest", "disabled", "invalid"],
+      "slots": ["label"],
+      "visualArchetypes": ["field"]
+    },
+    "contract": {
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "states": {
+        "$ref": "#/lists/states"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
+    }
+  }
 }

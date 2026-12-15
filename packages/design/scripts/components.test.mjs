@@ -104,10 +104,14 @@ test('motion must be what the web stylesheet draws, and none only where nothing 
   )
 })
 
-test('the contract cross-renderer block follows the spec', () => {
+test('a spec carries its contract, and leaves the projected cross-renderer fields to the spec', () => {
   reports(
-    problemsOf(spec => (spec.intent = 'Something else that a button might be for.')),
-    'crossRenderer differs from this spec'
+    problemsOf(spec => delete spec.contract),
+    "must have required property 'contract'"
+  )
+  reports(
+    problemsOf(spec => (spec.contract.crossRenderer.intent = 'Written twice.')),
+    'boolean schema is false at /contract/crossRenderer/intent'
   )
 })
 

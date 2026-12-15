@@ -243,5 +243,270 @@
         }
       }
     }
+  },
+  "contract": {
+    "maturity": "stable",
+    "description": "`default` is the neutral solid: high emphasis without the brand colour (a white play button on dark, a black Pay button). `primary` is the main action when the product's main action is in its brand colour; use the accent for one or two cues per view, and keep it where the product's main action or links are brand-coloured. `raised` is a light button with a soft shadow and no border, the floating button over a map or a light photo with shape=\"round\".",
+    "lists": {
+      "variants": [
+        "default",
+        "primary",
+        "secondary",
+        "raised",
+        "destructive",
+        "destructive-outline",
+        "outline",
+        "dashed",
+        "ghost",
+        "link",
+        "overlay",
+        "glass"
+      ],
+      "sizes": [
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl",
+        "tile",
+        "icon-xs",
+        "icon-sm",
+        "icon",
+        "icon-lg",
+        "icon-xl"
+      ],
+      "shapes": ["default", "round"],
+      "tones": ["neutral", "muted"],
+      "edges": ["start", "end", "both"],
+      "states": {
+        "values": ["rest", "hover", "pressed", "focus-visible", "disabled", "loading"],
+        "deprecatedAliases": {
+          "focusVisible": "focus-visible"
+        }
+      },
+      "slots": ["button", "button-label", "button-spinner", "button-indicator"],
+      "tokenSlots": [
+        "button.background",
+        "button.foreground",
+        "button.border.color",
+        "button.border.width",
+        "button.radius",
+        "button.shadow",
+        "button.focusRing",
+        "button.height",
+        "button.paddingInline",
+        "button.gap",
+        "button.iconSize",
+        "button.motion.press"
+      ],
+      "visualArchetypes": ["action"]
+    },
+    "contract": {
+      "defaultShape": "default",
+      "defaultSize": "md",
+      "defaultTone": "neutral",
+      "defaultVariant": "default",
+      "edges": {
+        "$ref": "#/lists/edges"
+      },
+      "shapes": {
+        "$ref": "#/lists/shapes"
+      },
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "states": {
+        "$ref": "#/lists/states"
+      },
+      "tokenSlots": {
+        "$ref": "#/lists/tokenSlots"
+      },
+      "tones": {
+        "$ref": "#/lists/tones"
+      },
+      "variants": {
+        "$ref": "#/lists/variants"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
+    },
+    "intent": {
+      "description": "What a button is for, independent of any platform: its tone (what kind of action), its emphasis (how strongly it is drawn), its size and whether it shows a label or only an icon. Each platform maps its own API onto these; values only one platform draws are that platform's extensions.",
+      "axes": {
+        "tone": ["neutral", "muted", "primary", "destructive"],
+        "emphasis": ["solid", "soft", "outline", "ghost", "raised"],
+        "content": ["label", "icon-only"],
+        "shape": ["default", "round"]
+      },
+      "sizes": {
+        "sm": {
+          "labelTypographyRole": "subhead",
+          "platforms": {
+            "web": {
+              "visualHeight": "--a63-control-height-sm"
+            }
+          }
+        },
+        "md": {
+          "labelTypographyRole": "body",
+          "platforms": {
+            "web": {
+              "visualHeight": "--a63-control-height-md"
+            }
+          }
+        },
+        "lg": {
+          "labelTypographyRole": "headline",
+          "platforms": {
+            "web": {
+              "visualHeight": "--a63-control-height-lg"
+            }
+          }
+        }
+      },
+      "platforms": {
+        "web": {
+          "minHitTarget": {
+            "pointer": 24,
+            "touch": 44
+          },
+          "props": {
+            "variant": {
+              "list": "variants",
+              "map": {
+                "default": {
+                  "tone": "neutral",
+                  "emphasis": "solid"
+                },
+                "primary": {
+                  "tone": "primary",
+                  "emphasis": "solid"
+                },
+                "secondary": {
+                  "tone": "neutral",
+                  "emphasis": "soft"
+                },
+                "outline": {
+                  "tone": "neutral",
+                  "emphasis": "outline"
+                },
+                "ghost": {
+                  "tone": "neutral",
+                  "emphasis": "ghost"
+                },
+                "raised": {
+                  "tone": "neutral",
+                  "emphasis": "raised"
+                },
+                "destructive": {
+                  "tone": "destructive",
+                  "emphasis": "solid"
+                },
+                "destructive-outline": {
+                  "tone": "destructive",
+                  "emphasis": "soft"
+                }
+              },
+              "extensions": {
+                "link": {
+                  "description": "Drawn as an inline text link."
+                },
+                "overlay": {
+                  "description": "For controls drawn over photos or video, on the on-media tokens."
+                },
+                "dashed": {
+                  "description": "A pill-shaped outline with a dashed border, for add and filter affordances such as \"+ Status\". Web-only."
+                },
+                "glass": {
+                  "description": "The earlier name of overlay.",
+                  "deprecatedFor": "overlay"
+                }
+              }
+            },
+            "size": {
+              "list": "sizes",
+              "map": {
+                "sm": {
+                  "size": "sm",
+                  "content": "label"
+                },
+                "md": {
+                  "size": "md",
+                  "content": "label"
+                },
+                "lg": {
+                  "size": "lg",
+                  "content": "label"
+                },
+                "icon-sm": {
+                  "size": "sm",
+                  "content": "icon-only"
+                },
+                "icon": {
+                  "size": "md",
+                  "content": "icon-only"
+                },
+                "icon-lg": {
+                  "size": "lg",
+                  "content": "icon-only"
+                }
+              },
+              "extensions": {
+                "xs": {
+                  "description": "A web-only step below sm."
+                },
+                "xl": {
+                  "description": "A web-only step above lg."
+                },
+                "tile": {
+                  "description": "A square tile with the icon above the label."
+                },
+                "icon-xs": {
+                  "description": "An icon-only button at the xs step."
+                },
+                "icon-xl": {
+                  "description": "An icon-only button at the xl step."
+                }
+              }
+            },
+            "shape": {
+              "list": "shapes",
+              "map": {
+                "default": {
+                  "shape": "default"
+                },
+                "round": {
+                  "shape": "round"
+                }
+              },
+              "extensions": {}
+            },
+            "edge": {
+              "list": "edges",
+              "map": {},
+              "extensions": {
+                "start": {
+                  "description": "Pulls the button out by its own inline padding at the start, so a ghost button's ink meets the container's inset."
+                },
+                "end": {
+                  "description": "The same outdent at the end edge."
+                },
+                "both": {
+                  "description": "The outdent at both edges."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "crossRenderer": {
+      "foundationAxis": "states",
+      "reactRenderer": "Button",
+      "platformAdaptations": {
+        "react": ["Uses HTML button semantics with pointer and focus-visible feedback."]
+      }
+    }
   }
 }

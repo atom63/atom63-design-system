@@ -106,5 +106,36 @@
       "direction": "leading-to-trailing",
       "reducedMotion": "static"
     }
+  },
+  "contract": {
+    "maturity": "stable",
+    "lists": {
+      "shapes": ["block", "text", "circle"],
+      "states": ["loading", "reduced-motion"],
+      "slots": ["skeleton"],
+      "visualArchetypes": []
+    },
+    "contract": {
+      "defaultShape": "block",
+      "shapes": {
+        "$ref": "#/lists/shapes"
+      },
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "states": {
+        "$ref": "#/lists/states"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
+    },
+    "crossRenderer": {
+      "foundationAxis": "states",
+      "reactRenderer": "Skeleton",
+      "platformAdaptations": {
+        "react": ["Uses a CSS pseudo-element shimmer and media-query motion preference."]
+      }
+    }
   }
 }
