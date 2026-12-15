@@ -12,9 +12,20 @@
  * - ContractProbe    — the component re-skinned live by remapping DS contract
  *                      tokens at a wrapper, proving the recipe reads the contract
  *                      rather than hardcoding (contract probe).
+ * - PortalThemes / PortalEndpoints — a popup component's review cells across the
+ *                      themes and the endpoints, each cell a portal container so
+ *                      the open popup renders inside its own provider.
  */
+'use client'
+
 import { themes } from '@atom63/ui-foundation'
-import type { CSSProperties, ReactNode } from 'react'
+import {
+  type ComponentProps,
+  type CSSProperties,
+  type ReactNode,
+  type RefObject,
+  useRef,
+} from 'react'
 import { UIProvider } from '../provider'
 
 export function PreviewCard({
@@ -207,4 +218,101 @@ export const repeatedLandmarks = {
       ],
     },
   },
+}
+
+/** Renders the component into a cell, passing the cell as its popup's portal container. */
+type RenderInCell = (portalContainer: RefObject<HTMLDivElement | null>) => ReactNode
+
+type PortalCellOptions = {
+  render: RenderInCell
+  /** Merged over the cell's base style, for a popup that needs room or wrapping. */
+  cellStyle?: CSSProperties
+}
+
+type PortalReviewCellProps = Omit<ComponentProps<typeof UIProvider>, 'children'> & {
+  label: string
+  renderInCell: RenderInCell
+  cellStyle?: CSSProperties
+}
+
+function PortalReviewCell({
+  cellStyle,
+  label,
+  renderInCell,
+  ...providerProps
+}: PortalReviewCellProps) {
+  const portalContainerRef = useRef<HTMLDivElement>(null)
+  return (
+    <UIProvider {...providerProps}>
+      <div
+        ref={portalContainerRef}
+        style={{
+          alignItems: 'center',
+          background: 'var(--a63-surface-panel)',
+          color: 'var(--a63-text-primary)',
+          display: 'flex',
+          gap: 12,
+          padding: 12,
+          ...cellStyle,
+        }}
+      >
+        <span style={{ fontSize: 12, color: 'var(--a63-text-secondary)', width: 112 }}>
+          {label}
+        </span>
+        {renderInCell(portalContainerRef)}
+      </div>
+    </UIProvider>
+  )
+}
+
+/** One portal review cell per theme and mode. */
+export function PortalThemes({ cellStyle, render }: PortalCellOptions) {
+  return (
+    <div style={{ display: 'grid', gap: 12 }}>
+      {themes.map(theme =>
+        (['light', 'dark'] as const).map(mode => (
+          <PortalReviewCell
+            cellStyle={cellStyle}
+            key={`${theme}-${mode}`}
+            label={`${theme} / ${mode}`}
+            mode={mode}
+            renderInCell={render}
+            theme={theme}
+          />
+        ))
+      )}
+    </div>
+  )
+}
+
+/** One portal review cell per endpoint: web, iOS touch and the compact extension. */
+export function PortalEndpoints({ cellStyle, render }: PortalCellOptions) {
+  return (
+    <div style={{ display: 'grid', gap: 12 }}>
+      <PortalReviewCell
+        cellStyle={cellStyle}
+        density="comfortable"
+        designLanguage="web"
+        input="pointer"
+        label="Web"
+        renderInCell={render}
+      />
+      <PortalReviewCell
+        cellStyle={cellStyle}
+        density="comfortable"
+        designLanguage="ios"
+        input="touch"
+        label="iOS touch"
+        renderInCell={render}
+      />
+      <PortalReviewCell
+        cellStyle={cellStyle}
+        density="compact"
+        designLanguage="web"
+        input="pointer"
+        label="Compact extension"
+        renderInCell={render}
+      />
+    </div>
+  )
 }

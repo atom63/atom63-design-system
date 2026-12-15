@@ -122,6 +122,9 @@ import { MenuToneAlias } from '@atom63/ui-foundation';
 import { MessageDeliveryState } from '@atom63/ui-foundation';
 import { MessageDirection } from '@atom63/ui-foundation';
 import { MessagePosition } from '@atom63/ui-foundation';
+import { Meter as MeterPrimitive } from '@base-ui/react/meter';
+import { MeterTone } from '@atom63/ui-foundation';
+import { MeterValueTone } from '@atom63/ui-foundation';
 import { Mode } from '@atom63/ui-foundation';
 import { NavigationMenu as NavigationMenu_2 } from '@base-ui/react/navigation-menu';
 import { NumberField as NumberField_2 } from '@base-ui/react/number-field';
@@ -2260,6 +2263,33 @@ export type MessageProps = Omit<React$1.ComponentProps<'article'>, 'children'> &
     time?: React$1.ReactNode;
     status?: MessageDeliveryState;
     statusLabels?: Partial<Record<MessageDeliveryState, string>>;
+};
+
+// @public (undocumented)
+export function Meter(input: MeterProps): React$1.ReactElement;
+
+// @public (undocumented)
+export function MeterIndicator(input: MeterPrimitive.Indicator.Props): React$1.ReactElement;
+
+// @public (undocumented)
+export function MeterLabel(input: MeterPrimitive.Label.Props): React$1.ReactElement;
+
+export { MeterPrimitive }
+
+// @public (undocumented)
+export type MeterProps = MeterPrimitive.Root.Props & {
+    tone?: MeterTone;
+};
+
+// @public (undocumented)
+export function MeterTrack(input: MeterPrimitive.Track.Props): React$1.ReactElement;
+
+// @public (undocumented)
+export function MeterValue(input: MeterValueProps): React$1.ReactElement;
+
+// @public (undocumented)
+export type MeterValueProps = MeterPrimitive.Value.Props & {
+    tone?: MeterValueTone;
 };
 
 export { Mode }
