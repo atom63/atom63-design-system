@@ -78,6 +78,7 @@
             "part": "tab"
           },
           "from": ["rest"],
+          "blockedBy": ["disabled"],
           "to": "selected",
           "emits": "value-change",
           "focus": "stays"
@@ -88,6 +89,7 @@
             "part": "tab"
           },
           "from": ["rest"],
+          "blockedBy": ["disabled"],
           "to": "selected",
           "emits": "value-change",
           "focus": "stays"
@@ -98,6 +100,7 @@
             "part": "list"
           },
           "from": ["rest"],
+          "blockedBy": ["disabled"],
           "to": "selected",
           "emits": "value-change",
           "focus": {

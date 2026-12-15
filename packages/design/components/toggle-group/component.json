@@ -77,6 +77,7 @@
             "part": "item"
           },
           "from": ["rest"],
+          "blockedBy": ["disabled"],
           "to": "selected",
           "emits": "value-change",
           "focus": "stays"
@@ -87,6 +88,7 @@
             "part": "item"
           },
           "from": ["rest"],
+          "blockedBy": ["disabled"],
           "to": "selected",
           "emits": "value-change",
           "focus": "stays"
