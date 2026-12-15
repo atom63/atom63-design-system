@@ -58,6 +58,19 @@ export const SHEETS = [
   'textarea',
   'toaster',
   'toggle-group',
+  'app-view',
+  'breadcrumb',
+  'chat-composer',
+  'chat-conversation',
+  'chat-steps',
+  'chat-suggestions',
+  'chat-typing-indicator',
+  'collapsible',
+  'command',
+  'kbd',
+  'label',
+  'property-row',
+  'scroll-area',
 ]
 
 /** Values a drawer uses that the cells table does not carry, per component. */
@@ -78,6 +91,9 @@ export const NOT_IN_CELLS = {
 /** What every drawer after the first four adds itself: the layout and the sample text. */
 const DRAWN =
   'layout, sample text and placeholder icons are the drawer’s; colours, sizes, radii and type come from the cells'
+/** The components drawn part by part, until a layout of their own is written (see `parts`). */
+const GENERIC =
+  'drawn part by part: each part is a labelled box in a column, so the layout is the drawer’s; fills, edges, corners, heights, padding and type come from the cells'
 const EXTRA = {
   amount: ['text colour: inherited from the page, not in the cells'],
   slider: [
@@ -1740,6 +1756,56 @@ function toaster(table, cell, id, look) {
   }
 }
 
+/**
+ * A component drawn part by part (the generic drawer): each part of the cell is one labelled box
+ * stacked in a column, painted with what the cell gives it (fill, edge, corner, height, padding,
+ * and its name set in the part's own colour, size, weight and face). Used where no layout of the
+ * component's own has been written yet; every value still comes from the cells.
+ */
+function parts(table, cell, id, look) {
+  const weight = value => {
+    const n = Number(value)
+    return n >= 600 ? 'SemiBold' : n >= 500 ? 'Medium' : 'Regular'
+  }
+  const face = (value, fallback) =>
+    /mono/i.test(value ?? '') ? 'Geist Mono' : value ? 'Geist' : fallback
+  const rows = Object.entries(cell).map(([part, p]) => {
+    const height =
+      px(p['property:height']) ?? px(p['property:min-height']) ?? px(p['property:min-block-size'])
+    const edge = rgba(
+      p['property:border-color'] ??
+        p['property:border-block-end-color'] ??
+        p['property:border-inline-end-color'] ??
+        p['property:outline-color']
+    )
+    return {
+      shape: 'box',
+      lay: 'row',
+      h: height,
+      minW: px(p['property:min-width']) ?? 96,
+      px: px(p['property:padding-inline']) ?? 8,
+      py: height === undefined ? (px(p['property:padding-block']) ?? 4) : 0,
+      r: px(p['property:border-radius']),
+      f: rgba(p['property:background-color']),
+      s: edge,
+      sw: edge ? (px(p['property:border-width']) ?? 1) : undefined,
+      o: num(p['property:opacity']),
+      k: [
+        {
+          shape: 'text',
+          c: part,
+          f: rgba(p['property:color']),
+          z: px(p['property:font-size']) ?? 12,
+          lh: px(p['property:line-height']),
+          font: face(p['property:font-family'], fontFor(look)),
+          wt: weight(p['property:font-weight']),
+        },
+      ],
+    }
+  })
+  return { shape: 'box', lay: 'col', gap: 4, k: rows }
+}
+
 const DRAWERS = {
   button,
   badge,
@@ -1777,6 +1843,19 @@ const DRAWERS = {
   calendar,
   'dropdown-menu': dropdownMenu,
   toaster,
+  'app-view': parts,
+  breadcrumb: parts,
+  'chat-composer': parts,
+  'chat-conversation': parts,
+  'chat-steps': parts,
+  'chat-suggestions': parts,
+  'chat-typing-indicator': parts,
+  collapsible: parts,
+  command: parts,
+  kbd: parts,
+  label: parts,
+  'property-row': parts,
+  'scroll-area': parts,
 }
 
 // ---------------------------------------------------------------- sheet
@@ -1831,7 +1910,8 @@ export function buildSheet(name, { stamp = sourceStamp(), pageColors = {}, bind 
     rows,
     cols,
     notProjected: Object.keys(table.unevaluable ?? {}),
-    notInCells: NOT_IN_CELLS[name] ?? [DRAWN, ...(EXTRA[name] ?? [])],
+    notInCells:
+      NOT_IN_CELLS[name] ?? (DRAWERS[name] === parts ? [GENERIC] : [DRAWN, ...(EXTRA[name] ?? [])]),
     boards,
   }
 }
