@@ -188,7 +188,10 @@ const distDirectory = path.join(workspaceRoot, 'packages/ui-react/dist')
 // ChatConversation and ChatSuggestions (two new components: the transcript's
 // follow-the-bottom scroll and jump button, and the suggestion pills) take it
 // to 125.6, so it moves to 127.
-const gzipBudgetBytes = 127 * 1024
+// The invisible 44px touch target on every control (#833) takes it to 127.1,
+// and AlertDialog's `container` (a contained, non-page-modal confirm: a context
+// and the Dialog root in trap-focus mode) to 127.2, so it moves to 128.
+const gzipBudgetBytes = 128 * 1024
 const files = (await readdir(distDirectory, { recursive: true }))
   .filter(file => file.endsWith('.js'))
   .sort()
