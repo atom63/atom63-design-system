@@ -1,0 +1,123 @@
+/*
+ * ChatSources — the SURFACE archetype drawn as ChatSteps is, so the two read
+ * as one band under a reply: the small type step in the secondary text, a
+ * quiet text trigger at the control's height that turns to the primary text
+ * under a pointer, and a list that hangs under it, an item step between rows.
+ * A row is an icon, the source's title, and its host one type step down. A
+ * linked row turns its title to the primary text on hover and takes the focus
+ * ring around it; no boundary rests on it. Tokens only.
+ */
+
+.a63-ChatSources {
+  --chat-sources-icon-size: var(--a63-control-icon-size-sm);
+
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  color: var(--a63-text-secondary);
+  font-size: var(--typography-sm-font-size);
+  line-height: var(--typography-sm-line-height);
+}
+
+.a63-ChatSources-trigger {
+  position: relative;
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: var(--a63-space-1_5);
+  min-block-size: var(--a63-control-min-size);
+  padding-block: var(--a63-space-1);
+  padding-inline: 0;
+  border: 0;
+  border-radius: var(--a63-control-radius);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: var(--font-weight-medium);
+  text-align: start;
+}
+
+/* Touch target: the trigger answers the control target across its width. */
+.a63-ChatSources-trigger::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 50%;
+  min-height: var(--a63-control-min-target);
+  translate: 0 -50%;
+}
+
+.a63-ChatSources-trigger:hover {
+  color: var(--a63-text-primary);
+}
+
+.a63-ChatSources-trigger:focus-visible,
+.a63-ChatSource-link:focus-visible {
+  outline: var(--a63-control-focus-ring-width) solid
+    var(--a63-control-focus-ring-color, var(--a63-focus-ring));
+  outline-offset: var(--a63-control-focus-ring-width);
+}
+
+.a63-ChatSources-icon,
+.a63-ChatSources-trigger .a63-Collapsible-indicator,
+.a63-ChatSource-icon {
+  display: inline-flex;
+  flex: none;
+  inline-size: var(--chat-sources-icon-size);
+  block-size: var(--chat-sources-icon-size);
+}
+
+.a63-ChatSources-icon > :is(svg, img),
+.a63-ChatSource-icon > :is(svg, img) {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.a63-ChatSources-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--a63-space-2);
+  margin: 0;
+  padding-block: var(--a63-space-2) var(--a63-space-1);
+  padding-inline: 0;
+  list-style: none;
+}
+
+.a63-ChatSource {
+  min-width: 0;
+}
+
+.a63-ChatSource-link {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--a63-space-2);
+  min-width: 0;
+  border-radius: var(--a63-control-radius);
+  color: inherit;
+  text-decoration: none;
+}
+
+.a63-ChatSource-icon {
+  margin-block-start: calc((1lh - var(--chat-sources-icon-size)) / 2);
+}
+
+.a63-ChatSource-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.a63-ChatSource-title {
+  overflow-wrap: anywhere;
+}
+
+a.a63-ChatSource-link:hover .a63-ChatSource-title {
+  color: var(--a63-text-primary);
+}
+
+.a63-ChatSource-description {
+  overflow: hidden;
+  font-size: var(--a63-control-font-size-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

@@ -138,6 +138,15 @@
      "chartStates",
      "chartTypes",
      "chartVisualArchetypes",
+     "chatApprovalContract",
+     "chatApprovalSlots",
+     "chatApprovalStates",
+     "chatApprovalStatuses",
+     "chatApprovalVisualArchetypes",
+     "chatAttachmentContract",
+     "chatAttachmentSlots",
+     "chatAttachmentStates",
+     "chatAttachmentVisualArchetypes",
      "chatComposerContract",
      "chatComposerLayouts",
      "chatComposerSlots",
@@ -154,6 +163,10 @@
      "chatMessageSlots",
      "chatMessageStates",
      "chatMessageVisualArchetypes",
+     "chatSourcesContract",
+     "chatSourcesSlots",
+     "chatSourcesStates",
+     "chatSourcesVisualArchetypes",
      "chatStepsContract",
      "chatStepsSlots",
      "chatStepsStates",
@@ -733,10 +746,15 @@
      "CarouselItem",
      "CarouselNext",
      "CarouselPrevious",
+     "ChatApproval",
+     "ChatAttachment",
+     "ChatAttachments",
      "ChatComposer",
      "ChatConversation",
      "ChatMessage",
      "ChatMessageList",
+     "ChatSource",
+     "ChatSources",
      "ChatStep",
      "ChatSteps",
      "ChatSuggestions",
@@ -9384,6 +9402,165 @@
       "label": "Static content surfaces"
      }
     ],
+    "axes": [
+     {
+      "name": "statuses",
+      "values": [
+       "requested",
+       "allowed",
+       "denied"
+      ]
+     }
+    ],
+    "exportName": "chatApprovalContract",
+    "requiredParts": [],
+    "slots": [
+     "chat-approval",
+     "chat-approval-icon",
+     "chat-approval-title",
+     "chat-approval-description",
+     "chat-approval-actions",
+     "chat-approval-result"
+    ],
+    "source": "packages/ui-foundation/contracts/components/chat-approval.json",
+    "states": [
+     "requested",
+     "allowed",
+     "denied"
+    ],
+    "tokenSlots": []
+   },
+   "exports": {
+    "types": [
+     "ChatApprovalProps"
+    ],
+    "values": [
+     "ChatApproval"
+    ]
+   },
+   "group": {
+    "id": "content-and-surfaces",
+    "title": "Content and surfaces"
+   },
+   "guidance": [
+    "Render one inside the assistant reply for each tool call in `approval-requested` (@atom63/agent). Allow and Deny only call `onAllow` and `onDeny`: record the answer with `runtime.respondToApproval` and pass the new `status` back, and the result takes the buttons' place. Say what will change in the children: the files, the recipient, the amount.",
+    "Keep product data and fetching outside the presentational component.",
+    "Test long, empty, and narrow content before adding local layout overrides."
+   ],
+   "importPath": "@atom63/ui-react",
+   "label": "Chat Approval",
+   "markdown": "# Chat Approval\n\nAsks the person to allow or deny one action an assistant wants to take, then shows their answer in its place.\n\n**Status:** Preview\n\n## Preview\n\nThe live documentation page renders the `Playground` story maintained with the component.\n\n## Guidance\n\n- Render one inside the assistant reply for each tool call in `approval-requested` (@atom63/agent). Allow and Deny only call `onAllow` and `onDeny`: record the answer with `runtime.respondToApproval` and pass the new `status` back, and the result takes the buttons' place. Say what will change in the children: the files, the recipient, the amount.\n- Keep product data and fetching outside the presentational component.\n- Test long, empty, and narrow content before adding local layout overrides.\n\n## Usage\n\n```tsx\nimport { ChatApproval } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `ChatApproval`\n\n**Types:** `ChatApprovalProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/chat-approval.json` (`chatApprovalContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `statuses` | `requested`, `allowed`, `denied` | — |\n\n**Slots:** `chat-approval`, `chat-approval-icon`, `chat-approval-title`, `chat-approval-description`, `chat-approval-actions`, `chat-approval-result`\n\n**States:** `requested`, `allowed`, `denied`\n\n**Visual archetype:** Static content surfaces — In-flow containers and content surfaces that do not inherently manipulate state.\n\n## Related components\n\n- [Chat Steps](/components/chat-steps)\n- [Chat Message](/components/chat-message)\n- [Alert](/components/alert)\n",
+   "related": [
+    "chat-steps",
+    "chat-message",
+    "alert"
+   ],
+   "route": "/components/chat-approval",
+   "slug": "chat-approval",
+   "status": "preview",
+   "stories": {
+    "file": "packages/ui-react/src/components/chat-approval/chat-approval.stories.tsx",
+    "names": [
+     "Playground",
+     "Statuses",
+     "InAReply",
+     "RightToLeft",
+     "Themes"
+    ],
+    "source": "import { chatApprovalStatuses } from '@atom63/ui-foundation'\nimport { ChatApproval, ChatMessage } from '@atom63/ui-react'\nimport '@atom63/ui-react/styles.css'\nimport type { Meta, StoryObj } from '@storybook/react-vite'\nimport { Send, Trash2 } from 'lucide-react'\nimport { useState } from 'react'\n\nimport { ThemeMatrix } from '../story-probes'\n\nconst meta = {\n  title: 'UI React/ChatApproval',\n  component: ChatApproval,\n  args: { title: 'Delete 3 drafts?', status: 'requested' },\n  argTypes: {\n    status: { control: 'inline-radio', options: chatApprovalStatuses },\n  },\n} satisfies Meta<typeof ChatApproval>\n\nexport default meta\ntype Story = StoryObj<typeof meta>\n\nconst detail = (\n  <p>Removes “Q3 plan”, “Launch notes” and “Old pricing” from Drafts. This can’t be undone.</p>\n)\n\nexport const Playground: Story = {\n  render: args => (\n    <ChatApproval icon={<Trash2 />} {...args}>\n      {detail}\n    </ChatApproval>\n  ),\n}\n\n/* Requested, then the two answers that take the actions' place. */\nexport const Statuses: Story = {\n  render: () => (\n    <div style={{ display: 'grid', gap: '1rem' }}>\n      {chatApprovalStatuses.map(status => (\n        <ChatApproval icon={<Trash2 />} key={status} status={status} title=\"Delete 3 drafts?\">\n          {detail}\n        </ChatApproval>\n      ))}\n    </div>\n  ),\n}\n\nfunction Interactive() {\n  const [status, setStatus] = useState<'requested' | 'allowed' | 'denied'>('requested')\n  return (\n    <ChatMessage from=\"assistant\">\n      <p>I drafted the invoice for Acme. It goes to billing@acme.example.</p>\n      <ChatApproval\n        icon={<Send />}\n        onAllow={() => setStatus('allowed')}\n        onDeny={() => setStatus('denied')}\n        resultLabel={status === 'allowed' ? 'Allowed: sending now' : undefined}\n        status={status}\n        title=\"Send the invoice?\"\n      >\n        <p>1 email to billing@acme.example with invoice INV-2041 (4,800 USD) attached.</p>\n      </ChatApproval>\n    </ChatMessage>\n  )\n}\n\n/* Inside a reply. Answer with the keyboard: focus moves to the result. */\nexport const InAReply: Story = {\n  render: () => <Interactive />,\n}\n\nexport const RightToLeft: Story = {\n  render: () => (\n    <div dir=\"rtl\" lang=\"ar\">\n      <ChatApproval allowLabel=\"سماح\" denyLabel=\"رفض\" icon={<Trash2 />} title=\"حذف ٣ مسودات؟\">\n        <p>يزيل المسودات من المجلد. لا يمكن التراجع.</p>\n      </ChatApproval>\n    </div>\n  ),\n}\n\nexport const Themes: Story = {\n  render: () => (\n    <ThemeMatrix>\n      <div style={{ display: 'grid', gap: '0.75rem' }}>\n        <ChatApproval icon={<Trash2 />} title=\"Delete 3 drafts?\">\n          {detail}\n        </ChatApproval>\n        <ChatApproval icon={<Send />} status=\"allowed\" title=\"Send the invoice?\" />\n      </div>\n    </ThemeMatrix>\n  ),\n}\n"
+   },
+   "summary": "Asks the person to allow or deny one action an assistant wants to take, then shows their answer in its place.",
+   "usage": "Render one inside the assistant reply for each tool call in `approval-requested` (@atom63/agent). Allow and Deny only call `onAllow` and `onDeny`: record the answer with `runtime.respondToApproval` and pass the new `status` back, and the result takes the buttons' place. Say what will change in the children: the files, the recipient, the amount.",
+   "usageExports": [
+    "ChatApproval"
+   ]
+  },
+  {
+   "axisGuidance": null,
+   "contract": {
+    "archetypes": [
+     {
+      "description": "In-flow containers and content surfaces that do not inherently manipulate state.",
+      "id": "surface",
+      "label": "Static content surfaces"
+     }
+    ],
+    "axes": [],
+    "exportName": "chatAttachmentContract",
+    "requiredParts": [],
+    "slots": [
+     "chat-attachments",
+     "chat-attachment",
+     "chat-attachment-preview",
+     "chat-attachment-name",
+     "chat-attachment-description",
+     "chat-attachment-remove"
+    ],
+    "source": "packages/ui-foundation/contracts/components/chat-attachment.json",
+    "states": [
+     "rest",
+     "busy"
+    ],
+    "tokenSlots": []
+   },
+   "exports": {
+    "types": [
+     "ChatAttachmentProps",
+     "ChatAttachmentsProps"
+    ],
+    "values": [
+     "ChatAttachment",
+     "ChatAttachments"
+    ]
+   },
+   "group": {
+    "id": "content-and-surfaces",
+    "title": "Content and surfaces"
+   },
+   "guidance": [
+    "Wrap chips in ChatAttachments. In a composer, give each a remove button (`onRemove`) and `busy` while it uploads; in a sent turn, pass them as ChatMessage's `attachments`, which draws them above the bubble on the turn's side. Map a `file` part from @atom63/agent to one chip.",
+    "Keep product data and fetching outside the presentational component.",
+    "Test long, empty, and narrow content before adding local layout overrides."
+   ],
+   "importPath": "@atom63/ui-react",
+   "label": "Chat Attachment",
+   "markdown": "# Chat Attachment\n\nShows one file sent with a message: an image as a thumbnail, any other file as its name and type.\n\n**Status:** Preview\n\n## Preview\n\nThe live documentation page renders the `Playground` story maintained with the component.\n\n## Guidance\n\n- Wrap chips in ChatAttachments. In a composer, give each a remove button (`onRemove`) and `busy` while it uploads; in a sent turn, pass them as ChatMessage's `attachments`, which draws them above the bubble on the turn's side. Map a `file` part from @atom63/agent to one chip.\n- Keep product data and fetching outside the presentational component.\n- Test long, empty, and narrow content before adding local layout overrides.\n\n## Usage\n\n```tsx\nimport { ChatAttachments, ChatAttachment } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `ChatAttachment`, `ChatAttachments`\n\n**Types:** `ChatAttachmentProps`, `ChatAttachmentsProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/chat-attachment.json` (`chatAttachmentContract` in `@atom63/ui-foundation`).\n\n**Slots:** `chat-attachments`, `chat-attachment`, `chat-attachment-preview`, `chat-attachment-name`, `chat-attachment-description`, `chat-attachment-remove`\n\n**States:** `rest`, `busy`\n\n**Visual archetype:** Static content surfaces — In-flow containers and content surfaces that do not inherently manipulate state.\n\n## Related components\n\n- [Chat Composer](/components/chat-composer)\n- [Chat Message](/components/chat-message)\n- [File Dropzone](/components/file-dropzone)\n",
+   "related": [
+    "chat-composer",
+    "chat-message",
+    "file-dropzone"
+   ],
+   "route": "/components/chat-attachment",
+   "slug": "chat-attachment",
+   "status": "preview",
+   "stories": {
+    "file": "packages/ui-react/src/components/chat-attachment/chat-attachment.stories.tsx",
+    "names": [
+     "Playground",
+     "InComposer",
+     "InMessage",
+     "LongName",
+     "Themes"
+    ],
+    "source": "import { ChatAttachment, ChatAttachments, ChatMessage } from '@atom63/ui-react'\nimport '@atom63/ui-react/styles.css'\nimport type { Meta, StoryObj } from '@storybook/react-vite'\n\nimport { ThemeMatrix } from '../story-probes'\n\nconst meta = {\n  title: 'UI React/ChatAttachment',\n  component: ChatAttachment,\n  args: { filename: 'q3-report.pdf', mediaType: 'application/pdf' },\n} satisfies Meta<typeof ChatAttachment>\n\nexport default meta\ntype Story = StoryObj<typeof meta>\n\n/* A small gradient image as a data URL, so the story needs no network. */\nconst image =\n  'data:image/svg+xml,' +\n  encodeURIComponent(\n    '<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\"><defs><linearGradient id=\"g\" x2=\"1\" y2=\"1\"><stop stop-color=\"#8fb3ff\"/><stop offset=\"1\" stop-color=\"#f5a6c8\"/></linearGradient></defs><rect width=\"40\" height=\"40\" fill=\"url(#g)\"/><circle cx=\"28\" cy=\"13\" r=\"5\" fill=\"#fff8\"/></svg>'\n  )\n\nexport const Playground: Story = {\n  render: args => (\n    <ChatAttachments>\n      <ChatAttachment {...args} />\n    </ChatAttachments>\n  ),\n}\n\nconst files = (removable: boolean) => {\n  const remove = removable ? () => {} : undefined\n  return (\n    <ChatAttachments>\n      <ChatAttachment\n        filename=\"moodboard.png\"\n        mediaType=\"image/png\"\n        onRemove={remove}\n        url={image}\n      />\n      <ChatAttachment filename=\"q3-report.pdf\" mediaType=\"application/pdf\" onRemove={remove} />\n      <ChatAttachment filename=\"transactions-october.csv\" mediaType=\"text/csv\" onRemove={remove} />\n      <ChatAttachment\n        busy\n        filename=\"walkthrough.mov\"\n        mediaType=\"video/quicktime\"\n        onRemove={remove}\n      />\n    </ChatAttachments>\n  )\n}\n\n/* In a composer: every chip can be removed, one is still uploading. */\nexport const InComposer: Story = {\n  decorators: [Story => <div style={{ maxWidth: 520 }}>{Story()}</div>],\n  render: () => files(true),\n}\n\n/* Sent with a message: above the user's bubble, on its side, with no remove buttons. */\nexport const InMessage: Story = {\n  decorators: [Story => <div style={{ maxWidth: 520 }}>{Story()}</div>],\n  render: () => (\n    <ChatMessage\n      attachments={\n        <ChatAttachments>\n          <ChatAttachment filename=\"moodboard.png\" mediaType=\"image/png\" url={image} />\n          <ChatAttachment filename=\"q3-report.pdf\" mediaType=\"application/pdf\" />\n        </ChatAttachments>\n      }\n      from=\"user\"\n    >\n      Does the deck match the moodboard?\n    </ChatMessage>\n  ),\n}\n\n/* A long name is cut to one line; the whole name is in its tooltip. */\nexport const LongName: Story = {\n  render: () => (\n    <div style={{ maxWidth: 240 }}>\n      <ChatAttachments>\n        <ChatAttachment\n          filename=\"a-very-long-file-name-for-the-quarterly-planning-review-final-v7.pdf\"\n          mediaType=\"application/pdf\"\n          onRemove={() => {}}\n        />\n      </ChatAttachments>\n    </div>\n  ),\n}\n\nexport const Themes: Story = {\n  render: () => <ThemeMatrix>{files(true)}</ThemeMatrix>,\n}\n"
+   },
+   "summary": "Shows one file sent with a message: an image as a thumbnail, any other file as its name and type.",
+   "usage": "Wrap chips in ChatAttachments. In a composer, give each a remove button (`onRemove`) and `busy` while it uploads; in a sent turn, pass them as ChatMessage's `attachments`, which draws them above the bubble on the turn's side. Map a `file` part from @atom63/agent to one chip.",
+   "usageExports": [
+    "ChatAttachments",
+    "ChatAttachment"
+   ]
+  },
+  {
+   "axisGuidance": null,
+   "contract": {
+    "archetypes": [
+     {
+      "description": "In-flow containers and content surfaces that do not inherently manipulate state.",
+      "id": "surface",
+      "label": "Static content surfaces"
+     }
+    ],
     "axes": [],
     "exportName": "chatConversationContract",
     "requiredParts": [],
@@ -9481,6 +9658,7 @@
      "chat-message",
      "chat-message-avatar",
      "chat-message-body",
+     "chat-message-attachments",
      "chat-message-content",
      "chat-message-error",
      "chat-message-actions"
@@ -9514,7 +9692,7 @@
    ],
    "importPath": "@atom63/ui-react",
    "label": "Chat Message",
-   "markdown": "# Chat Message\n\nChatMessage shows one turn of a conversation: the user's message in a tinted bubble on the trailing side, the assistant's as plain text or a bubble.\n\n**Status:** Preview\n\n## Preview\n\nThe live documentation page renders the `Playground` story maintained with the component.\n\n## Guidance\n\n- Render each turn of an assistant conversation inside a list about 48rem wide; put copy and feedback buttons in its actions slot. Render markdown replies at the full column width: the narrow MDX variant caps prose at 36rem.\n- Keep product data and fetching outside the presentational component.\n- Test long, empty, and narrow content before adding local layout overrides.\n\n## Usage\n\n```tsx\nimport { ChatMessageList, ChatMessage } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `ChatMessage`, `ChatMessageList`\n\n**Types:** `ChatMessageListProps`, `ChatMessageProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/chat-message.json` (`chatMessageContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `roles` | `user`, `assistant` | — |\n| `appearances` | `plain`, `bubble` | `plain` |\n\n**Slots:** `chat-message-list`, `chat-message`, `chat-message-avatar`, `chat-message-body`, `chat-message-content`, `chat-message-error`, `chat-message-actions`\n\n**States:** `rest`, `streaming`, `error`\n\n**Visual archetype:** Static content surfaces — In-flow containers and content surfaces that do not inherently manipulate state.\n\n## Related components\n\n- [Avatar](/components/avatar)\n- [Copy Button](/components/copy-button)\n- [Card](/components/card)\n",
+   "markdown": "# Chat Message\n\nChatMessage shows one turn of a conversation: the user's message in a tinted bubble on the trailing side, the assistant's as plain text or a bubble.\n\n**Status:** Preview\n\n## Preview\n\nThe live documentation page renders the `Playground` story maintained with the component.\n\n## Guidance\n\n- Render each turn of an assistant conversation inside a list about 48rem wide; put copy and feedback buttons in its actions slot. Render markdown replies at the full column width: the narrow MDX variant caps prose at 36rem.\n- Keep product data and fetching outside the presentational component.\n- Test long, empty, and narrow content before adding local layout overrides.\n\n## Usage\n\n```tsx\nimport { ChatMessageList, ChatMessage } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `ChatMessage`, `ChatMessageList`\n\n**Types:** `ChatMessageListProps`, `ChatMessageProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/chat-message.json` (`chatMessageContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `roles` | `user`, `assistant` | — |\n| `appearances` | `plain`, `bubble` | `plain` |\n\n**Slots:** `chat-message-list`, `chat-message`, `chat-message-avatar`, `chat-message-body`, `chat-message-attachments`, `chat-message-content`, `chat-message-error`, `chat-message-actions`\n\n**States:** `rest`, `streaming`, `error`\n\n**Visual archetype:** Static content surfaces — In-flow containers and content surfaces that do not inherently manipulate state.\n\n## Related components\n\n- [Avatar](/components/avatar)\n- [Copy Button](/components/copy-button)\n- [Card](/components/card)\n",
    "related": [
     "avatar",
     "copy-button",
@@ -9542,6 +9720,83 @@
    "usageExports": [
     "ChatMessageList",
     "ChatMessage"
+   ]
+  },
+  {
+   "axisGuidance": null,
+   "contract": {
+    "archetypes": [
+     {
+      "description": "In-flow containers and content surfaces that do not inherently manipulate state.",
+      "id": "surface",
+      "label": "Static content surfaces"
+     }
+    ],
+    "axes": [],
+    "exportName": "chatSourcesContract",
+    "requiredParts": [],
+    "slots": [
+     "chat-sources",
+     "chat-sources-trigger",
+     "chat-sources-content",
+     "chat-source",
+     "chat-source-icon",
+     "chat-source-description"
+    ],
+    "source": "packages/ui-foundation/contracts/components/chat-sources.json",
+    "states": [
+     "closed",
+     "hover",
+     "open",
+     "focus-visible"
+    ],
+    "tokenSlots": []
+   },
+   "exports": {
+    "types": [
+     "ChatSourceProps",
+     "ChatSourcesProps"
+    ],
+    "values": [
+     "ChatSource",
+     "ChatSources"
+    ]
+   },
+   "group": {
+    "id": "content-and-surfaces",
+    "title": "Content and surfaces"
+   },
+   "guidance": [
+    "Put it under the reply, next to ChatSteps, closed by default with a label that counts the sources. Map each `source` part from @atom63/agent to a ChatSource: a page by `href` (its host shows under the title), a document with no `href` as text with your own `description`.",
+    "Keep product data and fetching outside the presentational component.",
+    "Test long, empty, and narrow content before adding local layout overrides."
+   ],
+   "importPath": "@atom63/ui-react",
+   "label": "Chat Sources",
+   "markdown": "# Chat Sources\n\nLists the sources an assistant reply drew on, folded under one trigger that counts them.\n\n**Status:** Preview\n\n## Preview\n\nThe live documentation page renders the `Playground` story maintained with the component.\n\n## Guidance\n\n- Put it under the reply, next to ChatSteps, closed by default with a label that counts the sources. Map each `source` part from @atom63/agent to a ChatSource: a page by `href` (its host shows under the title), a document with no `href` as text with your own `description`.\n- Keep product data and fetching outside the presentational component.\n- Test long, empty, and narrow content before adding local layout overrides.\n\n## Usage\n\n```tsx\nimport { ChatSources, ChatSource } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `ChatSource`, `ChatSources`\n\n**Types:** `ChatSourceProps`, `ChatSourcesProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/chat-sources.json` (`chatSourcesContract` in `@atom63/ui-foundation`).\n\n**Slots:** `chat-sources`, `chat-sources-trigger`, `chat-sources-content`, `chat-source`, `chat-source-icon`, `chat-source-description`\n\n**States:** `closed`, `hover`, `open`, `focus-visible`\n\n**Visual archetype:** Static content surfaces — In-flow containers and content surfaces that do not inherently manipulate state.\n\n## Related components\n\n- [Chat Steps](/components/chat-steps)\n- [Chat Message](/components/chat-message)\n- [Destination Link](/components/destination-link)\n",
+   "related": [
+    "chat-steps",
+    "chat-message",
+    "destination-link"
+   ],
+   "route": "/components/chat-sources",
+   "slug": "chat-sources",
+   "status": "preview",
+   "stories": {
+    "file": "packages/ui-react/src/components/chat-sources/chat-sources.stories.tsx",
+    "names": [
+     "Playground",
+     "UnderAnswer",
+     "RightToLeft",
+     "Themes"
+    ],
+    "source": "import { ChatMessage, ChatSource, ChatSources } from '@atom63/ui-react'\nimport '@atom63/ui-react/styles.css'\nimport type { Meta, StoryObj } from '@storybook/react-vite'\nimport { BookOpen } from 'lucide-react'\n\nimport { ThemeMatrix } from '../story-probes'\n\nconst meta = {\n  title: 'UI React/ChatSources',\n  component: ChatSources,\n  args: { defaultOpen: true, label: 'Used 4 sources' },\n  decorators: [\n    Story => (\n      <div style={{ maxWidth: 520 }}>\n        <Story />\n      </div>\n    ),\n  ],\n} satisfies Meta<typeof ChatSources>\n\nexport default meta\ntype Story = StoryObj<typeof meta>\n\nconst sources = (\n  <>\n    <ChatSource href=\"https://system.atom63.io/docs/tokens\" title=\"Tokens: the four axes\" />\n    <ChatSource\n      href=\"https://www.w3.org/TR/css-color-5/#color-mix\"\n      title=\"CSS Color 5: color-mix()\"\n    />\n    <ChatSource\n      href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/oklch\"\n      title=\"oklch() on MDN\"\n    />\n    <ChatSource description=\"PDF, 12 pages\" title=\"Brand colour study, March\" />\n  </>\n)\n\nexport const Playground: Story = {\n  render: args => <ChatSources {...args}>{sources}</ChatSources>,\n}\n\n/* Closed under the answer; the reader opens it to check a claim. */\nexport const UnderAnswer: Story = {\n  render: () => (\n    <ChatMessage from=\"assistant\">\n      <p>\n        Mixing in oklch keeps the lightness steps even, so a 20% tint of a brand colour reads as\n        light in every hue.\n      </p>\n      <ChatSources icon={<BookOpen />} label=\"Used 4 sources\">\n        {sources}\n      </ChatSources>\n    </ChatMessage>\n  ),\n}\n\nexport const RightToLeft: Story = {\n  render: () => (\n    <div dir=\"rtl\" lang=\"ar\">\n      <ChatSources defaultOpen label=\"مصدران\">\n        <ChatSource href=\"https://example.com/a\" title=\"دليل الألوان\" />\n        <ChatSource description=\"PDF\" title=\"تقرير الربع الثالث\" />\n      </ChatSources>\n    </div>\n  ),\n}\n\nexport const Themes: Story = {\n  render: () => (\n    <ThemeMatrix>\n      <ChatSources defaultOpen label=\"Used 4 sources\">\n        {sources}\n      </ChatSources>\n    </ThemeMatrix>\n  ),\n}\n"
+   },
+   "summary": "Lists the sources an assistant reply drew on, folded under one trigger that counts them.",
+   "usage": "Put it under the reply, next to ChatSteps, closed by default with a label that counts the sources. Map each `source` part from @atom63/agent to a ChatSource: a page by `href` (its host shows under the title), a document with no `href` as text with your own `description`.",
+   "usageExports": [
+    "ChatSources",
+    "ChatSource"
    ]
   },
   {

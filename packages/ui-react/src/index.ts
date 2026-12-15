@@ -147,12 +147,18 @@ export type {
   CarouselPreviousProps,
   CarouselProps,
 } from './components/carousel'
+export { ChatApproval } from './components/chat-approval'
+export type { ChatApprovalProps } from './components/chat-approval'
+export { ChatAttachment, ChatAttachments } from './components/chat-attachment'
+export type { ChatAttachmentProps, ChatAttachmentsProps } from './components/chat-attachment'
 export { ChatComposer } from './components/chat-composer'
 export type { ChatComposerProps } from './components/chat-composer'
 export { ChatConversation, useChatAutoScroll } from './components/chat-conversation'
 export type { ChatAutoScroll, ChatConversationProps } from './components/chat-conversation'
 export { ChatMessage, ChatMessageList } from './components/chat-message'
 export type { ChatMessageListProps, ChatMessageProps } from './components/chat-message'
+export { ChatSource, ChatSources } from './components/chat-sources'
+export type { ChatSourceProps, ChatSourcesProps } from './components/chat-sources'
 export { ChatStep, ChatSteps } from './components/chat-steps'
 export type { ChatStepProps, ChatStepsProps } from './components/chat-steps'
 export { ChatSuggestions } from './components/chat-suggestions'

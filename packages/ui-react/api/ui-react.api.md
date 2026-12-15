@@ -46,6 +46,7 @@ import { CardTitleSize } from '@atom63/ui-foundation';
 import { CardVariant } from '@atom63/ui-foundation';
 import { CarouselDotShape } from '@atom63/ui-foundation';
 import { CarouselDotTone } from '@atom63/ui-foundation';
+import { ChatApprovalStatus } from '@atom63/ui-foundation';
 import { ChatComposerLayout } from '@atom63/ui-foundation';
 import { ChatComposerStatus } from '@atom63/ui-foundation';
 import { ChatMessageAppearance } from '@atom63/ui-foundation';
@@ -818,6 +819,43 @@ export type CarouselProps = {
 };
 
 // @public (undocumented)
+export function ChatApproval(input: ChatApprovalProps): React$1.ReactElement;
+
+// @public (undocumented)
+export type ChatApprovalProps = Omit<React$1.ComponentProps<'div'>, 'title'> & {
+    allowLabel?: string;
+    children?: React$1.ReactNode;
+    denyLabel?: string;
+    icon?: React$1.ReactNode;
+    onAllow?: () => void;
+    onDeny?: () => void;
+    resultLabel?: React$1.ReactNode;
+    status?: ChatApprovalStatus;
+    title: React$1.ReactNode;
+};
+
+// @public (undocumented)
+export function ChatAttachment(input: ChatAttachmentProps): React$1.ReactElement;
+
+// @public (undocumented)
+export type ChatAttachmentProps = Omit<React$1.ComponentProps<'li'>, 'title'> & {
+    busy?: boolean;
+    description?: React$1.ReactNode;
+    filename: string;
+    icon?: React$1.ReactNode;
+    mediaType: string;
+    onRemove?: () => void;
+    removeLabel?: string;
+    url?: string;
+};
+
+// @public (undocumented)
+export function ChatAttachments(input: ChatAttachmentsProps): React$1.ReactElement;
+
+// @public (undocumented)
+export type ChatAttachmentsProps = React$1.ComponentProps<'ul'>;
+
+// @public (undocumented)
 export interface ChatAutoScroll {
     following: boolean;
     scrollToLatest: (behavior?: ScrollBehavior) => void;
@@ -876,12 +914,35 @@ export type ChatMessageListProps = React$1.ComponentProps<'div'>;
 export type ChatMessageProps = React$1.ComponentProps<'article'> & {
     from: ChatMessageRole;
     actions?: React$1.ReactNode;
+    attachments?: React$1.ReactNode;
     appearance?: ChatMessageAppearance;
     avatar?: React$1.ReactNode;
     error?: React$1.ReactNode;
     errorIcon?: React$1.ReactNode;
     label?: string;
     streaming?: boolean;
+};
+
+// @public (undocumented)
+export function ChatSource(input: ChatSourceProps): React$1.ReactElement;
+
+// @public (undocumented)
+export type ChatSourceProps = Omit<React$1.ComponentProps<'a'>, 'title'> & {
+    description?: React$1.ReactNode;
+    href?: string;
+    icon?: React$1.ReactNode;
+    title: React$1.ReactNode;
+};
+
+// @public (undocumented)
+export function ChatSources(input: ChatSourcesProps): React$1.ReactElement;
+
+// @public (undocumented)
+export type ChatSourcesProps = Omit<CollapsibleProps, 'children' | 'className'> & {
+    children?: React$1.ReactNode;
+    className?: string;
+    icon?: React$1.ReactNode;
+    label: React$1.ReactNode;
 };
 
 // @public (undocumented)

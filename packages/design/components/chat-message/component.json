@@ -16,8 +16,12 @@
       "presence": "optional"
     },
     "body": {
-      "role": "The column that holds the content, the error and the actions.",
+      "role": "The column that holds the attachments, the content, the error and the actions.",
       "presence": "always"
+    },
+    "attachments": {
+      "role": "Files sent with the turn, as ChatAttachments: above the content, outside the bubble, on the turn’s side.",
+      "presence": "optional"
     },
     "content": {
       "role": "The turn’s text or rendered markdown, in a bubble or plain.",
@@ -60,7 +64,8 @@
       "outcomes": [
         "role-sets-side-and-appearance",
         "optional-parts-render-only-when-given",
-        "names-the-speaker"
+        "names-the-speaker",
+        "attachments-lead-the-turn"
       ]
     },
     "stream": {
@@ -129,6 +134,17 @@
           "name": "marks a streaming reply busy and takes a custom label"
         }
       ]
+    },
+    "attachments-lead-the-turn": {
+      "kind": "shared",
+      "description": "Files sent with a turn come before its content, outside the bubble.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-message/chat-message.test.tsx",
+          "name": "draws attachments before the content, outside the bubble"
+        }
+      ]
     }
   },
   "motion": "none",
@@ -143,6 +159,7 @@
         "chat-message",
         "chat-message-avatar",
         "chat-message-body",
+        "chat-message-attachments",
         "chat-message-content",
         "chat-message-error",
         "chat-message-actions"

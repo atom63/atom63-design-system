@@ -82,6 +82,18 @@
   color: var(--a63-status-danger);
 }
 
+.a63-ChatMessage-attachments {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-inline-size: 100%;
+}
+
+/* The person's files sit on their side, like their bubble. */
+.a63-ChatMessage[data-role='user'] .a63-ChatMessage-attachments :where(.a63-ChatAttachments) {
+  justify-content: flex-end;
+}
+
 .a63-ChatMessage-actions {
   display: flex;
   flex-wrap: wrap;
@@ -104,6 +116,11 @@
 /* The body: a tight step between the content, the error and the actions. */
 .a63-ChatMessage .a63-ChatMessage-body {
   gap: var(--a63-space-1);
+}
+
+/* The attachments: an item step from the content, the body’s tight step and a tight step more, so the files read as the turn’s and apart from its text. */
+.a63-ChatMessage .a63-ChatMessage-attachments {
+  margin-block-end: var(--a63-space-1);
 }
 
 /* A bubble: the bubble’s padding and radius around the content. */

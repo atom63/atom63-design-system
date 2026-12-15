@@ -1,0 +1,29 @@
+{
+  "$schema": "../schema/component-intent.schema.json",
+  "component": "chat-attachment",
+  "maturity": "preview",
+  "description": "A file sent with a message or waiting in a composer: a chip with a square preview, the file's name and type, and a remove button when the host can remove it. ChatAttachments lays chips out in a wrapping list.",
+  "lists": {
+    "slots": [
+      "chat-attachments",
+      "chat-attachment",
+      "chat-attachment-preview",
+      "chat-attachment-name",
+      "chat-attachment-description",
+      "chat-attachment-remove"
+    ],
+    "states": ["rest", "busy"],
+    "visualArchetypes": ["surface"]
+  },
+  "contract": {
+    "slots": {
+      "$ref": "#/lists/slots"
+    },
+    "states": {
+      "$ref": "#/lists/states"
+    },
+    "visualArchetypes": {
+      "$ref": "#/lists/visualArchetypes"
+    }
+  }
+}

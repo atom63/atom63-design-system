@@ -1,0 +1,106 @@
+/*
+ * ChatApproval — the SURFACE archetype inside an assistant reply. One boundary,
+ * the subtle border, around a request the width of a reply bubble, at the
+ * bubble's radius and inline padding so it lines up with the turns around it.
+ * The title reads in the primary text at a medium weight, the description and
+ * the result in the secondary text one type step down. Spacing follows the
+ * hierarchy: a tight step from the icon to the title, an item step between the
+ * rows, and Deny and Allow an item step apart on the trailing side. The
+ * allowed result's icon takes the success status; a denial stays secondary,
+ * because denying is a choice, not an error. Tokens only.
+ */
+
+.a63-ChatApproval {
+  --chat-approval-icon-size: var(--a63-control-icon-size-sm);
+
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--a63-space-2);
+  min-width: 0;
+  max-inline-size: min(100%, 36rem);
+  padding-block: var(--a63-space-3);
+  padding-inline: var(--a63-space-4);
+  border: var(--a63-control-border-width) solid var(--a63-border-subtle);
+  border-radius: var(--radius-2xl);
+  background-color: var(--a63-surface-panel);
+  color: var(--a63-text-primary);
+  font-size: var(--typography-base-font-size);
+  line-height: var(--typography-base-line-height);
+}
+
+.a63-ChatApproval-header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--a63-space-2);
+  min-width: 0;
+}
+
+.a63-ChatApproval-icon,
+.a63-ChatApproval-result-icon {
+  display: inline-flex;
+  flex: none;
+  inline-size: var(--chat-approval-icon-size);
+  block-size: var(--chat-approval-icon-size);
+  margin-block-start: calc((1lh - var(--chat-approval-icon-size)) / 2);
+  color: var(--a63-text-secondary);
+}
+
+.a63-ChatApproval-icon > svg,
+.a63-ChatApproval-result-icon > svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.a63-ChatApproval-title {
+  min-width: 0;
+  margin: 0;
+  font-weight: var(--font-weight-medium);
+  overflow-wrap: anywhere;
+}
+
+/* The description hangs under the title, past the icon. */
+.a63-ChatApproval-description {
+  min-width: 0;
+  padding-inline-start: calc(var(--chat-approval-icon-size) + var(--a63-space-2));
+  color: var(--a63-text-secondary);
+  font-size: var(--typography-sm-font-size);
+  line-height: var(--typography-sm-line-height);
+  overflow-wrap: anywhere;
+}
+
+.a63-ChatApproval-description > :first-child {
+  margin-block-start: 0;
+}
+
+.a63-ChatApproval-description > :last-child {
+  margin-block-end: 0;
+}
+
+.a63-ChatApproval-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--a63-space-2);
+}
+
+.a63-ChatApproval-result {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--a63-space-2);
+  margin: 0;
+  color: var(--a63-text-secondary);
+  font-size: var(--typography-sm-font-size);
+  line-height: var(--typography-sm-line-height);
+}
+
+.a63-ChatApproval-result:focus-visible {
+  outline: var(--a63-control-focus-ring-width) solid
+    var(--a63-control-focus-ring-color, var(--a63-focus-ring));
+  outline-offset: var(--a63-control-focus-ring-width);
+  border-radius: var(--a63-control-radius);
+}
+
+.a63-ChatApproval[data-status='allowed'] .a63-ChatApproval-result-icon {
+  color: var(--a63-status-success);
+}

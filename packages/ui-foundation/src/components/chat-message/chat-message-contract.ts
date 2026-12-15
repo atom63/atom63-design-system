@@ -15,6 +15,7 @@ export const chatMessageSlots = [
   'chat-message',
   'chat-message-avatar',
   'chat-message-body',
+  'chat-message-attachments',
   'chat-message-content',
   'chat-message-error',
   'chat-message-actions',
