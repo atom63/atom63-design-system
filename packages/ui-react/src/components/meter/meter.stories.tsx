@@ -21,7 +21,12 @@ type Story = StoryObj<typeof meta>
 
 /* A meter takes the width it is given; the stories cap it at a readable rail. */
 const column = { display: 'grid', gap: 16, maxWidth: 320, width: '100%' } as const
-const header = { alignItems: 'baseline', display: 'flex', justifyContent: 'space-between' } as const
+const header = {
+  alignItems: 'baseline',
+  display: 'flex',
+  gap: 'var(--a63-spacing-item)',
+  justifyContent: 'space-between',
+} as const
 
 function StorageMeter({ used, total }: { used: number; total: number }) {
   return (
@@ -53,7 +58,8 @@ export const Playground: Story = {
   ),
 }
 
-/* Levels a meter reports: a quota, a percentage formatted by the locale, a battery. */
+/* Levels a meter reports: a quota in its own unit, a share formatted by the locale, and
+   a battery, whose value text is the default: the share of the range as a percentage. */
 export const Levels: Story = {
   render: () => (
     <div style={column}>
@@ -70,7 +76,7 @@ export const Levels: Story = {
       <Meter value={12}>
         <div style={header}>
           <MeterLabel>Battery</MeterLabel>
-          <MeterValue tone="muted">{formatted => `${formatted}%`}</MeterValue>
+          <MeterValue tone="muted" />
         </div>
         <MeterTrack>
           <MeterIndicator />

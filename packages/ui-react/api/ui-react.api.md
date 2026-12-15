@@ -121,7 +121,6 @@ import { MenuToneAlias } from '@atom63/ui-foundation';
 import { MessageDeliveryState } from '@atom63/ui-foundation';
 import { MessageDirection } from '@atom63/ui-foundation';
 import { MessagePosition } from '@atom63/ui-foundation';
-import { MeterSize } from '@atom63/ui-foundation';
 import { Mode } from '@atom63/ui-foundation';
 import { NavigationMenu as NavigationMenu_2 } from '@base-ui/react/navigation-menu';
 import { NumberField as NumberField_2 } from '@base-ui/react/number-field';
@@ -213,6 +212,7 @@ import { ToggleGroup as ToggleGroup_2 } from '@base-ui/react/toggle-group';
 import { ToggleGroupVariant } from '@atom63/ui-foundation';
 import { ToggleSize } from '@atom63/ui-foundation';
 import { ToggleTone } from '@atom63/ui-foundation';
+import { ToolbarSize } from '@atom63/ui-foundation';
 import { Tooltip as TooltipPrimitive } from '@base-ui/react/tooltip';
 import { UIEnvironment } from '@atom63/ui-foundation';
 import useEmblaCarousel from 'embla-carousel-react';
@@ -2254,14 +2254,6 @@ export type MessageProps = Omit<React$1.ComponentProps<'article'>, 'children'> &
     statusLabels?: Partial<Record<MessageDeliveryState, string>>;
 };
 
-// @public (undocumented)
-export function Meter(input: MeterProps): React$1.ReactElement;
-
-// @public (undocumented)
-export type MeterProps = React$1.ComponentProps<'div'> & {
-    size?: MeterSize;
-};
-
 export { Mode }
 
 // @public (undocumented)
@@ -3440,6 +3432,14 @@ export type ToggleProps = Omit<Toggle_2.Props, 'className'> & {
     className?: string;
     size?: ToggleSize;
     tone?: ToggleTone;
+};
+
+// @public (undocumented)
+export function Toolbar(input: ToolbarProps): React$1.ReactElement;
+
+// @public (undocumented)
+export type ToolbarProps = React$1.ComponentProps<'div'> & {
+    size?: ToolbarSize;
 };
 
 // @public (undocumented)
