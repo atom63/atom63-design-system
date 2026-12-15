@@ -16,6 +16,7 @@ import {
   componentReferenceMarkdown,
   isComponentDocSlug,
 } from '../src/lib/component-docs'
+import type { ComponentSpecSource } from '../src/lib/component-spec'
 import {
   areaForSlug,
   areaSectionSlugs,
@@ -159,6 +160,25 @@ export async function readUiReactIndexSource(pagesDir: string): Promise<string> 
   return sources.join('\n')
 }
 
+/** A component's design spec, read from packages/design (the page reads the same file through Vite). */
+async function readComponentSpec(
+  pagesDir: string,
+  componentSlug: string
+): Promise<ComponentSpecSource | undefined> {
+  const specPath = path.resolve(
+    pagesDir,
+    '../../../../packages/design/components',
+    componentSlug,
+    'component.json'
+  )
+  try {
+    return JSON.parse(await fs.readFile(specPath, 'utf8')) as ComponentSpecSource
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return undefined
+    throw error
+  }
+}
+
 export async function readEntryMarkdown(
   pagesDir: string,
   entry: DocEntry,
@@ -169,7 +189,11 @@ export async function readEntryMarkdown(
   }
 
   if (entry.componentSlug) {
-    return componentDocMarkdown(entry.componentSlug, uiReactIndexSource)
+    return componentDocMarkdown(
+      entry.componentSlug,
+      uiReactIndexSource,
+      await readComponentSpec(pagesDir, entry.componentSlug)
+    )
   }
 
   const source = await fs.readFile(path.join(pagesDir, `${entry.slug}.mdx`), 'utf8')
@@ -189,7 +213,11 @@ export async function readEntryMarkdown(
     item => componentDocSlug(item.slug) === entry.slug
   )?.slug
   const reference = componentSlug
-    ? componentReferenceMarkdown(componentSlug, uiReactIndexSource)
+    ? componentReferenceMarkdown(
+        componentSlug,
+        uiReactIndexSource,
+        await readComponentSpec(pagesDir, componentSlug)
+      )
     : ''
   return reference ? `${markdown}\n\n${reference}` : markdown
 }

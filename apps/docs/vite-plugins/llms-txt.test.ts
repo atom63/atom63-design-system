@@ -75,6 +75,9 @@ describe('LLM documentation inventory', () => {
     expect(markdown).toContain(
       'Use it for an in-place action such as submitting, saving, confirming or changing state'
     )
+    // The design spec comes from packages/design through the file system, as the build reads it.
+    expect(markdown).toContain('## Design spec')
+    expect(markdown).toContain('| `loading` | Recipe |')
     expect(markdown).not.toContain('<ComponentGuidanceSection')
     expect(markdown).not.toContain('<ComponentUsage')
     expect(markdown).toContain('<Button variant="primary">Save changes</Button>')
