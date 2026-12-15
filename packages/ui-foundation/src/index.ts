@@ -960,6 +960,22 @@ export type {
   MessageVisualArchetype,
 } from './components/message/message-contract'
 export {
+  meterContract,
+  meterSlots,
+  meterStates,
+  meterTones,
+  meterValueTones,
+  meterVisualArchetypes,
+} from './components/meter/meter-contract'
+export type {
+  MeterContract,
+  MeterSlot,
+  MeterState,
+  MeterTone,
+  MeterValueTone,
+  MeterVisualArchetype,
+} from './components/meter/meter-contract'
+export {
   navigationMenuContract,
   navigationMenuSlots,
   navigationMenuStateAliases,

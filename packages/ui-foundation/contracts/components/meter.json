@@ -1,0 +1,55 @@
+{
+  "$schema": "../schema/component-intent.schema.json",
+  "component": "meter",
+  "maturity": "preview",
+  "lists": {
+    "states": ["measured"],
+    "tones": ["accent", "neutral"],
+    "valueTones": ["neutral", "muted"],
+    "slots": ["meter", "meter-label", "meter-track", "meter-indicator", "meter-value"],
+    "visualArchetypes": ["range"]
+  },
+  "contract": {
+    "slots": {
+      "$ref": "#/lists/slots"
+    },
+    "defaultTone": "neutral",
+    "defaultValueTone": "neutral",
+    "states": {
+      "$ref": "#/lists/states"
+    },
+    "visualArchetypes": {
+      "$ref": "#/lists/visualArchetypes"
+    },
+    "tones": {
+      "$ref": "#/lists/tones"
+    },
+    "valueTones": {
+      "$ref": "#/lists/valueTones"
+    }
+  },
+  "intent": {
+    "description": "What a meter is, independent of any platform: the colour of its indicator.",
+    "axes": {
+      "tone": ["accent", "neutral"]
+    },
+    "platforms": {
+      "web": {
+        "props": {
+          "tone": {
+            "list": "tones",
+            "map": {
+              "accent": {
+                "tone": "accent"
+              },
+              "neutral": {
+                "tone": "neutral"
+              }
+            },
+            "extensions": {}
+          }
+        }
+      }
+    }
+  }
+}

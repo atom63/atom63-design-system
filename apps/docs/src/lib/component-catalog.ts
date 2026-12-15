@@ -528,6 +528,14 @@ const componentDefinitions: Record<string, ComponentDefinition> = {
       'Wrap the thread in MessageList (a named log region). Pass direction (incoming or outgoing), position in the run of one sender (single, first, middle, last), time and, for your own messages, status. Use MessageEvent for calls and dates, Avatar ring for stories, and ChatMessage instead for an AI assistant.',
     usageExports: ['Message', 'MessageList', 'MessageEvent'],
   },
+  meter: {
+    relatedSlugs: ['progress', 'slider', 'stat'],
+    summary:
+      'Meter shows a measured amount within a known range, such as storage used or a quota, as a filled track.',
+    usage:
+      'Use Meter for a quantity that sits at a level, not one that advances to done; give it a label and let the value text say the amount in the unit people read.',
+    usageExports: ['Meter', 'MeterLabel', 'MeterValue', 'MeterTrack', 'MeterIndicator'],
+  },
   'navigation-menu': {
     relatedSlugs: ['menubar', 'breadcrumb', 'dropdown-menu'],
     summary: 'Navigation Menu composes site links with optional positioned navigation panels.',
@@ -895,6 +903,7 @@ const storyExportOverrides: Record<string, string> = {
   command: 'Inline',
   'destination-link': 'Internal',
   'load-more-trigger': 'States',
+  meter: 'Levels',
   progress: 'WithLabelAndValue',
   resizable: 'Horizontal',
   sidebar: 'DocsPreview',
@@ -1054,6 +1063,7 @@ export const componentCatalogGroups = [
       'kbd',
       'load-more-trigger',
       'marquee',
+      'meter',
       'progress',
       'progressive-blur',
       'resizable',

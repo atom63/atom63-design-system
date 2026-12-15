@@ -373,6 +373,12 @@
      "messageSlots",
      "messageStates",
      "messageVisualArchetypes",
+     "meterContract",
+     "meterSlots",
+     "meterStates",
+     "meterTones",
+     "meterValueTones",
+     "meterVisualArchetypes",
      "modes",
      "navigationMenuContract",
      "navigationMenuSlots",
@@ -943,6 +949,12 @@
      "Message",
      "MessageEvent",
      "MessageList",
+     "Meter",
+     "MeterIndicator",
+     "MeterLabel",
+     "MeterPrimitive",
+     "MeterTrack",
+     "MeterValue",
      "NavigationMenu",
      "NavigationMenuContent",
      "NavigationMenuIndicator",
@@ -12151,6 +12163,103 @@
    "usage": "Use it only for non-essential repeated content and preserve the reduced-motion behavior. It pauses on hover and focus and renders a pause toggle (WCAG 2.2.2); if you pass `paused`, the toggle is not rendered and you provide the control.",
    "usageExports": [
     "Marquee"
+   ]
+  },
+  {
+   "axisGuidance": null,
+   "contract": {
+    "archetypes": [
+     {
+      "description": "Controls or indicators that represent a value along a rail.",
+      "id": "range",
+      "label": "Range and track controls"
+     }
+    ],
+    "axes": [
+     {
+      "name": "tones",
+      "values": [
+       "accent",
+       "neutral"
+      ],
+      "default": "neutral"
+     },
+     {
+      "name": "valueTones",
+      "values": [
+       "neutral",
+       "muted"
+      ],
+      "default": "neutral"
+     }
+    ],
+    "exportName": "meterContract",
+    "requiredParts": [],
+    "slots": [
+     "meter",
+     "meter-label",
+     "meter-track",
+     "meter-indicator",
+     "meter-value"
+    ],
+    "source": "packages/ui-foundation/contracts/components/meter.json",
+    "states": [
+     "measured"
+    ],
+    "tokenSlots": []
+   },
+   "exports": {
+    "types": [
+     "MeterProps",
+     "MeterValueProps"
+    ],
+    "values": [
+     "Meter",
+     "MeterIndicator",
+     "MeterLabel",
+     "MeterPrimitive",
+     "MeterTrack",
+     "MeterValue"
+    ]
+   },
+   "group": {
+    "id": "feedback-and-utilities",
+    "title": "Feedback and utilities"
+   },
+   "guidance": [
+    "Use Meter for a quantity that sits at a level, not one that advances to done; give it a label and let the value text say the amount in the unit people read.",
+    "Keep the utility’s semantic purpose explicit instead of relying on visual treatment alone.",
+    "For animated or transient members, preserve reduced-motion behavior and surrounding layout."
+   ],
+   "importPath": "@atom63/ui-react",
+   "label": "Meter",
+   "markdown": "# Meter\n\nMeter shows a measured amount within a known range, such as storage used or a quota, as a filled track.\n\n**Status:** Preview\n\n## Preview\n\nThe live documentation page renders the `Levels` story maintained with the component.\n\n## Guidance\n\n- Use Meter for a quantity that sits at a level, not one that advances to done; give it a label and let the value text say the amount in the unit people read.\n- Keep the utility’s semantic purpose explicit instead of relying on visual treatment alone.\n- For animated or transient members, preserve reduced-motion behavior and surrounding layout.\n\n## Usage\n\n```tsx\nimport { Meter, MeterLabel, MeterValue, MeterTrack, MeterIndicator } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `Meter`, `MeterIndicator`, `MeterLabel`, `MeterPrimitive`, `MeterTrack`, `MeterValue`\n\n**Types:** `MeterProps`, `MeterValueProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/meter.json` (`meterContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `tones` | `accent`, `neutral` | `neutral` |\n| `valueTones` | `neutral`, `muted` | `neutral` |\n\n**Slots:** `meter`, `meter-label`, `meter-track`, `meter-indicator`, `meter-value`\n\n**States:** `measured`\n\n**Visual archetype:** Range and track controls — Controls or indicators that represent a value along a rail.\n\n## Related components\n\n- [Progress](/components/progress)\n- [Slider](/components/slider)\n- [Stat](/components/stat)\n",
+   "related": [
+    "progress",
+    "slider",
+    "stat"
+   ],
+   "route": "/components/meter",
+   "slug": "meter",
+   "status": "preview",
+   "stories": {
+    "file": "packages/ui-react/src/components/meter/meter.stories.tsx",
+    "names": [
+     "Levels",
+     "Tones",
+     "Themes",
+     "ContractMetadata"
+    ],
+    "source": "import { meterContract, type MeterValueTone, meterTones, themes } from '@atom63/ui-foundation'\nimport {\n  Meter,\n  MeterIndicator,\n  MeterLabel,\n  MeterTrack,\n  MeterValue,\n  UIProvider,\n} from '@atom63/ui-react'\nimport '@atom63/ui-react/styles.css'\nimport type { Meta, StoryObj } from '@storybook/react-vite'\nimport type { ComponentProps } from 'react'\n\nconst meta = {\n  title: 'UI React/Meter',\n  component: Meter,\n  args: { value: 38, max: 50 },\n} satisfies Meta<typeof Meter>\n\nexport default meta\ntype Story = StoryObj<typeof meta>\n\n/* A meter takes the width it is given; the stories cap it at a readable rail. */\nconst column = { display: 'grid', gap: 16, maxWidth: 320, width: '100%' } as const\nconst header = {\n  alignItems: 'baseline',\n  display: 'flex',\n  gap: 'var(--a63-spacing-item)',\n  justifyContent: 'space-between',\n} as const\n\nfunction StorageMeter({ used, total }: { used: number; total: number }) {\n  return (\n    <Meter getAriaValueText={() => `${used} of ${total} GB`} max={total} value={used}>\n      <div style={header}>\n        <MeterLabel>Storage</MeterLabel>\n        <MeterValue tone=\"muted\">{() => `${used} of ${total} GB`}</MeterValue>\n      </div>\n      <MeterTrack>\n        <MeterIndicator />\n      </MeterTrack>\n    </Meter>\n  )\n}\n\n/** The Meter's props, plus the tone the Playground passes to its value readout. */\ntype MeterPlaygroundArgs = ComponentProps<typeof Meter> & { valueTone?: MeterValueTone }\n\nexport const Playground: StoryObj<Meta<MeterPlaygroundArgs>> = {\n  args: { value: 38, max: 50, valueTone: 'muted' },\n  render: ({ valueTone, ...args }) => (\n    <div style={column}>\n      <Meter {...args}>\n        <div style={header}>\n          <MeterLabel>Storage</MeterLabel>\n          <MeterValue tone={valueTone}>{() => `${args.value} of ${args.max ?? 100} GB`}</MeterValue>\n        </div>\n        <MeterTrack>\n          <MeterIndicator />\n        </MeterTrack>\n      </Meter>\n    </div>\n  ),\n}\n\n/* Levels a meter reports: a quota in its own unit, a share formatted by the locale, and\n   a battery, whose value text is the default: the share of the range as a percentage. */\nexport const Levels: Story = {\n  render: () => (\n    <div style={column}>\n      <StorageMeter total={50} used={38} />\n      <Meter format={{ style: 'percent' }} max={1} value={0.72}>\n        <div style={header}>\n          <MeterLabel>Monthly tokens</MeterLabel>\n          <MeterValue tone=\"muted\" />\n        </div>\n        <MeterTrack>\n          <MeterIndicator />\n        </MeterTrack>\n      </Meter>\n      <Meter value={12}>\n        <div style={header}>\n          <MeterLabel>Battery</MeterLabel>\n          <MeterValue tone=\"muted\" />\n        </div>\n        <MeterTrack>\n          <MeterIndicator />\n        </MeterTrack>\n      </Meter>\n    </div>\n  ),\n}\n\n/* tone sets the indicator: neutral (the default) is the primary text colour on a muted\n   track, accent is the brand primary, for a meter that is one of the view's accent cues. */\nexport const Tones: Story = {\n  render: () => (\n    <div style={column}>\n      {meterTones.map(tone => (\n        <Meter aria-label={`${tone} tone`} key={tone} tone={tone} value={60} />\n      ))}\n    </div>\n  ),\n}\n\nexport const Themes: Story = {\n  render: () => (\n    <div style={{ display: 'grid', gap: 12 }}>\n      {themes.map(theme =>\n        (['light', 'dark'] as const).map(mode => (\n          <UIProvider key={`${theme}-${mode}`} mode={mode} theme={theme}>\n            <div\n              style={{\n                background: 'var(--a63-surface-panel)',\n                borderRadius: 'var(--a63-surface-radius, var(--radius-lg))',\n                color: 'var(--a63-text-primary)',\n                display: 'grid',\n                gap: 8,\n                padding: '0.75rem',\n              }}\n            >\n              <span style={{ color: 'var(--a63-text-secondary)', fontSize: 12 }}>\n                {theme} / {mode}\n              </span>\n              <div style={column}>\n                <StorageMeter total={50} used={38} />\n              </div>\n            </div>\n          </UIProvider>\n        ))\n      )}\n    </div>\n  ),\n}\n\nexport const ContractMetadata: Story = {\n  render: () => (\n    <pre style={{ fontSize: 12, margin: 0, whiteSpace: 'pre-wrap' }}>\n      {JSON.stringify(meterContract, null, 2)}\n    </pre>\n  ),\n}\n"
+   },
+   "summary": "Meter shows a measured amount within a known range, such as storage used or a quota, as a filled track.",
+   "usage": "Use Meter for a quantity that sits at a level, not one that advances to done; give it a label and let the value text say the amount in the unit people read.",
+   "usageExports": [
+    "Meter",
+    "MeterLabel",
+    "MeterValue",
+    "MeterTrack",
+    "MeterIndicator"
    ]
   },
   {
