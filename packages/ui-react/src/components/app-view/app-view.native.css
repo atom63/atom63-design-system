@@ -11,9 +11,9 @@
  */
 
 .a63-AppView {
-  --a63-app-view-inset-top: var(--a63-safe-area-top, env(safe-area-inset-top, 0px));
-  --a63-app-view-inset-bottom: var(--a63-safe-area-bottom, env(safe-area-inset-bottom, 0px));
-  --a63-app-view-inset-inline: max(
+  --app-view-inset-top: var(--a63-safe-area-top, env(safe-area-inset-top, 0px));
+  --app-view-inset-bottom: var(--a63-safe-area-bottom, env(safe-area-inset-bottom, 0px));
+  --app-view-inset-inline: max(
     var(--a63-safe-area-left, env(safe-area-inset-left, 0px)),
     var(--a63-safe-area-right, env(safe-area-inset-right, 0px))
   );
@@ -22,7 +22,7 @@
   display: flex;
   flex-direction: column;
   block-size: 100dvh;
-  padding-inline: var(--a63-app-view-inset-inline);
+  padding-inline: var(--app-view-inset-inline);
   overflow: hidden;
 }
 
@@ -35,7 +35,7 @@
 .a63-AppView [data-slot='app-view-top-bar'] {
   display: flex;
   align-items: center;
-  padding-block-start: var(--a63-app-view-inset-top);
+  padding-block-start: var(--app-view-inset-top);
 }
 
 .a63-AppView > [data-slot='app-view-body'],
@@ -109,7 +109,7 @@
 .a63-AppView[data-bottom-inset='tab-bar'] > [data-slot='app-view-tab-bar'],
 .a63-AppView[data-bottom-inset='bottom-bar'] > [data-slot='app-view-bottom-bar'],
 .a63-AppView[data-bottom-inset='main'] [data-slot='app-view-main'] {
-  padding-block-end: var(--a63-app-view-inset-bottom);
+  padding-block-end: var(--app-view-inset-bottom);
 }
 
 /* Window: the side panel from md up, the tab bar below md only. */
@@ -201,32 +201,32 @@
 .a63-AppView[data-chrome='inset'] {
   --a63-app-view-column-gap: var(--a63-space-2);
 
-  padding-inline: max(var(--a63-space-2), var(--a63-app-view-inset-inline));
+  padding-inline: max(var(--a63-space-2), var(--app-view-inset-inline));
 }
 
 /* The tab bar runs to the window edges and the bottom. */
 .a63-AppView[data-chrome='inset'] > [data-slot='app-view-tab-bar'] {
-  margin-inline: calc(-1 * max(var(--a63-space-2), var(--a63-app-view-inset-inline)));
+  margin-inline: calc(-1 * max(var(--a63-space-2), var(--app-view-inset-inline)));
   margin-block-end: calc(-1 * var(--a63-space-2));
 }
 
 /* Flush (a flush window and every phone): the top bar is its height above the top inset. */
 .a63-AppView[data-chrome='flush'] [data-slot='app-view-top-bar'] {
-  min-block-size: calc(var(--app-view-top-bar-height) + var(--a63-app-view-inset-top));
+  min-block-size: calc(var(--app-view-top-bar-height) + var(--app-view-inset-top));
 }
 
 /* With the top bar over the main region only, the rail and panel run to the top edge. */
 .a63-AppView[data-chrome='flush'][data-top-bar-span='main'] [data-slot='app-view-rail'] {
-  padding-block-start: max(var(--a63-space-2), var(--a63-app-view-inset-top));
+  padding-block-start: max(var(--a63-space-2), var(--app-view-inset-top));
 }
 
 .a63-AppView[data-chrome='flush'][data-top-bar-span='main'] [data-slot='app-view-panel'] {
-  padding-block-start: var(--a63-app-view-inset-top);
+  padding-block-start: var(--app-view-inset-top);
 }
 
 .a63-AppView[data-chrome='flush'][data-bottom-inset='bottom-bar']
   > [data-slot='app-view-bottom-bar'] {
-  padding-block-end: max(var(--a63-space-2), var(--a63-app-view-inset-bottom));
+  padding-block-end: max(var(--a63-space-2), var(--app-view-inset-bottom));
 }
 
 /* @recipe: the generated recipe rules go here. */
