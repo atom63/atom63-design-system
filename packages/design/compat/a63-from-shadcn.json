@@ -1,0 +1,792 @@
+{
+  "$schema": "../schema/compat-bridge.schema.json",
+  "$description": "Reverse compat: --a63-* FROM shadcn (opt-in).\n\nThe INVERSE of compat/shadcn.css. For external shadcn apps that DON'T load the\n@atom63/styles foundation but render @atom63/ui-react components, this defines\nthe canonical --a63-* layer in terms of shadcn tokens those apps already\nprovide (--background/--card/--popover/--primary/…), plus flat defaults for\nthe tactile archetype tokens the DS foundation would otherwise supply.\n\nLoad this + `@atom63/ui-react/recipes.css` in a shadcn app to render DS\ncomponents with a clean, flat, shadcn-matching look. Import via\n`@atom63/styles/compat/a63-from-shadcn`; NOT part of the default bundle.",
+  "blocks": [
+    {
+      "selector": ":root",
+      "groups": [
+        {
+          "comment": "Semantic surfaces / text / border (from shadcn)",
+          "tokens": {
+            "--a63-surface-page": "var(--background)",
+            "--a63-surface-panel": "var(--card)",
+            "--a63-surface-overlay": "var(--popover)",
+            "--a63-surface-muted": "var(--muted)",
+            "--a63-surface-sidebar": "var(--sidebar, var(--muted))",
+            "--a63-surface-control": "var(--background)",
+            "--a63-surface-control-hover": "var(--accent)",
+            "--a63-text-primary": "var(--foreground)",
+            "--a63-text-secondary": "var(--muted-foreground)",
+            "--a63-text-tertiary": "var(--muted-foreground)",
+            "--a63-border-subtle": "var(--border)",
+            "--a63-border-control": "var(--input)",
+            "--a63-border-input": "var(--input)"
+          }
+        },
+        {
+          "comment": "Action / status",
+          "tokens": {
+            "--a63-action-primary": "var(--primary)",
+            "--a63-action-primary-foreground": "var(--primary-foreground)",
+            "--a63-action-primary-hover": "color-mix(in oklch, var(--primary) 90%, transparent)",
+            "--a63-action-danger": "var(--destructive)",
+            "--a63-action-danger-foreground": "var(--destructive-foreground, white)",
+            "--a63-action-danger-hover": "color-mix(in oklch, var(--destructive) 90%, transparent)",
+            "--a63-action-neutral": "var(--foreground)",
+            "--a63-action-neutral-foreground": "var(--background)",
+            "--a63-status-info": "var(--info, oklch(0.6 0.14 250))",
+            "--a63-status-info-foreground": "white",
+            "--a63-status-success": "var(--success, oklch(0.65 0.16 150))",
+            "--a63-status-success-foreground": "white",
+            "--a63-status-warning": "var(--warning, oklch(0.75 0.15 80))",
+            "--a63-status-warning-foreground": "white",
+            "--a63-status-danger": "var(--destructive)",
+            "--a63-status-danger-foreground": "var(--destructive-foreground, white)"
+          }
+        },
+        {
+          "comment": "How much of a status colour a status surface lays over its fill.",
+          "tokens": {
+            "--a63-status-tint": {
+              "from": "foundation"
+            }
+          }
+        },
+        {
+          "comment": "How much of a status colour a status surface mixes into its subtle border.",
+          "tokens": {
+            "--a63-status-edge": {
+              "from": "foundation"
+            }
+          }
+        },
+        {
+          "comment": "The mix scale: how much of a colour a mix takes, named by purpose (the foundation's values; tone wash and ink wash rise in .dark below).",
+          "tokens": {
+            "--a63-mix-edge-faint": {
+              "from": "foundation"
+            },
+            "--a63-mix-edge-soft": {
+              "from": "foundation"
+            },
+            "--a63-mix-fill-quiet": {
+              "from": "foundation"
+            },
+            "--a63-mix-focus-edge": {
+              "from": "foundation"
+            },
+            "--a63-mix-focus-soft": {
+              "from": "foundation"
+            },
+            "--a63-mix-ink-faint": {
+              "from": "foundation"
+            },
+            "--a63-mix-ink-lean": {
+              "from": "foundation"
+            },
+            "--a63-mix-ink-soft": {
+              "from": "foundation"
+            },
+            "--a63-mix-ink-wash": {
+              "from": "foundation"
+            },
+            "--a63-mix-media-edge": {
+              "from": "foundation"
+            },
+            "--a63-mix-media-plate": {
+              "from": "foundation"
+            },
+            "--a63-mix-media-shadow": {
+              "from": "foundation"
+            },
+            "--a63-mix-shadow": {
+              "from": "foundation"
+            },
+            "--a63-mix-shadow-faint": {
+              "from": "foundation"
+            },
+            "--a63-mix-state-active": {
+              "from": "foundation"
+            },
+            "--a63-mix-state-fade": {
+              "from": "foundation"
+            },
+            "--a63-mix-state-hover": {
+              "from": "foundation"
+            },
+            "--a63-mix-tone-edge": {
+              "from": "foundation"
+            },
+            "--a63-mix-tone-fill": {
+              "from": "foundation"
+            },
+            "--a63-mix-tone-fill-hover": {
+              "from": "foundation"
+            },
+            "--a63-mix-tone-mid": {
+              "from": "foundation"
+            },
+            "--a63-mix-tone-strong": {
+              "from": "foundation"
+            },
+            "--a63-mix-tone-wash": {
+              "from": "foundation"
+            },
+            "--a63-mix-veil": {
+              "from": "foundation"
+            },
+            "--a63-mix-veil-faint": {
+              "from": "foundation"
+            },
+            "--a63-mix-veil-strong": {
+              "from": "foundation"
+            },
+            "--a63-text-danger": "var(--destructive)",
+            "--a63-text-success": "var(--success, oklch(0.5 0.13 150))",
+            "--a63-border-danger": "var(--destructive)"
+          }
+        },
+        {
+          "comment": "Chart series (the Chart recipe) from shadcn's chart palette.",
+          "tokens": {
+            "--a63-chart-1": "var(--chart-1)",
+            "--a63-chart-2": "var(--chart-2)",
+            "--a63-chart-3": "var(--chart-3)",
+            "--a63-chart-4": "var(--chart-4)",
+            "--a63-chart-5": "var(--chart-5)",
+            "--a63-scrim": {
+              "from": "foundation"
+            }
+          }
+        },
+        {
+          "comment": "Shadow, media and on-media colors hold in every theme: the foundation's values.",
+          "tokens": {
+            "--a63-shadow-color": {
+              "from": "foundation"
+            },
+            "--a63-media-stage": {
+              "from": "foundation"
+            },
+            "--a63-media-scrim": {
+              "from": "foundation"
+            },
+            "--a63-on-media-foreground": {
+              "from": "foundation"
+            },
+            "--a63-on-media-surface": {
+              "from": "foundation"
+            },
+            "--a63-on-media-surface-strong": {
+              "from": "foundation"
+            },
+            "--a63-on-media-border": {
+              "from": "foundation"
+            },
+            "--a63-on-media-ring": {
+              "from": "foundation"
+            },
+            "--a63-on-media-veil": {
+              "from": "foundation"
+            },
+            "--a63-on-media-veil-strong": {
+              "from": "foundation"
+            },
+            "--a63-on-media-shadow": {
+              "from": "foundation"
+            },
+            "--a63-on-media-shadow-strong": {
+              "from": "foundation"
+            },
+            "--a63-on-category-foreground": {
+              "from": "foundation"
+            },
+            "--a63-focus-ring": "var(--ring)"
+          }
+        },
+        {
+          "comment": "Tactile archetype tokens → FLAT (shadcn has no bevel/gloss system)",
+          "tokens": {
+            "--a63-control-shadow": {
+              "from": "foundation"
+            },
+            "--a63-control-shadow-active": {
+              "from": "foundation"
+            },
+            "--a63-control-shadow-flat": {
+              "from": "foundation"
+            },
+            "--a63-control-gloss": {
+              "from": "foundation"
+            },
+            "--a63-control-highlight": "transparent",
+            "--a63-surface-shadow": "0 0 #0000",
+            "--a63-track-shadow": "0 0 #0000",
+            "--a63-field-shadow": "0 0 #0000",
+            "--a63-marker-shadow": {
+              "from": "foundation"
+            },
+            "--a63-overlay-shadow": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
+            "--a63-control-focus-ring-color": "var(--ring)",
+            "--a63-control-focus-ring-width": "2px",
+            "--a63-control-border-width": {
+              "from": "foundation"
+            }
+          }
+        },
+        {
+          "comment": "Geometry / type ramp (fixed, standard-control values)",
+          "tokens": {
+            "--a63-radius-control": "var(--radius, 0.5rem)",
+            "--a63-control-radius": "var(--radius, 0.5rem)",
+            "--a63-control-gap": "0.5rem",
+            "--a63-control-font-family": "inherit",
+            "--a63-control-font-weight": {
+              "from": "foundation"
+            },
+            "--a63-control-font-size-xs": "0.75rem",
+            "--a63-control-font-size-sm": "0.75rem",
+            "--a63-control-font-size-md": "0.875rem",
+            "--a63-control-font-size-lg": "1rem",
+            "--a63-control-font-size-xl": "1.125rem",
+            "--a63-control-height-xs": "1.5rem",
+            "--a63-control-height-sm": "2rem",
+            "--a63-control-height-md": "2.25rem",
+            "--a63-control-height-lg": "2.5rem",
+            "--a63-control-height-xl": "2.75rem",
+            "--a63-control-padding-inline-xs": "0.5rem",
+            "--a63-control-padding-inline-sm": "0.625rem",
+            "--a63-control-padding-inline-md": "0.75rem",
+            "--a63-control-padding-inline-lg": "0.875rem",
+            "--a63-control-padding-inline-xl": "1rem",
+            "--a63-control-min-size": {
+              "from": "foundation"
+            },
+            "--a63-control-min-size-lg": "var(--a63-control-min-size)",
+            "--a63-control-min-size-xl": "var(--a63-control-min-size)",
+            "--a63-control-min-target": "2.25rem",
+            "--a63-control-min-target-lg": "var(--a63-control-min-target)",
+            "--a63-control-min-target-xl": "var(--a63-control-min-target)",
+            "--a63-row-min-size": "var(--a63-control-min-size)",
+            "--a63-density-scale": {
+              "from": "foundation"
+            },
+            "--a63-editable-font-size-min": {
+              "from": "foundation"
+            },
+            "--a63-safe-area-top": {
+              "from": "foundation"
+            },
+            "--a63-safe-area-right": {
+              "from": "foundation"
+            },
+            "--a63-safe-area-bottom": {
+              "from": "foundation"
+            },
+            "--a63-safe-area-left": {
+              "from": "foundation"
+            },
+            "--a63-viewport-height": {
+              "from": "foundation"
+            }
+          }
+        },
+        {
+          "comment": "AppView scroll=\"document\" keeps its bars above the page at the sticky layer.",
+          "tokens": {
+            "--a63-layer-sticky": {
+              "from": "foundation"
+            },
+            "--a63-space-unit": "0.25rem",
+            "--a63-space-0": "0",
+            "--a63-space-1": "0.25rem",
+            "--a63-space-2": "0.5rem",
+            "--a63-space-3": "0.75rem",
+            "--a63-space-4": "1rem",
+            "--a63-space-5": "1.25rem",
+            "--a63-space-6": "1.5rem"
+          }
+        },
+        {
+          "comment": "Brand ramp → derive from --primary so DS brand-tinted bits read as accent.",
+          "tokens": {
+            "--a63-brand-500": "var(--primary)",
+            "--a63-brand-50": "color-mix(in oklch, var(--primary) 8%, var(--background))",
+            "--a63-brand-100": "color-mix(in oklch, var(--primary) 14%, var(--background))",
+            "--a63-brand-200": "color-mix(in oklch, var(--primary) 26%, var(--background))",
+            "--a63-brand-300": "color-mix(in oklch, var(--primary) 40%, var(--background))",
+            "--a63-brand-400": "color-mix(in oklch, var(--primary) 68%, var(--background))",
+            "--a63-brand-600": "color-mix(in oklch, var(--primary) 88%, black)",
+            "--a63-brand-700": "color-mix(in oklch, var(--primary) 74%, black)",
+            "--a63-brand-800": "color-mix(in oklch, var(--primary) 60%, black)",
+            "--a63-brand-900": "color-mix(in oklch, var(--primary) 46%, black)",
+            "--a63-brand-950": "color-mix(in oklch, var(--primary) 34%, black)"
+          }
+        },
+        {
+          "comment": "Every other token the ui-react recipes read without a fallback: recipes.test.ts fails when a recipe reads an --a63-* token this file does not define. Colors derive from shadcn variables, so they follow the host's light and dark mode; scales take the foundation's values.\n\nText, surface and selection roles.",
+          "tokens": {
+            "--a63-text-accent": "var(--primary)",
+            "--a63-surface-recessed": "var(--muted)",
+            "--a63-selected-background": "var(--a63-surface-muted)",
+            "--a63-selected-foreground": "var(--a63-text-primary)",
+            "--a63-selected-accent-background": "color-mix(in oklch, var(--primary) 12%, transparent)",
+            "--a63-selected-accent-foreground": "var(--a63-text-accent)",
+            "--a63-selection-thumb": {
+              "from": "foundation"
+            },
+            "--a63-alert-background": {
+              "from": "foundation"
+            },
+            "--a63-choice-card-checked-border": "color-mix(in oklch, var(--primary) 30%, transparent)",
+            "--a63-choice-card-checked-background": "color-mix(in oklch, var(--primary) 5%, transparent)",
+            "--a63-control-outline-background": "var(--background)",
+            "--a63-control-outline-hover-background": "color-mix(in oklab, var(--accent) 50%, transparent)",
+            "--a63-control-outline-hover-border": "var(--border)",
+            "--a63-skeleton-base": "var(--a63-surface-muted)",
+            "--a63-skeleton-highlight": "color-mix(in oklch, var(--background) 60%, transparent)"
+          }
+        },
+        {
+          "comment": "Disabled and subtle action / status roles. Subtle foregrounds mix the hue toward --foreground, so they darken in light mode and lighten in dark.",
+          "tokens": {
+            "--a63-action-disabled-background": "var(--a63-surface-muted)",
+            "--a63-action-disabled-border": "var(--a63-border-subtle)",
+            "--a63-action-disabled-foreground": "var(--muted-foreground)",
+            "--a63-action-disabled-opacity": {
+              "from": "foundation"
+            },
+            "--a63-action-danger-subtle": "color-mix(in oklab, var(--a63-action-danger) 14%, transparent)",
+            "--a63-action-danger-subtle-foreground": "color-mix(in oklch, var(--a63-action-danger) 75%, var(--foreground))",
+            "--a63-status-info-subtle": "color-mix(in oklab, var(--a63-status-info) 14%, transparent)",
+            "--a63-status-info-subtle-foreground": "color-mix(in oklch, var(--a63-status-info) 70%, var(--foreground))",
+            "--a63-status-success-subtle": "color-mix(in oklab, var(--a63-status-success) 14%, transparent)",
+            "--a63-status-success-subtle-foreground": "color-mix(in oklch, var(--a63-status-success) 65%, var(--foreground))",
+            "--a63-status-warning-subtle": "color-mix(in oklab, var(--a63-status-warning) 14%, transparent)",
+            "--a63-status-warning-subtle-foreground": "color-mix(in oklch, var(--a63-status-warning) 60%, var(--foreground))"
+          }
+        },
+        {
+          "comment": "Category palette: the foundation's 500 hues; -subtle washes and -subtle-foreground text derive from them as above.",
+          "tokens": {
+            "--a63-category-red": {
+              "from": "foundation"
+            },
+            "--a63-category-orange": {
+              "from": "foundation"
+            },
+            "--a63-category-amber": {
+              "from": "foundation"
+            },
+            "--a63-category-yellow": {
+              "from": "foundation"
+            },
+            "--a63-category-lime": {
+              "from": "foundation"
+            },
+            "--a63-category-green": {
+              "from": "foundation"
+            },
+            "--a63-category-emerald": {
+              "from": "foundation"
+            },
+            "--a63-category-teal": {
+              "from": "foundation"
+            },
+            "--a63-category-cyan": {
+              "from": "foundation"
+            },
+            "--a63-category-sky": {
+              "from": "foundation"
+            },
+            "--a63-category-blue": {
+              "from": "foundation"
+            },
+            "--a63-category-indigo": {
+              "from": "foundation"
+            },
+            "--a63-category-violet": {
+              "from": "foundation"
+            },
+            "--a63-category-purple": {
+              "from": "foundation"
+            },
+            "--a63-category-fuchsia": {
+              "from": "foundation"
+            },
+            "--a63-category-pink": {
+              "from": "foundation"
+            },
+            "--a63-category-rose": {
+              "from": "foundation"
+            },
+            "--a63-category-neutral": {
+              "from": "foundation"
+            },
+            "--a63-category-red-subtle": "color-mix(in oklab, var(--a63-category-red) 14%, transparent)",
+            "--a63-category-orange-subtle": "color-mix(in oklab, var(--a63-category-orange) 14%, transparent)",
+            "--a63-category-amber-subtle": "color-mix(in oklab, var(--a63-category-amber) 14%, transparent)",
+            "--a63-category-yellow-subtle": "color-mix(in oklab, var(--a63-category-yellow) 14%, transparent)",
+            "--a63-category-lime-subtle": "color-mix(in oklab, var(--a63-category-lime) 14%, transparent)",
+            "--a63-category-green-subtle": "color-mix(in oklab, var(--a63-category-green) 14%, transparent)",
+            "--a63-category-emerald-subtle": "color-mix(in oklab, var(--a63-category-emerald) 14%, transparent)",
+            "--a63-category-teal-subtle": "color-mix(in oklab, var(--a63-category-teal) 14%, transparent)",
+            "--a63-category-cyan-subtle": "color-mix(in oklab, var(--a63-category-cyan) 14%, transparent)",
+            "--a63-category-sky-subtle": "color-mix(in oklab, var(--a63-category-sky) 14%, transparent)",
+            "--a63-category-blue-subtle": "color-mix(in oklab, var(--a63-category-blue) 14%, transparent)",
+            "--a63-category-indigo-subtle": "color-mix(in oklab, var(--a63-category-indigo) 14%, transparent)",
+            "--a63-category-violet-subtle": "color-mix(in oklab, var(--a63-category-violet) 14%, transparent)",
+            "--a63-category-purple-subtle": "color-mix(in oklab, var(--a63-category-purple) 14%, transparent)",
+            "--a63-category-fuchsia-subtle": "color-mix(in oklab, var(--a63-category-fuchsia) 14%, transparent)",
+            "--a63-category-pink-subtle": "color-mix(in oklab, var(--a63-category-pink) 14%, transparent)",
+            "--a63-category-rose-subtle": "color-mix(in oklab, var(--a63-category-rose) 14%, transparent)",
+            "--a63-category-neutral-subtle": "color-mix(in oklab, var(--a63-category-neutral) 14%, transparent)",
+            "--a63-category-red-subtle-foreground": "color-mix(in oklch, var(--a63-category-red) 70%, var(--foreground))",
+            "--a63-category-orange-subtle-foreground": "color-mix(in oklch, var(--a63-category-orange) 60%, var(--foreground))",
+            "--a63-category-amber-subtle-foreground": "color-mix(in oklch, var(--a63-category-amber) 60%, var(--foreground))",
+            "--a63-category-yellow-subtle-foreground": "color-mix(in oklch, var(--a63-category-yellow) 55%, var(--foreground))",
+            "--a63-category-lime-subtle-foreground": "color-mix(in oklch, var(--a63-category-lime) 55%, var(--foreground))",
+            "--a63-category-green-subtle-foreground": "color-mix(in oklch, var(--a63-category-green) 60%, var(--foreground))",
+            "--a63-category-emerald-subtle-foreground": "color-mix(in oklch, var(--a63-category-emerald) 60%, var(--foreground))",
+            "--a63-category-teal-subtle-foreground": "color-mix(in oklch, var(--a63-category-teal) 60%, var(--foreground))",
+            "--a63-category-cyan-subtle-foreground": "color-mix(in oklch, var(--a63-category-cyan) 60%, var(--foreground))",
+            "--a63-category-sky-subtle-foreground": "color-mix(in oklch, var(--a63-category-sky) 65%, var(--foreground))",
+            "--a63-category-blue-subtle-foreground": "color-mix(in oklch, var(--a63-category-blue) 70%, var(--foreground))",
+            "--a63-category-indigo-subtle-foreground": "color-mix(in oklch, var(--a63-category-indigo) 70%, var(--foreground))",
+            "--a63-category-violet-subtle-foreground": "color-mix(in oklch, var(--a63-category-violet) 70%, var(--foreground))",
+            "--a63-category-purple-subtle-foreground": "color-mix(in oklch, var(--a63-category-purple) 70%, var(--foreground))",
+            "--a63-category-fuchsia-subtle-foreground": "color-mix(in oklch, var(--a63-category-fuchsia) 70%, var(--foreground))",
+            "--a63-category-pink-subtle-foreground": "color-mix(in oklch, var(--a63-category-pink) 70%, var(--foreground))",
+            "--a63-category-rose-subtle-foreground": "color-mix(in oklch, var(--a63-category-rose) 70%, var(--foreground))",
+            "--a63-category-neutral-subtle-foreground": "color-mix(in oklch, var(--a63-category-neutral) 60%, var(--foreground))"
+          }
+        },
+        {
+          "comment": "Flat surface and overlay archetype: no gloss, texture or backdrop blur.",
+          "tokens": {
+            "--a63-surface-backdrop": {
+              "from": "foundation"
+            },
+            "--a63-surface-gloss": {
+              "from": "foundation"
+            },
+            "--a63-surface-texture-image": {
+              "from": "foundation"
+            },
+            "--a63-surface-texture-blend": {
+              "from": "foundation"
+            },
+            "--a63-surface-border-style": {
+              "from": "foundation"
+            },
+            "--a63-surface-border-width": {
+              "from": "foundation"
+            },
+            "--a63-surface-raised-shadow": "var(--a63-overlay-shadow)",
+            "--a63-overlay-backdrop": {
+              "from": "foundation"
+            },
+            "--a63-overlay-gloss": {
+              "from": "foundation"
+            },
+            "--a63-overlay-texture-image": {
+              "from": "foundation"
+            },
+            "--a63-overlay-texture-blend": {
+              "from": "foundation"
+            },
+            "--a63-overlay-border-style": {
+              "from": "foundation"
+            },
+            "--a63-overlay-border-width": {
+              "from": "foundation"
+            },
+            "--a63-menu-highlight-gloss": {
+              "from": "foundation"
+            },
+            "--a63-menu-highlight-shadow": {
+              "from": "foundation"
+            },
+            "--a63-menu-disabled-opacity": {
+              "from": "foundation"
+            },
+            "--a63-trigger-open-shadow": {
+              "from": "foundation"
+            },
+            "--a63-trigger-focus-ring-width": "var(--a63-control-focus-ring-width)",
+            "--a63-trigger-feedback-duration": "var(--a63-control-feedback-duration)",
+            "--a63-trigger-feedback-ease": "var(--a63-control-feedback-ease)"
+          }
+        },
+        {
+          "comment": "Control details.",
+          "tokens": {
+            "--a63-control-text-shadow": {
+              "from": "foundation"
+            },
+            "--a63-control-shadow-tint": {
+              "from": "foundation"
+            },
+            "--a63-control-press-transform": {
+              "from": "foundation"
+            },
+            "--a63-control-feedback-duration": "var(--a63-motion-duration-fast)",
+            "--a63-control-feedback-ease": "var(--a63-motion-ease-standard)",
+            "--a63-control-icon-size-xs": {
+              "from": "foundation"
+            },
+            "--a63-control-icon-size-sm": {
+              "from": "foundation"
+            },
+            "--a63-control-icon-size-md": {
+              "from": "foundation"
+            },
+            "--a63-control-icon-size-lg": {
+              "from": "foundation"
+            },
+            "--a63-control-icon-size-xl": {
+              "from": "foundation"
+            },
+            "--a63-control-icon-only-size-xs": {
+              "from": "foundation"
+            },
+            "--a63-control-icon-only-size-sm": {
+              "from": "foundation"
+            },
+            "--a63-control-icon-only-size-md": {
+              "from": "foundation"
+            },
+            "--a63-control-icon-only-size-lg": {
+              "from": "foundation"
+            },
+            "--a63-control-icon-only-size-xl": {
+              "from": "foundation"
+            },
+            "--a63-switch-thumb-size": {
+              "from": "foundation"
+            },
+            "--a63-row-padding-block-xs": "var(--a63-space-2)",
+            "--a63-row-padding-block-sm": "var(--a63-space-3)",
+            "--a63-row-padding-block-md": "var(--a63-space-4)",
+            "--a63-inset-row-min-size": "calc(var(--a63-space-unit) * 13)"
+          }
+        },
+        {
+          "comment": "The inline padding between a page's content and the screen edge: 24px, the gutter of a PageTitle bar.",
+          "tokens": {
+            "--a63-page-gutter": "var(--a63-space-6)"
+          }
+        },
+        {
+          "comment": "The spacing hierarchy, read by the Steps recipe.",
+          "tokens": {
+            "--a63-spacing-tight": "var(--a63-space-1)",
+            "--a63-spacing-item": "var(--a63-space-2)"
+          }
+        },
+        {
+          "comment": "Space half steps, type and motion.",
+          "tokens": {
+            "--a63-space-0_5": "0.125rem",
+            "--a63-space-1_5": "0.375rem",
+            "--a63-space-2_5": "0.625rem",
+            "--a63-space-3_5": "0.875rem",
+            "--a63-font-app": "inherit"
+          }
+        },
+        {
+          "comment": "Body and subheadline: the row text of an Item (title and description).",
+          "tokens": {
+            "--a63-type-body-font-size": "0.875rem",
+            "--a63-type-subhead-font-size": "0.8125rem",
+            "--a63-type-subhead-line-height": "1.25rem"
+          }
+        },
+        {
+          "comment": "Title 1: the value of a Stat.",
+          "tokens": {
+            "--a63-type-title-1-font-size": "1.75rem",
+            "--a63-type-title-1-line-height": "2.25rem",
+            "--a63-type-title-1-font-weight": {
+              "from": "foundation"
+            },
+            "--a63-type-title-1-font-weight-strong": "600"
+          }
+        },
+        {
+          "comment": "Headline and large title: the bar title and the large title of a PageTitle.",
+          "tokens": {
+            "--a63-type-headline-font-size": "0.9375rem",
+            "--a63-type-headline-line-height": "1.4375rem",
+            "--a63-type-headline-font-weight-strong": {
+              "from": "foundation"
+            },
+            "--a63-type-large-title-font-size": "2.125rem",
+            "--a63-type-large-title-line-height": "2.5625rem",
+            "--a63-type-large-title-font-weight-strong": {
+              "from": "foundation"
+            },
+            "--a63-type-display-font-size": "2.5rem",
+            "--a63-type-display-line-height": "2.75rem",
+            "--a63-type-display-font-weight": {
+              "from": "foundation"
+            },
+            "--a63-type-display-font-weight-strong": {
+              "from": "foundation"
+            },
+            "--a63-type-display-large-font-size": "3.5rem",
+            "--a63-type-display-large-line-height": "3.75rem",
+            "--a63-type-display-large-font-weight": {
+              "from": "foundation"
+            },
+            "--a63-type-display-large-font-weight-strong": {
+              "from": "foundation"
+            },
+            "--a63-motion-duration-fast": {
+              "from": "foundation"
+            },
+            "--a63-motion-duration-normal": {
+              "from": "foundation"
+            },
+            "--a63-motion-duration-slow": {
+              "from": "foundation"
+            },
+            "--a63-motion-duration-overlay": {
+              "from": "foundation"
+            },
+            "--a63-motion-duration-swipe-dismiss": {
+              "from": "foundation"
+            },
+            "--a63-motion-ease-standard": {
+              "from": "foundation"
+            },
+            "--a63-motion-ease-emphasized": {
+              "from": "foundation"
+            },
+            "--a63-motion-ease-overlay": {
+              "from": "foundation"
+            },
+            "--a63-motion-ease-scrim": {
+              "from": "foundation"
+            },
+            "--a63-motion-skeleton-shimmer-duration": {
+              "from": "foundation"
+            },
+            "--a63-motion-disclosure-duration": {
+              "from": "foundation"
+            },
+            "--a63-motion-spinner-duration": {
+              "from": "foundation"
+            },
+            "--a63-motion-progress-sweep-duration": {
+              "from": "foundation"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "atRule": "@media (prefers-reduced-motion: reduce)",
+      "selector": ":root",
+      "groups": [
+        {
+          "tokens": {
+            "--a63-control-feedback-duration": {
+              "from": "foundation"
+            },
+            "--a63-motion-duration-normal": {
+              "from": "foundation"
+            },
+            "--a63-motion-duration-overlay": {
+              "from": "foundation"
+            },
+            "--a63-motion-duration-slow": {
+              "from": "foundation"
+            },
+            "--a63-motion-duration-swipe-dismiss": {
+              "from": "foundation"
+            },
+            "--a63-motion-skeleton-shimmer-duration": {
+              "from": "foundation"
+            },
+            "--a63-motion-disclosure-duration": {
+              "from": "foundation"
+            },
+            "--a63-motion-spinner-duration": {
+              "from": "foundation"
+            },
+            "--a63-motion-progress-sweep-duration": {
+              "from": "foundation"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "atRule": "@media (pointer: coarse)",
+      "selector": ":root",
+      "groups": [
+        {
+          "tokens": {
+            "--a63-control-min-size": "2rem",
+            "--a63-control-min-size-lg": "var(--a63-control-min-size)",
+            "--a63-control-min-size-xl": "var(--a63-control-min-size)",
+            "--a63-control-min-target": {
+              "from": "foundation"
+            },
+            "--a63-control-min-target-lg": {
+              "from": "foundation"
+            },
+            "--a63-control-min-target-xl": {
+              "from": "foundation"
+            },
+            "--a63-row-min-size": "2.75rem"
+          }
+        }
+      ]
+    },
+    {
+      "atRule": "@supports (height: 100dvh)",
+      "selector": ":root",
+      "groups": [
+        {
+          "tokens": {
+            "--a63-viewport-height": {
+              "from": "foundation"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "atRule": "@media (max-width: 40rem)",
+      "selector": ":root",
+      "groups": [
+        {
+          "tokens": {
+            "--a63-editable-font-size-min": {
+              "from": "foundation"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "comment": "Dark mode: the same wash weight reads half as strong on a dark surface.",
+      "selector": ".dark",
+      "mode": "dark",
+      "groups": [
+        {
+          "tokens": {
+            "--a63-mix-tone-wash": {
+              "from": "foundation"
+            },
+            "--a63-mix-ink-wash": {
+              "from": "foundation"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

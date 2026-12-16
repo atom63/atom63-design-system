@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "menubar",
   "intent": "Keep an application's menus in a row of always-visible titles, each opening a menu, as a desktop app's menu bar does.",
+  "usage": {
+    "summary": "Menubar coordinates persistent desktop-style menus and their keyboard relationships.",
+    "when": "Use it for application commands, not ordinary site navigation or a row of unrelated buttons.",
+    "related": ["dropdown-menu", "navigation-menu"]
+  },
   "composes": "dropdown-menu",
   "anatomy": {
     "root": {

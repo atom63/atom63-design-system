@@ -2,5 +2,15 @@
   "$schema": "../../../schema/theme.schema.json",
   "name": "Retro",
   "summary": "Early-web bevel: thick beveled edges, hard offset shadows and square corners.",
-  "modeSplit": false
+  "modeSplit": false,
+  "defining": ["edge", "depth"],
+  "levers": {
+    "edge": "A 2px outset bevel on surfaces, overlays and widget rims, its signature edge, and 2px control borders.",
+    "depth": "Hard offset shadows under controls, fields and dragged windows.",
+    "paint": "Segmented controls on the panel fill with a muted selected segment, and weather on the brand colour.",
+    "material": "No gloss anywhere: every fill is flat.",
+    "corner": "Boxy controls, at the small radius.",
+    "focus": "A 2px focus ring.",
+    "type": "Weather text carries a hard offset shadow."
+  }
 }

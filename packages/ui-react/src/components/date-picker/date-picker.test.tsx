@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 
@@ -90,8 +90,12 @@ describe('DatePicker', () => {
     )
     const field = screen.getByRole('button', { name: /^Due/ })
     await user.click(field)
+    // Escape reaches the popup once focus has landed on the chosen day, and the popup unmounts
+    // after its exit transition, so both are awaited rather than read at once.
+    const grid = await screen.findByRole('grid')
+    await waitFor(() => expect(grid).toContainElement(document.activeElement as HTMLElement))
     await user.keyboard('{Escape}')
-    expect(screen.queryByRole('grid')).toBeNull()
+    await waitFor(() => expect(screen.queryByRole('grid')).toBeNull())
     expect(field).toHaveTextContent('Dec 15, 2026')
     expect(onValueChange).not.toHaveBeenCalled()
   })

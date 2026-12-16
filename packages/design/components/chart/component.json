@@ -2,6 +2,21 @@
   "$schema": "../../schema/component.schema.json",
   "component": "chart",
   "intent": "Show how a few series compare across categories as bars or lines, readable by eye, by keyboard and as a table with the same numbers.",
+  "usage": {
+    "summary": "Chart draws a small line, area or bar chart (grouped or stacked) of a few series over a categorical axis, with a tooltip, a legend and a data table for screen readers.",
+    "when": "Pass a `label`, the `categories` and up to five `series`; set `type` to line, area or bar and `layout=\"stacked\"` to stack bars or areas. Series take --a63-chart-1 to 5 in order, which keep apart from the brand on every brand; give a series `color` to pin it. The plot is one tab stop: arrow keys, Home and End pick a category and show its tooltip; on a touchscreen a tap picks one and the reading stays until a tap outside. With no categories or series the plot shows `labels.empty`; while data loads, show a Skeleton the size of the plot and set aria-busy on the region. Every chart carries a data table of the same numbers, visually hidden unless `table=\"toggle\"` adds a button that shows it. For big or live data, zooming, scatter or pie charts, or values below zero (they draw at zero, while the tooltip and table show the real value), use a charting library; when the exact numbers matter more than the shape, use a Table.",
+    "axes": {
+      "size": {
+        "md": "A 240px plot with five y-axis ticks, for a chart that leads a section.",
+        "sm": "A 160px plot with three ticks, for a compact card."
+      },
+      "state": {
+        "current": "A category picked by the pointer or the arrow keys; the tooltip shows its values.",
+        "rest": "No category picked; only the marks, axes and legend show."
+      }
+    },
+    "related": ["table", "progress", "card"]
+  },
   "anatomy": {
     "root": {
       "role": "The chart: a named figure holding the plot, legend and table.",

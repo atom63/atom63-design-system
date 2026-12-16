@@ -245,6 +245,7 @@
     "--a63-gradient-scrim",
     "--a63-if-dark",
     "--a63-if-light",
+    "--a63-if-os-windows",
     "--a63-inset-group-radius",
     "--a63-inset-row-min-size",
     "--a63-layer-chrome",
@@ -2374,6 +2375,9 @@
     "--a63-if-light": {
       "tier": "internal"
     },
+    "--a63-if-os-windows": {
+      "tier": "internal"
+    },
     "--a63-inset-group-radius": {
       "tier": "internal"
     },
@@ -2636,6 +2640,111 @@
     },
     "--a63-on-media-veil-strong": {
       "tier": "public"
+    },
+    "--a63-os-caption-close-foreground": {
+      "tier": "internal"
+    },
+    "--a63-os-caption-close-hover-background": {
+      "tier": "internal"
+    },
+    "--a63-os-caption-close-hover-shadow": {
+      "tier": "internal"
+    },
+    "--a63-os-caption-close-pressed-background": {
+      "tier": "internal"
+    },
+    "--a63-os-caption-close-pressed-shadow": {
+      "tier": "internal"
+    },
+    "--a63-os-caption-foreground": {
+      "tier": "internal"
+    },
+    "--a63-os-caption-hover-background": {
+      "tier": "internal"
+    },
+    "--a63-os-caption-hover-foreground": {
+      "tier": "internal"
+    },
+    "--a63-os-caption-hover-shadow": {
+      "tier": "internal"
+    },
+    "--a63-os-caption-pressed-background": {
+      "tier": "internal"
+    },
+    "--a63-os-caption-pressed-shadow": {
+      "tier": "internal"
+    },
+    "--a63-os-control-side": {
+      "tier": "internal"
+    },
+    "--a63-os-flyout-width-start-menu": {
+      "tier": "internal"
+    },
+    "--a63-os-launcher-height": {
+      "tier": "internal"
+    },
+    "--a63-os-launcher-icon-size": {
+      "tier": "internal"
+    },
+    "--a63-os-launcher-indicator-active": {
+      "tier": "internal"
+    },
+    "--a63-os-launcher-indicator-height": {
+      "tier": "internal"
+    },
+    "--a63-os-launcher-indicator-inactive": {
+      "tier": "internal"
+    },
+    "--a63-os-launcher-indicator-width-active": {
+      "tier": "internal"
+    },
+    "--a63-os-launcher-indicator-width-inactive": {
+      "tier": "internal"
+    },
+    "--a63-os-launcher-item-active-background": {
+      "tier": "internal"
+    },
+    "--a63-os-launcher-item-active-shadow": {
+      "tier": "internal"
+    },
+    "--a63-os-launcher-item-hover-background": {
+      "tier": "internal"
+    },
+    "--a63-os-launcher-item-radius": {
+      "tier": "internal"
+    },
+    "--a63-os-launcher-item-size": {
+      "tier": "internal"
+    },
+    "--a63-os-launcher-taskbar-padding-block": {
+      "tier": "internal"
+    },
+    "--a63-os-launcher-taskbar-padding-inline": {
+      "tier": "internal"
+    },
+    "--a63-os-window-action-gap": {
+      "tier": "internal"
+    },
+    "--a63-os-window-action-height": {
+      "tier": "internal"
+    },
+    "--a63-os-window-action-icon-size": {
+      "tier": "internal"
+    },
+    "--a63-os-window-action-indicator-size": {
+      "tier": "internal"
+    },
+    "--a63-os-window-action-size": {
+      "tier": "internal"
+    },
+    "--a63-os-window-action-width": {
+      "tier": "internal"
+    },
+    "--a63-os-window-control-style": {
+      "tier": "internal"
+    },
+    "--a63-os-window-titlebar-height": {
+      "tier": "internal"
     },
     "--a63-overlay-backdrop": {
       "tier": "public",

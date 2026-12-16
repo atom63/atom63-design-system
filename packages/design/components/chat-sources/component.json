@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "chat-sources",
   "intent": "List the pages and documents an assistant reply drew on, folded under a trigger that counts them, each with the host it came from so the reader can judge it before opening it.",
+  "usage": {
+    "summary": "Lists the sources an assistant reply drew on, folded under one trigger that counts them.",
+    "when": "Put it under the reply, next to ChatSteps, closed by default with a label that counts the sources. Map each `source` part from @atom63/agent to a ChatSource: a page by `href` (its host shows under the title), a document with no `href` as text with your own `description`.",
+    "related": ["chat-steps", "chat-message", "destination-link"]
+  },
   "anatomy": {
     "root": {
       "role": "The disclosure that holds the sources.",

@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "progressive-blur",
   "intent": "Fade content into an edge with blur that grows towards it, so text scrolling under a bar or off a card softens instead of cutting.",
+  "usage": {
+    "summary": "Progressive Blur ramps stacked backdrop blur across a band so text can sit over imagery.",
+    "when": "Pair it with a scrim — blur removes detail but does not darken — and clip the parent with clip-path rather than overflow hidden.",
+    "related": ["skeleton", "scroll-area", "marquee"]
+  },
   "anatomy": {
     "root": {
       "role": "The ramp: a stack of masked layers, hidden from assistive technology and from the pointer.",

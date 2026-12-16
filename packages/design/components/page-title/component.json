@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "page-title",
   "intent": "Name the screen once, as its top-level heading, with a way back and the page actions in the bar; a large title gives way to a compact one as the page scrolls.",
+  "usage": {
+    "summary": "A phone screen's large title with an optional back link, a meta line and trailing actions; it collapses into a compact sticky bar once the large title scrolls away.",
+    "when": "Use it as the first child of a phone page, in place of a hand-made h1, so the title, back link and actions sit in one bar.",
+    "related": ["tab-bar", "app-view", "breadcrumb"]
+  },
   "anatomy": {
     "root": {
       "role": "The page title: the bar and the large title under it.",

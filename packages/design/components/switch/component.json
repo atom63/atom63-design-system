@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "switch",
   "intent": "Change a persistent boolean setting.",
+  "usage": {
+    "summary": "Switch changes one setting between immediate on and off states.",
+    "when": "Label the setting rather than the state, and use Checkbox when submission is deferred.",
+    "related": ["checkbox", "toggle", "field"]
+  },
   "anatomy": {
     "root": {
       "role": "The track: the whole control, which takes the press and carries the fill that says on or off, and the focus ring.",

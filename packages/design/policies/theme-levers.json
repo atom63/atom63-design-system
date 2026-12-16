@@ -1,0 +1,53 @@
+{
+  "$schema": "../schema/theme-levers.schema.json",
+  "levers": [
+    {
+      "id": "focus",
+      "name": "Focus",
+      "description": "How the keyboard focus ring is drawn: its colour and width.",
+      "match": ["focus-ring"]
+    },
+    {
+      "id": "corner",
+      "name": "Corners",
+      "description": "How round controls and surfaces are.",
+      "match": ["-radius$"]
+    },
+    {
+      "id": "type",
+      "name": "Type",
+      "description": "The face of control text and any glow or shadow on text.",
+      "match": ["font-family$", "text-shadow$"]
+    },
+    {
+      "id": "depth",
+      "name": "Depth",
+      "description": "The shadows that lift controls and surfaces off the page or press them into it.",
+      "match": ["shadow", "-drop(-|$)", "-glow$"]
+    },
+    {
+      "id": "material",
+      "name": "Material",
+      "description": "What a surface is made of: gloss, highlight, texture and backdrop blur.",
+      "match": ["gloss", "highlight(-opacity)?$", "texture", "backdrop", "-image$"]
+    },
+    {
+      "id": "edge",
+      "name": "Edges",
+      "description": "The lines that bound controls and surfaces: border, bevel, rim, outline and divider.",
+      "match": ["border", "rim-", "outline", "divider"]
+    },
+    {
+      "id": "paint",
+      "name": "Paint",
+      "description": "Fills and text colours the theme sets itself rather than taking from the semantics.",
+      "match": [
+        "background",
+        "foreground",
+        "-color$",
+        "-opacity$",
+        "^--a63-(surface|text|toggle|selection|action)-"
+      ]
+    }
+  ]
+}

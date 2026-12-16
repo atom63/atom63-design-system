@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "button-group",
   "intent": "Join related buttons into one segmented row or column that reads as a single control, sharing its edges.",
+  "usage": {
+    "summary": "Button Group welds adjacent controls into one visual run without changing their semantics.",
+    "when": "Use Toggle Group or Segmented Control when the group itself represents persistent selection.",
+    "related": ["button", "toggle-group", "segmented-control"]
+  },
   "anatomy": {
     "root": {
       "role": "The group: joins its children's edges and rounds only the outer corners.",

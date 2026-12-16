@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "alert-dialog",
   "intent": "Require an explicit decision before committing or abandoning a consequential action.",
+  "usage": {
+    "summary": "Alert Dialog interrupts a flow to confirm a consequential decision.",
+    "when": "Reserve it for decisions that need explicit acknowledgement, not routine information.",
+    "related": ["dialog", "sheet", "drawer"]
+  },
   "anatomy": {
     "root": {
       "role": "The alert dialog: it holds whether it is open and ties the trigger to the popup.",

@@ -89,6 +89,23 @@ export function componentProblems(
     at('has no `contract` block')
     return problems
   }
+  // Usage: every related component has a spec, and axis guidance names only contract values.
+  const known = specComponents()
+  for (const related of spec.usage.related) {
+    if (related === name) at('usage lists itself as related')
+    else if (!known.includes(related))
+      at(`usage names related component "${related}", which has no spec`)
+  }
+  const listValues = list => (Array.isArray(list) ? list : list?.values)
+  const axisValues = {
+    size: listValues(contract.lists?.sizes),
+    state: listValues(contract.lists?.states),
+    variant: listValues(contract.lists?.variants),
+  }
+  for (const [axis, lines] of Object.entries(spec.usage.axes ?? {}))
+    for (const value of Object.keys(lines))
+      if (!axisValues[axis]?.includes(value))
+        at(`usage gives a line for ${axis} "${value}", which the contract does not list`)
   const recipe = existsSync(path.join(root, recipeFile(name))) ? readJson(recipeFile(name)) : null
   const bindingFile = unbound
     ? undefined

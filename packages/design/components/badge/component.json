@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "badge",
   "intent": "Communicate a compact label or semantic status alongside primary content.",
+  "usage": {
+    "summary": "Badge carries compact status or classification metadata beside primary content.",
+    "when": "Keep badges short and non-interactive unless the surrounding semantic element owns the action.",
+    "related": ["avatar", "kbd", "alert"]
+  },
   "requiredVariants": ["neutral", "primary", "success", "warning", "error"],
   "anatomy": {
     "root": {

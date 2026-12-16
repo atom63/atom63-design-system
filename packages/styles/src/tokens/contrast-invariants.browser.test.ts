@@ -173,6 +173,10 @@ const UNPAIRED: Record<string, string> = {
   '--a63-message-incoming-foreground': 'the incoming bubble, --a63-surface-muted (a recipe pair)',
   '--a63-on-category-foreground':
     'a solid category fill deepened toward the media stage (on-category.browser.test.ts checks 80%)',
+  '--a63-os-caption-foreground':
+    'the window title bar, whatever surface the window draws (a caption glyph at rest, no fill)',
+  '--a63-os-caption-close-foreground':
+    'the close caption button on --a63-os-caption-close-hover-background (--a63-action-danger, paired as action-danger)',
   '--a63-on-media-foreground':
     'photos and video (media tokens; contrast.browser.test.ts checks the brand fade)',
   '--a63-segment-hover-foreground': 'a hovered segment on the segment track (a recipe pair)',
@@ -582,6 +586,9 @@ function apply(c: Context, loaded: Loaded) {
   const el = root()
   el.setAttribute('data-a63-theme', c.theme)
   el.setAttribute('data-a63-mode', c.mode)
+  // The OS chrome paints exist only under Windows, and the OS axis changes no other colour,
+  // so every context is walked with Windows chrome to measure them too.
+  el.setAttribute('data-a63-os', 'windows')
   el.classList.remove('light', 'dark')
   el.classList.add(c.mode)
   for (const [attr, value] of [
@@ -605,6 +612,7 @@ function reset(loaded: Loaded) {
     'data-a63-brand',
     'data-a63-surface',
     'data-a63-plate',
+    'data-a63-os',
   ])
     el.removeAttribute(attr)
   el.classList.remove('light', 'dark')
@@ -888,6 +896,9 @@ describe('contrast invariants: the domain', () => {
       // their opacity. The walk is solid; a translucent fill shows whatever is behind it, so
       // the panel axis test measures text on it over the page (personalization-axes).
       panel: [],
+      // The OS chrome paints (caption buttons, taskbar) are declared under Windows only; every
+      // context is walked with it set, which changes no other colour.
+      os: ['windows'],
     })
     expect(loaded.plate, 'the plate fixture loads').toBe(true)
     expect(loaded.autoRamp, 'the auto ramp loads').toBeTypeOf('function')

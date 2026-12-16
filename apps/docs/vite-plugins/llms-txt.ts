@@ -27,6 +27,7 @@ import {
   pathForDoc,
 } from '../src/lib/doc-taxonomy'
 import { mdxBlockPropsMarkdown } from '../src/lib/mdx-block-props'
+import { themeSignaturesMarkdown } from '../src/lib/theme-signatures'
 import { mdxToMarkdown } from '../src/lib/mdx-to-markdown'
 import { buildChangelogMarkdown } from './changelog-data'
 import { readLayoutProps, readMdxBlockProps } from './mdx-block-props'
@@ -126,6 +127,11 @@ function expandCraftCriteria(source: string): string {
   })
 }
 
+/** The themes page renders each theme's signature from the registry; spell it out for the Markdown twin. */
+function expandThemeSignatures(source: string): string {
+  return source.replace(/^<ThemeSignatures \/>$/gm, () => themeSignaturesMarkdown())
+}
+
 /** The MDX blocks page renders props tables from the blocks' types; spell them out for the Markdown twin. */
 function expandMdxBlockProps(source: string): string {
   return source
@@ -203,7 +209,7 @@ export async function readEntryMarkdown(
     return rewriteRepoDocMarkdown(repoDoc.trim(), repoDocPath, readRepoDocRoutes(pagesDir))
   }
   const markdown = mdxToMarkdown(
-    expandMdxBlockProps(expandComponentGuidance(expandCraftCriteria(source)))
+    expandThemeSignatures(expandMdxBlockProps(expandComponentGuidance(expandCraftCriteria(source))))
   )
   if (!isComponentDocSlug(entry.slug)) {
     return markdown

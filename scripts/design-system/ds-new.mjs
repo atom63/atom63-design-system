@@ -151,12 +151,7 @@ try {
   edits.set(
     paths.catalog,
     insertCatalogGroupSlug(
-      insertCatalogDefinition(catalogSource, slug, {
-        relatedSlugs: related,
-        summary: values.summary,
-        usage: values.usage,
-        usageExports: [pascal],
-      }),
+      insertCatalogDefinition(catalogSource, slug, { usageExports: [pascal] }),
       values.category,
       slug
     )
@@ -166,7 +161,14 @@ try {
 }
 
 const created = new Map([
-  [paths.spec, specSource(names, values.archetype, values.summary)],
+  [
+    paths.spec,
+    specSource(names, values.archetype, {
+      summary: values.summary,
+      usage: values.usage,
+      related,
+    }),
+  ],
   [`${paths.component}/index.ts`, componentIndexFile(names)],
   [`${paths.component}/${slug}.tsx`, componentFile(names)],
   [paths.recipe, recipeSource(names, values.archetype)],

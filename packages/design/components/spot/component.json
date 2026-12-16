@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "spot",
   "intent": "Mark an empty or introductory moment with a small, abstract cluster of shapes in category hues, around an optional centred mark.",
+  "usage": {
+    "summary": "Spot draws a small geometric illustration from the category palette for onboarding, empty and first-run screens.",
+    "when": "Use Spot where a screen needs a friendly picture but has no artwork: an onboarding step, an empty state or a feature intro.",
+    "related": ["empty", "art-plate", "item"]
+  },
   "anatomy": {
     "root": {
       "role": "The spot: a square of four overlapping shapes, hidden from assistive technology.",

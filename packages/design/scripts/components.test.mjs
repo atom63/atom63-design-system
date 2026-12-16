@@ -32,6 +32,39 @@ test('every spec is complete', () => {
   assert.deepEqual(completenessProblems().problems, [])
 })
 
+test('usage that names a component with no spec fails', () => {
+  reports(
+    problemsOf(spec => {
+      spec.usage.related = ['toggle', 'buton']
+    }),
+    'related component "buton", which has no spec'
+  )
+  reports(
+    problemsOf(spec => {
+      spec.usage.related = ['toggle', 'button']
+    }),
+    'usage lists itself as related'
+  )
+})
+
+test('usage that gives a line for a value the contract does not list fails', () => {
+  reports(
+    problemsOf(spec => {
+      spec.usage.axes.variant.shiny = 'A variant the contract never had.'
+    }),
+    'usage gives a line for variant "shiny", which the contract does not list'
+  )
+})
+
+test('a spec without usage fails its schema', () => {
+  reports(
+    problemsOf(spec => {
+      delete spec.usage
+    }),
+    "must have required property 'usage'"
+  )
+})
+
 test('a contract state the spec leaves out fails', () => {
   reports(
     problemsOf(spec => {
