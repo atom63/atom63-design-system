@@ -1,0 +1,43 @@
+{
+  "$comment": "How the web renderer draws Prose's recipe (packages/design/components/prose/recipe.json): the text block as the root and each element it styles as a part written inside :where(), so no prose rule has any specificity and a class on an element inside wins; the size on the root; the link's hover (where a pointer can hover) and focus, and the keyboard focus of a block that scrolls; and the custom-property prefix of the slots. `pnpm generate:design` reads it to write prose.css.",
+  "recipe": "packages/design/components/prose/recipe.json",
+  "native": "prose.native.css",
+  "output": "prose.css",
+  "root": ".a63-Prose",
+  "slotPrefix": "--prose-",
+  "parts": {
+    "root": "",
+    "heading": { "at": ":where(.a63-Prose) :where(h1, h2, h3, h4, h5, h6)" },
+    "heading-6": { "at": ":where(.a63-Prose) :where(h6)" },
+    "strong": { "at": ":where(.a63-Prose) :where(strong, b)" },
+    "deleted": { "at": ":where(.a63-Prose) :where(del, s)" },
+    "link": { "at": ":where(.a63-Prose) :where(a)" },
+    "inline-code": { "at": ":where(.a63-Prose) :where(:not(pre) > code)" },
+    "keyboard": { "at": ":where(.a63-Prose) :where(kbd)" },
+    "code-block": { "at": ":where(.a63-Prose) :where(pre)" },
+    "scroll-region": {
+      "at": ":where(.a63-Prose) :where(pre[data-prose-scroll], table[data-prose-scroll])"
+    },
+    "list-marker": { "at": ":where(.a63-Prose) :where(li)::marker" },
+    "task-checkbox": { "at": ":where(.a63-Prose) :where(li > input[type='checkbox']:first-child)" },
+    "term": { "at": ":where(.a63-Prose) :where(dt)" },
+    "description-detail": { "at": ":where(.a63-Prose) :where(dd)" },
+    "quote": { "at": ":where(.a63-Prose) :where(blockquote)" },
+    "rule": { "at": ":where(.a63-Prose) :where(hr)" },
+    "table": { "at": ":where(.a63-Prose) :where(table)" },
+    "cell": { "at": ":where(.a63-Prose) :where(th, td)" },
+    "header-cell": { "at": ":where(.a63-Prose) :where(th)" },
+    "media": { "at": ":where(.a63-Prose) :where(img, video)" },
+    "caption": { "at": ":where(.a63-Prose) :where(figcaption)" }
+  },
+  "axes": {
+    "size": "data-size"
+  },
+  "states": {
+    "hover": { "part": "link", "selectors": [":where(:hover)"], "media": "(hover: hover)" },
+    "focus-visible": [
+      { "part": "link", "selectors": [":where(:focus-visible)"] },
+      { "part": "scroll-region", "selectors": [":focus-visible"] }
+    ]
+  }
+}

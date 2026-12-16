@@ -3677,6 +3677,75 @@ const COMPONENTS = {
     },
   },
 
+  prose: {
+    contract: 'packages/ui-foundation/contracts/components/prose.json',
+    markup({ size, state, caller }) {
+      const t = el =>
+        ((state === 'hover' || state === 'focus-visible') && el === 'a') ||
+        (state === 'scroll-focus' && el === 'pre')
+          ? ' data-compare-target=""'
+          : ''
+      const c = caller ? ' class="caller-part"' : ''
+      const sheet = caller
+        ? '<style>@layer components{.caller-part{color:red;background-color:teal;font-weight:300;border-color:lime;border-radius:0;line-height:3}}</style>'
+        : ''
+      return `${sheet}<div class="a63-Prose" data-slot="prose" data-size="${size}" style="width:480px"><h1${c}>One</h1><h2>Two</h2><h3>Three</h3><h4>Four</h4><h5>Five</h5><h6${c}>Six</h6><p><strong${c}>Strong</strong> <del${c}>deleted</del> <a href="#x"${c}${t('a')}>link</a> <code${c}>code</code> <kbd${c}>K</kbd></p><pre data-prose-scroll="" tabindex="0"${c}${t('pre')}><code>const a = 1</code></pre><ul><li><input type="checkbox"${c}>Task</li><li${c}>Item<ul><li>Nested</li></ul></li></ul><ol><li>First</li></ol><dl><dt${c}>Term</dt><dd${c}>Detail</dd></dl><blockquote${c}><p>Quote</p></blockquote><hr${c}><p>After</p><table${c}><thead><tr><th${c}>Head</th><th>Two</th></tr></thead><tbody><tr><td${c}>Cell</td><td><code>x</code></td></tr><tr><td>Last</td><td>Row</td></tr></tbody></table><figure><img alt="" width="8" height="8" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="${c}><figcaption${c}>Caption</figcaption></figure></div>`
+    },
+    parts: [
+      ['.a63-Prose', null],
+      ['h1', null],
+      ['h2', null],
+      ['h3', null],
+      ['h4', null],
+      ['h5', null],
+      ['h6', null],
+      ['h2 + *', null],
+      ['strong', null],
+      ['del', null],
+      ['a', null],
+      ['p > code', null],
+      ['kbd', null],
+      ['pre', null],
+      ['pre code', null],
+      ['ul', null],
+      ['ul li:first-child input', null],
+      ['ul > li:nth-child(2)', null],
+      ['ul > li:nth-child(2)', '::marker'],
+      ['ul ul li', '::marker'],
+      ['ol li', '::marker'],
+      ['dt', null],
+      ['dd', null],
+      ['blockquote', null],
+      ['hr', null],
+      ['hr + p', null],
+      ['table', null],
+      ['th', null],
+      ['tbody tr:first-child td', null],
+      ['tbody tr:first-child td code', null],
+      ['tbody tr:last-child td', null],
+      ['img', null],
+      ['figcaption', null],
+    ],
+    target: '[data-compare-target]',
+    forced: {
+      hover: ['hover'],
+      'focus-visible': ['focus', 'focus-visible'],
+      'scroll-focus': ['focus', 'focus-visible'],
+    },
+    /** Every size, at rest, with the link under the pointer and focused and the code block focused, with and without a caller's own classes on the elements; in every look. */
+    cases(lists) {
+      const values = list => (Array.isArray(list) ? list : list.values)
+      const list = []
+      for (const size of values(lists.sizes))
+        for (const state of ['rest', 'hover', 'focus-visible', 'scroll-focus'])
+          for (const caller of [false, true]) list.push({ size, state, caller })
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      return out
+    },
+  },
+
   'sidebar-nav-tree': {
     contract: 'packages/ui-foundation/contracts/components/sidebar-nav-tree.json',
     markup({ tone, state, caller }) {

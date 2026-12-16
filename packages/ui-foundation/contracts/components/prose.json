@@ -5,7 +5,7 @@
   "lists": {
     "sizes": ["sm", "md", "lg"],
     "slots": ["prose"],
-    "states": ["rest"],
+    "states": ["rest", "hover", "focus-visible"],
     "visualArchetypes": ["surface"]
   },
   "contract": {

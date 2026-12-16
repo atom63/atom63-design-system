@@ -11444,7 +11444,9 @@
     ],
     "source": "packages/ui-foundation/contracts/components/prose.json",
     "states": [
-     "rest"
+     "rest",
+     "hover",
+     "focus-visible"
     ],
     "tokenSlots": []
    },
@@ -11467,7 +11469,7 @@
    ],
    "importPath": "@atom63/ui-react",
    "label": "Prose",
-   "markdown": "# Prose\n\nProse sets plain HTML from Markdown or a CMS (headings, paragraphs, lists, quotes, code, tables and images) in the system's reading type.\n\n**Status:** Preview\n\n## Preview\n\nThe live documentation page renders the `Playground` story maintained with the component.\n\n## Guidance\n\n- Wrap rendered Markdown that does not go through MDX, such as react-markdown output or stored HTML, instead of styling its elements one by one; use @atom63/mdx for MDX documents. Pass size sm for a panel or window, md for an article and lg for a long read.\n- Keep product data and fetching outside the presentational component.\n- Test long, empty, and narrow content before adding local layout overrides.\n\n## Usage\n\n```tsx\nimport { Prose } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `Prose`\n\n**Types:** `ProseProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/prose.json` (`proseContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `sizes` | `sm`, `md`, `lg` | `md` |\n\n**Slots:** `prose`\n\n**States:** `rest`\n\n**Visual archetype:** Static content surfaces — In-flow containers and content surfaces that do not inherently manipulate state.\n\n## Related components\n\n- [Message](/components/message)\n- [Card](/components/card)\n- [Table](/components/table)\n",
+   "markdown": "# Prose\n\nProse sets plain HTML from Markdown or a CMS (headings, paragraphs, lists, quotes, code, tables and images) in the system's reading type.\n\n**Status:** Preview\n\n## Preview\n\nThe live documentation page renders the `Playground` story maintained with the component.\n\n## Guidance\n\n- Wrap rendered Markdown that does not go through MDX, such as react-markdown output or stored HTML, instead of styling its elements one by one; use @atom63/mdx for MDX documents. Pass size sm for a panel or window, md for an article and lg for a long read.\n- Keep product data and fetching outside the presentational component.\n- Test long, empty, and narrow content before adding local layout overrides.\n\n## Usage\n\n```tsx\nimport { Prose } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `Prose`\n\n**Types:** `ProseProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/prose.json` (`proseContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `sizes` | `sm`, `md`, `lg` | `md` |\n\n**Slots:** `prose`\n\n**States:** `rest`, `hover`, `focus-visible`\n\n**Visual archetype:** Static content surfaces — In-flow containers and content surfaces that do not inherently manipulate state.\n\n## Related components\n\n- [Message](/components/message)\n- [Card](/components/card)\n- [Table](/components/table)\n",
    "related": [
     "message",
     "card",
