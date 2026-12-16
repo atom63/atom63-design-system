@@ -17,7 +17,7 @@
       "media-tile-description",
       "media-tile-actions"
     ],
-    "states": ["rest", "pressed", "muted", "disabled"],
+    "states": ["rest", "hover", "focus-visible", "pressed", "muted", "disabled"],
     "visualArchetypes": ["toggle"]
   },
   "contract": {

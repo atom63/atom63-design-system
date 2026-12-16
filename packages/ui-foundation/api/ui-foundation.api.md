@@ -4132,7 +4132,7 @@ export const mediaTileContract: {
     defaultTone: "neutral";
     sizes: readonly ["sm", "md"];
     slots: readonly ["media-tile", "media-tile-button", "media-tile-media", "media-tile-check", "media-tile-corner", "media-tile-caption", "media-tile-label", "media-tile-description", "media-tile-actions"];
-    states: readonly ["rest", "pressed", "muted", "disabled"];
+    states: readonly ["rest", "hover", "focus-visible", "pressed", "muted", "disabled"];
     visualArchetypes: readonly ["toggle"];
     indicators: readonly ["none", "check"];
     tones: readonly ["neutral", "accent"];
@@ -4160,7 +4160,7 @@ export const mediaTileSlots: readonly ["media-tile", "media-tile-button", "media
 export type MediaTileState = (typeof mediaTileStates)[number];
 
 // @public (undocumented)
-export const mediaTileStates: readonly ["rest", "pressed", "muted", "disabled"];
+export const mediaTileStates: readonly ["rest", "hover", "focus-visible", "pressed", "muted", "disabled"];
 
 // @public (undocumented)
 export type MediaTileTone = (typeof mediaTileTones)[number];

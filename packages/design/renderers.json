@@ -298,6 +298,10 @@
         "art-plate": {
           "file": "packages/styles/src/recipe-cells/art-plate.browser.test.ts",
           "name": "ArtPlate golden cells match Chromium"
+        },
+        "media-tile": {
+          "file": "packages/styles/src/recipe-cells/media-tile.browser.test.ts",
+          "name": "MediaTile golden cells match Chromium"
         }
       },
       "transitions": {

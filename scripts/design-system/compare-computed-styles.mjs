@@ -3409,6 +3409,57 @@ const COMPONENTS = {
     },
   },
 
+  'media-tile': {
+    contract: 'packages/ui-foundation/contracts/components/media-tile.json',
+    markup({ size, tone, pressed, muted, disabled, extras, state }) {
+      const svg = '<svg viewBox="0 0 24 24" aria-hidden="true"></svg>'
+      const t = part =>
+        (state === 'focus-visible' ? 'button' : 'root') === part ? 'data-compare-target=""' : ''
+      const corner = extras
+        ? `<span class="a63-MediaTile-corner" data-slot="media-tile-corner">${svg}</span>`
+        : ''
+      const actions = extras
+        ? `<span class="a63-MediaTile-actions" data-slot="media-tile-actions"><button type="button" class="a63-Button" data-variant="ghost" data-tone="muted" data-size="icon-xs" aria-label="More">${svg}</button></span>`
+        : ''
+      return `<div style="width:200px"><div class="a63-MediaTile" data-slot="media-tile" ${t('root')} data-size="${size}" ${tone === 'neutral' ? '' : `data-tone="${tone}"`} ${muted ? 'data-muted=""' : ''} ${disabled ? 'data-disabled=""' : ''} style="--media-tile-aspect: 4 / 3"><button type="button" class="a63-MediaTile-button" data-slot="media-tile-button" ${t('button')} aria-pressed="${pressed}" ${pressed ? 'data-pressed=""' : ''} ${disabled ? 'disabled data-disabled=""' : ''}><span class="a63-MediaTile-media" data-slot="media-tile-media"><img alt=""><span aria-hidden="true" class="a63-MediaTile-check" data-slot="media-tile-check">${svg}</span></span><span class="a63-MediaTile-caption" data-slot="media-tile-caption"><span class="a63-MediaTile-label" data-slot="media-tile-label">Harbour at dusk</span><span class="a63-MediaTile-description" data-slot="media-tile-description">2:14</span></span></button>${corner}${actions}</div></div>`
+    },
+    parts: [
+      ['.a63-MediaTile', null],
+      ['.a63-MediaTile-button', null],
+      ['.a63-MediaTile-media', null],
+      ['.a63-MediaTile-media > img', null],
+      ['.a63-MediaTile-check', null],
+      ['.a63-MediaTile-check > svg', null],
+      ['.a63-MediaTile-caption', null],
+      ['.a63-MediaTile-label', null],
+      ['.a63-MediaTile-description', null],
+      ['.a63-MediaTile-corner', null],
+      ['.a63-MediaTile-actions', null],
+    ],
+    target: '[data-compare-target]',
+    forced: { hover: ['hover'], 'focus-visible': ['focus', 'focus-visible'] },
+    /** Both sizes and tones, at rest, under a pointer, focused, pressed, muted and disabled, with and without the corner and actions; in every look. */
+    cases(lists) {
+      const list = []
+      for (const size of lists.sizes)
+        for (const tone of lists.tones)
+          for (const pressed of [false, true])
+            for (const [state, muted, disabled] of [
+              ['rest', false, false],
+              ['hover', false, false],
+              ['focus-visible', false, false],
+              ['rest', true, false],
+              ['rest', false, true],
+              ['hover', false, true],
+            ])
+              list.push({ size, tone, pressed, muted, disabled, state, extras: pressed })
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      return out
+    },
+  },
+
   toolbar: {
     contract: 'packages/ui-foundation/contracts/components/toolbar.json',
     markup({ orientation }) {
