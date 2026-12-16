@@ -1,5 +1,11 @@
 # @atom63/widgets
 
+## 0.1.0-beta.22
+
+### Patch Changes
+
+- [#856](https://github.com/atom63/atom63-design-system/pull/856) [`5bb6438`](https://github.com/atom63/atom63-design-system/commit/5bb6438102a0fef5f6f3f84fa2035cda93b71f66) Thanks [@atom63](https://github.com/atom63)! - The springs and tweens components run in JavaScript (the media lightbox, Image, CopyButton, ConnectedPanel, Carousel, CreditsBlock, ImageCompare, PageTableOfContents and the hosted widget shell) are now design data in `@atom63/design`'s `motion/component-motion.json`, printed into each package as one generated module per component. Values that a motion token already held (the scrim and standard curves, the fast and normal durations) read the token. Every value is unchanged.
+
 ## 0.1.0-beta.21
 
 ### Patch Changes

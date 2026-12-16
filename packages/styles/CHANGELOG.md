@@ -1,5 +1,32 @@
 # @atom63/styles
 
+## 0.1.0-beta.39
+
+### Minor Changes
+
+- [#872](https://github.com/atom63/atom63-design-system/pull/872) [`169da16`](https://github.com/atom63/atom63-design-system/commit/169da16ac9accd7d5b7d2dacb67893fc1c37eb62) Thanks [@atom63](https://github.com/atom63)! - Draw secondary text over media and on a weather face with `mix-blend-mode: plus-lighter` instead of a faded white. New tokens `--a63-on-media-muted-foreground` and `--a63-on-media-muted-blend`, and `--a63-weather-muted-blend` beside `--a63-weather-muted-foreground`; the utilities `text-on-media-muted` and `text-weather-muted` set each ink with its blend. Plus-lighter adds 60% white to the ground instead of mixing 70% white into it, so the line keeps the picture's or the sky's hue instead of turning a milky grey, and on every weather tone it reads no lower than before. Aqua, retro and terminal keep the normal blend (a dark text-shadow or an opaque ink), and forced colors turn both blends to `normal`.
+  
+  Consumers: `--a63-weather-muted-foreground` is now white at 60% in the default and modern themes. Draw it with `text-weather-muted` (or add `mix-blend-mode: var(--a63-weather-muted-blend)`) and put `isolate` on the weather face; without the blend the line is fainter than before.
+
+### Patch Changes
+
+- [#868](https://github.com/atom63/atom63-design-system/pull/868) [`04cce96`](https://github.com/atom63/atom63-design-system/commit/04cce9693f81a7fdf3e72538e160e04985f0cb73) Thanks [@atom63](https://github.com/atom63)! - The shadcn bridge (`@atom63/styles/compat/a63-from-shadcn`) declares `--a63-drawer-gutter` with the
+  foundation's value, since Drawer now reads it without a fallback.
+
+- [#858](https://github.com/atom63/atom63-design-system/pull/858) [`5bd6096`](https://github.com/atom63/atom63-design-system/commit/5bd6096a8eb229d523404b1f0dc19801f3af00ea) Thanks [@atom63](https://github.com/atom63)! - The OS chrome tokens (`--a63-os-*`: title bar and caption-button geometry, launcher sizes, the Windows caption and taskbar paint) are now design data: `@atom63/design`'s `tokens/os.resolver.json`, an `os` axis with `macos` (the default, also on `:root`) and `windows` contexts, built to `@atom63/styles`'s `tokens/os.css`. The keywords and the 100% sizes DTCG has no type for are in `os.native.css`. `@atom63/styles/os/macos` and `/os/windows` import it and keep only the legacy `--os-*` aliases and the Windows slot rules. The Windows caption and taskbar paints now mix in oklab, so on a tinted surface (mauve, sage, sand) they keep its hue instead of drifting toward red; gray is unchanged. macOS no longer declares `--a63-os-flyout-width-start-menu: unset`, which never resolved and did nothing. The tokens now sit in the `a63.tokens` cascade layer like every other token, and appear in the token manifest (tier internal), so `@atom63/eslint-plugin` now knows them as internal tokens.
+  
+  The Windows caption and taskbar paints also recompute in a nested color scope: a `[data-a63-surface]`, `[data-a63-brand]`, `[data-a63-mode]` or `[data-a63-theme]` region inside `[data-a63-os='windows']` used to keep the colors the Windows element resolved (a mauve region showed gray captions, a dark region light ones). A new resolver extension, `gate`, re-declares those tokens on every color scope behind an internal `--a63-if-os-windows` switch, so they resolve only where the nearest OS scope is Windows and stay unset under macOS.
+  
+  The Windows caption and taskbar hover fills step down from 9% to 6% of the text color, the weight of Windows 11's subtle hover fill. At 9% the caption glyph fell to 4.45:1 on its hover fill in the Terminal theme's dark mode; at 6% it holds 4.5:1 everywhere.
+
+- [#861](https://github.com/atom63/atom63-design-system/pull/861) [`0dd24eb`](https://github.com/atom63/atom63-design-system/commit/0dd24eb2c0e958be498437e6f324728452940df3) Thanks [@atom63](https://github.com/atom63)! - `@atom63/styles/compat/a63-from-shadcn` is now generated from `@atom63/design`'s `compat/a63-from-shadcn.json`. The bridge's own values (its mapping onto the host's shadcn variables and its flat archetype) are written there; the 145 values it shares with the foundation (the mix scale, motion, the category palette, type sizes, media colors) are marked `{ "from": "foundation" }` and read from the token manifest, so they can no longer drift from the foundation as the motion tokens did in [#740](https://github.com/ATOM63/atom63-design-system/issues/740). Every token resolves as before: 3,720 computed values compared in Chromium (light and dark, at rest, under reduced motion and on a coarse pointer, wide and narrow) are identical. A few foundation colors print in a different but equal notation (`rgba(0, 0, 0, 1)` for `rgb(0 0 0)`).
+
+- [#840](https://github.com/atom63/atom63-design-system/pull/840) [`2b26126`](https://github.com/atom63/atom63-design-system/commit/2b261260b08c516cbbcffb986fa53f129990cbf9) Thanks [@atom63](https://github.com/atom63)! - The package no longer ships the 39 token source files that none of its exports name (the DTCG
+  tokens and resolvers it builds its CSS from). They are read from `packages/design/tokens`, where
+  they are written. Every export, stylesheet and generated value is unchanged.
+
+- [#875](https://github.com/atom63/atom63-design-system/pull/875) [`0374597`](https://github.com/atom63/atom63-design-system/commit/037459787c5068749a1eff386095475a3ed31a8c) Thanks [@atom63](https://github.com/atom63)! - Weather condition faces now hold WCAG AA for their white text. The day tones (clear day, partly cloudy day, overcast, fog, rain, snow) move one to three steps deeper on their ramps, and light mode no longer washes the condition gradient 18% toward white, so the primary ink and the muted line reach 4.5:1 at both ends of every tone in both modes (before: as low as 1.37:1 on snow in light mode). Night tones are unchanged. Snow takes a cold cyan end to stay apart from overcast and fog.
+
 ## 0.1.0-beta.38
 
 ### Minor Changes

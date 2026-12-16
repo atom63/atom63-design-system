@@ -1,5 +1,51 @@
 # @atom63/ui-foundation
 
+## 0.2.0-beta.35
+
+### Minor Changes
+
+- [#844](https://github.com/atom63/atom63-design-system/pull/844) [`427ea4b`](https://github.com/atom63/atom63-design-system/commit/427ea4b5b0da030095bd4be7374a0a68af1e37be) Thanks [@atom63](https://github.com/atom63)! - Add ChatApproval: asks the person to allow or deny one action an assistant wants to take (a tool call in `approval-requested`), then keeps their answer in the buttons' place, announced politely, with keyboard focus moved to it.
+
+- [#844](https://github.com/atom63/atom63-design-system/pull/844) [`427ea4b`](https://github.com/atom63/atom63-design-system/commit/427ea4b5b0da030095bd4be7374a0a68af1e37be) Thanks [@atom63](https://github.com/atom63)! - Add ChatAttachments and ChatAttachment: a file sent with a message, or waiting in a composer, as a chip with a square preview (the picture for an image, the file's icon otherwise), its name and type, a remove button when the host can remove it, and a busy state while it uploads. ChatMessage takes `attachments`, drawn above the content and outside the bubble, on the turn's side.
+
+- [#844](https://github.com/atom63/atom63-design-system/pull/844) [`427ea4b`](https://github.com/atom63/atom63-design-system/commit/427ea4b5b0da030095bd4be7374a0a68af1e37be) Thanks [@atom63](https://github.com/atom63)! - Add ChatSources and ChatSource: the pages and documents an assistant reply drew on, folded under a trigger that counts them, each with the host it came from under its title.
+
+- [#854](https://github.com/atom63/atom63-design-system/pull/854) [`5c096ca`](https://github.com/atom63/atom63-design-system/commit/5c096cac4209e415900e0e9ef4e9c27c33a16876) Thanks [@atom63](https://github.com/atom63)! - Add `CheckboxGroup`: it holds the checked values of a set of checkboxes as one list and stacks them. A `Checkbox` with `parent` inside it checks or clears every value in `allValues` and shows the mixed state when only some are checked. The checkbox contract gains the `checkbox-group` slot, and its spec the group part and four outcomes.
+
+- [#857](https://github.com/atom63/atom63-design-system/pull/857) [`6b999e4`](https://github.com/atom63/atom63-design-system/commit/6b999e4dc16263e1c129aef138dd1c5f449237eb) Thanks [@atom63](https://github.com/atom63)! - Add `Combobox`: pick one value, or several with `multiple`, from a list that typing filters. `ComboboxInput` is the field for one value (text box, chevron trigger, optional clear); `ComboboxChips` with `ComboboxChip` and `ComboboxChipsInput` is the field for several, with each chosen value as a muted Badge and its remove button. Rows are menu rows with a check for chosen items, and the popup is the shared menu plate, as Autocomplete's is. `UILabels` gains `showOptions` and `removeValue`.
+
+- [#859](https://github.com/atom63/atom63-design-system/pull/859) [`73bbc1a`](https://github.com/atom63/atom63-design-system/commit/73bbc1ae2b5c73f01bdc6bb6eaa913cdcaaaf155) Thanks [@atom63](https://github.com/atom63)! - Add `DatePicker` to the `@atom63/ui-react/calendar` entry: a field that shows the chosen date, or a range with `mode="range"`, and opens a Calendar in a Popover. The field is Select's trigger, so it lines up with selects and inputs in a form (height, edge, focus ring, danger state); the date is written in the reader's locale or the one given (`locale`), the field is named by its label followed by the date it shows, and `name` submits it as ISO 8601. Choosing a day closes the calendar and returns focus to the field; a range closes after its second end. `UILabels` gains `pickDate` and `pickDates` for the placeholder.
+
+- [#851](https://github.com/atom63/atom63-design-system/pull/851) [`857af1d`](https://github.com/atom63/atom63-design-system/commit/857af1dae6848378e8960f648d7b50af87fde0a3) Thanks [@atom63](https://github.com/atom63)! - Add Meter (Base UI Meter): a measured amount within a known range, such as storage used, a quota or a battery level. It composes Progress's look, with MeterLabel, MeterTrack, MeterIndicator and MeterValue parts and the same tone and value tone. The part-placement lint knows Meter's parts.
+
+- [#852](https://github.com/atom63/atom63-design-system/pull/852) [`fd94745`](https://github.com/atom63/atom63-design-system/commit/fd94745d94981653cc22c6005629eda3f1ec4aee) Thanks [@atom63](https://github.com/atom63)! - Add Toolbar (Base UI Toolbar): the actions and controls that act on one view or selection, one Tab stop walked with the arrow keys. ToolbarButton is a muted ghost Button by default; ToolbarGroup and ToolbarSeparator group and divide them.
+
+- [#868](https://github.com/atom63/atom63-design-system/pull/868) [`04cce96`](https://github.com/atom63/atom63-design-system/commit/04cce9693f81a7fdf3e72538e160e04985f0cb73) Thanks [@atom63](https://github.com/atom63)! - FramePanel takes `surface="none"`: a flat panel with no fill and no shadow, for a tray that holds a
+  single panel, so the tray's fill and edge are the block's one boundary. The MDX Notice and Sequence
+  blocks (Callout, KeyIdea, Steps, Timeline) use it instead of restyling the panel from
+  `@atom63/mdx`'s stylesheet, which set `--a63-surface-shadow` by hand. They look the same.
+
+- [#859](https://github.com/atom63/atom63-design-system/pull/859) [`73bbc1a`](https://github.com/atom63/atom63-design-system/commit/73bbc1ae2b5c73f01bdc6bb6eaa913cdcaaaf155) Thanks [@atom63](https://github.com/atom63)! - `PopoverContent` takes `width`: `reading` (default, the fixed reading width) or `content`, where the panel hugs what it holds, such as a calendar. DatePicker uses it and composes Select's trigger recipe, so it has no stylesheet of its own.
+
+- [#863](https://github.com/atom63/atom63-design-system/pull/863) [`77b2aa1`](https://github.com/atom63/atom63-design-system/commit/77b2aa1026d3774e8611a09e0ef283939ec9bfd7) Thanks [@atom63](https://github.com/atom63)! - Every theme states its signature. `policies/theme-levers.json` names the levers a theme can turn (paint, edges, depth, material, corners, type and focus) and which token names belong to each; each theme's `theme.json` says how it turns every lever its tokens touch and which one or two make it recognisable. `pnpm generate:design` fails when a theme sets a token no lever names, or when its signature leaves out a lever it turns or describes one it does not. `themeRegistry` in `@atom63/ui-foundation` carries each theme's `levers` (with how many of its tokens fall under each) and `defining`, and the new `themeLevers` export lists the levers.
+
+- [#869](https://github.com/atom63/atom63-design-system/pull/869) [`1051173`](https://github.com/atom63/atom63-design-system/commit/1051173f813b948615f04c113adfa5aa77391df8) Thanks [@atom63](https://github.com/atom63)! - A toned toast (`toast.success`, `toast.error`, …) now keeps the overlay fill and border of a neutral one and shows its tone in its icon and status word. The status tint is opt-in: `richColors` on the Toaster tints every toned toast, and `{ richColors: true }` in a toast's options tints that one, as in Sonner. Toaster's contract gains the `tints` list (`none`, `status`) and its recipe the `tint` axis; a binding axis may now map a recipe value to the value a library writes (`values`).
+
+### Patch Changes
+
+- [#864](https://github.com/atom63/atom63-design-system/pull/864) [`476a11c`](https://github.com/atom63/atom63-design-system/commit/476a11cb745ace3f90b339cf1a3066e30a5663ec) Thanks [@atom63](https://github.com/atom63)! - Checkbox draws from a recipe in `packages/design`, like Radio: `checkbox.css` is generated, with its layout, target, hidden indicator, hover lean and reduced-motion state in `checkbox.native.css`. Its contract lists the `focus-visible` state it shows. Computed styles are unchanged.
+
+- [#866](https://github.com/atom63/atom63-design-system/pull/866) [`26fe3ed`](https://github.com/atom63/atom63-design-system/commit/26fe3edfc03967c94ee6b41c18388ffdf8abcb7a) Thanks [@atom63](https://github.com/atom63)! - MediaTile draws its fill, radius, type, padding, pressed edge, focus ring, disabled and muted fades,
+  check and corner from a recipe. Its contract now lists the `hover` and `focus-visible` states it
+  always drew, and its spec gains a `picture` part (what a muted tile fades). The label's weight reads
+  `--font-weight-medium` instead of a literal 500. No computed style changes.
+
+- [#864](https://github.com/atom63/atom63-design-system/pull/864) [`476a11c`](https://github.com/atom63/atom63-design-system/commit/476a11cb745ace3f90b339cf1a3066e30a5663ec) Thanks [@atom63](https://github.com/atom63)! - Menubar draws its bar and titles from a recipe in `packages/design` and composes DropdownMenu for its menus. Its contract lists the `hover` and `focus-visible` states its titles show. `menubar.css` is generated; computed styles are unchanged.
+
+- [#872](https://github.com/atom63/atom63-design-system/pull/872) [`169da16`](https://github.com/atom63/atom63-design-system/commit/169da16ac9accd7d5b7d2dacb67893fc1c37eb62) Thanks [@atom63](https://github.com/atom63)! - Draw secondary text over media and on a weather face with `mix-blend-mode: plus-lighter` instead of a faded white. New tokens `--a63-on-media-muted-foreground` and `--a63-on-media-muted-blend`, and `--a63-weather-muted-blend` beside `--a63-weather-muted-foreground`; the utilities `text-on-media-muted` and `text-weather-muted` set each ink with its blend. Plus-lighter adds 60% white to the ground instead of mixing 70% white into it, so the line keeps the picture's or the sky's hue instead of turning a milky grey, and on every weather tone it reads no lower than before. Aqua, retro and terminal keep the normal blend (a dark text-shadow or an opaque ink), and forced colors turn both blends to `normal`.
+  
+  Consumers: `--a63-weather-muted-foreground` is now white at 60% in the default and modern themes. Draw it with `text-weather-muted` (or add `mix-blend-mode: var(--a63-weather-muted-blend)`) and put `isolate` on the weather face; without the blend the line is fainter than before.
+
 ## 0.2.0-beta.34
 
 ### Patch Changes

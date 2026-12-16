@@ -1,5 +1,19 @@
 # @atom63/cli
 
+## 0.1.0-beta.32
+
+### Patch Changes
+
+- [#857](https://github.com/atom63/atom63-design-system/pull/857) [`6b999e4`](https://github.com/atom63/atom63-design-system/commit/6b999e4dc16263e1c129aef138dd1c5f449237eb) Thanks [@atom63](https://github.com/atom63)! - `atom63 search` finds Combobox for "combobox" (Autocomplete next), "multiselect" and "typeahead".
+
+- [#859](https://github.com/atom63/atom63-design-system/pull/859) [`73bbc1a`](https://github.com/atom63/atom63-design-system/commit/73bbc1ae2b5c73f01bdc6bb6eaa913cdcaaaf155) Thanks [@atom63](https://github.com/atom63)! - `atom63 search` finds DatePicker first for "date picker" and "datepicker", with Calendar close behind.
+
+- [#872](https://github.com/atom63/atom63-design-system/pull/872) [`169da16`](https://github.com/atom63/atom63-design-system/commit/169da16ac9accd7d5b7d2dacb67893fc1c37eb62) Thanks [@atom63](https://github.com/atom63)! - Draw secondary text over media and on a weather face with `mix-blend-mode: plus-lighter` instead of a faded white. New tokens `--a63-on-media-muted-foreground` and `--a63-on-media-muted-blend`, and `--a63-weather-muted-blend` beside `--a63-weather-muted-foreground`; the utilities `text-on-media-muted` and `text-weather-muted` set each ink with its blend. Plus-lighter adds 60% white to the ground instead of mixing 70% white into it, so the line keeps the picture's or the sky's hue instead of turning a milky grey, and on every weather tone it reads no lower than before. Aqua, retro and terminal keep the normal blend (a dark text-shadow or an opaque ink), and forced colors turn both blends to `normal`.
+  
+  Consumers: `--a63-weather-muted-foreground` is now white at 60% in the default and modern themes. Draw it with `text-weather-muted` (or add `mix-blend-mode: var(--a63-weather-muted-blend)`) and put `isolate` on the weather face; without the blend the line is fainter than before.
+
+- [#875](https://github.com/atom63/atom63-design-system/pull/875) [`0374597`](https://github.com/atom63/atom63-design-system/commit/037459787c5068749a1eff386095475a3ed31a8c) Thanks [@atom63](https://github.com/atom63)! - Weather condition faces now hold WCAG AA for their white text. The day tones (clear day, partly cloudy day, overcast, fog, rain, snow) move one to three steps deeper on their ramps, and light mode no longer washes the condition gradient 18% toward white, so the primary ink and the muted line reach 4.5:1 at both ends of every tone in both modes (before: as low as 1.37:1 on snow in light mode). Night tones are unchanged. Snow takes a cold cyan end to stay apart from overcast and fog.
+
 ## 0.1.0-beta.31
 
 ### Patch Changes
