@@ -4,6 +4,7 @@ import { type ConnectedPanelAlign, connectedPanelContract } from '@atom63/ui-fou
 import { AnimatePresence, type HTMLMotionProps, motion, useReducedMotion } from 'motion/react'
 import * as React from 'react'
 import { cn } from '../../lib/cn'
+import { CONNECTED_PANEL_MOTION } from '../../lib/component-motion.generated'
 import { Button, type ButtonProps } from '../button'
 
 /*
@@ -43,11 +44,11 @@ function useConnectedPanelContext(component: string): ConnectedPanelContextValue
   return context
 }
 
-const DEFAULT_CONNECTED_PANEL_DURATION = 0.32
-const PANEL_SIZE_EASE = [0.2, 0, 0, 1] as const
-const PANEL_SIZE_EASE_CSS = 'cubic-bezier(0.2, 0, 0, 1)'
-const PANEL_OPACITY_EASE = 'easeOut'
-const LABEL_SPRING = { type: 'spring', stiffness: 500, damping: 34 } as const
+const DEFAULT_CONNECTED_PANEL_DURATION = CONNECTED_PANEL_MOTION.size.duration
+const PANEL_SIZE_EASE = CONNECTED_PANEL_MOTION.size.ease
+const PANEL_SIZE_EASE_CSS = `cubic-bezier(${PANEL_SIZE_EASE.join(', ')})`
+const PANEL_OPACITY_EASE = CONNECTED_PANEL_MOTION.contentFade.ease
+const LABEL_SPRING = CONNECTED_PANEL_MOTION.labelSpring
 
 type ConnectedPanelStyle = NonNullable<HTMLMotionProps<'div'>['style']> & {
   '--connected-panel-collapsed-radius'?: string
@@ -274,7 +275,7 @@ export function ConnectedPanelTrigger({
                 exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
                 initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 6 }}
                 key={getMotionTextKey(label, summary)}
-                transition={reducedMotion ? { duration: 0.12 } : LABEL_SPRING}
+                transition={reducedMotion ? CONNECTED_PANEL_MOTION.labelReduced : LABEL_SPRING}
               >
                 {label ? (
                   <span
@@ -304,7 +305,7 @@ export function ConnectedPanelTrigger({
               aria-hidden="true"
               className="a63-ConnectedPanel-trigger-chevron"
               data-slot="connected-panel-trigger-chevron"
-              transition={reducedMotion ? { duration: 0 } : { duration: 0.2 }}
+              transition={reducedMotion ? { duration: 0 } : CONNECTED_PANEL_MOTION.chevron}
             >
               <ChevronDownIcon />
             </motion.span>

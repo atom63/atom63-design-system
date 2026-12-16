@@ -38,6 +38,12 @@ import {
 } from './themes.mjs'
 import { isPublishedKey, stylesSrcDir, tokenSourceKeys, tokenSourcesDir } from './token-sources.mjs'
 import { renderTransitions, transitionsOutput } from './transitions.mjs'
+import {
+  componentMotionOutputs,
+  componentMotionProblems,
+  componentMotionSource,
+  renderComponentMotion,
+} from './component-motion.mjs'
 
 const designDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const root = path.resolve(designDir, '../..')
@@ -124,6 +130,17 @@ export const PRIMARY_BUDGET = ${literal(budget('single-primary'))}
 `
     },
   },
+  // The springs and tweens components run in JavaScript, one module per package.
+  ...Object.entries(componentMotionOutputs).map(([pkg, output]) => ({
+    source: componentMotionSource,
+    schema: 'schema/component-motion.schema.json',
+    output,
+    render: data => {
+      const problems = componentMotionProblems(data)
+      if (problems.length) throw new Error(problems.join('\n'))
+      return renderComponentMotion(data, pkg)
+    },
+  })),
 ]
 
 const readJson = file => JSON.parse(readFileSync(path.join(designDir, file), 'utf8'))

@@ -18,6 +18,8 @@ import type { MouseEvent } from 'react'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 
+import { PAGE_TABLE_OF_CONTENTS_MOTION } from '../../lib/component-motion.generated'
+
 import {
   DEFAULT_ACTIVE_OFFSET,
   DEFAULT_CONTAINER_SELECTOR,
@@ -301,7 +303,9 @@ export function PageTableOfContents({
                 animate={{ scaleX: scrollProgress / 100 }}
                 className="mdx-toc-progress block h-full origin-left"
                 initial={false}
-                transition={reducedMotion ? { duration: 0 } : { duration: 0.18 }}
+                transition={
+                  reducedMotion ? { duration: 0 } : PAGE_TABLE_OF_CONTENTS_MOTION.progress
+                }
               />
             </span>
           ) : null}

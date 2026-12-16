@@ -3,6 +3,7 @@
 import { Plus } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { type PointerEvent as ReactPointerEvent, useCallback, useRef, useState } from 'react'
+import { MEDIA_LIGHTBOX_MOTION } from '../../lib/component-motion.generated'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 
 /** Half the overlay pill, so the plus never paints over excluded chrome. */
@@ -118,7 +119,7 @@ export function MediaLightboxZoomCursor({
           exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0 }}
           initial={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0 }}
           style={{ left: x, top: y }}
-          transition={reducedMotion ? { duration: 0 } : { duration: 0.12, ease: 'easeOut' }}
+          transition={reducedMotion ? { duration: 0 } : MEDIA_LIGHTBOX_MOTION.zoomCursor}
         >
           <Plus aria-hidden className="size-5" />
         </motion.div>
