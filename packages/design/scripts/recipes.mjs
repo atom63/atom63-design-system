@@ -244,9 +244,7 @@ export function selectorOf(rule, binding) {
     add(
       on,
       values.map(value =>
-        prefix === undefined
-          ? `[${attribute}='${written[value] ?? value}']`
-          : `.${prefix}${value}`
+        prefix === undefined ? `[${attribute}='${written[value] ?? value}']` : `.${prefix}${value}`
       ),
       `axis "${axis}"`
     )
