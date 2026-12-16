@@ -43,6 +43,12 @@ import {
   componentMotionSource,
   componentMotionTargets,
 } from './component-motion.mjs'
+import {
+  compatBridgeOutput,
+  compatBridgeSource,
+  readManifest,
+  renderCompatBridge,
+} from './compat-bridge.mjs'
 
 const designDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const root = path.resolve(designDir, '../..')
@@ -128,6 +134,13 @@ export const compositionPolicies = ${literal(policies)}
 export const PRIMARY_BUDGET = ${literal(budget('single-primary'))}
 `
     },
+  },
+  // The --a63-* layer for a shadcn host without the foundation, over the manifest.
+  {
+    source: compatBridgeSource,
+    schema: 'schema/compat-bridge.schema.json',
+    output: compatBridgeOutput,
+    render: data => renderCompatBridge(data, readManifest()),
   },
   // The springs and tweens components run in JavaScript, one module per component.
   ...componentMotionTargets().map(({ output, render }) => ({
