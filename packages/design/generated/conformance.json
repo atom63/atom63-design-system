@@ -1065,7 +1065,7 @@
         "cells": {
           "status": "checked",
           "composes": "button",
-          "check": "packages/styles/src/recipe-cells/button.browser.test.ts › Button golden cells match Chromium"
+          "check": "packages/styles/src/recipe-cells/copy-button.browser.test.ts › CopyButton golden cells match Chromium"
         },
         "transitions": {
           "status": "checked",
@@ -1080,11 +1080,8 @@
         "role": "conformance",
         "required": false,
         "cells": {
-          "status": "passed",
-          "composes": "button",
-          "check": "atom63/atom63-rust: crates/atom63-design/tests/golden.rs › every_recipe_reaches_its_golden_cells",
-          "commit": "3979e88",
-          "values": 31140
+          "status": "missing",
+          "composes": "button"
         },
         "transitions": {
           "status": "passed",
@@ -1941,7 +1938,7 @@
         "cells": {
           "status": "checked",
           "composes": "input",
-          "check": "packages/styles/src/recipe-cells/input.browser.test.ts › Input golden cells match Chromium"
+          "check": "packages/styles/src/recipe-cells/number-field.browser.test.ts › NumberField golden cells match Chromium"
         },
         "outcomes": {
           "steps-and-reports": "tested",
@@ -1952,11 +1949,8 @@
         "role": "conformance",
         "required": false,
         "cells": {
-          "status": "passed",
-          "composes": "input",
-          "check": "atom63/atom63-rust: crates/atom63-design/tests/golden.rs › every_recipe_reaches_its_golden_cells",
-          "commit": "3979e88",
-          "values": 5430
+          "status": "missing",
+          "composes": "input"
         },
         "outcomes": {
           "steps-and-reports": "untested",
@@ -3125,7 +3119,7 @@
         "cells": {
           "status": "checked",
           "composes": "button",
-          "check": "packages/styles/src/recipe-cells/button.browser.test.ts › Button golden cells match Chromium"
+          "check": "packages/styles/src/recipe-cells/toolbar.browser.test.ts › Toolbar golden cells match Chromium"
         },
         "outcomes": {
           "one-tab-stop": "tested",
@@ -3138,11 +3132,8 @@
         "role": "conformance",
         "required": false,
         "cells": {
-          "status": "passed",
-          "composes": "button",
-          "check": "atom63/atom63-rust: crates/atom63-design/tests/golden.rs › every_recipe_reaches_its_golden_cells",
-          "commit": "3979e88",
-          "values": 31140
+          "status": "missing",
+          "composes": "button"
         },
         "outcomes": {
           "one-tab-stop": "untested",

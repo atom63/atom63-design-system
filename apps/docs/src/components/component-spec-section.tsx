@@ -33,8 +33,8 @@ export function ComponentSpecSection({ componentSlug }: { componentSlug: string 
       <P>{spec.intent}</P>
       {spec.composes ? (
         <P>
-          Composes <Code>{spec.composes}</Code>: it is drawn from that component&apos;s recipe and
-          held to its golden cells.
+          Composes <Code>{spec.composes}</Code>: it is drawn from that component&apos;s recipe, and
+          from a recipe of its own for anything that one does not draw.
         </P>
       ) : null}
 

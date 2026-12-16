@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "toolbar",
+  "description": "How Toolbar spaces its actions: controls a tight step apart, groups kept together, and a hairline between groups that sits a tight step from each, so two groups read a group step apart. Its buttons are Buttons and draw with the Button recipe; the hairline is a Separator. The web renderer prints it as the rules of toolbar.css; toolbar.native.css holds the layout (a row or a column, centred or stretched).",
+  "axes": ["orientation"],
+  "rules": [
+    {
+      "description": "Controls sit a tight step apart.",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-spacing-tight"
+        }
+      }
+    },
+    {
+      "description": "Controls in a group sit a tight step apart.",
+      "part": "group",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-spacing-tight"
+        }
+      }
+    },
+    {
+      "description": "Across a row, the hairline between groups stops a tight step short of the controls’ ends and sits a tight step from each group.",
+      "part": "separator",
+      "when": {
+        "orientation": "horizontal"
+      },
+      "properties": {
+        "margin-block": {
+          "var": "--a63-spacing-tight"
+        },
+        "margin-inline": {
+          "var": "--a63-spacing-tight"
+        }
+      }
+    },
+    {
+      "description": "Down a column, the hairline spans the column and sits a tight step from each group.",
+      "part": "separator",
+      "when": {
+        "orientation": "vertical"
+      },
+      "properties": {
+        "margin-block": {
+          "var": "--a63-spacing-tight"
+        }
+      }
+    }
+  ]
+}

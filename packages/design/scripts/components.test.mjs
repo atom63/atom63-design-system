@@ -184,7 +184,7 @@ test('a composed component draws its recipe states with the recipe it composes',
   assert.deepEqual(componentProblems('search-field', { tokens }), [])
   reports(
     problemsOfSpec('search-field', spec => (spec.states.values.query.drawn = 'recipe')),
-    `state "query" is drawn by the recipe, but input's recipe does not draw it`
+    `state "query" is drawn by the recipe, but neither input's recipe nor its own draws it`
   )
   reports(
     problemsOfSpec('search-field', spec => (spec.states.values.disabled.drawn = 'structure')),

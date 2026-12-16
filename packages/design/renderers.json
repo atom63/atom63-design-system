@@ -35,6 +35,18 @@
           "file": "packages/styles/src/recipe-cells/separator.browser.test.ts",
           "name": "Separator golden cells match Chromium"
         },
+        "copy-button": {
+          "file": "packages/styles/src/recipe-cells/copy-button.browser.test.ts",
+          "name": "CopyButton golden cells match Chromium"
+        },
+        "number-field": {
+          "file": "packages/styles/src/recipe-cells/number-field.browser.test.ts",
+          "name": "NumberField golden cells match Chromium"
+        },
+        "toolbar": {
+          "file": "packages/styles/src/recipe-cells/toolbar.browser.test.ts",
+          "name": "Toolbar golden cells match Chromium"
+        },
         "stat": {
           "file": "packages/styles/src/recipe-cells/stat.browser.test.ts",
           "name": "Stat golden cells match Chromium"

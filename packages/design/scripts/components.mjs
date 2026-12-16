@@ -137,22 +137,23 @@ export function componentProblems(
       if (precedence.indexOf(implied) < precedence.indexOf(state))
         at(`state "${state}" implies "${implied}", so it must come before it in states.precedence`)
 
-  // A component that composes another draws with that component's recipe and has none of its
-  // own (SearchField is an InputGroup): its recipe-drawn states are states that recipe draws.
+  // A component that composes another draws with that component's recipe (SearchField is an
+  // InputGroup). It may add a recipe of its own for what that one does not draw, such as the gaps
+  // between a Toolbar's Buttons; its recipe-drawn states are states one of the two draws.
+  const composedDrawn = new Set()
   if (spec.composes) {
-    if (recipe) at(`composes "${spec.composes}", so it has no recipe of its own`)
     if (!existsSync(path.join(root, recipeFile(spec.composes))))
       at(`composes "${spec.composes}", which has no recipe`)
     else {
-      const drawn = new Set(
-        readJson(recipeFile(spec.composes)).rules.flatMap(rule => asList(rule.when.state))
-      )
+      for (const rule of readJson(recipeFile(spec.composes)).rules)
+        for (const state of asList(rule.when.state)) composedDrawn.add(state)
+      const own = new Set(recipe?.rules.flatMap(rule => asList(rule.when.state)) ?? [])
       for (const [state, value] of Object.entries(states)) {
-        if (value.drawn === 'recipe' && !drawn.has(state))
+        if (value.drawn === 'recipe' && !composedDrawn.has(state) && !own.has(state))
           at(
-            `state "${state}" is drawn by the recipe, but ${spec.composes}'s recipe does not draw it`
+            `state "${state}" is drawn by the recipe, but neither ${spec.composes}'s recipe nor its own draws it`
           )
-        if (value.drawn !== 'recipe' && drawn.has(state))
+        if (value.drawn !== 'recipe' && composedDrawn.has(state))
           at(
             `state "${state}" is drawn by ${spec.composes}'s recipe, so it is drawn "recipe", not "${value.drawn}"`
           )
@@ -163,7 +164,7 @@ export function componentProblems(
   if (recipe) {
     const cells = new Set(recipe.rules.flatMap(rule => asList(rule.when.state)))
     for (const [state, value] of Object.entries(states)) {
-      if (value.drawn === 'recipe' && !cells.has(state))
+      if (value.drawn === 'recipe' && !cells.has(state) && !composedDrawn.has(state))
         at(`state "${state}" is drawn by the recipe, but no recipe rule is conditioned on it`)
       if (value.drawn !== 'recipe' && cells.has(state))
         at(`state "${state}" has recipe rules, so it is drawn "recipe", not "${value.drawn}"`)

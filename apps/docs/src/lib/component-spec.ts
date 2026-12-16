@@ -171,7 +171,7 @@ export function componentSpecMarkdown(source: ComponentSpecSource): string {
   const lines = ['## Design spec', '', spec.intent, '']
   if (spec.composes) {
     lines.push(
-      `Composes \`${spec.composes}\`: it is drawn from that component's recipe and held to its golden cells.`,
+      `Composes \`${spec.composes}\`: it is drawn from that component's recipe, and from a recipe of its own for anything that one does not draw.`,
       ''
     )
   }

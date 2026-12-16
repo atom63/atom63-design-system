@@ -22,12 +22,17 @@
     }
   },
   "states": {
-    "precedence": ["rest"],
+    "precedence": ["stepless", "rest"],
     "values": {
       "rest": {
         "description": "The field at rest; hover, focus, disabled and invalid are drawn by the Input it composes.",
         "drawn": "base",
         "required": true
+      },
+      "stepless": {
+        "description": "The field has no step buttons, so its value reads from the start edge like any field's.",
+        "drawn": "recipe",
+        "external": true
       }
     }
   },

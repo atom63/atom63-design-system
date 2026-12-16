@@ -2926,6 +2926,95 @@ const COMPONENTS = {
     },
   },
 
+  'number-field': {
+    contract: 'packages/ui-foundation/contracts/components/number-field.json',
+    markup({ size, steppers }) {
+      const button = sign =>
+        `<div class="a63-InputGroup-addon"${sign === '+' ? ' data-align="inline-end"' : ''} data-slot="input-group-addon"><button type="button" class="a63-Button" data-slot="button" data-size="icon-xs" data-variant="ghost" data-tone="muted" aria-label="${sign}">${sign}</button></div>`
+      return `<div class="a63-NumberField" data-size="${size}" data-slot="number-field" style="width:200px"><div class="a63-InputGroup" data-slot="input-group" data-size="${size}" data-variant="default">${steppers ? button('-') : ''}<input class="a63-Input-field a63-NumberField-input" data-slot="number-field-input" value="1200">${steppers ? button('+') : ''}</div></div>`
+    },
+    parts: [
+      ['.a63-NumberField', null],
+      ['.a63-NumberField-input', null],
+    ],
+    forced: {},
+    /** Each size with and without step buttons, in every look. */
+    cases(lists) {
+      const list = []
+      for (const size of lists.sizes)
+        for (const steppers of [true, false]) list.push({ size, steppers, state: 'rest' })
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      return out
+    },
+  },
+
+  toolbar: {
+    contract: 'packages/ui-foundation/contracts/components/toolbar.json',
+    markup({ orientation }) {
+      const across = orientation === 'horizontal' ? 'vertical' : 'horizontal'
+      const button = label =>
+        `<button type="button" class="a63-Button a63-Toolbar-button" data-slot="button" data-size="sm" data-variant="ghost" data-tone="muted">${label}</button>`
+      return `<div class="a63-Toolbar" data-slot="toolbar" role="toolbar" data-orientation="${orientation}" style="width:320px"><div class="a63-Toolbar-group" data-slot="toolbar-group" data-orientation="${orientation}">${button('Bold')}${button('Italic')}</div><div class="a63-Separator a63-Toolbar-separator" data-slot="toolbar-separator" role="separator" data-orientation="${across}"></div><div class="a63-Toolbar-group" data-slot="toolbar-group" data-orientation="${orientation}">${button('Left')}${button('Right')}</div></div>`
+    },
+    parts: [
+      ['.a63-Toolbar', null],
+      ['.a63-Toolbar-group', null],
+      ['.a63-Toolbar-separator', null],
+    ],
+    forced: {},
+    /** Each orientation, in every look. */
+    cases(lists) {
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks)
+        for (const orientation of lists.orientations)
+          out.push({ orientation, state: 'rest', ...look })
+      return out
+    },
+  },
+
+  'copy-button': {
+    contract: 'packages/ui-foundation/contracts/components/copy-button.json',
+    markup({ copied, label, bare }) {
+      const item = (slot, glyph) =>
+        `<span class="a63-CopyButton-item" data-slot="copy-button-item" ${slot === 'check' ? (copied ? '' : 'hidden') : copied ? 'hidden' : ''}>${glyph}${label ? `<span>${slot === 'check' ? 'Copied' : 'Copy'}</span>` : ''}</span>`
+      const icon =
+        '<svg class="a63-CopyButton-icon" width="24" height="24" aria-hidden="true"></svg>'
+      const check = `<svg class="a63-AnimatedCheck a63-CopyButton-check" data-animate="${copied}" width="24" height="24" aria-hidden="true"><path class="a63-AnimatedCheck-path" d="M4 12l5 5L20 6"></path></svg>`
+      return `<button type="button" class="a63-Button${bare ? '' : ` a63-CopyButton${label ? '' : ' a63-CopyButton--icon-only'}`}" data-slot="button" data-variant="ghost" data-tone="muted" data-size="${label ? 'sm' : 'icon-sm'}" ${copied ? 'data-copied=""' : ''}><span class="a63-CopyButton-swap" data-slot="copy-button-swap">${item('icon', icon)}${item('check', check)}</span></button>`
+    },
+    parts: [
+      ['.a63-CopyButton', null],
+      ['.a63-CopyButton-swap', null],
+      ['.a63-CopyButton-item', null],
+      ['.a63-CopyButton-icon', null],
+      ['.a63-CopyButton-check', null],
+      ['.a63-AnimatedCheck-path', null],
+    ],
+    /** The DevTools pseudo-classes a state forces on the component's root. */
+    forced: {
+      hover: ['hover'],
+      pressed: ['hover', 'active'],
+    },
+    /** Icon-only and labelled, and the feedback alone in a plain Button, at rest, hovered and pressed, before and after copying, in every look. */
+    cases() {
+      const list = []
+      for (const label of [false, true])
+        for (const copied of [false, true])
+          for (const state of ['rest', 'hover', 'pressed']) list.push({ label, copied, state })
+      // CopyButtonFeedback inside a plain Button, as the docs page actions draw it.
+      for (const copied of [false, true])
+        for (const state of ['rest', 'hover', 'pressed'])
+          list.push({ label: true, copied, state, bare: true })
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      return out
+    },
+  },
+
   separator: {
     contract: 'packages/ui-foundation/contracts/components/separator.json',
     markup({ variant, orientation }) {

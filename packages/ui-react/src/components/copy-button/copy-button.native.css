@@ -1,0 +1,42 @@
+/*
+ * CopyButton structure: what the recipe does not carry. CopyButton is a Button, and the Button
+ * recipe draws its chrome, dimensions, text size, gap and icon size. Its own recipe
+ * (packages/design/components/copy-button/recipe.json, printed below the marker) colours the check,
+ * delays its drawing and scales the glyphs under hover and press; `pnpm generate:design` writes
+ * copy-button.css from the two. This file holds the shared cell the copy and check states swap in
+ * (ported from prod @atom63/ui's `grid place-items-center`), the glyph size and the scale
+ * transition. Edit structure here and values there; never edit copy-button.css.
+ */
+
+/* Keep both states in one cell so the wider label reserves the intrinsic width. */
+.a63-CopyButton-swap {
+  display: grid;
+  place-items: center;
+}
+.a63-CopyButton-swap > * {
+  grid-area: 1 / 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .a63-CopyButton-icon,
+  .a63-CopyButton-check {
+    transition: scale var(--a63-motion-duration-fast) var(--a63-motion-ease-standard);
+  }
+}
+
+.a63-CopyButton-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--button-gap);
+}
+
+.a63-CopyButton-icon,
+.a63-CopyButton-check {
+  display: block;
+  width: var(--button-icon-size);
+  height: var(--button-icon-size);
+  transform-origin: center;
+}
+
+/* @recipe: the generated recipe rules go here. */
