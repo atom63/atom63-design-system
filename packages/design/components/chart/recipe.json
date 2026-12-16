@@ -1,0 +1,344 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "chart",
+  "description": "How a Chart looks in each size and layout: the figure in primary text in the control face, its plot as tall as the size gives (15rem at md, 10rem at sm) and rounded to the control radius; the legend in secondary text and both axes in tertiary text, all at the extra-small control size. The grid lines are subtle hairlines and the baseline and the current category's guide are control-border hairlines; the current category's band is the muted surface. Each series paints in its chart colour (--chart-color, which native.css maps from the series' data-color to --a63-chart-1..5): bars filled, lines 2px strokes (3px in the legend swatch), an area a light tone fill under its line (the stronger edge tone when stacked), the current point a dot of the series colour ringed in the panel surface. The tooltip is the overlay surface (its border, radius, fill and shadow) in primary text at the extra-small control size, its title and labels secondary, the title and values at the medium weight; the empty message is secondary text at the small type size. A focused plot draws the focus ring one step outside it. The web renderer prints it as the rules of chart.css; chart.native.css holds the layout (the legend row, the lines' round joins and caps, the axis grid, the absolutely placed marks, dot and tooltip, the empty overlay), the series colour mapping, the screen-reader-only table, the tooltip's entrance, reduced motion and forced colours.",
+  "axes": ["size", "layout"],
+  "rules": [
+    {
+      "description": "The figure: primary text in the control face; the plot is 15rem tall.",
+      "when": {},
+      "slots": {
+        "plot-height": {
+          "dim": [15, "rem"]
+        }
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-text-primary"
+        },
+        "font-family": {
+          "var": "--a63-control-font-family"
+        }
+      }
+    },
+    {
+      "description": "The small chart has a 10rem plot.",
+      "when": {
+        "size": "sm"
+      },
+      "slots": {
+        "plot-height": {
+          "dim": [10, "rem"]
+        }
+      }
+    },
+    {
+      "description": "The legend is secondary text at the extra-small control size.",
+      "part": "legend",
+      "when": {},
+      "properties": {
+        "color": {
+          "var": "--a63-text-secondary"
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-xs"
+        }
+      }
+    },
+    {
+      "description": "The value axis is tertiary text at the extra-small control size, as tall as the plot.",
+      "part": "y-axis",
+      "when": {},
+      "properties": {
+        "height": {
+          "ref": "chart.plot-height"
+        },
+        "color": {
+          "var": "--a63-text-tertiary"
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-xs"
+        }
+      }
+    },
+    {
+      "description": "The plot is as tall as the size gives and rounded to the control radius.",
+      "part": "plot",
+      "when": {},
+      "properties": {
+        "height": {
+          "ref": "chart.plot-height"
+        },
+        "border-radius": {
+          "var": "--a63-control-radius"
+        }
+      }
+    },
+    {
+      "description": "A focused plot draws the focus ring one step outside it.",
+      "part": "plot",
+      "when": {
+        "state": "focus-visible"
+      },
+      "properties": {
+        "outline-width": {
+          "var": "--a63-control-focus-ring-width",
+          "fallback": {
+            "dim": [2, "px"]
+          }
+        },
+        "outline-style": {
+          "keyword": "solid"
+        },
+        "outline-color": {
+          "var": "--a63-focus-ring"
+        },
+        "outline-offset": {
+          "var": "--a63-space-1"
+        }
+      }
+    },
+    {
+      "description": "Grid lines are subtle hairlines.",
+      "part": "grid",
+      "when": {},
+      "properties": {
+        "stroke": {
+          "var": "--a63-border-subtle"
+        },
+        "stroke-width": 1
+      }
+    },
+    {
+      "description": "The baseline is a control-border hairline.",
+      "part": "baseline",
+      "when": {},
+      "properties": {
+        "stroke": {
+          "var": "--a63-border-control"
+        },
+        "stroke-width": 1
+      }
+    },
+    {
+      "description": "The current category's band is the muted surface.",
+      "part": "band",
+      "when": {},
+      "properties": {
+        "fill": {
+          "var": "--a63-surface-muted"
+        }
+      }
+    },
+    {
+      "description": "The current category's guide is a control-border hairline.",
+      "part": "guide",
+      "when": {},
+      "properties": {
+        "stroke": {
+          "var": "--a63-border-control"
+        },
+        "stroke-width": 1
+      }
+    },
+    {
+      "description": "A bar is filled in its series colour.",
+      "part": "bar",
+      "when": {},
+      "properties": {
+        "fill": {
+          "var": "--chart-color"
+        }
+      }
+    },
+    {
+      "description": "A line is a 2px stroke in its series colour, with no fill.",
+      "part": "line",
+      "when": {},
+      "properties": {
+        "fill": {
+          "keyword": "none"
+        },
+        "stroke": {
+          "var": "--chart-color"
+        },
+        "stroke-width": 2
+      }
+    },
+    {
+      "description": "In the legend swatch the line is 3px, so it reads at swatch size.",
+      "part": "swatch-line",
+      "when": {},
+      "properties": {
+        "stroke-width": 3
+      }
+    },
+    {
+      "description": "An area is a light tone of its series colour.",
+      "part": "area",
+      "when": {},
+      "properties": {
+        "fill": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--chart-color"
+                },
+                "weight": {
+                  "var": "--a63-mix-tone-fill"
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "Stacked, an area takes the stronger edge tone, so the piled bands stay apart.",
+      "part": "area",
+      "when": {
+        "layout": "stacked"
+      },
+      "properties": {
+        "fill": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--chart-color"
+                },
+                "weight": {
+                  "var": "--a63-mix-tone-edge"
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "The current point is a round dot of its series colour, ringed in the panel surface.",
+      "part": "dot",
+      "when": {},
+      "properties": {
+        "border-width": {
+          "dim": [2, "px"]
+        },
+        "border-style": {
+          "keyword": "solid"
+        },
+        "border-color": {
+          "var": "--a63-surface-panel"
+        },
+        "border-radius": {
+          "dim": [50, "%"]
+        },
+        "background-color": {
+          "var": "--chart-color"
+        }
+      }
+    },
+    {
+      "description": "The tooltip is the overlay surface: its border, radius, fill and shadow, in primary text at the extra-small control size.",
+      "part": "tooltip",
+      "when": {},
+      "properties": {
+        "border-width": {
+          "var": "--a63-overlay-border-width"
+        },
+        "border-style": {
+          "var": "--a63-overlay-border-style"
+        },
+        "border-color": {
+          "var": "--a63-border-subtle"
+        },
+        "border-radius": {
+          "var": "--a63-overlay-radius",
+          "fallback": {
+            "var": "--radius-md"
+          }
+        },
+        "background-color": {
+          "var": "--a63-surface-overlay"
+        },
+        "box-shadow": {
+          "var": "--a63-overlay-shadow"
+        },
+        "color": {
+          "var": "--a63-text-primary"
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-xs"
+        }
+      }
+    },
+    {
+      "description": "The tooltip's title is secondary text at the medium weight.",
+      "part": "tooltip-title",
+      "when": {},
+      "properties": {
+        "color": {
+          "var": "--a63-text-secondary"
+        },
+        "font-weight": 500
+      }
+    },
+    {
+      "description": "A tooltip row's label is secondary text.",
+      "part": "tooltip-label",
+      "when": {},
+      "properties": {
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "A tooltip row's value is at the medium weight.",
+      "part": "tooltip-value",
+      "when": {},
+      "properties": {
+        "font-weight": 500
+      }
+    },
+    {
+      "description": "The category axis is tertiary text at the extra-small control size.",
+      "part": "x-axis",
+      "when": {},
+      "properties": {
+        "color": {
+          "var": "--a63-text-tertiary"
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-xs"
+        }
+      }
+    },
+    {
+      "description": "The empty message is secondary text at the small type size.",
+      "part": "empty",
+      "when": {},
+      "properties": {
+        "color": {
+          "var": "--a63-text-secondary"
+        },
+        "font-size": {
+          "var": "--typography-sm-font-size"
+        }
+      }
+    }
+  ]
+}

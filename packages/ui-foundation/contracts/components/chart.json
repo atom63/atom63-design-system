@@ -21,8 +21,8 @@
       "values": ["grouped", "stacked"]
     },
     "states": {
-      "description": "current is a category picked by the pointer or the arrow keys, which shows its values in the tooltip; empty is a chart with no categories or no series, which shows the empty message instead of a plot.",
-      "values": ["rest", "current", "empty"]
+      "description": "current is a category picked by the pointer or the arrow keys, which shows its values in the tooltip; focus-visible is the plot with keyboard focus, which draws the focus ring; empty is a chart with no categories or no series, which shows the empty message instead of a plot.",
+      "values": ["rest", "current", "focus-visible", "empty"]
     },
     "slots": [
       "chart",

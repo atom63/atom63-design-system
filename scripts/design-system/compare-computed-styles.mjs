@@ -3605,6 +3605,73 @@ const COMPONENTS = {
     },
   },
 
+  chart: {
+    contract: 'packages/ui-foundation/contracts/components/chart.json',
+    markup({ size, layout, state, caller }) {
+      const c = caller ? ' caller-part' : ''
+      const sheet = caller
+        ? '<style>@layer components{.caller-part{color:red;background-color:teal;font-size:20px;border-color:lime;fill:teal;stroke:lime;stroke-width:5;height:40px}}</style>'
+        : ''
+      const target = state === 'focus-visible' ? ' data-compare-target=""' : ''
+      const stacked = layout === 'stacked' ? ' data-stacked="true"' : ''
+      const swatch = n =>
+        `<svg aria-hidden="true" class="a63-Chart-swatch" data-color="${n}" viewBox="0 0 12 12"><line class="a63-Chart-line${c}" x1="0" x2="12" y1="6" y2="6"></line></svg>`
+      const legend = `<ul class="a63-Chart-legend${c}" data-slot="chart-legend"><li class="a63-Chart-legend-item">${swatch(1)}Alpha</li><li class="a63-Chart-legend-item">${swatch(2)}Beta</li></ul>`
+      const yAxis = `<div aria-hidden="true" class="a63-Chart-y-axis${c}" data-slot="chart-y-axis"><span class="a63-Chart-tick">10</span><span class="a63-Chart-tick">0</span></div>`
+      const seriesG = n =>
+        `<g class="a63-Chart-series" data-color="${n}"><rect class="a63-Chart-bar${c}" x="10" y="20" width="10" height="80"></rect><path class="a63-Chart-area${c}" d="M0 100 L0 50 L100 40 L100 100 Z"></path><path class="a63-Chart-line${c}" d="M0 50 L100 40"></path></g>`
+      const marks = `<svg aria-hidden="true" class="a63-Chart-marks" preserveAspectRatio="none" viewBox="0 0 100 100"><line class="a63-Chart-grid${c}" x1="0" x2="100" y1="50" y2="50"></line><line class="a63-Chart-baseline${c}" x1="0" x2="100" y1="100" y2="100"></line><rect class="a63-Chart-band${c}" x="0" y="0" width="20" height="100"></rect><line class="a63-Chart-guide${c}" x1="10" x2="10" y1="0" y2="100"></line>${seriesG(1)}${seriesG(2)}</svg>`
+      const dot = n =>
+        `<span class="a63-Chart-dot${c}" data-color="${n}" style="inset-inline-start:10%;inset-block-start:50%"></span>`
+      const tooltip = `<div class="a63-Chart-tooltip${c}" role="presentation"><div class="a63-Chart-tooltip-title${c}">Mon</div><div class="a63-Chart-tooltip-row"><svg aria-hidden="true" class="a63-Chart-swatch" data-color="1" viewBox="0 0 12 12"><rect class="a63-Chart-bar" height="10" width="10" x="1" y="1"></rect></svg><span class="a63-Chart-tooltip-label${c}">Alpha</span><span class="a63-Chart-tooltip-value${c}">10</span></div></div>`
+      const plot = `<div aria-label="Chart" class="a63-Chart-plot${c}" role="img" tabindex="0"${target}>${marks}${dot(1)}${dot(2)}${tooltip}<p class="a63-Chart-empty${c}" data-slot="chart-empty">No data</p></div>`
+      const xAxis = `<div aria-hidden="true" class="a63-Chart-x-axis${c}" data-slot="chart-x-axis"><span class="a63-Chart-category">Mon</span><span class="a63-Chart-category">Tue</span></div>`
+      return `${sheet}<figure class="a63-Chart${c}" data-layout="${layout}" data-size="${size}" data-slot="chart"${stacked} style="width:480px">${legend}<div class="a63-Chart-frame">${yAxis}${plot}</div>${xAxis}</figure>`
+    },
+    parts: [
+      ['.a63-Chart', null],
+      ['.a63-Chart-legend', null],
+      ['.a63-Chart-legend .a63-Chart-swatch', null],
+      ['.a63-Chart-legend .a63-Chart-line', null],
+      ['.a63-Chart-y-axis', null],
+      ['.a63-Chart-tick', null],
+      ['.a63-Chart-plot', null],
+      ['.a63-Chart-grid', null],
+      ['.a63-Chart-baseline', null],
+      ['.a63-Chart-band', null],
+      ['.a63-Chart-guide', null],
+      ['.a63-Chart-marks [data-color="1"] .a63-Chart-bar', null],
+      ['.a63-Chart-marks [data-color="2"] .a63-Chart-bar', null],
+      ['.a63-Chart-marks [data-color="2"] .a63-Chart-area', null],
+      ['.a63-Chart-marks [data-color="2"] .a63-Chart-line', null],
+      ['.a63-Chart-dot[data-color="2"]', null],
+      ['.a63-Chart-tooltip', null],
+      ['.a63-Chart-tooltip-title', null],
+      ['.a63-Chart-tooltip .a63-Chart-bar', null],
+      ['.a63-Chart-tooltip-label', null],
+      ['.a63-Chart-tooltip-value', null],
+      ['.a63-Chart-empty', null],
+      ['.a63-Chart-x-axis', null],
+    ],
+    target: '[data-compare-target]',
+    forced: {
+      'focus-visible': ['focus', 'focus-visible'],
+    },
+    /** Every size and layout, at rest and with the plot focused, with and without a caller's own classes on the parts; in every look. */
+    cases(lists) {
+      const values = list => (Array.isArray(list) ? list : list.values)
+      const list = []
+      for (const size of values(lists.sizes))
+        for (const layout of values(lists.layouts))
+          for (const state of ['rest', 'focus-visible'])
+            for (const caller of [false, true]) list.push({ size, layout, state, caller })
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      return out
+    },
+  },
+
   'connected-panel': {
     contract: 'packages/ui-foundation/contracts/components/connected-panel.json',
     markup({ variant, open, state, caller }) {

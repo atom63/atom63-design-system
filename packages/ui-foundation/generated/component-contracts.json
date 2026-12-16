@@ -1191,7 +1191,7 @@
         "chart-table-toggle",
         "chart-empty"
       ],
-      "states": ["rest", "current", "empty"],
+      "states": ["rest", "current", "focus-visible", "empty"],
       "tokenSlots": [],
       "visualArchetypes": ["surface"]
     },

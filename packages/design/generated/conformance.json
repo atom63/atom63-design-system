@@ -545,6 +545,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/chart.browser.test.ts › Chart golden cells match Chromium"
+        },
         "outcomes": {
           "picks-and-announces-a-category": "tested",
           "mirrors-in-rtl": "tested",
@@ -556,6 +560,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "picks-and-announces-a-category": "untested",
           "mirrors-in-rtl": "untested",
