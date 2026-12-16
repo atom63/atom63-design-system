@@ -1,0 +1,21 @@
+/*
+ * CSS-native values of the OS chrome axis (os.resolver.json): which side the window controls
+ * sit on and how they are drawn (keywords), the macOS start-menu width left unset, and the
+ * sizes that fill their slot (percentages). DTCG has no keyword type and its dimensions are px
+ * or rem only. Each declaration here is listed in native-values.json.
+ */
+
+:root,
+[data-a63-os='macos'] {
+  --a63-os-control-side: left;
+  --a63-os-window-control-style: traffic;
+  --a63-os-launcher-icon-size: 100%;
+  --a63-os-flyout-width-start-menu: unset;
+}
+
+[data-a63-os='windows'] {
+  --a63-os-window-action-height: 100%;
+  --a63-os-window-action-indicator-size: 100%;
+  --a63-os-control-side: right;
+  --a63-os-window-control-style: caption;
+}

@@ -1,0 +1,514 @@
+{
+  "version": "2025.10",
+  "description": "OS chrome axis.\n\n[data-a63-os=\"macos\"|\"windows\"] sets the window and launcher geometry and the platform-conventional chrome paint of the OS63 desktop shell (title bar, caption buttons, dock or taskbar). macOS is the default and also applies on :root. The keyword and percentage values DTCG has no type for are in os.native.css. @atom63/styles/os imports the built stylesheet; it is not part of the default bundle. Themes own the product skin; this axis owns the platform convention.",
+  "modifiers": {
+    "os": {
+      "default": "macos",
+      "contexts": {
+        "macos": [
+          {
+            "a63": {
+              "os": {
+                "window": {
+                  "titlebar": {
+                    "height": {
+                      "$type": "dimension",
+                      "$value": {
+                        "value": 2.75,
+                        "unit": "rem"
+                      }
+                    }
+                  },
+                  "action": {
+                    "size": {
+                      "$type": "dimension",
+                      "$value": {
+                        "value": 1.5,
+                        "unit": "rem"
+                      }
+                    },
+                    "width": {
+                      "$type": "dimension",
+                      "$value": {
+                        "value": 1.5,
+                        "unit": "rem"
+                      }
+                    },
+                    "height": {
+                      "$type": "dimension",
+                      "$value": {
+                        "value": 1.5,
+                        "unit": "rem"
+                      }
+                    },
+                    "gap": {
+                      "$type": "dimension",
+                      "$value": {
+                        "value": 0.5,
+                        "unit": "rem"
+                      }
+                    },
+                    "indicator": {
+                      "size": {
+                        "$type": "dimension",
+                        "$value": {
+                          "value": 0.875,
+                          "unit": "rem"
+                        }
+                      }
+                    },
+                    "icon": {
+                      "size": {
+                        "$type": "dimension",
+                        "$value": {
+                          "value": 1,
+                          "unit": "rem"
+                        }
+                      }
+                    }
+                  }
+                },
+                "launcher": {
+                  "height": {
+                    "$type": "dimension",
+                    "$value": {
+                      "value": 3.5,
+                      "unit": "rem"
+                    }
+                  },
+                  "item": {
+                    "size": {
+                      "$type": "dimension",
+                      "$value": {
+                        "value": 3,
+                        "unit": "rem"
+                      }
+                    }
+                  },
+                  "taskbar": {
+                    "padding": {
+                      "block": {
+                        "$type": "dimension",
+                        "$value": {
+                          "value": 0.25,
+                          "unit": "rem"
+                        }
+                      },
+                      "inline": {
+                        "$type": "dimension",
+                        "$value": {
+                          "value": 0.5,
+                          "unit": "rem"
+                        }
+                      }
+                    }
+                  },
+                  "indicator": {
+                    "width": {
+                      "active": {
+                        "$type": "dimension",
+                        "$value": {
+                          "value": 0.25,
+                          "unit": "rem"
+                        }
+                      },
+                      "inactive": {
+                        "$type": "dimension",
+                        "$value": {
+                          "value": 0.25,
+                          "unit": "rem"
+                        }
+                      }
+                    },
+                    "height": {
+                      "$type": "dimension",
+                      "$value": {
+                        "value": 0.25,
+                        "unit": "rem"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "windows": [
+          {
+            "a63": {
+              "os": {
+                "window": {
+                  "titlebar": {
+                    "height": {
+                      "$type": "dimension",
+                      "$value": {
+                        "value": 2.75,
+                        "unit": "rem"
+                      }
+                    }
+                  },
+                  "action": {
+                    "size": {
+                      "$type": "dimension",
+                      "$value": {
+                        "value": 2.75,
+                        "unit": "rem"
+                      }
+                    },
+                    "width": {
+                      "$type": "dimension",
+                      "$value": {
+                        "value": 2.875,
+                        "unit": "rem"
+                      }
+                    },
+                    "gap": {
+                      "$type": "dimension",
+                      "$value": {
+                        "value": 0,
+                        "unit": "rem"
+                      }
+                    },
+                    "icon": {
+                      "size": {
+                        "$type": "dimension",
+                        "$value": {
+                          "value": 0.75,
+                          "unit": "rem"
+                        }
+                      }
+                    }
+                  }
+                },
+                "launcher": {
+                  "height": {
+                    "$type": "dimension",
+                    "$value": {
+                      "value": 3,
+                      "unit": "rem"
+                    }
+                  },
+                  "item": {
+                    "size": {
+                      "$type": "dimension",
+                      "$value": {
+                        "value": 2.5,
+                        "unit": "rem"
+                      }
+                    },
+                    "radius": {
+                      "$type": "dimension",
+                      "$value": {
+                        "value": 0.375,
+                        "unit": "rem"
+                      }
+                    },
+                    "hover": {
+                      "background": {
+                        "$type": "color",
+                        "$value": "{a63.text.primary}",
+                        "$extensions": {
+                          "io.atom63.derive": {
+                            "mix": {
+                              "space": "oklch",
+                              "stops": [
+                                {
+                                  "color": {
+                                    "var": "--a63-text-primary"
+                                  },
+                                  "weight": {
+                                    "dim": [9, "%"]
+                                  }
+                                },
+                                {
+                                  "color": {
+                                    "keyword": "transparent"
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "active": {
+                      "background": {
+                        "$type": "color",
+                        "$value": "{a63.text.primary}",
+                        "$extensions": {
+                          "io.atom63.derive": {
+                            "mix": {
+                              "space": "oklch",
+                              "stops": [
+                                {
+                                  "color": {
+                                    "var": "--a63-text-primary"
+                                  },
+                                  "weight": {
+                                    "dim": [12, "%"]
+                                  }
+                                },
+                                {
+                                  "color": {
+                                    "keyword": "transparent"
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "shadow": {
+                        "$type": "shadow",
+                        "$value": [],
+                        "$extensions": {
+                          "io.atom63.derive": {
+                            "shadow": {
+                              "inset": true,
+                              "x": 0,
+                              "y": 0,
+                              "blur": 0,
+                              "spread": {
+                                "dim": [1, "px"]
+                              },
+                              "color": {
+                                "mix": {
+                                  "space": "oklch",
+                                  "stops": [
+                                    {
+                                      "color": {
+                                        "keyword": "white"
+                                      },
+                                      "weight": {
+                                        "dim": [8, "%"]
+                                      }
+                                    },
+                                    {
+                                      "color": {
+                                        "keyword": "transparent"
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "icon": {
+                    "size": {
+                      "$type": "dimension",
+                      "$value": {
+                        "value": 1.5,
+                        "unit": "rem"
+                      }
+                    }
+                  },
+                  "taskbar": {
+                    "padding": {
+                      "block": {
+                        "$type": "dimension",
+                        "$value": {
+                          "value": 0.25,
+                          "unit": "rem"
+                        }
+                      },
+                      "inline": {
+                        "$type": "dimension",
+                        "$value": {
+                          "value": 0.5,
+                          "unit": "rem"
+                        }
+                      }
+                    }
+                  },
+                  "indicator": {
+                    "width": {
+                      "active": {
+                        "$type": "dimension",
+                        "$value": {
+                          "value": 1,
+                          "unit": "rem"
+                        }
+                      },
+                      "inactive": {
+                        "$type": "dimension",
+                        "$value": {
+                          "value": 0.5,
+                          "unit": "rem"
+                        }
+                      }
+                    },
+                    "height": {
+                      "$type": "dimension",
+                      "$value": {
+                        "value": 3,
+                        "unit": "px"
+                      }
+                    },
+                    "active": {
+                      "$type": "color",
+                      "$value": "{a63.action.primary}"
+                    },
+                    "inactive": {
+                      "$type": "color",
+                      "$value": "{a63.text.secondary}",
+                      "$extensions": {
+                        "io.atom63.derive": {
+                          "mix": {
+                            "space": "oklch",
+                            "stops": [
+                              {
+                                "color": {
+                                  "var": "--a63-text-secondary"
+                                },
+                                "weight": {
+                                  "dim": [32, "%"]
+                                }
+                              },
+                              {
+                                "color": {
+                                  "keyword": "transparent"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "flyout": {
+                  "width": {
+                    "start": {
+                      "menu": {
+                        "$type": "dimension",
+                        "$value": {
+                          "value": 42,
+                          "unit": "rem"
+                        }
+                      }
+                    }
+                  }
+                },
+                "caption": {
+                  "foreground": {
+                    "$type": "color",
+                    "$value": "{a63.text.secondary}"
+                  },
+                  "hover": {
+                    "background": {
+                      "$type": "color",
+                      "$value": "{a63.text.primary}",
+                      "$extensions": {
+                        "io.atom63.derive": {
+                          "mix": {
+                            "space": "oklch",
+                            "stops": [
+                              {
+                                "color": {
+                                  "var": "--a63-text-primary"
+                                },
+                                "weight": {
+                                  "dim": [9, "%"]
+                                }
+                              },
+                              {
+                                "color": {
+                                  "keyword": "transparent"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    "foreground": {
+                      "$type": "color",
+                      "$value": "{a63.text.primary}"
+                    },
+                    "shadow": {
+                      "$type": "shadow",
+                      "$value": []
+                    }
+                  },
+                  "pressed": {
+                    "background": {
+                      "$type": "color",
+                      "$value": "{a63.text.primary}",
+                      "$extensions": {
+                        "io.atom63.derive": {
+                          "mix": {
+                            "space": "oklch",
+                            "stops": [
+                              {
+                                "color": {
+                                  "var": "--a63-text-primary"
+                                },
+                                "weight": {
+                                  "dim": [14, "%"]
+                                }
+                              },
+                              {
+                                "color": {
+                                  "keyword": "transparent"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    "shadow": {
+                      "$type": "shadow",
+                      "$value": []
+                    }
+                  },
+                  "close": {
+                    "hover": {
+                      "background": {
+                        "$type": "color",
+                        "$value": "{a63.action.danger}"
+                      },
+                      "shadow": {
+                        "$type": "shadow",
+                        "$value": []
+                      }
+                    },
+                    "foreground": {
+                      "$type": "color",
+                      "$value": "{a63.action.danger.foreground}"
+                    },
+                    "pressed": {
+                      "background": {
+                        "$type": "color",
+                        "$value": "{a63.action.danger.hover}"
+                      },
+                      "shadow": {
+                        "$type": "shadow",
+                        "$value": []
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "resolutionOrder": [
+    {
+      "$ref": "#/modifiers/os"
+    }
+  ],
+  "$extensions": {
+    "io.atom63.css": {
+      "attribute": "data-a63-os",
+      "imports": ["./os.native.css"]
+    }
+  }
+}
