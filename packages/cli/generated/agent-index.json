@@ -27288,10 +27288,6 @@
     {
      "scope": ":where(.dark, [data-a63-mode='dark']) [data-weather-tone]",
      "value": "88%"
-    },
-    {
-     "scope": ":where(.light, [data-a63-mode='light']) [data-weather-tone]",
-     "value": "82%"
     }
    ]
   },
@@ -27304,7 +27300,7 @@
    "values": [
     {
      "scope": "[data-weather-tone='clear-day']",
-     "value": "oklch(0.623 0.214 259.815)"
+     "value": "oklch(0.488 0.243 264.376)"
     },
     {
      "scope": "[data-weather-tone='clear-night']",
@@ -27312,15 +27308,15 @@
     },
     {
      "scope": "[data-weather-tone='fog']",
-     "value": "oklch(0.551 0.027 264.364)"
+     "value": "oklch(0.446 0.03 256.802)"
     },
     {
      "scope": "[data-weather-tone='overcast']",
-     "value": "oklch(0.554 0.046 257.417)"
+     "value": "oklch(0.446 0.043 257.281)"
     },
     {
      "scope": "[data-weather-tone='partly-cloudy-day']",
-     "value": "oklch(0.707 0.165 254.624)"
+     "value": "oklch(0.446 0.043 257.281)"
     },
     {
      "scope": "[data-weather-tone='partly-cloudy-night']",
@@ -27328,11 +27324,11 @@
     },
     {
      "scope": "[data-weather-tone='rain']",
-     "value": "oklch(0.546 0.245 262.881)"
+     "value": "oklch(0.424 0.199 265.638)"
     },
     {
      "scope": "[data-weather-tone='snow']",
-     "value": "oklch(0.809 0.105 251.813)"
+     "value": "oklch(0.52 0.105 223.128)"
     },
     {
      "scope": "[data-weather-tone='storm']",
@@ -27354,10 +27350,6 @@
     {
      "scope": ":where(.dark, [data-a63-mode='dark']) [data-weather-tone]",
      "value": "black"
-    },
-    {
-     "scope": ":where(.light, [data-a63-mode='light']) [data-weather-tone]",
-     "value": "white"
     }
    ]
   },
@@ -27370,7 +27362,7 @@
    "values": [
     {
      "scope": "[data-weather-tone='clear-day']",
-     "value": "oklch(0.746 0.16 232.661)"
+     "value": "oklch(0.5 0.134 242.749)"
     },
     {
      "scope": "[data-weather-tone='clear-night']",
@@ -27378,15 +27370,15 @@
     },
     {
      "scope": "[data-weather-tone='fog']",
-     "value": "oklch(0.707 0.022 261.325)"
+     "value": "oklch(0.551 0.027 264.364)"
     },
     {
      "scope": "[data-weather-tone='overcast']",
-     "value": "oklch(0.704 0.04 256.788)"
+     "value": "oklch(0.554 0.046 257.417)"
     },
     {
      "scope": "[data-weather-tone='partly-cloudy-day']",
-     "value": "oklch(0.828 0.111 230.318)"
+     "value": "oklch(0.5 0.134 242.749)"
     },
     {
      "scope": "[data-weather-tone='partly-cloudy-night']",
@@ -27394,11 +27386,11 @@
     },
     {
      "scope": "[data-weather-tone='rain']",
-     "value": "oklch(0.554 0.046 257.417)"
+     "value": "oklch(0.446 0.043 257.281)"
     },
     {
      "scope": "[data-weather-tone='snow']",
-     "value": "oklch(0.869 0.022 252.894)"
+     "value": "oklch(0.554 0.046 257.417)"
     },
     {
      "scope": "[data-weather-tone='storm']",

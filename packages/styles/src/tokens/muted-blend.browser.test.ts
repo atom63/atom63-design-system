@@ -183,4 +183,38 @@ describe('muted ink blends', () => {
     expect(found.get('--a63-on-media-muted-blend')).toBe('normal')
     expect(found.get('--a63-weather-muted-blend')).toBe('normal')
   })
+
+  /* The condition faces are media-like: white ink on a sky. Every tone, in every look that
+     paints the condition gradient (the others draw their own material), keeps the primary
+     ink and the muted line at 4.5:1 at both ends of the gradient, after the mode mix. */
+  for (const theme of THEMES) {
+    for (const mode of MODES) {
+      it(`${theme} ${mode}: every condition tone holds 4.5:1 for primary and muted ink`, () => {
+        useLook(theme, mode)
+        const failures: string[] = []
+        for (const tone of TONES) {
+          const face = weatherFace(tone)
+          if (value(face, '--a63-weather-background-image') !== '') return
+          const ink = colorOn(face, '--a63-weather-foreground')
+          const muted = colorOn(face, '--a63-weather-muted-foreground')
+          const blend = value(face, '--a63-weather-muted-blend')
+          for (const end of ['start', 'end']) {
+            const probe = document.createElement('span')
+            probe.style.color = `color-mix(in oklch, var(--a63-weather-condition-${end}) var(--a63-weather-condition-color-strength), var(--a63-weather-condition-mode-color))`
+            face.append(probe)
+            const ground = rgba(getComputedStyle(probe).color)
+            probe.remove()
+            const primary = contrast(composite(ink, ground, 'normal'), ground)
+            const secondary = contrast(composite(muted, ground, blend), ground)
+            if (primary < 4.5 || secondary < 4.5)
+              failures.push(
+                `${tone} ${end}: primary ${primary.toFixed(2)}, muted ${secondary.toFixed(2)}`
+              )
+          }
+          face.remove()
+        }
+        expect(failures).toEqual([])
+      })
+    }
+  }
 })
