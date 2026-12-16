@@ -2864,6 +2864,68 @@ const COMPONENTS = {
     },
   },
 
+  popover: {
+    contract: 'packages/ui-foundation/contracts/components/popover.json',
+    markup({ phase, side, width, dir }) {
+      const style = phase === 'open' ? '' : ` data-${phase}-style=""`
+      return `<div class="a63-Popover-positioner" data-slot="popover-positioner" style="position:relative" ${dir ? `dir="${dir}"` : ''}><div class="a63-Popover-popup" data-slot="popover-content" data-width="${width}" data-side="${side}"${style} style="--available-width:400px;--available-height:300px;--transform-origin:center top"><div class="a63-Popover-header" data-slot="popover-header"><h2 class="a63-Popover-title" data-slot="popover-title">Dimensions</h2><p class="a63-Popover-description" data-slot="popover-description">Set the size of https://example.com/a-very-long-unbroken-url-to-wrap</p></div></div></div>`
+    },
+    parts: [
+      ['.a63-Popover-positioner', null],
+      ['.a63-Popover-popup', null],
+      ['.a63-Popover-header', null],
+      ['.a63-Popover-title', null],
+      ['.a63-Popover-description', null],
+    ],
+    forced: {},
+    /** Each width open, entering and leaving from each side (logical sides in both directions), in every look. */
+    cases(lists) {
+      const list = []
+      for (const width of lists.widths ?? ['reading', 'content'])
+        for (const phase of ['open', 'starting', 'ending'])
+          for (const side of ['bottom', 'top', 'left', 'right', 'inline-start', 'inline-end'])
+            for (const dir of side.startsWith('inline') ? [null, 'rtl'] : [null])
+              list.push({ width, phase, side, dir, state: phase })
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      return out
+    },
+  },
+
+  tooltip: {
+    contract: 'packages/ui-foundation/contracts/components/tooltip.json',
+    markup({ phase, instant, swap }) {
+      const style = phase === 'open' ? '' : ` data-${phase}-style=""`
+      const mark = instant ? ' data-instant=""' : ''
+      const label = swap
+        ? `<div data-previous=""${style}>Bold</div><div data-current=""${style}>Italic</div>`
+        : '<p>Bold text, a label long enough to wrap and balance across two lines</p>'
+      return `<button type="button" data-slot="tooltip-trigger">B</button><div class="a63-Tooltip-positioner" data-slot="tooltip-positioner"${mark} style="position:relative;--positioner-width:200px;--positioner-height:60px;--available-width:400px"><div class="a63-Tooltip-popup" data-slot="tooltip-popup"${style}${mark} style="--popup-width:200px;--popup-height:60px;--transform-origin:center bottom"><div class="a63-Tooltip-viewport" data-slot="tooltip-viewport"${mark}>${label}</div></div></div>`
+    },
+    parts: [
+      ['[data-slot="tooltip-trigger"]', null],
+      ['.a63-Tooltip-positioner', null],
+      ['.a63-Tooltip-popup', null],
+      ['.a63-Tooltip-viewport', null],
+      ['.a63-Tooltip-viewport p', null],
+      ['.a63-Tooltip-viewport [data-previous]', null],
+      ['.a63-Tooltip-viewport [data-current]', null],
+    ],
+    forced: {},
+    /** Open, entering and leaving, instant or animated, with one label or two crossfading, in every look. */
+    cases() {
+      const list = []
+      for (const phase of ['open', 'starting', 'ending'])
+        for (const instant of [false, true])
+          for (const swap of [false, true]) list.push({ phase, instant, swap, state: phase })
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      return out
+    },
+  },
+
   separator: {
     contract: 'packages/ui-foundation/contracts/components/separator.json',
     markup({ variant, orientation }) {

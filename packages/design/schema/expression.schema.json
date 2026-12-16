@@ -105,7 +105,9 @@
             "line-through",
             "ease",
             "step-end",
-            "ease-out"
+            "ease-out",
+            "start",
+            "padding-box"
           ]
         }
       }

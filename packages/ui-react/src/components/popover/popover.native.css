@@ -1,0 +1,88 @@
+/*
+ * Popover structure: what the recipe does not carry. The recipe
+ * (packages/design/components/popover/recipe.json, printed below the marker) paints the content as
+ * the raised overlay surface, sets its reading width, spaces it, stacks the positioner, sets
+ * the header, title and description, and makes the content transparent while it enters and leaves;
+ * `pnpm generate:design` writes popover.css from the two. This file holds the layout, the room the
+ * content may take beside its trigger, its scroll, the transition, the scale and short side-aware
+ * slide it enters with (fade and zoom to about 0.95, as prod does), and the reduced-motion state.
+ * Edit structure here and values there; never edit popover.css.
+ */
+
+/* Content taller than the room on its side scrolls inside the panel, and an unbroken string (a URL)
+   wraps instead of running out of the fixed width. max-width keeps either width step inside the
+   room beside the trigger. */
+.a63-Popover-popup {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  max-width: var(--available-width);
+  max-height: var(--available-height);
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  transform-origin: var(--transform-origin);
+  outline: none;
+  transition:
+    opacity var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
+    transform var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+}
+
+.a63-Popover-header {
+  display: flex;
+  flex-direction: column;
+}
+
+/* @recipe: the generated recipe rules go here. */
+
+/* width="content": the panel hugs what it holds (a calendar) instead of taking the reading width;
+   max-width above still keeps it inside the room beside the trigger. After the recipe, which sets
+   the reading width. */
+.a63-Popover-popup[data-width='content'] {
+  width: max-content;
+}
+
+.a63-Popover-popup[data-starting-style],
+.a63-Popover-popup[data-ending-style] {
+  transform: scale(0.95);
+}
+
+.a63-Popover-popup[data-starting-style][data-side='bottom'],
+.a63-Popover-popup[data-ending-style][data-side='bottom'] {
+  transform: translateY(-0.5rem) scale(0.95);
+}
+
+.a63-Popover-popup[data-starting-style][data-side='top'],
+.a63-Popover-popup[data-ending-style][data-side='top'] {
+  transform: translateY(0.5rem) scale(0.95);
+}
+
+.a63-Popover-popup[data-starting-style][data-side='left'],
+.a63-Popover-popup[data-ending-style][data-side='left'] {
+  transform: translateX(0.5rem) scale(0.95);
+}
+
+.a63-Popover-popup[data-starting-style][data-side='right'],
+.a63-Popover-popup[data-ending-style][data-side='right'] {
+  transform: translateX(-0.5rem) scale(0.95);
+}
+
+/* Logical sides slide from the trigger too, mirrored in right-to-left. */
+.a63-Popover-popup[data-starting-style][data-side='inline-end'],
+.a63-Popover-popup[data-ending-style][data-side='inline-end'],
+.a63-Popover-popup[data-starting-style][data-side='inline-start']:dir(rtl),
+.a63-Popover-popup[data-ending-style][data-side='inline-start']:dir(rtl) {
+  transform: translateX(-0.5rem) scale(0.95);
+}
+
+.a63-Popover-popup[data-starting-style][data-side='inline-start'],
+.a63-Popover-popup[data-ending-style][data-side='inline-start'],
+.a63-Popover-popup[data-starting-style][data-side='inline-end']:dir(rtl),
+.a63-Popover-popup[data-ending-style][data-side='inline-end']:dir(rtl) {
+  transform: translateX(0.5rem) scale(0.95);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a63-Popover-popup {
+    transition: none;
+  }
+}

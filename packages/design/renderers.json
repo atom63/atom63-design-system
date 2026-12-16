@@ -43,6 +43,14 @@
           "file": "packages/styles/src/recipe-cells/preview-card.browser.test.ts",
           "name": "PreviewCard golden cells match Chromium"
         },
+        "tooltip": {
+          "file": "packages/styles/src/recipe-cells/tooltip.browser.test.ts",
+          "name": "Tooltip golden cells match Chromium"
+        },
+        "popover": {
+          "file": "packages/styles/src/recipe-cells/popover.browser.test.ts",
+          "name": "Popover golden cells match Chromium"
+        },
         "hover-card": {
           "file": "packages/styles/src/recipe-cells/hover-card.browser.test.ts",
           "name": "HoverCard golden cells match Chromium"
