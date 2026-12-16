@@ -23,6 +23,10 @@
           "file": "packages/styles/src/recipe-cells/panel-setting-button.browser.test.ts",
           "name": "PanelSettingButton golden cells match Chromium"
         },
+        "input-otp": {
+          "file": "packages/styles/src/recipe-cells/input-otp.browser.test.ts",
+          "name": "InputOTP golden cells match Chromium"
+        },
         "pagination": {
           "file": "packages/styles/src/recipe-cells/pagination.browser.test.ts",
           "name": "Pagination golden cells match Chromium"

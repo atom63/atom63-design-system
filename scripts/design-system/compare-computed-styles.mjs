@@ -3223,6 +3223,39 @@ const COMPONENTS = {
     },
   },
 
+  'input-otp': {
+    contract: 'packages/ui-foundation/contracts/components/input-otp.json',
+    markup({ state, invalidOn }) {
+      const invalid = state === 'invalid'
+      const box = (n, char, active) =>
+        `<div class="a63-InputOTP-slot" data-slot="input-otp-slot" data-active="${active}" ${invalid && invalidOn === 'slot' ? 'aria-invalid="true"' : ''}>${char}${active && !char ? '<div aria-hidden="true" class="a63-InputOTP-caretWrap"><div class="a63-InputOTP-caret"></div></div>' : ''}</div>`
+      return `<div class="a63-InputOTP" data-slot="input-otp-container" style="position:relative"><input class="a63-InputOTP-input" data-slot="input-otp" ${state === 'disabled' ? 'disabled' : ''} ${invalid && invalidOn === 'input' ? 'aria-invalid="true"' : ''} style="position:absolute;inset:0;height:100%;opacity:0"><div class="a63-InputOTP-group" data-slot="input-otp-group">${box(1, '4', false)}${box(2, '', true)}${box(3, '', false)}</div><div class="a63-InputOTP-separator" data-slot="input-otp-separator" role="separator"><svg viewBox="0 0 24 24" aria-hidden="true"></svg></div><div class="a63-InputOTP-group" data-slot="input-otp-group">${box(4, '', false)}${box(5, '', false)}</div></div>`
+    },
+    parts: [
+      ['.a63-InputOTP', null],
+      ['.a63-InputOTP-input', null],
+      ['.a63-InputOTP-group', null],
+      ['.a63-InputOTP-slot:first-child', null],
+      ['.a63-InputOTP-slot[data-active="true"]', null],
+      ['.a63-InputOTP-group:first-child .a63-InputOTP-slot:last-child', null],
+      ['.a63-InputOTP-caret', null],
+      ['.a63-InputOTP-separator', null],
+      ['.a63-InputOTP-separator svg', null],
+    ],
+    forced: {},
+    /** At rest, disabled, and refused on a box or on the hidden input; in every look. */
+    cases() {
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks) {
+        for (const state of ['rest', 'disabled']) out.push({ state, ...look })
+        for (const invalidOn of ['slot', 'input'])
+          out.push({ state: 'invalid', invalidOn, ...look })
+      }
+      return out
+    },
+  },
+
   toolbar: {
     contract: 'packages/ui-foundation/contracts/components/toolbar.json',
     markup({ orientation }) {

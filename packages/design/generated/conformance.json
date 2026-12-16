@@ -1577,6 +1577,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/input-otp.browser.test.ts › InputOTP golden cells match Chromium"
+        },
         "outcomes": {
           "takes-a-pasted-code": "tested",
           "deletes-and-hints-one-time-code": "tested",
@@ -1587,6 +1591,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "takes-a-pasted-code": "untested",
           "deletes-and-hints-one-time-code": "untested",

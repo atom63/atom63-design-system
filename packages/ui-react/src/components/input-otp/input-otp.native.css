@@ -1,0 +1,110 @@
+/*
+ * InputOTP structure: what the recipe does not carry. The recipe
+ * (packages/design/components/input-otp/recipe.json, printed below the marker) draws the boxes,
+ * the current and refused edges and rings, the disabled fade and the separators; `pnpm
+ * generate:design` writes input-otp.css from the two. This file holds the structure: the row and
+ * its groups, a box centring its character, boxes sharing their inner edges so a group reads as
+ * one field with rounded ends, the current box above its neighbours, the blinking caret, the
+ * separator's glyph, the hidden input's cursor and touch target, and the reduced-motion state.
+ * Edit structure here and values there; never edit input-otp.css.
+ */
+
+.a63-InputOTP {
+  display: flex;
+  align-items: center;
+}
+
+/* The primitive's single hidden input: it inherits the not-allowed cursor. */
+.a63-InputOTP-input:disabled {
+  cursor: not-allowed;
+}
+
+.a63-InputOTP-group {
+  display: flex;
+  align-items: center;
+}
+
+.a63-InputOTP-slot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+  transition: border-color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+}
+
+.a63-InputOTP-slot[data-active='true'] {
+  z-index: 1;
+}
+
+/* A blinking hairline caret centred in the current empty box. */
+.a63-InputOTP-caretWrap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.a63-InputOTP-caret {
+  width: 1px;
+  height: 1rem;
+  background-color: var(--a63-text-primary);
+  animation: a63-input-otp-caret-blink 1s step-end infinite;
+}
+
+.a63-InputOTP-separator {
+  display: inline-flex;
+  align-items: center;
+}
+.a63-InputOTP-separator :where(svg) {
+  width: 1em;
+  height: 1em;
+}
+
+@keyframes a63-input-otp-caret-blink {
+  0%,
+  70%,
+  100% {
+    opacity: 1;
+  }
+  20%,
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a63-InputOTP-slot {
+    transition: none;
+  }
+  .a63-InputOTP-caret {
+    animation: none;
+  }
+}
+
+/* Touch target: input-otp lays its transparent input over the boxes with inline styles (inset 0,
+   height 100%). On touch, stretch it to 44px tall, centred on the boxes, so a press just above or
+   below them still lands in the field; the input paints nothing, so the boxes look the same.
+   !important is the only way past the primitive's inline style. */
+.a63-InputOTP-input {
+  inset-block: min(0px, calc((100% - var(--a63-control-min-target)) / 2)) !important;
+  height: auto !important;
+}
+
+/* @recipe: the generated recipe rules go here. */
+
+/* The boxes of a group share their inner edges, so the group reads as one field: each box drops
+   its leading edge but the first, and the ends round at the control radius. */
+.a63-InputOTP-slot {
+  border-inline-start-width: 0;
+}
+.a63-InputOTP-slot:first-child {
+  border-inline-start-width: var(--a63-control-border-width);
+  border-start-start-radius: var(--a63-control-radius);
+  border-end-start-radius: var(--a63-control-radius);
+}
+.a63-InputOTP-slot:last-child {
+  border-start-end-radius: var(--a63-control-radius);
+  border-end-end-radius: var(--a63-control-radius);
+}
