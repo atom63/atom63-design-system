@@ -25,6 +25,13 @@ export interface ToasterProps extends SonnerToasterProps {
    */
   variant?: ToasterVariant
   /**
+   * Lays the status tint of each toned toast's colour over its fill and edge.
+   * Off by default: a toned toast keeps the overlay fill and shows its tone in
+   * its icon and status word. Pass `{ richColors: true }` to one toast instead
+   * to tint only that one, such as an error in a busy view.
+   */
+  richColors?: boolean
+  /**
    * The status word read before each toned toast's message, so a screen reader
    * hears the tone the icon shows. It is visually hidden. Defaults to English
    * ("Error:", "Information:", "Loading:", "Success:", "Warning:"); pass the
@@ -101,10 +108,12 @@ const defaultMobileOffset = safeAreaOffset('var(--a63-space-4)')
  * palette and system stack. PortalContainerProvider keeps a host inside a
  * nested theme region; without one, the host keeps its document-body fallback.
  * Raise toasts with `toast()` and its tones `toast.info`, `toast.success`,
- * `toast.warning`, `toast.error` and `toast.loading`. The English labels are
- * props: `containerAriaLabel` names the region ("Notifications") and
- * `toastOptions.closeButtonAriaLabel` the close button ("Close toast") and
- * `statusLabels` the hidden status word each toned toast starts with ("Error:").
+ * `toast.warning`, `toast.error` and `toast.loading`. A toned toast keeps
+ * the overlay fill, its icon in the status colour; `richColors` tints it.
+ * The English labels are props: `containerAriaLabel` names the region
+ * ("Notifications"), `toastOptions.closeButtonAriaLabel` the close button
+ * ("Close toast") and `statusLabels` the hidden status word each toned toast
+ * starts with ("Error:").
  */
 export function Toaster({
   className,

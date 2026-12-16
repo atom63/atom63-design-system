@@ -10,12 +10,26 @@
  */
 
 /* Sonner reads its colours and corner from these variables; the recipe's slots
-   set them on each toast, over the host's (Sonner's light or dark palette). */
+   set them on each toast, over the host's (Sonner's light or dark palette). A
+   toast with richColors reads its tone's variables instead, so they take the
+   same slots, which the recipe tints for that toast's tone. */
 .a63-Toast {
   --normal-bg: var(--toaster-background);
   --normal-border: var(--toaster-border);
   --normal-text: var(--toaster-foreground);
   --border-radius: var(--toaster-radius);
+  --success-bg: var(--toaster-background);
+  --success-border: var(--toaster-border);
+  --success-text: var(--toaster-foreground);
+  --info-bg: var(--toaster-background);
+  --info-border: var(--toaster-border);
+  --info-text: var(--toaster-foreground);
+  --warning-bg: var(--toaster-background);
+  --warning-border: var(--toaster-border);
+  --warning-text: var(--toaster-foreground);
+  --error-bg: var(--toaster-background);
+  --error-border: var(--toaster-border);
+  --error-text: var(--toaster-foreground);
 }
 
 .a63-Toast--inverse {

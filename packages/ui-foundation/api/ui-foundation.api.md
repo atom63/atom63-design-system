@@ -7080,6 +7080,10 @@ export interface ToasterContract {
     slots: readonly ToasterSlot[];
     // (undocumented)
     states: readonly ToasterState[];
+    // Warning: (ae-forgotten-export) The symbol "ToasterTint" needs to be exported by the entry point index.d.ts
+    //
+    // (undocumented)
+    tints: readonly ToasterTint[];
     // (undocumented)
     tones: readonly ToasterTone[];
     // (undocumented)
@@ -7096,6 +7100,7 @@ export const toasterContract: {
     states: readonly ["visible", "dismissing", "reduced-motion"];
     tones: readonly ["neutral", "info", "success", "warning", "error", "loading"];
     visualArchetypes: readonly ["surface"];
+    tints: readonly ["none", "status"];
 };
 
 // @public (undocumented)

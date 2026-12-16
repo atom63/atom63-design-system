@@ -104,6 +104,22 @@ test('a selector names its axes in the binding order, whatever order the rule gi
   )
 })
 
+test('an attribute axis may name the value the element carries for a recipe value', () => {
+  const toaster = {
+    ...binding,
+    root: '.a63-Toaster',
+    parts: { root: '', toast: ' .a63-Toast' },
+    axes: {
+      tint: { part: 'toast', attribute: 'data-rich-colors', values: { status: 'true' } },
+    },
+    states: {},
+  }
+  assert.equal(
+    selectorOf({ part: 'toast', when: { tint: 'status' } }, toaster),
+    ".a63-Toaster .a63-Toast[data-rich-colors='true']"
+  )
+})
+
 test('a state the binding marks on a part goes on that part, and only that part can test it', () => {
   const slider = {
     ...binding,
