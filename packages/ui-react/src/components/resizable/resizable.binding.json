@@ -1,0 +1,21 @@
+{
+  "$comment": "How the web renderer draws Resizable's recipe (packages/design/components/resizable/recipe.json): the handle as the root (react-resizable-panels' Separator) with its grip, the attribute of the orientation axis (the group's direction, which the handle carries too), the selectors of each state (the library marks a dragged handle data-separator='active' and a disabled one aria-disabled; hover only where a pointer can hover), and the custom-property prefix of the slots. `pnpm generate:design` reads it to write resizable.css.",
+  "recipe": "packages/design/components/resizable/recipe.json",
+  "native": "resizable.native.css",
+  "output": "resizable.css",
+  "root": ".a63-Resizable-handle",
+  "slotPrefix": "--resizable-",
+  "parts": {
+    "handle": "",
+    "grip": " .a63-Resizable-handle-grip"
+  },
+  "axes": {
+    "orientation": "data-panel-group-direction"
+  },
+  "states": {
+    "hover": [{ "part": "handle", "selectors": [":hover"], "media": "(hover: hover)" }],
+    "dragging": ["[data-separator='active']"],
+    "focus-visible": [":focus-visible"],
+    "disabled": ["[aria-disabled='true']"]
+  }
+}

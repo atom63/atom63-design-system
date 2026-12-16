@@ -2310,6 +2310,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/resizable.browser.test.ts › Resizable golden cells match Chromium"
+        },
         "outcomes": {
           "is-a-named-separator": "tested",
           "follows-the-group-direction": "tested"
@@ -2318,6 +2322,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "is-a-named-separator": "untested",
           "follows-the-group-direction": "untested"

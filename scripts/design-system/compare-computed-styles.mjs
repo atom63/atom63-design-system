@@ -3098,6 +3098,55 @@ const COMPONENTS = {
     },
   },
 
+  resizable: {
+    contract: 'packages/ui-foundation/contracts/components/resizable.json',
+    markup({ orientation, variant, state }) {
+      const marks = [
+        state === 'dragging' ? 'data-separator="active"' : 'data-separator="inactive"',
+        state === 'disabled' || state === 'disabled-hover' ? 'aria-disabled="true"' : '',
+      ].join(' ')
+      const grip =
+        variant === 'grip'
+          ? '<div class="a63-Resizable-handle-grip" data-slot="resizable-handle-grip"><svg aria-hidden="true" class="a63-Resizable-handle-grip-icon" width="10" height="10"></svg></div>'
+          : ''
+      const size =
+        orientation === 'vertical' ? 'width:200px;height:160px' : 'width:240px;height:120px'
+      return `<div class="a63-Resizable-group" data-panel-group-direction="${orientation}" data-slot="resizable-panel-group" style="${size}"><div data-slot="resizable-panel" style="flex:1"></div><div class="a63-Resizable-handle" role="separator" tabindex="0" data-panel-group-direction="${orientation}" data-slot="resizable-handle" data-variant="${variant}" ${marks}>${grip}</div><div data-slot="resizable-panel" style="flex:1"></div></div>`
+    },
+    parts: [
+      ['.a63-Resizable-group', null],
+      ['.a63-Resizable-handle', null],
+      ['.a63-Resizable-handle', '::after'],
+      ['.a63-Resizable-handle-grip', null],
+      ['.a63-Resizable-handle-grip-icon', null],
+    ],
+    target: '.a63-Resizable-handle',
+    forced: {
+      hover: ['hover'],
+      'disabled-hover': ['hover'],
+      'focus-visible': ['focus', 'focus-visible'],
+    },
+    /** Both orientations and variants in every state, a disabled handle under the pointer too; in every look. */
+    cases(lists) {
+      const list = []
+      for (const orientation of lists.orientations ?? ['horizontal', 'vertical'])
+        for (const variant of ['line', 'grip'])
+          for (const state of [
+            'rest',
+            'hover',
+            'focus-visible',
+            'dragging',
+            'disabled',
+            'disabled-hover',
+          ])
+            list.push({ orientation, variant, state })
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      return out
+    },
+  },
+
   separator: {
     contract: 'packages/ui-foundation/contracts/components/separator.json',
     markup({ variant, orientation }) {
