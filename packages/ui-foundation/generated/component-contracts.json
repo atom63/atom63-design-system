@@ -2084,7 +2084,7 @@
           "default": "muted-background"
         },
         { "name": "trays", "values": ["muted", "card", "background"] },
-        { "name": "panelSurfaces", "values": ["background", "card", "muted"] },
+        { "name": "panelSurfaces", "values": ["background", "card", "muted", "none"] },
         { "name": "borders", "values": ["off", "subtle", "strong"], "default": "off" }
       ],
       "slots": [

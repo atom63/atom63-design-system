@@ -9,7 +9,7 @@
       "values": ["muted-background", "muted-card"]
     },
     "trays": ["muted", "card", "background"],
-    "panelSurfaces": ["background", "card", "muted"],
+    "panelSurfaces": ["background", "card", "muted", "none"],
     "borders": ["off", "subtle", "strong"],
     "slots": [
       "frame",

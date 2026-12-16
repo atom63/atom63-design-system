@@ -747,20 +747,6 @@ article :is(h1, h2, h3) {
   --a63-control-font-size-sm: var(--typography-base-font-size);
 }
 
-/* Menu-family group labels sit one step further back than --a63-text-secondary so
-   item titles read as the primary rank. Set through the menu contract, so command,
-   menu, select, and autocomplete stay consistent. 90% is the muting ceiling: the
-   label is 12px, so it needs AA 4.5:1, and light mode starts from a lower baseline
-   (5.77:1 vs dark's 6.92:1) — 85% would drop light to 4.24:1. Both operands are
-   mode-aware tokens, so this follows the theme. */
-:root {
-  --a63-menu-label-foreground: color-mix(
-    in oklch,
-    var(--a63-text-secondary) 90%,
-    var(--a63-surface-overlay)
-  );
-}
-
 /* DS-only preview effect rules — outside Tailwind layers so utilities cannot win the cascade.
    These are local demo knobs, not the public theme contract. */
 [data-preview-root='true'] {

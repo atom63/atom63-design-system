@@ -10,7 +10,7 @@ export type SequenceBlockProps = {
 export function SequenceBlock({ children, className }: SequenceBlockProps) {
   return (
     <MdxFrame border="off" className={className}>
-      <MdxFramePanel className="mdx-frame-panel-flat">
+      <MdxFramePanel surface="none">
         <ol className="@container grid grid-cols-1 gap-0">{children}</ol>
       </MdxFramePanel>
     </MdxFrame>

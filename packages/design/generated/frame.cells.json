@@ -141,6 +141,12 @@
       "panel": {
         "property:background-color": ["oklch(0.9551 0 none)","oklch(0.252 0 none)","oklch(0.9551 0 none)","oklch(0.252 0 none)","oklch(0.9551 0 none)","oklch(0.252 0 none)","oklch(0.9551 0 none)","oklch(0.252 0 none)","oklch(0.9551 0 none)","oklch(0.252 0 none)"]
       }
+    },
+    "muted/none/rest": {
+      "panel": {
+        "property:background-color": "oklch(0 0 none / 0)",
+        "property:box-shadow": "none"
+      }
     }
   },
   "unevaluable": {

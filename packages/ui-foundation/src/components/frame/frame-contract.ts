@@ -15,7 +15,7 @@ import type { VisualArchetypeId } from '../../visual-archetypes'
 // Named tray+panel pairs (prod FRAME_PRESETS).
 export const frameVariants = ['muted-background', 'muted-card'] as const
 export const frameTrays = ['muted', 'card', 'background'] as const
-export const framePanelSurfaces = ['background', 'card', 'muted'] as const
+export const framePanelSurfaces = ['background', 'card', 'muted', 'none'] as const
 export const frameBorders = ['off', 'subtle', 'strong'] as const
 export const frameSlots = [
   'frame',

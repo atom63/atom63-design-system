@@ -383,6 +383,7 @@
   --a63-overlay-texture-blend: normal;
   --a63-overlay-border-style: solid;
   --a63-overlay-border-width: 1px;
+  --a63-drawer-gutter: 6rem;
   --a63-menu-highlight-gloss: none;
   --a63-menu-highlight-shadow: none;
   --a63-menu-disabled-opacity: 0.56;
