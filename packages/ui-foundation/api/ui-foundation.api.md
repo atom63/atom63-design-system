@@ -6931,7 +6931,7 @@ export const themeLevers: readonly [{
 }, {
     readonly id: "paint";
     readonly name: "Paint";
-    readonly description: "Fills and text colours the theme sets itself rather than taking from the semantics.";
+    readonly description: "Fills and text colours the theme sets itself rather than taking from the semantics, and how muted text blends with its fill.";
 }];
 
 // @public
@@ -6977,7 +6977,7 @@ export const themeRegistry: readonly [{
     }, {
         readonly lever: "paint";
         readonly note: "Its own page and panel greys in each mode, with menus and segments on lighter fills.";
-        readonly tokens: 16;
+        readonly tokens: 17;
     }, {
         readonly lever: "edge";
         readonly note: "Surfaces drop their border and keep the gel shadow alone.";
@@ -7013,7 +7013,7 @@ export const themeRegistry: readonly [{
     }, {
         readonly lever: "paint";
         readonly note: "Segmented controls on the panel fill with a muted selected segment, and weather on the brand colour.";
-        readonly tokens: 11;
+        readonly tokens: 12;
     }, {
         readonly lever: "material";
         readonly note: "No gloss anywhere: every fill is flat.";
@@ -7041,7 +7041,7 @@ export const themeRegistry: readonly [{
     readonly levers: readonly [{
         readonly lever: "paint";
         readonly note: "Text and fills take the brand colour on its own dark or light page, like phosphor on a screen.";
-        readonly tokens: 23;
+        readonly tokens: 24;
     }, {
         readonly lever: "depth";
         readonly note: "Shadows become a brand-coloured glow around controls, fields, overlays and widgets.";
