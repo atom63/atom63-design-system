@@ -555,6 +555,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/chat-approval.browser.test.ts › ChatApproval golden cells match Chromium"
+        },
         "outcomes": {
           "names-the-request": "tested",
           "answers-call-the-host": "tested",
@@ -565,6 +569,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "names-the-request": "untested",
           "answers-call-the-host": "untested",

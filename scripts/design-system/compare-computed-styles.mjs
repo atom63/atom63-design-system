@@ -3119,6 +3119,42 @@ const COMPONENTS = {
     },
   },
 
+  'chat-approval': {
+    contract: 'packages/ui-foundation/contracts/components/chat-approval.json',
+    markup({ status }) {
+      const svg = '<svg viewBox="0 0 24 24" aria-hidden="true"></svg>'
+      const footer =
+        status === 'requested'
+          ? `<div class="a63-ChatApproval-actions" data-slot="chat-approval-actions"><button type="button" class="a63-Button" data-variant="ghost" data-tone="muted" data-size="sm">Deny</button><button type="button" class="a63-Button" data-variant="default" data-size="sm">Allow</button></div>`
+          : `<p class="a63-ChatApproval-result" data-slot="chat-approval-result" tabindex="-1"><span aria-hidden="true" class="a63-ChatApproval-result-icon">${svg}</span>${status === 'allowed' ? 'Allowed' : 'Denied'}</p>`
+      return `<div class="a63-ChatApproval" data-slot="chat-approval" data-status="${status}" role="group" aria-labelledby="t" style="width:420px"><div class="a63-ChatApproval-header"><span aria-hidden="true" class="a63-ChatApproval-icon" data-slot="chat-approval-icon">${svg}</span><p class="a63-ChatApproval-title" data-slot="chat-approval-title" id="t">Delete 3 drafts?</p></div><div class="a63-ChatApproval-description" data-slot="chat-approval-description"><p>The drafts in Notes go to the trash.</p></div><div aria-live="polite" class="a63-ChatApproval-footer">${footer}</div></div>`
+    },
+    parts: [
+      ['.a63-ChatApproval', null],
+      ['.a63-ChatApproval-header', null],
+      ['.a63-ChatApproval-icon', null],
+      ['.a63-ChatApproval-icon > svg', null],
+      ['.a63-ChatApproval-title', null],
+      ['.a63-ChatApproval-description', null],
+      ['.a63-ChatApproval-description > p', null],
+      ['.a63-ChatApproval-actions', null],
+      ['.a63-ChatApproval-result', null],
+      ['.a63-ChatApproval-result-icon', null],
+    ],
+    target: '.a63-ChatApproval-result',
+    forced: { 'focus-visible': ['focus', 'focus-visible'] },
+    /** Each status, and an answered result with keyboard focus; in every look. */
+    cases(lists) {
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks) {
+        for (const status of lists.statuses.values) out.push({ status, state: 'rest', ...look })
+        out.push({ status: 'allowed', state: 'focus-visible', ...look })
+      }
+      return out
+    },
+  },
+
   toolbar: {
     contract: 'packages/ui-foundation/contracts/components/toolbar.json',
     markup({ orientation }) {
