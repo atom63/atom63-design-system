@@ -3,7 +3,6 @@
   "values": {
     "--a63-menu-item-radius": "CSS-wide initial on a radius scope other than 'none', so a menu item drops the square corner a 'none' scope above it set and falls back to its concentric radius; DTCG has no keyword type.",
     "--a63-os-control-side": "Which inline side the window controls sit on (left on macOS, right on Windows), a keyword the title bar reads as data; DTCG has no keyword type.",
-    "--a63-os-flyout-width-start-menu": "unset on macOS, which has no start menu; DTCG has no keyword type.",
     "--a63-os-launcher-icon-size": "100% on macOS: the dock icon fills its item; DTCG dimensions are px or rem only.",
     "--a63-os-window-action-height": "100% on Windows: the caption buttons fill the title bar's height; DTCG dimensions are px or rem only.",
     "--a63-os-window-action-indicator-size": "100% on Windows: the caption button's hover fill covers the whole button; DTCG dimensions are px or rem only.",

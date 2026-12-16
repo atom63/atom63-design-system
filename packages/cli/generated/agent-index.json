@@ -21579,7 +21579,7 @@
    "values": [
     {
      "scope": "[data-a63-os='windows']",
-     "value": "color-mix(in oklch, var(--a63-text-primary) 9%, transparent)"
+     "value": "color-mix(in oklab, var(--a63-text-primary) 9%, transparent)"
     }
    ]
   },
@@ -21618,7 +21618,7 @@
    "values": [
     {
      "scope": "[data-a63-os='windows']",
-     "value": "color-mix( in oklch, var(--a63-text-primary) 14%, transparent )"
+     "value": "color-mix( in oklab, var(--a63-text-primary) 14%, transparent )"
     }
    ]
   },
@@ -21662,10 +21662,6 @@
     {
      "scope": "[data-a63-os='windows']",
      "value": "42rem"
-    },
-    {
-     "scope": ":root, [data-a63-os='macos']",
-     "value": "unset"
     }
    ]
   },
@@ -21742,7 +21738,7 @@
    "values": [
     {
      "scope": "[data-a63-os='windows']",
-     "value": "color-mix( in oklch, var(--a63-text-secondary) 32%, transparent )"
+     "value": "color-mix( in oklab, var(--a63-text-secondary) 32%, transparent )"
     }
    ]
   },
@@ -21789,7 +21785,7 @@
    "values": [
     {
      "scope": "[data-a63-os='windows']",
-     "value": "color-mix( in oklch, var(--a63-text-primary) 12%, transparent )"
+     "value": "color-mix( in oklab, var(--a63-text-primary) 12%, transparent )"
     }
    ]
   },
@@ -21802,7 +21798,7 @@
    "values": [
     {
      "scope": "[data-a63-os='windows']",
-     "value": "inset 0 0 0 1px color-mix(in oklch, white 8%, transparent)"
+     "value": "inset 0 0 0 1px color-mix(in oklab, white 8%, transparent)"
     }
    ]
   },
@@ -21815,7 +21811,7 @@
    "values": [
     {
      "scope": "[data-a63-os='windows']",
-     "value": "color-mix( in oklch, var(--a63-text-primary) 9%, transparent )"
+     "value": "color-mix( in oklab, var(--a63-text-primary) 9%, transparent )"
     }
    ]
   },

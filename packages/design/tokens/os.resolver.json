@@ -1,6 +1,6 @@
 {
   "version": "2025.10",
-  "description": "OS chrome axis.\n\n[data-a63-os=\"macos\"|\"windows\"] sets the window and launcher geometry and the platform-conventional chrome paint of the OS63 desktop shell (title bar, caption buttons, dock or taskbar). macOS is the default and also applies on :root. The keyword and percentage values DTCG has no type for are in os.native.css. @atom63/styles/os imports the built stylesheet; it is not part of the default bundle. Themes own the product skin; this axis owns the platform convention.",
+  "description": "OS chrome axis.\n\n[data-a63-os=\"macos\"|\"windows\"] sets the window and launcher geometry and the platform-conventional chrome paint of the OS63 desktop shell (title bar, caption buttons, dock or taskbar). macOS is the default and also applies on :root. The keyword and percentage values DTCG has no type for are in os.native.css. @atom63/styles/os imports the built stylesheet; it is not part of the default bundle. Themes own the product skin; this axis owns the platform convention. macOS has no start menu, so it declares no start-menu width and a macOS scope inherits whatever encloses it. The paints mix in oklab, so a tinted neutral keeps its hue.",
   "modifiers": {
     "os": {
       "default": "macos",
@@ -210,7 +210,7 @@
                         "$extensions": {
                           "io.atom63.derive": {
                             "mix": {
-                              "space": "oklch",
+                              "space": "oklab",
                               "stops": [
                                 {
                                   "color": {
@@ -238,7 +238,7 @@
                         "$extensions": {
                           "io.atom63.derive": {
                             "mix": {
-                              "space": "oklch",
+                              "space": "oklab",
                               "stops": [
                                 {
                                   "color": {
@@ -273,7 +273,7 @@
                               },
                               "color": {
                                 "mix": {
-                                  "space": "oklch",
+                                  "space": "oklab",
                                   "stops": [
                                     {
                                       "color": {
@@ -358,7 +358,7 @@
                       "$extensions": {
                         "io.atom63.derive": {
                           "mix": {
-                            "space": "oklch",
+                            "space": "oklab",
                             "stops": [
                               {
                                 "color": {
@@ -405,7 +405,7 @@
                       "$extensions": {
                         "io.atom63.derive": {
                           "mix": {
-                            "space": "oklch",
+                            "space": "oklab",
                             "stops": [
                               {
                                 "color": {
@@ -441,7 +441,7 @@
                       "$extensions": {
                         "io.atom63.derive": {
                           "mix": {
-                            "space": "oklch",
+                            "space": "oklab",
                             "stops": [
                               {
                                 "color": {
