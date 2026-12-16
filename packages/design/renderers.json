@@ -31,6 +31,34 @@
           "file": "packages/styles/src/recipe-cells/skeleton.browser.test.ts",
           "name": "Skeleton golden cells match Chromium"
         },
+        "separator": {
+          "file": "packages/styles/src/recipe-cells/separator.browser.test.ts",
+          "name": "Separator golden cells match Chromium"
+        },
+        "stat": {
+          "file": "packages/styles/src/recipe-cells/stat.browser.test.ts",
+          "name": "Stat golden cells match Chromium"
+        },
+        "preview-card": {
+          "file": "packages/styles/src/recipe-cells/preview-card.browser.test.ts",
+          "name": "PreviewCard golden cells match Chromium"
+        },
+        "tooltip": {
+          "file": "packages/styles/src/recipe-cells/tooltip.browser.test.ts",
+          "name": "Tooltip golden cells match Chromium"
+        },
+        "popover": {
+          "file": "packages/styles/src/recipe-cells/popover.browser.test.ts",
+          "name": "Popover golden cells match Chromium"
+        },
+        "hover-card": {
+          "file": "packages/styles/src/recipe-cells/hover-card.browser.test.ts",
+          "name": "HoverCard golden cells match Chromium"
+        },
+        "form": {
+          "file": "packages/styles/src/recipe-cells/form.browser.test.ts",
+          "name": "Form golden cells match Chromium"
+        },
         "badge": {
           "file": "packages/styles/src/recipe-cells/badge.browser.test.ts",
           "name": "Badge golden cells match Chromium"

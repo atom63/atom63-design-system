@@ -1,0 +1,74 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "form",
+  "description": "How a Form field's wrappers look: the item stacks its label, control, description and message an item step apart; the description is secondary text and the message danger text, both in the control face at the small control size; the label turns danger when the field is invalid. The web renderer prints it as the rules of form.css; form.native.css holds the layout (a one-column grid, no paragraph margins, long words that wrap).",
+  "axes": [],
+  "rules": [
+    {
+      "description": "The item stacks its parts a step apart.",
+      "part": "item",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-2",
+          "fallback": {
+            "dim": [0.5, "rem"]
+          }
+        }
+      }
+    },
+    {
+      "description": "The label turns danger when its field is invalid.",
+      "part": "label",
+      "when": {
+        "state": "invalid"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-text-danger"
+        }
+      }
+    },
+    {
+      "description": "The description: secondary text in the control face, at the secondary control size, on the small line.",
+      "part": "description",
+      "when": {},
+      "properties": {
+        "color": {
+          "var": "--a63-text-secondary"
+        },
+        "font-family": {
+          "var": "--a63-control-font-family"
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-secondary",
+          "fallback": {
+            "var": "--a63-control-font-size-sm"
+          }
+        },
+        "line-height": {
+          "var": "--typography-sm-line-height"
+        }
+      }
+    },
+    {
+      "description": "The message: danger text in the control face, at the small control size, on the small line.",
+      "part": "message",
+      "when": {},
+      "properties": {
+        "color": {
+          "var": "--a63-text-danger"
+        },
+        "font-family": {
+          "var": "--a63-control-font-family"
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-sm"
+        },
+        "line-height": {
+          "var": "--typography-sm-line-height"
+        }
+      }
+    }
+  ]
+}

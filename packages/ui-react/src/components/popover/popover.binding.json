@@ -1,0 +1,20 @@
+{
+  "$comment": "How the web renderer draws Popover's recipe (packages/design/components/popover/recipe.json): the popup as the root (the content part), the positioner around it and the header, title and description inside it (standalone: each is its own component), the selectors of the entering and leaving states, and the custom-property prefix of the slots. `pnpm generate:design` reads it to write popover.css.",
+  "recipe": "packages/design/components/popover/recipe.json",
+  "native": "popover.native.css",
+  "output": "popover.css",
+  "root": ".a63-Popover-popup",
+  "slotPrefix": "--popover-",
+  "parts": {
+    "content": "",
+    "positioner": { "at": ".a63-Popover-positioner" },
+    "header": { "at": ".a63-Popover-header" },
+    "title": { "at": ".a63-Popover-title" },
+    "description": { "at": ".a63-Popover-description" }
+  },
+  "axes": {},
+  "states": {
+    "starting": [{ "part": "content", "selectors": ["[data-starting-style]"] }],
+    "ending": [{ "part": "content", "selectors": ["[data-ending-style]"] }]
+  }
+}

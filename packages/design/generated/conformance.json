@@ -1424,6 +1424,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/form.browser.test.ts › Form golden cells match Chromium"
+        },
         "outcomes": {
           "wires-label-description-and-message": "tested",
           "shows-and-clears-errors": "tested",
@@ -1433,6 +1437,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "wires-label-description-and-message": "untested",
           "shows-and-clears-errors": "untested",
@@ -1462,6 +1469,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/hover-card.browser.test.ts › HoverCard golden cells match Chromium"
+        },
         "transitions": {
           "status": "checked",
           "check": "packages/ui-react/src/conformance/run.tsx › component transitions (packages/design)"
@@ -1475,6 +1486,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
@@ -2026,6 +2040,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/popover.browser.test.ts › Popover golden cells match Chromium"
+        },
         "transitions": {
           "status": "checked",
           "check": "packages/ui-react/src/conformance/run.tsx › component transitions (packages/design)"
@@ -2040,6 +2058,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
@@ -2076,6 +2097,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/preview-card.browser.test.ts › PreviewCard golden cells match Chromium"
+        },
         "transitions": {
           "status": "checked",
           "check": "packages/ui-react/src/conformance/run.tsx › component transitions (packages/design)"
@@ -2089,6 +2114,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
@@ -2478,6 +2506,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/separator.browser.test.ts › Separator golden cells match Chromium"
+        },
         "outcomes": {
           "draws-its-orientation-and-variant": "tested",
           "decorative-unless-semantic": "tested"
@@ -2486,6 +2518,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "draws-its-orientation-and-variant": "untested",
           "decorative-unless-semantic": "untested"
@@ -2688,6 +2723,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/stat.browser.test.ts › Stat golden cells match Chromium"
+        },
         "outcomes": {
           "reads-as-term-and-definition": "tested",
           "direction-and-tone-are-separate": "tested"
@@ -2696,6 +2735,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "reads-as-term-and-definition": "untested",
           "direction-and-tone-are-separate": "untested"
@@ -3114,6 +3156,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/tooltip.browser.test.ts › Tooltip golden cells match Chromium"
+        },
         "transitions": {
           "status": "checked",
           "check": "packages/ui-react/src/conformance/run.tsx › component transitions (packages/design)"
@@ -3127,6 +3173,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",

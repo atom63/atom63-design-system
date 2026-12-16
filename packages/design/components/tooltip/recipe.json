@@ -1,0 +1,127 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "tooltip",
+  "description": "How Tooltip looks: the overlay archetype as a hover- or focus-activated label. The popup is the raised overlay surface (overlay fill clipped to its padding box, gloss, texture, backdrop and shadow, a subtle border at the overlay width and radius, medium by default) in primary text in the control face at the small control size on a 1.35 line, read from the start edge; it stacks at the tooltip layer and is transparent while it enters and leaves. The viewport sets the label a unit step from the top and bottom. The web renderer prints it as the rules of tooltip.css; tooltip.native.css holds the layout, the room the popup may take, the positioner's size and its reposition between triggers, the crossfade when a handle swaps labels, the transitions, the instant state and the reduced-motion state.",
+  "axes": [],
+  "rules": [
+    {
+      "description": "The positioner stacks at the tooltip layer.",
+      "part": "positioner",
+      "when": {},
+      "properties": {
+        "z-index": {
+          "var": "--z-layer-tooltip",
+          "fallback": 980
+        }
+      }
+    },
+    {
+      "description": "The popup: the raised overlay surface, both background layers clipped to the padding box, in primary text in the control face at the small control size on a 1.35 line, read from the start edge.",
+      "part": "popup",
+      "when": {},
+      "properties": {
+        "border": {
+          "seq": [
+            {
+              "var": "--a63-overlay-border-width"
+            },
+            {
+              "var": "--a63-overlay-border-style"
+            },
+            {
+              "var": "--a63-border-subtle"
+            }
+          ]
+        },
+        "border-radius": {
+          "var": "--a63-overlay-radius",
+          "fallback": {
+            "var": "--radius-md"
+          }
+        },
+        "background-color": {
+          "var": "--a63-surface-overlay"
+        },
+        "background-image": {
+          "list": [
+            {
+              "var": "--a63-overlay-gloss"
+            },
+            {
+              "var": "--a63-overlay-texture-image"
+            }
+          ]
+        },
+        "background-clip": {
+          "list": [
+            {
+              "keyword": "padding-box"
+            },
+            {
+              "keyword": "padding-box"
+            }
+          ]
+        },
+        "background-blend-mode": {
+          "list": [
+            {
+              "keyword": "normal"
+            },
+            {
+              "var": "--a63-overlay-texture-blend"
+            }
+          ]
+        },
+        "backdrop-filter": {
+          "var": "--a63-overlay-backdrop"
+        },
+        "box-shadow": {
+          "list": [
+            {
+              "var": "--a63-overlay-inner-shadow",
+              "fallback": {
+                "keyword": "none"
+              }
+            },
+            {
+              "var": "--a63-overlay-shadow"
+            }
+          ]
+        },
+        "color": {
+          "var": "--a63-text-primary"
+        },
+        "font-family": {
+          "var": "--a63-control-font-family"
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-sm"
+        },
+        "line-height": 1.35,
+        "text-align": {
+          "keyword": "start"
+        }
+      }
+    },
+    {
+      "description": "Entering and leaving, the popup is transparent.",
+      "part": "popup",
+      "when": {
+        "state": ["starting", "ending"]
+      },
+      "properties": {
+        "opacity": 0
+      }
+    },
+    {
+      "description": "The viewport sets the label a unit step from the top and bottom.",
+      "part": "viewport",
+      "when": {},
+      "properties": {
+        "padding-block": {
+          "var": "--a63-space-unit"
+        }
+      }
+    }
+  ]
+}

@@ -57,7 +57,7 @@
       },
       "instant": {
         "description": "The label opens, closes or moves without animating: on focus, on Escape, or while moving between triggers of one group that are read in a row.",
-        "drawn": "recipe",
+        "drawn": "structure",
         "implies": ["open"]
       }
     }
