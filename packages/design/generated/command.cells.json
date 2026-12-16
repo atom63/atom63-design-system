@@ -184,7 +184,7 @@
     }
   },
   "unevaluable": {
-    "backdrop property:backdrop-filter": "blur()",
+    "backdrop property:backdrop-filter": "--a63-scrim-backdrop is set only in native CSS",
     "item property:border-radius": "--a63-menu-item-radius is set only in native CSS",
     "panel property:backdrop-filter": "--a63-surface-backdrop is set only in native CSS",
     "panel property:background-blend-mode": "--a63-surface-texture-blend is set only in native CSS",
@@ -196,6 +196,7 @@
     "token --a63-menu-item-radius": "--a63-menu-item-radius is set only in native CSS",
     "token --a63-overlay-backdrop": "--a63-overlay-backdrop is set only in native CSS",
     "token --a63-overlay-texture-blend": "--a63-overlay-texture-blend is set only in native CSS",
+    "token --a63-scrim-backdrop": "--a63-scrim-backdrop is set only in native CSS",
     "token --a63-surface-backdrop": "--a63-surface-backdrop is set only in native CSS",
     "token --a63-surface-texture-blend": "--a63-surface-texture-blend is set only in native CSS"
   }

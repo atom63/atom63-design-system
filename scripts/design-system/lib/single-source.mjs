@@ -11,6 +11,11 @@
  * - `hand-written-stylesheet`: a component package's stylesheet that is not generated from a
  *   recipe (packages/design/components/<name>/recipe.json, through the component's web binding).
  *   Its rules decide which value each part takes in each state, which is the recipe's job.
+ * - `effect-literal`: a filter function (`blur()`, `saturate()`, `drop-shadow()`, …) given a number
+ *   of its own in a stylesheet that is not generated, instead of a token (`--a63-scrim-backdrop`,
+ *   `--a63-glass-backdrop`, `--a63-on-media-shadow`, the `--blur-*` scale). `check:craft` holds
+ *   lengths, colours and shadows but not filter arguments, so this rule closes that gap. A zero, and
+ *   the whole amount of a grayscale, sepia or invert (1 or 100%), are not values.
  * - `motion-literal`: a spring, duration, delay or easing curve written as a number in a component
  *   package's TypeScript, instead of read from the generated `MOTION_*` constants of
  *   `@atom63/styles` (packages/design/tokens/motion). A zero duration (reduced motion, an instant
@@ -88,6 +93,68 @@ export function tokenDefinitions(css) {
     found.push({
       rule: 'token-definition',
       match: `${match[1]}: ${value.replace(/\s+/g, ' ')}`,
+      line: lineAt(text, match.index),
+    })
+  }
+  return found
+}
+
+const FILTER_FN =
+  /(?<![\w-])(blur|brightness|contrast|drop-shadow|grayscale|hue-rotate|invert|opacity|saturate|sepia)\(/g
+const NUMBER = /(?<![\w-])-?(?:\d*\.)?\d+(?:[a-z%]+)?/gi
+const WHOLE_AMOUNT = new Set(['grayscale', 'invert', 'sepia'])
+
+/** The text between a `(` at `open` and its matching `)`. */
+function argumentsAt(text, open) {
+  let depth = 0
+  for (let i = open; i < text.length; i += 1) {
+    if (text[i] === '(') depth += 1
+    else if (text[i] === ')') {
+      depth -= 1
+      if (depth === 0) return text.slice(open + 1, i)
+    }
+  }
+  return text.slice(open + 1)
+}
+
+/**
+ * The numbers a filter argument writes itself: each `var(…)` or `env(…)` is cut down to its
+ * fallback, so a token read passes and a number hidden in a fallback still counts.
+ */
+function ownNumbers(args) {
+  let rest = args
+  for (;;) {
+    const at = /(?<![\w-])(var|env)\(/.exec(rest)
+    if (!at) break
+    const open = at.index + at[0].length - 1
+    const inner = argumentsAt(rest, open)
+    const comma = inner.indexOf(',')
+    const fallback = comma === -1 ? '' : ` ${inner.slice(comma + 1)} `
+    rest = rest.slice(0, at.index) + fallback + rest.slice(open + inner.length + 2)
+  }
+  return rest.match(NUMBER) ?? []
+}
+
+/**
+ * Every filter function a stylesheet gives a number of its own (`blur(4px)`, `saturate(1.6)`,
+ * `drop-shadow(0 1px 1px …)`), in a `filter` or `backdrop-filter` value or a custom property.
+ * @returns {{ rule: string, match: string, line: number }[]}
+ */
+export function effectLiterals(css) {
+  const text = stripCssComments(css)
+  const found = []
+  for (const match of text.matchAll(FILTER_FN)) {
+    const fn = match[1]
+    const args = argumentsAt(text, match.index + match[0].length - 1)
+    const literal = ownNumbers(args).filter(number => {
+      if (/^-?0*\.?0+[a-z%]*$/i.test(number)) return false
+      if (WHOLE_AMOUNT.has(fn) && (number === '1' || number === '100%')) return false
+      return true
+    })
+    if (literal.length === 0) continue
+    found.push({
+      rule: 'effect-literal',
+      match: `${fn}(${args.replace(/\s+/g, ' ').trim()})`,
       line: lineAt(text, match.index),
     })
   }

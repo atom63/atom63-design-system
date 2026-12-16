@@ -1010,8 +1010,9 @@
     }
   },
   "unevaluable": {
-    "root property:backdrop-filter": "a seq",
+    "root property:backdrop-filter": "--a63-glass-backdrop is set only in native CSS",
     "root property:outline": "a seq",
-    "root slot:icon-filter": "drop-shadow() is not a number"
+    "root slot:icon-filter": "drop-shadow() is not a number",
+    "token --a63-glass-backdrop": "--a63-glass-backdrop is set only in native CSS"
   }
 }

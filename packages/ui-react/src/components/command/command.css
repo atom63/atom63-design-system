@@ -197,10 +197,10 @@
   opacity: 0;
 }
 
-/* The scrim behind the palette: the scrim colour, the page behind blurred 2px. */
+/* The scrim behind the palette: the scrim colour, the page behind blurred by the scrim blur (--a63-scrim-backdrop). */
 .a63-Command-backdrop {
   background-color: var(--a63-scrim);
-  backdrop-filter: blur(2px);
+  backdrop-filter: var(--a63-scrim-backdrop);
 }
 
 /* Entering and leaving: the scrim fades. */

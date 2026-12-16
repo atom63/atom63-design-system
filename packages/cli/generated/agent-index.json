@@ -20413,6 +20413,26 @@
    ]
   },
   {
+   "cssVar": "--a63-glass-backdrop",
+   "layer": "semantic",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "elevation",
+   "description": "The frost behind a small translucent control that floats over content or a picture (a glass Button, a ScrollableList chip): a blur and a saturation lift in every theme. Set backdrop-filter from it on a control of your own drawn that way.",
+   "readOnly": true,
+   "type": "blur",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "blur(var(--blur-md)) saturate(1.25)"
+    },
+    {
+     "scope": ":where([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode])",
+     "value": "blur(var(--blur-md)) saturate(1.25)"
+    }
+   ]
+  },
+  {
    "cssVar": "--a63-gradient-brand",
    "layer": "semantic",
    "tier": "internal",
@@ -23064,6 +23084,26 @@
     {
      "scope": ":root",
      "value": "color-mix(in oklch, black 40%, transparent)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-scrim-backdrop",
+   "layer": "semantic",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "elevation",
+   "description": "The blur behind a modal surface's scrim (Dialog, AlertDialog, Sheet, Drawer, Command): set the backdrop-filter of a modal backdrop of your own from it, beside --a63-scrim.",
+   "readOnly": true,
+   "type": "blur",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "blur(var(--blur-xs))"
+    },
+    {
+     "scope": ":where([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode])",
+     "value": "blur(var(--blur-xs))"
     }
    ]
   },

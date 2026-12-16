@@ -119,6 +119,91 @@
     }
    ]
   },
+  "--a63-scrim-backdrop": {
+   "source": "native-css",
+   "trees": [
+    {
+     "fn": "blur",
+     "args": [
+      {
+       "var": "--blur-xs"
+      }
+     ]
+    },
+    {
+     "fn": "blur",
+     "args": [
+      {
+       "var": "--blur-xs"
+      }
+     ]
+    },
+    {
+     "fn": "blur",
+     "args": [
+      {
+       "var": "--blur-xs"
+      }
+     ]
+    },
+    {
+     "fn": "blur",
+     "args": [
+      {
+       "var": "--blur-xs"
+      }
+     ]
+    },
+    {
+     "fn": "blur",
+     "args": [
+      {
+       "var": "--blur-xs"
+      }
+     ]
+    },
+    {
+     "fn": "blur",
+     "args": [
+      {
+       "var": "--blur-xs"
+      }
+     ]
+    },
+    {
+     "fn": "blur",
+     "args": [
+      {
+       "var": "--blur-xs"
+      }
+     ]
+    },
+    {
+     "fn": "blur",
+     "args": [
+      {
+       "var": "--blur-xs"
+      }
+     ]
+    },
+    {
+     "fn": "blur",
+     "args": [
+      {
+       "var": "--blur-xs"
+      }
+     ]
+    },
+    {
+     "fn": "blur",
+     "args": [
+      {
+       "var": "--blur-xs"
+      }
+     ]
+    }
+   ]
+  },
   "--a63-panel-backdrop": {
    "source": "native-css",
    "trees": [
@@ -155,5 +240,18 @@
    ]
   }
  },
- "values": {}
+ "values": {
+  "--blur-xs": [
+   "4px",
+   "4px",
+   "4px",
+   "4px",
+   "4px",
+   "4px",
+   "4px",
+   "4px",
+   "4px",
+   "4px"
+  ]
+ }
 }

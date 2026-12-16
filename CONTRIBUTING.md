@@ -120,7 +120,7 @@ fails the check. So does a fix that leaves its entry in the baseline: run
 `pnpm check:craft --write` so the baseline shrinks with the fix.
 
 `pnpm check:single-source` holds the rule that a design value is written in `packages/design` and
-nowhere else (ADR 0010). It fails on three kinds of hand-written value:
+nowhere else (ADR 0010). It fails on four kinds of hand-written value:
 
 - `token-definition`: a stylesheet that is not generated from `packages/design` gives an `--a63-*`
   custom property a value of its own. Pointing a token at another one (`--a63-control-radius:
@@ -129,6 +129,10 @@ nowhere else (ADR 0010). It fails on three kinds of hand-written value:
 - `hand-written-stylesheet`: a stylesheet in a component package that is not generated from a
   recipe. Write the look as `packages/design/components/<name>/recipe.json` with a
   `<name>.binding.json` and `<name>.native.css`; `pnpm ds:new` scaffolds all three.
+- `effect-literal`: a filter function (`blur()`, `saturate()`, `drop-shadow()`, …) given a number of
+  its own in a component package's stylesheet, `.native.css` included (a number in a `var()`
+  fallback counts). Read `--a63-scrim-backdrop`, `--a63-glass-backdrop`, `--a63-on-media-shadow` or
+  the `--blur-*` scale; a zero and a whole `grayscale(1)`, `sepia(1)` or `invert(1)` pass.
 - `motion-literal`: a spring, a non-zero duration or delay, or an easing curve written as a number
   in a component package's TypeScript. Read `MOTION_SPRING`, `MOTION_TRANSITION`,
   `MOTION_DURATION_MS` or `MOTION_EASE` from `@atom63/styles/motion`; a missing value goes into

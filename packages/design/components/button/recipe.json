@@ -1064,20 +1064,7 @@
       },
       "properties": {
         "backdrop-filter": {
-          "seq": [
-            {
-              "fn": "blur",
-              "args": [
-                {
-                  "dim": [12, "px"]
-                }
-              ]
-            },
-            {
-              "fn": "saturate",
-              "args": [1.25]
-            }
-          ]
+          "var": "--a63-glass-backdrop"
         },
         "text-shadow": {
           "shadow": {

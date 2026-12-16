@@ -12,6 +12,205 @@
   "terminal/blue/light",
   "terminal/blue/dark"
  ],
- "tokens": {},
- "values": {}
+ "tokens": {
+  "--a63-glass-backdrop": {
+   "source": "native-css",
+   "trees": [
+    {
+     "seq": [
+      {
+       "fn": "blur",
+       "args": [
+        {
+         "var": "--blur-md"
+        }
+       ]
+      },
+      {
+       "fn": "saturate",
+       "args": [
+        1.25
+       ]
+      }
+     ]
+    },
+    {
+     "seq": [
+      {
+       "fn": "blur",
+       "args": [
+        {
+         "var": "--blur-md"
+        }
+       ]
+      },
+      {
+       "fn": "saturate",
+       "args": [
+        1.25
+       ]
+      }
+     ]
+    },
+    {
+     "seq": [
+      {
+       "fn": "blur",
+       "args": [
+        {
+         "var": "--blur-md"
+        }
+       ]
+      },
+      {
+       "fn": "saturate",
+       "args": [
+        1.25
+       ]
+      }
+     ]
+    },
+    {
+     "seq": [
+      {
+       "fn": "blur",
+       "args": [
+        {
+         "var": "--blur-md"
+        }
+       ]
+      },
+      {
+       "fn": "saturate",
+       "args": [
+        1.25
+       ]
+      }
+     ]
+    },
+    {
+     "seq": [
+      {
+       "fn": "blur",
+       "args": [
+        {
+         "var": "--blur-md"
+        }
+       ]
+      },
+      {
+       "fn": "saturate",
+       "args": [
+        1.25
+       ]
+      }
+     ]
+    },
+    {
+     "seq": [
+      {
+       "fn": "blur",
+       "args": [
+        {
+         "var": "--blur-md"
+        }
+       ]
+      },
+      {
+       "fn": "saturate",
+       "args": [
+        1.25
+       ]
+      }
+     ]
+    },
+    {
+     "seq": [
+      {
+       "fn": "blur",
+       "args": [
+        {
+         "var": "--blur-md"
+        }
+       ]
+      },
+      {
+       "fn": "saturate",
+       "args": [
+        1.25
+       ]
+      }
+     ]
+    },
+    {
+     "seq": [
+      {
+       "fn": "blur",
+       "args": [
+        {
+         "var": "--blur-md"
+        }
+       ]
+      },
+      {
+       "fn": "saturate",
+       "args": [
+        1.25
+       ]
+      }
+     ]
+    },
+    {
+     "seq": [
+      {
+       "fn": "blur",
+       "args": [
+        {
+         "var": "--blur-md"
+        }
+       ]
+      },
+      {
+       "fn": "saturate",
+       "args": [
+        1.25
+       ]
+      }
+     ]
+    },
+    {
+     "seq": [
+      {
+       "fn": "blur",
+       "args": [
+        {
+         "var": "--blur-md"
+        }
+       ]
+      },
+      {
+       "fn": "saturate",
+       "args": [
+        1.25
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "values": {
+  "--blur-md": [
+   "12px",
+   "12px",
+   "12px",
+   "12px",
+   "12px",
+   "12px",
+   "12px",
+   "12px",
+   "12px",
+   "12px"
+  ]
+ }
 }
