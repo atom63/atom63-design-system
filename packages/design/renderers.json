@@ -302,6 +302,10 @@
         "media-tile": {
           "file": "packages/styles/src/recipe-cells/media-tile.browser.test.ts",
           "name": "MediaTile golden cells match Chromium"
+        },
+        "spot": {
+          "file": "packages/styles/src/recipe-cells/spot.browser.test.ts",
+          "name": "Spot golden cells match Chromium"
         }
       },
       "transitions": {

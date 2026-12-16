@@ -1,0 +1,379 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "spot",
+  "description": "How Spot looks: a plate at the 3xl radius, on the muted surface unless the plate is off, holding four round shapes in one hue of the category palette (the fill, and its subtle step for the dot), and a mark tile in front, a third of the plate tall (two fifths on a wide plate), on the page surface in the primary text, rounded to its size and lifted by a soft shadow. The palette follows the theme and the mode. The web renderer prints it as the rules of spot.css; spot.native.css holds the drawing (the square stage, the aspect, where each composition puts and turns its shapes, which shape is the dot, and the mark's glyph).",
+  "axes": ["aspect", "plate", "hue"],
+  "axisDefaults": {
+    "hue": "neutral"
+  },
+  "rules": [
+    {
+      "description": "The plate is rounded at the 3xl radius.",
+      "when": {},
+      "properties": {
+        "border-radius": {
+          "var": "--radius-3xl"
+        }
+      }
+    },
+    {
+      "description": "A muted plate fills with the muted surface.",
+      "when": {
+        "plate": "muted"
+      },
+      "properties": {
+        "background-color": {
+          "var": "--a63-surface-muted"
+        }
+      }
+    },
+    {
+      "description": "A shape is a disc in its hue's fill.",
+      "part": "shape",
+      "when": {},
+      "properties": {
+        "background-color": {
+          "ref": "spot.fill"
+        },
+        "border-radius": {
+          "dim": [50, "%"]
+        }
+      }
+    },
+    {
+      "description": "A red shape: the red category fill, and its subtle step for the dot.",
+      "part": "shape",
+      "when": {
+        "hue": "red"
+      },
+      "slots": {
+        "fill": {
+          "var": "--a63-category-red"
+        },
+        "soft": {
+          "var": "--a63-category-red-subtle"
+        }
+      }
+    },
+    {
+      "description": "A orange shape: the orange category fill, and its subtle step for the dot.",
+      "part": "shape",
+      "when": {
+        "hue": "orange"
+      },
+      "slots": {
+        "fill": {
+          "var": "--a63-category-orange"
+        },
+        "soft": {
+          "var": "--a63-category-orange-subtle"
+        }
+      }
+    },
+    {
+      "description": "A amber shape: the amber category fill, and its subtle step for the dot.",
+      "part": "shape",
+      "when": {
+        "hue": "amber"
+      },
+      "slots": {
+        "fill": {
+          "var": "--a63-category-amber"
+        },
+        "soft": {
+          "var": "--a63-category-amber-subtle"
+        }
+      }
+    },
+    {
+      "description": "A yellow shape: the yellow category fill, and its subtle step for the dot.",
+      "part": "shape",
+      "when": {
+        "hue": "yellow"
+      },
+      "slots": {
+        "fill": {
+          "var": "--a63-category-yellow"
+        },
+        "soft": {
+          "var": "--a63-category-yellow-subtle"
+        }
+      }
+    },
+    {
+      "description": "A lime shape: the lime category fill, and its subtle step for the dot.",
+      "part": "shape",
+      "when": {
+        "hue": "lime"
+      },
+      "slots": {
+        "fill": {
+          "var": "--a63-category-lime"
+        },
+        "soft": {
+          "var": "--a63-category-lime-subtle"
+        }
+      }
+    },
+    {
+      "description": "A green shape: the green category fill, and its subtle step for the dot.",
+      "part": "shape",
+      "when": {
+        "hue": "green"
+      },
+      "slots": {
+        "fill": {
+          "var": "--a63-category-green"
+        },
+        "soft": {
+          "var": "--a63-category-green-subtle"
+        }
+      }
+    },
+    {
+      "description": "A emerald shape: the emerald category fill, and its subtle step for the dot.",
+      "part": "shape",
+      "when": {
+        "hue": "emerald"
+      },
+      "slots": {
+        "fill": {
+          "var": "--a63-category-emerald"
+        },
+        "soft": {
+          "var": "--a63-category-emerald-subtle"
+        }
+      }
+    },
+    {
+      "description": "A teal shape: the teal category fill, and its subtle step for the dot.",
+      "part": "shape",
+      "when": {
+        "hue": "teal"
+      },
+      "slots": {
+        "fill": {
+          "var": "--a63-category-teal"
+        },
+        "soft": {
+          "var": "--a63-category-teal-subtle"
+        }
+      }
+    },
+    {
+      "description": "A cyan shape: the cyan category fill, and its subtle step for the dot.",
+      "part": "shape",
+      "when": {
+        "hue": "cyan"
+      },
+      "slots": {
+        "fill": {
+          "var": "--a63-category-cyan"
+        },
+        "soft": {
+          "var": "--a63-category-cyan-subtle"
+        }
+      }
+    },
+    {
+      "description": "A sky shape: the sky category fill, and its subtle step for the dot.",
+      "part": "shape",
+      "when": {
+        "hue": "sky"
+      },
+      "slots": {
+        "fill": {
+          "var": "--a63-category-sky"
+        },
+        "soft": {
+          "var": "--a63-category-sky-subtle"
+        }
+      }
+    },
+    {
+      "description": "A blue shape: the blue category fill, and its subtle step for the dot.",
+      "part": "shape",
+      "when": {
+        "hue": "blue"
+      },
+      "slots": {
+        "fill": {
+          "var": "--a63-category-blue"
+        },
+        "soft": {
+          "var": "--a63-category-blue-subtle"
+        }
+      }
+    },
+    {
+      "description": "A indigo shape: the indigo category fill, and its subtle step for the dot.",
+      "part": "shape",
+      "when": {
+        "hue": "indigo"
+      },
+      "slots": {
+        "fill": {
+          "var": "--a63-category-indigo"
+        },
+        "soft": {
+          "var": "--a63-category-indigo-subtle"
+        }
+      }
+    },
+    {
+      "description": "A violet shape: the violet category fill, and its subtle step for the dot.",
+      "part": "shape",
+      "when": {
+        "hue": "violet"
+      },
+      "slots": {
+        "fill": {
+          "var": "--a63-category-violet"
+        },
+        "soft": {
+          "var": "--a63-category-violet-subtle"
+        }
+      }
+    },
+    {
+      "description": "A purple shape: the purple category fill, and its subtle step for the dot.",
+      "part": "shape",
+      "when": {
+        "hue": "purple"
+      },
+      "slots": {
+        "fill": {
+          "var": "--a63-category-purple"
+        },
+        "soft": {
+          "var": "--a63-category-purple-subtle"
+        }
+      }
+    },
+    {
+      "description": "A fuchsia shape: the fuchsia category fill, and its subtle step for the dot.",
+      "part": "shape",
+      "when": {
+        "hue": "fuchsia"
+      },
+      "slots": {
+        "fill": {
+          "var": "--a63-category-fuchsia"
+        },
+        "soft": {
+          "var": "--a63-category-fuchsia-subtle"
+        }
+      }
+    },
+    {
+      "description": "A pink shape: the pink category fill, and its subtle step for the dot.",
+      "part": "shape",
+      "when": {
+        "hue": "pink"
+      },
+      "slots": {
+        "fill": {
+          "var": "--a63-category-pink"
+        },
+        "soft": {
+          "var": "--a63-category-pink-subtle"
+        }
+      }
+    },
+    {
+      "description": "A rose shape: the rose category fill, and its subtle step for the dot.",
+      "part": "shape",
+      "when": {
+        "hue": "rose"
+      },
+      "slots": {
+        "fill": {
+          "var": "--a63-category-rose"
+        },
+        "soft": {
+          "var": "--a63-category-rose-subtle"
+        }
+      }
+    },
+    {
+      "description": "A neutral shape: the neutral category fill, and its subtle step for the dot.",
+      "part": "shape",
+      "when": {
+        "hue": "neutral"
+      },
+      "slots": {
+        "fill": {
+          "var": "--a63-category-neutral"
+        },
+        "soft": {
+          "var": "--a63-category-neutral-subtle"
+        }
+      }
+    },
+    {
+      "description": "The mark: a tile a third of the plate tall, rounded to its size, on the page surface in the primary text, lifted by a soft shadow in the theme's shadow colour.",
+      "part": "mark",
+      "when": {},
+      "properties": {
+        "block-size": {
+          "dim": [34, "%"]
+        },
+        "border-radius": {
+          "dim": [28, "%"]
+        },
+        "background-color": {
+          "var": "--a63-surface-page"
+        },
+        "box-shadow": {
+          "shadow": {
+            "x": 0,
+            "y": {
+              "dim": [12, "px"]
+            },
+            "blur": {
+              "dim": [24, "px"]
+            },
+            "spread": {
+              "dim": [-8, "px"]
+            },
+            "color": {
+              "mix": {
+                "space": "oklch",
+                "stops": [
+                  {
+                    "color": {
+                      "var": "--a63-shadow-color"
+                    },
+                    "weight": {
+                      "var": "--a63-mix-shadow"
+                    }
+                  },
+                  {
+                    "color": {
+                      "keyword": "transparent"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "On a wide plate the mark is two fifths of its height.",
+      "part": "mark",
+      "when": {
+        "aspect": "wide"
+      },
+      "properties": {
+        "block-size": {
+          "dim": [40, "%"]
+        }
+      }
+    }
+  ]
+}

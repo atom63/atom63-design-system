@@ -3460,6 +3460,41 @@ const COMPONENTS = {
     },
   },
 
+  spot: {
+    contract: 'packages/ui-foundation/contracts/components/spot.json',
+    markup({ composition, aspect, plate, hue }) {
+      const shapes = [1, 2, 3, 4]
+        .map(
+          n =>
+            `<div class="a63-Spot-shape" data-hue="${hue}" data-shape="${n}" data-slot="spot-shape"></div>`
+        )
+        .join('')
+      return `<div style="width:320px"><div class="a63-Spot" data-aspect="${aspect}" data-composition="${composition}" data-plate="${plate}" data-slot="spot"><div aria-hidden="true" class="a63-Spot-shapes">${shapes}</div><div class="a63-Spot-mark" data-slot="spot-mark"><svg viewBox="0 0 24 24" aria-hidden="true"></svg></div></div></div>`
+    },
+    parts: [
+      ['.a63-Spot', null],
+      ['.a63-Spot-shapes', null],
+      ...[1, 2, 3, 4].map(n => [`.a63-Spot-shape[data-shape='${n}']`, null]),
+      ['.a63-Spot-mark', null],
+      ['.a63-Spot-mark > svg', null],
+    ],
+    forced: {},
+    /** Every composition, aspect and plate in two hues, and every hue once; in light and dark. */
+    cases(lists) {
+      const list = []
+      for (const composition of lists.compositions)
+        for (const aspect of lists.aspects)
+          for (const plate of lists.plates)
+            for (const hue of ['blue', 'rose']) list.push({ composition, aspect, plate, hue })
+      for (const hue of lists.hues)
+        list.push({ composition: 'orbit', aspect: 'square', plate: 'muted', hue })
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, state: 'rest', ...look })
+      return out
+    },
+  },
+
   toolbar: {
     contract: 'packages/ui-foundation/contracts/components/toolbar.json',
     markup({ orientation }) {

@@ -2810,6 +2810,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/spot.browser.test.ts › Spot golden cells match Chromium"
+        },
         "outcomes": {
           "maps-hues-onto-shapes": "tested",
           "shapes-are-decorative": "tested"
@@ -2818,6 +2822,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "maps-hues-onto-shapes": "untested",
           "shapes-are-decorative": "untested"
