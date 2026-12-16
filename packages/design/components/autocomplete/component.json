@@ -20,12 +20,20 @@
       "role": "The text box, a combobox that owns the list.",
       "presence": "always"
     },
+    "placeholder": {
+      "role": "The hint the field shows while it is empty.",
+      "presence": "optional"
+    },
     "start-addon": {
       "role": "An icon or text at the field's start.",
       "presence": "optional"
     },
     "icon": {
       "role": "A glyph in the field.",
+      "presence": "optional"
+    },
+    "adornment": {
+      "role": "The frame of the clear and trigger buttons inside the field.",
       "presence": "optional"
     },
     "clear": {
@@ -97,6 +105,7 @@
       "loading",
       "empty",
       "highlighted",
+      "focus-visible",
       "hover",
       "open",
       "closed"
@@ -108,17 +117,17 @@
         "required": true
       },
       "open": {
-        "description": "The suggestions show below the field.",
-        "drawn": "recipe",
+        "description": "The suggestions show below the field, on Menu's plate, which Menu's recipe draws; the popup's enter and exit are its own.",
+        "drawn": "structure",
         "required": true
       },
       "highlighted": {
-        "description": "The suggestion under the pointer or the arrow keys, drawn with the menu highlight fill.",
-        "drawn": "recipe",
+        "description": "The suggestion under the pointer or the arrow keys, drawn with the menu highlight fill by Menu's recipe.",
+        "drawn": "structure",
         "required": true
       },
       "hover": {
-        "description": "The pointer is over the clear or trigger button.",
+        "description": "The pointer is over the field, or over the clear or trigger button.",
         "drawn": "recipe"
       },
       "disabled": {
@@ -137,6 +146,11 @@
       "invalid": {
         "description": "The value fails the form's rule; the field takes the danger edge.",
         "drawn": "recipe"
+      },
+      "focus-visible": {
+        "description": "The field has keyboard focus: the focus border and ring.",
+        "drawn": "recipe",
+        "required": true
       }
     }
   },
@@ -262,6 +276,7 @@
         "open",
         "highlighted",
         "hover",
+        "focus-visible",
         "disabled",
         "empty",
         "loading",

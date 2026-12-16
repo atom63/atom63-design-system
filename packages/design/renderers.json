@@ -303,6 +303,10 @@
           "file": "packages/styles/src/recipe-cells/connected-panel.browser.test.ts",
           "name": "ConnectedPanel golden cells match Chromium"
         },
+        "autocomplete": {
+          "file": "packages/styles/src/recipe-cells/autocomplete.browser.test.ts",
+          "name": "Autocomplete golden cells match Chromium"
+        },
         "prose": {
           "file": "packages/styles/src/recipe-cells/prose.browser.test.ts",
           "name": "Prose golden cells match Chromium"

@@ -30,7 +30,17 @@
       "autocomplete-status",
       "autocomplete-collection"
     ],
-    "states": ["closed", "open", "highlighted", "hover", "disabled", "empty", "loading", "invalid"],
+    "states": [
+      "closed",
+      "open",
+      "highlighted",
+      "hover",
+      "focus-visible",
+      "disabled",
+      "empty",
+      "loading",
+      "invalid"
+    ],
     "visualArchetypes": ["field", "trigger", "overlay", "menu"]
   },
   "contract": {

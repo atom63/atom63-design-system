@@ -236,6 +236,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/autocomplete.browser.test.ts › Autocomplete golden cells match Chromium"
+        },
         "outcomes": {
           "filters-as-you-type": "tested",
           "keeps-combobox-semantics": "tested",
@@ -246,6 +250,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "filters-as-you-type": "untested",
           "keeps-combobox-semantics": "untested",
