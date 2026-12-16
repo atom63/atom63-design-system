@@ -294,6 +294,10 @@
         "chat-sources": {
           "file": "packages/styles/src/recipe-cells/chat-sources.browser.test.ts",
           "name": "ChatSources golden cells match Chromium"
+        },
+        "art-plate": {
+          "file": "packages/styles/src/recipe-cells/art-plate.browser.test.ts",
+          "name": "ArtPlate golden cells match Chromium"
         }
       },
       "transitions": {

@@ -1,0 +1,135 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "art-plate",
+  "description": "How ArtPlate looks: a picture plate in the page tone, an inset card rounded at the 3xl radius; the media tone stages the picture on the media stage in the on-media text. A veil, soft or strong, mixes the tone's colour (the page surface, or the media scrim) toward transparent behind the safe area to steady the text. The content region is padded a page's margin from the edges, tighter on a card. The web renderer prints it as the rules of art-plate.css; art-plate.native.css holds the layout (the grid, the plate's height in small-viewport units (the first viewport, a band at three quarters of it, or a card's own shape), the picture behind, its focal point, the card's shape, the veil's direction for each safe area, where the content sits, and the parallax drift).",
+  "axes": ["size", "tone", "veil"],
+  "rules": [
+    {
+      "description": "The plate: on the page surface in the primary text; the veil in the page surface, at no strength until a veil is set.",
+      "when": {},
+      "slots": {
+        "veil-color": {
+          "var": "--a63-surface-page"
+        },
+        "veil-strength": {
+          "dim": [0, "%"]
+        },
+        "veil": {
+          "mix": {
+            "space": "oklch",
+            "stops": [
+              {
+                "color": {
+                  "ref": "art-plate.veil-color"
+                },
+                "weight": {
+                  "ref": "art-plate.veil-strength"
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "properties": {
+        "background-color": {
+          "var": "--a63-surface-page"
+        },
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "A card is rounded at the 3xl radius.",
+      "when": {
+        "size": "card"
+      },
+      "properties": {
+        "border-radius": {
+          "var": "--radius-3xl"
+        }
+      }
+    },
+    {
+      "description": "The media tone stages the picture on the media stage, in the on-media text, its veil in the media scrim.",
+      "when": {
+        "tone": "media"
+      },
+      "slots": {
+        "veil-color": {
+          "var": "--a63-media-scrim"
+        }
+      },
+      "properties": {
+        "background-color": {
+          "var": "--a63-media-stage"
+        },
+        "color": {
+          "var": "--a63-on-media-foreground"
+        }
+      }
+    },
+    {
+      "description": "A soft veil mixes in a little over half of the tone.",
+      "when": {
+        "veil": "soft"
+      },
+      "slots": {
+        "veil-strength": {
+          "dim": [55, "%"]
+        }
+      }
+    },
+    {
+      "description": "A strong veil mixes in most of the tone.",
+      "when": {
+        "veil": "strong"
+      },
+      "slots": {
+        "veil-strength": {
+          "dim": [85, "%"]
+        }
+      }
+    },
+    {
+      "description": "The content: a page's margin from the edges, deeper above the content than below.",
+      "part": "content",
+      "when": {},
+      "properties": {
+        "padding-block": {
+          "seq": [
+            {
+              "var": "--spacing-24"
+            },
+            {
+              "var": "--spacing-16"
+            }
+          ]
+        },
+        "padding-inline": {
+          "var": "--a63-space-6"
+        }
+      }
+    },
+    {
+      "description": "On a card the content is padded evenly, tighter.",
+      "part": "content",
+      "when": {
+        "size": "card"
+      },
+      "properties": {
+        "padding-block": {
+          "var": "--spacing-10"
+        },
+        "padding-inline": {
+          "var": "--spacing-10"
+        }
+      }
+    }
+  ]
+}

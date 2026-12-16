@@ -3377,6 +3377,38 @@ const COMPONENTS = {
     },
   },
 
+  'art-plate': {
+    contract: 'packages/ui-foundation/contracts/components/art-plate.json',
+    markup({ size, safeArea, tone, veil }) {
+      return `<div style="width:900px"><section class="a63-ArtPlate" data-slot="art-plate" data-size="${size}" data-safe-area="${safeArea}" data-tone="${tone}" data-veil="${veil}" style="--a63-art-plate-focus: 30% 60%"><div class="a63-ArtPlate-image" data-slot="art-plate-image"><img alt="" class="h-full" style="width:100%;height:100%;object-fit:cover"></div><div class="a63-ArtPlate-content" data-slot="art-plate-content"><h2>Spatial audio</h2><p>A study of sound in a small room.</p></div></section></div>`
+    },
+    parts: [
+      ['.a63-ArtPlate', null],
+      ['.a63-ArtPlate', '::before'],
+      ['.a63-ArtPlate-image', null],
+      ['.a63-ArtPlate-image img', null],
+      ['.a63-ArtPlate-content', null],
+    ],
+    forced: {},
+    /** Every size, safe area, tone and veil; in every look. */
+    cases(lists) {
+      const list = []
+      for (const size of lists.sizes.values)
+        for (const safeArea of lists.safeAreas.values)
+          for (const tone of lists.tones.values)
+            for (const veil of lists.veils.values)
+              list.push({ size, safeArea, tone, veil, state: 'rest' })
+      const looks = [
+        { theme: 'default', mode: 'light', brand: 'blue' },
+        { theme: 'default', mode: 'dark', brand: 'blue' },
+        { theme: 'modern', mode: 'dark', brand: 'blue' },
+      ]
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      return out
+    },
+  },
+
   toolbar: {
     contract: 'packages/ui-foundation/contracts/components/toolbar.json',
     markup({ orientation }) {

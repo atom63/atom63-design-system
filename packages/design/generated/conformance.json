@@ -211,6 +211,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/art-plate.browser.test.ts › ArtPlate golden cells match Chromium"
+        },
         "outcomes": {
           "loads-the-right-source": "tested",
           "keeps-the-focal-point": "tested"
@@ -219,6 +223,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "loads-the-right-source": "untested",
           "keeps-the-focal-point": "untested"

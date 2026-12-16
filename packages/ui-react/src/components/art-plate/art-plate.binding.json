@@ -1,0 +1,19 @@
+{
+  "$comment": "How the web renderer draws ArtPlate's recipe (packages/design/components/art-plate/recipe.json): the plate as the root, its picture and content region, the attribute of each axis (size, tone, veil), and the custom-property prefix of the slots. The safe area places the content and turns the veil, which is layout, so art-plate.native.css draws it. `pnpm generate:design` reads it to write art-plate.css.",
+  "recipe": "packages/design/components/art-plate/recipe.json",
+  "native": "art-plate.native.css",
+  "output": "art-plate.css",
+  "root": ".a63-ArtPlate",
+  "slotPrefix": "--art-plate-",
+  "parts": {
+    "root": "",
+    "image": " .a63-ArtPlate-image",
+    "content": " .a63-ArtPlate-content"
+  },
+  "axes": {
+    "size": "data-size",
+    "tone": "data-tone",
+    "veil": "data-veil"
+  },
+  "states": {}
+}
