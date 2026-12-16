@@ -265,32 +265,126 @@ export type { ${pascal}Props } from './${slug}'
 `
 }
 
-export function recipeFile({ pascal }, archetype) {
+/**
+ * The component's look as design data (ADR 0010): packages/design/components/<slug>/recipe.json.
+ * `pnpm generate:design` prints <slug>.css from it, its binding and its native structure, and
+ * `pnpm check:single-source` fails on a component stylesheet written by hand.
+ */
+export function recipeSource({ pascal, slug }, archetype) {
+  const v = name => ({ var: name })
+  const recipe = {
+    $schema: '../../schema/recipe.schema.json',
+    component: slug,
+    description: `How ${pascal} looks at each size: the ${archetype} archetype. TODO(ds:new): say which contract levers it reads. ${slug}.native.css holds the layout.`,
+    axes: ['size'],
+    rules: [
+      {
+        description: `The md ${pascal}: TODO(ds:new) describe the look.`,
+        when: {},
+        properties: {
+          gap: v('--a63-space-2'),
+          'padding-block': v('--a63-space-2'),
+          'padding-inline': v('--a63-space-3'),
+          'border-width': v('--a63-control-border-width'),
+          'border-style': { keyword: 'solid' },
+          'border-color': v('--a63-border-subtle'),
+          'border-radius': v('--a63-control-radius'),
+          'background-color': v('--a63-surface-panel'),
+          color: v('--a63-text-primary'),
+          'font-size': v('--a63-control-font-size-md'),
+        },
+      },
+      {
+        description: 'size="sm": one step tighter, in the sm control size.',
+        when: { size: 'sm' },
+        properties: {
+          'padding-block': v('--a63-space-1'),
+          'padding-inline': v('--a63-space-2'),
+          'font-size': v('--a63-control-font-size-sm'),
+        },
+      },
+    ],
+  }
+  return `${JSON.stringify(recipe, null, 2)}
+`
+}
+
+/** How the web renderer draws the recipe: the root class and the attribute of each axis. */
+export function bindingSource({ pascal, slug }) {
+  const binding = {
+    $comment: `How the web renderer draws ${pascal}'s recipe (packages/design/components/${slug}/recipe.json): the root class and the attribute of the size axis. \`pnpm generate:design\` reads it to write ${slug}.css.`,
+    recipe: `packages/design/components/${slug}/recipe.json`,
+    native: `${slug}.native.css`,
+    output: `${slug}.css`,
+    root: `.a63-${pascal}`,
+    slotPrefix: `--${slug}-`,
+    parts: { root: '' },
+    axes: { size: 'data-size' },
+    states: {},
+  }
+  return `${JSON.stringify(binding, null, 2)}
+`
+}
+
+/** The structure the recipe's rules are printed into: layout only, never a design value. */
+export function nativeFile({ pascal, slug }) {
   return `/*
- * ${pascal} recipe — the ${archetype.toUpperCase()} archetype. TODO(ds:new): name the
- * contract levers it reads. Tokens only: no literal colors, logical directions,
- * and focus styles on :focus-visible (\`pnpm check:craft\`).
+ * ${pascal} structure: TODO(ds:new) say what the layout is. The recipe (its fill, edge, spacing
+ * and type per size) is design data in packages/design/components/${slug}/recipe.json;
+ * \`pnpm generate:design\` writes ${slug}.css from the two. Edit structure here and values there;
+ * never edit ${slug}.css.
  */
 
 .a63-${pascal} {
   box-sizing: border-box;
   display: flex;
   align-items: center;
-  gap: var(--a63-space-2);
-  padding-block: var(--a63-space-2);
-  padding-inline: var(--a63-space-3);
-  border: var(--a63-control-border-width) solid var(--a63-border-subtle);
-  border-radius: var(--a63-control-radius);
-  background-color: var(--a63-surface-panel);
-  color: var(--a63-text-primary);
-  font-size: var(--a63-control-font-size-md);
 }
 
-.a63-${pascal}[data-size='sm'] {
-  padding-block: var(--a63-space-1);
-  padding-inline: var(--a63-space-2);
-  font-size: var(--a63-control-font-size-sm);
+/* @recipe: the generated recipe rules go here. */
+`
 }
+
+/** The web renderer's proof that Chromium draws the recipe's golden cells. */
+export function cellsTestFile({ pascal, slug }) {
+  return `// ${pascal}'s golden cells (packages/design/generated/${slug}.cells.json) against Chromium; see ./cells.ts.
+import { describe } from 'vitest'
+
+import table from '../../../design/generated/${slug}.cells.json'
+import binding from '../../../ui-react/src/components/${slug}/${slug}.binding.json'
+import { checkCells, host, type Drawn } from './cells'
+
+/** A ${pascal} as the web binding draws a cell. TODO(ds:new): draw every part the recipe names. */
+function draw(id: string): Promise<Drawn> {
+  const [size] = id.split('/')
+  const root = document.createElement('div')
+  root.className = 'a63-${pascal}'
+  Object.assign(root.dataset, { slot: '${slug}', size })
+  const probe = document.createElement('i')
+  root.append('${pascal}', probe)
+  host.replaceChildren(root)
+  return Promise.resolve({ elements: { root }, probes: { root: probe } })
+}
+
+describe('${pascal} golden cells match Chromium', () => {
+  checkCells(table, binding.slotPrefix, draw, { atLeast: 2 })
+})
+`
+}
+
+/** renderers.json with the web renderer's cells check for the new recipe. */
+export function addReactCells(source, { pascal, slug }) {
+  const renderers = JSON.parse(source)
+  const cells = renderers.renderers?.react?.cells
+  if (!cells) throw new Error('renderers.json has no renderers.react.cells')
+  cells[slug] = {
+    file: `packages/styles/src/recipe-cells/${slug}.browser.test.ts`,
+    name: `${pascal} golden cells match Chromium`,
+  }
+  renderers.renderers.react.cells = Object.fromEntries(
+    Object.entries(cells).sort(([a], [b]) => a.localeCompare(b))
+  )
+  return `${JSON.stringify(renderers, null, 2)}
 `
 }
 

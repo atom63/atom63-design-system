@@ -54,6 +54,10 @@ version for coding agents.
   token sources (`tokens/`). Edit its JSON, then run
   `pnpm generate:design`; `pnpm check:generated` fails when a generated file differs from its source,
   and `pnpm check:completeness` when a spec leaves a state, part, outcome test or motion unaccounted for.
+- **Every design value comes from `packages/design`.** `pnpm check:single-source` fails on an `--a63-*`
+  token given a value outside a generated file, a component stylesheet not generated from a recipe, and a
+  spring, duration or curve written as a number in component TypeScript. Existing findings sit in
+  `docs/design-system/audits/single-source-baseline.json`, which only shrinks (`--write` after a migration).
 - **Regenerate instead of hand-editing** anything a `check:*` script writes: API reports
   (`pnpm api:report`), audits (`pnpm check:<audit> --write`), the craft baseline
   (`pnpm check:craft --write`), `utilities.css`, the agent index
