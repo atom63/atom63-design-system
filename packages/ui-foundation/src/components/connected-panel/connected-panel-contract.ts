@@ -9,6 +9,10 @@ import type { VisualArchetypeId } from '../../visual-archetypes'
 // because it remains in document flow.
 
 export const connectedPanelAligns = ['start', 'center', 'end'] as const
+// How the surface reads. default is the panel surface throughout; button-group is an outline control
+// row of segmented Buttons while closed (the trigger beside sibling actions) and a muted well while
+// open.
+export const connectedPanelVariants = ['default', 'button-group'] as const
 export const connectedPanelSlots = [
   'connected-panel',
   'connected-panel-anchor',
@@ -40,12 +44,15 @@ export const connectedPanelVisualArchetypes = [
 ] as const satisfies readonly VisualArchetypeId[]
 
 export type ConnectedPanelAlign = (typeof connectedPanelAligns)[number]
+export type ConnectedPanelVariant = (typeof connectedPanelVariants)[number]
 export type ConnectedPanelSlot = (typeof connectedPanelSlots)[number]
 export type ConnectedPanelState = (typeof connectedPanelStates)[number]
 export type ConnectedPanelVisualArchetype = (typeof connectedPanelVisualArchetypes)[number]
 
 export interface ConnectedPanelContract {
   defaultAlign: ConnectedPanelAlign
+  defaultVariant: ConnectedPanelVariant
+  variants: readonly ConnectedPanelVariant[]
   aligns: readonly ConnectedPanelAlign[]
   slots: readonly ConnectedPanelSlot[]
   states: readonly ConnectedPanelState[]
@@ -54,6 +61,8 @@ export interface ConnectedPanelContract {
 
 export const connectedPanelContract = {
   defaultAlign: 'start',
+  defaultVariant: 'default',
+  variants: connectedPanelVariants,
   aligns: connectedPanelAligns,
   slots: connectedPanelSlots,
   states: connectedPanelStates,

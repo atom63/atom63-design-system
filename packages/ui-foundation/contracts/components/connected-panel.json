@@ -5,6 +5,10 @@
   "description": "An in-flow disclosure whose trigger and expanded content share one continuous surface. It consumes trigger behavior for the header row and surface chrome for the panel itself; it is not an overlay because it remains in document flow.",
   "lists": {
     "aligns": ["start", "center", "end"],
+    "variants": {
+      "description": "How the surface reads. default is the panel surface throughout; button-group is an outline control row of segmented Buttons while closed (the trigger beside sibling actions) and a muted well while open.",
+      "values": ["default", "button-group"]
+    },
     "slots": [
       "connected-panel",
       "connected-panel-anchor",
@@ -28,6 +32,10 @@
   },
   "contract": {
     "defaultAlign": "start",
+    "defaultVariant": "default",
+    "variants": {
+      "$ref": "#/lists/variants"
+    },
     "aligns": {
       "$ref": "#/lists/aligns"
     },

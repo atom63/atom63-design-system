@@ -561,6 +561,7 @@ export {
   connectedPanelContract,
   connectedPanelSlots,
   connectedPanelStates,
+  connectedPanelVariants,
   connectedPanelVisualArchetypes,
 } from './components/connected-panel'
 export type {
@@ -568,6 +569,7 @@ export type {
   ConnectedPanelContract,
   ConnectedPanelSlot,
   ConnectedPanelState,
+  ConnectedPanelVariant,
   ConnectedPanelVisualArchetype,
 } from './components/connected-panel'
 export {

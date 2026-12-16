@@ -20,6 +20,18 @@
       "role": "The control, showing its label and the current summary, that opens the panel.",
       "presence": "always"
     },
+    "trigger-icon": {
+      "role": "The icon that leads the trigger.",
+      "presence": "optional"
+    },
+    "trigger-label": {
+      "role": "The trigger's label, before the current summary.",
+      "presence": "optional"
+    },
+    "trigger-chevron": {
+      "role": "The chevron that shows the panel opens.",
+      "presence": "always"
+    },
     "content": {
       "role": "The panel.",
       "presence": "always"
@@ -76,8 +88,8 @@
         "required": true
       },
       "disabled": {
-        "description": "The trigger does not open the panel.",
-        "drawn": "recipe"
+        "description": "The trigger does not open the panel; its own Button recipe draws it, and the panel's hover fill stays off.",
+        "drawn": "structure"
       }
     }
   },
@@ -178,6 +190,10 @@
     "description": "An in-flow disclosure whose trigger and expanded content share one continuous surface. It consumes trigger behavior for the header row and surface chrome for the panel itself; it is not an overlay because it remains in document flow.",
     "lists": {
       "aligns": ["start", "center", "end"],
+      "variants": {
+        "description": "How the surface reads. default is the panel surface throughout; button-group is an outline control row of segmented Buttons while closed (the trigger beside sibling actions) and a muted well while open.",
+        "values": ["default", "button-group"]
+      },
       "slots": [
         "connected-panel",
         "connected-panel-anchor",
@@ -201,6 +217,10 @@
     },
     "contract": {
       "defaultAlign": "start",
+      "defaultVariant": "default",
+      "variants": {
+        "$ref": "#/lists/variants"
+      },
       "aligns": {
         "$ref": "#/lists/aligns"
       },

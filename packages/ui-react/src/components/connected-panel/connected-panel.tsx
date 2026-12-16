@@ -1,6 +1,10 @@
 'use client'
 
-import { type ConnectedPanelAlign, connectedPanelContract } from '@atom63/ui-foundation'
+import {
+  type ConnectedPanelAlign,
+  type ConnectedPanelVariant,
+  connectedPanelContract,
+} from '@atom63/ui-foundation'
 import { AnimatePresence, type HTMLMotionProps, motion, useReducedMotion } from 'motion/react'
 import * as React from 'react'
 import { cn } from '../../lib/cn'
@@ -75,7 +79,7 @@ function getMotionTextKey(...values: React.ReactNode[]): string {
     .join('|')
 }
 
-export type ConnectedPanelVariant = 'button-group' | 'default'
+export type { ConnectedPanelVariant }
 
 export interface ConnectedPanelProps extends Omit<HTMLMotionProps<'div'>, 'children'> {
   align?: ConnectedPanelAlign
@@ -104,7 +108,7 @@ export function ConnectedPanel({
   open: controlledOpen,
   style,
   transition,
-  variant = 'default',
+  variant = connectedPanelContract.defaultVariant,
   wrapperClassName,
   ...props
 }: ConnectedPanelProps): React.ReactElement {

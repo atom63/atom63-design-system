@@ -1450,7 +1450,10 @@
       "exportName": "connectedPanelContract",
       "maturity": "stable",
       "description": "An in-flow disclosure whose trigger and expanded content share one continuous surface. It consumes trigger behavior for the header row and surface chrome for the panel itself; it is not an overlay because it remains in document flow.",
-      "axes": [{ "name": "aligns", "values": ["start", "center", "end"], "default": "start" }],
+      "axes": [
+        { "name": "variants", "values": ["default", "button-group"], "default": "default" },
+        { "name": "aligns", "values": ["start", "center", "end"], "default": "start" }
+      ],
       "slots": [
         "connected-panel",
         "connected-panel-anchor",

@@ -3551,6 +3551,78 @@ const COMPONENTS = {
     },
   },
 
+  'connected-panel': {
+    contract: 'packages/ui-foundation/contracts/components/connected-panel.json',
+    markup({ variant, open, state, caller }) {
+      const own = caller ? ' caller-part' : ''
+      const sheet = caller
+        ? '<style>@layer components{.caller-part{color:red;background-color:teal;font-size:20px;border-color:lime}}</style>'
+        : ''
+      const target = state === 'rest' ? '' : ' data-compare-target=""'
+      const disabled = state === 'disabled-hover' ? ' disabled' : ''
+      const root = `class="a63-ConnectedPanel${caller ? ' caller-part' : ''}"${open ? ' data-open=""' : ''} data-slot="connected-panel" data-state="${open ? 'open' : 'closed'}" data-variant="${variant}" style="--connected-panel-collapsed-radius: var(--radius-lg); --connected-panel-expanded-radius: var(--radius-md); border-radius: var(--connected-panel-${open ? 'expanded' : 'collapsed'}-radius); width: ${open ? 320 : 192}px;${variant === 'button-group' ? ` padding: ${open ? 'var(--a63-space-1)' : '0px'};` : ''}"`
+      const icon = `<span aria-hidden="true" class="a63-ConnectedPanel-trigger-icon${own}" data-slot="connected-panel-trigger-icon"><svg viewBox="0 0 16 16" width="16" height="16"></svg></span>`
+      const text = `<span class="a63-ConnectedPanel-trigger-text" data-slot="connected-panel-trigger-text"><span class="a63-ConnectedPanel-trigger-text-inner"><span class="a63-ConnectedPanel-trigger-label${own}" data-slot="connected-panel-trigger-label">Layers</span><span class="a63-ConnectedPanel-trigger-sep">/</span><span class="a63-ConnectedPanel-trigger-summary" data-slot="connected-panel-trigger-summary">Three</span></span></span>`
+      const chevron = `<span aria-hidden="true" class="a63-ConnectedPanel-trigger-chevron${own}" data-slot="connected-panel-trigger-chevron"><svg viewBox="0 0 16 16" width="16" height="16"></svg></span>`
+      const trigger = `<button type="button" class="a63-Button a63-ConnectedPanel-trigger${own}" data-button="" data-shape="default" data-size="md" data-slot="button" data-tone="neutral" data-trigger-slot="connected-panel-trigger" data-variant="ghost" aria-expanded="${open}"${target}${disabled}><span class="a63-Button-label" data-slot="button-label">${icon}${text}${variant === 'default' ? chevron : ''}</span></button>`
+      const head =
+        variant === 'default'
+          ? trigger
+          : `<div class="a63-ButtonGroup" data-orientation="horizontal" data-size="sm" data-slot="button-group" role="group" aria-label="Panel">${trigger}<button type="button" class="a63-Button" data-button="" data-shape="default" data-size="sm" data-slot="button" data-tone="neutral" data-variant="outline" aria-label="More"><span class="a63-Button-label" data-slot="button-label"><span class="a63-Button-text" data-slot="button-text">More</span></span></button></div>`
+      const header =
+        variant === 'default'
+          ? `<div class="a63-ConnectedPanel-header${own}" data-slot="connected-panel-header"><div class="a63-ConnectedPanel-title${own}" data-slot="connected-panel-title">Title</div><div class="a63-ConnectedPanel-description${own}" data-slot="connected-panel-description">Description</div></div>`
+          : ''
+      const footer =
+        variant === 'default'
+          ? `<div class="a63-ConnectedPanel-footer${own}" data-slot="connected-panel-footer"><button type="button" class="a63-Button" data-button="" data-shape="default" data-size="sm" data-slot="button" data-tone="neutral" data-variant="default"><span class="a63-Button-label" data-slot="button-label"><span class="a63-Button-text" data-slot="button-text">OK</span></span></button></div>`
+          : ''
+      const content = open
+        ? `<div class="a63-ConnectedPanel-content${own}" data-slot="connected-panel-content" data-state="open"><div class="a63-ConnectedPanel-content-clip" data-slot="connected-panel-content-clip"><div class="a63-ConnectedPanel-content-inner" data-align="start" data-slot="connected-panel-content-inner">${header}<div class="a63-ConnectedPanel-body${own}" data-slot="connected-panel-body">Body</div>${footer}</div></div></div>`
+        : ''
+      return `${sheet}<div ${root}>${head}${content}</div>`
+    },
+    parts: [
+      ['.a63-ConnectedPanel', null],
+      ['.a63-ConnectedPanel-trigger', null],
+      ['.a63-ConnectedPanel-trigger [data-slot=button-label]', null],
+      ['.a63-ConnectedPanel-trigger-icon', null],
+      ['.a63-ConnectedPanel-trigger-text', null],
+      ['.a63-ConnectedPanel-trigger-label', null],
+      ['.a63-ConnectedPanel-trigger-sep', null],
+      ['.a63-ConnectedPanel-trigger-summary', null],
+      ['.a63-ConnectedPanel-trigger-chevron', null],
+      ['.a63-ButtonGroup', null],
+      ['.a63-ButtonGroup > .a63-Button:last-child', null],
+      ['.a63-ConnectedPanel-content', null],
+      ['.a63-ConnectedPanel-content-inner', null],
+      ['.a63-ConnectedPanel-header', null],
+      ['.a63-ConnectedPanel-title', null],
+      ['.a63-ConnectedPanel-description', null],
+      ['.a63-ConnectedPanel-body', null],
+      ['.a63-ConnectedPanel-footer', null],
+    ],
+    target: '[data-compare-target]',
+    forced: {
+      hover: ['hover'],
+      'disabled-hover': ['hover'],
+      'focus-visible': ['focus', 'focus-visible'],
+    },
+    /** Both variants, closed and open, at rest, with the trigger under the pointer (enabled and disabled) and focused, with and without a caller's own classes on the parts; in every look. */
+    cases(lists) {
+      const values = list => (Array.isArray(list) ? list : list.values)
+      const list = []
+      for (const variant of values(lists.variants))
+        for (const open of [false, true])
+          for (const state of ['rest', 'hover', 'disabled-hover', 'focus-visible'])
+            for (const caller of [false, true]) list.push({ variant, open, state, caller })
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      return out
+    },
+  },
+
   'sidebar-nav-tree': {
     contract: 'packages/ui-foundation/contracts/components/sidebar-nav-tree.json',
     markup({ tone, state, caller }) {

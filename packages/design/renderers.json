@@ -299,6 +299,10 @@
           "file": "packages/styles/src/recipe-cells/art-plate.browser.test.ts",
           "name": "ArtPlate golden cells match Chromium"
         },
+        "connected-panel": {
+          "file": "packages/styles/src/recipe-cells/connected-panel.browser.test.ts",
+          "name": "ConnectedPanel golden cells match Chromium"
+        },
         "sidebar-nav-tree": {
           "file": "packages/styles/src/recipe-cells/sidebar-nav-tree.browser.test.ts",
           "name": "SidebarNavTree golden cells match Chromium"
