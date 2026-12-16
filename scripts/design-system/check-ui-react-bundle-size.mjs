@@ -195,7 +195,16 @@ const distDirectory = path.join(workspaceRoot, 'packages/ui-react/dist')
 // agent's approval, source and file parts: the focus hand-off to the answer,
 // the collapsible source list and the file chip with its type names) take it
 // to 129.2, so it moves to 130.
-const gzipBudgetBytes = 130 * 1024
+// Component motion moving into packages/design (#856) takes it from 129.7 to
+// 130.2, so it moves to 131. The springs, tweens and curves were already in
+// the bundle as literals inside each component; the +0.5 kB is the module
+// boundary around them: one generated module per component (each lands in
+// its own component's chunk, so no component carries another's motion), the
+// export and import lines between chunks, and the property reads that replace
+// inline numbers. It buys one source for every spring and duration, which
+// check:single-source guards. The modules carry values only; the reasons stay
+// in packages/design/motion/component-motion.json.
+const gzipBudgetBytes = 131 * 1024
 const files = (await readdir(distDirectory, { recursive: true }))
   .filter(file => file.endsWith('.js'))
   .sort()

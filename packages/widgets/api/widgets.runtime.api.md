@@ -29,7 +29,7 @@ export function shouldReduceWidgetHostMotion(reduceMotion: boolean | null): bool
 export const WIDGET_HOST_CROSSFADE_BLUR = "6px";
 
 // @public
-export const WIDGET_HOST_SIZE_TRANSITION_DURATION = 0.32;
+export const WIDGET_HOST_SIZE_TRANSITION_DURATION: 0.32;
 
 // @public (undocumented)
 export const WIDGET_HOST_SIZE_TRANSITION_EASE: readonly [0.5, 0, 0, 1];

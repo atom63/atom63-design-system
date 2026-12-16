@@ -10,6 +10,7 @@ import { toast } from 'sonner'
 import { cn } from '../../lib/cn'
 import { useUILabels } from '../../labels'
 import { AnimatedCheck } from '../animated-check'
+import { COPY_BUTTON_MOTION } from '../../lib/component-motion/copy-button.generated'
 import { Button, type ButtonProps } from '../button'
 
 export interface CopyButtonProps extends Omit<
@@ -35,15 +36,15 @@ export interface CopyButtonFeedbackProps {
 }
 
 const feedbackEnterTransition = {
-  filter: { delay: 0.12, duration: 0.18, ease: [0.32, 0.72, 0, 1] as const },
-  opacity: { delay: 0.12, duration: 0.18, ease: [0.32, 0.72, 0, 1] as const },
+  filter: COPY_BUTTON_MOTION.feedbackEnter,
+  opacity: COPY_BUTTON_MOTION.feedbackEnter,
 }
 const feedbackExitTransition = {
-  filter: { duration: 0.12, ease: [0.25, 0.46, 0.45, 0.94] as const },
-  opacity: { duration: 0.12, ease: [0.25, 0.46, 0.45, 0.94] as const },
+  filter: COPY_BUTTON_MOTION.feedbackExit,
+  opacity: COPY_BUTTON_MOTION.feedbackExit,
 }
 const reducedMotionTransition = {
-  opacity: { duration: 0.12, ease: [0.25, 0.46, 0.45, 0.94] as const },
+  opacity: COPY_BUTTON_MOTION.feedbackReduced,
 }
 
 /*
