@@ -53,6 +53,7 @@ import { ChatMessageAppearance } from '@atom63/ui-foundation';
 import { ChatMessageRole } from '@atom63/ui-foundation';
 import { ChatStepStatus } from '@atom63/ui-foundation';
 import { Checkbox as Checkbox_2 } from '@base-ui/react/checkbox';
+import { CheckboxGroup as CheckboxGroup_2 } from '@base-ui/react/checkbox-group';
 import { CheckboxIndicator } from '@atom63/ui-foundation';
 import { CheckboxSize } from '@atom63/ui-foundation';
 import { Collapsible as Collapsible_2 } from '@base-ui/react/collapsible';
@@ -121,6 +122,9 @@ import { MenuToneAlias } from '@atom63/ui-foundation';
 import { MessageDeliveryState } from '@atom63/ui-foundation';
 import { MessageDirection } from '@atom63/ui-foundation';
 import { MessagePosition } from '@atom63/ui-foundation';
+import { Meter as MeterPrimitive } from '@base-ui/react/meter';
+import { MeterTone } from '@atom63/ui-foundation';
+import { MeterValueTone } from '@atom63/ui-foundation';
 import { Mode } from '@atom63/ui-foundation';
 import { NavigationMenu as NavigationMenu_2 } from '@base-ui/react/navigation-menu';
 import { NumberField as NumberField_2 } from '@base-ui/react/number-field';
@@ -130,6 +134,7 @@ import { PageTitleDisplay } from '@atom63/ui-foundation';
 import { PaginationLinkSize } from '@atom63/ui-foundation';
 import { PointerInput } from '@atom63/ui-foundation';
 import { Popover as Popover_2 } from '@base-ui/react/popover';
+import { PopoverWidth } from '@atom63/ui-foundation';
 import { PreviewCard as PreviewCard_2 } from '@base-ui/react/preview-card';
 import { ProgressiveBlurPosition } from '@atom63/ui-foundation';
 import { Progress as ProgressPrimitive } from '@base-ui/react/progress';
@@ -212,6 +217,8 @@ import { ToggleGroup as ToggleGroup_2 } from '@base-ui/react/toggle-group';
 import { ToggleGroupVariant } from '@atom63/ui-foundation';
 import { ToggleSize } from '@atom63/ui-foundation';
 import { ToggleTone } from '@atom63/ui-foundation';
+import { ToolbarOrientation } from '@atom63/ui-foundation';
+import { Toolbar as ToolbarPrimitive } from '@base-ui/react/toolbar';
 import { Tooltip as TooltipPrimitive } from '@base-ui/react/tooltip';
 import { UIEnvironment } from '@atom63/ui-foundation';
 import useEmblaCarousel from 'embla-carousel-react';
@@ -403,7 +410,7 @@ export const ATOM63_MOTION_EASE_CSS = "cubic-bezier(0.16, 1, 0.3, 1)";
 export const ATOM63_OVERLAY_MOTION_DURATION_CSS = "var(--a63-motion-duration-overlay)";
 
 // @public (undocumented)
-export const ATOM63_OVERLAY_MOTION_DURATION_MS = 450;
+export const ATOM63_OVERLAY_MOTION_DURATION_MS: 450;
 
 // @public (undocumented)
 export const ATOM63_OVERLAY_MOTION_EASE: readonly [0.22, 1, 0.36, 1];
@@ -987,6 +994,14 @@ export type ChatTypingIndicatorProps = Omit<React$1.ComponentProps<'span'>, 'chi
 
 // @public (undocumented)
 export function Checkbox(input: CheckboxProps): React$1.ReactElement;
+
+// @public (undocumented)
+export function CheckboxGroup(input: CheckboxGroupProps): React$1.ReactElement;
+
+// @public (undocumented)
+export type CheckboxGroupProps = Omit<CheckboxGroup_2.Props, 'className'> & {
+    className?: string;
+};
 
 // @public (undocumented)
 export type CheckboxProps = Omit<Checkbox_2.Root.Props, 'className'> & {
@@ -2253,6 +2268,33 @@ export type MessageProps = Omit<React$1.ComponentProps<'article'>, 'children'> &
     statusLabels?: Partial<Record<MessageDeliveryState, string>>;
 };
 
+// @public (undocumented)
+export function Meter(input: MeterProps): React$1.ReactElement;
+
+// @public (undocumented)
+export function MeterIndicator(input: MeterPrimitive.Indicator.Props): React$1.ReactElement;
+
+// @public (undocumented)
+export function MeterLabel(input: MeterPrimitive.Label.Props): React$1.ReactElement;
+
+export { MeterPrimitive }
+
+// @public (undocumented)
+export type MeterProps = MeterPrimitive.Root.Props & {
+    tone?: MeterTone;
+};
+
+// @public (undocumented)
+export function MeterTrack(input: MeterPrimitive.Track.Props): React$1.ReactElement;
+
+// @public (undocumented)
+export function MeterValue(input: MeterValueProps): React$1.ReactElement;
+
+// @public (undocumented)
+export type MeterValueProps = MeterPrimitive.Value.Props & {
+    tone?: MeterValueTone;
+};
+
 export { Mode }
 
 // @public (undocumented)
@@ -2427,6 +2469,7 @@ export interface PopoverContentProps extends Popover_2.Popup.Props {
     side?: Popover_2.Positioner.Props['side'];
     // (undocumented)
     sideOffset?: Popover_2.Positioner.Props['sideOffset'];
+    width?: PopoverWidth;
 }
 
 // @public (undocumented)
@@ -3432,6 +3475,28 @@ export type ToggleProps = Omit<Toggle_2.Props, 'className'> & {
     size?: ToggleSize;
     tone?: ToggleTone;
 };
+
+// @public (undocumented)
+export function Toolbar(input: ToolbarProps): React$1.ReactElement;
+
+// @public (undocumented)
+export function ToolbarButton(input: ToolbarButtonProps): React$1.ReactElement;
+
+// @public
+export type ToolbarButtonProps = Omit<ButtonProps, 'render'> & Pick<ToolbarPrimitive.Button.Props, 'focusableWhenDisabled'>;
+
+// @public (undocumented)
+export function ToolbarGroup(input: ToolbarPrimitive.Group.Props): React$1.ReactElement;
+
+export { ToolbarPrimitive }
+
+// @public (undocumented)
+export type ToolbarProps = Omit<ToolbarPrimitive.Root.Props, 'orientation'> & {
+    orientation?: ToolbarOrientation;
+};
+
+// @public (undocumented)
+export function ToolbarSeparator(input: ToolbarPrimitive.Separator.Props): React$1.ReactElement;
 
 // @public (undocumented)
 export const Tooltip: typeof TooltipPrimitive.Root;

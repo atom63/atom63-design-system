@@ -976,6 +976,22 @@ export type {
   MessageVisualArchetype,
 } from './components/message/message-contract'
 export {
+  meterContract,
+  meterSlots,
+  meterStates,
+  meterTones,
+  meterValueTones,
+  meterVisualArchetypes,
+} from './components/meter/meter-contract'
+export type {
+  MeterContract,
+  MeterSlot,
+  MeterState,
+  MeterTone,
+  MeterValueTone,
+  MeterVisualArchetype,
+} from './components/meter/meter-contract'
+export {
   navigationMenuContract,
   navigationMenuSlots,
   navigationMenuStateAliases,
@@ -1048,12 +1064,14 @@ export {
   popoverSlots,
   popoverStates,
   popoverVisualArchetypes,
+  popoverWidths,
 } from './components/popover/popover-contract'
 export type {
   PopoverContract,
   PopoverSlot,
   PopoverState,
   PopoverVisualArchetype,
+  PopoverWidth,
 } from './components/popover/popover-contract'
 export {
   portalContainerContract,
@@ -1599,6 +1617,20 @@ export type {
   ToggleTone,
   ToggleVisualArchetype,
 } from './components/toggle/toggle-contract'
+export {
+  toolbarContract,
+  toolbarOrientations,
+  toolbarSlots,
+  toolbarStates,
+  toolbarVisualArchetypes,
+} from './components/toolbar/toolbar-contract'
+export type {
+  ToolbarContract,
+  ToolbarOrientation,
+  ToolbarSlot,
+  ToolbarState,
+  ToolbarVisualArchetype,
+} from './components/toolbar/toolbar-contract'
 export {
   toasterContract,
   toasterSlots,

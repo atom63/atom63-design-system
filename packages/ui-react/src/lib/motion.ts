@@ -1,7 +1,10 @@
+import { MOTION_DURATION_MS, MOTION_EASE } from '@atom63/styles/motion'
+
 export const ATOM63_MOTION_EASE = [0.16, 1, 0.3, 1] as const
 export const ATOM63_MOTION_EASE_CSS = 'cubic-bezier(0.16, 1, 0.3, 1)'
-export const ATOM63_OVERLAY_MOTION_EASE = [0.22, 1, 0.36, 1] as const
-export const ATOM63_OVERLAY_MOTION_DURATION_MS = 450
+// The overlay curve and duration are the public motion tokens (packages/design/tokens/motion).
+export const ATOM63_OVERLAY_MOTION_EASE = MOTION_EASE.overlay
+export const ATOM63_OVERLAY_MOTION_DURATION_MS = MOTION_DURATION_MS.overlay
 export const ATOM63_OVERLAY_MOTION_DURATION_CSS = 'var(--a63-motion-duration-overlay)'
 export const ATOM63_OVERLAY_MOTION_EASE_CSS = 'var(--a63-motion-ease-overlay)'
 

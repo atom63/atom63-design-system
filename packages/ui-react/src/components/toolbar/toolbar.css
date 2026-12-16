@@ -1,0 +1,41 @@
+/*
+ * Toolbar — a row (or a column) of actions with no boundary of its own. Its buttons
+ * are Buttons and draw with the Button recipe (packages/design/components/toolbar
+ * composes button); this file holds only the layout: controls a tight step apart,
+ * groups kept together, and a hairline between groups that sits a tight step from
+ * each, so two groups read a group step apart.
+ */
+
+.a63-Toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--a63-spacing-tight);
+  min-inline-size: 0;
+}
+
+.a63-Toolbar[data-orientation='vertical'] {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.a63-Toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: var(--a63-spacing-tight);
+}
+
+.a63-Toolbar[data-orientation='vertical'] .a63-Toolbar-group {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+/* Across a row, the hairline stops a tight step short of the controls' ends; down a column, it spans the column. */
+.a63-Toolbar-separator[data-orientation='vertical'] {
+  align-self: stretch;
+  margin-block: var(--a63-spacing-tight);
+  margin-inline: var(--a63-spacing-tight);
+}
+
+.a63-Toolbar-separator[data-orientation='horizontal'] {
+  margin-block: var(--a63-spacing-tight);
+}

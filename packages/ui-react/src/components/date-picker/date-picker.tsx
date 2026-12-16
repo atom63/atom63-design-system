@@ -15,8 +15,8 @@ import { selectTriggerRecipe } from '../select/select'
  * DatePicker — a field that shows the chosen date, or range, and opens a Calendar
  * in a Popover. The field is Select's trigger (`.a63-Select-trigger`, value,
  * placeholder and icon), so a date sits in a form beside selects and inputs with
- * the same edge, height, focus ring and danger state; the plate is Popover's.
- * date-picker.css holds only the deltas. Choosing a day closes the calendar and
+ * the same edge, height, focus ring and danger state; the plate is Popover's at
+ * width="content", hugging the calendar. It has no stylesheet of its own. Choosing a day closes the calendar and
  * returns focus to the field; a range closes once both ends are chosen.
  *
  * It lives in the `@atom63/ui-react/calendar` entry with Calendar, so the root
@@ -229,10 +229,10 @@ export function DatePicker(props: DatePickerProps): React.ReactElement {
       {name ? <input name={name} type="hidden" value={formValue} /> : null}
       <PopoverContent
         align="start"
-        className="a63-DatePicker-popup"
         data-slot="date-picker-popup"
         initialFocus={focusDay}
         ref={popupRef}
+        width="content"
       >
         {calendar}
       </PopoverContent>

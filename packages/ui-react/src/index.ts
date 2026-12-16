@@ -165,8 +165,8 @@ export { ChatSuggestions } from './components/chat-suggestions'
 export type { ChatSuggestionsProps } from './components/chat-suggestions'
 export { ChatTypingIndicator } from './components/chat-typing-indicator'
 export type { ChatTypingIndicatorProps } from './components/chat-typing-indicator'
-export { Checkbox } from './components/checkbox'
-export type { CheckboxProps } from './components/checkbox'
+export { Checkbox, CheckboxGroup } from './components/checkbox'
+export type { CheckboxGroupProps, CheckboxProps } from './components/checkbox'
 export {
   Collapsible,
   CollapsibleContent,
@@ -479,6 +479,15 @@ export type { MenubarCheckboxItemProps, MenubarRadioItemProps } from './componen
 export { Message, MessageEvent, MessageList } from './components/message'
 export type { MessageEventProps, MessageListProps, MessageProps } from './components/message'
 export {
+  Meter,
+  MeterIndicator,
+  MeterLabel,
+  MeterPrimitive,
+  MeterTrack,
+  MeterValue,
+} from './components/meter'
+export type { MeterProps, MeterValueProps } from './components/meter'
+export {
   NavigationMenu,
   NavigationMenuContent,
   NavigationMenuIndicator,
@@ -711,6 +720,14 @@ export type {
   ToggleGroupProps,
   ToggleGroupSeparatorProps,
 } from './components/toggle-group'
+export {
+  Toolbar,
+  ToolbarButton,
+  ToolbarGroup,
+  ToolbarPrimitive,
+  ToolbarSeparator,
+} from './components/toolbar'
+export type { ToolbarButtonProps, ToolbarProps } from './components/toolbar'
 export {
   Tooltip,
   TooltipContent,

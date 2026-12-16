@@ -119,6 +119,25 @@ Existing violations are listed in `docs/design-system/audits/craft-baseline.json
 fails the check. So does a fix that leaves its entry in the baseline: run
 `pnpm check:craft --write` so the baseline shrinks with the fix.
 
+`pnpm check:single-source` holds the rule that a design value is written in `packages/design` and
+nowhere else (ADR 0010). It fails on three kinds of hand-written value:
+
+- `token-definition`: a stylesheet that is not generated from `packages/design` gives an `--a63-*`
+  custom property a value of its own. Pointing a token at another one (`--a63-control-radius:
+  var(--radius-md)`, the documented way a scope re-binds a public token) passes; a length, colour,
+  keyword, `calc()` or `var()` with a fallback is a value the source does not hold.
+- `hand-written-stylesheet`: a stylesheet in a component package that is not generated from a
+  recipe. Write the look as `packages/design/components/<name>/recipe.json` with a
+  `<name>.binding.json` and `<name>.native.css`; `pnpm ds:new` scaffolds all three.
+- `motion-literal`: a spring, a non-zero duration or delay, or an easing curve written as a number
+  in a component package's TypeScript. Read `MOTION_SPRING`, `MOTION_TRANSITION`,
+  `MOTION_DURATION_MS` or `MOTION_EASE` from `@atom63/styles/motion`; a missing value goes into
+  `packages/design/tokens/motion`.
+
+Findings that predate the gate are listed in `docs/design-system/audits/single-source-baseline.json`
+and may only shrink: a migration runs `pnpm check:single-source --write` and commits the smaller
+file. A new file has no entry, so a new component starts from a recipe.
+
 Some physical directions are intended. CSS rules scoped to `[data-side='left']` or
 `[data-side='right']` pass on their own. For anything else, add a `craft-allow: <rule>` comment
 that gives the reason, either on the same line or on its own line directly above:
@@ -215,6 +234,7 @@ pnpm --filter @atom63/ui-react typecheck
 pnpm --filter @atom63/ui-react test
 pnpm --filter @atom63/styles check:tokens
 pnpm check:craft
+pnpm check:single-source
 pnpm --filter @atom63/storybook test:craft   # after changing a recipe or a story
 pnpm check:package-surface
 pnpm check:ds-pack-smoke

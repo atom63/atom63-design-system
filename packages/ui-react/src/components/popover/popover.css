@@ -44,6 +44,12 @@
     transform var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
 }
 
+/* width="content": the panel hugs what it holds (a calendar) instead of taking the reading width;
+   max-width above still keeps it inside the room beside the trigger. */
+.a63-Popover-popup[data-width='content'] {
+  width: max-content;
+}
+
 .a63-Popover-popup[data-starting-style],
 .a63-Popover-popup[data-ending-style] {
   opacity: 0;

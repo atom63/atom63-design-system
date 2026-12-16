@@ -4,7 +4,14 @@
  * overlay. Checked/indeterminate fill with the shared --a63-selection-accent
  * (= --a63-action-primary at the use-site → follows brand + theme). Axis-dependent
  * selection tokens resolve here via var(--a63-selection-X, <semantic>).
+ * `.a63-CheckboxGroup` stacks items, like `.a63-RadioGroup`.
  */
+
+.a63-CheckboxGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--a63-space-3);
+}
 
 .a63-Checkbox {
   --checkbox-size: 1.125rem;

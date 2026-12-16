@@ -2,6 +2,7 @@
   "$schema": "../../schema/component.schema.json",
   "component": "date-picker",
   "intent": "Date Picker shows a chosen date, or a range, in a field that opens a calendar.",
+  "composes": "select",
   "motionDrawnBy": "./src/components/popover/popover.css",
   "anatomy": {
     "trigger": {

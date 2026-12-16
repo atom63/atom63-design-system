@@ -4,6 +4,7 @@
 
 import type { VisualArchetypeId } from '../../visual-archetypes'
 
+export const popoverWidths = ['reading', 'content'] as const
 export const popoverStates = ['closed', 'open', 'starting', 'ending'] as const
 export const popoverSlots = [
   'popover',
@@ -24,17 +25,22 @@ export const popoverVisualArchetypes = [
   'action',
 ] as const satisfies readonly VisualArchetypeId[]
 
+export type PopoverWidth = (typeof popoverWidths)[number]
 export type PopoverState = (typeof popoverStates)[number]
 export type PopoverSlot = (typeof popoverSlots)[number]
 export type PopoverVisualArchetype = (typeof popoverVisualArchetypes)[number]
 
 export interface PopoverContract {
+  defaultWidth: PopoverWidth
+  widths: readonly PopoverWidth[]
   slots: readonly PopoverSlot[]
   states: readonly PopoverState[]
   visualArchetypes: readonly PopoverVisualArchetype[]
 }
 
 export const popoverContract = {
+  defaultWidth: 'reading',
+  widths: popoverWidths,
   slots: popoverSlots,
   states: popoverStates,
   visualArchetypes: popoverVisualArchetypes,
