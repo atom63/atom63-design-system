@@ -413,6 +413,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/button-group.browser.test.ts › ButtonGroup golden cells match Chromium"
+        },
         "outcomes": {
           "lays-out-in-its-orientation-and-size": "tested",
           "tells-children-they-are-grouped": "tested"
@@ -421,6 +425,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "lays-out-in-its-orientation-and-size": "untested",
           "tells-children-they-are-grouped": "untested"
