@@ -835,7 +835,8 @@
           "group-holds-checked-values": "tested",
           "parent-reflects-children": "tested",
           "parent-checks-or-clears-all": "tested",
-          "exposes-group-label": "tested"
+          "exposes-group-label": "tested",
+          "wrapped-label-names-each-box": "tested"
         }
       },
       "rune": {
@@ -855,7 +856,8 @@
           "group-holds-checked-values": "untested",
           "parent-reflects-children": "untested",
           "parent-checks-or-clears-all": "untested",
-          "exposes-group-label": "untested"
+          "exposes-group-label": "untested",
+          "wrapped-label-names-each-box": "untested"
         }
       }
     },

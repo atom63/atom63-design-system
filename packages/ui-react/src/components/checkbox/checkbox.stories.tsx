@@ -68,19 +68,21 @@ export const Group: Story = {
       aria-labelledby="cb-group-title"
       defaultValue={['email']}
     >
-      <div style={ROW}>
-        <Checkbox id="cb-group-all" parent />
-        <Label htmlFor="cb-group-all" id="cb-group-title" style={LABEL}>
-          All channels
-        </Label>
-      </div>
+      {/* In a group with a parent box Base UI sets every box's id itself (the
+          parent's aria-controls lists the children by it), so each label wraps
+          its box instead of pointing at an id. */}
+      <Label style={{ ...ROW, ...LABEL }}>
+        <Checkbox parent />
+        <span id="cb-group-title">All channels</span>
+      </Label>
       {CHANNELS.map(c => (
-        <div key={c.value} style={{ ...ROW, paddingInlineStart: 'var(--a63-spacing-section)' }}>
-          <Checkbox id={`cb-group-${c.value}`} value={c.value} />
-          <Label htmlFor={`cb-group-${c.value}`} style={LABEL}>
-            {c.label}
-          </Label>
-        </div>
+        <Label
+          key={c.value}
+          style={{ ...ROW, ...LABEL, paddingInlineStart: 'var(--a63-spacing-section)' }}
+        >
+          <Checkbox value={c.value} />
+          {c.label}
+        </Label>
       ))}
     </CheckboxGroup>
   ),

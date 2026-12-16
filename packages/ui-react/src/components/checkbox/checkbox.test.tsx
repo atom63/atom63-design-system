@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 
+import { Label } from '../label/label'
 import { Checkbox, CheckboxGroup } from './checkbox'
 
 describe('Checkbox', () => {
@@ -144,5 +145,31 @@ describe('CheckboxGroup', () => {
     const group = screen.getByRole('group', { name: 'Fruits' })
     expect(group).toHaveAttribute('data-slot', 'checkbox-group')
     expect(group).toHaveClass('a63-CheckboxGroup')
+  })
+  it('names each box by the label wrapped around it', async () => {
+    const user = userEvent.setup()
+    render(
+      <CheckboxGroup aria-label="Fruits" allValues={fruits} defaultValue={[]}>
+        <Label>
+          <Checkbox parent />
+          All fruits
+        </Label>
+        {fruits.map(fruit => (
+          <Label key={fruit}>
+            <Checkbox value={fruit} />
+            {fruit}
+          </Label>
+        ))}
+      </CheckboxGroup>
+    )
+    for (const name of ['All fruits', ...fruits]) {
+      expect(screen.getByRole('checkbox', { name })).toBeInTheDocument()
+    }
+    await user.click(screen.getByText('pear'))
+    expect(screen.getByRole('checkbox', { name: 'pear' })).toHaveAttribute('aria-checked', 'true')
+    expect(screen.getByRole('checkbox', { name: 'All fruits' })).toHaveAttribute(
+      'aria-checked',
+      'mixed'
+    )
   })
 })
