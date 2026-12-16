@@ -21690,12 +21690,12 @@
    "type": "dimension",
    "values": [
     {
-     "scope": "[data-a63-os='windows']",
-     "value": "1.5rem"
-    },
-    {
      "scope": ":root, [data-a63-os='macos']",
      "value": "100%"
+    },
+    {
+     "scope": "[data-a63-os='windows']",
+     "value": "1.5rem"
     }
    ]
   },

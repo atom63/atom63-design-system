@@ -1,6 +1,6 @@
 {
   "version": "2025.10",
-  "description": "OS chrome axis.\n\n[data-a63-os=\"macos\"|\"windows\"] sets the window and launcher geometry and the platform-conventional chrome paint of the OS63 desktop shell (title bar, caption buttons, dock or taskbar). macOS is the default and also applies on :root. The keyword and percentage values DTCG has no type for are in os.native.css. @atom63/styles/os imports the built stylesheet; it is not part of the default bundle. Themes own the product skin; this axis owns the platform convention. macOS has no start menu, so it declares no start-menu width and a macOS scope inherits whatever encloses it. The paints mix in oklab, so a tinted neutral keeps its hue.",
+  "description": "OS chrome axis.\n\n[data-a63-os=\"macos\"|\"windows\"] sets the window and launcher geometry and the platform-conventional chrome paint of the OS63 desktop shell (title bar, caption buttons, dock or taskbar). macOS is the default and also applies on :root. The keyword and percentage values DTCG has no type for are in os.native.css, with the other context's value of the same token, so one file orders each token's contexts. @atom63/styles imports the OS sheets (os/index.css), which import the built stylesheet. Themes own the product skin; this axis owns the platform convention. macOS has no start menu, so it declares no start-menu width and a macOS scope inherits whatever encloses it. The paints mix in oklab, so a tinted neutral keeps its hue.",
   "modifiers": {
     "os": {
       "default": "macos",
@@ -34,27 +34,11 @@
                         "unit": "rem"
                       }
                     },
-                    "height": {
-                      "$type": "dimension",
-                      "$value": {
-                        "value": 1.5,
-                        "unit": "rem"
-                      }
-                    },
                     "gap": {
                       "$type": "dimension",
                       "$value": {
                         "value": 0.5,
                         "unit": "rem"
-                      }
-                    },
-                    "indicator": {
-                      "size": {
-                        "$type": "dimension",
-                        "$value": {
-                          "value": 0.875,
-                          "unit": "rem"
-                        }
                       }
                     },
                     "icon": {
@@ -294,15 +278,6 @@
                             }
                           }
                         }
-                      }
-                    }
-                  },
-                  "icon": {
-                    "size": {
-                      "$type": "dimension",
-                      "$value": {
-                        "value": 1.5,
-                        "unit": "rem"
                       }
                     }
                   },

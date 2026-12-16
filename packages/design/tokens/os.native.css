@@ -1,14 +1,18 @@
 /*
  * CSS-native values of the OS chrome axis (os.resolver.json): which side the window controls
  * sit on and how they are drawn (keywords), and the sizes that fill their slot (percentages).
- * DTCG has no keyword type and its dimensions are px or rem only. Each declaration here is
- * listed in native-values.json.
+ * DTCG has no keyword type and its dimensions are px or rem only. A token native in one
+ * context is declared here in both, so its contexts keep their order when the root itself
+ * carries [data-a63-os='windows'] (both selectors then match it with equal specificity).
+ * Each name here is listed in native-values.json.
  */
 
 :root,
 [data-a63-os='macos'] {
   --a63-os-control-side: left;
   --a63-os-window-control-style: traffic;
+  --a63-os-window-action-height: 1.5rem;
+  --a63-os-window-action-indicator-size: 0.875rem;
   --a63-os-launcher-icon-size: 100%;
 }
 
@@ -17,4 +21,5 @@
   --a63-os-window-action-indicator-size: 100%;
   --a63-os-control-side: right;
   --a63-os-window-control-style: caption;
+  --a63-os-launcher-icon-size: 1.5rem;
 }

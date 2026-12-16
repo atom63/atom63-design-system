@@ -4,7 +4,7 @@
  *
  * OS chrome axis.
  *
- * [data-a63-os="macos"|"windows"] sets the window and launcher geometry and the platform-conventional chrome paint of the OS63 desktop shell (title bar, caption buttons, dock or taskbar). macOS is the default and also applies on :root. The keyword and percentage values DTCG has no type for are in os.native.css. @atom63/styles/os imports the built stylesheet; it is not part of the default bundle. Themes own the product skin; this axis owns the platform convention. macOS has no start menu, so it declares no start-menu width and a macOS scope inherits whatever encloses it. The paints mix in oklab, so a tinted neutral keeps its hue.
+ * [data-a63-os="macos"|"windows"] sets the window and launcher geometry and the platform-conventional chrome paint of the OS63 desktop shell (title bar, caption buttons, dock or taskbar). macOS is the default and also applies on :root. The keyword and percentage values DTCG has no type for are in os.native.css, with the other context's value of the same token, so one file orders each token's contexts. @atom63/styles imports the OS sheets (os/index.css), which import the built stylesheet. Themes own the product skin; this axis owns the platform convention. macOS has no start menu, so it declares no start-menu width and a macOS scope inherits whatever encloses it. The paints mix in oklab, so a tinted neutral keeps its hue.
  */
 @layer theme, base, components, utilities, a63.tokens, a63.themes;
 @import './os.native.css' layer(a63.tokens);
@@ -16,9 +16,7 @@
     --a63-os-window-titlebar-height: 2.75rem;
     --a63-os-window-action-size: 1.5rem;
     --a63-os-window-action-width: 1.5rem;
-    --a63-os-window-action-height: 1.5rem;
     --a63-os-window-action-gap: 0.5rem;
-    --a63-os-window-action-indicator-size: 0.875rem;
     --a63-os-window-action-icon-size: 1rem;
     --a63-os-launcher-height: 3.5rem;
     --a63-os-launcher-item-size: 3rem;
@@ -50,7 +48,6 @@
       transparent
     );
     --a63-os-launcher-item-active-shadow: inset 0 0 0 1px color-mix(in oklab, white 8%, transparent);
-    --a63-os-launcher-icon-size: 1.5rem;
     --a63-os-launcher-taskbar-padding-block: 0.25rem;
     --a63-os-launcher-taskbar-padding-inline: 0.5rem;
     --a63-os-launcher-indicator-width-active: 1rem;
