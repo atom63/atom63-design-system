@@ -1,2 +1,2 @@
-export { Checkbox, CheckboxPrimitive } from './checkbox'
-export type { CheckboxProps } from './checkbox'
+export { Checkbox, CheckboxGroup, CheckboxGroupPrimitive, CheckboxPrimitive } from './checkbox'
+export type { CheckboxGroupProps, CheckboxProps } from './checkbox'

@@ -1356,7 +1356,7 @@
         { "name": "sizes", "values": ["sm", "md"], "default": "md" },
         { "name": "indicators", "values": ["visible", "hidden"], "default": "visible" }
       ],
-      "slots": ["checkbox", "checkbox-indicator"],
+      "slots": ["checkbox-group", "checkbox", "checkbox-indicator"],
       "states": ["unchecked", "checked", "indeterminate", "disabled", "invalid"],
       "tokenSlots": [],
       "visualArchetypes": ["choice"],
