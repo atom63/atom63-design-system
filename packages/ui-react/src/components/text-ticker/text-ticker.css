@@ -16,8 +16,8 @@
 }
 
 .a63-TextTicker--marquee {
-  --a63-text-ticker-gap: 1.5rem;
-  --a63-text-ticker-mask-size: 1rem;
+  --text-ticker-gap: 1.5rem;
+  --text-ticker-mask-size: 1rem;
 
   position: relative;
 }
@@ -51,8 +51,8 @@
   mask-image: linear-gradient(
     to right,
     transparent,
-    black var(--a63-text-ticker-mask-size),
-    black calc(100% - var(--a63-text-ticker-mask-size)),
+    black var(--text-ticker-mask-size),
+    black calc(100% - var(--text-ticker-mask-size)),
     transparent
   );
 }
@@ -115,7 +115,7 @@
 }
 
 .a63-TextTicker-marqueeCopy + .a63-TextTicker-marqueeCopy {
-  margin-inline-start: var(--a63-text-ticker-gap);
+  margin-inline-start: var(--text-ticker-gap);
 }
 
 /* Animate the track only while active — same activation selectors as the fade. */
@@ -123,8 +123,8 @@
 .a63-TextTicker--marquee[data-overflowing]:hover .a63-TextTicker-marqueeTrack,
 .a63-TextTicker--marquee[data-overflowing]:focus-visible .a63-TextTicker-marqueeTrack,
 .a63-TextTicker--marquee[data-overflowing]:focus-within .a63-TextTicker-marqueeTrack {
-  animation: a63-text-ticker-marquee var(--a63-text-ticker-duration, 24s) linear
-    var(--a63-text-ticker-delay, 0ms) infinite;
+  animation: a63-text-ticker-marquee var(--text-ticker-duration, 24s) linear
+    var(--text-ticker-delay, 0ms) infinite;
 }
 
 /* WCAG 2.2.2: an autoplaying marquee stops while the text is hovered or the
@@ -144,7 +144,7 @@
     transform: translateX(0);
   }
   100% {
-    transform: translateX(calc(-50% - var(--a63-text-ticker-gap) / 2));
+    transform: translateX(calc(-50% - var(--text-ticker-gap) / 2));
   }
 }
 

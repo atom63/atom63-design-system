@@ -304,8 +304,8 @@ const longPanel = (
 function panelFades(panel: HTMLElement) {
   const style = getComputedStyle(panel)
   return {
-    end: Number.parseFloat(style.getPropertyValue('--a63-dialog-panel-fade-end')),
-    start: Number.parseFloat(style.getPropertyValue('--a63-dialog-panel-fade-start')),
+    end: Number.parseFloat(style.getPropertyValue('--dialog-panel-fade-end')),
+    start: Number.parseFloat(style.getPropertyValue('--dialog-panel-fade-start')),
   }
 }
 

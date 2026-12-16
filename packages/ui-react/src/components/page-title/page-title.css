@@ -27,15 +27,15 @@
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   gap: var(--a63-space-2);
-  min-block-size: calc(var(--a63-control-height-lg) + var(--a63-page-title-inset-top, 0px));
-  padding-block-start: var(--a63-page-title-inset-top, 0px);
+  min-block-size: calc(var(--a63-control-height-lg) + var(--page-title-inset-top, 0px));
+  padding-block-start: var(--page-title-inset-top, 0px);
   border-block-end-style: solid;
   transition: border-color var(--a63-motion-duration-fast) var(--a63-motion-ease-standard);
 }
 
 /* At the very top of a phone page the bar starts below the status bar. */
 .a63-PageTitle:first-child > .a63-PageTitle-bar {
-  --a63-page-title-inset-top: env(safe-area-inset-top, 0px);
+  --page-title-inset-top: env(safe-area-inset-top, 0px);
 }
 
 .a63-PageTitle-leading,

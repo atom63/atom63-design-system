@@ -144,9 +144,9 @@ export function TextTicker({
       ref={ref}
       style={
         {
-          '--a63-text-ticker-gap': '1.5rem',
-          '--a63-text-ticker-delay': `${Math.max(0, marqueeDelay)}ms`,
-          '--a63-text-ticker-duration': `${Math.max(1, marqueeSpeed)}s`,
+          '--text-ticker-gap': '1.5rem',
+          '--text-ticker-delay': `${Math.max(0, marqueeDelay)}ms`,
+          '--text-ticker-duration': `${Math.max(1, marqueeSpeed)}s`,
           ...style,
         } as CSSProperties
       }

@@ -24,7 +24,7 @@
   --a63-prose-h5-size: var(--typography-base-font-size);
   --a63-prose-h6-size: var(--typography-sm-font-size);
   --a63-prose-gap: var(--a63-space-4);
-  --a63-prose-heading-gap: calc(var(--a63-space-6) * 1.5);
+  --prose-heading-gap: calc(var(--a63-space-6) * 1.5);
 
   min-width: 0;
   color: var(--a63-text-primary);
@@ -45,7 +45,7 @@
   --a63-prose-h5-size: var(--typography-sm-font-size);
   --a63-prose-h6-size: var(--typography-xs-font-size);
   --a63-prose-gap: var(--a63-space-3);
-  --a63-prose-heading-gap: var(--a63-space-6);
+  --prose-heading-gap: var(--a63-space-6);
 
   line-height: 1.6;
 }
@@ -59,7 +59,7 @@
   --a63-prose-h5-size: var(--typography-lg-font-size);
   --a63-prose-h6-size: var(--typography-base-font-size);
   --a63-prose-gap: var(--a63-space-5);
-  --a63-prose-heading-gap: calc(var(--a63-space-6) * 2);
+  --prose-heading-gap: calc(var(--a63-space-6) * 2);
 }
 
 /* ── Flow: one gap between blocks, a larger one before a heading ─────────── */
@@ -72,7 +72,7 @@
   margin-block-start: var(--a63-prose-gap);
 }
 :where(.a63-Prose) > :where(* + :is(h1, h2, h3, h4, h5, h6)) {
-  margin-block-start: var(--a63-prose-heading-gap);
+  margin-block-start: var(--prose-heading-gap);
 }
 :where(.a63-Prose) > :where(:is(h1, h2, h3, h4, h5, h6) + *) {
   margin-block-start: calc(var(--a63-prose-gap) * 0.75);
@@ -236,7 +236,7 @@
 }
 :where(.a63-Prose) > :where(hr),
 :where(.a63-Prose) > :where(hr + *) {
-  margin-block-start: var(--a63-prose-heading-gap);
+  margin-block-start: var(--prose-heading-gap);
 }
 
 /* ── Tables ───────────────────────────────────────────────────────────────── */

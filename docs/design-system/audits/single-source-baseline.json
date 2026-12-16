@@ -57,13 +57,6 @@
   "hand-written-stylesheet | packages/widgets/src/tailwind.css | stylesheet": 1,
   "token-definition | apps/docs/src/styles/index.css | --a63-menu-label-foreground: color-mix( in oklch, var(--a63-text-secondary) 90%, var(--a63-surface-overlay) )": 1,
   "token-definition | packages/mdx/src/styles/base.css | --a63-surface-shadow: none": 1,
-  "token-definition | packages/ui-react/src/components/app-view/app-view.native.css | --a63-app-view-inset-bottom: var(--a63-safe-area-bottom, env(safe-area-inset-bottom, 0px))": 1,
-  "token-definition | packages/ui-react/src/components/app-view/app-view.native.css | --a63-app-view-inset-inline: max( var(--a63-safe-area-left, env(safe-area-inset-left, 0px)), var(--a63-safe-area-right, env(safe-area-inset-right, 0px)) )": 1,
-  "token-definition | packages/ui-react/src/components/app-view/app-view.native.css | --a63-app-view-inset-top: var(--a63-safe-area-top, env(safe-area-inset-top, 0px))": 1,
-  "token-definition | packages/ui-react/src/components/dialog/dialog.native.css | --a63-dialog-panel-fade-end: 0px": 1,
-  "token-definition | packages/ui-react/src/components/dialog/dialog.native.css | --a63-dialog-panel-fade-end: 1.5rem": 1,
-  "token-definition | packages/ui-react/src/components/dialog/dialog.native.css | --a63-dialog-panel-fade-start: 0px": 1,
-  "token-definition | packages/ui-react/src/components/dialog/dialog.native.css | --a63-dialog-panel-fade-start: 1.5rem": 1,
   "token-definition | packages/ui-react/src/components/drawer/drawer.css | --a63-drawer-closed-transform: translate3d(0, calc(-100% - 2px), 0)": 1,
   "token-definition | packages/ui-react/src/components/drawer/drawer.css | --a63-drawer-closed-transform: translate3d(0, calc(100% + 2px), 0)": 2,
   "token-definition | packages/ui-react/src/components/drawer/drawer.css | --a63-drawer-closed-transform: translate3d(calc(-100% - 2px), 0, 0)": 1,
@@ -73,13 +66,5 @@
   "token-definition | packages/ui-react/src/components/drawer/drawer.css | --a63-drawer-translate-y: 0px": 1,
   "token-definition | packages/ui-react/src/components/drawer/drawer.css | --a63-drawer-translate-y: calc( var(--drawer-snap-point-offset, 0px) + var(--drawer-swipe-movement-y, 0px) )": 1,
   "token-definition | packages/ui-react/src/components/drawer/drawer.css | --a63-drawer-translate-y: var(--drawer-swipe-movement-y, 0px)": 1,
-  "token-definition | packages/ui-react/src/components/drawer/drawer.css | --a63-drawer-viewport-gutter: var(--a63-drawer-gutter, 6rem)": 1,
-  "token-definition | packages/ui-react/src/components/page-title/page-title.native.css | --a63-page-title-inset-top: env(safe-area-inset-top, 0px)": 1,
-  "token-definition | packages/ui-react/src/components/prose/prose.css | --a63-prose-heading-gap: calc(var(--a63-space-6) * 1.5)": 1,
-  "token-definition | packages/ui-react/src/components/prose/prose.css | --a63-prose-heading-gap: calc(var(--a63-space-6) * 2)": 1,
-  "token-definition | packages/ui-react/src/components/text-ticker/text-ticker.css | --a63-text-ticker-gap: 1.5rem": 1,
-  "token-definition | packages/ui-react/src/components/text-ticker/text-ticker.css | --a63-text-ticker-mask-size: 1rem": 1,
-  "token-definition | packages/ui-react/src/components/toaster/toaster.native.css | --a63-toast-icon-inset: calc((1.5em - 16px) / 2)": 1,
-  "token-definition | packages/ui-react/src/components/toaster/toaster.native.css | --a63-toast-line-offset: 0px": 1,
-  "token-definition | packages/ui-react/src/components/toaster/toaster.native.css | --a63-toast-line-offset: calc((max(24px, var(--a63-control-min-size)) - 1.5em) / 2)": 1
+  "token-definition | packages/ui-react/src/components/drawer/drawer.css | --a63-drawer-viewport-gutter: var(--a63-drawer-gutter, 6rem)": 1
 }

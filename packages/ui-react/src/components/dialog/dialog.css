@@ -131,30 +131,30 @@
    of scroll and the bottom one shrinks over the last. A panel that does not
    scroll has no active timeline and no fade; browsers without scroll timelines
    draw no fade. */
-@property --a63-dialog-panel-fade-start {
+@property --dialog-panel-fade-start {
   syntax: '<length>';
   inherits: false;
   initial-value: 0px;
 }
-@property --a63-dialog-panel-fade-end {
+@property --dialog-panel-fade-end {
   syntax: '<length>';
   inherits: false;
   initial-value: 0px;
 }
 @keyframes a63-dialog-panel-fade-start {
   from {
-    --a63-dialog-panel-fade-start: 0px;
+    --dialog-panel-fade-start: 0px;
   }
   to {
-    --a63-dialog-panel-fade-start: 1.5rem;
+    --dialog-panel-fade-start: 1.5rem;
   }
 }
 @keyframes a63-dialog-panel-fade-end {
   from {
-    --a63-dialog-panel-fade-end: 1.5rem;
+    --dialog-panel-fade-end: 1.5rem;
   }
   to {
-    --a63-dialog-panel-fade-end: 0px;
+    --dialog-panel-fade-end: 0px;
   }
 }
 @supports (animation-timeline: scroll()) {
@@ -162,8 +162,8 @@
     mask-image: linear-gradient(
       to bottom,
       transparent 0,
-      #000 var(--a63-dialog-panel-fade-start),
-      #000 calc(100% - var(--a63-dialog-panel-fade-end)),
+      #000 var(--dialog-panel-fade-start),
+      #000 calc(100% - var(--dialog-panel-fade-end)),
       transparent 100%
     );
     animation:
