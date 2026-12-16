@@ -3329,6 +3329,54 @@ const COMPONENTS = {
     },
   },
 
+  'chat-sources': {
+    contract: 'packages/ui-foundation/contracts/components/chat-sources.json',
+    markup({ open, on }) {
+      const glyph = '<svg viewBox="0 0 24 24" aria-hidden="true"></svg>'
+      const t = part => (part === on ? 'data-compare-target=""' : '')
+      const body = (title, host) =>
+        `<span aria-hidden="true" class="a63-ChatSource-icon" data-slot="chat-source-icon">${glyph}</span><span class="a63-ChatSource-body"><span class="a63-ChatSource-title">${title}</span>${host ? `<span class="a63-ChatSource-description" data-slot="chat-source-description">${host}</span>` : ''}</span>`
+      const list = `<div class="a63-Collapsible-panel a63-ChatSources-content" data-slot="chat-sources-content" data-open=""><ul class="a63-ChatSources-list"><li class="a63-ChatSource" data-slot="chat-source"><a class="a63-ChatSource-link" href="#" ${t('link')}>${body('Release notes for the spring update', 'example.com')}</a></li><li class="a63-ChatSource" data-slot="chat-source"><span class="a63-ChatSource-link">${body('Q3 plan.pdf', '')}</span></li></ul></div>`
+      return `<div class="a63-Collapsible a63-ChatSources" data-slot="chat-sources" ${open ? 'data-open=""' : ''} style="width:320px"><button type="button" class="a63-Collapsible-trigger a63-ChatSources-trigger" data-slot="chat-sources-trigger" ${t('trigger')} ${open ? 'data-panel-open="" aria-expanded="true"' : 'aria-expanded="false"'}><span aria-hidden="true" class="a63-ChatSources-icon">${glyph}</span><span class="a63-ChatSources-label">2 sources</span><span class="a63-Collapsible-indicator" data-slot="collapsible-indicator">${glyph}</span></button>${open ? list : ''}</div>`
+    },
+    parts: [
+      ['.a63-ChatSources', null],
+      ['.a63-ChatSources-trigger', null],
+      ['.a63-ChatSources-trigger', '::before'],
+      ['.a63-ChatSources-icon', null],
+      ['.a63-ChatSources-icon > svg', null],
+      ['.a63-ChatSources-trigger .a63-Collapsible-indicator', null],
+      ['.a63-ChatSources-list', null],
+      ['.a63-ChatSource', null],
+      ['a.a63-ChatSource-link', null],
+      ['a.a63-ChatSource-link', '::before'],
+      ['span.a63-ChatSource-link', null],
+      ['a.a63-ChatSource-link .a63-ChatSource-icon', null],
+      ['a.a63-ChatSource-link .a63-ChatSource-icon > svg', null],
+      ['.a63-ChatSource-body', null],
+      ['a.a63-ChatSource-link .a63-ChatSource-title', null],
+      ['span.a63-ChatSource-link .a63-ChatSource-title', null],
+      ['.a63-ChatSource-description', null],
+    ],
+    target: '[data-compare-target]',
+    forced: { hover: ['hover'], 'focus-visible': ['focus', 'focus-visible'] },
+    /** Closed and open; the trigger and a linked source at rest, under a pointer and focused; in every look. */
+    cases() {
+      const list = [
+        { open: false, on: 'trigger', state: 'rest' },
+        { open: true, on: 'trigger', state: 'rest' },
+        { open: false, on: 'trigger', state: 'hover' },
+        { open: false, on: 'trigger', state: 'focus-visible' },
+        { open: true, on: 'link', state: 'hover' },
+        { open: true, on: 'link', state: 'focus-visible' },
+      ]
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      return out
+    },
+  },
+
   toolbar: {
     contract: 'packages/ui-foundation/contracts/components/toolbar.json',
     markup({ orientation }) {

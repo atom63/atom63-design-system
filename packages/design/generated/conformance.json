@@ -725,6 +725,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/chat-sources.browser.test.ts › ChatSources golden cells match Chromium"
+        },
         "outcomes": {
           "sources-fold-under-a-disclosure": "tested",
           "a-linked-source-shows-its-host": "tested",
@@ -734,6 +738,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "sources-fold-under-a-disclosure": "untested",
           "a-linked-source-shows-its-host": "untested",

@@ -1,0 +1,32 @@
+{
+  "$comment": "How the web renderer draws ChatSources' recipe (packages/design/components/chat-sources/recipe.json): the disclosure as the root, its trigger and the trigger's icon and indicator, the list, and each source (a ChatSource row, its own element so a row stands wherever it is put) with its icon, title and host; the hover and focus-visible selectors of the trigger and of a linked source; and the custom-property prefix of the slots. `pnpm generate:design` reads it to write chat-sources.css.",
+  "recipe": "packages/design/components/chat-sources/recipe.json",
+  "native": "chat-sources.native.css",
+  "output": "chat-sources.css",
+  "root": ".a63-ChatSources",
+  "slotPrefix": "--chat-sources-",
+  "parts": {
+    "root": "",
+    "trigger": " .a63-ChatSources-trigger",
+    "trigger-icon": {
+      "in": "trigger",
+      "selector": " :is(.a63-ChatSources-icon, .a63-Collapsible-indicator)"
+    },
+    "content": " .a63-ChatSources-list",
+    "source": { "at": ".a63-ChatSource-link" },
+    "icon": { "in": "source", "selector": " .a63-ChatSource-icon" },
+    "title": { "in": "source", "selector": " .a63-ChatSource-title" },
+    "description": { "in": "source", "selector": " .a63-ChatSource-description" }
+  },
+  "axes": {},
+  "states": {
+    "hover": [
+      { "part": "trigger", "selectors": [":hover"] },
+      { "part": "source", "selectors": [":is(a):hover"] }
+    ],
+    "focus-visible": [
+      { "part": "trigger", "selectors": [":focus-visible"] },
+      { "part": "source", "selectors": [":focus-visible"] }
+    ]
+  }
+}

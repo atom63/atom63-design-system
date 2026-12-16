@@ -290,6 +290,10 @@
         "chat-composer": {
           "file": "packages/styles/src/recipe-cells/chat-composer.browser.test.ts",
           "name": "ChatComposer golden cells match Chromium"
+        },
+        "chat-sources": {
+          "file": "packages/styles/src/recipe-cells/chat-sources.browser.test.ts",
+          "name": "ChatSources golden cells match Chromium"
         }
       },
       "transitions": {
