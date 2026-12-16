@@ -34,7 +34,15 @@ type Story = StoryObj<typeof meta>
  * unmounts), so a capture shows every tone. The toasts stay until dismissed.
  * `toasterId` sends them to one host when a story mounts several.
  */
-function RaiseTones({ toasterId, withAction }: { toasterId?: string; withAction?: boolean }) {
+function RaiseTones({
+  richError,
+  toasterId,
+  withAction,
+}: {
+  richError?: boolean
+  toasterId?: string
+  withAction?: boolean
+}) {
   useEffect(() => {
     const prefix = toasterId ?? 'tones'
     const options = (tone: string) => ({ duration: Infinity, id: `${prefix}-${tone}`, toasterId })
@@ -44,6 +52,7 @@ function RaiseTones({ toasterId, withAction }: { toasterId?: string; withAction?
     toast.warning('Unsaved theme changes', options('warning'))
     toast.error('Failed to copy to clipboard', {
       ...options('error'),
+      ...(richError && { richColors: true }),
       ...(withAction && {
         action: { label: 'Retry', onClick: () => {} },
         description: 'The clipboard is not available in this frame.',
@@ -55,7 +64,7 @@ function RaiseTones({ toasterId, withAction }: { toasterId?: string; withAction?
         toast.dismiss(`${prefix}-${tone}`)
       }
     }
-  }, [toasterId, withAction])
+  }, [richError, toasterId, withAction])
   return null
 }
 
@@ -119,6 +128,7 @@ function ToastStage({
   height = 460,
   label,
   providerProps,
+  richError,
   toasterId,
   toasterProps,
   toasts = 'tones',
@@ -126,6 +136,7 @@ function ToastStage({
 }: {
   height?: number
   label: string
+  richError?: boolean
   providerProps?: ProviderProps
   toasterId: string
   toasterProps?: ComponentProps<typeof Toaster>
@@ -168,7 +179,7 @@ function ToastStage({
             />
           </PortalContainerProvider>
           {container && toasts === 'tones' ? (
-            <RaiseTones toasterId={toasterId} withAction={withAction} />
+            <RaiseTones richError={richError} toasterId={toasterId} withAction={withAction} />
           ) : null}
           {container && toasts === 'actions' ? <RaiseActions toasterId={toasterId} /> : null}
         </div>
@@ -231,6 +242,63 @@ export const Themes: Story = {
       )}
     </div>
   ),
+  play: async ({ canvasElement }) => {
+    await waitForToasts(canvasElement, 6 * themes.length * 2)
+    expectToneFills(canvasElement)
+  },
+}
+
+/* richColors on the host: every toned toast lays the status tint of its colour
+   over the overlay fill and edge, across all four themes x light/dark. */
+export const RichColors: Story = {
+  parameters: repeatedLandmarks,
+  render: () => (
+    <div
+      style={{
+        display: 'grid',
+        gap: 12,
+        gridTemplateColumns: 'minmax(0, 1fr)',
+        inlineSize: '26rem',
+        maxInlineSize: '100%',
+      }}
+    >
+      {themes.map(theme =>
+        (['light', 'dark'] as const).map(mode => (
+          <ToastStage
+            key={`${theme}-${mode}`}
+            label={`${theme} / ${mode} / richColors`}
+            providerProps={{ mode, theme }}
+            toasterId={`rich-${theme}-${mode}`}
+            toasterProps={{ richColors: true }}
+          />
+        ))
+      )}
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    await waitForToasts(canvasElement, 6 * themes.length * 2)
+    expectToneFills(canvasElement, { tinted: 4 * themes.length * 2 })
+  },
+}
+
+/* richColors on one toast: the error is tinted, the other toned toasts are not. */
+export const RichColorsOneToast: Story = {
+  render: () => (
+    <ToastStage label="{ richColors: true } on the error only" richError toasterId="rich-one" />
+  ),
+  play: async ({ canvasElement }) => {
+    await waitForToasts(canvasElement, 6)
+    expectToneFills(canvasElement, { tinted: 1 })
+  },
+}
+
+/* Waits until the hosts inside root show `count` toasts. */
+async function waitForToasts(root: HTMLElement, count: number) {
+  for (let attempt = 0; attempt < 100; attempt += 1) {
+    if (root.querySelectorAll('[data-sonner-toast]').length >= count) return
+    await new Promise(resolve => setTimeout(resolve, 20))
+  }
+  throw new Error(`Expected ${count} toasts`)
 }
 
 async function findVisible(root: HTMLElement, selector: string): Promise<HTMLElement> {
@@ -316,8 +384,11 @@ export const States: Story = {
   },
 }
 
-/* A status toast and its close button lay the status tint of the status colour over the overlay fill and mix its status edge into the subtle border; a neutral or loading toast keeps the overlay fill and subtle border. */
-function expectToneFills(root: HTMLElement) {
+/* A toast and its close button keep the overlay fill and subtle border, unless the toast is toned
+   and has richColors: then they lay the status tint of the status colour over the fill and mix its
+   status edge into the border. Each toned icon keeps 3:1 on the fill. `tinted` is how many toasts
+   should be tinted. */
+function expectToneFills(root: HTMLElement, { tinted = 0 }: { tinted?: number } = {}) {
   const status: Record<string, string> = {
     error: 'danger',
     success: 'success',
@@ -326,9 +397,12 @@ function expectToneFills(root: HTMLElement) {
   }
   const toasts = root.querySelectorAll<HTMLElement>('[data-sonner-toast]')
   if (toasts.length === 0) throw new Error('Expected toasts')
+  let tintedCount = 0
   for (const toastElement of toasts) {
     const type = toastElement.dataset.type ?? 'default'
-    const tone = status[type]
+    const statusTone = status[type]
+    const tone = toastElement.dataset.richColors === 'true' ? statusTone : undefined
+    if (tone) tintedCount += 1
     const fill = tone
       ? `color-mix(in oklab, var(--a63-status-${tone}) var(--a63-status-tint), var(--a63-surface-overlay))`
       : 'var(--a63-surface-overlay)'
@@ -350,7 +424,7 @@ function expectToneFills(root: HTMLElement) {
       }
     }
     const icon = toastElement.querySelector<HTMLElement>('[data-icon]')
-    if (tone && icon) {
+    if (statusTone && icon) {
       const ratio = contrast(
         getComputedStyle(icon).color,
         getComputedStyle(toastElement).backgroundColor
@@ -358,6 +432,9 @@ function expectToneFills(root: HTMLElement) {
       if (ratio < 3)
         throw new Error(`${type} icon contrast on its fill: ${ratio.toFixed(2)}, below 3:1`)
     }
+  }
+  if (tintedCount !== tinted) {
+    throw new Error(`Expected ${tinted} tinted toasts, found ${tintedCount}`)
   }
 }
 
