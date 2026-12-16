@@ -1,0 +1,64 @@
+/*
+ * Menubar structure: what the recipe does not carry. The recipe
+ * (packages/design/components/menubar/recipe.json, printed below the marker) paints the bar and
+ * its titles, their open and hover fill and their focus ring; `pnpm generate:design` writes
+ * menubar.css from the two. The menus (panel, items, sub-menus, separators, labels, shortcuts) are
+ * DropdownMenu's. This file holds the layout, the scroller that keeps each title's touch target
+ * whole, the 44px target and the fill transition. Edit structure here and values there; never edit
+ * menubar.css.
+ */
+
+.a63-Menubar {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: stretch;
+  width: fit-content;
+  flex: none;
+  pointer-events: auto;
+}
+
+/* A long bar scrolls inside the scroller around it, not in the bar itself: a
+   scrolling bar clipped every trigger's touch target at its own edges. The
+   scroller pads its box by half the target and takes the space back with a
+   negative margin, so layout does not move; the padding takes no presses, only
+   the bar does (Tabs does the same). */
+.a63-Menubar-scroller {
+  --menubar-touch-pad: calc(var(--a63-control-min-target) / 2);
+
+  display: flex;
+  max-width: 100%;
+  padding-block: var(--menubar-touch-pad);
+  margin-block: calc(-1 * var(--menubar-touch-pad));
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: none;
+  touch-action: pan-x;
+  pointer-events: none;
+}
+.a63-Menubar-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.a63-Menubar-trigger {
+  position: relative;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  appearance: none;
+  cursor: default;
+  user-select: none;
+  outline: none;
+  transition: background-color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+}
+
+/* Touch target: a 44px press centred on the trigger, as Button does. */
+.a63-Menubar-trigger::before {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  min-width: var(--a63-control-min-target);
+  min-height: var(--a63-control-min-target);
+  translate: -50% -50%;
+}
+
+/* @recipe: the generated recipe rules go here. */

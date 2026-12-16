@@ -3015,6 +3015,37 @@ const COMPONENTS = {
     },
   },
 
+  menubar: {
+    contract: 'packages/ui-foundation/contracts/components/menubar.json',
+    markup({ open, dir }) {
+      const title = (label, isOpen) =>
+        `<button type="button" class="a63-Menubar-trigger" data-slot="menubar-trigger" ${isOpen ? 'data-popup-open=""' : ''}>${label}</button>`
+      return `<div class="a63-Menubar-scroller" data-slot="menubar-scroller" ${dir ? `dir="${dir}"` : ''}><div class="a63-Menubar" data-slot="menubar" role="menubar">${title('File', open)}${title('Edit', false)}</div></div>`
+    },
+    parts: [
+      ['.a63-Menubar-scroller', null],
+      ['.a63-Menubar', null],
+      ['.a63-Menubar-trigger', null],
+      ['.a63-Menubar-trigger', '::before'],
+    ],
+    /** The DevTools pseudo-classes a state forces on the first title. */
+    forced: {
+      hover: ['hover'],
+      'focus-visible': ['focus', 'focus-visible'],
+    },
+    target: '.a63-Menubar-trigger',
+    /** Every title state, left to right and right to left, in every look. */
+    cases() {
+      const list = []
+      for (const state of ['rest', 'open', 'hover', 'focus-visible'])
+        for (const dir of [null, 'rtl']) list.push({ state, open: state === 'open', dir })
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      return out
+    },
+  },
+
   separator: {
     contract: 'packages/ui-foundation/contracts/components/separator.json',
     markup({ variant, orientation }) {

@@ -3,7 +3,7 @@
   "component": "menubar",
   "maturity": "stable",
   "lists": {
-    "states": ["closed", "open", "highlighted", "disabled", "selected"],
+    "states": ["closed", "open", "hover", "focus-visible", "highlighted", "disabled", "selected"],
     "slots": [
       "menubar",
       "menubar-menu",

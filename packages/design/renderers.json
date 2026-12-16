@@ -35,6 +35,10 @@
           "file": "packages/styles/src/recipe-cells/separator.browser.test.ts",
           "name": "Separator golden cells match Chromium"
         },
+        "menubar": {
+          "file": "packages/styles/src/recipe-cells/menubar.browser.test.ts",
+          "name": "Menubar golden cells match Chromium"
+        },
         "copy-button": {
           "file": "packages/styles/src/recipe-cells/copy-button.browser.test.ts",
           "name": "CopyButton golden cells match Chromium"

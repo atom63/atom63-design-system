@@ -2522,7 +2522,7 @@
         "menubar-sub-trigger",
         "menubar-sub-content"
       ],
-      "states": ["closed", "open", "highlighted", "disabled", "selected"],
+      "states": ["closed", "open", "hover", "focus-visible", "highlighted", "disabled", "selected"],
       "tokenSlots": [],
       "visualArchetypes": ["surface", "trigger", "menu", "overlay"]
     },

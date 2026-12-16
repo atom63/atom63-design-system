@@ -2,6 +2,7 @@
   "$schema": "../../schema/component.schema.json",
   "component": "menubar",
   "intent": "Keep an application's menus in a row of always-visible titles, each opening a menu, as a desktop app's menu bar does.",
+  "composes": "dropdown-menu",
   "anatomy": {
     "root": {
       "role": "The bar: a row of menu titles read as one menubar, one tab stop.",
@@ -76,7 +77,15 @@
     }
   },
   "states": {
-    "precedence": ["disabled", "highlighted", "selected", "open", "closed"],
+    "precedence": [
+      "disabled",
+      "focus-visible",
+      "highlighted",
+      "selected",
+      "open",
+      "hover",
+      "closed"
+    ],
     "values": {
       "closed": {
         "description": "Every menu is closed; the titles rest on the bar with no fill.",
@@ -87,6 +96,14 @@
         "description": "One menu is open below its title, which keeps the quiet fill while it is open.",
         "drawn": "recipe",
         "required": true
+      },
+      "hover": {
+        "description": "A title under a pointer that can hover takes the same quiet fill as the open one.",
+        "drawn": "recipe"
+      },
+      "focus-visible": {
+        "description": "A title with keyboard focus is ringed inside its edge, since the bar scrolls and would clip a ring outside it.",
+        "drawn": "recipe"
       },
       "highlighted": {
         "description": "An item under the pointer or the arrow keys, drawn with the highlight fill.",
@@ -249,7 +266,7 @@
   "contract": {
     "maturity": "stable",
     "lists": {
-      "states": ["closed", "open", "highlighted", "disabled", "selected"],
+      "states": ["closed", "open", "hover", "focus-visible", "highlighted", "disabled", "selected"],
       "slots": [
         "menubar",
         "menubar-menu",
