@@ -119,7 +119,7 @@ Subjects: the 7 page templates, the 13 blocks, AppView, and Page, Section and Re
 
 ## The 1.0 bar
 
-What the first stable release promises, and what must hold before it ships. Proposed 2026-12-15 (plan of the
+What the first stable release promises, and what must hold before it ships. Approved 2026-12-15 (plan of the
 2026-12-14 review, step 4). A gate names its evidence; a gate with no check yet gets one before 1.0.
 
 **What 1.0 covers.** `@atom63/design`, `@atom63/styles`, `@atom63/ui-foundation`, `@atom63/ui-react`,
