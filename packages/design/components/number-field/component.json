@@ -3,6 +3,11 @@
   "component": "number-field",
   "composes": "input",
   "intent": "Enter a number, typed or stepped up and down, within the bounds and step the field sets.",
+  "usage": {
+    "summary": "Number Field is a numeric input with step buttons, keyboard and wheel stepping, clamping and locale formatting.",
+    "when": "Use it for a bounded number a person types or nudges, such as a seed, a count or a size; use Slider when the position in a range matters more than the exact value.",
+    "related": ["input", "slider", "field"]
+  },
   "anatomy": {
     "root": {
       "role": "The field: an input group holding the number and its step buttons.",

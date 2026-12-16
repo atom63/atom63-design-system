@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "autocomplete",
   "intent": "Type into a field and pick from suggestions that narrow as you type, while free text stays allowed.",
+  "usage": {
+    "summary": "Autocomplete combines text entry with a filtered, keyboard-navigable collection.",
+    "when": "Use it when typing should filter available values; use Select when scanning the list is enough.",
+    "related": ["input", "command", "select"]
+  },
   "anatomy": {
     "root": {
       "role": "The autocomplete: it holds the query, whether the list is open and which suggestion is highlighted.",

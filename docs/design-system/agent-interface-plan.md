@@ -26,7 +26,8 @@ reachable from one place:
 
 | Data | Source | Kept honest by |
 | --- | --- | --- |
-| Component catalog: slug, group, summary, usage, related, status | `apps/docs/src/lib/component-catalog.ts` | `component-catalog.test.ts` |
+| Component usage: summary, when to use it, axis lines, related | `usage` in `packages/design/components/*/component.json` (`generated/component-usage.json`) | `check:completeness`, `component-catalog.test.ts` |
+| Component catalog: slug, group, exports, status | `apps/docs/src/lib/component-catalog.ts` | `component-catalog.test.ts` |
 | Contracts: axes, defaults, slots, states, token slots, archetype | `@atom63/ui-foundation` `contracts/components/*.json` (generates `*-contract.ts`) | typecheck, docs contract tests |
 | Web + iOS shared contracts | `crossRenderer` in `contracts/components/*.json` | generator `--check`, conformance tests |
 | Guidance and contract as Markdown | `component-docs.ts`, `component-contract.ts` (#60) | docs tests |

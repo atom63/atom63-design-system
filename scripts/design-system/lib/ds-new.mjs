@@ -93,29 +93,22 @@ export function archetypeIds(source) {
 }
 
 /**
- * Insert a `componentDefinitions` entry in alphabetical order.
+ * Insert a `componentDefinitions` entry in alphabetical order: the React exports its usage
+ * snippet imports. Its guidance (summary, when to use it, related) goes in the spec's `usage`.
  * @param {string} source component-catalog.ts
  * @param {string} slug
- * @param {{ relatedSlugs: string[], summary: string, usage: string, usageExports: string[] }} definition
+ * @param {{ usageExports: string[] }} definition
  */
 export function insertCatalogDefinition(source, slug, definition) {
   const start = source.indexOf('const componentDefinitions')
   if (start === -1) throw new Error('component-catalog.ts has no componentDefinitions')
   const end = source.indexOf('\n}', start)
-  const keys = [...source.slice(start, end).matchAll(/^ {2}'?([a-z0-9-]+)'?: \{$/gm)]
+  const keys = [...source.slice(start, end).matchAll(/^ {2}'?([a-z0-9-]+)'?: \{/gm)]
   if (keys.some(key => key[1] === slug)) throw new Error(`catalog already defines "${slug}"`)
   const next = keys.find(key => key[1] > slug)
   const quote = value => `'${value.replaceAll('\\', '\\\\').replaceAll("'", "\\'")}'`
   const key = slug.includes('-') ? quote(slug) : slug
-  const entry = [
-    `  ${key}: {`,
-    `    relatedSlugs: [${definition.relatedSlugs.map(quote).join(', ')}],`,
-    `    summary: ${quote(definition.summary)},`,
-    `    usage: ${quote(definition.usage)},`,
-    `    usageExports: [${definition.usageExports.map(quote).join(', ')}],`,
-    '  },',
-    '',
-  ].join('\n')
+  const entry = `  ${key}: { usageExports: [${definition.usageExports.map(quote).join(', ')}] },\n`
   const at = next ? start + next.index : end + 1
   return source.slice(0, at) + entry + source.slice(at)
 }
@@ -124,7 +117,7 @@ export function insertCatalogDefinition(source, slug, definition) {
 export function catalogSlugs(source) {
   const start = source.indexOf('const componentDefinitions')
   const end = source.indexOf('\n}', start)
-  return [...source.slice(start, end).matchAll(/^ {2}'?([a-z0-9-]+)'?: \{$/gm)].map(
+  return [...source.slice(start, end).matchAll(/^ {2}'?([a-z0-9-]+)'?: \{/gm)].map(
     match => match[1]
   )
 }
@@ -156,7 +149,7 @@ export function insertCatalogGroupSlug(source, category, slug) {
  * which `pnpm generate:design` writes to ui-foundation/contracts for the TypeScript generator) and a
  * first, minimal design point of view that passes `pnpm check:completeness` as scaffolded.
  */
-export function specSource({ slug, pascal }, archetype, summary) {
+export function specSource({ slug, pascal }, archetype, { summary, usage, related }) {
   const ref = key => ({ $ref: `#/lists/${key}` })
   const test = name => ({
     renderer: 'react',
@@ -167,6 +160,7 @@ export function specSource({ slug, pascal }, archetype, summary) {
     $schema: '../../schema/component.schema.json',
     component: slug,
     intent: summary,
+    usage: { summary, when: usage, related },
     anatomy: {
       root: { role: `The ${pascal}: its slot and size.`, presence: 'always' },
     },

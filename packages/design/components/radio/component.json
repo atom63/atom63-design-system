@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "radio",
   "intent": "Choose exactly one value from a visible set of mutually exclusive options.",
+  "usage": {
+    "summary": "Radio provides single-choice items and a coordinated radio group.",
+    "when": "Use a group label and reserve radio choices for options that can be compared at once.",
+    "related": ["checkbox", "segmented-control", "select"]
+  },
   "anatomy": {
     "group": {
       "role": "The group: it names the set, holds the one value and moves focus between options with arrow keys.",

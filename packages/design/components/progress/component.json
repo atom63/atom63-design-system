@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "progress",
   "intent": "Communicate an ongoing operation or measured completion.",
+  "usage": {
+    "summary": "Progress composes labelled determinate or indeterminate task progress.",
+    "when": "Provide a value only when progress is measurable and keep the accessible label current.",
+    "related": ["spinner", "skeleton", "load-more-trigger"]
+  },
   "anatomy": {
     "root": {
       "role": "The progress bar: it names the operation and holds its value.",

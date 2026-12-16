@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "slider",
   "intent": "Adjust a bounded numeric value through direct manipulation or assistive increment and decrement actions.",
+  "usage": {
+    "summary": "Slider captures a scalar or range value with pointer and keyboard interaction.",
+    "when": "Provide an accessible label and show the current value when the surrounding context does not.",
+    "related": ["progress", "input"]
+  },
   "anatomy": {
     "root": {
       "role": "The slider: it holds the value, its range and its step, and names the control.",

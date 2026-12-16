@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "kbd",
   "intent": "Show a key or a shortcut as a key cap, quiet enough to sit inside a menu row, a tooltip or running text.",
+  "usage": {
+    "summary": "Kbd presents keyboard input notation without implying an interactive control.",
+    "when": "Render the same shortcut the product actually handles and keep it supplemental to an action label.",
+    "related": ["command", "tooltip"]
+  },
   "anatomy": {
     "root": {
       "role": "The key cap: one key's label or glyph on a recessed cap.",

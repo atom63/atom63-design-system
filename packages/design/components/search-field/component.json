@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "search-field",
   "intent": "Find or filter relevant content by editing a query without leaving the current collection.",
+  "usage": {
+    "summary": "Search Field provides a clearable search input with shared keyboard and form behavior.",
+    "when": "Use it for text filtering and search queries; use Autocomplete when results also select a value.",
+    "related": ["input", "autocomplete", "command"]
+  },
   "composes": "input",
   "anatomy": {
     "root": {

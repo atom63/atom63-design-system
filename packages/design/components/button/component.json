@@ -2,6 +2,42 @@
   "$schema": "../../schema/component.schema.json",
   "component": "button",
   "intent": "Trigger a user-initiated action with explicit hierarchy and feedback.",
+  "usage": {
+    "summary": "Button is the shared action primitive and defaults to safe non-submit behavior.",
+    "when": "Use it for an in-place action such as submitting, saving, confirming or changing state; use a link when the outcome is navigation. Choose emphasis from the action hierarchy rather than making every action primary, and give icon-only buttons an accessible name. Draw secondary actions in toolbars, rows and card headers as variant=\"ghost\" with tone=\"muted\". shape=\"round\" makes icon buttons circles (a play button) and labelled buttons pills.",
+    "axes": {
+      "variant": {
+        "primary": "The one primary action per view, when the product's main action is in its brand colour.",
+        "default": "Neutral solid: high emphasis without the brand colour (a white play button on dark, a black Pay button).",
+        "secondary": "Muted neutral action for supporting tasks.",
+        "raised": "Light fill, soft shadow, no border; with shape=\"round\", the floating button over a map or a light photo.",
+        "outline": "Lower-emphasis alternative (Duplicate).",
+        "dashed": "Add or filter affordance drawn as a dashed pill (+ Status).",
+        "ghost": "Lowest emphasis; toolbars and dismissals, with tone=\"muted\" for quiet secondary actions.",
+        "link": "Inline action styled as text; navigation should use a real link.",
+        "destructive": "Only when the outcome destroys data.",
+        "destructive-outline": "Quieter destructive action, beside a safe default.",
+        "overlay": "Forced contrast over media and imagery; the floating button over dark media.",
+        "glass": "Compatibility alias of overlay; new work uses overlay."
+      },
+      "size": {
+        "xs": "Dense UI.",
+        "sm": "Compact rows and toolbars.",
+        "md": "Default.",
+        "lg": "Prominent calls to action.",
+        "xl": "Hero and marketing surfaces."
+      },
+      "state": {
+        "rest": "Resting appearance.",
+        "hover": "Pointer over an enabled button.",
+        "pressed": "While pressed, or held with data-pressed.",
+        "focus-visible": "Keyboard focus only; drawn as an outline.",
+        "disabled": "A neutral grey fill and muted label; ghost, link, overlay and glass fade only the label.",
+        "loading": "Label keeps its width; the spinner overlays it."
+      }
+    },
+    "related": ["button-group", "toggle", "copy-button"]
+  },
   "anatomy": {
     "root": {
       "role": "The pressable surface: it takes the whole hit area and carries the fill, border, shadow and focus ring.",

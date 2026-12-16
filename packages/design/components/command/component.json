@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "command",
   "intent": "Find and run a command or jump to a place by typing: a field that filters a list of results, opened as a palette over the page (⌘K) or set inline.",
+  "usage": {
+    "summary": "Command provides a searchable command collection that can render inline or in a dialog.",
+    "when": "Group actions by intent, expose empty results, and keep shortcuts supplementary to labels.",
+    "related": ["autocomplete", "dialog", "kbd"]
+  },
   "anatomy": {
     "root": {
       "role": "The palette in its dialog: the raised overlay panel that holds the field, the results and the footer.",

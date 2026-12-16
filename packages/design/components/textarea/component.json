@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "textarea",
   "intent": "Capture a multi-line text value while preserving editing and validation semantics.",
+  "usage": {
+    "summary": "Textarea provides the shared multiline field with size, invalid, disabled, and unstyled states.",
+    "when": "Pair it with a label and set a useful minimum height without preventing content growth.",
+    "related": ["input", "field"]
+  },
   "anatomy": {
     "control": {
       "role": "The box around the text: it carries the fill, the border, the focus ring and the error border, and any add-ons beside the text.",

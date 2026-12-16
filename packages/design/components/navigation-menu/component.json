@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "navigation-menu",
   "intent": "Lay out a site's main navigation as a row of links and titles, where a title opens a panel of links in one shared popup that moves and resizes between titles.",
+  "usage": {
+    "summary": "Navigation Menu composes site links with optional positioned navigation panels.",
+    "when": "Keep link semantics intact and avoid putting command-style actions in the navigation hierarchy.",
+    "related": ["menubar", "breadcrumb", "dropdown-menu"]
+  },
   "anatomy": {
     "root": {
       "role": "The navigation landmark: it holds which panel is open.",

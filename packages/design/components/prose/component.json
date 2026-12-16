@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "prose",
   "intent": "Set long-form text (articles, docs, notes) with the system's reading rhythm, so headings, paragraphs, lists, quotes and code read as one voice.",
+  "usage": {
+    "summary": "Prose sets plain HTML from Markdown or a CMS (headings, paragraphs, lists, quotes, code, tables and images) in the system's reading type.",
+    "when": "Wrap rendered Markdown that does not go through MDX, such as react-markdown output or stored HTML, instead of styling its elements one by one; use @atom63/mdx for MDX documents. Pass size sm for a panel or window, md for an article and lg for a long read.",
+    "related": ["message", "card", "table"]
+  },
   "anatomy": {
     "root": {
       "role": "The text block: its size step and reading measure, styling the elements inside it.",
