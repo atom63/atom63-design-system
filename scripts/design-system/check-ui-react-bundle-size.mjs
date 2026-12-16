@@ -195,9 +195,18 @@ const distDirectory = path.join(workspaceRoot, 'packages/ui-react/dist')
 // agent's approval, source and file parts: the focus hand-off to the answer,
 // the collapsible source list and the file chip with its type names) take it
 // to 129.2, so it moves to 130.
+// Component motion moving into packages/design (#856) takes it from 129.7 to
+// 130.2, so it moves to 131. The springs, tweens and curves were already in
+// the bundle as literals inside each component; the +0.5 kB is the module
+// boundary around them: one generated module per component (each lands in
+// its own component's chunk, so no component carries another's motion), the
+// export and import lines between chunks, and the property reads that replace
+// inline numbers. It buys one source for every spring and duration, which
+// check:single-source guards. The modules carry values only; the reasons stay
+// in packages/design/motion/component-motion.json.
 // Meter, Toolbar, CheckboxGroup and Combobox (four new components; Combobox is
 // most of it: its field for one value and for several, the chips with their
-// remove buttons and the menu rows with a check) take it to 131.3, so it moves
+// remove buttons and the menu rows with a check) take it to 131.9, so it moves
 // to 133, leaving room for DatePicker in the calendar entry.
 const gzipBudgetBytes = 133 * 1024
 const files = (await readdir(distDirectory, { recursive: true }))

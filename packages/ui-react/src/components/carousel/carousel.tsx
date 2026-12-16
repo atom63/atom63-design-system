@@ -11,6 +11,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import * as React from 'react'
 
 import { cn } from '../../lib/cn'
+import { CAROUSEL_MOTION } from '../../lib/component-motion/carousel.generated'
 import { useUILabels } from '../../labels'
 
 /*
@@ -267,9 +268,7 @@ export function Carousel({
                 left: cursorPos.x - 20,
                 top: cursorPos.y - 20,
               }}
-              transition={
-                reducedMotion ? { duration: 0 } : { type: 'spring', stiffness: 400, damping: 25 }
-              }
+              transition={reducedMotion ? { duration: 0 } : CAROUSEL_MOTION.cursorSpring}
             >
               {(cursorSide === 'prev') !== mirrored ? (
                 <ArrowLeft aria-hidden className="a63-Carousel-cursor-icon" />

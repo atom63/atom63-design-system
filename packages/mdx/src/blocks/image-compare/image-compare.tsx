@@ -4,6 +4,9 @@ import { clsx } from 'clsx'
 import { MoveHorizontal, MoveVertical } from 'lucide-react'
 import type { CSSProperties, HTMLAttributes, ReactNode } from 'react'
 import { forwardRef, lazy, Suspense, useEffect, useRef, useState } from 'react'
+
+import { IMAGE_COMPARE_MOTION } from '../../lib/component-motion/image-compare.generated'
+import { MOTION_CURVES } from '../../lib/component-motion/curves.generated'
 import {
   FramedBlockHeader,
   MdxFrameChrome,
@@ -13,6 +16,8 @@ import {
 import { mdxStyles } from '../../mdx-styles'
 
 const CENTER = 50
+/** The handle's reset, as the CSS transition the slider takes. */
+const DEFAULT_RESET_TRANSITION = `${IMAGE_COMPARE_MOTION.reset.duration}s cubic-bezier(${MOTION_CURVES.compareHandle.join(', ')})`
 
 type CompareSliderProps = {
   after: ImageCompareImage
@@ -147,7 +152,7 @@ export const ImageCompare = forwardRef<HTMLDivElement, ImageCompareProps>(
       resetDelay = 500,
       resetOnLeave = false,
       title,
-      transition = '0.25s cubic-bezier(.17,.67,.83,.67)',
+      transition = DEFAULT_RESET_TRANSITION,
       vertical = false,
       ...props
     },
