@@ -20498,6 +20498,23 @@
    ]
   },
   {
+   "cssVar": "--a63-if-os-windows",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "string",
+   "values": [
+    {
+     "scope": ":root, [data-a63-os='macos']",
+     "value": "initial"
+    },
+    {
+     "scope": "[data-a63-os='windows']",
+     "value": ""
+    }
+   ]
+  },
+  {
    "cssVar": "--a63-inset-group-radius",
    "layer": "contract",
    "tier": "internal",
@@ -21791,6 +21808,601 @@
     {
      "scope": ":root",
      "value": "var(--color-black-20)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-os-caption-close-foreground",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": "[data-a63-os], [data-a63-theme], [data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]",
+     "value": "var(--a63-if-os-windows) var(--a63-action-danger-foreground)"
+    },
+    {
+     "scope": "[data-a63-os='windows']",
+     "value": "var(--a63-action-danger-foreground)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-os-caption-close-hover-background",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": "[data-a63-os], [data-a63-theme], [data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]",
+     "value": "var(--a63-if-os-windows) var(--a63-action-danger)"
+    },
+    {
+     "scope": "[data-a63-os='windows']",
+     "value": "var(--a63-action-danger)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-os-caption-close-hover-shadow",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "shadow",
+   "values": [
+    {
+     "scope": "[data-a63-os='macos']",
+     "value": "initial"
+    },
+    {
+     "scope": "[data-a63-os='windows']",
+     "value": "none"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-os-caption-close-pressed-background",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": "[data-a63-os], [data-a63-theme], [data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]",
+     "value": "var(--a63-if-os-windows) var(--a63-action-danger-hover)"
+    },
+    {
+     "scope": "[data-a63-os='windows']",
+     "value": "var(--a63-action-danger-hover)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-os-caption-close-pressed-shadow",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "shadow",
+   "values": [
+    {
+     "scope": "[data-a63-os='macos']",
+     "value": "initial"
+    },
+    {
+     "scope": "[data-a63-os='windows']",
+     "value": "none"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-os-caption-foreground",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": "[data-a63-os], [data-a63-theme], [data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]",
+     "value": "var(--a63-if-os-windows) var(--a63-text-secondary)"
+    },
+    {
+     "scope": "[data-a63-os='windows']",
+     "value": "var(--a63-text-secondary)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-os-caption-hover-background",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": "[data-a63-os], [data-a63-theme], [data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]",
+     "value": "var(--a63-if-os-windows) color-mix(in oklab, var(--a63-text-primary) 6%, transparent)"
+    },
+    {
+     "scope": "[data-a63-os='windows']",
+     "value": "color-mix(in oklab, var(--a63-text-primary) 6%, transparent)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-os-caption-hover-foreground",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": "[data-a63-os], [data-a63-theme], [data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]",
+     "value": "var(--a63-if-os-windows) var(--a63-text-primary)"
+    },
+    {
+     "scope": "[data-a63-os='windows']",
+     "value": "var(--a63-text-primary)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-os-caption-hover-shadow",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "shadow",
+   "values": [
+    {
+     "scope": "[data-a63-os='macos']",
+     "value": "initial"
+    },
+    {
+     "scope": "[data-a63-os='windows']",
+     "value": "none"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-os-caption-pressed-background",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": "[data-a63-os], [data-a63-theme], [data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]",
+     "value": "var(--a63-if-os-windows) color-mix(in oklab, var(--a63-text-primary) 14%, transparent)"
+    },
+    {
+     "scope": "[data-a63-os='windows']",
+     "value": "color-mix( in oklab, var(--a63-text-primary) 14%, transparent )"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-os-caption-pressed-shadow",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "shadow",
+   "values": [
+    {
+     "scope": "[data-a63-os='macos']",
+     "value": "initial"
+    },
+    {
+     "scope": "[data-a63-os='windows']",
+     "value": "none"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-os-control-side",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "string",
+   "values": [
+    {
+     "scope": ":root, [data-a63-os='macos']",
+     "value": "left"
+    },
+    {
+     "scope": "[data-a63-os='windows']",
+     "value": "right"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-os-flyout-width-start-menu",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": "[data-a63-os='macos']",
+     "value": "initial"
+    },
+    {
+     "scope": "[data-a63-os='windows']",
+     "value": "42rem"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-os-launcher-height",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": ":root, [data-a63-os='macos']",
+     "value": "3.5rem"
+    },
+    {
+     "scope": "[data-a63-os='windows']",
+     "value": "3rem"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-os-launcher-icon-size",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": ":root, [data-a63-os='macos']",
+     "value": "100%"
+    },
+    {
+     "scope": "[data-a63-os='windows']",
+     "value": "1.5rem"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-os-launcher-indicator-active",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "string",
+   "values": [
+    {
+     "scope": "[data-a63-os], [data-a63-theme], [data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]",
+     "value": "var(--a63-if-os-windows) var(--a63-action-primary)"
+    },
+    {
+     "scope": "[data-a63-os='windows']",
+     "value": "var(--a63-action-primary)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-os-launcher-indicator-height",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": ":root, [data-a63-os='macos']",
+     "value": "0.25rem"
+    },
+    {
+     "scope": "[data-a63-os='windows']",
+     "value": "3px"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-os-launcher-indicator-inactive",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "string",
+   "values": [
+    {
+     "scope": "[data-a63-os], [data-a63-theme], [data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]",
+     "value": "var(--a63-if-os-windows) color-mix(in oklab, var(--a63-text-secondary) 32%, transparent)"
+    },
+    {
+     "scope": "[data-a63-os='windows']",
+     "value": "color-mix( in oklab, var(--a63-text-secondary) 32%, transparent )"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-os-launcher-indicator-width-active",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": ":root, [data-a63-os='macos']",
+     "value": "0.25rem"
+    },
+    {
+     "scope": "[data-a63-os='windows']",
+     "value": "1rem"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-os-launcher-indicator-width-inactive",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": ":root, [data-a63-os='macos']",
+     "value": "0.25rem"
+    },
+    {
+     "scope": "[data-a63-os='windows']",
+     "value": "0.5rem"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-os-launcher-item-active-background",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": "[data-a63-os], [data-a63-theme], [data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]",
+     "value": "var(--a63-if-os-windows) color-mix(in oklab, var(--a63-text-primary) 12%, transparent)"
+    },
+    {
+     "scope": "[data-a63-os='windows']",
+     "value": "color-mix( in oklab, var(--a63-text-primary) 12%, transparent )"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-os-launcher-item-active-shadow",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "shadow",
+   "values": [
+    {
+     "scope": "[data-a63-os='macos']",
+     "value": "initial"
+    },
+    {
+     "scope": "[data-a63-os='windows']",
+     "value": "inset 0 0 0 1px color-mix(in oklab, white 8%, transparent)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-os-launcher-item-hover-background",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": "[data-a63-os], [data-a63-theme], [data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]",
+     "value": "var(--a63-if-os-windows) color-mix(in oklab, var(--a63-text-primary) 6%, transparent)"
+    },
+    {
+     "scope": "[data-a63-os='windows']",
+     "value": "color-mix( in oklab, var(--a63-text-primary) 6%, transparent )"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-os-launcher-item-radius",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "radius",
+   "values": [
+    {
+     "scope": "[data-a63-os='macos']",
+     "value": "initial"
+    },
+    {
+     "scope": "[data-a63-os='windows']",
+     "value": "0.375rem"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-os-launcher-item-size",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": ":root, [data-a63-os='macos']",
+     "value": "3rem"
+    },
+    {
+     "scope": "[data-a63-os='windows']",
+     "value": "2.5rem"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-os-launcher-taskbar-padding-block",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": ":root, [data-a63-os='macos']",
+     "value": "0.25rem"
+    },
+    {
+     "scope": "[data-a63-os='windows']",
+     "value": "0.25rem"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-os-launcher-taskbar-padding-inline",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": ":root, [data-a63-os='macos']",
+     "value": "0.5rem"
+    },
+    {
+     "scope": "[data-a63-os='windows']",
+     "value": "0.5rem"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-os-window-action-gap",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": ":root, [data-a63-os='macos']",
+     "value": "0.5rem"
+    },
+    {
+     "scope": "[data-a63-os='windows']",
+     "value": "0rem"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-os-window-action-height",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": ":root, [data-a63-os='macos']",
+     "value": "1.5rem"
+    },
+    {
+     "scope": "[data-a63-os='windows']",
+     "value": "100%"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-os-window-action-icon-size",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": ":root, [data-a63-os='macos']",
+     "value": "1rem"
+    },
+    {
+     "scope": "[data-a63-os='windows']",
+     "value": "0.75rem"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-os-window-action-indicator-size",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": ":root, [data-a63-os='macos']",
+     "value": "0.875rem"
+    },
+    {
+     "scope": "[data-a63-os='windows']",
+     "value": "100%"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-os-window-action-size",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": ":root, [data-a63-os='macos']",
+     "value": "1.5rem"
+    },
+    {
+     "scope": "[data-a63-os='windows']",
+     "value": "2.75rem"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-os-window-action-width",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": ":root, [data-a63-os='macos']",
+     "value": "1.5rem"
+    },
+    {
+     "scope": "[data-a63-os='windows']",
+     "value": "2.875rem"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-os-window-control-style",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "string",
+   "values": [
+    {
+     "scope": ":root, [data-a63-os='macos']",
+     "value": "traffic"
+    },
+    {
+     "scope": "[data-a63-os='windows']",
+     "value": "caption"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-os-window-titlebar-height",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": ":root, [data-a63-os='macos']",
+     "value": "2.75rem"
+    },
+    {
+     "scope": "[data-a63-os='windows']",
+     "value": "2.75rem"
     }
    ]
   },

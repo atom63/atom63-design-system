@@ -1,39 +1,18 @@
 /*
- * macOS OS sheet — chrome *structure* for [data-a63-os='macos'].
+ * macOS OS sheet: chrome structure for [data-a63-os='macos'].
  *
  * Peer of themes/*: themes own visual skin (paint); OS owns window/launcher
  * geometry. Defaults also apply on :root so unset roots behave like macOS.
  *
- * Canonical tokens are --a63-os-*. Legacy --os-window-* / --os-launcher-*
- * aliases keep OS63 chrome working until recipes migrate.
+ * The --a63-os-* tokens come from packages/design/tokens/os.resolver.json
+ * (built to ../tokens/os.css). This sheet only keeps the legacy
+ * --os-window-* / --os-launcher-* aliases that OS63 chrome still reads.
  */
+
+@import '../tokens/os.css';
 
 :root,
 [data-a63-os='macos'] {
-  /* Window titlebar + traffic lights */
-  --a63-os-window-titlebar-height: 2.75rem;
-  --a63-os-window-action-size: 1.5rem;
-  --a63-os-window-action-width: 1.5rem;
-  --a63-os-window-action-height: 1.5rem;
-  --a63-os-window-action-gap: 0.5rem;
-  --a63-os-window-action-indicator-size: 0.875rem;
-  --a63-os-window-action-icon-size: 1rem;
-  --a63-os-control-side: left;
-  --a63-os-window-control-style: traffic;
-
-  /* Dock-ish launcher structure (apps often override height/item size inline) */
-  --a63-os-launcher-height: 3.5rem;
-  --a63-os-launcher-item-size: 3rem;
-  --a63-os-launcher-icon-size: 100%;
-  --a63-os-launcher-taskbar-padding-block: 0.25rem;
-  --a63-os-launcher-taskbar-padding-inline: 0.5rem;
-  --a63-os-launcher-indicator-width-active: 0.25rem;
-  --a63-os-launcher-indicator-width-inactive: 0.25rem;
-  --a63-os-launcher-indicator-height: 0.25rem;
-
-  /* Apps / flyout (Windows start-menu width is OS-specific; macOS stays unset) */
-  --a63-os-flyout-width-start-menu: unset;
-
   /* Compat aliases — OS63 window + dock/taskbar consumers */
   --os-window-titlebar-height: var(--a63-os-window-titlebar-height);
   --os-window-action-size: var(--a63-os-window-action-size);

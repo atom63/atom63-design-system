@@ -2,6 +2,11 @@
   "$description": "CSS-native token values: values with no DTCG type, declared by hand in *.native.css files. Each entry says why it cannot be a DTCG token. build-css-from-dtcg.mjs --check fails on an unlisted declaration or a stale entry. See docs/design-system/token-single-source.md.",
   "values": {
     "--a63-menu-item-radius": "CSS-wide initial on a radius scope other than 'none', so a menu item drops the square corner a 'none' scope above it set and falls back to its concentric radius; DTCG has no keyword type.",
+    "--a63-os-control-side": "Which inline side the window controls sit on (left on macOS, right on Windows), a keyword the title bar reads as data; DTCG has no keyword type.",
+    "--a63-os-launcher-icon-size": "100% on macOS, where the dock icon fills its item, 1.5rem on Windows; DTCG dimensions are px or rem only, and both contexts stay in one file so their order holds.",
+    "--a63-os-window-action-height": "1.5rem on macOS, 100% on Windows, where the caption buttons fill the title bar's height; DTCG dimensions are px or rem only, and both contexts stay in one file so their order holds.",
+    "--a63-os-window-action-indicator-size": "0.875rem on macOS, 100% on Windows, where the caption button's hover fill covers the whole button; DTCG dimensions are px or rem only, and both contexts stay in one file so their order holds.",
+    "--a63-os-window-control-style": "How the window controls are drawn (traffic lights or caption buttons), a keyword the shell reads as data; DTCG has no keyword type.",
     "--a63-overlay-backdrop": "A backdrop-filter value (default none, blur in translucent themes); DTCG has no filter type.",
     "--a63-overlay-highlight": "The none default of a highlight colour (no rim highlight); a theme sets a DTCG colour, and DTCG colours have no none.",
     "--a63-overlay-texture-blend": "A mix-blend-mode keyword; DTCG has no blend-mode type.",
