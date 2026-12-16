@@ -3,7 +3,7 @@
 import { Plus } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { type PointerEvent as ReactPointerEvent, useCallback, useRef, useState } from 'react'
-import { MEDIA_LIGHTBOX_MOTION } from '../../lib/component-motion.generated'
+import { MEDIA_LIGHTBOX_MOTION } from '../../lib/component-motion/media-lightbox.generated'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 
 /** Half the overlay pill, so the plus never paints over excluded chrome. */

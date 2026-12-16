@@ -11,7 +11,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import * as React from 'react'
 
 import { cn } from '../../lib/cn'
-import { CAROUSEL_MOTION } from '../../lib/component-motion.generated'
+import { CAROUSEL_MOTION } from '../../lib/component-motion/carousel.generated'
 import { useUILabels } from '../../labels'
 
 /*

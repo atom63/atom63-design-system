@@ -1,4 +1,4 @@
-import { WIDGET_HOST_MOTION } from './component-motion.generated'
+import { WIDGET_HOST_MOTION } from './component-motion/widget-host.generated'
 
 /** Shell + content size transition duration (seconds) for widget resize + crossfade. */
 export const WIDGET_HOST_SIZE_TRANSITION_DURATION = WIDGET_HOST_MOTION.resize.duration

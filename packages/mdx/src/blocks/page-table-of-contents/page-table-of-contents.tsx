@@ -18,7 +18,7 @@ import type { MouseEvent } from 'react'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 
-import { PAGE_TABLE_OF_CONTENTS_MOTION } from '../../lib/component-motion.generated'
+import { PAGE_TABLE_OF_CONTENTS_MOTION } from '../../lib/component-motion/page-table-of-contents.generated'
 
 import {
   DEFAULT_ACTIVE_OFFSET,

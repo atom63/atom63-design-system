@@ -1,5 +1,5 @@
 import type { Transition } from 'motion/react'
-import { MEDIA_LIGHTBOX_MOTION as M } from '../../lib/component-motion.generated'
+import { MEDIA_LIGHTBOX_MOTION as M } from '../../lib/component-motion/media-lightbox.generated'
 import { MEDIA_SPRING } from './motion'
 
 /**

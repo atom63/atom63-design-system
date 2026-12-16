@@ -10,7 +10,7 @@ import { toast } from 'sonner'
 import { cn } from '../../lib/cn'
 import { useUILabels } from '../../labels'
 import { AnimatedCheck } from '../animated-check'
-import { COPY_BUTTON_MOTION } from '../../lib/component-motion.generated'
+import { COPY_BUTTON_MOTION } from '../../lib/component-motion/copy-button.generated'
 import { Button, type ButtonProps } from '../button'
 
 export interface CopyButtonProps extends Omit<

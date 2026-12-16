@@ -1,6 +1,6 @@
 {
   "$schema": "../schema/component-motion.schema.json",
-  "description": "The springs and tweens components run in JavaScript (Motion), where a CSS custom property cannot reach. Values a motion token already holds are referenced as that token. `pnpm generate:design` prints each package's entries as src/\u2026/component-motion.generated.ts.",
+  "description": "The springs and tweens components run in JavaScript (Motion), where a CSS custom property cannot reach. Values a motion token already holds are referenced as that token. `pnpm generate:design` prints each component's entries as its own module, src/\u2026/component-motion/<component>.generated.ts, so a component's motion ships in that component's chunk; the curves code reads by name go to curves.generated.ts.",
   "curves": {
     "outQuad": {
       "points": [0.25, 0.46, 0.45, 0.94],

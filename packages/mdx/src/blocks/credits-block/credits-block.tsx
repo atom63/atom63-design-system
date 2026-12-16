@@ -5,7 +5,7 @@ import { clsx } from 'clsx'
 import { MinusIcon, PlusIcon } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useState } from 'react'
-import { CREDITS_BLOCK_MOTION } from '../../lib/component-motion.generated'
+import { CREDITS_BLOCK_MOTION } from '../../lib/component-motion/credits-block.generated'
 import { mdxStyles } from '../../mdx-styles'
 
 export type CreditEntry = {

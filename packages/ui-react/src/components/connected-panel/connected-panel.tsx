@@ -4,7 +4,7 @@ import { type ConnectedPanelAlign, connectedPanelContract } from '@atom63/ui-fou
 import { AnimatePresence, type HTMLMotionProps, motion, useReducedMotion } from 'motion/react'
 import * as React from 'react'
 import { cn } from '../../lib/cn'
-import { CONNECTED_PANEL_MOTION } from '../../lib/component-motion.generated'
+import { CONNECTED_PANEL_MOTION } from '../../lib/component-motion/connected-panel.generated'
 import { Button, type ButtonProps } from '../button'
 
 /*

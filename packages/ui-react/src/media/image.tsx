@@ -7,7 +7,7 @@ import { cn } from '../lib/cn'
 import { useLazyMedia } from './hooks/use-lazy-media'
 import { useIsMobile } from './hooks/use-mobile'
 import { useReducedMotion } from './hooks/use-reduced-motion'
-import { IMAGE_MOTION } from '../lib/component-motion.generated'
+import { IMAGE_MOTION } from '../lib/component-motion/image.generated'
 
 // Module-level cache to track which images have been animated
 // This persists across component re-renders, remounts, and even window minimize/restore

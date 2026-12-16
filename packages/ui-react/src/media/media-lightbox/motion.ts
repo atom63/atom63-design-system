@@ -1,6 +1,6 @@
 import type { Transition } from 'motion/react'
 
-import { MEDIA_LIGHTBOX_MOTION as M } from '../../lib/component-motion.generated'
+import { MEDIA_LIGHTBOX_MOTION as M } from '../../lib/component-motion/media-lightbox.generated'
 
 /**
  * Every timing the lightbox animates on, in one place. The values are design data in
