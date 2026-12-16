@@ -5257,7 +5257,7 @@ export const proseContract: {
     defaultSize: "md";
     sizes: readonly ["sm", "md", "lg"];
     slots: readonly ["prose"];
-    states: readonly ["rest"];
+    states: readonly ["rest", "hover", "focus-visible"];
     visualArchetypes: readonly ["surface"];
 };
 
@@ -5277,7 +5277,7 @@ export const proseSlots: readonly ["prose"];
 export type ProseState = (typeof proseStates)[number];
 
 // @public (undocumented)
-export const proseStates: readonly ["rest"];
+export const proseStates: readonly ["rest", "hover", "focus-visible"];
 
 // @public (undocumented)
 export type ProseVisualArchetype = (typeof proseVisualArchetypes)[number];

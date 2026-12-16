@@ -6,7 +6,7 @@ import type { VisualArchetypeId } from '../../visual-archetypes'
 
 export const proseSizes = ['sm', 'md', 'lg'] as const
 export const proseSlots = ['prose'] as const
-export const proseStates = ['rest'] as const
+export const proseStates = ['rest', 'hover', 'focus-visible'] as const
 export const proseVisualArchetypes = ['surface'] as const satisfies readonly VisualArchetypeId[]
 
 export type ProseSize = (typeof proseSizes)[number]

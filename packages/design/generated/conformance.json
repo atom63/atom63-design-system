@@ -2314,6 +2314,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/prose.browser.test.ts › Prose golden cells match Chromium"
+        },
         "outcomes": {
           "sets-text-at-its-size": "tested"
         }
@@ -2321,6 +2325,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "sets-text-at-its-size": "untested"
         }

@@ -2902,7 +2902,7 @@
       "maturity": "preview",
       "axes": [{ "name": "sizes", "values": ["sm", "md", "lg"], "default": "md" }],
       "slots": ["prose"],
-      "states": ["rest"],
+      "states": ["rest", "hover", "focus-visible"],
       "tokenSlots": [],
       "visualArchetypes": ["surface"]
     },
