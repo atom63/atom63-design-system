@@ -3727,6 +3727,77 @@ const COMPONENTS = {
     },
   },
 
+  'button-group': {
+    contract: 'packages/ui-foundation/contracts/components/button-group.json',
+    markup({ size, orientation, variant, state, caller }) {
+      const c = caller ? ' caller-part' : ''
+      const sheet = caller
+        ? '<style>@layer components{.caller-part{color:red;background-color:teal;border-color:lime;border-radius:0;box-shadow:none;outline-color:orange;font-size:20px}}</style>'
+        : ''
+      const icon = size.startsWith('icon')
+      const label = t =>
+        icon
+          ? '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"></svg>'
+          : `<span class="a63-Button-text" data-slot="button-text">${t}</span>`
+      const button = (v, t, extra = '') =>
+        `<button type="button" class="a63-Button${c}" data-button="" data-shape="default" data-size="${size}" data-slot="button" data-tone="neutral" data-variant="${v}"${extra}><span class="a63-Button-label" data-slot="button-label">${label(t)}</span></button>`
+      const target = ' data-compare-target=""'
+      const pressed = state === 'pressed' ? ' data-pressed="" aria-pressed="true"' : ''
+      const disabled = state === 'disabled-hover' ? ' disabled data-disabled=""' : ''
+      const first = button(variant, 'One', `${state === 'rest' ? '' : target}${pressed}${disabled}`)
+      const sep = `<div class="a63-ButtonGroup-separator${c}" data-orientation="${orientation === 'horizontal' ? 'vertical' : 'horizontal'}" data-slot="button-group-separator" role="separator"></div>`
+      const text = `<div class="a63-ButtonGroup-text${c}" data-slot="button-group-text"><svg viewBox="0 0 16 16"></svg>Unit</div>`
+      const input = `<input class="a63-Input" data-slot="input-control" value="12">`
+      return `${sheet}<div class="a63-ButtonGroup${c}" data-orientation="${orientation}" data-size="${size}" data-slot="button-group" role="group" aria-label="Group">${first}${button('outline', 'Two')}${button('default', 'Three')}${sep}${button('primary', 'Four')}${text}${input}</div>`
+    },
+    parts: [
+      ['.a63-ButtonGroup', null],
+      ['.a63-ButtonGroup > :nth-child(1)', null],
+      ['.a63-ButtonGroup > :nth-child(1) [data-slot=button-label]', null],
+      ['.a63-ButtonGroup > :nth-child(2)', null],
+      ['.a63-ButtonGroup > :nth-child(3)', null],
+      ['.a63-ButtonGroup-separator', null],
+      ['.a63-ButtonGroup > :nth-child(5)', null],
+      ['.a63-ButtonGroup-text', null],
+      ['.a63-ButtonGroup > [data-slot=input-control]', null],
+    ],
+    target: '[data-compare-target]',
+    forced: {
+      hover: ['hover'],
+      'disabled-hover': ['hover'],
+      active: ['active'],
+      'focus-visible': ['focus', 'focus-visible'],
+    },
+    /** Five sizes, both orientations, the first member quiet (ghost, outline) or loud (default, primary), at rest, hovered (enabled and disabled), pressed down, toggled on and focused, with and without a caller's own classes; in two looks. */
+    cases(lists) {
+      const values = list => (Array.isArray(list) ? list : list.values)
+      // Two quiet variants and two loud ones; five sizes across the text and icon ramps and every height step.
+      const variants = ['ghost', 'outline', 'default', 'primary']
+      const sizes = ['xs', 'md', 'xl', 'icon-sm', 'icon-lg']
+      const list = []
+      for (const size of sizes)
+        for (const orientation of values(lists.orientations))
+          for (const variant of variants)
+            for (const state of [
+              'rest',
+              'hover',
+              'disabled-hover',
+              'active',
+              'pressed',
+              'focus-visible',
+            ])
+              for (const caller of [false, true])
+                list.push({ size, orientation, variant, state, caller })
+      const looks = [
+        { theme: THEMES[0], mode: 'light', brand: 'blue' },
+        { theme: THEMES[THEMES.length - 1], mode: 'dark', brand: 'blue' },
+      ]
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      return out
+    },
+  },
+
   'connected-panel': {
     contract: 'packages/ui-foundation/contracts/components/connected-panel.json',
     markup({ variant, open, state, caller }) {

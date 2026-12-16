@@ -12,6 +12,22 @@
       "role": "The group: joins its children's edges and rounds only the outer corners.",
       "presence": "always"
     },
+    "child": {
+      "role": "Any direct child, as it takes keyboard focus.",
+      "presence": "always"
+    },
+    "member": {
+      "role": "A Button in the group, whose Button slots the group sets so the run reads as one bar.",
+      "presence": "always"
+    },
+    "quiet-member": {
+      "role": "A ghost, link, secondary or outline Button in the group: a segment cell, as in ToggleGroup.",
+      "presence": "optional"
+    },
+    "loud-member": {
+      "role": "A Button of any other variant (primary, destructive): it keeps its fill and welds.",
+      "presence": "optional"
+    },
     "text": {
       "role": "A non-interactive cell, such as a label or unit, joined like a button.",
       "presence": "optional"
@@ -22,7 +38,7 @@
     }
   },
   "states": {
-    "precedence": ["focus-within", "rest"],
+    "precedence": ["focus-within", "pressed", "active", "hover", "rest"],
     "values": {
       "rest": {
         "description": "The joined buttons, each at rest.",
@@ -33,6 +49,21 @@
         "description": "A button in the group has keyboard focus; it rises above its neighbours so its whole ring shows.",
         "drawn": "recipe",
         "required": true
+      },
+      "hover": {
+        "description": "A member is under the pointer: a quiet member takes the segment hover foreground (Button draws the rest of its hover from the slots the group sets).",
+        "drawn": "recipe",
+        "external": true
+      },
+      "active": {
+        "description": "A member is being pressed: it shows the selected cell's inset.",
+        "drawn": "recipe",
+        "external": true
+      },
+      "pressed": {
+        "description": "A member is toggled on (data-pressed or aria-pressed): it is the selected cell.",
+        "drawn": "recipe",
+        "external": true
       }
     }
   },
