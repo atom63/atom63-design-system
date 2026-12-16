@@ -1,3 +1,5 @@
+import { ThemeSignatures } from '../components/theme-signatures/theme-signatures'
+
 # Themes
 
 Atom63 themes are CSS skins over one semantic system. They change material character without changing component anatomy, behavior, or product structure.
@@ -41,12 +43,9 @@ The contracts are deliberately broader than a component name. A skin can make ra
 
 ## Shipped skins
 
-| ID | Character | Current behavior |
-|----|-----------|------------------|
-| `modern` | Restrained identity baseline. | Explicit tactile control and field shadows, quiet segmented plates, and a subtle specialized-surface rim. |
-| `aqua` | Translucent gel and specular depth. | Fixed blue surface cast, overlay-only pinstripes, blur, and separate light/dark paint. Primary actions still follow the brand axis. |
-| `retro` | Early-web / Windows 98 tactility. | Hard bevel stacks, stronger borders, and collapsed press shadows while luminance inherits from mode semantics. |
-| `terminal` | Monochrome CRT material. | Brand-derived phosphor glow, scanlines, control-level mono type, and separate light/dark surface and text paint. |
+Each theme is a set of levers turned: its paint, edges, depth, material, corners, type and focus. Its signature is the one or two levers that make it recognisable. The list below comes from each theme's `theme.json` in `packages/design/tokens/themes`, and `pnpm generate:design` fails when a theme sets a token under a lever its signature does not describe.
+
+<ThemeSignatures />
 
 `modern` is not the absence of a theme. Its material values live under `[data-a63-theme='modern']`, so runtimes stamp it explicitly.
 

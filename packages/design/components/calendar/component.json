@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "calendar",
   "intent": "Select an allowed calendar date while understanding its day, month, and current selection.",
+  "usage": {
+    "summary": "Calendar provides themed single, range, and multi-date selection through React DayPicker.",
+    "when": "Keep the selected value available outside the calendar when it is used in a form or popover.",
+    "related": ["input", "select", "popover"]
+  },
   "anatomy": {
     "root": {
       "role": "The calendar: one or more months, the navigation and the selection.",

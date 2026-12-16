@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "chat-approval",
   "intent": "Ask the person, inside an assistant reply, to allow or deny one action the assistant wants to take, say what it will do, and keep their answer in its place.",
+  "usage": {
+    "summary": "Asks the person to allow or deny one action an assistant wants to take, then shows their answer in its place.",
+    "when": "Render one inside the assistant reply for each tool call in `approval-requested` (@atom63/agent). Allow and Deny only call `onAllow` and `onDeny`: record the answer with `runtime.respondToApproval` and pass the new `status` back, and the result takes the buttons' place. Say what will change in the children: the files, the recipient, the amount.",
+    "related": ["chat-steps", "chat-message", "alert"]
+  },
   "anatomy": {
     "root": {
       "role": "A group named by its title, one boundary (the subtle border) around the request.",

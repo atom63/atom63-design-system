@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "portal-container",
   "intent": "Tell every popup inside a subtree where to render, such as a shadow root or an app window, so overlays stay inside the host that owns them.",
+  "usage": {
+    "summary": "Portal Container supplies a shared mount target to package overlays.",
+    "when": "Use it to keep overlays inside an application or window boundary; it does not manage focus.",
+    "related": ["popover", "dialog", "tooltip"]
+  },
   "anatomy": {
     "root": {
       "role": "The provider: it hands the container down to every popup inside it.",

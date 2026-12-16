@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "file-dropzone",
   "intent": "Take files dropped onto an area or chosen from the system picker, with the accepted kinds and limits said up front.",
+  "usage": {
+    "summary": "File Dropzone takes files dropped onto it or chosen from the system picker, with a title, a hint about accepted files and a dragging state.",
+    "when": "Use it where a person adds a photo, a document or several files; it filters drops by accept, reports accepted and rejected files, and keeps the native file input so keyboard and screen readers pick files the usual way. Pass orientation horizontal for a compact row in a form or side panel.",
+    "related": ["input", "field", "button"]
+  },
   "anatomy": {
     "root": {
       "role": "The zone: a dashed area that takes a drop and a press.",

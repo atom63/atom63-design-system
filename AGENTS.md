@@ -49,7 +49,7 @@ version for coding agents.
   `packages/ui-foundation/contracts`, the generated `*-contract.ts` or the component barrels by hand.
 - **Write design decisions in `packages/design`** (ADR 0010), the one code source of the design point
   of view. It holds the agent rules, the craft rubric and every component's spec (`component.json`:
-  anatomy, states, behaviour, outcomes, motion and contract), with a recipe (`recipe.json`, which
+  usage, anatomy, states, behaviour, outcomes, motion and contract), with a recipe (`recipe.json`, which
   generates the component's CSS with its `*.native.css`) for the components drawn from one, and the
   token sources (`tokens/`). Edit its JSON, then run
   `pnpm generate:design`; `pnpm check:generated` fails when a generated file differs from its source,

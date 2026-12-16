@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "toggle",
   "intent": "Select or deselect a compact option without leaving the current context.",
+  "usage": {
+    "summary": "Toggle is a pressed control for one independently persistent option.",
+    "when": "Expose pressed state with a clear label; use Button for one-shot actions.",
+    "related": ["toggle-group", "button", "checkbox"]
+  },
   "anatomy": {
     "root": {
       "role": "The pressable button: it takes the whole hit area and carries the fill that says on, and the focus ring.",

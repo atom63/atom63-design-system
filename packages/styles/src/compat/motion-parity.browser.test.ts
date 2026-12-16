@@ -2,7 +2,9 @@
  * Motion parity: a shadcn host that loads only compat/a63-from-shadcn.css moves exactly as the
  * full stylesheet does, at rest and under prefers-reduced-motion.
  *
- * The bridge writes its motion tokens as flat values, by hand. #740 found it missing a duration
+ * The bridge used to write its motion tokens as flat values, by hand; it now takes them from the
+ * foundation (packages/design/compat/a63-from-shadcn.json), and this test keeps holding it to
+ * that. #740 found it missing a duration
  * that Progress began to read; the reduced-motion block had drifted the same way, leaving
  * `--a63-motion-duration-normal` moving at 250ms where the full stylesheet stops it, and stopping
  * `--a63-motion-duration-fast`, which the full stylesheet keeps. This test resolves every motion

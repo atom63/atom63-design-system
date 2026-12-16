@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "layered-scene",
   "intent": "Compose a hero from a background plate, content and a cut-out foreground that overlaps the content, keeping the foreground purely decorative.",
+  "usage": {
+    "summary": "Layered Scene stacks a plate, a stage of product UI and an inert foreground cut-out so the interface sits inside the picture.",
+    "when": "Use Layered Scene for a landing or portfolio hero where live product UI floats on an ArtPlate and a cut-out of the scene passes in front of it.",
+    "related": ["art-plate", "frame", "card"]
+  },
   "anatomy": {
     "root": {
       "role": "The scene: it stacks the layers.",

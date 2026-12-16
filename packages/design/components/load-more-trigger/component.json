@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "load-more-trigger",
   "intent": "Load the next collection segment and communicate recovery or completion.",
+  "usage": {
+    "summary": "Load More Trigger is an observable sentinel row for incremental collection loading.",
+    "when": "Attach fetching to the forwarded ref and announce loading without turning the sentinel into a button.",
+    "related": ["scrollable-list", "spinner", "progress"]
+  },
   "anatomy": {
     "root": {
       "role": "The row at the end of a list that loads the next page and says how it went.",

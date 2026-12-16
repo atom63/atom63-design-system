@@ -10,10 +10,14 @@
  * Load this + `@atom63/ui-react/recipes.css` in a shadcn app to render DS
  * components with a clean, flat, shadcn-matching look. Import via
  * `@atom63/styles/compat/a63-from-shadcn`; NOT part of the default bundle.
+ *
+ * Generated from packages/design/compat/a63-from-shadcn.json by `pnpm generate:design`.
+ * Do not edit; change the source. A value taken from the foundation is resolved from the
+ * token manifest, so it follows the foundation.
  */
 
 :root {
-  /* ── Semantic surfaces / text / border (from shadcn) ─────────────────── */
+  /* Semantic surfaces / text / border (from shadcn) */
   --a63-surface-page: var(--background);
   --a63-surface-panel: var(--card);
   --a63-surface-overlay: var(--popover);
@@ -28,7 +32,7 @@
   --a63-border-control: var(--input);
   --a63-border-input: var(--input);
 
-  /* ── Action / status ─────────────────────────────────────────────────── */
+  /* Action / status */
   --a63-action-primary: var(--primary);
   --a63-action-primary-foreground: var(--primary-foreground);
   --a63-action-primary-hover: color-mix(in oklch, var(--primary) 90%, transparent);
@@ -45,12 +49,15 @@
   --a63-status-warning-foreground: white;
   --a63-status-danger: var(--destructive);
   --a63-status-danger-foreground: var(--destructive-foreground, white);
+
   /* How much of a status colour a status surface lays over its fill. */
   --a63-status-tint: 10%;
+
   /* How much of a status colour a status surface mixes into its subtle border. */
   --a63-status-edge: 35%;
+
   /* The mix scale: how much of a colour a mix takes, named by purpose (the foundation's
-     values; tone wash and ink wash rise in .dark below). */
+   values; tone wash and ink wash rise in .dark below). */
   --a63-mix-edge-faint: 20%;
   --a63-mix-edge-soft: 60%;
   --a63-mix-fill-quiet: 50%;
@@ -80,31 +87,32 @@
   --a63-text-danger: var(--destructive);
   --a63-text-success: var(--success, oklch(0.5 0.13 150));
   --a63-border-danger: var(--destructive);
+
   /* Chart series (the Chart recipe) from shadcn's chart palette. */
   --a63-chart-1: var(--chart-1);
   --a63-chart-2: var(--chart-2);
   --a63-chart-3: var(--chart-3);
   --a63-chart-4: var(--chart-4);
   --a63-chart-5: var(--chart-5);
-
   --a63-scrim: color-mix(in oklch, black 40%, transparent);
-  /* Shadow, media and on-media colors hold in every theme; same values as semantics.css. */
-  --a63-shadow-color: rgb(0 0 0);
-  --a63-media-stage: rgb(0 0 0);
-  --a63-media-scrim: rgb(0 0 0 / 0.7);
-  --a63-on-media-foreground: rgb(255 255 255);
-  --a63-on-media-surface: rgb(0 0 0 / 0.6);
-  --a63-on-media-surface-strong: rgb(0 0 0 / 0.7);
-  --a63-on-media-border: rgb(255 255 255 / 0.2);
-  --a63-on-media-ring: rgb(255 255 255 / 0.9);
-  --a63-on-media-veil: rgb(0 0 0 / 0.1);
-  --a63-on-media-veil-strong: rgb(0 0 0 / 0.2);
-  --a63-on-media-shadow: 0 1px 2px rgb(0 0 0 / 0.5);
-  --a63-on-media-shadow-strong: 0 2px 8px rgb(0 0 0 / 0.4);
-  --a63-on-category-foreground: rgb(255 255 255);
+
+  /* Shadow, media and on-media colors hold in every theme: the foundation's values. */
+  --a63-shadow-color: rgba(0, 0, 0, 1);
+  --a63-media-stage: rgba(0, 0, 0, 1);
+  --a63-media-scrim: rgba(0, 0, 0, 0.7);
+  --a63-on-media-foreground: rgba(255, 255, 255, 1);
+  --a63-on-media-surface: rgba(0, 0, 0, 0.6);
+  --a63-on-media-surface-strong: rgba(0, 0, 0, 0.7);
+  --a63-on-media-border: rgba(255, 255, 255, 0.2);
+  --a63-on-media-ring: rgba(255, 255, 255, 0.9);
+  --a63-on-media-veil: rgba(0, 0, 0, 0.1);
+  --a63-on-media-veil-strong: rgba(0, 0, 0, 0.2);
+  --a63-on-media-shadow: 0px 1px 2px rgba(0, 0, 0, 0.5);
+  --a63-on-media-shadow-strong: 0px 2px 8px rgba(0, 0, 0, 0.4);
+  --a63-on-category-foreground: rgba(255, 255, 255, 1);
   --a63-focus-ring: var(--ring);
 
-  /* ── Tactile archetype tokens → FLAT (shadcn has no bevel/gloss system) ── */
+  /* Tactile archetype tokens → FLAT (shadcn has no bevel/gloss system) */
   --a63-control-shadow: 0 0 #0000;
   --a63-control-shadow-active: 0 0 #0000;
   --a63-control-shadow-flat: 0 0 #0000;
@@ -119,7 +127,7 @@
   --a63-control-focus-ring-width: 2px;
   --a63-control-border-width: 1px;
 
-  /* ── Geometry / type ramp (fixed, standard-control values) ───────────── */
+  /* Geometry / type ramp (fixed, standard-control values) */
   --a63-radius-control: var(--radius, 0.5rem);
   --a63-control-radius: var(--radius, 0.5rem);
   --a63-control-gap: 0.5rem;
@@ -154,9 +162,9 @@
   --a63-safe-area-bottom: env(safe-area-inset-bottom, 0px);
   --a63-safe-area-left: env(safe-area-inset-left, 0px);
   --a63-viewport-height: 100vh;
+
   /* AppView scroll="document" keeps its bars above the page at the sticky layer. */
   --a63-layer-sticky: 20;
-
   --a63-space-unit: 0.25rem;
   --a63-space-0: 0;
   --a63-space-1: 0.25rem;
@@ -179,12 +187,12 @@
   --a63-brand-900: color-mix(in oklch, var(--primary) 46%, black);
   --a63-brand-950: color-mix(in oklch, var(--primary) 34%, black);
 
-  /* ── Every other token the ui-react recipes read without a fallback ───── *
-   * recipes.test.ts fails when a recipe reads an --a63-* token this file does
-   * not define. Colors derive from shadcn variables, so they follow the
-   * host's light and dark mode; scales copy the foundation's default values. */
+  /* Every other token the ui-react recipes read without a fallback: recipes.test.ts fails
+   when a recipe reads an --a63-* token this file does not define. Colors derive from
+   shadcn variables, so they follow the host's light and dark mode; scales take the
+   foundation's values.
 
-  /* Text, surface and selection roles. */
+   Text, surface and selection roles. */
   --a63-text-accent: var(--primary);
   --a63-surface-recessed: var(--muted);
   --a63-selected-background: var(--a63-surface-muted);
@@ -201,8 +209,8 @@
   --a63-skeleton-base: var(--a63-surface-muted);
   --a63-skeleton-highlight: color-mix(in oklch, var(--background) 60%, transparent);
 
-  /* Disabled and subtle action / status roles. Subtle foregrounds mix the hue
-     toward --foreground, so they darken in light mode and lighten in dark. */
+  /* Disabled and subtle action / status roles. Subtle foregrounds mix the hue toward
+   --foreground, so they darken in light mode and lighten in dark. */
   --a63-action-disabled-background: var(--a63-surface-muted);
   --a63-action-disabled-border: var(--a63-border-subtle);
   --a63-action-disabled-foreground: var(--muted-foreground);
@@ -232,11 +240,11 @@
     var(--foreground)
   );
 
-  /* Category palette: the foundation's 500 hues; -subtle washes and
-     -subtle-foreground text derive from them as above. */
+  /* Category palette: the foundation's 500 hues; -subtle washes and -subtle-foreground text
+   derive from them as above. */
   --a63-category-red: oklch(0.637 0.237 25.331);
   --a63-category-orange: oklch(0.705 0.213 47.604);
-  --a63-category-amber: rgb(243 159 0);
+  --a63-category-amber: rgba(243, 159, 0, 1);
   --a63-category-yellow: oklch(0.795 0.184 86.047);
   --a63-category-lime: oklch(0.768 0.233 130.85);
   --a63-category-green: oklch(0.723 0.219 149.579);
@@ -404,8 +412,11 @@
   --a63-row-padding-block-sm: var(--a63-space-3);
   --a63-row-padding-block-md: var(--a63-space-4);
   --a63-inset-row-min-size: calc(var(--a63-space-unit) * 13);
-  /* The inline padding between a page's content and the screen edge: 24px, the gutter of a PageTitle bar. */
+
+  /* The inline padding between a page's content and the screen edge: 24px, the gutter of a
+   PageTitle bar. */
   --a63-page-gutter: var(--a63-space-6);
+
   /* The spacing hierarchy, read by the Steps recipe. */
   --a63-spacing-tight: var(--a63-space-1);
   --a63-spacing-item: var(--a63-space-2);
@@ -416,15 +427,18 @@
   --a63-space-2_5: 0.625rem;
   --a63-space-3_5: 0.875rem;
   --a63-font-app: inherit;
+
   /* Body and subheadline: the row text of an Item (title and description). */
   --a63-type-body-font-size: 0.875rem;
   --a63-type-subhead-font-size: 0.8125rem;
   --a63-type-subhead-line-height: 1.25rem;
+
   /* Title 1: the value of a Stat. */
   --a63-type-title-1-font-size: 1.75rem;
   --a63-type-title-1-line-height: 2.25rem;
   --a63-type-title-1-font-weight: 400;
   --a63-type-title-1-font-weight-strong: 600;
+
   /* Headline and large title: the bar title and the large title of a PageTitle. */
   --a63-type-headline-font-size: 0.9375rem;
   --a63-type-headline-line-height: 1.4375rem;

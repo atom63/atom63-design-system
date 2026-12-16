@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "preview-card",
   "intent": "Preview what a link points to, in a rich card that opens while the link is hovered or focused, so the reader can decide whether to follow it.",
+  "usage": {
+    "summary": "Preview Card presents a rich linked-resource preview from a hover- or focusable trigger.",
+    "when": "Treat it as enhancement and keep the destination understandable without opening the preview.",
+    "related": ["hover-card", "card", "popover"]
+  },
   "anatomy": {
     "root": {
       "role": "The preview card: it holds whether the preview is open and ties the trigger to it.",

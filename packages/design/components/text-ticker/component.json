@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "text-ticker",
   "intent": "Fit a line of text that may be too long into one line: truncate it, or let it scroll past when hovered or on its own, with a way to pause.",
+  "usage": {
+    "summary": "Text Ticker truncates text and can reveal overflow with a measured marquee.",
+    "when": "Keep the full text accessible elsewhere and avoid autoplay for essential reading.",
+    "related": ["marquee", "tooltip"]
+  },
   "anatomy": {
     "root": {
       "role": "The line: it measures whether its text fits.",

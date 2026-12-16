@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "chat-typing-indicator",
   "intent": "Say that the assistant is working before its reply has any text: three pulsing dots, read once as a polite status.",
+  "usage": {
+    "summary": "ChatTypingIndicator shows three pulsing dots while an assistant is preparing its reply, and announces it politely.",
+    "when": "Show it in place of the assistant's message until the first text arrives, then replace it with the ChatMessage.",
+    "related": ["spinner", "skeleton"]
+  },
   "anatomy": {
     "root": {
       "role": "A polite status that carries the label as text.",
