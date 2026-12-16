@@ -54,8 +54,5 @@
   "hand-written-stylesheet | packages/widgets/src/primitives/widget-text.css | stylesheet": 1,
   "hand-written-stylesheet | packages/widgets/src/runtime/widget-runtime.css | stylesheet": 1,
   "hand-written-stylesheet | packages/widgets/src/state/widget-state-feedback.css | stylesheet": 1,
-  "hand-written-stylesheet | packages/widgets/src/tailwind.css | stylesheet": 1,
-  "token-definition | apps/docs/src/styles/index.css | --a63-menu-label-foreground: color-mix( in oklch, var(--a63-text-secondary) 90%, var(--a63-surface-overlay) )": 1,
-  "token-definition | packages/mdx/src/styles/base.css | --a63-surface-shadow: none": 1,
-  "token-definition | packages/ui-react/src/components/drawer/drawer.css | --a63-drawer-viewport-gutter: var(--a63-drawer-gutter, 6rem)": 1
+  "hand-written-stylesheet | packages/widgets/src/tailwind.css | stylesheet": 1
 }

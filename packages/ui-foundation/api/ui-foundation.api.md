@@ -3436,7 +3436,7 @@ export const frameContract: {
     defaultBorder: "off";
     variants: readonly ["muted-background", "muted-card"];
     trays: readonly ["muted", "card", "background"];
-    panelSurfaces: readonly ["background", "card", "muted"];
+    panelSurfaces: readonly ["background", "card", "muted", "none"];
     borders: readonly ["off", "subtle", "strong"];
     slots: readonly ["frame", "frame-panel", "frame-panel-header", "frame-panel-title", "frame-panel-description", "frame-panel-footer"];
     states: readonly ["rest", "border-off", "border-subtle", "border-strong"];
@@ -3457,7 +3457,7 @@ export const frameContract: {
 export type FramePanelSurface = (typeof framePanelSurfaces)[number];
 
 // @public (undocumented)
-export const framePanelSurfaces: readonly ["background", "card", "muted"];
+export const framePanelSurfaces: readonly ["background", "card", "muted", "none"];
 
 // @public
 export const framePresets: {

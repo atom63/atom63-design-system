@@ -45,7 +45,7 @@ export function NoticeBlock(props: NoticeBlockProps) {
             </MdxFrameTitle>
           ) : null}
         </MdxFrameHeader>
-        <MdxFramePanel className="mdx-frame-panel-flat">
+        <MdxFramePanel surface="none">
           <div className="mdx-insight-body max-w-prose text-base leading-relaxed text-pretty [&_p]:mt-3 [&_strong]:font-semibold [&>*:first-child]:mt-0 [&>*:last-child]:mb-0">
             {body}
           </div>
