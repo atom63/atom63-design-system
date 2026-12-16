@@ -2970,6 +2970,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/table.browser.test.ts › Table golden cells match Chromium"
+        },
         "outcomes": {
           "sorts-from-its-heads": "tested",
           "marks-a-selected-row": "tested",
@@ -2979,6 +2983,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "sorts-from-its-heads": "untested",
           "marks-a-selected-row": "untested",

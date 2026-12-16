@@ -40,7 +40,6 @@
   "hand-written-stylesheet | packages/ui-react/src/components/sheet/sheet.css | stylesheet": 1,
   "hand-written-stylesheet | packages/ui-react/src/components/sidebar-nav-tree/sidebar-nav-tree.css | stylesheet": 1,
   "hand-written-stylesheet | packages/ui-react/src/components/sidebar/sidebar.css | stylesheet": 1,
-  "hand-written-stylesheet | packages/ui-react/src/components/table/table.css | stylesheet": 1,
   "hand-written-stylesheet | packages/ui-react/src/components/text-ticker/text-ticker.css | stylesheet": 1,
   "hand-written-stylesheet | packages/ui-react/src/media/image.css | stylesheet": 1,
   "hand-written-stylesheet | packages/ui-react/src/media/media-lightbox/media-lightbox.css | stylesheet": 1,

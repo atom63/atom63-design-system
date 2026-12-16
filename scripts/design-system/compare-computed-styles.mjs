@@ -3495,6 +3495,54 @@ const COMPONENTS = {
     },
   },
 
+  table: {
+    contract: 'packages/ui-foundation/contracts/components/table.json',
+    markup({ size, variant, tone, framed, state }) {
+      const hovered = state === 'hover' ? 'data-compare-target=""' : ''
+      const table = `<div class="a63-Table-container" data-slot="table-container" data-size="${size}" data-variant="${variant}" data-tone="${tone}"><table class="a63-Table" data-slot="table"><caption class="a63-Table-caption" data-slot="table-caption">Invoices</caption><thead class="a63-Table-header" data-slot="table-header"><tr class="a63-Table-row" data-slot="table-row"><th class="a63-Table-head" data-slot="table-head" data-sticky="start">Invoice</th><th class="a63-Table-head" data-slot="table-head" data-wrap="">Description</th><th class="a63-Table-head" data-slot="table-head" data-align="end">Amount</th><th class="a63-Table-head" data-slot="table-head"><span role="checkbox" aria-checked="false" aria-label="All"></span></th></tr></thead><tbody class="a63-Table-body" data-slot="table-body"><tr class="a63-Table-row" data-slot="table-row" ${hovered}><td class="a63-Table-cell" data-slot="table-cell" data-sticky="start" data-emphasis="strong">INV001</td><td class="a63-Table-cell" data-slot="table-cell" data-wrap="">Annual subscription with support</td><td class="a63-Table-cell" data-slot="table-cell" data-align="end">$250.00</td><td class="a63-Table-cell" data-slot="table-cell"><span role="checkbox" aria-checked="false" aria-label="Row"></span></td></tr><tr class="a63-Table-row" data-slot="table-row" data-state="selected"><td class="a63-Table-cell" data-slot="table-cell" data-sticky="start">INV002</td><td class="a63-Table-cell" data-slot="table-cell" data-emphasis="muted">Pending</td><td class="a63-Table-cell" data-slot="table-cell" data-align="end">$150.00</td><td class="a63-Table-cell" data-slot="table-cell"></td></tr><tr class="a63-Table-row" data-slot="table-row"><td class="a63-Table-cell" data-slot="table-cell">INV003</td><td class="a63-Table-cell" data-slot="table-cell">Paid</td><td class="a63-Table-cell" data-slot="table-cell" data-align="end">$350.00</td><td class="a63-Table-cell" data-slot="table-cell"></td></tr></tbody><tfoot class="a63-Table-footer" data-slot="table-footer"><tr class="a63-Table-row" data-slot="table-row"><td class="a63-Table-cell" data-slot="table-cell">Total</td><td class="a63-Table-cell" data-slot="table-cell"></td><td class="a63-Table-cell" data-slot="table-cell" data-align="end">$750.00</td><td class="a63-Table-cell" data-slot="table-cell"></td></tr></tfoot></table></div>`
+      return `<div style="width:420px">${framed ? `<div data-slot="frame">${table}</div>` : table}</div>`
+    },
+    parts: [
+      ['.a63-Table-container', null],
+      ['.a63-Table', null],
+      ['.a63-Table-caption', null],
+      ['.a63-Table-header .a63-Table-row', null],
+      ['.a63-Table-header .a63-Table-head', null],
+      ['.a63-Table-header .a63-Table-head[data-wrap]', null],
+      ['.a63-Table-header .a63-Table-head[data-align]', null],
+      ['.a63-Table-header .a63-Table-head:last-child', null],
+      ['.a63-Table-body .a63-Table-row:nth-child(1)', null],
+      ['.a63-Table-body .a63-Table-row:nth-child(1) > .a63-Table-cell:nth-child(1)', null],
+      ['.a63-Table-body .a63-Table-row:nth-child(1) > .a63-Table-cell:nth-child(2)', null],
+      ['.a63-Table-body .a63-Table-row:nth-child(1) > .a63-Table-cell:nth-child(4)', null],
+      ['.a63-Table-body .a63-Table-row:nth-child(2)', null],
+      ['.a63-Table-body .a63-Table-row:nth-child(2) > .a63-Table-cell:nth-child(1)', null],
+      ['.a63-Table-body .a63-Table-row:nth-child(2) > .a63-Table-cell:nth-child(2)', null],
+      ['.a63-Table-body .a63-Table-row:nth-child(3)', null],
+      ['.a63-Table-body .a63-Table-row:nth-child(3) > .a63-Table-cell:nth-child(3)', null],
+      ['.a63-Table-footer', null],
+      ['.a63-Table-footer .a63-Table-row', null],
+      ['.a63-Table-footer .a63-Table-cell', null],
+    ],
+    target: '[data-compare-target]',
+    forced: { hover: ['hover'] },
+    /** Every size, variant and tone, at rest and with a body row under the pointer, bare and in a Frame; in every look. */
+    cases(lists) {
+      const values = list => (Array.isArray(list) ? list : list.values)
+      const list = []
+      for (const size of values(lists.sizes))
+        for (const variant of values(lists.variants))
+          for (const tone of values(lists.tones))
+            for (const framed of [false, true])
+              for (const state of ['rest', 'hover'])
+                list.push({ size, variant, tone, framed, state })
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      return out
+    },
+  },
+
   toolbar: {
     contract: 'packages/ui-foundation/contracts/components/toolbar.json',
     markup({ orientation }) {
