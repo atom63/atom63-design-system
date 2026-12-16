@@ -181,7 +181,8 @@
   [data-slot='autocomplete-clear'] {
   inset-inline-end: calc(0.125rem + var(--autocomplete-adornment-size));
 }
-.a63-Autocomplete-adornment:hover {
+/* A disabled trigger or clear button (a disabled field's) stays at rest under the pointer. */
+.a63-Autocomplete-adornment:hover:not(:disabled, [data-disabled]) {
   opacity: 1;
 }
 .a63-Autocomplete-adornment svg {
