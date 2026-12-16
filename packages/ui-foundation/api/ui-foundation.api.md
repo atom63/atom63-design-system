@@ -1772,7 +1772,7 @@ export const checkboxContract: {
     defaultSize: "md";
     defaultIndicator: "visible";
     sizes: readonly ["sm", "md"];
-    states: readonly ["unchecked", "checked", "indeterminate", "disabled", "invalid"];
+    states: readonly ["unchecked", "checked", "indeterminate", "focus-visible", "disabled", "invalid"];
     slots: readonly ["checkbox-group", "checkbox", "checkbox-indicator"];
     visualArchetypes: readonly ["choice"];
     indicators: readonly ["visible", "hidden"];
@@ -1803,7 +1803,7 @@ export const checkboxSlots: readonly ["checkbox-group", "checkbox", "checkbox-in
 export type CheckboxState = (typeof checkboxStates)[number];
 
 // @public (undocumented)
-export const checkboxStates: readonly ["unchecked", "checked", "indeterminate", "disabled", "invalid"];
+export const checkboxStates: readonly ["unchecked", "checked", "indeterminate", "focus-visible", "disabled", "invalid"];
 
 // @public (undocumented)
 export type CheckboxVisualArchetype = (typeof checkboxVisualArchetypes)[number];
@@ -4187,7 +4187,7 @@ export interface MenubarContract {
 // @public (undocumented)
 export const menubarContract: {
     slots: readonly ["menubar", "menubar-menu", "menubar-group", "menubar-portal", "menubar-trigger", "menubar-content", "menubar-item", "menubar-checkbox-item", "menubar-radio-group", "menubar-radio-item", "menubar-item-indicator", "menubar-label", "menubar-separator", "menubar-shortcut", "menubar-sub", "menubar-sub-trigger", "menubar-sub-content"];
-    states: readonly ["closed", "open", "highlighted", "disabled", "selected"];
+    states: readonly ["closed", "open", "hover", "focus-visible", "highlighted", "disabled", "selected"];
     visualArchetypes: readonly ["surface", "trigger", "menu", "overlay"];
 };
 
@@ -4201,7 +4201,7 @@ export const menubarSlots: readonly ["menubar", "menubar-menu", "menubar-group",
 export type MenubarState = (typeof menubarStates)[number];
 
 // @public (undocumented)
-export const menubarStates: readonly ["closed", "open", "highlighted", "disabled", "selected"];
+export const menubarStates: readonly ["closed", "open", "hover", "focus-visible", "highlighted", "disabled", "selected"];
 
 // @public (undocumented)
 export type MenubarVisualArchetype = (typeof menubarVisualArchetypes)[number];
