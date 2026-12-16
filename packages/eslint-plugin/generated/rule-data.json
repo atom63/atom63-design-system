@@ -325,6 +325,8 @@
     "--a63-on-category-foreground",
     "--a63-on-media-border",
     "--a63-on-media-foreground",
+    "--a63-on-media-muted-blend",
+    "--a63-on-media-muted-foreground",
     "--a63-on-media-ring",
     "--a63-on-media-shadow",
     "--a63-on-media-shadow-strong",
@@ -610,6 +612,7 @@
     "--a63-weather-condition-start",
     "--a63-weather-divider-color",
     "--a63-weather-foreground",
+    "--a63-weather-muted-blend",
     "--a63-weather-muted-foreground",
     "--a63-weather-shadow",
     "--a63-weather-text-shadow",
@@ -2618,6 +2621,13 @@
     "--a63-on-media-foreground": {
       "tier": "public"
     },
+    "--a63-on-media-muted-blend": {
+      "tier": "public",
+      "readOnly": true
+    },
+    "--a63-on-media-muted-foreground": {
+      "tier": "public"
+    },
     "--a63-on-media-ring": {
       "tier": "public"
     },
@@ -3495,6 +3505,10 @@
       "readOnly": true
     },
     "--a63-weather-foreground": {
+      "tier": "public",
+      "readOnly": true
+    },
+    "--a63-weather-muted-blend": {
       "tier": "public",
       "readOnly": true
     },
@@ -6097,6 +6111,7 @@
     "--color-warning-500": "--a63-category-amber",
     "--color-white-100": "--a63-on-category-foreground",
     "--color-white-20": "--a63-on-media-border",
+    "--color-white-60": "--a63-on-media-muted-foreground",
     "--color-white-90": "--a63-on-media-ring",
     "--color-yellow-500": "--a63-category-yellow",
     "--color-zinc-500": "--a63-category-zinc",

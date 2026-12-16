@@ -41,7 +41,7 @@ export const themeLevers = [
     id: 'paint',
     name: 'Paint',
     description:
-      'Fills and text colours the theme sets itself rather than taking from the semantics.',
+      'Fills and text colours the theme sets itself rather than taking from the semantics, and how muted text blends with its fill.',
   },
 ] as const
 
@@ -103,7 +103,7 @@ export const themeRegistry = [
       {
         lever: 'paint',
         note: 'Its own page and panel greys in each mode, with menus and segments on lighter fills.',
-        tokens: 16,
+        tokens: 17,
       },
       {
         lever: 'edge',
@@ -148,7 +148,7 @@ export const themeRegistry = [
       {
         lever: 'paint',
         note: 'Segmented controls on the panel fill with a muted selected segment, and weather on the brand colour.',
-        tokens: 11,
+        tokens: 12,
       },
       {
         lever: 'material',
@@ -184,7 +184,7 @@ export const themeRegistry = [
       {
         lever: 'paint',
         note: 'Text and fills take the brand colour on its own dark or light page, like phosphor on a screen.',
-        tokens: 23,
+        tokens: 24,
       },
       {
         lever: 'depth',

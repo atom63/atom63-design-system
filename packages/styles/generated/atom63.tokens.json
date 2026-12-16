@@ -57,6 +57,7 @@
     "packages/styles/src/tokens/panel.native.css",
     "packages/styles/src/tokens/radius.css",
     "packages/styles/src/tokens/semantics.css",
+    "packages/styles/src/tokens/semantics.native.css",
     "packages/styles/src/tokens/space.css",
     "packages/styles/src/tokens/surface.css",
     "packages/styles/src/tokens/theme-scope.css",
@@ -64,10 +65,10 @@
     "packages/styles/src/tokens/type-scale.css"
   ],
   "summary": {
-    "sourceFiles": 60,
-    "declarations": 2886,
-    "uniqueCssVariables": 1421,
-    "publicCssVariables": 214
+    "sourceFiles": 61,
+    "declarations": 2895,
+    "uniqueCssVariables": 1424,
+    "publicCssVariables": 217
   },
   "publicTier": {
     "--a63-action-danger": {
@@ -686,6 +687,15 @@
       "group": "media",
       "description": "Text and icons drawn over a photo or video."
     },
+    "--a63-on-media-muted-blend": {
+      "group": "media",
+      "description": "The mix-blend-mode for --a63-on-media-muted-foreground: plus-lighter, normal under forced colors. The ground must sit in the same stacking context (`isolation: isolate` on it).",
+      "readOnly": true
+    },
+    "--a63-on-media-muted-foreground": {
+      "group": "media",
+      "description": "Secondary text over media, on a scrim, veil or --a63-on-media-surface. Draw it with `mix-blend-mode: var(--a63-on-media-muted-blend)` so it keeps the picture's hue instead of turning grey."
+    },
     "--a63-on-media-ring": {
       "group": "media",
       "description": "The focus outline over media."
@@ -961,9 +971,14 @@
       "description": "Text and icons on a weather face, which keeps its own condition fill.",
       "readOnly": true
     },
+    "--a63-weather-muted-blend": {
+      "group": "widget",
+      "description": "The mix-blend-mode for --a63-weather-muted-foreground: plus-lighter, so the line keeps the condition's hue; normal where the theme gives weather text a dark shadow or an opaque ink, and under forced colors.",
+      "readOnly": true
+    },
     "--a63-weather-muted-foreground": {
       "group": "widget",
-      "description": "Secondary text on a weather face.",
+      "description": "Secondary text on a weather face. Draw it with `mix-blend-mode: var(--a63-weather-muted-blend)`.",
       "readOnly": true
     },
     "--a63-weather-text-shadow": {
@@ -12900,6 +12915,44 @@
       "scope": ":root"
     },
     {
+      "name": "a63-on-media-muted-blend",
+      "cssVar": "--a63-on-media-muted-blend",
+      "type": "string",
+      "value": "plus-lighter",
+      "sourceFile": "packages/styles/src/tokens/semantics.native.css",
+      "source": "packages/design/tokens/semantics.native.css",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "scope": ":root"
+    },
+    {
+      "name": "a63-on-media-muted-blend",
+      "cssVar": "--a63-on-media-muted-blend",
+      "type": "string",
+      "value": "normal",
+      "sourceFile": "packages/styles/src/tokens/semantics.native.css",
+      "source": "packages/design/tokens/semantics.native.css",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "scope": ":root, [data-a63-theme]",
+      "conditions": ["@media (forced-colors: active)"]
+    },
+    {
+      "name": "a63-on-media-muted-foreground",
+      "cssVar": "--a63-on-media-muted-foreground",
+      "type": "color",
+      "value": "var(--color-white-60)",
+      "sourceFile": "packages/styles/src/tokens/semantics.css",
+      "source": "packages/design/tokens/semantics.resolver.json#/sets/base",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--color-white-60"],
+      "scope": ":root"
+    },
+    {
       "name": "a63-on-media-ring",
       "cssVar": "--a63-on-media-ring",
       "type": "color",
@@ -22793,15 +22846,89 @@
       "scope": ":where([data-a63-theme])"
     },
     {
+      "name": "a63-weather-muted-blend",
+      "cssVar": "--a63-weather-muted-blend",
+      "type": "string",
+      "value": "plus-lighter",
+      "sourceFile": "packages/styles/src/contracts/widget.native.css",
+      "source": "packages/design/tokens/contracts/widget.native.css",
+      "layer": "contract",
+      "lifecycle": "stable",
+      "tier": "public",
+      "scope": ":root"
+    },
+    {
+      "name": "a63-weather-muted-blend",
+      "cssVar": "--a63-weather-muted-blend",
+      "type": "string",
+      "value": "normal",
+      "sourceFile": "packages/styles/src/contracts/widget.native.css",
+      "source": "packages/design/tokens/contracts/widget.native.css",
+      "layer": "contract",
+      "lifecycle": "stable",
+      "tier": "public",
+      "scope": ":root, [data-a63-theme]",
+      "conditions": ["@media (forced-colors: active)"]
+    },
+    {
+      "name": "a63-weather-muted-blend",
+      "cssVar": "--a63-weather-muted-blend",
+      "type": "string",
+      "value": "normal",
+      "sourceFile": "packages/styles/src/themes/aqua.native.css",
+      "source": "packages/design/tokens/themes/aqua/theme.native.css",
+      "layer": "theme",
+      "lifecycle": "stable",
+      "tier": "public",
+      "scope": "[data-a63-theme='aqua']"
+    },
+    {
+      "name": "a63-weather-muted-blend",
+      "cssVar": "--a63-weather-muted-blend",
+      "type": "string",
+      "value": "normal",
+      "sourceFile": "packages/styles/src/themes/retro.native.css",
+      "source": "packages/design/tokens/themes/retro/theme.native.css",
+      "layer": "theme",
+      "lifecycle": "stable",
+      "tier": "public",
+      "scope": "[data-a63-theme='retro']"
+    },
+    {
+      "name": "a63-weather-muted-blend",
+      "cssVar": "--a63-weather-muted-blend",
+      "type": "string",
+      "value": "normal",
+      "sourceFile": "packages/styles/src/themes/terminal.native.css",
+      "source": "packages/design/tokens/themes/terminal/theme.native.css",
+      "layer": "theme",
+      "lifecycle": "stable",
+      "tier": "public",
+      "scope": "[data-a63-theme='terminal']"
+    },
+    {
+      "name": "a63-weather-muted-blend",
+      "cssVar": "--a63-weather-muted-blend",
+      "type": "string",
+      "value": "plus-lighter",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "source": "packages/design/tokens/theme-scope.resolver.json#/sets/theme-scope",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "scope": ":where([data-a63-theme])"
+    },
+    {
       "name": "a63-weather-muted-foreground",
       "cssVar": "--a63-weather-muted-foreground",
       "type": "color",
-      "value": "rgb(255 255 255 / 0.7)",
+      "value": "var(--color-white-60)",
       "sourceFile": "packages/styles/src/contracts/widget.css",
       "source": "packages/design/tokens/contracts/widget.resolver.json#/sets/01-root",
       "layer": "contract",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-white-60"],
       "scope": ":root"
     },
     {
@@ -22901,24 +23028,26 @@
       "name": "a63-weather-muted-foreground",
       "cssVar": "--a63-weather-muted-foreground",
       "type": "color",
-      "value": "rgb(255 255 255 / 0.7)",
+      "value": "var(--color-white-60)",
       "sourceFile": "packages/styles/src/tokens/theme-scope.css",
       "source": "packages/design/tokens/theme-scope.resolver.json#/sets/color-scope",
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-white-60"],
       "scope": ":where([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode])"
     },
     {
       "name": "a63-weather-muted-foreground",
       "cssVar": "--a63-weather-muted-foreground",
       "type": "color",
-      "value": "rgb(255 255 255 / 0.7)",
+      "value": "var(--color-white-60)",
       "sourceFile": "packages/styles/src/tokens/theme-scope.css",
       "source": "packages/design/tokens/theme-scope.resolver.json#/sets/theme-scope",
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
+      "aliases": ["--color-white-60"],
       "scope": ":where([data-a63-theme])"
     },
     {

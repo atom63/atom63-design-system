@@ -179,9 +179,12 @@ const UNPAIRED: Record<string, string> = {
     'the close caption button on --a63-os-caption-close-hover-background (--a63-action-danger, paired as action-danger)',
   '--a63-on-media-foreground':
     'photos and video (media tokens; contrast.browser.test.ts checks the brand fade)',
+  '--a63-on-media-muted-foreground':
+    'a scrim, veil or on-media surface over a picture, drawn with plus-lighter (muted-blend.browser.test.ts)',
   '--a63-segment-hover-foreground': 'a hovered segment on the segment track (a recipe pair)',
   '--a63-weather-foreground': 'the weather widget gradient image',
-  '--a63-weather-muted-foreground': 'the weather widget gradient image',
+  '--a63-weather-muted-foreground':
+    'the weather widget gradient image, drawn with plus-lighter (muted-blend.browser.test.ts checks every tone)',
   '--a63-widget-foreground': 'the widget card background image or colour',
 }
 

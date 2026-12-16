@@ -90,6 +90,7 @@ export const SEMANTIC_COLORS = [
   { name: 'media-stage', variable: '--a63-media-stage' },
   { name: 'media-scrim', variable: '--a63-media-scrim' },
   { name: 'on-media-fg', variable: '--a63-on-media-foreground' },
+  { name: 'on-media-muted-fg', variable: '--a63-on-media-muted-foreground' },
   { name: 'on-media-surface', variable: '--a63-on-media-surface' },
   { name: 'on-media-strong', variable: '--a63-on-media-surface-strong' },
   { name: 'on-media-border', variable: '--a63-on-media-border' },

@@ -69,7 +69,8 @@
     /* Weather defaults preserve live condition color in the neutral theme. */
     --a63-weather-background-color: transparent;
     --a63-weather-foreground: white;
-    --a63-weather-muted-foreground: rgb(255 255 255 / 0.7);
+    /* Secondary text on the condition face, drawn with mix-blend-mode: var(--a63-weather-muted-blend). Plus-lighter adds 60% white to the sky instead of mixing 70% white into it, so the line keeps the condition's hue and reads no lower than the old grey on any tone. A theme that sets a dark --a63-weather-text-shadow or an opaque ink draws it with the normal blend and its own value. */
+    --a63-weather-muted-foreground: var(--color-white-60);
     --a63-weather-divider-color: rgb(255 255 255 / 0.2);
     --a63-weather-text-shadow: none;
     --a63-weather-border-color: transparent;
