@@ -19,6 +19,10 @@
           "file": "packages/styles/src/recipe-cells/pagination.browser.test.ts",
           "name": "Pagination golden cells match Chromium"
         },
+        "chat-attachment": {
+          "file": "packages/styles/src/recipe-cells/chat-attachment.browser.test.ts",
+          "name": "ChatAttachment golden cells match Chromium"
+        },
         "radio": {
           "file": "packages/styles/src/recipe-cells/radio.browser.test.ts",
           "name": "Radio golden cells match Chromium"

@@ -3077,6 +3077,48 @@ const COMPONENTS = {
     },
   },
 
+  'chat-attachment': {
+    contract: 'packages/ui-foundation/contracts/components/chat-attachment.json',
+    markup({ removable, busy, image }) {
+      const preview = busy
+        ? '<span class="a63-Spinner" data-slot="spinner" role="status"></span>'
+        : image
+          ? '<img alt="" class="a63-ChatAttachment-image" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">'
+          : '<svg viewBox="0 0 24 24" aria-hidden="true"></svg>'
+      const remove = removable
+        ? '<button type="button" class="a63-Button a63-ChatAttachment-remove" data-slot="chat-attachment-remove" data-variant="ghost" data-tone="muted" data-size="icon-xs" aria-label="Remove report.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"></svg></button>'
+        : ''
+      return `<ul class="a63-ChatAttachments" data-slot="chat-attachments" style="width:320px"><li class="a63-ChatAttachment" data-slot="chat-attachment" ${removable ? 'data-removable=""' : ''} ${busy ? 'aria-busy="true"' : ''}><span aria-hidden="true" class="a63-ChatAttachment-preview" data-slot="chat-attachment-preview">${preview}</span><span class="a63-ChatAttachment-body"><span class="a63-ChatAttachment-name" data-slot="chat-attachment-name" title="A very long report name that does not fit.pdf">A very long report name that does not fit.pdf</span><span class="a63-ChatAttachment-description" data-slot="chat-attachment-description">PDF</span></span>${remove}</li><li class="a63-ChatAttachment" data-slot="chat-attachment"><span aria-hidden="true" class="a63-ChatAttachment-preview" data-slot="chat-attachment-preview"><svg viewBox="0 0 24 24" aria-hidden="true"></svg></span><span class="a63-ChatAttachment-body"><span class="a63-ChatAttachment-name" data-slot="chat-attachment-name">a.png</span><span class="a63-ChatAttachment-description" data-slot="chat-attachment-description">PNG</span></span></li></ul>`
+    },
+    parts: [
+      ['.a63-ChatAttachments', null],
+      ['.a63-ChatAttachment', null],
+      ['.a63-ChatAttachment-preview', null],
+      ['.a63-ChatAttachment-preview > *', null],
+      ['.a63-ChatAttachment-body', null],
+      ['.a63-ChatAttachment-name', null],
+      ['.a63-ChatAttachment-description', null],
+      ['.a63-ChatAttachment-remove', null],
+    ],
+    forced: {},
+    /** A file, a picture and a busy file, each removable or not; in every look. */
+    cases() {
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks)
+        for (const removable of [false, true])
+          for (const kind of ['file', 'image', 'busy'])
+            out.push({
+              removable,
+              busy: kind === 'busy',
+              image: kind === 'image',
+              state: 'rest',
+              ...look,
+            })
+      return out
+    },
+  },
+
   toolbar: {
     contract: 'packages/ui-foundation/contracts/components/toolbar.json',
     markup({ orientation }) {

@@ -577,6 +577,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/chat-attachment.browser.test.ts › ChatAttachment golden cells match Chromium"
+        },
         "outcomes": {
           "previews-or-names-the-type": "tested",
           "busy-is-announced": "tested",
@@ -586,6 +590,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "previews-or-names-the-type": "untested",
           "busy-is-announced": "untested",
