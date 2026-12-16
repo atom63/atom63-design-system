@@ -30,6 +30,7 @@ export const comboboxStates = [
   'open',
   'highlighted',
   'selected',
+  'focus-visible',
   'hover',
   'disabled',
   'empty',

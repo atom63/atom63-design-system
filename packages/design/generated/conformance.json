@@ -893,6 +893,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/combobox.browser.test.ts › Combobox golden cells match Chromium"
+        },
         "outcomes": {
           "filters-as-you-type": "tested",
           "says-when-nothing-matches": "tested",
@@ -910,6 +914,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "filters-as-you-type": "untested",
           "says-when-nothing-matches": "untested",

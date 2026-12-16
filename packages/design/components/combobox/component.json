@@ -35,6 +35,10 @@
       "role": "The button on a chip that takes its value out.",
       "presence": "optional"
     },
+    "chip-remove-icon": {
+      "role": "The cross inside the remove button, a little smaller than it.",
+      "presence": "optional"
+    },
     "positioner": {
       "role": "Places the list below the field and keeps it on screen.",
       "presence": "state",
@@ -85,24 +89,29 @@
       "empty",
       "highlighted",
       "selected",
+      "focus-visible",
       "hover",
+      "clearable",
       "open",
       "closed"
     ],
     "values": {
-      "closed": {
-        "description": "Only the field shows, with the chosen value or chips.",
-        "drawn": "base",
-        "required": true
-      },
-      "open": {
-        "description": "The list shows below the field.",
+      "disabled": {
+        "description": "The field takes no input; drawn quieter.",
         "drawn": "recipe",
         "required": true
+      },
+      "invalid": {
+        "description": "The value fails the form's rule; the field takes the danger edge.",
+        "drawn": "recipe"
+      },
+      "empty": {
+        "description": "Nothing matches the query; the list says so.",
+        "drawn": "structure"
       },
       "highlighted": {
-        "description": "The item under the pointer or the arrow keys, drawn with the menu highlight fill.",
-        "drawn": "recipe",
+        "description": "The item under the pointer or the arrow keys: the row is a Menu row, which draws it with the menu highlight fill.",
+        "drawn": "structure",
         "required": true
       },
       "selected": {
@@ -110,22 +119,29 @@
         "drawn": "structure",
         "required": true
       },
-      "hover": {
-        "description": "The pointer is over the field, the trigger or the clear button.",
-        "drawn": "recipe"
-      },
-      "disabled": {
-        "description": "The field takes no input; drawn quieter.",
+      "focus-visible": {
+        "description": "The text box has keyboard focus, which the frame draws as the single-value field draws its own focus edge and ring; a chip the arrow keys moved to draws the ring itself.",
         "drawn": "recipe",
         "required": true
       },
-      "empty": {
-        "description": "Nothing matches the query; the list says so.",
-        "drawn": "structure"
-      },
-      "invalid": {
-        "description": "The value fails the form's rule; the field takes the danger edge.",
+      "hover": {
+        "description": "The pointer is over the field (its edge leans toward the ink), the trigger, the clear button or a chip’s remove button (full ink).",
         "drawn": "recipe"
+      },
+      "clearable": {
+        "description": "The caller shows a clear button beside the trigger (showClear), so the end of the field keeps room for both.",
+        "drawn": "recipe",
+        "external": true
+      },
+      "open": {
+        "description": "The list shows below the field, on the popup plate.",
+        "drawn": "structure",
+        "required": true
+      },
+      "closed": {
+        "description": "Only the field shows, with the chosen value or chips.",
+        "drawn": "base",
+        "required": true
       }
     }
   },
@@ -326,6 +342,7 @@
         "open",
         "highlighted",
         "selected",
+        "focus-visible",
         "hover",
         "disabled",
         "empty",

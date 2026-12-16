@@ -1398,6 +1398,63 @@ const COMPONENTS = {
       return out
     },
   },
+  combobox: {
+    contract: 'packages/ui-foundation/contracts/components/combobox.json',
+    markup({ size, invalid, disabled, clear }) {
+      const marks = [
+        `data-size="${size}"`,
+        invalid ? 'data-invalid=""' : '',
+        disabled ? 'data-disabled=""' : '',
+      ]
+        .filter(Boolean)
+        .join(' ')
+      const svg = '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"></svg>'
+      const chip = `<span class="a63-Badge a63-Combobox-chip" data-slot="combobox-chip" data-variant="muted" tabindex="-1">Apple<button type="button" class="a63-Combobox-chip-remove" data-slot="combobox-chip-remove" aria-label="Remove Apple" tabindex="-1">${svg}</button></span>`
+      const end = `<button type="button" class="a63-Autocomplete-adornment" data-slot="combobox-trigger" aria-label="Show options">${svg}</button>${clear ? `<button type="button" class="a63-Autocomplete-adornment" data-slot="combobox-clear" aria-label="Clear">${svg}</button>` : ''}`
+      return `<div class="a63-Combobox-chips" data-slot="combobox-chips" ${marks}><div class="a63-Combobox-chips-list">${chip}<input class="a63-Combobox-chips-input" data-slot="combobox-input" aria-label="Fruits" placeholder="Add" ${disabled ? 'disabled' : ''} /></div>${end}</div>`
+    },
+    parts: [
+      ['.a63-Combobox-chips', null],
+      ['.a63-Combobox-chips-input', null],
+      ['.a63-Combobox-chips-input', '::placeholder'],
+      ['.a63-Combobox-chip', null],
+      ['.a63-Combobox-chip-remove', null],
+      ['.a63-Combobox-chip-remove', '::before'],
+      ['.a63-Combobox-chip-remove svg', null],
+      ['[data-slot="combobox-trigger"]', null],
+      ['[data-slot="combobox-clear"]', null],
+    ],
+    target: '.a63-Combobox-chips-input',
+    forced: {
+      hover: ['hover'],
+      'focus-visible': ['focus', 'focus-visible'],
+    },
+    /**
+     * In the default look: the chips frame at every size, valid and invalid, with and without the
+     * clear button, at rest, hovered and focused, and disabled. In every other look: md, valid and
+     * invalid, in every state.
+     */
+    cases(lists) {
+      const states = ['rest', 'hover', 'focus-visible']
+      const full = []
+      for (const size of lists.sizes) {
+        for (const invalid of [false, true])
+          for (const clear of [false, true])
+            for (const state of states) full.push({ size, invalid, clear, state })
+        full.push({ size, disabled: true, state: 'rest' })
+      }
+      const out = full.map(c => ({ ...c, theme: 'default', mode: 'light', brand: 'blue' }))
+      for (const theme of THEMES)
+        for (const mode of MODES) {
+          if (theme === 'default' && mode === 'light') continue
+          for (const invalid of [false, true])
+            for (const state of states)
+              out.push({ size: 'md', invalid, state, theme, mode, brand: 'blue' })
+        }
+      return out
+    },
+  },
+
   item: {
     contract: 'packages/ui-foundation/contracts/components/item.json',
     markup({

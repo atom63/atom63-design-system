@@ -1865,7 +1865,7 @@ export const comboboxContract: {
     defaultSize: "md";
     sizes: readonly ["sm", "md", "lg"];
     slots: readonly ["combobox-input-group", "combobox-input", "combobox-trigger", "combobox-icon", "combobox-clear", "combobox-chips", "combobox-chip", "combobox-chip-remove", "combobox-positioner", "combobox-surface", "combobox-popup", "combobox-list", "combobox-item", "combobox-item-indicator", "combobox-group", "combobox-group-label", "combobox-separator", "combobox-empty"];
-    states: readonly ["closed", "open", "highlighted", "selected", "hover", "disabled", "empty", "invalid"];
+    states: readonly ["closed", "open", "highlighted", "selected", "focus-visible", "hover", "disabled", "empty", "invalid"];
     visualArchetypes: readonly ["field", "trigger", "overlay", "menu"];
 };
 
@@ -1888,7 +1888,7 @@ export const comboboxSlots: readonly ["combobox-input-group", "combobox-input", 
 export type ComboboxState = (typeof comboboxStates)[number];
 
 // @public (undocumented)
-export const comboboxStates: readonly ["closed", "open", "highlighted", "selected", "hover", "disabled", "empty", "invalid"];
+export const comboboxStates: readonly ["closed", "open", "highlighted", "selected", "focus-visible", "hover", "disabled", "empty", "invalid"];
 
 // @public (undocumented)
 export type ComboboxVisualArchetype = (typeof comboboxVisualArchetypes)[number];
