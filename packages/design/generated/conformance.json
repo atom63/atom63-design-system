@@ -2694,6 +2694,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/sidebar-nav-tree.browser.test.ts › SidebarNavTree golden cells match Chromium"
+        },
         "outcomes": {
           "renders-real-links": "tested",
           "marks-the-current-page": "tested",
@@ -2703,6 +2707,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "renders-real-links": "untested",
           "marks-the-current-page": "untested",

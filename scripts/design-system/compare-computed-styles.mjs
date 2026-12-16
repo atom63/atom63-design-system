@@ -3551,6 +3551,53 @@ const COMPONENTS = {
     },
   },
 
+  'sidebar-nav-tree': {
+    contract: 'packages/ui-foundation/contracts/components/sidebar-nav-tree.json',
+    markup({ tone, state, caller }) {
+      const t = part =>
+        state !== 'rest' && part === (state === 'hover' ? 'item' : 'toggle')
+          ? 'data-compare-target=""'
+          : ''
+      const own = caller ? ' caller-part' : ''
+      const sheet = caller
+        ? '<style>@layer components{.caller-part{color:red;background-color:teal;font-size:20px;border-radius:0}}</style>'
+        : ''
+      const item = (label, active, extra = '') =>
+        `<li class="a63-Sidebar-menu-item" data-slot="sidebar-menu-item"><a href="#x" class="a63-Sidebar-menu-button a63-SidebarNavTree-item${own}${extra}" data-slot="sidebar-menu-button" data-sidebar="menu-button" data-size="sm" data-tone="${tone}" data-active="${active}" ${label === 'Hovered' ? t('item') : ''}><span>${label}</span></a></li>`
+      return `${sheet}<div class="a63-Sidebar-wrapper" style="width:260px"><div class="a63-Sidebar-group a63-SidebarNavTree" data-slot="sidebar-group"><div class="a63-Sidebar-group-label a63-SidebarNavTree-group-label${own}" data-slot="sidebar-group-label">Guides</div><div class="a63-SidebarNavTree-group-content"><ul class="a63-Sidebar-menu a63-SidebarNavTree-list" data-slot="sidebar-menu">${item('Hovered', false)}${item('Current', true)}${item('Other', false)}<li class="a63-Sidebar-menu-item" data-slot="sidebar-menu-item"><div class="a63-SidebarNavTree-row"><a href="#y" class="a63-Sidebar-menu-button a63-SidebarNavTree-item a63-SidebarNavTree-row-item${own}" data-slot="sidebar-menu-button" data-size="sm" data-tone="${tone}" data-active="true"><span>Section</span></a><button type="button" class="a63-SidebarNavTree-toggle${own}" aria-label="Expand" ${t('toggle')}><svg class="a63-SidebarNavTree-chevron a63-SidebarNavTree-chevron--open" viewBox="0 0 24 24"></svg></button></div><ul class="a63-Sidebar-menu-sub a63-SidebarNavTree-sub-list${own}" data-slot="sidebar-menu-sub"><li class="a63-Sidebar-menu-sub-item"><a href="#z" class="a63-Sidebar-menu-sub-button a63-SidebarNavTree-item" data-slot="sidebar-menu-sub-button" data-size="sm" data-tone="${tone}" data-active="false"><span>Child</span></a></li></ul></li></ul></div></div></div>`
+    },
+    parts: [
+      ['.a63-SidebarNavTree-group-label', null],
+      ['.a63-SidebarNavTree-list > li:nth-child(1) .a63-SidebarNavTree-item', null],
+      ['.a63-SidebarNavTree-list > li:nth-child(2) .a63-SidebarNavTree-item', null],
+      ['.a63-SidebarNavTree-list > li:nth-child(3) .a63-SidebarNavTree-item', null],
+      ['.a63-SidebarNavTree-row', null],
+      ['.a63-SidebarNavTree-row-item', null],
+      ['.a63-SidebarNavTree-toggle', null],
+      ['.a63-SidebarNavTree-chevron', null],
+      ['.a63-SidebarNavTree-sub-list', null],
+      ['.a63-SidebarNavTree-sub-list .a63-SidebarNavTree-item', null],
+    ],
+    target: '[data-compare-target]',
+    forced: {
+      hover: ['hover'],
+      'toggle-hover': ['hover'],
+      'focus-visible': ['focus', 'focus-visible'],
+    },
+    /** Both tones, at rest, a row and the toggle under the pointer, and the toggle focused, with and without a caller's own classes on the parts; in every look. */
+    cases(lists) {
+      const values = list => (Array.isArray(list) ? list : list.values)
+      const list = []
+      for (const tone of values(lists.tones))
+        for (const state of ['rest', 'hover', 'toggle-hover', 'focus-visible'])
+          for (const caller of [false, true]) list.push({ tone, state, caller })
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      return out
+    },
+  },
+
   toolbar: {
     contract: 'packages/ui-foundation/contracts/components/toolbar.json',
     markup({ orientation }) {
