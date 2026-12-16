@@ -3038,7 +3038,8 @@
         "required": true,
         "outcomes": {
           "truncates-or-scrolls": "tested",
-          "a-toggle-pauses-it": "tested"
+          "a-toggle-pauses-it": "tested",
+          "plays-once-then-settles": "tested"
         }
       },
       "rune": {
@@ -3046,7 +3047,8 @@
         "required": false,
         "outcomes": {
           "truncates-or-scrolls": "untested",
-          "a-toggle-pauses-it": "untested"
+          "a-toggle-pauses-it": "untested",
+          "plays-once-then-settles": "untested"
         }
       }
     },

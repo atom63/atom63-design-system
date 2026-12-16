@@ -126,6 +126,35 @@ describe('TextTicker autoPlay pause (WCAG 2.2.2)', () => {
     expect(screen.queryByRole('button')).toBeNull()
   })
 
+  it('plays once, then settles back on the truncated line', () => {
+    const { container } = render(
+      <TextTicker autoPlay="once" marqueeSpeed={5} variant="marquee">
+        {long}
+      </TextTicker>
+    )
+    const root = container.querySelector('.a63-TextTicker')
+    expect(root).toHaveAttribute('data-autoplay')
+    expect(root).toHaveAttribute('data-once')
+    // A pass of five seconds or less needs no pause toggle (WCAG 2.2.2).
+    expect(screen.queryByRole('button')).toBeNull()
+
+    const track = container.querySelector('.a63-TextTicker-marqueeTrack')
+    if (!track) throw new Error('no marquee track')
+    fireEvent.animationEnd(track)
+    expect(root).not.toHaveAttribute('data-autoplay')
+    expect(root).not.toHaveAttribute('data-once')
+    expect(root).toHaveAttribute('data-overflowing')
+  })
+
+  it('keeps the pause toggle on a single pass longer than five seconds', () => {
+    render(
+      <TextTicker autoPlay="once" marqueeSpeed={8} variant="marquee">
+        {long}
+      </TextTicker>
+    )
+    expect(screen.getByRole('button', { name: 'Pause' })).toBeInTheDocument()
+  })
+
   it('forwards a caller ref and onClick without breaking overflow measurement', () => {
     const ref = createRef<HTMLSpanElement>()
     const onClick = vi.fn()

@@ -25,8 +25,14 @@ export interface TextTickerProps extends Omit<ComponentProps<'span'>, 'children'
    * When true and the text overflows, the marquee runs continuously
    * instead of only on hover/focus. It pauses while hovered or focused and
    * renders a pause toggle unless you control `paused` (WCAG 2.2.2).
+   *
+   * `"once"` scrolls the text past one time, then settles back on the
+   * truncated line, edge fades off. A pass of five seconds or less
+   * (`marqueeDelay` + `marqueeSpeed`) needs no pause toggle under WCAG 2.2.2,
+   * so none is drawn. Change the element's `key` to play it again, for
+   * example when the text changes. Hover and focus still scroll it after.
    */
-  autoPlay?: boolean
+  autoPlay?: boolean | 'once'
   /**
    * Pause the autoplaying marquee from outside. Passing it (true or false)
    * hands pausing to you: the built-in pause toggle is not rendered, so give
@@ -67,6 +73,9 @@ export function TextTicker({
   const measureRef = useRef<HTMLSpanElement>(null)
   const [isOverflowing, setIsOverflowing] = useState(false)
   const [userPaused, setUserPaused] = useState(false)
+  const [settled, setSettled] = useState(false)
+  const trackRef = useRef<HTMLSpanElement>(null)
+  const playsOnce = autoPlay === 'once'
   const reducedMotion = Boolean(useReducedMotion())
 
   const measureOverflow = useCallback(() => {
@@ -111,6 +120,24 @@ export function TextTicker({
     }
   }, [marquee, measureOverflow])
 
+  /* autoPlay="once": settle after the first pass. A native listener, so the
+     pass is seen whatever event support the environment reports to React. */
+  useEffect(() => {
+    const track = trackRef.current
+    if (!(marquee && playsOnce && isOverflowing && track)) {
+      return
+    }
+    const settle = (event: AnimationEvent) => {
+      if (event.target === track) {
+        setSettled(true)
+      }
+    }
+    track.addEventListener('animationend', settle)
+    return () => {
+      track.removeEventListener('animationend', settle)
+    }
+  }, [marquee, playsOnce, isOverflowing])
+
   if (!marquee) {
     return (
       <span
@@ -127,14 +154,18 @@ export function TextTicker({
     )
   }
 
-  const isAutoPlaying = autoPlay && isOverflowing
+  const isAutoPlaying = Boolean(autoPlay) && isOverflowing && !(playsOnce && settled)
   const isPaused = isAutoPlaying && (paused ?? userPaused)
-  const showControl = isAutoPlaying && paused === undefined && !reducedMotion
+  /* WCAG 2.2.2 exempts motion that lasts five seconds or less. */
+  const passIsShort =
+    playsOnce && Math.max(0, marqueeDelay) + Math.max(1, marqueeSpeed) * 1000 <= 5000
+  const showControl = isAutoPlaying && paused === undefined && !reducedMotion && !passIsShort
 
   return (
     <span
       className={cn('a63-TextTicker', 'a63-TextTicker--marquee', className)}
       data-autoplay={isAutoPlaying ? '' : undefined}
+      data-once={isAutoPlaying && playsOnce ? '' : undefined}
       data-control={showControl ? '' : undefined}
       data-overflowing={isOverflowing ? '' : undefined}
       data-paused={isPaused ? '' : undefined}
@@ -160,7 +191,7 @@ export function TextTicker({
         </span>
         {isOverflowing ? (
           <span className="a63-TextTicker-marqueeLayer" data-slot="text-ticker-marquee">
-            <span aria-hidden="true" className="a63-TextTicker-marqueeTrack">
+            <span aria-hidden="true" className="a63-TextTicker-marqueeTrack" ref={trackRef}>
               <span className="a63-TextTicker-marqueeCopy">{children}</span>
               <span className="a63-TextTicker-marqueeCopy">{children}</span>
             </span>
