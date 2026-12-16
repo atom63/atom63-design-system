@@ -1418,6 +1418,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/file-dropzone.browser.test.ts › FileDropzone golden cells match Chromium"
+        },
         "outcomes": {
           "reports-accepted-files": "tested",
           "shows-the-drag": "tested",
@@ -1429,6 +1433,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "reports-accepted-files": "untested",
           "shows-the-drag": "untested",

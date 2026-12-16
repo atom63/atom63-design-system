@@ -3256,6 +3256,51 @@ const COMPONENTS = {
     },
   },
 
+  'file-dropzone': {
+    contract: 'packages/ui-foundation/contracts/components/file-dropzone.json',
+    markup({ orientation, state }) {
+      const flags = {
+        dragging: 'data-dragging=""',
+        invalid: 'data-invalid=""',
+        busy: 'data-busy=""',
+        disabled: 'data-disabled=""',
+      }
+      return `<div class="a63-FileDropzone" data-slot="file-dropzone" data-orientation="${orientation}" ${flags[state] ?? ''} style="width:420px"><span aria-hidden class="a63-FileDropzone-icon" data-slot="file-dropzone-icon"><svg viewBox="0 0 24 24" aria-hidden="true"></svg></span><span class="a63-FileDropzone-text"><span class="a63-FileDropzone-label" data-slot="file-dropzone-label">Drop files here</span><span class="a63-FileDropzone-description" data-slot="file-dropzone-description">PNG or PDF, up to 10 MB</span></span><input type="file" class="a63-FileDropzone-input" data-slot="file-dropzone-input" ${state === 'disabled' ? 'disabled' : ''}></div>`
+    },
+    parts: [
+      ['.a63-FileDropzone', null],
+      ['.a63-FileDropzone-icon', null],
+      ['.a63-FileDropzone-icon svg', null],
+      ['.a63-FileDropzone-text', null],
+      ['.a63-FileDropzone-label', null],
+      ['.a63-FileDropzone-description', null],
+      ['.a63-FileDropzone-input', null],
+    ],
+    target: '.a63-FileDropzone-input',
+    forced: {
+      hover: ['hover'],
+      'focus-visible': ['focus', 'focus-visible'],
+    },
+    /** Each orientation in every state; in every look. */
+    cases(lists) {
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks)
+        for (const orientation of lists.orientations)
+          for (const state of [
+            'rest',
+            'hover',
+            'focus-visible',
+            'dragging',
+            'invalid',
+            'busy',
+            'disabled',
+          ])
+            out.push({ orientation, state, ...look })
+      return out
+    },
+  },
+
   toolbar: {
     contract: 'packages/ui-foundation/contracts/components/toolbar.json',
     markup({ orientation }) {
