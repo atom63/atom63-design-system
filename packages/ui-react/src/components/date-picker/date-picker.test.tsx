@@ -112,17 +112,26 @@ describe('DatePicker', () => {
     expect(field).toHaveAttribute('data-invalid')
   })
 
-  it('names the field with its label and date', () => {
+  it('names the field with its label and date', async () => {
+    const user = userEvent.setup()
     render(
       <>
         <DatePicker aria-label="Due" defaultValue={dec15} locale="en-US" name="due" />
         <DatePicker aria-label="Start" />
+        <span id="trip-label">Trip</span>
+        <DatePicker aria-labelledby="trip-label" defaultValue={dec15} locale="en-US" />
       </>
     )
-    const field = screen.getByRole('button', { name: 'Due, Dec 15, 2026' })
+    // The label, then what the field shows: the visible text is always part of the name.
+    const field = screen.getByRole('button', { name: 'Due Dec 15, 2026' })
     expect(field).toHaveAttribute('aria-haspopup', 'dialog')
     expect(field).toHaveAttribute('data-slot', 'date-picker-trigger')
-    expect(screen.getByRole('button', { name: 'Start' })).toBeInTheDocument()
+    expect(field).not.toHaveAttribute('aria-label')
+    expect(screen.getByRole('button', { name: 'Start Pick a date' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Trip Dec 15, 2026' })).toBeInTheDocument()
     expect(document.querySelector('input[name="due"]')).toHaveValue('2026-12-15')
+    // The calendar's dialog takes the field's label.
+    await user.click(field)
+    expect(screen.getByRole('dialog', { name: 'Due' })).toBeInTheDocument()
   })
 })

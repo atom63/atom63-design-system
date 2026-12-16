@@ -158,6 +158,14 @@ export function DatePicker(props: DatePickerProps): React.ReactElement {
         ? isoDate(single)
         : ''
   const month = props.mode === 'range' ? range?.from : (single ?? undefined)
+  // The field is named by its label followed by what it shows ("Start date, Dec 15, 2026"), so the
+  // visible text is always part of the name (WCAG 2.5.3) and a reader hears the value with the
+  // label. An `aria-label` is held in a hidden element for that; the calendar's dialog takes the
+  // label alone.
+  const ownId = React.useId()
+  const labelId = `${ownId}-label`
+  const valueId = `${ownId}-value`
+  const labelIds = ariaLabelledBy ?? (ariaLabel ? labelId : undefined)
   // Opening moves focus to the calendar's day in the tab order (the chosen day, else today), as
   // the APG date picker dialog does, not to the month buttons that come first.
   const popupRef = React.useRef<HTMLDivElement>(null)
@@ -204,8 +212,7 @@ export function DatePicker(props: DatePickerProps): React.ReactElement {
     <Popover onOpenChange={openChange} open={open}>
       <PopoverTrigger
         aria-invalid={isInvalid ? true : undefined}
-        aria-label={ariaLabel ? (written ? `${ariaLabel}, ${written}` : ariaLabel) : undefined}
-        aria-labelledby={ariaLabelledBy}
+        aria-labelledby={labelIds ? `${labelIds} ${valueId}` : undefined}
         className={cn(selectTriggerRecipe.trigger, 'a63-DatePicker-trigger', className)}
         data-invalid={isInvalid ? '' : undefined}
         data-mode={props.mode ?? datePickerContract.defaultMode}
@@ -219,6 +226,7 @@ export function DatePicker(props: DatePickerProps): React.ReactElement {
           className={cn(selectTriggerRecipe.value, 'a63-DatePicker-value')}
           data-placeholder={written ? undefined : ''}
           data-slot="date-picker-value"
+          id={valueId}
         >
           {written || placeholder || (props.mode === 'range' ? labels.pickDates : labels.pickDate)}
         </span>
@@ -226,9 +234,18 @@ export function DatePicker(props: DatePickerProps): React.ReactElement {
           <CalendarIcon />
         </span>
       </PopoverTrigger>
+      {ariaLabel && !ariaLabelledBy ? (
+        <span hidden id={labelId}>
+          {ariaLabel}
+        </span>
+      ) : null}
       {name ? <input name={name} type="hidden" value={formValue} /> : null}
       <PopoverContent
         align="start"
+        aria-label={
+          labelIds ? undefined : props.mode === 'range' ? labels.pickDates : labels.pickDate
+        }
+        aria-labelledby={labelIds}
         data-slot="date-picker-popup"
         initialFocus={focusDay}
         ref={popupRef}
