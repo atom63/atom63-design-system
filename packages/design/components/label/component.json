@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "label",
   "intent": "Name a form control, so a reader and assistive technology know what it asks for, and follow that control when it is disabled.",
+  "usage": {
+    "summary": "Label provides the styled native labeling primitive for form controls.",
+    "when": "Connect htmlFor to the control id; placeholder text is not a label.",
+    "related": ["field", "input", "checkbox"]
+  },
   "anatomy": {
     "root": {
       "role": "The label element: the control's name, with any glyph beside it.",

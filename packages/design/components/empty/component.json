@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "empty",
   "intent": "Explain absent or unavailable content and provide an appropriate recovery path.",
+  "usage": {
+    "summary": "Empty provides composable structure for empty collections and unavailable content.",
+    "when": "Use Empty to lay out your own empty or error message from parts (media, title, description, actions, EmptyErrorDetail); it announces nothing. Use FeedbackState instead when a data region switches between loading, empty, error or no results: it ships the copy and icons and announces each change. Explain why content is absent and offer an action only when there is a useful next step.",
+    "related": ["feedback-state", "alert", "button"]
+  },
   "anatomy": {
     "root": {
       "role": "The centred block that fills the empty space.",

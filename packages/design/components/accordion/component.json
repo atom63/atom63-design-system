@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "accordion",
   "intent": "Reveal or hide supporting content in place while preserving the surrounding context.",
+  "usage": {
+    "summary": "Accordion coordinates a set of disclosure sections with shared keyboard behavior.",
+    "when": "Use it when several related sections may be collapsed; use Collapsible for one disclosure.",
+    "related": ["collapsible", "tabs"]
+  },
   "anatomy": {
     "root": {
       "role": "The list of sections; it holds which are open, one or several.",

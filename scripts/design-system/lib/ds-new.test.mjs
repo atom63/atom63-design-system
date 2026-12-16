@@ -171,15 +171,10 @@ describe('catalog', () => {
     assert.deepEqual(catalogCategories(catalog), ['feedback'])
   })
 
-  it('inserts a definition in order, quoting kebab-case keys and escaping quotes', () => {
-    const next = insertCatalogDefinition(catalog, 'icon-grid', {
-      relatedSlugs: ['badge', 'kbd'],
-      summary: "IconGrid lays out icons in a grid that doesn't reflow.",
-      usage: 'Use it for glyph pickers.',
-      usageExports: ['IconGrid'],
-    })
+  it('inserts a definition in order, quoting kebab-case keys', () => {
+    const next = insertCatalogDefinition(catalog, 'icon-grid', { usageExports: ['IconGrid'] })
     assert.deepEqual(catalogSlugs(next), ['badge', 'icon-grid', 'input-otp', 'kbd'])
-    assert.match(next, /summary: 'IconGrid lays out icons in a grid that doesn\\'t reflow\.',/)
+    assert.match(next, /^ {2}'icon-grid': \{ usageExports: \['IconGrid'\] \},$/m)
   })
 
   it('adds the slug to its group in order', () => {
@@ -194,7 +189,14 @@ describe('catalog', () => {
 describe('contract', () => {
   const names = { slug: 'stat-meter', camel: 'statMeter', pascal: 'StatMeter' }
 
-  it('starts the contract as a preview component', () => {
-    assert.equal(JSON.parse(specSource(names, 'marker', 'A summary.')).contract.maturity, 'preview')
+  it('starts the contract as preview and writes the usage guidance', () => {
+    const usage = { summary: 'A summary.', usage: 'Use it for this.', related: ['badge', 'kbd'] }
+    const spec = JSON.parse(specSource(names, 'marker', usage))
+    assert.equal(spec.contract.maturity, 'preview')
+    assert.deepEqual(spec.usage, {
+      summary: 'A summary.',
+      when: 'Use it for this.',
+      related: ['badge', 'kbd'],
+    })
   })
 })

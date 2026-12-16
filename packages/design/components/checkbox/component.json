@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "checkbox",
   "intent": "Turn one option on or off, alone or among a list of independent options, with a mixed state for a parent whose children differ.",
+  "usage": {
+    "summary": "Checkbox captures an independent checked, unchecked, or indeterminate choice, alone or in a checkbox group.",
+    "when": "Associate every checkbox with a persistent label and explain indeterminate state in context. Group related boxes in CheckboxGroup with a group label; a parent box checks or clears them all.",
+    "related": ["switch", "radio", "field"]
+  },
   "anatomy": {
     "group": {
       "role": "The group: it names the set, holds the checked values as one list and stacks the boxes. A parent box in it checks or clears every value. Each box in it is labelled by a label wrapped around it: with a parent box the group sets every box's id itself, so a label's htmlFor cannot reach a box.",

@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "connected-panel",
   "intent": "Open a settings panel that grows out of the control that opened it, joined to it as one surface, for filters and pickers in a toolbar.",
+  "usage": {
+    "summary": "Connected Panel expands a trigger and its content as one continuous inline surface.",
+    "when": "Use it when spatial continuity matters; use Popover when content should float independently.",
+    "related": ["collapsible", "popover", "button"]
+  },
   "anatomy": {
     "root": {
       "role": "The surface that joins trigger and panel.",

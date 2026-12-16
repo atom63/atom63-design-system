@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "destination-link",
   "intent": "Move to an internal destination or open an external destination while making that distinction explicit.",
+  "usage": {
+    "summary": "Destination Link distinguishes internal navigation from safe external navigation.",
+    "when": "Pass the app router link through render for internal routes and preserve visible destination cues. It draws no underline by default, for cards, titles and icon links; set variant=\"inline\" for a text link in prose.",
+    "related": ["breadcrumb", "navigation-menu", "button"]
+  },
   "anatomy": {
     "root": {
       "role": "The link: its text, which takes the press and the focus ring.",

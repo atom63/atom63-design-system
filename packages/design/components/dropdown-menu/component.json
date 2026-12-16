@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "dropdown-menu",
   "intent": "Present a compact set of contextual actions or choices without navigating away from the current task.",
+  "usage": {
+    "summary": "Dropdown Menu presents a button-triggered set of compact actions and choices.",
+    "when": "Write action labels as commands and use checkbox or radio items only for persistent choices.",
+    "related": ["context-menu", "menubar", "button"]
+  },
   "anatomy": {
     "root": {
       "role": "The menu: it holds whether it is open and ties the trigger to its content.",

@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "art-plate",
   "intent": "Set a piece of art or photography as a full-bleed plate behind content, art-directed per screen size, with a gentle scroll drift.",
+  "usage": {
+    "summary": "Art Plate shows a full-bleed picture that owns its crop and keeps a safe area for headline and product UI.",
+    "when": "Use Art Plate for a landing hero, a section band or a portfolio cover where the picture leads and content sits in a calm region of it.",
+    "related": ["card", "frame", "progressive-blur"]
+  },
   "anatomy": {
     "root": {
       "role": "The plate: it clips the image and sets its aspect.",

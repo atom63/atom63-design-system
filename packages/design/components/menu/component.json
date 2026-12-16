@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "menu",
   "intent": "The one menu panel and its rows that every menu shares (DropdownMenu, ContextMenu, Menubar, Select, Autocomplete), so a list of actions or choices reads and behaves the same wherever it opens.",
+  "usage": {
+    "summary": "Menu is the panel and rows that every menu and option list in the system draws with.",
+    "when": "It is not used on its own: reach for Dropdown Menu for actions behind a button, Context Menu for a right-click, Menubar for an app's menus, and Select or Autocomplete to pick a value.",
+    "related": ["dropdown-menu", "context-menu", "menubar", "select", "autocomplete"]
+  },
   "composes": "dropdown-menu",
   "anatomy": {
     "root": {

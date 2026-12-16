@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "select",
   "intent": "Choose one value from a finite set while keeping the current selection visible.",
+  "usage": {
+    "summary": "Select constrains a field to values from a keyboard-navigable popup collection.",
+    "when": "Use Autocomplete when typing should filter values; label Select like any other field.",
+    "related": ["autocomplete", "radio", "dropdown-menu"]
+  },
   "anatomy": {
     "root": {
       "role": "The trigger: the button that shows the current value and opens the list.",
