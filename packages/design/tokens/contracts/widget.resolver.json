@@ -171,17 +171,8 @@
               "muted": {
                 "foreground": {
                   "$type": "color",
-                  "$value": {
-                    "colorSpace": "srgb",
-                    "components": [1, 1, 1],
-                    "alpha": 0.7
-                  },
-                  "$extensions": {
-                    "io.atom63.derive": {
-                      "rgb": [255, 255, 255],
-                      "alpha": 0.7
-                    }
-                  }
+                  "$value": "{color.white.60}",
+                  "$description": "Secondary text on the condition face, drawn with mix-blend-mode: var(--a63-weather-muted-blend). Plus-lighter adds 60% white to the sky instead of mixing 70% white into it, so the line keeps the condition's hue and reads no lower than the old grey on any tone. A theme that sets a dark --a63-weather-text-shadow or an opaque ink draws it with the normal blend and its own value."
                 }
               },
               "divider": {

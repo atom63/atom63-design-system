@@ -122,6 +122,8 @@
     "--a63-media-surface": "media",
     "--a63-media-scrim": "media",
     "--a63-on-media-foreground": "media",
+    "--a63-on-media-muted-foreground": "media",
+    "--a63-on-media-muted-blend": "media",
     "--a63-on-media-surface": "media",
     "--a63-on-media-surface-strong": "media",
     "--a63-on-media-border": "media",
@@ -148,6 +150,7 @@
     "--a63-widget-media-shadow-raised": "widget",
     "--a63-weather-foreground": "widget",
     "--a63-weather-muted-foreground": "widget",
+    "--a63-weather-muted-blend": "widget",
     "--a63-weather-divider-color": "widget",
     "--a63-weather-text-shadow": "widget",
     "--a63-category-amber": "category",
@@ -329,6 +332,7 @@
       "--a63-media-surface": {"hex":"#191919","p3":"color(display-p3 0.098 0.098 0.098)","oklch":"oklch(0.2134 0 none)"},
       "--a63-media-scrim": {"hex":"#000000b3","p3":"color(display-p3 0 0 0 / 0.7)","oklch":"oklch(0 0 none / 0.7)"},
       "--a63-on-media-foreground": {"hex":"#ffffff","p3":"color(display-p3 1 1 1)","oklch":"oklch(1 0 none)"},
+      "--a63-on-media-muted-foreground": {"hex":"#ffffff99","p3":"color(display-p3 1 1 1 / 0.6)","oklch":"oklch(1 0 none / 0.6)"},
       "--a63-on-media-surface": {"hex":"#00000099","p3":"color(display-p3 0 0 0 / 0.6)","oklch":"oklch(0 0 none / 0.6)"},
       "--a63-on-media-surface-strong": {"hex":"#000000b3","p3":"color(display-p3 0 0 0 / 0.7)","oklch":"oklch(0 0 none / 0.7)"},
       "--a63-on-media-border": {"hex":"#ffffff33","p3":"color(display-p3 1 1 1 / 0.2)","oklch":"oklch(1 0 none / 0.2)"},
@@ -532,6 +536,7 @@
       "--a63-media-surface": {"hex":"#191919","p3":"color(display-p3 0.098 0.098 0.098)","oklch":"oklch(0.2134 0 none)"},
       "--a63-media-scrim": {"hex":"#000000b3","p3":"color(display-p3 0 0 0 / 0.7)","oklch":"oklch(0 0 none / 0.7)"},
       "--a63-on-media-foreground": {"hex":"#ffffff","p3":"color(display-p3 1 1 1)","oklch":"oklch(1 0 none)"},
+      "--a63-on-media-muted-foreground": {"hex":"#ffffff99","p3":"color(display-p3 1 1 1 / 0.6)","oklch":"oklch(1 0 none / 0.6)"},
       "--a63-on-media-surface": {"hex":"#00000099","p3":"color(display-p3 0 0 0 / 0.6)","oklch":"oklch(0 0 none / 0.6)"},
       "--a63-on-media-surface-strong": {"hex":"#000000b3","p3":"color(display-p3 0 0 0 / 0.7)","oklch":"oklch(0 0 none / 0.7)"},
       "--a63-on-media-border": {"hex":"#ffffff33","p3":"color(display-p3 1 1 1 / 0.2)","oklch":"oklch(1 0 none / 0.2)"},
@@ -1074,8 +1079,10 @@
     "--a63-overlay-highlight": "The none default of a highlight colour (no rim highlight); a theme sets a DTCG colour, and DTCG colours have no none.",
     "--a63-overlay-texture-blend": "A mix-blend-mode keyword; DTCG has no blend-mode type.",
     "--a63-surface-backdrop": "A backdrop-filter value (default none, blur in translucent themes); DTCG has no filter type.",
+    "--a63-on-media-muted-blend": "A mix-blend-mode keyword (plus-lighter, normal under forced colors); DTCG has no blend-mode type.",
     "--a63-widget-background-image": "a list that is neither shadows nor gradients",
     "--a63-widget-background-blend": "--a63-overlay-texture-blend is not set",
-    "--a63-widget-backdrop": "A backdrop-filter value; DTCG has no filter type."
+    "--a63-widget-backdrop": "A backdrop-filter value; DTCG has no filter type.",
+    "--a63-weather-muted-blend": "A mix-blend-mode keyword (plus-lighter, normal in themes with a dark text-shadow or an opaque muted ink and under forced colors); DTCG has no blend-mode type."
   }
 }

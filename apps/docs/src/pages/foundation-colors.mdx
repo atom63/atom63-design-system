@@ -125,6 +125,19 @@ The gradient tokens hold whole `linear-gradient()` values, so they go in `backgr
 the scrim takes `--a63-on-media-foreground`. For a large amount on a hero, pair a gradient with the
 display text roles on the Typography page.
 
+Secondary text on media (a caption's meta line, a count, the hours on a weather face) takes
+`text-on-media-muted`, or `text-weather-muted` on a weather face. Each pairs a muted ink with a
+`mix-blend-mode`: `--a63-on-media-muted-foreground` with `--a63-on-media-muted-blend`, and
+`--a63-weather-muted-foreground` with `--a63-weather-muted-blend`. Plus-lighter adds 60% white to
+the ground instead of mixing 70% white into it, so the line keeps the picture's or the sky's hue
+where opacity turns it a milky grey, and it only ever brightens the ground. Put `isolate` on the
+ground so the blend reaches it and nothing behind it. Lowering the opacity of white is never the
+way to make text secondary on a colour. The blend drops a dark `text-shadow`, so a bare label with
+`text-shadow-on-media` keeps the full on-media foreground, and the themes that give weather text a
+dark shadow or an opaque ink (aqua, retro, terminal) draw it with the normal blend. Under forced
+colors both blends turn to `normal`: plus-lighter of the system text colour on a light Canvas
+would draw nothing.
+
 ## Compatibility
 
 The shadcn vocabulary (`background`, `primary`, `muted-foreground`, …) is an **opt-in adapter** (`@atom63/styles/compat/shadcn` + Tailwind theme keys). It re-references `--a63-*`; it does not own values (mirror rule).
