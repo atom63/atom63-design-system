@@ -317,7 +317,13 @@ async function main() {
     stale,
     true
   )
-  await emit(themeModuleOutput, renderThemeModule(registry.themes), fromThemes, checkOnly, stale)
+  await emit(
+    themeModuleOutput,
+    renderThemeModule(registry.themes, registry.levers),
+    fromThemes,
+    checkOnly,
+    stale
+  )
   // A theme folder that is gone takes its built stylesheet and its value table with it.
   const themeIds = new Set(registry.themes.map(theme => theme.id))
   for (const [dir, pattern] of [

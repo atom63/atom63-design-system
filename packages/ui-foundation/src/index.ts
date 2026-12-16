@@ -1,5 +1,5 @@
 export { personalizationAxes } from './axes'
-export { defaultThemeId, themeIds, themeRegistry } from './themes.generated'
+export { defaultThemeId, themeIds, themeLevers, themeRegistry } from './themes.generated'
 export type {
   AxisCategory,
   AxisId,
