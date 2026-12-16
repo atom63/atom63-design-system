@@ -3,7 +3,6 @@ import {
   type SelectSize,
   selectSizes,
   type SelectVariant,
-  themes,
 } from '@atom63/ui-foundation'
 import {
   Select,
@@ -20,7 +19,8 @@ import {
 import type { SelectPopupProps } from '@atom63/ui-react'
 import '@atom63/ui-react/styles.css'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { type ComponentProps, useRef, useState } from 'react'
+import { type RefObject, useState } from 'react'
+import { PortalEndpoints, PortalThemes } from '../story-probes'
 
 const ITEMS = [
   { value: 'all', label: 'All types' },
@@ -376,60 +376,25 @@ export const WebTouch: Story = {
   ),
 }
 
-type ProviderProps = Omit<ComponentProps<typeof UIProvider>, 'children'>
-
-function ReviewCell({ label, providerProps }: { label: string; providerProps: ProviderProps }) {
-  const portalContainerRef = useRef<HTMLDivElement>(null)
-  return (
-    <UIProvider {...providerProps}>
-      <div
-        ref={portalContainerRef}
-        style={{
-          alignItems: 'center',
-          background: 'var(--a63-surface-panel)',
-          color: 'var(--a63-text-primary)',
-          display: 'flex',
-          flexWrap: 'wrap',
-          gap: 12,
-          minHeight: 72,
-          padding: 12,
-        }}
-      >
-        <span style={{ color: 'var(--a63-text-secondary)', fontSize: 12, width: 112 }}>
-          {label}
-        </span>
-        <Demo portalContainer={portalContainerRef} />
-      </div>
-    </UIProvider>
-  )
+function SelectCell({ portalContainer }: { portalContainer: RefObject<HTMLDivElement | null> }) {
+  return <Demo portalContainer={portalContainer} />
 }
 
 export const Themes: Story = {
   render: () => (
-    <div style={{ display: 'grid', gap: 12 }}>
-      {themes.map(theme =>
-        (['light', 'dark'] as const).map(mode => (
-          <ReviewCell
-            key={`${theme}-${mode}`}
-            label={`${theme} / ${mode}`}
-            providerProps={{ mode, theme }}
-          />
-        ))
-      )}
-    </div>
+    <PortalThemes
+      cellStyle={{ flexWrap: 'wrap', minHeight: 72 }}
+      render={portalContainer => <SelectCell portalContainer={portalContainer} />}
+    />
   ),
 }
 
 export const Endpoints: Story = {
   render: () => (
-    <div style={{ display: 'grid', gap: 12 }}>
-      <ReviewCell label="Web" providerProps={{ designLanguage: 'web', input: 'pointer' }} />
-      <ReviewCell label="iOS touch" providerProps={{ designLanguage: 'ios', input: 'touch' }} />
-      <ReviewCell
-        label="Compact extension"
-        providerProps={{ density: 'compact', designLanguage: 'web', input: 'pointer' }}
-      />
-    </div>
+    <PortalEndpoints
+      cellStyle={{ flexWrap: 'wrap', minHeight: 72 }}
+      render={portalContainer => <SelectCell portalContainer={portalContainer} />}
+    />
   ),
 }
 

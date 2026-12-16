@@ -2,12 +2,19 @@ import { InformBanner } from '@atom63/inform/surfaces'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import type { ReactElement } from 'react'
 
-/** Decorative severity glyph: the message text carries the meaning, not this. */
-function InfoGlyph(): ReactElement {
+/**
+ * A caller's own glyph, which replaces the severity glyph. It has to differ from
+ * the built-in info glyph, or these stories would show nothing the `Info` and
+ * `Dismissable` stories do not. Decorative: the message text carries the meaning.
+ */
+function WrenchGlyph(): ReactElement {
   return (
     <svg aria-hidden fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
-      <circle cx="12" cy="12" r="9" />
-      <path d="M12 11v5M12 7.5h.01" strokeLinecap="round" />
+      <path
+        d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9l-3.8 3.8Z"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   )
 }
@@ -59,16 +66,16 @@ const WRAPPING_DECORATOR = [
 ]
 
 export const WithLeadingIcon: Story = {
-  args: { icon: <InfoGlyph /> },
+  args: { icon: <WrenchGlyph /> },
 }
 
 export const WithLeadingIconAndDismiss: Story = {
-  args: { icon: <InfoGlyph />, dismissable: true },
+  args: { icon: <WrenchGlyph />, dismissable: true },
 }
 
 export const WithLeadingIconTwoLines: Story = {
   args: {
-    icon: <InfoGlyph />,
+    icon: <WrenchGlyph />,
     dismissable: true,
     body: 'Design system work in progress — you may experience issues while the tokens and component contracts are still settling.',
   },

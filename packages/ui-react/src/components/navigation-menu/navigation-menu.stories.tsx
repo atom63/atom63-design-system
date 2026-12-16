@@ -1,4 +1,4 @@
-import { navigationMenuContract, themes } from '@atom63/ui-foundation'
+import { navigationMenuContract } from '@atom63/ui-foundation'
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -6,12 +6,11 @@ import {
   NavigationMenuLink,
   NavigationMenuList,
   NavigationMenuTrigger,
-  UIProvider,
 } from '@atom63/ui-react'
 import '@atom63/ui-react/styles.css'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { type ComponentProps, useRef } from 'react'
-import { repeatedLandmarks } from '../story-probes'
+import type { ComponentProps } from 'react'
+import { PortalEndpoints, PortalThemes, repeatedLandmarks } from '../story-probes'
 
 const meta = {
   title: 'UI React/NavigationMenu',
@@ -78,26 +77,30 @@ export const Playground: Story = {
 // While the panel is open, Base UI brackets it with aria-hidden focus-guard
 // spans that hand focus straight on to the next real target; axe's
 // aria-hidden-focus rule skips only those guards, and still runs on the rest.
-export const Open: Story = {
-  parameters: {
-    a11y: {
-      config: {
-        rules: [
-          {
-            id: 'aria-hidden-focus',
-            selector: '[aria-hidden="true"]:not([data-base-ui-focus-guard])',
-          },
-        ],
-      },
+const OPEN_PANEL_PARAMETERS = {
+  a11y: {
+    config: {
+      rules: [
+        {
+          id: 'aria-hidden-focus',
+          selector: '[aria-hidden="true"]:not([data-base-ui-focus-guard])',
+        },
+      ],
     },
   },
+}
+
+export const Open: Story = {
+  parameters: OPEN_PANEL_PARAMETERS,
   render: () => <Demo defaultValue="products" />,
 }
 
 // The Root forwards `align` to the shared Positioner, so the popup can anchor
-// to the trigger's end edge (useful for right-aligned nav bars).
+// to the trigger's end edge (useful for right-aligned nav bars). The panel starts
+// open: closed, the story would show only the trigger bar, the same as Playground.
 export const AlignEnd: Story = {
-  render: () => <Demo align="end" />,
+  parameters: OPEN_PANEL_PARAMETERS,
+  render: () => <Demo align="end" defaultValue="products" />,
 }
 
 /* The current page is the link with `active`: the selected plate, apart from the
@@ -133,34 +136,18 @@ export const ForcedColors: Story = {
 export const Themes: Story = {
   parameters: repeatedLandmarks,
   render: () => (
-    <div style={{ display: 'grid', gap: 12 }}>
-      {themes.map(theme =>
-        (['light', 'dark'] as const).map(mode => (
-          <ReviewCell
-            key={`${theme}-${mode}`}
-            label={`${theme} / ${mode}`}
-            mode={mode}
-            theme={theme}
-          />
-        ))
-      )}
-    </div>
+    <PortalThemes
+      render={portalContainer => <Demo portalContainer={portalContainer} width={200} />}
+    />
   ),
 }
 
 export const Endpoints: Story = {
   parameters: repeatedLandmarks,
   render: () => (
-    <div style={{ display: 'grid', gap: 12 }}>
-      <ReviewCell designLanguage="web" input="pointer" label="Web" />
-      <ReviewCell designLanguage="ios" input="touch" label="iOS touch" />
-      <ReviewCell
-        density="compact"
-        designLanguage="web"
-        input="pointer"
-        label="Compact extension"
-      />
-    </div>
+    <PortalEndpoints
+      render={portalContainer => <Demo portalContainer={portalContainer} width={200} />}
+    />
   ),
 }
 
@@ -170,30 +157,4 @@ export const ContractMetadata: Story = {
       {JSON.stringify(navigationMenuContract, null, 2)}
     </pre>
   ),
-}
-
-type ReviewCellProps = Omit<ComponentProps<typeof UIProvider>, 'children'> & { label: string }
-
-function ReviewCell({ label, ...providerProps }: ReviewCellProps) {
-  const portalContainerRef = useRef<HTMLDivElement>(null)
-  return (
-    <UIProvider {...providerProps}>
-      <div
-        ref={portalContainerRef}
-        style={{
-          alignItems: 'center',
-          background: 'var(--a63-surface-panel)',
-          color: 'var(--a63-text-primary)',
-          display: 'flex',
-          gap: 12,
-          padding: 12,
-        }}
-      >
-        <span style={{ fontSize: 12, color: 'var(--a63-text-secondary)', width: 112 }}>
-          {label}
-        </span>
-        <Demo portalContainer={portalContainerRef} width={200} />
-      </div>
-    </UIProvider>
-  )
 }
