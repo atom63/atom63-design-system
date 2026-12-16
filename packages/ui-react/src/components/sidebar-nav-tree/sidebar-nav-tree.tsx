@@ -103,7 +103,7 @@ function SidebarNavGroup({
 
   if (!collapsible) {
     return (
-      <SidebarGroup className={className}>
+      <SidebarGroup className={cn('a63-SidebarNavTree', className)}>
         <SidebarGroupLabel className="a63-SidebarNavTree-group-label">{label}</SidebarGroupLabel>
         {content}
       </SidebarGroup>
@@ -111,7 +111,7 @@ function SidebarNavGroup({
   }
 
   return (
-    <SidebarGroup className={className}>
+    <SidebarGroup className={cn('a63-SidebarNavTree', className)}>
       <Collapsible
         defaultOpen={open === undefined ? defaultOpen : undefined}
         onOpenChange={onOpenChange ? next => onOpenChange(next) : undefined}

@@ -52,8 +52,8 @@
         "required": true
       },
       "expanded": {
-        "description": "A section is open, its chevron turned down.",
-        "drawn": "recipe",
+        "description": "A section is open, its chevron turned down and its nested list shown.",
+        "drawn": "structure",
         "required": true
       },
       "collapsed": {
