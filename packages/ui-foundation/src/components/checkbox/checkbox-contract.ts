@@ -14,7 +14,7 @@ export const checkboxStates = [
   'disabled',
   'invalid',
 ] as const
-export const checkboxSlots = ['checkbox', 'checkbox-indicator'] as const
+export const checkboxSlots = ['checkbox-group', 'checkbox', 'checkbox-indicator'] as const
 export const checkboxVisualArchetypes = ['choice'] as const satisfies readonly VisualArchetypeId[]
 
 export type CheckboxSize = (typeof checkboxSizes)[number]
