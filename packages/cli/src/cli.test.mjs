@@ -87,7 +87,7 @@ describe('atom63 CLI', () => {
   it('joins the words of an unquoted query', () => {
     const { envelope } = json(['search', 'date', 'picker', '--limit', '1'])
     assert.equal(envelope.data.query, 'date picker')
-    assert.equal(envelope.data.results[0].id, 'calendar')
+    assert.equal(envelope.data.results[0].id, 'date-picker')
   })
 
   it('exits 1 with a coded error envelope when a query fails', () => {
