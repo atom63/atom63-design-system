@@ -1,7 +1,9 @@
 /**
  * Scaffold a new web component and wire it into every registry the checks
  * read, then regenerate the audit files. The component starts presentational
- * (a sized, token-styled block); shape it from there. Its spec, which holds
+ * (a sized, token-styled block); shape it from there. Its look is a recipe in
+ * packages/design/components/<slug>/recipe.json with a web binding and native
+ * structure; `pnpm generate:design` prints its stylesheet (never hand-written). Its spec, which holds
  * the foundation contract in its `contract` block, is written to
  * packages/design/components/<slug>/component.json; the contract JSON and its
  * TypeScript are generated from it.
@@ -42,7 +44,11 @@ import {
   insertRecipeExport,
   reactExportBlock,
   reactFamily,
-  recipeFile,
+  recipeSource,
+  bindingSource,
+  nativeFile,
+  cellsTestFile,
+  addReactCells,
   storyFile,
   testFile,
 } from './lib/ds-new.mjs'
@@ -85,6 +91,9 @@ const paths = {
   recipes: 'packages/ui-react/src/styles/recipes.css',
   catalog: 'apps/docs/src/lib/component-catalog.ts',
   spec: `packages/design/components/${slug}/component.json`,
+  recipe: `packages/design/components/${slug}/recipe.json`,
+  renderers: 'packages/design/renderers.json',
+  cells: `packages/styles/src/recipe-cells/${slug}.browser.test.ts`,
   component: `packages/ui-react/src/components/${slug}`,
   changeset: `.changeset/add-${slug}.md`,
 }
@@ -138,6 +147,7 @@ try {
   )
   edits.set(paths.reactPackage, insertRecipeExport(read(paths.reactPackage), slug))
   edits.set(paths.recipes, appendRecipeImport(read(paths.recipes), slug))
+  edits.set(paths.renderers, addReactCells(read(paths.renderers), names))
   edits.set(
     paths.catalog,
     insertCatalogGroupSlug(
@@ -159,7 +169,10 @@ const created = new Map([
   [paths.spec, specSource(names, values.archetype, values.summary)],
   [`${paths.component}/index.ts`, componentIndexFile(names)],
   [`${paths.component}/${slug}.tsx`, componentFile(names)],
-  [`${paths.component}/${slug}.css`, recipeFile(names, values.archetype)],
+  [paths.recipe, recipeSource(names, values.archetype)],
+  [`${paths.component}/${slug}.binding.json`, bindingSource(names)],
+  [`${paths.component}/${slug}.native.css`, nativeFile(names)],
+  [paths.cells, cellsTestFile(names)],
   [`${paths.component}/${slug}.stories.tsx`, storyFile(names)],
   [`${paths.component}/${slug}.test.tsx`, testFile(names)],
   [paths.changeset, changesetFile(names, values.summary)],
@@ -183,8 +196,11 @@ const run = (command, args) => {
   execCommandSync(command, args, { cwd: root, stdio: 'inherit' })
 }
 
+// The recipe prints <slug>.css first: Prettier's Tailwind plugin resolves recipes.css, which imports it.
+run('node', ['packages/design/scripts/generate.mjs'])
 run('pnpm', ['exec', 'prettier', '--write', ...edits.keys(), ...created.keys()])
-// The spec writes the contract JSON; the generated TypeScript contracts follow it.
+// The spec writes the contract JSON and the recipe writes <slug>.css (never hand-written: ADR 0010,
+// `check:single-source`); the generated TypeScript contracts follow them.
 run('node', ['packages/design/scripts/generate.mjs'])
 run('node', ['scripts/generate-component-contracts.mjs'])
 
@@ -200,7 +216,9 @@ process.stdout.write(`
 Scaffolded ${pascal}. Next:
   1. Shape the spec and its contract in packages/design/components/${slug}/component.json (then
      run \`pnpm generate:design\` and \`pnpm --filter @atom63/ui-foundation generate:contracts\`),
-     the component, recipe and stories (search for TODO(ds:new)).
+     the recipe in packages/design/components/${slug}/recipe.json (then \`pnpm generate:design\`;
+     never edit ${slug}.css), its native structure, the component and stories (search for
+     TODO(ds:new)).
   2. Rerun \`pnpm api:report\` after the API settles.
   3. Push, then run the visual workflow with "update" on the branch to record baselines.
   4. Optional: a hand-written page at apps/docs/src/pages/component-${slug}.mdx.
