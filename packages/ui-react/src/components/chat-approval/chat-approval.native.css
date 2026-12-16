@@ -1,0 +1,80 @@
+/*
+ * ChatApproval structure: what the recipe does not carry. The recipe
+ * (packages/design/components/chat-approval/recipe.json, printed below the marker) draws the
+ * request's boundary, surface, padding and type, the spacing of its rows, the icons and the
+ * answer's colour; `pnpm generate:design` writes chat-approval.css from the two. This file holds
+ * the layout: a column no wider than a reply, the header row, icons centred on the first line,
+ * long words that wrap, the description's paragraph margins, the actions on the trailing side,
+ * and the result, inline so the focus ring it takes after a keyboard answer hugs the words.
+ * Edit structure here and values there; never edit chat-approval.css.
+ */
+
+.a63-ChatApproval {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-inline-size: min(100%, 36rem);
+}
+
+.a63-ChatApproval-header {
+  display: flex;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+/* Each icon sits centred on its row's first line. */
+.a63-ChatApproval-icon,
+.a63-ChatApproval-result-icon {
+  display: inline-flex;
+  flex: none;
+  margin-block-start: calc((1lh - var(--chat-approval-icon-size)) / 2);
+}
+
+.a63-ChatApproval-icon > svg,
+.a63-ChatApproval-result-icon > svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.a63-ChatApproval-title {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.a63-ChatApproval-description {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.a63-ChatApproval-description > :first-child {
+  margin-block-start: 0;
+}
+
+.a63-ChatApproval-description > :last-child {
+  margin-block-end: 0;
+}
+
+.a63-ChatApproval-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+/* Inline, so the focus ring it takes after a keyboard answer hugs the words. */
+.a63-ChatApproval-result {
+  display: inline-flex;
+  align-items: flex-start;
+  max-inline-size: 100%;
+  margin: 0;
+}
+
+.a63-ChatApproval-result:focus-visible {
+  outline: var(--a63-control-focus-ring-width) solid
+    var(--a63-control-focus-ring-color, var(--a63-focus-ring));
+  outline-offset: var(--a63-control-focus-ring-width);
+  border-radius: var(--a63-control-radius);
+}
+
+/* @recipe: the generated recipe rules go here. */

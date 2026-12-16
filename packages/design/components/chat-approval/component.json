@@ -12,6 +12,10 @@
       "role": "A group named by its title, one boundary (the subtle border) around the request.",
       "presence": "always"
     },
+    "header": {
+      "role": "The icon and the title in a row.",
+      "presence": "always"
+    },
     "icon": {
       "role": "The action's icon before the title, hidden from assistive technology; the host can replace it.",
       "presence": "always"
@@ -33,6 +37,11 @@
       "role": "The answer in the actions' place: an icon and “Allowed” or “Denied”, announced politely and given focus if the person answered from the keyboard.",
       "presence": "state",
       "states": ["allowed", "denied"]
+    },
+    "result-icon": {
+      "role": "The result's icon before its words: a check in the success status when allowed, a cross in secondary text when denied.",
+      "presence": "state",
+      "states": ["allowed", "denied"]
     }
   },
   "states": {
@@ -45,7 +54,7 @@
       },
       "allowed": {
         "description": "The person allowed it: the actions give way to the result, its icon in the success status.",
-        "drawn": "structure",
+        "drawn": "recipe",
         "required": true
       },
       "denied": {

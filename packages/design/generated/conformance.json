@@ -555,6 +555,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/chat-approval.browser.test.ts › ChatApproval golden cells match Chromium"
+        },
         "outcomes": {
           "names-the-request": "tested",
           "answers-call-the-host": "tested",
@@ -565,6 +569,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "names-the-request": "untested",
           "answers-call-the-host": "untested",
@@ -577,6 +584,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/chat-attachment.browser.test.ts › ChatAttachment golden cells match Chromium"
+        },
         "outcomes": {
           "previews-or-names-the-type": "tested",
           "busy-is-announced": "tested",
@@ -586,6 +597,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "previews-or-names-the-type": "untested",
           "busy-is-announced": "untested",
@@ -823,6 +837,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/checkbox.browser.test.ts › Checkbox golden cells match Chromium"
+        },
         "transitions": {
           "status": "checked",
           "check": "packages/ui-react/src/conformance/run.tsx › component transitions (packages/design)"
@@ -842,6 +860,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
@@ -1065,7 +1086,7 @@
         "cells": {
           "status": "checked",
           "composes": "button",
-          "check": "packages/styles/src/recipe-cells/button.browser.test.ts › Button golden cells match Chromium"
+          "check": "packages/styles/src/recipe-cells/copy-button.browser.test.ts › CopyButton golden cells match Chromium"
         },
         "transitions": {
           "status": "checked",
@@ -1080,11 +1101,8 @@
         "role": "conformance",
         "required": false,
         "cells": {
-          "status": "passed",
-          "composes": "button",
-          "check": "atom63/atom63-rust: crates/atom63-design/tests/golden.rs › every_recipe_reaches_its_golden_cells",
-          "commit": "3979e88",
-          "values": 31140
+          "status": "missing",
+          "composes": "button"
         },
         "transitions": {
           "status": "passed",
@@ -1804,6 +1822,11 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "composes": "dropdown-menu",
+          "check": "packages/styles/src/recipe-cells/menubar.browser.test.ts › Menubar golden cells match Chromium"
+        },
         "transitions": {
           "status": "checked",
           "check": "packages/ui-react/src/conformance/run.tsx › component transitions (packages/design)"
@@ -1819,6 +1842,10 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing",
+          "composes": "dropdown-menu"
+        },
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
@@ -1941,7 +1968,7 @@
         "cells": {
           "status": "checked",
           "composes": "input",
-          "check": "packages/styles/src/recipe-cells/input.browser.test.ts › Input golden cells match Chromium"
+          "check": "packages/styles/src/recipe-cells/number-field.browser.test.ts › NumberField golden cells match Chromium"
         },
         "outcomes": {
           "steps-and-reports": "tested",
@@ -1952,11 +1979,8 @@
         "role": "conformance",
         "required": false,
         "cells": {
-          "status": "passed",
-          "composes": "input",
-          "check": "atom63/atom63-rust: crates/atom63-design/tests/golden.rs › every_recipe_reaches_its_golden_cells",
-          "commit": "3979e88",
-          "values": 5430
+          "status": "missing",
+          "composes": "input"
         },
         "outcomes": {
           "steps-and-reports": "untested",
@@ -2002,6 +2026,11 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "composes": "button",
+          "check": "packages/styles/src/recipe-cells/pagination.browser.test.ts › Pagination golden cells match Chromium"
+        },
         "outcomes": {
           "marks-the-current-page": "tested",
           "labels-previous-and-next": "tested",
@@ -2011,6 +2040,10 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing",
+          "composes": "button"
+        },
         "outcomes": {
           "marks-the-current-page": "untested",
           "labels-previous-and-next": "untested",
@@ -2278,6 +2311,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/rating.browser.test.ts › Rating golden cells match Chromium"
+        },
         "outcomes": {
           "picks-and-reports-a-score": "tested",
           "arrow-keys-move-the-score": "tested",
@@ -2288,6 +2325,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "picks-and-reports-a-score": "untested",
           "arrow-keys-move-the-score": "untested",
@@ -2300,6 +2340,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/resizable.browser.test.ts › Resizable golden cells match Chromium"
+        },
         "outcomes": {
           "is-a-named-separator": "tested",
           "follows-the-group-direction": "tested"
@@ -2308,6 +2352,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "is-a-named-separator": "untested",
           "follows-the-group-direction": "untested"
@@ -3125,7 +3172,7 @@
         "cells": {
           "status": "checked",
           "composes": "button",
-          "check": "packages/styles/src/recipe-cells/button.browser.test.ts › Button golden cells match Chromium"
+          "check": "packages/styles/src/recipe-cells/toolbar.browser.test.ts › Toolbar golden cells match Chromium"
         },
         "outcomes": {
           "one-tab-stop": "tested",
@@ -3138,11 +3185,8 @@
         "role": "conformance",
         "required": false,
         "cells": {
-          "status": "passed",
-          "composes": "button",
-          "check": "atom63/atom63-rust: crates/atom63-design/tests/golden.rs › every_recipe_reaches_its_golden_cells",
-          "commit": "3979e88",
-          "values": 31140
+          "status": "missing",
+          "composes": "button"
         },
         "outcomes": {
           "one-tab-stop": "untested",

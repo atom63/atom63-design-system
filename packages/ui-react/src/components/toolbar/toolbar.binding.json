@@ -1,0 +1,17 @@
+{
+  "$comment": "How the web renderer draws Toolbar's recipe (packages/design/components/toolbar/recipe.json): the root class, its group (standalone, as its own component) and separator parts, the attribute of the orientation axis (on the root; Base UI turns the separator the other way), and the custom-property prefix of the slots. Its buttons draw with Button's recipe. `pnpm generate:design` reads it to write toolbar.css.",
+  "recipe": "packages/design/components/toolbar/recipe.json",
+  "native": "toolbar.native.css",
+  "output": "toolbar.css",
+  "root": ".a63-Toolbar",
+  "slotPrefix": "--toolbar-",
+  "parts": {
+    "root": "",
+    "group": { "at": ".a63-Toolbar-group" },
+    "separator": " .a63-Toolbar-separator"
+  },
+  "axes": {
+    "orientation": "data-orientation"
+  },
+  "states": {}
+}

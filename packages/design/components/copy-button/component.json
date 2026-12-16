@@ -30,6 +30,11 @@
       "role": "The drawn check that replaces the glyph once copied.",
       "presence": "state",
       "states": ["copied"]
+    },
+    "check-stroke": {
+      "role": "The check's drawn stroke (AnimatedCheck's path), which starts drawing a beat after the swap.",
+      "presence": "state",
+      "states": ["copied"]
     }
   },
   "states": {

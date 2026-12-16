@@ -1,0 +1,48 @@
+{
+  "$comment": "How the web renderer draws CopyButton's recipe (packages/design/components/copy-button/recipe.json): the button as the root; its copy glyph, drawn check and the check's stroke stand alone, since CopyButtonFeedback also draws them inside a plain Button; hover (only under a fine pointer) and press are the CopyButton's, both only where motion is welcome; and the custom-property prefix of the slots. The Button recipe draws the rest. `pnpm generate:design` reads it to write copy-button.css.",
+  "recipe": "packages/design/components/copy-button/recipe.json",
+  "native": "copy-button.native.css",
+  "output": "copy-button.css",
+  "root": ".a63-CopyButton",
+  "slotPrefix": "--copy-button-",
+  "parts": {
+    "root": "",
+    "icon": {
+      "at": ".a63-CopyButton-icon"
+    },
+    "check": {
+      "at": ".a63-CopyButton-check"
+    },
+    "check-stroke": {
+      "in": "check",
+      "selector": "[data-animate='true'] .a63-AnimatedCheck-path"
+    }
+  },
+  "axes": {},
+  "states": {
+    "hover": [
+      {
+        "part": "icon",
+        "selectors": [":is(.a63-CopyButton:hover *)"],
+        "media": "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)"
+      },
+      {
+        "part": "check",
+        "selectors": [":is(.a63-CopyButton:hover *)"],
+        "media": "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)"
+      }
+    ],
+    "pressed": [
+      {
+        "part": "icon",
+        "selectors": [":is(.a63-CopyButton:active *)"],
+        "media": "(prefers-reduced-motion: no-preference)"
+      },
+      {
+        "part": "check",
+        "selectors": [":is(.a63-CopyButton:active *)"],
+        "media": "(prefers-reduced-motion: no-preference)"
+      }
+    ]
+  }
+}

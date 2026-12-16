@@ -7,6 +7,7 @@
     "when": "Give every page link a real href and mark the current page with isActive, so navigation works without client state. Window long ranges: show the first and last page, one or two pages either side of the current one, and PaginationEllipsis for the gaps. On the first page pass disabled to Previous, on the last to Next: the control stays in place, faded and out of the tab order. Pass children to replace the Previous, Next and More pages text; translated Previous and Next children also name the links, so no English aria-label is left. The chevrons mirror under dir=\"rtl\".",
     "related": ["breadcrumb", "button"]
   },
+  "composes": "button",
   "anatomy": {
     "root": {
       "role": "The navigation landmark.",
@@ -35,6 +36,10 @@
     "ellipsis": {
       "role": "A gap of pages not listed, with a hidden label.",
       "presence": "optional"
+    },
+    "ellipsis-icon": {
+      "role": "The ellipsis's small icon; the caller may replace it.",
+      "presence": "always"
     }
   },
   "states": {
@@ -46,8 +51,8 @@
         "required": true
       },
       "current": {
-        "description": "The page being shown: marked as the current page and drawn as the outlined button.",
-        "drawn": "recipe",
+        "description": "The page being shown: marked as the current page, and the renderer draws its link as the outlined Button instead of the ghost one.",
+        "drawn": "structure",
         "required": true
       },
       "disabled": {

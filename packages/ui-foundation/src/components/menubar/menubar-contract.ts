@@ -4,7 +4,15 @@
 
 import type { VisualArchetypeId } from '../../visual-archetypes'
 
-export const menubarStates = ['closed', 'open', 'highlighted', 'disabled', 'selected'] as const
+export const menubarStates = [
+  'closed',
+  'open',
+  'hover',
+  'focus-visible',
+  'highlighted',
+  'disabled',
+  'selected',
+] as const
 export const menubarSlots = [
   'menubar',
   'menubar-menu',

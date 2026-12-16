@@ -23,7 +23,7 @@
     }
   },
   "states": {
-    "precedence": ["disabled", "invalid", "indeterminate", "checked", "unchecked"],
+    "precedence": ["disabled", "invalid", "focus-visible", "indeterminate", "checked", "unchecked"],
     "values": {
       "unchecked": {
         "description": "Off: an empty box on the control fill.",
@@ -37,6 +37,10 @@
       },
       "indeterminate": {
         "description": "Mixed: some of the options it stands for are on; the box shows a dash.",
+        "drawn": "recipe"
+      },
+      "focus-visible": {
+        "description": "The box has keyboard focus and shows the selection focus ring.",
         "drawn": "recipe"
       },
       "disabled": {
@@ -250,7 +254,7 @@
     "lists": {
       "sizes": ["sm", "md"],
       "indicators": ["visible", "hidden"],
-      "states": ["unchecked", "checked", "indeterminate", "disabled", "invalid"],
+      "states": ["unchecked", "checked", "indeterminate", "focus-visible", "disabled", "invalid"],
       "slots": ["checkbox-group", "checkbox", "checkbox-indicator"],
       "visualArchetypes": ["choice"]
     },

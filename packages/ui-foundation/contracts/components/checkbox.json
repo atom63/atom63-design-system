@@ -5,7 +5,7 @@
   "lists": {
     "sizes": ["sm", "md"],
     "indicators": ["visible", "hidden"],
-    "states": ["unchecked", "checked", "indeterminate", "disabled", "invalid"],
+    "states": ["unchecked", "checked", "indeterminate", "focus-visible", "disabled", "invalid"],
     "slots": ["checkbox-group", "checkbox", "checkbox-indicator"],
     "visualArchetypes": ["choice"]
   },

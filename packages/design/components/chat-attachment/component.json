@@ -8,6 +8,10 @@
     "related": ["chat-composer", "chat-message", "file-dropzone"]
   },
   "anatomy": {
+    "list": {
+      "role": "ChatAttachments, the list of chips: they wrap an item step apart.",
+      "presence": "optional"
+    },
     "root": {
       "role": "The chip, one list item in ChatAttachments: one boundary, the subtle border.",
       "presence": "always"
@@ -30,7 +34,7 @@
     }
   },
   "states": {
-    "precedence": ["busy", "rest"],
+    "precedence": ["busy", "removable", "rest"],
     "values": {
       "rest": {
         "description": "The file is ready: its preview shows.",
@@ -40,6 +44,11 @@
       "busy": {
         "description": "The file is still being read or uploaded: a spinner takes the preview's place and the chip is aria-busy.",
         "drawn": "structure"
+      },
+      "removable": {
+        "description": "The host can remove the file: the remove button closes the chip on the trailing side, an inset from the edge.",
+        "drawn": "recipe",
+        "external": true
       }
     }
   },
@@ -107,9 +116,15 @@
       "visualArchetypes": ["surface"]
     },
     "contract": {
-      "slots": { "$ref": "#/lists/slots" },
-      "states": { "$ref": "#/lists/states" },
-      "visualArchetypes": { "$ref": "#/lists/visualArchetypes" }
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "states": {
+        "$ref": "#/lists/states"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
     }
   }
 }

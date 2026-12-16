@@ -1,0 +1,35 @@
+/*
+ * Toolbar structure: what the recipe does not carry. The recipe
+ * (packages/design/components/toolbar/recipe.json, printed below the marker) spaces the controls,
+ * the groups and the hairline between groups; `pnpm generate:design` writes toolbar.css from the
+ * two. Its buttons are Buttons and draw with the Button recipe; the hairline is a Separator. This
+ * file holds the layout: a row of centred controls, or a column of stretched ones, and a hairline
+ * that spans a row's height. Edit structure here and values there; never edit toolbar.css.
+ */
+
+.a63-Toolbar {
+  display: flex;
+  align-items: center;
+  min-inline-size: 0;
+}
+
+.a63-Toolbar[data-orientation='vertical'] {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.a63-Toolbar-group {
+  display: flex;
+  align-items: center;
+}
+
+.a63-Toolbar[data-orientation='vertical'] .a63-Toolbar-group {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.a63-Toolbar-separator[data-orientation='vertical'] {
+  align-self: stretch;
+}
+
+/* @recipe: the generated recipe rules go here. */

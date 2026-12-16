@@ -1,0 +1,29 @@
+{
+  "$comment": "How the web renderer draws Rating's recipe (packages/design/components/rating/recipe.json): the row as the root, its stars and glyphs, the attribute of the size axis, the selectors of each state (read-only, disabled and the hover preview test the row; a star up to the value is data-on; hover only where a pointer can hover), and the custom-property prefix of the slots. `pnpm generate:design` reads it to write rating.css.",
+  "recipe": "packages/design/components/rating/recipe.json",
+  "native": "rating.native.css",
+  "output": "rating.css",
+  "root": ".a63-Rating",
+  "slotPrefix": "--rating-",
+  "parts": {
+    "root": "",
+    "item": " .a63-Rating-item",
+    "icon": " .a63-Rating-icon"
+  },
+  "axes": {
+    "size": "data-size"
+  },
+  "states": {
+    "read-only": ["[data-read-only]"],
+    "disabled": ["[data-disabled]"],
+    "hover": [
+      {
+        "part": "root",
+        "selectors": [":not([data-read-only], [data-disabled]):has(.a63-Rating-item:hover)"],
+        "media": "(hover: hover)"
+      }
+    ],
+    "checked": [{ "part": "item", "selectors": ["[data-on]"] }],
+    "focus-visible": [{ "part": "item", "selectors": [":focus-visible"] }]
+  }
+}

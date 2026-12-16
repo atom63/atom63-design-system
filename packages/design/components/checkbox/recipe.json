@@ -1,0 +1,179 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "checkbox",
+  "description": "How Checkbox looks at each size and state: the selection archetype's box, after Switch. Unchecked, the control fill in the selection border at a small radius; checked, the box takes the selection accent as its border and fills its indicator with it (with the choice gloss) under the primary foreground glyph; indeterminate, the box stays outlined and the dash is primary text. Keyboard focus draws the selection focus ring; disabled dims it; invalid takes the danger border. Selection tokens resolve here, at the use site, via var(--a63-selection-X, <semantic>). The web renderer prints it as the rules of checkbox.css; checkbox.native.css holds the layout, the 44px target, the hidden indicator for choice cards, the hover lean (hover is not a state of the contract) and the reduced-motion state.",
+  "axes": ["size"],
+  "rules": [
+    {
+      "description": "The default look: the md size, unchecked. Selection tokens resolve here, at the use site, via var(--a63-selection-X, <semantic>).",
+      "when": {},
+      "slots": {
+        "size": {
+          "dim": [1.125, "rem"]
+        },
+        "glyph-size": {
+          "dim": [0.875, "rem"]
+        },
+        "accent": {
+          "var": "--a63-selection-accent",
+          "fallback": {
+            "var": "--a63-action-primary"
+          }
+        },
+        "border": {
+          "var": "--a63-selection-border",
+          "fallback": {
+            "var": "--a63-border-input"
+          }
+        },
+        "focus-ring": {
+          "var": "--a63-selection-focus-ring",
+          "fallback": {
+            "var": "--a63-focus-ring"
+          }
+        },
+        "shadow": {
+          "var": "--a63-choice-box-shadow",
+          "fallback": {
+            "keyword": "none"
+          }
+        },
+        "shadow-checked": {
+          "var": "--a63-choice-box-shadow-checked",
+          "fallback": {
+            "ref": "checkbox.shadow"
+          }
+        },
+        "indicator-gloss": {
+          "var": "--a63-choice-indicator-gloss",
+          "fallback": {
+            "keyword": "none"
+          }
+        }
+      },
+      "properties": {
+        "border-color": {
+          "ref": "checkbox.border"
+        },
+        "border-radius": {
+          "var": "--radius-sm"
+        },
+        "background-color": {
+          "var": "--a63-surface-control"
+        },
+        "box-shadow": {
+          "ref": "checkbox.shadow"
+        }
+      }
+    },
+    {
+      "description": "The indicator draws its glyph in the primary foreground.",
+      "part": "indicator",
+      "when": {},
+      "properties": {
+        "color": {
+          "var": "--a63-action-primary-foreground"
+        }
+      }
+    },
+    {
+      "description": "Checked, the box takes the accent as its border and the checked shadow.",
+      "when": {
+        "state": "checked"
+      },
+      "properties": {
+        "border-color": {
+          "ref": "checkbox.accent"
+        },
+        "box-shadow": {
+          "ref": "checkbox.shadow-checked"
+        }
+      }
+    },
+    {
+      "description": "Checked, the indicator fills with the accent under the choice gloss.",
+      "part": "indicator",
+      "when": {
+        "state": "checked"
+      },
+      "properties": {
+        "background-color": {
+          "ref": "checkbox.accent"
+        },
+        "background-image": {
+          "ref": "checkbox.indicator-gloss"
+        }
+      }
+    },
+    {
+      "description": "Indeterminate, the box stays outlined and neutral and the dash is primary text.",
+      "part": "indicator",
+      "when": {
+        "state": "indeterminate"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "Keyboard focus draws the selection focus ring.",
+      "when": {
+        "state": "focus-visible"
+      },
+      "properties": {
+        "outline": {
+          "seq": [
+            {
+              "var": "--a63-control-focus-ring-width"
+            },
+            {
+              "keyword": "solid"
+            },
+            {
+              "ref": "checkbox.focus-ring"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "description": "Disabled, the box dims and refuses the pointer.",
+      "when": {
+        "state": "disabled"
+      },
+      "properties": {
+        "cursor": {
+          "keyword": "not-allowed"
+        },
+        "opacity": 0.56
+      }
+    },
+    {
+      "description": "Invalid, the box takes the danger border.",
+      "when": {
+        "state": "invalid"
+      },
+      "properties": {
+        "border-color": {
+          "var": "--a63-border-danger"
+        }
+      }
+    },
+    {
+      "description": "The sm box is 1rem with a 0.75rem glyph.",
+      "when": {
+        "size": "sm"
+      },
+      "slots": {
+        "size": {
+          "dim": [1, "rem"]
+        },
+        "glyph-size": {
+          "dim": [0.75, "rem"]
+        }
+      }
+    }
+  ]
+}

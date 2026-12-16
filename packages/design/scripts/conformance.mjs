@@ -101,8 +101,9 @@ export function conformanceMatrix({
   const components = {}
   for (const [name, spec] of Object.entries(specs)) {
     const hasTransitions = Object.values(spec.behavior ?? {}).some(b => b.transitions?.length)
-    // A component that composes another (SearchField, an InputGroup) is held to that one's cells.
-    const drawnBy = spec.composes ?? name
+    // A component that composes another (SearchField, an InputGroup) is held to that one's cells,
+    // or to its own where it adds a recipe of its own (Toolbar's gaps).
+    const drawnBy = spec.composes && !cellComponents.includes(name) ? spec.composes : name
     const hasCells = cellComponents.includes(drawnBy)
     const cellsHash = hasCells ? sha256(cellsOutput(drawnBy)) : null
     const byRenderer = {}

@@ -103,7 +103,7 @@
       }
     },
     "composes": {
-      "description": "The component whose recipe draws this one, for a component that is another one composed (SearchField is an InputGroup with a search icon and a clear button). It has no recipe of its own; its states drawn \"recipe\" are states that recipe draws, and it is held to that component's golden cells.",
+      "description": "The component whose recipe draws this one, for a component that is another one composed (SearchField is an InputGroup with a search icon and a clear button). It may add a recipe of its own for what that one does not draw (the gaps between a Toolbar's Buttons, a NumberField's figures); its states drawn \"recipe\" are states one of the two recipes draws, and it is held to its own golden cells where it has a recipe, that component's where it does not.",
       "type": "string",
       "pattern": "^[a-z][a-z0-9-]*$"
     },

@@ -11,6 +11,7 @@ export const checkboxStates = [
   'unchecked',
   'checked',
   'indeterminate',
+  'focus-visible',
   'disabled',
   'invalid',
 ] as const

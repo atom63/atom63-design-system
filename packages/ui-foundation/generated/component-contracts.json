@@ -1357,7 +1357,7 @@
         { "name": "indicators", "values": ["visible", "hidden"], "default": "visible" }
       ],
       "slots": ["checkbox-group", "checkbox", "checkbox-indicator"],
-      "states": ["unchecked", "checked", "indeterminate", "disabled", "invalid"],
+      "states": ["unchecked", "checked", "indeterminate", "focus-visible", "disabled", "invalid"],
       "tokenSlots": [],
       "visualArchetypes": ["choice"],
       "accessibility": { "pattern": "checkbox" }
@@ -2522,7 +2522,7 @@
         "menubar-sub-trigger",
         "menubar-sub-content"
       ],
-      "states": ["closed", "open", "highlighted", "disabled", "selected"],
+      "states": ["closed", "open", "hover", "focus-visible", "highlighted", "disabled", "selected"],
       "tokenSlots": [],
       "visualArchetypes": ["surface", "trigger", "menu", "overlay"]
     },

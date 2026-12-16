@@ -209,6 +209,58 @@ const COMPONENTS = {
     },
   },
 
+  checkbox: {
+    contract: 'packages/ui-foundation/contracts/components/checkbox.json',
+    markup({ size, indicator, mark, state }) {
+      const checked = mark === 'checked'
+      const attributes = [
+        'class="a63-Checkbox"',
+        'data-slot="checkbox"',
+        `data-size="${size}"`,
+        `data-indicator="${indicator}"`,
+        `data-${mark}=""`,
+        state === 'disabled' ? 'data-disabled=""' : '',
+        state === 'invalid' ? 'aria-invalid="true"' : '',
+        'role="checkbox"',
+        `aria-checked="${mark === 'indeterminate' ? 'mixed' : checked}"`,
+        'tabindex="0"',
+      ]
+      const glyph =
+        mark === 'unchecked' ? '' : '<svg width="24" height="24" aria-hidden="true"></svg>'
+      return `<div class="a63-CheckboxGroup" data-slot="checkbox-group"><span ${attributes.filter(Boolean).join(' ')}><span class="a63-Checkbox-indicator" data-slot="checkbox-indicator" data-${mark}="">${glyph}</span></span></div>`
+    },
+    parts: [
+      ['.a63-CheckboxGroup', null],
+      ['.a63-Checkbox', null],
+      ['.a63-Checkbox', '::after'],
+      ['.a63-Checkbox-indicator', null],
+      ['.a63-Checkbox-indicator svg', null],
+    ],
+    target: '.a63-Checkbox',
+    forced: {
+      hover: ['hover'],
+      'focus-visible': ['focus', 'focus-visible'],
+    },
+    /** Every size and indicator, unchecked, checked and indeterminate, in every state; in every look. */
+    cases(lists) {
+      const list = []
+      for (const size of lists.sizes)
+        for (const indicator of lists.indicators)
+          for (const mark of ['unchecked', 'checked', 'indeterminate'])
+            for (const state of ['rest', 'hover', 'focus-visible', 'disabled', 'invalid'])
+              list.push({ size, indicator, mark, state })
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const brandLooks = BRANDS.slice(1).flatMap(brand =>
+        MODES.map(mode => ({ theme: 'default', mode, brand }))
+      )
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      for (const look of brandLooks)
+        out.push({ size: 'md', indicator: 'visible', mark: 'checked', state: 'rest', ...look })
+      return out
+    },
+  },
+
   radio: {
     contract: 'packages/ui-foundation/contracts/components/radio.json',
     markup({ size, indicator, checked, state }) {
@@ -2919,6 +2971,328 @@ const COMPONENTS = {
       for (const phase of ['open', 'starting', 'ending'])
         for (const instant of [false, true])
           for (const swap of [false, true]) list.push({ phase, instant, swap, state: phase })
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      return out
+    },
+  },
+
+  'number-field': {
+    contract: 'packages/ui-foundation/contracts/components/number-field.json',
+    markup({ size, steppers }) {
+      const button = sign =>
+        `<div class="a63-InputGroup-addon"${sign === '+' ? ' data-align="inline-end"' : ''} data-slot="input-group-addon"><button type="button" class="a63-Button" data-slot="button" data-size="icon-xs" data-variant="ghost" data-tone="muted" aria-label="${sign}">${sign}</button></div>`
+      return `<div class="a63-NumberField" data-size="${size}" data-slot="number-field" style="width:200px"><div class="a63-InputGroup" data-slot="input-group" data-size="${size}" data-variant="default">${steppers ? button('-') : ''}<input class="a63-Input-field a63-NumberField-input" data-slot="number-field-input" value="1200">${steppers ? button('+') : ''}</div></div>`
+    },
+    parts: [
+      ['.a63-NumberField', null],
+      ['.a63-NumberField-input', null],
+    ],
+    forced: {},
+    /** Each size with and without step buttons, in every look. */
+    cases(lists) {
+      const list = []
+      for (const size of lists.sizes)
+        for (const steppers of [true, false]) list.push({ size, steppers, state: 'rest' })
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      return out
+    },
+  },
+
+  pagination: {
+    contract: 'packages/ui-foundation/contracts/components/pagination.json',
+    markup({ width }) {
+      const chevron = `<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>`
+      const link = (label, current) =>
+        `<li data-slot="pagination-item"><a href="#" class="a63-Button a63-Pagination-link" data-slot="pagination-link" data-size="icon" data-variant="${current ? 'outline' : 'ghost'}" ${current ? 'aria-current="page" data-active="true"' : 'data-active="false"'}>${label}</a></li>`
+      return `<nav class="a63-Pagination" data-slot="pagination" aria-label="pagination" style="width:${width}px"><ul class="a63-Pagination-content" data-slot="pagination-content"><li data-slot="pagination-item"><a role="link" aria-disabled="true" data-disabled="" class="a63-Button a63-Pagination-link a63-Pagination-nav-link" data-slot="pagination-link" data-size="md" data-variant="ghost">${chevron}<span class="a63-Pagination-nav-label">Previous</span></a></li>${link('1', true)}${link('2', false)}<li data-slot="pagination-item"><span aria-hidden="true" class="a63-Pagination-ellipsis" data-slot="pagination-ellipsis"><svg class="a63-Pagination-ellipsis-icon" viewBox="0 0 24 24"></svg><span class="a63-Pagination-sr-only">More pages</span></span></li><li data-slot="pagination-item"><a href="#" class="a63-Button a63-Pagination-link a63-Pagination-nav-link" data-slot="pagination-link" data-size="md" data-variant="ghost"><span class="a63-Pagination-nav-label">Next</span>${chevron}</a></li></ul></nav>`
+    },
+    parts: [
+      ['.a63-Pagination', null],
+      ['.a63-Pagination-content', null],
+      ['.a63-Pagination-nav-link', null],
+      ['.a63-Pagination-link[aria-current]', null],
+      ['.a63-Pagination-link:not(.a63-Pagination-nav-link):not([aria-current])', null],
+      ['.a63-Pagination-ellipsis', null],
+      ['.a63-Pagination-ellipsis-icon', null],
+      ['.a63-Pagination-nav-label', null],
+    ],
+    forced: {},
+    /** A narrow and a wide row (the labels show from the sm breakpoint), in every look and density. */
+    cases() {
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks)
+        for (const width of [320, 720]) out.push({ width, state: 'rest', ...look })
+      return out
+    },
+  },
+
+  rating: {
+    contract: 'packages/ui-foundation/contracts/components/rating.json',
+    markup({ size, state }) {
+      const star =
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 7h7l-6 4 2 7-6-4-6 4 2-7-6-4h7z"/></svg>'
+      if (state === 'read-only')
+        return `<div class="a63-Rating" data-slot="rating" role="img" aria-label="2.5 of 3" data-read-only="" data-size="${size}">${[
+          1, 0.5, 0,
+        ]
+          .map(
+            share =>
+              `<span class="a63-Rating-item" data-slot="rating-item" style="--rating-fill:${share * 100}%"><span class="a63-Rating-icon" data-slot="rating-icon">${star}</span><span class="a63-Rating-icon a63-Rating-icon--filled" data-slot="rating-icon">${star}</span></span>`
+          )
+          .join('')}</div>`
+      const item = (n, on) =>
+        `<button type="button" role="radio" class="a63-Rating-item" data-slot="rating-item" ${n === 2 ? 'id="target"' : ''} ${on ? 'data-on=""' : ''} aria-checked="${n === 1}"><span class="a63-Rating-icon" data-slot="rating-icon">${star}</span></button>`
+      return `<div class="a63-RadioGroup a63-Rating" data-slot="rating" role="radiogroup" data-size="${size}" ${state === 'disabled' ? 'data-disabled=""' : ''}>${item(1, true)}${item(2, false)}${item(3, false)}</div>`
+    },
+    parts: [
+      ['.a63-Rating', null],
+      ['.a63-Rating-item:nth-child(1)', null],
+      ['.a63-Rating-item:nth-child(2)', null],
+      ['.a63-Rating-item:nth-child(3)', null],
+      ['.a63-Rating-item:nth-child(1) .a63-Rating-icon', null],
+      ['.a63-Rating-item:nth-child(2) .a63-Rating-icon', null],
+      ['.a63-Rating-item:nth-child(3) svg', null],
+      ['.a63-Rating-item:nth-child(2) .a63-Rating-icon--filled', null],
+      ['.a63-Rating-item:nth-child(2) .a63-Rating-icon--filled svg', null],
+    ],
+    target: '#target',
+    forced: {
+      hover: ['hover'],
+      'focus-visible': ['focus', 'focus-visible'],
+    },
+    /** Each size, read-only (a full, a half and an empty star) and taking a score in every state; in every look. */
+    cases(lists) {
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks)
+        for (const size of lists.sizes)
+          for (const state of ['rest', 'read-only', 'hover', 'focus-visible', 'disabled'])
+            out.push({ size, state, ...look })
+      return out
+    },
+  },
+
+  'chat-attachment': {
+    contract: 'packages/ui-foundation/contracts/components/chat-attachment.json',
+    markup({ removable, busy, image }) {
+      const preview = busy
+        ? '<span class="a63-Spinner" data-slot="spinner" role="status"></span>'
+        : image
+          ? '<img alt="" class="a63-ChatAttachment-image" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">'
+          : '<svg viewBox="0 0 24 24" aria-hidden="true"></svg>'
+      const remove = removable
+        ? '<button type="button" class="a63-Button a63-ChatAttachment-remove" data-slot="chat-attachment-remove" data-variant="ghost" data-tone="muted" data-size="icon-xs" aria-label="Remove report.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"></svg></button>'
+        : ''
+      return `<ul class="a63-ChatAttachments" data-slot="chat-attachments" style="width:320px"><li class="a63-ChatAttachment" data-slot="chat-attachment" ${removable ? 'data-removable=""' : ''} ${busy ? 'aria-busy="true"' : ''}><span aria-hidden="true" class="a63-ChatAttachment-preview" data-slot="chat-attachment-preview">${preview}</span><span class="a63-ChatAttachment-body"><span class="a63-ChatAttachment-name" data-slot="chat-attachment-name" title="A very long report name that does not fit.pdf">A very long report name that does not fit.pdf</span><span class="a63-ChatAttachment-description" data-slot="chat-attachment-description">PDF</span></span>${remove}</li><li class="a63-ChatAttachment" data-slot="chat-attachment"><span aria-hidden="true" class="a63-ChatAttachment-preview" data-slot="chat-attachment-preview"><svg viewBox="0 0 24 24" aria-hidden="true"></svg></span><span class="a63-ChatAttachment-body"><span class="a63-ChatAttachment-name" data-slot="chat-attachment-name">a.png</span><span class="a63-ChatAttachment-description" data-slot="chat-attachment-description">PNG</span></span></li></ul>`
+    },
+    parts: [
+      ['.a63-ChatAttachments', null],
+      ['.a63-ChatAttachment', null],
+      ['.a63-ChatAttachment-preview', null],
+      ['.a63-ChatAttachment-preview > *', null],
+      ['.a63-ChatAttachment-body', null],
+      ['.a63-ChatAttachment-name', null],
+      ['.a63-ChatAttachment-description', null],
+      ['.a63-ChatAttachment-remove', null],
+    ],
+    forced: {},
+    /** A file, a picture and a busy file, each removable or not; in every look. */
+    cases() {
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks)
+        for (const removable of [false, true])
+          for (const kind of ['file', 'image', 'busy'])
+            out.push({
+              removable,
+              busy: kind === 'busy',
+              image: kind === 'image',
+              state: 'rest',
+              ...look,
+            })
+      return out
+    },
+  },
+
+  'chat-approval': {
+    contract: 'packages/ui-foundation/contracts/components/chat-approval.json',
+    markup({ status }) {
+      const svg = '<svg viewBox="0 0 24 24" aria-hidden="true"></svg>'
+      const footer =
+        status === 'requested'
+          ? `<div class="a63-ChatApproval-actions" data-slot="chat-approval-actions"><button type="button" class="a63-Button" data-variant="ghost" data-tone="muted" data-size="sm">Deny</button><button type="button" class="a63-Button" data-variant="default" data-size="sm">Allow</button></div>`
+          : `<p class="a63-ChatApproval-result" data-slot="chat-approval-result" tabindex="-1"><span aria-hidden="true" class="a63-ChatApproval-result-icon">${svg}</span>${status === 'allowed' ? 'Allowed' : 'Denied'}</p>`
+      return `<div class="a63-ChatApproval" data-slot="chat-approval" data-status="${status}" role="group" aria-labelledby="t" style="width:420px"><div class="a63-ChatApproval-header"><span aria-hidden="true" class="a63-ChatApproval-icon" data-slot="chat-approval-icon">${svg}</span><p class="a63-ChatApproval-title" data-slot="chat-approval-title" id="t">Delete 3 drafts?</p></div><div class="a63-ChatApproval-description" data-slot="chat-approval-description"><p>The drafts in Notes go to the trash.</p></div><div aria-live="polite" class="a63-ChatApproval-footer">${footer}</div></div>`
+    },
+    parts: [
+      ['.a63-ChatApproval', null],
+      ['.a63-ChatApproval-header', null],
+      ['.a63-ChatApproval-icon', null],
+      ['.a63-ChatApproval-icon > svg', null],
+      ['.a63-ChatApproval-title', null],
+      ['.a63-ChatApproval-description', null],
+      ['.a63-ChatApproval-description > p', null],
+      ['.a63-ChatApproval-actions', null],
+      ['.a63-ChatApproval-result', null],
+      ['.a63-ChatApproval-result-icon', null],
+    ],
+    target: '.a63-ChatApproval-result',
+    forced: { 'focus-visible': ['focus', 'focus-visible'] },
+    /** Each status, and an answered result with keyboard focus; in every look. */
+    cases(lists) {
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks) {
+        for (const status of lists.statuses.values) out.push({ status, state: 'rest', ...look })
+        out.push({ status: 'allowed', state: 'focus-visible', ...look })
+      }
+      return out
+    },
+  },
+
+  toolbar: {
+    contract: 'packages/ui-foundation/contracts/components/toolbar.json',
+    markup({ orientation }) {
+      const across = orientation === 'horizontal' ? 'vertical' : 'horizontal'
+      const button = label =>
+        `<button type="button" class="a63-Button a63-Toolbar-button" data-slot="button" data-size="sm" data-variant="ghost" data-tone="muted">${label}</button>`
+      return `<div class="a63-Toolbar" data-slot="toolbar" role="toolbar" data-orientation="${orientation}" style="width:320px"><div class="a63-Toolbar-group" data-slot="toolbar-group" data-orientation="${orientation}">${button('Bold')}${button('Italic')}</div><div class="a63-Separator a63-Toolbar-separator" data-slot="toolbar-separator" role="separator" data-orientation="${across}"></div><div class="a63-Toolbar-group" data-slot="toolbar-group" data-orientation="${orientation}">${button('Left')}${button('Right')}</div></div>`
+    },
+    parts: [
+      ['.a63-Toolbar', null],
+      ['.a63-Toolbar-group', null],
+      ['.a63-Toolbar-separator', null],
+    ],
+    forced: {},
+    /** Each orientation, in every look. */
+    cases(lists) {
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks)
+        for (const orientation of lists.orientations)
+          out.push({ orientation, state: 'rest', ...look })
+      return out
+    },
+  },
+
+  'copy-button': {
+    contract: 'packages/ui-foundation/contracts/components/copy-button.json',
+    markup({ copied, label, bare }) {
+      const item = (slot, glyph) =>
+        `<span class="a63-CopyButton-item" data-slot="copy-button-item" ${slot === 'check' ? (copied ? '' : 'hidden') : copied ? 'hidden' : ''}>${glyph}${label ? `<span>${slot === 'check' ? 'Copied' : 'Copy'}</span>` : ''}</span>`
+      const icon =
+        '<svg class="a63-CopyButton-icon" width="24" height="24" aria-hidden="true"></svg>'
+      const check = `<svg class="a63-AnimatedCheck a63-CopyButton-check" data-animate="${copied}" width="24" height="24" aria-hidden="true"><path class="a63-AnimatedCheck-path" d="M4 12l5 5L20 6"></path></svg>`
+      return `<button type="button" class="a63-Button${bare ? '' : ` a63-CopyButton${label ? '' : ' a63-CopyButton--icon-only'}`}" data-slot="button" data-variant="ghost" data-tone="muted" data-size="${label ? 'sm' : 'icon-sm'}" ${copied ? 'data-copied=""' : ''}><span class="a63-CopyButton-swap" data-slot="copy-button-swap">${item('icon', icon)}${item('check', check)}</span></button>`
+    },
+    parts: [
+      ['.a63-CopyButton', null],
+      ['.a63-CopyButton-swap', null],
+      ['.a63-CopyButton-item', null],
+      ['.a63-CopyButton-icon', null],
+      ['.a63-CopyButton-check', null],
+      ['.a63-AnimatedCheck-path', null],
+    ],
+    /** The DevTools pseudo-classes a state forces on the component's root. */
+    forced: {
+      hover: ['hover'],
+      pressed: ['hover', 'active'],
+    },
+    /** Icon-only and labelled, and the feedback alone in a plain Button, at rest, hovered and pressed, before and after copying, in every look. */
+    cases() {
+      const list = []
+      for (const label of [false, true])
+        for (const copied of [false, true])
+          for (const state of ['rest', 'hover', 'pressed']) list.push({ label, copied, state })
+      // CopyButtonFeedback inside a plain Button, as the docs page actions draw it.
+      for (const copied of [false, true])
+        for (const state of ['rest', 'hover', 'pressed'])
+          list.push({ label: true, copied, state, bare: true })
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      return out
+    },
+  },
+
+  menubar: {
+    contract: 'packages/ui-foundation/contracts/components/menubar.json',
+    markup({ open, dir }) {
+      const title = (label, isOpen) =>
+        `<button type="button" class="a63-Menubar-trigger" data-slot="menubar-trigger" ${isOpen ? 'data-popup-open=""' : ''}>${label}</button>`
+      return `<div class="a63-Menubar-scroller" data-slot="menubar-scroller" ${dir ? `dir="${dir}"` : ''}><div class="a63-Menubar" data-slot="menubar" role="menubar">${title('File', open)}${title('Edit', false)}</div></div>`
+    },
+    parts: [
+      ['.a63-Menubar-scroller', null],
+      ['.a63-Menubar', null],
+      ['.a63-Menubar-trigger', null],
+      ['.a63-Menubar-trigger', '::before'],
+    ],
+    /** The DevTools pseudo-classes a state forces on the first title. */
+    forced: {
+      hover: ['hover'],
+      'focus-visible': ['focus', 'focus-visible'],
+    },
+    target: '.a63-Menubar-trigger',
+    /** Every title state, left to right and right to left, in every look. */
+    cases() {
+      const list = []
+      for (const state of ['rest', 'open', 'hover', 'focus-visible'])
+        for (const dir of [null, 'rtl']) list.push({ state, open: state === 'open', dir })
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      return out
+    },
+  },
+
+  resizable: {
+    contract: 'packages/ui-foundation/contracts/components/resizable.json',
+    markup({ orientation, variant, state }) {
+      const marks = [
+        state === 'dragging' ? 'data-separator="active"' : 'data-separator="inactive"',
+        state === 'disabled' || state === 'disabled-hover' ? 'aria-disabled="true"' : '',
+      ].join(' ')
+      const grip =
+        variant === 'grip'
+          ? '<div class="a63-Resizable-handle-grip" data-slot="resizable-handle-grip"><svg aria-hidden="true" class="a63-Resizable-handle-grip-icon" width="10" height="10"></svg></div>'
+          : ''
+      const size =
+        orientation === 'vertical' ? 'width:200px;height:160px' : 'width:240px;height:120px'
+      return `<div class="a63-Resizable-group" data-panel-group-direction="${orientation}" data-slot="resizable-panel-group" style="${size}"><div data-slot="resizable-panel" style="flex:1"></div><div class="a63-Resizable-handle" role="separator" tabindex="0" data-panel-group-direction="${orientation}" data-slot="resizable-handle" data-variant="${variant}" ${marks}>${grip}</div><div data-slot="resizable-panel" style="flex:1"></div></div>`
+    },
+    parts: [
+      ['.a63-Resizable-group', null],
+      ['.a63-Resizable-handle', null],
+      ['.a63-Resizable-handle', '::after'],
+      ['.a63-Resizable-handle-grip', null],
+      ['.a63-Resizable-handle-grip-icon', null],
+    ],
+    target: '.a63-Resizable-handle',
+    forced: {
+      hover: ['hover'],
+      'disabled-hover': ['hover'],
+      'focus-visible': ['focus', 'focus-visible'],
+    },
+    /** Both orientations and variants in every state, a disabled handle under the pointer too; in every look. */
+    cases(lists) {
+      const list = []
+      for (const orientation of lists.orientations ?? ['horizontal', 'vertical'])
+        for (const variant of ['line', 'grip'])
+          for (const state of [
+            'rest',
+            'hover',
+            'focus-visible',
+            'dragging',
+            'disabled',
+            'disabled-hover',
+          ])
+            list.push({ orientation, variant, state })
       const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
       const out = []
       for (const look of looks) for (const c of list) out.push({ ...c, ...look })
