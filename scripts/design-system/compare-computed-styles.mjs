@@ -209,6 +209,58 @@ const COMPONENTS = {
     },
   },
 
+  checkbox: {
+    contract: 'packages/ui-foundation/contracts/components/checkbox.json',
+    markup({ size, indicator, mark, state }) {
+      const checked = mark === 'checked'
+      const attributes = [
+        'class="a63-Checkbox"',
+        'data-slot="checkbox"',
+        `data-size="${size}"`,
+        `data-indicator="${indicator}"`,
+        `data-${mark}=""`,
+        state === 'disabled' ? 'data-disabled=""' : '',
+        state === 'invalid' ? 'aria-invalid="true"' : '',
+        'role="checkbox"',
+        `aria-checked="${mark === 'indeterminate' ? 'mixed' : checked}"`,
+        'tabindex="0"',
+      ]
+      const glyph =
+        mark === 'unchecked' ? '' : '<svg width="24" height="24" aria-hidden="true"></svg>'
+      return `<div class="a63-CheckboxGroup" data-slot="checkbox-group"><span ${attributes.filter(Boolean).join(' ')}><span class="a63-Checkbox-indicator" data-slot="checkbox-indicator" data-${mark}="">${glyph}</span></span></div>`
+    },
+    parts: [
+      ['.a63-CheckboxGroup', null],
+      ['.a63-Checkbox', null],
+      ['.a63-Checkbox', '::after'],
+      ['.a63-Checkbox-indicator', null],
+      ['.a63-Checkbox-indicator svg', null],
+    ],
+    target: '.a63-Checkbox',
+    forced: {
+      hover: ['hover'],
+      'focus-visible': ['focus', 'focus-visible'],
+    },
+    /** Every size and indicator, unchecked, checked and indeterminate, in every state; in every look. */
+    cases(lists) {
+      const list = []
+      for (const size of lists.sizes)
+        for (const indicator of lists.indicators)
+          for (const mark of ['unchecked', 'checked', 'indeterminate'])
+            for (const state of ['rest', 'hover', 'focus-visible', 'disabled', 'invalid'])
+              list.push({ size, indicator, mark, state })
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const brandLooks = BRANDS.slice(1).flatMap(brand =>
+        MODES.map(mode => ({ theme: 'default', mode, brand }))
+      )
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      for (const look of brandLooks)
+        out.push({ size: 'md', indicator: 'visible', mark: 'checked', state: 'rest', ...look })
+      return out
+    },
+  },
+
   radio: {
     contract: 'packages/ui-foundation/contracts/components/radio.json',
     markup({ size, indicator, checked, state }) {
