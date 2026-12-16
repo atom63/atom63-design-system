@@ -6601,6 +6601,15 @@
     },
     {
       "part": [
+        "ComboboxChipsInput"
+      ],
+      "within": [
+        "ComboboxChips"
+      ],
+      "rootClass": "a63-Combobox-chips"
+    },
+    {
+      "part": [
         "DialogHeader"
       ],
       "within": [

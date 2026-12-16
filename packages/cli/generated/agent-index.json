@@ -191,7 +191,12 @@
      "collapsibleSlots",
      "collapsibleStates",
      "collapsibleVisualArchetypes",
+     "comboboxContract",
      "comboboxSelectOnlyPattern",
+     "comboboxSizes",
+     "comboboxSlots",
+     "comboboxStates",
+     "comboboxVisualArchetypes",
      "commandContract",
      "commandSlots",
      "commandStates",
@@ -776,6 +781,24 @@
      "CollapsibleContent",
      "CollapsibleIndicator",
      "CollapsibleTrigger",
+     "Combobox",
+     "ComboboxChip",
+     "ComboboxChipRemove",
+     "ComboboxChips",
+     "ComboboxChipsInput",
+     "ComboboxClear",
+     "ComboboxCollection",
+     "ComboboxEmpty",
+     "ComboboxGroup",
+     "ComboboxGroupLabel",
+     "ComboboxInput",
+     "ComboboxItem",
+     "ComboboxList",
+     "ComboboxPopup",
+     "ComboboxPrimitive",
+     "ComboboxSeparator",
+     "ComboboxTrigger",
+     "ComboboxValue",
      "Command",
      "CommandCollection",
      "CommandCreateHandle",
@@ -1133,6 +1156,7 @@
      "useCardCursor",
      "useCarousel",
      "useChatAutoScroll",
+     "useComboboxFilter",
      "useExtractColor",
      "useFormField",
      "usePortalContainer",
@@ -2918,6 +2942,156 @@
    "usageExports": [
     "Checkbox",
     "CheckboxGroup"
+   ]
+  },
+  {
+   "axisGuidance": null,
+   "contract": {
+    "archetypes": [
+     {
+      "description": "Editable or field-like data-entry surfaces.",
+      "id": "field",
+      "label": "Field controls"
+     },
+     {
+      "description": "Controls whose primary job is to open another surface.",
+      "id": "trigger",
+      "label": "Triggers"
+     },
+     {
+      "description": "Floating material above the page or current surface.",
+      "id": "overlay",
+      "label": "Overlay surfaces"
+     },
+     {
+      "description": "Dense action or selection rows inside a floating or embedded list.",
+      "id": "menu",
+      "label": "Menus and option lists"
+     }
+    ],
+    "axes": [
+     {
+      "name": "sizes",
+      "values": [
+       "sm",
+       "md",
+       "lg"
+      ],
+      "default": "md"
+     }
+    ],
+    "exportName": "comboboxContract",
+    "requiredParts": [],
+    "slots": [
+     "combobox-input-group",
+     "combobox-input",
+     "combobox-trigger",
+     "combobox-icon",
+     "combobox-clear",
+     "combobox-chips",
+     "combobox-chip",
+     "combobox-chip-remove",
+     "combobox-positioner",
+     "combobox-surface",
+     "combobox-popup",
+     "combobox-list",
+     "combobox-item",
+     "combobox-item-indicator",
+     "combobox-group",
+     "combobox-group-label",
+     "combobox-separator",
+     "combobox-empty"
+    ],
+    "source": "packages/ui-foundation/contracts/components/combobox.json",
+    "states": [
+     "closed",
+     "open",
+     "highlighted",
+     "selected",
+     "focus-visible",
+     "hover",
+     "disabled",
+     "empty",
+     "invalid"
+    ],
+    "tokenSlots": []
+   },
+   "exports": {
+    "types": [
+     "ComboboxChipProps",
+     "ComboboxChipsProps",
+     "ComboboxInputProps",
+     "ComboboxItemProps",
+     "ComboboxPopupProps"
+    ],
+    "values": [
+     "Combobox",
+     "ComboboxChip",
+     "ComboboxChipRemove",
+     "ComboboxChips",
+     "ComboboxChipsInput",
+     "ComboboxClear",
+     "ComboboxCollection",
+     "ComboboxEmpty",
+     "ComboboxGroup",
+     "ComboboxGroupLabel",
+     "ComboboxInput",
+     "ComboboxItem",
+     "ComboboxList",
+     "ComboboxPopup",
+     "ComboboxPrimitive",
+     "ComboboxSeparator",
+     "ComboboxTrigger",
+     "ComboboxValue",
+     "useComboboxFilter"
+    ]
+   },
+   "group": {
+    "id": "forms-and-selection",
+    "title": "Forms and selection"
+   },
+   "guidance": [
+    "Use it when the list is too long to scan and the value must be one of its items; use Autocomplete when free text is allowed and Select when scanning is enough.",
+    "Pair controls with persistent labels and explain errors beside the affected field.",
+    "Validate focus visibility, disabled state, invalid state, and touch input together."
+   ],
+   "importPath": "@atom63/ui-react",
+   "label": "Combobox",
+   "markdown": "# Combobox\n\nCombobox picks one or several values from a list that typing filters.\n\n**Status:** Preview\n\n## Preview\n\nThe live documentation page renders the `Playground` story maintained with the component.\n\n## Guidance\n\n- Use it when the list is too long to scan and the value must be one of its items; use Autocomplete when free text is allowed and Select when scanning is enough.\n- Pair controls with persistent labels and explain errors beside the affected field.\n- Validate focus visibility, disabled state, invalid state, and touch input together.\n\n## Usage\n\n```tsx\nimport { Combobox, ComboboxInput, ComboboxChips, ComboboxChip, ComboboxChipsInput, ComboboxPopup, ComboboxList, ComboboxItem } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `Combobox`, `ComboboxChip`, `ComboboxChipRemove`, `ComboboxChips`, `ComboboxChipsInput`, `ComboboxClear`, `ComboboxCollection`, `ComboboxEmpty`, `ComboboxGroup`, `ComboboxGroupLabel`, `ComboboxInput`, `ComboboxItem`, `ComboboxList`, `ComboboxPopup`, `ComboboxPrimitive`, `ComboboxSeparator`, `ComboboxTrigger`, `ComboboxValue`, `useComboboxFilter`\n\n**Types:** `ComboboxChipProps`, `ComboboxChipsProps`, `ComboboxInputProps`, `ComboboxItemProps`, `ComboboxPopupProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/combobox.json` (`comboboxContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `sizes` | `sm`, `md`, `lg` | `md` |\n\n**Slots:** `combobox-input-group`, `combobox-input`, `combobox-trigger`, `combobox-icon`, `combobox-clear`, `combobox-chips`, `combobox-chip`, `combobox-chip-remove`, `combobox-positioner`, `combobox-surface`, `combobox-popup`, `combobox-list`, `combobox-item`, `combobox-item-indicator`, `combobox-group`, `combobox-group-label`, `combobox-separator`, `combobox-empty`\n\n**States:** `closed`, `open`, `highlighted`, `selected`, `focus-visible`, `hover`, `disabled`, `empty`, `invalid`\n\n**Visual archetype:** Field controls — Editable or field-like data-entry surfaces.; Triggers — Controls whose primary job is to open another surface.; Overlay surfaces — Floating material above the page or current surface.; Menus and option lists — Dense action or selection rows inside a floating or embedded list.\n\n## Related components\n\n- [Autocomplete](/components/autocomplete)\n- [Select](/components/select)\n- [Badge](/components/badge)\n",
+   "related": [
+    "autocomplete",
+    "select",
+    "badge"
+   ],
+   "route": "/components/combobox",
+   "slug": "combobox",
+   "status": "preview",
+   "stories": {
+    "file": "packages/ui-react/src/components/combobox/combobox.stories.tsx",
+    "names": [
+     "MenuAnatomy",
+     "MultipleValues",
+     "MultipleOpen",
+     "ManyChips",
+     "Disabled",
+     "Invalid",
+     "Sizes",
+     "Themes",
+     "ContractMetadata"
+    ],
+    "source": "import { comboboxContract, type ComboboxSize, comboboxSizes, themes } from '@atom63/ui-foundation'\nimport {\n  Combobox,\n  ComboboxChip,\n  ComboboxChips,\n  ComboboxChipsInput,\n  ComboboxEmpty,\n  ComboboxGroup,\n  ComboboxGroupLabel,\n  ComboboxInput,\n  ComboboxItem,\n  ComboboxList,\n  ComboboxPopup,\n  ComboboxSeparator,\n  ComboboxValue,\n  Label,\n  UIProvider,\n} from '@atom63/ui-react'\nimport '@atom63/ui-react/styles.css'\nimport type { Meta, StoryObj } from '@storybook/react-vite'\n\nconst meta = {\n  title: 'UI React/Combobox',\n  component: Combobox,\n  decorators: [\n    Story => (\n      <div style={{ padding: 'clamp(12px, 8vw, 48px)', width: 'min(320px, 100%)' }}>\n        <Story />\n      </div>\n    ),\n  ],\n} satisfies Meta<typeof Combobox>\n\nexport default meta\ntype Story = StoryObj<typeof meta>\n\nconst timezones = [\n  'Amsterdam',\n  'Auckland',\n  'Berlin',\n  'Chicago',\n  'Lisbon',\n  'London',\n  'New York',\n  'Shanghai',\n  'Singapore',\n  'Tokyo',\n]\n\nconst groupedTimezones = {\n  Europe: ['Amsterdam', 'Berlin', 'Lisbon', 'London'],\n  Americas: ['Chicago', 'New York'],\n  Asia: ['Shanghai', 'Singapore', 'Tokyo'],\n}\n\nconst labelStyle = { color: 'var(--a63-text-primary)' } as const\nconst fieldStyle = { display: 'grid', gap: 'var(--a63-spacing-item)' } as const\n\nfunction List() {\n  return (\n    <ComboboxPopup>\n      <ComboboxEmpty>No city found.</ComboboxEmpty>\n      <ComboboxList>\n        {(city: string) => (\n          <ComboboxItem key={city} value={city}>\n            {city}\n          </ComboboxItem>\n        )}\n      </ComboboxList>\n    </ComboboxPopup>\n  )\n}\n\nfunction Single({\n  defaultValue = null,\n  disabled,\n  invalid,\n  open,\n  showClear,\n  size,\n}: {\n  defaultValue?: string | null\n  disabled?: boolean\n  invalid?: boolean\n  open?: boolean\n  showClear?: boolean\n  size?: ComboboxSize\n}) {\n  return (\n    <Combobox defaultOpen={open} defaultValue={defaultValue} disabled={disabled} items={timezones}>\n      <ComboboxInput\n        aria-label=\"Time zone\"\n        invalid={invalid}\n        placeholder=\"Choose a city\"\n        showClear={showClear}\n        size={size}\n      />\n      <List />\n    </Combobox>\n  )\n}\n\nfunction Multiple({\n  defaultValue = ['Berlin', 'Tokyo'],\n  open,\n  size,\n}: {\n  defaultValue?: string[]\n  open?: boolean\n  size?: ComboboxSize\n}) {\n  return (\n    <Combobox defaultOpen={open} defaultValue={defaultValue} items={timezones} multiple>\n      <ComboboxChips showClear size={size}>\n        <ComboboxValue>\n          {(value: string[]) => (\n            <>\n              {value.map(city => (\n                <ComboboxChip key={city}>{city}</ComboboxChip>\n              ))}\n              <ComboboxChipsInput\n                aria-label=\"Clocks\"\n                placeholder={value.length ? '' : 'Add a city'}\n              />\n            </>\n          )}\n        </ComboboxValue>\n      </ComboboxChips>\n      <List />\n    </Combobox>\n  )\n}\n\n/** One value: the field shows the chosen city; the list filters as you type. */\nexport const Playground: StoryObj<Meta<{ size?: ComboboxSize }>> = {\n  argTypes: { size: { control: 'inline-radio', options: comboboxSizes } },\n  args: { size: comboboxContract.defaultSize },\n  render: ({ size }) => (\n    <div style={fieldStyle}>\n      <Label htmlFor=\"combobox-playground\" style={labelStyle}>\n        Time zone\n      </Label>\n      <Combobox defaultValue=\"Lisbon\" items={timezones}>\n        <ComboboxInput id=\"combobox-playground\" placeholder=\"Choose a city\" showClear size={size} />\n        <List />\n      </Combobox>\n    </div>\n  ),\n}\n\n/** Open on load with the chosen city checked and a row highlighted, so the visual and axe\n *  runs capture the popup, its groups, the check and the highlight. */\nexport const MenuAnatomy: Story = {\n  render: () => (\n    <Combobox\n      autoHighlight\n      defaultOpen\n      defaultValue=\"Berlin\"\n      items={Object.values(groupedTimezones).flat()}\n    >\n      <ComboboxInput aria-label=\"Time zone\" placeholder=\"Choose a city\" />\n      <ComboboxPopup>\n        <ComboboxEmpty>No city found.</ComboboxEmpty>\n        <ComboboxList>\n          {Object.entries(groupedTimezones).map(([region, cities], index) => (\n            <ComboboxGroup key={region}>\n              {index > 0 ? <ComboboxSeparator /> : null}\n              <ComboboxGroupLabel>{region}</ComboboxGroupLabel>\n              {cities.map(city => (\n                <ComboboxItem key={city} value={city}>\n                  {city}\n                </ComboboxItem>\n              ))}\n            </ComboboxGroup>\n          ))}\n        </ComboboxList>\n      </ComboboxPopup>\n    </Combobox>\n  ),\n}\n\n/** Several values (`multiple`): chosen cities show as chips, and the list stays open between\n *  picks. Backspace in the empty text box removes the last chip. */\nexport const MultipleValues: Story = {\n  render: () => <Multiple />,\n}\n\n/** Several values with the list open: chosen rows carry the check. */\nexport const MultipleOpen: Story = {\n  render: () => <Multiple open />,\n}\n\n/** Chips wrap onto more lines and the frame grows; the trigger stays put. */\nexport const ManyChips: Story = {\n  render: () => (\n    <Multiple defaultValue={['Amsterdam', 'Auckland', 'Berlin', 'Chicago', 'Singapore']} />\n  ),\n}\n\nexport const Disabled: Story = {\n  render: () => <Single defaultValue=\"London\" disabled />,\n}\n\n/** `invalid` (or `aria-invalid`, which FormControl sets) draws the danger edge. */\nexport const Invalid: Story = {\n  render: () => <Single invalid />,\n}\n\nexport const Sizes: Story = {\n  render: () => (\n    <div style={{ display: 'grid', gap: 'var(--a63-spacing-group)' }}>\n      {comboboxSizes.map(size => (\n        <div key={size} style={{ display: 'grid', gap: 'var(--a63-spacing-tight)' }}>\n          <Single defaultValue=\"Tokyo\" showClear size={size} />\n          <Multiple size={size} />\n        </div>\n      ))}\n    </div>\n  ),\n}\n\nexport const Themes: Story = {\n  render: () => (\n    <div style={{ display: 'grid', gap: 'var(--a63-spacing-item)' }}>\n      {themes.map(theme =>\n        (['light', 'dark'] as const).map(mode => (\n          <UIProvider key={`${theme}-${mode}`} mode={mode} theme={theme}>\n            <div\n              style={{\n                background: 'var(--a63-surface-panel)',\n                borderRadius: 'var(--radius-lg)',\n                color: 'var(--a63-text-primary)',\n                display: 'grid',\n                gap: 'var(--a63-spacing-item)',\n                padding: 'var(--a63-spacing-inset)',\n              }}\n            >\n              <span style={{ color: 'var(--a63-text-secondary)', fontSize: 12 }}>\n                {theme} / {mode}\n              </span>\n              <Single defaultValue=\"Lisbon\" />\n              <Multiple />\n            </div>\n          </UIProvider>\n        ))\n      )}\n    </div>\n  ),\n}\n\nexport const ContractMetadata: Story = {\n  render: () => (\n    <pre style={{ fontSize: 12, margin: 0, whiteSpace: 'pre-wrap' }}>\n      {JSON.stringify(comboboxContract, null, 2)}\n    </pre>\n  ),\n}\n"
+   },
+   "summary": "Combobox picks one or several values from a list that typing filters.",
+   "usage": "Use it when the list is too long to scan and the value must be one of its items; use Autocomplete when free text is allowed and Select when scanning is enough.",
+   "usageExports": [
+    "Combobox",
+    "ComboboxInput",
+    "ComboboxChips",
+    "ComboboxChip",
+    "ComboboxChipsInput",
+    "ComboboxPopup",
+    "ComboboxList",
+    "ComboboxItem"
    ]
   },
   {
