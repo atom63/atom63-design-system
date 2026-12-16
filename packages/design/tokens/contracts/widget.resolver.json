@@ -1448,11 +1448,11 @@
               "condition": {
                 "start": {
                   "$type": "color",
-                  "$value": "{color.sky.400}"
+                  "$value": "{color.sky.700}"
                 },
                 "end": {
                   "$type": "color",
-                  "$value": "{color.blue.500}"
+                  "$value": "{color.blue.700}"
                 }
               }
             }
@@ -1498,11 +1498,11 @@
               "condition": {
                 "start": {
                   "$type": "color",
-                  "$value": "{color.sky.300}"
+                  "$value": "{color.sky.700}"
                 },
                 "end": {
                   "$type": "color",
-                  "$value": "{color.blue.400}"
+                  "$value": "{color.slate.600}"
                 }
               }
             }
@@ -1548,11 +1548,11 @@
               "condition": {
                 "start": {
                   "$type": "color",
-                  "$value": "{color.slate.400}"
+                  "$value": "{color.slate.500}"
                 },
                 "end": {
                   "$type": "color",
-                  "$value": "{color.slate.500}"
+                  "$value": "{color.slate.600}"
                 }
               }
             }
@@ -1573,11 +1573,11 @@
               "condition": {
                 "start": {
                   "$type": "color",
-                  "$value": "{color.gray.400}"
+                  "$value": "{color.gray.500}"
                 },
                 "end": {
                   "$type": "color",
-                  "$value": "{color.gray.500}"
+                  "$value": "{color.gray.600}"
                 }
               }
             }
@@ -1598,11 +1598,11 @@
               "condition": {
                 "start": {
                   "$type": "color",
-                  "$value": "{color.slate.500}"
+                  "$value": "{color.slate.600}"
                 },
                 "end": {
                   "$type": "color",
-                  "$value": "{color.blue.600}"
+                  "$value": "{color.blue.800}"
                 }
               }
             }
@@ -1623,11 +1623,11 @@
               "condition": {
                 "start": {
                   "$type": "color",
-                  "$value": "{color.slate.300}"
+                  "$value": "{color.slate.500}"
                 },
                 "end": {
                   "$type": "color",
-                  "$value": "{color.blue.300}"
+                  "$value": "{color.cyan.700}"
                 }
               }
             }
@@ -1662,45 +1662,6 @@
       "$extensions": {
         "io.atom63.css": {
           "selector": "[data-weather-tone='storm']"
-        }
-      }
-    },
-    "14-where-light-data-a63-mode-light-data-weather-ton": {
-      "sources": [
-        {
-          "a63": {
-            "weather": {
-              "condition": {
-                "mode": {
-                  "color": {
-                    "$type": "color",
-                    "$value": "{color.white.100}",
-                    "$extensions": {
-                      "io.atom63.derive": {
-                        "keyword": "white"
-                      }
-                    }
-                  }
-                },
-                "color": {
-                  "strength": {
-                    "$type": "number",
-                    "$value": 82,
-                    "$extensions": {
-                      "io.atom63.derive": {
-                        "dim": [82, "%"]
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      ],
-      "$extensions": {
-        "io.atom63.css": {
-          "selector": ":where(.light, [data-a63-mode='light']) [data-weather-tone]"
         }
       }
     },
@@ -1802,9 +1763,6 @@
     },
     {
       "$ref": "#/sets/13-data-weather-tone-storm"
-    },
-    {
-      "$ref": "#/sets/14-where-light-data-a63-mode-light-data-weather-ton"
     },
     {
       "$ref": "#/sets/15-where-dark-data-a63-mode-dark-data-weather-tone"

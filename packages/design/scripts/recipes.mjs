@@ -238,11 +238,13 @@ export function selectorOf(rule, binding) {
     if (values.length === 0) continue
     // An axis is an attribute, or a class with the value at its end (`{ class: 'a63-Toast--' }`)
     // where the element takes no attribute of ours (Sonner renders the toast).
-    const { part: on, attribute, class: prefix } = axisOf(axis)
+    // An attribute axis may name the value the element carries for each of the recipe's values
+    // (`values: { status: 'true' }`), where a library writes its own (Sonner's data-rich-colors).
+    const { part: on, attribute, class: prefix, values: written = {} } = axisOf(axis)
     add(
       on,
       values.map(value =>
-        prefix === undefined ? `[${attribute}='${value}']` : `.${prefix}${value}`
+        prefix === undefined ? `[${attribute}='${written[value] ?? value}']` : `.${prefix}${value}`
       ),
       `axis "${axis}"`
     )

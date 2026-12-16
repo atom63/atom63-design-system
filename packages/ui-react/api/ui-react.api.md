@@ -3534,6 +3534,7 @@ export function Toaster(input: ToasterProps): React$1.ReactElement | null;
 
 // @public (undocumented)
 export interface ToasterProps extends ToasterProps_2 {
+    richColors?: boolean;
     statusLabels?: Partial<Record<ToastStatus, string>>;
     variant?: ToasterVariant;
 }
