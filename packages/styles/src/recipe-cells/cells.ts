@@ -239,7 +239,12 @@ export function checkCells(
                   : propertyValue(element, name, expected)
             if (actual === null) continue
             checked++
-            const why = drift(expected, actual)
+            // currentColor names the element's own text colour, which a property computes to.
+            const want =
+              kind !== 'slot' && expected === 'currentColor'
+                ? getComputedStyle(element).color
+                : expected
+            const why = drift(want, actual)
             if (why) problems.push(`${id} ${part} ${key}: ${expected} vs ${actual} (${why})`)
           }
         }

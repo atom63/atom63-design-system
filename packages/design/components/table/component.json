@@ -9,11 +9,11 @@
   },
   "anatomy": {
     "root": {
-      "role": "The table, with its size, variant and selection tone.",
+      "role": "The scroller around a wide table, with its size, variant and selection tone; a named, focusable region only while it overflows.",
       "presence": "always"
     },
-    "container": {
-      "role": "The scroller around a wide table; a named, focusable region only while it overflows.",
+    "table": {
+      "role": "The table itself.",
       "presence": "always"
     },
     "header": {
@@ -72,12 +72,12 @@
         "required": true
       },
       "sort-ascending": {
-        "description": "The column sorted ascending, its head saying so.",
-        "drawn": "recipe"
+        "description": "The column sorted ascending, its head's sort button showing the up arrow and the head carrying aria-sort.",
+        "drawn": "structure"
       },
       "sort-descending": {
-        "description": "The column sorted descending, its head saying so.",
-        "drawn": "recipe"
+        "description": "The column sorted descending, its head's sort button showing the down arrow and the head carrying aria-sort.",
+        "drawn": "structure"
       }
     }
   },
