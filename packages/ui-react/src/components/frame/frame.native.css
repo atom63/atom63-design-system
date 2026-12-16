@@ -1,0 +1,30 @@
+/*
+ * Frame structure: what the recipe does not carry. The recipe
+ * (packages/design/components/frame/recipe.json, printed below the marker) draws the tray and its
+ * panels (padding, ring, radius, skin, shadow and fill), the border weights and a panel's text;
+ * `pnpm generate:design` writes frame.css from the two. This file holds the layout: the tray is a
+ * column of panels, sibling panels sit a tray padding apart, and the header stacks its title and
+ * description. Edit structure here and values there; never edit frame.css.
+ */
+
+.a63-Frame {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.a63-Frame-panel {
+  position: relative;
+}
+
+.a63-Frame-header {
+  display: flex;
+  flex-direction: column;
+}
+
+/* @recipe: the generated recipe rules go here. */
+
+/* Sibling panels sit a tray padding apart. */
+.a63-Frame > .a63-Frame-panel + .a63-Frame-panel {
+  margin-top: var(--frame-pad);
+}

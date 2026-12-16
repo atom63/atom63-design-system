@@ -1469,6 +1469,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/frame.browser.test.ts › Frame golden cells match Chromium"
+        },
         "outcomes": {
           "resolves-surfaces-and-borders": "tested",
           "adds-no-landmarks": "tested"
@@ -1477,6 +1481,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "resolves-surfaces-and-borders": "untested",
           "adds-no-landmarks": "untested"

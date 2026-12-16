@@ -3155,6 +3155,43 @@ const COMPONENTS = {
     },
   },
 
+  frame: {
+    contract: 'packages/ui-foundation/contracts/components/frame.json',
+    markup({ tray, surface, border, panelBorder }) {
+      const panel = (own = '') =>
+        `<div class="a63-Frame-panel" data-slot="frame-panel" data-frame-surface="${surface}" data-frame-border="${panelBorder}" ${own}><div class="a63-Frame-header" data-slot="frame-panel-header"><div class="a63-Frame-title" data-slot="frame-panel-title">Storage</div><div class="a63-Frame-description" data-slot="frame-panel-description">12 GB of 50 GB used</div></div><div class="a63-Frame-footer" data-slot="frame-panel-footer">Manage</div></div>`
+      return `<div class="a63-Frame" data-slot="frame" data-frame-tray="${tray}" data-frame-panel="${surface}" data-frame-border="${border}" style="width:360px">${panel()}${panel()}</div>`
+    },
+    parts: [
+      ['.a63-Frame', null],
+      ['.a63-Frame-panel:first-child', null],
+      ['.a63-Frame-panel + .a63-Frame-panel', null],
+      ['.a63-Frame-header', null],
+      ['.a63-Frame-title', null],
+      ['.a63-Frame-description', null],
+      ['.a63-Frame-footer', null],
+    ],
+    forced: {},
+    /** Every tray, panel surface and border weight (the tray's and a panel's); in every look. */
+    cases(lists) {
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks)
+        for (const tray of lists.trays)
+          for (const surface of lists.panelSurfaces)
+            for (const border of lists.borders)
+              out.push({
+                tray,
+                surface,
+                border,
+                panelBorder: border === 'off' ? 'strong' : 'off',
+                state: 'rest',
+                ...look,
+              })
+      return out
+    },
+  },
+
   toolbar: {
     contract: 'packages/ui-foundation/contracts/components/toolbar.json',
     markup({ orientation }) {
