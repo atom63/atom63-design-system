@@ -11,15 +11,103 @@
     "root": {
       "role": "The text block: its size step and reading measure, styling the elements inside it.",
       "presence": "always"
+    },
+    "heading": {
+      "role": "Every heading level, h1 to h6.",
+      "presence": "optional"
+    },
+    "heading-6": {
+      "role": "The smallest heading, h6.",
+      "presence": "optional"
+    },
+    "strong": {
+      "role": "Strong or bold text.",
+      "presence": "optional"
+    },
+    "deleted": {
+      "role": "Deleted or struck-through text.",
+      "presence": "optional"
+    },
+    "link": {
+      "role": "A link in the text.",
+      "presence": "optional"
+    },
+    "inline-code": {
+      "role": "Code inside a line of text.",
+      "presence": "optional"
+    },
+    "keyboard": {
+      "role": "A key the reader presses.",
+      "presence": "optional"
+    },
+    "code-block": {
+      "role": "A preformatted code block.",
+      "presence": "optional"
+    },
+    "scroll-region": {
+      "role": "A code block or table wider than its column, which scrolls and takes focus.",
+      "presence": "optional"
+    },
+    "list-marker": {
+      "role": "The bullet or number of a list item.",
+      "presence": "optional"
+    },
+    "task-checkbox": {
+      "role": "The checkbox that leads a task-list item.",
+      "presence": "optional"
+    },
+    "term": {
+      "role": "A term in a description list.",
+      "presence": "optional"
+    },
+    "description-detail": {
+      "role": "A term's description.",
+      "presence": "optional"
+    },
+    "quote": {
+      "role": "A block quote.",
+      "presence": "optional"
+    },
+    "rule": {
+      "role": "A thematic break.",
+      "presence": "optional"
+    },
+    "table": {
+      "role": "A table of plain cells.",
+      "presence": "optional"
+    },
+    "cell": {
+      "role": "A table head or body cell.",
+      "presence": "optional"
+    },
+    "header-cell": {
+      "role": "A table head cell.",
+      "presence": "optional"
+    },
+    "media": {
+      "role": "An image or a video.",
+      "presence": "optional"
+    },
+    "caption": {
+      "role": "A figure's caption.",
+      "presence": "optional"
     }
   },
   "states": {
-    "precedence": ["rest"],
+    "precedence": ["focus-visible", "hover", "rest"],
     "values": {
       "rest": {
         "description": "Text set at its size step.",
         "drawn": "base",
         "required": true
+      },
+      "hover": {
+        "description": "The pointer is over a link: its underline goes to full ink.",
+        "drawn": "recipe"
+      },
+      "focus-visible": {
+        "description": "A link, or a block that scrolls, has keyboard focus and draws the focus ring.",
+        "drawn": "recipe"
       }
     }
   },
@@ -67,7 +155,7 @@
     "lists": {
       "sizes": ["sm", "md", "lg"],
       "slots": ["prose"],
-      "states": ["rest"],
+      "states": ["rest", "hover", "focus-visible"],
       "visualArchetypes": ["surface"]
     },
     "contract": {
