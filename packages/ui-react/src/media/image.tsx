@@ -7,6 +7,7 @@ import { cn } from '../lib/cn'
 import { useLazyMedia } from './hooks/use-lazy-media'
 import { useIsMobile } from './hooks/use-mobile'
 import { useReducedMotion } from './hooks/use-reduced-motion'
+import { IMAGE_MOTION } from '../lib/component-motion/image.generated'
 
 // Module-level cache to track which images have been animated
 // This persists across component re-renders, remounts, and even window minimize/restore
@@ -18,10 +19,7 @@ const animatedImagesCache = new Set<string>()
  *  creating a new object on every render of ImageDisplay. */
 const IMAGE_REVEAL_INITIAL = { opacity: 0, scale: 1.02 } as const
 const IMAGE_REVEAL_ANIMATE = { opacity: 1, scale: 1 } as const
-const IMAGE_REVEAL_TRANSITION = {
-  duration: 0.4,
-  ease: [0.25, 0.46, 0.45, 0.94],
-} as const
+const IMAGE_REVEAL_TRANSITION = IMAGE_MOTION.reveal
 
 // Optional: Export function to clear cache if needed (e.g., on route change)
 export const clearImageAnimationCache = () => animatedImagesCache.clear()

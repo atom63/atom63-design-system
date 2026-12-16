@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atom63.io/schema/design/component-motion.schema.json",
+  "title": "Atom63 component motion",
+  "description": "The motion a component runs in JavaScript (Motion springs and tweens), which CSS custom properties cannot carry (ADR 0010, motion layer). `pnpm generate:design` prints each package's entries as a TypeScript module the components read; `pnpm check:single-source` fails on a spring, duration or curve written in component TypeScript instead.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["curves", "components"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "description": { "type": "string" },
+    "curves": {
+      "description": "Cubic Bézier curves the components share that are not motion tokens. A curve a token already names is referenced as that token, never repeated here.",
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/key" },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["points", "description"],
+        "properties": {
+          "points": { "$ref": "#/$defs/bezier" },
+          "description": { "type": "string", "minLength": 10 }
+        }
+      }
+    },
+    "components": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$" },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["package", "description", "motion"],
+        "properties": {
+          "package": {
+            "description": "The package whose generated module carries this component's motion.",
+            "enum": ["ui-react", "mdx", "widgets"]
+          },
+          "description": { "type": "string", "minLength": 10 },
+          "motion": {
+            "type": "object",
+            "minProperties": 1,
+            "propertyNames": { "$ref": "#/$defs/key" },
+            "additionalProperties": {
+              "oneOf": [{ "$ref": "#/$defs/spring" }, { "$ref": "#/$defs/tween" }]
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "key": { "type": "string", "pattern": "^[a-z][a-zA-Z0-9]*$" },
+    "bezier": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "token": {
+      "description": "A motion token by its DTCG path (`a63.motion.duration.fast`, `ease.scrim`), resolved from packages/design/tokens.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["token"],
+      "properties": { "token": { "type": "string", "pattern": "^[a-z0-9.-]+$" } }
+    },
+    "seconds": {
+      "oneOf": [{ "type": "number", "exclusiveMinimum": 0 }, { "$ref": "#/$defs/token" }]
+    },
+    "spring": {
+      "description": "A physical spring in Motion's terms. `extends` starts from another spring of the same component.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["description", "spring"],
+      "properties": {
+        "description": { "type": "string", "minLength": 10 },
+        "spring": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "extends": { "$ref": "#/$defs/key" },
+            "stiffness": { "type": "number", "exclusiveMinimum": 0 },
+            "damping": { "type": "number", "exclusiveMinimum": 0 },
+            "mass": { "type": "number", "exclusiveMinimum": 0 },
+            "restDelta": { "type": "number", "exclusiveMinimum": 0 },
+            "restSpeed": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        }
+      }
+    },
+    "tween": {
+      "description": "A tween: its duration and delay in seconds (or a duration token), and its curve: a curve of this file, a cubicBezier token, or one of Motion's named curves.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["description", "tween"],
+      "properties": {
+        "description": { "type": "string", "minLength": 10 },
+        "tween": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["duration"],
+          "properties": {
+            "duration": { "$ref": "#/$defs/seconds" },
+            "delay": { "type": "number", "exclusiveMinimum": 0 },
+            "ease": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["curve"],
+                  "properties": { "curve": { "$ref": "#/$defs/key" } }
+                },
+                { "$ref": "#/$defs/token" },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["keyword"],
+                  "properties": {
+                    "keyword": { "enum": ["linear", "easeIn", "easeOut", "easeInOut"] }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -5,6 +5,7 @@ import { clsx } from 'clsx'
 import { MinusIcon, PlusIcon } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useState } from 'react'
+import { CREDITS_BLOCK_MOTION } from '../../lib/component-motion/credits-block.generated'
 import { mdxStyles } from '../../mdx-styles'
 
 export type CreditEntry = {
@@ -42,7 +43,7 @@ export function CreditsBlock({ credits, className, label = 'Credits' }: CreditsB
                   exit={{ opacity: 0, rotate: 90 }}
                   initial={{ opacity: 0, rotate: -90 }}
                   key="minus"
-                  transition={{ duration: 0.15 }}
+                  transition={CREDITS_BLOCK_MOTION.toggle}
                 >
                   <MinusIcon className="size-4" />
                 </motion.span>
@@ -53,7 +54,7 @@ export function CreditsBlock({ credits, className, label = 'Credits' }: CreditsB
                   exit={{ opacity: 0, rotate: 90 }}
                   initial={{ opacity: 0, rotate: -90 }}
                   key="plus"
-                  transition={{ duration: 0.15 }}
+                  transition={CREDITS_BLOCK_MOTION.toggle}
                 >
                   <PlusIcon className="size-4" />
                 </motion.span>
@@ -69,7 +70,7 @@ export function CreditsBlock({ credits, className, label = 'Credits' }: CreditsB
                 className="mt-6 grid grid-cols-2 gap-x-8 gap-y-4 overflow-hidden"
                 exit={{ height: 0, opacity: 0, filter: 'blur(4px)' }}
                 initial={{ height: 0, opacity: 0, filter: 'blur(4px)' }}
-                transition={{ duration: 0.25, ease: [0.25, 0.1, 0.25, 1] }}
+                transition={CREDITS_BLOCK_MOTION.panel}
               >
                 {credits.map(entry => (
                   <div className="flex flex-col gap-0.5" key={entry.role}>
