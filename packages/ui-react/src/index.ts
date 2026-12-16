@@ -721,6 +721,14 @@ export type {
   ToggleGroupSeparatorProps,
 } from './components/toggle-group'
 export {
+  Toolbar,
+  ToolbarButton,
+  ToolbarGroup,
+  ToolbarPrimitive,
+  ToolbarSeparator,
+} from './components/toolbar'
+export type { ToolbarButtonProps, ToolbarProps } from './components/toolbar'
+export {
   Tooltip,
   TooltipContent,
   TooltipCreateHandle,

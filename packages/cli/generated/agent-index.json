@@ -636,6 +636,11 @@
      "toggleTokenSlots",
      "toggleTones",
      "toggleVisualArchetypes",
+     "toolbarContract",
+     "toolbarOrientations",
+     "toolbarSlots",
+     "toolbarStates",
+     "toolbarVisualArchetypes",
      "tooltipAlignments",
      "tooltipContract",
      "tooltipSides",
@@ -1096,6 +1101,11 @@
      "ToggleGroup",
      "ToggleGroupItem",
      "ToggleGroupSeparator",
+     "Toolbar",
+     "ToolbarButton",
+     "ToolbarGroup",
+     "ToolbarPrimitive",
+     "ToolbarSeparator",
      "Tooltip",
      "TooltipContent",
      "TooltipCreateHandle",
@@ -2334,6 +2344,95 @@
    "usageExports": [
     "DestinationLink",
     "DestinationIndicator"
+   ]
+  },
+  {
+   "axisGuidance": null,
+   "contract": {
+    "archetypes": [
+     {
+      "description": "Momentary controls that perform an action now.",
+      "id": "action",
+      "label": "Action controls"
+     }
+    ],
+    "axes": [
+     {
+      "name": "orientations",
+      "values": [
+       "horizontal",
+       "vertical"
+      ],
+      "default": "horizontal"
+     }
+    ],
+    "exportName": "toolbarContract",
+    "requiredParts": [],
+    "slots": [
+     "toolbar",
+     "toolbar-group",
+     "toolbar-separator"
+    ],
+    "source": "packages/ui-foundation/contracts/components/toolbar.json",
+    "states": [
+     "rest",
+     "focus-visible",
+     "disabled"
+    ],
+    "tokenSlots": []
+   },
+   "exports": {
+    "types": [
+     "ToolbarButtonProps",
+     "ToolbarProps"
+    ],
+    "values": [
+     "Toolbar",
+     "ToolbarButton",
+     "ToolbarGroup",
+     "ToolbarPrimitive",
+     "ToolbarSeparator"
+    ]
+   },
+   "group": {
+    "id": "actions",
+    "title": "Actions"
+   },
+   "guidance": [
+    "Put the view's secondary actions in a Toolbar as muted ghost buttons, group related ones, separate the groups, and keep the main action outside it at full contrast.",
+    "Keep the semantic action or link element intact when composing custom content.",
+    "Make loading, disabled, and destructive behavior explicit in the product flow."
+   ],
+   "importPath": "@atom63/ui-react",
+   "label": "Toolbar",
+   "markdown": "# Toolbar\n\nToolbar groups the actions and controls that act on one view or selection into a single row with arrow-key focus.\n\n**Status:** Preview\n\n## Preview\n\nThe live documentation page renders the `WithMainAction` story maintained with the component.\n\n## Guidance\n\n- Put the view's secondary actions in a Toolbar as muted ghost buttons, group related ones, separate the groups, and keep the main action outside it at full contrast.\n- Keep the semantic action or link element intact when composing custom content.\n- Make loading, disabled, and destructive behavior explicit in the product flow.\n\n## Usage\n\n```tsx\nimport { Toolbar, ToolbarGroup, ToolbarButton, ToolbarSeparator } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `Toolbar`, `ToolbarButton`, `ToolbarGroup`, `ToolbarPrimitive`, `ToolbarSeparator`\n\n**Types:** `ToolbarButtonProps`, `ToolbarProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/toolbar.json` (`toolbarContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `orientations` | `horizontal`, `vertical` | `horizontal` |\n\n**Slots:** `toolbar`, `toolbar-group`, `toolbar-separator`\n\n**States:** `rest`, `focus-visible`, `disabled`\n\n**Visual archetype:** Action controls — Momentary controls that perform an action now.\n\n## Related components\n\n- [Button](/components/button)\n- [Button Group](/components/button-group)\n- [Toggle Group](/components/toggle-group)\n",
+   "related": [
+    "button",
+    "button-group",
+    "toggle-group"
+   ],
+   "route": "/components/toolbar",
+   "slug": "toolbar",
+   "status": "preview",
+   "stories": {
+    "file": "packages/ui-react/src/components/toolbar/toolbar.stories.tsx",
+    "names": [
+     "Playground",
+     "WithMainAction",
+     "Vertical",
+     "Disabled",
+     "Themes",
+     "ContractMetadata"
+    ],
+    "source": "import { themes, toolbarContract } from '@atom63/ui-foundation'\nimport {\n  Button,\n  Toolbar,\n  ToolbarButton,\n  ToolbarGroup,\n  ToolbarSeparator,\n  UIProvider,\n} from '@atom63/ui-react'\nimport '@atom63/ui-react/styles.css'\nimport type { Meta, StoryObj } from '@storybook/react-vite'\nimport {\n  AlignCenter,\n  AlignLeft,\n  AlignRight,\n  Bold,\n  Ellipsis,\n  Image,\n  Italic,\n  Link,\n  Underline,\n} from 'lucide-react'\n\nconst meta = {\n  title: 'UI React/Toolbar',\n  component: Toolbar,\n  args: { 'aria-label': 'Formatting', orientation: 'horizontal' },\n} satisfies Meta<typeof Toolbar>\n\nexport default meta\ntype Story = StoryObj<typeof meta>\n\nfunction FormattingControls() {\n  return (\n    <>\n      <ToolbarGroup aria-label=\"Text style\">\n        <ToolbarButton aria-label=\"Bold\" size=\"icon-sm\">\n          <Bold aria-hidden />\n        </ToolbarButton>\n        <ToolbarButton aria-label=\"Italic\" size=\"icon-sm\">\n          <Italic aria-hidden />\n        </ToolbarButton>\n        <ToolbarButton aria-label=\"Underline\" size=\"icon-sm\">\n          <Underline aria-hidden />\n        </ToolbarButton>\n      </ToolbarGroup>\n      <ToolbarSeparator />\n      <ToolbarGroup aria-label=\"Alignment\">\n        <ToolbarButton aria-label=\"Align start\" size=\"icon-sm\">\n          <AlignLeft aria-hidden />\n        </ToolbarButton>\n        <ToolbarButton aria-label=\"Align center\" size=\"icon-sm\">\n          <AlignCenter aria-hidden />\n        </ToolbarButton>\n        <ToolbarButton aria-label=\"Align end\" size=\"icon-sm\">\n          <AlignRight aria-hidden />\n        </ToolbarButton>\n      </ToolbarGroup>\n      <ToolbarSeparator />\n      <ToolbarGroup aria-label=\"Insert\">\n        <ToolbarButton aria-label=\"Link\" size=\"icon-sm\">\n          <Link aria-hidden />\n        </ToolbarButton>\n        <ToolbarButton aria-label=\"Image\" size=\"icon-sm\">\n          <Image aria-hidden />\n        </ToolbarButton>\n      </ToolbarGroup>\n    </>\n  )\n}\n\nexport const Playground: Story = {\n  render: args => (\n    <Toolbar {...args}>\n      <FormattingControls />\n    </Toolbar>\n  ),\n}\n\n/* A toolbar of a document view: the secondary actions muted, the main action kept\n   outside the toolbar at full contrast. */\nexport const WithMainAction: Story = {\n  render: () => (\n    <div\n      style={{\n        alignItems: 'center',\n        display: 'flex',\n        flexWrap: 'wrap',\n        gap: 'var(--a63-spacing-item)',\n        justifyContent: 'space-between',\n      }}\n    >\n      <Toolbar aria-label=\"Document\">\n        <ToolbarButton size=\"sm\">Duplicate</ToolbarButton>\n        <ToolbarButton size=\"sm\">Move</ToolbarButton>\n        <ToolbarSeparator />\n        <ToolbarButton aria-label=\"More actions\" size=\"icon-sm\">\n          <Ellipsis aria-hidden />\n        </ToolbarButton>\n      </Toolbar>\n      <Button size=\"sm\">Share</Button>\n    </div>\n  ),\n}\n\nexport const Vertical: Story = {\n  render: () => (\n    <Toolbar aria-label=\"Formatting\" orientation=\"vertical\">\n      <FormattingControls />\n    </Toolbar>\n  ),\n}\n\n/* A disabled toolbar disables every control; they stay in the arrow-key order. */\nexport const Disabled: Story = {\n  render: () => (\n    <Toolbar aria-label=\"Formatting\" disabled>\n      <FormattingControls />\n    </Toolbar>\n  ),\n}\n\nexport const Themes: Story = {\n  render: () => (\n    <div style={{ display: 'grid', gap: 12 }}>\n      {themes.map(theme =>\n        (['light', 'dark'] as const).map(mode => (\n          <UIProvider key={`${theme}-${mode}`} mode={mode} theme={theme}>\n            <div\n              style={{\n                background: 'var(--a63-surface-panel)',\n                borderRadius: 'var(--a63-surface-radius, var(--radius-lg))',\n                color: 'var(--a63-text-primary)',\n                display: 'grid',\n                gap: 8,\n                padding: '0.75rem',\n              }}\n            >\n              <span style={{ color: 'var(--a63-text-secondary)', fontSize: 12 }}>\n                {theme} / {mode}\n              </span>\n              <Toolbar aria-label={`Formatting, ${theme} ${mode}`}>\n                <FormattingControls />\n              </Toolbar>\n            </div>\n          </UIProvider>\n        ))\n      )}\n    </div>\n  ),\n}\n\nexport const ContractMetadata: Story = {\n  render: () => (\n    <pre style={{ fontSize: 12, margin: 0, whiteSpace: 'pre-wrap' }}>\n      {JSON.stringify(toolbarContract, null, 2)}\n    </pre>\n  ),\n}\n"
+   },
+   "summary": "Toolbar groups the actions and controls that act on one view or selection into a single row with arrow-key focus.",
+   "usage": "Put the view's secondary actions in a Toolbar as muted ghost buttons, group related ones, separate the groups, and keep the main action outside it at full contrast.",
+   "usageExports": [
+    "Toolbar",
+    "ToolbarGroup",
+    "ToolbarButton",
+    "ToolbarSeparator"
    ]
   },
   {

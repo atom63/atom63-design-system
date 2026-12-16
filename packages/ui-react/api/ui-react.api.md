@@ -216,6 +216,8 @@ import { ToggleGroup as ToggleGroup_2 } from '@base-ui/react/toggle-group';
 import { ToggleGroupVariant } from '@atom63/ui-foundation';
 import { ToggleSize } from '@atom63/ui-foundation';
 import { ToggleTone } from '@atom63/ui-foundation';
+import { ToolbarOrientation } from '@atom63/ui-foundation';
+import { Toolbar as ToolbarPrimitive } from '@base-ui/react/toolbar';
 import { Tooltip as TooltipPrimitive } from '@base-ui/react/tooltip';
 import { UIEnvironment } from '@atom63/ui-foundation';
 import useEmblaCarousel from 'embla-carousel-react';
@@ -3471,6 +3473,28 @@ export type ToggleProps = Omit<Toggle_2.Props, 'className'> & {
     size?: ToggleSize;
     tone?: ToggleTone;
 };
+
+// @public (undocumented)
+export function Toolbar(input: ToolbarProps): React$1.ReactElement;
+
+// @public (undocumented)
+export function ToolbarButton(input: ToolbarButtonProps): React$1.ReactElement;
+
+// @public
+export type ToolbarButtonProps = Omit<ButtonProps, 'render'> & Pick<ToolbarPrimitive.Button.Props, 'focusableWhenDisabled'>;
+
+// @public (undocumented)
+export function ToolbarGroup(input: ToolbarPrimitive.Group.Props): React$1.ReactElement;
+
+export { ToolbarPrimitive }
+
+// @public (undocumented)
+export type ToolbarProps = Omit<ToolbarPrimitive.Root.Props, 'orientation'> & {
+    orientation?: ToolbarOrientation;
+};
+
+// @public (undocumented)
+export function ToolbarSeparator(input: ToolbarPrimitive.Separator.Props): React$1.ReactElement;
 
 // @public (undocumented)
 export const Tooltip: typeof TooltipPrimitive.Root;
