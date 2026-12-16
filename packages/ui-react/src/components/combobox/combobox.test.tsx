@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 
@@ -177,8 +177,11 @@ describe('Combobox', () => {
     const input = screen.getByRole('combobox', { name: 'Fruit' })
     pressTrigger()
     expect(input).toHaveAttribute('aria-expanded', 'true')
+    // The trigger hands focus to the input after the press, and Escape reaches the popup from
+    // there; the close settles after the popup's exit, so both are awaited rather than read at once.
+    await waitFor(() => expect(input).toHaveFocus())
     await user.keyboard('{Escape}')
-    expect(input).toHaveAttribute('aria-expanded', 'false')
+    await waitFor(() => expect(input).toHaveAttribute('aria-expanded', 'false'))
     expect(input).toHaveValue('Apple')
     expect(onValueChange).not.toHaveBeenCalled()
   })
