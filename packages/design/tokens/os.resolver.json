@@ -201,7 +201,7 @@
                                     "var": "--a63-text-primary"
                                   },
                                   "weight": {
-                                    "dim": [9, "%"]
+                                    "dim": [6, "%"]
                                   }
                                 },
                                 {
@@ -387,7 +387,7 @@
                                   "var": "--a63-text-primary"
                                 },
                                 "weight": {
-                                  "dim": [9, "%"]
+                                  "dim": [6, "%"]
                                 }
                               },
                               {

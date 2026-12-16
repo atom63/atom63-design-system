@@ -21612,11 +21612,11 @@
    "values": [
     {
      "scope": "[data-a63-os], [data-a63-theme], [data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]",
-     "value": "var(--a63-if-os-windows) color-mix(in oklab, var(--a63-text-primary) 9%, transparent)"
+     "value": "var(--a63-if-os-windows) color-mix(in oklab, var(--a63-text-primary) 6%, transparent)"
     },
     {
      "scope": "[data-a63-os='windows']",
-     "value": "color-mix(in oklab, var(--a63-text-primary) 9%, transparent)"
+     "value": "color-mix(in oklab, var(--a63-text-primary) 6%, transparent)"
     }
    ]
   },
@@ -21868,11 +21868,11 @@
    "values": [
     {
      "scope": "[data-a63-os], [data-a63-theme], [data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]",
-     "value": "var(--a63-if-os-windows) color-mix(in oklab, var(--a63-text-primary) 9%, transparent)"
+     "value": "var(--a63-if-os-windows) color-mix(in oklab, var(--a63-text-primary) 6%, transparent)"
     },
     {
      "scope": "[data-a63-os='windows']",
-     "value": "color-mix( in oklab, var(--a63-text-primary) 9%, transparent )"
+     "value": "color-mix( in oklab, var(--a63-text-primary) 6%, transparent )"
     }
    ]
   },
