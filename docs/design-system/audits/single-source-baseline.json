@@ -57,14 +57,5 @@
   "hand-written-stylesheet | packages/widgets/src/tailwind.css | stylesheet": 1,
   "token-definition | apps/docs/src/styles/index.css | --a63-menu-label-foreground: color-mix( in oklch, var(--a63-text-secondary) 90%, var(--a63-surface-overlay) )": 1,
   "token-definition | packages/mdx/src/styles/base.css | --a63-surface-shadow: none": 1,
-  "token-definition | packages/ui-react/src/components/drawer/drawer.css | --a63-drawer-closed-transform: translate3d(0, calc(-100% - 2px), 0)": 1,
-  "token-definition | packages/ui-react/src/components/drawer/drawer.css | --a63-drawer-closed-transform: translate3d(0, calc(100% + 2px), 0)": 2,
-  "token-definition | packages/ui-react/src/components/drawer/drawer.css | --a63-drawer-closed-transform: translate3d(calc(-100% - 2px), 0, 0)": 1,
-  "token-definition | packages/ui-react/src/components/drawer/drawer.css | --a63-drawer-closed-transform: translate3d(calc(100% + 2px), 0, 0)": 1,
-  "token-definition | packages/ui-react/src/components/drawer/drawer.css | --a63-drawer-translate-x: 0px": 1,
-  "token-definition | packages/ui-react/src/components/drawer/drawer.css | --a63-drawer-translate-x: var(--drawer-swipe-movement-x, 0px)": 2,
-  "token-definition | packages/ui-react/src/components/drawer/drawer.css | --a63-drawer-translate-y: 0px": 1,
-  "token-definition | packages/ui-react/src/components/drawer/drawer.css | --a63-drawer-translate-y: calc( var(--drawer-snap-point-offset, 0px) + var(--drawer-swipe-movement-y, 0px) )": 1,
-  "token-definition | packages/ui-react/src/components/drawer/drawer.css | --a63-drawer-translate-y: var(--drawer-swipe-movement-y, 0px)": 1,
   "token-definition | packages/ui-react/src/components/drawer/drawer.css | --a63-drawer-viewport-gutter: var(--a63-drawer-gutter, 6rem)": 1
 }
