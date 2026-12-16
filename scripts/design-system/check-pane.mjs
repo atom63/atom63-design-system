@@ -64,6 +64,7 @@ const steps = [
       'pnpm check:theme-authoring',
       'pnpm check:token-economy',
       'pnpm check:craft',
+      'pnpm check:single-source',
       'pnpm check:contract-consistency',
       'pnpm check:templates',
       'pnpm check:registry',
