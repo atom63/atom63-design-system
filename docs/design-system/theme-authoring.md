@@ -2,7 +2,8 @@
 
 > **Current.** Themes are value overrides under `[data-a63-theme]`. Each theme is a folder,
 > `packages/design/tokens/themes/<id>/`, built into `@atom63/styles`: `theme.json` (its name, a
-> one-sentence summary, whether it is the default and whether it splits light and dark paint),
+> one-sentence summary, whether it is the default, whether it splits light and dark paint, and its
+> signature: how it turns each lever it touches and which levers make it recognisable),
 > `theme.resolver.json` (a DTCG resolver, one context per mode) and, for values DTCG cannot type,
 > `theme.native.css`. `<id>.css` is generated from the resolver. Components consume
 > `--a63-*` contracts from `packages/design/tokens/contracts/` via recipes in
@@ -12,12 +13,20 @@
 
 ## Themes (product skins)
 
-| Id | Folder | Character |
-| --- | --- | --- |
-| `modern` | `themes/modern/` | Default / identity — light tactile highlight on filled controls |
-| `aqua` | `themes/aqua/` | Glossy gel, tint, overlay texture (pinstripe); mode-split palette |
-| `retro` | `themes/retro/` | Win98 / early-web bevel, hard offset shadows |
-| `terminal` | `themes/terminal/` | CRT phosphor glow + scanline texture; mode-split palette |
+The shipped themes and their signatures are on the docs site's Themes page, generated from each
+folder's `theme.json`; this list only maps ids to folders: `modern` (the default), `aqua`, `retro`
+and `terminal`, each in `themes/<id>/`.
+
+### A theme's signature
+
+A theme is a set of levers turned. `packages/design/policies/theme-levers.json` names them: paint,
+edges, depth, material, corners, type and focus, each with the token-name patterns that belong to
+it. Every token a theme sets (its resolver's and its native CSS's) falls under the first lever that
+matches it, and `theme.json` says how the theme turns each of those levers (`levers`, the most
+telling first) and which one or two make it recognisable (`defining`). `pnpm generate:design`
+fails on a token no lever names, a lever its tokens turn that `levers` leaves out, one `levers`
+describes that none of its tokens turn, and a defining lever that is not one of its levers. A theme
+that needs a new dimension names it in the policy first.
 
 ### The registry is the folders
 
@@ -26,7 +35,8 @@ theme needs only its folder:
 
 - `@atom63/styles`: `src/themes/index.css` (`./themes`), one `./themes/<id>` export per theme, the
   value table `generated/themes/<id>.json` and the copies the CSS build reads;
-- `@atom63/ui-foundation`: `themeRegistry`, `themeIds` and `defaultThemeId` (`themes.generated.ts`),
+- `@atom63/ui-foundation`: `themeRegistry` (with each theme's signature), `themeLevers`, `themeIds`
+  and `defaultThemeId` (`themes.generated.ts`),
   which set the `theme` personalization axis, so `Theme`, `THEME_OPTIONS` in
   `@atom63/ui-react/theme` and the `@atom63/create` starter's picker follow;
 - the Figma plugin's bundled sources (`apps/figma-plugin/src/sources.mjs`), so the token sync draws
@@ -92,7 +102,7 @@ after changing a theme.
    (second component + theme/axis need). Skin-private material stays in the theme;
    shared stops go to foundation.
 2. Override values in `packages/design/tokens/themes/<id>/theme.resolver.json` (for a new theme,
-   add the folder with its `theme.json`) and regenerate: `pnpm generate:design`, then
+   add the folder with its `theme.json`, including its `levers` and `defining`) and regenerate: `pnpm generate:design`, then
    `pnpm --filter @atom63/styles generate:tokens` (it builds the CSS from the sources).
 3. Ensure recipes already read the contract (or update the recipe).
 4. Cover Storybook Themes matrix + harness scenario if app chrome is involved.
