@@ -204,7 +204,11 @@ const distDirectory = path.join(workspaceRoot, 'packages/ui-react/dist')
 // inline numbers. It buys one source for every spring and duration, which
 // check:single-source guards. The modules carry values only; the reasons stay
 // in packages/design/motion/component-motion.json.
-const gzipBudgetBytes = 131 * 1024
+// Meter, Toolbar, CheckboxGroup and Combobox (four new components; Combobox is
+// most of it: its field for one value and for several, the chips with their
+// remove buttons and the menu rows with a check) take it to 131.9, so it moves
+// to 133, leaving room for DatePicker in the calendar entry.
+const gzipBudgetBytes = 133 * 1024
 const files = (await readdir(distDirectory, { recursive: true }))
   .filter(file => file.endsWith('.js'))
   .sort()
@@ -241,13 +245,16 @@ console.log(`all files: ${kB(gzipBytes)} gzip / ${kB(gzipBudgetBytes)} budget`)
 // Base UI parts of any shared chunk. Measured after the split: Kbd 8.6 kB
 // (nearly all of it tailwind-merge behind `cn`), Button 11.1, Separator 10.6,
 // Dialog 22.2 and Toaster 20.4 (sonner itself). Each budget leaves about 12-16%
-// headroom; the regression this guards against costs 25 kB or more.
+// headroom; the regression this guards against costs 25 kB or more. Combobox
+// costs 48.8 kB, as Autocomplete does (47.4): nearly all of it is Base UI's
+// combobox store, its filtering and the floating positioner they share.
 const importBudgets = {
   Kbd: 10,
   Button: 12.5,
   Separator: 12,
   Dialog: 25,
   Toaster: 23,
+  Combobox: 56,
 }
 // esbuild splits the bundle and only the chunks the entry imports statically
 // count: a block that loads shiki or mermaid with import() pays for them on

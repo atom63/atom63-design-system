@@ -1,0 +1,38 @@
+{
+  "$comment": "How the web renderer draws Combobox's recipe (packages/design/components/combobox/recipe.json): the chips frame of a Combobox with several values as the root and its chips part, the bare text box inside it, each chip and its remove button (standalone: the chip is a Badge, and the Badge's own rules keep the weight they have), the remove button's icon, the attribute of the size axis, the selectors of each state (focus is keyboard focus in the text box, which the frame draws; a chip takes focus from the arrow keys; hover only where a pointer can hover, and on the frame only for a fine pointer), and the custom-property prefix of the slots. `pnpm generate:design` reads it to write combobox.css.",
+  "recipe": "packages/design/components/combobox/recipe.json",
+  "native": "combobox.native.css",
+  "output": "combobox.css",
+  "root": ".a63-Combobox-chips",
+  "slotPrefix": "--combobox-",
+  "parts": {
+    "chips": "",
+    "input": " .a63-Combobox-chips-input",
+    "chip": {
+      "at": ".a63-Combobox-chip"
+    },
+    "chip-remove": {
+      "at": ".a63-Combobox-chip-remove"
+    },
+    "chip-remove-icon": {
+      "in": "chip-remove",
+      "selector": " :where(svg)"
+    }
+  },
+  "axes": {
+    "size": "data-size"
+  },
+  "states": {
+    "clearable": [":has([data-slot='combobox-clear'])"],
+    "hover": [
+      { "part": "chips", "selectors": [":hover"], "media": "(hover: hover) and (pointer: fine)" },
+      { "part": "chip-remove", "selectors": [":hover"], "media": "(hover: hover)" }
+    ],
+    "focus-visible": [
+      { "part": "chips", "selectors": [":has(.a63-Combobox-chips-input:focus-visible)"] },
+      { "part": "chip", "selectors": [":focus-visible"] }
+    ],
+    "invalid": ["[data-invalid]", ":has([aria-invalid='true'])"],
+    "disabled": ["[data-disabled]"]
+  }
+}

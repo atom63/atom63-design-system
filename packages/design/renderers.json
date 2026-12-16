@@ -175,6 +175,10 @@
           "file": "packages/styles/src/recipe-cells/collapsible.browser.test.ts",
           "name": "Collapsible golden cells match Chromium"
         },
+        "combobox": {
+          "file": "packages/styles/src/recipe-cells/combobox.browser.test.ts",
+          "name": "Combobox golden cells match Chromium"
+        },
         "app-view": {
           "file": "packages/styles/src/recipe-cells/app-view.browser.test.ts",
           "name": "AppView golden cells match Chromium"
