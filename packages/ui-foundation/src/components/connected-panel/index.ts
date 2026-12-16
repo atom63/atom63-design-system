@@ -4,6 +4,7 @@ export {
   connectedPanelContract,
   connectedPanelSlots,
   connectedPanelStates,
+  connectedPanelVariants,
   connectedPanelVisualArchetypes,
 } from './connected-panel-contract'
 export type {
@@ -11,5 +12,6 @@ export type {
   ConnectedPanelContract,
   ConnectedPanelSlot,
   ConnectedPanelState,
+  ConnectedPanelVariant,
   ConnectedPanelVisualArchetype,
 } from './connected-panel-contract'

@@ -62,6 +62,7 @@ import { ComboboxSize } from '@atom63/ui-foundation';
 import { ComponentProps } from 'react';
 import { ComponentPropsWithoutRef } from 'react';
 import { ConnectedPanelAlign } from '@atom63/ui-foundation';
+import { ConnectedPanelVariant } from '@atom63/ui-foundation';
 import { ContextMenu as ContextMenu_2 } from '@base-ui/react/context-menu';
 import { ControllerProps } from 'react-hook-form';
 import { CopyButtonSize } from '@atom63/ui-foundation';
@@ -1286,8 +1287,7 @@ export interface ConnectedPanelTriggerProps extends Omit<ButtonProps, 'children'
     summary?: React$1.ReactNode;
 }
 
-// @public (undocumented)
-export type ConnectedPanelVariant = 'button-group' | 'default';
+export { ConnectedPanelVariant }
 
 // @public (undocumented)
 export function ContextMenu(props: ContextMenu_2.Root.Props): React$1.ReactElement;

@@ -1,7 +1,9 @@
 import {
   type ConnectedPanelAlign,
+  type ConnectedPanelVariant,
   connectedPanelAligns,
   connectedPanelContract,
+  connectedPanelVariants,
   themes,
 } from '@atom63/ui-foundation'
 import {
@@ -26,6 +28,7 @@ const meta = {
   component: ConnectedPanel,
   argTypes: {
     align: { control: 'inline-radio', options: connectedPanelAligns },
+    variant: { control: 'inline-radio', options: connectedPanelVariants },
   },
   // Required prop; every story renders its own panel content.
   args: { children: null },
@@ -102,14 +105,9 @@ function Demo({
   )
 }
 
-export const Playground: Story = {
-  args: { align: 'start' },
-  render: args => <Demo align={args.align} />,
-}
-
-export const ButtonGroupTrigger: Story = {
-  render: () => (
-    <ConnectedPanel collapsedWidth={188} expandedWidth={336} variant="button-group">
+function ButtonGroupDemo({ align = 'start' }: { align?: ConnectedPanelAlign }) {
+  return (
+    <ConnectedPanel align={align} collapsedWidth={188} expandedWidth={336} variant="button-group">
       <ButtonGroup aria-label="Panel and actions" size="sm">
         <ConnectedPanelTrigger label="Contents" showChevron={false} />
         <Button aria-label="More actions" size="sm" variant="outline">
@@ -122,7 +120,20 @@ export const ButtonGroupTrigger: Story = {
         </ConnectedPanelBody>
       </ConnectedPanelContent>
     </ConnectedPanel>
-  ),
+  )
+}
+
+export const Playground: Story = {
+  args: {
+    align: connectedPanelContract.defaultAlign,
+    variant: connectedPanelContract.defaultVariant,
+  },
+  render: ({ align, variant }: { align?: ConnectedPanelAlign; variant?: ConnectedPanelVariant }) =>
+    variant === 'button-group' ? <ButtonGroupDemo align={align} /> : <Demo align={align} />,
+}
+
+export const ButtonGroupTrigger: Story = {
+  render: () => <ButtonGroupDemo />,
 }
 
 export const Aligns: Story = {

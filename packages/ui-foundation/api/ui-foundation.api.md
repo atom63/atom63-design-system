@@ -1944,9 +1944,13 @@ export interface ConnectedPanelContract {
     // (undocumented)
     defaultAlign: ConnectedPanelAlign;
     // (undocumented)
+    defaultVariant: ConnectedPanelVariant;
+    // (undocumented)
     slots: readonly ConnectedPanelSlot[];
     // (undocumented)
     states: readonly ConnectedPanelState[];
+    // (undocumented)
+    variants: readonly ConnectedPanelVariant[];
     // (undocumented)
     visualArchetypes: readonly ConnectedPanelVisualArchetype[];
 }
@@ -1954,6 +1958,8 @@ export interface ConnectedPanelContract {
 // @public (undocumented)
 export const connectedPanelContract: {
     defaultAlign: "start";
+    defaultVariant: "default";
+    variants: readonly ["default", "button-group"];
     aligns: readonly ["start", "center", "end"];
     slots: readonly ["connected-panel", "connected-panel-anchor", "connected-panel-trigger", "connected-panel-trigger-icon", "connected-panel-trigger-text", "connected-panel-trigger-label", "connected-panel-trigger-summary", "connected-panel-trigger-chevron", "connected-panel-content", "connected-panel-content-clip", "connected-panel-content-inner", "connected-panel-header", "connected-panel-title", "connected-panel-description", "connected-panel-body", "connected-panel-footer"];
     states: readonly ["closed", "open", "hover", "focus-visible", "disabled"];
@@ -1971,6 +1977,12 @@ export type ConnectedPanelState = (typeof connectedPanelStates)[number];
 
 // @public (undocumented)
 export const connectedPanelStates: readonly ["closed", "open", "hover", "focus-visible", "disabled"];
+
+// @public (undocumented)
+export type ConnectedPanelVariant = (typeof connectedPanelVariants)[number];
+
+// @public (undocumented)
+export const connectedPanelVariants: readonly ["default", "button-group"];
 
 // @public (undocumented)
 export type ConnectedPanelVisualArchetype = (typeof connectedPanelVisualArchetypes)[number];
