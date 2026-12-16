@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "tooltip",
   "intent": "Name or briefly explain a control in a short label that appears while the control is hovered or focused, and never holds anything to act on.",
+  "usage": {
+    "summary": "Tooltip supplies brief supplementary text for a hover- or focusable trigger.",
+    "when": "Do not put interactive or essential content in a tooltip; keep the trigger independently labelled.",
+    "related": ["popover", "hover-card", "kbd"]
+  },
   "anatomy": {
     "root": {
       "role": "The tooltip: it holds whether it is open and ties the trigger to the popup.",

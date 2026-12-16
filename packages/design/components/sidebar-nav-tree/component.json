@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "sidebar-nav-tree",
   "intent": "Build a sidebar's navigation from data as a tree of links and collapsible sections, so a docs-sized tree stays consistent.",
+  "usage": {
+    "summary": "Sidebar Nav Tree composes labelled navigation groups that can fold, links, sublists, and collapsible sections with icons.",
+    "when": "Preserve link semantics and expose the current route independently from expanded branch state. Give SidebarNavLinkItem href and icon (or a router link as render) instead of a child element; a link component you pass as the child or as render must spread the props it receives onto the element it renders and forward its ref.",
+    "related": ["sidebar", "breadcrumb", "collapsible"]
+  },
   "anatomy": {
     "root": {
       "role": "The nav group of the tree.",

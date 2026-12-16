@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "alert",
   "intent": "Communicate persistent semantic feedback and an optional recovery action.",
+  "usage": {
+    "summary": "Alert presents persistent inline feedback with optional icon, action, and description.",
+    "when": "Keep it in the page when the message should remain available after the triggering event.",
+    "related": ["feedback-state", "toaster", "alert-dialog"]
+  },
   "requiredVariants": ["info", "success", "warning", "error"],
   "anatomy": {
     "root": {

@@ -8,6 +8,7 @@
   "required": [
     "component",
     "intent",
+    "usage",
     "anatomy",
     "states",
     "behavior",
@@ -28,6 +29,78 @@
       "description": "What the component is for, in one sentence.",
       "type": "string",
       "minLength": 10
+    },
+    "usage": {
+      "description": "When to reach for the component and when not to, for the people and agents choosing one: the docs page, the `atom63` CLI and the agent index read it from here (packages/design/generated/component-usage.json). It is design guidance, so it lives with the rest of the design point of view, not in a renderer or the docs site.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["summary", "when", "related"],
+      "properties": {
+        "summary": {
+          "description": "What the component is, in one sentence (the docs page's lead).",
+          "type": "string",
+          "minLength": 21
+        },
+        "when": {
+          "description": "When to use it and what to use instead, in a sentence or two; the first line of the page's guidance.",
+          "type": "string",
+          "minLength": 21
+        },
+        "guidance": {
+          "description": "Lines that replace its catalog group's general guidance on the docs page.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 10
+          },
+          "minItems": 1
+        },
+        "axes": {
+          "description": "One sentence per contract value that needs a reason to pick it, keyed by the value. `pnpm check:completeness` holds every key to the contract.",
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "size": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": {
+                "type": "string",
+                "pattern": "^[A-Z].*\\.$",
+                "maxLength": 119
+              }
+            },
+            "state": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": {
+                "type": "string",
+                "pattern": "^[A-Z].*\\.$",
+                "maxLength": 119
+              }
+            },
+            "variant": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": {
+                "type": "string",
+                "pattern": "^[A-Z].*\\.$",
+                "maxLength": 119
+              }
+            }
+          }
+        },
+        "related": {
+          "description": "The components a reader weighs against this one, most related first. Each is a component with a spec.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "uniqueItems": true,
+          "minItems": 2
+        }
+      }
     },
     "composes": {
       "description": "The component whose recipe draws this one, for a component that is another one composed (SearchField is an InputGroup with a search icon and a clear button). It has no recipe of its own; its states drawn \"recipe\" are states that recipe draws, and it is held to that component's golden cells.",

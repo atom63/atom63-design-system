@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "meter",
   "intent": "Show a measured amount within a known range, such as storage used, a quota or a battery level, as a filled track with its value.",
+  "usage": {
+    "summary": "Meter shows a measured amount within a known range, such as storage used or a quota, as a filled track.",
+    "when": "Use Meter for a quantity that sits at a level, not one that advances to done; give it a label and let the value text say the amount in the unit people read.",
+    "related": ["progress", "slider", "stat"]
+  },
   "composes": "progress",
   "anatomy": {
     "root": {

@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "chat-conversation",
   "intent": "Hold a conversation in a scrolling surface that follows new content at the bottom while the reader is there, lets them scroll back without being pulled down, and offers a way back to the latest turn.",
+  "usage": {
+    "summary": "ChatConversation is the scrolling viewport of an assistant chat: it follows the newest turn as replies stream in and offers a jump-to-latest button once the reader scrolls up.",
+    "when": "Put a named ChatMessageList inside it, between the header and the ChatComposer, in a flex column that gives it the remaining height. It owns scrolling: it keeps the reader at the newest turn and stops following once they scroll back to read. For a scroll container of your own, use useChatAutoScroll.",
+    "related": ["chat-message", "chat-composer", "scroll-area"]
+  },
   "anatomy": {
     "root": {
       "role": "The surface that holds the conversation and the jump button.",

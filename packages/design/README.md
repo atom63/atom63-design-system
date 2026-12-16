@@ -16,7 +16,7 @@ generator in `scripts/` stays in the repository.
 | `rubric/craft-rubric.json` | `schema/craft-rubric.schema.json` | `scripts/design-system/lib/craft-rubric.generated.mjs`: the craft rubric docs page, review and judge |
 | `policies/composition.json` | `schema/composition.schema.json` | `packages/eslint-plugin/src/core/policies.generated.mjs`: the composition policies and the budgets the lint rules read (`single-primary`) |
 | `components/button/recipe.json` | `schema/recipe.schema.json` | `packages/ui-react/src/components/button/button.css`, through `button.binding.json` |
-| `components/<name>/component.json` (all 92) | `schema/component.schema.json` | `packages/ui-foundation/contracts/components/<name>.json` from its `contract` block, with `crossRenderer` projected from the spec; `generated/transitions.json` from its transitions |
+| `components/<name>/component.json` (all 98) | `schema/component.schema.json` | `packages/ui-foundation/contracts/components/<name>.json` from its `contract` block, with `crossRenderer` projected from the spec; `generated/transitions.json` from its transitions; `generated/component-usage.json` from its `usage` |
 | `motion/component-motion.json` | `schema/component-motion.schema.json` | the springs and tweens components run in JavaScript (Motion), one module per package: `packages/ui-react/src/lib/component-motion.generated.ts`, and the same in `@atom63/mdx` and `@atom63/widgets`; a value a motion token holds is referenced as the token |
 | `tokens/**` | the DTCG and resolver schemas the styles build checks | `@atom63/styles`' CSS and manifest, built from these files where they are (`scripts/token-sources.mjs` maps each to the path styles serves it at); `pnpm --filter @atom63/styles generate:tokens` copies into `packages/styles/src/` only the stylesheets and the exported JSON the package publishes |
 | `tokens/themes/<id>/theme.json` | `schema/theme.schema.json` | the theme registry: `themes/index.css`, the `./themes/<id>` exports and value tables of `@atom63/styles`, `themeRegistry` in `@atom63/ui-foundation` and the Figma plugin's sources (a theme folder's resolver and native CSS are copied flat, `themes/<id>.resolver.json`) |
@@ -103,7 +103,9 @@ names it for each component. A native renderer checks itself against the same fi
 ## Component specs
 
 `components/<name>/component.json` (`schema/component.schema.json`) holds what the component is and
-does, beside its look: its anatomy (every part with a role), its states (with `precedence`, the
+does, beside its look: its `usage` (a one-sentence summary, when to use it and what to use instead,
+a line for each contract value that needs a reason to pick it, and the related components, which the
+docs page, the `atom63` CLI and the agent index read through `generated/component-usage.json`), its anatomy (every part with a role), its states (with `precedence`, the
 strongest first, and how each is drawn), its behaviour, the outcomes every renderer must prove, each
 with the tests that do, and its motion: each animation with the states that start it, its duration,
 easing, direction and what it does under reduced motion, the main one first; `"none"` where nothing
@@ -131,7 +133,9 @@ bind a spec to its recipe run once the recipe exists. `pnpm generate:design` wri
   value the stylesheet does not draw (the recipe's output, or else the component's own stylesheet, or
 the library sheet `motionDrawnBy` names);
 - a transition that names a state or a part the spec does not have, or a state that is both a
-  transition's `from` and its `blockedBy`.
+  transition's `from` and its `blockedBy`;
+- usage that names a related component with no spec, or gives a line for a size, state or variant
+  the contract does not list.
 
 ### Transitions
 

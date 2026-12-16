@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "marquee",
   "intent": "Scroll a strip of logos or quotes continuously in a loop, with a way to pause it and a still, scrollable fallback under reduced motion.",
+  "usage": {
+    "summary": "Marquee loops arbitrary content horizontally or vertically with pause and direction controls.",
+    "when": "Use it only for non-essential repeated content and preserve the reduced-motion behavior. It pauses on hover and focus and renders a pause toggle (WCAG 2.2.2); if you pass `paused`, the toggle is not rendered and you provide the control.",
+    "related": ["text-ticker", "scroll-area"]
+  },
   "anatomy": {
     "root": {
       "role": "The strip: it clips the tracks and holds the pause toggle.",
