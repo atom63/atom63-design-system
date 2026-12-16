@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "breadcrumb",
   "intent": "Show where a page sits in a hierarchy and lead back up it, one link per level, ending at the current page.",
+  "usage": {
+    "summary": "Breadcrumb exposes the current page within a navigable hierarchy.",
+    "when": "Mark the final item as the current page and collapse only intermediate levels.",
+    "related": ["pagination", "navigation-menu", "sidebar-nav-tree"]
+  },
   "anatomy": {
     "root": {
       "role": "The labelled navigation landmark that holds the trail.",

@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "form",
   "intent": "Tie each field's label, control, description and error together, run the form's rules on submit and lead the person to what needs fixing.",
+  "usage": {
+    "summary": "Form connects React Hook Form state to shared labels, controls, descriptions, and messages.",
+    "when": "Use it when React Hook Form owns validation; use Field for framework-neutral layout.",
+    "related": ["field", "input", "button"]
+  },
   "anatomy": {
     "root": {
       "role": "The form: it holds the values and runs the rules.",

@@ -16,7 +16,10 @@ import {
   runCraftChecks,
 } from './rules'
 
-const POINTER = { force: true, timeout: 2_000 } as const
+// The first pointer move of a run waits for the browser to settle, which took over 2s on a loaded CI
+// runner (disabled-hover's first probe timed out); a hover that is forced never waits on actionability,
+// so the longer limit only covers that cold start.
+const POINTER = { force: true, timeout: 10_000 } as const
 const driver: CraftDriver = {
   hover: element => userEvent.hover(element, POINTER),
   resetPointer: () => userEvent.hover(pointerRest(document), POINTER),

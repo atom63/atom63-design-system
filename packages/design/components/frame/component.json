@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "frame",
   "intent": "Group related panels on a quiet tray, so several cards read as one unit without adding a second outline around each.",
+  "usage": {
+    "summary": "Frame composes header, panel, description, and footer regions into a chrome-aware surface.",
+    "when": "Use it for application chrome with distinct regions; use Card for content-first composition.",
+    "related": ["card", "connected-panel"]
+  },
   "anatomy": {
     "root": {
       "role": "The tray: a recessed surface behind the panels.",

@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "segmented-control",
   "intent": "Switch a compact local mode or view between a small set of mutually exclusive options.",
+  "usage": {
+    "summary": "Segmented Control presents one active value on a shared track with a moving indicator.",
+    "when": "Use it for a small set of peer choices and keep labels short enough to survive narrow widths.",
+    "related": ["toggle-group", "tabs", "radio"]
+  },
   "anatomy": {
     "root": {
       "role": "The control: it names the set and holds the one selection.",

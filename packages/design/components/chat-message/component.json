@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "chat-message",
   "intent": "Show one turn of a conversation with an assistant: the person’s turn as a tinted bubble on the trailing side, the assistant’s as plain text or a bubble, named after who is speaking, with its streaming and failed states.",
+  "usage": {
+    "summary": "ChatMessage shows one turn of a conversation: the user's message in a tinted bubble on the trailing side, the assistant's as plain text or a bubble.",
+    "when": "Render each turn of an assistant conversation inside a list about 48rem wide; put copy and feedback buttons in its actions slot. Render markdown replies at the full column width: the narrow MDX variant caps prose at 36rem.",
+    "related": ["avatar", "copy-button", "card"]
+  },
   "anatomy": {
     "list": {
       "role": "The transcript: a named log region, so each new turn is read as it arrives without moving focus.",

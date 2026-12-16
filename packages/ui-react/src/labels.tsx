@@ -32,6 +32,10 @@ export interface UILabels {
   nextSlide: string
   /** Pagination's navigation landmark. */
   pagination: string
+  /** DatePicker's placeholder while no date is chosen. */
+  pickDate: string
+  /** DatePicker's placeholder in range mode while no dates are chosen. */
+  pickDates: string
   /** PaginationPrevious's name when it has no children. */
   previousPage: string
   /** PaginationPrevious's visible label. */
@@ -73,6 +77,8 @@ export const defaultUILabels: UILabels = {
   nextPageShort: 'Next',
   nextSlide: 'Next slide',
   pagination: 'Pagination',
+  pickDate: 'Pick a date',
+  pickDates: 'Pick dates',
   previousPage: 'Go to previous page',
   previousPageShort: 'Previous',
   previousSlide: 'Previous slide',

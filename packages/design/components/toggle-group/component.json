@@ -2,6 +2,18 @@
   "$schema": "../../schema/component.schema.json",
   "component": "toggle-group",
   "intent": "Choose one or more options from a compact peer group.",
+  "usage": {
+    "summary": "Toggle Group coordinates single or multiple pressed controls on a shared track.",
+    "when": "Choose single or multiple selection deliberately and label icon-only items.",
+    "axes": {
+      "variant": {
+        "segmented": "One welded bar for a mode switch (Left / Center / Right).",
+        "pills": "Separate filled capsules, the selected one solid, for a prominent filter row (Playlists / Artists / Albums).",
+        "ghost": "Plain text items, only the selected one softly filled, for quiet filters in a toolbar (All / Read / Unread)."
+      }
+    },
+    "related": ["toggle", "segmented-control", "button-group"]
+  },
   "anatomy": {
     "root": {
       "role": "The group: it lays its items out in a row or a column, holds the selection and names the set.",

@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "popover",
   "intent": "Show a small, non-modal panel of related content or controls next to the control that opened it, without leaving the page.",
+  "usage": {
+    "summary": "Popover anchors non-modal interactive content to a trigger or custom anchor.",
+    "when": "Use it when focus may remain in the surrounding page; use Dialog when the task must be modal. PopoverContent takes side (top, right, bottom, left, inline-start, inline-end; default bottom), align (default center), sideOffset (default 4), alignOffset, collisionPadding and portalContainer. It positions against its trigger, or against a PopoverAnchor placed inside the same Popover, or against an element passed as anchor.",
+    "related": ["tooltip", "hover-card", "dialog"]
+  },
   "anatomy": {
     "root": {
       "role": "The popover: it holds whether it is open and ties the trigger to the popup.",
@@ -188,6 +193,7 @@
   "contract": {
     "maturity": "stable",
     "lists": {
+      "widths": ["reading", "content"],
       "states": ["closed", "open", "starting", "ending"],
       "slots": [
         "popover",
@@ -204,6 +210,10 @@
       "visualArchetypes": ["trigger", "overlay", "surface", "action"]
     },
     "contract": {
+      "defaultWidth": "reading",
+      "widths": {
+        "$ref": "#/lists/widths"
+      },
       "slots": {
         "$ref": "#/lists/slots"
       },

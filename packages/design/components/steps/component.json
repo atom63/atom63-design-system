@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "steps",
   "intent": "Steps shows where a task stands in a fixed sequence of steps: which are done, which one is current and which are still to do.",
+  "usage": {
+    "summary": "Steps shows where a task stands in a short, fixed sequence: which steps are done, which one is current and which are still to do.",
+    "when": "Put segments under a list row's title and the labelled variant in a project header. Keep the labels to a word or two so five fit a phone. Use Progress for a continuous amount and Tabs for steps the user moves between.",
+    "related": ["progress", "chat-steps", "tabs"]
+  },
   "anatomy": {
     "root": {
       "role": "The ordered list of steps, named by the position of the current one.",

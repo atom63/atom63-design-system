@@ -3,5 +3,12 @@
   "name": "Modern",
   "summary": "The default and identity theme: a light tactile highlight on filled controls.",
   "default": true,
-  "modeSplit": false
+  "modeSplit": false,
+  "defining": ["depth"],
+  "levers": {
+    "depth": "A hairline white top highlight and a faint drop tinted by each control's own fill; pressing flattens it.",
+    "paint": "Segmented controls sit on the muted surface, the selected segment on the overlay fill.",
+    "material": "Segments carry no gloss, and widget rims are drawn in the subtle border colour.",
+    "edge": "The segmented track keeps a subtle border."
+  }
 }

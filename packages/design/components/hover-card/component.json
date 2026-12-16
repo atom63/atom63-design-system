@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "hover-card",
   "intent": "Preview what a link or mention points to, in a card that opens while the link is hovered or focused, so the reader can decide whether to follow it.",
+  "usage": {
+    "summary": "Hover Card reveals contextual preview content from a hover- or focusable trigger.",
+    "when": "Keep essential information outside the card because hover is not available in every input mode.",
+    "related": ["preview-card", "tooltip", "popover"]
+  },
   "anatomy": {
     "root": {
       "role": "The hover card: it holds whether the preview is open and ties the trigger to it.",

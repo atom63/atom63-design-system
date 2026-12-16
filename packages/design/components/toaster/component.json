@@ -2,6 +2,21 @@
   "$schema": "../../schema/component.schema.json",
   "component": "toaster",
   "intent": "Announce transient feedback without interrupting the current task.",
+  "usage": {
+    "summary": "Toaster is the app-level host for transient messages raised through the exported toast API.",
+    "when": "Mount one host near the app root and keep messages concise, actionable, and non-essential. Raise a toast with toast(message) for the default tone, or toast.info, toast.success, toast.warning, toast.error and toast.loading for the contract tones; toast.promise moves one toast from loading to success or error. Pass { description } for a second line and { action: { label, onClick } } for one action; set closeButton on the Toaster to give every toast a close button. The English labels are props: containerAriaLabel names the region, toastOptions.closeButtonAriaLabel the close button, and statusLabels the visually hidden status word (\"Error:\", \"Success:\") each toned toast starts with, so a screen reader hears the tone the coloured icon shows. Inside a nested theme region, point PortalContainerProvider at an element in that scope so the toast inherits its tokens and direction; otherwise it falls back to body. For a short status in a dark pill, as macOS and iOS draw it, use <Toaster variant=\"inverse\" position=\"bottom-center\" /> with toast.loading(…).",
+    "guidance": [
+      "A toast is announced politely and never takes focus, so it cannot carry anything the user must act on: use Alert Dialog for a decision and an inline Alert for an error that blocks the task.",
+      "A toast closes itself after a few seconds; give one with an action duration: Infinity (or a longer duration) so a keyboard or screen-reader user can reach the action."
+    ],
+    "axes": {
+      "variant": {
+        "default": "A card on the overlay surface, the icon before the message.",
+        "inverse": "A compact pill in the inverse colours, the icon after the message (a status with a spinner)."
+      }
+    },
+    "related": ["alert", "feedback-state", "copy-button"]
+  },
   "anatomy": {
     "root": {
       "role": "The region at the screen edge where toasts stack, announced politely.",

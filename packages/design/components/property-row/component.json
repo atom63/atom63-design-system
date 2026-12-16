@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "property-row",
   "intent": "Lay out one setting in an inspector: its name, its current value and quick actions over the control that changes it, so a column of rows reads as one aligned list.",
+  "usage": {
+    "summary": "Property Row lays out one setting in an inspector: its label, the current value, actions such as reset or keyframe, and the control.",
+    "when": "Use it for each parameter in an editor's inspector or settings panel, around a Slider, Select, Switch or Number Field; use Field for a form field with a description and an error.",
+    "related": ["field", "slider", "number-field"]
+  },
   "anatomy": {
     "root": {
       "role": "The row, a named group around one setting.",

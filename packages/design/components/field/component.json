@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "field",
   "intent": "Associate a control with its label, supporting description, and validation feedback.",
+  "usage": {
+    "summary": "Field composes labels, descriptions, errors, and controls into consistent form structure.",
+    "when": "Keep the control id and ARIA relationships explicit; layout does not replace semantic wiring.",
+    "related": ["form", "input", "label"]
+  },
   "anatomy": {
     "set": {
       "role": "A fieldset that groups related fields under one legend.",

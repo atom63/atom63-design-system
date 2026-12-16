@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "chat-composer",
   "intent": "Take the next prompt for an assistant: a field that grows with its text, sends on Enter, and turns its send button into stop while a reply streams.",
+  "usage": {
+    "summary": "ChatComposer is the message field of an assistant chat: by default one pill row with the attach slot, a growing textarea, the actions and a solid send button that turns into stop while a reply streams.",
+    "when": "Place it at the bottom of a chat surface, the same width as the transcript; Enter sends and Shift+Enter adds a line; on a touchscreen Enter adds a line and the send button sends (set submitOnEnter to choose). The footnote holds the AI disclaimer. Keep the default inline layout (it grows into a block when the text wraps); use layout=\"stacked\" when several actions need their own row. Pass onVoice for a voice button while the field is empty. Pass the last user message as recallValue so Up arrow brings it back to edit; Escape stops a streaming reply.",
+    "related": ["textarea", "input", "button"]
+  },
   "anatomy": {
     "root": {
       "role": "The composer: one inline row, or a block once the text breaks a line.",

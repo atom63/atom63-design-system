@@ -186,6 +186,7 @@ export const derivationRoots = ['packages/design/tokens']
 
 /** Where the trees' evaluated values go, per look (scripts/derivation-values.mjs). */
 export const valuesOutput = 'packages/design/generated/derivations.json'
+export const usageOutput = 'packages/design/generated/component-usage.json'
 
 function* tokenSources(dir) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -330,7 +331,13 @@ async function main() {
     stale,
     true
   )
-  await emit(themeModuleOutput, renderThemeModule(registry.themes), fromThemes, checkOnly, stale)
+  await emit(
+    themeModuleOutput,
+    renderThemeModule(registry.themes, registry.levers),
+    fromThemes,
+    checkOnly,
+    stale
+  )
   // A theme folder that is gone takes its built stylesheet and its value table with it.
   const themeIds = new Set(registry.themes.map(theme => theme.id))
   for (const [dir, pattern] of [
@@ -493,6 +500,19 @@ async function main() {
       writeFileSync(file, next)
     }
   }
+  // Every component's usage guidance in one file, for readers that cannot list the specs (the docs
+  // site's catalog, which its Vite config also loads, and the agent index).
+  await emit(
+    usageOutput,
+    JSON.stringify(
+      Object.fromEntries(specComponents().map(name => [name, readRootJson(specFile(name)).usage])),
+      null,
+      2
+    ),
+    'packages/design/components/*/component.json (`usage`)',
+    checkOnly,
+    stale
+  )
   // The golden cells every renderer of a recipe must reach, from the reference interpreter.
   if (!problems.length)
     for (const name of cellComponents) {
@@ -559,7 +579,7 @@ async function main() {
     contractOutputs.size +
     tokenCopies +
     cellComponents.length +
-    2
+    3
   if (problems.length) {
     console.error(
       `The design source does not match its schema:\n${problems.map(p => `  ${p}`).join('\n')}`

@@ -2776,6 +2776,65 @@ export interface CrossRendererPlatformAdaptations {
 // @public (undocumented)
 export type CrossRendererSemanticTone = 'neutral' | 'info' | 'success' | 'warning' | 'error';
 
+// @public (undocumented)
+export interface DatePickerContract {
+    // (undocumented)
+    defaultMode: DatePickerMode;
+    // (undocumented)
+    defaultSize: DatePickerSize;
+    // (undocumented)
+    modes: readonly DatePickerMode[];
+    // (undocumented)
+    sizes: readonly DatePickerSize[];
+    // (undocumented)
+    slots: readonly DatePickerSlot[];
+    // (undocumented)
+    states: readonly DatePickerState[];
+    // (undocumented)
+    visualArchetypes: readonly DatePickerVisualArchetype[];
+}
+
+// @public (undocumented)
+export const datePickerContract: {
+    defaultSize: "md";
+    defaultMode: "single";
+    sizes: readonly ["sm", "md", "lg"];
+    modes: readonly ["single", "range"];
+    slots: readonly ["date-picker-trigger", "date-picker-value", "date-picker-icon", "date-picker-popup", "date-picker-calendar"];
+    states: readonly ["closed", "placeholder", "open", "hover", "focus-visible", "disabled", "invalid"];
+    visualArchetypes: readonly ["field", "trigger", "overlay"];
+};
+
+// @public (undocumented)
+export type DatePickerMode = (typeof datePickerModes)[number];
+
+// @public (undocumented)
+export const datePickerModes: readonly ["single", "range"];
+
+// @public (undocumented)
+export type DatePickerSize = (typeof datePickerSizes)[number];
+
+// @public (undocumented)
+export const datePickerSizes: readonly ["sm", "md", "lg"];
+
+// @public (undocumented)
+export type DatePickerSlot = (typeof datePickerSlots)[number];
+
+// @public (undocumented)
+export const datePickerSlots: readonly ["date-picker-trigger", "date-picker-value", "date-picker-icon", "date-picker-popup", "date-picker-calendar"];
+
+// @public (undocumented)
+export type DatePickerState = (typeof datePickerStates)[number];
+
+// @public (undocumented)
+export const datePickerStates: readonly ["closed", "placeholder", "open", "hover", "focus-visible", "disabled", "invalid"];
+
+// @public (undocumented)
+export type DatePickerVisualArchetype = (typeof datePickerVisualArchetypes)[number];
+
+// @public (undocumented)
+export const datePickerVisualArchetypes: readonly ["field", "trigger", "overlay"];
+
 // @public
 export const defaultThemeId = "modern";
 
@@ -4891,15 +4950,21 @@ export type PointerInput = (typeof inputs)[number];
 // @public (undocumented)
 export interface PopoverContract {
     // (undocumented)
+    defaultWidth: PopoverWidth;
+    // (undocumented)
     slots: readonly PopoverSlot[];
     // (undocumented)
     states: readonly PopoverState[];
     // (undocumented)
     visualArchetypes: readonly PopoverVisualArchetype[];
+    // (undocumented)
+    widths: readonly PopoverWidth[];
 }
 
 // @public (undocumented)
 export const popoverContract: {
+    defaultWidth: "reading";
+    widths: readonly ["reading", "content"];
     slots: readonly ["popover", "popover-trigger", "popover-anchor", "popover-portal", "popover-positioner", "popover-content", "popover-close", "popover-header", "popover-title", "popover-description"];
     states: readonly ["closed", "open", "starting", "ending"];
     visualArchetypes: readonly ["trigger", "overlay", "surface", "action"];
@@ -4922,6 +4987,12 @@ export type PopoverVisualArchetype = (typeof popoverVisualArchetypes)[number];
 
 // @public (undocumented)
 export const popoverVisualArchetypes: readonly ["trigger", "overlay", "surface", "action"];
+
+// @public (undocumented)
+export type PopoverWidth = (typeof popoverWidths)[number];
+
+// @public (undocumented)
+export const popoverWidths: readonly ["reading", "content"];
 
 // @public (undocumented)
 export interface PortalContainerContract {
@@ -6833,30 +6904,169 @@ export type Theme = (typeof themes)[number];
 export const themeIds: readonly ["modern", "aqua", "retro", "terminal"];
 
 // @public
+export const themeLevers: readonly [{
+    readonly id: "focus";
+    readonly name: "Focus";
+    readonly description: "How the keyboard focus ring is drawn: its colour and width.";
+}, {
+    readonly id: "corner";
+    readonly name: "Corners";
+    readonly description: "How round controls and surfaces are.";
+}, {
+    readonly id: "type";
+    readonly name: "Type";
+    readonly description: "The face of control text and any glow or shadow on text.";
+}, {
+    readonly id: "depth";
+    readonly name: "Depth";
+    readonly description: "The shadows that lift controls and surfaces off the page or press them into it.";
+}, {
+    readonly id: "material";
+    readonly name: "Material";
+    readonly description: "What a surface is made of: gloss, highlight, texture and backdrop blur.";
+}, {
+    readonly id: "edge";
+    readonly name: "Edges";
+    readonly description: "The lines that bound controls and surfaces: border, bevel, rim, outline and divider.";
+}, {
+    readonly id: "paint";
+    readonly name: "Paint";
+    readonly description: "Fills and text colours the theme sets itself rather than taking from the semantics.";
+}];
+
+// @public
 export const themeRegistry: readonly [{
     readonly id: "modern";
     readonly name: "Modern";
     readonly summary: "The default and identity theme: a light tactile highlight on filled controls.";
     readonly default: true;
     readonly modeSplit: false;
+    readonly defining: readonly ["depth"];
+    readonly levers: readonly [{
+        readonly lever: "depth";
+        readonly note: "A hairline white top highlight and a faint drop tinted by each control's own fill; pressing flattens it.";
+        readonly tokens: 6;
+    }, {
+        readonly lever: "paint";
+        readonly note: "Segmented controls sit on the muted surface, the selected segment on the overlay fill.";
+        readonly tokens: 8;
+    }, {
+        readonly lever: "material";
+        readonly note: "Segments carry no gloss, and widget rims are drawn in the subtle border colour.";
+        readonly tokens: 3;
+    }, {
+        readonly lever: "edge";
+        readonly note: "The segmented track keeps a subtle border.";
+        readonly tokens: 1;
+    }];
 }, {
     readonly id: "aqua";
     readonly name: "Aqua";
     readonly summary: "Glossy gel: a top-half sheen, a specular rim, a tinted drop and a pinstripe overlay texture.";
     readonly default: false;
     readonly modeSplit: true;
+    readonly defining: readonly ["material", "depth"];
+    readonly levers: readonly [{
+        readonly lever: "material";
+        readonly note: "A glossy top-half sheen and specular highlight on controls, blurred translucent surfaces and a pinstripe overlay texture.";
+        readonly tokens: 19;
+    }, {
+        readonly lever: "depth";
+        readonly note: "A soft drop tinted by each control's fill, and the deep gel drop shadow under surfaces and overlays, its signature edge.";
+        readonly tokens: 15;
+    }, {
+        readonly lever: "paint";
+        readonly note: "Its own page and panel greys in each mode, with menus and segments on lighter fills.";
+        readonly tokens: 16;
+    }, {
+        readonly lever: "edge";
+        readonly note: "Surfaces drop their border and keep the gel shadow alone.";
+        readonly tokens: 4;
+    }, {
+        readonly lever: "corner";
+        readonly note: "Rounder controls, at the medium radius.";
+        readonly tokens: 1;
+    }, {
+        readonly lever: "focus";
+        readonly note: "A wide 4px focus halo.";
+        readonly tokens: 1;
+    }, {
+        readonly lever: "type";
+        readonly note: "Weather text carries a soft dark shadow to hold its contrast over the gradient.";
+        readonly tokens: 1;
+    }];
 }, {
     readonly id: "retro";
     readonly name: "Retro";
     readonly summary: "Early-web bevel: thick beveled edges, hard offset shadows and square corners.";
     readonly default: false;
     readonly modeSplit: false;
+    readonly defining: readonly ["edge", "depth"];
+    readonly levers: readonly [{
+        readonly lever: "edge";
+        readonly note: "A 2px outset bevel on surfaces, overlays and widget rims, its signature edge, and 2px control borders.";
+        readonly tokens: 10;
+    }, {
+        readonly lever: "depth";
+        readonly note: "Hard offset shadows under controls, fields and dragged windows.";
+        readonly tokens: 16;
+    }, {
+        readonly lever: "paint";
+        readonly note: "Segmented controls on the panel fill with a muted selected segment, and weather on the brand colour.";
+        readonly tokens: 11;
+    }, {
+        readonly lever: "material";
+        readonly note: "No gloss anywhere: every fill is flat.";
+        readonly tokens: 7;
+    }, {
+        readonly lever: "corner";
+        readonly note: "Boxy controls, at the small radius.";
+        readonly tokens: 1;
+    }, {
+        readonly lever: "focus";
+        readonly note: "A 2px focus ring.";
+        readonly tokens: 1;
+    }, {
+        readonly lever: "type";
+        readonly note: "Weather text carries a hard offset shadow.";
+        readonly tokens: 1;
+    }];
 }, {
     readonly id: "terminal";
     readonly name: "Terminal";
     readonly summary: "Phosphor CRT: a brand-tinted glow, scanline texture and its own light and dark palette.";
     readonly default: false;
     readonly modeSplit: true;
+    readonly defining: readonly ["paint", "depth"];
+    readonly levers: readonly [{
+        readonly lever: "paint";
+        readonly note: "Text and fills take the brand colour on its own dark or light page, like phosphor on a screen.";
+        readonly tokens: 23;
+    }, {
+        readonly lever: "depth";
+        readonly note: "Shadows become a brand-coloured glow around controls, fields, overlays and widgets.";
+        readonly tokens: 11;
+    }, {
+        readonly lever: "edge";
+        readonly note: "Borders, outlines and the segmented track take the brand colour.";
+        readonly tokens: 7;
+    }, {
+        readonly lever: "material";
+        readonly note: "A scanline texture on surfaces and overlays, and no gloss.";
+        readonly tokens: 11;
+    }, {
+        readonly lever: "type";
+        readonly note: "Controls are set in the mono face, their text glowing in the brand colour.";
+        readonly tokens: 3;
+    }, {
+        readonly lever: "focus";
+        readonly note: "The focus ring takes the brand colour.";
+        readonly tokens: 1;
+    }, {
+        readonly lever: "corner";
+        readonly note: "Squarer controls, at the small radius.";
+        readonly tokens: 1;
+    }];
 }];
 
 // @public (undocumented)
@@ -7291,7 +7501,7 @@ export const visualArchetypes: {
         readonly id: "field";
         readonly label: "Field controls";
         readonly description: "Editable or field-like data-entry surfaces.";
-        readonly components: readonly ["Input", "Textarea", "InputOTP", "SelectTrigger", "AutocompleteInput", "Form", "ChatComposer", "NumberField", "PropertyRow", "FileDropzone", "Combobox"];
+        readonly components: readonly ["Input", "Textarea", "InputOTP", "SelectTrigger", "AutocompleteInput", "Form", "ChatComposer", "NumberField", "PropertyRow", "FileDropzone", "Combobox", "DatePicker"];
         readonly contracts: readonly ["control", "field", "trigger"];
     };
     readonly range: {

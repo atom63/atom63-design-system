@@ -5,7 +5,7 @@
  * the package exports, the personalization axis, the Figma plugin's sources) is generated from
  * these folders, so a new theme needs only its own folder.
  */
-import { readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -19,6 +19,88 @@ const root = path.resolve(designDir, '../..')
 export const themesDir = 'packages/design/tokens/themes'
 const ID = /^[a-z][a-z0-9-]*$/
 const FILES = new Set(['theme.json', 'theme.resolver.json', 'theme.native.css'])
+export const leversFile = 'packages/design/policies/theme-levers.json'
+
+/** The levers a theme may turn (policies/theme-levers.json), each with its compiled patterns. */
+export function readLevers(file = path.join(root, leversFile)) {
+  const schema = JSON.parse(
+    readFileSync(path.join(designDir, 'schema/theme-levers.schema.json'), 'utf8')
+  )
+  const validate = new Ajv2020({ allErrors: true, strict: false }).compile(schema)
+  const source = JSON.parse(readFileSync(file, 'utf8'))
+  if (!validate(source))
+    throw new Error(
+      `${leversFile}: ${(validate.errors ?? []).map(e => `${e.instancePath} ${e.message}`).join('; ')}`
+    )
+  const { levers } = source
+  return levers.map(lever => ({ ...lever, patterns: lever.match.map(m => new RegExp(m)) }))
+}
+
+/** The lever a token belongs to: the first whose pattern matches its name, or undefined. */
+export const leverOf = (levers, token) =>
+  levers.find(lever => lever.patterns.some(pattern => pattern.test(token)))?.id
+
+/**
+ * Every custom property a theme folder sets: the DTCG tokens in its resolver's sets (as
+ * `--a63-control-gloss`) and the properties its theme.native.css declares.
+ */
+export function themeTokens(folder) {
+  const names = new Set()
+  const walk = (node, at) => {
+    if (Array.isArray(node)) for (const item of node) walk(item, at)
+    else if (node && typeof node === 'object') {
+      if ('$value' in node) names.add(`--${at.join('-')}`)
+      else
+        for (const [key, value] of Object.entries(node))
+          if (!key.startsWith('$')) walk(value, [...at, key])
+    }
+  }
+  const resolver = JSON.parse(readFileSync(path.join(folder, 'theme.resolver.json'), 'utf8'))
+  for (const set of Object.values(resolver.sets ?? {})) walk(set.sources, [])
+  const native = path.join(folder, 'theme.native.css')
+  if (existsSync(native))
+    for (const [, name] of readFileSync(native, 'utf8').matchAll(/(--[a-z0-9-]+)\s*:/g))
+      names.add(name)
+  return [...names].sort()
+}
+
+/**
+ * The problems with a theme's signature: a token no lever names, a lever its tokens turn that
+ * `levers` does not describe, one it describes that none of its tokens turn, or a defining lever
+ * that is not one of its levers.
+ */
+export function signatureProblems(where, meta, tokens, levers) {
+  const problems = []
+  const turned = new Map()
+  for (const token of tokens) {
+    const lever = leverOf(levers, token)
+    if (!lever) {
+      problems.push(
+        `${where}: ${token} falls under no lever in ${leversFile}; name the dimension it changes there`
+      )
+      continue
+    }
+    turned.set(lever, [...(turned.get(lever) ?? []), token])
+  }
+  const known = new Set(levers.map(lever => lever.id))
+  for (const lever of Object.keys(meta.levers)) {
+    if (!known.has(lever))
+      problems.push(`${where}/theme.json: "${lever}" is not a lever in ${leversFile}`)
+    else if (!turned.has(lever))
+      problems.push(
+        `${where}/theme.json: describes the ${lever} lever, but none of its tokens turn it`
+      )
+  }
+  for (const [lever, names] of turned)
+    if (!(lever in meta.levers))
+      problems.push(
+        `${where}/theme.json: its tokens turn the ${lever} lever (${names.join(', ')}); say how in \`levers\``
+      )
+  for (const lever of meta.defining)
+    if (!(lever in meta.levers))
+      problems.push(`${where}/theme.json: defining lever "${lever}" is not one of its levers`)
+  return { problems, turned }
+}
 
 /**
  * Every theme, the default first and the rest by id, with the problems that keep a folder from
@@ -27,6 +109,7 @@ const FILES = new Set(['theme.json', 'theme.resolver.json', 'theme.native.css'])
 export function readThemes(dir = path.join(root, themesDir)) {
   const schema = JSON.parse(readFileSync(path.join(designDir, 'schema/theme.schema.json'), 'utf8'))
   const validate = new Ajv2020({ allErrors: true, strict: false }).compile(schema)
+  const levers = readLevers()
   const problems = []
   const themes = []
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -52,12 +135,22 @@ export function readThemes(dir = path.join(root, themesDir)) {
         problems.push(`${where}/theme.json${error.instancePath}: ${error.message}`)
       continue
     }
+    const signature = files.includes('theme.resolver.json')
+      ? signatureProblems(where, meta, themeTokens(path.join(dir, entry.name)), levers)
+      : { problems: [], turned: new Map() }
+    problems.push(...signature.problems)
     themes.push({
       id: entry.name,
       name: meta.name,
       summary: meta.summary,
       default: meta.default === true,
       modeSplit: meta.modeSplit,
+      defining: meta.defining,
+      levers: Object.entries(meta.levers).map(([lever, note]) => ({
+        lever,
+        note,
+        tokens: signature.turned.get(lever)?.length ?? 0,
+      })),
       native: files.includes('theme.native.css'),
     })
   }
@@ -67,7 +160,7 @@ export function readThemes(dir = path.join(root, themesDir)) {
       `${path.relative(root, dir)}: exactly one theme.json sets "default": true (${defaults.map(theme => theme.id).join(', ') || 'none does'})`
     )
   themes.sort((a, b) => Number(b.default) - Number(a.default) || a.id.localeCompare(b.id))
-  return { themes, problems }
+  return { themes, levers, problems }
 }
 
 const generatedBy = `Generated by \`pnpm generate:design\` from the theme folders in ${themesDir}.`
@@ -95,17 +188,33 @@ export function renderStylesPackage(text, themes) {
 }
 
 /** @atom63/ui-foundation's registry: the theme axis values and the labels a picker shows. */
-export const renderThemeModule = themes => `// ${generatedBy}
+export const renderThemeModule = (themes, levers) => `// ${generatedBy}
 // Edit a folder's theme.json, not this file; \`pnpm check:generated\` fails when they differ.
 
-/** Every theme, the default first: its id (the value of \`data-a63-theme\`), name and character. */
+/**
+ * The levers a theme may turn (packages/design/policies/theme-levers.json): the dimensions of a
+ * theme's look, in the order a token is matched against them.
+ */
+export const themeLevers = ${JSON.stringify(
+  levers.map(({ id, name, description }) => ({ id, name, description })),
+  null,
+  2
+)} as const
+
+/**
+ * Every theme, the default first: its id (the value of \`data-a63-theme\`), name and character,
+ * and its signature: how it turns each lever it touches, the most telling first, with how many of
+ * its tokens fall under it, and the one or two levers that make it recognisable (\`defining\`).
+ */
 export const themeRegistry = ${JSON.stringify(
-  themes.map(({ id, name, summary, default: isDefault, modeSplit }) => ({
+  themes.map(({ id, name, summary, default: isDefault, modeSplit, defining, levers: turned }) => ({
     id,
     name,
     summary,
     default: isDefault,
     modeSplit,
+    defining,
+    levers: turned,
   })),
   null,
   2

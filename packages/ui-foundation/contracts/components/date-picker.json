@@ -1,0 +1,37 @@
+{
+  "$schema": "../schema/component-intent.schema.json",
+  "component": "date-picker",
+  "maturity": "preview",
+  "lists": {
+    "sizes": ["sm", "md", "lg"],
+    "modes": ["single", "range"],
+    "slots": [
+      "date-picker-trigger",
+      "date-picker-value",
+      "date-picker-icon",
+      "date-picker-popup",
+      "date-picker-calendar"
+    ],
+    "states": ["closed", "placeholder", "open", "hover", "focus-visible", "disabled", "invalid"],
+    "visualArchetypes": ["field", "trigger", "overlay"]
+  },
+  "contract": {
+    "defaultSize": "md",
+    "defaultMode": "single",
+    "sizes": {
+      "$ref": "#/lists/sizes"
+    },
+    "modes": {
+      "$ref": "#/lists/modes"
+    },
+    "slots": {
+      "$ref": "#/lists/slots"
+    },
+    "states": {
+      "$ref": "#/lists/states"
+    },
+    "visualArchetypes": {
+      "$ref": "#/lists/visualArchetypes"
+    }
+  }
+}

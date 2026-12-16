@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "skeleton",
   "intent": "Preserve layout while content loads without exposing placeholder content as real content.",
+  "usage": {
+    "summary": "Skeleton reserves content geometry while a known layout is loading.",
+    "when": "Match the expected content shape, set aria-busy=\"true\" on the region being loaded (the skeleton itself is decorative) and remove it with the skeletons. Do not use skeletons for errors or genuinely empty results.",
+    "related": ["spinner", "progress", "empty"]
+  },
   "anatomy": {
     "root": {
       "role": "The placeholder block in the shape of the content to come, with the shimmer over it.",
