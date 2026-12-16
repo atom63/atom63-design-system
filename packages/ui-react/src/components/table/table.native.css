@@ -102,11 +102,13 @@
 
 /* ── Rows ──────────────────────────────────────────────────────────────────
    The recipe draws the records (body rows). A head or foot row keeps the same hairline and
-   answers the pointer with the same hover fill. */
-:is(.a63-Table-header, .a63-Table-footer) .a63-Table-row {
+   answers the pointer with the same hover fill; the head row's hairline outweighs a caller's
+   class on the row, as it always has. */
+.a63-Table-header .a63-Table-row,
+:where(.a63-Table-footer) .a63-Table-row {
   border-bottom: 1px solid var(--a63-border-subtle);
 }
-:is(.a63-Table-header, .a63-Table-footer) .a63-Table-row:hover {
+:where(.a63-Table-header, .a63-Table-footer) .a63-Table-row:hover {
   background: var(--table-row-hover);
 }
 .a63-Table-row {

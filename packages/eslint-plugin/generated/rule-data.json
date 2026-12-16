@@ -6812,51 +6812,6 @@
     },
     {
       "part": [
-        "TableBody"
-      ],
-      "within": [
-        "Table"
-      ],
-      "rootClass": "a63-Table-container"
-    },
-    {
-      "part": [
-        "TableHead"
-      ],
-      "within": [
-        "Table"
-      ],
-      "rootClass": "a63-Table-container"
-    },
-    {
-      "part": [
-        "TableCell"
-      ],
-      "within": [
-        "Table"
-      ],
-      "rootClass": "a63-Table-container"
-    },
-    {
-      "part": [
-        "TableFooter"
-      ],
-      "within": [
-        "Table"
-      ],
-      "rootClass": "a63-Table-container"
-    },
-    {
-      "part": [
-        "TableCaption"
-      ],
-      "within": [
-        "Table"
-      ],
-      "rootClass": "a63-Table-container"
-    },
-    {
-      "part": [
         "TabsTab",
         "TabsTrigger"
       ],

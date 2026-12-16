@@ -72,12 +72,12 @@
 }
 
 /* The table sets its text at the small control size. */
-.a63-Table-container .a63-Table {
+.a63-Table {
   font-size: var(--a63-control-font-size-sm);
 }
 
 /* A head cell: 2.5rem tall and padded by 0.625rem inline, scaled by density, in medium secondary text on one tight line. */
-.a63-Table-container .a63-Table-head {
+.a63-Table-head {
   height: calc(2.5rem * var(--a63-density-scale, 1));
   padding-inline: calc(0.625rem * var(--a63-density-scale, 1));
   font-weight: 500;
@@ -91,7 +91,7 @@
 }
 
 /* A body cell is padded by 0.625rem on every side, scaled by density, on one tight line. */
-.a63-Table-container .a63-Table-cell {
+.a63-Table-cell {
   padding-block: calc(0.625rem * var(--a63-density-scale, 1));
   padding-inline: calc(0.625rem * var(--a63-density-scale, 1));
   line-height: 1;
@@ -103,42 +103,42 @@
 }
 
 /* A strong cell, a row's key column, is set at the medium weight. */
-.a63-Table-container .a63-Table-cell[data-emphasis='strong'] {
+.a63-Table-cell[data-emphasis='strong'] {
   font-weight: 500;
 }
 
 /* A muted cell, a secondary value, is set in secondary text. */
-.a63-Table-container .a63-Table-cell[data-emphasis='muted'] {
+.a63-Table-cell[data-emphasis='muted'] {
   color: var(--a63-text-secondary);
 }
 
 /* Body rows, the records, are divided by a subtle hairline. */
-.a63-Table-container .a63-Table-body .a63-Table-row {
+:where(.a63-Table-body) .a63-Table-row {
   border-bottom-width: 1px;
   border-bottom-style: solid;
   border-bottom-color: var(--a63-border-subtle);
 }
 
 /* plain drops the dividers between body rows, for lists such as a track list. */
-.a63-Table-container[data-variant='plain'] .a63-Table-body .a63-Table-row {
+.a63-Table-container[data-variant='plain'] :where(.a63-Table-body) .a63-Table-row {
   border-bottom-width: 0px;
   border-bottom-style: none;
   border-bottom-color: currentColor;
 }
 
 /* A hovered row takes the hover fill. */
-.a63-Table-container .a63-Table-body .a63-Table-row:hover {
+:where(.a63-Table-body) .a63-Table-row:hover {
   background-color: var(--table-row-hover);
 }
 
 /* A selected row takes the selected fill and text. */
-.a63-Table-container .a63-Table-body .a63-Table-row[data-state='selected'] {
+:where(.a63-Table-body) .a63-Table-row[data-state='selected'] {
   background-color: var(--table-selected-background);
   color: var(--table-selected-foreground);
 }
 
 /* The footer sits under a subtle hairline on a veil of the muted surface, at the medium weight. */
-.a63-Table-container .a63-Table-footer {
+.a63-Table-footer {
   border-top-width: 1px;
   border-top-style: solid;
   border-top-color: var(--a63-border-subtle);
@@ -147,7 +147,7 @@
 }
 
 /* The caption is secondary text at the small control size, a step below the table. */
-.a63-Table-container .a63-Table-caption {
+.a63-Table-caption {
   margin-block-start: var(--a63-space-4);
   font-size: var(--a63-control-font-size-sm);
   color: var(--a63-text-secondary);
@@ -206,11 +206,13 @@
 
 /* ── Rows ──────────────────────────────────────────────────────────────────
    The recipe draws the records (body rows). A head or foot row keeps the same hairline and
-   answers the pointer with the same hover fill. */
-:is(.a63-Table-header, .a63-Table-footer) .a63-Table-row {
+   answers the pointer with the same hover fill; the head row's hairline outweighs a caller's
+   class on the row, as it always has. */
+.a63-Table-header .a63-Table-row,
+:where(.a63-Table-footer) .a63-Table-row {
   border-bottom: 1px solid var(--a63-border-subtle);
 }
-:is(.a63-Table-header, .a63-Table-footer) .a63-Table-row:hover {
+:where(.a63-Table-header, .a63-Table-footer) .a63-Table-row:hover {
   background: var(--table-row-hover);
 }
 .a63-Table-row {
