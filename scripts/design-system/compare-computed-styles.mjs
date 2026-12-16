@@ -3301,6 +3301,34 @@ const COMPONENTS = {
     },
   },
 
+  'feedback-state': {
+    contract: 'packages/ui-foundation/contracts/components/feedback-state.json',
+    markup({ size, state }) {
+      return `<div class="a63-FeedbackState" data-slot="feedback-state" data-size="${size}" data-state="${state}" role="status" style="width:480px;height:${size === 'widget' ? '320px' : 'auto'}"><div class="a63-FeedbackState-header" data-slot="feedback-state-header"><div class="a63-FeedbackState-media" data-slot="feedback-state-media"><svg viewBox="0 0 24 24" aria-hidden="true"></svg></div><h2 class="a63-FeedbackState-title" data-slot="feedback-state-title">Nothing here yet</h2><div class="a63-FeedbackState-description" data-slot="feedback-state-description">Create a project to <a href="#">get started</a>.</div>${state === 'error' ? '<div class="a63-FeedbackState-detail" data-slot="feedback-state-detail">Network error 503</div>' : ''}</div><div class="a63-FeedbackState-content" data-slot="feedback-state-content"><button type="button" class="a63-Button" data-variant="outline" data-size="sm">Retry</button></div></div>`
+    },
+    parts: [
+      ['.a63-FeedbackState', null],
+      ['.a63-FeedbackState-header', null],
+      ['.a63-FeedbackState-media', null],
+      ['.a63-FeedbackState-media svg', null],
+      ['.a63-FeedbackState-title', null],
+      ['.a63-FeedbackState-description', null],
+      ['.a63-FeedbackState-description a', null],
+      ['.a63-FeedbackState-detail', null],
+      ['.a63-FeedbackState-content', null],
+    ],
+    forced: {},
+    /** Each size in every state; in every look. */
+    cases(lists) {
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks)
+        for (const size of lists.sizes)
+          for (const state of lists.states.values) out.push({ size, state, ...look })
+      return out
+    },
+  },
+
   toolbar: {
     contract: 'packages/ui-foundation/contracts/components/toolbar.json',
     markup({ orientation }) {

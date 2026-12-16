@@ -34,7 +34,6 @@
   "hand-written-stylesheet | packages/ui-react/src/components/chat-sources/chat-sources.css | stylesheet": 1,
   "hand-written-stylesheet | packages/ui-react/src/components/connected-panel/connected-panel.css | stylesheet": 1,
   "hand-written-stylesheet | packages/ui-react/src/components/drawer/drawer.css | stylesheet": 1,
-  "hand-written-stylesheet | packages/ui-react/src/components/feedback-state/feedback-state.css | stylesheet": 1,
   "hand-written-stylesheet | packages/ui-react/src/components/layered-scene/layered-scene.css | stylesheet": 1,
   "hand-written-stylesheet | packages/ui-react/src/components/marquee/marquee.css | stylesheet": 1,
   "hand-written-stylesheet | packages/ui-react/src/components/media-tile/media-tile.css | stylesheet": 1,

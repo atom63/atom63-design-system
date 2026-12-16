@@ -15,6 +15,10 @@
           "file": "packages/styles/src/recipe-cells/switch.browser.test.ts",
           "name": "Switch golden cells match Chromium"
         },
+        "feedback-state": {
+          "file": "packages/styles/src/recipe-cells/feedback-state.browser.test.ts",
+          "name": "FeedbackState golden cells match Chromium"
+        },
         "file-dropzone": {
           "file": "packages/styles/src/recipe-cells/file-dropzone.browser.test.ts",
           "name": "FileDropzone golden cells match Chromium"
