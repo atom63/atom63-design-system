@@ -104,7 +104,7 @@ describe('component catalog inventory', () => {
 
     for (const item of componentCatalogItems) {
       expect(item.importPath).toBe(
-        item.slug === 'calendar'
+        item.slug === 'calendar' || item.slug === 'date-picker'
           ? '@atom63/ui-react/calendar'
           : item.slug === 'chart'
             ? '@atom63/ui-react/chart'
@@ -190,7 +190,7 @@ describe('component catalog inventory', () => {
 })
 
 describe('component public exports', () => {
-  it('uses the package root entry for component imports, and their own entries for Calendar, Chart and AppView', () => {
+  it('uses the package root entry for component imports, and their own entries for Calendar (with DatePicker), Chart and AppView', () => {
     const packageJson = JSON.parse(uiReactPackageSource) as {
       exports: Record<string, string | Record<string, string>>
     }
@@ -222,6 +222,7 @@ describe('component public exports', () => {
         .map(item => [item.slug, item.importPath])
     ).toEqual([
       ['calendar', '@atom63/ui-react/calendar'],
+      ['date-picker', '@atom63/ui-react/calendar'],
       ['app-view', '@atom63/ui-react/layout'],
       ['chart', '@atom63/ui-react/chart'],
     ])

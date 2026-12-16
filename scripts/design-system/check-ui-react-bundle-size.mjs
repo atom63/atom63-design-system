@@ -207,8 +207,11 @@ const distDirectory = path.join(workspaceRoot, 'packages/ui-react/dist')
 // Meter, Toolbar, CheckboxGroup and Combobox (four new components; Combobox is
 // most of it: its field for one value and for several, the chips with their
 // remove buttons and the menu rows with a check) take it to 131.9, so it moves
-// to 133, leaving room for DatePicker in the calendar entry.
-const gzipBudgetBytes = 133 * 1024
+// to 133.
+// DatePicker (the trigger drawn with Select's recipe, the Calendar in a
+// Popover, and Popover's new `width` axis) takes it to 133.0, so it moves to
+// 134.
+const gzipBudgetBytes = 134 * 1024
 const files = (await readdir(distDirectory, { recursive: true }))
   .filter(file => file.endsWith('.js'))
   .sort()

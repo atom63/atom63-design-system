@@ -373,6 +373,14 @@ const componentDefinitions: Record<string, ComponentDefinition> = {
     usage: 'Mount one Toaster at the app root so copy outcomes are rendered as well as announced.',
     usageExports: ['CopyButton'],
   },
+  'date-picker': {
+    importPath: '@atom63/ui-react/calendar',
+    relatedSlugs: ['calendar', 'select', 'popover'],
+    summary: 'Date Picker shows a chosen date, or a range, in a field that opens a calendar.',
+    usage:
+      'Use it when people pick a date near a reference point and seeing the month helps; type into an Input when the date is known exactly, such as a birthday.',
+    usageExports: ['DatePicker'],
+  },
   'destination-link': {
     relatedSlugs: ['breadcrumb', 'navigation-menu', 'button'],
     summary: 'Destination Link distinguishes internal navigation from safe external navigation.',
@@ -990,6 +998,7 @@ export const componentCatalogGroups = [
       'chat-composer',
       'checkbox',
       'combobox',
+      'date-picker',
       'field',
       'file-dropzone',
       'form',

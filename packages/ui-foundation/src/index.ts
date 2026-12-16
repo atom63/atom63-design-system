@@ -665,6 +665,22 @@ export type {
   ComboboxVisualArchetype,
 } from './components/combobox/combobox-contract'
 export {
+  datePickerContract,
+  datePickerModes,
+  datePickerSizes,
+  datePickerSlots,
+  datePickerStates,
+  datePickerVisualArchetypes,
+} from './components/date-picker/date-picker-contract'
+export type {
+  DatePickerContract,
+  DatePickerMode,
+  DatePickerSize,
+  DatePickerSlot,
+  DatePickerState,
+  DatePickerVisualArchetype,
+} from './components/date-picker/date-picker-contract'
+export {
   feedbackStateContract,
   feedbackStateKinds,
   feedbackStateSizes,
@@ -1062,12 +1078,14 @@ export {
   popoverSlots,
   popoverStates,
   popoverVisualArchetypes,
+  popoverWidths,
 } from './components/popover/popover-contract'
 export type {
   PopoverContract,
   PopoverSlot,
   PopoverState,
   PopoverVisualArchetype,
+  PopoverWidth,
 } from './components/popover/popover-contract'
 export {
   portalContainerContract,

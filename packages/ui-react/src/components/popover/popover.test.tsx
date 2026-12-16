@@ -65,6 +65,25 @@ describe('Popover', () => {
     expect(screen.getByText('Close')).toHaveAttribute('data-slot', 'popover-close')
   })
 
+  it('takes the reading width by default and hugs its content with width="content"', () => {
+    const { unmount } = render(<Example />)
+    expect(document.querySelector('[data-slot="popover-content"]')).toHaveAttribute(
+      'data-width',
+      'reading'
+    )
+    unmount()
+    render(
+      <Popover defaultOpen>
+        <PopoverTrigger>Open</PopoverTrigger>
+        <PopoverContent width="content">A calendar</PopoverContent>
+      </Popover>
+    )
+    expect(document.querySelector('[data-slot="popover-content"]')).toHaveAttribute(
+      'data-width',
+      'content'
+    )
+  })
+
   it('defaults side to bottom like @atom63/ui', () => {
     render(<Example />)
     const positioner = document.querySelector('[data-slot="popover-positioner"]')
