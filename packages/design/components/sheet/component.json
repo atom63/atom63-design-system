@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "sheet",
   "intent": "Bring in a panel from an edge of the screen for a secondary task or navigation, over a scrim, without leaving the page beneath.",
+  "usage": {
+    "summary": "Sheet presents modal content from a chosen viewport side using dialog focus behavior.",
+    "when": "Use it for a side-oriented modal task; use Drawer when drag interaction is part of the experience. side=\"inline-start\" and side=\"inline-end\" follow the text direction (a navigation sheet opens from the reading start in right-to-left pages too); left and right stay physical screen edges. The built-in close button is named \"Close\" in English; pass a localized name as closeProps={{ 'aria-label': … }}.",
+    "related": ["dialog", "drawer", "alert-dialog"]
+  },
   "anatomy": {
     "root": {
       "role": "The sheet: it holds whether it is open and ties the trigger to the panel.",

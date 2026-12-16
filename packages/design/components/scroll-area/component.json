@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "scroll-area",
   "intent": "Scroll content that overflows its box with thin scrollbars that stay out of the way until the area is hovered or scrolled, while the content keeps native scrolling and keyboard access.",
+  "usage": {
+    "summary": "Scroll Area supplies themed scrollbars while preserving native scrolling behavior.",
+    "when": "Constrain its viewport explicitly and avoid hiding overflow that users still need to reach.",
+    "related": ["scrollable-list", "carousel"]
+  },
   "anatomy": {
     "root": {
       "role": "The scroll container's box, which holds the geometry every part reads.",

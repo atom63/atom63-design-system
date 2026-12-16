@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "separator",
   "intent": "Divide content into groups with a quiet rule, decorative by default or a semantic separator when the split carries meaning.",
+  "usage": {
+    "summary": "Separator draws visual or semantic division in horizontal and vertical layouts.",
+    "when": "Mark purely decorative rules accordingly and do not use a separator as a substitute for spacing.",
+    "related": ["item", "button-group", "resizable"]
+  },
   "anatomy": {
     "root": {
       "role": "The rule: a hairline, or a fading gradient, across or along its container.",

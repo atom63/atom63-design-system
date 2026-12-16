@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "tabs",
   "intent": "Switch between peer destinations or content views while keeping one selection active.",
+  "usage": {
+    "summary": "Tabs coordinate one active panel, its tab list, keyboard behavior, and indicator.",
+    "when": "Use tabs for peer panels in one task; use navigation links when the destination has its own URL.",
+    "related": ["segmented-control", "collapsible", "navigation-menu"]
+  },
   "anatomy": {
     "root": {
       "role": "The tabs: the list and its panels, with the one selection.",

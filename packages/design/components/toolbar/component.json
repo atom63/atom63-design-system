@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "toolbar",
   "intent": "Gather the actions and controls that act on one view or one selection into a single row (or column), reached as one Tab stop and walked with the arrow keys.",
+  "usage": {
+    "summary": "Toolbar groups the actions and controls that act on one view or selection into a single row with arrow-key focus.",
+    "when": "Put the view's secondary actions in a Toolbar as muted ghost buttons, group related ones, separate the groups, and keep the main action outside it at full contrast.",
+    "related": ["button", "button-group", "toggle-group"]
+  },
   "composes": "button",
   "anatomy": {
     "root": {

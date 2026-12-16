@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "avatar",
   "intent": "Represent a person or entity with an image and identity-preserving fallback.",
+  "usage": {
+    "summary": "Avatar composes an image, fallback, badge, and grouped identity presentation.",
+    "when": "Provide meaningful image alternative text and a stable fallback for failed or missing media.",
+    "related": ["badge", "item"]
+  },
   "anatomy": {
     "root": {
       "role": "The round frame that clips the picture or the fallback.",

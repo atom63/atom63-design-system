@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "resizable",
   "intent": "Let the person divide space between panels by dragging, or moving from the keyboard, the handle between them.",
+  "usage": {
+    "summary": "Resizable composes keyboard-operable panel groups, panels, and drag handles.",
+    "when": "Give each panel usable minimums and make the handle visible when resizing is not otherwise obvious.",
+    "related": ["separator", "sidebar"]
+  },
   "anatomy": {
     "root": {
       "role": "The group: lays the panels out in its direction.",

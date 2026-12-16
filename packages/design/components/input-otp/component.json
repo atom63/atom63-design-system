@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "input-otp",
   "intent": "Enter a short one-time code, one character per box, typed or pasted at once, with the phone offering the code it received.",
+  "usage": {
+    "summary": "Input OTP composes accessible one-time-code slots over the input-otp primitive.",
+    "when": "Label the complete code field and let the slot group express presentation, not separate inputs.",
+    "related": ["input", "field"]
+  },
   "anatomy": {
     "root": {
       "role": "The row of boxes over one hidden input that holds the code.",

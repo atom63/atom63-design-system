@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "tab-bar",
   "intent": "Move between an app's top-level sections from a bar at the bottom of a phone screen, with the current section marked and a count on a section that has waiting items.",
+  "usage": {
+    "summary": "Tab Bar is the bottom navigation of a phone app: four or five destinations, each an icon over a label, with the current one marked.",
+    "when": "Pass it to the AppView tabBar slot on a phone screen. Give each destination an href, an icon and a label, and mark the current one; render links through your router with renderLink.",
+    "related": ["app-view", "tabs", "navigation-menu"]
+  },
   "anatomy": {
     "root": {
       "role": "The bar at the bottom of the screen, over the content.",

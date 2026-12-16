@@ -2,6 +2,11 @@
   "$schema": "../../schema/component.schema.json",
   "component": "drawer",
   "intent": "Bring in a panel from an edge, usually the bottom on a phone, that the hand can drag between rest points or swipe away, for a short task in context.",
+  "usage": {
+    "summary": "Drawer presents modal content from a viewport edge with drag-aware behavior.",
+    "when": "Use it for a temporary edge surface, not as a replacement for persistent page navigation. A top or bottom drawer stops --a63-drawer-gutter (6rem) short of the opposite edge; pass gutter to change it for one drawer. When the app keeps a dock or bar on screen above its overlays, set --a63-overlay-inset-bottom on :root and drawers, sheets and dialogs leave room for it.",
+    "related": ["sheet", "dialog"]
+  },
   "anatomy": {
     "root": {
       "role": "The drawer: it holds whether it is open, which edge it comes from and its rest points.",
