@@ -80,6 +80,17 @@
   }
 
   /* source: packages/design/tokens/os.resolver.json#/$extensions/io.atom63.css/gate */
+  [data-a63-os='macos'] {
+    --a63-os-launcher-item-radius: initial;
+    --a63-os-launcher-item-active-shadow: initial;
+    --a63-os-flyout-width-start-menu: initial;
+    --a63-os-caption-hover-shadow: initial;
+    --a63-os-caption-pressed-shadow: initial;
+    --a63-os-caption-close-hover-shadow: initial;
+    --a63-os-caption-close-pressed-shadow: initial;
+  }
+
+  /* source: packages/design/tokens/os.resolver.json#/$extensions/io.atom63.css/gate */
   [data-a63-os],
   [data-a63-theme],
   [data-a63-brand],

@@ -65,7 +65,7 @@
   ],
   "summary": {
     "sourceFiles": 60,
-    "declarations": 2879,
+    "declarations": 2886,
     "uniqueCssVariables": 1421,
     "publicCssVariables": 214
   },
@@ -13044,6 +13044,18 @@
       "name": "a63-os-caption-close-hover-shadow",
       "cssVar": "--a63-os-caption-close-hover-shadow",
       "type": "shadow",
+      "value": "initial",
+      "sourceFile": "packages/styles/src/tokens/os.css",
+      "source": "packages/design/tokens/os.resolver.json#/$extensions/io.atom63.css/gate",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-os='macos']"
+    },
+    {
+      "name": "a63-os-caption-close-hover-shadow",
+      "cssVar": "--a63-os-caption-close-hover-shadow",
+      "type": "shadow",
       "value": "none",
       "sourceFile": "packages/styles/src/tokens/os.css",
       "source": "packages/design/tokens/os.resolver.json#/modifiers/os/contexts/windows",
@@ -13077,6 +13089,18 @@
       "tier": "internal",
       "aliases": ["--a63-action-danger-hover"],
       "scope": "[data-a63-os='windows']"
+    },
+    {
+      "name": "a63-os-caption-close-pressed-shadow",
+      "cssVar": "--a63-os-caption-close-pressed-shadow",
+      "type": "shadow",
+      "value": "initial",
+      "sourceFile": "packages/styles/src/tokens/os.css",
+      "source": "packages/design/tokens/os.resolver.json#/$extensions/io.atom63.css/gate",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-os='macos']"
     },
     {
       "name": "a63-os-caption-close-pressed-shadow",
@@ -13172,6 +13196,18 @@
       "name": "a63-os-caption-hover-shadow",
       "cssVar": "--a63-os-caption-hover-shadow",
       "type": "shadow",
+      "value": "initial",
+      "sourceFile": "packages/styles/src/tokens/os.css",
+      "source": "packages/design/tokens/os.resolver.json#/$extensions/io.atom63.css/gate",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-os='macos']"
+    },
+    {
+      "name": "a63-os-caption-hover-shadow",
+      "cssVar": "--a63-os-caption-hover-shadow",
+      "type": "shadow",
       "value": "none",
       "sourceFile": "packages/styles/src/tokens/os.css",
       "source": "packages/design/tokens/os.resolver.json#/modifiers/os/contexts/windows",
@@ -13210,6 +13246,18 @@
       "name": "a63-os-caption-pressed-shadow",
       "cssVar": "--a63-os-caption-pressed-shadow",
       "type": "shadow",
+      "value": "initial",
+      "sourceFile": "packages/styles/src/tokens/os.css",
+      "source": "packages/design/tokens/os.resolver.json#/$extensions/io.atom63.css/gate",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-os='macos']"
+    },
+    {
+      "name": "a63-os-caption-pressed-shadow",
+      "cssVar": "--a63-os-caption-pressed-shadow",
+      "type": "shadow",
       "value": "none",
       "sourceFile": "packages/styles/src/tokens/os.css",
       "source": "packages/design/tokens/os.resolver.json#/modifiers/os/contexts/windows",
@@ -13241,6 +13289,18 @@
       "lifecycle": "preview",
       "tier": "internal",
       "scope": "[data-a63-os='windows']"
+    },
+    {
+      "name": "a63-os-flyout-width-start-menu",
+      "cssVar": "--a63-os-flyout-width-start-menu",
+      "type": "dimension",
+      "value": "initial",
+      "sourceFile": "packages/styles/src/tokens/os.css",
+      "source": "packages/design/tokens/os.resolver.json#/$extensions/io.atom63.css/gate",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-os='macos']"
     },
     {
       "name": "a63-os-flyout-width-start-menu",
@@ -13456,6 +13516,18 @@
       "name": "a63-os-launcher-item-active-shadow",
       "cssVar": "--a63-os-launcher-item-active-shadow",
       "type": "shadow",
+      "value": "initial",
+      "sourceFile": "packages/styles/src/tokens/os.css",
+      "source": "packages/design/tokens/os.resolver.json#/$extensions/io.atom63.css/gate",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-os='macos']"
+    },
+    {
+      "name": "a63-os-launcher-item-active-shadow",
+      "cssVar": "--a63-os-launcher-item-active-shadow",
+      "type": "shadow",
       "value": "inset 0 0 0 1px color-mix(in oklab, white 8%, transparent)",
       "sourceFile": "packages/styles/src/tokens/os.css",
       "source": "packages/design/tokens/os.resolver.json#/modifiers/os/contexts/windows",
@@ -13489,6 +13561,18 @@
       "tier": "internal",
       "aliases": ["--a63-text-primary"],
       "scope": "[data-a63-os='windows']"
+    },
+    {
+      "name": "a63-os-launcher-item-radius",
+      "cssVar": "--a63-os-launcher-item-radius",
+      "type": "radius",
+      "value": "initial",
+      "sourceFile": "packages/styles/src/tokens/os.css",
+      "source": "packages/design/tokens/os.resolver.json#/$extensions/io.atom63.css/gate",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-os='macos']"
     },
     {
       "name": "a63-os-launcher-item-radius",

@@ -21551,6 +21551,10 @@
    "type": "shadow",
    "values": [
     {
+     "scope": "[data-a63-os='macos']",
+     "value": "initial"
+    },
+    {
      "scope": "[data-a63-os='windows']",
      "value": "none"
     }
@@ -21580,6 +21584,10 @@
    "lifecycle": "preview",
    "type": "shadow",
    "values": [
+    {
+     "scope": "[data-a63-os='macos']",
+     "value": "initial"
+    },
     {
      "scope": "[data-a63-os='windows']",
      "value": "none"
@@ -21645,6 +21653,10 @@
    "type": "shadow",
    "values": [
     {
+     "scope": "[data-a63-os='macos']",
+     "value": "initial"
+    },
+    {
      "scope": "[data-a63-os='windows']",
      "value": "none"
     }
@@ -21675,6 +21687,10 @@
    "type": "shadow",
    "values": [
     {
+     "scope": "[data-a63-os='macos']",
+     "value": "initial"
+    },
+    {
      "scope": "[data-a63-os='windows']",
      "value": "none"
     }
@@ -21704,6 +21720,10 @@
    "lifecycle": "preview",
    "type": "dimension",
    "values": [
+    {
+     "scope": "[data-a63-os='macos']",
+     "value": "initial"
+    },
     {
      "scope": "[data-a63-os='windows']",
      "value": "42rem"
@@ -21854,6 +21874,10 @@
    "type": "shadow",
    "values": [
     {
+     "scope": "[data-a63-os='macos']",
+     "value": "initial"
+    },
+    {
      "scope": "[data-a63-os='windows']",
      "value": "inset 0 0 0 1px color-mix(in oklab, white 8%, transparent)"
     }
@@ -21883,6 +21907,10 @@
    "lifecycle": "preview",
    "type": "radius",
    "values": [
+    {
+     "scope": "[data-a63-os='macos']",
+     "value": "initial"
+    },
     {
      "scope": "[data-a63-os='windows']",
      "value": "0.375rem"

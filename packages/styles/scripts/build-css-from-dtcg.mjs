@@ -492,8 +492,27 @@ function addContextGate(sourcePath, document, rules) {
   }
   gated.raw = [...(gated.raw ?? []), `${toggle}: ;`]
   for (const rule of others) rule.raw = [...(rule.raw ?? []), `${toggle}: initial;`]
+  // A token some contexts leave out would be inherited from an outer context of another
+  // kind (a macOS window inside a Windows desktop); each context's own attribute resets
+  // it, as `:root` has nothing to inherit.
+  const attribute = document.$extensions['io.atom63.css'].attribute
+  const declared = new Map(rules.map(rule => [rule, new Set(tokensOf([rule]).map(([n]) => n))]))
+  const all = new Set([...declared.values()].flatMap(set => [...set]))
+  const resets = rules.flatMap(rule => {
+    const missing = [...all].filter(name => !declared.get(rule).has(name) && !names.includes(name))
+    if (missing.length === 0) return []
+    return [
+      {
+        selector: `[${attribute}='${rule.key}']`,
+        groups: [],
+        raw: missing.map(name => `--${name}: initial;`),
+        source: '#/$extensions/io.atom63.css/gate',
+      },
+    ]
+  })
   return [
     ...rules,
+    ...resets,
     {
       selector,
       groups: [],
