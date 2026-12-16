@@ -3,6 +3,7 @@
   "component": "popover",
   "maturity": "stable",
   "lists": {
+    "widths": ["reading", "content"],
     "states": ["closed", "open", "starting", "ending"],
     "slots": [
       "popover",
@@ -19,6 +20,10 @@
     "visualArchetypes": ["trigger", "overlay", "surface", "action"]
   },
   "contract": {
+    "defaultWidth": "reading",
+    "widths": {
+      "$ref": "#/lists/widths"
+    },
     "slots": {
       "$ref": "#/lists/slots"
     },

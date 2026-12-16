@@ -1,5 +1,6 @@
 'use client'
 
+import { type PopoverWidth, popoverContract } from '@atom63/ui-foundation'
 import { Popover as PopoverPrimitive } from '@base-ui/react/popover'
 import * as React from 'react'
 
@@ -93,6 +94,12 @@ export interface PopoverContentProps extends PopoverPrimitive.Popup.Props {
   portalContainer?: PopoverPrimitive.Portal.Props['container']
   side?: PopoverPrimitive.Positioner.Props['side']
   sideOffset?: PopoverPrimitive.Positioner.Props['sideOffset']
+  /**
+   * How wide the panel is: `reading` (default) is a fixed reading width for text and forms;
+   * `content` hugs what it holds, such as a calendar. Either way it never runs past the room beside
+   * the trigger.
+   */
+  width?: PopoverWidth
 }
 
 export function PopoverContent({
@@ -106,6 +113,7 @@ export function PopoverContent({
   portalContainer,
   side = 'bottom',
   sideOffset = 4,
+  width = popoverContract.defaultWidth,
   ...props
 }: PopoverContentProps): React.ReactElement {
   const anchorContext = React.useContext(PopoverAnchorContext)
@@ -126,6 +134,7 @@ export function PopoverContent({
         <PopoverPrimitive.Popup
           className={cn('a63-Popover-popup', className)}
           data-slot="popover-content"
+          data-width={width}
           {...props}
         >
           {children}

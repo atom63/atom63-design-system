@@ -136,6 +136,7 @@ import { PageTitleDisplay } from '@atom63/ui-foundation';
 import { PaginationLinkSize } from '@atom63/ui-foundation';
 import { PointerInput } from '@atom63/ui-foundation';
 import { Popover as Popover_2 } from '@base-ui/react/popover';
+import { PopoverWidth } from '@atom63/ui-foundation';
 import { PreviewCard as PreviewCard_2 } from '@base-ui/react/preview-card';
 import { ProgressiveBlurPosition } from '@atom63/ui-foundation';
 import { Progress as ProgressPrimitive } from '@base-ui/react/progress';
@@ -2576,6 +2577,7 @@ export interface PopoverContentProps extends Popover_2.Popup.Props {
     side?: Popover_2.Positioner.Props['side'];
     // (undocumented)
     sideOffset?: Popover_2.Positioner.Props['sideOffset'];
+    width?: PopoverWidth;
 }
 
 // @public (undocumented)
@@ -3656,6 +3658,8 @@ export interface UILabels {
     nextPageShort: string;
     nextSlide: string;
     pagination: string;
+    pickDate: string;
+    pickDates: string;
     previousPage: string;
     previousPageShort: string;
     previousSlide: string;
