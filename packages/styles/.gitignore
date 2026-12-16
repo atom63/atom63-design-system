@@ -4,3 +4,4 @@ __screenshots__/
 
 # Vitest browser failure dumps (not __screenshots__/)
 .vitest-attachments/
+.vitest/
