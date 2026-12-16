@@ -1,0 +1,17 @@
+{
+  "$comment": "How the web renderer draws PreviewCard's recipe (packages/design/components/preview-card/recipe.json): the popup as the root (the content part), the positioner around it (standalone), the selectors of the entering and leaving states, and the custom-property prefix of the slots. `pnpm generate:design` reads it to write preview-card.css.",
+  "recipe": "packages/design/components/preview-card/recipe.json",
+  "native": "preview-card.native.css",
+  "output": "preview-card.css",
+  "root": ".a63-PreviewCard-popup",
+  "slotPrefix": "--preview-card-",
+  "parts": {
+    "content": "",
+    "positioner": { "at": ".a63-PreviewCard-positioner" }
+  },
+  "axes": {},
+  "states": {
+    "starting": [{ "part": "content", "selectors": ["[data-starting-style]"] }],
+    "ending": [{ "part": "content", "selectors": ["[data-ending-style]"] }]
+  }
+}

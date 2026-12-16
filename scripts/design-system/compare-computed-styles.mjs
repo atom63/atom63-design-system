@@ -2789,6 +2789,81 @@ const COMPONENTS = {
     },
   },
 
+  stat: {
+    contract: 'packages/ui-foundation/contracts/components/stat.json',
+    markup({ tone }) {
+      return `<dl class="a63-Stat" data-slot="stat" style="width:240px"><dt class="a63-Stat-label" data-slot="stat-label">Revenue</dt><dd class="a63-Stat-value" data-slot="stat-value">$12,400</dd><dd class="a63-Stat-change" data-slot="stat-change" data-tone="${tone}"><span aria-hidden="true" class="a63-Stat-icon"><svg width="24" height="24"></svg></span>+4.2%<span class="a63-Stat-comparison" data-slot="stat-comparison">vs last month</span></dd></dl>`
+    },
+    parts: [
+      ['.a63-Stat', null],
+      ['.a63-Stat-label', null],
+      ['.a63-Stat-value', null],
+      ['.a63-Stat-change', null],
+      ['.a63-Stat-icon', null],
+      ['.a63-Stat-icon > svg', null],
+      ['.a63-Stat-comparison', null],
+    ],
+    forced: {},
+    /** Each tone of the change, in every look. */
+    cases(lists) {
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks)
+        for (const tone of lists.tones.values) out.push({ tone, state: 'rest', ...look })
+      return out
+    },
+  },
+
+  'preview-card': {
+    contract: 'packages/ui-foundation/contracts/components/preview-card.json',
+    markup({ phase, side }) {
+      const style = phase === 'open' ? '' : ` data-${phase}-style=""`
+      return `<div class="a63-PreviewCard-positioner" data-slot="preview-card-positioner" style="position:relative"><div class="a63-PreviewCard-popup" data-slot="preview-card-content" data-side="${side}"${style} style="--available-width:400px;--transform-origin:center top">A long preview of the linked page, wrapped and balanced.</div></div>`
+    },
+    parts: [
+      ['.a63-PreviewCard-positioner', null],
+      ['.a63-PreviewCard-popup', null],
+    ],
+    forced: {},
+    /** Open, entering and leaving from each side, in every look. */
+    cases() {
+      const list = []
+      for (const phase of ['open', 'starting', 'ending'])
+        for (const side of ['bottom', 'top', 'left', 'right'])
+          list.push({ phase, side, state: phase === 'open' ? 'open' : phase })
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      return out
+    },
+  },
+
+  'hover-card': {
+    contract: 'packages/ui-foundation/contracts/components/hover-card.json',
+    markup({ phase, side }) {
+      const style = phase === 'open' ? '' : ` data-${phase}-style=""`
+      return `<a class="a63-HoverCard-trigger" data-slot="hover-card-trigger" href="#p">@atom63</a><div class="a63-HoverCard-positioner" data-slot="hover-card-positioner" style="position:relative"><div class="a63-HoverCard-popup" data-slot="hover-card-content" data-side="${side}"${style} style="--available-width:400px;--available-height:300px;--transform-origin:center top">A long preview of the linked page, wrapped and balanced.</div></div>`
+    },
+    parts: [
+      ['.a63-HoverCard-positioner', null],
+      ['.a63-HoverCard-popup', null],
+      ['.a63-HoverCard-trigger', null],
+      ['.a63-HoverCard-trigger', '::before'],
+    ],
+    forced: {},
+    /** Open, entering and leaving from each side, in every look. */
+    cases() {
+      const list = []
+      for (const phase of ['open', 'starting', 'ending'])
+        for (const side of ['bottom', 'top', 'left', 'right'])
+          list.push({ phase, side, state: phase === 'open' ? 'open' : phase })
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      return out
+    },
+  },
+
   separator: {
     contract: 'packages/ui-foundation/contracts/components/separator.json',
     markup({ variant, orientation }) {

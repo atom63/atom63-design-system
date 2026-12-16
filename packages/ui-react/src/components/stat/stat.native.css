@@ -1,0 +1,38 @@
+/*
+ * Stat structure: what the recipe does not carry. The recipe
+ * (packages/design/components/stat/recipe.json, printed below the marker) sets the type and colour
+ * of the label, value, change and comparison, the change's tone and the gaps; `pnpm generate:design`
+ * writes stat.css from the two. This file holds the layout: a column that may shrink, no list
+ * margins, the change a wrapping row with its arrow, and the arrow sized to the text. Edit
+ * structure here and values there; never edit stat.css.
+ */
+
+.a63-Stat {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  min-inline-size: 0;
+}
+
+.a63-Stat-value {
+  margin: 0;
+}
+
+.a63-Stat-change {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0;
+}
+
+.a63-Stat-icon {
+  display: inline-flex;
+  flex: none;
+}
+
+.a63-Stat-icon > svg {
+  inline-size: 1em;
+  block-size: 1em;
+}
+
+/* @recipe: the generated recipe rules go here. */

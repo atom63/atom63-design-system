@@ -1469,6 +1469,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/hover-card.browser.test.ts › HoverCard golden cells match Chromium"
+        },
         "transitions": {
           "status": "checked",
           "check": "packages/ui-react/src/conformance/run.tsx › component transitions (packages/design)"
@@ -1482,6 +1486,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
@@ -2083,6 +2090,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/preview-card.browser.test.ts › PreviewCard golden cells match Chromium"
+        },
         "transitions": {
           "status": "checked",
           "check": "packages/ui-react/src/conformance/run.tsx › component transitions (packages/design)"
@@ -2096,6 +2107,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
@@ -2702,6 +2716,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/stat.browser.test.ts › Stat golden cells match Chromium"
+        },
         "outcomes": {
           "reads-as-term-and-definition": "tested",
           "direction-and-tone-are-separate": "tested"
@@ -2710,6 +2728,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "reads-as-term-and-definition": "untested",
           "direction-and-tone-are-separate": "untested"

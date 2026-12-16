@@ -1,0 +1,81 @@
+/*
+ * HoverCard structure: what the recipe does not carry. The recipe
+ * (packages/design/components/hover-card/recipe.json, printed below the marker) paints the content
+ * as the raised overlay surface, sizes and spaces it, stacks the positioner and makes the content
+ * transparent while it enters and leaves; `pnpm generate:design` writes hover-card.css from the
+ * two. This file holds the trigger's touch target, the room the content may take beside its
+ * trigger and in the safe viewport, its scroll, the transition, the scale and short side-aware
+ * slide it enters with (fade and zoom to about 0.95, as prod does), and the reduced-motion state.
+ * Edit structure here and values there; never edit hover-card.css.
+ */
+
+.a63-HoverCard-trigger {
+  touch-action: manipulation;
+}
+
+/* Touch target: a trigger set on its own (a handle, a name) answers a 44px press
+   centred on it. One inside running text keeps the line's own height, so it does
+   not reach over the links on the lines above and below (WCAG 2.5.8 exempts it). */
+.a63-HoverCard-trigger:where(:not(p *, li *, dd *, td *, blockquote *, figcaption *)) {
+  position: relative;
+}
+.a63-HoverCard-trigger:where(:not(p *, li *, dd *, td *, blockquote *, figcaption *))::before {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  min-width: var(--a63-control-min-target);
+  min-height: var(--a63-control-min-target);
+  translate: -50% -50%;
+}
+
+.a63-HoverCard-popup {
+  box-sizing: border-box;
+  max-width: min(
+    var(--available-width),
+    calc(
+      100dvw - var(--a63-safe-area-left, 0px) - var(--a63-safe-area-right, 0px) - 2 *
+        var(--a63-space-4)
+    )
+  );
+  max-height: min(var(--available-height), calc(var(--a63-viewport-height, 100vh) * 0.72));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  transform-origin: var(--transform-origin);
+  outline: none;
+  transition:
+    opacity var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
+    transform var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+}
+
+/* @recipe: the generated recipe rules go here. */
+
+.a63-HoverCard-popup[data-starting-style],
+.a63-HoverCard-popup[data-ending-style] {
+  transform: scale(0.95);
+}
+
+.a63-HoverCard-popup[data-starting-style][data-side='bottom'],
+.a63-HoverCard-popup[data-ending-style][data-side='bottom'] {
+  transform: translateY(-0.5rem) scale(0.95);
+}
+
+.a63-HoverCard-popup[data-starting-style][data-side='top'],
+.a63-HoverCard-popup[data-ending-style][data-side='top'] {
+  transform: translateY(0.5rem) scale(0.95);
+}
+
+.a63-HoverCard-popup[data-starting-style][data-side='left'],
+.a63-HoverCard-popup[data-ending-style][data-side='left'] {
+  transform: translateX(0.5rem) scale(0.95);
+}
+
+.a63-HoverCard-popup[data-starting-style][data-side='right'],
+.a63-HoverCard-popup[data-ending-style][data-side='right'] {
+  transform: translateX(-0.5rem) scale(0.95);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a63-HoverCard-popup {
+    transition: none;
+  }
+}
