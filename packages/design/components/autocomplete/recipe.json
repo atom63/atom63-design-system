@@ -1,0 +1,404 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "autocomplete",
+  "description": "How an Autocomplete's field looks in each size and state: the field (its border, focus border and focus ring slots, and its line floor) drawn as the outlined form field on the control fill at the control radius, with the field's recessed shadow, as tall as the control step and never shorter than its own line of text; its placeholder in tertiary text; under a pointer the border strengthens toward the primary text by the ink-lean weight; with focus the border takes the focus border and the field draws the focus ring as an outline; an invalid field swaps its border, focus border and ring to danger; a disabled group fades to 0.64. The start icon and the clear and trigger buttons read in secondary text (the buttons clear, at the medium radius and 0.8 opacity, full opacity under a pointer). The list's empty and status copy read in the menu's label colour at its row size (the status smaller and medium weight). The popup's plate and rows come from Menu's recipe. The web renderer prints it as the rules of autocomplete.css; autocomplete.native.css holds the layout, the touch floor, the adornments' placement and size, the room the field keeps for them, the positioner, the popup's scroll and its enter and exit, the list's grid, the spacing of the copy, and reduced motion.",
+  "axes": ["size"],
+  "rules": [
+    {
+      "description": "The field group: primary text in the control face; the clear and trigger buttons take the small control height, never under the touch minimum.",
+      "when": {},
+      "slots": {
+        "adornment-size": {
+          "fn": "max",
+          "args": [
+            {
+              "calc": {
+                "op": "*",
+                "args": [
+                  {
+                    "var": "--a63-control-height-sm"
+                  },
+                  {
+                    "var": "--a63-density-scale",
+                    "fallback": 1
+                  }
+                ]
+              }
+            },
+            {
+              "var": "--a63-control-min-size"
+            }
+          ]
+        }
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-text-primary"
+        },
+        "font-family": {
+          "var": "--a63-control-font-family"
+        }
+      }
+    },
+    {
+      "description": "A group whose field is disabled fades to 0.64.",
+      "when": {
+        "state": "disabled"
+      },
+      "properties": {
+        "opacity": 0.64
+      }
+    },
+    {
+      "description": "The field at md: the input border, the primary action's focus border and the control focus ring; the outlined form field on the control fill at the control radius, with the field shadow, as tall as the md control step and never shorter than its own line of text.",
+      "part": "input",
+      "when": {},
+      "slots": {
+        "border": {
+          "var": "--a63-border-input"
+        },
+        "focus-border": {
+          "var": "--a63-action-primary"
+        },
+        "focus-ring": {
+          "var": "--a63-control-focus-ring-color",
+          "fallback": {
+            "var": "--a63-focus-ring"
+          }
+        },
+        "content-lh": {
+          "var": "--typography-sm-line-height"
+        },
+        "content-floor": {
+          "calc": {
+            "op": "+",
+            "args": [
+              { "ref": "autocomplete.content-lh" },
+              {
+                "op": "*",
+                "args": [
+                  2,
+                  {
+                    "var": "--a63-space-0_5"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "properties": {
+        "height": {
+          "fn": "max",
+          "args": [
+            {
+              "calc": {
+                "op": "*",
+                "args": [
+                  {
+                    "var": "--a63-control-height-md"
+                  },
+                  {
+                    "var": "--a63-density-scale",
+                    "fallback": 1
+                  }
+                ]
+              }
+            },
+            {
+              "var": "--a63-control-min-size"
+            },
+            { "ref": "autocomplete.content-floor" }
+          ]
+        },
+        "padding-inline": {
+          "var": "--a63-control-padding-inline-md"
+        },
+        "font-size": {
+          "fn": "max",
+          "args": [
+            {
+              "var": "--a63-control-font-size-md"
+            },
+            {
+              "var": "--a63-editable-font-size-min",
+              "fallback": {
+                "dim": [0, "px"]
+              }
+            }
+          ]
+        },
+        "border-color": { "ref": "autocomplete.border" },
+        "border-radius": {
+          "var": "--a63-control-radius"
+        },
+        "background-color": {
+          "var": "--a63-surface-control"
+        },
+        "box-shadow": {
+          "var": "--a63-field-shadow"
+        },
+        "line-height": 1
+      }
+    },
+    {
+      "description": "The sm field: the sm control height, padding and font size, its floor on the xs line height.",
+      "part": "input",
+      "when": {
+        "size": "sm"
+      },
+      "slots": {
+        "content-lh": {
+          "var": "--typography-xs-line-height"
+        }
+      },
+      "properties": {
+        "height": {
+          "fn": "max",
+          "args": [
+            {
+              "calc": {
+                "op": "*",
+                "args": [
+                  {
+                    "var": "--a63-control-height-sm"
+                  },
+                  {
+                    "var": "--a63-density-scale",
+                    "fallback": 1
+                  }
+                ]
+              }
+            },
+            {
+              "var": "--a63-control-min-size"
+            },
+            { "ref": "autocomplete.content-floor" }
+          ]
+        },
+        "padding-inline": {
+          "var": "--a63-control-padding-inline-sm"
+        },
+        "font-size": {
+          "fn": "max",
+          "args": [
+            {
+              "var": "--a63-control-font-size-sm"
+            },
+            {
+              "var": "--a63-editable-font-size-min",
+              "fallback": {
+                "dim": [0, "px"]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "description": "The lg field: the lg control height (never under the lg minimum), padding and font size, its floor on the base line height.",
+      "part": "input",
+      "when": {
+        "size": "lg"
+      },
+      "slots": {
+        "content-lh": {
+          "var": "--typography-base-line-height"
+        }
+      },
+      "properties": {
+        "height": {
+          "fn": "max",
+          "args": [
+            {
+              "calc": {
+                "op": "*",
+                "args": [
+                  {
+                    "var": "--a63-control-height-lg"
+                  },
+                  {
+                    "var": "--a63-density-scale",
+                    "fallback": 1
+                  }
+                ]
+              }
+            },
+            {
+              "var": "--a63-control-min-size-lg",
+              "fallback": {
+                "var": "--a63-control-min-size"
+              }
+            },
+            { "ref": "autocomplete.content-floor" }
+          ]
+        },
+        "padding-inline": {
+          "var": "--a63-control-padding-inline-lg"
+        },
+        "font-size": {
+          "fn": "max",
+          "args": [
+            {
+              "var": "--a63-control-font-size-lg"
+            },
+            {
+              "var": "--a63-editable-font-size-min",
+              "fallback": {
+                "dim": [0, "px"]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "description": "Under a pointer the border strengthens toward the primary text by the ink-lean weight.",
+      "part": "input",
+      "when": {
+        "state": "hover"
+      },
+      "properties": {
+        "border-color": {
+          "mix": {
+            "space": "oklch",
+            "stops": [
+              {
+                "color": { "ref": "autocomplete.border" }
+              },
+              {
+                "color": {
+                  "var": "--a63-text-primary"
+                },
+                "weight": {
+                  "var": "--a63-mix-ink-lean"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "With focus the border takes the focus border and the field draws the focus ring as an outline.",
+      "part": "input",
+      "when": {
+        "state": "focus-visible"
+      },
+      "properties": {
+        "border-color": { "ref": "autocomplete.focus-border" },
+        "outline-width": {
+          "var": "--a63-control-focus-ring-width"
+        },
+        "outline-style": {
+          "keyword": "solid"
+        },
+        "outline-color": { "ref": "autocomplete.focus-ring" }
+      }
+    },
+    {
+      "description": "An invalid field swaps its border, focus border and ring to danger, the same edge as an invalid Input.",
+      "part": "input",
+      "when": {
+        "state": "invalid"
+      },
+      "slots": {
+        "border": {
+          "var": "--a63-border-danger"
+        },
+        "focus-border": {
+          "var": "--a63-status-danger"
+        },
+        "focus-ring": {
+          "var": "--a63-status-danger"
+        }
+      }
+    },
+    {
+      "description": "The placeholder is tertiary text.",
+      "part": "placeholder",
+      "when": {},
+      "properties": {
+        "color": {
+          "var": "--a63-text-tertiary"
+        }
+      }
+    },
+    {
+      "description": "The start icon is secondary text.",
+      "part": "start-addon",
+      "when": {},
+      "properties": {
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "The clear and trigger buttons are clear, at the medium radius, in secondary text at 0.8 opacity.",
+      "part": "adornment",
+      "when": {},
+      "properties": {
+        "border-color": {
+          "keyword": "transparent"
+        },
+        "border-radius": {
+          "var": "--radius-md"
+        },
+        "background-color": {
+          "keyword": "transparent"
+        },
+        "color": {
+          "var": "--a63-text-secondary"
+        },
+        "opacity": 0.8
+      }
+    },
+    {
+      "description": "Under a pointer a clear or trigger button that is not disabled goes to full opacity.",
+      "part": "adornment",
+      "when": {
+        "state": "hover"
+      },
+      "properties": {
+        "opacity": 1
+      }
+    },
+    {
+      "description": "When nothing matches, the list's copy reads in the menu's label colour at its row size.",
+      "part": "empty",
+      "when": {},
+      "properties": {
+        "color": {
+          "var": "--a63-menu-label-foreground",
+          "fallback": {
+            "var": "--a63-text-secondary"
+          }
+        },
+        "font-size": {
+          "var": "--a63-menu-item-font-size",
+          "fallback": {
+            "var": "--a63-control-font-size-sm"
+          }
+        }
+      }
+    },
+    {
+      "description": "The status line reads in the menu's label colour, extra small at the medium weight.",
+      "part": "status",
+      "when": {},
+      "properties": {
+        "color": {
+          "var": "--a63-menu-label-foreground",
+          "fallback": {
+            "var": "--a63-text-secondary"
+          }
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-xs"
+        },
+        "font-weight": 500
+      }
+    }
+  ]
+}

@@ -394,6 +394,7 @@
         "open",
         "highlighted",
         "hover",
+        "focus-visible",
         "disabled",
         "empty",
         "loading",

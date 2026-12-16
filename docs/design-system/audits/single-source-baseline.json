@@ -27,7 +27,6 @@
   "hand-written-stylesheet | packages/mdx/src/primitives/motion-tokens.css | stylesheet": 1,
   "hand-written-stylesheet | packages/mdx/src/styles/base.css | stylesheet": 1,
   "hand-written-stylesheet | packages/mdx/src/styles/index.css | stylesheet": 1,
-  "hand-written-stylesheet | packages/ui-react/src/components/autocomplete/autocomplete.css | stylesheet": 1,
   "hand-written-stylesheet | packages/ui-react/src/components/button-group/button-group.css | stylesheet": 1,
   "hand-written-stylesheet | packages/ui-react/src/components/chart/chart.css | stylesheet": 1,
   "hand-written-stylesheet | packages/ui-react/src/components/drawer/drawer.css | stylesheet": 1,

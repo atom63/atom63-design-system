@@ -612,7 +612,7 @@ export const autocompleteContract: {
     defaultSize: "md";
     sizes: readonly ["sm", "md", "lg"];
     slots: readonly ["autocomplete-input-group", "autocomplete-start-addon", "autocomplete-input", "autocomplete-trigger", "autocomplete-icon", "autocomplete-clear", "autocomplete-positioner", "autocomplete-surface", "autocomplete-popup", "autocomplete-list", "autocomplete-item", "autocomplete-separator", "autocomplete-group", "autocomplete-group-label", "autocomplete-empty", "autocomplete-row", "autocomplete-value", "autocomplete-status", "autocomplete-collection"];
-    states: readonly ["closed", "open", "highlighted", "hover", "disabled", "empty", "loading", "invalid"];
+    states: readonly ["closed", "open", "highlighted", "hover", "focus-visible", "disabled", "empty", "loading", "invalid"];
     visualArchetypes: readonly ["field", "trigger", "overlay", "menu"];
 };
 
@@ -640,7 +640,7 @@ export const autocompleteSlots: readonly ["autocomplete-input-group", "autocompl
 export type AutocompleteState = (typeof autocompleteStates)[number];
 
 // @public (undocumented)
-export const autocompleteStates: readonly ["closed", "open", "highlighted", "hover", "disabled", "empty", "loading", "invalid"];
+export const autocompleteStates: readonly ["closed", "open", "highlighted", "hover", "focus-visible", "disabled", "empty", "loading", "invalid"];
 
 // @public (undocumented)
 export type AutocompleteVisualArchetype = (typeof autocompleteVisualArchetypes)[number];

@@ -1450,6 +1450,60 @@ const COMPONENTS = {
       return out
     },
   },
+  autocomplete: {
+    contract: 'packages/ui-foundation/contracts/components/autocomplete.json',
+    markup({ size, state, invalid, disabled, caller }) {
+      const c = caller ? ' caller-part' : ''
+      const sheet = caller
+        ? '<style>@layer components{.caller-part{color:red;background-color:teal;font-size:20px;border-color:lime;border-radius:0;opacity:0.5}}</style>'
+        : ''
+      const svg = '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"></svg>'
+      const t = el =>
+        (state === 'adornment-hover' ? el === 'trigger' : state !== 'rest' && el === 'input')
+          ? ' data-compare-target=""'
+          : ''
+      return `${sheet}<div style="width:320px"><div class="a63-Autocomplete-input-group${c}" data-slot="autocomplete-input-group" data-size="${size}"><span class="a63-Autocomplete-start-addon${c}" data-slot="autocomplete-start-addon">${svg}</span><input class="a63-Autocomplete-input${c}" data-slot="autocomplete-input" data-has-start-addon="" aria-label="Fruit" placeholder="Search"${invalid ? ' aria-invalid="true"' : ''}${disabled ? ' disabled' : ''}${t('input')} /><button type="button" class="a63-Autocomplete-adornment${c}" data-slot="autocomplete-clear" aria-label="Clear"${disabled ? ' disabled' : ''}>${svg}</button><button type="button" class="a63-Autocomplete-adornment${c}" data-slot="autocomplete-trigger" aria-label="Show options"${disabled ? ' disabled' : ''}${t('trigger')}>${svg}</button></div><div class="a63-Autocomplete-empty${c}" data-slot="autocomplete-empty">No results</div><div class="a63-Autocomplete-status${c}" data-slot="autocomplete-status">3 results</div></div>`
+    },
+    parts: [
+      ['.a63-Autocomplete-input-group', null],
+      ['.a63-Autocomplete-input-group', '::before'],
+      ['.a63-Autocomplete-input', null],
+      ['.a63-Autocomplete-input', '::placeholder'],
+      ['.a63-Autocomplete-start-addon', null],
+      ['[data-slot="autocomplete-clear"]', null],
+      ['[data-slot="autocomplete-trigger"]', null],
+      ['[data-slot="autocomplete-trigger"]', '::before'],
+      ['.a63-Autocomplete-empty', null],
+      ['.a63-Autocomplete-status', null],
+    ],
+    target: '[data-compare-target]',
+    forced: {
+      hover: ['hover'],
+      'adornment-hover': ['hover'],
+      'focus-visible': ['focus', 'focus-visible'],
+    },
+    /** Every size, valid, invalid and disabled; at rest, the field and a button under the pointer, and the field focused; with and without a caller's own classes on the parts; in every look. */
+    cases(lists) {
+      const values = list => (Array.isArray(list) ? list : list.values)
+      const list = []
+      for (const size of values(lists.sizes))
+        for (const mark of ['valid', 'invalid', 'disabled'])
+          for (const state of ['rest', 'hover', 'adornment-hover', 'focus-visible'])
+            for (const caller of [false, true])
+              list.push({
+                size,
+                state,
+                invalid: mark === 'invalid',
+                disabled: mark === 'disabled',
+                caller,
+              })
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      return out
+    },
+  },
+
   combobox: {
     contract: 'packages/ui-foundation/contracts/components/combobox.json',
     markup({ size, invalid, disabled, clear }) {

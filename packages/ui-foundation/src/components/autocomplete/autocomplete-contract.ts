@@ -31,6 +31,7 @@ export const autocompleteStates = [
   'open',
   'highlighted',
   'hover',
+  'focus-visible',
   'disabled',
   'empty',
   'loading',

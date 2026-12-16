@@ -1,0 +1,204 @@
+/*
+ * Autocomplete — the structure the recipe does not draw
+ * (packages/design/components/autocomplete/recipe.json holds the field's look in each size and
+ * state, the buttons' and the copy's colours). The popup's chrome is the shared MENU recipe
+ * (`.a63-Menu-popup` on the surface; `.a63-Menu-item` / label / separator on rows). Autocomplete
+ * keeps only structural deltas: the field's layout, the adornments' placement, the ScrollArea
+ * list and the copy's spacing. Every rule follows the recipe's.
+ */
+
+/* @recipe: the generated recipe rules go here. */
+
+.a63-Autocomplete-input-group {
+  position: relative;
+  display: inline-flex;
+  width: 100%;
+}
+/* Touch floor without inflating the rendered box, as Input does: the strip
+   above and below the field takes a 44px tap and the group moves focus to the
+   field (autocomplete.tsx); the field and the adornments sit above the strip. */
+.a63-Autocomplete-input-group::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 50%;
+  min-height: var(--a63-control-min-target);
+  translate: 0 -50%;
+}
+
+/* ── Input (field) ─────────────────────────────────────────────────────── */
+
+.a63-Autocomplete-input {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  border-width: var(--a63-control-border-width);
+  border-style: solid;
+  color: inherit;
+  font-family: inherit;
+  appearance: none;
+  outline: none;
+  transition: border-color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+}
+
+.a63-Autocomplete-input[data-has-start-addon] {
+  padding-inline-start: 2.25rem;
+}
+
+/* trailing adornment reserves room */
+.a63-Autocomplete-input-group:has(.a63-Autocomplete-adornment) .a63-Autocomplete-input {
+  padding-inline-end: 2rem;
+}
+/* trigger and clear together: room for both, side by side */
+.a63-Autocomplete-input-group:has([data-slot='autocomplete-trigger']):has(
+    [data-slot='autocomplete-clear']
+  )
+  .a63-Autocomplete-input {
+  padding-inline-end: calc(2 * var(--autocomplete-adornment-size) + 0.125rem);
+}
+
+/* ── Addons (start icon, trigger, clear) ───────────────────────────────── */
+
+.a63-Autocomplete-start-addon {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0.625rem;
+  z-index: var(--z-layer-base, 10);
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+.a63-Autocomplete-start-addon svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.a63-Autocomplete-adornment {
+  position: absolute;
+  inset-inline-end: 0.125rem;
+  top: 50%;
+  translate: 0 -50%;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--autocomplete-adornment-size);
+  height: var(--autocomplete-adornment-size);
+  border-width: 1px;
+  border-style: solid;
+  cursor: pointer;
+  outline: none;
+  transition:
+    color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
+    opacity var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+}
+/* The adornment's own 44px target on touch, centred on it as Button's is. */
+.a63-Autocomplete-adornment::before {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  min-width: var(--a63-control-min-target);
+  min-height: var(--a63-control-min-target);
+  translate: -50% -50%;
+}
+/* With a trigger present, the clear button sits to its inline start, not on top of it. */
+.a63-Autocomplete-input-group:has([data-slot='autocomplete-trigger'])
+  [data-slot='autocomplete-clear'] {
+  inset-inline-end: calc(0.125rem + var(--autocomplete-adornment-size));
+}
+.a63-Autocomplete-adornment svg {
+  width: 1rem;
+  height: 1rem;
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+/* ── Positioner + popup ────────────────────────────────────────────────── */
+
+.a63-Autocomplete-positioner {
+  z-index: var(--z-layer-menu, 960);
+  user-select: none;
+}
+
+/*
+ * Surface hosts `.a63-Menu-popup` for shared menu chrome. Keep Menu padding /
+ * gap / paint; only override scroll (ScrollArea owns it) and max width.
+ */
+.a63-Autocomplete-surface.a63-Menu-popup {
+  position: relative;
+  display: flex;
+  max-height: 100%;
+  min-width: var(--anchor-width);
+  max-width: var(--available-width);
+  overflow: hidden;
+}
+
+.a63-Autocomplete-popup {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  max-height: min(var(--available-height), 23rem);
+  min-width: 0;
+  /* Surface owns Menu padding — don't double-inset. */
+  padding: 0;
+  gap: 0;
+}
+
+.a63-Autocomplete-popup[data-starting-style],
+.a63-Autocomplete-popup[data-ending-style] {
+  opacity: 0;
+  scale: 0.98;
+}
+
+.a63-Autocomplete-popup .a63-ScrollArea {
+  --scroll-area-gutter: var(--a63-menu-popup-padding, 0.25rem);
+
+  flex: 1 1 auto;
+  min-height: 0;
+  /* Surface already insets; ScrollArea only scrolls + scrollbar gutter. */
+  padding: 0;
+}
+
+/* ── List + items ──────────────────────────────────────────────────────── */
+
+.a63-Autocomplete-list:not(:empty) {
+  display: grid;
+  gap: var(--a63-menu-gap, 0.125rem);
+  padding: 0;
+  scroll-padding-block: var(--a63-menu-popup-padding, 0.25rem);
+}
+
+/* Chrome from `.a63-Menu-item`; Autocomplete only needs the slot class today. */
+
+.a63-Autocomplete-group {
+  display: grid;
+  gap: var(--a63-menu-gap, 0.125rem);
+}
+
+/* ── Empty / Status (Autocomplete-only copy slots) ─────────────────────── */
+
+.a63-Autocomplete-empty:not(:empty) {
+  padding: calc(var(--a63-menu-item-padding-block, 0.375rem) * 1.5)
+    var(--a63-menu-item-padding-inline, 0.5rem);
+  text-align: center;
+}
+
+.a63-Autocomplete-status {
+  padding: var(--a63-menu-item-padding-block, 0.375rem) var(--a63-menu-item-padding-inline, 0.5rem);
+}
+.a63-Autocomplete-status:empty {
+  margin: 0;
+  padding: 0;
+}
+
+.a63-Autocomplete-separator:last-child {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a63-Autocomplete-input,
+  .a63-Autocomplete-adornment,
+  .a63-Autocomplete-surface {
+    transition: none;
+  }
+}
