@@ -127,6 +127,12 @@
     var(--text-ticker-delay, 0ms) infinite;
 }
 
+/* autoPlay="once": one pass, then the component drops [data-autoplay] and the
+   line settles back on the truncated copy. Out-specifies the activation rule. */
+.a63-TextTicker--marquee[data-overflowing][data-autoplay][data-once] .a63-TextTicker-marqueeTrack {
+  animation-iteration-count: 1;
+}
+
 /* WCAG 2.2.2: an autoplaying marquee stops while the text is hovered or the
    ticker itself holds focus, and while paused by the toggle or the caller.
    The toggle is left out of the hover/focus pause so a click on it resumes. */
