@@ -165,8 +165,8 @@ export { ChatSuggestions } from './components/chat-suggestions'
 export type { ChatSuggestionsProps } from './components/chat-suggestions'
 export { ChatTypingIndicator } from './components/chat-typing-indicator'
 export type { ChatTypingIndicatorProps } from './components/chat-typing-indicator'
-export { Checkbox } from './components/checkbox'
-export type { CheckboxProps } from './components/checkbox'
+export { Checkbox, CheckboxGroup } from './components/checkbox'
+export type { CheckboxGroupProps, CheckboxProps } from './components/checkbox'
 export {
   Collapsible,
   CollapsibleContent,

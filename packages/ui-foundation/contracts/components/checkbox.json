@@ -6,7 +6,7 @@
     "sizes": ["sm", "md"],
     "indicators": ["visible", "hidden"],
     "states": ["unchecked", "checked", "indeterminate", "disabled", "invalid"],
-    "slots": ["checkbox", "checkbox-indicator"],
+    "slots": ["checkbox-group", "checkbox", "checkbox-indicator"],
     "visualArchetypes": ["choice"]
   },
   "contract": {

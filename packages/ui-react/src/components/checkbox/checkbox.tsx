@@ -2,6 +2,7 @@
 
 import { type CheckboxIndicator, type CheckboxSize, checkboxContract } from '@atom63/ui-foundation'
 import { Checkbox as CheckboxPrimitive } from '@base-ui/react/checkbox'
+import { CheckboxGroup as CheckboxGroupPrimitive } from '@base-ui/react/checkbox-group'
 import type * as React from 'react'
 
 import { cn } from '../../lib/cn'
@@ -61,4 +62,23 @@ export function Checkbox({
   )
 }
 
-export { CheckboxPrimitive }
+export type CheckboxGroupProps = Omit<CheckboxGroupPrimitive.Props, 'className'> & {
+  className?: string
+}
+
+/*
+ * CheckboxGroup — holds the checked values of a set of checkboxes as one array
+ * and stacks them. Give each Checkbox a `value`; a Checkbox with `parent` checks
+ * or clears every value in `allValues` and shows the mixed state in between.
+ */
+export function CheckboxGroup({ className, ...props }: CheckboxGroupProps): React.ReactElement {
+  return (
+    <CheckboxGroupPrimitive
+      className={cn('a63-CheckboxGroup', className)}
+      data-slot="checkbox-group"
+      {...props}
+    />
+  )
+}
+
+export { CheckboxGroupPrimitive, CheckboxPrimitive }

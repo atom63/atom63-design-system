@@ -53,6 +53,7 @@ import { ChatMessageAppearance } from '@atom63/ui-foundation';
 import { ChatMessageRole } from '@atom63/ui-foundation';
 import { ChatStepStatus } from '@atom63/ui-foundation';
 import { Checkbox as Checkbox_2 } from '@base-ui/react/checkbox';
+import { CheckboxGroup as CheckboxGroup_2 } from '@base-ui/react/checkbox-group';
 import { CheckboxIndicator } from '@atom63/ui-foundation';
 import { CheckboxSize } from '@atom63/ui-foundation';
 import { Collapsible as Collapsible_2 } from '@base-ui/react/collapsible';
@@ -992,6 +993,14 @@ export type ChatTypingIndicatorProps = Omit<React$1.ComponentProps<'span'>, 'chi
 
 // @public (undocumented)
 export function Checkbox(input: CheckboxProps): React$1.ReactElement;
+
+// @public (undocumented)
+export function CheckboxGroup(input: CheckboxGroupProps): React$1.ReactElement;
+
+// @public (undocumented)
+export type CheckboxGroupProps = Omit<CheckboxGroup_2.Props, 'className'> & {
+    className?: string;
+};
 
 // @public (undocumented)
 export type CheckboxProps = Omit<Checkbox_2.Root.Props, 'className'> & {

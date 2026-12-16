@@ -1,11 +1,13 @@
 import { checkboxContract, checkboxSizes, themes } from '@atom63/ui-foundation'
 import {
   Checkbox,
+  CheckboxGroup,
   Field,
   FieldContent,
   FieldDescription,
   FieldLabel,
   FieldTitle,
+  Label,
   UIProvider,
 } from '@atom63/ui-react'
 import '@atom63/ui-react/styles.css'
@@ -46,6 +48,43 @@ export const Sizes: Story = {
         <Checkbox aria-label="Example checkbox, checked" defaultChecked key={size} size={size} />
       ))}
     </div>
+  ),
+}
+
+const CHANNELS = [
+  { label: 'Email', value: 'email' },
+  { label: 'Push notifications', value: 'push' },
+  { label: 'Text messages', value: 'sms' },
+]
+const ROW = { alignItems: 'center', display: 'flex', gap: 'var(--a63-spacing-item)' } as const
+const LABEL = { color: 'var(--a63-text-primary)', cursor: 'pointer' } as const
+
+/* A group holds the checked values as one list. The parent box checks or
+   clears every channel and shows the dash while only some are on. */
+export const Group: Story = {
+  render: () => (
+    <CheckboxGroup
+      allValues={CHANNELS.map(c => c.value)}
+      aria-labelledby="cb-group-title"
+      defaultValue={['email']}
+    >
+      {/* In a group with a parent box Base UI sets every box's id itself (the
+          parent's aria-controls lists the children by it), so each label wraps
+          its box instead of pointing at an id. */}
+      <Label style={{ ...ROW, ...LABEL }}>
+        <Checkbox parent />
+        <span id="cb-group-title">All channels</span>
+      </Label>
+      {CHANNELS.map(c => (
+        <Label
+          key={c.value}
+          style={{ ...ROW, ...LABEL, paddingInlineStart: 'var(--a63-spacing-section)' }}
+        >
+          <Checkbox value={c.value} />
+          {c.label}
+        </Label>
+      ))}
+    </CheckboxGroup>
   ),
 }
 

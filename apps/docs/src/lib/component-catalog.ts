@@ -314,10 +314,11 @@ const componentDefinitions: Record<string, ComponentDefinition> = {
   },
   checkbox: {
     relatedSlugs: ['switch', 'radio', 'field'],
-    summary: 'Checkbox captures an independent checked, unchecked, or indeterminate choice.',
+    summary:
+      'Checkbox captures an independent checked, unchecked, or indeterminate choice, alone or in a checkbox group.',
     usage:
-      'Associate every checkbox with a persistent label and explain indeterminate state in context.',
-    usageExports: ['Checkbox'],
+      'Associate every checkbox with a persistent label and explain indeterminate state in context. Group related boxes in CheckboxGroup with a group label; a parent box checks or clears them all.',
+    usageExports: ['Checkbox', 'CheckboxGroup'],
   },
   collapsible: {
     relatedSlugs: ['accordion', 'connected-panel'],
