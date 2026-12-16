@@ -196,8 +196,8 @@ const distDirectory = path.join(workspaceRoot, 'packages/ui-react/dist')
 // the collapsible source list and the file chip with its type names) take it
 // to 129.2, so it moves to 130.
 // Component motion moving into packages/design (#856) takes it from 129.7 to
-// 130.6, so it moves to 131. The springs, tweens and curves were already in
-// the bundle as literals inside each component; the +0.9 kB is the module
+// 130.2, so it moves to 131. The springs, tweens and curves were already in
+// the bundle as literals inside each component; the +0.5 kB is the module
 // boundary around them: one generated module per component (each lands in
 // its own component's chunk, so no component carries another's motion), the
 // export and import lines between chunks, and the property reads that replace

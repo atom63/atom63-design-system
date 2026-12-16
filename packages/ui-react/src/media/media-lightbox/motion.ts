@@ -56,5 +56,8 @@ export const CHROME_IN = M.chromeIn satisfies Transition
 
 export const CHROME_OUT = M.chromeOut satisfies Transition
 
+/** The zoom cursor's plus sign arriving and leaving. */
+export const ZOOM_CURSOR_FADE = M.zoomCursor satisfies Transition
+
 /** How far the dock and the floating controls drop as they leave. */
 export const CHROME_EXIT_OFFSET = 8
