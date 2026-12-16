@@ -1,5 +1,23 @@
 # @atom63/eslint-plugin
 
+## 0.1.0-beta.17
+
+### Patch Changes
+
+- [#851](https://github.com/atom63/atom63-design-system/pull/851) [`857af1d`](https://github.com/atom63/atom63-design-system/commit/857af1dae6848378e8960f648d7b50af87fde0a3) Thanks [@atom63](https://github.com/atom63)! - Add Meter (Base UI Meter): a measured amount within a known range, such as storage used, a quota or a battery level. It composes Progress's look, with MeterLabel, MeterTrack, MeterIndicator and MeterValue parts and the same tone and value tone. The part-placement lint knows Meter's parts.
+
+- [#857](https://github.com/atom63/atom63-design-system/pull/857) [`6b999e4`](https://github.com/atom63/atom63-design-system/commit/6b999e4dc16263e1c129aef138dd1c5f449237eb) Thanks [@atom63](https://github.com/atom63)! - The part-placement data knows ComboboxChipsInput belongs inside ComboboxChips.
+
+- [#858](https://github.com/atom63/atom63-design-system/pull/858) [`5bd6096`](https://github.com/atom63/atom63-design-system/commit/5bd6096a8eb229d523404b1f0dc19801f3af00ea) Thanks [@atom63](https://github.com/atom63)! - The OS chrome tokens (`--a63-os-*`: title bar and caption-button geometry, launcher sizes, the Windows caption and taskbar paint) are now design data: `@atom63/design`'s `tokens/os.resolver.json`, an `os` axis with `macos` (the default, also on `:root`) and `windows` contexts, built to `@atom63/styles`'s `tokens/os.css`. The keywords and the 100% sizes DTCG has no type for are in `os.native.css`. `@atom63/styles/os/macos` and `/os/windows` import it and keep only the legacy `--os-*` aliases and the Windows slot rules. The Windows caption and taskbar paints now mix in oklab, so on a tinted surface (mauve, sage, sand) they keep its hue instead of drifting toward red; gray is unchanged. macOS no longer declares `--a63-os-flyout-width-start-menu: unset`, which never resolved and did nothing. The tokens now sit in the `a63.tokens` cascade layer like every other token, and appear in the token manifest (tier internal), so `@atom63/eslint-plugin` now knows them as internal tokens.
+  
+  The Windows caption and taskbar paints also recompute in a nested color scope: a `[data-a63-surface]`, `[data-a63-brand]`, `[data-a63-mode]` or `[data-a63-theme]` region inside `[data-a63-os='windows']` used to keep the colors the Windows element resolved (a mauve region showed gray captions, a dark region light ones). A new resolver extension, `gate`, re-declares those tokens on every color scope behind an internal `--a63-if-os-windows` switch, so they resolve only where the nearest OS scope is Windows and stay unset under macOS.
+  
+  The Windows caption and taskbar hover fills step down from 9% to 6% of the text color, the weight of Windows 11's subtle hover fill. At 9% the caption glyph fell to 4.45:1 on its hover fill in the Terminal theme's dark mode; at 6% it holds 4.5:1 everywhere.
+
+- [#872](https://github.com/atom63/atom63-design-system/pull/872) [`169da16`](https://github.com/atom63/atom63-design-system/commit/169da16ac9accd7d5b7d2dacb67893fc1c37eb62) Thanks [@atom63](https://github.com/atom63)! - Draw secondary text over media and on a weather face with `mix-blend-mode: plus-lighter` instead of a faded white. New tokens `--a63-on-media-muted-foreground` and `--a63-on-media-muted-blend`, and `--a63-weather-muted-blend` beside `--a63-weather-muted-foreground`; the utilities `text-on-media-muted` and `text-weather-muted` set each ink with its blend. Plus-lighter adds 60% white to the ground instead of mixing 70% white into it, so the line keeps the picture's or the sky's hue instead of turning a milky grey, and on every weather tone it reads no lower than before. Aqua, retro and terminal keep the normal blend (a dark text-shadow or an opaque ink), and forced colors turn both blends to `normal`.
+  
+  Consumers: `--a63-weather-muted-foreground` is now white at 60% in the default and modern themes. Draw it with `text-weather-muted` (or add `mix-blend-mode: var(--a63-weather-muted-blend)`) and put `isolate` on the weather face; without the blend the line is fainter than before.
+
 ## 0.1.0-beta.16
 
 ### Patch Changes
