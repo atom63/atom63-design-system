@@ -25,6 +25,7 @@
     --a63-os-launcher-indicator-width-active: 0.25rem;
     --a63-os-launcher-indicator-width-inactive: 0.25rem;
     --a63-os-launcher-indicator-height: 0.25rem;
+    --a63-if-os-windows: initial;
   }
 
   /* source: packages/design/tokens/os.resolver.json#/modifiers/os/contexts/windows */
@@ -75,5 +76,35 @@
     --a63-os-caption-close-foreground: var(--a63-action-danger-foreground);
     --a63-os-caption-close-pressed-background: var(--a63-action-danger-hover);
     --a63-os-caption-close-pressed-shadow: none;
+    --a63-if-os-windows: ;
+  }
+
+  /* source: packages/design/tokens/os.resolver.json#/$extensions/io.atom63.css/gate */
+  [data-a63-os],
+  [data-a63-theme],
+  [data-a63-brand],
+  [data-a63-surface],
+  [data-a63-panel],
+  .light,
+  .dark,
+  [data-a63-mode] {
+    /* The gated context again, on scopes that change what it reads, only where it is the nearest context. */
+    --a63-os-launcher-item-hover-background: var(--a63-if-os-windows)
+      color-mix(in oklab, var(--a63-text-primary) 9%, transparent);
+    --a63-os-launcher-item-active-background: var(--a63-if-os-windows)
+      color-mix(in oklab, var(--a63-text-primary) 12%, transparent);
+    --a63-os-launcher-indicator-active: var(--a63-if-os-windows) var(--a63-action-primary);
+    --a63-os-launcher-indicator-inactive: var(--a63-if-os-windows)
+      color-mix(in oklab, var(--a63-text-secondary) 32%, transparent);
+    --a63-os-caption-foreground: var(--a63-if-os-windows) var(--a63-text-secondary);
+    --a63-os-caption-hover-background: var(--a63-if-os-windows)
+      color-mix(in oklab, var(--a63-text-primary) 9%, transparent);
+    --a63-os-caption-hover-foreground: var(--a63-if-os-windows) var(--a63-text-primary);
+    --a63-os-caption-pressed-background: var(--a63-if-os-windows)
+      color-mix(in oklab, var(--a63-text-primary) 14%, transparent);
+    --a63-os-caption-close-hover-background: var(--a63-if-os-windows) var(--a63-action-danger);
+    --a63-os-caption-close-foreground: var(--a63-if-os-windows) var(--a63-action-danger-foreground);
+    --a63-os-caption-close-pressed-background: var(--a63-if-os-windows)
+      var(--a63-action-danger-hover);
   }
 }

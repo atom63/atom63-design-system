@@ -348,6 +348,7 @@ function toRules(sourcePath, document) {
             source: `#/modifiers/${name}/contexts/${context}`,
           }
         })
+      modifierRules = addContextGate(sourcePath, document, modifierRules)
     }
   }
   const order =
@@ -447,6 +448,58 @@ function addModeRescope(sourcePath, document, rules) {
       source: '#/$extensions/io.atom63.css/rescope',
     },
     ...rules.slice(index + 1),
+  ]
+}
+
+/**
+ * `$extensions["io.atom63.css"].gate` (`{ context, switch, selector }`) re-declares
+ * the tokens of one context that read other tokens on more scopes, so a scope that
+ * changes what they read (a nested `[data-a63-surface]` under
+ * `[data-a63-os='windows']`) recomputes them instead of inheriting the values the
+ * context's own element resolved. The `switch` custom property says which context is
+ * nearest: the gated context declares it empty and every other context declares it
+ * `initial`, and each re-declared token becomes `var(<switch>) <value>`, so it
+ * resolves only where the nearest context is the gated one and is guaranteed-invalid
+ * (unset, a reader's fallback applies) everywhere else, like a token the other
+ * contexts never declare. Only a token no other context declares can be gated. The
+ * rule goes right after the context rules.
+ */
+function addContextGate(sourcePath, document, rules) {
+  const gate = document.$extensions?.['io.atom63.css']?.gate
+  if (!gate) return rules
+  const { context, switch: toggle, selector } = gate
+  if (!context || !toggle?.startsWith('--') || !selector) {
+    throw new Error(`${sourcePath}: gate needs a context, a --switch and a selector`)
+  }
+  const gated = rules.find(rule => rule.key === context)
+  if (!gated) throw new Error(`${sourcePath}: gate names unknown context "${context}"`)
+  const others = rules.filter(rule => rule !== gated)
+  // A token reads another when its value is an alias (a derive expression keeps its
+  // main input there) or its expression names one.
+  const reads = ([, , value, derive]) =>
+    (typeof value === 'string' && /\{[^{}$]+\}/.test(value)) ||
+    (derive !== undefined && readsOf(derive).some(reference => reference !== '$value'))
+  const names = tokensOf([gated])
+    .filter(reads)
+    .map(([name]) => name)
+  if (names.length === 0) throw new Error(`${sourcePath}: gate matches no token`)
+  for (const rule of others) {
+    for (const [name] of tokensOf([rule])) {
+      if (names.includes(name)) {
+        throw new Error(`${sourcePath}: gate: ${name} is declared by "${rule.key}" too`)
+      }
+    }
+  }
+  gated.raw = [...(gated.raw ?? []), `${toggle}: ;`]
+  for (const rule of others) rule.raw = [...(rule.raw ?? []), `${toggle}: initial;`]
+  return [
+    ...rules,
+    {
+      selector,
+      groups: [],
+      gate: { rule: gated, names, toggle },
+      source: '#/$extensions/io.atom63.css/gate',
+    },
   ]
 }
 
@@ -602,6 +655,15 @@ function render(sourcePath, document, rules, knownNames) {
       })
       const comment =
         '  /* The mode roles again, on scopes that change what they read, keyed to the nearest mode scope. */\n'
+      return `${selectorOf(rule)} {\n${comment}${declarations.join('\n')}\n}\n`
+    }
+    if (rule.gate) {
+      const values = expressions(rule.gate.rule)
+      const declarations = rule.gate.names.map(
+        name => `  --${name}: var(${rule.gate.toggle}) ${values.get(name)};`
+      )
+      const comment =
+        '  /* The gated context again, on scopes that change what it reads, only where it is the nearest context. */\n'
       return `${selectorOf(rule)} {\n${comment}${declarations.join('\n')}\n}\n`
     }
     const declarations = tokensOf([rule]).map(([name, type, value, derive, description]) => {

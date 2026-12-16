@@ -20196,6 +20196,23 @@
    ]
   },
   {
+   "cssVar": "--a63-if-os-windows",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "string",
+   "values": [
+    {
+     "scope": ":root, [data-a63-os='macos']",
+     "value": "initial"
+    },
+    {
+     "scope": "[data-a63-os='windows']",
+     "value": ""
+    }
+   ]
+  },
+  {
    "cssVar": "--a63-inset-group-radius",
    "layer": "contract",
    "tier": "internal",
@@ -21500,6 +21517,10 @@
    "type": "color",
    "values": [
     {
+     "scope": "[data-a63-os], [data-a63-theme], [data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]",
+     "value": "var(--a63-if-os-windows) var(--a63-action-danger-foreground)"
+    },
+    {
      "scope": "[data-a63-os='windows']",
      "value": "var(--a63-action-danger-foreground)"
     }
@@ -21512,6 +21533,10 @@
    "lifecycle": "preview",
    "type": "color",
    "values": [
+    {
+     "scope": "[data-a63-os], [data-a63-theme], [data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]",
+     "value": "var(--a63-if-os-windows) var(--a63-action-danger)"
+    },
     {
      "scope": "[data-a63-os='windows']",
      "value": "var(--a63-action-danger)"
@@ -21539,6 +21564,10 @@
    "type": "color",
    "values": [
     {
+     "scope": "[data-a63-os], [data-a63-theme], [data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]",
+     "value": "var(--a63-if-os-windows) var(--a63-action-danger-hover)"
+    },
+    {
      "scope": "[data-a63-os='windows']",
      "value": "var(--a63-action-danger-hover)"
     }
@@ -21565,6 +21594,10 @@
    "type": "color",
    "values": [
     {
+     "scope": "[data-a63-os], [data-a63-theme], [data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]",
+     "value": "var(--a63-if-os-windows) var(--a63-text-secondary)"
+    },
+    {
      "scope": "[data-a63-os='windows']",
      "value": "var(--a63-text-secondary)"
     }
@@ -21578,6 +21611,10 @@
    "type": "color",
    "values": [
     {
+     "scope": "[data-a63-os], [data-a63-theme], [data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]",
+     "value": "var(--a63-if-os-windows) color-mix(in oklab, var(--a63-text-primary) 9%, transparent)"
+    },
+    {
      "scope": "[data-a63-os='windows']",
      "value": "color-mix(in oklab, var(--a63-text-primary) 9%, transparent)"
     }
@@ -21590,6 +21627,10 @@
    "lifecycle": "preview",
    "type": "color",
    "values": [
+    {
+     "scope": "[data-a63-os], [data-a63-theme], [data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]",
+     "value": "var(--a63-if-os-windows) var(--a63-text-primary)"
+    },
     {
      "scope": "[data-a63-os='windows']",
      "value": "var(--a63-text-primary)"
@@ -21616,6 +21657,10 @@
    "lifecycle": "preview",
    "type": "color",
    "values": [
+    {
+     "scope": "[data-a63-os], [data-a63-theme], [data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]",
+     "value": "var(--a63-if-os-windows) color-mix(in oklab, var(--a63-text-primary) 14%, transparent)"
+    },
     {
      "scope": "[data-a63-os='windows']",
      "value": "color-mix( in oklab, var(--a63-text-primary) 14%, transparent )"
@@ -21707,6 +21752,10 @@
    "type": "string",
    "values": [
     {
+     "scope": "[data-a63-os], [data-a63-theme], [data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]",
+     "value": "var(--a63-if-os-windows) var(--a63-action-primary)"
+    },
+    {
      "scope": "[data-a63-os='windows']",
      "value": "var(--a63-action-primary)"
     }
@@ -21734,8 +21783,12 @@
    "layer": "semantic",
    "tier": "internal",
    "lifecycle": "preview",
-   "type": "color",
+   "type": "string",
    "values": [
+    {
+     "scope": "[data-a63-os], [data-a63-theme], [data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]",
+     "value": "var(--a63-if-os-windows) color-mix(in oklab, var(--a63-text-secondary) 32%, transparent)"
+    },
     {
      "scope": "[data-a63-os='windows']",
      "value": "color-mix( in oklab, var(--a63-text-secondary) 32%, transparent )"
@@ -21784,6 +21837,10 @@
    "type": "color",
    "values": [
     {
+     "scope": "[data-a63-os], [data-a63-theme], [data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]",
+     "value": "var(--a63-if-os-windows) color-mix(in oklab, var(--a63-text-primary) 12%, transparent)"
+    },
+    {
      "scope": "[data-a63-os='windows']",
      "value": "color-mix( in oklab, var(--a63-text-primary) 12%, transparent )"
     }
@@ -21809,6 +21866,10 @@
    "lifecycle": "preview",
    "type": "color",
    "values": [
+    {
+     "scope": "[data-a63-os], [data-a63-theme], [data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]",
+     "value": "var(--a63-if-os-windows) color-mix(in oklab, var(--a63-text-primary) 9%, transparent)"
+    },
     {
      "scope": "[data-a63-os='windows']",
      "value": "color-mix( in oklab, var(--a63-text-primary) 9%, transparent )"
