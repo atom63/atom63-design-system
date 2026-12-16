@@ -2297,6 +2297,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/rating.browser.test.ts › Rating golden cells match Chromium"
+        },
         "outcomes": {
           "picks-and-reports-a-score": "tested",
           "arrow-keys-move-the-score": "tested",
@@ -2307,6 +2311,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "picks-and-reports-a-score": "untested",
           "arrow-keys-move-the-score": "untested",

@@ -494,7 +494,8 @@ describe('recipes.css cascade layering', () => {
    only by hue. */
 describe('rating stars', () => {
   const css = readRecipe('rating')
-  const base = css.slice(0, css.indexOf('@media'))
+  // Outside every @media block (reduced motion, hover, forced colors).
+  const base = css.replace(/@media[^{]*\{(?:[^{}]*\{[^}]*\})*\s*\}/g, '')
 
   it('draws on stars in the warning accent and off stars in the input border colour', () => {
     expect(base).toMatch(/--rating-on:\s*var\(--a63-status-warning\);/)
@@ -502,11 +503,13 @@ describe('rating stars', () => {
   })
 
   it('fills on stars and draws off stars as outlines', () => {
-    expect(base).toMatch(/\.a63-Rating-item \{[^}]*--rating-glyph-fill:\s*none;/)
+    expect(base).toMatch(/\.a63-Rating \.a63-Rating-item \{[^}]*--rating-glyph-fill:\s*none;/)
     expect(base).toMatch(
       /\.a63-Rating-icon > :where\(svg\) \{[^}]*fill:\s*var\(--rating-glyph-fill\);/
     )
-    expect(base).toMatch(/\.a63-Rating-item\[data-on\] \{[^}]*--rating-glyph-fill:\s*currentColor;/)
+    expect(base).toMatch(
+      /\.a63-Rating \.a63-Rating-item\[data-on\] \{[^}]*--rating-glyph-fill:\s*currentColor;/
+    )
     expect(base).toMatch(/\.a63-Rating-icon--filled \{[^}]*--rating-glyph-fill:\s*currentColor;/)
   })
 })

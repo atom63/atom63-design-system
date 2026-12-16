@@ -35,6 +35,10 @@
           "file": "packages/styles/src/recipe-cells/skeleton.browser.test.ts",
           "name": "Skeleton golden cells match Chromium"
         },
+        "rating": {
+          "file": "packages/styles/src/recipe-cells/rating.browser.test.ts",
+          "name": "Rating golden cells match Chromium"
+        },
         "resizable": {
           "file": "packages/styles/src/recipe-cells/resizable.browser.test.ts",
           "name": "Resizable golden cells match Chromium"

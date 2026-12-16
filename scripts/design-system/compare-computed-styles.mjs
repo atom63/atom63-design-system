@@ -3031,6 +3031,52 @@ const COMPONENTS = {
     },
   },
 
+  rating: {
+    contract: 'packages/ui-foundation/contracts/components/rating.json',
+    markup({ size, state }) {
+      const star =
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 7h7l-6 4 2 7-6-4-6 4 2-7-6-4h7z"/></svg>'
+      if (state === 'read-only')
+        return `<div class="a63-Rating" data-slot="rating" role="img" aria-label="2.5 of 3" data-read-only="" data-size="${size}">${[
+          1, 0.5, 0,
+        ]
+          .map(
+            share =>
+              `<span class="a63-Rating-item" data-slot="rating-item" style="--rating-fill:${share * 100}%"><span class="a63-Rating-icon" data-slot="rating-icon">${star}</span><span class="a63-Rating-icon a63-Rating-icon--filled" data-slot="rating-icon">${star}</span></span>`
+          )
+          .join('')}</div>`
+      const item = (n, on) =>
+        `<button type="button" role="radio" class="a63-Rating-item" data-slot="rating-item" ${n === 2 ? 'id="target"' : ''} ${on ? 'data-on=""' : ''} aria-checked="${n === 1}"><span class="a63-Rating-icon" data-slot="rating-icon">${star}</span></button>`
+      return `<div class="a63-RadioGroup a63-Rating" data-slot="rating" role="radiogroup" data-size="${size}" ${state === 'disabled' ? 'data-disabled=""' : ''}>${item(1, true)}${item(2, false)}${item(3, false)}</div>`
+    },
+    parts: [
+      ['.a63-Rating', null],
+      ['.a63-Rating-item:nth-child(1)', null],
+      ['.a63-Rating-item:nth-child(2)', null],
+      ['.a63-Rating-item:nth-child(3)', null],
+      ['.a63-Rating-item:nth-child(1) .a63-Rating-icon', null],
+      ['.a63-Rating-item:nth-child(2) .a63-Rating-icon', null],
+      ['.a63-Rating-item:nth-child(3) svg', null],
+      ['.a63-Rating-item:nth-child(2) .a63-Rating-icon--filled', null],
+      ['.a63-Rating-item:nth-child(2) .a63-Rating-icon--filled svg', null],
+    ],
+    target: '#target',
+    forced: {
+      hover: ['hover'],
+      'focus-visible': ['focus', 'focus-visible'],
+    },
+    /** Each size, read-only (a full, a half and an empty star) and taking a score in every state; in every look. */
+    cases(lists) {
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks)
+        for (const size of lists.sizes)
+          for (const state of ['rest', 'read-only', 'hover', 'focus-visible', 'disabled'])
+            out.push({ size, state, ...look })
+      return out
+    },
+  },
+
   toolbar: {
     contract: 'packages/ui-foundation/contracts/components/toolbar.json',
     markup({ orientation }) {
