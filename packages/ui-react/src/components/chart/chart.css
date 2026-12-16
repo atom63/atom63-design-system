@@ -83,11 +83,13 @@
   fill: var(--chart-color);
 }
 
-/* A line is a 2px stroke in its series colour, with no fill. */
+/* A line is a 2px stroke in its series colour, with round joins and caps and no fill. */
 .a63-Chart-line {
   fill: none;
   stroke: var(--chart-color);
   stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
 }
 
 /* In the legend swatch the line is 3px, so it reads at swatch size. */
@@ -236,11 +238,6 @@
 
 .a63-Chart:dir(rtl) .a63-Chart-marks {
   transform: scaleX(-1);
-}
-
-.a63-Chart-line {
-  stroke-linejoin: round;
-  stroke-linecap: round;
 }
 
 /* The active category's point on each line: a dot ringed in the surface colour. */

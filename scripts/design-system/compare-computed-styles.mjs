@@ -3672,6 +3672,61 @@ const COMPONENTS = {
     },
   },
 
+  'scrollable-list': {
+    contract: 'packages/ui-foundation/contracts/components/scrollable-list.json',
+    markup({ state, caller }) {
+      const c = caller ? ' caller-part' : ''
+      const sheet = caller
+        ? '<style>@layer components{.caller-part{opacity:0.5;border-radius:0;box-shadow:none;cursor:crosshair;background-color:teal;border-color:lime}}</style>'
+        : ''
+      const target = state === 'hover' ? ' data-compare-target=""' : ''
+      const control = (side, visible) =>
+        `<div class="a63-ScrollableList-control${c}" data-side="${side}" data-slot="scrollable-list-control"${visible ? ' data-visible=""' : ''}><button type="button" aria-label="Scroll ${side}" class="a63-Button a63-ScrollableList-controlButton${c}" data-button="" data-shape="default" data-size="icon-lg" data-slot="button" data-tone="neutral" data-variant="secondary"${side === 'end' ? target : ''}><span class="a63-Button-label" data-slot="button-label"><svg class="a63-ScrollableList-controlIcon" viewBox="0 0 24 24" width="24" height="24"></svg></span></button></div>`
+      const items = Array.from(
+        { length: 12 },
+        (_, i) => `<span style="display:inline-block;width:80px;height:32px">Item ${i}</span>`
+      ).join('')
+      const draggable = state !== 'plain'
+      const disabled = state === 'disabled'
+      const dragging = state === 'dragging' ? ' data-dragging="true"' : ''
+      const start = state === 'can-scroll-start' || state === 'both'
+      const end = state !== 'rest' && state !== 'plain' && state !== 'disabled'
+      return `${sheet}<div class="a63-ScrollableList" data-slot="scrollable-list"${draggable ? ' data-draggable=""' : ''}${disabled ? ' data-disabled=""' : ''} style="width:320px"><div class="a63-ScrollableList-frame" data-slot="scrollable-list-frame"><div class="a63-ScrollArea" data-slot="scroll-area"><div data-slot="scroll-area-viewport" class="a63-ScrollArea-viewport${c}"${dragging}><div class="a63-ScrollableList-content" data-slot="scrollable-list-content">${items}</div></div></div>${disabled ? '' : control('start', start) + control('end', end)}</div></div>`
+    },
+    parts: [
+      ['.a63-ScrollableList', null],
+      ['.a63-ScrollableList-frame', null],
+      ['[data-slot=scroll-area-viewport]', null],
+      ['.a63-ScrollableList-content', null],
+      ['.a63-ScrollableList-control[data-side=start]', null],
+      ['.a63-ScrollableList-control[data-side=end]', null],
+      ['.a63-ScrollableList-control[data-side=start] .a63-Button', null],
+      ['.a63-ScrollableList-control[data-side=end] .a63-Button', null],
+      ['.a63-ScrollableList-controlIcon', null],
+    ],
+    target: '[data-compare-target]',
+    forced: { hover: ['hover'] },
+    /** At rest; showing the start, the end or both controls; with the end chip under the pointer; dragging; disabled; and a list that does not drag; with and without a caller's own classes; in every look. */
+    cases() {
+      const list = []
+      for (const state of [
+        'rest',
+        'plain',
+        'can-scroll-start',
+        'can-scroll-end',
+        'both',
+        'hover',
+        'dragging',
+        'disabled',
+      ])
+        for (const caller of [false, true]) list.push({ state, caller })
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      return out
+    },
+  },
+
   'connected-panel': {
     contract: 'packages/ui-foundation/contracts/components/connected-panel.json',
     markup({ variant, open, state, caller }) {

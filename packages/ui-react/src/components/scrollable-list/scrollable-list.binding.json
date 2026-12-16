@@ -1,0 +1,30 @@
+{
+  "$comment": "How the web renderer draws ScrollableList's recipe (packages/design/components/scrollable-list/recipe.json): the list as the root; the viewport of a list that drags (the root's data-draggable flag, then the ScrollArea's viewport); each edge control and its Button chip on their own classes, the chip with the Button's slot prefix (the recipe sets the Button's slots and Button's recipe draws from them; the chip's two classes keep the weight that beats the Button's variant rules); the selectors of each state (a control shows for its side while it carries data-visible; dragging is the viewport's flag; disabled is the root's); and the custom-property prefix of the root's slots. `pnpm generate:design` reads it to write scrollable-list.css.",
+  "recipe": "packages/design/components/scrollable-list/recipe.json",
+  "native": "scrollable-list.native.css",
+  "output": "scrollable-list.css",
+  "root": ".a63-ScrollableList",
+  "slotPrefix": "--scrollable-list-",
+  "parts": {
+    "root": "",
+    "viewport": "[data-draggable] [data-slot='scroll-area-viewport']",
+    "control": { "at": ".a63-ScrollableList-control" },
+    "control-button": {
+      "at": ".a63-Button.a63-ScrollableList-controlButton",
+      "slotPrefix": "--button-"
+    }
+  },
+  "axes": {},
+  "states": {
+    "can-scroll-start": {
+      "part": "control",
+      "selectors": [":where([data-side='start'])[data-visible]"]
+    },
+    "can-scroll-end": {
+      "part": "control",
+      "selectors": [":where([data-side='end'])[data-visible]"]
+    },
+    "dragging": { "part": "viewport", "selectors": ["[data-dragging='true']"] },
+    "disabled": ["[data-disabled]"]
+  }
+}

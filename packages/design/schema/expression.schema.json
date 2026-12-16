@@ -107,7 +107,11 @@
             "step-end",
             "ease-out",
             "start",
-            "padding-box"
+            "padding-box",
+            "grab",
+            "grabbing",
+            "default",
+            "round"
           ]
         }
       }

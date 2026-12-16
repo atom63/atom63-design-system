@@ -87,7 +87,7 @@
           "minLength": 1
         },
         "part": {
-          "description": "The part the properties apply to; the root when absent. Slots always belong to the root.",
+          "description": "The part the slots and properties apply to; the root when absent. A part other than the root inherits the root's slots and sets its own; where the part is another component (a Button inside the component), the binding prints its slots under that component's prefix, and that component's recipe draws from them.",
           "type": "string",
           "pattern": "^[a-z][a-z0-9-]*$"
         },

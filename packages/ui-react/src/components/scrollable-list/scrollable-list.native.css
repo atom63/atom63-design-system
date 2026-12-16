@@ -1,0 +1,128 @@
+/*
+ * ScrollableList, beyond its recipe (packages/design/components/scrollable-list/recipe.json, which
+ * shows each edge control while there is more that way, draws the chevron chip's frosted glass
+ * through the Button's slots, and sets the drag cursors): a horizontal scroll container with edge
+ * chevron controls. The frame stacks the ScrollArea and two absolutely-positioned controls; each
+ * fades on the shared --a63-control-feedback-* timing. Local --scrollable-list-* vars only.
+ */
+
+/* @recipe: the generated recipe rules go here. */
+
+.a63-ScrollableList {
+  --scrollable-list-gap: 0.5rem;
+  --scrollable-list-inset: 0.5rem;
+  /* Offset chevrons from the frame edge. Full-bleed scrollers set this to the
+     grid-rail inset so controls stay in-column while the track spans the viewport. */
+  --scrollable-list-control-inset: 0px;
+  /* Inline pad on the flex track (not the scroll root) so first/last items
+     align with a narrower reading column without shrinking the viewport. */
+  --scrollable-list-content-pad: 0px;
+  /* How far a small control's 44px hit area pokes out above and below it
+     (6px for a 32px chip, 0 where sm controls already meet the target). The
+     sm height mirrors the sm Button and Toggle height in button.css. */
+  --scrollable-list-sm-control-height: max(
+    calc(var(--a63-control-height-sm) * var(--a63-density-scale, 1)),
+    var(--a63-control-min-size)
+  );
+  --scrollable-list-target-bleed: max(
+    0px,
+    (var(--a63-control-min-target) - var(--scrollable-list-sm-control-height)) / 2
+  );
+}
+
+.a63-ScrollableList-frame {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Frame height comes from the row; don't let % height collapse the viewport. */
+.a63-ScrollableList-frame > .a63-ScrollArea {
+  height: auto;
+}
+
+.a63-ScrollableList-content {
+  display: flex;
+  gap: var(--scrollable-list-gap);
+  /* Grow to the items (plus optional content-pad) so the ScrollArea gets a
+     real overflow width. A stretched `width: 100%` flex row with padding can
+     clip children without expanding scrollWidth — scrolling appears "dead". */
+  width: max-content;
+  min-width: 100%;
+  padding-inline: var(--scrollable-list-content-pad);
+  box-sizing: border-box;
+}
+
+/* The viewport clips on both axes, so pad the scrolling row by the hit-area
+   bleed: small Buttons and Toggles keep their whole 44px target inside the
+   scroll content (tappable, and not counted as vertical overflow). The frame
+   takes the same amount back so the row keeps its height. */
+.a63-ScrollableList-frame {
+  margin-block: calc(var(--scrollable-list-target-bleed) * -1);
+}
+
+.a63-ScrollableList-frame .a63-ScrollableList-content {
+  padding-block: var(--scrollable-list-target-bleed);
+}
+
+/* Wrap layout (past breakpoint) reuses the content class with wrapping. */
+.a63-ScrollableList > .a63-ScrollableList-content {
+  flex-wrap: wrap;
+}
+
+/* ── Edge chevron controls ─────────────────────────────────────────────── */
+
+.a63-ScrollableList-control {
+  position: absolute;
+  top: 50%;
+  z-index: var(--z-layer-base, 10);
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+  transform: translateY(-50%);
+  transition: opacity var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+}
+
+.a63-ScrollableList-control[data-side='start'] {
+  inset-inline-start: var(--scrollable-list-control-inset);
+  justify-content: flex-start;
+  padding-inline-start: var(--scrollable-list-inset);
+}
+
+.a63-ScrollableList-control[data-side='end'] {
+  inset-inline-end: var(--scrollable-list-control-inset);
+  justify-content: flex-end;
+  padding-inline-end: var(--scrollable-list-inset);
+}
+
+/* The icons point left (start) and right (end); mirror them in right-to-left layouts. */
+.a63-ScrollableList-control:dir(rtl) svg {
+  scale: -1 1;
+}
+
+/* A control that isn't visible must never be clickable — the DS Button inside
+   keeps pointer-events:auto, so gate interaction on the wrapper's visible attr
+   (prod mounts no control at all when disabled; this backstops that invariant). */
+.a63-ScrollableList-control:not([data-visible]) {
+  pointer-events: none;
+}
+
+/* The chip takes the pointer the control wrapper gives up. Its frost (blur and saturate the busy
+   content behind it; --a63-overlay-backdrop defaults to none, which would drop the glass) and its
+   padding-box clip, which keeps the ring crisp on the round edge, sit here beside the recipe's
+   glass. Co-class (0,2,0) to match the recipe's chip rule. */
+.a63-Button.a63-ScrollableList-controlButton {
+  pointer-events: auto;
+  background-clip: padding-box;
+  backdrop-filter: blur(14px) saturate(1.6);
+}
+
+.a63-ScrollableList-controlIcon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a63-ScrollableList-control {
+    transition: none;
+  }
+}
