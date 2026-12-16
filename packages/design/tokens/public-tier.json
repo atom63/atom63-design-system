@@ -537,6 +537,13 @@
         "--a63-on-media-foreground": {
           "description": "Text and icons drawn over a photo or video."
         },
+        "--a63-on-media-muted-foreground": {
+          "description": "Secondary text over media, on a scrim, veil or --a63-on-media-surface. Draw it with `mix-blend-mode: var(--a63-on-media-muted-blend)` so it keeps the picture's hue instead of turning grey."
+        },
+        "--a63-on-media-muted-blend": {
+          "description": "The mix-blend-mode for --a63-on-media-muted-foreground: plus-lighter, normal under forced colors. The ground must sit in the same stacking context (`isolation: isolate` on it).",
+          "readOnly": true
+        },
         "--a63-on-media-surface": {
           "description": "A plate behind controls over media."
         },
@@ -639,7 +646,11 @@
           "readOnly": true
         },
         "--a63-weather-muted-foreground": {
-          "description": "Secondary text on a weather face.",
+          "description": "Secondary text on a weather face. Draw it with `mix-blend-mode: var(--a63-weather-muted-blend)`.",
+          "readOnly": true
+        },
+        "--a63-weather-muted-blend": {
+          "description": "The mix-blend-mode for --a63-weather-muted-foreground: plus-lighter, so the line keeps the condition's hue; normal where the theme gives weather text a dark shadow or an opaque ink, and under forced colors.",
           "readOnly": true
         },
         "--a63-weather-divider-color": {

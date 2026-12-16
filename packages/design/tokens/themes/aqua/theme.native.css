@@ -9,4 +9,6 @@
   --a63-overlay-backdrop: saturate(1.6) blur(20px);
   --a63-overlay-texture-blend: soft-light;
   --a63-weather-backdrop: none;
+  /* Normal blend: its dark text-shadow lifts the muted line, and plus-lighter would drop that shadow. */
+  --a63-weather-muted-blend: normal;
 }

@@ -41,7 +41,7 @@
      for every drawer. A host sizing its own sheet reads --a63-drawer-gutter.
      --a63-drawer-viewport-gutter is the older name of the resolved value, kept
      for hosts that already read it. */
-  --a63-drawer-viewport-gutter: var(--a63-drawer-gutter, 6rem);
+  --a63-drawer-viewport-gutter: var(--a63-drawer-gutter);
   position: fixed;
   inset: 0;
   z-index: var(--z-layer-modal, 600);

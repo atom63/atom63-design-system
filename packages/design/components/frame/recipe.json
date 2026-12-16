@@ -238,6 +238,21 @@
       }
     },
     {
+      "description": "A flat panel: no fill and no shadow, so the tray's fill and edge are the block's one boundary (a tray that holds a single panel).",
+      "part": "panel",
+      "when": {
+        "panelSurface": "none"
+      },
+      "properties": {
+        "background-color": {
+          "keyword": "transparent"
+        },
+        "box-shadow": {
+          "keyword": "none"
+        }
+      }
+    },
+    {
       "description": "Border off: the tray has no ring; its fill is its edge.",
       "when": {
         "state": "border-off"

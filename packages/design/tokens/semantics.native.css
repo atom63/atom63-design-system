@@ -1,0 +1,20 @@
+/*
+ * CSS-native values of the semantic layer: values with no DTCG type. The rest of the
+ * layer is generated from semantics.resolver.json. Each declaration here is listed in
+ * native-values.json; see docs/design-system/token-single-source.md.
+ */
+
+:root {
+  /* Muted ink on media adds its light to the ground (see --a63-on-media-muted-foreground). */
+  --a63-on-media-muted-blend: plus-lighter;
+}
+
+/* Forced colors repaint the text in a system colour on a system ground; adding it to
+   a light Canvas would wash it out (plus-lighter black on white draws nothing), so the
+   blend steps aside on the root and every theme scope. */
+@media (forced-colors: active) {
+  :root,
+  [data-a63-theme] {
+    --a63-on-media-muted-blend: normal;
+  }
+}

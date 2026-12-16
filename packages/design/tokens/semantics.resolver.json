@@ -260,6 +260,13 @@
                 "$value": "{color.white.100}",
                 "$description": "On media — icons and text on controls that float over photos and video, whose colors are unknowable."
               },
+              "muted": {
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{color.white.60}",
+                  "$description": "On media — secondary text (a caption's meta line, a count) on a scrim, veil or on-media surface. Draw it with mix-blend-mode: var(--a63-on-media-muted-blend): plus-lighter adds the light to the ground instead of mixing white with it, so the line keeps the picture's hue where opacity would turn it grey. It only ever brightens the ground, so it holds 7.3:1 even on black. Not for a bare label with --a63-on-media-shadow: the blend drops a dark shadow."
+                }
+              },
               "surface": {
                 "$type": "color",
                 "$value": "{color.black.60}",
@@ -3383,6 +3390,7 @@
   ],
   "$extensions": {
     "io.atom63.css": {
+      "imports": ["./semantics.native.css"],
       "attribute": "data-a63-mode",
       "selectors": {
         "light": ":root,\n.light,\n[data-a63-mode='light']",

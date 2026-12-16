@@ -2,6 +2,7 @@
   "$description": "CSS-native token values: values with no DTCG type, declared by hand in *.native.css files. Each entry says why it cannot be a DTCG token. build-css-from-dtcg.mjs --check fails on an unlisted declaration or a stale entry. See docs/design-system/token-single-source.md.",
   "values": {
     "--a63-menu-item-radius": "CSS-wide initial on a radius scope other than 'none', so a menu item drops the square corner a 'none' scope above it set and falls back to its concentric radius; DTCG has no keyword type.",
+    "--a63-on-media-muted-blend": "A mix-blend-mode keyword (plus-lighter, normal under forced colors); DTCG has no blend-mode type.",
     "--a63-os-control-side": "Which inline side the window controls sit on (left on macOS, right on Windows), a keyword the title bar reads as data; DTCG has no keyword type.",
     "--a63-os-launcher-icon-size": "100% on macOS, where the dock icon fills its item, 1.5rem on Windows; DTCG dimensions are px or rem only, and both contexts stay in one file so their order holds.",
     "--a63-os-window-action-height": "1.5rem on macOS, 100% on Windows, where the caption buttons fill the title bar's height; DTCG dimensions are px or rem only, and both contexts stay in one file so their order holds.",
@@ -22,6 +23,7 @@
     "--a63-viewport-height": "100vh / 100dvh: viewport units, with dvh behind @supports; DTCG dimensions are px or rem only.",
     "--a63-weather-backdrop": "A backdrop-filter value; DTCG has no filter type.",
     "--a63-weather-background-blend": "A blend-mode keyword; DTCG has no blend-mode type.",
+    "--a63-weather-muted-blend": "A mix-blend-mode keyword (plus-lighter, normal in themes with a dark text-shadow or an opaque muted ink and under forced colors); DTCG has no blend-mode type.",
     "--a63-widget-backdrop": "A backdrop-filter value; DTCG has no filter type.",
     "--a63-widget-rim-backdrop": "A backdrop-filter value; DTCG has no filter type."
   }

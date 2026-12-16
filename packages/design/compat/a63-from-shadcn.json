@@ -501,6 +501,9 @@
             "--a63-overlay-border-width": {
               "from": "foundation"
             },
+            "--a63-drawer-gutter": {
+              "from": "foundation"
+            },
             "--a63-menu-highlight-gloss": {
               "from": "foundation"
             },

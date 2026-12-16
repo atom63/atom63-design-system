@@ -1062,6 +1062,9 @@ function fillScopes(sources) {
         }
         continue
       }
+      // A forced-colors rule overrides every scope at once (its selector names the theme
+      // scopes too), so it is no default for a theme scope to declare again.
+      if (rule.atRules.some(atRule => /forced-colors\s*:\s*active/.test(atRule))) continue
       const color = colorKeyed.test(rule.selector)
       for (const [name, css] of rule.declarations) {
         declare(name, { kind: kindOf(rule.selector, rule.atRules.join(' ')), css, color })
