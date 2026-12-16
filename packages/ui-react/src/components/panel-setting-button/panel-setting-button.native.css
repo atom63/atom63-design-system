@@ -1,0 +1,49 @@
+/*
+ * PanelSettingButton structure: what the recipe does not carry. The recipe
+ * (packages/design/components/panel-setting-button/recipe.json, printed below the marker) sets
+ * the outline Button's slots for the off and on tile, the tile's size and padding, and the
+ * label's type; `pnpm generate:design` writes panel-setting-button.css from the two. This file
+ * holds the layout (the icon over the label, start-aligned, the icon never shrinking) and the
+ * forced-colors selection colours of an on tile. Edit structure here and values there; never
+ * edit panel-setting-button.css.
+ */
+
+.a63-Button.a63-PanelSettingButton {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  text-align: start;
+}
+
+.a63-PanelSettingButton > .a63-Button-label {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--a63-space-2);
+}
+
+.a63-PanelSettingButton > .a63-Button-label > svg,
+.a63-PanelSettingButton > .a63-Button-label > [data-slot='icon'] {
+  flex-shrink: 0;
+}
+
+/* @recipe: the generated recipe rules go here. */
+
+/* Forced colors turn the on tint and border into the same system colours as an off tile, so
+   an on tile takes the system selection colours. */
+@media (forced-colors: active) {
+  .a63-Button.a63-PanelSettingButton[data-active] {
+    forced-color-adjust: none;
+    --button-background: Highlight;
+    --button-foreground: HighlightText;
+    --button-state-hover-background: Highlight;
+    --button-state-active-background: Highlight;
+  }
+  .a63-PanelSettingButton[data-active] .a63-PanelSettingButton-label {
+    color: HighlightText;
+  }
+}

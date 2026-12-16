@@ -1,0 +1,31 @@
+{
+  "$comment": "How the web renderer draws FileDropzone's recipe (packages/design/components/file-dropzone/recipe.json): the zone as the root, its icon, label and description, the attribute of the orientation axis, the selectors of each state (hover only where a pointer can hover and not while disabled or busy; focus is the covering input's), and the custom-property prefix of the slots. `pnpm generate:design` reads it to write file-dropzone.css.",
+  "recipe": "packages/design/components/file-dropzone/recipe.json",
+  "native": "file-dropzone.native.css",
+  "output": "file-dropzone.css",
+  "root": ".a63-FileDropzone",
+  "slotPrefix": "--file-dropzone-",
+  "parts": {
+    "root": "",
+    "icon": " .a63-FileDropzone-icon",
+    "label": " .a63-FileDropzone-label",
+    "description": " .a63-FileDropzone-description"
+  },
+  "axes": {
+    "orientation": "data-orientation"
+  },
+  "states": {
+    "hover": [
+      {
+        "part": "root",
+        "selectors": [":not([data-disabled], [data-busy]):hover"],
+        "media": "(hover: hover)"
+      }
+    ],
+    "focus-visible": [":has(> .a63-FileDropzone-input:focus-visible)"],
+    "dragging": ["[data-dragging]"],
+    "invalid": ["[data-invalid]"],
+    "busy": ["[data-busy]"],
+    "disabled": ["[data-disabled]"]
+  }
+}

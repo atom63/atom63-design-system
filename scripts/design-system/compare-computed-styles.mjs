@@ -3155,6 +3155,180 @@ const COMPONENTS = {
     },
   },
 
+  frame: {
+    contract: 'packages/ui-foundation/contracts/components/frame.json',
+    markup({ tray, surface, border, panelBorder }) {
+      const panel = (own = '') =>
+        `<div class="a63-Frame-panel" data-slot="frame-panel" data-frame-surface="${surface}" data-frame-border="${panelBorder}" ${own}><div class="a63-Frame-header" data-slot="frame-panel-header"><div class="a63-Frame-title" data-slot="frame-panel-title">Storage</div><div class="a63-Frame-description" data-slot="frame-panel-description">12 GB of 50 GB used</div></div><div class="a63-Frame-footer" data-slot="frame-panel-footer">Manage</div></div>`
+      return `<div class="a63-Frame" data-slot="frame" data-frame-tray="${tray}" data-frame-panel="${surface}" data-frame-border="${border}" style="width:360px">${panel()}${panel()}</div>`
+    },
+    parts: [
+      ['.a63-Frame', null],
+      ['.a63-Frame-panel:first-child', null],
+      ['.a63-Frame-panel + .a63-Frame-panel', null],
+      ['.a63-Frame-header', null],
+      ['.a63-Frame-title', null],
+      ['.a63-Frame-description', null],
+      ['.a63-Frame-footer', null],
+    ],
+    forced: {},
+    /** Every tray, panel surface and border weight (the tray's and a panel's); in every look. */
+    cases(lists) {
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks)
+        for (const tray of lists.trays)
+          for (const surface of lists.panelSurfaces)
+            for (const border of lists.borders)
+              out.push({
+                tray,
+                surface,
+                border,
+                panelBorder: border === 'off' ? 'strong' : 'off',
+                state: 'rest',
+                ...look,
+              })
+      return out
+    },
+  },
+
+  'panel-setting-button': {
+    contract: 'packages/ui-foundation/contracts/components/panel-setting-button.json',
+    markup({ on, state }) {
+      return `<button type="button" class="a63-Button a63-PanelSettingButton" data-slot="button" data-variant="outline" data-size="md" ${on ? 'data-active=""' : ''} ${state === 'disabled' ? 'disabled' : ''} style="width:120px"><span class="a63-Button-label" data-slot="button-label"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"></svg><span class="a63-PanelSettingButton-label" data-slot="panel-setting-button-label">Wi-Fi</span></span></button>`
+    },
+    parts: [
+      ['.a63-PanelSettingButton', null],
+      ['.a63-PanelSettingButton', '::before'],
+      ['.a63-PanelSettingButton', '::after'],
+      ['.a63-Button-label', null],
+      ['.a63-Button-label > svg', null],
+      ['.a63-PanelSettingButton-label', null],
+    ],
+    target: '.a63-PanelSettingButton',
+    forced: {
+      hover: ['hover'],
+      pressed: ['hover', 'active'],
+      'focus-visible': ['focus', 'focus-visible'],
+    },
+    /** Off and on, at rest, hovered, pressed, focused and disabled; in every look. */
+    cases() {
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks)
+        for (const on of [false, true])
+          for (const state of ['rest', 'hover', 'pressed', 'focus-visible', 'disabled'])
+            out.push({ on, state, ...look })
+      return out
+    },
+  },
+
+  'input-otp': {
+    contract: 'packages/ui-foundation/contracts/components/input-otp.json',
+    markup({ state, invalidOn }) {
+      const invalid = state === 'invalid'
+      const box = (n, char, active) =>
+        `<div class="a63-InputOTP-slot" data-slot="input-otp-slot" data-active="${active}" ${invalid && invalidOn === 'slot' ? 'aria-invalid="true"' : ''}>${char}${active && !char ? '<div aria-hidden="true" class="a63-InputOTP-caretWrap"><div class="a63-InputOTP-caret"></div></div>' : ''}</div>`
+      return `<div class="a63-InputOTP" data-slot="input-otp-container" style="position:relative"><input class="a63-InputOTP-input" data-slot="input-otp" ${state === 'disabled' ? 'disabled' : ''} ${invalid && invalidOn === 'input' ? 'aria-invalid="true"' : ''} style="position:absolute;inset:0;height:100%;opacity:0"><div class="a63-InputOTP-group" data-slot="input-otp-group">${box(1, '4', false)}${box(2, '', true)}${box(3, '', false)}</div><div class="a63-InputOTP-separator" data-slot="input-otp-separator" role="separator"><svg viewBox="0 0 24 24" aria-hidden="true"></svg></div><div class="a63-InputOTP-group" data-slot="input-otp-group">${box(4, '', false)}${box(5, '', false)}</div></div>`
+    },
+    parts: [
+      ['.a63-InputOTP', null],
+      ['.a63-InputOTP-input', null],
+      ['.a63-InputOTP-group', null],
+      ['.a63-InputOTP-slot:first-child', null],
+      ['.a63-InputOTP-slot[data-active="true"]', null],
+      ['.a63-InputOTP-group:first-child .a63-InputOTP-slot:last-child', null],
+      ['.a63-InputOTP-caret', null],
+      ['.a63-InputOTP-separator', null],
+      ['.a63-InputOTP-separator svg', null],
+    ],
+    forced: {},
+    /** At rest, disabled, and refused on a box or on the hidden input; in every look. */
+    cases() {
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks) {
+        for (const state of ['rest', 'disabled']) out.push({ state, ...look })
+        for (const invalidOn of ['slot', 'input'])
+          out.push({ state: 'invalid', invalidOn, ...look })
+      }
+      return out
+    },
+  },
+
+  'file-dropzone': {
+    contract: 'packages/ui-foundation/contracts/components/file-dropzone.json',
+    markup({ orientation, state }) {
+      const flags = {
+        dragging: 'data-dragging=""',
+        invalid: 'data-invalid=""',
+        busy: 'data-busy=""',
+        disabled: 'data-disabled=""',
+      }
+      return `<div class="a63-FileDropzone" data-slot="file-dropzone" data-orientation="${orientation}" ${flags[state] ?? ''} style="width:420px"><span aria-hidden class="a63-FileDropzone-icon" data-slot="file-dropzone-icon"><svg viewBox="0 0 24 24" aria-hidden="true"></svg></span><span class="a63-FileDropzone-text"><span class="a63-FileDropzone-label" data-slot="file-dropzone-label">Drop files here</span><span class="a63-FileDropzone-description" data-slot="file-dropzone-description">PNG or PDF, up to 10 MB</span></span><input type="file" class="a63-FileDropzone-input" data-slot="file-dropzone-input" ${state === 'disabled' ? 'disabled' : ''}></div>`
+    },
+    parts: [
+      ['.a63-FileDropzone', null],
+      ['.a63-FileDropzone-icon', null],
+      ['.a63-FileDropzone-icon svg', null],
+      ['.a63-FileDropzone-text', null],
+      ['.a63-FileDropzone-label', null],
+      ['.a63-FileDropzone-description', null],
+      ['.a63-FileDropzone-input', null],
+    ],
+    target: '.a63-FileDropzone-input',
+    forced: {
+      hover: ['hover'],
+      'focus-visible': ['focus', 'focus-visible'],
+    },
+    /** Each orientation in every state; in every look. */
+    cases(lists) {
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks)
+        for (const orientation of lists.orientations)
+          for (const state of [
+            'rest',
+            'hover',
+            'focus-visible',
+            'dragging',
+            'invalid',
+            'busy',
+            'disabled',
+          ])
+            out.push({ orientation, state, ...look })
+      return out
+    },
+  },
+
+  'feedback-state': {
+    contract: 'packages/ui-foundation/contracts/components/feedback-state.json',
+    markup({ size, state }) {
+      return `<div class="a63-FeedbackState" data-slot="feedback-state" data-size="${size}" data-state="${state}" role="status" style="width:480px;height:${size === 'widget' ? '320px' : 'auto'}"><div class="a63-FeedbackState-header" data-slot="feedback-state-header"><div class="a63-FeedbackState-media" data-slot="feedback-state-media"><svg viewBox="0 0 24 24" aria-hidden="true"></svg></div><h2 class="a63-FeedbackState-title" data-slot="feedback-state-title">Nothing here yet</h2><div class="a63-FeedbackState-description" data-slot="feedback-state-description">Create a project to <a href="#">get started</a>.</div>${state === 'error' ? '<div class="a63-FeedbackState-detail" data-slot="feedback-state-detail">Network error 503</div>' : ''}</div><div class="a63-FeedbackState-content" data-slot="feedback-state-content"><button type="button" class="a63-Button" data-variant="outline" data-size="sm">Retry</button></div></div>`
+    },
+    parts: [
+      ['.a63-FeedbackState', null],
+      ['.a63-FeedbackState-header', null],
+      ['.a63-FeedbackState-media', null],
+      ['.a63-FeedbackState-media svg', null],
+      ['.a63-FeedbackState-title', null],
+      ['.a63-FeedbackState-description', null],
+      ['.a63-FeedbackState-description a', null],
+      ['.a63-FeedbackState-detail', null],
+      ['.a63-FeedbackState-content', null],
+    ],
+    forced: {},
+    /** Each size in every state; in every look. */
+    cases(lists) {
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks)
+        for (const size of lists.sizes)
+          for (const state of lists.states.values) out.push({ size, state, ...look })
+      return out
+    },
+  },
+
   toolbar: {
     contract: 'packages/ui-foundation/contracts/components/toolbar.json',
     markup({ orientation }) {

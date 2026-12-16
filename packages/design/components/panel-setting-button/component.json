@@ -8,6 +8,7 @@
     "related": ["toggle", "segmented-control", "button"]
   },
   "motionDrawnBy": "./src/components/button/button.css",
+  "composes": "button",
   "anatomy": {
     "root": {
       "role": "The tile: a Button that carries the setting's state.",
@@ -31,7 +32,7 @@
         "required": true
       },
       "on": {
-        "description": "The setting is on: the tile takes the active fill and its label the active colour.",
+        "description": "The setting is on: the tile takes a primary tint, edge and foreground; its label stays in the primary text.",
         "drawn": "recipe",
         "required": true
       },

@@ -47,13 +47,13 @@
         "required": true
       },
       "loading": {
-        "description": "Content is on its way; the icon turns.",
-        "drawn": "structure",
+        "description": "Content is on its way: the icon turns, and its tile takes the primary action.",
+        "drawn": "recipe",
         "required": true
       },
       "error": {
-        "description": "Something failed: a fresh alert announces it and the error's message shows as detail.",
-        "drawn": "structure",
+        "description": "Something failed: a fresh alert announces it, the icon's tile takes the danger status, and the error's message shows as detail.",
+        "drawn": "recipe",
         "required": true
       },
       "not-found": {

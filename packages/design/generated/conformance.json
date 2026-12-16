@@ -1362,6 +1362,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/feedback-state.browser.test.ts › FeedbackState golden cells match Chromium"
+        },
         "outcomes": {
           "announces-each-state": "tested",
           "says-what-happened": "tested",
@@ -1371,6 +1375,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "announces-each-state": "untested",
           "says-what-happened": "untested",
@@ -1418,6 +1425,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/file-dropzone.browser.test.ts › FileDropzone golden cells match Chromium"
+        },
         "outcomes": {
           "reports-accepted-files": "tested",
           "shows-the-drag": "tested",
@@ -1429,6 +1440,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "reports-accepted-files": "untested",
           "shows-the-drag": "untested",
@@ -1469,6 +1483,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/frame.browser.test.ts › Frame golden cells match Chromium"
+        },
         "outcomes": {
           "resolves-surfaces-and-borders": "tested",
           "adds-no-landmarks": "tested"
@@ -1477,6 +1495,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "resolves-surfaces-and-borders": "untested",
           "adds-no-landmarks": "untested"
@@ -1570,6 +1591,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/input-otp.browser.test.ts › InputOTP golden cells match Chromium"
+        },
         "outcomes": {
           "takes-a-pasted-code": "tested",
           "deletes-and-hints-one-time-code": "tested",
@@ -1580,6 +1605,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "takes-a-pasted-code": "untested",
           "deletes-and-hints-one-time-code": "untested",
@@ -2055,6 +2083,11 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "composes": "button",
+          "check": "packages/styles/src/recipe-cells/panel-setting-button.browser.test.ts › PanelSettingButton golden cells match Chromium"
+        },
         "outcomes": {
           "exposes-its-setting": "tested",
           "reports-presses": "tested"
@@ -2063,6 +2096,10 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing",
+          "composes": "button"
+        },
         "outcomes": {
           "exposes-its-setting": "untested",
           "reports-presses": "untested"

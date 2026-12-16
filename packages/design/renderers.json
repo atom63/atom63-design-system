@@ -15,6 +15,26 @@
           "file": "packages/styles/src/recipe-cells/switch.browser.test.ts",
           "name": "Switch golden cells match Chromium"
         },
+        "feedback-state": {
+          "file": "packages/styles/src/recipe-cells/feedback-state.browser.test.ts",
+          "name": "FeedbackState golden cells match Chromium"
+        },
+        "file-dropzone": {
+          "file": "packages/styles/src/recipe-cells/file-dropzone.browser.test.ts",
+          "name": "FileDropzone golden cells match Chromium"
+        },
+        "frame": {
+          "file": "packages/styles/src/recipe-cells/frame.browser.test.ts",
+          "name": "Frame golden cells match Chromium"
+        },
+        "panel-setting-button": {
+          "file": "packages/styles/src/recipe-cells/panel-setting-button.browser.test.ts",
+          "name": "PanelSettingButton golden cells match Chromium"
+        },
+        "input-otp": {
+          "file": "packages/styles/src/recipe-cells/input-otp.browser.test.ts",
+          "name": "InputOTP golden cells match Chromium"
+        },
         "pagination": {
           "file": "packages/styles/src/recipe-cells/pagination.browser.test.ts",
           "name": "Pagination golden cells match Chromium"

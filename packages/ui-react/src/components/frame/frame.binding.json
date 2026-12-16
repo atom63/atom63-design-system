@@ -1,0 +1,34 @@
+{
+  "$comment": "How the web renderer draws Frame's recipe (packages/design/components/frame/recipe.json): the tray as the root, its panels and a panel's header, title, description and footer (standalone classes: each is a component of its own), the attributes of the tray and panel-surface axes, the selectors of the border weights on the tray and on a panel (each carries its own data-frame-border), and the custom-property prefix of the slots. `pnpm generate:design` reads it to write frame.css.",
+  "recipe": "packages/design/components/frame/recipe.json",
+  "native": "frame.native.css",
+  "output": "frame.css",
+  "root": ".a63-Frame",
+  "slotPrefix": "--frame-",
+  "parts": {
+    "root": "",
+    "panel": { "at": ".a63-Frame-panel" },
+    "panel-header": { "at": ".a63-Frame-header" },
+    "panel-title": { "at": ".a63-Frame-title" },
+    "panel-description": { "at": ".a63-Frame-description" },
+    "panel-footer": { "at": ".a63-Frame-footer" }
+  },
+  "axes": {
+    "tray": "data-frame-tray",
+    "panelSurface": { "part": "panel", "attribute": "data-frame-surface" }
+  },
+  "states": {
+    "border-off": [
+      { "part": "root", "selectors": ["[data-frame-border='off']"] },
+      { "part": "panel", "selectors": ["[data-frame-border='off']"] }
+    ],
+    "border-subtle": [
+      { "part": "root", "selectors": ["[data-frame-border='subtle']"] },
+      { "part": "panel", "selectors": ["[data-frame-border='subtle']"] }
+    ],
+    "border-strong": [
+      { "part": "root", "selectors": ["[data-frame-border='strong']"] },
+      { "part": "panel", "selectors": ["[data-frame-border='strong']"] }
+    ]
+  }
+}

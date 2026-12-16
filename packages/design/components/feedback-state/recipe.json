@@ -1,0 +1,263 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "feedback-state",
+  "description": "How FeedbackState looks: a centred column at the extra-large radius, its rows a group step apart and padded by its size; the icon sits in a small tile washed and edged in the state's accent (secondary text, the danger status for an error, the primary action while loading); the title is the base step semibold, the description and detail secondary a step and two down, and the actions an item step apart. The web renderer prints it as the rules of feedback-state.css; feedback-state.native.css holds the layout (the column, the page and widget sizes' extent, the icon glyph and its spin while loading, links in the description).",
+  "axes": ["size"],
+  "rules": [
+    {
+      "description": "The state: rows a group step apart, padded a section, at the extra-large radius, in the primary text; its accent is the secondary text.",
+      "when": {},
+      "slots": {
+        "accent": {
+          "var": "--a63-text-secondary"
+        },
+        "gap": {
+          "var": "--a63-space-3"
+        },
+        "padding": {
+          "var": "--a63-space-6"
+        }
+      },
+      "properties": {
+        "gap": {
+          "ref": "feedback-state.gap"
+        },
+        "padding": {
+          "ref": "feedback-state.padding"
+        },
+        "border-radius": {
+          "var": "--radius-xl"
+        },
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "Inline: tighter rows and padding.",
+      "when": {
+        "size": "inline"
+      },
+      "slots": {
+        "gap": {
+          "var": "--a63-space-2"
+        },
+        "padding": {
+          "var": "--a63-space-3"
+        }
+      }
+    },
+    {
+      "description": "Panel: the default rows and padding.",
+      "when": {
+        "size": "panel"
+      },
+      "slots": {
+        "gap": {
+          "var": "--a63-space-3"
+        },
+        "padding": {
+          "var": "--a63-space-6"
+        }
+      }
+    },
+    {
+      "description": "Page: the default rows, a tall block of padding above and below.",
+      "when": {
+        "size": "page"
+      },
+      "slots": {
+        "gap": {
+          "var": "--a63-space-3"
+        },
+        "padding": {
+          "seq": [
+            {
+              "dim": [4, "rem"]
+            },
+            {
+              "var": "--a63-space-6"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "description": "Widget: the default rows, a group of padding.",
+      "when": {
+        "size": "widget"
+      },
+      "slots": {
+        "gap": {
+          "var": "--a63-space-3"
+        },
+        "padding": {
+          "var": "--a63-space-4"
+        }
+      }
+    },
+    {
+      "description": "Loading: the accent is the primary action.",
+      "when": {
+        "state": "loading"
+      },
+      "slots": {
+        "accent": {
+          "var": "--a63-action-primary"
+        }
+      }
+    },
+    {
+      "description": "Error: the accent is the danger status.",
+      "when": {
+        "state": "error"
+      },
+      "slots": {
+        "accent": {
+          "var": "--a63-status-danger"
+        }
+      }
+    },
+    {
+      "description": "The title and description sit an item step apart.",
+      "part": "header",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-2"
+        }
+      }
+    },
+    {
+      "description": "The icon tile: a small square an item step above the title, washed and edged in the accent, the glyph in the accent.",
+      "part": "media",
+      "when": {},
+      "properties": {
+        "margin-bottom": {
+          "var": "--a63-space-2"
+        },
+        "width": {
+          "dim": [2.5, "rem"]
+        },
+        "height": {
+          "dim": [2.5, "rem"]
+        },
+        "border-width": {
+          "var": "--a63-control-border-width"
+        },
+        "border-style": {
+          "keyword": "solid"
+        },
+        "border-color": {
+          "mix": {
+            "space": "oklch",
+            "stops": [
+              {
+                "color": {
+                  "ref": "feedback-state.accent"
+                },
+                "weight": {
+                  "var": "--a63-mix-tone-edge"
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        },
+        "border-radius": {
+          "var": "--a63-radius-control"
+        },
+        "background-color": {
+          "mix": {
+            "space": "oklch",
+            "stops": [
+              {
+                "color": {
+                  "ref": "feedback-state.accent"
+                },
+                "weight": {
+                  "var": "--a63-mix-tone-wash"
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        },
+        "color": {
+          "ref": "feedback-state.accent"
+        }
+      }
+    },
+    {
+      "description": "The title: the base step, semibold, primary.",
+      "part": "title",
+      "when": {},
+      "properties": {
+        "color": {
+          "var": "--a63-text-primary"
+        },
+        "font-size": {
+          "var": "--typography-base-font-size"
+        },
+        "font-weight": 600,
+        "letter-spacing": 0,
+        "line-height": {
+          "var": "--typography-base-line-height"
+        }
+      }
+    },
+    {
+      "description": "The description: secondary, a step down.",
+      "part": "description",
+      "when": {},
+      "properties": {
+        "color": {
+          "var": "--a63-text-secondary"
+        },
+        "font-size": {
+          "var": "--typography-sm-font-size"
+        },
+        "line-height": {
+          "var": "--typography-sm-line-height"
+        }
+      }
+    },
+    {
+      "description": "The detail: secondary, two steps down.",
+      "part": "detail",
+      "when": {},
+      "properties": {
+        "color": {
+          "var": "--a63-text-secondary"
+        },
+        "font-size": {
+          "var": "--typography-xs-font-size"
+        },
+        "line-height": {
+          "var": "--typography-xs-line-height"
+        }
+      }
+    },
+    {
+      "description": "The actions sit an item step apart, at the small size.",
+      "part": "content",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-2"
+        },
+        "font-size": {
+          "dim": [0.875, "rem"]
+        }
+      }
+    }
+  ]
+}
