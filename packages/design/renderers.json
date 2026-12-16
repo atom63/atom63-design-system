@@ -31,6 +31,14 @@
           "file": "packages/styles/src/recipe-cells/skeleton.browser.test.ts",
           "name": "Skeleton golden cells match Chromium"
         },
+        "separator": {
+          "file": "packages/styles/src/recipe-cells/separator.browser.test.ts",
+          "name": "Separator golden cells match Chromium"
+        },
+        "form": {
+          "file": "packages/styles/src/recipe-cells/form.browser.test.ts",
+          "name": "Form golden cells match Chromium"
+        },
         "badge": {
           "file": "packages/styles/src/recipe-cells/badge.browser.test.ts",
           "name": "Badge golden cells match Chromium"

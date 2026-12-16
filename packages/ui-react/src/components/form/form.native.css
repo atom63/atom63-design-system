@@ -1,0 +1,21 @@
+/*
+ * Form structure: what the recipe does not carry. The recipe
+ * (packages/design/components/form/recipe.json, printed below the marker) spaces the item and
+ * colours and sets the label, description and message; `pnpm generate:design` writes form.css
+ * from the two. This file holds the layout: the item is a one-column grid whose content cannot
+ * widen it, the description and message drop their paragraph margins, and long compounds and
+ * unbroken URLs wrap inside the column. Edit structure here and values there; never edit form.css.
+ */
+
+.a63-FormItem {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.a63-FormDescription,
+.a63-FormMessage {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* @recipe: the generated recipe rules go here. */

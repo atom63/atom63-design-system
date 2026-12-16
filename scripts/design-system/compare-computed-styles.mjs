@@ -2766,6 +2766,49 @@ const COMPONENTS = {
     },
   },
 
+  form: {
+    contract: 'packages/ui-foundation/contracts/components/form.json',
+    markup({ invalid }) {
+      return `<div class="a63-FormItem" data-slot="form-item" style="width:240px"><label class="a63-Label a63-FormLabel" data-slot="form-label" data-error="${invalid}">Email</label><input class="a63-Input-field" aria-invalid="${invalid}"><p class="a63-FormDescription" data-slot="form-description">We never share it.</p>${invalid ? '<p class="a63-FormMessage" data-slot="form-message">Enter an email address.</p>' : ''}</div>`
+    },
+    parts: [
+      ['.a63-FormItem', null],
+      ['.a63-FormLabel', null],
+      ['.a63-FormDescription', null],
+      ['.a63-FormMessage', null],
+    ],
+    forced: {},
+    /** At rest and invalid, in every look. */
+    cases() {
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks)
+        for (const invalid of [false, true])
+          out.push({ invalid, state: invalid ? 'invalid' : 'rest', ...look })
+      return out
+    },
+  },
+
+  separator: {
+    contract: 'packages/ui-foundation/contracts/components/separator.json',
+    markup({ variant, orientation }) {
+      return `<div style="display:flex;height:40px;width:160px"><div class="a63-Separator" data-slot="separator" data-variant="${variant}" data-orientation="${orientation}"></div></div>`
+    },
+    parts: [['.a63-Separator', null]],
+    forced: {},
+    /** Every variant in each orientation, in every look. */
+    cases(lists) {
+      const list = []
+      for (const variant of lists.variants)
+        for (const orientation of lists.orientations)
+          list.push({ variant, orientation, state: 'rest' })
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      return out
+    },
+  },
+
   skeleton: {
     contract: 'packages/ui-foundation/contracts/components/skeleton.json',
     markup({ shape, dir }) {

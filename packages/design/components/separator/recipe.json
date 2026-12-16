@@ -1,0 +1,162 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "separator",
+  "description": "How Separator looks in each variant and orientation: a hairline in the subtle border colour, or a gradient that fades it in from both ends. The web renderer prints it as the rules of separator.css; separator.native.css holds the layout (it never shrinks in a flex row, spans its row, stretches along a column) and the forced-colors rule.",
+  "axes": ["variant", "orientation"],
+  "rules": [
+    {
+      "description": "The default look: a solid rule in the subtle border colour.",
+      "when": {},
+      "properties": {
+        "background-color": {
+          "var": "--a63-border-subtle"
+        }
+      }
+    },
+    {
+      "description": "A horizontal rule is one pixel tall.",
+      "when": {
+        "orientation": "horizontal"
+      },
+      "properties": {
+        "height": {
+          "dim": [1, "px"]
+        }
+      }
+    },
+    {
+      "description": "A vertical rule is one pixel wide.",
+      "when": {
+        "orientation": "vertical"
+      },
+      "properties": {
+        "width": {
+          "dim": [1, "px"]
+        }
+      }
+    },
+    {
+      "description": "The gradient variant drops the solid fill and fades the rule in from both ends, at the soft edge strength.",
+      "when": {
+        "variant": "gradient"
+      },
+      "properties": {
+        "background-color": {
+          "keyword": "transparent"
+        }
+      }
+    },
+    {
+      "description": "A horizontal gradient fades from the inline start to the inline end.",
+      "when": {
+        "variant": "gradient",
+        "orientation": "horizontal"
+      },
+      "properties": {
+        "background-image": {
+          "gradient": {
+            "kind": "linear",
+            "prelude": [
+              {
+                "keyword": "to"
+              },
+              {
+                "keyword": "right"
+              }
+            ],
+            "stops": [
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              },
+              {
+                "color": {
+                  "mix": {
+                    "space": "oklch",
+                    "stops": [
+                      {
+                        "color": {
+                          "var": "--a63-border-subtle"
+                        },
+                        "weight": {
+                          "var": "--a63-mix-edge-soft"
+                        }
+                      },
+                      {
+                        "color": {
+                          "keyword": "transparent"
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "A vertical gradient fades from top to bottom.",
+      "when": {
+        "variant": "gradient",
+        "orientation": "vertical"
+      },
+      "properties": {
+        "background-image": {
+          "gradient": {
+            "kind": "linear",
+            "prelude": [
+              {
+                "keyword": "to"
+              },
+              {
+                "keyword": "bottom"
+              }
+            ],
+            "stops": [
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              },
+              {
+                "color": {
+                  "mix": {
+                    "space": "oklch",
+                    "stops": [
+                      {
+                        "color": {
+                          "var": "--a63-border-subtle"
+                        },
+                        "weight": {
+                          "var": "--a63-mix-edge-soft"
+                        }
+                      },
+                      {
+                        "color": {
+                          "keyword": "transparent"
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

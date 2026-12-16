@@ -1424,6 +1424,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/form.browser.test.ts › Form golden cells match Chromium"
+        },
         "outcomes": {
           "wires-label-description-and-message": "tested",
           "shows-and-clears-errors": "tested",
@@ -1433,6 +1437,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "wires-label-description-and-message": "untested",
           "shows-and-clears-errors": "untested",
@@ -2478,6 +2485,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/separator.browser.test.ts › Separator golden cells match Chromium"
+        },
         "outcomes": {
           "draws-its-orientation-and-variant": "tested",
           "decorative-unless-semantic": "tested"
@@ -2486,6 +2497,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "draws-its-orientation-and-variant": "untested",
           "decorative-unless-semantic": "untested"
