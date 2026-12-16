@@ -1,0 +1,155 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "pagination",
+  "description": "How Pagination spaces its row: entries a tight step apart, previous and next a tight step between chevron and label with the medium control's inline padding, and the ellipsis a square cell as large as an icon button with a small icon. Its links are Buttons and draw with the Button recipe (ghost, outline for the current page). The web renderer prints it as the rules of pagination.css; pagination.native.css holds the layout (a centred row that scrolls sideways and bleeds for the touch target and focus ring, labels hidden below the sm breakpoint, chevrons mirrored in right-to-left text).",
+  "axes": [],
+  "rules": [
+    {
+      "description": "Entries sit a tight step apart.",
+      "part": "content",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-1",
+          "fallback": {
+            "dim": [0.25, "rem"]
+          }
+        }
+      }
+    },
+    {
+      "description": "Previous: a tight step between chevron and label, with the medium control’s inline padding.",
+      "part": "previous",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-1",
+          "fallback": {
+            "dim": [0.25, "rem"]
+          }
+        },
+        "padding-inline": {
+          "var": "--a63-control-padding-inline-md"
+        }
+      }
+    },
+    {
+      "description": "Next: a tight step between label and chevron, with the medium control’s inline padding.",
+      "part": "next",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-1",
+          "fallback": {
+            "dim": [0.25, "rem"]
+          }
+        },
+        "padding-inline": {
+          "var": "--a63-control-padding-inline-md"
+        }
+      }
+    },
+    {
+      "description": "The ellipsis is a square as large as an icon button: the medium control height at the density, floored by the control minimum and by a small line with its padding, on both axes so it stays square.",
+      "part": "ellipsis",
+      "when": {},
+      "properties": {
+        "width": {
+          "fn": "max",
+          "args": [
+            {
+              "calc": {
+                "op": "*",
+                "args": [
+                  {
+                    "var": "--a63-control-height-md"
+                  },
+                  {
+                    "var": "--a63-density-scale",
+                    "fallback": 1
+                  }
+                ]
+              }
+            },
+            {
+              "var": "--a63-control-min-size"
+            },
+            {
+              "calc": {
+                "op": "+",
+                "args": [
+                  {
+                    "var": "--typography-sm-line-height"
+                  },
+                  {
+                    "op": "*",
+                    "args": [
+                      2,
+                      {
+                        "var": "--a63-space-0_5"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "height": {
+          "fn": "max",
+          "args": [
+            {
+              "calc": {
+                "op": "*",
+                "args": [
+                  {
+                    "var": "--a63-control-height-md"
+                  },
+                  {
+                    "var": "--a63-density-scale",
+                    "fallback": 1
+                  }
+                ]
+              }
+            },
+            {
+              "var": "--a63-control-min-size"
+            },
+            {
+              "calc": {
+                "op": "+",
+                "args": [
+                  {
+                    "var": "--typography-sm-line-height"
+                  },
+                  {
+                    "op": "*",
+                    "args": [
+                      2,
+                      {
+                        "var": "--a63-space-0_5"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "description": "The ellipsis icon is small.",
+      "part": "ellipsis-icon",
+      "when": {},
+      "properties": {
+        "width": {
+          "dim": [1, "rem"]
+        },
+        "height": {
+          "dim": [1, "rem"]
+        }
+      }
+    }
+  ]
+}

@@ -3002,6 +3002,35 @@ const COMPONENTS = {
     },
   },
 
+  pagination: {
+    contract: 'packages/ui-foundation/contracts/components/pagination.json',
+    markup({ width }) {
+      const chevron = `<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>`
+      const link = (label, current) =>
+        `<li data-slot="pagination-item"><a href="#" class="a63-Button a63-Pagination-link" data-slot="pagination-link" data-size="icon" data-variant="${current ? 'outline' : 'ghost'}" ${current ? 'aria-current="page" data-active="true"' : 'data-active="false"'}>${label}</a></li>`
+      return `<nav class="a63-Pagination" data-slot="pagination" aria-label="pagination" style="width:${width}px"><ul class="a63-Pagination-content" data-slot="pagination-content"><li data-slot="pagination-item"><a role="link" aria-disabled="true" data-disabled="" class="a63-Button a63-Pagination-link a63-Pagination-nav-link" data-slot="pagination-link" data-size="md" data-variant="ghost">${chevron}<span class="a63-Pagination-nav-label">Previous</span></a></li>${link('1', true)}${link('2', false)}<li data-slot="pagination-item"><span aria-hidden="true" class="a63-Pagination-ellipsis" data-slot="pagination-ellipsis"><svg class="a63-Pagination-ellipsis-icon" viewBox="0 0 24 24"></svg><span class="a63-Pagination-sr-only">More pages</span></span></li><li data-slot="pagination-item"><a href="#" class="a63-Button a63-Pagination-link a63-Pagination-nav-link" data-slot="pagination-link" data-size="md" data-variant="ghost"><span class="a63-Pagination-nav-label">Next</span>${chevron}</a></li></ul></nav>`
+    },
+    parts: [
+      ['.a63-Pagination', null],
+      ['.a63-Pagination-content', null],
+      ['.a63-Pagination-nav-link', null],
+      ['.a63-Pagination-link[aria-current]', null],
+      ['.a63-Pagination-link:not(.a63-Pagination-nav-link):not([aria-current])', null],
+      ['.a63-Pagination-ellipsis', null],
+      ['.a63-Pagination-ellipsis-icon', null],
+      ['.a63-Pagination-nav-label', null],
+    ],
+    forced: {},
+    /** A narrow and a wide row (the labels show from the sm breakpoint), in every look and density. */
+    cases() {
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks)
+        for (const width of [320, 720]) out.push({ width, state: 'rest', ...look })
+      return out
+    },
+  },
+
   toolbar: {
     contract: 'packages/ui-foundation/contracts/components/toolbar.json',
     markup({ orientation }) {

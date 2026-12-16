@@ -2012,6 +2012,11 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "composes": "button",
+          "check": "packages/styles/src/recipe-cells/pagination.browser.test.ts › Pagination golden cells match Chromium"
+        },
         "outcomes": {
           "marks-the-current-page": "tested",
           "labels-previous-and-next": "tested",
@@ -2021,6 +2026,10 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing",
+          "composes": "button"
+        },
         "outcomes": {
           "marks-the-current-page": "untested",
           "labels-previous-and-next": "untested",
