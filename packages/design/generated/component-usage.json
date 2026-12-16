@@ -205,6 +205,11 @@
     "when": "Mount one Toaster at the app root so copy outcomes are rendered as well as announced.",
     "related": ["button", "toaster", "tooltip"]
   },
+  "date-picker": {
+    "summary": "Date Picker shows a chosen date, or a range, in a field that opens a calendar.",
+    "when": "Use it when people pick a date near a reference point and seeing the month helps; type into an Input when the date is known exactly, such as a birthday.",
+    "related": ["calendar", "select", "popover"]
+  },
   "destination-link": {
     "summary": "Destination Link distinguishes internal navigation from safe external navigation.",
     "when": "Pass the app router link through render for internal routes and preserve visible destination cues. It draws no underline by default, for cards, titles and icon links; set variant=\"inline\" for a text link in prose.",

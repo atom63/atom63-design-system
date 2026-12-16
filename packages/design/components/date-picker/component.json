@@ -1,0 +1,242 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "date-picker",
+  "intent": "Date Picker shows a chosen date, or a range, in a field that opens a calendar.",
+  "usage": {
+    "summary": "Date Picker shows a chosen date, or a range, in a field that opens a calendar.",
+    "when": "Use it when people pick a date near a reference point and seeing the month helps; type into an Input when the date is known exactly, such as a birthday.",
+    "related": ["calendar", "select", "popover"]
+  },
+  "composes": "select",
+  "motionDrawnBy": "./src/components/popover/popover.css",
+  "anatomy": {
+    "trigger": {
+      "role": "The field: a button drawn as Select's trigger, showing the chosen date or the placeholder, that opens the calendar.",
+      "presence": "always"
+    },
+    "value": {
+      "role": "The chosen date, or range, written out in the reader's locale; the placeholder while nothing is chosen.",
+      "presence": "always"
+    },
+    "icon": {
+      "role": "The calendar glyph at the field's end.",
+      "presence": "always"
+    },
+    "popup": {
+      "role": "The popover plate that holds the calendar, below the field.",
+      "presence": "state",
+      "states": ["open"]
+    },
+    "calendar": {
+      "role": "The Calendar, with the chosen date or range selected and today marked.",
+      "presence": "state",
+      "states": ["open"]
+    }
+  },
+  "states": {
+    "precedence": [
+      "disabled",
+      "invalid",
+      "open",
+      "focus-visible",
+      "hover",
+      "placeholder",
+      "closed"
+    ],
+    "values": {
+      "closed": {
+        "description": "Only the field shows, with the chosen date.",
+        "drawn": "base",
+        "required": true
+      },
+      "placeholder": {
+        "description": "Nothing is chosen yet: the field shows the placeholder, quieter than a date.",
+        "drawn": "recipe",
+        "required": true
+      },
+      "open": {
+        "description": "The calendar shows below the field, on the chosen month.",
+        "drawn": "structure",
+        "required": true
+      },
+      "hover": {
+        "description": "A pointer is over the field; the border strengthens.",
+        "drawn": "recipe"
+      },
+      "focus-visible": {
+        "description": "The field has keyboard focus, shown by the focus ring.",
+        "drawn": "recipe"
+      },
+      "disabled": {
+        "description": "The field cannot open; it is drawn quieter.",
+        "drawn": "recipe",
+        "required": true
+      },
+      "invalid": {
+        "description": "The date fails the form's rule; the field takes the danger edge.",
+        "drawn": "recipe"
+      }
+    }
+  },
+  "behavior": {
+    "pick": {
+      "description": "Pressing the field opens the calendar on the chosen month. Choosing a day sets the date and closes the calendar, and focus returns to the field. In range mode the calendar closes once both ends are chosen.",
+      "states": ["closed", "open", "placeholder"],
+      "outcomes": [
+        "opens-on-the-chosen-month",
+        "choosing-a-day-sets-the-date-and-closes",
+        "range-closes-after-both-ends",
+        "shows-the-date-in-the-locale"
+      ]
+    },
+    "dismiss": {
+      "description": "Escape, or a press outside, closes the calendar without changing the date.",
+      "states": ["open", "closed"],
+      "outcomes": ["escape-closes-and-keeps-the-date"]
+    },
+    "validate": {
+      "description": "A disabled field does not open, and an invalid date is marked on the field.",
+      "states": ["disabled", "invalid", "hover", "focus-visible"],
+      "outcomes": ["disabled-does-not-open", "exposes-invalid", "names-the-field-and-its-date"]
+    }
+  },
+  "outcomes": {
+    "opens-on-the-chosen-month": {
+      "kind": "shared",
+      "description": "Pressing the field opens the calendar showing the chosen date's month, with that day selected and focused.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/date-picker/date-picker.test.tsx",
+          "name": "opens on the chosen month with the day selected"
+        }
+      ]
+    },
+    "choosing-a-day-sets-the-date-and-closes": {
+      "kind": "shared",
+      "description": "Choosing a day reports the new date, closes the calendar and returns focus to the field.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/date-picker/date-picker.test.tsx",
+          "name": "sets the date, closes and returns focus"
+        }
+      ]
+    },
+    "range-closes-after-both-ends": {
+      "kind": "shared",
+      "description": "In range mode the first day starts the range and the calendar stays open; the second ends it, reports the range and closes.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/date-picker/date-picker.test.tsx",
+          "name": "picks a range and closes after its second end"
+        }
+      ]
+    },
+    "shows-the-date-in-the-locale": {
+      "kind": "shared",
+      "description": "The field writes the date, or the range, out in the given locale, and shows the placeholder while nothing is chosen.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/date-picker/date-picker.test.tsx",
+          "name": "writes the date in the locale, or the placeholder"
+        }
+      ]
+    },
+    "escape-closes-and-keeps-the-date": {
+      "kind": "shared",
+      "description": "Escape closes the calendar and leaves the date as it was.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/date-picker/date-picker.test.tsx",
+          "name": "closes on Escape and keeps the date"
+        }
+      ]
+    },
+    "disabled-does-not-open": {
+      "kind": "shared",
+      "description": "A disabled field neither opens nor changes.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/date-picker/date-picker.test.tsx",
+          "name": "does not open while disabled"
+        }
+      ]
+    },
+    "exposes-invalid": {
+      "kind": "accessibility",
+      "description": "Assistive technology hears that the date is invalid.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/date-picker/date-picker.test.tsx",
+          "name": "marks an invalid field for assistive technology"
+        }
+      ]
+    },
+    "names-the-field-and-its-date": {
+      "kind": "accessibility",
+      "description": "The field is a button named by its label and the chosen date, and says that it opens a dialog.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/date-picker/date-picker.test.tsx",
+          "name": "names the field with its label and date"
+        }
+      ]
+    }
+  },
+  "motion": {
+    "popup-enter-exit": {
+      "description": "The calendar plate fades and rises in from the field and back out, as Popover's does.",
+      "states": ["open", "closed"],
+      "duration": {
+        "ref": "a63.motion.control.feedback.duration"
+      },
+      "easing": {
+        "ref": "a63.control.feedback.ease"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
+    }
+  },
+  "contract": {
+    "maturity": "preview",
+    "lists": {
+      "sizes": ["sm", "md", "lg"],
+      "modes": ["single", "range"],
+      "slots": [
+        "date-picker-trigger",
+        "date-picker-value",
+        "date-picker-icon",
+        "date-picker-popup",
+        "date-picker-calendar"
+      ],
+      "states": ["closed", "placeholder", "open", "hover", "focus-visible", "disabled", "invalid"],
+      "visualArchetypes": ["field", "trigger", "overlay"]
+    },
+    "contract": {
+      "defaultSize": "md",
+      "defaultMode": "single",
+      "sizes": {
+        "$ref": "#/lists/sizes"
+      },
+      "modes": {
+        "$ref": "#/lists/modes"
+      },
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "states": {
+        "$ref": "#/lists/states"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
+    }
+  }
+}

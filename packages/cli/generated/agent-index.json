@@ -218,6 +218,12 @@
      "copyButtonVariants",
      "copyButtonVisualArchetypes",
      "crossRendererContracts",
+     "datePickerContract",
+     "datePickerModes",
+     "datePickerSizes",
+     "datePickerSlots",
+     "datePickerStates",
+     "datePickerVisualArchetypes",
      "defaultThemeId",
      "defaultUIEnvironment",
      "densities",
@@ -416,6 +422,7 @@
      "popoverSlots",
      "popoverStates",
      "popoverVisualArchetypes",
+     "popoverWidths",
      "portalContainerContract",
      "portalContainerStates",
      "portalContainerTargets",
@@ -1170,7 +1177,8 @@
     "module": "@atom63/ui-react/calendar",
     "docs": "component-overview",
     "values": [
-     "Calendar"
+     "Calendar",
+     "DatePicker"
     ],
     "sections": {}
    },
@@ -3092,6 +3100,117 @@
     "ComboboxPopup",
     "ComboboxList",
     "ComboboxItem"
+   ]
+  },
+  {
+   "axisGuidance": null,
+   "contract": {
+    "archetypes": [
+     {
+      "description": "Editable or field-like data-entry surfaces.",
+      "id": "field",
+      "label": "Field controls"
+     },
+     {
+      "description": "Controls whose primary job is to open another surface.",
+      "id": "trigger",
+      "label": "Triggers"
+     },
+     {
+      "description": "Floating material above the page or current surface.",
+      "id": "overlay",
+      "label": "Overlay surfaces"
+     }
+    ],
+    "axes": [
+     {
+      "name": "sizes",
+      "values": [
+       "sm",
+       "md",
+       "lg"
+      ],
+      "default": "md"
+     },
+     {
+      "name": "modes",
+      "values": [
+       "single",
+       "range"
+      ],
+      "default": "single"
+     }
+    ],
+    "exportName": "datePickerContract",
+    "requiredParts": [],
+    "slots": [
+     "date-picker-trigger",
+     "date-picker-value",
+     "date-picker-icon",
+     "date-picker-popup",
+     "date-picker-calendar"
+    ],
+    "source": "packages/ui-foundation/contracts/components/date-picker.json",
+    "states": [
+     "closed",
+     "placeholder",
+     "open",
+     "hover",
+     "focus-visible",
+     "disabled",
+     "invalid"
+    ],
+    "tokenSlots": []
+   },
+   "exports": {
+    "types": [
+     "DatePickerProps",
+     "DatePickerRangeProps",
+     "DatePickerSingleProps"
+    ],
+    "values": [
+     "DatePicker"
+    ]
+   },
+   "group": {
+    "id": "forms-and-selection",
+    "title": "Forms and selection"
+   },
+   "guidance": [
+    "Use it when people pick a date near a reference point and seeing the month helps; type into an Input when the date is known exactly, such as a birthday.",
+    "Pair controls with persistent labels and explain errors beside the affected field.",
+    "Validate focus visibility, disabled state, invalid state, and touch input together."
+   ],
+   "importPath": "@atom63/ui-react/calendar",
+   "label": "Date Picker",
+   "markdown": "# Date Picker\n\nDate Picker shows a chosen date, or a range, in a field that opens a calendar.\n\n**Status:** Preview\n\n## Preview\n\nThe live documentation page renders the `Playground` story maintained with the component.\n\n## Guidance\n\n- Use it when people pick a date near a reference point and seeing the month helps; type into an Input when the date is known exactly, such as a birthday.\n- Pair controls with persistent labels and explain errors beside the affected field.\n- Validate focus visibility, disabled state, invalid state, and touch input together.\n\n## Usage\n\n```tsx\nimport { DatePicker } from '@atom63/ui-react/calendar'\n```\n\n## API surface\n\n**Values:** `DatePicker`\n\n**Types:** `DatePickerProps`, `DatePickerRangeProps`, `DatePickerSingleProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/date-picker.json` (`datePickerContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `sizes` | `sm`, `md`, `lg` | `md` |\n| `modes` | `single`, `range` | `single` |\n\n**Slots:** `date-picker-trigger`, `date-picker-value`, `date-picker-icon`, `date-picker-popup`, `date-picker-calendar`\n\n**States:** `closed`, `placeholder`, `open`, `hover`, `focus-visible`, `disabled`, `invalid`\n\n**Visual archetype:** Field controls — Editable or field-like data-entry surfaces.; Triggers — Controls whose primary job is to open another surface.; Overlay surfaces — Floating material above the page or current surface.\n\n## Related components\n\n- [Calendar](/components/calendar)\n- [Select](/components/select)\n- [Popover](/components/popover)\n",
+   "related": [
+    "calendar",
+    "select",
+    "popover"
+   ],
+   "route": "/components/date-picker",
+   "slug": "date-picker",
+   "status": "preview",
+   "stories": {
+    "file": "packages/ui-react/src/components/date-picker/date-picker.stories.tsx",
+    "names": [
+     "Open",
+     "Range",
+     "Placeholder",
+     "Disabled",
+     "Invalid",
+     "Locales",
+     "Sizes",
+     "Themes",
+     "ContractMetadata"
+    ],
+    "source": "import {\n  datePickerContract,\n  type DatePickerMode,\n  datePickerModes,\n  type DatePickerSize,\n  datePickerSizes,\n  themes,\n} from '@atom63/ui-foundation'\nimport { Label, UIProvider } from '@atom63/ui-react'\nimport { DatePicker } from '@atom63/ui-react/calendar'\nimport '@atom63/ui-react/styles.css'\nimport type { Meta, StoryObj } from '@storybook/react-vite'\n\nconst meta = {\n  title: 'UI React/Date Picker',\n  component: DatePicker,\n  decorators: [\n    Story => (\n      <div style={{ padding: 'clamp(12px, 6vw, 32px)', width: 'min(320px, calc(100vw - 24px))' }}>\n        <Story />\n      </div>\n    ),\n  ],\n} satisfies Meta<typeof DatePicker>\n\nexport default meta\ntype Story = StoryObj\n\n// Fixed dates and locale, so the visual baselines do not move with the clock.\nconst dec15 = new Date(2026, 11, 15)\nconst field = { display: 'grid', gap: 'var(--a63-spacing-item)' } as const\nconst label = { color: 'var(--a63-text-primary)' } as const\n\n/** One date, or a range. The field is Select's trigger; the plate is Popover's. */\nexport const Playground: StoryObj<Meta<{ mode?: DatePickerMode; size?: DatePickerSize }>> = {\n  argTypes: {\n    mode: { control: 'inline-radio', options: datePickerModes },\n    size: { control: 'inline-radio', options: datePickerSizes },\n  },\n  args: { mode: datePickerContract.defaultMode, size: datePickerContract.defaultSize },\n  render: ({ mode, size }) => (\n    <div style={field}>\n      <Label htmlFor=\"date-picker-due\" style={label}>\n        {mode === 'range' ? 'Trip' : 'Due date'}\n      </Label>\n      {mode === 'range' ? (\n        <DatePicker\n          defaultValue={{ from: new Date(2026, 11, 3), to: new Date(2026, 11, 9) }}\n          id=\"date-picker-due\"\n          locale=\"en-US\"\n          mode=\"range\"\n          size={size}\n        />\n      ) : (\n        <DatePicker defaultValue={dec15} id=\"date-picker-due\" locale=\"en-US\" size={size} />\n      )}\n    </div>\n  ),\n}\n\n/** Open on load, so the visual and axe runs capture the plate and the selected day. */\nexport const Open: Story = {\n  render: () => (\n    <DatePicker aria-label=\"Due date\" defaultOpen defaultValue={dec15} locale=\"en-US\" />\n  ),\n}\n\n/** `mode=\"range\"`: the first day starts the range, the second ends it and closes. */\nexport const Range: Story = {\n  render: () => (\n    <DatePicker\n      aria-label=\"Trip\"\n      defaultOpen\n      defaultValue={{ from: new Date(2026, 11, 3), to: new Date(2026, 11, 9) }}\n      locale=\"en-US\"\n      mode=\"range\"\n    />\n  ),\n}\n\nexport const Placeholder: Story = {\n  render: () => <DatePicker aria-label=\"Start date\" />,\n}\n\nexport const Disabled: Story = {\n  render: () => <DatePicker aria-label=\"Due date\" defaultValue={dec15} disabled locale=\"en-US\" />,\n}\n\n/** `invalid` (or `aria-invalid`, which FormControl sets) draws the danger edge. */\nexport const Invalid: Story = {\n  render: () => <DatePicker aria-label=\"Due date\" invalid />,\n}\n\n/** The written date follows `locale`. */\nexport const Locales: Story = {\n  render: () => (\n    <div style={{ display: 'grid', gap: 'var(--a63-spacing-item)' }}>\n      {['en-US', 'en-GB', 'de-DE', 'zh-CN', 'ja-JP'].map(locale => (\n        <DatePicker\n          aria-label={`Due date, ${locale}`}\n          defaultValue={dec15}\n          key={locale}\n          locale={locale}\n        />\n      ))}\n    </div>\n  ),\n}\n\nexport const Sizes: Story = {\n  render: () => (\n    <div style={{ display: 'grid', gap: 'var(--a63-spacing-item)' }}>\n      {datePickerSizes.map(size => (\n        <DatePicker\n          aria-label={`Due date, ${size}`}\n          defaultValue={dec15}\n          key={size}\n          locale=\"en-US\"\n          size={size}\n        />\n      ))}\n    </div>\n  ),\n}\n\nexport const Themes: Story = {\n  render: () => (\n    <div style={{ display: 'grid', gap: 'var(--a63-spacing-item)' }}>\n      {themes.map(theme =>\n        (['light', 'dark'] as const).map(mode => (\n          <UIProvider key={`${theme}-${mode}`} mode={mode} theme={theme}>\n            <div\n              style={{\n                background: 'var(--a63-surface-panel)',\n                borderRadius: 'var(--radius-lg)',\n                color: 'var(--a63-text-primary)',\n                display: 'grid',\n                gap: 'var(--a63-spacing-item)',\n                padding: 'var(--a63-spacing-inset)',\n              }}\n            >\n              <span style={{ color: 'var(--a63-text-secondary)', fontSize: 12 }}>\n                {theme} / {mode}\n              </span>\n              <DatePicker\n                aria-label={`Due date, ${theme} ${mode}`}\n                defaultValue={dec15}\n                locale=\"en-US\"\n              />\n              <DatePicker aria-label={`Start date, ${theme} ${mode}`} />\n            </div>\n          </UIProvider>\n        ))\n      )}\n    </div>\n  ),\n}\n\nexport const ContractMetadata: Story = {\n  render: () => (\n    <pre style={{ fontSize: 12, margin: 0, whiteSpace: 'pre-wrap' }}>\n      {JSON.stringify(datePickerContract, null, 2)}\n    </pre>\n  ),\n}\n"
+   },
+   "summary": "Date Picker shows a chosen date, or a range, in a field that opens a calendar.",
+   "usage": "Use it when people pick a date near a reference point and seeing the month helps; type into an Input when the date is known exactly, such as a birthday.",
+   "usageExports": [
+    "DatePicker"
    ]
   },
   {
@@ -7705,7 +7824,16 @@
       "label": "Action controls"
      }
     ],
-    "axes": [],
+    "axes": [
+     {
+      "name": "widths",
+      "values": [
+       "reading",
+       "content"
+      ],
+      "default": "reading"
+     }
+    ],
     "exportName": "popoverContract",
     "requiredParts": [],
     "slots": [
@@ -7756,7 +7884,7 @@
    ],
    "importPath": "@atom63/ui-react",
    "label": "Popover",
-   "markdown": "# Popover\n\nPopover anchors non-modal interactive content to a trigger or custom anchor.\n\n**Status:** Stable\n\n## Preview\n\nThe live documentation page renders the `Playground` story maintained with the component.\n\n## Guidance\n\n- Use it when focus may remain in the surrounding page; use Dialog when the task must be modal. PopoverContent takes side (top, right, bottom, left, inline-start, inline-end; default bottom), align (default center), sideOffset (default 4), alignOffset, collisionPadding and portalContainer. It positions against its trigger, or against a PopoverAnchor placed inside the same Popover, or against an element passed as anchor.\n- When the family opens a surface, preserve its focus, Escape, and dismissal semantics.\n- Check portal placement, stacking, and small-viewport containment in the consuming product.\n\n## Keyboard and screen readers\n\nRecorded from the component’s stories; no pattern contract checks it yet.\n\n| Key | Result |\n| --- | --- |\n| Enter or Space | Opens the popover and moves focus into it. |\n| Tab / Shift + Tab | Moves through the popover’s controls; Shift + Tab from the first returns to the trigger. |\n| Escape | Closes the popover and returns focus to the trigger. |\n\n- The popup is a non-modal dialog named by PopoverTitle (aria-labelledby): the rest of the page stays reachable.\n- The trigger carries aria-haspopup=\"dialog\" and aria-expanded.\n- Give the popover a PopoverTitle, visually hidden if the design has no heading, so the dialog has a name.\n\n## Usage\n\n```tsx\nimport { Popover, PopoverTrigger, PopoverContent } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `Popover`, `PopoverAnchor`, `PopoverClose`, `PopoverContent`, `PopoverDescription`, `PopoverHeader`, `PopoverPortal`, `PopoverTitle`, `PopoverTrigger`\n\n**Types:** `PopoverContentProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/popover.json` (`popoverContract` in `@atom63/ui-foundation`).\n\n**Slots:** `popover`, `popover-trigger`, `popover-anchor`, `popover-portal`, `popover-positioner`, `popover-content`, `popover-close`, `popover-header`, `popover-title`, `popover-description`\n\n**States:** `closed`, `open`, `starting`, `ending`\n\n**Visual archetype:** Triggers — Controls whose primary job is to open another surface.; Overlay surfaces — Floating material above the page or current surface.; Static content surfaces — In-flow containers and content surfaces that do not inherently manipulate state.; Action controls — Momentary controls that perform an action now.\n\n## Related components\n\n- [Tooltip](/components/tooltip)\n- [Hover Card](/components/hover-card)\n- [Dialog](/components/dialog)\n",
+   "markdown": "# Popover\n\nPopover anchors non-modal interactive content to a trigger or custom anchor.\n\n**Status:** Stable\n\n## Preview\n\nThe live documentation page renders the `Playground` story maintained with the component.\n\n## Guidance\n\n- Use it when focus may remain in the surrounding page; use Dialog when the task must be modal. PopoverContent takes side (top, right, bottom, left, inline-start, inline-end; default bottom), align (default center), sideOffset (default 4), alignOffset, collisionPadding and portalContainer. It positions against its trigger, or against a PopoverAnchor placed inside the same Popover, or against an element passed as anchor.\n- When the family opens a surface, preserve its focus, Escape, and dismissal semantics.\n- Check portal placement, stacking, and small-viewport containment in the consuming product.\n\n## Keyboard and screen readers\n\nRecorded from the component’s stories; no pattern contract checks it yet.\n\n| Key | Result |\n| --- | --- |\n| Enter or Space | Opens the popover and moves focus into it. |\n| Tab / Shift + Tab | Moves through the popover’s controls; Shift + Tab from the first returns to the trigger. |\n| Escape | Closes the popover and returns focus to the trigger. |\n\n- The popup is a non-modal dialog named by PopoverTitle (aria-labelledby): the rest of the page stays reachable.\n- The trigger carries aria-haspopup=\"dialog\" and aria-expanded.\n- Give the popover a PopoverTitle, visually hidden if the design has no heading, so the dialog has a name.\n\n## Usage\n\n```tsx\nimport { Popover, PopoverTrigger, PopoverContent } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `Popover`, `PopoverAnchor`, `PopoverClose`, `PopoverContent`, `PopoverDescription`, `PopoverHeader`, `PopoverPortal`, `PopoverTitle`, `PopoverTrigger`\n\n**Types:** `PopoverContentProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/popover.json` (`popoverContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `widths` | `reading`, `content` | `reading` |\n\n**Slots:** `popover`, `popover-trigger`, `popover-anchor`, `popover-portal`, `popover-positioner`, `popover-content`, `popover-close`, `popover-header`, `popover-title`, `popover-description`\n\n**States:** `closed`, `open`, `starting`, `ending`\n\n**Visual archetype:** Triggers — Controls whose primary job is to open another surface.; Overlay surfaces — Floating material above the page or current surface.; Static content surfaces — In-flow containers and content surfaces that do not inherently manipulate state.; Action controls — Momentary controls that perform an action now.\n\n## Related components\n\n- [Tooltip](/components/tooltip)\n- [Hover Card](/components/hover-card)\n- [Dialog](/components/dialog)\n",
    "related": [
     "tooltip",
     "hover-card",
@@ -7768,7 +7896,6 @@
    "stories": {
     "file": "packages/ui-react/src/components/popover/popover.stories.tsx",
     "names": [
-     "Playground",
      "Sides",
      "Themes",
      "FocusVisible",
@@ -7778,7 +7905,7 @@
      "Endpoints",
      "ContractMetadata"
     ],
-    "source": "import { popoverContract, themes } from '@atom63/ui-foundation'\nimport {\n  Button,\n  Popover,\n  PopoverAnchor,\n  PopoverClose,\n  PopoverContent,\n  PopoverDescription,\n  PopoverHeader,\n  PopoverTitle,\n  PopoverTrigger,\n  PortalContainerProvider,\n  UIProvider,\n} from '@atom63/ui-react'\nimport '@atom63/ui-react/styles.css'\nimport type { Meta, StoryObj } from '@storybook/react-vite'\nimport { type CSSProperties, type ComponentProps, type ReactNode, useState } from 'react'\n\nconst meta = {\n  title: 'UI React/Popover',\n  component: Popover,\n  decorators: [\n    Story => (\n      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 24, padding: 64 }}>\n        <Story />\n      </div>\n    ),\n  ],\n} satisfies Meta<typeof Popover>\n\nexport default meta\ntype Story = StoryObj<typeof meta>\n\nexport const Playground: Story = {\n  render: () => (\n    <Popover>\n      <PopoverTrigger render={<Button variant=\"outline\">Open popover</Button>} />\n      <PopoverContent align=\"start\">\n        <PopoverHeader>\n          <PopoverTitle>Share link</PopoverTitle>\n          <PopoverDescription>Anyone with the link can view.</PopoverDescription>\n        </PopoverHeader>\n        <PopoverClose\n          render={\n            <Button size=\"sm\" variant=\"primary\">\n              Done\n            </Button>\n          }\n        />\n      </PopoverContent>\n    </Popover>\n  ),\n}\n\nconst SIDES = ['top', 'right', 'bottom', 'left'] as const\n\nexport const Sides: Story = {\n  render: () => (\n    <>\n      {SIDES.map(side => (\n        <Popover key={side}>\n          <PopoverTrigger render={<Button variant=\"outline\">{side}</Button>} />\n          <PopoverContent side={side}>\n            <PopoverTitle>Popover on {side}</PopoverTitle>\n          </PopoverContent>\n        </Popover>\n      ))}\n    </>\n  ),\n}\n\n/*\n * A labelled cell that holds one OPEN popover. The popup portals into the cell\n * and the cell reserves room below the trigger, so several open popovers share\n * one capture without covering each other (it keeps its side even when the cell\n * runs past the viewport, at its full height: otherwise a cell low on the page\n * flips its popover up over the cell above, or clips it to the viewport). `side` and `children` let a cell show\n * another placement or content.\n */\nfunction ReviewCell({\n  children,\n  height = 200,\n  label,\n  side = 'bottom',\n  triggerLabel = 'Open',\n}: {\n  children?: ReactNode\n  height?: number\n  label: string\n  side?: ComponentProps<typeof PopoverContent>['side']\n  triggerLabel?: string\n}) {\n  const [node, setNode] = useState<HTMLElement | null>(null)\n  return (\n    <div\n      ref={setNode}\n      style={{\n        alignItems: 'flex-start',\n        background: 'var(--a63-surface-panel)',\n        borderRadius: 'var(--a63-surface-radius, var(--radius-lg))',\n        color: 'var(--a63-text-primary)',\n        display: 'flex',\n        flexWrap: 'wrap',\n        gap: 12,\n        minBlockSize: height,\n        padding: '0.75rem',\n        position: 'relative',\n      }}\n    >\n      <span style={{ fontSize: 12, color: 'var(--a63-text-secondary)', width: 96 }}>{label}</span>\n      {node ? (\n        <PortalContainerProvider container={node}>\n          <Popover defaultOpen modal={false}>\n            <PopoverTrigger render={<Button variant=\"outline\">{triggerLabel}</Button>} />\n            <PopoverContent\n              align=\"start\"\n              collisionAvoidance={{ side: 'none' }}\n              style={{ maxHeight: 'none' }}\n              initialFocus={false}\n              side={side}\n            >\n              {children ?? <ShareContent />}\n            </PopoverContent>\n          </Popover>\n        </PortalContainerProvider>\n      ) : null}\n    </div>\n  )\n}\n\nfunction ShareContent() {\n  return (\n    <>\n      <PopoverHeader>\n        <PopoverTitle>Share link</PopoverTitle>\n        <PopoverDescription>Anyone with the link can view.</PopoverDescription>\n      </PopoverHeader>\n      <PopoverClose\n        render={\n          <Button size=\"sm\" variant=\"primary\">\n            Done\n          </Button>\n        }\n      />\n    </>\n  )\n}\n\nconst reviewGrid: CSSProperties = {\n  display: 'grid',\n  gap: 12,\n  gridTemplateColumns: 'minmax(0, 1fr)',\n  inlineSize: '24rem',\n  maxInlineSize: '100%',\n}\n\n/* The open popover across all four themes x light/dark, each in its own cell. */\nexport const Themes: Story = {\n  render: () => (\n    <div style={reviewGrid}>\n      {themes.map(theme =>\n        (['light', 'dark'] as const).map(mode => (\n          <UIProvider key={`${theme}-${mode}`} mode={mode} theme={theme}>\n            <ReviewCell label={`${theme} / ${mode}`} />\n          </UIProvider>\n        ))\n      )}\n    </div>\n  ),\n}\n\n/* Keyboard focus on the popup's Done button, beside a popover at rest. */\nexport const FocusVisible: Story = {\n  render: () => (\n    <div style={reviewGrid}>\n      <ReviewCell label=\"at rest\" />\n      <ReviewCell label=\"focused\">\n        <PopoverHeader>\n          <PopoverTitle>Share link</PopoverTitle>\n          <PopoverDescription>Anyone with the link can view.</PopoverDescription>\n        </PopoverHeader>\n        <PopoverClose\n          render={\n            <Button data-focus-target=\"\" size=\"sm\" variant=\"primary\">\n              Done\n            </Button>\n          }\n        />\n      </ReviewCell>\n    </div>\n  ),\n  parameters: { visualState: { focusVisible: '[data-focus-target]' } },\n}\n\n/* A popup positioned against a PopoverAnchor (the field) instead of its trigger\n   (the icon button beside it). */\nexport const CustomAnchor: Story = {\n  render: () => {\n    const [node, setNode] = useState<HTMLElement | null>(null)\n    return (\n      <div ref={setNode} style={{ minBlockSize: 220, position: 'relative' }}>\n        {node ? (\n          <PortalContainerProvider container={node}>\n            <Popover defaultOpen modal={false}>\n              <div style={{ alignItems: 'center', display: 'flex', flexWrap: 'wrap', gap: 8 }}>\n                <PopoverAnchor\n                  style={{\n                    border: 'var(--a63-control-border-width) solid var(--a63-border-subtle)',\n                    borderRadius: 'var(--radius-md)',\n                    color: 'var(--a63-text-secondary)',\n                    inlineSize: 240,\n                    padding: '0.5rem 0.75rem',\n                  }}\n                >\n                  atom63.example/share/q3\n                </PopoverAnchor>\n                <PopoverTrigger render={<Button variant=\"outline\">Share</Button>} />\n              </div>\n              <PopoverContent\n                align=\"start\"\n                collisionAvoidance={{ side: 'none' }}\n                style={{ maxHeight: 'none' }}\n                initialFocus={false}\n              >\n                <ShareContent />\n              </PopoverContent>\n            </Popover>\n          </PortalContainerProvider>\n        ) : null}\n      </div>\n    )\n  },\n}\n\n/* Right-to-left on the inline-end side (the left edge here), with an unbroken\n   URL that wraps inside the panel instead of running out of it. */\nexport const RightToLeft: Story = {\n  render: () => (\n    <UIProvider dir=\"rtl\" lang=\"ar\" style={{ inlineSize: '100%' }}>\n      <ReviewCell height={220} label=\"rtl / ar\" side=\"inline-end\" triggerLabel=\"مشاركة\">\n        <PopoverHeader>\n          <PopoverTitle>مشاركة الرابط</PopoverTitle>\n          <PopoverDescription>\n            https://atom63.example/projects/quarterly-review/attachments/very-long-file-name.pdf\n          </PopoverDescription>\n        </PopoverHeader>\n        <PopoverClose\n          render={\n            <Button size=\"sm\" variant=\"primary\">\n              تم\n            </Button>\n          }\n        />\n      </ReviewCell>\n    </UIProvider>\n  ),\n}\n\n/* At phone width on touch, with the trigger at the inline end: the popup stays\n   on screen. */\nexport const OpenPhone: Story = {\n  render: () => {\n    const [node, setNode] = useState<HTMLElement | null>(null)\n    return (\n      <UIProvider designLanguage=\"ios\" input=\"touch\" style={{ inlineSize: '100%' }}>\n        <div\n          ref={setNode}\n          style={{\n            display: 'flex',\n            flexWrap: 'wrap',\n            justifyContent: 'flex-end',\n            minBlockSize: 240,\n            position: 'relative',\n          }}\n        >\n          {node ? (\n            <PortalContainerProvider container={node}>\n              <Popover defaultOpen modal={false}>\n                <PopoverTrigger render={<Button variant=\"outline\">Share</Button>} />\n                <PopoverContent align=\"end\" collisionPadding={16} initialFocus={false}>\n                  <ShareContent />\n                </PopoverContent>\n              </Popover>\n            </PortalContainerProvider>\n          ) : null}\n        </div>\n      </UIProvider>\n    )\n  },\n}\n\nexport const Endpoints: Story = {\n  render: () => (\n    <div\n      style={{\n        display: 'grid',\n        gridTemplateColumns: 'minmax(0, 1fr)',\n        gap: 12,\n        inlineSize: '100%',\n      }}\n    >\n      <UIProvider designLanguage=\"web\" input=\"pointer\">\n        <EndpointPopover label=\"Web\" />\n      </UIProvider>\n      <UIProvider designLanguage=\"ios\" input=\"touch\">\n        <EndpointPopover label=\"iOS touch\" />\n      </UIProvider>\n      <UIProvider density=\"compact\" designLanguage=\"web\" input=\"pointer\">\n        <EndpointPopover label=\"Compact extension\" />\n      </UIProvider>\n    </div>\n  ),\n}\n\nexport const ContractMetadata: Story = {\n  render: () => (\n    <pre style={{ fontSize: 12, margin: 0, whiteSpace: 'pre-wrap' }}>\n      {JSON.stringify(popoverContract, null, 2)}\n    </pre>\n  ),\n}\n\nfunction EndpointPopover({ label }: { label: string }) {\n  return <ReviewCell label={label} />\n}\n"
+    "source": "import { type PopoverWidth, popoverContract, popoverWidths, themes } from '@atom63/ui-foundation'\nimport {\n  Button,\n  Popover,\n  PopoverAnchor,\n  PopoverClose,\n  PopoverContent,\n  PopoverDescription,\n  PopoverHeader,\n  PopoverTitle,\n  PopoverTrigger,\n  PortalContainerProvider,\n  UIProvider,\n} from '@atom63/ui-react'\nimport '@atom63/ui-react/styles.css'\nimport type { Meta, StoryObj } from '@storybook/react-vite'\nimport { type CSSProperties, type ComponentProps, type ReactNode, useState } from 'react'\n\nconst meta = {\n  title: 'UI React/Popover',\n  component: Popover,\n  decorators: [\n    Story => (\n      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 24, padding: 64 }}>\n        <Story />\n      </div>\n    ),\n  ],\n} satisfies Meta<typeof Popover>\n\nexport default meta\ntype Story = StoryObj<typeof meta>\n\nexport const Playground: StoryObj<Meta<{ width?: PopoverWidth }>> = {\n  args: { width: popoverContract.defaultWidth },\n  argTypes: { width: { control: 'inline-radio', options: popoverWidths } },\n  render: ({ width }) => (\n    <Popover>\n      <PopoverTrigger render={<Button variant=\"outline\">Open popover</Button>} />\n      <PopoverContent align=\"start\" width={width}>\n        <PopoverHeader>\n          <PopoverTitle>Share link</PopoverTitle>\n          <PopoverDescription>Anyone with the link can view.</PopoverDescription>\n        </PopoverHeader>\n        <PopoverClose\n          render={\n            <Button size=\"sm\" variant=\"primary\">\n              Done\n            </Button>\n          }\n        />\n      </PopoverContent>\n    </Popover>\n  ),\n}\n\nconst SIDES = ['top', 'right', 'bottom', 'left'] as const\n\nexport const Sides: Story = {\n  render: () => (\n    <>\n      {SIDES.map(side => (\n        <Popover key={side}>\n          <PopoverTrigger render={<Button variant=\"outline\">{side}</Button>} />\n          <PopoverContent side={side}>\n            <PopoverTitle>Popover on {side}</PopoverTitle>\n          </PopoverContent>\n        </Popover>\n      ))}\n    </>\n  ),\n}\n\n/*\n * A labelled cell that holds one OPEN popover. The popup portals into the cell\n * and the cell reserves room below the trigger, so several open popovers share\n * one capture without covering each other (it keeps its side even when the cell\n * runs past the viewport, at its full height: otherwise a cell low on the page\n * flips its popover up over the cell above, or clips it to the viewport). `side` and `children` let a cell show\n * another placement or content.\n */\nfunction ReviewCell({\n  children,\n  height = 200,\n  label,\n  side = 'bottom',\n  triggerLabel = 'Open',\n}: {\n  children?: ReactNode\n  height?: number\n  label: string\n  side?: ComponentProps<typeof PopoverContent>['side']\n  triggerLabel?: string\n}) {\n  const [node, setNode] = useState<HTMLElement | null>(null)\n  return (\n    <div\n      ref={setNode}\n      style={{\n        alignItems: 'flex-start',\n        background: 'var(--a63-surface-panel)',\n        borderRadius: 'var(--a63-surface-radius, var(--radius-lg))',\n        color: 'var(--a63-text-primary)',\n        display: 'flex',\n        flexWrap: 'wrap',\n        gap: 12,\n        minBlockSize: height,\n        padding: '0.75rem',\n        position: 'relative',\n      }}\n    >\n      <span style={{ fontSize: 12, color: 'var(--a63-text-secondary)', width: 96 }}>{label}</span>\n      {node ? (\n        <PortalContainerProvider container={node}>\n          <Popover defaultOpen modal={false}>\n            <PopoverTrigger render={<Button variant=\"outline\">{triggerLabel}</Button>} />\n            <PopoverContent\n              align=\"start\"\n              collisionAvoidance={{ side: 'none' }}\n              style={{ maxHeight: 'none' }}\n              initialFocus={false}\n              side={side}\n            >\n              {children ?? <ShareContent />}\n            </PopoverContent>\n          </Popover>\n        </PortalContainerProvider>\n      ) : null}\n    </div>\n  )\n}\n\nfunction ShareContent() {\n  return (\n    <>\n      <PopoverHeader>\n        <PopoverTitle>Share link</PopoverTitle>\n        <PopoverDescription>Anyone with the link can view.</PopoverDescription>\n      </PopoverHeader>\n      <PopoverClose\n        render={\n          <Button size=\"sm\" variant=\"primary\">\n            Done\n          </Button>\n        }\n      />\n    </>\n  )\n}\n\nconst reviewGrid: CSSProperties = {\n  display: 'grid',\n  gap: 12,\n  gridTemplateColumns: 'minmax(0, 1fr)',\n  inlineSize: '24rem',\n  maxInlineSize: '100%',\n}\n\n/* The open popover across all four themes x light/dark, each in its own cell. */\nexport const Themes: Story = {\n  render: () => (\n    <div style={reviewGrid}>\n      {themes.map(theme =>\n        (['light', 'dark'] as const).map(mode => (\n          <UIProvider key={`${theme}-${mode}`} mode={mode} theme={theme}>\n            <ReviewCell label={`${theme} / ${mode}`} />\n          </UIProvider>\n        ))\n      )}\n    </div>\n  ),\n}\n\n/* Keyboard focus on the popup's Done button, beside a popover at rest. */\nexport const FocusVisible: Story = {\n  render: () => (\n    <div style={reviewGrid}>\n      <ReviewCell label=\"at rest\" />\n      <ReviewCell label=\"focused\">\n        <PopoverHeader>\n          <PopoverTitle>Share link</PopoverTitle>\n          <PopoverDescription>Anyone with the link can view.</PopoverDescription>\n        </PopoverHeader>\n        <PopoverClose\n          render={\n            <Button data-focus-target=\"\" size=\"sm\" variant=\"primary\">\n              Done\n            </Button>\n          }\n        />\n      </ReviewCell>\n    </div>\n  ),\n  parameters: { visualState: { focusVisible: '[data-focus-target]' } },\n}\n\n/* A popup positioned against a PopoverAnchor (the field) instead of its trigger\n   (the icon button beside it). */\nexport const CustomAnchor: Story = {\n  render: () => {\n    const [node, setNode] = useState<HTMLElement | null>(null)\n    return (\n      <div ref={setNode} style={{ minBlockSize: 220, position: 'relative' }}>\n        {node ? (\n          <PortalContainerProvider container={node}>\n            <Popover defaultOpen modal={false}>\n              <div style={{ alignItems: 'center', display: 'flex', flexWrap: 'wrap', gap: 8 }}>\n                <PopoverAnchor\n                  style={{\n                    border: 'var(--a63-control-border-width) solid var(--a63-border-subtle)',\n                    borderRadius: 'var(--radius-md)',\n                    color: 'var(--a63-text-secondary)',\n                    inlineSize: 240,\n                    padding: '0.5rem 0.75rem',\n                  }}\n                >\n                  atom63.example/share/q3\n                </PopoverAnchor>\n                <PopoverTrigger render={<Button variant=\"outline\">Share</Button>} />\n              </div>\n              <PopoverContent\n                align=\"start\"\n                collisionAvoidance={{ side: 'none' }}\n                style={{ maxHeight: 'none' }}\n                initialFocus={false}\n              >\n                <ShareContent />\n              </PopoverContent>\n            </Popover>\n          </PortalContainerProvider>\n        ) : null}\n      </div>\n    )\n  },\n}\n\n/* Right-to-left on the inline-end side (the left edge here), with an unbroken\n   URL that wraps inside the panel instead of running out of it. */\nexport const RightToLeft: Story = {\n  render: () => (\n    <UIProvider dir=\"rtl\" lang=\"ar\" style={{ inlineSize: '100%' }}>\n      <ReviewCell height={220} label=\"rtl / ar\" side=\"inline-end\" triggerLabel=\"مشاركة\">\n        <PopoverHeader>\n          <PopoverTitle>مشاركة الرابط</PopoverTitle>\n          <PopoverDescription>\n            https://atom63.example/projects/quarterly-review/attachments/very-long-file-name.pdf\n          </PopoverDescription>\n        </PopoverHeader>\n        <PopoverClose\n          render={\n            <Button size=\"sm\" variant=\"primary\">\n              تم\n            </Button>\n          }\n        />\n      </ReviewCell>\n    </UIProvider>\n  ),\n}\n\n/* At phone width on touch, with the trigger at the inline end: the popup stays\n   on screen. */\nexport const OpenPhone: Story = {\n  render: () => {\n    const [node, setNode] = useState<HTMLElement | null>(null)\n    return (\n      <UIProvider designLanguage=\"ios\" input=\"touch\" style={{ inlineSize: '100%' }}>\n        <div\n          ref={setNode}\n          style={{\n            display: 'flex',\n            flexWrap: 'wrap',\n            justifyContent: 'flex-end',\n            minBlockSize: 240,\n            position: 'relative',\n          }}\n        >\n          {node ? (\n            <PortalContainerProvider container={node}>\n              <Popover defaultOpen modal={false}>\n                <PopoverTrigger render={<Button variant=\"outline\">Share</Button>} />\n                <PopoverContent align=\"end\" collisionPadding={16} initialFocus={false}>\n                  <ShareContent />\n                </PopoverContent>\n              </Popover>\n            </PortalContainerProvider>\n          ) : null}\n        </div>\n      </UIProvider>\n    )\n  },\n}\n\nexport const Endpoints: Story = {\n  render: () => (\n    <div\n      style={{\n        display: 'grid',\n        gridTemplateColumns: 'minmax(0, 1fr)',\n        gap: 12,\n        inlineSize: '100%',\n      }}\n    >\n      <UIProvider designLanguage=\"web\" input=\"pointer\">\n        <EndpointPopover label=\"Web\" />\n      </UIProvider>\n      <UIProvider designLanguage=\"ios\" input=\"touch\">\n        <EndpointPopover label=\"iOS touch\" />\n      </UIProvider>\n      <UIProvider density=\"compact\" designLanguage=\"web\" input=\"pointer\">\n        <EndpointPopover label=\"Compact extension\" />\n      </UIProvider>\n    </div>\n  ),\n}\n\nexport const ContractMetadata: Story = {\n  render: () => (\n    <pre style={{ fontSize: 12, margin: 0, whiteSpace: 'pre-wrap' }}>\n      {JSON.stringify(popoverContract, null, 2)}\n    </pre>\n  ),\n}\n\nfunction EndpointPopover({ label }: { label: string }) {\n  return <ReviewCell label={label} />\n}\n"
    },
    "summary": "Popover anchors non-modal interactive content to a trigger or custom anchor.",
    "usage": "Use it when focus may remain in the surrounding page; use Dialog when the task must be modal. PopoverContent takes side (top, right, bottom, left, inline-start, inline-end; default bottom), align (default center), sideOffset (default 4), alignOffset, collisionPadding and portalContainer. It positions against its trigger, or against a PopoverAnchor placed inside the same Popover, or against an element passed as anchor.",

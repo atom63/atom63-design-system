@@ -1098,6 +1098,48 @@
         }
       }
     },
+    "date-picker": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "composes": "select",
+          "check": "packages/styles/src/recipe-cells/select.browser.test.ts › Select golden cells match Chromium"
+        },
+        "outcomes": {
+          "opens-on-the-chosen-month": "tested",
+          "choosing-a-day-sets-the-date-and-closes": "tested",
+          "range-closes-after-both-ends": "tested",
+          "shows-the-date-in-the-locale": "tested",
+          "escape-closes-and-keeps-the-date": "tested",
+          "disabled-does-not-open": "tested",
+          "exposes-invalid": "tested",
+          "names-the-field-and-its-date": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "passed",
+          "composes": "select",
+          "check": "atom63/atom63-rust: crates/atom63-design/tests/golden.rs › every_recipe_reaches_its_golden_cells",
+          "commit": "3979e88",
+          "values": 18720
+        },
+        "outcomes": {
+          "opens-on-the-chosen-month": "untested",
+          "choosing-a-day-sets-the-date-and-closes": "untested",
+          "range-closes-after-both-ends": "untested",
+          "shows-the-date-in-the-locale": "untested",
+          "escape-closes-and-keeps-the-date": "untested",
+          "disabled-does-not-open": "untested",
+          "exposes-invalid": "untested",
+          "names-the-field-and-its-date": "untested"
+        }
+      }
+    },
     "destination-link": {
       "react": {
         "role": "product",
