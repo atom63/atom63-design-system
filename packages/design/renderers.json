@@ -19,6 +19,10 @@
           "file": "packages/styles/src/recipe-cells/frame.browser.test.ts",
           "name": "Frame golden cells match Chromium"
         },
+        "panel-setting-button": {
+          "file": "packages/styles/src/recipe-cells/panel-setting-button.browser.test.ts",
+          "name": "PanelSettingButton golden cells match Chromium"
+        },
         "pagination": {
           "file": "packages/styles/src/recipe-cells/pagination.browser.test.ts",
           "name": "Pagination golden cells match Chromium"

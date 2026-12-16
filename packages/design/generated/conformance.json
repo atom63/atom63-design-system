@@ -2062,6 +2062,11 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "composes": "button",
+          "check": "packages/styles/src/recipe-cells/panel-setting-button.browser.test.ts › PanelSettingButton golden cells match Chromium"
+        },
         "outcomes": {
           "exposes-its-setting": "tested",
           "reports-presses": "tested"
@@ -2070,6 +2075,10 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing",
+          "composes": "button"
+        },
         "outcomes": {
           "exposes-its-setting": "untested",
           "reports-presses": "untested"

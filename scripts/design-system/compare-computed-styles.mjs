@@ -3192,6 +3192,37 @@ const COMPONENTS = {
     },
   },
 
+  'panel-setting-button': {
+    contract: 'packages/ui-foundation/contracts/components/panel-setting-button.json',
+    markup({ on, state }) {
+      return `<button type="button" class="a63-Button a63-PanelSettingButton" data-slot="button" data-variant="outline" data-size="md" ${on ? 'data-active=""' : ''} ${state === 'disabled' ? 'disabled' : ''} style="width:120px"><span class="a63-Button-label" data-slot="button-label"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"></svg><span class="a63-PanelSettingButton-label" data-slot="panel-setting-button-label">Wi-Fi</span></span></button>`
+    },
+    parts: [
+      ['.a63-PanelSettingButton', null],
+      ['.a63-PanelSettingButton', '::before'],
+      ['.a63-PanelSettingButton', '::after'],
+      ['.a63-Button-label', null],
+      ['.a63-Button-label > svg', null],
+      ['.a63-PanelSettingButton-label', null],
+    ],
+    target: '.a63-PanelSettingButton',
+    forced: {
+      hover: ['hover'],
+      pressed: ['hover', 'active'],
+      'focus-visible': ['focus', 'focus-visible'],
+    },
+    /** Off and on, at rest, hovered, pressed, focused and disabled; in every look. */
+    cases() {
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks)
+        for (const on of [false, true])
+          for (const state of ['rest', 'hover', 'pressed', 'focus-visible', 'disabled'])
+            out.push({ on, state, ...look })
+      return out
+    },
+  },
+
   toolbar: {
     contract: 'packages/ui-foundation/contracts/components/toolbar.json',
     markup({ orientation }) {
