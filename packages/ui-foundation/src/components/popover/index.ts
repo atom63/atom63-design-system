@@ -4,10 +4,12 @@ export {
   popoverSlots,
   popoverStates,
   popoverVisualArchetypes,
+  popoverWidths,
 } from './popover-contract'
 export type {
   PopoverContract,
   PopoverSlot,
   PopoverState,
   PopoverVisualArchetype,
+  PopoverWidth,
 } from './popover-contract'
