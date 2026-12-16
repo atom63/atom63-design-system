@@ -2481,6 +2481,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/scrollable-list.browser.test.ts › ScrollableList golden cells match Chromium"
+        },
         "outcomes": {
           "shows-controls-only-where-there-is-more": "tested",
           "scrolls-the-right-way-in-rtl": "tested",
@@ -2492,6 +2496,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "shows-controls-only-where-there-is-more": "untested",
           "scrolls-the-right-way-in-rtl": "untested",

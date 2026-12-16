@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/recipe.schema.json",
   "component": "chart",
-  "description": "How a Chart looks in each size and layout: the figure in primary text in the control face, its plot as tall as the size gives (15rem at md, 10rem at sm) and rounded to the control radius; the legend in secondary text and both axes in tertiary text, all at the extra-small control size. The grid lines are subtle hairlines and the baseline and the current category's guide are control-border hairlines; the current category's band is the muted surface. Each series paints in its chart colour (--chart-color, which native.css maps from the series' data-color to --a63-chart-1..5): bars filled, lines 2px strokes (3px in the legend swatch), an area a light tone fill under its line (the stronger edge tone when stacked), the current point a dot of the series colour ringed in the panel surface. The tooltip is the overlay surface (its border, radius, fill and shadow) in primary text at the extra-small control size, its title and labels secondary, the title and values at the medium weight; the empty message is secondary text at the small type size. A focused plot draws the focus ring one step outside it. The web renderer prints it as the rules of chart.css; chart.native.css holds the layout (the legend row, the lines' round joins and caps, the axis grid, the absolutely placed marks, dot and tooltip, the empty overlay), the series colour mapping, the screen-reader-only table, the tooltip's entrance, reduced motion and forced colours.",
+  "description": "How a Chart looks in each size and layout: the figure in primary text in the control face, its plot as tall as the size gives (15rem at md, 10rem at sm) and rounded to the control radius; the legend in secondary text and both axes in tertiary text, all at the extra-small control size. The grid lines are subtle hairlines and the baseline and the current category's guide are control-border hairlines; the current category's band is the muted surface. Each series paints in its chart colour (--chart-color, which native.css maps from the series' data-color to --a63-chart-1..5): bars filled, lines 2px round-capped strokes (3px in the legend swatch), an area a light tone fill under its line (the stronger edge tone when stacked), the current point a dot of the series colour ringed in the panel surface. The tooltip is the overlay surface (its border, radius, fill and shadow) in primary text at the extra-small control size, its title and labels secondary, the title and values at the medium weight; the empty message is secondary text at the small type size. A focused plot draws the focus ring one step outside it. The web renderer prints it as the rules of chart.css; chart.native.css holds the layout (the legend row, the axis grid, the absolutely placed marks, dot and tooltip, the empty overlay), the series colour mapping, the screen-reader-only table, the tooltip's entrance, reduced motion and forced colours.",
   "axes": ["size", "layout"],
   "rules": [
     {
@@ -152,7 +152,7 @@
       }
     },
     {
-      "description": "A line is a 2px stroke in its series colour, with no fill.",
+      "description": "A line is a 2px stroke in its series colour, with round joins and caps and no fill.",
       "part": "line",
       "when": {},
       "properties": {
@@ -162,7 +162,13 @@
         "stroke": {
           "var": "--chart-color"
         },
-        "stroke-width": 2
+        "stroke-width": 2,
+        "stroke-linejoin": {
+          "keyword": "round"
+        },
+        "stroke-linecap": {
+          "keyword": "round"
+        }
       }
     },
     {

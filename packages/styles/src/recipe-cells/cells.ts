@@ -188,6 +188,19 @@ export type Drawn = {
   pseudos?: Record<string, { element: HTMLElement; pseudo: string }>
 }
 
+/** The parts of a binding that print their slots under a prefix of their own. */
+export type SlotBinding = {
+  slotPrefix: string
+  parts: Record<string, string | { slotPrefix?: string }>
+}
+
+/** The custom-property prefix of `part`'s slots. */
+function prefixOf(binding: string | SlotBinding, part: string): string {
+  if (typeof binding === 'string') return binding
+  const entry = binding.parts[part]
+  return (typeof entry === 'object' && entry.slotPrefix) || binding.slotPrefix
+}
+
 export type CellTable = {
   looks: string[]
   base: string
@@ -204,11 +217,13 @@ afterEach(async () => {
 /**
  * One test per look: draw every cell of `table` with `draw` (which reads the cell id: the axis
  * values in the recipe's order, then the states) and compare each value Chromium computes with
- * the table. `slotPrefix` is the binding's custom-property prefix of the slots.
+ * the table. `slotPrefix` is the binding's custom-property prefix of the slots, or the binding
+ * itself where a part sets another component's slots under that part's own `slotPrefix`
+ * (ScrollableList's chevron chip sets the Button's).
  */
 export function checkCells(
   table: CellTable,
-  slotPrefix: string,
+  slotPrefix: string | SlotBinding,
   draw: (id: string) => Promise<Drawn>,
   { atLeast }: { atLeast: number }
 ) {
@@ -233,7 +248,7 @@ export function checkCells(
             const pseudo = pseudos[part]
             const actual =
               kind === 'slot'
-                ? slotValue(probe, slotPrefix, name, expected)
+                ? slotValue(probe, prefixOf(slotPrefix, part), name, expected)
                 : pseudo
                   ? getComputedStyle(pseudo.element, pseudo.pseudo).getPropertyValue(name)
                   : propertyValue(element, name, expected)

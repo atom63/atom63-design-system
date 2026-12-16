@@ -95,11 +95,6 @@
   transform: scaleX(-1);
 }
 
-.a63-Chart-line {
-  stroke-linejoin: round;
-  stroke-linecap: round;
-}
-
 /* The active category's point on each line: a dot ringed in the surface colour. */
 .a63-Chart-dot {
   position: absolute;

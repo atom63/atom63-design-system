@@ -64,6 +64,8 @@
       },
       "line": {
         "property:fill": "none",
+        "property:stroke-linecap": "round",
+        "property:stroke-linejoin": "round",
         "property:stroke-width": "2"
       },
       "swatch-line": {

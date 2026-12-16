@@ -28,6 +28,11 @@
       "role": "A button that scrolls towards the start or the end, shown only while there is more that way.",
       "presence": "state",
       "states": ["can-scroll-start", "can-scroll-end"]
+    },
+    "control-button": {
+      "role": "The control's round Button chip, frosted glass over the row.",
+      "presence": "state",
+      "states": ["can-scroll-start", "can-scroll-end"]
     }
   },
   "states": {

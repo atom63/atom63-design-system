@@ -297,13 +297,24 @@ const inlined = (rule, binding) =>
   rule.when.state === undefined &&
   rule.when.except === undefined
 
+/**
+ * The custom-property prefix of the slots a rule on `part` sets: the binding's, unless the part
+ * names its own `slotPrefix`. A part that is another component (ScrollableList's chevron is a
+ * Button) sets that component's slots, which its own recipe then draws from.
+ */
+export function slotPrefixOf(part, binding) {
+  const entry = binding.parts?.[part]
+  return (entry && typeof entry === 'object' && entry.slotPrefix) || binding.slotPrefix
+}
+
 /** One rule as CSS: its description, then the slots and the properties, each with its note. */
 function ruleCss(rule, binding) {
   const notes = rule.notes ?? {}
   const lines = []
+  const prefix = slotPrefixOf(rule.part ?? 'root', binding)
   for (const [slot, tree] of Object.entries(rule.slots ?? {})) {
     if (notes[slot]) lines.push(comment(notes[slot], '  ').trimEnd())
-    lines.push(`  ${binding.slotPrefix}${slot}: ${cssOf(tree)};`)
+    lines.push(`  ${prefix}${slot}: ${cssOf(tree)};`)
   }
   // A part the binding lists as `important` is painted by a sheet outside the cascade layers
   // (Sonner's), which a layered rule beats only with !important.

@@ -315,6 +315,10 @@
           "file": "packages/styles/src/recipe-cells/chart.browser.test.ts",
           "name": "Chart golden cells match Chromium"
         },
+        "scrollable-list": {
+          "file": "packages/styles/src/recipe-cells/scrollable-list.browser.test.ts",
+          "name": "ScrollableList golden cells match Chromium"
+        },
         "sidebar-nav-tree": {
           "file": "packages/styles/src/recipe-cells/sidebar-nav-tree.browser.test.ts",
           "name": "SidebarNavTree golden cells match Chromium"
