@@ -899,6 +899,49 @@
         }
       }
     },
+    "combobox": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/combobox.browser.test.ts › Combobox golden cells match Chromium"
+        },
+        "outcomes": {
+          "filters-as-you-type": "tested",
+          "says-when-nothing-matches": "tested",
+          "choosing-sets-the-value": "tested",
+          "chosen-items-carry-the-check": "tested",
+          "several-values-show-as-chips": "tested",
+          "chip-remove-takes-the-value-out": "tested",
+          "arrow-keys-move-the-highlight": "tested",
+          "escape-closes-and-keeps-the-value": "tested",
+          "disabled-takes-no-input": "tested",
+          "exposes-invalid": "tested",
+          "keeps-combobox-semantics": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing"
+        },
+        "outcomes": {
+          "filters-as-you-type": "untested",
+          "says-when-nothing-matches": "untested",
+          "choosing-sets-the-value": "untested",
+          "chosen-items-carry-the-check": "untested",
+          "several-values-show-as-chips": "untested",
+          "chip-remove-takes-the-value-out": "untested",
+          "arrow-keys-move-the-highlight": "untested",
+          "escape-closes-and-keeps-the-value": "untested",
+          "disabled-takes-no-input": "untested",
+          "exposes-invalid": "untested",
+          "keeps-combobox-semantics": "untested"
+        }
+      }
+    },
     "command": {
       "react": {
         "role": "product",

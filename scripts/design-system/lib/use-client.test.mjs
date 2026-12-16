@@ -61,6 +61,31 @@ describe('use-client', () => {
     ])
   })
 
+  it('counts a module only client modules import as client, but not an entry or a declared one', () => {
+    const local = {
+      ...sources,
+      'src/menu.motion.ts': `export const MENU_MOTION = { duration: 0.2 }`,
+      'src/shared.motion.ts': `export const SHARED = { duration: 0.2 }`,
+    }
+    const imports = (...paths) => ({ imports: paths.map(path => ({ path })) })
+    const metafile = {
+      inputs: {
+        'src/menu.tsx': imports('src/menu.motion.ts', 'src/shared.motion.ts'),
+        'src/options.ts': imports('src/shared.motion.ts'),
+        'src/menu.motion.ts': imports(),
+        'src/shared.motion.ts': imports(),
+      },
+      outputs: {
+        'dist/menu.js': output(['src/menu.tsx', 'src/menu.motion.ts']),
+        'dist/theme.js': output(['src/menu.tsx', 'src/shared.motion.ts']),
+      },
+    }
+    const plan = planUseClient(metafile, file => local[file])
+    assert.deepEqual(plan.mark, ['dist/menu.js'])
+    assert.equal(plan.failures.length, 1)
+    assert.match(plan.failures[0], /src\/shared\.motion\.ts/)
+  })
+
   it('fails on a stale or wrong server-safe declaration', () => {
     const metafile = { outputs: { 'dist/menu.js': output(['src/menu.tsx']) } }
     const { failures } = planUseClient(metafile, read, {

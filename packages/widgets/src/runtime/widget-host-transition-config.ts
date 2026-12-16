@@ -1,7 +1,9 @@
-/** Shell + content size transition duration (seconds) for widget resize + crossfade. */
-export const WIDGET_HOST_SIZE_TRANSITION_DURATION = 0.32
+import { WIDGET_HOST_MOTION } from './component-motion/widget-host.generated'
 
-export const WIDGET_HOST_SIZE_TRANSITION_EASE = [0.5, 0, 0, 1] as const
+/** Shell + content size transition duration (seconds) for widget resize + crossfade. */
+export const WIDGET_HOST_SIZE_TRANSITION_DURATION = WIDGET_HOST_MOTION.resize.duration
+
+export const WIDGET_HOST_SIZE_TRANSITION_EASE = WIDGET_HOST_MOTION.resize.ease
 
 /** Blur amount for hosted content/title crossfades — masks reflow during shell resize. */
 export const WIDGET_HOST_CROSSFADE_BLUR = '6px'

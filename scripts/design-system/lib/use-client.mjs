@@ -11,6 +11,11 @@
  * client references on the server. Such modules must be declared in
  * `serverSafe`; any other mix is a failure, so a new client module cannot lose
  * its directive silently.
+ *
+ * A module without the directive that only client modules import (directly or
+ * through other such modules) counts as client: no server code can reach it
+ * except through a client boundary, so it may share a marked file. That covers
+ * private data a client component reads, such as its generated motion values.
  */
 
 // Modules without the directive that share a built file with client modules.
@@ -20,6 +25,7 @@
 // lightbox internals and the theme entry.
 export const serverSafeByPackage = {
   '@atom63/ui-react': [
+    'src/lib/component-motion/media-lightbox.generated.ts',
     'src/media/media-lightbox/direction.ts',
     'src/media/media-lightbox/labels.ts',
     'src/media/media-lightbox/motion.ts',
@@ -67,20 +73,51 @@ export const isBarrel = text =>
   text.replace(COMMENT, '$1').replace(REEXPORT, '').replace(TYPE_IMPORT, '').trim() === ''
 
 /**
- * @param {{ outputs: Record<string, { inputs: Record<string, unknown>, entryPoint?: string }> }} metafile
+ * @param {{ inputs?: Record<string, { imports?: { path: string }[] }>, outputs: Record<string, { inputs: Record<string, unknown>, entryPoint?: string }> }} metafile
  * @param {(file: string) => string} readSource source text by metafile input path
  * @param {{ serverSafe?: string[] }} [options]
  * @returns {{ mark: string[], unmarked: { output: string, client: string[], serverSafe: string[] }[], failures: string[] }}
  */
 export function planUseClient(metafile, readSource, { serverSafe = [] } = {}) {
   const declared = new Set(serverSafe)
+  const importers = new Map()
+  for (const [file, { imports = [] }] of Object.entries(metafile.inputs ?? {}))
+    for (const { path: imported } of imports) {
+      if (!importers.has(imported)) importers.set(imported, [])
+      importers.get(imported).push(file)
+    }
+  const entries = new Set(
+    Object.values(metafile.outputs).flatMap(({ entryPoint }) => (entryPoint ? [entryPoint] : []))
+  )
   const kinds = new Map()
-  const kind = file => {
+  const ownKind = file => {
     if (!kinds.has(file)) {
       const text = readSource(file)
       kinds.set(file, hasUseClient(text) ? 'client' : isBarrel(text) ? 'barrel' : 'server')
     }
     return kinds.get(file)
+  }
+  // Only client modules import it, it is no entry a consumer can import directly, and it is
+  // not declared server-safe (a declaration keeps a module server-side whoever imports it).
+  const reached = new Map()
+  const clientReached = (file, seen = new Set()) => {
+    if (reached.has(file)) return reached.get(file)
+    if (seen.has(file) || entries.has(file) || declared.has(file)) return false
+    seen.add(file)
+    const from = importers.get(file) ?? []
+    const result =
+      from.length > 0 &&
+      from.every(
+        importer =>
+          ownKind(importer) === 'client' ||
+          (ownKind(importer) === 'server' && clientReached(importer, seen))
+      )
+    reached.set(file, result)
+    return result
+  }
+  const kind = file => {
+    const own = ownKind(file)
+    return own === 'server' && clientReached(file) ? 'client' : own
   }
   const mark = []
   const unmarked = []

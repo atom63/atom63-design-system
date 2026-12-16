@@ -42,8 +42,12 @@ export interface UILabels {
   previousPageShort: string
   /** CarouselPrevious's hidden text. */
   previousSlide: string
+  /** ComboboxChip's remove button, from the chip's label when it is text. */
+  removeValue: (label?: string) => string
   /** CommandInput's name. */
   searchCommands: string
+  /** Combobox's trigger button. */
+  showOptions: string
   /** Autocomplete's trigger button. */
   showSuggestions: string
   /** Each CarouselDots button, from a zero-based index and the count. */
@@ -78,7 +82,9 @@ export const defaultUILabels: UILabels = {
   previousPage: 'Go to previous page',
   previousPageShort: 'Previous',
   previousSlide: 'Previous slide',
+  removeValue: label => (label ? `Remove ${label}` : 'Remove'),
   searchCommands: 'Search commands',
+  showOptions: 'Show options',
   showSuggestions: 'Show suggestions',
   slideOf: (index, count) => `Slide ${index + 1} of ${count}`,
   slides: 'Slides',

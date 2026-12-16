@@ -57,6 +57,8 @@ import { CheckboxGroup as CheckboxGroup_2 } from '@base-ui/react/checkbox-group'
 import { CheckboxIndicator } from '@atom63/ui-foundation';
 import { CheckboxSize } from '@atom63/ui-foundation';
 import { Collapsible as Collapsible_2 } from '@base-ui/react/collapsible';
+import { Combobox as ComboboxPrimitive } from '@base-ui/react/combobox';
+import { ComboboxSize } from '@atom63/ui-foundation';
 import { ComponentProps } from 'react';
 import { ComponentPropsWithoutRef } from 'react';
 import { ConnectedPanelAlign } from '@atom63/ui-foundation';
@@ -404,7 +406,7 @@ export const ATOM63_FLYOUT_TRANSITION_CSS: {
 export const ATOM63_MOTION_EASE: readonly [0.16, 1, 0.3, 1];
 
 // @public (undocumented)
-export const ATOM63_MOTION_EASE_CSS = "cubic-bezier(0.16, 1, 0.3, 1)";
+export const ATOM63_MOTION_EASE_CSS: "cubic-bezier(0.16, 1, 0.3, 1)";
 
 // @public (undocumented)
 export const ATOM63_OVERLAY_MOTION_DURATION_CSS = "var(--a63-motion-duration-overlay)";
@@ -1036,6 +1038,112 @@ export function colorCacheKey(imageUrl: string, sampleRegion: string): string;
 
 // @public (undocumented)
 export type ColorSampleRegion = 'bottom' | 'full' | 'top';
+
+// @public (undocumented)
+export const Combobox: typeof ComboboxPrimitive.Root;
+
+// @public
+export function ComboboxChip(input: ComboboxChipProps): React$1.ReactElement;
+
+// @public (undocumented)
+export interface ComboboxChipProps extends ComboboxPrimitive.Chip.Props {
+    removeProps?: ComboboxPrimitive.ChipRemove.Props;
+}
+
+// @public (undocumented)
+export function ComboboxChipRemove(input: ComboboxPrimitive.ChipRemove.Props): React$1.ReactElement;
+
+// @public
+export function ComboboxChips(input: ComboboxChipsProps): React$1.ReactElement;
+
+// @public
+export function ComboboxChipsInput(input: ComboboxPrimitive.Input.Props): React$1.ReactElement;
+
+// @public (undocumented)
+export interface ComboboxChipsProps extends ComboboxPrimitive.Chips.Props {
+    // (undocumented)
+    clearProps?: ComboboxPrimitive.Clear.Props;
+    invalid?: boolean;
+    showClear?: boolean;
+    // (undocumented)
+    size?: ComboboxSize;
+    // (undocumented)
+    triggerProps?: ComboboxPrimitive.Trigger.Props;
+}
+
+// @public (undocumented)
+export function ComboboxClear(input: ComboboxPrimitive.Clear.Props): React$1.ReactElement;
+
+// @public (undocumented)
+export const ComboboxCollection: typeof ComboboxPrimitive.Collection;
+
+// @public (undocumented)
+export function ComboboxEmpty(input: ComboboxPrimitive.Empty.Props): React$1.ReactElement;
+
+// @public (undocumented)
+export function ComboboxGroup(input: ComboboxPrimitive.Group.Props): React$1.ReactElement;
+
+// @public (undocumented)
+export function ComboboxGroupLabel(input: ComboboxPrimitive.GroupLabel.Props): React$1.ReactElement;
+
+// @public
+export function ComboboxInput(input: ComboboxInputProps): React$1.ReactElement;
+
+// @public (undocumented)
+export interface ComboboxInputProps extends Omit<ComboboxPrimitive.Input.Props, 'size'> {
+    // (undocumented)
+    clearProps?: ComboboxPrimitive.Clear.Props;
+    invalid?: boolean;
+    // (undocumented)
+    ref?: React$1.Ref<HTMLInputElement>;
+    showClear?: boolean;
+    // (undocumented)
+    size?: ComboboxSize;
+    // (undocumented)
+    triggerProps?: ComboboxPrimitive.Trigger.Props;
+}
+
+// @public
+export function ComboboxItem(input: ComboboxItemProps): React$1.ReactElement;
+
+// @public (undocumented)
+export interface ComboboxItemProps extends ComboboxPrimitive.Item.Props {
+    indicatorIcon?: React$1.ReactNode;
+}
+
+// @public (undocumented)
+export function ComboboxList(input: ComboboxPrimitive.List.Props): React$1.ReactElement;
+
+// @public (undocumented)
+export function ComboboxPopup(input: ComboboxPopupProps): React$1.ReactElement;
+
+// @public (undocumented)
+export interface ComboboxPopupProps extends ComboboxPrimitive.Popup.Props {
+    // (undocumented)
+    align?: ComboboxPrimitive.Positioner.Props['align'];
+    // (undocumented)
+    alignOffset?: ComboboxPrimitive.Positioner.Props['alignOffset'];
+    // (undocumented)
+    anchor?: ComboboxPrimitive.Positioner.Props['anchor'];
+    // (undocumented)
+    portalProps?: ComboboxPrimitive.Portal.Props;
+    // (undocumented)
+    side?: ComboboxPrimitive.Positioner.Props['side'];
+    // (undocumented)
+    sideOffset?: ComboboxPrimitive.Positioner.Props['sideOffset'];
+    tone?: MenuTone | MenuToneAlias;
+}
+
+export { ComboboxPrimitive }
+
+// @public (undocumented)
+export function ComboboxSeparator(input: ComboboxPrimitive.Separator.Props): React$1.ReactElement;
+
+// @public (undocumented)
+export function ComboboxTrigger(input: ComboboxPrimitive.Trigger.Props): React$1.ReactElement;
+
+// @public (undocumented)
+export const ComboboxValue: typeof ComboboxPrimitive.Value;
 
 // @public (undocumented)
 export function Command(input: React$1.ComponentProps<typeof AutocompletePrimitive.Root>): React$1.ReactElement;
@@ -3555,7 +3663,9 @@ export interface UILabels {
     previousPage: string;
     previousPageShort: string;
     previousSlide: string;
+    removeValue: (label?: string) => string;
     searchCommands: string;
+    showOptions: string;
     showSuggestions: string;
     slideOf: (index: number, count: number) => string;
     slides: string;
@@ -3597,6 +3707,9 @@ export function useCarousel(): CarouselContextProps;
 
 // @public (undocumented)
 export function useChatAutoScroll(containerRef: React$1.RefObject<HTMLElement | null>): ChatAutoScroll;
+
+// @public (undocumented)
+export const useComboboxFilter: typeof ComboboxPrimitive.useFilter;
 
 // @public
 export function useExtractColor(imageUrl: string, options?: UseExtractColorOptions): UseExtractColorReturn;
