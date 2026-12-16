@@ -3045,7 +3045,8 @@
         "required": true,
         "outcomes": {
           "truncates-or-scrolls": "tested",
-          "a-toggle-pauses-it": "tested"
+          "a-toggle-pauses-it": "tested",
+          "plays-once-then-settles": "tested"
         }
       },
       "rune": {
@@ -3053,7 +3054,8 @@
         "required": false,
         "outcomes": {
           "truncates-or-scrolls": "untested",
-          "a-toggle-pauses-it": "untested"
+          "a-toggle-pauses-it": "untested",
+          "plays-once-then-settles": "untested"
         }
       }
     },
@@ -3128,7 +3130,7 @@
         "role": "conformance",
         "required": false,
         "cells": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-design/tests/golden.rs › every_recipe_reaches_its_golden_cells",
           "commit": "3979e88",
           "values": 5050

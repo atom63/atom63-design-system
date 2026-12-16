@@ -11,6 +11,8 @@
  * reverse. See packages/styles/README.md (the mirror rule).
  */
 @layer theme, base, components, utilities, a63.tokens, a63.themes;
+@import './semantics.native.css' layer(a63.tokens);
+
 @layer a63.tokens {
   /* source: packages/design/tokens/semantics.resolver.json#/sets/base */
   :root {
@@ -87,6 +89,8 @@
     --a63-media-scrim: var(--color-black-70);
     /* On media — icons and text on controls that float over photos and video, whose colors are unknowable. */
     --a63-on-media-foreground: var(--color-white-100);
+    /* On media — secondary text (a caption's meta line, a count) on a scrim, veil or on-media surface. Draw it with mix-blend-mode: var(--a63-on-media-muted-blend): plus-lighter adds the light to the ground instead of mixing white with it, so the line keeps the picture's hue where opacity would turn it grey. It only ever brightens the ground, so it holds 7.3:1 even on black. Not for a bare label with --a63-on-media-shadow: the blend drops a dark shadow. */
+    --a63-on-media-muted-foreground: var(--color-white-60);
     /* On media — the backplate of a floating control, dark enough that its foreground reads over any picture. */
     --a63-on-media-surface: var(--color-black-60);
     /* On media — the backplate at rest for a primary control (play) and on hover for the others. */

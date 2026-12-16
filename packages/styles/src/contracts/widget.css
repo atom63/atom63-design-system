@@ -69,7 +69,8 @@
     /* Weather defaults preserve live condition color in the neutral theme. */
     --a63-weather-background-color: transparent;
     --a63-weather-foreground: white;
-    --a63-weather-muted-foreground: rgb(255 255 255 / 0.7);
+    /* Secondary text on the condition face, drawn with mix-blend-mode: var(--a63-weather-muted-blend). Plus-lighter adds 60% white to the sky instead of mixing 70% white into it, so the line keeps the condition's hue and reads no lower than the old grey on any tone. A theme that sets a dark --a63-weather-text-shadow or an opaque ink draws it with the normal blend and its own value. */
+    --a63-weather-muted-foreground: var(--color-white-60);
     --a63-weather-divider-color: rgb(255 255 255 / 0.2);
     --a63-weather-text-shadow: none;
     --a63-weather-border-color: transparent;
@@ -173,8 +174,8 @@
 
   /* source: packages/design/tokens/contracts/widget.resolver.json#/sets/05-data-weather-tone-clear-day */
   [data-weather-tone='clear-day'] {
-    --a63-weather-condition-start: oklch(0.746 0.16 232.661) /* --color-sky-400 */;
-    --a63-weather-condition-end: oklch(0.623 0.214 259.815) /* --color-blue-500 */;
+    --a63-weather-condition-start: oklch(0.5 0.134 242.749) /* --color-sky-700 */;
+    --a63-weather-condition-end: oklch(0.488 0.243 264.376) /* --color-blue-700 */;
   }
 
   /* source: packages/design/tokens/contracts/widget.resolver.json#/sets/06-data-weather-tone-clear-night */
@@ -185,8 +186,8 @@
 
   /* source: packages/design/tokens/contracts/widget.resolver.json#/sets/07-data-weather-tone-partly-cloudy-day */
   [data-weather-tone='partly-cloudy-day'] {
-    --a63-weather-condition-start: oklch(0.828 0.111 230.318) /* --color-sky-300 */;
-    --a63-weather-condition-end: oklch(0.707 0.165 254.624) /* --color-blue-400 */;
+    --a63-weather-condition-start: oklch(0.5 0.134 242.749) /* --color-sky-700 */;
+    --a63-weather-condition-end: oklch(0.446 0.043 257.281) /* --color-slate-600 */;
   }
 
   /* source: packages/design/tokens/contracts/widget.resolver.json#/sets/08-data-weather-tone-partly-cloudy-night */
@@ -197,38 +198,32 @@
 
   /* source: packages/design/tokens/contracts/widget.resolver.json#/sets/09-data-weather-tone-overcast */
   [data-weather-tone='overcast'] {
-    --a63-weather-condition-start: oklch(0.704 0.04 256.788) /* --color-slate-400 */;
-    --a63-weather-condition-end: oklch(0.554 0.046 257.417) /* --color-slate-500 */;
+    --a63-weather-condition-start: oklch(0.554 0.046 257.417) /* --color-slate-500 */;
+    --a63-weather-condition-end: oklch(0.446 0.043 257.281) /* --color-slate-600 */;
   }
 
   /* source: packages/design/tokens/contracts/widget.resolver.json#/sets/10-data-weather-tone-fog */
   [data-weather-tone='fog'] {
-    --a63-weather-condition-start: oklch(0.707 0.022 261.325) /* --color-gray-400 */;
-    --a63-weather-condition-end: oklch(0.551 0.027 264.364) /* --color-gray-500 */;
+    --a63-weather-condition-start: oklch(0.551 0.027 264.364) /* --color-gray-500 */;
+    --a63-weather-condition-end: oklch(0.446 0.03 256.802) /* --color-gray-600 */;
   }
 
   /* source: packages/design/tokens/contracts/widget.resolver.json#/sets/11-data-weather-tone-rain */
   [data-weather-tone='rain'] {
-    --a63-weather-condition-start: oklch(0.554 0.046 257.417) /* --color-slate-500 */;
-    --a63-weather-condition-end: oklch(0.546 0.245 262.881) /* --color-blue-600 */;
+    --a63-weather-condition-start: oklch(0.446 0.043 257.281) /* --color-slate-600 */;
+    --a63-weather-condition-end: oklch(0.424 0.199 265.638) /* --color-blue-800 */;
   }
 
   /* source: packages/design/tokens/contracts/widget.resolver.json#/sets/12-data-weather-tone-snow */
   [data-weather-tone='snow'] {
-    --a63-weather-condition-start: oklch(0.869 0.022 252.894) /* --color-slate-300 */;
-    --a63-weather-condition-end: oklch(0.809 0.105 251.813) /* --color-blue-300 */;
+    --a63-weather-condition-start: oklch(0.554 0.046 257.417) /* --color-slate-500 */;
+    --a63-weather-condition-end: oklch(0.52 0.105 223.128) /* --color-cyan-700 */;
   }
 
   /* source: packages/design/tokens/contracts/widget.resolver.json#/sets/13-data-weather-tone-storm */
   [data-weather-tone='storm'] {
     --a63-weather-condition-start: oklch(0.446 0.043 257.281) /* --color-slate-600 */;
     --a63-weather-condition-end: oklch(0.279 0.041 260.031) /* --color-slate-800 */;
-  }
-
-  /* source: packages/design/tokens/contracts/widget.resolver.json#/sets/14-where-light-data-a63-mode-light-data-weather-ton */
-  :where(.light, [data-a63-mode='light']) [data-weather-tone] {
-    --a63-weather-condition-mode-color: white;
-    --a63-weather-condition-color-strength: 82%;
   }
 
   /* source: packages/design/tokens/contracts/widget.resolver.json#/sets/15-where-dark-data-a63-mode-dark-data-weather-tone */

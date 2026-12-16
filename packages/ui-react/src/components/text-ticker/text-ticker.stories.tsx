@@ -15,7 +15,7 @@ const meta = {
   },
   argTypes: {
     variant: { control: 'inline-radio', options: ['truncate', 'marquee'] },
-    autoPlay: { control: 'boolean' },
+    autoPlay: { control: 'inline-radio', options: [false, true, 'once'] },
     marqueeSpeed: { control: { type: 'number', min: 4, max: 60 } },
     marqueeDelay: { control: { type: 'number', min: 0, max: 2000, step: 100 } },
   },
@@ -86,6 +86,28 @@ export const AutoPlay: Story = {
     await new Promise(resolve => setTimeout(resolve, 50))
     if (getComputedStyle(track).animationPlayState !== 'running') {
       throw new Error('Expected the marquee track to run again after resuming')
+    }
+  },
+}
+
+/* autoPlay="once" scrolls the text past one time, then settles back on the
+   truncated line with its ellipsis. Hover and focus still scroll it after. A
+   pass of five seconds or less needs no pause toggle (WCAG 2.2.2). */
+export const PlayOnce: Story = {
+  args: { autoPlay: 'once', marqueeSpeed: 2 },
+  render: args => frame(<TextTicker {...args} />),
+  play: async ({ canvasElement }) => {
+    const root = canvasElement.querySelector('.a63-TextTicker')
+    if (canvasElement.querySelector('button')) {
+      throw new Error('Expected no pause toggle on a pass of five seconds or less')
+    }
+    // Under reduced motion (the visual run sets it) the ticker stands still.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return
+    }
+    await new Promise(resolve => setTimeout(resolve, 2600))
+    if (!root || root.hasAttribute('data-autoplay')) {
+      throw new Error('Expected the ticker to settle after one pass')
     }
   },
 }

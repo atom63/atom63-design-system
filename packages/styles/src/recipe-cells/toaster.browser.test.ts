@@ -9,12 +9,13 @@ import { checkCells, host, type Drawn } from './cells'
 
 /**
  * A toast as the web binding draws a cell, in the markup Sonner renders: the host list, and in it
- * a toast with the variant's class, the tone as Sonner's data-type and the recipe's inline style
- * for the variant (as Toaster passes it to Sonner), holding an icon, the message and its
+ * a toast with the variant's class, the tone as Sonner's data-type, the status tint as its
+ * data-rich-colors and the recipe's inline style for the variant (as Toaster passes it to
+ * Sonner), holding an icon, the message and its
  * description, a cancel, an action and a close button. The toast holds a probe for its slots.
  */
 async function draw(id: string): Promise<Drawn> {
-  const [variant, tone] = id.split('/') as [keyof typeof toastRecipeStyle, string]
+  const [variant, tone, tint] = id.split('/') as [keyof typeof toastRecipeStyle, string, string]
   const element = (tag: string, attribute?: string) => {
     const made = document.createElement(tag)
     if (attribute) made.setAttribute(attribute, '')
@@ -25,6 +26,7 @@ async function draw(id: string): Promise<Drawn> {
   const toast = element('li', 'data-sonner-toast')
   toast.className = `a63-Toast a63-Toast--${variant}`
   toast.dataset.type = tone
+  if (tint === 'status') toast.dataset.richColors = 'true'
   Object.assign(toast.style, toastRecipeStyle[variant])
   const icon = element('div', 'data-icon')
   const content = element('div', 'data-content')

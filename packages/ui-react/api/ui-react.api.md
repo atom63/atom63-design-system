@@ -3510,7 +3510,7 @@ export function TextTicker(input: TextTickerProps): React$1.JSX.Element;
 export interface TextTickerProps extends Omit<ComponentProps<'span'>, 'children'> {
     // @deprecated (undocumented)
     animationType?: 'marquee';
-    autoPlay?: boolean;
+    autoPlay?: boolean | 'once';
     // (undocumented)
     children: ReactNode;
     // (undocumented)
@@ -3534,6 +3534,7 @@ export function Toaster(input: ToasterProps): React$1.ReactElement | null;
 
 // @public (undocumented)
 export interface ToasterProps extends ToasterProps_2 {
+    richColors?: boolean;
     statusLabels?: Partial<Record<ToastStatus, string>>;
     variant?: ToasterVariant;
 }

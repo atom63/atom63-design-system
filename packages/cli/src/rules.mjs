@@ -61,8 +61,8 @@ export const rules = [
   },
   {
     id: 'on-media-colors',
-    rule: 'Controls drawn over photos or video use the `--a63-on-media-*` and `--a63-media-*` tokens.',
-    why: 'Theme colors are meaningless on an unknown picture; these hold contrast on any image.',
+    rule: 'Controls drawn over photos or video use the `--a63-on-media-*` and `--a63-media-*` tokens. Draw secondary text there with `text-on-media-muted` (`--a63-on-media-muted-foreground` with `mix-blend-mode: var(--a63-on-media-muted-blend)`), not by lowering the opacity of white.',
+    why: "Theme colors are meaningless on an unknown picture; these hold contrast on any image. Opacity mixes white into the picture and turns it grey; plus-lighter adds light to it, so the line keeps the picture's hue and never reads darker than its ground.",
     unchecked:
       'whether a control sits over a picture is a layout fact the source does not show; it is left to review.',
   },

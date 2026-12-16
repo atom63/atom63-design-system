@@ -9,4 +9,6 @@
   /* No --a63-weather-shadow: the retro weather tile throws the same hard drop
         as every other retro widget, and the bevel edge lives on the rim. */
   --a63-weather-backdrop: none;
+  /* Normal blend: its hard dark text-shadow lifts the muted line, and plus-lighter would drop that shadow. */
+  --a63-weather-muted-blend: normal;
 }

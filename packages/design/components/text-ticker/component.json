@@ -49,7 +49,7 @@
         "drawn": "recipe"
       },
       "autoplay": {
-        "description": "The text scrolls on its own, with a pause toggle.",
+        "description": "The text scrolls on its own, with a pause toggle; with autoPlay=\"once\" it scrolls past one time and settles back on the truncated line.",
         "drawn": "recipe"
       },
       "reduced-motion": {
@@ -68,6 +68,11 @@
       "description": "With autoplay a named toggle pauses and resumes the scroll; a caller can take over pausing.",
       "states": ["autoplay", "reduced-motion"],
       "outcomes": ["a-toggle-pauses-it"]
+    },
+    "settle": {
+      "description": "With autoPlay=\"once\" the text scrolls past one time, then settles on the truncated line with no edge fade; a pass of five seconds or less draws no pause toggle.",
+      "states": ["autoplay", "overflowing"],
+      "outcomes": ["plays-once-then-settles"]
     }
   },
   "outcomes": {
@@ -115,6 +120,22 @@
           "renderer": "react",
           "file": "packages/ui-react/src/components/text-ticker/text-ticker.test.tsx",
           "name": "renders no toggle without autoPlay"
+        }
+      ]
+    },
+    "plays-once-then-settles": {
+      "kind": "shared",
+      "description": "A play-once marquee drops its autoplay state after one pass and rests as the truncated line; a pass longer than five seconds keeps the pause toggle.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/text-ticker/text-ticker.test.tsx",
+          "name": "plays once, then settles back on the truncated line"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/text-ticker/text-ticker.test.tsx",
+          "name": "keeps the pause toggle on a single pass longer than five seconds"
         }
       ]
     }

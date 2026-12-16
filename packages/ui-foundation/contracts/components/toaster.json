@@ -2,7 +2,7 @@
   "$schema": "../schema/component-intent.schema.json",
   "component": "toaster",
   "maturity": "stable",
-  "description": "`default` is a card on the overlay surface with the icon before the message; `inverse` is a compact pill in the inverse colours (dark on a light app, light on a dark one) with the icon after the message for a short status such as Scheduling message…. The tones are not a Toaster prop: each maps to the function that raises the toast, toast() for neutral and toast.info, toast.success, toast.warning, toast.error and toast.loading for the rest.",
+  "description": "`default` is a card on the overlay surface with the icon before the message; `inverse` is a compact pill in the inverse colours (dark on a light app, light on a dark one) with the icon after the message for a short status such as Scheduling message…. The tones are not a Toaster prop: each maps to the function that raises the toast, toast() for neutral and toast.info, toast.success, toast.warning, toast.error and toast.loading for the rest. A toned toast sits on the overlay fill like a neutral one, its icon in the status colour. The tints are not a Toaster prop either: `status` lays the status tint of the tone over the fill and the edge, for every toast with Sonner’s richColors on the Toaster or for one toast in its options.",
   "lists": {
     "variants": ["default", "inverse"],
     "states": ["visible", "dismissing", "reduced-motion"],
@@ -13,7 +13,8 @@
       }
     },
     "slots": ["toaster", "toast", "toast-icon", "toast-message"],
-    "visualArchetypes": ["surface"]
+    "visualArchetypes": ["surface"],
+    "tints": ["none", "status"]
   },
   "contract": {
     "defaultVariant": "default",
@@ -31,6 +32,9 @@
     },
     "visualArchetypes": {
       "$ref": "#/lists/visualArchetypes"
+    },
+    "tints": {
+      "$ref": "#/lists/tints"
     }
   },
   "intent": {

@@ -120,6 +120,21 @@
   filter: drop-shadow(var(--a63-on-media-shadow-strong));
 }
 
+/* Secondary text over media and on a weather face: the muted ink together with its blend.
+   Plus-lighter adds the light to the ground instead of mixing white into it, so the line
+   keeps the picture's or the sky's hue where opacity would turn it grey. The ground must
+   sit in the same stacking context: put `isolate` on it. Not with text-shadow-on-media:
+   the blend drops a dark shadow. */
+@utility text-on-media-muted {
+  color: var(--a63-on-media-muted-foreground);
+  mix-blend-mode: var(--a63-on-media-muted-blend);
+}
+
+@utility text-weather-muted {
+  color: var(--a63-weather-muted-foreground);
+  mix-blend-mode: var(--a63-weather-muted-blend);
+}
+
 /* The floating material of menus, popovers and dialogs in one utility, for a
    surface of your own that floats: a dock, a command bar, a widget. It paints
    what the components paint (fill, the theme's gloss and texture, border,
