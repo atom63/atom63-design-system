@@ -60,6 +60,7 @@
         "./tokens/*"
       ],
       "files": [
+        "compat",
         "components",
         "contracts",
         "generated",
