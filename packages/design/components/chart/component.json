@@ -26,6 +26,41 @@
       "role": "The drawing of the series, named briefly.",
       "presence": "always"
     },
+    "grid": {
+      "role": "A gridline at each value tick, behind the marks.",
+      "presence": "always"
+    },
+    "baseline": {
+      "role": "The zero line the marks stand on.",
+      "presence": "always"
+    },
+    "band": {
+      "role": "The column of the current category.",
+      "presence": "state",
+      "states": ["current"]
+    },
+    "guide": {
+      "role": "The vertical line through the current category of a line or area chart.",
+      "presence": "state",
+      "states": ["current"]
+    },
+    "bar": {
+      "role": "A series' bar in one category, in a bar chart; also the legend swatch of a bar series.",
+      "presence": "optional"
+    },
+    "line": {
+      "role": "A series' line, in a line or area chart; also the legend swatch of a line series.",
+      "presence": "optional"
+    },
+    "area": {
+      "role": "The fill under a series' line, in an area chart.",
+      "presence": "optional"
+    },
+    "dot": {
+      "role": "A series' point in the current category, on a line or area chart.",
+      "presence": "state",
+      "states": ["current"]
+    },
     "x-axis": {
       "role": "The category axis.",
       "presence": "always"
@@ -38,8 +73,27 @@
       "role": "The series' names and colours.",
       "presence": "optional"
     },
+    "swatch-line": {
+      "role": "The line drawn in a legend swatch of a line or area series.",
+      "presence": "optional"
+    },
     "tooltip": {
       "role": "The values of the current category.",
+      "presence": "state",
+      "states": ["current"]
+    },
+    "tooltip-title": {
+      "role": "The current category's name, heading the tooltip.",
+      "presence": "state",
+      "states": ["current"]
+    },
+    "tooltip-label": {
+      "role": "A series' name in the tooltip.",
+      "presence": "state",
+      "states": ["current"]
+    },
+    "tooltip-value": {
+      "role": "A series' value in the tooltip.",
       "presence": "state",
       "states": ["current"]
     },
@@ -58,7 +112,7 @@
     }
   },
   "states": {
-    "precedence": ["empty", "current", "rest"],
+    "precedence": ["empty", "current", "focus-visible", "rest"],
     "values": {
       "rest": {
         "description": "The series drawn in their colours, in order.",
@@ -66,7 +120,12 @@
         "required": true
       },
       "current": {
-        "description": "A category picked by the pointer or the arrow keys: it is marked and its values show in the tooltip.",
+        "description": "A category picked by the pointer or the arrow keys: it is marked and its values show in the tooltip. The component mounts the band, guide, dots and tooltip only for the current category; the recipe draws each of them.",
+        "drawn": "structure",
+        "required": true
+      },
+      "focus-visible": {
+        "description": "The plot has keyboard focus: the focus ring one step outside it.",
         "drawn": "recipe",
         "required": true
       },
@@ -225,8 +284,8 @@
         "values": ["grouped", "stacked"]
       },
       "states": {
-        "description": "current is a category picked by the pointer or the arrow keys, which shows its values in the tooltip; empty is a chart with no categories or no series, which shows the empty message instead of a plot.",
-        "values": ["rest", "current", "empty"]
+        "description": "current is a category picked by the pointer or the arrow keys, which shows its values in the tooltip; focus-visible is the plot with keyboard focus, which draws the focus ring; empty is a chart with no categories or no series, which shows the empty message instead of a plot.",
+        "values": ["rest", "current", "focus-visible", "empty"]
       },
       "slots": [
         "chart",

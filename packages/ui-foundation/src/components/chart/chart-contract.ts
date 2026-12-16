@@ -21,9 +21,9 @@ export const chartColors = [1, 2, 3, 4, 5] as const
 // each other (area); stacked piles them on each other. Line charts are always grouped.
 export const chartLayouts = ['grouped', 'stacked'] as const
 // current is a category picked by the pointer or the arrow keys, which shows its values in the
-// tooltip; empty is a chart with no categories or no series, which shows the empty message instead
-// of a plot.
-export const chartStates = ['rest', 'current', 'empty'] as const
+// tooltip; focus-visible is the plot with keyboard focus, which draws the focus ring; empty is a
+// chart with no categories or no series, which shows the empty message instead of a plot.
+export const chartStates = ['rest', 'current', 'focus-visible', 'empty'] as const
 export const chartSlots = [
   'chart',
   'chart-legend',

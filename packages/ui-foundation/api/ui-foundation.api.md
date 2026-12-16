@@ -1330,7 +1330,7 @@ export const chartContract: {
     layouts: readonly ["grouped", "stacked"];
     colors: readonly [1, 2, 3, 4, 5];
     slots: readonly ["chart", "chart-legend", "chart-plot", "chart-y-axis", "chart-x-axis", "chart-tooltip", "chart-table", "chart-table-toggle", "chart-empty"];
-    states: readonly ["rest", "current", "empty"];
+    states: readonly ["rest", "current", "focus-visible", "empty"];
     visualArchetypes: readonly ["surface"];
 };
 
@@ -1356,7 +1356,7 @@ export const chartSlots: readonly ["chart", "chart-legend", "chart-plot", "chart
 export type ChartState = (typeof chartStates)[number];
 
 // @public (undocumented)
-export const chartStates: readonly ["rest", "current", "empty"];
+export const chartStates: readonly ["rest", "current", "focus-visible", "empty"];
 
 // @public (undocumented)
 export type ChartType = (typeof chartTypes)[number];
