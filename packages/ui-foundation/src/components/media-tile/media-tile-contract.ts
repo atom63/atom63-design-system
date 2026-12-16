@@ -18,7 +18,14 @@ export const mediaTileSlots = [
   'media-tile-description',
   'media-tile-actions',
 ] as const
-export const mediaTileStates = ['rest', 'pressed', 'muted', 'disabled'] as const
+export const mediaTileStates = [
+  'rest',
+  'hover',
+  'focus-visible',
+  'pressed',
+  'muted',
+  'disabled',
+] as const
 export const mediaTileVisualArchetypes = ['toggle'] as const satisfies readonly VisualArchetypeId[]
 
 export type MediaTileSize = (typeof mediaTileSizes)[number]

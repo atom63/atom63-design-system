@@ -20,6 +20,10 @@
       "role": "The photo or clip.",
       "presence": "always"
     },
+    "picture": {
+      "role": "The photo, clip or drawing inside the media, the part a muted tile fades.",
+      "presence": "always"
+    },
     "check": {
       "role": "The decorative check in the corner that fills when picked.",
       "presence": "optional"
@@ -46,12 +50,20 @@
     }
   },
   "states": {
-    "precedence": ["disabled", "muted", "pressed", "rest"],
+    "precedence": ["disabled", "muted", "pressed", "focus-visible", "hover", "rest"],
     "values": {
       "rest": {
         "description": "The media on the tile, the check empty.",
         "drawn": "base",
         "required": true
+      },
+      "hover": {
+        "description": "A pointer is over the tile: its fill lifts one step.",
+        "drawn": "recipe"
+      },
+      "focus-visible": {
+        "description": "The tile's button has keyboard focus, shown by the focus ring two pixels outside it.",
+        "drawn": "recipe"
       },
       "pressed": {
         "description": "Picked: the check fills and the tile takes the pressed edge.",
@@ -184,7 +196,7 @@
         "media-tile-description",
         "media-tile-actions"
       ],
-      "states": ["rest", "pressed", "muted", "disabled"],
+      "states": ["rest", "hover", "focus-visible", "pressed", "muted", "disabled"],
       "visualArchetypes": ["toggle"]
     },
     "contract": {

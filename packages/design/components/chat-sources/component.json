@@ -16,6 +16,10 @@
       "role": "The button that folds and unfolds the list, with its expanded state; its label counts the sources.",
       "presence": "always"
     },
+    "trigger-icon": {
+      "role": "The trigger's own icon, when one is given, and the indicator that turns as the list folds, both hidden from assistive technology.",
+      "presence": "optional"
+    },
     "content": {
       "role": "The list of sources.",
       "presence": "state",

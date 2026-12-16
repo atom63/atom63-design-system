@@ -290,6 +290,22 @@
         "chat-composer": {
           "file": "packages/styles/src/recipe-cells/chat-composer.browser.test.ts",
           "name": "ChatComposer golden cells match Chromium"
+        },
+        "chat-sources": {
+          "file": "packages/styles/src/recipe-cells/chat-sources.browser.test.ts",
+          "name": "ChatSources golden cells match Chromium"
+        },
+        "art-plate": {
+          "file": "packages/styles/src/recipe-cells/art-plate.browser.test.ts",
+          "name": "ArtPlate golden cells match Chromium"
+        },
+        "media-tile": {
+          "file": "packages/styles/src/recipe-cells/media-tile.browser.test.ts",
+          "name": "MediaTile golden cells match Chromium"
+        },
+        "spot": {
+          "file": "packages/styles/src/recipe-cells/spot.browser.test.ts",
+          "name": "Spot golden cells match Chromium"
         }
       },
       "transitions": {

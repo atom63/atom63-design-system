@@ -3329,6 +3329,172 @@ const COMPONENTS = {
     },
   },
 
+  'chat-sources': {
+    contract: 'packages/ui-foundation/contracts/components/chat-sources.json',
+    markup({ open, on }) {
+      const glyph = '<svg viewBox="0 0 24 24" aria-hidden="true"></svg>'
+      const t = part => (part === on ? 'data-compare-target=""' : '')
+      const body = (title, host) =>
+        `<span aria-hidden="true" class="a63-ChatSource-icon" data-slot="chat-source-icon">${glyph}</span><span class="a63-ChatSource-body"><span class="a63-ChatSource-title">${title}</span>${host ? `<span class="a63-ChatSource-description" data-slot="chat-source-description">${host}</span>` : ''}</span>`
+      const list = `<div class="a63-Collapsible-panel a63-ChatSources-content" data-slot="chat-sources-content" data-open=""><ul class="a63-ChatSources-list"><li class="a63-ChatSource" data-slot="chat-source"><a class="a63-ChatSource-link" href="#" ${t('link')}>${body('Release notes for the spring update', 'example.com')}</a></li><li class="a63-ChatSource" data-slot="chat-source"><span class="a63-ChatSource-link">${body('Q3 plan.pdf', '')}</span></li></ul></div>`
+      return `<div class="a63-Collapsible a63-ChatSources" data-slot="chat-sources" ${open ? 'data-open=""' : ''} style="width:320px"><button type="button" class="a63-Collapsible-trigger a63-ChatSources-trigger" data-slot="chat-sources-trigger" ${t('trigger')} ${open ? 'data-panel-open="" aria-expanded="true"' : 'aria-expanded="false"'}><span aria-hidden="true" class="a63-ChatSources-icon">${glyph}</span><span class="a63-ChatSources-label">2 sources</span><span class="a63-Collapsible-indicator" data-slot="collapsible-indicator">${glyph}</span></button>${open ? list : ''}</div>`
+    },
+    parts: [
+      ['.a63-ChatSources', null],
+      ['.a63-ChatSources-trigger', null],
+      ['.a63-ChatSources-trigger', '::before'],
+      ['.a63-ChatSources-icon', null],
+      ['.a63-ChatSources-icon > svg', null],
+      ['.a63-ChatSources-trigger .a63-Collapsible-indicator', null],
+      ['.a63-ChatSources-list', null],
+      ['.a63-ChatSource', null],
+      ['a.a63-ChatSource-link', null],
+      ['a.a63-ChatSource-link', '::before'],
+      ['span.a63-ChatSource-link', null],
+      ['a.a63-ChatSource-link .a63-ChatSource-icon', null],
+      ['a.a63-ChatSource-link .a63-ChatSource-icon > svg', null],
+      ['.a63-ChatSource-body', null],
+      ['a.a63-ChatSource-link .a63-ChatSource-title', null],
+      ['span.a63-ChatSource-link .a63-ChatSource-title', null],
+      ['.a63-ChatSource-description', null],
+    ],
+    target: '[data-compare-target]',
+    forced: { hover: ['hover'], 'focus-visible': ['focus', 'focus-visible'] },
+    /** Closed and open; the trigger and a linked source at rest, under a pointer and focused; in every look. */
+    cases() {
+      const list = [
+        { open: false, on: 'trigger', state: 'rest' },
+        { open: true, on: 'trigger', state: 'rest' },
+        { open: false, on: 'trigger', state: 'hover' },
+        { open: false, on: 'trigger', state: 'focus-visible' },
+        { open: true, on: 'link', state: 'hover' },
+        { open: true, on: 'link', state: 'focus-visible' },
+      ]
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      return out
+    },
+  },
+
+  'art-plate': {
+    contract: 'packages/ui-foundation/contracts/components/art-plate.json',
+    markup({ size, safeArea, tone, veil }) {
+      return `<div style="width:900px"><section class="a63-ArtPlate" data-slot="art-plate" data-size="${size}" data-safe-area="${safeArea}" data-tone="${tone}" data-veil="${veil}" style="--a63-art-plate-focus: 30% 60%"><div class="a63-ArtPlate-image" data-slot="art-plate-image"><img alt="" class="h-full" style="width:100%;height:100%;object-fit:cover"></div><div class="a63-ArtPlate-content" data-slot="art-plate-content"><h2>Spatial audio</h2><p>A study of sound in a small room.</p></div></section></div>`
+    },
+    parts: [
+      ['.a63-ArtPlate', null],
+      ['.a63-ArtPlate', '::before'],
+      ['.a63-ArtPlate-image', null],
+      ['.a63-ArtPlate-image img', null],
+      ['.a63-ArtPlate-content', null],
+    ],
+    forced: {},
+    /** Every size, safe area, tone and veil; in every look. */
+    cases(lists) {
+      const list = []
+      for (const size of lists.sizes.values)
+        for (const safeArea of lists.safeAreas.values)
+          for (const tone of lists.tones.values)
+            for (const veil of lists.veils.values)
+              list.push({ size, safeArea, tone, veil, state: 'rest' })
+      const looks = [
+        { theme: 'default', mode: 'light', brand: 'blue' },
+        { theme: 'default', mode: 'dark', brand: 'blue' },
+        { theme: 'modern', mode: 'dark', brand: 'blue' },
+      ]
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      return out
+    },
+  },
+
+  'media-tile': {
+    contract: 'packages/ui-foundation/contracts/components/media-tile.json',
+    markup({ size, tone, pressed, muted, disabled, extras, state }) {
+      const svg = '<svg viewBox="0 0 24 24" aria-hidden="true"></svg>'
+      const t = part =>
+        (state === 'focus-visible' ? 'button' : 'root') === part ? 'data-compare-target=""' : ''
+      const corner = extras
+        ? `<span class="a63-MediaTile-corner" data-slot="media-tile-corner">${svg}</span>`
+        : ''
+      const actions = extras
+        ? `<span class="a63-MediaTile-actions" data-slot="media-tile-actions"><button type="button" class="a63-Button" data-variant="ghost" data-tone="muted" data-size="icon-xs" aria-label="More">${svg}</button></span>`
+        : ''
+      return `<div style="width:200px"><div class="a63-MediaTile" data-slot="media-tile" ${t('root')} data-size="${size}" ${tone === 'neutral' ? '' : `data-tone="${tone}"`} ${muted ? 'data-muted=""' : ''} ${disabled ? 'data-disabled=""' : ''} style="--media-tile-aspect: 4 / 3"><button type="button" class="a63-MediaTile-button" data-slot="media-tile-button" ${t('button')} aria-pressed="${pressed}" ${pressed ? 'data-pressed=""' : ''} ${disabled ? 'disabled data-disabled=""' : ''}><span class="a63-MediaTile-media" data-slot="media-tile-media"><img alt=""><span aria-hidden="true" class="a63-MediaTile-check" data-slot="media-tile-check">${svg}</span></span><span class="a63-MediaTile-caption" data-slot="media-tile-caption"><span class="a63-MediaTile-label" data-slot="media-tile-label">Harbour at dusk</span><span class="a63-MediaTile-description" data-slot="media-tile-description">2:14</span></span></button>${corner}${actions}</div></div>`
+    },
+    parts: [
+      ['.a63-MediaTile', null],
+      ['.a63-MediaTile-button', null],
+      ['.a63-MediaTile-media', null],
+      ['.a63-MediaTile-media > img', null],
+      ['.a63-MediaTile-check', null],
+      ['.a63-MediaTile-check > svg', null],
+      ['.a63-MediaTile-caption', null],
+      ['.a63-MediaTile-label', null],
+      ['.a63-MediaTile-description', null],
+      ['.a63-MediaTile-corner', null],
+      ['.a63-MediaTile-actions', null],
+    ],
+    target: '[data-compare-target]',
+    forced: { hover: ['hover'], 'focus-visible': ['focus', 'focus-visible'] },
+    /** Both sizes and tones, at rest, under a pointer, focused, pressed, muted and disabled, with and without the corner and actions; in every look. */
+    cases(lists) {
+      const list = []
+      for (const size of lists.sizes)
+        for (const tone of lists.tones)
+          for (const pressed of [false, true])
+            for (const [state, muted, disabled] of [
+              ['rest', false, false],
+              ['hover', false, false],
+              ['focus-visible', false, false],
+              ['rest', true, false],
+              ['rest', false, true],
+              ['hover', false, true],
+            ])
+              list.push({ size, tone, pressed, muted, disabled, state, extras: pressed })
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      return out
+    },
+  },
+
+  spot: {
+    contract: 'packages/ui-foundation/contracts/components/spot.json',
+    markup({ composition, aspect, plate, hue }) {
+      const shapes = [1, 2, 3, 4]
+        .map(
+          n =>
+            `<div class="a63-Spot-shape" data-hue="${hue}" data-shape="${n}" data-slot="spot-shape"></div>`
+        )
+        .join('')
+      return `<div style="width:320px"><div class="a63-Spot" data-aspect="${aspect}" data-composition="${composition}" data-plate="${plate}" data-slot="spot"><div aria-hidden="true" class="a63-Spot-shapes">${shapes}</div><div class="a63-Spot-mark" data-slot="spot-mark"><svg viewBox="0 0 24 24" aria-hidden="true"></svg></div></div></div>`
+    },
+    parts: [
+      ['.a63-Spot', null],
+      ['.a63-Spot-shapes', null],
+      ...[1, 2, 3, 4].map(n => [`.a63-Spot-shape[data-shape='${n}']`, null]),
+      ['.a63-Spot-mark', null],
+      ['.a63-Spot-mark > svg', null],
+    ],
+    forced: {},
+    /** Every composition, aspect and plate in two hues, and every hue once; in light and dark. */
+    cases(lists) {
+      const list = []
+      for (const composition of lists.compositions)
+        for (const aspect of lists.aspects)
+          for (const plate of lists.plates)
+            for (const hue of ['blue', 'rose']) list.push({ composition, aspect, plate, hue })
+      for (const hue of lists.hues)
+        list.push({ composition: 'orbit', aspect: 'square', plate: 'muted', hue })
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, state: 'rest', ...look })
+      return out
+    },
+  },
+
   toolbar: {
     contract: 'packages/ui-foundation/contracts/components/toolbar.json',
     markup({ orientation }) {

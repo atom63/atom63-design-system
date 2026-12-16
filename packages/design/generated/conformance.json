@@ -211,6 +211,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/art-plate.browser.test.ts › ArtPlate golden cells match Chromium"
+        },
         "outcomes": {
           "loads-the-right-source": "tested",
           "keeps-the-focal-point": "tested"
@@ -219,6 +223,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "loads-the-right-source": "untested",
           "keeps-the-focal-point": "untested"
@@ -725,6 +732,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/chat-sources.browser.test.ts › ChatSources golden cells match Chromium"
+        },
         "outcomes": {
           "sources-fold-under-a-disclosure": "tested",
           "a-linked-source-shows-its-host": "tested",
@@ -734,6 +745,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "sources-fold-under-a-disclosure": "untested",
           "a-linked-source-shows-its-host": "untested",
@@ -1786,6 +1800,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/media-tile.browser.test.ts › MediaTile golden cells match Chromium"
+        },
         "transitions": {
           "status": "checked",
           "check": "packages/ui-react/src/conformance/run.tsx › component transitions (packages/design)"
@@ -1799,6 +1817,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",
@@ -2789,6 +2810,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/spot.browser.test.ts › Spot golden cells match Chromium"
+        },
         "outcomes": {
           "maps-hues-onto-shapes": "tested",
           "shapes-are-decorative": "tested"
@@ -2797,6 +2822,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "maps-hues-onto-shapes": "untested",
           "shapes-are-decorative": "untested"

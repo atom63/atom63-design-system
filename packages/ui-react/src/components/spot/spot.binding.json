@@ -1,0 +1,19 @@
+{
+  "$comment": "How the web renderer draws Spot's recipe (packages/design/components/spot/recipe.json): the plate as the root, each shape and the mark, the attribute of each axis (aspect and plate on the plate, hue on each shape), and the custom-property prefix of the slots. `pnpm generate:design` reads it to write spot.css.",
+  "recipe": "packages/design/components/spot/recipe.json",
+  "native": "spot.native.css",
+  "output": "spot.css",
+  "root": ".a63-Spot",
+  "slotPrefix": "--spot-",
+  "parts": {
+    "root": "",
+    "shape": " .a63-Spot-shape",
+    "mark": " .a63-Spot-mark"
+  },
+  "axes": {
+    "aspect": "data-aspect",
+    "plate": "data-plate",
+    "hue": { "part": "shape", "attribute": "data-hue" }
+  },
+  "states": {}
+}

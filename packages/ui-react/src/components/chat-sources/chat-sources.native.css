@@ -1,0 +1,105 @@
+/*
+ * ChatSources structure: what the recipe does not carry. The recipe
+ * (packages/design/components/chat-sources/recipe.json, printed below the marker) draws the type,
+ * the colours, the trigger's height, padding and weight, the spacing of the rows, the icon size
+ * and the focus ring; `pnpm generate:design` writes chat-sources.css from the two. This file holds
+ * the layout: the column, the trigger as a bare text button, the touch targets, the icons as boxes
+ * centred on the first line, the list's reset, and the host cut to one line. Edit structure here
+ * and values there; never edit chat-sources.css.
+ */
+
+.a63-ChatSources {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.a63-ChatSources-trigger {
+  position: relative;
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  padding-inline: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+}
+
+/* Touch target: the trigger answers the control target across its width. */
+.a63-ChatSources-trigger::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 50%;
+  min-height: var(--a63-control-min-target);
+  translate: 0 -50%;
+}
+
+.a63-ChatSources-icon,
+.a63-ChatSources-trigger .a63-Collapsible-indicator,
+.a63-ChatSource-icon {
+  display: inline-flex;
+  flex: none;
+}
+
+.a63-ChatSources-icon > :is(svg, img),
+.a63-ChatSource-icon > :is(svg, img) {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.a63-ChatSources-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding-inline: 0;
+  list-style: none;
+}
+
+.a63-ChatSource {
+  min-width: 0;
+}
+
+.a63-ChatSource-link {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Touch target: a linked row answers the control target across its width. */
+a.a63-ChatSource-link::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 50%;
+  min-height: var(--a63-control-min-target);
+  translate: 0 -50%;
+}
+
+/* The icon sits centred on the title's first line. */
+.a63-ChatSource-icon {
+  margin-block-start: calc((1lh - var(--chat-sources-icon-size)) / 2);
+}
+
+.a63-ChatSource-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.a63-ChatSource-title {
+  overflow-wrap: anywhere;
+}
+
+.a63-ChatSource-description {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* @recipe: the generated recipe rules go here. */
