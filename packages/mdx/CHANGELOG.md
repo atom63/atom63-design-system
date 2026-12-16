@@ -1,5 +1,18 @@
 # @atom63/mdx
 
+## 0.4.0-beta.43
+
+### Patch Changes
+
+- [#856](https://github.com/atom63/atom63-design-system/pull/856) [`5bb6438`](https://github.com/atom63/atom63-design-system/commit/5bb6438102a0fef5f6f3f84fa2035cda93b71f66) Thanks [@atom63](https://github.com/atom63)! - The springs and tweens components run in JavaScript (the media lightbox, Image, CopyButton, ConnectedPanel, Carousel, CreditsBlock, ImageCompare, PageTableOfContents and the hosted widget shell) are now design data in `@atom63/design`'s `motion/component-motion.json`, printed into each package as one generated module per component. Values that a motion token already held (the scrim and standard curves, the fast and normal durations) read the token. Every value is unchanged.
+
+- [#868](https://github.com/atom63/atom63-design-system/pull/868) [`04cce96`](https://github.com/atom63/atom63-design-system/commit/04cce9693f81a7fdf3e72538e160e04985f0cb73) Thanks [@atom63](https://github.com/atom63)! - FramePanel takes `surface="none"`: a flat panel with no fill and no shadow, for a tray that holds a
+  single panel, so the tray's fill and edge are the block's one boundary. The MDX Notice and Sequence
+  blocks (Callout, KeyIdea, Steps, Timeline) use it instead of restyling the panel from
+  `@atom63/mdx`'s stylesheet, which set `--a63-surface-shadow` by hand. They look the same.
+- Updated dependencies [[`04cce96`](https://github.com/atom63/atom63-design-system/commit/04cce9693f81a7fdf3e72538e160e04985f0cb73), [`5bd6096`](https://github.com/atom63/atom63-design-system/commit/5bd6096a8eb229d523404b1f0dc19801f3af00ea), [`0dd24eb`](https://github.com/atom63/atom63-design-system/commit/0dd24eb2c0e958be498437e6f324728452940df3), [`2b26126`](https://github.com/atom63/atom63-design-system/commit/2b261260b08c516cbbcffb986fa53f129990cbf9), [`169da16`](https://github.com/atom63/atom63-design-system/commit/169da16ac9accd7d5b7d2dacb67893fc1c37eb62), [`0374597`](https://github.com/atom63/atom63-design-system/commit/037459787c5068749a1eff386095475a3ed31a8c)]:
+  - @atom63/styles@0.1.0-beta.39
+
 ## 0.4.0-beta.42
 
 ### Patch Changes

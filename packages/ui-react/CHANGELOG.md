@@ -1,5 +1,134 @@
 # @atom63/ui-react
 
+## 0.2.0-beta.55
+
+### Minor Changes
+
+- [#844](https://github.com/atom63/atom63-design-system/pull/844) [`427ea4b`](https://github.com/atom63/atom63-design-system/commit/427ea4b5b0da030095bd4be7374a0a68af1e37be) Thanks [@atom63](https://github.com/atom63)! - Add ChatApproval: asks the person to allow or deny one action an assistant wants to take (a tool call in `approval-requested`), then keeps their answer in the buttons' place, announced politely, with keyboard focus moved to it.
+
+- [#844](https://github.com/atom63/atom63-design-system/pull/844) [`427ea4b`](https://github.com/atom63/atom63-design-system/commit/427ea4b5b0da030095bd4be7374a0a68af1e37be) Thanks [@atom63](https://github.com/atom63)! - Add ChatAttachments and ChatAttachment: a file sent with a message, or waiting in a composer, as a chip with a square preview (the picture for an image, the file's icon otherwise), its name and type, a remove button when the host can remove it, and a busy state while it uploads. ChatMessage takes `attachments`, drawn above the content and outside the bubble, on the turn's side.
+
+- [#844](https://github.com/atom63/atom63-design-system/pull/844) [`427ea4b`](https://github.com/atom63/atom63-design-system/commit/427ea4b5b0da030095bd4be7374a0a68af1e37be) Thanks [@atom63](https://github.com/atom63)! - Add ChatSources and ChatSource: the pages and documents an assistant reply drew on, folded under a trigger that counts them, each with the host it came from under its title.
+
+- [#854](https://github.com/atom63/atom63-design-system/pull/854) [`5c096ca`](https://github.com/atom63/atom63-design-system/commit/5c096cac4209e415900e0e9ef4e9c27c33a16876) Thanks [@atom63](https://github.com/atom63)! - Add `CheckboxGroup`: it holds the checked values of a set of checkboxes as one list and stacks them. A `Checkbox` with `parent` inside it checks or clears every value in `allValues` and shows the mixed state when only some are checked. The checkbox contract gains the `checkbox-group` slot, and its spec the group part and four outcomes.
+
+- [#857](https://github.com/atom63/atom63-design-system/pull/857) [`6b999e4`](https://github.com/atom63/atom63-design-system/commit/6b999e4dc16263e1c129aef138dd1c5f449237eb) Thanks [@atom63](https://github.com/atom63)! - Add `Combobox`: pick one value, or several with `multiple`, from a list that typing filters. `ComboboxInput` is the field for one value (text box, chevron trigger, optional clear); `ComboboxChips` with `ComboboxChip` and `ComboboxChipsInput` is the field for several, with each chosen value as a muted Badge and its remove button. Rows are menu rows with a check for chosen items, and the popup is the shared menu plate, as Autocomplete's is. `UILabels` gains `showOptions` and `removeValue`.
+
+- [#859](https://github.com/atom63/atom63-design-system/pull/859) [`73bbc1a`](https://github.com/atom63/atom63-design-system/commit/73bbc1ae2b5c73f01bdc6bb6eaa913cdcaaaf155) Thanks [@atom63](https://github.com/atom63)! - Add `DatePicker` to the `@atom63/ui-react/calendar` entry: a field that shows the chosen date, or a range with `mode="range"`, and opens a Calendar in a Popover. The field is Select's trigger, so it lines up with selects and inputs in a form (height, edge, focus ring, danger state); the date is written in the reader's locale or the one given (`locale`), the field is named by its label followed by the date it shows, and `name` submits it as ISO 8601. Choosing a day closes the calendar and returns focus to the field; a range closes after its second end. `UILabels` gains `pickDate` and `pickDates` for the placeholder.
+
+- [#851](https://github.com/atom63/atom63-design-system/pull/851) [`857af1d`](https://github.com/atom63/atom63-design-system/commit/857af1dae6848378e8960f648d7b50af87fde0a3) Thanks [@atom63](https://github.com/atom63)! - Add Meter (Base UI Meter): a measured amount within a known range, such as storage used, a quota or a battery level. It composes Progress's look, with MeterLabel, MeterTrack, MeterIndicator and MeterValue parts and the same tone and value tone. The part-placement lint knows Meter's parts.
+
+- [#852](https://github.com/atom63/atom63-design-system/pull/852) [`fd94745`](https://github.com/atom63/atom63-design-system/commit/fd94745d94981653cc22c6005629eda3f1ec4aee) Thanks [@atom63](https://github.com/atom63)! - Add Toolbar (Base UI Toolbar): the actions and controls that act on one view or selection, one Tab stop walked with the arrow keys. ToolbarButton is a muted ghost Button by default; ToolbarGroup and ToolbarSeparator group and divide them.
+
+- [#868](https://github.com/atom63/atom63-design-system/pull/868) [`04cce96`](https://github.com/atom63/atom63-design-system/commit/04cce9693f81a7fdf3e72538e160e04985f0cb73) Thanks [@atom63](https://github.com/atom63)! - FramePanel takes `surface="none"`: a flat panel with no fill and no shadow, for a tray that holds a
+  single panel, so the tray's fill and edge are the block's one boundary. The MDX Notice and Sequence
+  blocks (Callout, KeyIdea, Steps, Timeline) use it instead of restyling the panel from
+  `@atom63/mdx`'s stylesheet, which set `--a63-surface-shadow` by hand. They look the same.
+
+- [#859](https://github.com/atom63/atom63-design-system/pull/859) [`73bbc1a`](https://github.com/atom63/atom63-design-system/commit/73bbc1ae2b5c73f01bdc6bb6eaa913cdcaaaf155) Thanks [@atom63](https://github.com/atom63)! - `PopoverContent` takes `width`: `reading` (default, the fixed reading width) or `content`, where the panel hugs what it holds, such as a calendar. DatePicker uses it and composes Select's trigger recipe, so it has no stylesheet of its own.
+
+- [#869](https://github.com/atom63/atom63-design-system/pull/869) [`1051173`](https://github.com/atom63/atom63-design-system/commit/1051173f813b948615f04c113adfa5aa77391df8) Thanks [@atom63](https://github.com/atom63)! - A toned toast (`toast.success`, `toast.error`, …) now keeps the overlay fill and border of a neutral one and shows its tone in its icon and status word. The status tint is opt-in: `richColors` on the Toaster tints every toned toast, and `{ richColors: true }` in a toast's options tints that one, as in Sonner. Toaster's contract gains the `tints` list (`none`, `status`) and its recipe the `tint` axis; a binding axis may now map a recipe value to the value a library writes (`values`).
+
+### Patch Changes
+
+- [#866](https://github.com/atom63/atom63-design-system/pull/866) [`26fe3ed`](https://github.com/atom63/atom63-design-system/commit/26fe3edfc03967c94ee6b41c18388ffdf8abcb7a) Thanks [@atom63](https://github.com/atom63)! - ArtPlate draws its surface, text, card radius, veil colour and strength, and content padding from a
+  recipe. Its private `--a63-art-plate-veil-*` custom properties become the slots `--art-plate-veil`,
+  `--art-plate-veil-color` and `--art-plate-veil-strength`, which clears four component values from
+  the public `--a63-*` namespace. `--a63-art-plate-focus` and `--a63-art-plate-focus-mobile` are
+  unchanged. No computed style changes.
+
+- [#857](https://github.com/atom63/atom63-design-system/pull/857) [`6b999e4`](https://github.com/atom63/atom63-design-system/commit/6b999e4dc16263e1c129aef138dd1c5f449237eb) Thanks [@atom63](https://github.com/atom63)! - A disabled Autocomplete or Combobox field's trigger and clear buttons no longer brighten under the pointer.
+
+- [#864](https://github.com/atom63/atom63-design-system/pull/864) [`476a11c`](https://github.com/atom63/atom63-design-system/commit/476a11cb745ace3f90b339cf1a3066e30a5663ec) Thanks [@atom63](https://github.com/atom63)! - ChatApproval draws its request, rows, icons and answer colour from a recipe; the spec names the header and
+  the result icon, and the allowed state is drawn by the recipe. No computed style changes.
+
+- [#864](https://github.com/atom63/atom63-design-system/pull/864) [`476a11c`](https://github.com/atom63/atom63-design-system/commit/476a11cb745ace3f90b339cf1a3066e30a5663ec) Thanks [@atom63](https://github.com/atom63)! - ChatAttachment draws its chip, preview, name and type from a recipe; the spec names the list and the
+  removable state. No computed style changes.
+
+- [#866](https://github.com/atom63/atom63-design-system/pull/866) [`26fe3ed`](https://github.com/atom63/atom63-design-system/commit/26fe3edfc03967c94ee6b41c18388ffdf8abcb7a) Thanks [@atom63](https://github.com/atom63)! - ChatSources draws its type, colours, trigger, row spacing, icon size and focus ring from a recipe.
+  Its spec gains a `trigger-icon` part (the trigger's icon and fold indicator). No computed style
+  changes.
+
+- [#864](https://github.com/atom63/atom63-design-system/pull/864) [`476a11c`](https://github.com/atom63/atom63-design-system/commit/476a11cb745ace3f90b339cf1a3066e30a5663ec) Thanks [@atom63](https://github.com/atom63)! - Checkbox draws from a recipe in `packages/design`, like Radio: `checkbox.css` is generated, with its layout, target, hidden indicator, hover lean and reduced-motion state in `checkbox.native.css`. Its contract lists the `focus-visible` state it shows. Computed styles are unchanged.
+
+- [#856](https://github.com/atom63/atom63-design-system/pull/856) [`5bb6438`](https://github.com/atom63/atom63-design-system/commit/5bb6438102a0fef5f6f3f84fa2035cda93b71f66) Thanks [@atom63](https://github.com/atom63)! - The springs and tweens components run in JavaScript (the media lightbox, Image, CopyButton, ConnectedPanel, Carousel, CreditsBlock, ImageCompare, PageTableOfContents and the hosted widget shell) are now design data in `@atom63/design`'s `motion/component-motion.json`, printed into each package as one generated module per component. Values that a motion token already held (the scrim and standard curves, the fast and normal durations) read the token. Every value is unchanged.
+
+- [#864](https://github.com/atom63/atom63-design-system/pull/864) [`476a11c`](https://github.com/atom63/atom63-design-system/commit/476a11cb745ace3f90b339cf1a3066e30a5663ec) Thanks [@atom63](https://github.com/atom63)! - A component that composes another may now carry a recipe of its own for what the composed one does not draw. Toolbar (its gaps), NumberField (its tabular figures and alignment, with a new external `stepless` state) and CopyButton (the success check, its stroke delay and the glyph scale) now draw from recipes; their stylesheets are generated. CopyButton's glyph now shrinks while pressed under a fine pointer, as its spec's state precedence says: before, the hover scale won over the press scale.
+
+- [#868](https://github.com/atom63/atom63-design-system/pull/868) [`04cce96`](https://github.com/atom63/atom63-design-system/commit/04cce9693f81a7fdf3e72538e160e04985f0cb73) Thanks [@atom63](https://github.com/atom63)! - Drawer's `--a63-drawer-viewport-gutter` alias reads `--a63-drawer-gutter` with no fallback of its
+  own: `@atom63/styles` always declares the gutter (6rem), so the value is unchanged.
+
+- [#865](https://github.com/atom63/atom63-design-system/pull/865) [`08bc10f`](https://github.com/atom63/atom63-design-system/commit/08bc10fe2b743b0ee2a1a29fbb42176edb968926) Thanks [@atom63](https://github.com/atom63)! - FeedbackState draws its spacing, sizes, icon tile and type from a recipe; the loading and error tiles are
+  drawn by the recipe. Its private `--feedback-*` custom properties become the slots
+  `--feedback-state-accent`, `--feedback-state-gap` and `--feedback-state-padding`. No computed style
+  changes.
+
+- [#865](https://github.com/atom63/atom63-design-system/pull/865) [`08bc10f`](https://github.com/atom63/atom63-design-system/commit/08bc10fe2b743b0ee2a1a29fbb42176edb968926) Thanks [@atom63](https://github.com/atom63)! - FileDropzone draws its edge, padding, radius, type and every state from a recipe. No computed style
+  changes.
+
+- [#848](https://github.com/atom63/atom63-design-system/pull/848) [`18c0093`](https://github.com/atom63/atom63-design-system/commit/18c0093a07006b67e3d5758b94b013db5b8aa31d) Thanks [@atom63](https://github.com/atom63)! - Selected items in forced-colors mode now keep their text readable. Button, Command, Menu, NavigationMenu, PanelSettingButton, SegmentedControl, Steps, Table, Tabs, Toggle and ToggleGroup paint a selection as `Highlight` with `HighlightText`, and now set `forced-color-adjust: none` on it, so the browser no longer draws a Canvas backplate behind the text that hid it.
+
+- [#865](https://github.com/atom63/atom63-design-system/pull/865) [`08bc10f`](https://github.com/atom63/atom63-design-system/commit/08bc10fe2b743b0ee2a1a29fbb42176edb968926) Thanks [@atom63](https://github.com/atom63)! - Frame draws its tray, panels, border weights and panel text from a recipe. Its private
+  `--a63-frame-pad` and `--a63-frame-radius` become the recipe slots `--frame-pad` and `--frame-radius`;
+  the `--a63-frame-border-style` and `--a63-frame-border-width` skin levers are unchanged. No computed
+  style changes.
+
+- [#865](https://github.com/atom63/atom63-design-system/pull/865) [`08bc10f`](https://github.com/atom63/atom63-design-system/commit/08bc10fe2b743b0ee2a1a29fbb42176edb968926) Thanks [@atom63](https://github.com/atom63)! - InputOTP draws its boxes, current and refused edges, disabled fade and separators from a recipe. Its
+  private `--otp-*` custom properties become the recipe slots `--input-otp-border`, `--input-otp-accent`,
+  `--input-otp-ring` and `--input-otp-slot-size`. No computed style changes.
+
+- [#866](https://github.com/atom63/atom63-design-system/pull/866) [`26fe3ed`](https://github.com/atom63/atom63-design-system/commit/26fe3edfc03967c94ee6b41c18388ffdf8abcb7a) Thanks [@atom63](https://github.com/atom63)! - MediaTile draws its fill, radius, type, padding, pressed edge, focus ring, disabled and muted fades,
+  check and corner from a recipe. Its contract now lists the `hover` and `focus-visible` states it
+  always drew, and its spec gains a `picture` part (what a muted tile fades). The label's weight reads
+  `--font-weight-medium` instead of a literal 500. No computed style changes.
+
+- [#864](https://github.com/atom63/atom63-design-system/pull/864) [`476a11c`](https://github.com/atom63/atom63-design-system/commit/476a11cb745ace3f90b339cf1a3066e30a5663ec) Thanks [@atom63](https://github.com/atom63)! - Menubar draws its bar and titles from a recipe in `packages/design` and composes DropdownMenu for its menus. Its contract lists the `hover` and `focus-visible` states its titles show. `menubar.css` is generated; computed styles are unchanged.
+
+- [#864](https://github.com/atom63/atom63-design-system/pull/864) [`476a11c`](https://github.com/atom63/atom63-design-system/commit/476a11cb745ace3f90b339cf1a3066e30a5663ec) Thanks [@atom63](https://github.com/atom63)! - Pagination spaces its row, pads previous and next, and sizes the ellipsis from a recipe. Its links stay
+  Buttons, so the spec now says it composes Button. No computed style changes.
+
+- [#865](https://github.com/atom63/atom63-design-system/pull/865) [`08bc10f`](https://github.com/atom63/atom63-design-system/commit/08bc10fe2b743b0ee2a1a29fbb42176edb968926) Thanks [@atom63](https://github.com/atom63)! - PanelSettingButton sets its outline Button's slots and its tile size from a recipe; the spec composes
+  Button. No computed style changes.
+
+- [#862](https://github.com/atom63/atom63-design-system/pull/862) [`1392272`](https://github.com/atom63/atom63-design-system/commit/13922724fdc9aa1e51a7f56e4affe2b31b14736b) Thanks [@atom63](https://github.com/atom63)! - Popover and Tooltip draw from recipes in `packages/design`: `popover.css` and `tooltip.css` are now generated, with their layout, handle behaviour and motion in `*.native.css`. The expression schema accepts the `start` and `padding-box` keywords. Tooltip's `instant` state is marked as drawn by structure (it only stops the transitions). Computed styles are unchanged in every theme and mode.
+
+- [#867](https://github.com/atom63/atom63-design-system/pull/867) [`f460cfa`](https://github.com/atom63/atom63-design-system/commit/f460cfaf44d128dea465ad728c1b1e26b0a54331) Thanks [@atom63](https://github.com/atom63)! - Component-private custom properties no longer use the public `--a63-*` namespace: AppView's
+  `--a63-app-view-inset-*`, PageTitle's `--a63-page-title-inset-top`, Toaster's
+  `--a63-toast-icon-inset` and `--a63-toast-line-offset`, Prose's `--a63-prose-heading-gap`,
+  TextTicker's `--a63-text-ticker-*` and Dialog's `--a63-dialog-panel-fade-*` drop the `a63-` prefix
+  (Toaster's take its slot prefix, `--toaster-`). No consumer reads them and no computed style
+  changes.
+  Drawer's `--a63-drawer-closed-transform` and `--a63-drawer-translate-*` become
+  `--drawer-content-closed-transform` and `--drawer-content-translate-*`.
+
+- [#864](https://github.com/atom63/atom63-design-system/pull/864) [`476a11c`](https://github.com/atom63/atom63-design-system/commit/476a11cb745ace3f90b339cf1a3066e30a5663ec) Thanks [@atom63](https://github.com/atom63)! - Rating draws its stars from a recipe. The hover preview now shows only where a pointer can hover, so a
+  tap on a touch screen no longer leaves a previewed score behind; computed styles are otherwise unchanged.
+
+- [#864](https://github.com/atom63/atom63-design-system/pull/864) [`476a11c`](https://github.com/atom63/atom63-design-system/commit/476a11cb745ace3f90b339cf1a3066e30a5663ec) Thanks [@atom63](https://github.com/atom63)! - Resizable draws its handle from a recipe. A dragged handle now shows the primary hairline (it read the
+  library's old `data-resize-handle-active` attribute, which react-resizable-panels 4 no longer sets), and a
+  disabled handle keeps its subtle hairline and shows a not-allowed cursor on hover instead of lighting up.
+
+- [#862](https://github.com/atom63/atom63-design-system/pull/862) [`1392272`](https://github.com/atom63/atom63-design-system/commit/13922724fdc9aa1e51a7f56e4affe2b31b14736b) Thanks [@atom63](https://github.com/atom63)! - Separator and Form draw from recipes in `packages/design` (`separator/recipe.json`, `form/recipe.json`): `separator.css` and `form.css` are now generated with their layout in `separator.native.css` and `form.native.css`. Computed styles are unchanged in every theme and mode.
+
+- [#855](https://github.com/atom63/atom63-design-system/pull/855) [`d6dac94`](https://github.com/atom63/atom63-design-system/commit/d6dac941ed631db1e65c64f61788673718d8a11f) Thanks [@atom63](https://github.com/atom63)! - `ATOM63_OVERLAY_MOTION_EASE` and `ATOM63_OVERLAY_MOTION_DURATION_MS` now read the public overlay motion tokens (`MOTION_EASE.overlay`, `MOTION_DURATION_MS.overlay` from `@atom63/styles/motion`) instead of repeating their values. The values are unchanged.
+
+- [#866](https://github.com/atom63/atom63-design-system/pull/866) [`26fe3ed`](https://github.com/atom63/atom63-design-system/commit/26fe3edfc03967c94ee6b41c18388ffdf8abcb7a) Thanks [@atom63](https://github.com/atom63)! - Spot draws its plate radius and fill, each shape's category hue and roundness, and the mark's size,
+  surface, text and shadow from a recipe; the compositions' geometry stays the drawing in
+  `spot.native.css`. No computed style changes.
+
+- [#862](https://github.com/atom63/atom63-design-system/pull/862) [`1392272`](https://github.com/atom63/atom63-design-system/commit/13922724fdc9aa1e51a7f56e4affe2b31b14736b) Thanks [@atom63](https://github.com/atom63)! - Stat, PreviewCard and HoverCard draw from recipes in `packages/design`: `stat.css`, `preview-card.css` and `hover-card.css` are now generated, with their layout and motion in `*.native.css`. Computed styles are unchanged in every theme and mode.
+
+- [#873](https://github.com/atom63/atom63-design-system/pull/873) [`26306b1`](https://github.com/atom63/atom63-design-system/commit/26306b1a161e566fd8832065744c6bb5c35cb4db) Thanks [@atom63](https://github.com/atom63)! - Table draws its row selection and hover fills, type sizes, head and cell padding, row dividers, the
+  plain variant, cell emphasis, footer and caption from a recipe. The custom properties
+  `--table-selected-background`, `--table-selected-foreground` and `--table-row-hover` keep their
+  names as the recipe's slots. Each part's rule keeps the weight of one class, so a caller's class
+  on a part (MDX's prose table) still overrides it. No computed style changes.
+
+- [#876](https://github.com/atom63/atom63-design-system/pull/876) [`590c095`](https://github.com/atom63/atom63-design-system/commit/590c0954c9d4376abfa9b46464640b9a058f7fa1) Thanks [@atom63](https://github.com/atom63)! - TextTicker takes `autoPlay="once"`: the text scrolls past one time, then settles back on the truncated line with its ellipsis and no edge fade. Hover and focus still scroll it after. A pass of five seconds or less draws no pause toggle (WCAG 2.2.2).
+- Updated dependencies [[`427ea4b`](https://github.com/atom63/atom63-design-system/commit/427ea4b5b0da030095bd4be7374a0a68af1e37be), [`427ea4b`](https://github.com/atom63/atom63-design-system/commit/427ea4b5b0da030095bd4be7374a0a68af1e37be), [`427ea4b`](https://github.com/atom63/atom63-design-system/commit/427ea4b5b0da030095bd4be7374a0a68af1e37be), [`5c096ca`](https://github.com/atom63/atom63-design-system/commit/5c096cac4209e415900e0e9ef4e9c27c33a16876), [`6b999e4`](https://github.com/atom63/atom63-design-system/commit/6b999e4dc16263e1c129aef138dd1c5f449237eb), [`73bbc1a`](https://github.com/atom63/atom63-design-system/commit/73bbc1ae2b5c73f01bdc6bb6eaa913cdcaaaf155), [`857af1d`](https://github.com/atom63/atom63-design-system/commit/857af1dae6848378e8960f648d7b50af87fde0a3), [`fd94745`](https://github.com/atom63/atom63-design-system/commit/fd94745d94981653cc22c6005629eda3f1ec4aee), [`04cce96`](https://github.com/atom63/atom63-design-system/commit/04cce9693f81a7fdf3e72538e160e04985f0cb73), [`476a11c`](https://github.com/atom63/atom63-design-system/commit/476a11cb745ace3f90b339cf1a3066e30a5663ec), [`04cce96`](https://github.com/atom63/atom63-design-system/commit/04cce9693f81a7fdf3e72538e160e04985f0cb73), [`26fe3ed`](https://github.com/atom63/atom63-design-system/commit/26fe3edfc03967c94ee6b41c18388ffdf8abcb7a), [`476a11c`](https://github.com/atom63/atom63-design-system/commit/476a11cb745ace3f90b339cf1a3066e30a5663ec), [`5bd6096`](https://github.com/atom63/atom63-design-system/commit/5bd6096a8eb229d523404b1f0dc19801f3af00ea), [`73bbc1a`](https://github.com/atom63/atom63-design-system/commit/73bbc1ae2b5c73f01bdc6bb6eaa913cdcaaaf155), [`0dd24eb`](https://github.com/atom63/atom63-design-system/commit/0dd24eb2c0e958be498437e6f324728452940df3), [`2b26126`](https://github.com/atom63/atom63-design-system/commit/2b261260b08c516cbbcffb986fa53f129990cbf9), [`77b2aa1`](https://github.com/atom63/atom63-design-system/commit/77b2aa1026d3774e8611a09e0ef283939ec9bfd7), [`1051173`](https://github.com/atom63/atom63-design-system/commit/1051173f813b948615f04c113adfa5aa77391df8), [`169da16`](https://github.com/atom63/atom63-design-system/commit/169da16ac9accd7d5b7d2dacb67893fc1c37eb62), [`0374597`](https://github.com/atom63/atom63-design-system/commit/037459787c5068749a1eff386095475a3ed31a8c)]:
+  - @atom63/ui-foundation@0.2.0-beta.35
+  - @atom63/styles@0.1.0-beta.39
+
 ## 0.2.0-beta.54
 
 ### Patch Changes
