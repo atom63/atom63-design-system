@@ -1,0 +1,226 @@
+/*
+ * Drawer: the layout and motion its recipe (packages/design/components/drawer/recipe.json) does
+ * not draw. A Base UI-backed drawer, the OVERLAY archetype in its full-bleed modal form: Base UI
+ * provides Root/Portal/Backdrop/Viewport/Popup/Content and the swipe CSS variables; this sheet
+ * places the panel on its edge, keeps the gutter and the safe areas, and moves it in and out.
+ */
+
+.a63-Drawer-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-layer-scrim, 500);
+  opacity: max(var(--drawer-overlay-min-opacity, 0), calc(1 - var(--drawer-swipe-progress, 0)));
+  transition:
+    opacity var(--a63-motion-duration-overlay) var(--a63-motion-ease-scrim),
+    backdrop-filter var(--a63-motion-duration-overlay) var(--a63-motion-ease-scrim);
+}
+
+.a63-Drawer-overlay[data-starting-style],
+.a63-Drawer-overlay[data-ending-style] {
+  opacity: 0;
+}
+
+.a63-Drawer-overlay[data-ending-style] {
+  pointer-events: none;
+  transition-duration: calc(
+    var(--drawer-swipe-strength, 1) * var(--a63-motion-duration-swipe-dismiss)
+  );
+}
+
+.a63-Drawer-viewport {
+  /* Screen edge the sheet must never occupy, so a top/bottom drawer always
+     leaves the opposite edge visible. Reserved as viewport padding below.
+     The public token is --a63-drawer-gutter (6rem at :root): DrawerContent's
+     `gutter` prop sets it on this one viewport, and a theme or :root can set it
+     for every drawer. A host sizing its own sheet reads --a63-drawer-gutter.
+     --a63-drawer-viewport-gutter is the older name of the resolved value, kept
+     for hosts that already read it. */
+  --a63-drawer-viewport-gutter: var(--a63-drawer-gutter);
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-layer-modal, 600);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  block-size: var(--a63-viewport-height, 100vh);
+  max-block-size: var(--a63-viewport-height, 100vh);
+  pointer-events: none;
+}
+
+/* A persistent sheet (modal={false}) has no backdrop, and its full-screen
+   viewport lets pointer events through to the page; only the sheet takes them. */
+.a63-Drawer-viewport[data-modal='false'] {
+  pointer-events: none;
+}
+.a63-Drawer-viewport[data-modal='false'] .a63-Drawer-content {
+  pointer-events: auto;
+}
+
+.a63-Drawer-viewport[data-side='top'] {
+  grid-template-rows: auto 1fr;
+  padding-bottom: max(var(--a63-drawer-viewport-gutter), var(--a63-overlay-inset-bottom, 0px));
+}
+
+.a63-Drawer-viewport[data-side='bottom'] {
+  grid-template-rows: 1fr auto;
+  padding-top: var(--a63-drawer-viewport-gutter);
+}
+
+.a63-Drawer-viewport[data-side='left'],
+.a63-Drawer-viewport[data-side='right'] {
+  display: flex;
+}
+
+/* `left` and `right` are physical screen edges, in right-to-left pages too: the
+   placement, the closed translate, the safe-area padding and the swipe to
+   dismiss all name the same edge. `justify-content: left/right` is physical,
+   where flex-start/flex-end would follow the text direction. */
+.a63-Drawer-viewport[data-side='left'] {
+  justify-content: left;
+}
+
+.a63-Drawer-viewport[data-side='right'] {
+  justify-content: right;
+}
+
+.a63-Drawer-content {
+  --drawer-content-closed-transform: translate3d(0, calc(100% + 2px), 0);
+  --drawer-content-translate-x: 0px;
+  --drawer-content-translate-y: 0px;
+
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  outline: none;
+  pointer-events: auto;
+  transform: translate3d(var(--drawer-content-translate-x), var(--drawer-content-translate-y), 0);
+  transition:
+    transform var(--a63-motion-duration-overlay) var(--a63-motion-ease-overlay),
+    height var(--a63-motion-duration-overlay) var(--a63-motion-ease-overlay),
+    opacity var(--a63-motion-duration-overlay) var(--a63-motion-ease-overlay),
+    filter var(--a63-motion-duration-overlay) var(--a63-motion-ease-overlay);
+  will-change: transform;
+}
+
+.a63-Drawer-content:focus,
+.a63-Drawer-content:focus-visible {
+  outline: none;
+}
+
+.a63-Drawer-contentInner {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+}
+
+/* Per-direction placement. */
+.a63-Drawer-content[data-side='top'] {
+  grid-row-start: 1;
+  max-height: min(
+    80dvh,
+    calc(var(--a63-viewport-height, 100vh) - var(--a63-safe-area-bottom, 0px))
+  );
+  padding-top: var(--a63-safe-area-top, 0px);
+  transform-origin: top;
+  --drawer-content-closed-transform: translate3d(0, calc(-100% - 2px), 0);
+  --drawer-content-translate-y: var(--drawer-swipe-movement-y, 0px);
+}
+
+.a63-Drawer-content[data-side='bottom'] {
+  grid-row-start: 2;
+  max-height: min(80dvh, calc(var(--a63-viewport-height, 100vh) - var(--a63-safe-area-top, 0px)));
+  /* The sheet reaches the bottom edge; its content stops above the home
+     indicator and above persistent bottom chrome (--a63-overlay-inset-bottom). */
+  padding-bottom: max(var(--a63-safe-area-bottom, 0px), var(--a63-overlay-inset-bottom, 0px));
+  transform-origin: bottom;
+  --drawer-content-closed-transform: translate3d(0, calc(100% + 2px), 0);
+  --drawer-content-translate-y: calc(
+    var(--drawer-snap-point-offset, 0px) + var(--drawer-swipe-movement-y, 0px)
+  );
+}
+
+.a63-Drawer-content[data-side='right'] {
+  min-height: 100%;
+  padding-right: var(--a63-safe-area-right, 0px);
+  padding-bottom: var(--a63-overlay-inset-bottom, 0px);
+  transform-origin: right;
+  --drawer-content-closed-transform: translate3d(calc(100% + 2px), 0, 0);
+  --drawer-content-translate-x: var(--drawer-swipe-movement-x, 0px);
+}
+
+.a63-Drawer-content[data-side='left'] {
+  min-height: 100%;
+  padding-left: var(--a63-safe-area-left, 0px);
+  padding-bottom: var(--a63-overlay-inset-bottom, 0px);
+  transform-origin: left;
+  --drawer-content-closed-transform: translate3d(calc(-100% - 2px), 0, 0);
+  --drawer-content-translate-x: var(--drawer-swipe-movement-x, 0px);
+}
+
+.a63-Drawer-content[data-starting-style] {
+  transform: var(--drawer-content-closed-transform);
+}
+
+.a63-Drawer-content[data-ending-style] {
+  opacity: 0.9999;
+  transform: var(--drawer-content-closed-transform);
+  transition-duration: calc(
+    var(--drawer-swipe-strength, 1) * var(--a63-motion-duration-swipe-dismiss)
+  );
+}
+
+/* Grab handle — bottom drawer only. */
+.a63-Drawer-handle {
+  display: none;
+  flex-shrink: 0;
+  margin: 0 auto;
+}
+
+.a63-Drawer-content[data-side='bottom'] .a63-Drawer-handle {
+  display: block;
+}
+
+/* Header / body / footer / title. */
+.a63-Drawer-header {
+  display: flex;
+  flex-direction: column;
+}
+
+.a63-Drawer-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.a63-Drawer-footer {
+  display: flex;
+  flex-direction: column;
+  margin-top: auto;
+}
+
+.a63-Drawer-title {
+  /* Even lines when a title wraps, not a last word on its own. */
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a63-Drawer-overlay,
+  .a63-Drawer-content {
+    transition: none;
+  }
+
+  .a63-Drawer-overlay[data-starting-style],
+  .a63-Drawer-overlay[data-ending-style],
+  .a63-Drawer-content[data-starting-style],
+  .a63-Drawer-content[data-ending-style] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* @recipe: the generated recipe rules go here. */

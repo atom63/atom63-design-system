@@ -152,21 +152,43 @@ export function cellTable(name, all = cellLooks()) {
   const parts = [...new Set(recipe.rules.map(rule => rule.part ?? 'root'))]
   const cells = cellsOf(name)
   const nativeOnly = nativeProperties()
-  const tokensOf = all.map(look => {
-    const resolve = tokenResolver(look.winners)
-    return reference => {
-      if (!reference.startsWith('--')) return resolve(aliasTarget(reference))
-      const value = resolve(reference.slice(2))
-      // Unset in the dataset but set by hand-written CSS: its fallback is not what draws.
-      if (value === undefined && nativeOnly.has(reference))
-        throw new Unevaluable(`${reference} is set only in native CSS`)
-      return value
+  // A cell at a viewport step reads the tokens as they are at that width (the type scale grows).
+  const looksAt = new Map([['', all]])
+  const atViewports = (viewports = []) => {
+    const key = viewports.join(' ')
+    if (!looksAt.has(key)) {
+      const media = viewportSteps.filter(step => viewports.includes(step.id)).map(s => s.media)
+      const ids = all.map(look => look.id)
+      looksAt.set(
+        key,
+        lookWinners(media).filter(look => ids.includes(look.id))
+      )
     }
-  })
+    return looksAt.get(key)
+  }
+  const resolversOf = looks =>
+    looks.map(look => {
+      const resolve = tokenResolver(look.winners)
+      return reference => {
+        if (!reference.startsWith('--')) return resolve(aliasTarget(reference))
+        const value = resolve(reference.slice(2))
+        // Unset in the dataset but set by hand-written CSS: its fallback is not what draws.
+        if (value === undefined && nativeOnly.has(reference))
+          throw new Unevaluable(`${reference} is set only in native CSS`)
+        return value
+      }
+    })
+  const resolvers = new Map()
+  const tokensAt = (viewports = []) => {
+    const key = viewports.join(' ')
+    if (!resolvers.has(key)) resolvers.set(key, resolversOf(atViewports(viewports)))
+    return resolvers.get(key)
+  }
+  const tokensOf = tokensAt()
   const unevaluable = {}
   const table = {}
   for (const [id, cell] of cells) {
-    const perLook = tokensOf.map(token => {
+    const perLook = tokensAt(cell.viewports).map(token => {
       const rootValues = values(recipe, cell, 'root', token)
       const byPart = { root: rootValues }
       for (const part of parts.filter(p => p !== 'root')) {

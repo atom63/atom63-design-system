@@ -7,7 +7,7 @@
  * protocol, reads every computed property of every part and pseudo-element, and lists each
  * difference. Exit code 1 when anything differs.
  *
- *   node scripts/design-system/compare-computed-styles.mjs [--base origin/main] [--component button] [--custom]
+ *   node scripts/design-system/compare-computed-styles.mjs [--base origin/main] [--component button] [--custom] [--show 200]
  *
  * Custom properties are left out unless --custom is given: they are how a recipe is written,
  * and a regenerated recipe may write them differently while drawing the same thing. Two
@@ -3431,6 +3431,89 @@ const COMPONENTS = {
     },
   },
 
+  drawer: {
+    contract: 'packages/ui-foundation/contracts/components/drawer.json',
+    markup({ direction, footerVariant, dragging, motion, modal }) {
+      const swiping = dragging ? ' data-swiping=""' : ''
+      const motionAttribute = motion ? ` data-${motion}-style=""` : ''
+      return `<div style="position:relative;transform:translateZ(0);block-size:480px;inline-size:100%;overflow:hidden"><div class="a63-Drawer-overlay" data-slot="drawer-overlay"${swiping}${motionAttribute}></div><div class="a63-Drawer-viewport" data-slot="drawer-viewport" data-side="${direction}" data-modal="${modal}"><div class="a63-Drawer-content" data-slot="drawer-content" data-side="${direction}"${swiping}${motionAttribute}><div class="a63-Drawer-contentInner" data-slot="drawer-content-inner"><div class="a63-Drawer-handle" data-slot="drawer-handle"></div><div class="a63-Drawer-header" data-slot="drawer-header"><h2 class="a63-Drawer-title" data-slot="drawer-title">Move to folder</h2><p class="a63-Drawer-description" data-slot="drawer-description">Choose where the file goes.</p></div><div class="a63-Drawer-body" data-slot="drawer-body"><p>Body</p></div><div class="a63-Drawer-footer" data-slot="drawer-footer" data-variant="${footerVariant}"><button type="button">Move</button></div></div></div></div></div>`
+    },
+    parts: [
+      ['.a63-Drawer-overlay', null],
+      ['.a63-Drawer-viewport', null],
+      ['.a63-Drawer-content', null],
+      ['.a63-Drawer-contentInner', null],
+      ['.a63-Drawer-handle', null],
+      ['.a63-Drawer-header', null],
+      ['.a63-Drawer-title', null],
+      ['.a63-Drawer-description', null],
+      ['.a63-Drawer-body', null],
+      ['.a63-Drawer-footer', null],
+    ],
+    forced: { 'focus-visible': ['focus', 'focus-visible'] },
+    target: '.a63-Drawer-content',
+    /**
+     * Every direction and footer variant, dragged or not, modal or not, entering and leaving, and
+     * focused; at a phone, each side of each viewport step and wide; in three looks, and every
+     * look at rest; under reduced motion.
+     */
+    cases(lists) {
+      const list = []
+      for (const direction of lists.directions)
+        for (const footerVariant of lists.footerVariants)
+          for (const media of VIEWPORTS) {
+            const base = {
+              direction,
+              footerVariant,
+              dragging: false,
+              motion: null,
+              modal: 'true',
+              media,
+            }
+            list.push({ ...base, state: 'rest' })
+            list.push({ ...base, dragging: true, state: 'rest' })
+            list.push({ ...base, motion: 'starting', state: 'rest' })
+            list.push({ ...base, motion: 'ending', state: 'rest' })
+            list.push({ ...base, modal: 'false', state: 'rest' })
+            list.push({ ...base, state: 'focus-visible' })
+          }
+      for (const direction of lists.directions)
+        for (const motion of [null, 'ending'])
+          list.push({
+            direction,
+            footerVariant: 'default',
+            dragging: false,
+            motion,
+            modal: 'true',
+            media: 'reduced-motion',
+            state: 'rest',
+          })
+      const looks = [
+        { theme: 'default', mode: 'light', brand: 'blue' },
+        { theme: 'default', mode: 'dark', brand: 'blue' },
+        { theme: 'modern', mode: 'dark', brand: 'blue' },
+      ]
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      for (const theme of THEMES)
+        for (const mode of MODES)
+          for (const direction of lists.directions)
+            out.push({
+              direction,
+              footerVariant: 'default',
+              dragging: false,
+              motion: null,
+              modal: 'true',
+              media: null,
+              state: 'rest',
+              theme,
+              mode,
+              brand: 'blue',
+            })
+      return out
+    },
+  },
+
   'layered-scene': {
     contract: 'packages/ui-foundation/contracts/components/layered-scene.json',
     markup({ placement, width, phone }) {
@@ -4375,7 +4458,7 @@ async function main() {
   }
   const parts = component.parts.length
   if (differences.length) {
-    const shown = differences.slice(0, 200)
+    const shown = differences.slice(0, Number(option('show', 200)))
     console.error(
       `${name}: ${differences.length} computed-style difference(s) from ${base} across ${cases.length} cases:\n${shown.map(d => `  ${d}`).join('\n')}${differences.length > shown.length ? `\n  … and ${differences.length - shown.length} more` : ''}`
     )

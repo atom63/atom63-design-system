@@ -90,7 +90,7 @@ viewport as a `min-width` media query, so its cascade orders the rules the same 
 `pnpm generate:design` runs that interpreter over every recipe and writes
 `generated/<name>.cells.json`. The recipe's first axis is drawn in every own state, every value of
 the other axes at rest, and a value the rules name together with primary values on those in every
-state, and where a rule names a viewport step, every cell again at that width (`…@md`): for Button, 90 cells (every variant in every state, every size and shape, and the muted
+state, and where a rule names a viewport step, every cell again at that width (`…@md`), reading the tokens as they are there (the type scale's larger steps): for Button, 90 cells (every variant in every state, every size and shape, and the muted
 tone). Each cell is given in every theme, in light and dark. The base cell is
 listed in full, a cell at rest as what differs from the base, and a cell in a state as what differs
 from the same instance at rest (`cellIn()` expands one). `tokens` holds, in each look, the value

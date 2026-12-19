@@ -1,0 +1,28 @@
+{
+  "$comment": "How the web renderer draws Drawer's recipe (packages/design/components/drawer/recipe.json): the panel as the root (it carries the direction), each part as an element of its own (the scrim stands outside the panel; the handle, header, body, footer, title and description keep one class, so a caller's class still overrides them), the attribute of each axis (the footer's own variant goes on the footer), the selector of the dragging state on the panel and on the scrim, and the custom-property prefix of the slots. `pnpm generate:design` reads it to write drawer.css.",
+  "recipe": "packages/design/components/drawer/recipe.json",
+  "native": "drawer.native.css",
+  "output": "drawer.css",
+  "root": ".a63-Drawer-content",
+  "slotPrefix": "--drawer-",
+  "parts": {
+    "root": "",
+    "overlay": { "at": ".a63-Drawer-overlay" },
+    "handle": { "at": ".a63-Drawer-handle" },
+    "header": { "at": ".a63-Drawer-header" },
+    "body": { "at": ".a63-Drawer-body" },
+    "footer": { "at": ".a63-Drawer-footer" },
+    "title": { "at": ".a63-Drawer-title" },
+    "description": { "at": ".a63-Drawer-description" }
+  },
+  "axes": {
+    "direction": "data-side",
+    "footerVariant": { "part": "footer", "attribute": "data-variant" }
+  },
+  "states": {
+    "dragging": [
+      { "part": "root", "selectors": ["[data-swiping]"] },
+      { "part": "overlay", "selectors": ["[data-swiping]"] }
+    ]
+  }
+}
