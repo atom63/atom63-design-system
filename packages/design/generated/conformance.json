@@ -3138,6 +3138,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/text-ticker.browser.test.ts › TextTicker golden cells match Chromium"
+        },
         "outcomes": {
           "truncates-or-scrolls": "tested",
           "a-toggle-pauses-it": "tested",
@@ -3147,6 +3151,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "truncates-or-scrolls": "untested",
           "a-toggle-pauses-it": "untested",
