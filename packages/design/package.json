@@ -1,6 +1,6 @@
 {
   "name": "@atom63/design",
-  "version": "0.1.0-beta.3",
+  "version": "0.1.0-beta.4",
   "description": "The one code source of the Atom63 design point of view (ADR 0010): component specs and recipes, token sources, and the golden data every renderer checks itself against",
   "license": "MIT",
   "type": "module",
