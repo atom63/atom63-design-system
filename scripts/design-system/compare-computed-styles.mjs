@@ -3706,6 +3706,48 @@ const COMPONENTS = {
     },
   },
 
+  marquee: {
+    contract: 'packages/ui-foundation/contracts/components/marquee.json',
+    markup({ orientation, paused, pauseOnHover, toggle }) {
+      const track = index =>
+        `<div class="a63-Marquee-track" data-slot="marquee-track" data-orientation="${orientation}"${paused ? ' data-paused=""' : ''}${pauseOnHover ? ' data-pause-on-hover=""' : ''}${index > 0 ? ' aria-hidden="true" inert' : ''}><span>Alpha</span><span>Beta</span><span>Gamma</span><span>Delta</span></div>`
+      return `<div style="inline-size:240px;block-size:200px"><div class="a63-Marquee" data-slot="marquee" data-orientation="${orientation}" data-target="" style="--gap: var(--a63-space-4, 1rem)">${track(0)}${track(1)}${toggle ? '<button type="button" class="a63-Button a63-Marquee-control" aria-label="Pause">II</button>' : ''}</div></div>`
+    },
+    parts: [
+      ['.a63-Marquee', null],
+      ['.a63-Marquee-track', null],
+      ['.a63-Marquee-track:nth-child(2)', null],
+      ['.a63-Marquee-control', null],
+    ],
+    forced: { hover: ['hover'], 'focus-within': ['focus-within'] },
+    target: '[data-target]',
+    /** Each orientation, paused or not, pausing on hover or not, with and without the toggle, at rest, hovered and with focus in it; under reduced motion; in three looks. */
+    cases(lists) {
+      const list = []
+      for (const orientation of ['horizontal', 'vertical'])
+        for (const paused of [false, true])
+          for (const pauseOnHover of [false, true])
+            for (const toggle of [false, true])
+              for (const state of ['rest', 'hover', 'focus-within'])
+                for (const media of [null, 'reduced-motion'])
+                  list.push({
+                    orientation,
+                    paused,
+                    pauseOnHover,
+                    toggle,
+                    state,
+                    ...(media ? { media } : {}),
+                  })
+      const looks = [
+        { theme: 'default', mode: 'light', brand: 'blue' },
+        { theme: 'default', mode: 'dark', brand: 'blue' },
+        { theme: 'modern', mode: 'dark', brand: 'blue' },
+      ]
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      return out
+    },
+  },
   'layered-scene': {
     contract: 'packages/ui-foundation/contracts/components/layered-scene.json',
     markup({ placement, width, phone }) {

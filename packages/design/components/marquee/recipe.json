@@ -1,0 +1,94 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "marquee",
+  "description": "How Marquee looks: the strip inset by space-2, its pause toggle space-2 from the inline end (and from the top on a vertical strip). Its tracks hold still while paused by the toggle or the caller, and while the pointer or focus is on a strip that pauses on hover. Under reduced motion nothing moves and the strip becomes a scroll region on both axes. The web renderer prints it as the rules of marquee.css; marquee.native.css holds the layout (the flex row or column, the clip on the scrolling axis, the tracks and their gap, the toggle pinned over the strip, the extra tracks and the toggle left out under reduced motion), the scroll keyframes and the --gap, --duration and direction the caller sets.",
+  "axes": ["orientation"],
+  "axisDefaults": {
+    "orientation": "horizontal"
+  },
+  "rules": [
+    {
+      "description": "The strip: inset by space-2 on every side.",
+      "when": {},
+      "properties": {
+        "padding": {
+          "var": "--a63-space-2"
+        }
+      }
+    },
+    {
+      "description": "The pause toggle: space-2 from the inline end.",
+      "part": "toggle",
+      "when": {},
+      "properties": {
+        "inset-inline-end": {
+          "var": "--a63-space-2"
+        }
+      }
+    },
+    {
+      "description": "On a vertical strip the toggle sits space-2 from the top.",
+      "part": "toggle",
+      "when": {
+        "orientation": "vertical"
+      },
+      "properties": {
+        "inset-block-start": {
+          "var": "--a63-space-2"
+        }
+      }
+    },
+    {
+      "description": "A strip that pauses on hover holds its tracks still while the pointer or focus is on it.",
+      "part": "track",
+      "when": {
+        "state": "hover-paused"
+      },
+      "properties": {
+        "animation-play-state": {
+          "keyword": "paused"
+        }
+      }
+    },
+    {
+      "description": "Paused by the toggle or the caller, the tracks hold still.",
+      "part": "track",
+      "when": {
+        "state": "paused"
+      },
+      "properties": {
+        "animation-play-state": {
+          "keyword": "paused"
+        }
+      }
+    },
+    {
+      "description": "Under reduced motion the strip scrolls on both axes, so the content it no longer moves can be reached.",
+      "when": {
+        "state": "reduced-motion",
+        "orientation": ["horizontal", "vertical"]
+      },
+      "properties": {
+        "overflow-x": {
+          "keyword": "auto"
+        },
+        "overflow-y": {
+          "keyword": "auto"
+        }
+      }
+    },
+    {
+      "description": "Under reduced motion the tracks do not move.",
+      "part": "track",
+      "when": {
+        "state": "reduced-motion",
+        "orientation": ["horizontal", "vertical"]
+      },
+      "properties": {
+        "animation-name": {
+          "keyword": "none"
+        }
+      }
+    }
+  ]
+}
