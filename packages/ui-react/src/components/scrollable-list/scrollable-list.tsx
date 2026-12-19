@@ -168,7 +168,13 @@ function ScrollableList({
       moved = false
       startX = event.clientX
       startScroll = viewport.scrollLeft
-      viewport.setPointerCapture?.(event.pointerId)
+      // A pointer that is no longer active (lifted already, or synthesised by a script) cannot be
+      // captured; the drag still follows it while it stays over the list.
+      try {
+        viewport.setPointerCapture(event.pointerId)
+      } catch {
+        // Drag without capture.
+      }
       viewport.dataset.dragging = 'true'
     }
     const onPointerMove = (event: PointerEvent) => {
@@ -187,7 +193,8 @@ function ScrollableList({
       }
       isDown = false
       viewport.dataset.dragging = ''
-      viewport.releasePointerCapture?.(event.pointerId)
+      if (viewport.hasPointerCapture(event.pointerId))
+        viewport.releasePointerCapture(event.pointerId)
     }
     // Swallow the click that ends a drag, so items in the list don't fire.
     const onClickCapture = (event: MouseEvent) => {
