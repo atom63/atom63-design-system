@@ -240,6 +240,12 @@ const GRID_COLUMNS_UTILITY =
   /^(?:grid-cols-|grid-flow-col|\[grid-template-columns:|\[grid-template:|\[grid:)/
 const CLASS_NAME = /^[!@\-[a-z0-9][^A-Z]*$/
 const CLASS_STRING = /(["'`])((?:(?!\1)[^\\]|\\.)*)\1/g
+// Strings that name something rather than style it: the value of an `id`,
+// `key` or `name` (an object property or a JSX attribute), and a key read out
+// of a map (`tokens['text-primary']`). They can look like utilities
+// (`id: 'ease-in-out'`) but never reach `class`, so the utility scan skips them.
+const NAMING_STRING =
+  /(?<=[\s{,(])(?:id|key|name)\s*[:=]\s*\{?\s*(["'`])(?:(?!\1)[^\\\n]|\\.)*\1|(?<=[\w$)\]]\s*(?:\?\.)?)\[\s*(["'`])(?:(?!\2)[^\\\n]|\\.)*\2\s*\]/g
 
 const DATA_SIDE = /\[data-side=['"]?(?:left|right)\b/
 const ALLOW = /craft-allow:\s*([a-z-]+)/g
@@ -574,6 +580,9 @@ export function scanCss(css, { knownTokens, tiers, literals = false } = {}) {
  * backtick- or brace-delimited token is a candidate, so class names in `cn()`,
  * `cva()` and template strings are all covered, and arbitrary values keep
  * their parentheses.
+ * Strings that name something are not candidates: the value of an `id`, `key`
+ * or `name` (`id: 'ease-in-out'`, `<input name="…">`) and a key read out of a
+ * map (`tokens['text-primary']`), which no class list ever is.
  * @param {string} source
  * @param {{ knownTokens?: Iterable<string>, roles?: Record<string, string>, tiers?: Map<string, { tier: string, readOnly?: boolean }>, literals?: boolean }} [options]
  *   `roles` maps a Tailwind color role (`primary`) to the token it reads;
@@ -587,9 +596,10 @@ export function scanSource(source, { knownTokens, roles = {}, tiers, literals = 
     ...internalTokens(src, tiers),
     ...internalPrimitives(src, tiers),
   ]
+  const classes = blank(src, NAMING_STRING)
   const token = /[^\s"'`{}]+/g
   let m
-  while ((m = token.exec(src))) {
+  while ((m = token.exec(classes))) {
     const raw = m[0]
     // Strip variants (`md:`, `hover:`, `[&_p]:`) and the important modifier.
     const utility = raw.slice(raw.lastIndexOf(':') + 1).replace(/^!|!$/g, '')
@@ -652,7 +662,7 @@ export function scanSource(source, { knownTokens, roles = {}, tiers, literals = 
       found.push({ rule: 'focus-ring-outline', match: raw, line: line() })
     }
   }
-  found.push(...gridColumns(src))
+  found.push(...gridColumns(classes))
   return allowances(source)(found)
 }
 

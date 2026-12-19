@@ -39,6 +39,10 @@ shareable config from a plugin, so list the rules you want:
 Each config is an array: the craft rules apply to `js/jsx/mjs/ts/tsx/mts` files, the JSX rules to
 `jsx/tsx`.
 
+The craft rules read every string in a script as a possible class list, except a string that names
+something: the value of an `id`, `key` or `name` (`id: 'ease-in-out'`) and a key read out of a map
+(`tokens['text-primary']`). A curve or token name kept as data needs no `craft-allow` comment.
+
 ## Rules
 
 | Rule                    | Reports                                                                                                                                                                                                                                                                                                                            | Same as                          |
