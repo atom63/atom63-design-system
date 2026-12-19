@@ -2,6 +2,7 @@
   "$schema": "../../schema/component.schema.json",
   "component": "inform-banner",
   "intent": "Tell people something in the flow of the page without interrupting them: a bordered row that scrolls away with the content.",
+  "composes": "inform",
   "usage": {
     "summary": "InformBanner is the in-flow surface of the inform pattern: a notice in the page, coloured by its severity only where the severity is loud.",
     "when": "Use it for a message that can wait in the page; use the corner flyout or the dialog when it must reach someone wherever they are.",

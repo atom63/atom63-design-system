@@ -1594,12 +1594,39 @@
         }
       }
     },
+    "inform": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "missing"
+        },
+        "outcomes": {
+          "dismisses-from-the-keyboard": "tested",
+          "keeps-a-touch-target": "tested",
+          "aligns-gutters-to-the-first-line": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing"
+        },
+        "outcomes": {
+          "dismisses-from-the-keyboard": "untested",
+          "keeps-a-touch-target": "untested",
+          "aligns-gutters-to-the-first-line": "untested"
+        }
+      }
+    },
     "inform-banner": {
       "react": {
         "role": "product",
         "required": true,
         "cells": {
           "status": "checked",
+          "composes": "inform",
           "check": "packages/styles/src/recipe-cells/inform-banner.browser.test.ts › InformBanner golden cells match Chromium"
         },
         "outcomes": {
@@ -1612,12 +1639,91 @@
         "role": "conformance",
         "required": false,
         "cells": {
-          "status": "missing"
+          "status": "missing",
+          "composes": "inform"
         },
         "outcomes": {
           "announces-politely": "untested",
           "marks-its-severity": "untested",
           "dismisses-from-the-keyboard": "untested"
+        }
+      }
+    },
+    "inform-corner-flyout": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "missing",
+          "composes": "inform"
+        },
+        "outcomes": {
+          "announces-without-stealing-focus": "tested",
+          "exits-before-dismissing": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing",
+          "composes": "inform"
+        },
+        "outcomes": {
+          "announces-without-stealing-focus": "untested",
+          "exits-before-dismissing": "untested"
+        }
+      }
+    },
+    "inform-dialog": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "missing",
+          "composes": "dialog"
+        },
+        "outcomes": {
+          "takes-focus-and-dismisses-on-escape": "tested",
+          "sets-the-glyph-beside-the-text": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing",
+          "composes": "dialog"
+        },
+        "outcomes": {
+          "takes-focus-and-dismisses-on-escape": "untested",
+          "sets-the-glyph-beside-the-text": "untested"
+        }
+      }
+    },
+    "inform-spotlight": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "missing",
+          "composes": "inform"
+        },
+        "outcomes": {
+          "moves-focus-and-restores-it": "tested",
+          "follows-its-anchor": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing",
+          "composes": "inform"
+        },
+        "outcomes": {
+          "moves-focus-and-restores-it": "untested",
+          "follows-its-anchor": "untested"
         }
       }
     },

@@ -80,9 +80,12 @@ function moduleSourceFor(component) {
         .filter(file => path.basename(file) === `${component}.tsx`)
         .map(file => path.join(dir, file))
     )[0]
-  if (entry === undefined) return null
-  const seen = new Set([entry])
-  const queue = [entry]
+  // A spec of shared parts (inform's) has no module of its own: its renderer is every module
+  // beside its binding.
+  const entries = entry === undefined ? partModules(component) : [entry]
+  if (entries.length === 0) return null
+  const seen = new Set(entries)
+  const queue = [...entries]
   const sources = []
   while (queue.length > 0) {
     const file = queue.shift()
@@ -99,6 +102,23 @@ function moduleSourceFor(component) {
     }
   }
   return sources.join('\n')
+}
+
+/** The non-test modules beside the binding of a component's recipe, if it has one. */
+function partModules(component) {
+  const recipe = `packages/design/components/${component}/recipe.json`
+  for (const dir of moduleRoots.filter(d => existsSync(d)))
+    for (const file of readdirSync(dir, { recursive: true }).filter(f =>
+      f.endsWith('.binding.json')
+    )) {
+      const binding = JSON.parse(readFileSync(path.join(dir, file), 'utf8'))
+      if (binding.recipe !== recipe) continue
+      const bindingDir = path.dirname(path.join(dir, file))
+      return readdirSync(bindingDir)
+        .filter(name => /\.tsx?$/.test(name) && !/\.(stories|test)\.tsx?$/.test(name))
+        .map(name => path.join(bindingDir, name))
+    }
+  return []
 }
 
 const current = countFindings([...checkContracts(contracts), ...checkSlots(contracts, sourceFor)])

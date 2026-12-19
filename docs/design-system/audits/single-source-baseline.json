@@ -1,8 +1,4 @@
 {
-  "hand-written-stylesheet | packages/inform/src/surfaces/inform-corner-flyout.css | stylesheet": 1,
-  "hand-written-stylesheet | packages/inform/src/surfaces/inform-dialog.css | stylesheet": 1,
-  "hand-written-stylesheet | packages/inform/src/surfaces/inform-parts.css | stylesheet": 1,
-  "hand-written-stylesheet | packages/inform/src/surfaces/inform-spotlight.css | stylesheet": 1,
   "hand-written-stylesheet | packages/mdx/src/blocks/callout/callout.css | stylesheet": 1,
   "hand-written-stylesheet | packages/mdx/src/blocks/code-block/code-block.css | stylesheet": 1,
   "hand-written-stylesheet | packages/mdx/src/blocks/color-swatch-item/color-swatch-item.css | stylesheet": 1,

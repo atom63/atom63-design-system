@@ -265,10 +265,30 @@
     "when": "Keep essential information outside the card because hover is not available in every input mode.",
     "related": ["preview-card", "tooltip", "popover"]
   },
+  "inform": {
+    "summary": "The parts @atom63/inform's surfaces share. The banner, corner flyout, dialog and spotlight compose them, so a notice reads the same wherever it appears.",
+    "when": "Reach for a surface (InformBanner, InformCornerFlyout, InformDialog, InformSpotlight); use the parts directly only to build a surface of your own.",
+    "related": ["inform-banner", "inform-corner-flyout", "inform-dialog", "inform-spotlight"]
+  },
   "inform-banner": {
     "summary": "InformBanner is the in-flow surface of the inform pattern: a notice in the page, coloured by its severity only where the severity is loud.",
     "when": "Use it for a message that can wait in the page; use the corner flyout or the dialog when it must reach someone wherever they are.",
     "related": ["alert", "message", "toaster"]
+  },
+  "inform-corner-flyout": {
+    "summary": "InformCornerFlyout is the persistent, non-blocking surface of the inform pattern: a card on the overlay surface that waits in a corner of the screen.",
+    "when": "Use it for news that should outlast a toast but must not interrupt; use the banner for a notice that belongs to one page and the dialog when it must be answered.",
+    "related": ["inform", "inform-banner", "toaster"]
+  },
+  "inform-dialog": {
+    "summary": "InformDialog is the blocking surface of the inform pattern: a Dialog whose header carries the glyph and the message.",
+    "when": "Use it for a message that must be answered; use the banner or the corner flyout for one that can wait.",
+    "related": ["inform", "dialog", "alert-dialog"]
+  },
+  "inform-spotlight": {
+    "summary": "InformSpotlight is the guiding surface of the inform pattern: a modal step that dims the page around an anchor and explains it in a bubble.",
+    "when": "Use it for a guide step about one control; use the dialog for a message that is not about a place on the page.",
+    "related": ["inform", "inform-dialog", "popover"]
   },
   "input": {
     "summary": "Input provides the shared single-line field and composable Input Group anatomy.",

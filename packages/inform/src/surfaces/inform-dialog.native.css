@@ -1,0 +1,20 @@
+/*
+ * InformDialog's structure, on top of the ui-react Dialog: the icon is a
+ * sibling of the text block, so the body aligns with the title. The look (the
+ * width, the gaps) is the recipe's (packages/design/components/inform-dialog);
+ * padding, title and description keep the Dialog recipe.
+ */
+
+.a63-InformDialog-row {
+  display: flex;
+  align-items: flex-start;
+}
+
+.a63-InformDialog-text {
+  display: flex;
+  flex: 1 1 0%;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+/* @recipe: the generated recipe rules go here. */

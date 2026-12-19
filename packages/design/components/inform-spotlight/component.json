@@ -1,0 +1,124 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "inform-spotlight",
+  "intent": "Point at one thing on the page and explain it: the page dims except a cutout over the thing, with a bubble beside it.",
+  "composes": "inform",
+  "usage": {
+    "summary": "InformSpotlight is the guiding surface of the inform pattern: a modal step that dims the page around an anchor and explains it in a bubble.",
+    "when": "Use it for a guide step about one control; use the dialog for a message that is not about a place on the page.",
+    "related": ["inform", "inform-dialog", "popover"]
+  },
+  "anatomy": {
+    "root": {
+      "role": "The fixed layer over the page that catches a press on the scrim.",
+      "presence": "always"
+    },
+    "cutout": {
+      "role": "The hole in the scrim over the anchor, drawn as a spread shadow.",
+      "presence": "always"
+    },
+    "bubble": {
+      "role": "The modal bubble beside the anchor: the overlay surface that holds the message.",
+      "presence": "always"
+    },
+    "actions": {
+      "role": "The action buttons under the text.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["focus-visible", "rest"],
+    "values": {
+      "rest": {
+        "description": "Open over its anchor.",
+        "drawn": "base",
+        "required": true
+      },
+      "focus-visible": {
+        "description": "The bubble holds keyboard focus, shown by the focus ring.",
+        "drawn": "recipe",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "guide": {
+      "description": "It traps focus in the bubble, inerts the page and locks its scroll, and gives focus back on close.",
+      "states": ["rest", "focus-visible"],
+      "outcomes": ["moves-focus-and-restores-it", "follows-its-anchor"]
+    }
+  },
+  "outcomes": {
+    "moves-focus-and-restores-it": {
+      "kind": "accessibility",
+      "description": "Focus moves into the bubble on open and back on close; the page behind is inert.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/inform/src/surfaces/inform-spotlight.test.tsx",
+          "name": "moves focus into the bubble and restores it on close"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/inform/src/surfaces/inform-spotlight.test.tsx",
+          "name": "marks background siblings inert while open, and restores them on close"
+        }
+      ]
+    },
+    "follows-its-anchor": {
+      "kind": "shared",
+      "description": "The cutout sits over the anchor and follows it through scrolls and resizes.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/inform/src/surfaces/inform-spotlight.test.tsx",
+          "name": "positions the cutout over the anchor rect"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/inform/src/surfaces/inform-spotlight.test.tsx",
+          "name": "follows the anchor when the page scrolls"
+        }
+      ]
+    }
+  },
+  "motion": {
+    "cutout-fade": {
+      "description": "The cutout fades with the scrim.",
+      "states": ["rest"],
+      "duration": {
+        "ref": "a63.motion.control.feedback.duration"
+      },
+      "easing": {
+        "ref": "a63.control.feedback.ease"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
+    }
+  },
+  "contract": {
+    "maturity": "stable",
+    "description": "The guiding surface of @atom63/inform: a cutout in the scrim over an anchor and a bubble beside it.",
+    "lists": {
+      "severities": ["info", "success", "warning", "error"],
+      "slots": ["inform-icon"],
+      "states": ["rest", "focus-visible"],
+      "visualArchetypes": []
+    },
+    "contract": {
+      "defaultSeverity": "info",
+      "severities": {
+        "$ref": "#/lists/severities"
+      },
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "states": {
+        "$ref": "#/lists/states"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
+    }
+  }
+}
