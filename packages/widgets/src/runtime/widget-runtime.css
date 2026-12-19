@@ -53,12 +53,13 @@
 
 /*
  * The crossfade slot clips its layers; each layer is pinned to the slot so
- * the outgoing and incoming content overlap instead of stacking.
+ * the outgoing and incoming content overlap instead of stacking. Neither the
+ * slot nor a resting layer is an isolated group: a blend mode in the content
+ * (plus-lighter muted ink) has to reach the card face behind it.
  */
 .a63-WidgetHostContentTransition {
   position: relative;
   flex: 1 1 0%;
-  isolation: isolate;
   inline-size: 100%;
   min-inline-size: 0;
   min-block-size: 0;
@@ -80,7 +81,6 @@
 
 .a63-WidgetHostTitleTransition {
   position: relative;
-  isolation: isolate;
   min-inline-size: 0;
   overflow: hidden;
 }
