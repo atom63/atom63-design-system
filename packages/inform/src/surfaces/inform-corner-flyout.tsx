@@ -9,6 +9,7 @@ import { resolveInformIcon } from './severity-icon'
 import { InformActions } from './inform-actions'
 import { SEVERITY_TEXT_CLASS } from './severity'
 import type { InformSurfaceProps } from './types'
+import { informSeverity } from '../core/types'
 
 export type InformCornerFlyoutProps = InformSurfaceProps & {
   open: boolean
@@ -37,9 +38,10 @@ export function InformCornerFlyout({
   media,
   onDismiss,
   open,
-  severity = 'info',
+  severity: severityInput = 'info',
   title,
 }: InformCornerFlyoutProps): ReactElement | null {
+  const severity = informSeverity(severityInput)
   const resolvedIcon = resolveInformIcon(icon, severity)
   const [entered, setEntered] = useState(false)
   const [leaving, setLeaving] = useState(false)

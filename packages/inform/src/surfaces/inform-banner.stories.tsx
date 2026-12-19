@@ -41,7 +41,7 @@ export const Warning: Story = {
 }
 
 export const Danger: Story = {
-  args: { severity: 'danger', title: 'Something is broken' },
+  args: { severity: 'error', title: 'Something is broken' },
 }
 
 export const Success: Story = {
@@ -124,7 +124,7 @@ export const WithActions: Story = {
 export const Dark: Story = {
   render: args => (
     <div style={{ display: 'grid', gap: 'var(--a63-space-3)' }}>
-      {(['info', 'success', 'warning', 'danger'] as const).map(severity => (
+      {(['info', 'success', 'warning', 'error'] as const).map(severity => (
         <InformBanner
           {...args}
           dismissable
