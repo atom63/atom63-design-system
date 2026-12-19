@@ -2692,6 +2692,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/sheet.browser.test.ts › Sheet golden cells match Chromium"
+        },
         "transitions": {
           "status": "checked",
           "check": "packages/ui-react/src/conformance/run.tsx › component transitions (packages/design)"
@@ -2707,6 +2711,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "transitions": {
           "status": "passed",
           "check": "atom63/atom63-rust: crates/atom63-behavior/tests/transitions.rs › every_transition_case_passes",

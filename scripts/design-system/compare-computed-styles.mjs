@@ -3431,6 +3431,100 @@ const COMPONENTS = {
     },
   },
 
+  sheet: {
+    contract: 'packages/ui-foundation/contracts/components/sheet.json',
+    markup({ side, variant, footerVariant, motion, close, panel, dir }) {
+      const motionAttribute = motion ? ` data-${motion}-style=""` : ''
+      const closeButton = close
+        ? '<button type="button" class="a63-Button a63-Sheet-close-button" data-slot="sheet-close-button" data-variant="ghost" data-size="icon" aria-label="Close"><svg width="16" height="16" aria-hidden="true"></svg></button>'
+        : ''
+      const body = panel
+        ? '<div class="a63-Sheet-panel" data-slot="sheet-panel"><p>Name</p></div>'
+        : ''
+      return `<div ${dir ? `dir="${dir}"` : ''} style="position:relative;transform:translateZ(0);block-size:480px;inline-size:100%;overflow:hidden"><div class="a63-Sheet-backdrop" data-slot="sheet-backdrop"${motionAttribute}></div><div class="a63-Sheet-viewport" data-slot="sheet-viewport" data-side="${side}" data-variant="${variant}"><div class="a63-Sheet-popup" data-slot="sheet-popup" data-side="${side}" data-variant="${variant}"${motionAttribute}><div class="a63-Sheet-header" data-slot="sheet-header"><h2 class="a63-Sheet-title" data-slot="sheet-title">Edit profile</h2><p class="a63-Sheet-description" data-slot="sheet-description">Make changes to your profile.</p></div>${body}<div class="a63-Sheet-footer" data-slot="sheet-footer" data-variant="${footerVariant}"><button type="button">Cancel</button><button type="button">Save</button></div>${closeButton}</div></div></div>`
+    },
+    parts: [
+      ['.a63-Sheet-backdrop', null],
+      ['.a63-Sheet-viewport', null],
+      ['.a63-Sheet-popup', null],
+      ['.a63-Sheet-header', null],
+      ['.a63-Sheet-title', null],
+      ['.a63-Sheet-description', null],
+      ['.a63-Sheet-panel', null],
+      ['.a63-Sheet-footer', null],
+      ['.a63-Sheet-close-button', null],
+    ],
+    forced: { 'focus-visible': ['focus', 'focus-visible'] },
+    target: '.a63-Sheet-close-button',
+    /**
+     * Every side, variant and footer variant, at rest, entering, leaving and with the close button
+     * focused, with and without the close button and a panel, left to right and right to left; at
+     * a phone, each side of each viewport step and wide; in three looks, and every look at rest;
+     * under reduced motion.
+     */
+    cases(lists) {
+      const list = []
+      for (const side of lists.sides)
+        for (const variant of lists.variants)
+          for (const footerVariant of lists.footerVariants)
+            for (const media of VIEWPORTS) {
+              const base = {
+                side,
+                variant,
+                footerVariant,
+                motion: null,
+                close: true,
+                panel: true,
+                dir: null,
+                media,
+              }
+              list.push({ ...base, state: 'rest' })
+              list.push({ ...base, motion: 'starting', state: 'rest' })
+              list.push({ ...base, motion: 'ending', state: 'rest' })
+              list.push({ ...base, state: 'focus-visible' })
+              list.push({ ...base, close: false, panel: false, state: 'rest' })
+              list.push({ ...base, dir: 'rtl', state: 'rest' })
+            }
+      for (const side of lists.sides)
+        list.push({
+          side,
+          variant: 'default',
+          footerVariant: 'default',
+          motion: 'ending',
+          close: true,
+          panel: true,
+          dir: null,
+          media: 'reduced-motion',
+          state: 'rest',
+        })
+      const looks = [
+        { theme: 'default', mode: 'light', brand: 'blue' },
+        { theme: 'default', mode: 'dark', brand: 'blue' },
+        { theme: 'modern', mode: 'dark', brand: 'blue' },
+      ]
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      for (const theme of THEMES)
+        for (const mode of MODES)
+          for (const variant of lists.variants)
+            out.push({
+              side: 'inline-end',
+              variant,
+              footerVariant: 'default',
+              motion: null,
+              close: true,
+              panel: true,
+              dir: null,
+              media: null,
+              state: 'rest',
+              theme,
+              mode,
+              brand: 'blue',
+            })
+      return out
+    },
+  },
+
   drawer: {
     contract: 'packages/ui-foundation/contracts/components/drawer.json',
     markup({ direction, footerVariant, dragging, motion, modal }) {
