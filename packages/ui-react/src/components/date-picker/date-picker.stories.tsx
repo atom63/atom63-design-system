@@ -26,8 +26,10 @@ const meta = {
 export default meta
 type Story = StoryObj
 
-// Fixed dates and locale, so the visual baselines do not move with the clock.
+// Fixed dates, today and locale, so the visual baselines do not move with the clock: the calendar
+// marks today, so an open plate drew a different day each day the suite ran.
 const dec15 = new Date(2026, 11, 15)
+const fixedToday = { today: dec15 }
 const field = { display: 'grid', gap: 'var(--a63-spacing-item)' } as const
 const label = { color: 'var(--a63-text-primary)' } as const
 
@@ -45,6 +47,7 @@ export const Playground: StoryObj<Meta<{ mode?: DatePickerMode; size?: DatePicke
       </Label>
       {mode === 'range' ? (
         <DatePicker
+          calendarProps={fixedToday}
           defaultValue={{ from: new Date(2026, 11, 3), to: new Date(2026, 11, 9) }}
           id="date-picker-due"
           locale="en-US"
@@ -52,7 +55,13 @@ export const Playground: StoryObj<Meta<{ mode?: DatePickerMode; size?: DatePicke
           size={size}
         />
       ) : (
-        <DatePicker defaultValue={dec15} id="date-picker-due" locale="en-US" size={size} />
+        <DatePicker
+          calendarProps={fixedToday}
+          defaultValue={dec15}
+          id="date-picker-due"
+          locale="en-US"
+          size={size}
+        />
       )}
     </div>
   ),
@@ -61,7 +70,13 @@ export const Playground: StoryObj<Meta<{ mode?: DatePickerMode; size?: DatePicke
 /** Open on load, so the visual and axe runs capture the plate and the selected day. */
 export const Open: Story = {
   render: () => (
-    <DatePicker aria-label="Due date" defaultOpen defaultValue={dec15} locale="en-US" />
+    <DatePicker
+      aria-label="Due date"
+      calendarProps={fixedToday}
+      defaultOpen
+      defaultValue={dec15}
+      locale="en-US"
+    />
   ),
 }
 
@@ -70,6 +85,7 @@ export const Range: Story = {
   render: () => (
     <DatePicker
       aria-label="Trip"
+      calendarProps={fixedToday}
       defaultOpen
       defaultValue={{ from: new Date(2026, 11, 3), to: new Date(2026, 11, 9) }}
       locale="en-US"
