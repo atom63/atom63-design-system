@@ -4,6 +4,8 @@
  * - publint: `exports`, `files` and package.json fields point at real files.
  * - @arethetypeswrong/cli: every typed entry point resolves its types under
  *   Node16 ESM and bundler resolution (the packages are ESM-only).
+ * - no source-only file is packed: a story, a test, a recipe binding, or a `*.native.css` whose
+ *   rules were generated into the stylesheet beside it (lib/packed-files.mjs).
  *
  * Build the packages first (`pnpm --filter @atom63/ui-react build`).
  */
@@ -12,6 +14,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { execCommandSync } from './lib/command.mjs'
+import { sourceOnlyFiles } from './lib/packed-files.mjs'
 import { publishedPackageDirs } from './published-packages.mjs'
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
@@ -28,6 +31,18 @@ for (const packageDir of packageDirs) {
     run(['publint', '--strict', packageDir])
   } catch {
     failures.push(`publint: ${manifest.name}`)
+  }
+
+  const packed = JSON.parse(
+    execCommandSync('npm', ['pack', '--dry-run', '--json', '--ignore-scripts'], {
+      cwd: path.join(repoRoot, packageDir),
+      encoding: 'utf8',
+    })
+  )
+  const packedPaths = packed[0].files.map(entry => entry.path)
+  const readPacked = file => readFileSync(path.join(repoRoot, packageDir, file), 'utf8')
+  for (const { path: file, reason } of sourceOnlyFiles(packedPaths, readPacked)) {
+    failures.push(`packed ${manifest.name}/${file} (${reason}); exclude it in "files"`)
   }
 
   // CSS subpaths have no types to resolve; check only the exports that declare them.
