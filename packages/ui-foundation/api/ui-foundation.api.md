@@ -6019,7 +6019,7 @@ export const sidebarContract: {
     menuButtonVariants: readonly ["default", "outline"];
     menuButtonSizes: readonly ["sm", "md", "lg"];
     menuSubButtonSizes: readonly ["sm", "md"];
-    states: readonly ["expanded", "collapsed"];
+    states: readonly ["expanded", "collapsed", "hover", "pressed", "open", "focus-visible", "disabled", "current"];
     slots: readonly ["sidebar-wrapper", "sidebar", "sidebar-gap", "sidebar-container", "sidebar-inner", "sidebar-trigger", "sidebar-rail", "sidebar-inset", "sidebar-input", "sidebar-header", "sidebar-footer", "sidebar-separator", "sidebar-content", "sidebar-group", "sidebar-group-label", "sidebar-group-action", "sidebar-group-content", "sidebar-menu", "sidebar-menu-item", "sidebar-menu-button", "sidebar-menu-row", "sidebar-menu-action", "sidebar-menu-badge", "sidebar-menu-skeleton", "sidebar-menu-sub", "sidebar-menu-sub-item", "sidebar-menu-sub-button"];
     visualArchetypes: readonly ["surface", "action", "field", "trigger"];
     menuButtonTones: readonly ["neutral", "accent"];
@@ -6128,7 +6128,7 @@ export const sidebarSlots: readonly ["sidebar-wrapper", "sidebar", "sidebar-gap"
 export type SidebarState = (typeof sidebarStates)[number];
 
 // @public (undocumented)
-export const sidebarStates: readonly ["expanded", "collapsed"];
+export const sidebarStates: readonly ["expanded", "collapsed", "hover", "pressed", "open", "focus-visible", "disabled", "current"];
 
 // @public (undocumented)
 export type SidebarVariant = (typeof sidebarVariants)[number];
