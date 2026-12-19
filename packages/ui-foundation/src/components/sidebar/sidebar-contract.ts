@@ -19,7 +19,16 @@ export const sidebarMenuButtonVariants = ['default', 'outline'] as const
 export const sidebarMenuButtonSizes = ['sm', 'md', 'lg'] as const
 export const sidebarMenuButtonTones = ['neutral', 'accent'] as const
 export const sidebarMenuSubButtonSizes = ['sm', 'md'] as const
-export const sidebarStates = ['expanded', 'collapsed'] as const
+export const sidebarStates = [
+  'expanded',
+  'collapsed',
+  'hover',
+  'pressed',
+  'open',
+  'focus-visible',
+  'disabled',
+  'current',
+] as const
 export const sidebarSlots = [
   'sidebar-wrapper',
   'sidebar',

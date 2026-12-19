@@ -3440,7 +3440,16 @@
         "sidebar-menu-sub-item",
         "sidebar-menu-sub-button"
       ],
-      "states": ["expanded", "collapsed"],
+      "states": [
+        "expanded",
+        "collapsed",
+        "hover",
+        "pressed",
+        "open",
+        "focus-visible",
+        "disabled",
+        "current"
+      ],
       "tokenSlots": [],
       "visualArchetypes": ["surface", "action", "field", "trigger"]
     },
