@@ -79,11 +79,17 @@ export function tokenResolver(winners) {
   return resolve
 }
 
-/** The cascade's winners for every look, in `looks()` order. */
-export function lookWinners() {
+/**
+ * The cascade's winners for every look, in `looks()` order, where the media queries in `media`
+ * hold (a viewport step's `(min-width: 48rem)`, which the type scale's steps answer to).
+ */
+export function lookWinners(media = []) {
   const rules = readTokenSources().flatMap(([source, document]) => rulesOf(source, document))
   const cascade = createCascade(rules, LAYER_ORDER)
-  return looks().map(look => ({ id: look.id, winners: cascade(rootState(look.state)) }))
+  return looks().map(look => ({
+    id: look.id,
+    winners: cascade(rootState({ ...look.state, media })),
+  }))
 }
 
 /** The tokens a look holds as derivations, and a function that evaluates any token in it. */
