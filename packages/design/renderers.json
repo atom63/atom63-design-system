@@ -327,6 +327,10 @@
           "file": "packages/styles/src/recipe-cells/marquee.browser.test.ts",
           "name": "Marquee golden cells match Chromium"
         },
+        "text-ticker": {
+          "file": "packages/styles/src/recipe-cells/text-ticker.browser.test.ts",
+          "name": "TextTicker golden cells match Chromium"
+        },
         "sidebar": {
           "file": "packages/styles/src/recipe-cells/sidebar.browser.test.ts",
           "name": "Sidebar golden cells match Chromium"

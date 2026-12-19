@@ -1,0 +1,125 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "text-ticker",
+  "description": "How TextTicker's marquee variant looks: a line that overflows rests on its truncated copy; while it scrolls (the pointer on it, focus in it, or autoplay) the truncated copy fades out, the scrolling copy fades in over it and the text area fades its two edges by the mask size. Under reduced motion an autoplaying line stays on its truncated copy. The web renderer prints it as the rules of text-ticker.css; text-ticker.native.css holds the layout (the one-line truncation, the text area and the pause toggle in a row, the hidden measuring copy, the scrolling layer stacked over the text, the two copies a gap apart), the scroll itself (its keyframes, when it runs, one pass for autoPlay=\"once\", the pause on hover, focus and the toggle, and none under reduced motion) and the cross-fade's transition.",
+  "axes": [],
+  "rules": [
+    {
+      "description": "The line: the edge fade is one rem deep.",
+      "when": {},
+      "slots": {
+        "mask-size": {
+          "dim": [1, "rem"]
+        }
+      }
+    },
+    {
+      "description": "The scrolling copy rests hidden.",
+      "part": "marquee",
+      "when": {},
+      "properties": {
+        "opacity": 0
+      }
+    },
+    {
+      "description": "While a line that overflows scrolls, its text area fades its two edges by the mask size.",
+      "part": "viewport",
+      "when": {
+        "state": ["autoplay", "hover", "focus-within"]
+      },
+      "properties": {
+        "mask-image": {
+          "gradient": {
+            "kind": "linear",
+            "prelude": [
+              {
+                "keyword": "to"
+              },
+              {
+                "keyword": "right"
+              }
+            ],
+            "stops": [
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              },
+              {
+                "color": {
+                  "keyword": "black"
+                },
+                "position": {
+                  "ref": "text-ticker.mask-size"
+                }
+              },
+              {
+                "color": {
+                  "keyword": "black"
+                },
+                "position": {
+                  "calc": {
+                    "op": "-",
+                    "args": [
+                      {
+                        "dim": [100, "%"]
+                      },
+                      {
+                        "ref": "text-ticker.mask-size"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "While a line that overflows scrolls, the truncated copy fades out.",
+      "part": "content",
+      "when": {
+        "state": ["autoplay", "hover", "focus-within"]
+      },
+      "properties": {
+        "opacity": 0
+      }
+    },
+    {
+      "description": "While a line that overflows scrolls, the scrolling copy fades in over it.",
+      "part": "marquee",
+      "when": {
+        "state": ["autoplay", "hover", "focus-within"]
+      },
+      "properties": {
+        "opacity": 1
+      }
+    },
+    {
+      "description": "Under reduced motion an autoplaying line keeps its truncated copy.",
+      "part": "content",
+      "when": {
+        "state": "reduced-motion"
+      },
+      "properties": {
+        "opacity": 1
+      }
+    },
+    {
+      "description": "Under reduced motion an autoplaying line keeps the scrolling copy hidden.",
+      "part": "marquee",
+      "when": {
+        "state": "reduced-motion"
+      },
+      "properties": {
+        "opacity": 0
+      }
+    }
+  ]
+}

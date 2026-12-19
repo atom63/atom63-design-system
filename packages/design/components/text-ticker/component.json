@@ -12,6 +12,10 @@
       "role": "The line: it measures whether its text fits.",
       "presence": "always"
     },
+    "viewport": {
+      "role": "The text area: it clips the scrolling copy and fades its edges while it scrolls.",
+      "presence": "always"
+    },
     "content": {
       "role": "The text, truncated with an ellipsis.",
       "presence": "always"
@@ -37,7 +41,7 @@
       },
       "overflowing": {
         "description": "The text is too long: it truncates with an ellipsis, or scrolls in the marquee variant.",
-        "drawn": "recipe",
+        "drawn": "base",
         "required": true
       },
       "hover": {
