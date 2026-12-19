@@ -545,7 +545,8 @@ describe('state that survives forced colors', () => {
     const focus = readRecipe('navigation-menu').match(
       /\.a63-NavigationMenu-link:focus-visible \{[^}]*\}/
     )?.[0]
-    expect(focus).toContain('outline: var(--a63-control-focus-ring-width) solid')
+    expect(focus).toContain('outline-width: var(--a63-control-focus-ring-width)')
+    expect(focus).toContain('outline-style: solid')
     expect(focus).toContain('outline-offset: calc(-1 * var(--a63-control-focus-ring-width))')
   })
 
