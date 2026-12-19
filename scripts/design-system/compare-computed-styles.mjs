@@ -3706,6 +3706,38 @@ const COMPONENTS = {
     },
   },
 
+  'inform-banner': {
+    contract: 'packages/ui-foundation/contracts/components/inform-banner.json',
+    /** The inform package's stylesheet, which ui-react's recipes do not hold. */
+    stylesheets: ['packages/inform/src/styles.css'],
+    markup({ severity, title, actions, dismiss }) {
+      // The border class is what the banner set before its recipe; the recipe reads data-severity.
+      return `<div class="a63-InformBanner a63-Inform-border-${severity}" data-severity="${severity}" data-slot="inform-banner" role="status"><span class="a63-Inform-slot a63-InformIconSlot" data-slot="inform-icon"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"></circle></svg></span><div class="a63-Inform-content">${title ? `<p class="a63-Inform-title a63-Inform-text-${severity}">Update ready</p>` : ''}<p class="a63-Inform-body">A new version is ready to install.</p>${actions ? '<div class="a63-InformActions"><button type="button" class="a63-Button">Reload</button></div>' : ''}</div>${dismiss ? '<button type="button" class="a63-Inform-slot a63-InformDismissButton" aria-label="Dismiss">×</button>' : ''}</div>`
+    },
+    parts: [
+      ['.a63-InformBanner', null],
+      ['.a63-InformIconSlot', null],
+      ['.a63-Inform-content', null],
+      ['.a63-Inform-title', null],
+      ['.a63-Inform-body', null],
+      ['.a63-InformActions', null],
+      ['.a63-InformDismissButton', null],
+    ],
+    forced: {},
+    /** Every severity, with and without a title, actions and the dismiss control; in every look. */
+    cases(lists) {
+      const list = []
+      for (const severity of lists.severities)
+        for (const title of [false, true])
+          for (const actions of [false, true])
+            for (const dismiss of [false, true])
+              list.push({ severity, title, actions, dismiss, state: 'rest' })
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      return out
+    },
+  },
   marquee: {
     contract: 'packages/ui-foundation/contracts/components/marquee.json',
     markup({ orientation, paused, pauseOnHover, toggle }) {
@@ -4663,6 +4695,7 @@ function page(root, component, cases) {
 @import url('${fileUrl('packages/styles/src/index.css')}');
 @import url('${fileUrl('packages/ui-react/src/styles/reset.css')}');
 @import url('${fileUrl('packages/ui-react/src/styles/recipes.css')}');
+${(component.stylesheets ?? []).map(file => `@import url('${fileUrl(file)}');`).join('\n')}
 *, *::before, *::after { transition-duration: 0s !important; transition-delay: 0s !important; animation-play-state: paused !important; }
 </style></head><body>${rows.join('\n')}</body></html>`
 }

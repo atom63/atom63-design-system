@@ -7,8 +7,8 @@ import type { VisualArchetypeId } from '../../visual-archetypes'
 // The in-flow surface of @atom63/inform: a bordered row whose edge takes the severity's colour, info
 // staying neutral.
 
-export const informBannerSeverities = ['info', 'success', 'warning', 'danger'] as const
-export const informBannerSlots = ['inform-banner'] as const
+export const informBannerSeverities = ['info', 'success', 'warning', 'error'] as const
+export const informBannerSlots = ['inform-banner', 'inform-icon'] as const
 export const informBannerVisualArchetypes = [] as const satisfies readonly VisualArchetypeId[]
 
 export type InformBannerSeverity = (typeof informBannerSeverities)[number]

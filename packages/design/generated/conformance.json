@@ -1599,7 +1599,8 @@
         "role": "product",
         "required": true,
         "cells": {
-          "status": "missing"
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/inform-banner.browser.test.ts › InformBanner golden cells match Chromium"
         },
         "outcomes": {
           "announces-politely": "tested",

@@ -5,7 +5,7 @@ import { InformDismissButton } from './dismiss-button'
 import { InformIconSlot } from './icon-slot'
 import { resolveInformIcon } from './severity-icon'
 import { InformActions } from './inform-actions'
-import { SEVERITY_BORDER_CLASS, SEVERITY_TEXT_CLASS } from './severity'
+import { SEVERITY_TEXT_CLASS } from './severity'
 import type { InformSurfaceProps } from './types'
 import { informSeverity } from '../core/types'
 
@@ -38,8 +38,9 @@ export function InformBanner({
   return (
     <div
       aria-live="polite"
-      className={cn('a63-InformBanner', SEVERITY_BORDER_CLASS[severity], className)}
+      className={cn('a63-InformBanner', className)}
       data-severity={severity}
+      data-slot="inform-banner"
       role="status"
     >
       {resolvedIcon === null ? null : <InformIconSlot>{resolvedIcon}</InformIconSlot>}

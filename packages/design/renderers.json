@@ -362,6 +362,10 @@
         "spot": {
           "file": "packages/styles/src/recipe-cells/spot.browser.test.ts",
           "name": "Spot golden cells match Chromium"
+        },
+        "inform-banner": {
+          "file": "packages/styles/src/recipe-cells/inform-banner.browser.test.ts",
+          "name": "InformBanner golden cells match Chromium"
         }
       },
       "transitions": {
