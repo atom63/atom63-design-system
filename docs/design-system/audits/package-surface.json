@@ -247,7 +247,7 @@
         "./utils/view-transition",
         "./z-layers"
       ],
-      "files": ["generated", "src"],
+      "files": ["generated", "src", "!src/**/*.test.ts", "!src/test", "!src/recipe-cells"],
       "sideEffects": ["*.css"],
       "peerDependencies": {},
       "qualityScripts": {
@@ -539,7 +539,7 @@
         "./styles.css",
         "./theme"
       ],
-      "files": ["dist", "src/**/*.css"],
+      "files": ["dist", "src/**/*.css", "!src/**/*.native.css"],
       "sideEffects": ["*.css", "**/*.css"],
       "peerDependencies": {
         "react": "^19.2.0",

@@ -40,17 +40,22 @@ export const WithCaption: Story = {
   },
 }
 
+/* `fit` shows only on a decoded frame, and the visual run never loads the remote
+   sample, so this holds no baseline (it would be Default's). */
 export const CoverFit: Story = {
   name: 'Cover fit',
+  tags: ['no-visual'],
   args: {
     fit: 'cover',
   },
 }
 
 /* Without native controls, an autoplaying loop gets a pause and play toggle
-   (WCAG 2.2.2). Under reduced motion it does not start by itself. */
+   (WCAG 2.2.2). Under reduced motion it does not start by itself, which is how the
+   visual run captures it, so it holds no baseline (it would be the decorative loop's). */
 export const AutoplayLoop: Story = {
   name: 'Autoplay + loop (muted)',
+  tags: ['no-visual'],
   args: {
     autoPlay: true,
     loop: true,

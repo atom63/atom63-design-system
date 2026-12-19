@@ -1452,7 +1452,7 @@ const COMPONENTS = {
   },
   autocomplete: {
     contract: 'packages/ui-foundation/contracts/components/autocomplete.json',
-    markup({ size, state, invalid, disabled, caller }) {
+    markup({ size, state, invalid, disabled, caller, variant }) {
       const c = caller ? ' caller-part' : ''
       const sheet = caller
         ? '<style>@layer components{.caller-part{color:red;background-color:teal;font-size:20px;border-color:lime;border-radius:0;opacity:0.5}}</style>'
@@ -1462,17 +1462,20 @@ const COMPONENTS = {
         (state === 'adornment-hover' ? el === 'trigger' : state !== 'rest' && el === 'input')
           ? ' data-compare-target=""'
           : ''
-      return `${sheet}<div style="width:320px"><div class="a63-Autocomplete-input-group${c}" data-slot="autocomplete-input-group" data-size="${size}"><span class="a63-Autocomplete-start-addon${c}" data-slot="autocomplete-start-addon">${svg}</span><input class="a63-Autocomplete-input${c}" data-slot="autocomplete-input" data-has-start-addon="" aria-label="Fruit" placeholder="Search"${invalid ? ' aria-invalid="true"' : ''}${disabled ? ' disabled' : ''}${t('input')} /><button type="button" class="a63-Autocomplete-adornment${c}" data-slot="autocomplete-clear" aria-label="Clear"${disabled ? ' disabled' : ''}>${svg}</button><button type="button" class="a63-Autocomplete-adornment${c}" data-slot="autocomplete-trigger" aria-label="Show options"${disabled ? ' disabled' : ''}${t('trigger')}>${svg}</button></div><div class="a63-Autocomplete-empty${c}" data-slot="autocomplete-empty">No results</div><div class="a63-Autocomplete-status${c}" data-slot="autocomplete-status">3 results</div></div>`
+      const button = slot =>
+        `<button type="button" class="a63-Button${c}" data-button="" data-shape="default" data-size="icon-xs" data-slot="button" data-tone="neutral" data-variant="ghost" data-input-group-button="" data-trigger-slot="autocomplete-${slot}" aria-label="${slot}"${disabled ? ' disabled' : ''}${t(slot)}><span class="a63-Button-label" data-slot="button-label">${svg}</span></button>`
+      const marks = `${invalid ? ' data-invalid=""' : ''}${disabled ? ' data-disabled=""' : ''}`
+      return `${sheet}<div style="width:320px"><div class="a63-InputGroup a63-Autocomplete-input-group${c}" role="group" data-slot="autocomplete-input-group" data-size="${size}" data-variant="${variant ?? 'default'}"${marks}><div class="a63-InputGroup-addon${c}" data-align="inline-start" data-slot="autocomplete-start-addon" aria-hidden="true">${svg}</div><input class="a63-Input-field${c}" data-slot="autocomplete-input" aria-label="Fruit" placeholder="Search"${invalid ? ' aria-invalid="true" data-invalid=""' : ''}${disabled ? ' disabled' : ''}${t('input')} />${button('clear')}${button('trigger')}</div><div class="a63-Autocomplete-empty${c}" data-slot="autocomplete-empty">No results</div><div class="a63-Autocomplete-status${c}" data-slot="autocomplete-status">3 results</div></div>`
     },
     parts: [
       ['.a63-Autocomplete-input-group', null],
       ['.a63-Autocomplete-input-group', '::before'],
-      ['.a63-Autocomplete-input', null],
-      ['.a63-Autocomplete-input', '::placeholder'],
-      ['.a63-Autocomplete-start-addon', null],
-      ['[data-slot="autocomplete-clear"]', null],
-      ['[data-slot="autocomplete-trigger"]', null],
-      ['[data-slot="autocomplete-trigger"]', '::before'],
+      ['[data-slot="autocomplete-input"]', null],
+      ['[data-slot="autocomplete-input"]', '::placeholder'],
+      ['[data-slot="autocomplete-start-addon"]', null],
+      ['[data-trigger-slot="autocomplete-clear"]', null],
+      ['[data-trigger-slot="autocomplete-trigger"]', null],
+      ['[data-trigger-slot="autocomplete-trigger"]', '::before'],
       ['.a63-Autocomplete-empty', null],
       ['.a63-Autocomplete-status', null],
     ],
@@ -1516,8 +1519,10 @@ const COMPONENTS = {
         .join(' ')
       const svg = '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"></svg>'
       const chip = `<span class="a63-Badge a63-Combobox-chip" data-slot="combobox-chip" data-variant="muted" tabindex="-1">Apple<button type="button" class="a63-Combobox-chip-remove" data-slot="combobox-chip-remove" aria-label="Remove Apple" tabindex="-1">${svg}</button></span>`
-      const end = `<button type="button" class="a63-Autocomplete-adornment" data-slot="combobox-trigger" aria-label="Show options">${svg}</button>${clear ? `<button type="button" class="a63-Autocomplete-adornment" data-slot="combobox-clear" aria-label="Clear">${svg}</button>` : ''}`
-      return `<div class="a63-Combobox-chips" data-slot="combobox-chips" ${marks}><div class="a63-Combobox-chips-list">${chip}<input class="a63-Combobox-chips-input" data-slot="combobox-input" aria-label="Fruits" placeholder="Add" ${disabled ? 'disabled' : ''} /></div>${end}</div>`
+      const button = slot =>
+        `<button type="button" class="a63-Button" data-button="" data-shape="default" data-size="icon-xs" data-slot="button" data-tone="neutral" data-variant="ghost" data-input-group-button="" data-trigger-slot="combobox-${slot}" aria-label="${slot}"><span class="a63-Button-label" data-slot="button-label">${svg}</span></button>`
+      const end = `${clear ? button('clear') : ''}${button('trigger')}`
+      return `<div class="a63-InputGroup a63-Combobox-chips" role="group" data-slot="combobox-chips" data-variant="default" ${marks}><div class="a63-Combobox-chips-list">${chip}<input class="a63-Combobox-chips-input" data-slot="combobox-input" aria-label="Fruits" placeholder="Add" ${disabled ? 'disabled' : ''} /></div>${end}</div>`
     },
     parts: [
       ['.a63-Combobox-chips', null],
@@ -1527,8 +1532,8 @@ const COMPONENTS = {
       ['.a63-Combobox-chip-remove', null],
       ['.a63-Combobox-chip-remove', '::before'],
       ['.a63-Combobox-chip-remove svg', null],
-      ['[data-slot="combobox-trigger"]', null],
-      ['[data-slot="combobox-clear"]', null],
+      ['[data-trigger-slot="combobox-trigger"]', null],
+      ['[data-trigger-slot="combobox-clear"]', null],
     ],
     target: '.a63-Combobox-chips-input',
     forced: {

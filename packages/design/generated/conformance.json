@@ -238,6 +238,7 @@
         "required": true,
         "cells": {
           "status": "checked",
+          "composes": "input",
           "check": "packages/styles/src/recipe-cells/autocomplete.browser.test.ts › Autocomplete golden cells match Chromium"
         },
         "outcomes": {
@@ -251,7 +252,8 @@
         "role": "conformance",
         "required": false,
         "cells": {
-          "status": "missing"
+          "status": "missing",
+          "composes": "input"
         },
         "outcomes": {
           "filters-as-you-type": "untested",
@@ -961,6 +963,7 @@
         "required": true,
         "cells": {
           "status": "checked",
+          "composes": "input",
           "check": "packages/styles/src/recipe-cells/combobox.browser.test.ts › Combobox golden cells match Chromium"
         },
         "outcomes": {
@@ -981,7 +984,8 @@
         "role": "conformance",
         "required": false,
         "cells": {
-          "status": "missing"
+          "status": "missing",
+          "composes": "input"
         },
         "outcomes": {
           "filters-as-you-type": "untested",

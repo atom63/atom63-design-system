@@ -24,7 +24,22 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Desktop: Story = {}
+/* A button names itself: the danger-zone row's label is text, not a <label> for nothing. */
+export const Desktop: Story = {
+  play: ({ canvasElement }) => {
+    const button = [...canvasElement.querySelectorAll('button')].find(
+      element => element.textContent === 'Delete'
+    )
+    if (!button) throw new Error('Expected the Delete button')
+    const label = document.getElementById(button.getAttribute('aria-labelledby') ?? '')
+    if (label?.textContent !== 'Delete workspace' || label.tagName === 'LABEL')
+      throw new Error('The Delete button is not named by its row label as plain text')
+    for (const element of canvasElement.querySelectorAll('label[for]')) {
+      if (!document.getElementById(element.getAttribute('for') ?? ''))
+        throw new Error(`"${element.textContent}" is a <label> for no control`)
+    }
+  },
+}
 
 /* The shell's top bar and page wrapper own the phone's safe-area insets. */
 export const Phone: Story = {
@@ -98,23 +113,6 @@ export const Saving: Story = {
     const detail = document.getElementById(toggle.getAttribute('aria-describedby') ?? '')
     if (!detail?.textContent?.endsWith('Saving…') || !detail.querySelector('[data-slot="spinner"]'))
       throw new Error('The saving row does not show a spinner and "Saving…"')
-  },
-}
-
-/* A button names itself: the danger-zone row's label is text, not a <label> for nothing. */
-export const DangerZone: Story = {
-  play: ({ canvasElement }) => {
-    const button = [...canvasElement.querySelectorAll('button')].find(
-      element => element.textContent === 'Delete'
-    )
-    if (!button) throw new Error('Expected the Delete button')
-    const label = document.getElementById(button.getAttribute('aria-labelledby') ?? '')
-    if (label?.textContent !== 'Delete workspace' || label.tagName === 'LABEL')
-      throw new Error('The Delete button is not named by its row label as plain text')
-    for (const element of canvasElement.querySelectorAll('label[for]')) {
-      if (!document.getElementById(element.getAttribute('for') ?? ''))
-        throw new Error(`"${element.textContent}" is a <label> for no control`)
-    }
   },
 }
 

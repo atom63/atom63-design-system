@@ -198,13 +198,23 @@ export function InputGroupTextarea({
 
 export type InputGroupButtonProps = ButtonProps
 
-/* A compact ghost button sized to sit inside the field (e.g. clear / submit). */
+/* A compact ghost button sized to sit inside the field (e.g. clear / submit). A component that
+ * composes the group names its own button with `data-slot` (Autocomplete's trigger and clear);
+ * `data-input-group-button` keeps the in-field look either way. */
 export function InputGroupButton({
   size = 'xs',
   variant = 'ghost',
   ...props
 }: InputGroupButtonProps): React.ReactElement {
-  return <Button data-slot="input-group-button" size={size} variant={variant} {...props} />
+  return (
+    <Button
+      data-input-group-button=""
+      data-slot="input-group-button"
+      size={size}
+      variant={variant}
+      {...props}
+    />
+  )
 }
 
 export type InputGroupTextProps = Omit<React.ComponentProps<'span'>, 'className'> & {
