@@ -10,11 +10,14 @@
  * - its `part` is that part (`root` when it names none);
  * - every axis it names lists the cell's value;
  * - it names no state, or the cell holds at least one of the states it names;
- * - the cell holds none of its `except` states.
+ * - the cell holds none of its `except` states;
+ * - it names no viewport, or the cell is at least that wide: a cell's `viewports` lists the steps
+ *   of policies/viewports.json its width reaches (none at the base, the narrowest).
  *
  * Where two rules set the same slot or property, the one with more conditions wins: each axis it
- * names counts one, and naming a state counts one (an `except` counts none). Between rules with as
- * many conditions, the later one wins. (The web prints each condition as one attribute or
+ * names counts one, and naming a state counts one (an `except` and a viewport count none, as a
+ * media query adds no weight to a selector). Between rules with as many conditions, the later one
+ * wins. (The web prints each condition as one attribute or
  * pseudo-class, so its cascade orders them the same way.) A slot is read as
  * `{<component>.<slot>}`: its value on the same part, after every rule. A part other than the
  * root inherits the root's slot values as the root computed them, and computes only the slots it
@@ -24,9 +27,11 @@ import { evaluate, Unevaluable } from './evaluate.mjs'
 
 const asList = value => (value === undefined ? [] : Array.isArray(value) ? value : [value])
 
-/** The axes a rule names: every key of its `when` but `state` and `except`. */
-export const axesOf = rule =>
-  Object.keys(rule.when).filter(key => key !== 'state' && key !== 'except')
+/** The keys of a rule's `when` that are not axes. */
+const NOT_AXES = new Set(['state', 'except', 'viewport'])
+
+/** The axes a rule names: every key of its `when` but `state`, `except` and `viewport`. */
+export const axesOf = rule => Object.keys(rule.when).filter(key => !NOT_AXES.has(key))
 
 /** Whether `rule` applies to `part` of `cell`. */
 export function applies(rule, cell, part = 'root') {
@@ -37,6 +42,7 @@ export function applies(rule, cell, part = 'root') {
   }
   const states = asList(rule.when.state)
   if (states.length && !states.some(state => cell.states.includes(state))) return false
+  if (rule.when.viewport && !(cell.viewports ?? []).includes(rule.when.viewport)) return false
   return !asList(rule.when.except?.state).some(state => cell.states.includes(state))
 }
 

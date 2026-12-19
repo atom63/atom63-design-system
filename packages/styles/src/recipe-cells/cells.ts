@@ -6,10 +6,11 @@
 // `checkCells`; a native renderer (Rune) checks itself against the same files. A difference means
 // the interpreter, the recipe or the web binding disagree.
 import { afterEach, expect, it } from 'vitest'
-import { cdp, userEvent } from 'vitest/browser'
+import { cdp, page, userEvent } from 'vitest/browser'
 
 import { fromOklab, fromOklch, fromSrgb, toRgba } from '../../../design/lib/color.mjs'
 import { cellIn } from '../../../design/lib/recipe.mjs'
+import viewports from '../../../design/policies/viewports.json'
 import '../../../ui-react/src/styles/reset.css'
 import '../../../ui-react/src/styles/recipes.css'
 import { root } from '../test/apply-styles'
@@ -214,6 +215,33 @@ afterEach(async () => {
   el.classList.remove('light', 'dark')
 })
 
+/** The test frame's size for the base cells: Vitest's default, a phone's, below every viewport step. */
+const PHONE = { width: 414, height: 896 }
+let wide = false
+
+/**
+ * Sizes the test frame for a cell: a cell whose id ends `@<step>` (a recipe rule names that
+ * viewport step) at the step's width, every other cell at a phone's.
+ */
+async function atViewport(id: string) {
+  const step = /@([a-z0-9]+)$/.exec(id)?.[1]
+  if (step === undefined) {
+    if (wide) await page.viewport(PHONE.width, PHONE.height)
+    wide = false
+    return
+  }
+  const min = viewports.steps.find(entry => entry.id === step)?.min
+  if (min === undefined) throw new Error(`${id}: no viewport step ${step}`)
+  const rem = Number.parseFloat(getComputedStyle(document.documentElement).fontSize)
+  await page.viewport(Math.ceil(Number.parseFloat(min) * rem), PHONE.height)
+  wide = true
+}
+
+afterEach(async () => {
+  if (wide) await page.viewport(PHONE.width, PHONE.height)
+  wide = false
+})
+
 /**
  * One test per look: draw every cell of `table` with `draw` (which reads the cell id: the axis
  * values in the recipe's order, then the states) and compare each value Chromium computes with
@@ -238,6 +266,7 @@ export function checkCells(
       const problems: string[] = []
       let checked = 0
       for (const id of Object.keys(table.cells)) {
+        await atViewport(id)
         const { elements, probes, pseudos = {} } = await draw(id)
         const cell = cellIn(table, id, look) as Record<string, Record<string, string>>
         for (const [part, fields] of Object.entries(cell)) {

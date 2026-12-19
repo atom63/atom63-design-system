@@ -1750,6 +1750,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/layered-scene.browser.test.ts › LayeredScene golden cells match Chromium"
+        },
         "outcomes": {
           "stacks-the-layers": "tested",
           "foreground-is-decorative": "tested"
@@ -1758,6 +1762,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "stacks-the-layers": "untested",
           "foreground-is-decorative": "untested"

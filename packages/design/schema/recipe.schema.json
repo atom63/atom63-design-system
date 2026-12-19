@@ -92,12 +92,17 @@
           "pattern": "^[a-z][a-z0-9-]*$"
         },
         "when": {
-          "description": "Every condition must hold. An axis (any of the recipe's `axes`) or `state` holds when the instance has one of its values. An empty object is the default look.",
+          "description": "Every condition must hold. An axis (any of the recipe's `axes`) or `state` holds when the instance has one of its values; `viewport` when the screen is at least that wide. An empty object is the default look.",
           "type": "object",
           "additionalProperties": false,
           "properties": {
             "state": {
               "$ref": "#/$defs/values"
+            },
+            "viewport": {
+              "description": "A step of policies/viewports.json: the rule holds only where the viewport is at least that wide. For a page-shell component whose layout follows the screen (a Sheet, a Sidebar); a component that sits in a column follows its container. A viewport adds no weight, so the rule must come after the one it overrides.",
+              "type": "string",
+              "pattern": "^[a-z0-9]+$"
             },
             "except": {
               "description": "A state that keeps the rule from applying.",
@@ -112,7 +117,7 @@
             }
           },
           "patternProperties": {
-            "^(?!state$|except$)[a-z][a-zA-Z]*$": {
+            "^(?!state$|except$|viewport$)[a-z][a-zA-Z]*$": {
               "$ref": "#/$defs/values"
             }
           }

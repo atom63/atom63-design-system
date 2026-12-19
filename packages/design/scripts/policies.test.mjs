@@ -4,6 +4,8 @@ import path from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 
+import Ajv2020 from 'ajv/dist/2020.js'
+
 import { targets, validate } from './generate.mjs'
 
 const designDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -73,4 +75,25 @@ test('the schema rejects a policy with no check or an unknown kind', () => {
     problemsFor({ ...base, scope: 'page', checks: [{ kind: 'lint', name: 'x' }] }),
     []
   )
+})
+
+test('the viewport steps are the widths the type scale and Tailwind break at', () => {
+  const source = JSON.parse(read('packages/design/policies/viewports.json'))
+  const check = new Ajv2020({ allErrors: true }).compile(
+    JSON.parse(read('packages/design/schema/viewports.schema.json'))
+  )
+  assert.ok(check(source), JSON.stringify(check.errors))
+  const { steps } = source
+  const tailwind = Object.fromEntries(
+    [
+      ...read('packages/styles/src/tailwind/theme.css').matchAll(
+        /--breakpoint-([a-z0-9]+): ([^;]+);/g
+      ),
+    ].map(([, id, min]) => [id, min])
+  )
+  assert.deepEqual(Object.fromEntries(steps.map(({ id, min }) => [id, min])), tailwind)
+  const typography = JSON.parse(read('packages/design/tokens/foundation/typography.resolver.json'))
+    .$extensions['io.atom63.css'].emit
+  for (const { context, atRule } of typography.filter(emit => emit.atRule))
+    assert.equal(atRule, `@media (min-width: ${tailwind[context]})`, `type step ${context}`)
 })
