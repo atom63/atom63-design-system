@@ -1598,6 +1598,9 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "announces-politely": "tested",
           "marks-its-severity": "tested",
@@ -1607,6 +1610,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "announces-politely": "untested",
           "marks-its-severity": "untested",

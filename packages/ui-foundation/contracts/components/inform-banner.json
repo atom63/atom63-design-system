@@ -4,8 +4,8 @@
   "maturity": "stable",
   "description": "The in-flow surface of @atom63/inform: a bordered row whose edge takes the severity's colour, info staying neutral.",
   "lists": {
-    "severities": ["info", "success", "warning", "danger"],
-    "slots": ["inform-banner"],
+    "severities": ["info", "success", "warning", "error"],
+    "slots": ["inform-banner", "inform-icon"],
     "visualArchetypes": []
   },
   "contract": {

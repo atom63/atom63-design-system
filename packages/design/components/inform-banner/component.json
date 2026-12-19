@@ -16,14 +16,27 @@
       "role": "The leading glyph, one line tall, on the first line of text.",
       "presence": "optional"
     },
-    "content": { "role": "The title, the body and the actions, stacked.", "presence": "always" },
-    "actions": { "role": "The action buttons under the text.", "presence": "optional" },
-    "dismiss": { "role": "The control that dismisses the notice.", "presence": "optional" }
+    "content": {
+      "role": "The title, the body and the actions, stacked.",
+      "presence": "always"
+    },
+    "actions": {
+      "role": "The action buttons under the text.",
+      "presence": "optional"
+    },
+    "dismiss": {
+      "role": "The control that dismisses the notice.",
+      "presence": "optional"
+    }
   },
   "states": {
     "precedence": ["rest"],
     "values": {
-      "rest": { "description": "The notice in its severity.", "drawn": "base", "required": true }
+      "rest": {
+        "description": "The notice in its severity.",
+        "drawn": "base",
+        "required": true
+      }
     }
   },
   "behavior": {
@@ -88,15 +101,21 @@
     "maturity": "stable",
     "description": "The in-flow surface of @atom63/inform: a bordered row whose edge takes the severity's colour, info staying neutral.",
     "lists": {
-      "severities": ["info", "success", "warning", "danger"],
-      "slots": ["inform-banner"],
+      "severities": ["info", "success", "warning", "error"],
+      "slots": ["inform-banner", "inform-icon"],
       "visualArchetypes": []
     },
     "contract": {
       "defaultSeverity": "info",
-      "severities": { "$ref": "#/lists/severities" },
-      "slots": { "$ref": "#/lists/slots" },
-      "visualArchetypes": { "$ref": "#/lists/visualArchetypes" }
+      "severities": {
+        "$ref": "#/lists/severities"
+      },
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
     }
   }
 }

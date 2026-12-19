@@ -1,0 +1,17 @@
+/*
+ * InformBanner's structure: an in-flow, non-interrupting notice. The row fills
+ * its inline size and lays its gutters and text out from the top, so the icon
+ * and the dismiss control sit on the first line; the text wraps evenly. The
+ * look (the edge per severity, the inset, the gap, the type) is the recipe's
+ * (packages/design/components/inform-banner).
+ */
+
+.a63-InformBanner {
+  display: flex;
+  box-sizing: border-box;
+  inline-size: 100%;
+  align-items: flex-start;
+  text-wrap: pretty;
+}
+
+/* @recipe: the generated recipe rules go here. */

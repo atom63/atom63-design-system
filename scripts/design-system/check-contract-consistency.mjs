@@ -44,7 +44,7 @@ const sourceFiles = dirPath =>
  * composed component renders its parts' slots (CopyButton renders `button`).
  */
 function sourceFor(component) {
-  if (!existsSync(path.join(componentsDir, component))) return null
+  if (!existsSync(path.join(componentsDir, component))) return moduleSourceFor(component)
   const seen = new Set([component])
   const queue = [component]
   const sources = []
@@ -56,6 +56,43 @@ function sourceFor(component) {
           seen.add(name)
           queue.push(name)
         }
+      }
+    }
+  }
+  return sources.join('\n')
+}
+
+/** The other web packages, whose components live as `<name>.tsx` modules, not directories. */
+const moduleRoots = ['inform', 'widgets', 'mdx'].map(name => path.join(root, `packages/${name}/src`))
+
+/**
+ * The web renderer source of a component outside ui-react's component directories (an inform
+ * surface, a widget card): its `<name>.tsx` module plus the modules it imports (`./icon-slot`),
+ * transitively.
+ */
+function moduleSourceFor(component) {
+  const entry = moduleRoots
+    .filter(dir => existsSync(dir))
+    .flatMap(dir =>
+      readdirSync(dir, { recursive: true })
+        .filter(file => path.basename(file) === `${component}.tsx`)
+        .map(file => path.join(dir, file))
+    )[0]
+  if (entry === undefined) return null
+  const seen = new Set([entry])
+  const queue = [entry]
+  const sources = []
+  while (queue.length > 0) {
+    const file = queue.shift()
+    const source = readFileSync(file, 'utf8')
+    sources.push(source)
+    for (const [, relative] of source.matchAll(/from '(\.\.?\/[^']+)'/g)) {
+      const resolved = ['.tsx', '.ts', '/index.ts']
+        .map(ext => path.resolve(path.dirname(file), relative) + ext)
+        .find(candidate => existsSync(candidate))
+      if (resolved !== undefined && !seen.has(resolved)) {
+        seen.add(resolved)
+        queue.push(resolved)
       }
     }
   }
