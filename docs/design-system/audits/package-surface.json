@@ -29,7 +29,7 @@
       "directory": "packages/design",
       "manifestPath": "packages/design/package.json",
       "name": "@atom63/design",
-      "version": "0.1.0-beta.3",
+      "version": "0.1.0-beta.4",
       "private": false,
       "exports": {
         "./package.json": "./package.json",

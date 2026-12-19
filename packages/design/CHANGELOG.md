@@ -1,5 +1,11 @@
 # @atom63/design
 
+## 0.1.0-beta.4
+
+### Patch Changes
+
+- [#901](https://github.com/atom63/atom63-design-system/pull/901) [`534efa4`](https://github.com/atom63/atom63-design-system/commit/534efa4dd76760d25896012b981b6d266aca0a54) Thanks [@atom63](https://github.com/atom63)! - A cells table whose recipe names a viewport step now carries `viewports`: the tokens that step changes (Drawer's and Sheet's title type step), so a renderer without the token cascade can reach the `…@md` and `…@sm` cells too.
+
 ## 0.1.0-beta.3
 
 ### Patch Changes
