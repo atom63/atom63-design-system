@@ -1594,6 +1594,26 @@
         }
       }
     },
+    "inform-banner": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "outcomes": {
+          "announces-politely": "tested",
+          "marks-its-severity": "tested",
+          "dismisses-from-the-keyboard": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "outcomes": {
+          "announces-politely": "untested",
+          "marks-its-severity": "untested",
+          "dismisses-from-the-keyboard": "untested"
+        }
+      }
+    },
     "input": {
       "react": {
         "role": "product",

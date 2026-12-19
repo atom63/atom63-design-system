@@ -2124,6 +2124,24 @@
       "tokenSlots": [],
       "visualArchetypes": ["overlay", "surface", "trigger"]
     },
+    "inform-banner": {
+      "source": "packages/ui-foundation/contracts/components/inform-banner.json",
+      "exportName": "informBannerContract",
+      "maturity": "stable",
+      "description": "The in-flow surface of @atom63/inform: a bordered row whose edge takes the severity's colour, info staying neutral.",
+      "axes": [
+        { "name": "severities", "values": ["info", "success", "warning", "danger"] },
+        {
+          "name": "severitys",
+          "values": ["info", "success", "warning", "danger"],
+          "default": "info"
+        }
+      ],
+      "slots": ["inform-banner"],
+      "states": [],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
     "input-otp": {
       "source": "packages/ui-foundation/contracts/components/input-otp.json",
       "exportName": "inputOTPContract",

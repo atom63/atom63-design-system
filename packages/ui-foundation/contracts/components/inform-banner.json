@@ -1,0 +1,23 @@
+{
+  "$schema": "../schema/component-intent.schema.json",
+  "component": "inform-banner",
+  "maturity": "stable",
+  "description": "The in-flow surface of @atom63/inform: a bordered row whose edge takes the severity's colour, info staying neutral.",
+  "lists": {
+    "severities": ["info", "success", "warning", "danger"],
+    "slots": ["inform-banner"],
+    "visualArchetypes": []
+  },
+  "contract": {
+    "defaultSeverity": "info",
+    "severities": {
+      "$ref": "#/lists/severities"
+    },
+    "slots": {
+      "$ref": "#/lists/slots"
+    },
+    "visualArchetypes": {
+      "$ref": "#/lists/visualArchetypes"
+    }
+  }
+}

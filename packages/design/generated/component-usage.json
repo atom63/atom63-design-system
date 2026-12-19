@@ -265,6 +265,11 @@
     "when": "Keep essential information outside the card because hover is not available in every input mode.",
     "related": ["preview-card", "tooltip", "popover"]
   },
+  "inform-banner": {
+    "summary": "InformBanner is the in-flow surface of the inform pattern: a notice in the page, coloured by its severity only where the severity is loud.",
+    "when": "Use it for a message that can wait in the page; use the corner flyout or the dialog when it must reach someone wherever they are.",
+    "related": ["alert", "message", "toaster"]
+  },
   "input": {
     "summary": "Input provides the shared single-line field and composable Input Group anatomy.",
     "when": "Pair it with a persistent label and use Input Group for addons instead of absolute positioning.",
