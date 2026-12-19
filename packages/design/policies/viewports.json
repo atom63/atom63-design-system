@@ -1,0 +1,30 @@
+{
+  "$schema": "../schema/viewports.schema.json",
+  "steps": [
+    {
+      "id": "sm",
+      "min": "40rem",
+      "description": "A large phone on its side or a small tablet: room for a side sheet that does not cover the page."
+    },
+    {
+      "id": "md",
+      "min": "48rem",
+      "description": "A tablet and up: the page shell keeps a sidebar beside the content."
+    },
+    {
+      "id": "lg",
+      "min": "64rem",
+      "description": "A laptop: room for a second column beside the content."
+    },
+    {
+      "id": "xl",
+      "min": "80rem",
+      "description": "A desktop display."
+    },
+    {
+      "id": "2xl",
+      "min": "96rem",
+      "description": "A wide desktop display."
+    }
+  ]
+}

@@ -3431,6 +3431,39 @@ const COMPONENTS = {
     },
   },
 
+  'layered-scene': {
+    contract: 'packages/ui-foundation/contracts/components/layered-scene.json',
+    markup({ placement, width, phone }) {
+      return `<section class="a63-LayeredScene" data-slot="layered-scene" data-placement="${placement}" data-width="${width}" style="block-size:640px"><div class="a63-ArtPlate a63-LayeredScene-plate" data-slot="art-plate"></div><div class="a63-LayeredScene-content" data-slot="layered-scene-content"><h2>Spatial audio</h2><p>A study of sound in a small room.</p></div><div class="a63-LayeredScene-stage" data-slot="layered-scene-stage"><p>Stage</p></div><div aria-hidden="true" class="a63-LayeredScene-foreground" data-phone="${phone}" data-slot="layered-scene-foreground" style="--a63-art-plate-focus: 30% 60%; --a63-art-plate-focus-mobile: 70% 20%"><img alt=""></div></section>`
+    },
+    parts: [
+      ['.a63-LayeredScene', null],
+      ['.a63-LayeredScene-plate', null],
+      ['.a63-LayeredScene-content', null],
+      ['.a63-LayeredScene-stage', null],
+      ['.a63-LayeredScene-foreground', null],
+      ['.a63-LayeredScene-foreground img', null],
+    ],
+    forced: {},
+    /** Every placement, width and phone opt-in, at a phone, each side of each viewport step and wide; in three looks. */
+    cases(lists) {
+      const list = []
+      for (const placement of lists.placements.values)
+        for (const width of lists.widths.values)
+          for (const phone of ['hide', 'show'])
+            for (const media of VIEWPORTS)
+              list.push({ placement, width, phone, media, state: 'rest' })
+      const looks = [
+        { theme: 'default', mode: 'light', brand: 'blue' },
+        { theme: 'default', mode: 'dark', brand: 'blue' },
+        { theme: 'modern', mode: 'dark', brand: 'blue' },
+      ]
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      return out
+    },
+  },
+
   'art-plate': {
     contract: 'packages/ui-foundation/contracts/components/art-plate.json',
     markup({ size, safeArea, tone, veil }) {
@@ -4204,7 +4237,16 @@ const MEDIA = {
   'reduced-motion': { reducedMotion: 'reduce' },
   'forced-colors': { forcedColors: 'active' },
   phone: { viewport: { width: 390, height: 844 } },
+  // Each side of the small (40rem) and medium (48rem) viewport steps, for a page-shell component
+  // whose layout follows the screen.
+  'below-sm': { viewport: { width: 639, height: 900 } },
+  sm: { viewport: { width: 640, height: 900 } },
+  'below-md': { viewport: { width: 767, height: 900 } },
+  md: { viewport: { width: 768, height: 900 } },
 }
+
+/** Every viewport a page-shell case is drawn at: a phone, each side of each step, and wide. */
+const VIEWPORTS = ['phone', 'below-sm', 'sm', 'below-md', 'md', null]
 
 /** Measures every case, each group of cases with the same `media` on a page of its own. */
 async function measureAll(browser, root, component, cases) {

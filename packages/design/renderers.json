@@ -319,6 +319,10 @@
           "file": "packages/styles/src/recipe-cells/scrollable-list.browser.test.ts",
           "name": "ScrollableList golden cells match Chromium"
         },
+        "layered-scene": {
+          "file": "packages/styles/src/recipe-cells/layered-scene.browser.test.ts",
+          "name": "LayeredScene golden cells match Chromium"
+        },
         "button-group": {
           "file": "packages/styles/src/recipe-cells/button-group.browser.test.ts",
           "name": "ButtonGroup golden cells match Chromium"

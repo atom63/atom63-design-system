@@ -13,7 +13,7 @@ import { aliasTarget } from '../../../apps/figma-plugin/src/dtcg.mjs'
 import { format, Unevaluable } from '../lib/evaluate.mjs'
 import { holding, values } from '../lib/recipe.mjs'
 import { lookWinners, tokenResolver } from './derivation-values.mjs'
-import { axisDefault, axisValues, contractLists, specContract } from './recipes.mjs'
+import { axisDefault, axisValues, contractLists, specContract, viewportSteps } from './recipes.mjs'
 
 const designDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const readJson = file => JSON.parse(readFileSync(path.join(designDir, file), 'utf8'))
@@ -37,7 +37,8 @@ export const cellsOutput = name => `packages/design/generated/${name}.cells.json
  * rest; where the recipe's rules name that value together with primary values, on each of those
  * in every state instead. A component with no axes is drawn at rest and in each own state. Cell
  * ids read the axis values in the recipe's order (`-` for an optional axis left unset), then the
- * states: `primary/…/state+state`.
+ * states: `primary/…/state+state`. Where a rule names a viewport step, every cell comes again at
+ * that width, its id ending `@<step>`.
  */
 export function cellsOf(name) {
   const contract = specContract(name)
@@ -95,6 +96,15 @@ export function cellsOf(name) {
         for (const state of states) add({ [primary]: p, [axis]: value }, [state])
       }
     }
+  // Every cell again at each viewport step a rule names, the steps up to it holding:
+  // `primary/…/state@md`.
+  const wide = new Set(recipe.rules.map(rule => rule.when.viewport).filter(Boolean))
+  const steps = viewportSteps.map(step => step.id)
+  for (const step of steps.filter(id => wide.has(id))) {
+    const viewports = steps.slice(0, steps.indexOf(step) + 1)
+    for (const [id, cell] of [...cells].filter(([id]) => !id.includes('@')))
+      cells.set(`${id}@${step}`, { ...cell, viewports })
+  }
   return cells
 }
 
