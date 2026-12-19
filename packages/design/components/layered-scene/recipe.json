@@ -1,0 +1,129 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "layered-scene",
+  "description": "How LayeredScene looks: the copy spaced a page's margin from the edges, deeper above than below, wider at the sides from the medium viewport up; the stage of product UI rounded at the 2xl radius on the 2xl shadow, a margin above the scene's bottom edge, the content width on a phone and two thirds (wide) or under half (half) of the scene from the medium viewport up, kept off the edge it docks to. The web renderer prints it as the rules of layered-scene.css; layered-scene.native.css holds the layout (the two-row grid, the layers' order in the in-context z band, where the copy and the stage sit for each placement, and the foreground's box, focal point and phone opt-in).",
+  "axes": ["placement", "width"],
+  "rules": [
+    {
+      "description": "The copy: a group's gap between its lines, a page's margin from the edges, deeper above than below.",
+      "part": "content",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-4"
+        },
+        "padding-block": {
+          "seq": [
+            {
+              "var": "--spacing-24"
+            },
+            {
+              "var": "--spacing-10"
+            }
+          ]
+        },
+        "padding-inline": {
+          "var": "--a63-space-6"
+        }
+      }
+    },
+    {
+      "description": "From the medium viewport up the copy takes a wider margin at the sides.",
+      "part": "content",
+      "when": {
+        "viewport": "md"
+      },
+      "properties": {
+        "padding-inline": {
+          "var": "--spacing-16"
+        }
+      }
+    },
+    {
+      "description": "The stage: the content width (the copy's side margins taken off), above the scene's bottom edge, rounded at the 2xl radius on the 2xl shadow.",
+      "part": "stage",
+      "when": {},
+      "properties": {
+        "inline-size": {
+          "calc": {
+            "op": "-",
+            "args": [
+              {
+                "dim": [100, "%"]
+              },
+              {
+                "op": "*",
+                "args": [
+                  {
+                    "var": "--a63-space-6"
+                  },
+                  2
+                ]
+              }
+            ]
+          }
+        },
+        "margin-block-end": {
+          "var": "--spacing-12"
+        },
+        "border-radius": {
+          "var": "--radius-2xl"
+        },
+        "box-shadow": {
+          "var": "--effect-shadow-2xl"
+        }
+      }
+    },
+    {
+      "description": "From the medium viewport up a wide stage takes two thirds of the scene.",
+      "part": "stage",
+      "when": {
+        "viewport": "md"
+      },
+      "properties": {
+        "inline-size": {
+          "dim": [66, "%"]
+        }
+      }
+    },
+    {
+      "description": "From the medium viewport up a half stage takes under half of the scene.",
+      "part": "stage",
+      "when": {
+        "width": "half",
+        "viewport": "md"
+      },
+      "properties": {
+        "inline-size": {
+          "dim": [45, "%"]
+        }
+      }
+    },
+    {
+      "description": "From the medium viewport up a stage docked to the inline end keeps the copy's side margin from it.",
+      "part": "stage",
+      "when": {
+        "placement": "end-bottom",
+        "viewport": "md"
+      },
+      "properties": {
+        "margin-inline-end": {
+          "var": "--spacing-16"
+        }
+      }
+    },
+    {
+      "description": "From the medium viewport up a stage docked to the inline start keeps the copy's side margin from it.",
+      "part": "stage",
+      "when": {
+        "placement": "start-bottom",
+        "viewport": "md"
+      },
+      "properties": {
+        "margin-inline-start": {
+          "var": "--spacing-16"
+        }
+      }
+    }
+  ]
+}

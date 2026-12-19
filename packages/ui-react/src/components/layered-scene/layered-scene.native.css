@@ -1,0 +1,95 @@
+/*
+ * LayeredScene: the layout its recipe (packages/design/components/layered-scene/recipe.json) does
+ * not draw. A two-row grid: the plate and the foreground span both rows, the copy takes the first
+ * and the stage the second, docked at the bottom. `data-placement` places the stage and aligns the
+ * copy, `data-phone` on the foreground opts it in below the medium viewport. Layers use the
+ * in-context z band. The foreground reads the plate's focal point variables, so it crops the same
+ * way. Tokens only: no literal colors, logical directions, and focus styles on :focus-visible
+ * (`pnpm check:craft`).
+ */
+
+.a63-LayeredScene {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  overflow: clip;
+}
+
+.a63-LayeredScene > .a63-LayeredScene-plate {
+  z-index: var(--z-layer-below);
+  grid-row: 1 / -1;
+  grid-column: 1;
+}
+
+/* Copy */
+
+.a63-LayeredScene-content {
+  z-index: var(--z-layer-default);
+  box-sizing: border-box;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  grid-row: 1;
+  grid-column: 1;
+  text-align: center;
+}
+
+.a63-LayeredScene:not([data-placement='center-bottom']) .a63-LayeredScene-content {
+  justify-items: start;
+  text-align: start;
+}
+
+/* Stage */
+
+.a63-LayeredScene-stage {
+  z-index: var(--z-layer-default);
+  box-sizing: border-box;
+  grid-row: 2;
+  grid-column: 1;
+  align-self: end;
+  justify-self: center;
+}
+
+@media (min-width: 48rem) {
+  .a63-LayeredScene[data-placement='end-bottom'] .a63-LayeredScene-stage {
+    justify-self: end;
+  }
+
+  .a63-LayeredScene[data-placement='start-bottom'] .a63-LayeredScene-stage {
+    justify-self: start;
+  }
+}
+
+/* Foreground: the plate's box, inert, in front of the stage. */
+
+.a63-LayeredScene-foreground {
+  position: relative;
+  z-index: var(--z-layer-raised);
+  grid-row: 1 / -1;
+  grid-column: 1;
+  pointer-events: none;
+}
+
+.a63-LayeredScene-foreground img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: var(--a63-art-plate-focus, 50% 50%);
+}
+
+@media (width < 48rem) {
+  .a63-LayeredScene-foreground img {
+    object-position: var(--a63-art-plate-focus-mobile, var(--a63-art-plate-focus, 50% 50%));
+  }
+
+  .a63-LayeredScene-foreground[data-phone='hide'] {
+    display: none;
+  }
+}
+
+/* @recipe: the generated recipe rules go here. */

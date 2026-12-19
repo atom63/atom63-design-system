@@ -59,6 +59,14 @@ export function axisValues(lists, axis, recipe) {
 }
 const RECIPE_MARK = '/* @recipe: the generated recipe rules go here. */'
 
+/**
+ * The viewport steps a rule may name under `when.viewport` (policies/viewports.json), narrowest
+ * first, each with the media query it holds under.
+ */
+export const viewportSteps = JSON.parse(
+  readFileSync(path.join(designDir, 'policies/viewports.json'), 'utf8')
+).steps.map(step => ({ ...step, media: `(min-width: ${step.min})` }))
+
 const readJson = file => JSON.parse(readFileSync(path.join(root, file), 'utf8'))
 
 /** A component's contract: the `contract` block of its spec, the one source ui-foundation's JSON is generated from. */
@@ -145,6 +153,13 @@ export function recipeProblems(recipe, file) {
         if (!axisValues(contract, axis, recipe).includes(value))
           problems.push(`${at}: ${axis} "${value}" is not in the ${recipe.component} contract`)
     }
+    if (
+      rule.when.viewport !== undefined &&
+      !viewportSteps.some(step => step.id === rule.when.viewport)
+    )
+      problems.push(
+        `${at}: viewport "${rule.when.viewport}" is not a step of policies/viewports.json`
+      )
     for (const state of [...asList(rule.when.state), ...asList(rule.when.except?.state)])
       if (!states.has(state))
         problems.push(`${at}: state "${state}" is neither in the contract nor in externalStates`)
@@ -333,9 +348,10 @@ function ruleCss(rule, binding) {
 }
 
 /**
- * The media query a rule's states are drawn under, if any: a state the binding marks as
- * `{ selectors, media }` holds only where the query matches (hover only where a pointer can
- * hover, so a tap does not leave it behind). The states of one rule share their query.
+ * The media query a rule is drawn under, if any: its viewport step's width, and its states'
+ * query, both where it names both. A state the binding marks as `{ selectors, media }` holds only
+ * where the query matches (hover only where a pointer can hover, so a tap does not leave it
+ * behind). The states of one rule share their query.
  */
 export function mediaOf(rule, binding) {
   const queries = new Set(
@@ -343,7 +359,9 @@ export function mediaOf(rule, binding) {
   )
   if (queries.size > 1)
     throw new Error(`${binding.file}: the states of one rule are drawn under different media`)
-  return [...queries][0]
+  const viewport = viewportSteps.find(step => step.id === rule.when.viewport)?.media
+  const media = [viewport, [...queries][0]].filter(Boolean)
+  return media.length ? media.join(' and ') : undefined
 }
 
 /** The web output of each binding: `{ output, css, problems }`, unformatted. */

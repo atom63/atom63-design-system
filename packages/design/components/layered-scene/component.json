@@ -13,7 +13,7 @@
       "presence": "always"
     },
     "stage": {
-      "role": "The background plate.",
+      "role": "The live product UI, docked at the bottom over the plate.",
       "presence": "always"
     },
     "content": {
