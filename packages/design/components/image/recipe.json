@@ -1,0 +1,44 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "image",
+  "description": "How Image looks: a 1px hairline just inside the picture, the primary text washed to the ink-wash amount, so a photo or a screenshot whose own edge is close to the page colour still reads as a bounded surface. Near-black in light mode and near-white in dark, never tinted, so it reads as an edge rather than grime. The web renderer prints it as the rules of image.css; image.native.css holds the ::after that carries it (over the image, in the container's radius, taking no layout space and no click) and leaves it out under forced colours.",
+  "axes": [],
+  "rules": [
+    {
+      "description": "The edge: a 1px line drawn 1px inside the picture in the primary text at the ink-wash amount.",
+      "part": "edge",
+      "when": {},
+      "properties": {
+        "outline-width": {
+          "dim": [1, "px"]
+        },
+        "outline-style": {
+          "keyword": "solid"
+        },
+        "outline-color": {
+          "mix": {
+            "space": "oklch",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-text-primary"
+                },
+                "weight": {
+                  "var": "--a63-mix-ink-wash"
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        },
+        "outline-offset": {
+          "dim": [-1, "px"]
+        }
+      }
+    }
+  ]
+}

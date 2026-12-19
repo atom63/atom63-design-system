@@ -265,6 +265,11 @@
     "when": "Keep essential information outside the card because hover is not available in every input mode.",
     "related": ["preview-card", "tooltip", "popover"]
   },
+  "image": {
+    "summary": "Image is the system's picture: it reserves its box from the aspect ratio, shows a Skeleton while it loads, reveals the picture, and draws a hairline edge just inside it.",
+    "when": "Use it for every content image; use MediaTile for a picture that is also a link or a control, and Avatar for a person.",
+    "related": ["media-tile", "avatar", "skeleton"]
+  },
   "inform": {
     "summary": "The parts @atom63/inform's surfaces share. The banner, corner flyout, dialog and spotlight compose them, so a notice reads the same wherever it appears.",
     "when": "Reach for a surface (InformBanner, InformCornerFlyout, InformDialog, InformSpotlight); use the parts directly only to build a surface of your own.",
@@ -329,6 +334,11 @@
     "summary": "Marquee loops arbitrary content horizontally or vertically with pause and direction controls.",
     "when": "Use it only for non-essential repeated content and preserve the reduced-motion behavior. It pauses on hover and focus and renders a pause toggle (WCAG 2.2.2); if you pass `paused`, the toggle is not rendered and you provide the control.",
     "related": ["text-ticker", "scroll-area"]
+  },
+  "media-lightbox": {
+    "summary": "MediaLightbox is the full-screen viewer for a gallery: a modal track of slides with chrome that floats over the photo on its own on-media backplate.",
+    "when": "Use it to enlarge pictures from a grid or a carousel; use Dialog for content that is not a gallery of media.",
+    "related": ["image", "carousel", "dialog"]
   },
   "media-tile": {
     "summary": "Media Tile is a pressable picture with a caption: a preset's thumbnail, a poster in a contact sheet or a colour swatch, with a pressed state for the chosen one.",
@@ -577,5 +587,10 @@
     "summary": "Tooltip supplies brief supplementary text for a hover- or focusable trigger.",
     "when": "Do not put interactive or essential content in a tooltip; keep the trigger independently labelled.",
     "related": ["popover", "hover-card", "kbd"]
+  },
+  "ui-provider": {
+    "summary": "UIProvider is the root of an Atom63 app: it resolves the theme, mode and brand, and its scoped reset sets the text that components and plain markup inherit.",
+    "when": "Wrap the app once in UIProvider; wrap a region in Atom63Theme to give it another mode or theme.",
+    "related": ["app-view"]
   }
 }

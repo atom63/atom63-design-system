@@ -1,0 +1,260 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "media-lightbox",
+  "description": "How MediaLightbox's chrome looks over a photo. The photo's colours are unknowable, and so is the backdrop behind its letterboxing, so the floating controls carry their own on-media backplate: the on-media surface (stronger on hover), border and foreground, with the overlay material (gloss, texture, backdrop blur, shadow), dark whatever the theme or the photo. A caller's overlay or glass Button in the toolbar or the dock's actions takes the same glass, and an icon Button in the toolbar matches the built-in 2.75rem controls. While the track pages, nothing blurs over the moving photo. The zoom cursor is the overlay surface, as Carousel's cursor indicator draws it. The web renderer prints it as the rules of media-lightbox.css; media-lightbox.native.css holds the view-transition morph, the name isolation it needs and the zoom cursor's layout.",
+  "axes": [],
+  "rules": [
+    {
+      "description": "The on-media palette the chrome reads: the on-media foreground, surface (the strong surface on hover), border and focus ring.",
+      "when": {},
+      "slots": {
+        "fg": {
+          "var": "--a63-on-media-foreground"
+        },
+        "surface": {
+          "var": "--a63-on-media-surface"
+        },
+        "surface-hover": {
+          "var": "--a63-on-media-surface-strong"
+        },
+        "border": {
+          "var": "--a63-on-media-border"
+        },
+        "ring": {
+          "var": "--a63-on-media-ring"
+        }
+      }
+    },
+    {
+      "description": "A built-in control: the on-media backplate in the overlay material, its glyph in the on-media foreground.",
+      "part": "control",
+      "when": {},
+      "properties": {
+        "border-width": {
+          "var": "--a63-overlay-border-width"
+        },
+        "border-style": {
+          "var": "--a63-overlay-border-style"
+        },
+        "border-color": {
+          "var": "--a63-lightbox-on-media-border"
+        },
+        "background-color": {
+          "var": "--a63-lightbox-on-media-surface"
+        },
+        "background-image": {
+          "list": [
+            {
+              "var": "--a63-overlay-gloss"
+            },
+            {
+              "var": "--a63-overlay-texture-image"
+            }
+          ]
+        },
+        "background-blend-mode": {
+          "list": [
+            {
+              "keyword": "normal"
+            },
+            {
+              "var": "--a63-overlay-texture-blend"
+            }
+          ]
+        },
+        "backdrop-filter": {
+          "var": "--a63-overlay-backdrop"
+        },
+        "box-shadow": {
+          "list": [
+            {
+              "var": "--a63-overlay-inner-shadow",
+              "fallback": {
+                "keyword": "none"
+              }
+            },
+            {
+              "var": "--a63-overlay-shadow"
+            }
+          ]
+        },
+        "color": {
+          "var": "--a63-lightbox-on-media-fg"
+        }
+      }
+    },
+    {
+      "description": "Hovered, a built-in control takes the strong on-media surface.",
+      "part": "control",
+      "when": {
+        "state": "hover"
+      },
+      "properties": {
+        "background-color": {
+          "var": "--a63-lightbox-on-media-surface-hover"
+        }
+      }
+    },
+    {
+      "description": "An icon Button the caller puts in the toolbar is 2.75rem, as the built-in controls beside it.",
+      "part": "toolbar-icon-button",
+      "when": {},
+      "slots": {
+        "height": {
+          "dim": [2.75, "rem"]
+        }
+      }
+    },
+    {
+      "description": "An overlay or glass Button in the toolbar or the dock's actions takes the built-in controls' glass, which holds contrast on any backing.",
+      "part": "glass-button",
+      "when": {},
+      "slots": {
+        "background": {
+          "var": "--a63-lightbox-on-media-surface"
+        },
+        "border-color": {
+          "var": "--a63-lightbox-on-media-border"
+        },
+        "foreground": {
+          "var": "--a63-lightbox-on-media-fg"
+        },
+        "shadow": {
+          "list": [
+            {
+              "var": "--a63-overlay-inner-shadow",
+              "fallback": {
+                "keyword": "none"
+              }
+            },
+            {
+              "var": "--a63-overlay-shadow"
+            }
+          ]
+        },
+        "state-hover-background": {
+          "var": "--a63-lightbox-on-media-surface-hover"
+        },
+        "state-hover-border-color": {
+          "var": "--a63-lightbox-on-media-border"
+        }
+      },
+      "properties": {
+        "background-image": {
+          "list": [
+            {
+              "var": "--a63-overlay-gloss"
+            },
+            {
+              "var": "--a63-overlay-texture-image"
+            }
+          ]
+        },
+        "background-blend-mode": {
+          "list": [
+            {
+              "keyword": "normal"
+            },
+            {
+              "var": "--a63-overlay-texture-blend"
+            }
+          ]
+        },
+        "backdrop-filter": {
+          "var": "--a63-overlay-backdrop"
+        }
+      }
+    },
+    {
+      "description": "While the track pages, nothing blurs over the moving photo: a backdrop filter would re-sample it every frame.",
+      "part": "control",
+      "when": {
+        "state": "paging"
+      },
+      "properties": {
+        "backdrop-filter": {
+          "keyword": "none"
+        }
+      }
+    },
+    {
+      "description": "While the track pages, no Button in the toolbar or the actions blurs either.",
+      "part": "chrome-button",
+      "when": {
+        "state": "paging"
+      },
+      "properties": {
+        "backdrop-filter": {
+          "keyword": "none"
+        }
+      }
+    },
+    {
+      "description": "The zoom cursor: the overlay surface in the pill radius, its plus in the primary text.",
+      "part": "zoom-cursor",
+      "when": {},
+      "properties": {
+        "border-width": {
+          "var": "--a63-overlay-border-width"
+        },
+        "border-style": {
+          "var": "--a63-overlay-border-style"
+        },
+        "border-color": {
+          "var": "--a63-border-subtle"
+        },
+        "border-radius": {
+          "var": "--a63-overlay-radius",
+          "fallback": {
+            "var": "--radius-pill",
+            "fallback": {
+              "dim": [9999, "px"]
+            }
+          }
+        },
+        "background-color": {
+          "var": "--a63-surface-overlay"
+        },
+        "background-image": {
+          "list": [
+            {
+              "var": "--a63-overlay-gloss"
+            },
+            {
+              "var": "--a63-overlay-texture-image"
+            }
+          ]
+        },
+        "background-blend-mode": {
+          "list": [
+            {
+              "keyword": "normal"
+            },
+            {
+              "var": "--a63-overlay-texture-blend"
+            }
+          ]
+        },
+        "backdrop-filter": {
+          "var": "--a63-overlay-backdrop"
+        },
+        "box-shadow": {
+          "list": [
+            {
+              "var": "--a63-overlay-inner-shadow",
+              "fallback": {
+                "keyword": "none"
+              }
+            },
+            {
+              "var": "--a63-overlay-shadow"
+            }
+          ]
+        },
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    }
+  ]
+}

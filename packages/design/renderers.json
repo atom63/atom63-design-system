@@ -386,6 +386,18 @@
         "inform-spotlight": {
           "file": "packages/styles/src/recipe-cells/inform-spotlight.browser.test.ts",
           "name": "InformSpotlight golden cells match Chromium"
+        },
+        "image": {
+          "file": "packages/styles/src/recipe-cells/image.browser.test.ts",
+          "name": "Image golden cells match Chromium"
+        },
+        "ui-provider": {
+          "file": "packages/styles/src/recipe-cells/ui-provider.browser.test.ts",
+          "name": "UIProvider golden cells match Chromium"
+        },
+        "media-lightbox": {
+          "file": "packages/styles/src/recipe-cells/media-lightbox.browser.test.ts",
+          "name": "MediaLightbox golden cells match Chromium"
         }
       },
       "transitions": {
