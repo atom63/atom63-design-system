@@ -16,7 +16,16 @@
     },
     "menuButtonTones": ["neutral", "accent"],
     "menuSubButtonSizes": ["sm", "md"],
-    "states": ["expanded", "collapsed"],
+    "states": [
+      "expanded",
+      "collapsed",
+      "hover",
+      "pressed",
+      "open",
+      "focus-visible",
+      "disabled",
+      "current"
+    ],
     "slots": [
       "sidebar-wrapper",
       "sidebar",

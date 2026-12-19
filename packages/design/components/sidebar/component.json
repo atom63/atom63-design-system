@@ -64,10 +64,67 @@
       "role": "The phone sheet the sidebar becomes under the md breakpoint.",
       "presence": "state",
       "states": ["expanded"]
+    },
+    "inner": {
+      "role": "The column's surface inside the container: its fill, or the floating plate.",
+      "presence": "always"
+    },
+    "static": {
+      "role": "The column when it cannot collapse (collapsible=\"none\"), in the flow, with its variant's look on itself.",
+      "presence": "optional"
+    },
+    "inset": {
+      "role": "The content area beside the sidebar.",
+      "presence": "optional"
+    },
+    "inset-plate": {
+      "role": "The content area beside an inset sidebar, a raised plate from the md step.",
+      "presence": "optional"
+    },
+    "input": {
+      "role": "A search field in the column.",
+      "presence": "optional"
+    },
+    "separator": {
+      "role": "A hairline between sections of the column.",
+      "presence": "optional"
+    },
+    "group-label": {
+      "role": "A group's title.",
+      "presence": "optional"
+    },
+    "group-action": {
+      "role": "An icon button at a group title's end.",
+      "presence": "optional"
+    },
+    "menu-row": {
+      "role": "A row that does not act (a static item), laid out as a row button is.",
+      "presence": "optional"
+    },
+    "menu-badge": {
+      "role": "A count or label at a row's end.",
+      "presence": "optional"
+    },
+    "row-badge": {
+      "role": "A badge read beside its row, taking the row's text colour while the row is current or hovered.",
+      "presence": "optional"
+    },
+    "menu-sub": {
+      "role": "A nested list of rows, hanging from a hairline.",
+      "presence": "optional"
     }
   },
   "states": {
-    "precedence": ["collapsed", "expanded"],
+    "precedence": [
+      "collapsed",
+      "disabled",
+      "focus-visible",
+      "current",
+      "open",
+      "pressed",
+      "hover",
+      "expanded"
+    ],
     "values": {
       "expanded": {
         "description": "The full column shows beside the content.",
@@ -76,8 +133,32 @@
       },
       "collapsed": {
         "description": "The column collapses to icons or off the canvas; offcanvas content leaves the tab order and the accessibility tree.",
-        "drawn": "recipe",
+        "drawn": "structure",
         "required": true
+      },
+      "hover": {
+        "description": "A pointer rests on a row, a nested row or an action; it takes the sidebar plate (actions only where a pointer can hover).",
+        "drawn": "recipe"
+      },
+      "pressed": {
+        "description": "A row or a nested row is being pressed; it takes the sidebar plate.",
+        "drawn": "recipe"
+      },
+      "open": {
+        "description": "A row's menu or collapsible is open; the row keeps the sidebar plate.",
+        "drawn": "recipe"
+      },
+      "focus-visible": {
+        "description": "A row, a nested row, an action or a group label has keyboard focus, shown by the 2px ring.",
+        "drawn": "recipe"
+      },
+      "disabled": {
+        "description": "A row or a nested row that cannot act, drawn at half strength and ignoring the pointer.",
+        "drawn": "recipe"
+      },
+      "current": {
+        "description": "The row for the page shown, on the sidebar plate, or in the accent wash with tone accent.",
+        "drawn": "recipe"
       }
     }
   },
@@ -225,7 +306,16 @@
       },
       "menuButtonTones": ["neutral", "accent"],
       "menuSubButtonSizes": ["sm", "md"],
-      "states": ["expanded", "collapsed"],
+      "states": [
+        "expanded",
+        "collapsed",
+        "hover",
+        "pressed",
+        "open",
+        "focus-visible",
+        "disabled",
+        "current"
+      ],
       "slots": [
         "sidebar-wrapper",
         "sidebar",

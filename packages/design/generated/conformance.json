@@ -2740,6 +2740,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/sidebar.browser.test.ts › Sidebar golden cells match Chromium"
+        },
         "outcomes": {
           "toggles-from-its-shortcut": "tested",
           "offcanvas-leaves-the-tab-order": "tested",
@@ -2751,6 +2755,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "toggles-from-its-shortcut": "untested",
           "offcanvas-leaves-the-tab-order": "untested",

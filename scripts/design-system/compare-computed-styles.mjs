@@ -4242,6 +4242,127 @@ const COMPONENTS = {
     },
   },
 
+  sidebar: {
+    contract: 'packages/ui-foundation/contracts/components/sidebar.json',
+    markup({
+      variant,
+      side,
+      collapsed,
+      collapsible,
+      staticVariant,
+      row,
+      current,
+      disabled,
+      open,
+      on,
+      dir,
+    }) {
+      const mark = which => (on === which ? ' data-target=""' : '')
+      const state = collapsed ? 'collapsed' : 'expanded'
+      const flags = `${current ? ' data-active="true"' : ''}${disabled ? ' aria-disabled="true"' : ''}`
+      const dirAttribute = dir ? ` dir="${dir}"` : ''
+      const icon =
+        '<svg viewBox="0 0 24 24" width="16" height="16"><circle cx="12" cy="12" r="8"/></svg>'
+      return `<div${dirAttribute} style="position:relative;transform:translateZ(0);block-size:560px;inline-size:100%;overflow:hidden"><div class="a63-Sidebar-wrapper" data-slot="sidebar-wrapper" style="--sidebar-width:16rem;--sidebar-width-icon:3rem;min-height:560px"><div class="a63-Sidebar-root" data-slot="sidebar" data-variant="${variant}" data-side="${side}" data-state="${state}" data-collapsible="${collapsed ? collapsible : ''}"><div class="a63-Sidebar-gap" data-slot="sidebar-gap"></div><div class="a63-Sidebar-container" data-slot="sidebar-container" data-side="${side}"><div class="a63-Sidebar-inner" data-sidebar="sidebar" data-slot="sidebar-inner"><div class="a63-Sidebar-header" data-slot="sidebar-header"><input class="a63-Sidebar-input" data-slot="sidebar-input"></div><div class="a63-Sidebar-separator" data-slot="sidebar-separator"></div><div class="a63-Sidebar-content" data-slot="sidebar-content"><div class="a63-Sidebar-group" data-slot="sidebar-group"><div class="a63-Sidebar-group-label" data-slot="sidebar-group-label" tabindex="0"${mark('group-label')}>${icon}Projects</div><button type="button" class="a63-Sidebar-group-action" data-slot="sidebar-group-action"${mark('group-action')}>${icon}</button><ul class="a63-Sidebar-menu" data-slot="sidebar-menu"><li class="a63-Sidebar-menu-item" data-slot="sidebar-menu-item"><button type="button" class="a63-Sidebar-menu-button" data-slot="sidebar-menu-button" data-sidebar="menu-button" data-variant="${row.variant}" data-size="${row.size}" data-tone="${row.tone}"${flags}${open ? ' data-open=""' : ''}${mark('menu-button')}>${icon}<span>Inbox</span></button><button type="button" class="a63-Sidebar-menu-action" data-slot="sidebar-menu-action" data-sidebar="menu-action"${mark('menu-action')}>${icon}</button><div class="a63-Sidebar-menu-badge" data-slot="sidebar-menu-badge">24</div></li><li class="a63-Sidebar-menu-item" data-slot="sidebar-menu-item"><div class="a63-Sidebar-menu-row" data-slot="sidebar-menu-row" data-size="${row.size}">${icon}<span>Archive</span></div></li><li class="a63-Sidebar-menu-item" data-slot="sidebar-menu-item"><ul class="a63-Sidebar-menu-sub" data-slot="sidebar-menu-sub"><li class="a63-Sidebar-menu-sub-item" data-slot="sidebar-menu-sub-item"><a class="a63-Sidebar-menu-sub-button" data-slot="sidebar-menu-sub-button" href="#drafts" data-size="${row.subSize}" data-tone="${row.tone}"${flags}${mark('menu-sub-button')}>${icon}<span>Drafts</span></a></li></ul></li></ul></div></div><div class="a63-Sidebar-footer" data-slot="sidebar-footer"></div></div></div></div><main class="a63-Sidebar-inset" data-slot="sidebar-inset"><p>Content</p></main></div><div class="a63-Sidebar a63-Sidebar--static" data-slot="sidebar" data-collapsible="none" data-side="${side}" data-state="expanded" data-variant="${staticVariant}" style="--sidebar-width:16rem">Static</div></div>`
+    },
+    parts: [
+      ['.a63-Sidebar-root', null],
+      ['.a63-Sidebar-gap', null],
+      ['.a63-Sidebar-container', null],
+      ['.a63-Sidebar-inner', null],
+      ['.a63-Sidebar-header', null],
+      ['.a63-Sidebar-input', null],
+      ['.a63-Sidebar-separator', null],
+      ['.a63-Sidebar-group', null],
+      ['.a63-Sidebar-group-label', null],
+      ['.a63-Sidebar-group-action', null],
+      ['.a63-Sidebar-menu-button', null],
+      ['.a63-Sidebar-menu-action', null],
+      ['.a63-Sidebar-menu-badge', null],
+      ['.a63-Sidebar-menu-row', null],
+      ['.a63-Sidebar-menu-sub', null],
+      ['.a63-Sidebar-menu-sub-button', null],
+      ['.a63-Sidebar-inset', null],
+      ['.a63-Sidebar--static', null],
+    ],
+    forced: {
+      hover: ['hover'],
+      pressed: ['active'],
+      'focus-visible': ['focus', 'focus-visible'],
+    },
+    target: '[data-target]',
+    /**
+     * Every variant and side, expanded and collapsed to icons or off the canvas, at a phone, each
+     * side of each viewport step and wide; every static variant; every row variant, size and tone
+     * at rest, current, disabled and open, and hovered, pressed and focused on the row, the nested
+     * row and each action; right to left; in three looks, every look at rest; under reduced motion
+     * and forced colours.
+     */
+    cases(lists) {
+      const row = { variant: 'default', size: 'md', subSize: 'md', tone: 'neutral' }
+      const base = {
+        variant: 'sidebar',
+        side: 'left',
+        collapsed: false,
+        collapsible: 'offcanvas',
+        staticVariant: 'sidebar',
+        row,
+        current: false,
+        disabled: false,
+        open: false,
+        on: null,
+        dir: null,
+        media: null,
+        state: 'rest',
+      }
+      const list = []
+      for (const media of VIEWPORTS)
+        for (const variant of lists.variants)
+          for (const side of lists.sides) {
+            list.push({ ...base, variant, side, media })
+            for (const collapsible of ['offcanvas', 'icon'])
+              list.push({ ...base, variant, side, media, collapsed: true, collapsible })
+          }
+      for (const staticVariant of lists.variants) list.push({ ...base, staticVariant })
+      for (const variant of lists.menuButtonVariants)
+        for (const size of ['sm', 'md', 'lg'])
+          for (const tone of lists.menuButtonTones) {
+            const r = { variant, size, subSize: size === 'sm' ? 'sm' : 'md', tone }
+            for (const flags of [
+              {},
+              { current: true },
+              { disabled: true },
+              { open: true },
+              { current: true, open: true },
+            ])
+              list.push({ ...base, row: r, ...flags })
+            for (const on of ['menu-button', 'menu-sub-button'])
+              for (const state of ['hover', 'pressed', 'focus-visible'])
+                for (const current of [false, true])
+                  list.push({ ...base, row: r, on, current, state })
+          }
+      for (const on of ['group-action', 'menu-action', 'group-label'])
+        for (const state of on === 'group-label' ? ['focus-visible'] : ['hover', 'focus-visible'])
+          list.push({ ...base, on, state })
+      list.push({ ...base, dir: 'rtl', current: true })
+      list.push({ ...base, dir: 'rtl', variant: 'floating', side: 'right', media: 'md' })
+      for (const media of ['reduced-motion', 'forced-colors'])
+        list.push({ ...base, current: true, media })
+      const looks = [
+        { theme: 'default', mode: 'light', brand: 'blue' },
+        { theme: 'default', mode: 'dark', brand: 'blue' },
+        { theme: 'modern', mode: 'dark', brand: 'blue' },
+      ]
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      for (const theme of THEMES)
+        for (const mode of MODES)
+          for (const variant of lists.variants)
+            out.push({ ...base, variant, current: true, theme, mode, brand: 'blue' })
+      return out
+    },
+  },
+
   'sidebar-nav-tree': {
     contract: 'packages/ui-foundation/contracts/components/sidebar-nav-tree.json',
     markup({ tone, state, caller }) {

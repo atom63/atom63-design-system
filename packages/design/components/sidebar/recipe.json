@@ -1,0 +1,1282 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "sidebar",
+  "description": "How Sidebar looks. The column sits on the sidebar fill (--sidebar-bg, the muted surface in light mode and the page in dark) in the primary text: as `sidebar` it draws a hairline on its inner edge, as `floating` it is the surface plate (edge, radius, gloss, texture, frost and shadow), as `inset` it shares the fill with the page around a raised content plate, and as `plain` it has no fill. A static (collapsible=\"none\") column takes the same looks on itself. Rows are 2px apart; a row is a control-height button (sm, md or lg) padded by space-2, its icon space-2 from its label, that takes the sidebar plate (--sidebar-accent) when hovered, pressed, open or current; tone accent draws the current row in the accent wash over the page surface instead. An outline row sits on the page surface inside a hairline. Nested rows hang from a hairline on the start edge. Group labels are extra-small secondary text; group and row actions are square icon buttons on the plate when hovered; a row's badge is extra-small medium-weight text that follows the row's text colour. Focus draws a 2px ring in --sidebar-ring. From the md step, the content beside an inset sidebar is the raised surface plate. The web renderer prints it as the rules of sidebar.css; sidebar.native.css holds the --sidebar-* aliases (which callers may set), the layout (the column's width, the fixed container and its safe-area padding, the rail, collapsing to icons or off the canvas, the phone sheet), the touch targets, the transitions and reduced motion.",
+  "axes": [
+    "variant",
+    "side",
+    "staticVariant",
+    "menuButtonVariant",
+    "menuButtonSize",
+    "menuButtonTone",
+    "menuRowSize",
+    "menuSubButtonSize",
+    "menuSubButtonTone"
+  ],
+  "axisDefaults": {
+    "variant": "sidebar",
+    "side": "left",
+    "staticVariant": "sidebar",
+    "menuButtonVariant": "default",
+    "menuButtonSize": "md",
+    "menuButtonTone": "neutral",
+    "menuRowSize": "md",
+    "menuSubButtonSize": "md",
+    "menuSubButtonTone": "neutral"
+  },
+  "axisLists": {
+    "staticVariant": "variants",
+    "menuRowSize": "menuButtonSizes",
+    "menuSubButtonTone": "menuButtonTones"
+  },
+  "rules": [
+    {
+      "description": "A static column sits on the sidebar fill in the primary text.",
+      "part": "static",
+      "when": {},
+      "properties": {
+        "background-color": {
+          "var": "--sidebar-bg"
+        },
+        "color": {
+          "var": "--sidebar-fg"
+        }
+      }
+    },
+    {
+      "description": "A static floating column is the surface plate, space-2 from its edges.",
+      "part": "static",
+      "when": {
+        "staticVariant": "floating"
+      },
+      "properties": {
+        "margin-block-start": {
+          "var": "--a63-space-2"
+        },
+        "margin-block-end": {
+          "var": "--a63-space-2"
+        },
+        "margin-inline-start": {
+          "var": "--a63-space-2"
+        },
+        "margin-inline-end": {
+          "var": "--a63-space-2"
+        },
+        "border-width": {
+          "var": "--a63-surface-border-width"
+        },
+        "border-style": {
+          "var": "--a63-surface-border-style"
+        },
+        "border-color": {
+          "var": "--sidebar-border"
+        },
+        "border-radius": {
+          "var": "--a63-surface-radius",
+          "fallback": {
+            "var": "--radius-sm"
+          }
+        },
+        "background-image": {
+          "list": [
+            {
+              "var": "--a63-surface-gloss"
+            },
+            {
+              "var": "--a63-surface-texture-image"
+            }
+          ]
+        },
+        "background-blend-mode": {
+          "list": [
+            {
+              "keyword": "normal"
+            },
+            {
+              "var": "--a63-surface-texture-blend"
+            }
+          ]
+        },
+        "box-shadow": {
+          "list": [
+            {
+              "var": "--a63-surface-inner-shadow",
+              "fallback": {
+                "keyword": "none"
+              }
+            },
+            {
+              "var": "--a63-surface-shadow"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "description": "A static inset column keeps space-2 above and below.",
+      "part": "static",
+      "when": {
+        "staticVariant": "inset"
+      },
+      "properties": {
+        "margin-block-start": {
+          "var": "--a63-space-2"
+        },
+        "margin-block-end": {
+          "var": "--a63-space-2"
+        }
+      }
+    },
+    {
+      "description": "A static plain column has no fill.",
+      "part": "static",
+      "when": {
+        "staticVariant": "plain"
+      },
+      "properties": {
+        "background-color": {
+          "keyword": "transparent"
+        }
+      }
+    },
+    {
+      "description": "The column takes the primary text.",
+      "part": "root",
+      "when": {},
+      "properties": {
+        "color": {
+          "var": "--sidebar-fg"
+        }
+      }
+    },
+    {
+      "description": "As sidebar, the space the column reserves paints its fill and its inner hairline, so the column runs the height of a page taller than the screen.",
+      "part": "gap",
+      "when": {
+        "variant": "sidebar"
+      },
+      "properties": {
+        "border-inline-end-width": {
+          "dim": [1, "px"]
+        },
+        "border-inline-end-style": {
+          "keyword": "solid"
+        },
+        "border-inline-end-color": {
+          "var": "--sidebar-border"
+        },
+        "background-color": {
+          "var": "--sidebar-bg"
+        }
+      }
+    },
+    {
+      "description": "As sidebar on the start side, the column draws a hairline on its end edge.",
+      "part": "container",
+      "when": {
+        "variant": "sidebar",
+        "side": "left"
+      },
+      "properties": {
+        "border-inline-end-width": {
+          "dim": [1, "px"]
+        },
+        "border-inline-end-style": {
+          "keyword": "solid"
+        },
+        "border-inline-end-color": {
+          "var": "--sidebar-border"
+        }
+      }
+    },
+    {
+      "description": "As sidebar on the end side, the column draws a hairline on its start edge.",
+      "part": "container",
+      "when": {
+        "variant": "sidebar",
+        "side": "right"
+      },
+      "properties": {
+        "border-inline-start-width": {
+          "dim": [1, "px"]
+        },
+        "border-inline-start-style": {
+          "keyword": "solid"
+        },
+        "border-inline-start-color": {
+          "var": "--sidebar-border"
+        }
+      }
+    },
+    {
+      "description": "The column sits on the sidebar fill.",
+      "part": "inner",
+      "when": {},
+      "properties": {
+        "background-color": {
+          "var": "--sidebar-bg"
+        }
+      }
+    },
+    {
+      "description": "A plain column has no fill.",
+      "part": "inner",
+      "when": {
+        "variant": "plain"
+      },
+      "properties": {
+        "background-color": {
+          "keyword": "transparent"
+        }
+      }
+    },
+    {
+      "description": "A floating column is the surface plate, frosted.",
+      "part": "inner",
+      "when": {
+        "variant": "floating"
+      },
+      "properties": {
+        "border-width": {
+          "var": "--a63-surface-border-width"
+        },
+        "border-style": {
+          "var": "--a63-surface-border-style"
+        },
+        "border-color": {
+          "var": "--sidebar-border"
+        },
+        "border-radius": {
+          "var": "--a63-surface-radius",
+          "fallback": {
+            "var": "--radius-sm"
+          }
+        },
+        "background-image": {
+          "list": [
+            {
+              "var": "--a63-surface-gloss"
+            },
+            {
+              "var": "--a63-surface-texture-image"
+            }
+          ]
+        },
+        "background-blend-mode": {
+          "list": [
+            {
+              "keyword": "normal"
+            },
+            {
+              "var": "--a63-surface-texture-blend"
+            }
+          ]
+        },
+        "backdrop-filter": {
+          "var": "--a63-surface-backdrop"
+        },
+        "box-shadow": {
+          "list": [
+            {
+              "var": "--a63-surface-inner-shadow",
+              "fallback": {
+                "keyword": "none"
+              }
+            },
+            {
+              "var": "--a63-surface-shadow"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "description": "The content beside the sidebar sits on the page surface.",
+      "part": "inset",
+      "when": {},
+      "properties": {
+        "background-color": {
+          "var": "--a63-surface-page"
+        }
+      }
+    },
+    {
+      "description": "From the md step, the content beside an inset sidebar is the raised surface plate, space-2 from the screen edges and touching the column.",
+      "part": "inset-plate",
+      "when": {
+        "viewport": "md"
+      },
+      "properties": {
+        "margin-block-start": {
+          "var": "--a63-space-2"
+        },
+        "margin-block-end": {
+          "var": "--a63-space-2"
+        },
+        "margin-inline-end": {
+          "var": "--a63-space-2"
+        },
+        "margin-inline-start": 0,
+        "border-radius": {
+          "var": "--a63-surface-radius",
+          "fallback": {
+            "var": "--radius-xl"
+          }
+        },
+        "background-image": {
+          "list": [
+            {
+              "var": "--a63-surface-gloss"
+            },
+            {
+              "var": "--a63-surface-texture-image"
+            }
+          ]
+        },
+        "background-blend-mode": {
+          "list": [
+            {
+              "keyword": "normal"
+            },
+            {
+              "var": "--a63-surface-texture-blend"
+            }
+          ]
+        },
+        "backdrop-filter": {
+          "var": "--a63-surface-backdrop"
+        },
+        "box-shadow": {
+          "list": [
+            {
+              "var": "--a63-surface-inner-shadow",
+              "fallback": {
+                "keyword": "none"
+              }
+            },
+            {
+              "var": "--a63-surface-shadow"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "description": "A search field in the column is a medium control on the page surface, with no shadow.",
+      "part": "input",
+      "when": {},
+      "properties": {
+        "height": {
+          "fn": "max",
+          "args": [
+            {
+              "calc": {
+                "op": "*",
+                "args": [
+                  {
+                    "var": "--a63-control-height-md"
+                  },
+                  {
+                    "var": "--a63-density-scale",
+                    "fallback": 1
+                  }
+                ]
+              }
+            },
+            {
+              "var": "--a63-control-min-size"
+            }
+          ]
+        },
+        "background-color": {
+          "var": "--a63-surface-page"
+        },
+        "box-shadow": {
+          "keyword": "none"
+        }
+      }
+    },
+    {
+      "description": "The header stacks its rows space-2 apart inside space-2.",
+      "part": "header",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-2"
+        },
+        "padding": {
+          "var": "--a63-space-2"
+        }
+      }
+    },
+    {
+      "description": "The footer stacks its rows space-2 apart inside space-2.",
+      "part": "footer",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-2"
+        },
+        "padding": {
+          "var": "--a63-space-2"
+        }
+      }
+    },
+    {
+      "description": "A separator is a hairline space-2 in from each side.",
+      "part": "separator",
+      "when": {},
+      "properties": {
+        "margin-inline": {
+          "var": "--a63-space-2"
+        },
+        "background-color": {
+          "var": "--sidebar-border"
+        }
+      }
+    },
+    {
+      "description": "A group is padded by space-2.",
+      "part": "group",
+      "when": {},
+      "properties": {
+        "padding": {
+          "var": "--a63-space-2"
+        }
+      }
+    },
+    {
+      "description": "A group label is extra-small, medium-weight secondary text in a 2rem row, padded by space-2.",
+      "part": "group-label",
+      "when": {},
+      "properties": {
+        "height": {
+          "dim": [2, "rem"]
+        },
+        "border-radius": {
+          "var": "--radius-md"
+        },
+        "padding-inline": {
+          "var": "--a63-space-2"
+        },
+        "color": {
+          "var": "--a63-text-secondary"
+        },
+        "font-weight": 500,
+        "font-size": {
+          "var": "--a63-control-font-size-xs"
+        }
+      }
+    },
+    {
+      "description": "Focus draws the ring around a group label.",
+      "part": "group-label",
+      "when": {
+        "state": "focus-visible"
+      },
+      "properties": {
+        "outline-width": {
+          "dim": [2, "px"]
+        },
+        "outline-style": {
+          "keyword": "solid"
+        },
+        "outline-color": {
+          "var": "--sidebar-ring"
+        }
+      }
+    },
+    {
+      "description": "A group action is a square icon button in the primary text.",
+      "part": "group-action",
+      "when": {},
+      "properties": {
+        "border-radius": {
+          "var": "--radius-md"
+        },
+        "color": {
+          "var": "--sidebar-fg"
+        }
+      }
+    },
+    {
+      "description": "A hovered group action takes the sidebar plate.",
+      "part": "group-action",
+      "when": {
+        "state": "hover"
+      },
+      "properties": {
+        "background-color": {
+          "var": "--sidebar-accent"
+        },
+        "color": {
+          "var": "--sidebar-accent-fg"
+        }
+      }
+    },
+    {
+      "description": "Focus draws the ring around a group action.",
+      "part": "group-action",
+      "when": {
+        "state": "focus-visible"
+      },
+      "properties": {
+        "outline-width": {
+          "dim": [2, "px"]
+        },
+        "outline-style": {
+          "keyword": "solid"
+        },
+        "outline-color": {
+          "var": "--sidebar-ring"
+        }
+      }
+    },
+    {
+      "description": "Rows sit 2px apart, as SidebarNavTree rows do.",
+      "part": "menu",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-0_5"
+        }
+      }
+    },
+    {
+      "description": "A row is a small-text button padded by space-2, its icon space-2 from its label, at the medium row height.",
+      "part": "menu-button",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-2"
+        },
+        "border-radius": {
+          "var": "--radius-md"
+        },
+        "padding": {
+          "var": "--a63-space-2"
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-sm"
+        },
+        "height": {
+          "fn": "max",
+          "args": [
+            {
+              "calc": {
+                "op": "*",
+                "args": [
+                  {
+                    "var": "--a63-control-height-md"
+                  },
+                  {
+                    "var": "--a63-density-scale",
+                    "fallback": 1
+                  }
+                ]
+              }
+            },
+            {
+              "var": "--a63-row-min-size",
+              "fallback": {
+                "var": "--a63-control-min-size"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "description": "A static row is laid out as a row button is.",
+      "part": "menu-row",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-2"
+        },
+        "border-radius": {
+          "var": "--radius-md"
+        },
+        "padding": {
+          "var": "--a63-space-2"
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-sm"
+        },
+        "height": {
+          "fn": "max",
+          "args": [
+            {
+              "calc": {
+                "op": "*",
+                "args": [
+                  {
+                    "var": "--a63-control-height-md"
+                  },
+                  {
+                    "var": "--a63-density-scale",
+                    "fallback": 1
+                  }
+                ]
+              }
+            },
+            {
+              "var": "--a63-row-min-size",
+              "fallback": {
+                "var": "--a63-control-min-size"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "description": "An outline row sits on the page surface inside a hairline; it takes the plate in each state as any row does.",
+      "part": "menu-button",
+      "when": {
+        "menuButtonVariant": "outline"
+      },
+      "properties": {
+        "background-color": {
+          "var": "--a63-surface-page"
+        },
+        "box-shadow": {
+          "shadow": {
+            "x": 0,
+            "y": 0,
+            "blur": 0,
+            "spread": {
+              "dim": [1, "px"]
+            },
+            "color": {
+              "var": "--sidebar-border"
+            }
+          }
+        }
+      }
+    },
+    {
+      "description": "A hovered, pressed or open row takes the sidebar plate.",
+      "part": "menu-button",
+      "when": {
+        "state": ["hover", "pressed", "open"]
+      },
+      "properties": {
+        "background-color": {
+          "var": "--sidebar-accent"
+        },
+        "color": {
+          "var": "--sidebar-accent-fg"
+        }
+      }
+    },
+    {
+      "description": "Focus draws the ring around a row.",
+      "part": "menu-button",
+      "when": {
+        "state": "focus-visible"
+      },
+      "properties": {
+        "outline-width": {
+          "dim": [2, "px"]
+        },
+        "outline-style": {
+          "keyword": "solid"
+        },
+        "outline-color": {
+          "var": "--sidebar-ring"
+        }
+      }
+    },
+    {
+      "description": "A disabled row is drawn at half strength.",
+      "part": "menu-button",
+      "when": {
+        "state": "disabled"
+      },
+      "properties": {
+        "opacity": 0.5
+      }
+    },
+    {
+      "description": "The current row takes the sidebar plate.",
+      "part": "menu-button",
+      "when": {
+        "state": "current"
+      },
+      "properties": {
+        "background-color": {
+          "var": "--sidebar-accent"
+        },
+        "color": {
+          "var": "--sidebar-accent-fg"
+        }
+      }
+    },
+    {
+      "description": "With tone accent, the current row takes the accent wash, laid over the page surface where its contrast is tested, in the accent text.",
+      "part": "menu-button",
+      "when": {
+        "state": "current",
+        "menuButtonTone": "accent"
+      },
+      "properties": {
+        "background-color": {
+          "var": "--a63-surface-page"
+        },
+        "background-image": {
+          "gradient": {
+            "kind": "linear",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-selected-accent-background"
+                }
+              },
+              {
+                "color": {
+                  "var": "--a63-selected-accent-background"
+                }
+              }
+            ]
+          }
+        },
+        "color": {
+          "var": "--a63-selected-accent-foreground"
+        }
+      }
+    },
+    {
+      "description": "A medium row: the medium row height, small text.",
+      "part": "menu-button",
+      "when": {
+        "menuButtonSize": "md"
+      },
+      "properties": {
+        "height": {
+          "fn": "max",
+          "args": [
+            {
+              "calc": {
+                "op": "*",
+                "args": [
+                  {
+                    "var": "--a63-control-height-md"
+                  },
+                  {
+                    "var": "--a63-density-scale",
+                    "fallback": 1
+                  }
+                ]
+              }
+            },
+            {
+              "var": "--a63-row-min-size",
+              "fallback": {
+                "var": "--a63-control-min-size"
+              }
+            }
+          ]
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-sm"
+        }
+      }
+    },
+    {
+      "description": "A medium static row: the medium row height, small text.",
+      "part": "menu-row",
+      "when": {
+        "menuRowSize": "md"
+      },
+      "properties": {
+        "height": {
+          "fn": "max",
+          "args": [
+            {
+              "calc": {
+                "op": "*",
+                "args": [
+                  {
+                    "var": "--a63-control-height-md"
+                  },
+                  {
+                    "var": "--a63-density-scale",
+                    "fallback": 1
+                  }
+                ]
+              }
+            },
+            {
+              "var": "--a63-row-min-size",
+              "fallback": {
+                "var": "--a63-control-min-size"
+              }
+            }
+          ]
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-sm"
+        }
+      }
+    },
+    {
+      "description": "A small row: the small row height, extra-small text.",
+      "part": "menu-button",
+      "when": {
+        "menuButtonSize": "sm"
+      },
+      "properties": {
+        "height": {
+          "fn": "max",
+          "args": [
+            {
+              "calc": {
+                "op": "*",
+                "args": [
+                  {
+                    "var": "--a63-control-height-sm"
+                  },
+                  {
+                    "var": "--a63-density-scale",
+                    "fallback": 1
+                  }
+                ]
+              }
+            },
+            {
+              "var": "--a63-row-min-size",
+              "fallback": {
+                "var": "--a63-control-min-size"
+              }
+            }
+          ]
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-xs"
+        }
+      }
+    },
+    {
+      "description": "A small static row: the small row height, extra-small text.",
+      "part": "menu-row",
+      "when": {
+        "menuRowSize": "sm"
+      },
+      "properties": {
+        "height": {
+          "fn": "max",
+          "args": [
+            {
+              "calc": {
+                "op": "*",
+                "args": [
+                  {
+                    "var": "--a63-control-height-sm"
+                  },
+                  {
+                    "var": "--a63-density-scale",
+                    "fallback": 1
+                  }
+                ]
+              }
+            },
+            {
+              "var": "--a63-row-min-size",
+              "fallback": {
+                "var": "--a63-control-min-size"
+              }
+            }
+          ]
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-xs"
+        }
+      }
+    },
+    {
+      "description": "A large row: the large row height, small text.",
+      "part": "menu-button",
+      "when": {
+        "menuButtonSize": "lg"
+      },
+      "properties": {
+        "height": {
+          "fn": "max",
+          "args": [
+            {
+              "calc": {
+                "op": "*",
+                "args": [
+                  {
+                    "var": "--a63-control-height-lg"
+                  },
+                  {
+                    "var": "--a63-density-scale",
+                    "fallback": 1
+                  }
+                ]
+              }
+            },
+            {
+              "var": "--a63-row-min-size",
+              "fallback": {
+                "var": "--a63-control-min-size-lg",
+                "fallback": {
+                  "var": "--a63-control-min-size"
+                }
+              }
+            }
+          ]
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-sm"
+        }
+      }
+    },
+    {
+      "description": "A large static row: the large row height, small text.",
+      "part": "menu-row",
+      "when": {
+        "menuRowSize": "lg"
+      },
+      "properties": {
+        "height": {
+          "fn": "max",
+          "args": [
+            {
+              "calc": {
+                "op": "*",
+                "args": [
+                  {
+                    "var": "--a63-control-height-lg"
+                  },
+                  {
+                    "var": "--a63-density-scale",
+                    "fallback": 1
+                  }
+                ]
+              }
+            },
+            {
+              "var": "--a63-row-min-size",
+              "fallback": {
+                "var": "--a63-control-min-size-lg",
+                "fallback": {
+                  "var": "--a63-control-min-size"
+                }
+              }
+            }
+          ]
+        },
+        "font-size": {
+          "var": "--a63-control-font-size-sm"
+        }
+      }
+    },
+    {
+      "description": "A hovered outline row draws its hairline in the plate colour.",
+      "part": "menu-button",
+      "when": {
+        "menuButtonVariant": "outline",
+        "state": "hover"
+      },
+      "properties": {
+        "box-shadow": {
+          "shadow": {
+            "x": 0,
+            "y": 0,
+            "blur": 0,
+            "spread": {
+              "dim": [1, "px"]
+            },
+            "color": {
+              "var": "--sidebar-accent"
+            }
+          }
+        }
+      }
+    },
+    {
+      "description": "A row action is a square icon button in the primary text.",
+      "part": "menu-action",
+      "when": {},
+      "properties": {
+        "border-radius": {
+          "var": "--radius-md"
+        },
+        "color": {
+          "var": "--sidebar-fg"
+        }
+      }
+    },
+    {
+      "description": "A hovered row action takes the sidebar plate.",
+      "part": "menu-action",
+      "when": {
+        "state": "hover"
+      },
+      "properties": {
+        "background-color": {
+          "var": "--sidebar-accent"
+        },
+        "color": {
+          "var": "--sidebar-accent-fg"
+        }
+      }
+    },
+    {
+      "description": "Focus draws the ring around a row action.",
+      "part": "menu-action",
+      "when": {
+        "state": "focus-visible"
+      },
+      "properties": {
+        "outline-width": {
+          "dim": [2, "px"]
+        },
+        "outline-style": {
+          "keyword": "solid"
+        },
+        "outline-color": {
+          "var": "--sidebar-ring"
+        }
+      }
+    },
+    {
+      "description": "A row's badge is extra-small, medium-weight text in the primary colour, padded by space-1.",
+      "part": "menu-badge",
+      "when": {},
+      "properties": {
+        "border-radius": {
+          "var": "--radius-md"
+        },
+        "padding-inline": {
+          "var": "--a63-space-1"
+        },
+        "color": {
+          "var": "--sidebar-fg"
+        },
+        "font-weight": 500,
+        "font-size": {
+          "var": "--a63-control-font-size-xs"
+        }
+      }
+    },
+    {
+      "description": "Beside a current or hovered row, the badge takes the plate text.",
+      "part": "row-badge",
+      "when": {
+        "state": ["current", "hover"]
+      },
+      "properties": {
+        "color": {
+          "var": "--sidebar-accent-fg"
+        }
+      }
+    },
+    {
+      "description": "Beside a current row in tone accent, the badge takes the accent text.",
+      "part": "row-badge",
+      "when": {
+        "state": "current",
+        "menuButtonTone": "accent"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-selected-accent-foreground"
+        }
+      }
+    },
+    {
+      "description": "Nested rows stack space-1 apart and hang from a hairline on the start edge.",
+      "part": "menu-sub",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-1"
+        },
+        "margin-inline": {
+          "dim": [0.875, "rem"]
+        },
+        "border-inline-start-width": {
+          "dim": [1, "px"]
+        },
+        "border-inline-start-style": {
+          "keyword": "solid"
+        },
+        "border-inline-start-color": {
+          "var": "--sidebar-border"
+        },
+        "padding-inline": {
+          "dim": [0.625, "rem"]
+        },
+        "padding-block": {
+          "dim": [0.125, "rem"]
+        }
+      }
+    },
+    {
+      "description": "A nested row is a small-height link in the primary text, padded by space-2, its icon space-2 from its label.",
+      "part": "menu-sub-button",
+      "when": {},
+      "properties": {
+        "height": {
+          "fn": "max",
+          "args": [
+            {
+              "calc": {
+                "op": "*",
+                "args": [
+                  {
+                    "var": "--a63-control-height-sm"
+                  },
+                  {
+                    "var": "--a63-density-scale",
+                    "fallback": 1
+                  }
+                ]
+              }
+            },
+            {
+              "var": "--a63-row-min-size",
+              "fallback": {
+                "var": "--a63-control-min-size"
+              }
+            }
+          ]
+        },
+        "gap": {
+          "var": "--a63-space-2"
+        },
+        "border-radius": {
+          "var": "--radius-md"
+        },
+        "padding-inline": {
+          "var": "--a63-space-2"
+        },
+        "color": {
+          "var": "--sidebar-fg"
+        },
+        "text-decoration": {
+          "keyword": "none"
+        }
+      }
+    },
+    {
+      "description": "A hovered or pressed nested row takes the sidebar plate.",
+      "part": "menu-sub-button",
+      "when": {
+        "state": ["hover", "pressed"]
+      },
+      "properties": {
+        "background-color": {
+          "var": "--sidebar-accent"
+        },
+        "color": {
+          "var": "--sidebar-accent-fg"
+        }
+      }
+    },
+    {
+      "description": "Focus draws the ring around a nested row.",
+      "part": "menu-sub-button",
+      "when": {
+        "state": "focus-visible"
+      },
+      "properties": {
+        "outline-width": {
+          "dim": [2, "px"]
+        },
+        "outline-style": {
+          "keyword": "solid"
+        },
+        "outline-color": {
+          "var": "--sidebar-ring"
+        }
+      }
+    },
+    {
+      "description": "A disabled nested row is drawn at half strength.",
+      "part": "menu-sub-button",
+      "when": {
+        "state": "disabled"
+      },
+      "properties": {
+        "opacity": 0.5
+      }
+    },
+    {
+      "description": "The current nested row takes the sidebar plate.",
+      "part": "menu-sub-button",
+      "when": {
+        "state": "current"
+      },
+      "properties": {
+        "background-color": {
+          "var": "--sidebar-accent"
+        },
+        "color": {
+          "var": "--sidebar-accent-fg"
+        }
+      }
+    },
+    {
+      "description": "With tone accent, the current nested row takes the accent wash over the page surface, in the accent text.",
+      "part": "menu-sub-button",
+      "when": {
+        "state": "current",
+        "menuSubButtonTone": "accent"
+      },
+      "properties": {
+        "background-color": {
+          "var": "--a63-surface-page"
+        },
+        "background-image": {
+          "gradient": {
+            "kind": "linear",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-selected-accent-background"
+                }
+              },
+              {
+                "color": {
+                  "var": "--a63-selected-accent-background"
+                }
+              }
+            ]
+          }
+        },
+        "color": {
+          "var": "--a63-selected-accent-foreground"
+        }
+      }
+    },
+    {
+      "description": "A small nested row has extra-small text.",
+      "part": "menu-sub-button",
+      "when": {
+        "menuSubButtonSize": "sm"
+      },
+      "properties": {
+        "font-size": {
+          "var": "--a63-control-font-size-xs"
+        }
+      }
+    },
+    {
+      "description": "A medium nested row has small text.",
+      "part": "menu-sub-button",
+      "when": {
+        "menuSubButtonSize": "md"
+      },
+      "properties": {
+        "font-size": {
+          "var": "--a63-control-font-size-sm"
+        }
+      }
+    }
+  ]
+}
