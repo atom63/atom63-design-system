@@ -89,8 +89,8 @@
         "implies": ["open"]
       },
       "focus-visible": {
-        "description": "A control in the sheet has keyboard focus, shown by its focus ring.",
-        "drawn": "recipe",
+        "description": "A control in the sheet has keyboard focus, shown by that control's own focus ring (the close button is a Button, which draws its ring).",
+        "drawn": "structure",
         "required": true
       }
     }

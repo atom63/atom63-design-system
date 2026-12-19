@@ -1,0 +1,364 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "sheet",
+  "description": "How Sheet looks: the panel on the overlay surface, its gloss, texture, frost and shadow, in the primary text, with a hairline on the edge that faces the page; a side panel is 3rem short of the screen and at most 28rem wide. From the small viewport up an inset sheet floats as a card, a hairline all round and rounded at the 2xl radius, its default footer rounded to match. The page behind lies under the modal scrim and its frost; the panel and the scrim fade in and out. The header is padded by space-6 with its lines space-2 apart; the title is the lg type step at semibold in the primary text, the description the base step in secondary text; the panel is padded by space-6. The footer sets its actions space-2 apart, under a hairline on a veil of the muted surface (bare: no hairline, more room below). The web renderer prints it as the rules of sheet.css; sheet.native.css holds the layout (the fixed scrim and viewport, each edge's placement, safe-area padding and slide, the inset gutter, the close button's corner and the room the header keeps for it, the header and panel's tighter join, the footer's direction), the transitions and reduced motion.",
+  "axes": ["side", "variant", "footerVariant"],
+  "rules": [
+    {
+      "description": "The panel: the overlay surface, its gloss, texture, frost and shadow, in the primary text; its edge drawn in the subtle border, on the side that faces the page.",
+      "when": {},
+      "properties": {
+        "border-style": {
+          "keyword": "solid"
+        },
+        "border-color": {
+          "var": "--a63-border-subtle"
+        },
+        "background-color": {
+          "var": "--a63-surface-overlay"
+        },
+        "background-image": {
+          "list": [
+            {
+              "var": "--a63-overlay-gloss"
+            },
+            {
+              "var": "--a63-overlay-texture-image"
+            }
+          ]
+        },
+        "background-blend-mode": {
+          "list": [
+            {
+              "keyword": "normal"
+            },
+            {
+              "var": "--a63-overlay-texture-blend"
+            }
+          ]
+        },
+        "backdrop-filter": {
+          "var": "--a63-overlay-backdrop"
+        },
+        "box-shadow": {
+          "list": [
+            {
+              "var": "--a63-overlay-inner-shadow",
+              "fallback": {
+                "keyword": "none"
+              }
+            },
+            {
+              "var": "--a63-overlay-shadow"
+            }
+          ]
+        },
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "The panel fades in as it enters and out as it leaves.",
+      "when": {
+        "state": ["starting", "ending"]
+      },
+      "properties": {
+        "opacity": 0
+      }
+    },
+    {
+      "description": "A bottom sheet draws a hairline on its top edge.",
+      "when": {
+        "side": "bottom"
+      },
+      "properties": {
+        "border-top-width": {
+          "var": "--a63-control-border-width"
+        }
+      }
+    },
+    {
+      "description": "A top sheet draws a hairline on its bottom edge.",
+      "when": {
+        "side": "top"
+      },
+      "properties": {
+        "border-bottom-width": {
+          "var": "--a63-control-border-width"
+        }
+      }
+    },
+    {
+      "description": "A left sheet draws a hairline on its right edge.",
+      "when": {
+        "side": "left"
+      },
+      "properties": {
+        "border-right-width": {
+          "var": "--a63-control-border-width"
+        }
+      }
+    },
+    {
+      "description": "A right sheet draws a hairline on its left edge.",
+      "when": {
+        "side": "right"
+      },
+      "properties": {
+        "border-left-width": {
+          "var": "--a63-control-border-width"
+        }
+      }
+    },
+    {
+      "description": "An inline-start sheet draws a hairline on its inline-end edge.",
+      "when": {
+        "side": "inline-start"
+      },
+      "properties": {
+        "border-inline-end-width": {
+          "var": "--a63-control-border-width"
+        }
+      }
+    },
+    {
+      "description": "An inline-end sheet draws a hairline on its inline-start edge.",
+      "when": {
+        "side": "inline-end"
+      },
+      "properties": {
+        "border-inline-start-width": {
+          "var": "--a63-control-border-width"
+        }
+      }
+    },
+    {
+      "description": "A side sheet is 3rem short of the screen, and at most 28rem wide.",
+      "when": {
+        "side": ["left", "right", "inline-start", "inline-end"]
+      },
+      "properties": {
+        "width": {
+          "calc": {
+            "op": "-",
+            "args": [
+              {
+                "dim": [100, "%"]
+              },
+              {
+                "dim": [3, "rem"]
+              }
+            ]
+          }
+        },
+        "max-width": {
+          "dim": [28, "rem"]
+        }
+      }
+    },
+    {
+      "description": "From the small viewport up an inset sheet floats as a card: a hairline all round, rounded at the 2xl radius.",
+      "when": {
+        "variant": "inset",
+        "viewport": "sm"
+      },
+      "properties": {
+        "border-width": {
+          "var": "--a63-control-border-width"
+        },
+        "border-radius": {
+          "var": "--radius-2xl"
+        }
+      }
+    },
+    {
+      "description": "The scrim: the modal scrim over the page, with its frost.",
+      "part": "backdrop",
+      "when": {},
+      "properties": {
+        "background-color": {
+          "var": "--a63-scrim"
+        },
+        "backdrop-filter": {
+          "var": "--a63-scrim-backdrop"
+        }
+      }
+    },
+    {
+      "description": "The scrim fades in as the panel enters and out as it leaves.",
+      "part": "backdrop",
+      "when": {
+        "state": ["starting", "ending"]
+      },
+      "properties": {
+        "opacity": 0
+      }
+    },
+    {
+      "description": "The header: padded by space-6, its lines space-2 apart.",
+      "part": "header",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-2"
+        },
+        "padding": {
+          "var": "--a63-space-6"
+        }
+      }
+    },
+    {
+      "description": "The title: the lg type step at semibold, in the primary text.",
+      "part": "title",
+      "when": {},
+      "properties": {
+        "font-weight": 600,
+        "font-size": {
+          "var": "--typography-lg-font-size",
+          "fallback": {
+            "dim": [1.25, "rem"]
+          }
+        },
+        "line-height": {
+          "var": "--typography-lg-line-height"
+        },
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "The description: the base type step, in secondary text.",
+      "part": "description",
+      "when": {},
+      "properties": {
+        "font-size": {
+          "var": "--typography-base-font-size"
+        },
+        "line-height": {
+          "var": "--typography-base-line-height"
+        },
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "The panel: padded by space-6.",
+      "part": "panel",
+      "when": {},
+      "properties": {
+        "padding": {
+          "var": "--a63-space-6"
+        }
+      }
+    },
+    {
+      "description": "The footer: its actions space-2 apart, padded at the sides.",
+      "part": "footer",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-2"
+        },
+        "padding-inline": {
+          "var": "--a63-space-6"
+        }
+      }
+    },
+    {
+      "description": "The default footer sits under a hairline on a veil of the muted surface.",
+      "part": "footer",
+      "when": {
+        "footerVariant": "default"
+      },
+      "properties": {
+        "border-top-width": {
+          "var": "--a63-control-border-width"
+        },
+        "border-top-style": {
+          "keyword": "solid"
+        },
+        "border-top-color": {
+          "var": "--a63-border-subtle"
+        },
+        "background-color": {
+          "mix": {
+            "space": "oklch",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-surface-muted"
+                },
+                "weight": {
+                  "var": "--a63-mix-veil"
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        },
+        "padding-block": {
+          "var": "--a63-space-4"
+        }
+      }
+    },
+    {
+      "description": "From the small viewport up the default footer of an inset sheet rounds its lower corners inside the card's edge.",
+      "part": "footer",
+      "when": {
+        "variant": "inset",
+        "footerVariant": "default",
+        "viewport": "sm"
+      },
+      "properties": {
+        "border-end-start-radius": {
+          "calc": {
+            "op": "-",
+            "args": [
+              {
+                "var": "--radius-2xl"
+              },
+              {
+                "var": "--a63-control-border-width"
+              }
+            ]
+          }
+        },
+        "border-end-end-radius": {
+          "calc": {
+            "op": "-",
+            "args": [
+              {
+                "var": "--radius-2xl"
+              },
+              {
+                "var": "--a63-control-border-width"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "A bare footer has no hairline and more room below.",
+      "part": "footer",
+      "when": {
+        "footerVariant": "bare"
+      },
+      "properties": {
+        "padding-top": {
+          "var": "--a63-space-4"
+        },
+        "padding-bottom": {
+          "var": "--a63-space-6"
+        }
+      }
+    }
+  ]
+}

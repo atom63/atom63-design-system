@@ -1,0 +1,32 @@
+{
+  "$comment": "How the web renderer draws Sheet's recipe (packages/design/components/sheet/recipe.json): the popup as the root (it carries the side and the variant), each part as an element of its own (the scrim stands outside the popup; the header, title, description, panel and footer keep one class, so a caller's class still overrides them), the attribute of each axis (the footer's own variant goes on the footer), the selectors of entering and leaving on the popup and on the scrim, and the custom-property prefix of the slots. `pnpm generate:design` reads it to write sheet.css.",
+  "recipe": "packages/design/components/sheet/recipe.json",
+  "native": "sheet.native.css",
+  "output": "sheet.css",
+  "root": ".a63-Sheet-popup",
+  "slotPrefix": "--sheet-",
+  "parts": {
+    "root": "",
+    "backdrop": { "at": ".a63-Sheet-backdrop" },
+    "header": { "at": ".a63-Sheet-header" },
+    "title": { "at": ".a63-Sheet-title" },
+    "description": { "at": ".a63-Sheet-description" },
+    "panel": { "at": ".a63-Sheet-panel" },
+    "footer": { "at": ".a63-Sheet-footer" }
+  },
+  "axes": {
+    "side": "data-side",
+    "variant": "data-variant",
+    "footerVariant": { "part": "footer", "attribute": "data-variant" }
+  },
+  "states": {
+    "starting": [
+      { "part": "root", "selectors": ["[data-starting-style]"] },
+      { "part": "backdrop", "selectors": ["[data-starting-style]"] }
+    ],
+    "ending": [
+      { "part": "root", "selectors": ["[data-ending-style]"] },
+      { "part": "backdrop", "selectors": ["[data-ending-style]"] }
+    ]
+  }
+}
