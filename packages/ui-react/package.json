@@ -172,7 +172,8 @@
   ],
   "files": [
     "dist",
-    "src/**/*.css"
+    "src/**/*.css",
+    "!src/**/*.native.css"
   ],
   "scripts": {
     "build": "tsup && node ../../scripts/design-system/preserve-use-client.mjs",
