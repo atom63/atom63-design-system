@@ -1,4 +1,10 @@
-import { autocompleteContract, type AutocompleteSize, themes } from '@atom63/ui-foundation'
+import {
+  autocompleteContract,
+  type AutocompleteSize,
+  type InputVariant,
+  inputVariants,
+  themes,
+} from '@atom63/ui-foundation'
 import {
   Autocomplete,
   AutocompleteEmpty,
@@ -53,10 +59,12 @@ function Demo({
   disabled,
   invalid,
   size,
+  variant,
 }: {
   disabled?: boolean
   invalid?: boolean
   size?: 'sm' | 'md' | 'lg' | number
+  variant?: InputVariant
 }) {
   return (
     <Autocomplete items={fruits}>
@@ -68,6 +76,7 @@ function Demo({
         showClear
         showTrigger
         size={size}
+        variant={variant}
       />
       <AutocompletePopup>
         <AutocompleteEmpty>No fruit found.</AutocompleteEmpty>
@@ -107,9 +116,21 @@ function GroupedDemo({ open, size }: { open?: boolean; size?: 'sm' | 'md' | 'lg'
   )
 }
 
-/** The trigger size, which the Playground passes to the demo's trigger. */
-export const Playground: StoryObj<Meta<{ size?: AutocompleteSize }>> = {
-  render: ({ size }) => <Demo size={size} />,
+/** The field's size and variant, which the Playground passes to the demo's field. */
+export const Playground: StoryObj<Meta<{ size?: AutocompleteSize; variant?: InputVariant }>> = {
+  render: ({ size, variant }) => <Demo size={size} variant={variant} />,
+}
+
+/** The field is Input's, so it takes Input's variants: `default` for a form field, `filled` for
+ *  a search or filter field on a page, `plain` inside a menu, popover or command palette. */
+export const Variants: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: 'var(--a63-spacing-group)' }}>
+      {inputVariants.map(variant => (
+        <Demo key={variant} variant={variant} />
+      ))}
+    </div>
+  ),
 }
 
 /** With a typed value, the clear button sits beside the trigger: neither covers the other. */
@@ -131,8 +152,8 @@ export const TriggerAndClearWithValue: Story = {
     </Autocomplete>
   ),
   play: async ({ canvasElement }) => {
-    const trigger = canvasElement.querySelector<HTMLElement>('[data-slot="autocomplete-trigger"]')
-    const clear = canvasElement.querySelector<HTMLElement>('[data-slot="autocomplete-clear"]')
+    const trigger = canvasElement.querySelector<HTMLElement>('[data-trigger-slot="autocomplete-trigger"]')
+    const clear = canvasElement.querySelector<HTMLElement>('[data-trigger-slot="autocomplete-clear"]')
     const input = canvasElement.querySelector<HTMLInputElement>('[data-slot="autocomplete-input"]')
     if (!trigger || !clear || !input)
       throw new Error('Expected the input, trigger and clear button')

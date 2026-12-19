@@ -3,6 +3,7 @@
 // Do not edit; change the source and run `pnpm generate:design`, then `pnpm --filter @atom63/ui-foundation generate:contracts`.
 
 import type { VisualArchetypeId } from '../../visual-archetypes'
+import { type InputVariant, inputVariants } from '../input/input-contract'
 
 export const autocompleteSizes = ['sm', 'md', 'lg'] as const
 export const autocompleteSlots = [
@@ -60,16 +61,20 @@ export type AutocompleteSizeAlias = keyof typeof autocompleteSizeAliases
 
 export interface AutocompleteContract {
   defaultSize: AutocompleteSize
+  defaultVariant: InputVariant
   sizes: readonly AutocompleteSize[]
   slots: readonly AutocompleteSlot[]
   states: readonly AutocompleteState[]
+  variants: readonly InputVariant[]
   visualArchetypes: readonly AutocompleteVisualArchetype[]
 }
 
 export const autocompleteContract = {
   defaultSize: 'md',
+  defaultVariant: 'default',
   sizes: autocompleteSizes,
   slots: autocompleteSlots,
   states: autocompleteStates,
+  variants: inputVariants,
   visualArchetypes: autocompleteVisualArchetypes,
 } satisfies AutocompleteContract

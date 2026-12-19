@@ -39,6 +39,7 @@
   },
   "contract": {
     "defaultSize": "md",
+    "defaultVariant": "default",
     "sizes": {
       "$ref": "#/lists/sizes"
     },
@@ -47,6 +48,9 @@
     },
     "states": {
       "$ref": "#/lists/states"
+    },
+    "variants": {
+      "$ref": "./input.json#/lists/variants"
     },
     "visualArchetypes": {
       "$ref": "#/lists/visualArchetypes"
