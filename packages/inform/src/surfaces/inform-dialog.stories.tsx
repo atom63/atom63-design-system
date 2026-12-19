@@ -37,7 +37,7 @@ export const WithActions: Story = {
 }
 
 export const Danger: Story = {
-  args: { severity: 'danger', title: 'Something is broken' },
+  args: { severity: 'error', title: 'Something is broken' },
 }
 
 export const NotDismissable: Story = {

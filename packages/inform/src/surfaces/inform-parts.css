@@ -140,10 +140,10 @@
  * louder severities spend color.
  *
  * A title in a raw status color fails WCAG AA contrast at this size (warning
- * measured 3.4:1 on the light page, danger 3.0:1 on the dark one), so the
+ * measured 3.4:1 on the light page, error 3.0:1 on the dark one), so the
  * text mixes the status color toward the primary text color. That darkens it
  * in light mode and lightens it in dark mode, keeping the hue while clearing
- * 4.5:1. Danger reads --a63-text-danger and --a63-border-danger, the roles
+ * 4.5:1. Error reads --a63-text-danger and --a63-border-danger, the roles
  * made for text and edges. The dialog variants out-rank the dialog title's
  * own color.
  */
@@ -164,7 +164,7 @@
     transparent
   );
 }
-.a63-Inform-border-danger {
+.a63-Inform-border-error {
   border-color: var(--a63-border-danger);
 }
 
@@ -188,7 +188,7 @@
     var(--a63-text-primary)
   );
 }
-.a63-Inform-text-danger,
-.a63-InformDialog .a63-Inform-text-danger {
+.a63-Inform-text-error,
+.a63-InformDialog .a63-Inform-text-error {
   color: var(--a63-text-danger);
 }

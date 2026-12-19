@@ -3,7 +3,19 @@ import type { ReactNode } from 'react'
 /** Where a message is shown. One at a time, except the corner flyout, which stacks. */
 export type InformSurface = 'banner' | 'dialog' | 'corner-flyout' | 'spotlight'
 
-export type InformSeverity = 'info' | 'success' | 'warning' | 'danger'
+export type InformSeverity = 'info' | 'success' | 'warning' | 'error'
+
+/**
+ * A severity as callers may still pass it: `danger` is the old name of `error`, which every other
+ * status list in the design system uses. Surfaces read it as `error`. `danger` is deprecated and
+ * will be removed in a later release.
+ */
+export type InformSeverityInput = InformSeverity | 'danger'
+
+/** The severity a surface draws: `danger` read as `error`. */
+export function informSeverity(severity: InformSeverityInput): InformSeverity {
+  return severity === 'danger' ? 'error' : severity
+}
 
 /**
  * `none` renders no dismiss affordance and never persists — for standing notices.
@@ -42,7 +54,7 @@ export type InformMessage = {
   /** Stable identity and persistence key. */
   id: string
   surface: InformSurface
-  severity: InformSeverity
+  severity: InformSeverityInput
   /** Higher wins. Ties break by declaration order in the registry. */
   priority: number
   content: InformContent | ((ctx: InformContext) => InformContent)
