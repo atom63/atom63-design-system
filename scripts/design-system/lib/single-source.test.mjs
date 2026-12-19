@@ -73,6 +73,11 @@ test('an index of imports holds no rules of its own', () => {
   assert.equal(hasOwnRules('@import "./a.css";\n.a { display: flex; }'), true)
 })
 
+test('a brace inside a quoted @source glob is not a rule', () => {
+  assert.equal(hasOwnRules("@import './a.css';\n@source '../**/*.{ts,tsx}';\n"), false)
+  assert.equal(hasOwnRules("@source '../**/*.{ts,tsx}';\n.a { display: flex; }"), true)
+})
+
 test('a filter function given a number of its own is an effect literal', () => {
   assert.deepEqual(
     matches(

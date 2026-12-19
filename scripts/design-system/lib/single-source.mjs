@@ -164,7 +164,7 @@ export function effectLiterals(css) {
 /** Whether a stylesheet holds rules of its own, not only `@import`, `@layer` or `@source` lines. */
 export function hasOwnRules(css) {
   const text = stripCssComments(css)
-    .replace(/@(import|source|layer|reference|plugin)\b[^;{]*;/g, '')
+    .replace(/@(import|source|layer|reference|plugin)\b(?:'[^']*'|"[^"]*"|[^;{'"])*;/g, '')
     .trim()
   return text.length > 0
 }
