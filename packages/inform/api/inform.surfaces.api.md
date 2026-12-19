@@ -119,7 +119,7 @@ export type InformThumbnailProps = {
 
 // Warning: (ae-forgotten-export) The symbol "InformSeverity" needs to be exported by the entry point index.d.ts
 //
-// @public (undocumented)
+// @public @deprecated (undocumented)
 export const SEVERITY_BORDER_CLASS: Record<InformSeverity, string>;
 
 // @public (undocumented)

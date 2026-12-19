@@ -781,6 +781,18 @@ export type {
   FrameVisualArchetype,
 } from './components/frame/frame-contract'
 export {
+  informBannerContract,
+  informBannerSeverities,
+  informBannerSlots,
+  informBannerVisualArchetypes,
+} from './components/inform-banner/inform-banner-contract'
+export type {
+  InformBannerContract,
+  InformBannerSeverity,
+  InformBannerSlot,
+  InformBannerVisualArchetype,
+} from './components/inform-banner/inform-banner-contract'
+export {
   inputContract,
   inputGroupAligns,
   inputGroupContract,

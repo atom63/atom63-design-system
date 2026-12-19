@@ -1,8 +1,8 @@
 /**
  * Prints component recipes (ADR 0010, Phase 3) as CSS for the web renderer. A recipe in
  * `components/<name>/recipe.json` is design data: ordered rules that set slot values and part
- * properties by axis value and state. The component's web binding (`<name>.binding.json` in
- * @atom63/ui-react) says how the web draws them: the root class, each part's selector, the
+ * properties by axis value and state. The component's web binding (`<name>.binding.json` beside
+ * the stylesheet it writes, in ui-react, inform, widgets or mdx) says how the web draws them: the root class, each part's selector, the
  * attribute of each axis and the selectors of each state. Its `native` file is the structure
  * that paints the slots (layout, pseudo-elements, keyframes); the recipe rules go where it
  * says `@recipe`.

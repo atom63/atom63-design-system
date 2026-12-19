@@ -3581,6 +3581,44 @@ export type IconTheme = (typeof iconThemes)[number];
 export const iconThemes: readonly ["realistic", "color", "neutral", "primary"];
 
 // @public (undocumented)
+export interface InformBannerContract {
+    // (undocumented)
+    defaultSeverity: InformBannerSeverity;
+    // (undocumented)
+    severities: readonly InformBannerSeverity[];
+    // (undocumented)
+    slots: readonly InformBannerSlot[];
+    // (undocumented)
+    visualArchetypes: readonly InformBannerVisualArchetype[];
+}
+
+// @public (undocumented)
+export const informBannerContract: {
+    defaultSeverity: "info";
+    severities: readonly ["info", "success", "warning", "error"];
+    slots: readonly ["inform-banner", "inform-icon"];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export const informBannerSeverities: readonly ["info", "success", "warning", "error"];
+
+// @public (undocumented)
+export type InformBannerSeverity = (typeof informBannerSeverities)[number];
+
+// @public (undocumented)
+export type InformBannerSlot = (typeof informBannerSlots)[number];
+
+// @public (undocumented)
+export const informBannerSlots: readonly ["inform-banner", "inform-icon"];
+
+// @public (undocumented)
+export type InformBannerVisualArchetype = (typeof informBannerVisualArchetypes)[number];
+
+// @public (undocumented)
+export const informBannerVisualArchetypes: readonly [];
+
+// @public (undocumented)
 export interface InputContract {
     // (undocumented)
     defaultSize: InputSize;
