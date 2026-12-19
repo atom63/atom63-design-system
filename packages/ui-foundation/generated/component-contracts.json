@@ -1379,6 +1379,17 @@
       "tokenSlots": [],
       "visualArchetypes": ["trigger"]
     },
+    "color-slider": {
+      "source": "packages/ui-foundation/contracts/components/color-slider.json",
+      "exportName": "colorSliderContract",
+      "maturity": "stable",
+      "description": "A colour choice on the system Slider: the colours on its track, the chosen one in its thumb.",
+      "axes": [],
+      "slots": ["color-slider"],
+      "states": [],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
     "combobox": {
       "source": "packages/ui-foundation/contracts/components/combobox.json",
       "exportName": "comboboxContract",
@@ -2124,6 +2135,17 @@
       "tokenSlots": [],
       "visualArchetypes": ["overlay", "surface", "trigger"]
     },
+    "image": {
+      "source": "packages/ui-foundation/contracts/components/image.json",
+      "exportName": "imageContract",
+      "maturity": "stable",
+      "description": "The system's picture: a reserved box, a loading Skeleton and a hairline edge inside it.",
+      "axes": [],
+      "slots": ["image"],
+      "states": [],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
     "inform-banner": {
       "source": "packages/ui-foundation/contracts/components/inform-banner.json",
       "exportName": "informBannerContract",
@@ -2542,6 +2564,17 @@
       ],
       "slots": ["marquee", "marquee-track"],
       "states": ["running", "paused", "hover-paused", "reduced-motion"],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
+    "media-lightbox": {
+      "source": "packages/ui-foundation/contracts/components/media-lightbox.json",
+      "exportName": "mediaLightboxContract",
+      "maturity": "stable",
+      "description": "The full-screen gallery viewer and the on-media chrome it floats over the photo.",
+      "axes": [],
+      "slots": ["media-lightbox", "media-lightbox-toolbar", "media-lightbox-actions"],
+      "states": ["rest", "hover", "paging"],
       "tokenSlots": [],
       "visualArchetypes": []
     },
@@ -4315,6 +4348,17 @@
         "overlay.innerShadow"
       ],
       "visualArchetypes": ["overlay"]
+    },
+    "ui-provider": {
+      "source": "packages/ui-foundation/contracts/components/ui-provider.json",
+      "exportName": "uiProviderContract",
+      "maturity": "stable",
+      "description": "The root scope of an Atom63 app and the text it gives everything inside.",
+      "axes": [],
+      "slots": [],
+      "states": [],
+      "tokenSlots": [],
+      "visualArchetypes": []
     }
   }
 }

@@ -1781,3 +1781,29 @@ export type {
   TypeScale,
   UIEnvironment,
 } from './environment'
+export {
+  colorSliderContract,
+  colorSliderSlots,
+  colorSliderVisualArchetypes,
+} from './components/color-slider'
+export type {
+  ColorSliderContract,
+  ColorSliderSlot,
+  ColorSliderVisualArchetype,
+} from './components/color-slider'
+export { imageContract, imageSlots, imageVisualArchetypes } from './components/image'
+export type { ImageContract, ImageSlot, ImageVisualArchetype } from './components/image'
+export {
+  mediaLightboxContract,
+  mediaLightboxSlots,
+  mediaLightboxStates,
+  mediaLightboxVisualArchetypes,
+} from './components/media-lightbox'
+export type {
+  MediaLightboxContract,
+  MediaLightboxSlot,
+  MediaLightboxState,
+  MediaLightboxVisualArchetype,
+} from './components/media-lightbox'
+export { uiProviderContract, uiProviderVisualArchetypes } from './components/ui-provider'
+export type { UiProviderContract, UiProviderVisualArchetype } from './components/ui-provider'

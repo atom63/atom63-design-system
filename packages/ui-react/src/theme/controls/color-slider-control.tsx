@@ -22,7 +22,7 @@ const isGradient = (paint: string) => paint.includes('gradient(')
  * ColorSliderControl — a choice among preset colours as a slider: the track is painted with
  * the options in order and the thumb, filled with the chosen colour, snaps from one to the
  * next. It is the system Slider, so pointer, keyboard and the accessible value come from
- * it; a screen reader reads the option name. Retro and Terminal draw the thumb square.
+ * it; a screen reader reads the option name. The rail and knob corners are Slider's, from the theme.
  */
 export function ColorSliderControl<T extends string>({
   className,
@@ -49,9 +49,9 @@ export function ColorSliderControl<T extends string>({
       data-slot="color-slider"
       style={
         {
-          '--a63-color-slider-track': `linear-gradient(to right in oklch, ${stops})`,
-          '--a63-color-slider-track-rtl': `linear-gradient(to left in oklch, ${stops})`,
-          '--a63-color-slider-thumb': colour(selected),
+          '--color-slider-track': `linear-gradient(to right in oklch, ${stops})`,
+          '--color-slider-track-rtl': `linear-gradient(to left in oklch, ${stops})`,
+          '--color-slider-thumb': colour(selected),
         } as React.CSSProperties
       }
     >
@@ -110,9 +110,9 @@ export function ColorRangeControl({
       data-slot="color-range"
       style={
         {
-          '--a63-color-slider-track': `linear-gradient(to right in oklch, ${from}, ${to})`,
-          '--a63-color-slider-track-rtl': `linear-gradient(to left in oklch, ${from}, ${to})`,
-          '--a63-color-slider-thumb': `color-mix(in oklch, ${from} ${(1 - fraction) * 100}%, ${to})`,
+          '--color-slider-track': `linear-gradient(to right in oklch, ${from}, ${to})`,
+          '--color-slider-track-rtl': `linear-gradient(to left in oklch, ${from}, ${to})`,
+          '--color-slider-thumb': `color-mix(in oklch, ${from} ${(1 - fraction) * 100}%, ${to})`,
         } as React.CSSProperties
       }
     >

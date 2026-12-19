@@ -36,20 +36,14 @@
 
 .a63-media-lightbox-vt-out::view-transition-old(root) {
   animation-duration: var(--a63-lightbox-vt-duration, var(--a63-motion-duration-overlay));
-  animation-timing-function: var(
-    --a63-lightbox-vt-easing,
-    var(--a63-motion-ease-emphasized, cubic-bezier(0.32, 0.72, 0, 1))
-  );
+  animation-timing-function: var(--a63-lightbox-vt-easing, var(--a63-motion-ease-emphasized));
   mix-blend-mode: normal;
 }
 
 .a63-media-lightbox-vt::view-transition-group(a63-media-lightbox-media) {
   overflow: clip;
   animation-duration: var(--a63-lightbox-vt-duration, var(--a63-motion-duration-overlay));
-  animation-timing-function: var(
-    --a63-lightbox-vt-easing,
-    var(--a63-motion-ease-emphasized, cubic-bezier(0.32, 0.72, 0, 1))
-  );
+  animation-timing-function: var(--a63-lightbox-vt-easing, var(--a63-motion-ease-emphasized));
   z-index: 1;
 }
 

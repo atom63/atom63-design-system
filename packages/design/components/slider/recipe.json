@@ -17,7 +17,7 @@
       }
     },
     {
-      "description": "The rail: a recessed well over the muted surface.",
+      "description": "The rail: a recessed well over the muted surface, with the rail corner the theme gives it.",
       "part": "track",
       "when": {},
       "properties": {
@@ -26,21 +26,27 @@
         },
         "box-shadow": {
           "var": "--a63-track-shadow"
+        },
+        "border-radius": {
+          "var": "--a63-track-rail-radius"
         }
       }
     },
     {
-      "description": "The filled portion: the brand accent.",
+      "description": "The filled portion: the brand accent, with the rail corner the theme gives it.",
       "part": "indicator",
       "when": {},
       "properties": {
         "background-color": {
           "var": "--a63-action-primary"
+        },
+        "border-radius": {
+          "var": "--a63-track-rail-radius"
         }
       }
     },
     {
-      "description": "The thumb: a raised control on the overlay surface, edged in the input border, with the control shadow and a 1px contact shadow under it.",
+      "description": "The thumb: a raised control on the overlay surface, edged in the input border, with the control shadow and a 1px contact shadow under it, in the knob corner the theme gives it.",
       "part": "thumb",
       "when": {},
       "properties": {
@@ -87,6 +93,9 @@
               }
             }
           ]
+        },
+        "border-radius": {
+          "var": "--a63-track-knob-radius"
         }
       }
     },

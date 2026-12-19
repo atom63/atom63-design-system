@@ -3892,6 +3892,30 @@ const COMPONENTS = {
       return out
     },
   },
+  'color-slider': {
+    contract: 'packages/ui-foundation/contracts/components/color-slider.json',
+    markup({ dir }) {
+      return `<div class="a63-ColorSlider" data-slot="color-slider" dir="${dir}" style="inline-size:200px;--color-slider-track:linear-gradient(to right in oklch, red, blue);--color-slider-track-rtl:linear-gradient(to left in oklch, red, blue);--color-slider-thumb:blue;--a63-color-slider-track:linear-gradient(to right in oklch, red, blue);--a63-color-slider-track-rtl:linear-gradient(to left in oklch, red, blue);--a63-color-slider-thumb:blue"><div class="a63-Slider" data-slot="slider" data-orientation="horizontal" data-tone="neutral"><div class="a63-Slider-control"><div class="a63-Slider-track"><div class="a63-Slider-indicator" style="inline-size:50%"></div><div class="a63-Slider-thumb" style="inset-inline-start:50%"><input type="range" aria-label="Colour" style="opacity:0;position:absolute"></div></div></div></div></div>`
+    },
+    parts: [
+      ['.a63-ColorSlider', null],
+      ['.a63-Slider', null],
+      ['.a63-Slider-track', null],
+      ['.a63-Slider-indicator', null],
+      ['.a63-Slider-thumb', null],
+    ],
+    forced: {},
+    /** Left to right and right to left, under reduced motion too; in every look. */
+    cases() {
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks)
+        for (const dir of ['ltr', 'rtl'])
+          for (const media of [null, 'reduced-motion'])
+            out.push({ dir, state: 'rest', ...look, ...(media ? { media } : {}) })
+      return out
+    },
+  },
   marquee: {
     contract: 'packages/ui-foundation/contracts/components/marquee.json',
     markup({ orientation, paused, pauseOnHover, toggle }) {

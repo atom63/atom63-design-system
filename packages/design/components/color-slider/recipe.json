@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "color-slider",
+  "description": "How a colour slider (ColorSliderControl, ColorRangeControl) looks: the system Slider with a thicker rail, so the colours it chooses between read as a band, and a larger thumb inside a 3px ring of the overlay surface, so the chosen colour reads against any of them. The rail and knob corners are Slider's, from the theme's track tokens. The web renderer prints it as the rules of color-slider-control.css; color-slider-control.native.css paints the track and the thumb with the caller's colours and drops the fill.",
+  "axes": [],
+  "rules": [
+    {
+      "description": "The Slider inside: a 0.625rem rail and a 1.25rem thumb.",
+      "part": "slider",
+      "when": {},
+      "slots": {
+        "rail": {
+          "dim": [0.625, "rem"]
+        },
+        "thumb": {
+          "dim": [1.25, "rem"]
+        }
+      }
+    },
+    {
+      "description": "The thumb: a 3px ring of the overlay surface around the chosen colour.",
+      "part": "thumb",
+      "when": {},
+      "properties": {
+        "border-width": {
+          "dim": [3, "px"]
+        },
+        "border-style": {
+          "keyword": "solid"
+        },
+        "border-color": {
+          "var": "--a63-surface-overlay"
+        }
+      }
+    }
+  ]
+}

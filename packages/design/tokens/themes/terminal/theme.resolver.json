@@ -591,6 +591,18 @@
               }
             },
             "track": {
+              "rail": {
+                "radius": {
+                  "$type": "dimension",
+                  "$value": "{a63.control.radius}"
+                }
+              },
+              "knob": {
+                "radius": {
+                  "$type": "dimension",
+                  "$value": "{a63.control.radius}"
+                }
+              },
               "shadow": {
                 "$type": "shadow",
                 "$value": "{a63.action.primary}",

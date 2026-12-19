@@ -398,6 +398,10 @@
         "media-lightbox": {
           "file": "packages/styles/src/recipe-cells/media-lightbox.browser.test.ts",
           "name": "MediaLightbox golden cells match Chromium"
+        },
+        "color-slider": {
+          "file": "packages/styles/src/recipe-cells/color-slider.browser.test.ts",
+          "name": "ColorSlider golden cells match Chromium"
         }
       },
       "transitions": {

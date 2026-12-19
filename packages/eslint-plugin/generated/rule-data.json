@@ -501,6 +501,8 @@
     "--a63-toggle-shadow",
     "--a63-toggle-shadow-active",
     "--a63-toggle-text-shadow",
+    "--a63-track-knob-radius",
+    "--a63-track-rail-radius",
     "--a63-track-shadow",
     "--a63-trigger-border-width",
     "--a63-trigger-feedback-duration",
@@ -3174,6 +3176,12 @@
       "tier": "internal"
     },
     "--a63-toggle-text-shadow": {
+      "tier": "internal"
+    },
+    "--a63-track-knob-radius": {
+      "tier": "internal"
+    },
+    "--a63-track-rail-radius": {
       "tier": "internal"
     },
     "--a63-track-shadow": {

@@ -5,7 +5,7 @@
   "usage": {
     "summary": "UIProvider is the root of an Atom63 app: it resolves the theme, mode and brand, and its scoped reset sets the text that components and plain markup inherit.",
     "when": "Wrap the app once in UIProvider; wrap a region in Atom63Theme to give it another mode or theme.",
-    "related": ["app-view"]
+    "related": ["app-view", "portal-container"]
   },
   "anatomy": {
     "root": {

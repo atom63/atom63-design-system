@@ -180,6 +180,11 @@
     "when": "Use it for a single optional region; use Accordion when several disclosures form a set.",
     "related": ["accordion", "connected-panel"]
   },
+  "color-slider": {
+    "summary": "ColorSliderControl picks one of a list of preset colours and ColorRangeControl a mix between two; both are the system Slider with the colours painted on its track and the chosen one in its thumb.",
+    "when": "Use them in an appearance or theme panel where the choice is a colour; use Slider for a number and SegmentedControl for a few named choices.",
+    "related": ["slider", "segmented-control"]
+  },
   "combobox": {
     "summary": "Combobox picks one or several values from a list that typing filters.",
     "when": "Use it when the list is too long to scan and the value must be one of its items; use Autocomplete when free text is allowed and Select when scanning is enough.",
@@ -591,6 +596,6 @@
   "ui-provider": {
     "summary": "UIProvider is the root of an Atom63 app: it resolves the theme, mode and brand, and its scoped reset sets the text that components and plain markup inherit.",
     "when": "Wrap the app once in UIProvider; wrap a region in Atom63Theme to give it another mode or theme.",
-    "related": ["app-view"]
+    "related": ["app-view", "portal-container"]
   }
 }

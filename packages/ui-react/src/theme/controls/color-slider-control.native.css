@@ -1,0 +1,45 @@
+/*
+ * ColorSliderControl and ColorRangeControl's structure: the Primary and Surface tint sliders of
+ * the appearance panel. They are the system Slider with a colour track, so the rail, the fill and
+ * the knob take Slider's look and the theme's track corners. The colours are the caller's data,
+ * set inline by the components: the track is painted with the colours it chooses between (the
+ * other way round in right-to-left), the fill is dropped, and the thumb is filled with the chosen
+ * colour. The rail and thumb sizes and the thumb's ring are the recipe's
+ * (packages/design/components/color-slider).
+ */
+
+.a63-ColorSlider {
+  /* Set inline by the components; these defaults keep a host without them from reading nothing. */
+  --color-slider-track: var(--a63-surface-muted);
+  --color-slider-track-rtl: var(--color-slider-track);
+  --color-slider-thumb: var(--a63-surface-overlay);
+
+  min-inline-size: 0;
+}
+
+.a63-ColorSlider .a63-Slider-track {
+  background: var(--color-slider-track);
+}
+
+.a63-ColorSlider:dir(rtl) .a63-Slider-track {
+  background: var(--color-slider-track-rtl);
+}
+
+.a63-ColorSlider .a63-Slider-indicator {
+  display: none;
+}
+
+.a63-ColorSlider .a63-Slider-thumb {
+  background-color: var(--color-slider-thumb);
+  transition:
+    scale var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
+    background-color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a63-ColorSlider .a63-Slider-thumb {
+    transition: none;
+  }
+}
+
+/* @recipe: the generated recipe rules go here. */
