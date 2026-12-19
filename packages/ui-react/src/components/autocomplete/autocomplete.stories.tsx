@@ -152,8 +152,12 @@ export const TriggerAndClearWithValue: Story = {
     </Autocomplete>
   ),
   play: async ({ canvasElement }) => {
-    const trigger = canvasElement.querySelector<HTMLElement>('[data-trigger-slot="autocomplete-trigger"]')
-    const clear = canvasElement.querySelector<HTMLElement>('[data-trigger-slot="autocomplete-clear"]')
+    const trigger = canvasElement.querySelector<HTMLElement>(
+      '[data-trigger-slot="autocomplete-trigger"]'
+    )
+    const clear = canvasElement.querySelector<HTMLElement>(
+      '[data-trigger-slot="autocomplete-clear"]'
+    )
     const input = canvasElement.querySelector<HTMLInputElement>('[data-slot="autocomplete-input"]')
     if (!trigger || !clear || !input)
       throw new Error('Expected the input, trigger and clear button')
