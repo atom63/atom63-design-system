@@ -1,5 +1,11 @@
 # @atom63/eslint-plugin
 
+## 0.1.0-beta.19
+
+### Patch Changes
+
+- [#892](https://github.com/atom63/atom63-design-system/pull/892) [`a191759`](https://github.com/atom63/atom63-design-system/commit/a191759da06464e7a6e1e55f6f87359391de9209) Thanks [@atom63](https://github.com/atom63)! - The source rules no longer read a string that names something as a class list. The value of an `id`, `key` or `name` (`id: 'ease-in-out'`, `<input name="shadow-lg">`) and a key read out of a map (`tokens['text-primary']`) are skipped, so `raw-motion`, `token-role` and the other utility rules stop flagging identifiers that happen to look like utilities. The same words in a class string, an array or a `cva()` map are still flagged.
+
 ## 0.1.0-beta.18
 
 ### Patch Changes
