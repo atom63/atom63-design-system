@@ -1,5 +1,32 @@
 # @atom63/design
 
+## 0.1.0-beta.3
+
+### Patch Changes
+
+- [#897](https://github.com/atom63/atom63-design-system/pull/897) [`c83ab51`](https://github.com/atom63/atom63-design-system/commit/c83ab517d596aaa17bf7f5e067652c560091a913) Thanks [@atom63](https://github.com/atom63)! - Autocomplete and Combobox now draw their fields with Input's chrome. `AutocompleteInput`, `ComboboxInput` and `ComboboxChips` render an InputGroup (`.a63-InputGroup`, Input's text field and in-field buttons), so Input's recipe draws them in every size and state, and they take Input's `variant` (`default`, `filled`, `plain`; contracts gain `variants` and `defaultVariant`). The visible changes: the disabled field fades to Input's 0.56 (was 0.64), hover strengthens the border on any pointer as Input's does, and the clear and trigger buttons are InputGroupButtons (icon-xs ghost buttons, named by `data-trigger-slot`). The autocomplete and combobox list now fades and scales in and out (the transition sat on an element Base UI never marks), and a Combobox chip on a `filled` field takes the control fill so it stays visible. An InputGroupButton keeps its quiet in-field look when a caller gives it its own `data-slot` (SearchField's clear lost it). The Autocomplete recipe keeps only the list's copy; Combobox's keeps the chips row, its text box and the chips.
+
+- [#896](https://github.com/atom63/atom63-design-system/pull/896) [`18ff59b`](https://github.com/atom63/atom63-design-system/commit/18ff59bd7c349ead6185fe57108ef334cd6efcb7) Thanks [@atom63](https://github.com/atom63)! - Drawer is drawn from a recipe: the panel's surface, edge, frost, shadow and corners, the side
+  drawer's width, the scrim, the grab handle, the header, body, footer, title and description. The
+  header of a top or bottom drawer now sets at the start from the medium viewport up, as a side
+  drawer's and a dialog's do; the rule that meant to do so never applied, because it weighed less
+  than the centring rule. A cell at a viewport step reads the tokens at that width, so the golden
+  cells hold the type scale's larger steps there.
+
+- [#899](https://github.com/atom63/atom63-design-system/pull/899) [`68746a1`](https://github.com/atom63/atom63-design-system/commit/68746a1529ccade04b812d95ae6dbf10fe53a8bb) Thanks [@atom63](https://github.com/atom63)! - NavigationMenu is drawn from a recipe in `@atom63/design`. Its contract lists the hover and focus-visible states its titles and links draw, and its spec names the title's chevron as a part. The narrow-screen viewport rule now stops below the small step (40rem) instead of including it, so a 640px screen gets the same row as every wider one.
+
+- [#891](https://github.com/atom63/atom63-design-system/pull/891) [`ee3523e`](https://github.com/atom63/atom63-design-system/commit/ee3523e6645f56e869f7cb0baed4db96dc87880b) Thanks [@atom63](https://github.com/atom63)! - Recipes can name a viewport step: a rule's `when.viewport` holds from that width up, with the steps
+  (`sm` 40rem, `md` 48rem, `lg`, `xl`, `2xl`) in `policies/viewports.json`, the widths the type scale
+  and Tailwind already break at. Golden cells draw every cell again at each step a recipe names.
+  LayeredScene is drawn from a recipe: its copy's spacing and its stage's width, margins, radius and
+  shadow, wider from the medium viewport up. Its layout breakpoints now read the same 48rem step.
+
+- [#898](https://github.com/atom63/atom63-design-system/pull/898) [`6c482d2`](https://github.com/atom63/atom63-design-system/commit/6c482d262115dfca1470f8aa57d090d6354a646f) Thanks [@atom63](https://github.com/atom63)! - Sheet is drawn from a recipe: the panel's overlay surface, frost, shadow and the hairline on the
+  edge that faces the page, a side sheet's width, the inset card from the small viewport up, the
+  scrim, the fade in and out, and the header, title, description, panel and footer. On a phone an
+  inset sheet's default footer no longer rounds its lower corners: the card is square there, so the
+  footer's veil left the panel's colour showing in its corners.
+
 ## 0.1.0-beta.2
 
 ### Patch Changes
