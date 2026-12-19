@@ -3748,6 +3748,58 @@ const COMPONENTS = {
       return out
     },
   },
+  'text-ticker': {
+    contract: 'packages/ui-foundation/contracts/components/text-ticker.json',
+    markup({ overflowing, autoplay, once, paused, control }) {
+      const flags = [
+        overflowing && ' data-overflowing=""',
+        autoplay && ' data-autoplay=""',
+        once && ' data-once=""',
+        paused && ' data-paused=""',
+        control && ' data-control=""',
+      ]
+        .filter(Boolean)
+        .join('')
+      return `<div style="inline-size:160px"><span class="a63-TextTicker a63-TextTicker--marquee" data-slot="text-ticker" data-variant="marquee" data-target=""${flags} style="--text-ticker-gap:1.5rem;--text-ticker-delay:0ms;--text-ticker-duration:8s"><span class="a63-TextTicker-viewport"><span aria-hidden="true" class="a63-TextTicker-measure">A line far too long to fit here</span><span class="a63-TextTicker-content" data-slot="text-ticker-content">A line far too long to fit here</span><span class="a63-TextTicker-marqueeLayer" data-slot="text-ticker-marquee"><span aria-hidden="true" class="a63-TextTicker-marqueeTrack"><span class="a63-TextTicker-marqueeCopy">A line far too long to fit here</span><span class="a63-TextTicker-marqueeCopy">A line far too long to fit here</span></span></span></span>${control ? '<button type="button" class="a63-Button a63-TextTicker-control" aria-label="Pause">II</button>' : ''}</span></div>`
+    },
+    parts: [
+      ['.a63-TextTicker', null],
+      ['.a63-TextTicker-viewport', null],
+      ['.a63-TextTicker-content', null],
+      ['.a63-TextTicker-marqueeLayer', null],
+      ['.a63-TextTicker-marqueeTrack', null],
+      ['.a63-TextTicker-marqueeCopy + .a63-TextTicker-marqueeCopy', null],
+    ],
+    forced: {
+      hover: ['hover'],
+      'focus-within': ['focus-within'],
+      'focus-visible': ['focus', 'focus-visible', 'focus-within'],
+    },
+    target: '[data-target]',
+    /** A line that fits or overflows, autoplaying (once or looping, paused or not, with or without the toggle) or not, at rest, hovered, with focus in it or focused itself; under reduced motion; in three looks. */
+    cases() {
+      const list = []
+      const plays = [
+        { autoplay: false, once: false, paused: false, control: false },
+        { autoplay: true, once: false, paused: false, control: true },
+        { autoplay: true, once: true, paused: false, control: false },
+        { autoplay: true, once: false, paused: true, control: false },
+      ]
+      for (const overflowing of [false, true])
+        for (const play of plays)
+          for (const state of ['rest', 'hover', 'focus-within', 'focus-visible'])
+            for (const media of [null, 'reduced-motion'])
+              list.push({ overflowing, ...play, state, ...(media ? { media } : {}) })
+      const looks = [
+        { theme: 'default', mode: 'light', brand: 'blue' },
+        { theme: 'default', mode: 'dark', brand: 'blue' },
+        { theme: 'modern', mode: 'dark', brand: 'blue' },
+      ]
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      return out
+    },
+  },
   'layered-scene': {
     contract: 'packages/ui-foundation/contracts/components/layered-scene.json',
     markup({ placement, width, phone }) {
