@@ -15,7 +15,7 @@
   inset: 0;
   z-index: var(--z-layer-scrim, 500);
   background-color: var(--a63-scrim);
-  backdrop-filter: blur(2px);
+  backdrop-filter: var(--a63-scrim-backdrop);
   transition:
     opacity var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
     backdrop-filter var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);

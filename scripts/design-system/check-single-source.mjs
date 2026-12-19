@@ -1,7 +1,7 @@
 /**
  * The single-source gate: every design value comes from packages/design (ADR 0010). See
- * lib/single-source.mjs for the three rules (`token-definition`, `hand-written-stylesheet`,
- * `motion-literal`).
+ * lib/single-source.mjs for the four rules (`token-definition`, `hand-written-stylesheet`,
+ * `effect-literal`, `motion-literal`).
  *
  * What the gate does not repeat: `pnpm check:generated` proves every generated file (token copies,
  * contracts, recipe stylesheets, theme registry, cells) matches its source and that no copy is
@@ -24,6 +24,7 @@ import { fileURLToPath } from 'node:url'
 import { compareToBaseline, countViolations } from '../../packages/eslint-plugin/src/core/craft.mjs'
 import { stylesSrcDir, tokenSourceKeys } from '../../packages/design/scripts/token-sources.mjs'
 import {
+  effectLiterals,
   hasOwnRules,
   isGeneratedText,
   motionLiterals,
@@ -74,6 +75,7 @@ for (const file of tracked) {
   if (isGeneratedText(text)) continue
   if (css) {
     for (const found of tokenDefinitions(text)) violations.push({ file, ...found })
+    if (inComponents) for (const found of effectLiterals(text)) violations.push({ file, ...found })
     const recipeBacked = existsSync(path.join(root, file.replace(/\.css$/, '.binding.json')))
     if (inComponents && !file.endsWith('.native.css') && !recipeBacked && hasOwnRules(text))
       violations.push({ file, rule: 'hand-written-stylesheet', match: 'stylesheet', line: 1 })
@@ -111,6 +113,8 @@ const HINTS = {
     'give the token its value in packages/design/tokens, or point it at a token with var(--a63-…)',
   'hand-written-stylesheet':
     'write the look as packages/design/components/<name>/recipe.json with a <name>.binding.json and <name>.native.css (`pnpm ds:new` scaffolds them), then `pnpm generate:design`',
+  'effect-literal':
+    'read the filter from a token (--a63-scrim-backdrop, --a63-glass-backdrop, --a63-on-media-shadow, the --blur-* scale); a missing value goes into packages/design/tokens',
   'motion-literal':
     'read MOTION_SPRING, MOTION_TRANSITION, MOTION_DURATION_MS or MOTION_EASE from @atom63/styles/motion; a missing value goes into packages/design/tokens/motion',
 }

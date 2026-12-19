@@ -66,9 +66,9 @@
   ],
   "summary": {
     "sourceFiles": 61,
-    "declarations": 2893,
-    "uniqueCssVariables": 1424,
-    "publicCssVariables": 217
+    "declarations": 2897,
+    "uniqueCssVariables": 1426,
+    "publicCssVariables": 219
   },
   "publicTier": {
     "--a63-action-danger": {
@@ -577,6 +577,11 @@
       "group": "scale",
       "description": "The app's text font stack."
     },
+    "--a63-glass-backdrop": {
+      "group": "elevation",
+      "description": "The frost behind a small translucent control that floats over content or a picture (a glass Button, a ScrollableList chip): a blur and a saturation lift in every theme. Set backdrop-filter from it on a control of your own drawn that way.",
+      "readOnly": true
+    },
     "--a63-layer-chrome": {
       "group": "layers",
       "description": "Persistent chrome that stays on screen and usable while an overlay is open: a dock, a tab bar or a player bar. Above modal, below popover, so a menu it opens still shows. Pair it with --a63-overlay-inset-bottom so overlays end above it.",
@@ -797,6 +802,11 @@
     "--a63-scrim": {
       "group": "elevation",
       "description": "The veil behind a modal surface (Dialog, AlertDialog, Sheet, Drawer, Command): paint the backdrop of a modal of your own with it.",
+      "readOnly": true
+    },
+    "--a63-scrim-backdrop": {
+      "group": "elevation",
+      "description": "The blur behind a modal surface's scrim (Dialog, AlertDialog, Sheet, Drawer, Command): set the backdrop-filter of a modal backdrop of your own from it, beside --a63-scrim.",
       "readOnly": true
     },
     "--a63-selected-background": {
@@ -11257,6 +11267,32 @@
       "scope": "[data-a63-font='serif']"
     },
     {
+      "name": "a63-glass-backdrop",
+      "cssVar": "--a63-glass-backdrop",
+      "type": "blur",
+      "value": "blur(var(--blur-md)) saturate(1.25)",
+      "sourceFile": "packages/styles/src/tokens/semantics.native.css",
+      "source": "packages/design/tokens/semantics.native.css",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--blur-md"],
+      "scope": ":root"
+    },
+    {
+      "name": "a63-glass-backdrop",
+      "cssVar": "--a63-glass-backdrop",
+      "type": "blur",
+      "value": "blur(var(--blur-md)) saturate(1.25)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "source": "packages/design/tokens/theme-scope.resolver.json#/sets/color-scope",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--blur-md"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode])"
+    },
+    {
       "name": "a63-gradient-brand",
       "cssVar": "--a63-gradient-brand",
       "type": "color",
@@ -14927,6 +14963,32 @@
       "lifecycle": "stable",
       "tier": "public",
       "scope": ":root"
+    },
+    {
+      "name": "a63-scrim-backdrop",
+      "cssVar": "--a63-scrim-backdrop",
+      "type": "blur",
+      "value": "blur(var(--blur-xs))",
+      "sourceFile": "packages/styles/src/tokens/semantics.native.css",
+      "source": "packages/design/tokens/semantics.native.css",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--blur-xs"],
+      "scope": ":root"
+    },
+    {
+      "name": "a63-scrim-backdrop",
+      "cssVar": "--a63-scrim-backdrop",
+      "type": "blur",
+      "value": "blur(var(--blur-xs))",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "source": "packages/design/tokens/theme-scope.resolver.json#/sets/color-scope",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--blur-xs"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode])"
     },
     {
       "name": "a63-segment-background",

@@ -522,6 +522,17 @@
           }
         },
         {
+          "comment": "Scrim and glass frosts: the same blur the foundation gives a modal scrim and a glass control.",
+          "tokens": {
+            "--a63-scrim-backdrop": {
+              "from": "foundation"
+            },
+            "--a63-glass-backdrop": {
+              "from": "foundation"
+            }
+          }
+        },
+        {
           "comment": "Control details.",
           "tokens": {
             "--a63-control-text-shadow": {

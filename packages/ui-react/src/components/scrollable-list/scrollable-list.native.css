@@ -106,14 +106,15 @@
   pointer-events: none;
 }
 
-/* The chip takes the pointer the control wrapper gives up. Its frost (blur and saturate the busy
-   content behind it; --a63-overlay-backdrop defaults to none, which would drop the glass) and its
+/* The chip takes the pointer the control wrapper gives up. Its frost (the glass blur, which blurs and
+   saturates the busy content behind it; --a63-overlay-backdrop defaults to none, which would drop
+   the glass) and its
    padding-box clip, which keeps the ring crisp on the round edge, sit here beside the recipe's
    glass. Co-class (0,2,0) to match the recipe's chip rule. */
 .a63-Button.a63-ScrollableList-controlButton {
   pointer-events: auto;
   background-clip: padding-box;
-  backdrop-filter: blur(14px) saturate(1.6);
+  backdrop-filter: var(--a63-glass-backdrop);
 }
 
 .a63-ScrollableList-controlIcon {

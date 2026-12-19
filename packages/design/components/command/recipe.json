@@ -95,7 +95,7 @@
       }
     },
     {
-      "description": "The scrim behind the palette: the scrim colour, the page behind blurred 2px.",
+      "description": "The scrim behind the palette: the scrim colour, the page behind blurred by the scrim blur (--a63-scrim-backdrop).",
       "part": "backdrop",
       "when": {},
       "properties": {
@@ -103,12 +103,7 @@
           "var": "--a63-scrim"
         },
         "backdrop-filter": {
-          "fn": "blur",
-          "args": [
-            {
-              "dim": [2, "px"]
-            }
-          ]
+          "var": "--a63-scrim-backdrop"
         }
       }
     },

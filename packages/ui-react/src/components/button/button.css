@@ -621,7 +621,7 @@
   --button-icon-filter: drop-shadow(
     0 1px 1px color-mix(in oklch, var(--surface-dark-1) var(--a63-mix-media-shadow), transparent)
   );
-  backdrop-filter: blur(12px) saturate(1.25);
+  backdrop-filter: var(--a63-glass-backdrop);
   text-shadow: 0 1px 1px
     color-mix(in oklch, var(--surface-dark-1) var(--a63-mix-media-shadow), transparent);
 }

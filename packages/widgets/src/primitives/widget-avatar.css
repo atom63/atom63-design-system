@@ -98,7 +98,6 @@
   color: var(--a63-on-media-foreground);
   opacity: 0;
   cursor: pointer;
-  backdrop-filter: blur(1px);
   transition: opacity var(--duration-normal) var(--ease-standard);
 }
 
@@ -119,7 +118,7 @@
 .a63-WidgetAvatar-shuffleIcon {
   inline-size: var(--widget-avatar-icon);
   block-size: var(--widget-avatar-icon);
-  filter: drop-shadow(0 1px 1px var(--a63-on-media-veil-strong));
+  filter: drop-shadow(var(--a63-on-media-shadow));
   transition: transform var(--duration-333) var(--ease-standard);
 }
 

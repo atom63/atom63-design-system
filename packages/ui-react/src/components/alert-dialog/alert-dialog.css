@@ -179,10 +179,10 @@
   opacity: 0;
 }
 
-/* The backdrop: the scrim, blurred 4px. */
+/* The backdrop: the scrim, with the page behind it blurred (--a63-scrim-backdrop). */
 .a63-AlertDialog-backdrop {
   background-color: var(--a63-scrim);
-  backdrop-filter: blur(4px);
+  backdrop-filter: var(--a63-scrim-backdrop);
 }
 
 /* Entering and leaving, the backdrop is transparent. */

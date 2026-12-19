@@ -225,11 +225,12 @@
     }
   },
   "unevaluable": {
-    "backdrop property:backdrop-filter": "blur()",
+    "backdrop property:backdrop-filter": "--a63-scrim-backdrop is set only in native CSS",
     "root property:backdrop-filter": "--a63-overlay-backdrop is set only in native CSS",
     "root property:background-blend-mode": "--a63-overlay-texture-blend is set only in native CSS",
     "root property:background-image": "a list that is neither shadows nor gradients",
     "token --a63-overlay-backdrop": "--a63-overlay-backdrop is set only in native CSS",
-    "token --a63-overlay-texture-blend": "--a63-overlay-texture-blend is set only in native CSS"
+    "token --a63-overlay-texture-blend": "--a63-overlay-texture-blend is set only in native CSS",
+    "token --a63-scrim-backdrop": "--a63-scrim-backdrop is set only in native CSS"
   }
 }

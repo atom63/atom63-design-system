@@ -458,6 +458,10 @@
           "description": "The backdrop-filter of a floating surface (blur and saturation in glassy themes, none elsewhere). Set backdrop-filter from it.",
           "readOnly": true
         },
+        "--a63-glass-backdrop": {
+          "description": "The frost behind a small translucent control that floats over content or a picture (a glass Button, a ScrollableList chip): a blur and a saturation lift in every theme. Set backdrop-filter from it on a control of your own drawn that way.",
+          "readOnly": true
+        },
         "--a63-overlay-highlight": {
           "description": "The top-edge highlight a glassy theme draws inside a floating surface; none in other themes.",
           "readOnly": true
@@ -472,6 +476,10 @@
         },
         "--a63-scrim": {
           "description": "The veil behind a modal surface (Dialog, AlertDialog, Sheet, Drawer, Command): paint the backdrop of a modal of your own with it.",
+          "readOnly": true
+        },
+        "--a63-scrim-backdrop": {
+          "description": "The blur behind a modal surface's scrim (Dialog, AlertDialog, Sheet, Drawer, Command): set the backdrop-filter of a modal backdrop of your own from it, beside --a63-scrim.",
           "readOnly": true
         },
         "--a63-overlay-gloss": {

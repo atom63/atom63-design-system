@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 
 import {
+  effectLiterals,
   hasOwnRules,
   isGeneratedText,
   motionLiterals,
@@ -70,6 +71,35 @@ test('an index of imports holds no rules of its own', () => {
     false
   )
   assert.equal(hasOwnRules('@import "./a.css";\n.a { display: flex; }'), true)
+})
+
+test('a filter function given a number of its own is an effect literal', () => {
+  assert.deepEqual(
+    matches(
+      effectLiterals(`.chip {
+  backdrop-filter: blur(14px) saturate(1.6);
+  filter: drop-shadow(0 1px 1px var(--a63-on-media-veil-strong));
+  backdrop-filter: blur(var(--a63-chip-blur, 14px));
+}`)
+    ),
+    [
+      'blur(14px)',
+      'saturate(1.6)',
+      'drop-shadow(0 1px 1px var(--a63-on-media-veil-strong))',
+      'blur(var(--a63-chip-blur, 14px))',
+    ]
+  )
+})
+
+test('a filter read from tokens, a zero, a whole grayscale and comments are not effect literals', () => {
+  assert.deepEqual(
+    effectLiterals(`/* was blur(4px) */
+.scrim { backdrop-filter: var(--a63-scrim-backdrop); }
+.glass { backdrop-filter: blur(var(--blur-md)); }
+.icon { filter: drop-shadow(var(--a63-on-media-shadow)); }
+.off { filter: blur(0) grayscale(1) invert(100%); }`),
+    []
+  )
 })
 
 test('spring parameters, durations, delays and curves written as numbers are motion literals', () => {

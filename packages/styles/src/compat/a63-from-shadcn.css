@@ -392,6 +392,11 @@
   --a63-trigger-feedback-duration: var(--a63-control-feedback-duration);
   --a63-trigger-feedback-ease: var(--a63-control-feedback-ease);
 
+  /* Scrim and glass frosts: the same blur the foundation gives a modal scrim and a glass
+   control. */
+  --a63-scrim-backdrop: blur(4px);
+  --a63-glass-backdrop: blur(12px) saturate(1.25);
+
   /* Control details. */
   --a63-control-text-shadow: none;
   --a63-control-shadow-tint: 0%;

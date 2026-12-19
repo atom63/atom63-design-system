@@ -238,6 +238,7 @@
     "--a63-focus-ring",
     "--a63-font-app",
     "--a63-font-display",
+    "--a63-glass-backdrop",
     "--a63-gradient-brand",
     "--a63-gradient-brand-fade",
     "--a63-gradient-brand-fade-dark-zone",
@@ -394,6 +395,7 @@
     "--a63-safe-area-right",
     "--a63-safe-area-top",
     "--a63-scrim",
+    "--a63-scrim-backdrop",
     "--a63-segment-background",
     "--a63-segment-border-width",
     "--a63-segment-disabled-opacity",
@@ -2357,6 +2359,10 @@
     "--a63-font-display": {
       "tier": "internal"
     },
+    "--a63-glass-backdrop": {
+      "tier": "public",
+      "readOnly": true
+    },
     "--a63-gradient-brand": {
       "tier": "internal"
     },
@@ -2841,6 +2847,10 @@
       "readOnly": true
     },
     "--a63-scrim": {
+      "tier": "public",
+      "readOnly": true
+    },
+    "--a63-scrim-backdrop": {
       "tier": "public",
       "readOnly": true
     },
