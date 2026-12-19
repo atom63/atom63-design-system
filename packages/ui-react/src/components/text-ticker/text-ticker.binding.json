@@ -1,0 +1,32 @@
+{
+  "$comment": "How the web renderer draws TextTicker's recipe (packages/design/components/text-ticker/recipe.json): the marquee variant as the root, and its text area, truncated copy and scrolling layer as parts of their own, so a part's resting rule weighs one class as it did before the recipe and only a rule that tests the line's state is scoped to it. The line scrolls only while it overflows, so hover, focus-within and autoplay are each that state on a line that overflows; reduced motion is the media query on a line that autoplays. `pnpm generate:design` reads it to write text-ticker.css.",
+  "recipe": "packages/design/components/text-ticker/recipe.json",
+  "native": "text-ticker.native.css",
+  "output": "text-ticker.css",
+  "root": ".a63-TextTicker--marquee",
+  "slotPrefix": "--text-ticker-",
+  "parts": {
+    "root": "",
+    "viewport": { "at": ".a63-TextTicker-viewport" },
+    "content": { "at": ".a63-TextTicker-content" },
+    "marquee": { "at": ".a63-TextTicker-marqueeLayer" }
+  },
+  "axes": {},
+  "states": {
+    "hover": ["[data-overflowing]:hover"],
+    "focus-within": ["[data-overflowing]:focus-within"],
+    "autoplay": ["[data-overflowing][data-autoplay]"],
+    "reduced-motion": [
+      {
+        "part": "content",
+        "selectors": [":is(.a63-TextTicker--marquee[data-overflowing][data-autoplay] *)"],
+        "media": "(prefers-reduced-motion: reduce)"
+      },
+      {
+        "part": "marquee",
+        "selectors": [":is(.a63-TextTicker--marquee[data-overflowing][data-autoplay] *)"],
+        "media": "(prefers-reduced-motion: reduce)"
+      }
+    ]
+  }
+}
