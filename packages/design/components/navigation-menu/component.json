@@ -24,6 +24,10 @@
       "role": "A title that opens its panel, with a chevron that turns while it is open.",
       "presence": "optional"
     },
+    "trigger-icon": {
+      "role": "The title's chevron, which turns while its panel is open.",
+      "presence": "optional"
+    },
     "content": {
       "role": "A title's panel of links, which slides in from the side it was reached from.",
       "presence": "state",
@@ -59,7 +63,16 @@
     }
   },
   "states": {
-    "precedence": ["disabled", "ending", "starting", "current", "open", "closed"],
+    "precedence": [
+      "disabled",
+      "ending",
+      "starting",
+      "current",
+      "focus-visible",
+      "open",
+      "hover",
+      "closed"
+    ],
     "values": {
       "closed": {
         "description": "Only the row shows.",
@@ -89,6 +102,14 @@
         "description": "A panel is leaving, sliding out towards the side of the next title.",
         "drawn": "recipe",
         "implies": ["open"]
+      },
+      "hover": {
+        "description": "A pointer rests on a title or a link, only where a pointer can hover; it takes the quiet fill.",
+        "drawn": "recipe"
+      },
+      "focus-visible": {
+        "description": "A title or a link has keyboard focus, shown by the focus ring.",
+        "drawn": "recipe"
       }
     }
   },
@@ -237,7 +258,16 @@
     "maturity": "stable",
     "lists": {
       "states": {
-        "values": ["closed", "open", "current", "disabled", "starting", "ending"],
+        "values": [
+          "closed",
+          "open",
+          "current",
+          "disabled",
+          "starting",
+          "ending",
+          "hover",
+          "focus-visible"
+        ],
         "deprecatedAliases": {
           "active": "current"
         }
