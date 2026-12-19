@@ -1,5 +1,64 @@
 # @atom63/ui-react
 
+## 0.2.0-beta.56
+
+### Patch Changes
+
+- [#882](https://github.com/atom63/atom63-design-system/pull/882) [`cb9302f`](https://github.com/atom63/atom63-design-system/commit/cb9302fe709c675b26a83d90110b6fb749d33faa) Thanks [@atom63](https://github.com/atom63)! - Autocomplete's field is now drawn from a recipe. The recipe holds the field in each size and its
+  hover, focus, invalid and disabled states, the placeholder, the start icon, the clear and trigger
+  buttons, and the list's empty and status copy. The popup's plate and rows still come from Menu.
+  The contract now lists the field's `focus-visible` state. Each part keeps the weight of one class,
+  so a caller's class on a part still overrides it, and no computed style changes, in Autocomplete
+  or in Combobox, which shares the field's buttons.
+
+- [#885](https://github.com/atom63/atom63-design-system/pull/885) [`03b333a`](https://github.com/atom63/atom63-design-system/commit/03b333a7d75d78872b4c3b13e61b20473bfc67a0) Thanks [@atom63](https://github.com/atom63)! - ButtonGroup is now drawn from a recipe: the bar's radius and its height in each size, the members'
+  flat chrome and ToggleGroup's segment cells (resting, hover, press and toggled on) through the
+  members' Button slots, the focus rings, the text cell and the separator. The weld (the members'
+  square inner corners, the endcaps' radii and the collapsed inner borders) stays in the native
+  sheet. No computed style changes.
+
+- [#883](https://github.com/atom63/atom63-design-system/pull/883) [`6aa9bc2`](https://github.com/atom63/atom63-design-system/commit/6aa9bc202ef955f261ad8d07fd4a9d7b3626b2b6) Thanks [@atom63](https://github.com/atom63)! - Chart is now drawn from a recipe. The recipe holds the figure's text and the plot height in each
+  size, the legend and axis text, the gridlines, baseline, band and guide, each series' bar, line,
+  area (with the stronger tone when stacked) and dot, the tooltip's overlay surface and its text,
+  the empty message and the plot's focus ring. The contract now lists the plot's `focus-visible`
+  state. Each part keeps the weight of one class, so a caller's class on a part still overrides it,
+  and no computed style changes.
+
+- [#880](https://github.com/atom63/atom63-design-system/pull/880) [`8a9f045`](https://github.com/atom63/atom63-design-system/commit/8a9f0455833704d56f398b229f2e03b9d6942abd) Thanks [@atom63](https://github.com/atom63)! - ConnectedPanel draws its surface in both variants (the panel surface by default; the outline
+  control while closed and the muted well while open in the button-group variant), the trigger's
+  hover fill, focus ring offset and the colours of its icon, label and chevron, the panel's
+  hairlines, and the title and description type from a recipe. The contract now lists the variants
+  (`connectedPanelVariants`, `defaultVariant: 'default'`), and `ConnectedPanelVariant` comes from
+  `@atom63/ui-foundation`. A disabled trigger no longer takes the hover fill under the pointer,
+  matching Button. Each part keeps the weight of one class, so a caller's class on a part still
+  overrides it. No other computed style changes.
+
+- [#886](https://github.com/atom63/atom63-design-system/pull/886) [`77fe4ef`](https://github.com/atom63/atom63-design-system/commit/77fe4ef4968a2ef83179a247324940a7e6910f64) Thanks [@atom63](https://github.com/atom63)! - Draw backdrop blurs from tokens. Two new public, read-only tokens: `--a63-scrim-backdrop` (the blur behind a modal scrim, `blur(var(--blur-xs))`) and `--a63-glass-backdrop` (the frost behind a translucent control over content or a picture, `blur(var(--blur-md)) saturate(1.25)`). Dialog, AlertDialog, Drawer, Sheet and Command scrims read the first, so Sheet and Command now blur 4px like the rest instead of 2px; the glass Button and the ScrollableList chips read the second, so the chip's frost is 12px at 1.25 saturation like the glass Button instead of 14px at 1.6. WidgetAvatar's shuffle drops its 1px backdrop blur, and its icon takes `--a63-on-media-shadow`.
+
+- [#881](https://github.com/atom63/atom63-design-system/pull/881) [`1d28a8d`](https://github.com/atom63/atom63-design-system/commit/1d28a8d8f0ed755fbf9dcb18361f440e43f36c5f) Thanks [@atom63](https://github.com/atom63)! - Prose is now drawn from a recipe. The recipe holds the type steps of each size, the reading colours,
+  weights and leadings of each element, the link's underline and focus ring, the code chips and
+  blocks, the list markers, and the line colours and radii. Its size steps are the private
+  `--prose-*` properties: `--a63-prose-body-size`, `--a63-prose-h1-size` to `--a63-prose-h6-size`
+  and `--a63-prose-gap` became `--prose-body-size`, `--prose-h1-size` to `--prose-h6-size` and
+  `--prose-gap`, next to the existing `--prose-heading-gap`. The contract lists the link's `hover`
+  and `focus-visible` states. Every element rule still has no specificity, and no computed style
+  changes.
+
+- [#884](https://github.com/atom63/atom63-design-system/pull/884) [`037ac1b`](https://github.com/atom63/atom63-design-system/commit/037ac1bfbf32bf1e24180c46b56902e82b2621a4) Thanks [@atom63](https://github.com/atom63)! - ScrollableList is now drawn from a recipe: its edge controls show while there is more that way,
+  its chevron chip's frosted glass, and the drag cursors. A recipe part that is another component
+  can now set that component's slots (the binding names the part's `slotPrefix`), so the chip sets
+  the Button's slots and Button's recipe draws from them. Recipe expressions gain the `grab`,
+  `grabbing`, `default` and `round` keywords, which moves Chart's round line joins and caps into its
+  recipe. No computed style changes.
+
+- [#877](https://github.com/atom63/atom63-design-system/pull/877) [`1350849`](https://github.com/atom63/atom63-design-system/commit/13508490e7880c5944fb479ea4aad464da3b7b50) Thanks [@atom63](https://github.com/atom63)! - SidebarNavTree draws its group title, row colours and type, current-row plate in both tones, the
+  expand toggle's radius, colour, hover plate and focus ring, and the nested list's guide line from a
+  recipe. The tree's group now carries the `a63-SidebarNavTree` class. Each part keeps the weight
+  of one class, so a caller's class on a part still overrides it. No computed style changes.
+- Updated dependencies [[`cb9302f`](https://github.com/atom63/atom63-design-system/commit/cb9302fe709c675b26a83d90110b6fb749d33faa), [`6aa9bc2`](https://github.com/atom63/atom63-design-system/commit/6aa9bc202ef955f261ad8d07fd4a9d7b3626b2b6), [`8a9f045`](https://github.com/atom63/atom63-design-system/commit/8a9f0455833704d56f398b229f2e03b9d6942abd), [`77fe4ef`](https://github.com/atom63/atom63-design-system/commit/77fe4ef4968a2ef83179a247324940a7e6910f64), [`1d28a8d`](https://github.com/atom63/atom63-design-system/commit/1d28a8d8f0ed755fbf9dcb18361f440e43f36c5f)]:
+  - @atom63/ui-foundation@0.2.0-beta.36
+  - @atom63/styles@0.1.0-beta.40
+
 ## 0.2.0-beta.55
 
 ### Minor Changes
