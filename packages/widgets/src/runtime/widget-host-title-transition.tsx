@@ -1,4 +1,4 @@
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { AnimatePresence, useReducedMotion } from 'motion/react'
 import type { ReactNode } from 'react'
 import { cn } from '../utils'
 import {
@@ -7,6 +7,7 @@ import {
   shouldReduceWidgetHostMotion,
   widgetHostSizeMotionTransition,
 } from './widget-host-transition-config'
+import { WidgetHostMotionLayer } from './widget-host-motion-layer'
 
 export type WidgetHostTitleMotion = 'crossfade' | 'slide'
 
@@ -36,21 +37,19 @@ export function WidgetHostTitleTransition({
       data-variant={variant}
     >
       <AnimatePresence initial={false} mode="sync">
-        <motion.div
+        <WidgetHostMotionLayer
           animate={phaseMotion('active', reduceMotion)}
           // Slide layers pin to the reserved box so enter/exit cannot grow it.
           className="a63-WidgetHostTitleTransition-layer"
           exit={phaseMotion('exit', reduceMotion)}
+          hint={prefersReducedMotion ? undefined : slide ? 'opacity' : 'opacity, filter'}
           initial={phaseMotion('enter', reduceMotion)}
           key={contentKey}
           layout={false}
-          style={{
-            willChange: prefersReducedMotion ? undefined : slide ? 'opacity' : 'opacity, filter',
-          }}
           transition={prefersReducedMotion ? { duration: 0 } : widgetHostSizeMotionTransition}
         >
           {children}
-        </motion.div>
+        </WidgetHostMotionLayer>
       </AnimatePresence>
     </div>
   )

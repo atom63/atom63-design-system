@@ -1,4 +1,4 @@
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { AnimatePresence, useReducedMotion } from 'motion/react'
 import { type ReactNode, useEffect, useLayoutEffect, useRef } from 'react'
 import { cn } from '../utils'
 import {
@@ -6,6 +6,7 @@ import {
   shouldReduceWidgetHostMotion,
   widgetHostSizeMotionTransition,
 } from './widget-host-transition-config'
+import { WidgetHostMotionLayer } from './widget-host-motion-layer'
 
 /**
  * Crossfade inner widget content while the outer card shell stays mounted.
@@ -63,7 +64,7 @@ export function WidgetHostContentTransition({
       ref={slotRef}
     >
       <AnimatePresence initial={false} mode="sync">
-        <motion.div
+        <WidgetHostMotionLayer
           animate={{
             ...getWidgetHostCrossfadeMotion('active', reduceMotion),
             width: '100%',
@@ -77,14 +78,12 @@ export function WidgetHostContentTransition({
             ...getWidgetHostCrossfadeMotion('enter', reduceMotion),
             width: '100%',
           }}
+          hint={prefersReducedMotion ? undefined : 'opacity, filter'}
           key={contentKey}
-          style={{
-            willChange: prefersReducedMotion ? undefined : 'opacity, filter',
-          }}
           transition={prefersReducedMotion ? { duration: 0 } : widgetHostSizeMotionTransition}
         >
           {children}
-        </motion.div>
+        </WidgetHostMotionLayer>
       </AnimatePresence>
     </div>
   )
