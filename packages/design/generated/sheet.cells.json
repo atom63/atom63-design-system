@@ -23,6 +23,12 @@
     "--typography-lg-font-size": "16px",
     "--typography-lg-line-height": "24px"
   },
+  "viewports": {
+    "sm": {
+      "--typography-lg-font-size": "17px",
+      "--typography-lg-line-height": "26px"
+    }
+  },
   "base": "inline-end/default/default/rest",
   "cells": {
     "inline-end/default/default/rest": {

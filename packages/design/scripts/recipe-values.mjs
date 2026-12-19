@@ -266,9 +266,8 @@ export function cellTable(name, all = cellLooks()) {
     for (const value of Object.values(tree)) walk(value)
   }
   for (const rule of recipe.rules) walk({ ...rule.slots, ...rule.properties })
-  const tokens = {}
-  for (const token of [...read].sort()) {
-    const results = tokensOf.map(resolve => {
+  const tokenValues = (resolvers, token) => {
+    const results = resolvers.map(resolve => {
       try {
         const value = resolve(token)
         return value === undefined ? null : format(value)
@@ -278,15 +277,37 @@ export function cellTable(name, all = cellLooks()) {
       }
     })
     const failed = results.find(result => result && typeof result === 'object')
-    if (failed) {
-      unevaluable[`token ${token}`] ??= failed.error
+    if (failed) return { error: failed.error }
+    return { value: results.every(v => v === results[0]) ? results[0] : results }
+  }
+  const tokens = {}
+  for (const token of [...read].sort()) {
+    const { value, error } = tokenValues(tokensOf, token)
+    if (error !== undefined) {
+      unevaluable[`token ${token}`] ??= error
       continue
     }
-    tokens[token] = results.every(v => v === results[0]) ? results[0] : results
+    tokens[token] = value
+  }
+  // The same tokens at each viewport step a cell is drawn at (`…@md`), where they differ from the
+  // base width (the type scale grows): a renderer reads these over `tokens` for those cells.
+  const viewports = {}
+  for (const step of new Set(
+    [...cells.values()].map(cell => cell.viewports?.at(-1)).filter(Boolean)
+  )) {
+    const at = tokensAt([...cells.values()].find(cell => cell.viewports?.at(-1) === step).viewports)
+    const changed = {}
+    for (const token of Object.keys(tokens)) {
+      const { value, error } = tokenValues(at, token)
+      if (error !== undefined) unevaluable[`token ${token}@${step}`] ??= error
+      else if (JSON.stringify(value) !== JSON.stringify(tokens[token])) changed[token] = value
+    }
+    if (Object.keys(changed).length) viewports[step] = changed
   }
   return {
     looks: all.map(look => look.id),
     tokens,
+    ...(Object.keys(viewports).length ? { viewports } : {}),
     base: baseId,
     cells: table,
     unevaluable: Object.fromEntries(Object.entries(unevaluable).sort()),
@@ -317,7 +338,21 @@ ${Object.entries(table.tokens)
   .map(entry => line('    ', entry))
   .join(',\n')}
   },
-  "base": ${JSON.stringify(table.base)},
+${
+  table.viewports
+    ? `  "viewports": {
+${Object.entries(table.viewports)
+  .map(
+    ([step, tokens]) =>
+      `    ${JSON.stringify(step)}: {\n${Object.entries(tokens)
+        .map(entry => line('      ', entry))
+        .join(',\n')}\n    }`
+  )
+  .join(',\n')}
+  },
+`
+    : ''
+}  "base": ${JSON.stringify(table.base)},
   "cells": {
 ${cells}
   },
