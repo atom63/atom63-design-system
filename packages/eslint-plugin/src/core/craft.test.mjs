@@ -292,6 +292,41 @@ describe('raw-z-index, raw-motion, raw-shadow, raw-radius', () => {
       '1 raw-shadow shadow-[0_8px_24px_black]',
     ])
   })
+
+  it('skips strings that name something rather than style it', () => {
+    const ts = `export const EASE_IN_OUT = { id: 'ease-in-out', css: 'cubic-bezier(0.37, 0, 0.63, 1)' }
+const ink = tokens['text-primary'] ?? snapshot?.['duration-300']
+const field = <input id="ease-out" name="shadow-lg" key={'z-50'} />
+const pick = (curve: string) => curve === 'ease-out'`
+    // The comparison on line 4 is a value too, but nothing marks it as one: a
+    // lone string stays a candidate class list, so it is still flagged.
+    assert.deepEqual(only(scanSource(ts), 'raw-'), ['4 raw-motion ease-out'])
+  })
+
+  it('still flags those words in class strings, arrays and cva maps', () => {
+    const tsx = `<div className="ease-out" />
+const list = ['duration-300', 'z-50']
+const button = cva('', { variants: { id: { a: 'shadow-lg' } } })
+<div data-id="x" className={cn(open && 'ease-in-out')} />`
+    assert.deepEqual(only(scanSource(tsx), 'raw-'), [
+      '1 raw-motion ease-out',
+      '2 raw-motion duration-300',
+      '2 raw-z-index z-50',
+      '3 raw-shadow shadow-lg',
+      '4 raw-motion ease-in-out',
+    ])
+  })
+
+  it('reads a token-role key into a map as a name', () => {
+    const ts = `const text = t['text-primary']
+const bg = <div className="bg-text-primary" />`
+    assert.deepEqual(
+      rules(scanSource(ts, { roles: { 'text-primary': '--a63-text-primary' } })).filter(line =>
+        line.includes('token-role')
+      ),
+      ['2 token-role bg-text-primary']
+    )
+  })
 })
 
 describe('raw-length, raw-mix-weight', () => {
