@@ -3,6 +3,7 @@
 // Do not edit; change the source and run `pnpm generate:design`, then `pnpm --filter @atom63/ui-foundation generate:contracts`.
 
 import type { VisualArchetypeId } from '../../visual-archetypes'
+import { type InputVariant, inputVariants } from '../input/input-contract'
 
 export const comboboxSizes = ['sm', 'md', 'lg'] as const
 export const comboboxSlots = [
@@ -50,16 +51,20 @@ export type ComboboxVisualArchetype = (typeof comboboxVisualArchetypes)[number]
 
 export interface ComboboxContract {
   defaultSize: ComboboxSize
+  defaultVariant: InputVariant
   sizes: readonly ComboboxSize[]
   slots: readonly ComboboxSlot[]
   states: readonly ComboboxState[]
+  variants: readonly InputVariant[]
   visualArchetypes: readonly ComboboxVisualArchetype[]
 }
 
 export const comboboxContract = {
   defaultSize: 'md',
+  defaultVariant: 'default',
   sizes: comboboxSizes,
   slots: comboboxSlots,
   states: comboboxStates,
+  variants: inputVariants,
   visualArchetypes: comboboxVisualArchetypes,
 } satisfies ComboboxContract

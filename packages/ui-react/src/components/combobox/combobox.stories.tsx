@@ -1,4 +1,11 @@
-import { comboboxContract, type ComboboxSize, comboboxSizes, themes } from '@atom63/ui-foundation'
+import {
+  comboboxContract,
+  type ComboboxSize,
+  comboboxSizes,
+  type InputVariant,
+  inputVariants,
+  themes,
+} from '@atom63/ui-foundation'
 import {
   Combobox,
   ComboboxChip,
@@ -78,6 +85,7 @@ function Single({
   open,
   showClear,
   size,
+  variant,
 }: {
   defaultValue?: string | null
   disabled?: boolean
@@ -85,6 +93,7 @@ function Single({
   open?: boolean
   showClear?: boolean
   size?: ComboboxSize
+  variant?: InputVariant
 }) {
   return (
     <Combobox defaultOpen={open} defaultValue={defaultValue} disabled={disabled} items={timezones}>
@@ -94,6 +103,7 @@ function Single({
         placeholder="Choose a city"
         showClear={showClear}
         size={size}
+        variant={variant}
       />
       <List />
     </Combobox>
@@ -104,14 +114,16 @@ function Multiple({
   defaultValue = ['Berlin', 'Tokyo'],
   open,
   size,
+  variant,
 }: {
   defaultValue?: string[]
   open?: boolean
   size?: ComboboxSize
+  variant?: InputVariant
 }) {
   return (
     <Combobox defaultOpen={open} defaultValue={defaultValue} items={timezones} multiple>
-      <ComboboxChips showClear size={size}>
+      <ComboboxChips showClear size={size} variant={variant}>
         <ComboboxValue>
           {(value: string[]) => (
             <>
@@ -132,16 +144,25 @@ function Multiple({
 }
 
 /** One value: the field shows the chosen city; the list filters as you type. */
-export const Playground: StoryObj<Meta<{ size?: ComboboxSize }>> = {
-  argTypes: { size: { control: 'inline-radio', options: comboboxSizes } },
-  args: { size: comboboxContract.defaultSize },
-  render: ({ size }) => (
+export const Playground: StoryObj<Meta<{ size?: ComboboxSize; variant?: InputVariant }>> = {
+  argTypes: {
+    size: { control: 'inline-radio', options: comboboxSizes },
+    variant: { control: 'inline-radio', options: inputVariants },
+  },
+  args: { size: comboboxContract.defaultSize, variant: comboboxContract.defaultVariant },
+  render: ({ size, variant }) => (
     <div style={fieldStyle}>
       <Label htmlFor="combobox-playground" style={labelStyle}>
         Time zone
       </Label>
       <Combobox defaultValue="Lisbon" items={timezones}>
-        <ComboboxInput id="combobox-playground" placeholder="Choose a city" showClear size={size} />
+        <ComboboxInput
+          id="combobox-playground"
+          placeholder="Choose a city"
+          showClear
+          size={size}
+          variant={variant}
+        />
         <List />
       </Combobox>
     </div>
@@ -204,6 +225,21 @@ export const Disabled: Story = {
 /** `invalid` (or `aria-invalid`, which FormControl sets) draws the danger edge. */
 export const Invalid: Story = {
   render: () => <Single invalid />,
+}
+
+/** Both fields are Input's, so they take Input's variants: `default` for a form field, `filled`
+ *  for a search or filter field on a page, `plain` inside a menu, popover or command palette. */
+export const Variants: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: 'var(--a63-spacing-group)' }}>
+      {inputVariants.map(variant => (
+        <div key={variant} style={{ display: 'grid', gap: 'var(--a63-spacing-tight)' }}>
+          <Single defaultValue="Tokyo" showClear variant={variant} />
+          <Multiple variant={variant} />
+        </div>
+      ))}
+    </div>
+  ),
 }
 
 export const Sizes: Story = {

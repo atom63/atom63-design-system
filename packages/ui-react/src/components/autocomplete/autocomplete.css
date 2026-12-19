@@ -4,126 +4,15 @@
  * Never edit this file; `pnpm check:generated` fails when it differs.
  */
 /*
- * Autocomplete — the structure the recipe does not draw
- * (packages/design/components/autocomplete/recipe.json holds the field's look in each size and
- * state, the buttons' and the copy's colours). The popup's chrome is the shared MENU recipe
- * (`.a63-Menu-popup` on the surface; `.a63-Menu-item` / label / separator on rows). Autocomplete
- * keeps only structural deltas: the field's layout, the adornments' placement, the ScrollArea
- * list and the copy's spacing. Every rule follows the recipe's.
+ * Autocomplete — the structure the recipe does not draw. The field is Input's (an InputGroup
+ * with Input's text field, addons and in-field buttons, drawn by input.css); the popup's chrome
+ * is the shared MENU recipe (`.a63-Menu-popup` on the surface; `.a63-Menu-item` / label /
+ * separator on rows). packages/design/components/autocomplete/recipe.json holds the copy's
+ * colours and type; this file keeps the positioner, the ScrollArea list, the popup's enter and
+ * exit and the copy's spacing. Every rule follows the recipe's.
  */
 
 /* ── Recipe: packages/design/components/autocomplete/recipe.json ── */
-
-/* The field group: primary text in the control face; the clear and trigger buttons take the small control height, never under the touch minimum. */
-.a63-Autocomplete-input-group {
-  --autocomplete-adornment-size: max(
-    calc(var(--a63-control-height-sm) * var(--a63-density-scale, 1)),
-    var(--a63-control-min-size)
-  );
-  color: var(--a63-text-primary);
-  font-family: var(--a63-control-font-family);
-}
-
-/* A group whose field is disabled fades to 0.64. */
-.a63-Autocomplete-input-group:has(:disabled) {
-  opacity: 0.64;
-}
-
-/* The field at md: the input border, the primary action's focus border and the control focus ring; the outlined form field on the control fill at the control radius, with the field shadow, as tall as the md control step and never shorter than its own line of text. */
-.a63-Autocomplete-input {
-  --autocomplete-border: var(--a63-border-input);
-  --autocomplete-focus-border: var(--a63-action-primary);
-  --autocomplete-focus-ring: var(--a63-control-focus-ring-color, var(--a63-focus-ring));
-  --autocomplete-content-lh: var(--typography-sm-line-height);
-  --autocomplete-content-floor: calc(var(--autocomplete-content-lh) + 2 * var(--a63-space-0_5));
-  height: max(
-    calc(var(--a63-control-height-md) * var(--a63-density-scale, 1)),
-    var(--a63-control-min-size),
-    var(--autocomplete-content-floor)
-  );
-  padding-inline: var(--a63-control-padding-inline-md);
-  font-size: max(var(--a63-control-font-size-md), var(--a63-editable-font-size-min, 0px));
-  border-color: var(--autocomplete-border);
-  border-radius: var(--a63-control-radius);
-  background-color: var(--a63-surface-control);
-  box-shadow: var(--a63-field-shadow);
-  line-height: 1;
-}
-
-/* The sm field: the sm control height, padding and font size, its floor on the xs line height. */
-.a63-Autocomplete-input-group[data-size='sm'] .a63-Autocomplete-input {
-  --autocomplete-content-lh: var(--typography-xs-line-height);
-  height: max(
-    calc(var(--a63-control-height-sm) * var(--a63-density-scale, 1)),
-    var(--a63-control-min-size),
-    var(--autocomplete-content-floor)
-  );
-  padding-inline: var(--a63-control-padding-inline-sm);
-  font-size: max(var(--a63-control-font-size-sm), var(--a63-editable-font-size-min, 0px));
-}
-
-/* The lg field: the lg control height (never under the lg minimum), padding and font size, its floor on the base line height. */
-.a63-Autocomplete-input-group[data-size='lg'] .a63-Autocomplete-input {
-  --autocomplete-content-lh: var(--typography-base-line-height);
-  height: max(
-    calc(var(--a63-control-height-lg) * var(--a63-density-scale, 1)),
-    var(--a63-control-min-size-lg, var(--a63-control-min-size)),
-    var(--autocomplete-content-floor)
-  );
-  padding-inline: var(--a63-control-padding-inline-lg);
-  font-size: max(var(--a63-control-font-size-lg), var(--a63-editable-font-size-min, 0px));
-}
-
-/* Under a pointer the border strengthens toward the primary text by the ink-lean weight. */
-@media (hover: hover) and (pointer: fine) {
-  .a63-Autocomplete-input:hover:not(:disabled) {
-    border-color: color-mix(
-      in oklch,
-      var(--autocomplete-border),
-      var(--a63-text-primary) var(--a63-mix-ink-lean)
-    );
-  }
-}
-
-/* With focus the border takes the focus border and the field draws the focus ring as an outline. */
-.a63-Autocomplete-input:focus-visible {
-  border-color: var(--autocomplete-focus-border);
-  outline-width: var(--a63-control-focus-ring-width);
-  outline-style: solid;
-  outline-color: var(--autocomplete-focus-ring);
-}
-
-/* An invalid field swaps its border, focus border and ring to danger, the same edge as an invalid Input. */
-.a63-Autocomplete-input[data-invalid],
-.a63-Autocomplete-input[aria-invalid='true'] {
-  --autocomplete-border: var(--a63-border-danger);
-  --autocomplete-focus-border: var(--a63-status-danger);
-  --autocomplete-focus-ring: var(--a63-status-danger);
-}
-
-/* The placeholder is tertiary text. */
-.a63-Autocomplete-input::placeholder {
-  color: var(--a63-text-tertiary);
-}
-
-/* The start icon is secondary text. */
-.a63-Autocomplete-start-addon {
-  color: var(--a63-text-secondary);
-}
-
-/* The clear and trigger buttons are clear, at the medium radius, in secondary text at 0.8 opacity. */
-.a63-Autocomplete-adornment {
-  border-color: transparent;
-  border-radius: var(--radius-md);
-  background-color: transparent;
-  color: var(--a63-text-secondary);
-  opacity: 0.8;
-}
-
-/* Under a pointer a clear or trigger button that is not disabled goes to full opacity. */
-.a63-Autocomplete-adornment:hover:not(:disabled, [data-disabled]) {
-  opacity: 1;
-}
 
 /* When nothing matches, the list's copy reads in the menu's label colour at its row size. */
 .a63-Autocomplete-empty:not(:empty) {
@@ -138,109 +27,8 @@
   font-weight: 500;
 }
 
-.a63-Autocomplete-input-group {
-  position: relative;
-  display: inline-flex;
-  width: 100%;
-}
-/* Touch floor without inflating the rendered box, as Input does: the strip
-   above and below the field takes a 44px tap and the group moves focus to the
-   field (autocomplete.tsx); the field and the adornments sit above the strip. */
-.a63-Autocomplete-input-group::before {
-  content: '';
-  position: absolute;
-  inset-inline: 0;
-  inset-block-start: 50%;
-  min-height: var(--a63-control-min-target);
-  translate: 0 -50%;
-}
-
-/* ── Input (field) ─────────────────────────────────────────────────────── */
-
-.a63-Autocomplete-input {
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  border-width: var(--a63-control-border-width);
-  border-style: solid;
-  color: inherit;
-  font-family: inherit;
-  appearance: none;
-  outline: none;
-  transition: border-color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
-}
-
-.a63-Autocomplete-input[data-has-start-addon] {
-  padding-inline-start: 2.25rem;
-}
-
-/* trailing adornment reserves room */
-.a63-Autocomplete-input-group:has(.a63-Autocomplete-adornment) .a63-Autocomplete-input {
-  padding-inline-end: 2rem;
-}
-/* trigger and clear together: room for both, side by side */
-.a63-Autocomplete-input-group:has([data-slot='autocomplete-trigger']):has(
-    [data-slot='autocomplete-clear']
-  )
-  .a63-Autocomplete-input {
-  padding-inline-end: calc(2 * var(--autocomplete-adornment-size) + 0.125rem);
-}
-
-/* ── Addons (start icon, trigger, clear) ───────────────────────────────── */
-
-.a63-Autocomplete-start-addon {
-  position: absolute;
-  inset-block: 0;
-  inset-inline-start: 0.625rem;
-  z-index: var(--z-layer-base, 10);
-  display: flex;
-  align-items: center;
-  pointer-events: none;
-}
-.a63-Autocomplete-start-addon svg {
-  width: 1.125rem;
-  height: 1.125rem;
-}
-
-.a63-Autocomplete-adornment {
-  position: absolute;
-  inset-inline-end: 0.125rem;
-  top: 50%;
-  translate: 0 -50%;
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  width: var(--autocomplete-adornment-size);
-  height: var(--autocomplete-adornment-size);
-  border-width: 1px;
-  border-style: solid;
-  cursor: pointer;
-  outline: none;
-  transition:
-    color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
-    opacity var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
-}
-/* The adornment's own 44px target on touch, centred on it as Button's is. */
-.a63-Autocomplete-adornment::before {
-  content: '';
-  position: absolute;
-  inset: 50% auto auto 50%;
-  min-width: var(--a63-control-min-target);
-  min-height: var(--a63-control-min-target);
-  translate: -50% -50%;
-}
-/* With a trigger present, the clear button sits to its inline start, not on top of it. */
-.a63-Autocomplete-input-group:has([data-slot='autocomplete-trigger'])
-  [data-slot='autocomplete-clear'] {
-  inset-inline-end: calc(0.125rem + var(--autocomplete-adornment-size));
-}
-.a63-Autocomplete-adornment svg {
-  width: 1rem;
-  height: 1rem;
-  pointer-events: none;
-  flex-shrink: 0;
-}
+/* The field is an InputGroup: input.css draws and lays it out (its box, the text field, the
+   addons, the in-field buttons and the touch floor). */
 
 /* ── Positioner + popup ────────────────────────────────────────────────── */
 
@@ -271,6 +59,12 @@
   /* Surface owns Menu padding — don't double-inset. */
   padding: 0;
   gap: 0;
+  /* Base UI marks the popup, not the surface, while it enters and exits, so the popup
+     carries the fade and the scale (Menu's motion on its own plate never starts). */
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
+    scale var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
 }
 
 .a63-Autocomplete-popup[data-starting-style],
@@ -325,8 +119,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .a63-Autocomplete-input,
-  .a63-Autocomplete-adornment,
+  .a63-Autocomplete-popup,
   .a63-Autocomplete-surface {
     transition: none;
   }

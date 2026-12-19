@@ -1,10 +1,12 @@
 'use client'
 
-import type {
-  AutocompleteSize,
-  AutocompleteSizeAlias,
-  MenuTone,
-  MenuToneAlias,
+import {
+  type AutocompleteSize,
+  type AutocompleteSizeAlias,
+  type InputVariant,
+  inputContract,
+  type MenuTone,
+  type MenuToneAlias,
 } from '@atom63/ui-foundation'
 import { Autocomplete as AutocompletePrimitive } from '@base-ui/react/autocomplete'
 import type * as React from 'react'
@@ -12,6 +14,7 @@ import type * as React from 'react'
 import { cn } from '../../lib/cn'
 import { useUILabels } from '../../labels'
 import { menuToneAttribute, resolveMenuTone } from '../../lib/menu-tone'
+import { InputGroupButton } from '../input/input-group'
 import { usePortalContainer } from '../portal-container'
 import { ScrollArea } from '../scroll-area/scroll-area'
 
@@ -24,11 +27,10 @@ import { ScrollArea } from '../scroll-area/scroll-area'
  * Clear — plus the useAutocompleteFilter hook and the AutocompletePrimitive
  * re-export.
  *
- * Chrome is restyled from prod's Tailwind to a63-Autocomplete-* classes reading
- * a63 tokens: the input reuses the field contract (--a63-field-shadow), the popup
- * is the OVERLAY archetype (--a63-surface-overlay + --a63-overlay-shadow, stacking
- * --z-layer-menu). Prod's icon-font glyphs (chevron/close) are inline SVGs. No new
- * --a63-* tokens.
+ * The field is Input's: an InputGroup (`.a63-InputGroup`, `.a63-Input-field`,
+ * `.a63-InputGroup-addon` and InputGroupButton), so Input's recipe draws it in every
+ * size, variant and state. The popup is Menu's plate and rows. Prod's icon-font
+ * glyphs (chevron/close) are inline SVGs.
  */
 
 export const Autocomplete: typeof AutocompletePrimitive.Root = AutocompletePrimitive.Root
@@ -68,6 +70,9 @@ export interface AutocompleteInputProps extends Omit<AutocompletePrimitive.Input
   /** A contract size, or a number for the native character width. `'default'` is a deprecated
    *  alias of `'md'`. */
   size?: AutocompleteSize | AutocompleteSizeAlias | number
+  /** Field chrome, as on Input: `default` for a form field, `filled` for a search or filter
+   *  field on a page, `plain` for a field inside a menu, popover or command palette. */
+  variant?: InputVariant
   /** Draws the danger edge and sets `aria-invalid`, as `Input`'s `invalid` does.
    *  `aria-invalid` on its own draws the same state. */
   invalid?: boolean
@@ -76,46 +81,52 @@ export interface AutocompleteInputProps extends Omit<AutocompletePrimitive.Input
   clearProps?: AutocompletePrimitive.Clear.Props
 }
 
+/**
+ * The field: an InputGroup, so it is Input's field in every size, variant and state (Input's
+ * recipe draws it), with the start addon at its start and the clear and trigger buttons as the
+ * group's in-field buttons at its end.
+ */
 export function AutocompleteInput({
   'aria-invalid': ariaInvalid,
   className,
   clearProps,
+  disabled,
   invalid = false,
   showClear = false,
   showTrigger = false,
   size,
   startAddon,
   triggerProps,
+  variant = inputContract.defaultVariant,
   ...props
 }: AutocompleteInputProps): React.ReactElement {
   const labels = useUILabels()
-  const sizeValue = size === undefined || size === 'default' ? 'md' : size
-  const dataSize = typeof sizeValue === 'number' ? undefined : sizeValue
-  // Numeric size maps to the native <input size> attribute for character-width
-  // sizing (matches prod's <Input nativeInput size={number}>); string sizes drive
-  // the recipe via data-size instead.
+  const sizeValue = size === undefined || size === 'default' ? inputContract.defaultSize : size
+  // A number is the native <input size> (a width in characters); the field keeps the default
+  // step, as Input does with a numeric size.
+  const dataSize = typeof sizeValue === 'number' ? inputContract.defaultSize : sizeValue
   const nativeSize = typeof sizeValue === 'number' ? sizeValue : undefined
   const isInvalid = invalid || ariaInvalid === true || ariaInvalid === 'true'
-  const invalidProps = isInvalid ? { 'data-invalid': '' } : null
 
   return (
     <AutocompletePrimitive.InputGroup
-      className="a63-Autocomplete-input-group"
-      // A press on the group's own box (the touch strip in autocomplete.css) moves focus to the
-      // field, as Input's wrapper does.
-      onMouseDown={event => {
-        if (event.target !== event.currentTarget) return
-        event.preventDefault()
-        event.currentTarget.querySelector<HTMLInputElement>('.a63-Autocomplete-input')?.focus()
-      }}
+      className="a63-InputGroup a63-Autocomplete-input-group"
+      // A press on the group's own box (the touch strip in input.css) moves focus to the field,
+      // as InputGroup's does.
+      onMouseDown={focusField}
       data-size={dataSize}
       data-slot="autocomplete-input-group"
-      {...invalidProps}
+      data-variant={variant}
+      // Base UI marks the group disabled from the root; a disabled field marks it too. Set only
+      // when true, so an absent value never clears Base UI's own attribute.
+      {...(disabled ? { 'data-disabled': '' } : null)}
+      {...(isInvalid ? { 'data-invalid': '' } : null)}
     >
       {startAddon ? (
         <div
           aria-hidden="true"
-          className="a63-Autocomplete-start-addon"
+          className="a63-InputGroup-addon"
+          data-align="inline-start"
           data-slot="autocomplete-start-addon"
         >
           {startAddon}
@@ -123,36 +134,42 @@ export function AutocompleteInput({
       ) : null}
       <AutocompletePrimitive.Input
         aria-invalid={isInvalid ? true : ariaInvalid}
-        className={cn('a63-Autocomplete-input', className)}
-        data-has-start-addon={startAddon ? '' : undefined}
+        className={cn('a63-Input-field', className)}
         data-slot="autocomplete-input"
+        disabled={disabled}
+        // The field keeps the mark it always carried, for callers that read it.
+        {...(isInvalid ? { 'data-invalid': '' } : null)}
         size={nativeSize}
-        {...invalidProps}
         {...props}
       />
-      {showTrigger ? (
-        <AutocompleteTrigger
-          // Icon-only buttons need a name; callers can override it via triggerProps.
-          aria-label={labels.showSuggestions}
-          className={cn('a63-Autocomplete-adornment', triggerProps?.className)}
-          {...triggerProps}
-        >
-          <AutocompletePrimitive.Icon data-slot="autocomplete-icon">
-            <ChevronsUpDownIcon />
-          </AutocompletePrimitive.Icon>
-        </AutocompleteTrigger>
-      ) : null}
+      {/* Straight in the group, not in an addon: Base UI hides the group's other children from
+          assistive tech while the list is open, and the clear button, which mounts once there
+          is a query, must stay reachable. */}
       {showClear ? (
         <AutocompleteClear
+          // Icon-only buttons need a name; callers can override it via clearProps.
           aria-label={labels.clear}
-          className={cn('a63-Autocomplete-adornment', clearProps?.className)}
           {...clearProps}
-        >
-          <CloseIcon />
-        </AutocompleteClear>
+        />
+      ) : null}
+      {showTrigger ? (
+        <AutocompleteTrigger aria-label={labels.showSuggestions} {...triggerProps}>
+          {triggerProps?.children ?? (
+            <AutocompletePrimitive.Icon data-slot="autocomplete-icon">
+              <ChevronsUpDownIcon />
+            </AutocompletePrimitive.Icon>
+          )}
+        </AutocompleteTrigger>
       ) : null}
     </AutocompletePrimitive.InputGroup>
   )
+}
+
+/** Moves focus to the field when a press lands on the group's own box, not on a part of it. */
+function focusField(event: React.MouseEvent<HTMLDivElement>) {
+  if (event.target !== event.currentTarget) return
+  event.preventDefault()
+  event.currentTarget.querySelector<HTMLInputElement>('[data-slot$="-input"]')?.focus()
 }
 
 export interface AutocompletePopupProps extends AutocompletePrimitive.Popup.Props {
@@ -316,15 +333,15 @@ export function AutocompleteList({
   )
 }
 
+/** Empties the query: the group's in-field button (InputGroupButton). */
 export function AutocompleteClear({
   children,
-  className,
   ...props
 }: AutocompletePrimitive.Clear.Props): React.ReactElement {
   return (
     <AutocompletePrimitive.Clear
-      className={cn('a63-Autocomplete-adornment', className)}
       data-slot="autocomplete-clear"
+      render={<InputGroupButton size="icon-xs" />}
       {...props}
     >
       {children ?? <CloseIcon />}
@@ -351,15 +368,15 @@ export function AutocompleteCollection({
   return <AutocompletePrimitive.Collection data-slot="autocomplete-collection" {...props} />
 }
 
+/** Opens the full list: the group's in-field button (InputGroupButton). */
 export function AutocompleteTrigger({
   children,
-  className,
   ...props
 }: AutocompletePrimitive.Trigger.Props): React.ReactElement {
   return (
     <AutocompletePrimitive.Trigger
-      className={className}
       data-slot="autocomplete-trigger"
+      render={<InputGroupButton size="icon-xs" />}
       {...props}
     >
       {children}

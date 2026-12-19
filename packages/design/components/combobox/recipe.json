@@ -1,173 +1,33 @@
 {
   "$schema": "../../schema/recipe.schema.json",
   "component": "combobox",
-  "description": "How Combobox’s field for several values looks at each size and state: the field archetype, drawn as the same recessed field as its single-value field (Autocomplete's fill, edge, hover, focus, danger and disabled looks) around a wrapping row of chips and a bare text box, with the remove button inside each chip. The single-value field, the trigger and clear adornments, the popup plate and the rows are Autocomplete’s and Menu’s. combobox.native.css holds the layout.",
-  "axes": ["size"],
-  "externalStates": {
-    "clearable": "The field shows a clear button beside its trigger (showClear), so the end keeps room for both."
-  },
+  "description": "How Combobox's field for several values differs from Input's: the field is an InputGroup that Input's recipe draws (its fill, edge, hover, focus, danger and disabled looks, as ComboboxInput's), and this recipe lets it grow as its chips wrap, spaces the chips, sizes the bare text box, and draws a chip's focus ring and its remove button. The single-value field is ComboboxInput's InputGroup; the popup plate and the rows are Autocomplete's and Menu's. combobox.native.css holds the layout.",
+  "axes": ["size", "variant"],
   "rules": [
     {
-      "description": "The chips frame at md: the same recessed field as Combobox's single-value field (Autocomplete's: the control fill, the input edge, the control corner, the field shadow, the primary focus edge), a box at least the md control height that grows as chips wrap, tight padding between chips with room for the trigger at the end.",
+      "description": "The chips frame is ComboboxInput's InputGroup (Input's recipe draws its box in every size, variant and state); it grows as its chips wrap, never shorter than the field's height, with a tight step above and below each chip row and before the first chip.",
       "part": "chips",
       "when": {},
-      "slots": {
-        "background": {
-          "var": "--a63-surface-control"
-        },
-        "border": {
-          "var": "--a63-border-input"
-        },
-        "radius": {
-          "var": "--a63-control-radius"
-        },
-        "shadow": {
-          "var": "--a63-field-shadow"
-        },
-        "focus-ring": {
-          "var": "--a63-control-focus-ring-color",
-          "fallback": {
-            "var": "--a63-focus-ring"
-          }
-        },
-        "focus-border": {
-          "var": "--a63-action-primary"
-        },
-        "height": {
-          "fn": "max",
-          "args": [
-            {
-              "calc": {
-                "op": "*",
-                "args": [
-                  {
-                    "var": "--a63-control-height-md"
-                  },
-                  {
-                    "var": "--a63-density-scale",
-                    "fallback": 1
-                  }
-                ]
-              }
-            },
-            {
-              "var": "--a63-control-min-size"
-            }
-          ]
-        },
-        "adornment-size": {
-          "fn": "max",
-          "args": [
-            {
-              "calc": {
-                "op": "*",
-                "args": [
-                  {
-                    "var": "--a63-control-height-sm"
-                  },
-                  {
-                    "var": "--a63-density-scale",
-                    "fallback": 1
-                  }
-                ]
-              }
-            },
-            {
-              "var": "--a63-control-min-size"
-            }
-          ]
-        }
-      },
       "properties": {
-        "gap": {
-          "var": "--a63-spacing-tight"
+        "height": {
+          "keyword": "auto"
         },
         "min-height": {
-          "ref": "combobox.height"
+          "var": "--input-height"
         },
         "padding-block": {
           "var": "--a63-spacing-tight"
         },
         "padding-inline-start": {
           "var": "--a63-spacing-tight"
-        },
-        "padding-inline-end": {
-          "calc": {
-            "op": "+",
-            "args": [
-              {
-                "ref": "combobox.adornment-size"
-              },
-              {
-                "var": "--a63-space-1"
-              }
-            ]
-          }
-        },
-        "border-width": {
-          "var": "--a63-control-border-width"
-        },
-        "border-style": {
-          "keyword": "solid"
-        },
-        "border-block-start-color": {
-          "ref": "combobox.border"
-        },
-        "border-inline-end-color": {
-          "ref": "combobox.border"
-        },
-        "border-block-end-color": {
-          "ref": "combobox.border"
-        },
-        "border-inline-start-color": {
-          "ref": "combobox.border"
-        },
-        "border-radius": {
-          "ref": "combobox.radius"
-        },
-        "background-color": {
-          "ref": "combobox.background"
-        },
-        "box-shadow": {
-          "ref": "combobox.shadow"
-        },
-        "color": {
-          "var": "--a63-text-primary"
-        },
-        "font-family": {
-          "var": "--a63-control-font-family"
         }
       }
     },
     {
-      "description": "size=\"sm\": the sm control height, half the padding above and below so a chip row keeps its rhythm.",
+      "description": "size=\"sm\": half the padding above and below, so a chip row keeps its rhythm.",
       "part": "chips",
       "when": {
         "size": "sm"
-      },
-      "slots": {
-        "height": {
-          "fn": "max",
-          "args": [
-            {
-              "calc": {
-                "op": "*",
-                "args": [
-                  {
-                    "var": "--a63-control-height-sm"
-                  },
-                  {
-                    "var": "--a63-density-scale",
-                    "fallback": 1
-                  }
-                ]
-              }
-            },
-            {
-              "var": "--a63-control-min-size"
-            }
-          ]
-        }
       },
       "properties": {
         "padding-block": {
@@ -184,37 +44,10 @@
       }
     },
     {
-      "description": "size=\"lg\": the lg control height (its own touch floor), and an item step before the first chip.",
+      "description": "size=\"lg\": an item step before the first chip.",
       "part": "chips",
       "when": {
         "size": "lg"
-      },
-      "slots": {
-        "height": {
-          "fn": "max",
-          "args": [
-            {
-              "calc": {
-                "op": "*",
-                "args": [
-                  {
-                    "var": "--a63-control-height-lg"
-                  },
-                  {
-                    "var": "--a63-density-scale",
-                    "fallback": 1
-                  }
-                ]
-              }
-            },
-            {
-              "var": "--a63-control-min-size-lg",
-              "fallback": {
-                "var": "--a63-control-min-size"
-              }
-            }
-          ]
-        }
       },
       "properties": {
         "padding-inline-start": {
@@ -223,135 +56,13 @@
       }
     },
     {
-      "description": "A clear button beside the trigger takes a second adornment of room at the end.",
-      "part": "chips",
-      "when": {
-        "state": "clearable"
-      },
+      "description": "The chips and the text box sit a tight step apart, across and down.",
+      "part": "chips-list",
+      "when": {},
       "properties": {
-        "padding-inline-end": {
-          "calc": {
-            "op": "+",
-            "args": [
-              {
-                "op": "*",
-                "args": [
-                  2,
-                  {
-                    "ref": "combobox.adornment-size"
-                  }
-                ]
-              },
-              {
-                "var": "--a63-space-1"
-              }
-            ]
-          }
+        "gap": {
+          "var": "--a63-spacing-tight"
         }
-      }
-    },
-    {
-      "description": "Hover, while it takes input: the edge leans toward the ink.",
-      "part": "chips",
-      "when": {
-        "state": "hover",
-        "except": {
-          "state": "disabled"
-        }
-      },
-      "slots": {
-        "hover-border": {
-          "mix": {
-            "space": "oklch",
-            "stops": [
-              {
-                "color": {
-                  "ref": "combobox.border"
-                }
-              },
-              {
-                "color": {
-                  "var": "--a63-text-primary"
-                },
-                "weight": {
-                  "var": "--a63-mix-ink-lean"
-                }
-              }
-            ]
-          }
-        }
-      },
-      "properties": {
-        "border-block-start-color": {
-          "ref": "combobox.hover-border"
-        },
-        "border-inline-end-color": {
-          "ref": "combobox.hover-border"
-        },
-        "border-block-end-color": {
-          "ref": "combobox.hover-border"
-        },
-        "border-inline-start-color": {
-          "ref": "combobox.hover-border"
-        }
-      }
-    },
-    {
-      "description": "Focus in the text box: the frame draws the focus edge and ring for it, as the single-value field does for itself.",
-      "part": "chips",
-      "when": {
-        "state": "focus-visible"
-      },
-      "properties": {
-        "border-block-start-color": {
-          "ref": "combobox.focus-border"
-        },
-        "border-inline-end-color": {
-          "ref": "combobox.focus-border"
-        },
-        "border-block-end-color": {
-          "ref": "combobox.focus-border"
-        },
-        "border-inline-start-color": {
-          "ref": "combobox.focus-border"
-        },
-        "outline-width": {
-          "var": "--a63-control-focus-ring-width"
-        },
-        "outline-style": {
-          "keyword": "solid"
-        },
-        "outline-color": {
-          "ref": "combobox.focus-ring"
-        }
-      }
-    },
-    {
-      "description": "Invalid: the danger edge, and danger focus colours.",
-      "part": "chips",
-      "when": {
-        "state": "invalid"
-      },
-      "slots": {
-        "border": {
-          "var": "--a63-border-danger"
-        },
-        "focus-border": {
-          "var": "--a63-status-danger"
-        },
-        "focus-ring": {
-          "var": "--a63-status-danger"
-        }
-      }
-    },
-    {
-      "description": "Disabled: drawn quieter, as the single-value field is.",
-      "part": "chips",
-      "when": {
-        "state": "disabled"
-      },
-      "properties": {
-        "opacity": 0.64
       }
     },
     {
@@ -439,6 +150,18 @@
         },
         "line-height": {
           "var": "--typography-base-line-height"
+        }
+      }
+    },
+    {
+      "description": "variant=\"filled\": the field's well is the muted surface a muted chip is drawn in, so a chip takes the control fill to stay visible on it.",
+      "part": "chip",
+      "when": {
+        "variant": "filled"
+      },
+      "slots": {
+        "bg": {
+          "var": "--a63-surface-control"
         }
       }
     },

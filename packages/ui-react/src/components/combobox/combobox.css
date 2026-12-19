@@ -4,46 +4,29 @@
  * Never edit this file; `pnpm check:generated` fails when it differs.
  */
 /*
- * Combobox structure: what the recipe does not carry. The recipe
- * (packages/design/components/combobox/recipe.json, printed below the marker) paints the chips
- * frame of a Combobox with several values as the same recessed field as Input, sizes its text box
- * and draws the chip focus ring and the remove button; `pnpm generate:design` writes combobox.css
- * from the two. The single-value field, the trigger and clear adornments, the popup plate and the
- * rows are Autocomplete's and Menu's classes (combobox.tsx). This file holds the layout: the clear
- * button's place beside the trigger, the frame's wrapping row, the bare text box, the chip's end
- * and the remove button's 44px touch target. Edit structure here and values there; never edit
- * combobox.css.
+ * Combobox structure: what the recipe does not carry. Both fields are Input's InputGroup, which
+ * input.css draws in every size, variant and state, with the clear and trigger buttons as its
+ * in-field buttons. The recipe (packages/design/components/combobox/recipe.json, printed below
+ * the marker) lets the chips frame grow as its chips wrap, sizes its text box and draws the chip
+ * focus ring and the remove button; `pnpm generate:design` writes combobox.css from the two. The
+ * popup plate and the rows are Autocomplete's and Menu's classes (combobox.tsx). This file holds
+ * the layout: the chips' wrapping row, the bare text box, the chip's end and the remove button's
+ * 44px touch target. Edit structure here and values there; never edit combobox.css.
  */
-
-/* ── Single value: clear beside the trigger ─────────────────────────────── */
-
-.a63-Combobox-input-group:has([data-slot='combobox-clear']) .a63-Autocomplete-input {
-  padding-inline-end: calc(2 * var(--autocomplete-adornment-size) + var(--a63-space-0_5));
-}
-.a63-Combobox-input-group [data-slot='combobox-clear'],
-.a63-Combobox-chips [data-slot='combobox-clear'] {
-  inset-inline-end: calc(var(--a63-space-0_5) + var(--autocomplete-adornment-size));
-}
 
 /* ── Several values: the chips frame ────────────────────────────────────── */
 
-/* A wrapping row of chips and the text box; the trigger and clear adornments (Autocomplete's)
-   sit at its end, sized by the frame's adornment slot. */
-.a63-Combobox-chips {
-  --autocomplete-adornment-size: var(--combobox-adornment-size);
-
+/* The frame is an InputGroup (input.css lays out its box and its end addon); the chips and the
+   text box fill a wrapping row inside it, and the frame grows as that row wraps. The row sits
+   above the group's touch strip, as Input's field does. */
+.a63-Combobox-chips-list {
   position: relative;
-  box-sizing: border-box;
+  z-index: 1;
   display: flex;
+  flex: 1 1 auto;
   flex-wrap: wrap;
   align-items: center;
-  width: 100%;
-  cursor: text;
-  transition: border-color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
-}
-
-.a63-Combobox-chips-list {
-  display: contents;
+  min-width: 0;
 }
 
 /* The text box draws nothing of its own: the frame is the field. */
@@ -103,104 +86,31 @@
 
 /* ── Recipe: packages/design/components/combobox/recipe.json ── */
 
-/* The chips frame at md: the same recessed field as Combobox's single-value field (Autocomplete's: the control fill, the input edge, the control corner, the field shadow, the primary focus edge), a box at least the md control height that grows as chips wrap, tight padding between chips with room for the trigger at the end. */
-.a63-Combobox-chips {
-  --combobox-background: var(--a63-surface-control);
-  --combobox-border: var(--a63-border-input);
-  --combobox-radius: var(--a63-control-radius);
-  --combobox-shadow: var(--a63-field-shadow);
-  --combobox-focus-ring: var(--a63-control-focus-ring-color, var(--a63-focus-ring));
-  --combobox-focus-border: var(--a63-action-primary);
-  --combobox-height: max(
-    calc(var(--a63-control-height-md) * var(--a63-density-scale, 1)),
-    var(--a63-control-min-size)
-  );
-  --combobox-adornment-size: max(
-    calc(var(--a63-control-height-sm) * var(--a63-density-scale, 1)),
-    var(--a63-control-min-size)
-  );
-  gap: var(--a63-spacing-tight);
-  min-height: var(--combobox-height);
+/* The chips frame is ComboboxInput's InputGroup (Input's recipe draws its box in every size, variant and state); it grows as its chips wrap, never shorter than the field's height, with a tight step above and below each chip row and before the first chip. */
+.a63-Combobox-chips.a63-InputGroup {
+  height: auto;
+  min-height: var(--input-height);
   padding-block: var(--a63-spacing-tight);
   padding-inline-start: var(--a63-spacing-tight);
-  padding-inline-end: calc(var(--combobox-adornment-size) + var(--a63-space-1));
-  border-width: var(--a63-control-border-width);
-  border-style: solid;
-  border-block-start-color: var(--combobox-border);
-  border-inline-end-color: var(--combobox-border);
-  border-block-end-color: var(--combobox-border);
-  border-inline-start-color: var(--combobox-border);
-  border-radius: var(--combobox-radius);
-  background-color: var(--combobox-background);
-  box-shadow: var(--combobox-shadow);
-  color: var(--a63-text-primary);
-  font-family: var(--a63-control-font-family);
 }
 
-/* size="sm": the sm control height, half the padding above and below so a chip row keeps its rhythm. */
-.a63-Combobox-chips[data-size='sm'] {
-  --combobox-height: max(
-    calc(var(--a63-control-height-sm) * var(--a63-density-scale, 1)),
-    var(--a63-control-min-size)
-  );
+/* size="sm": half the padding above and below, so a chip row keeps its rhythm. */
+.a63-Combobox-chips.a63-InputGroup[data-size='sm'] {
   padding-block: calc(var(--a63-spacing-tight) / 2);
 }
 
-/* size="lg": the lg control height (its own touch floor), and an item step before the first chip. */
-.a63-Combobox-chips[data-size='lg'] {
-  --combobox-height: max(
-    calc(var(--a63-control-height-lg) * var(--a63-density-scale, 1)),
-    var(--a63-control-min-size-lg, var(--a63-control-min-size))
-  );
+/* size="lg": an item step before the first chip. */
+.a63-Combobox-chips.a63-InputGroup[data-size='lg'] {
   padding-inline-start: var(--a63-spacing-item);
 }
 
-/* A clear button beside the trigger takes a second adornment of room at the end. */
-.a63-Combobox-chips:has([data-slot='combobox-clear']) {
-  padding-inline-end: calc(2 * var(--combobox-adornment-size) + var(--a63-space-1));
-}
-
-/* Hover, while it takes input: the edge leans toward the ink. */
-@media (hover: hover) and (pointer: fine) {
-  .a63-Combobox-chips:where(:not([data-disabled])):hover {
-    --combobox-hover-border: color-mix(
-      in oklch,
-      var(--combobox-border),
-      var(--a63-text-primary) var(--a63-mix-ink-lean)
-    );
-    border-block-start-color: var(--combobox-hover-border);
-    border-inline-end-color: var(--combobox-hover-border);
-    border-block-end-color: var(--combobox-hover-border);
-    border-inline-start-color: var(--combobox-hover-border);
-  }
-}
-
-/* Focus in the text box: the frame draws the focus edge and ring for it, as the single-value field does for itself. */
-.a63-Combobox-chips:has(.a63-Combobox-chips-input:focus-visible) {
-  border-block-start-color: var(--combobox-focus-border);
-  border-inline-end-color: var(--combobox-focus-border);
-  border-block-end-color: var(--combobox-focus-border);
-  border-inline-start-color: var(--combobox-focus-border);
-  outline-width: var(--a63-control-focus-ring-width);
-  outline-style: solid;
-  outline-color: var(--combobox-focus-ring);
-}
-
-/* Invalid: the danger edge, and danger focus colours. */
-.a63-Combobox-chips[data-invalid],
-.a63-Combobox-chips:has([aria-invalid='true']) {
-  --combobox-border: var(--a63-border-danger);
-  --combobox-focus-border: var(--a63-status-danger);
-  --combobox-focus-ring: var(--a63-status-danger);
-}
-
-/* Disabled: drawn quieter, as the single-value field is. */
-.a63-Combobox-chips[data-disabled] {
-  opacity: 0.64;
+/* The chips and the text box sit a tight step apart, across and down. */
+.a63-Combobox-chips.a63-InputGroup .a63-Combobox-chips-list {
+  gap: var(--a63-spacing-tight);
 }
 
 /* The text box at md: one line of the md control type, the height of a chip, so wrapped rows keep one rhythm; never under the editable floor on a phone. */
-.a63-Combobox-chips .a63-Combobox-chips-input {
+.a63-Combobox-chips.a63-InputGroup .a63-Combobox-chips-input {
   height: var(--typography-sm-line-height);
   padding-inline-start: var(--a63-spacing-tight);
   font-size: max(var(--a63-control-font-size-md), var(--a63-editable-font-size-min, 0px));
@@ -208,17 +118,22 @@
 }
 
 /* The text box at sm: one xs line in the sm control type. */
-.a63-Combobox-chips[data-size='sm'] .a63-Combobox-chips-input {
+.a63-Combobox-chips.a63-InputGroup[data-size='sm'] .a63-Combobox-chips-input {
   height: var(--typography-xs-line-height);
   font-size: max(var(--a63-control-font-size-sm), var(--a63-editable-font-size-min, 0px));
   line-height: var(--typography-xs-line-height);
 }
 
 /* The text box at lg: one base line in the lg control type. */
-.a63-Combobox-chips[data-size='lg'] .a63-Combobox-chips-input {
+.a63-Combobox-chips.a63-InputGroup[data-size='lg'] .a63-Combobox-chips-input {
   height: var(--typography-base-line-height);
   font-size: max(var(--a63-control-font-size-lg), var(--a63-editable-font-size-min, 0px));
   line-height: var(--typography-base-line-height);
+}
+
+/* variant="filled": the field's well is the muted surface a muted chip is drawn in, so a chip takes the control fill to stay visible on it. */
+.a63-Combobox-chips.a63-InputGroup[data-variant='filled'] .a63-Combobox-chip {
+  --badge-bg: var(--a63-surface-control);
 }
 
 /* A chip focused by the arrow keys draws the focus ring just outside its edge. */
@@ -249,9 +164,4 @@
 .a63-Combobox-chip-remove :where(svg) {
   width: 0.875em;
   height: 0.875em;
-}
-
-/* A disabled field takes no text, so it shows no text cursor. */
-.a63-Combobox-chips[data-disabled] {
-  cursor: default;
 }
