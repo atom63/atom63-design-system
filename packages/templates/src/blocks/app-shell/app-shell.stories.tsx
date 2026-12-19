@@ -126,8 +126,10 @@ export const IconCollapsed: Story = {
   },
 }
 
-/* A user row with no menu collapses the same way: the avatar stays, the name is hidden visually. */
+/* A user row with no menu collapses the same way: the avatar stays, the name is hidden visually.
+   Collapsed, the two rows look the same, so this holds no baseline; the play checks the row. */
 export const IconCollapsedNoMenu: Story = {
+  tags: ['no-visual'],
   args: WithUserNoMenu.args,
   play: async ({ canvasElement }) => {
     const toggle = canvasElement.querySelector('[data-sidebar="trigger"]')

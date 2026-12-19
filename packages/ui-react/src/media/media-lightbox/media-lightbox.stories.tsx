@@ -478,6 +478,21 @@ export default meta
 // Render-only stories: they build their own props, so no required args apply.
 type Story = StoryObj
 
+/* Opens the viewer from the first tile and waits out the zoom and the backdrop's
+   fade, so the capture and axe see it settled. */
+async function openFirstTile(canvasElement: HTMLElement): Promise<void> {
+  const tile = canvasElement.querySelector<HTMLButtonElement>('button[aria-label^="View "]')
+  if (!tile) throw new Error('Expected a tile to open')
+  tile.click()
+  for (let attempt = 0; attempt < 50; attempt += 1) {
+    if (document.querySelector('[data-slot="media-lightbox-track"]')) break
+    await new Promise(resolve => setTimeout(resolve, 20))
+  }
+  if (!document.querySelector('[data-slot="media-lightbox-track"]'))
+    throw new Error('The viewer did not open')
+  await new Promise<void>(resolve => setTimeout(resolve, 1000))
+}
+
 export const GalleryOfThree: Story = {
   render: () => <Gallery items={GALLERY} />,
 }
@@ -486,8 +501,11 @@ export const SingleItem: Story = {
   render: () => <Gallery items={[GALLERY[0] as MediaLightboxItem]} />,
 }
 
+/* Opened: the viewer's light and dark switch, which only an item with both
+   variants offers. */
 export const LightAndDarkVariants: Story = {
   render: () => <Gallery items={VARIANT_GALLERY} />,
+  play: async ({ canvasElement }) => openFirstTile(canvasElement),
 }
 
 /**
@@ -504,8 +522,10 @@ export const HomePageRow: Story = {
  * `toolbar` adds a control beside Close, both chosen per item. Open a photo
  * and star it: the press does not page, zoom or close.
  */
+/* Opened, so the caller's dock actions and details button show. */
 export const WithActions: Story = {
   render: () => <GalleryWithActions items={GALLERY} />,
+  play: async ({ canvasElement }) => openFirstTile(canvasElement),
 }
 
 export const Composition: Story = {

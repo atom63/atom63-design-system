@@ -15,8 +15,11 @@ type Story = StoryObj<typeof meta>
 
 export const Playground: Story = {}
 
-/* In place of the assistant's message until its first text arrives. */
+/* In place of the assistant's message until its first text arrives. An assistant
+   message draws no bubble, so this looks exactly like the Playground and holds no
+   baseline of its own; ForcedColors captures it. */
 export const InMessage: Story = {
+  tags: ['no-visual'],
   render: args => (
     <div style={{ maxWidth: 480 }}>
       <ChatMessage from="assistant" streaming>

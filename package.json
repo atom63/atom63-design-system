@@ -22,6 +22,7 @@
     "check:contract-consistency": "node scripts/design-system/check-contract-consistency.mjs",
     "check:craft": "node scripts/design-system/check-craft.mjs",
     "check:single-source": "node scripts/design-system/check-single-source.mjs",
+    "check:visual-baselines": "node scripts/design-system/check-visual-baselines.mjs",
     "check:registry": "node scripts/design-system/build-registry.mjs --check",
     "check:templates": "node scripts/design-system/check-templates.mjs",
     "check:docs-routes": "node scripts/design-system/check-docs-routes.mjs",

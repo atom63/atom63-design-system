@@ -40,8 +40,12 @@ export const Lesson: Story = {
   args: { variant: 'lesson' },
 }
 
+/* The rail stands in for the page's table of contents, which shows from 2xl
+   (1536px), wider than the visual run's 1280px, so this holds no baseline (it would
+   be the docs variant's). */
 export const NoRail: Story = {
   name: 'No rail',
+  tags: ['no-visual'],
   args: { showRail: false },
 }
 
