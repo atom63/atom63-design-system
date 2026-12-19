@@ -1,5 +1,13 @@
 # @atom63/ui-foundation
 
+## 0.2.0-beta.37
+
+### Patch Changes
+
+- [#897](https://github.com/atom63/atom63-design-system/pull/897) [`c83ab51`](https://github.com/atom63/atom63-design-system/commit/c83ab517d596aaa17bf7f5e067652c560091a913) Thanks [@atom63](https://github.com/atom63)! - Autocomplete and Combobox now draw their fields with Input's chrome. `AutocompleteInput`, `ComboboxInput` and `ComboboxChips` render an InputGroup (`.a63-InputGroup`, Input's text field and in-field buttons), so Input's recipe draws them in every size and state, and they take Input's `variant` (`default`, `filled`, `plain`; contracts gain `variants` and `defaultVariant`). The visible changes: the disabled field fades to Input's 0.56 (was 0.64), hover strengthens the border on any pointer as Input's does, and the clear and trigger buttons are InputGroupButtons (icon-xs ghost buttons, named by `data-trigger-slot`). The autocomplete and combobox list now fades and scales in and out (the transition sat on an element Base UI never marks), and a Combobox chip on a `filled` field takes the control fill so it stays visible. An InputGroupButton keeps its quiet in-field look when a caller gives it its own `data-slot` (SearchField's clear lost it). The Autocomplete recipe keeps only the list's copy; Combobox's keeps the chips row, its text box and the chips.
+
+- [#899](https://github.com/atom63/atom63-design-system/pull/899) [`68746a1`](https://github.com/atom63/atom63-design-system/commit/68746a1529ccade04b812d95ae6dbf10fe53a8bb) Thanks [@atom63](https://github.com/atom63)! - NavigationMenu is drawn from a recipe in `@atom63/design`. Its contract lists the hover and focus-visible states its titles and links draw, and its spec names the title's chevron as a part. The narrow-screen viewport rule now stops below the small step (40rem) instead of including it, so a 640px screen gets the same row as every wider one.
+
 ## 0.2.0-beta.36
 
 ### Patch Changes

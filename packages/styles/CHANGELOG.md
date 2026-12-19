@@ -1,5 +1,11 @@
 # @atom63/styles
 
+## 0.1.0-beta.41
+
+### Patch Changes
+
+- [#893](https://github.com/atom63/atom63-design-system/pull/893) [`adf0cab`](https://github.com/atom63/atom63-design-system/commit/adf0cabd2a244365f012fed70b27a2847bfafed9) Thanks [@atom63](https://github.com/atom63)! - The tarballs no longer carry files only the source tree uses. `@atom63/ui-react` stops packing the 83 `*.native.css` files (342 kB) whose rules are already generated into each component's stylesheet, and `@atom63/styles` stops packing its 107 browser tests and their helpers (395 kB). Nothing a consumer imports changes.
+
 ## 0.1.0-beta.40
 
 ### Patch Changes

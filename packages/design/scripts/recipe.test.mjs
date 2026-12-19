@@ -64,6 +64,23 @@ test('the cell table carries every token the recipe reads directly', () => {
   for (const name of Object.keys(table.tokens)) assert.match(name, /^--[a-z]/)
 })
 
+test('the cell table carries the tokens each viewport step changes, for its cells at that step', () => {
+  // A renderer without the token cascade evaluates a `…@md` cell from these: Drawer's title
+  // steps up the type scale at md.
+  const table = cellTable('drawer')
+  const font = '--typography-xl-font-size'
+  assert.ok(font in table.tokens)
+  assert.notEqual(table.viewports.md[font], table.tokens[font])
+  for (const [step, tokens] of Object.entries(table.viewports)) {
+    assert.ok(
+      Object.keys(table.cells).some(id => id.endsWith(`@${step}`)),
+      step
+    )
+    for (const name of Object.keys(tokens)) assert.ok(name in table.tokens, name)
+  }
+  assert.equal(cellTable('button').viewports, undefined)
+})
+
 test('any axis a rule names counts, not only the four Button has', () => {
   const vertical = { orientation: 'vertical', states: ['rest'] }
   assert.ok(applies({ when: { orientation: 'vertical' } }, vertical))

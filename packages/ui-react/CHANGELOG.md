@@ -1,5 +1,39 @@
 # @atom63/ui-react
 
+## 0.2.0-beta.57
+
+### Patch Changes
+
+- [#897](https://github.com/atom63/atom63-design-system/pull/897) [`c83ab51`](https://github.com/atom63/atom63-design-system/commit/c83ab517d596aaa17bf7f5e067652c560091a913) Thanks [@atom63](https://github.com/atom63)! - Autocomplete and Combobox now draw their fields with Input's chrome. `AutocompleteInput`, `ComboboxInput` and `ComboboxChips` render an InputGroup (`.a63-InputGroup`, Input's text field and in-field buttons), so Input's recipe draws them in every size and state, and they take Input's `variant` (`default`, `filled`, `plain`; contracts gain `variants` and `defaultVariant`). The visible changes: the disabled field fades to Input's 0.56 (was 0.64), hover strengthens the border on any pointer as Input's does, and the clear and trigger buttons are InputGroupButtons (icon-xs ghost buttons, named by `data-trigger-slot`). The autocomplete and combobox list now fades and scales in and out (the transition sat on an element Base UI never marks), and a Combobox chip on a `filled` field takes the control fill so it stays visible. An InputGroupButton keeps its quiet in-field look when a caller gives it its own `data-slot` (SearchField's clear lost it). The Autocomplete recipe keeps only the list's copy; Combobox's keeps the chips row, its text box and the chips.
+
+- [#896](https://github.com/atom63/atom63-design-system/pull/896) [`18ff59b`](https://github.com/atom63/atom63-design-system/commit/18ff59bd7c349ead6185fe57108ef334cd6efcb7) Thanks [@atom63](https://github.com/atom63)! - Drawer is drawn from a recipe: the panel's surface, edge, frost, shadow and corners, the side
+  drawer's width, the scrim, the grab handle, the header, body, footer, title and description. The
+  header of a top or bottom drawer now sets at the start from the medium viewport up, as a side
+  drawer's and a dialog's do; the rule that meant to do so never applied, because it weighed less
+  than the centring rule. A cell at a viewport step reads the tokens at that width, so the golden
+  cells hold the type scale's larger steps there.
+
+- [#899](https://github.com/atom63/atom63-design-system/pull/899) [`68746a1`](https://github.com/atom63/atom63-design-system/commit/68746a1529ccade04b812d95ae6dbf10fe53a8bb) Thanks [@atom63](https://github.com/atom63)! - NavigationMenu is drawn from a recipe in `@atom63/design`. Its contract lists the hover and focus-visible states its titles and links draw, and its spec names the title's chevron as a part. The narrow-screen viewport rule now stops below the small step (40rem) instead of including it, so a 640px screen gets the same row as every wider one.
+
+- [#893](https://github.com/atom63/atom63-design-system/pull/893) [`adf0cab`](https://github.com/atom63/atom63-design-system/commit/adf0cabd2a244365f012fed70b27a2847bfafed9) Thanks [@atom63](https://github.com/atom63)! - The tarballs no longer carry files only the source tree uses. `@atom63/ui-react` stops packing the 83 `*.native.css` files (342 kB) whose rules are already generated into each component's stylesheet, and `@atom63/styles` stops packing its 107 browser tests and their helpers (395 kB). Nothing a consumer imports changes.
+
+- [#891](https://github.com/atom63/atom63-design-system/pull/891) [`ee3523e`](https://github.com/atom63/atom63-design-system/commit/ee3523e6645f56e869f7cb0baed4db96dc87880b) Thanks [@atom63](https://github.com/atom63)! - Recipes can name a viewport step: a rule's `when.viewport` holds from that width up, with the steps
+  (`sm` 40rem, `md` 48rem, `lg`, `xl`, `2xl`) in `policies/viewports.json`, the widths the type scale
+  and Tailwind already break at. Golden cells draw every cell again at each step a recipe names.
+  LayeredScene is drawn from a recipe: its copy's spacing and its stage's width, margins, radius and
+  shadow, wider from the medium viewport up. Its layout breakpoints now read the same 48rem step.
+
+- [#895](https://github.com/atom63/atom63-design-system/pull/895) [`89892ce`](https://github.com/atom63/atom63-design-system/commit/89892ce6a678a978e4c4998e533df8b912cd92e7) Thanks [@atom63](https://github.com/atom63)! - ScrollableList: dragging no longer throws when the pointer cannot be captured (a pointer that has already lifted, or one a script dispatched); the drag still follows it, and the capture is released only when it was taken.
+
+- [#898](https://github.com/atom63/atom63-design-system/pull/898) [`6c482d2`](https://github.com/atom63/atom63-design-system/commit/6c482d262115dfca1470f8aa57d090d6354a646f) Thanks [@atom63](https://github.com/atom63)! - Sheet is drawn from a recipe: the panel's overlay surface, frost, shadow and the hairline on the
+  edge that faces the page, a side sheet's width, the inset card from the small viewport up, the
+  scrim, the fade in and out, and the header, title, description, panel and footer. On a phone an
+  inset sheet's default footer no longer rounds its lower corners: the card is square there, so the
+  footer's veil left the panel's colour showing in its corners.
+- Updated dependencies [[`c83ab51`](https://github.com/atom63/atom63-design-system/commit/c83ab517d596aaa17bf7f5e067652c560091a913), [`68746a1`](https://github.com/atom63/atom63-design-system/commit/68746a1529ccade04b812d95ae6dbf10fe53a8bb), [`adf0cab`](https://github.com/atom63/atom63-design-system/commit/adf0cabd2a244365f012fed70b27a2847bfafed9)]:
+  - @atom63/ui-foundation@0.2.0-beta.37
+  - @atom63/styles@0.1.0-beta.41
+
 ## 0.2.0-beta.56
 
 ### Patch Changes
