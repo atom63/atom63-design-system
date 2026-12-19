@@ -30,7 +30,7 @@ describe('@atom63/inform/styles.css', () => {
     for (const sheet of STYLESHEETS) {
       expect(readStylesheet(`surfaces/${sheet}.css`)).not.toMatch(/:focus(?![-\w])/)
     }
-    expect(declarations('.a63-InformDismissButton:focus-visible').outline).toContain(
+    expect(declarations('.a63-InformDismissButton:focus-visible')['outline-color']).toBe(
       'var(--a63-focus-ring)'
     )
   })

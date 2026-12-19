@@ -116,9 +116,7 @@ export function InformCornerFlyout({
           <InformIconSlot>{resolvedIcon}</InformIconSlot>
         )}
         <div className="a63-Inform-content">
-          {title === undefined ? null : (
-            <p className="a63-Inform-title">{title}</p>
-          )}
+          {title === undefined ? null : <p className="a63-Inform-title">{title}</p>}
           <p className="a63-Inform-body">{body}</p>
           {actions === undefined ? null : <InformActions actions={actions} />}
         </div>

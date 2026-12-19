@@ -781,6 +781,20 @@ export type {
   FrameVisualArchetype,
 } from './components/frame/frame-contract'
 export {
+  informContract,
+  informSeverities,
+  informSlots,
+  informStates,
+  informVisualArchetypes,
+} from './components/inform/inform-contract'
+export type {
+  InformContract,
+  InformSeverity,
+  InformSlot,
+  InformState,
+  InformVisualArchetype,
+} from './components/inform/inform-contract'
+export {
   informBannerContract,
   informBannerSeverities,
   informBannerSlots,
@@ -792,6 +806,46 @@ export type {
   InformBannerSlot,
   InformBannerVisualArchetype,
 } from './components/inform-banner/inform-banner-contract'
+export {
+  informCornerFlyoutContract,
+  informCornerFlyoutSeverities,
+  informCornerFlyoutSlots,
+  informCornerFlyoutStates,
+  informCornerFlyoutVisualArchetypes,
+} from './components/inform-corner-flyout/inform-corner-flyout-contract'
+export type {
+  InformCornerFlyoutContract,
+  InformCornerFlyoutSeverity,
+  InformCornerFlyoutSlot,
+  InformCornerFlyoutState,
+  InformCornerFlyoutVisualArchetype,
+} from './components/inform-corner-flyout/inform-corner-flyout-contract'
+export {
+  informDialogContract,
+  informDialogSeverities,
+  informDialogSlots,
+  informDialogVisualArchetypes,
+} from './components/inform-dialog/inform-dialog-contract'
+export type {
+  InformDialogContract,
+  InformDialogSeverity,
+  InformDialogSlot,
+  InformDialogVisualArchetype,
+} from './components/inform-dialog/inform-dialog-contract'
+export {
+  informSpotlightContract,
+  informSpotlightSeverities,
+  informSpotlightSlots,
+  informSpotlightStates,
+  informSpotlightVisualArchetypes,
+} from './components/inform-spotlight/inform-spotlight-contract'
+export type {
+  InformSpotlightContract,
+  InformSpotlightSeverity,
+  InformSpotlightSlot,
+  InformSpotlightState,
+  InformSpotlightVisualArchetype,
+} from './components/inform-spotlight/inform-spotlight-contract'
 export {
   inputContract,
   inputGroupAligns,

@@ -1599,7 +1599,8 @@
         "role": "product",
         "required": true,
         "cells": {
-          "status": "missing"
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/inform.browser.test.ts › Inform parts golden cells match Chromium"
         },
         "outcomes": {
           "dismisses-from-the-keyboard": "tested",
@@ -1654,8 +1655,9 @@
         "role": "product",
         "required": true,
         "cells": {
-          "status": "missing",
-          "composes": "inform"
+          "status": "checked",
+          "composes": "inform",
+          "check": "packages/styles/src/recipe-cells/inform-corner-flyout.browser.test.ts › InformCornerFlyout golden cells match Chromium"
         },
         "outcomes": {
           "announces-without-stealing-focus": "tested",
@@ -1680,8 +1682,9 @@
         "role": "product",
         "required": true,
         "cells": {
-          "status": "missing",
-          "composes": "dialog"
+          "status": "checked",
+          "composes": "dialog",
+          "check": "packages/styles/src/recipe-cells/inform-dialog.browser.test.ts › InformDialog golden cells match Chromium"
         },
         "outcomes": {
           "takes-focus-and-dismisses-on-escape": "tested",
@@ -1706,8 +1709,9 @@
         "role": "product",
         "required": true,
         "cells": {
-          "status": "missing",
-          "composes": "inform"
+          "status": "checked",
+          "composes": "inform",
+          "check": "packages/styles/src/recipe-cells/inform-spotlight.browser.test.ts › InformSpotlight golden cells match Chromium"
         },
         "outcomes": {
           "moves-focus-and-restores-it": "tested",

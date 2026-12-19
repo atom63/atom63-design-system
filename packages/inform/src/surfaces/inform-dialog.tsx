@@ -76,9 +76,7 @@ export function InformDialog({
               inform dialog sit differently from every other dialog in the app.
             */}
             <div className="a63-InformDialog-text">
-              {title === undefined ? null : (
-                <DialogTitle>{title}</DialogTitle>
-              )}
+              {title === undefined ? null : <DialogTitle>{title}</DialogTitle>}
               <DialogDescription>{body}</DialogDescription>
             </div>
           </div>

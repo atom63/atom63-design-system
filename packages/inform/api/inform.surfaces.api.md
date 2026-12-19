@@ -117,14 +117,6 @@ export type InformThumbnailProps = {
     className?: string;
 };
 
-// Warning: (ae-forgotten-export) The symbol "InformSeverity" needs to be exported by the entry point index.d.ts
-//
-// @public @deprecated (undocumented)
-export const SEVERITY_BORDER_CLASS: Record<InformSeverity, string>;
-
-// @public (undocumented)
-export const SEVERITY_TEXT_CLASS: Record<InformSeverity, string>;
-
 // @public
 export const SLOT_SIZE_CLASS = "a63-Inform-slot";
 

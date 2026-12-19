@@ -49,9 +49,7 @@ export function InformBanner({
         space unit reads as a grouped pair rather than a run-on.
       */}
       <div className="a63-Inform-content">
-        {title === undefined ? null : (
-          <p className="a63-Inform-title">{title}</p>
-        )}
+        {title === undefined ? null : <p className="a63-Inform-title">{title}</p>}
         <p className="a63-Inform-body">{body}</p>
         {actions === undefined ? null : <InformActions actions={actions} />}
       </div>
