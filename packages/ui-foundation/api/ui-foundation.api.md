@@ -598,11 +598,15 @@ export interface AutocompleteContract {
     // (undocumented)
     defaultSize: AutocompleteSize;
     // (undocumented)
+    defaultVariant: InputVariant;
+    // (undocumented)
     sizes: readonly AutocompleteSize[];
     // (undocumented)
     slots: readonly AutocompleteSlot[];
     // (undocumented)
     states: readonly AutocompleteState[];
+    // (undocumented)
+    variants: readonly InputVariant[];
     // (undocumented)
     visualArchetypes: readonly AutocompleteVisualArchetype[];
 }
@@ -610,9 +614,11 @@ export interface AutocompleteContract {
 // @public (undocumented)
 export const autocompleteContract: {
     defaultSize: "md";
+    defaultVariant: "default";
     sizes: readonly ["sm", "md", "lg"];
     slots: readonly ["autocomplete-input-group", "autocomplete-start-addon", "autocomplete-input", "autocomplete-trigger", "autocomplete-icon", "autocomplete-clear", "autocomplete-positioner", "autocomplete-surface", "autocomplete-popup", "autocomplete-list", "autocomplete-item", "autocomplete-separator", "autocomplete-group", "autocomplete-group-label", "autocomplete-empty", "autocomplete-row", "autocomplete-value", "autocomplete-status", "autocomplete-collection"];
     states: readonly ["closed", "open", "highlighted", "hover", "focus-visible", "disabled", "empty", "loading", "invalid"];
+    variants: readonly ["default", "filled", "plain"];
     visualArchetypes: readonly ["field", "trigger", "overlay", "menu"];
 };
 
@@ -1851,11 +1857,15 @@ export interface ComboboxContract {
     // (undocumented)
     defaultSize: ComboboxSize;
     // (undocumented)
+    defaultVariant: InputVariant;
+    // (undocumented)
     sizes: readonly ComboboxSize[];
     // (undocumented)
     slots: readonly ComboboxSlot[];
     // (undocumented)
     states: readonly ComboboxState[];
+    // (undocumented)
+    variants: readonly InputVariant[];
     // (undocumented)
     visualArchetypes: readonly ComboboxVisualArchetype[];
 }
@@ -1863,9 +1873,11 @@ export interface ComboboxContract {
 // @public (undocumented)
 export const comboboxContract: {
     defaultSize: "md";
+    defaultVariant: "default";
     sizes: readonly ["sm", "md", "lg"];
     slots: readonly ["combobox-input-group", "combobox-input", "combobox-trigger", "combobox-icon", "combobox-clear", "combobox-chips", "combobox-chip", "combobox-chip-remove", "combobox-positioner", "combobox-surface", "combobox-popup", "combobox-list", "combobox-item", "combobox-item-indicator", "combobox-group", "combobox-group-label", "combobox-separator", "combobox-empty"];
     states: readonly ["closed", "open", "highlighted", "selected", "focus-visible", "hover", "disabled", "empty", "invalid"];
+    variants: readonly ["default", "filled", "plain"];
     visualArchetypes: readonly ["field", "trigger", "overlay", "menu"];
 };
 

@@ -439,7 +439,7 @@ export interface Atom63ThemeProps extends useRender.ComponentProps<'div'> {
 // @public (undocumented)
 export const Autocomplete: typeof AutocompletePrimitive.Root;
 
-// @public (undocumented)
+// @public
 export function AutocompleteClear(input: AutocompletePrimitive.Clear.Props): React$1.ReactElement;
 
 // @public (undocumented)
@@ -454,7 +454,7 @@ export function AutocompleteGroup(input: AutocompletePrimitive.Group.Props): Rea
 // @public (undocumented)
 export function AutocompleteGroupLabel(input: AutocompletePrimitive.GroupLabel.Props): React$1.ReactElement;
 
-// @public (undocumented)
+// @public
 export function AutocompleteInput(input: AutocompleteInputProps): React$1.ReactElement;
 
 // @public (undocumented)
@@ -473,6 +473,7 @@ export interface AutocompleteInputProps extends Omit<AutocompletePrimitive.Input
     startAddon?: React$1.ReactNode;
     // (undocumented)
     triggerProps?: AutocompletePrimitive.Trigger.Props;
+    variant?: InputVariant;
 }
 
 // @public (undocumented)
@@ -512,7 +513,7 @@ export function AutocompleteSeparator(input: AutocompletePrimitive.Separator.Pro
 // @public (undocumented)
 export function AutocompleteStatus(input: AutocompletePrimitive.Status.Props): React$1.ReactElement;
 
-// @public (undocumented)
+// @public
 export function AutocompleteTrigger(input: AutocompletePrimitive.Trigger.Props): React$1.ReactElement;
 
 // @public (undocumented)
@@ -1070,9 +1071,10 @@ export interface ComboboxChipsProps extends ComboboxPrimitive.Chips.Props {
     size?: ComboboxSize;
     // (undocumented)
     triggerProps?: ComboboxPrimitive.Trigger.Props;
+    variant?: InputVariant;
 }
 
-// @public (undocumented)
+// @public
 export function ComboboxClear(input: ComboboxPrimitive.Clear.Props): React$1.ReactElement;
 
 // @public (undocumented)
@@ -1102,6 +1104,7 @@ export interface ComboboxInputProps extends Omit<ComboboxPrimitive.Input.Props, 
     size?: ComboboxSize;
     // (undocumented)
     triggerProps?: ComboboxPrimitive.Trigger.Props;
+    variant?: InputVariant;
 }
 
 // @public
@@ -1140,7 +1143,7 @@ export { ComboboxPrimitive }
 // @public (undocumented)
 export function ComboboxSeparator(input: ComboboxPrimitive.Separator.Props): React$1.ReactElement;
 
-// @public (undocumented)
+// @public
 export function ComboboxTrigger(input: ComboboxPrimitive.Trigger.Props): React$1.ReactElement;
 
 // @public (undocumented)
