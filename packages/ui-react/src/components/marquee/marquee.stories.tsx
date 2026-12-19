@@ -110,8 +110,10 @@ export const Vertical: Story = {
 }
 
 /* Passing `paused` hands pausing to the caller, so the built-in toggle is not
-   rendered: give users your own control. */
+   rendered: give users your own control. Still, it looks like any strip at rest,
+   so it holds no baseline; the play checks the state. */
 export const Paused: Story = {
+  tags: ['no-visual'],
   render: () => (
     <div style={{ width: 420, maxWidth: '100%' }}>
       <Marquee paused>
@@ -121,6 +123,18 @@ export const Paused: Story = {
       </Marquee>
     </div>
   ),
+  play: ({ canvasElement }) => {
+    if (canvasElement.querySelector('button[aria-label="Pause"], button[aria-label="Play"]')) {
+      throw new Error('Expected no built-in toggle when the caller passes `paused`')
+    }
+    // Under reduced motion the strip is a still scroll region with no animation to pause.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    for (const track of canvasElement.querySelectorAll('.a63-Marquee-track')) {
+      if (getComputedStyle(track).animationPlayState !== 'paused') {
+        throw new Error('Expected every track to be paused')
+      }
+    }
+  },
 }
 
 export const Themes: Story = {
