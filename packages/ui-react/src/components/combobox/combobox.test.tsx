@@ -93,6 +93,18 @@ function pressTrigger() {
 const options = () => screen.queryAllByRole('option').map(option => option.textContent)
 
 describe('Combobox', () => {
+  it("draws its field and chips frame with Input's recipe", () => {
+    const single = render(<Single />)
+    const field = single.getByRole('combobox', { name: 'Fruit' })
+    expect(field).toHaveClass('a63-Input-field')
+    expect(field.closest('.a63-InputGroup')).toHaveAttribute('data-variant', 'default')
+    single.unmount()
+    const multiple = render(<Multiple />)
+    const chips = multiple.getByRole('combobox', { name: 'Fruits' }).closest('.a63-Combobox-chips')
+    expect(chips).toHaveClass('a63-InputGroup')
+    expect(chips).toHaveAttribute('data-size', 'md')
+  })
+
   it('filters the list as you type', async () => {
     const user = userEvent.setup()
     render(<Single />)

@@ -76,7 +76,9 @@ export const NoMask: Story = {
 }
 
 /* `draggable` lets you grab the list and pull it horizontally (grab cursor;
-   the click that ends a drag is swallowed so items don't fire). */
+   the click that ends a drag is swallowed so items don't fire). The play pulls
+   it 120px, so the capture shows a list scrolled into its middle, with both
+   ends' fades and controls. */
 export const Draggable: Story = {
   render: () => (
     <div style={{ maxWidth: 420 }}>
@@ -85,6 +87,29 @@ export const Draggable: Story = {
       </ScrollableList>
     </div>
   ),
+  play: async ({ canvasElement }) => {
+    const viewport = canvasElement.querySelector<HTMLElement>('[data-slot="scroll-area-viewport"]')
+    if (!viewport) throw new Error('Expected the list viewport')
+    const box = viewport.getBoundingClientRect()
+    const at = (clientX: number) => ({
+      bubbles: true,
+      clientX,
+      clientY: box.top + box.height / 2,
+      isPrimary: true,
+      pointerId: 1,
+      pointerType: 'mouse',
+    })
+    const startX = box.left + box.width / 2
+    viewport.dispatchEvent(new PointerEvent('pointerdown', { ...at(startX), buttons: 1 }))
+    viewport.dispatchEvent(new PointerEvent('pointermove', { ...at(startX - 60), buttons: 1 }))
+    viewport.dispatchEvent(new PointerEvent('pointermove', { ...at(startX - 120), buttons: 1 }))
+    viewport.dispatchEvent(new PointerEvent('pointerup', at(startX - 120)))
+    if (Math.round(viewport.scrollLeft) !== 120) {
+      throw new Error(`Expected a 120px pull to scroll 120px, got ${viewport.scrollLeft}px`)
+    }
+    // Let the edge fades and controls follow the new scroll position.
+    await new Promise(resolve => setTimeout(resolve, 100))
+  },
 }
 
 /* Right-to-left: the list starts at the right edge, so only the end chevron

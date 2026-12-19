@@ -51,6 +51,17 @@ describe('Autocomplete', () => {
     // AutocompleteClear (Base UI Clear) only renders when there's a value to clear.
   })
 
+  it("draws its field with Input's recipe, so it takes Input's sizes and states", () => {
+    const { container } = render(<Fixture />)
+    const group = container.querySelector('[data-slot="autocomplete-input-group"]')
+    expect(group).toHaveClass('a63-InputGroup')
+    expect(group).toHaveAttribute('data-size', 'md')
+    expect(group).toHaveAttribute('data-variant', 'default')
+    expect(container.querySelector('[data-slot="autocomplete-input"]')).toHaveClass(
+      'a63-Input-field'
+    )
+  })
+
   it('renders the open popup and its items', () => {
     const { getByText } = render(<Fixture />)
     const popup = document.querySelector('[data-slot="autocomplete-popup"]')

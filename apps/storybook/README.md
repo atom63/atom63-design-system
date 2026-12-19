@@ -172,6 +172,15 @@ A story without a baseline fails too. On CI, Vitest saves its capture in the sam
 `-reference` part of the name and commit the file to `visual/__screenshots__/`, or run the workflow
 with **update** once the branch is ready.
 
+**One baseline per picture.** `pnpm check:visual-baselines` (CI `checks`) fails when two
+committed baselines are the same image. Two stories that draw the same pixels mean one of them does
+not show what its name says (a menu that only opens on right-click, a viewer that only opens on a
+click) or repeats another. Make the story show it, with a `play` that opens it or a `visualState`;
+a story whose difference no still capture can hold (a motion-only state, a layout that appears
+wider than the 1280px capture, a remote video that never decodes) gets `tags: ['no-visual']`,
+which keeps it out of the `visual` project, and its baseline is deleted. Its `play` still runs in
+the other projects.
+
 **Visual states.** Before each capture the test moves the pointer off the page, so no story is
 captured hovered or focused. To capture a hover or keyboard focus state, give the story a
 `visualState` parameter with a CSS selector; the first visible element it matches gets the state,

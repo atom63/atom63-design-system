@@ -81,7 +81,19 @@ export const Playground: Story = {
   ),
 }
 
-export const Multiple: Story = { render: () => <Demo multiple /> }
+/* Several values on at once: text styles, two of them set. */
+export const Multiple: Story = {
+  render: () => {
+    const [value, setValue] = useState<string[]>(['bold', 'italic'])
+    return (
+      <ToggleGroup multiple onValueChange={setValue} value={value}>
+        <ToggleGroupItem value="bold">Bold</ToggleGroupItem>
+        <ToggleGroupItem value="italic">Italic</ToggleGroupItem>
+        <ToggleGroupItem value="underline">Underline</ToggleGroupItem>
+      </ToggleGroup>
+    )
+  },
+}
 
 /* Figma A63-System 432:1335 — joined gel cells, pressed-in selection. */
 export const IconBar: Story = {

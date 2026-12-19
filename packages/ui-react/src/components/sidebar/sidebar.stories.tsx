@@ -269,11 +269,6 @@ export const MenuButtonTones: Story = {
   ),
 }
 
-export const Collapsible: Story = {
-  args: { collapsible: 'icon' },
-  render: Playground.render,
-}
-
 const railItems = [
   { icon: Inbox, label: 'Inbox' },
   { icon: FileText, label: 'Drafts' },

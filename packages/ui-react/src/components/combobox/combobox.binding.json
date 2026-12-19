@@ -1,15 +1,17 @@
 {
-  "$comment": "How the web renderer draws Combobox's recipe (packages/design/components/combobox/recipe.json): the chips frame of a Combobox with several values as the root and its chips part, the bare text box inside it, each chip and its remove button (standalone: the chip is a Badge, and the Badge's own rules keep the weight they have), the remove button's icon, the attribute of the size axis, the selectors of each state (focus is keyboard focus in the text box, which the frame draws; a chip takes focus from the arrow keys; hover only where a pointer can hover, and on the frame only for a fine pointer), and the custom-property prefix of the slots. `pnpm generate:design` reads it to write combobox.css.",
+  "$comment": "How the web renderer draws Combobox's recipe (packages/design/components/combobox/recipe.json): the chips frame of a Combobox with several values as the root (an InputGroup that Input's recipe draws; the root names both classes so the frame's own height and padding beat the group's at any order) and its chips part, the wrapping row of chips and the bare text box inside it, each chip (a Badge, so its slots are Badge's) and its remove button (standalone: the Badge's own rules keep the weight they have), the remove button's icon, the attributes of the size and variant axes, the selectors of each state (a chip takes focus from the arrow keys; the remove button's hover only where a pointer can hover), and the custom-property prefix of the slots. `pnpm generate:design` reads it to write combobox.css.",
   "recipe": "packages/design/components/combobox/recipe.json",
   "native": "combobox.native.css",
   "output": "combobox.css",
-  "root": ".a63-Combobox-chips",
+  "root": ".a63-Combobox-chips.a63-InputGroup",
   "slotPrefix": "--combobox-",
   "parts": {
     "chips": "",
+    "chips-list": " .a63-Combobox-chips-list",
     "input": " .a63-Combobox-chips-input",
     "chip": {
-      "at": ".a63-Combobox-chip"
+      "at": ".a63-Combobox-chip",
+      "slotPrefix": "--badge-"
     },
     "chip-remove": {
       "at": ".a63-Combobox-chip-remove"
@@ -20,19 +22,22 @@
     }
   },
   "axes": {
-    "size": "data-size"
+    "size": "data-size",
+    "variant": "data-variant"
   },
   "states": {
-    "clearable": [":has([data-slot='combobox-clear'])"],
     "hover": [
-      { "part": "chips", "selectors": [":hover"], "media": "(hover: hover) and (pointer: fine)" },
-      { "part": "chip-remove", "selectors": [":hover"], "media": "(hover: hover)" }
+      {
+        "part": "chip-remove",
+        "selectors": [":hover"],
+        "media": "(hover: hover)"
+      }
     ],
     "focus-visible": [
-      { "part": "chips", "selectors": [":has(.a63-Combobox-chips-input:focus-visible)"] },
-      { "part": "chip", "selectors": [":focus-visible"] }
-    ],
-    "invalid": ["[data-invalid]", ":has([aria-invalid='true'])"],
-    "disabled": ["[data-disabled]"]
+      {
+        "part": "chip",
+        "selectors": [":focus-visible"]
+      }
+    ]
   }
 }

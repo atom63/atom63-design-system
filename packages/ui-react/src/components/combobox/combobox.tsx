@@ -1,6 +1,12 @@
 'use client'
 
-import type { ComboboxSize, MenuTone, MenuToneAlias } from '@atom63/ui-foundation'
+import {
+  type ComboboxSize,
+  type InputVariant,
+  inputContract,
+  type MenuTone,
+  type MenuToneAlias,
+} from '@atom63/ui-foundation'
 import { Combobox as ComboboxPrimitive } from '@base-ui/react/combobox'
 import type * as React from 'react'
 
@@ -8,6 +14,7 @@ import { cn } from '../../lib/cn'
 import { menuToneAttribute, resolveMenuTone } from '../../lib/menu-tone'
 import { useUILabels } from '../../labels'
 import { Badge } from '../badge/badge'
+import { InputGroupButton } from '../input/input-group'
 import { usePortalContainer } from '../portal-container'
 import { ScrollArea } from '../scroll-area/scroll-area'
 
@@ -17,11 +24,12 @@ import { ScrollArea } from '../scroll-area/scroll-area'
  * shows the chosen item's label, and with `multiple` the chosen items show as
  * chips in the field.
  *
- * It shares Autocomplete's chrome rather than drawing its own: the field reuses
- * `.a63-Autocomplete-input-group` / `-input` / `-adornment`, the popup is the
- * shared MENU plate (`.a63-Menu-popup`) and rows are `.a63-Menu-item` with the
- * menu's check column (`.a63-Menu-item--indicator`). combobox.css holds only the
- * deltas: the chips frame and the clear button beside the trigger.
+ * It draws no field of its own: the field is Input's InputGroup (`.a63-InputGroup`,
+ * Input's text field, addons and in-field buttons), so Input's recipe draws it in
+ * every size, variant and state, as it does Autocomplete's. The popup is the shared
+ * MENU plate (`.a63-Menu-popup`) and rows are `.a63-Menu-item` with the menu's check
+ * column (`.a63-Menu-item--indicator`). combobox.css holds only the deltas: the
+ * chips frame that grows as chips wrap, its bare text box and the chips.
  */
 
 export const Combobox: typeof ComboboxPrimitive.Root = ComboboxPrimitive.Root
@@ -69,8 +77,16 @@ function CheckIcon() {
 }
 
 function invalidState(invalid: boolean, ariaInvalid: React.AriaAttributes['aria-invalid']) {
-  const isInvalid = invalid || ariaInvalid === true || ariaInvalid === 'true'
-  return { isInvalid, invalidProps: isInvalid ? { 'data-invalid': '' } : null }
+  return invalid || ariaInvalid === true || ariaInvalid === 'true'
+}
+
+/* The group's own marks. Base UI marks the group disabled from the root and invalid from a
+   Field; these add the field's own, set only when true so an absent value never clears Base UI's. */
+function groupMarks(disabled: boolean | undefined, invalid: boolean) {
+  return {
+    ...(disabled ? { 'data-disabled': '' } : null),
+    ...(invalid ? { 'data-invalid': '' } : null),
+  }
 }
 
 /* A press on the frame's own box (the touch strip) moves focus to the text box,
@@ -87,6 +103,12 @@ interface FieldEndProps {
   triggerProps?: ComboboxPrimitive.Trigger.Props
 }
 
+/**
+ * The field's end: the optional clear button, then the trigger, as the group's in-field buttons.
+ * They sit straight in the group, not in an addon: Base UI hides the group's other children from
+ * assistive tech while the list is open, and the clear button, which mounts once there is a
+ * value, must stay reachable.
+ */
 function FieldEnd({ clearProps, showClear, triggerProps }: FieldEndProps) {
   const labels = useUILabels()
   return (
@@ -101,6 +123,9 @@ export interface ComboboxInputProps extends Omit<ComboboxPrimitive.Input.Props, 
   /** Adds a button that empties the value. */
   showClear?: boolean
   size?: ComboboxSize
+  /** Field chrome, as on Input: `default` for a form field, `filled` for a search or filter
+   *  field on a page, `plain` for a field inside a menu, popover or command palette. */
+  variant?: InputVariant
   /** Draws the danger edge and sets `aria-invalid`, as `Input`'s `invalid` does. */
   invalid?: boolean
   ref?: React.Ref<HTMLInputElement>
@@ -108,31 +133,39 @@ export interface ComboboxInputProps extends Omit<ComboboxPrimitive.Input.Props, 
   clearProps?: ComboboxPrimitive.Clear.Props
 }
 
-/** The field for one value: the text box, the chevron trigger and an optional clear button. */
+/**
+ * The field for one value: an InputGroup (Input's field in every size, variant and state) with
+ * the text box, then an optional clear button and the chevron trigger as its in-field buttons.
+ */
 export function ComboboxInput({
   'aria-invalid': ariaInvalid,
   className,
   clearProps,
+  disabled,
   invalid = false,
   showClear = false,
-  size = 'md',
+  size = inputContract.defaultSize,
   triggerProps,
+  variant = inputContract.defaultVariant,
   ...props
 }: ComboboxInputProps): React.ReactElement {
-  const { isInvalid, invalidProps } = invalidState(invalid, ariaInvalid)
+  const isInvalid = invalidState(invalid, ariaInvalid)
   return (
     <ComboboxPrimitive.InputGroup
-      className="a63-Autocomplete-input-group a63-Combobox-input-group"
+      className="a63-InputGroup a63-Combobox-input-group"
       data-size={size}
       data-slot="combobox-input-group"
+      data-variant={variant}
       onMouseDown={focusInput}
-      {...invalidProps}
+      {...groupMarks(disabled, isInvalid)}
     >
       <ComboboxPrimitive.Input
         aria-invalid={isInvalid ? true : ariaInvalid}
-        className={cn('a63-Autocomplete-input', 'a63-Combobox-input', className)}
+        className={cn('a63-Input-field', 'a63-Combobox-input', className)}
         data-slot="combobox-input"
-        {...invalidProps}
+        disabled={disabled}
+        // The field keeps the mark it always carried, for callers that read it.
+        {...(isInvalid ? { 'data-invalid': '' } : null)}
         {...props}
       />
       <FieldEnd clearProps={clearProps} showClear={showClear} triggerProps={triggerProps} />
@@ -144,6 +177,8 @@ export interface ComboboxChipsProps extends ComboboxPrimitive.Chips.Props {
   /** Adds a button that empties every value. */
   showClear?: boolean
   size?: ComboboxSize
+  /** Field chrome, as `ComboboxInput`'s `variant`. */
+  variant?: InputVariant
   /** Draws the danger edge, as `ComboboxInput`'s `invalid` does. Mark the text box with `aria-invalid`. */
   invalid?: boolean
   triggerProps?: ComboboxPrimitive.Trigger.Props
@@ -151,8 +186,9 @@ export interface ComboboxChipsProps extends ComboboxPrimitive.Chips.Props {
 }
 
 /**
- * The field for several values (`<Combobox multiple>`): the chosen values as chips, then the
- * text box (`ComboboxChipsInput`), the chevron trigger and an optional clear button.
+ * The field for several values (`<Combobox multiple>`): an InputGroup, drawn as
+ * `ComboboxInput`'s, that grows as the chosen values wrap; the chips and the text box
+ * (`ComboboxChipsInput`) fill it, then an optional clear button and the chevron trigger.
  */
 export function ComboboxChips({
   children,
@@ -160,18 +196,20 @@ export function ComboboxChips({
   clearProps,
   invalid = false,
   showClear = false,
-  size = 'md',
+  size = inputContract.defaultSize,
   triggerProps,
+  variant = inputContract.defaultVariant,
   ...props
 }: ComboboxChipsProps): React.ReactElement {
   // The frame is the input group, so the list anchors to it and takes its width.
   return (
     <ComboboxPrimitive.InputGroup
-      className={cn('a63-Combobox-chips', className)}
-      data-invalid={invalid ? '' : undefined}
+      className={cn('a63-InputGroup', 'a63-Combobox-chips', className)}
       data-size={size}
       data-slot="combobox-chips"
+      data-variant={variant}
       onMouseDown={focusInput}
+      {...groupMarks(undefined, invalid)}
     >
       <ComboboxPrimitive.Chips className="a63-Combobox-chips-list" {...props}>
         {children}
@@ -240,15 +278,15 @@ export function ComboboxChipRemove({
   )
 }
 
+/** Opens the full list: the group's in-field button (InputGroupButton). */
 export function ComboboxTrigger({
   children,
-  className,
   ...props
 }: ComboboxPrimitive.Trigger.Props): React.ReactElement {
   return (
     <ComboboxPrimitive.Trigger
-      className={cn('a63-Autocomplete-adornment', className)}
       data-slot="combobox-trigger"
+      render={<InputGroupButton size="icon-xs" />}
       {...props}
     >
       {children ?? (
@@ -260,15 +298,15 @@ export function ComboboxTrigger({
   )
 }
 
+/** Empties the value: the group's in-field button (InputGroupButton). */
 export function ComboboxClear({
   children,
-  className,
   ...props
 }: ComboboxPrimitive.Clear.Props): React.ReactElement {
   return (
     <ComboboxPrimitive.Clear
-      className={cn('a63-Autocomplete-adornment', className)}
       data-slot="combobox-clear"
+      render={<InputGroupButton size="icon-xs" />}
       {...props}
     >
       {children ?? <CloseIcon />}

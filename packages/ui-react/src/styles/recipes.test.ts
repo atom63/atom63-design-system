@@ -150,7 +150,6 @@ describe('recipes.css cascade layering', () => {
     })
 
     it.each([
-      'autocomplete',
       'button',
       'button-group',
       'input',
@@ -198,7 +197,7 @@ describe('recipes.css cascade layering', () => {
       expect(recipe).toContain('--a63-control-min-size-xl')
     })
 
-    it.each(['autocomplete', 'input', 'segmented-control', 'select', 'sidebar', 'tabs', 'toggle'])(
+    it.each(['input', 'segmented-control', 'select', 'sidebar', 'tabs', 'toggle'])(
       '%s retains the large size hierarchy',
       name => {
         expect(readRecipe(name)).toContain('--a63-control-min-size-lg')
@@ -434,7 +433,7 @@ describe('recipes.css cascade layering', () => {
       }
     )
 
-    it.each(['autocomplete', 'command', 'input', 'input-otp', 'select', 'textarea'])(
+    it.each(['command', 'input', 'input-otp', 'select', 'textarea'])(
       '%s applies the mobile editable-font floor',
       name => {
         expect(readRecipe(name)).toContain('--a63-editable-font-size-min')

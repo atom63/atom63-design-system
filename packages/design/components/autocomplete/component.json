@@ -7,17 +7,18 @@
     "when": "Use it when typing should filter available values; use Select when scanning the list is enough.",
     "related": ["input", "command", "select"]
   },
+  "composes": "input",
   "anatomy": {
     "root": {
       "role": "The autocomplete: it holds the query, whether the list is open and which suggestion is highlighted.",
       "presence": "always"
     },
     "input-group": {
-      "role": "The field's frame: the text box with its optional icon, clear button and trigger.",
+      "role": "The field: an InputGroup (Input's box in every size and variant) with the text box, an optional icon at its start and the clear and trigger buttons at its end.",
       "presence": "always"
     },
     "input": {
-      "role": "The text box, a combobox that owns the list.",
+      "role": "The text box (Input's field), a combobox that owns the list.",
       "presence": "always"
     },
     "placeholder": {
@@ -25,23 +26,19 @@
       "presence": "optional"
     },
     "start-addon": {
-      "role": "An icon or text at the field's start.",
+      "role": "An icon or text at the field's start, in the group's start addon.",
       "presence": "optional"
     },
     "icon": {
       "role": "A glyph in the field.",
       "presence": "optional"
     },
-    "adornment": {
-      "role": "The frame of the clear and trigger buttons inside the field.",
-      "presence": "optional"
-    },
     "clear": {
-      "role": "A button that empties the query.",
+      "role": "A button that empties the query: the group's in-field button.",
       "presence": "optional"
     },
     "trigger": {
-      "role": "A button that opens the full list.",
+      "role": "A button that opens the full list: the group's in-field button.",
       "presence": "optional"
     },
     "value": {
@@ -127,11 +124,11 @@
         "required": true
       },
       "hover": {
-        "description": "The pointer is over the field, or over the clear or trigger button.",
+        "description": "The pointer is over the field: its border strengthens, as Input's does (Input's recipe draws it); the clear and trigger buttons answer the pointer as Button does.",
         "drawn": "recipe"
       },
       "disabled": {
-        "description": "The field takes no input; drawn quieter.",
+        "description": "The field takes no input; drawn quieter, as a disabled Input.",
         "drawn": "recipe",
         "required": true
       },
@@ -144,11 +141,11 @@
         "drawn": "structure"
       },
       "invalid": {
-        "description": "The value fails the form's rule; the field takes the danger edge.",
+        "description": "The value fails the form's rule; the field takes Input's danger edge.",
         "drawn": "recipe"
       },
       "focus-visible": {
-        "description": "The field has keyboard focus: the focus border and ring.",
+        "description": "The field has focus: Input's focus border and ring.",
         "drawn": "recipe",
         "required": true
       }
@@ -286,6 +283,7 @@
     },
     "contract": {
       "defaultSize": "md",
+      "defaultVariant": "default",
       "sizes": {
         "$ref": "#/lists/sizes"
       },
@@ -294,6 +292,9 @@
       },
       "states": {
         "$ref": "#/lists/states"
+      },
+      "variants": {
+        "$ref": "./input.json#/lists/variants"
       },
       "visualArchetypes": {
         "$ref": "#/lists/visualArchetypes"

@@ -110,7 +110,10 @@
   },
   "files": [
     "generated",
-    "src"
+    "src",
+    "!src/**/*.test.ts",
+    "!src/test",
+    "!src/recipe-cells"
   ],
   "sideEffects": [
     "*.css"

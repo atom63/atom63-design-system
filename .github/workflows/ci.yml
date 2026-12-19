@@ -119,6 +119,7 @@ jobs:
           pnpm check:registry
           pnpm check:generated
           pnpm check:single-source
+          pnpm check:visual-baselines
           pnpm check:completeness
           pnpm --filter @atom63/design test
           pnpm check:agent-index
