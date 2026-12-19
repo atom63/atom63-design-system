@@ -3525,6 +3525,99 @@ const COMPONENTS = {
     },
   },
 
+  'navigation-menu': {
+    contract: 'packages/ui-foundation/contracts/components/navigation-menu.json',
+    markup({ open, disabled, current, motion, on, dir }) {
+      const mark = which => (on === which ? ' data-target=""' : '')
+      const motionAttribute = motion ? ` data-${motion}-style=""` : ''
+      const dirAttribute = dir ? ` dir="${dir}"` : ''
+      return `<div${dirAttribute} style="position:relative;transform:translateZ(0);block-size:360px;inline-size:100%"><nav class="a63-NavigationMenu" data-slot="navigation-menu"><ul class="a63-NavigationMenu-list" data-slot="navigation-menu-list"><li class="a63-NavigationMenu-item" data-slot="navigation-menu-item"><button type="button" class="a63-NavigationMenu-trigger" data-slot="navigation-menu-trigger"${open ? ' data-popup-open=""' : ''}${disabled ? ' data-disabled=""' : ''}${mark('trigger')}>Products<span class="a63-NavigationMenu-trigger-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="m6 9 6 6 6-6"/></svg></span></button></li><li class="a63-NavigationMenu-item" data-slot="navigation-menu-item"><a class="a63-NavigationMenu-link" data-slot="navigation-menu-link" href="#pricing">Pricing</a></li></ul></nav><div class="a63-NavigationMenu-positioner" data-slot="navigation-menu-positioner" style="position:absolute;inset-block-start:48px;inset-inline-start:0"><div class="a63-NavigationMenu-popup" data-slot="navigation-menu-popup"${motionAttribute}><div class="a63-NavigationMenu-viewport" data-slot="navigation-menu-viewport"><div class="a63-NavigationMenu-content" data-slot="navigation-menu-content"${motionAttribute}><a class="a63-NavigationMenu-link" data-slot="navigation-menu-link" href="#docs"${current ? ' data-active=""' : ''}${mark('link')}><svg viewBox="0 0 24 24" width="16" height="16"><circle cx="12" cy="12" r="8"/></svg>Docs</a></div></div></div></div></div>`
+    },
+    parts: [
+      ['.a63-NavigationMenu', null],
+      ['.a63-NavigationMenu-list', null],
+      ['.a63-NavigationMenu-item', null],
+      ['.a63-NavigationMenu-trigger', null],
+      ['.a63-NavigationMenu-trigger-icon', null],
+      ['.a63-NavigationMenu-positioner', null],
+      ['.a63-NavigationMenu-popup', null],
+      ['.a63-NavigationMenu-viewport', null],
+      ['.a63-NavigationMenu-content', null],
+      ['.a63-NavigationMenu-content .a63-NavigationMenu-link', null],
+      ['.a63-NavigationMenu-content .a63-NavigationMenu-link svg', null],
+    ],
+    forced: { hover: ['hover'], 'focus-visible': ['focus', 'focus-visible'] },
+    target: '[data-target]',
+    /**
+     * The title closed, open, disabled, open and disabled; the link plain and current; each
+     * hovered and focused, on the title and on the link; the popup and the panel entering and
+     * leaving; right to left; at a phone, each side of each viewport step and wide; in three
+     * looks, every look at rest; under reduced motion and forced colours.
+     */
+    cases() {
+      const list = []
+      for (const media of VIEWPORTS) {
+        const base = {
+          open: false,
+          disabled: false,
+          current: false,
+          motion: null,
+          on: null,
+          dir: null,
+          media,
+        }
+        for (const open of [false, true])
+          for (const disabled of [false, true])
+            for (const current of [false, true])
+              list.push({ ...base, open, disabled, current, state: 'rest' })
+        for (const on of ['trigger', 'link'])
+          for (const state of ['hover', 'focus-visible'])
+            for (const current of [false, true]) {
+              list.push({ ...base, on, current, state })
+              list.push({ ...base, on, current, open: true, state })
+            }
+        for (const motion of ['starting', 'ending'])
+          list.push({ ...base, open: true, motion, state: 'rest' })
+        list.push({ ...base, open: true, current: true, dir: 'rtl', state: 'rest' })
+      }
+      for (const media of ['reduced-motion', 'forced-colors'])
+        for (const motion of [null, 'ending'])
+          list.push({
+            open: true,
+            disabled: false,
+            current: true,
+            motion,
+            on: null,
+            dir: null,
+            media,
+            state: 'rest',
+          })
+      const looks = [
+        { theme: 'default', mode: 'light', brand: 'blue' },
+        { theme: 'default', mode: 'dark', brand: 'blue' },
+        { theme: 'modern', mode: 'dark', brand: 'blue' },
+      ]
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      for (const theme of THEMES)
+        for (const mode of MODES)
+          out.push({
+            open: true,
+            disabled: false,
+            current: true,
+            motion: null,
+            on: null,
+            dir: null,
+            media: null,
+            state: 'rest',
+            theme,
+            mode,
+            brand: 'blue',
+          })
+      return out
+    },
+  },
+
   drawer: {
     contract: 'packages/ui-foundation/contracts/components/drawer.json',
     markup({ direction, footerVariant, dragging, motion, modal }) {

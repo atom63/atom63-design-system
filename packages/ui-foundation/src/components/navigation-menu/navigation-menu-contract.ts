@@ -11,6 +11,8 @@ export const navigationMenuStates = [
   'disabled',
   'starting',
   'ending',
+  'hover',
+  'focus-visible',
 ] as const
 export const navigationMenuSlots = [
   'navigation-menu',

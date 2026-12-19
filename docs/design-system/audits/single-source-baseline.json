@@ -28,7 +28,6 @@
   "hand-written-stylesheet | packages/mdx/src/styles/base.css | stylesheet": 1,
   "hand-written-stylesheet | packages/mdx/src/styles/index.css | stylesheet": 1,
   "hand-written-stylesheet | packages/ui-react/src/components/marquee/marquee.css | stylesheet": 1,
-  "hand-written-stylesheet | packages/ui-react/src/components/navigation-menu/navigation-menu.css | stylesheet": 1,
   "hand-written-stylesheet | packages/ui-react/src/components/sidebar/sidebar.css | stylesheet": 1,
   "hand-written-stylesheet | packages/ui-react/src/components/text-ticker/text-ticker.css | stylesheet": 1,
   "hand-written-stylesheet | packages/ui-react/src/media/image.css | stylesheet": 1,

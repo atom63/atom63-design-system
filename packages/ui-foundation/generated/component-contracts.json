@@ -2666,7 +2666,16 @@
         "navigation-menu-link",
         "navigation-menu-indicator"
       ],
-      "states": ["closed", "open", "current", "disabled", "starting", "ending"],
+      "states": [
+        "closed",
+        "open",
+        "current",
+        "disabled",
+        "starting",
+        "ending",
+        "hover",
+        "focus-visible"
+      ],
       "stateAliases": { "active": "current" },
       "tokenSlots": [],
       "visualArchetypes": ["trigger", "overlay", "surface"]

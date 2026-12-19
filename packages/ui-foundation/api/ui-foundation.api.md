@@ -4437,7 +4437,7 @@ export interface NavigationMenuContract {
 // @public (undocumented)
 export const navigationMenuContract: {
     slots: readonly ["navigation-menu", "navigation-menu-list", "navigation-menu-item", "navigation-menu-trigger", "navigation-menu-content", "navigation-menu-portal", "navigation-menu-positioner", "navigation-menu-popup", "navigation-menu-viewport", "navigation-menu-link", "navigation-menu-indicator"];
-    states: readonly ["closed", "open", "current", "disabled", "starting", "ending"];
+    states: readonly ["closed", "open", "current", "disabled", "starting", "ending", "hover", "focus-visible"];
     visualArchetypes: readonly ["trigger", "overlay", "surface"];
 };
 
@@ -4459,7 +4459,7 @@ export const navigationMenuStateAliases: {
 };
 
 // @public (undocumented)
-export const navigationMenuStates: readonly ["closed", "open", "current", "disabled", "starting", "ending"];
+export const navigationMenuStates: readonly ["closed", "open", "current", "disabled", "starting", "ending", "hover", "focus-visible"];
 
 // @public (undocumented)
 export type NavigationMenuVisualArchetype = (typeof navigationMenuVisualArchetypes)[number];

@@ -319,6 +319,10 @@
           "file": "packages/styles/src/recipe-cells/scrollable-list.browser.test.ts",
           "name": "ScrollableList golden cells match Chromium"
         },
+        "navigation-menu": {
+          "file": "packages/styles/src/recipe-cells/navigation-menu.browser.test.ts",
+          "name": "NavigationMenu golden cells match Chromium"
+        },
         "sheet": {
           "file": "packages/styles/src/recipe-cells/sheet.browser.test.ts",
           "name": "Sheet golden cells match Chromium"

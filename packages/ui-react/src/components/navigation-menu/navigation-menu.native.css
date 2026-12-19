@@ -1,0 +1,261 @@
+/*
+ * NavigationMenu: the layout and motion its recipe
+ * (packages/design/components/navigation-menu/recipe.json) does not draw. A horizontal navigation
+ * bar whose items reveal a shared, animated content panel (Base UI NavigationMenu). The popup's
+ * width and height morph between items through Base UI's --popup-width and --popup-height; the
+ * positioner stacks at --z-layer-menu.
+ */
+
+.a63-NavigationMenu {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  width: 100%;
+  max-width: max-content;
+  font-family: var(--a63-control-font-family);
+}
+
+.a63-NavigationMenu-list {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: none;
+  touch-action: pan-x;
+}
+.a63-NavigationMenu-list::-webkit-scrollbar {
+  display: none;
+}
+
+/* Touch floor: the list scrolls (overflow-x), which clips each trigger's touch
+   target at the list's edge. Pad the scroll box by the shortfall between the
+   target and the trigger, and take the same space back with a negative margin,
+   so layout does not move (ButtonGroup does the same). The padding takes no
+   presses; only the items do. On a fine pointer the pad is zero. */
+.a63-NavigationMenu-list {
+  --navigation-menu-touch-pad: max(
+    0px,
+    calc(
+      (
+          var(--a63-control-min-target) -
+            max(
+              calc(var(--a63-control-height-sm) * var(--a63-density-scale, 1)),
+              var(--a63-control-min-size)
+            )
+        ) /
+        2
+    )
+  );
+
+  padding-block: var(--navigation-menu-touch-pad);
+  margin-block: calc(-1 * var(--navigation-menu-touch-pad));
+  pointer-events: none;
+}
+.a63-NavigationMenu-list > * {
+  pointer-events: auto;
+}
+
+.a63-NavigationMenu-item {
+  position: relative;
+}
+
+/* ── Trigger ───────────────────────────────────────────────────────────── */
+
+.a63-NavigationMenu-trigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: max-content;
+  border: 0;
+  font-family: inherit;
+  white-space: nowrap;
+  appearance: none;
+  cursor: pointer;
+  outline: none;
+  transition:
+    background-color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
+    color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+}
+
+/* Touch target: a 44px press centred on the trigger, as Button does. */
+.a63-NavigationMenu-trigger::before {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  min-width: var(--a63-control-min-target);
+  min-height: var(--a63-control-min-target);
+  translate: -50% -50%;
+}
+
+.a63-NavigationMenu-trigger[data-disabled] {
+  pointer-events: none;
+}
+
+.a63-NavigationMenu-trigger-icon {
+  position: relative;
+  top: 1px;
+  flex-shrink: 0;
+  transition: rotate var(--a63-motion-duration-normal) var(--a63-motion-ease-emphasized, ease);
+}
+
+/* ── Content (per-item slice inside the shared viewport) ───────────────── */
+
+.a63-NavigationMenu-content {
+  width: auto;
+  height: 100%;
+  transition:
+    opacity var(--a63-motion-duration-normal) var(--a63-motion-ease-emphasized),
+    transform var(--a63-motion-duration-normal) var(--a63-motion-ease-emphasized);
+}
+
+.a63-NavigationMenu-content[data-starting-style][data-activation-direction='left'] {
+  transform: translateX(-50%);
+}
+.a63-NavigationMenu-content[data-starting-style][data-activation-direction='right'] {
+  transform: translateX(50%);
+}
+.a63-NavigationMenu-content[data-ending-style][data-activation-direction='left'] {
+  transform: translateX(50%);
+}
+.a63-NavigationMenu-content[data-ending-style][data-activation-direction='right'] {
+  transform: translateX(-50%);
+}
+
+/* ── Positioner + shared popup ─────────────────────────────────────────── */
+
+.a63-NavigationMenu-positioner {
+  isolation: isolate;
+  z-index: var(--z-layer-menu, 960);
+  width: var(--positioner-width);
+  height: var(--positioner-height);
+  max-width: var(--available-width);
+  transition:
+    top var(--a63-motion-duration-normal) var(--a63-motion-ease-emphasized),
+    left var(--a63-motion-duration-normal) var(--a63-motion-ease-emphasized),
+    right var(--a63-motion-duration-normal) var(--a63-motion-ease-emphasized),
+    bottom var(--a63-motion-duration-normal) var(--a63-motion-ease-emphasized);
+}
+.a63-NavigationMenu-positioner[data-instant] {
+  transition: none;
+}
+
+.a63-NavigationMenu-popup {
+  position: relative;
+  width: var(--popup-width);
+  height: var(--popup-height);
+  max-width: calc(
+    100dvw - var(--a63-safe-area-left, 0px) - var(--a63-safe-area-right, 0px) - 2 *
+      var(--a63-space-4)
+  );
+  max-height: min(var(--available-height), calc(var(--a63-viewport-height, 100vh) * 0.72));
+  transform-origin: var(--transform-origin);
+  outline: none;
+  transition:
+    opacity var(--a63-motion-duration-normal) var(--a63-motion-ease-emphasized),
+    transform var(--a63-motion-duration-normal) var(--a63-motion-ease-emphasized),
+    width var(--a63-motion-duration-normal) var(--a63-motion-ease-emphasized),
+    height var(--a63-motion-duration-normal) var(--a63-motion-ease-emphasized);
+}
+
+.a63-NavigationMenu-popup[data-starting-style],
+.a63-NavigationMenu-popup[data-ending-style] {
+  transform: scale(0.96);
+}
+
+.a63-NavigationMenu-viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+@media (width < 40rem) {
+  .a63-NavigationMenu-viewport {
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+/* ── Link ──────────────────────────────────────────────────────────────── */
+
+.a63-NavigationMenu-link {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  outline: none;
+  transition:
+    background-color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
+    color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+}
+
+.a63-NavigationMenu-link svg {
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+}
+
+/* ── Indicator (arrow) ─────────────────────────────────────────────────── */
+
+.a63-NavigationMenu-indicator {
+  top: 100%;
+  z-index: var(--z-layer-raised, 1);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 0.375rem;
+  overflow: hidden;
+  transition: opacity var(--a63-motion-duration-fast) var(--a63-control-feedback-ease);
+}
+.a63-NavigationMenu-indicator[data-state='hidden'] {
+  opacity: 0;
+}
+.a63-NavigationMenu-indicator[data-state='visible'] {
+  opacity: 1;
+}
+
+.a63-NavigationMenu-indicator-arrow {
+  position: relative;
+  top: 60%;
+  width: 0.5rem;
+  height: 0.5rem;
+  rotate: 45deg;
+  /* craft-allow: physical-properties — the corner that becomes the arrow tip after the rotation */
+  border-top-left-radius: var(--radius-xs);
+  background: var(--a63-border-subtle);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a63-NavigationMenu-trigger,
+  .a63-NavigationMenu-trigger-icon,
+  .a63-NavigationMenu-content,
+  .a63-NavigationMenu-positioner,
+  .a63-NavigationMenu-popup,
+  .a63-NavigationMenu-link,
+  .a63-NavigationMenu-indicator {
+    transition: none;
+  }
+}
+
+/* @recipe: the generated recipe rules go here. */
+
+/* Forced colors (Windows High Contrast): the open trigger and the current link
+   take the system selection colours; focus keeps its outline. After the recipe,
+   whose fills it replaces. */
+@media (forced-colors: active) {
+  .a63-NavigationMenu-trigger[data-popup-open],
+  .a63-NavigationMenu-link[data-active] {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+}
