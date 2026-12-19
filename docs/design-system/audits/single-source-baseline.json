@@ -27,7 +27,6 @@
   "hand-written-stylesheet | packages/mdx/src/primitives/motion-tokens.css | stylesheet": 1,
   "hand-written-stylesheet | packages/mdx/src/styles/base.css | stylesheet": 1,
   "hand-written-stylesheet | packages/mdx/src/styles/index.css | stylesheet": 1,
-  "hand-written-stylesheet | packages/ui-react/src/components/marquee/marquee.css | stylesheet": 1,
   "hand-written-stylesheet | packages/ui-react/src/components/text-ticker/text-ticker.css | stylesheet": 1,
   "hand-written-stylesheet | packages/ui-react/src/media/image.css | stylesheet": 1,
   "hand-written-stylesheet | packages/ui-react/src/media/media-lightbox/media-lightbox.css | stylesheet": 1,

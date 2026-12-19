@@ -1824,6 +1824,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/marquee.browser.test.ts › Marquee golden cells match Chromium"
+        },
         "outcomes": {
           "loops-its-tracks": "tested",
           "pauses-on-hover-and-focus": "tested",
@@ -1834,6 +1838,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "loops-its-tracks": "untested",
           "pauses-on-hover-and-focus": "untested",

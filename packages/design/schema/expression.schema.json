@@ -111,7 +111,8 @@
             "grab",
             "grabbing",
             "default",
-            "round"
+            "round",
+            "paused"
           ]
         }
       }
