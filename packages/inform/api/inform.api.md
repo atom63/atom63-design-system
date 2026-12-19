@@ -88,7 +88,7 @@ export type InformDismissMode = 'none' | 'session' | 'persistent';
 export type InformMessage = {
     id: string;
     surface: InformSurface;
-    severity: InformSeverity;
+    severity: InformSeverityInput;
     priority: number;
     content: InformContent | ((ctx: InformContext) => InformContent);
     dismiss: InformDismissMode;
@@ -113,7 +113,13 @@ export type InformResolution = {
 };
 
 // @public (undocumented)
-export type InformSeverity = 'info' | 'success' | 'warning' | 'danger';
+export type InformSeverity = 'info' | 'success' | 'warning' | 'error';
+
+// @public
+export function informSeverity(severity: InformSeverityInput): InformSeverity;
+
+// @public
+export type InformSeverityInput = InformSeverity | 'danger';
 
 // @public (undocumented)
 export type InformStore = {

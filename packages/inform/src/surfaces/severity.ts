@@ -9,12 +9,12 @@ export const SEVERITY_BORDER_CLASS: Record<InformSeverity, string> = {
   info: 'a63-Inform-border-info',
   success: 'a63-Inform-border-success',
   warning: 'a63-Inform-border-warning',
-  danger: 'a63-Inform-border-danger',
+  error: 'a63-Inform-border-error',
 }
 
 export const SEVERITY_TEXT_CLASS: Record<InformSeverity, string> = {
   info: 'a63-Inform-text-info',
   success: 'a63-Inform-text-success',
   warning: 'a63-Inform-text-warning',
-  danger: 'a63-Inform-text-danger',
+  error: 'a63-Inform-text-error',
 }

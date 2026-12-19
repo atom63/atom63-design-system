@@ -1,13 +1,13 @@
 import type { ReactNode } from 'react'
 
-import type { InformAction, InformSeverity } from '../core/types'
+import type { InformAction, InformSeverityInput } from '../core/types'
 
 /**
  * Every surface is controlled: it renders what it is given and reports intent
  * upward. The runtime is one consumer of these components, not their owner.
  */
 export type InformSurfaceProps = {
-  severity?: InformSeverity
+  severity?: InformSeverityInput
   /**
    * Decorative leading glyph, rendered in a fixed-size slot so the message
    * block does not shift with the icon's intrinsic size.

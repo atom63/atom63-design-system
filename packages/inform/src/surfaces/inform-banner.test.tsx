@@ -138,15 +138,23 @@ describe('InformBanner', () => {
    * must not add a second announcement to the surface's role="status".
    */
   it('hides the default glyph from assistive technology', () => {
-    render(<InformBanner body="Body" severity="danger" />)
+    render(<InformBanner body="Body" severity="error" />)
 
     const svg = screen.getByRole('status').querySelector('[data-slot="inform-icon"] svg')
     expect(svg).toHaveAttribute('aria-hidden')
   })
 
+  it('reads the deprecated danger severity as error', () => {
+    render(<InformBanner body="Body" severity="danger" />)
+
+    const banner = screen.getByRole('status')
+    expect(banner).toHaveAttribute('data-severity', 'error')
+    expect(banner).toHaveClass('a63-Inform-border-error')
+  })
+
   it('gives each severity a distinct default glyph', () => {
     const shapes = new Set<string>()
-    for (const severity of ['info', 'success', 'warning', 'danger'] as const) {
+    for (const severity of ['info', 'success', 'warning', 'error'] as const) {
       const view = render(<InformBanner body="Body" severity={severity} />)
       const svg = view.container.querySelector('[data-slot="inform-icon"] svg')
       shapes.add(svg?.innerHTML ?? '')

@@ -12,6 +12,7 @@ import type { BubbleSize } from './place-bubble'
 import { SEVERITY_TEXT_CLASS } from './severity'
 import type { InformSurfaceProps } from './types'
 import { useAnchorRect, useViewportSize } from './use-anchor-rect'
+import { informSeverity } from '../core/types'
 
 export type InformSpotlightProps = InformSurfaceProps & {
   open: boolean
@@ -74,9 +75,10 @@ export function InformSpotlight({
   icon,
   onDismiss,
   open,
-  severity = 'info',
+  severity: severityInput = 'info',
   title,
 }: InformSpotlightProps): ReactElement | null {
+  const severity = informSeverity(severityInput)
   const resolvedIcon = resolveInformIcon(icon, severity)
   const rect = useAnchorRect(anchor, open)
   const viewport = useViewportSize(open)

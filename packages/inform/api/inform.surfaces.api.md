@@ -96,7 +96,7 @@ export type InformSpotlightProps = InformSurfaceProps & {
 
 // @public
 export type InformSurfaceProps = {
-    severity?: InformSeverity;
+    severity?: InformSeverityInput;
     icon?: ReactNode;
     media?: ReactNode;
     title?: ReactNode;
@@ -117,6 +117,8 @@ export type InformThumbnailProps = {
     className?: string;
 };
 
+// Warning: (ae-forgotten-export) The symbol "InformSeverity" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export const SEVERITY_BORDER_CLASS: Record<InformSeverity, string>;
 
@@ -132,7 +134,7 @@ export function useAnchorRect(anchor: string, active: boolean): AnchorRect | nul
 // Warnings were encountered during analysis:
 //
 // dist/surfaces/index.d.ts:66:5 - (ae-forgotten-export) The symbol "InformAction" needs to be exported by the entry point index.d.ts
-// dist/surfaces/index.d.ts:76:5 - (ae-forgotten-export) The symbol "InformSeverity" needs to be exported by the entry point index.d.ts
+// dist/surfaces/index.d.ts:76:5 - (ae-forgotten-export) The symbol "InformSeverityInput" needs to be exported by the entry point index.d.ts
 
 // (No @packageDocumentation comment for this package)
 
