@@ -90,6 +90,8 @@ function OpenMenuCell({ portalContainer }: { portalContainer: RefObject<HTMLDivE
   )
 }
 
+/* Opened: the check and radio columns and the submenu chevron, which a closed
+   trigger never shows. */
 export const WithSubAndCheckables: Story = {
   render: () => (
     <ContextMenu>
@@ -116,6 +118,26 @@ export const WithSubAndCheckables: Story = {
       </ContextMenuContent>
     </ContextMenu>
   ),
+  play: async ({ canvasElement }) => {
+    const wait = () => new Promise(resolve => setTimeout(resolve, 20))
+    const trigger = canvasElement.querySelector<HTMLElement>('[data-slot="context-menu-trigger"]')
+    if (!trigger) throw new Error('No trigger')
+    const box = trigger.getBoundingClientRect()
+    trigger.dispatchEvent(
+      new MouseEvent('contextmenu', {
+        bubbles: true,
+        cancelable: true,
+        clientX: box.left + 24,
+        clientY: box.top + 24,
+      })
+    )
+    for (let attempt = 0; attempt < 50; attempt += 1) {
+      const popup = document.querySelector<HTMLElement>('[data-slot="context-menu-content"]')
+      if (popup && popup.getBoundingClientRect().width > 0) return
+      await wait()
+    }
+    throw new Error('The menu did not open')
+  },
 }
 
 /*

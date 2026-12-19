@@ -95,7 +95,14 @@ export default defineConfig({
       },
       {
         extends: true,
-        plugins: [storybookTest({ configDir: path.join(dirname, '.storybook') })],
+        plugins: [
+          storybookTest({
+            configDir: path.join(dirname, '.storybook'),
+            // A story tagged `no-visual` holds no baseline: its capture would be another
+            // story's pixels (see README, "One baseline per picture").
+            tags: { exclude: ['no-visual'] },
+          }),
+        ],
         test: {
           name: 'visual',
           setupFiles: ['./.storybook/visual.setup.ts'],
