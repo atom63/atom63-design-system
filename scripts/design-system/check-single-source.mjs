@@ -48,6 +48,13 @@ const componentPackages = [
   'ui-react',
   'widgets',
 ].map(name => `packages/${name}/src/`)
+/**
+ * Packages that compose the system rather than draw it: the page templates and blocks people copy
+ * into an app (`atom63 copy`). Like an app, they lay out components with the Tailwind theme's
+ * utilities, which resolve to tokens; their looks are the components' own. So `utility-look` and
+ * `inline-look` skip them, and their stylesheets and motion are still checked.
+ */
+const composingPackages = ['templates'].map(name => `packages/${name}/src/`)
 /** Every stylesheet that can define a token: the component packages, @atom63/styles, the docs. */
 const tokenRoots = [...componentPackages, `${stylesSrcDir}/`, 'apps/docs/src/']
 
@@ -85,8 +92,10 @@ for (const file of tracked) {
       violations.push({ file, rule: 'hand-written-stylesheet', match: 'stylesheet', line: 1 })
   } else if (inComponents) {
     for (const found of motionLiterals(text)) violations.push({ file, ...found })
-    for (const found of utilityLooks(text)) violations.push({ file, ...found })
-    for (const found of inlineLooks(text)) violations.push({ file, ...found })
+    if (!under(file, composingPackages)) {
+      for (const found of utilityLooks(text)) violations.push({ file, ...found })
+      for (const found of inlineLooks(text)) violations.push({ file, ...found })
+    }
   }
 }
 

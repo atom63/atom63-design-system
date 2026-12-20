@@ -146,6 +146,10 @@ nowhere else (ADR 0010). It fails on four kinds of hand-written value:
   literal in an inline `style={{ … }}`. Keep `style` for values read at run time (a measured size,
   a prop published as a custom property); move a fixed value into the recipe.
 
+`utility-look` and `inline-look` skip `packages/templates`: page templates and blocks compose the
+system, as an app does, with the Tailwind theme's utilities, and are copied into apps that have no
+recipes. Their components carry the looks.
+
 Findings that predate the gate are listed in `docs/design-system/audits/single-source-baseline.json`
 and may only shrink: a migration runs `pnpm check:single-source --write` and commits the smaller
 file. A new file has no entry, so a new component starts from a recipe.
