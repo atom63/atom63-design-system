@@ -2651,6 +2651,37 @@
         }
       }
     },
+    "mdx-prose": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/mdx-prose.browser.test.ts › MdxProse golden cells match Chromium"
+        },
+        "outcomes": {
+          "paragraph-hooks": "tested",
+          "heading-hooks": "tested",
+          "list-hooks": "tested",
+          "inline-hooks": "tested",
+          "opts-out": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing"
+        },
+        "outcomes": {
+          "paragraph-hooks": "untested",
+          "heading-hooks": "untested",
+          "list-hooks": "untested",
+          "inline-hooks": "untested",
+          "opts-out": "untested"
+        }
+      }
+    },
     "mdx-resource-list": {
       "react": {
         "role": "product",

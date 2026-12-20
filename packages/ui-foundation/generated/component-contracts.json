@@ -2814,6 +2814,17 @@
       "tokenSlots": [],
       "visualArchetypes": []
     },
+    "mdx-prose": {
+      "source": "packages/ui-foundation/contracts/components/mdx-prose.json",
+      "exportName": "mdxProseContract",
+      "maturity": "stable",
+      "description": "MDX prose: the headings, body text, lists, quotes, code and inline elements of an MDX article.",
+      "axes": [],
+      "slots": ["mdx"],
+      "states": ["hover", "rest"],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
     "mdx-resource-list": {
       "source": "packages/ui-foundation/contracts/components/mdx-resource-list.json",
       "exportName": "mdxResourceListContract",

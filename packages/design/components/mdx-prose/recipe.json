@@ -1,0 +1,1067 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "mdx-prose",
+  "description": "How MDX prose reads: the text an article is written in, element by element. The article is primary text with a 42rem text measure and a 72rem wide measure; body text (paragraphs and list items) is secondary at the base size with a relaxed 1.625 leading, paragraphs space-4 apart; headings are primary and semibold, tight from h1 to h4, from 4xl down to sm, one step larger from the sm viewport for h1 to h3, with a section gap above (ten units for h1 and h2, eight for h3, six below) and six space units of scroll margin; a heading, paragraph or lead that opens its container has no gap above it and a closing paragraph none below. Links are underlined 2px at a 4px offset in a faint ink that strengthens under a pointer; inline code is a quiet muted chip with a hairline; a code block is a bordered panel; a quote is a muted plate with a 4px start rule; lists indent space-4 with items space-2 apart; the rule is a hairline with eight units of space (ten from the sm viewport); keyboard keys, samples and outputs are small mono chips. The web renderer prints it as the rules of mdx-prose.css; each part is a class hook that the MDX components map puts on the element it renders.",
+  "axes": [],
+  "rules": [
+    {
+      "description": "The article: primary text, with its text and wide measures.",
+      "when": {},
+      "slots": {
+        "measure": {
+          "dim": [42, "rem"]
+        },
+        "measure-wide": {
+          "dim": [72, "rem"]
+        }
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "Body text (paragraphs and list items): secondary at the base size with a relaxed leading.",
+      "part": "body",
+      "when": {},
+      "properties": {
+        "font-size": {
+          "var": "--typography-base-font-size"
+        },
+        "line-height": 1.625,
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "Paragraphs sit space-4 apart.",
+      "part": "paragraph",
+      "when": {},
+      "properties": {
+        "margin-block-start": {
+          "var": "--a63-space-4"
+        }
+      }
+    },
+    {
+      "description": "A lead paragraph: secondary at the lg size with a relaxed leading, space-4 above.",
+      "part": "lead",
+      "when": {},
+      "properties": {
+        "font-size": {
+          "var": "--typography-lg-font-size"
+        },
+        "line-height": 1.625,
+        "margin-block-start": {
+          "var": "--a63-space-4"
+        },
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "Small print: secondary at the sm size with a relaxed leading.",
+      "part": "small",
+      "when": {},
+      "properties": {
+        "font-size": {
+          "var": "--typography-sm-font-size"
+        },
+        "line-height": 1.625,
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "Secondary text anywhere in the article.",
+      "part": "text-secondary",
+      "when": {},
+      "properties": {
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "Every heading: semibold, with six space units of scroll margin so a jump to it clears a sticky header.",
+      "part": "heading",
+      "when": {},
+      "properties": {
+        "font-weight": 600,
+        "scroll-margin-block-start": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              24
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "h1: 4xl, tight, ten units above.",
+      "part": "h1",
+      "when": {},
+      "properties": {
+        "font-size": {
+          "var": "--typography-4xl-font-size"
+        },
+        "line-height": {
+          "var": "--typography-4xl-line-height"
+        },
+        "letter-spacing": {
+          "dim": [-0.025, "em"]
+        },
+        "margin-block-start": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              10
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "h2: 2xl, tight, ten units above.",
+      "part": "h2",
+      "when": {},
+      "properties": {
+        "font-size": {
+          "var": "--typography-2xl-font-size"
+        },
+        "line-height": {
+          "var": "--typography-2xl-line-height"
+        },
+        "letter-spacing": {
+          "dim": [-0.025, "em"]
+        },
+        "margin-block-start": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              10
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "h3: xl, tight, eight units above.",
+      "part": "h3",
+      "when": {},
+      "properties": {
+        "font-size": {
+          "var": "--typography-xl-font-size"
+        },
+        "line-height": {
+          "var": "--typography-xl-line-height"
+        },
+        "letter-spacing": {
+          "dim": [-0.025, "em"]
+        },
+        "margin-block-start": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              8
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "h4: lg, tight, space-6 above.",
+      "part": "h4",
+      "when": {},
+      "properties": {
+        "font-size": {
+          "var": "--typography-lg-font-size"
+        },
+        "line-height": {
+          "var": "--typography-lg-line-height"
+        },
+        "letter-spacing": {
+          "dim": [-0.025, "em"]
+        },
+        "margin-block-start": {
+          "var": "--a63-space-6"
+        }
+      }
+    },
+    {
+      "description": "h5: the base size, space-6 above.",
+      "part": "h5",
+      "when": {},
+      "properties": {
+        "font-size": {
+          "var": "--typography-base-font-size"
+        },
+        "line-height": {
+          "var": "--typography-base-line-height"
+        },
+        "margin-block-start": {
+          "var": "--a63-space-6"
+        }
+      }
+    },
+    {
+      "description": "h6: sm and secondary, space-6 above.",
+      "part": "h6",
+      "when": {},
+      "properties": {
+        "font-size": {
+          "var": "--typography-sm-font-size"
+        },
+        "line-height": {
+          "var": "--typography-sm-line-height"
+        },
+        "margin-block-start": {
+          "var": "--a63-space-6"
+        },
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "From the sm viewport h1 steps up to 5xl.",
+      "part": "h1",
+      "when": {
+        "viewport": "sm"
+      },
+      "properties": {
+        "font-size": {
+          "var": "--typography-5xl-font-size"
+        },
+        "line-height": {
+          "var": "--typography-5xl-line-height"
+        }
+      }
+    },
+    {
+      "description": "From the sm viewport h2 steps up to 3xl.",
+      "part": "h2",
+      "when": {
+        "viewport": "sm"
+      },
+      "properties": {
+        "font-size": {
+          "var": "--typography-3xl-font-size"
+        },
+        "line-height": {
+          "var": "--typography-3xl-line-height"
+        }
+      }
+    },
+    {
+      "description": "From the sm viewport h3 steps up to 2xl.",
+      "part": "h3",
+      "when": {
+        "viewport": "sm"
+      },
+      "properties": {
+        "font-size": {
+          "var": "--typography-2xl-font-size"
+        },
+        "line-height": {
+          "var": "--typography-2xl-line-height"
+        }
+      }
+    },
+    {
+      "description": "A heading, paragraph or lead that opens its container has no gap above it.",
+      "part": "flow-first",
+      "when": {},
+      "properties": {
+        "margin-block-start": 0
+      }
+    },
+    {
+      "description": "A paragraph that closes its container has no gap below it.",
+      "part": "flow-last",
+      "when": {},
+      "properties": {
+        "margin-block-end": 0
+      }
+    },
+    {
+      "description": "A link: regular weight, underlined 2px at a 4px offset in a faint ink.",
+      "part": "link",
+      "when": {},
+      "properties": {
+        "font-weight": 400,
+        "text-decoration-line": {
+          "keyword": "underline"
+        },
+        "text-decoration-thickness": {
+          "dim": [2, "px"]
+        },
+        "text-underline-offset": {
+          "dim": [4, "px"]
+        },
+        "text-decoration-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-text-primary"
+                },
+                "weight": {
+                  "var": "--a63-mix-ink-faint"
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "Under a pointer the underline strengthens.",
+      "part": "link",
+      "when": {
+        "state": "hover"
+      },
+      "properties": {
+        "text-decoration-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-text-primary"
+                },
+                "weight": {
+                  "var": "--a63-mix-ink-soft"
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "Any link in a paragraph or a list is underlined at a 4px offset, a raw one too.",
+      "part": "inline-link",
+      "when": {},
+      "properties": {
+        "text-decoration-line": {
+          "keyword": "underline"
+        },
+        "text-underline-offset": {
+          "dim": [4, "px"]
+        }
+      }
+    },
+    {
+      "description": "Strong text: semibold and primary.",
+      "part": "strong",
+      "when": {},
+      "properties": {
+        "font-weight": 600,
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "Emphasis: italic.",
+      "part": "emphasis",
+      "when": {},
+      "properties": {
+        "font-style": {
+          "keyword": "italic"
+        }
+      }
+    },
+    {
+      "description": "Deleted text: struck through, secondary.",
+      "part": "deleted",
+      "when": {},
+      "properties": {
+        "text-decoration-line": {
+          "keyword": "line-through"
+        },
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "Inserted text: underlined in a strong success tone.",
+      "part": "inserted",
+      "when": {},
+      "properties": {
+        "text-decoration-line": {
+          "keyword": "underline"
+        },
+        "text-decoration-color": {
+          "mix": {
+            "space": "oklch",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-status-success"
+                },
+                "weight": {
+                  "var": "--a63-mix-tone-strong"
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "Inline code: a small mono chip, medium weight, snug, on a quiet muted fill with a hairline, in primary text.",
+      "part": "inline-code",
+      "when": {},
+      "properties": {
+        "padding-inline": {
+          "var": "--a63-space-1"
+        },
+        "padding-block": {
+          "var": "--a63-space-0_5"
+        },
+        "font-family": {
+          "var": "--font-family-mono"
+        },
+        "font-size": {
+          "var": "--typography-xs-font-size"
+        },
+        "line-height": 1.375,
+        "font-weight": {
+          "var": "--font-weight-medium"
+        },
+        "border-radius": {
+          "var": "--radius-sm"
+        },
+        "background-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-surface-muted"
+                },
+                "weight": {
+                  "var": "--a63-mix-fill-quiet"
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        },
+        "color": {
+          "var": "--a63-text-primary"
+        },
+        "box-shadow": {
+          "shadow": {
+            "inset": true,
+            "x": 0,
+            "y": 0,
+            "blur": 0,
+            "spread": {
+              "dim": [0.5, "px"]
+            },
+            "color": {
+              "var": "--a63-surface-control-hover"
+            }
+          }
+        }
+      }
+    },
+    {
+      "description": "A code block: a bordered panel, space-4 in, at the sm size with a relaxed leading.",
+      "part": "code-block",
+      "when": {},
+      "properties": {
+        "overflow-x": {
+          "keyword": "auto"
+        },
+        "padding": {
+          "var": "--a63-space-4"
+        },
+        "font-size": {
+          "var": "--typography-sm-font-size"
+        },
+        "line-height": 1.625,
+        "border-radius": {
+          "var": "--radius-lg"
+        },
+        "border-width": {
+          "dim": [1, "px"]
+        },
+        "border-style": {
+          "keyword": "solid"
+        },
+        "border-color": {
+          "var": "--a63-border-subtle"
+        },
+        "background-color": {
+          "var": "--a63-surface-panel"
+        }
+      }
+    },
+    {
+      "description": "Code inside a code block drops the inline chip: no fill, edge or padding, regular weight at the sm size.",
+      "part": "code-block-code",
+      "when": {},
+      "properties": {
+        "background-color": {
+          "keyword": "transparent"
+        },
+        "border-width": 0,
+        "padding": 0,
+        "font-weight": 400,
+        "font-size": {
+          "var": "--typography-sm-font-size"
+        },
+        "line-height": 1.625,
+        "box-shadow": {
+          "keyword": "none"
+        }
+      }
+    },
+    {
+      "description": "The code element of a code block: mono, regular weight, at the sm size with a relaxed leading.",
+      "part": "block-code",
+      "when": {},
+      "properties": {
+        "font-family": {
+          "var": "--font-family-mono"
+        },
+        "font-size": {
+          "var": "--typography-sm-font-size"
+        },
+        "line-height": 1.625,
+        "font-weight": 400
+      }
+    },
+    {
+      "description": "A quote: an italic muted plate, space-6 above, with a 4px start rule and rounded end corners.",
+      "part": "quote",
+      "when": {},
+      "properties": {
+        "margin-block-start": {
+          "var": "--a63-space-6"
+        },
+        "padding-inline": {
+          "var": "--a63-space-4"
+        },
+        "padding-block": {
+          "var": "--a63-space-3"
+        },
+        "font-size": {
+          "var": "--typography-base-font-size"
+        },
+        "line-height": {
+          "var": "--typography-base-line-height"
+        },
+        "font-style": {
+          "keyword": "italic"
+        },
+        "border-start-end-radius": {
+          "var": "--radius-sm"
+        },
+        "border-end-end-radius": {
+          "var": "--radius-sm"
+        },
+        "border-inline-start-width": {
+          "dim": [4, "px"]
+        },
+        "border-inline-start-style": {
+          "keyword": "solid"
+        },
+        "border-inline-start-color": {
+          "var": "--a63-border-subtle"
+        },
+        "background-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-surface-muted"
+                },
+                "weight": {
+                  "var": "--a63-mix-fill-quiet"
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        },
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "Paragraphs in a quote sit space-2 apart.",
+      "part": "quote-paragraph",
+      "when": {},
+      "properties": {
+        "margin-block-start": {
+          "var": "--a63-space-2"
+        }
+      }
+    },
+    {
+      "description": "The quote’s first paragraph has no gap above it.",
+      "part": "quote-paragraph-first",
+      "when": {},
+      "properties": {
+        "margin-block-start": 0
+      }
+    },
+    {
+      "description": "A list: space-4 above, indented space-4.",
+      "part": "list",
+      "when": {},
+      "properties": {
+        "margin-block-start": {
+          "var": "--a63-space-4"
+        },
+        "padding-inline-start": {
+          "var": "--a63-space-4"
+        }
+      }
+    },
+    {
+      "description": "A bulleted list uses discs.",
+      "part": "bullet-list",
+      "when": {},
+      "properties": {
+        "list-style-type": {
+          "keyword": "disc"
+        }
+      }
+    },
+    {
+      "description": "A numbered list uses decimals.",
+      "part": "numbered-list",
+      "when": {},
+      "properties": {
+        "list-style-type": {
+          "keyword": "decimal"
+        }
+      }
+    },
+    {
+      "description": "A list inside a list sits closer, space-2 below its item’s text.",
+      "part": "nested-list",
+      "when": {},
+      "properties": {
+        "margin-block-start": {
+          "var": "--a63-space-2"
+        }
+      }
+    },
+    {
+      "description": "List items sit space-2 apart.",
+      "part": "list-item-gap",
+      "when": {},
+      "properties": {
+        "margin-block-end": {
+          "var": "--a63-space-2"
+        }
+      }
+    },
+    {
+      "description": "The rule: a hairline with eight units of space above and below.",
+      "part": "rule",
+      "when": {},
+      "properties": {
+        "margin-block": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              8
+            ]
+          }
+        },
+        "border-block-start-width": {
+          "dim": [1, "px"]
+        },
+        "border-block-start-style": {
+          "keyword": "solid"
+        },
+        "border-block-start-color": {
+          "var": "--a63-border-subtle"
+        }
+      }
+    },
+    {
+      "description": "From the sm viewport the rule takes ten units.",
+      "part": "rule",
+      "when": {
+        "viewport": "sm"
+      },
+      "properties": {
+        "margin-block": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              10
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "A keyboard key: a small mono key cap, medium weight, space-6 tall, bordered on a muted fill, in secondary text.",
+      "part": "keyboard",
+      "when": {},
+      "properties": {
+        "block-size": {
+          "var": "--a63-space-6"
+        },
+        "user-select": {
+          "keyword": "none"
+        },
+        "align-items": {
+          "keyword": "center"
+        },
+        "gap": {
+          "var": "--a63-space-1"
+        },
+        "padding-inline": {
+          "var": "--a63-space-2"
+        },
+        "font-family": {
+          "var": "--font-family-mono"
+        },
+        "font-size": {
+          "var": "--typography-xs-font-size"
+        },
+        "line-height": {
+          "var": "--typography-xs-line-height"
+        },
+        "font-weight": {
+          "var": "--font-weight-medium"
+        },
+        "border-radius": {
+          "var": "--radius-lg"
+        },
+        "border-width": {
+          "dim": [1, "px"]
+        },
+        "border-style": {
+          "keyword": "solid"
+        },
+        "border-color": {
+          "var": "--a63-border-subtle"
+        },
+        "background-color": {
+          "var": "--a63-surface-muted"
+        },
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "A disclosure: a bordered panel, space-6 above and space-4 in.",
+      "part": "details",
+      "when": {},
+      "properties": {
+        "margin-block-start": {
+          "var": "--a63-space-6"
+        },
+        "padding": {
+          "var": "--a63-space-4"
+        },
+        "border-radius": {
+          "var": "--radius-lg"
+        },
+        "border-width": {
+          "dim": [1, "px"]
+        },
+        "border-style": {
+          "keyword": "solid"
+        },
+        "border-color": {
+          "var": "--a63-border-subtle"
+        },
+        "background-color": {
+          "var": "--a63-surface-panel"
+        }
+      }
+    },
+    {
+      "description": "Content that opens a disclosure without a summary has no gap above it.",
+      "part": "details-first",
+      "when": {},
+      "properties": {
+        "margin-block-start": 0
+      }
+    },
+    {
+      "description": "Content after the summary sits space-3 below it.",
+      "part": "details-after-summary",
+      "when": {},
+      "properties": {
+        "margin-block-start": {
+          "var": "--a63-space-3"
+        }
+      }
+    },
+    {
+      "description": "The summary: semibold primary text that takes a pointer and is not selected by a click.",
+      "part": "summary",
+      "when": {},
+      "properties": {
+        "cursor": {
+          "keyword": "pointer"
+        },
+        "user-select": {
+          "keyword": "none"
+        },
+        "font-weight": 600,
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "Highlighted text: primary on a warning wash, padded space-1 with a small radius.",
+      "part": "mark",
+      "when": {},
+      "properties": {
+        "padding-inline": {
+          "var": "--a63-space-1"
+        },
+        "border-radius": {
+          "var": "--radius-sm"
+        },
+        "color": {
+          "var": "--a63-text-primary"
+        },
+        "background-color": {
+          "mix": {
+            "space": "oklch",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-status-warning"
+                },
+                "weight": {
+                  "var": "--a63-mix-tone-fill-hover"
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "Subscript: xs, on the subscript line.",
+      "part": "subscript",
+      "when": {},
+      "properties": {
+        "font-size": {
+          "var": "--typography-xs-font-size"
+        },
+        "line-height": {
+          "var": "--typography-xs-line-height"
+        },
+        "vertical-align": {
+          "keyword": "sub"
+        }
+      }
+    },
+    {
+      "description": "Superscript: xs, on the superscript line.",
+      "part": "superscript",
+      "when": {},
+      "properties": {
+        "font-size": {
+          "var": "--typography-xs-font-size"
+        },
+        "line-height": {
+          "var": "--typography-xs-line-height"
+        },
+        "vertical-align": {
+          "keyword": "super"
+        }
+      }
+    },
+    {
+      "description": "An abbreviation: a dotted secondary underline and the help pointer.",
+      "part": "abbreviation",
+      "when": {},
+      "properties": {
+        "cursor": {
+          "keyword": "help"
+        },
+        "border-block-end-width": {
+          "dim": [1, "px"]
+        },
+        "border-block-end-style": {
+          "keyword": "dotted"
+        },
+        "border-block-end-color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "A citation: italic, secondary.",
+      "part": "citation",
+      "when": {},
+      "properties": {
+        "font-style": {
+          "keyword": "italic"
+        },
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "A definition: semibold.",
+      "part": "definition",
+      "when": {},
+      "properties": {
+        "font-weight": 600
+      }
+    },
+    {
+      "description": "A time: secondary.",
+      "part": "time",
+      "when": {},
+      "properties": {
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "A variable: italic mono.",
+      "part": "variable",
+      "when": {},
+      "properties": {
+        "font-family": {
+          "var": "--font-family-mono"
+        },
+        "font-style": {
+          "keyword": "italic"
+        }
+      }
+    },
+    {
+      "description": "Sample output: a small mono chip on a muted fill, padded space-1.",
+      "part": "sample",
+      "when": {},
+      "properties": {
+        "padding-inline": {
+          "var": "--a63-space-1"
+        },
+        "font-family": {
+          "var": "--font-family-mono"
+        },
+        "font-size": {
+          "var": "--typography-xs-font-size"
+        },
+        "line-height": {
+          "var": "--typography-xs-line-height"
+        },
+        "border-radius": {
+          "var": "--radius-lg"
+        },
+        "background-color": {
+          "var": "--a63-surface-muted"
+        }
+      }
+    },
+    {
+      "description": "An output: a small mono chip, bordered on a muted fill.",
+      "part": "output",
+      "when": {},
+      "properties": {
+        "padding-inline": {
+          "var": "--a63-space-2"
+        },
+        "padding-block": {
+          "var": "--a63-space-1"
+        },
+        "font-family": {
+          "var": "--font-family-mono"
+        },
+        "font-size": {
+          "var": "--typography-xs-font-size"
+        },
+        "line-height": {
+          "var": "--typography-xs-line-height"
+        },
+        "border-radius": {
+          "var": "--radius-lg"
+        },
+        "border-width": {
+          "dim": [1, "px"]
+        },
+        "border-style": {
+          "keyword": "solid"
+        },
+        "border-color": {
+          "var": "--a63-border-subtle"
+        },
+        "background-color": {
+          "var": "--a63-surface-muted"
+        }
+      }
+    }
+  ]
+}

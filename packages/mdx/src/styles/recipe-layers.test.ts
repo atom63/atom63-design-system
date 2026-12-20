@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest'
  * passes in `className`, so every import of a generated sheet must name the layer.
  */
 const stylesDir = import.meta.dirname
-const imports = ['block-recipes.css', 'foundation-recipes.css'].flatMap(file =>
+const imports = ['prose-recipes.css', 'block-recipes.css', 'foundation-recipes.css'].flatMap(file =>
   [...readFileSync(resolve(stylesDir, file), 'utf8').matchAll(/@import\s+'([^']+)'([^;]*);/g)].map(
     ([, target = '', rest = '']) => ({ file, target, rest })
   )

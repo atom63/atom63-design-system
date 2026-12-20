@@ -5,6 +5,7 @@
  * Tailwind-independent MDX recipes. Most apps should import a63.css,
  * shadcn.css, or index.css instead.
  */
+@import './prose-recipes.css';
 @import './block-recipes.css';
 @import './base.css';
 @import './foundation-recipes.css';

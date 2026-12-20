@@ -445,6 +445,11 @@
     "when": "Use it on a long article with several sections; for a short page, leave it out, and for site navigation, use Sidebar.",
     "related": ["connected-panel", "dropdown-menu", "sidebar"]
   },
+  "mdx-prose": {
+    "summary": "MDX prose is how the elements written in Markdown read inside an article: the MDX components map renders each one with its class hook, and the article root (mdxStyles.root) sets the text colour and the measures. Blocks keep their own rules for the prose inside them, and an element given a skip class or rendered inside an example drops the prose look.",
+    "when": "It applies on its own to every element written in Markdown in an MDX article; render an article with mdxStyles.root (or an ArticleMDXContentProvider) to get it. For a component outside MDX, use the Prose component.",
+    "related": ["prose", "mdx-media", "mdx-layout", "mdx-callout"]
+  },
   "mdx-resource-list": {
     "summary": "ResourceList is an MDX block that lists external links, each a row with a favicon, a name, an optional note and the domain.",
     "when": "Use it at the end of an article or a doc page for further reading; for a single link, write a link in the prose.",
