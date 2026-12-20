@@ -1,0 +1,6 @@
+---
+'@atom63/widgets': patch
+'@atom63/design': patch
+---
+
+`@atom63/widgets/tailwind.css` is generated from `packages/design/components/widget-type/utilities.json`: the widget-unit utilities and their unit are written once in the design source. The utilities are unchanged.
