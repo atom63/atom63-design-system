@@ -65,6 +65,12 @@
       "items": { "type": "string", "minLength": 1 },
       "uniqueItems": true
     },
+    "aliases": {
+      "description": "Custom properties the component reads that a caller may set (Sidebar's `--sidebar-accent`), each with its default. The web declares them on the scopes its binding names (`aliasScopes`), outside the root where a caller sets them; the cells read the default.",
+      "type": "object",
+      "propertyNames": { "pattern": "^--[a-z][a-z0-9-]*$" },
+      "additionalProperties": { "$ref": "expression.schema.json" }
+    },
     "externalStates": {
       "description": "States the recipe reads that the component's contract does not list (a state another component sets on it), each with what it means.",
       "type": "object",
