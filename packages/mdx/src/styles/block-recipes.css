@@ -1,5 +1,5 @@
 /* Colocated MDX block recipes. Keep this import-only file ordered by block name. */
-@import '../blocks/callout/callout.css';
+@import '../blocks/callout/callout.css' layer(components);
 @import '../blocks/code-block/code-block.css';
 @import '../blocks/color-swatch-item/color-swatch-item.css';
 @import '../blocks/compare/compare.css' layer(components);
@@ -8,6 +8,7 @@
 @import '../blocks/demo-stage/demo-stage.css';
 @import '../blocks/doc-example/doc-example.css';
 @import '../blocks/image-compare/image-compare.css';
+@import '../blocks/key-idea/key-idea.css' layer(components);
 @import '../blocks/layer-stack/layer-stack.css';
 @import '../blocks/media-placeholder/media-placeholder.css';
 @import '../blocks/mermaid-diagram/mermaid-diagram.css';

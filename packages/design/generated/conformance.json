@@ -2038,6 +2038,33 @@
         }
       }
     },
+    "mdx-callout": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/mdx-callout.browser.test.ts › MdxCallout golden cells match Chromium"
+        },
+        "outcomes": {
+          "keeps-bare-children": "tested",
+          "shows-slots": "tested",
+          "marks-tone": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing"
+        },
+        "outcomes": {
+          "keeps-bare-children": "untested",
+          "shows-slots": "untested",
+          "marks-tone": "untested"
+        }
+      }
+    },
     "mdx-compare": {
       "react": {
         "role": "product",
@@ -2091,6 +2118,35 @@
         },
         "outcomes": {
           "shows-title-and-content": "untested"
+        }
+      }
+    },
+    "mdx-key-idea": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "composes": "frame",
+          "check": "packages/styles/src/recipe-cells/mdx-key-idea.browser.test.ts › MdxKeyIdea golden cells match Chromium"
+        },
+        "outcomes": {
+          "shows-label-title-body": "tested",
+          "takes-a-label": "tested",
+          "accessible": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing",
+          "composes": "frame"
+        },
+        "outcomes": {
+          "shows-label-title-body": "untested",
+          "takes-a-label": "untested",
+          "accessible": "untested"
         }
       }
     },

@@ -4397,6 +4397,44 @@ export const marqueeStates: readonly ["running", "paused", "hover-paused", "redu
 export const marqueeVisualArchetypes: readonly [];
 
 // @public (undocumented)
+export interface MdxCalloutContract {
+    // (undocumented)
+    defaultTone: MdxCalloutTone;
+    // (undocumented)
+    slots: readonly MdxCalloutSlot[];
+    // (undocumented)
+    tones: readonly MdxCalloutTone[];
+    // (undocumented)
+    visualArchetypes: readonly MdxCalloutVisualArchetype[];
+}
+
+// @public (undocumented)
+export const mdxCalloutContract: {
+    defaultTone: "info";
+    tones: readonly ["info", "warning", "error", "success"];
+    slots: readonly ["icon", "title", "body", "actions"];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export type MdxCalloutSlot = (typeof mdxCalloutSlots)[number];
+
+// @public (undocumented)
+export const mdxCalloutSlots: readonly ["icon", "title", "body", "actions"];
+
+// @public (undocumented)
+export type MdxCalloutTone = (typeof mdxCalloutTones)[number];
+
+// @public (undocumented)
+export const mdxCalloutTones: readonly ["info", "warning", "error", "success"];
+
+// @public (undocumented)
+export type MdxCalloutVisualArchetype = (typeof mdxCalloutVisualArchetypes)[number];
+
+// @public (undocumented)
+export const mdxCalloutVisualArchetypes: readonly [];
+
+// @public (undocumented)
 export interface MdxCompareContract {
     // (undocumented)
     slots: readonly MdxCompareSlot[];
@@ -4459,6 +4497,32 @@ export type MdxFrameItemVisualArchetype = (typeof mdxFrameItemVisualArchetypes)[
 
 // @public (undocumented)
 export const mdxFrameItemVisualArchetypes: readonly [];
+
+// @public (undocumented)
+export interface MdxKeyIdeaContract {
+    // (undocumented)
+    slots: readonly MdxKeyIdeaSlot[];
+    // (undocumented)
+    visualArchetypes: readonly MdxKeyIdeaVisualArchetype[];
+}
+
+// @public (undocumented)
+export const mdxKeyIdeaContract: {
+    slots: readonly ["mdx-key-idea-body"];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export type MdxKeyIdeaSlot = (typeof mdxKeyIdeaSlots)[number];
+
+// @public (undocumented)
+export const mdxKeyIdeaSlots: readonly ["mdx-key-idea-body"];
+
+// @public (undocumented)
+export type MdxKeyIdeaVisualArchetype = (typeof mdxKeyIdeaVisualArchetypes)[number];
+
+// @public (undocumented)
+export const mdxKeyIdeaVisualArchetypes: readonly [];
 
 // @public (undocumented)
 export interface MdxSequenceContract {

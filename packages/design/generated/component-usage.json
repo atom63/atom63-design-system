@@ -340,6 +340,11 @@
     "when": "Use it only for non-essential repeated content and preserve the reduced-motion behavior. It pauses on hover and focus and renders a pause toggle (WCAG 2.2.2); if you pass `paused`, the toggle is not rendered and you provide the control.",
     "related": ["text-ticker", "scroll-area"]
   },
+  "mdx-callout": {
+    "summary": "Callout is an MDX block that boxes a note in the colour of its tone, with an optional icon, title, body and actions.",
+    "when": "Use it in an article or a doc page for a note the reader must not miss; for a key takeaway, use KeyIdea; in an app, use Alert.",
+    "related": ["alert", "mdx-key-idea"]
+  },
   "mdx-compare": {
     "summary": "MdxCompare is an MDX block that frames a title, a description and toned items side by side: before and after, do and do not, option against option.",
     "when": "Use it in an article or a doc page to contrast cases; for two images, use ImageCompare.",
@@ -349,6 +354,11 @@
     "summary": "MdxFrameItem is the panel Compare sets side by side: a marker, an optional eyebrow and a title over a body of prose or code, its marker and text in the colour of its tone.",
     "when": "It is internal to the MDX blocks that compare cases (Compare). Use those blocks; in an app, use Frame panels.",
     "related": ["frame", "mdx-compare"]
+  },
+  "mdx-key-idea": {
+    "summary": "KeyIdea is an MDX block that frames a labelled takeaway: a label, an optional title and a short body on a faint accent wash.",
+    "when": "Use it once or twice in an article for the idea to remember; for a warning or a note, use Callout.",
+    "related": ["mdx-callout", "frame"]
   },
   "mdx-sequence": {
     "summary": "MdxSequence is the ordered list Steps and Timeline share: a spine runs from each item marker down to the next, beside a title and its text.",

@@ -30,7 +30,6 @@ const inlineLinkTreatment = '[&_a]:underline [&_a]:underline-offset-4'
 export const mdxTypography = {
   articleBody: 'text-base leading-relaxed text-secondary-foreground',
   articleBodySpacing: 'mt-4 first:mt-0 last:mb-0',
-  calloutBody: 'text-base leading-relaxed',
 } as const
 
 export const mdxStyles = {
@@ -168,7 +167,10 @@ export const mdxStyles = {
       // Scoped classes are written out literally, never composed by a helper:
       // Tailwind's scanner is static, so a class assembled at runtime is never
       // seen and no rule is generated for it.
-      base: `my-4 rounded-lg border p-4 ${mdxTypography.calloutBody} first:mt-0 last:mb-0 sm:my-5 [&_p]:mt-1.5 [&_p]:text-base [&_p]:leading-relaxed [&_p:first-child]:mt-0 [&_ul]:mt-1.5 [&_ul]:space-y-1 [&_ol]:mt-1.5 [&_ol]:space-y-1 [&_li]:text-base [&_li]:leading-relaxed [&_li]:text-inherit`,
+      // The box itself draws from the mdx-callout recipe (blocks/callout/callout.css). Its flow
+      // margins and its paragraph and list spacing stay here, with the MDX prose utilities that
+      // would otherwise outrank them, until the prose draws from a recipe.
+      base: `my-4 first:mt-0 last:mb-0 sm:my-5 [&_p]:mt-1.5 [&_p]:text-base [&_p]:leading-relaxed [&_p:first-child]:mt-0 [&_ul]:mt-1.5 [&_ul]:space-y-1 [&_ol]:mt-1.5 [&_ol]:space-y-1 [&_li]:text-base [&_li]:leading-relaxed [&_li]:text-inherit`,
     },
   },
 } as const

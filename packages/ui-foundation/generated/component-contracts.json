@@ -2567,6 +2567,19 @@
       "tokenSlots": [],
       "visualArchetypes": []
     },
+    "mdx-callout": {
+      "source": "packages/ui-foundation/contracts/components/mdx-callout.json",
+      "exportName": "mdxCalloutContract",
+      "maturity": "stable",
+      "description": "An MDX callout: a note boxed in the colour of its tone, with an optional icon, title, body and actions.",
+      "axes": [
+        { "name": "tones", "values": ["info", "warning", "error", "success"], "default": "info" }
+      ],
+      "slots": ["icon", "title", "body", "actions"],
+      "states": [],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
     "mdx-compare": {
       "source": "packages/ui-foundation/contracts/components/mdx-compare.json",
       "exportName": "mdxCompareContract",
@@ -2591,6 +2604,17 @@
         }
       ],
       "slots": ["mdx-frame-item-heading", "mdx-frame-item-title", "mdx-frame-item-body"],
+      "states": [],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
+    "mdx-key-idea": {
+      "source": "packages/ui-foundation/contracts/components/mdx-key-idea.json",
+      "exportName": "mdxKeyIdeaContract",
+      "maturity": "stable",
+      "description": "An MDX key idea: a labelled takeaway framed on a faint accent wash.",
+      "axes": [],
+      "slots": ["mdx-key-idea-body"],
       "states": [],
       "tokenSlots": [],
       "visualArchetypes": []

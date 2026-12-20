@@ -26,7 +26,7 @@ describe('KeyIdea', () => {
 
     expect(screen.getByText('Takeaway')).toBeInTheDocument()
     expect(screen.queryByText('Key idea')).not.toBeInTheDocument()
-    expect(container.querySelector('.mdx-insight-title')).toBeNull()
+    expect(container.querySelector('.mdx-key-idea-title')).toBeNull()
   })
 
   it('has no axe violations', async () => {

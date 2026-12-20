@@ -1,0 +1,22 @@
+/*
+ * MdxCallout: the layout its recipe leaves out. With structure, the icon and the content sit in
+ * a row, the icon at its own width and the content taking the rest; the actions sit in a row.
+ */
+.mdx-callout-row {
+  display: flex;
+}
+
+.mdx-callout-icon {
+  flex-shrink: 0;
+}
+
+.mdx-callout-content {
+  min-inline-size: 0;
+  flex: 1;
+}
+
+.mdx-callout-actions {
+  display: flex;
+}
+
+/* @recipe: the generated recipe rules go here. */

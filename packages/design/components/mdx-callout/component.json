@@ -1,0 +1,118 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "mdx-callout",
+  "intent": "Set a note, a warning, an error or a success apart from the prose around it.",
+  "usage": {
+    "summary": "Callout is an MDX block that boxes a note in the colour of its tone, with an optional icon, title, body and actions.",
+    "when": "Use it in an article or a doc page for a note the reader must not miss; for a key takeaway, use KeyIdea; in an app, use Alert.",
+    "related": ["alert", "mdx-key-idea"]
+  },
+  "anatomy": {
+    "root": {
+      "role": "The box in the tone colour.",
+      "presence": "always"
+    },
+    "row": {
+      "role": "The row of the icon and the content, when the callout has structure.",
+      "presence": "optional"
+    },
+    "icon": {
+      "role": "The icon in the tone colour.",
+      "presence": "optional"
+    },
+    "content": {
+      "role": "The title, body and actions beside the icon.",
+      "presence": "optional"
+    },
+    "title": {
+      "role": "The callout title.",
+      "presence": "optional"
+    },
+    "body": {
+      "role": "The callout body.",
+      "presence": "optional"
+    },
+    "titled-body": {
+      "role": "The body under a title.",
+      "presence": "optional"
+    },
+    "actions": {
+      "role": "The row of actions.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["rest"],
+    "values": {
+      "rest": {
+        "description": "The callout at rest.",
+        "drawn": "base",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "show": {
+      "description": "It shows its note in its tone, with the parts it is given.",
+      "states": ["rest"],
+      "outcomes": ["keeps-bare-children", "shows-slots", "marks-tone"]
+    }
+  },
+  "outcomes": {
+    "keeps-bare-children": {
+      "kind": "shared",
+      "description": "Children without slots render unchanged.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/mdx/src/blocks/callout/callout.test.tsx",
+          "name": "renders bare children unchanged (back-compat)"
+        }
+      ]
+    },
+    "shows-slots": {
+      "kind": "shared",
+      "description": "The icon, title, body and actions slots render with their slot markers.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/mdx/src/blocks/callout/callout.test.tsx",
+          "name": "renders named slots with slot markers"
+        }
+      ]
+    },
+    "marks-tone": {
+      "kind": "shared",
+      "description": "The tone is marked for the recipe, info by default.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/mdx/src/blocks/callout/callout.test.tsx",
+          "name": "marks its tone for the recipe, defaulting to info"
+        }
+      ]
+    }
+  },
+  "motion": "none",
+  "contract": {
+    "maturity": "stable",
+    "description": "An MDX callout: a note boxed in the colour of its tone, with an optional icon, title, body and actions.",
+    "lists": {
+      "tones": ["info", "warning", "error", "success"],
+      "slots": ["icon", "title", "body", "actions"],
+      "visualArchetypes": []
+    },
+    "contract": {
+      "defaultTone": "info",
+      "tones": {
+        "$ref": "#/lists/tones"
+      },
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
+    }
+  }
+}

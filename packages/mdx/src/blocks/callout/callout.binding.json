@@ -1,0 +1,22 @@
+{
+  "$comment": "How the web renderer draws MdxCallout's recipe (packages/design/components/mdx-callout/recipe.json). The box stands at its class, a tone at the class and its data-tone attribute, each part alone at one class, the weight of the rules and utilities they replace. `pnpm generate:design` reads it to write callout.css.",
+  "recipe": "packages/design/components/mdx-callout/recipe.json",
+  "native": "callout.native.css",
+  "output": "callout.css",
+  "root": ".callout",
+  "slotPrefix": "--mdx-callout-",
+  "parts": {
+    "root": "",
+    "row": { "at": ".mdx-callout-row" },
+    "icon": { "at": ".mdx-callout-icon" },
+    "content": { "at": ".mdx-callout-content" },
+    "title": { "at": ".mdx-callout-title" },
+    "body": { "at": ".mdx-callout-body" },
+    "titled-body": { "at": ".mdx-callout-title + .mdx-callout-body" },
+    "actions": { "at": ".mdx-callout-actions" }
+  },
+  "axes": {
+    "tone": "data-tone"
+  },
+  "states": {}
+}
