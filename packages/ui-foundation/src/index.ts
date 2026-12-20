@@ -2254,4 +2254,8 @@ export type {
   MdxProseVisualArchetype,
 } from './components/mdx-prose'
 export { mdxFrameContract, mdxFrameSlots, mdxFrameVisualArchetypes } from './components/mdx-frame'
-export type { MdxFrameContract, MdxFrameSlot, MdxFrameVisualArchetype } from './components/mdx-frame'
+export type {
+  MdxFrameContract,
+  MdxFrameSlot,
+  MdxFrameVisualArchetype,
+} from './components/mdx-frame'
