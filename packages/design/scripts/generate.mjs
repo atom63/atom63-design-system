@@ -45,6 +45,11 @@ import {
 } from './component-motion.mjs'
 import { renderWidgetRamps, widgetRampsOutput, widgetRampsSource } from './widget-ramps.mjs'
 import {
+  renderWidgetUnitUtilities,
+  widgetUnitUtilitiesOutput,
+  widgetUnitUtilitiesSource,
+} from './widget-unit-utilities.mjs'
+import {
   compatBridgeOutput,
   compatBridgeSource,
   readManifest,
@@ -150,6 +155,13 @@ export const PRIMARY_BUDGET = ${literal(budget('single-primary'))}
     schemaRefs: ['schema/expression.schema.json'],
     output: widgetRampsOutput,
     render: data => renderWidgetRamps(data, banner(widgetRampsSource)),
+  },
+  // The widget-unit Tailwind utilities @atom63/widgets publishes.
+  {
+    source: widgetUnitUtilitiesSource,
+    schema: 'schema/widget-unit-utilities.schema.json',
+    output: widgetUnitUtilitiesOutput,
+    render: renderWidgetUnitUtilities,
   },
   // The springs and tweens components run in JavaScript, one module per component.
   ...componentMotionTargets().map(({ output, render }) => ({
