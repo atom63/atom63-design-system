@@ -188,12 +188,7 @@ const config = { display: { titleClass: 'font-semibold text-5xl', level: 1 } }
 type Config = { titleClass: string }`
   assert.deepEqual(
     utilityLooks(source).map(({ match, line }) => `${line} ${match}`),
-    [
-      '2 max-w-[var(--mdx-measure,42rem)]',
-      '4 md:text-lg',
-      '6 font-semibold',
-      '6 text-5xl',
-    ]
+    ['2 max-w-[var(--mdx-measure,42rem)]', '4 md:text-lg', '6 font-semibold', '6 text-5xl']
   )
 })
 
