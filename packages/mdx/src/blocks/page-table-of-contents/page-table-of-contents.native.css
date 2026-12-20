@@ -1,0 +1,24 @@
+/* PageTableOfContents: what the recipe does not draw. The rail sticks beside the article and
+   scrolls within the viewport; a link draws its own focus ring, so the browser's is off, and its
+   colour and wash ease. */
+.mdx-page-nav {
+  position: sticky;
+  inset-block-start: calc(var(--a63-space-unit) * 8);
+  max-block-size: calc(100dvh - 4rem);
+  overflow-y: auto;
+}
+
+.mdx-toc-link {
+  outline: none;
+  transition-property: color, background-color;
+  transition-duration: var(--a63-motion-duration-fast);
+  transition-timing-function: var(--a63-motion-ease-standard);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mdx-toc-link {
+    transition: none;
+  }
+}
+
+/* @recipe: the generated recipe rules go here. */

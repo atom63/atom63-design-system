@@ -1,0 +1,277 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "mdx-example",
+  "description": "How ExampleContainer sets an example apart: the header sits space-3 above the frame, its lines space-1 apart, centred when the example is; the title is small, semibold and slightly tight in the primary colour, the description small and relaxed in the secondary colour. The frame is the page surface with a 20px grid of 1px dots in the subtle border colour; standing alone it is rounded at the xl radius inside a subtle hairline and padded space-6 (28px from the lg container step), the example's children space-4 apart; embedded in DocExample it drops the outline, lays its dots at the quiet fill strength and is at least 6.5rem tall, padded space-6 by space-5 (28px by 32px from the lg container step), its children space-3 apart. The web renderer prints it as the rules of example-container.css; the flex layout, the alignment of the children and the wide breakout stay in the component's utilities.",
+  "axes": ["placement", "align"],
+  "axisDefaults": {
+    "placement": "standalone",
+    "align": "center"
+  },
+  "axisLists": {
+    "placement": "placements",
+    "align": "aligns"
+  },
+  "rules": [
+    {
+      "description": "The header: space-3 above the frame, its lines space-1 apart.",
+      "part": "header",
+      "when": {},
+      "properties": {
+        "margin-block-end": {
+          "var": "--a63-space-3"
+        },
+        "gap": {
+          "var": "--a63-space-1"
+        }
+      }
+    },
+    {
+      "description": "A centred example centres its header too.",
+      "part": "header",
+      "when": {
+        "align": "center"
+      },
+      "properties": {
+        "text-align": {
+          "keyword": "center"
+        }
+      }
+    },
+    {
+      "description": "The title: small, semibold and slightly tight in the primary colour.",
+      "part": "title",
+      "when": {},
+      "properties": {
+        "font-size": {
+          "var": "--typography-sm-font-size"
+        },
+        "line-height": {
+          "var": "--typography-sm-line-height"
+        },
+        "font-weight": 600,
+        "letter-spacing": {
+          "dim": [-0.025, "em"]
+        },
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "The description: small and relaxed in the secondary colour.",
+      "part": "description",
+      "when": {},
+      "properties": {
+        "font-size": {
+          "var": "--typography-sm-font-size"
+        },
+        "line-height": 1.625,
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "The frame: the page surface under a 20px grid of dots.",
+      "part": "frame",
+      "when": {},
+      "properties": {
+        "background-color": {
+          "var": "--a63-surface-page"
+        },
+        "background-size": {
+          "seq": [
+            {
+              "dim": [20, "px"]
+            },
+            {
+              "dim": [20, "px"]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "description": "Standing alone, the frame is rounded at the xl radius inside a subtle hairline, padded space-6, its dots 1px in the subtle border colour.",
+      "part": "frame",
+      "when": {
+        "placement": "standalone"
+      },
+      "properties": {
+        "border-radius": {
+          "var": "--radius-xl"
+        },
+        "border-width": {
+          "dim": [1, "px"]
+        },
+        "border-style": {
+          "keyword": "solid"
+        },
+        "border-color": {
+          "var": "--a63-border-subtle"
+        },
+        "padding": {
+          "var": "--a63-space-6"
+        },
+        "background-image": {
+          "gradient": {
+            "kind": "radial",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-border-subtle"
+                },
+                "position": {
+                  "dim": [1, "px"]
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                },
+                "position": {
+                  "dim": [1, "px"]
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "From the lg container step a standalone frame is padded 28px.",
+      "part": "frame",
+      "when": {
+        "placement": "standalone",
+        "container": "lg"
+      },
+      "properties": {
+        "padding": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              7
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "Embedded, the frame drops its outline, is at least 6.5rem tall, padded space-6 by space-5, and lays its dots at the quiet fill strength, as the parent draws the chrome.",
+      "part": "frame",
+      "when": {
+        "placement": "embedded"
+      },
+      "properties": {
+        "min-block-size": {
+          "dim": [6.5, "rem"]
+        },
+        "padding-block": {
+          "var": "--a63-space-6"
+        },
+        "padding-inline": {
+          "var": "--a63-space-5"
+        },
+        "background-image": {
+          "gradient": {
+            "kind": "radial",
+            "stops": [
+              {
+                "color": {
+                  "mix": {
+                    "space": "oklab",
+                    "stops": [
+                      {
+                        "color": {
+                          "var": "--a63-border-subtle"
+                        },
+                        "weight": {
+                          "var": "--a63-mix-fill-quiet"
+                        }
+                      },
+                      {
+                        "color": {
+                          "keyword": "transparent"
+                        }
+                      }
+                    ]
+                  }
+                },
+                "position": {
+                  "dim": [1, "px"]
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                },
+                "position": {
+                  "dim": [1, "px"]
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "From the lg container step an embedded frame is padded 28px by 32px.",
+      "part": "frame",
+      "when": {
+        "placement": "embedded",
+        "container": "lg"
+      },
+      "properties": {
+        "padding-block": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              7
+            ]
+          }
+        },
+        "padding-inline": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              8
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "Standing alone, the example's children sit space-4 apart.",
+      "part": "stage",
+      "when": {
+        "placement": "standalone"
+      },
+      "properties": {
+        "gap": {
+          "var": "--a63-space-4"
+        }
+      }
+    },
+    {
+      "description": "Embedded, the example's children sit space-3 apart.",
+      "part": "stage",
+      "when": {
+        "placement": "embedded"
+      },
+      "properties": {
+        "gap": {
+          "var": "--a63-space-3"
+        }
+      }
+    }
+  ]
+}

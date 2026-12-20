@@ -2657,6 +2657,20 @@
       "tokenSlots": [],
       "visualArchetypes": []
     },
+    "mdx-example": {
+      "source": "packages/ui-foundation/contracts/components/mdx-example.json",
+      "exportName": "mdxExampleContract",
+      "maturity": "stable",
+      "description": "An MDX example: a live component on a dotted frame, with an optional title and description.",
+      "axes": [
+        { "name": "placements", "values": ["standalone", "embedded"], "default": "standalone" },
+        { "name": "aligns", "values": ["center", "start"], "default": "center" }
+      ],
+      "slots": ["mdx-example"],
+      "states": ["rest"],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
     "mdx-frame-item": {
       "source": "packages/ui-foundation/contracts/components/mdx-frame-item.json",
       "exportName": "mdxFrameItemContract",
@@ -2698,6 +2712,17 @@
       "tokenSlots": [],
       "visualArchetypes": []
     },
+    "mdx-layer-stack": {
+      "source": "packages/ui-foundation/contracts/components/mdx-layer-stack.json",
+      "exportName": "mdxLayerStackContract",
+      "maturity": "stable",
+      "description": "An MDX layer stack: numbered layers in one Frame, each read across a few facets.",
+      "axes": [],
+      "slots": ["mdx-layer-stack"],
+      "states": ["hover", "rest"],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
     "mdx-media-placeholder": {
       "source": "packages/ui-foundation/contracts/components/mdx-media-placeholder.json",
       "exportName": "mdxMediaPlaceholderContract",
@@ -2709,6 +2734,17 @@
       "tokenSlots": [],
       "visualArchetypes": []
     },
+    "mdx-mermaid": {
+      "source": "packages/ui-foundation/contracts/components/mdx-mermaid.json",
+      "exportName": "mdxMermaidContract",
+      "maturity": "stable",
+      "description": "An MDX Mermaid diagram: rendered source in a Frame with zoom and pan.",
+      "axes": [],
+      "slots": ["mdx-mermaid"],
+      "states": ["focus-visible", "rest"],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
     "mdx-page-meta": {
       "source": "packages/ui-foundation/contracts/components/mdx-page-meta.json",
       "exportName": "mdxPageMetaContract",
@@ -2717,6 +2753,31 @@
       "axes": [],
       "slots": ["mdx-page-meta"],
       "states": [],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
+    "mdx-page-skeleton": {
+      "source": "packages/ui-foundation/contracts/components/mdx-page-skeleton.json",
+      "exportName": "mdxPageSkeletonContract",
+      "maturity": "stable",
+      "description": "The loading state of an MDX page: Skeleton lines where the header, contents, sections and rail will be.",
+      "axes": [],
+      "slots": ["mdx-page-skeleton"],
+      "states": ["rest"],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
+    "mdx-page-toc": {
+      "source": "packages/ui-foundation/contracts/components/mdx-page-toc.json",
+      "exportName": "mdxPageTocContract",
+      "maturity": "stable",
+      "description": "An MDX page table of contents: the article’s headings as a rail, a floating panel, a menu or a list.",
+      "axes": [
+        { "name": "layouts", "values": ["rail", "list"], "default": "rail" },
+        { "name": "depths", "values": ["2", "3"], "default": "2" }
+      ],
+      "slots": ["mdx-page-toc"],
+      "states": ["current", "focus-visible", "hover", "rest"],
       "tokenSlots": [],
       "visualArchetypes": []
     },

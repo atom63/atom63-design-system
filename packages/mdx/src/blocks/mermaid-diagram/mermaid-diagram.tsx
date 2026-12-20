@@ -7,7 +7,6 @@ import type { PointerEvent, ReactNode } from 'react'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { MdxFrameChrome, MdxFrameHeader, MdxFramePanel } from '../../foundations/frame/framed-block'
 import { mdxStyles } from '../../mdx-styles'
-import { motionDurations } from '../../primitives/motion-tokens'
 import { useMdxReducedMotion } from '../../primitives/use-reduced-motion'
 
 export type MermaidDiagramLabels = {
@@ -51,7 +50,6 @@ export interface MermaidDiagramProps {
  * paths are skipped so this never throws off the render path.
  */
 function drawInPaths(svg: SVGSVGElement): void {
-  const durationMs = motionDurations.slow * 1000
   for (const path of svg.querySelectorAll('path')) {
     const total = path.getTotalLength?.()
     if (!total || Number.isNaN(total)) {
@@ -62,7 +60,8 @@ function drawInPaths(svg: SVGSVGElement): void {
     path.style.strokeDashoffset = String(total)
     // Force layout so the starting offset is committed before we transition.
     void path.getBoundingClientRect()
-    path.style.transition = `stroke-dashoffset ${durationMs}ms var(--mdx-ease-standard, ease-out)`
+    path.style.transition =
+      'stroke-dashoffset var(--a63-motion-duration-slow) var(--a63-motion-ease-standard)'
     path.style.strokeDashoffset = '0'
   }
 }
@@ -129,6 +128,7 @@ function MermaidControlButton({
             disabled={disabled}
             onClick={onClick}
             size="icon-xs"
+            tone="muted"
             type="button"
             variant="ghost"
           >
@@ -359,20 +359,16 @@ export function MermaidDiagram({ animated = false, chart, labels, title }: Merma
     <MdxFrameChrome
       className={clsx('mermaid-diagram not-mdx mdx-block min-w-0', mdxStyles.spacing.block)}
     >
-      <MdxFrameHeader className="flex-row items-center justify-between gap-3 px-3 py-2">
+      <MdxFrameHeader className="mdx-mermaid-header flex-row items-center justify-between">
         <div className="min-w-0">
           {title ? (
-            <p className="mdx-mermaid-title truncate text-sm font-medium">{title}</p>
+            <p className="mdx-mermaid-title truncate">{title}</p>
           ) : (
-            <p className="mdx-mermaid-diagram-label text-sm font-medium">
-              {resolvedLabels.diagram}
-            </p>
+            <p className="mdx-mermaid-diagram-label">{resolvedLabels.diagram}</p>
           )}
         </div>
-        <div className="flex shrink-0 items-center gap-1">
-          <span className="mdx-mermaid-zoom w-11 text-center font-mono text-xs tabular-nums">
-            {zoomPercent}%
-          </span>
+        <div className="mdx-mermaid-controls flex shrink-0 items-center">
+          <span className="mdx-mermaid-zoom tabular-nums">{zoomPercent}%</span>
           <MermaidControlButton
             disabled={!canZoomOut || !isRendered}
             label={resolvedLabels.zoomOut}
@@ -400,10 +396,13 @@ export function MermaidDiagram({ animated = false, chart, labels, title }: Merma
         </div>
       </MdxFrameHeader>
       <MdxFramePanel className="mdx-mermaid-panel overflow-hidden p-0">
-        <div className="mdx-mermaid-scroll scrollbar-reveal overflow-x-auto">
+        <div
+          className="mdx-mermaid-scroll scrollbar-reveal overflow-x-auto"
+          data-slot="mdx-mermaid"
+        >
           <div
             className={[
-              'mdx-mermaid-stage relative min-h-80 overflow-hidden select-none',
+              'mdx-mermaid-stage relative overflow-hidden select-none',
               canPan ? (isDragging ? 'cursor-grabbing' : 'cursor-grab') : '',
             ]
               .filter(Boolean)
@@ -414,27 +413,25 @@ export function MermaidDiagram({ animated = false, chart, labels, title }: Merma
             onPointerUp={stopDragging}
           >
             <div
-              className="mdx-mermaid-canvas flex min-h-80 items-center justify-center transition-transform duration-150 ease-out motion-reduce:transition-none [&_svg]:h-auto [&_svg]:max-w-none [&_svg_*]:select-none"
+              className="mdx-mermaid-canvas flex items-center justify-center"
               style={{
                 transform: `translate3d(${pan.x}px, ${pan.y}px, 0) scale(${zoom})`,
                 transformOrigin: 'center center',
               }}
             >
-              <div className="w-full max-w-[44rem]" ref={containerRef} />
+              <div className="mdx-mermaid-diagram-box w-full" ref={containerRef} />
             </div>
           </div>
           {renderResult.error ? (
-            <div className="mdx-mermaid-error space-y-3 p-4">
-              <p className="mdx-mermaid-error-text text-sm">{resolvedLabels.errorMessage}</p>
-              <pre className="mdx-mermaid-error-pre overflow-x-auto p-4 text-sm">
+            <div className="mdx-mermaid-error flex flex-col">
+              <p className="mdx-mermaid-error-text">{resolvedLabels.errorMessage}</p>
+              <pre className="mdx-mermaid-error-pre overflow-x-auto">
                 <code>{chart}</code>
               </pre>
             </div>
           ) : null}
           {renderResult.svg || renderResult.error ? null : (
-            <output className="mdx-mermaid-rendering block p-4 text-sm">
-              {resolvedLabels.rendering}
-            </output>
+            <output className="mdx-mermaid-rendering block">{resolvedLabels.rendering}</output>
           )}
         </div>
       </MdxFramePanel>

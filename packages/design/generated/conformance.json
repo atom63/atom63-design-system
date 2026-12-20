@@ -2266,6 +2266,35 @@
         }
       }
     },
+    "mdx-example": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/mdx-example.browser.test.ts › MdxExample golden cells match Chromium"
+        },
+        "outcomes": {
+          "header-content": "tested",
+          "no-empty-header": "tested",
+          "wide-figure": "tested",
+          "embedded-margin": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing"
+        },
+        "outcomes": {
+          "header-content": "untested",
+          "no-empty-header": "untested",
+          "wide-figure": "untested",
+          "embedded-margin": "untested"
+        }
+      }
+    },
     "mdx-frame-item": {
       "react": {
         "role": "product",
@@ -2349,6 +2378,35 @@
         }
       }
     },
+    "mdx-layer-stack": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "composes": "frame",
+          "check": "packages/styles/src/recipe-cells/mdx-layer-stack.browser.test.ts › MdxLayerStack golden cells match Chromium"
+        },
+        "outcomes": {
+          "default-labels": "tested",
+          "custom-labels": "tested",
+          "present-facets": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing",
+          "composes": "frame"
+        },
+        "outcomes": {
+          "default-labels": "untested",
+          "custom-labels": "untested",
+          "present-facets": "untested"
+        }
+      }
+    },
     "mdx-media-placeholder": {
       "react": {
         "role": "product",
@@ -2380,6 +2438,41 @@
         }
       }
     },
+    "mdx-mermaid": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "composes": "frame",
+          "check": "packages/styles/src/recipe-cells/mdx-mermaid.browser.test.ts › MdxMermaid golden cells match Chromium"
+        },
+        "outcomes": {
+          "default-labels": "tested",
+          "partial-labels": "tested",
+          "animated-prop": "tested",
+          "reduced-motion": "tested",
+          "static-default": "tested",
+          "no-third-party-fonts": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing",
+          "composes": "frame"
+        },
+        "outcomes": {
+          "default-labels": "untested",
+          "partial-labels": "untested",
+          "animated-prop": "untested",
+          "reduced-motion": "untested",
+          "static-default": "untested",
+          "no-third-party-fonts": "untested"
+        }
+      }
+    },
     "mdx-page-meta": {
       "react": {
         "role": "product",
@@ -2406,6 +2499,70 @@
           "omits-meta-row": "untested",
           "omits-separator": "untested",
           "accessible": "untested"
+        }
+      }
+    },
+    "mdx-page-skeleton": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "composes": "skeleton",
+          "check": "packages/styles/src/recipe-cells/mdx-page-skeleton.browser.test.ts › MdxPageSkeleton golden cells match Chromium"
+        },
+        "outcomes": {
+          "polite-status": "tested",
+          "hidden-rail": "tested",
+          "lesson-chip": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing",
+          "composes": "skeleton"
+        },
+        "outcomes": {
+          "polite-status": "untested",
+          "hidden-rail": "untested",
+          "lesson-chip": "untested"
+        }
+      }
+    },
+    "mdx-page-toc": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "composes": "connected-panel",
+          "check": "packages/styles/src/recipe-cells/mdx-page-toc.browser.test.ts › MdxPageToc golden cells match Chromium"
+        },
+        "outcomes": {
+          "unique-ids": "tested",
+          "menu-closes": "tested",
+          "embedded-navigates": "tested",
+          "last-heading": "tested",
+          "follows-scroll": "tested",
+          "no-scroll-root": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing",
+          "composes": "connected-panel"
+        },
+        "outcomes": {
+          "unique-ids": "untested",
+          "menu-closes": "untested",
+          "embedded-navigates": "untested",
+          "last-heading": "untested",
+          "follows-scroll": "untested",
+          "no-scroll-root": "untested"
         }
       }
     },

@@ -522,6 +522,26 @@
         "mdx-image-compare": {
           "file": "packages/styles/src/recipe-cells/mdx-image-compare.browser.test.ts",
           "name": "MdxImageCompare golden cells match Chromium"
+        },
+        "mdx-layer-stack": {
+          "file": "packages/styles/src/recipe-cells/mdx-layer-stack.browser.test.ts",
+          "name": "MdxLayerStack golden cells match Chromium"
+        },
+        "mdx-mermaid": {
+          "file": "packages/styles/src/recipe-cells/mdx-mermaid.browser.test.ts",
+          "name": "MdxMermaid golden cells match Chromium"
+        },
+        "mdx-page-toc": {
+          "file": "packages/styles/src/recipe-cells/mdx-page-toc.browser.test.ts",
+          "name": "MdxPageToc golden cells match Chromium"
+        },
+        "mdx-page-skeleton": {
+          "file": "packages/styles/src/recipe-cells/mdx-page-skeleton.browser.test.ts",
+          "name": "MdxPageSkeleton golden cells match Chromium"
+        },
+        "mdx-example": {
+          "file": "packages/styles/src/recipe-cells/mdx-example.browser.test.ts",
+          "name": "MdxExample golden cells match Chromium"
         }
       },
       "transitions": {

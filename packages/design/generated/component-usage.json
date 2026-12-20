@@ -380,6 +380,11 @@
     "when": "Use it in documentation to pair an example with its code; for code alone, use CodeBlock, and for a live demo with controls, use DemoStage.",
     "related": ["tabs", "mdx-technical-frame", "mdx-demo-stage"]
   },
+  "mdx-example": {
+    "summary": "ExampleContainer (with ExampleFrame inside it) sets a live component example apart from the prose: a rounded, outlined frame on the page surface with a faint dot grid, the example centred or left-aligned in it, and an optional title and description above. Embedded in DocExample it drops its own outline and lets the parent draw the chrome.",
+    "when": "Use it to show a component working inside an article; to pair the example with its code in tabs, use DocExample, and for a static picture, use a figure.",
+    "related": ["mdx-doc-example", "mdx-demo-stage", "mdx-technical-frame"]
+  },
   "mdx-frame-item": {
     "summary": "MdxFrameItem is the panel Compare sets side by side: a marker, an optional eyebrow and a title over a body of prose or code, its marker and text in the colour of its tone.",
     "when": "It is internal to the MDX blocks that compare cases (Compare). Use those blocks; in an app, use Frame panels.",
@@ -395,15 +400,35 @@
     "when": "Use it once or twice in an article for the idea to remember; for a warning or a note, use Callout.",
     "related": ["mdx-callout", "frame"]
   },
+  "mdx-layer-stack": {
+    "summary": "LayerStack is an MDX block that stacks a system’s layers as numbered rows in one Frame: each row names its layer and reads it across up to three facets (by default its metaphor, its role in the system and its AI constraint), side by side once the block is wide enough.",
+    "when": "Use it for a model built in layers that a reader compares facet by facet; for an ordered process, use Steps, and for dates, use Timeline.",
+    "related": ["mdx-steps", "mdx-timeline", "frame"]
+  },
   "mdx-media-placeholder": {
     "summary": "MediaPlaceholder is an MDX block that draws a dashed frame at the aspect ratio of media to come, with its kind and a label.",
     "when": "Use it in a draft where media will go; replace it with the image, video or diagram before the page ships.",
     "related": ["frame", "image"]
   },
+  "mdx-mermaid": {
+    "summary": "MermaidDiagram is an MDX block that renders Mermaid source (flowcharts, sequence, class and state diagrams) in a Frame whose header holds the title and zoom controls; the reader zooms with the buttons and pans by dragging, and a chart that fails to parse shows the error with its source.",
+    "when": "Use it for a diagram written as Mermaid source; for a drawn figure, use FigureBlock, and for a live demo, use DemoStage.",
+    "related": ["frame", "mdx-demo-stage", "button"]
+  },
   "mdx-page-meta": {
     "summary": "PageMeta is an MDX block that heads a page: an eyebrow and meta row, the page title and a description.",
     "when": "Use it once, at the top of an article or a doc page; for a section heading inside the page, write a heading in the prose.",
     "related": ["mdx-key-idea", "mdx-callout"]
+  },
+  "mdx-page-skeleton": {
+    "summary": "MdxPageSkeleton is the loading state of an MDX page: Skeleton lines in the places the page header, the inline contents, the first sections and the side rail will take, announced politely as loading.",
+    "when": "Use it as the fallback while a docs page or a lesson loads; for one block that loads on its own, use that block’s own placeholder or a Skeleton.",
+    "related": ["skeleton", "mdx-page-toc", "mdx-page-meta"]
+  },
+  "mdx-page-toc": {
+    "summary": "PageTableOfContents lists an article’s headings and marks the one in view: as a sticky rail beside the article on wide screens, as a floating connected panel with a reading-progress line on narrow ones, as a dropdown menu, or as a plain list embedded in another surface.",
+    "when": "Use it on a long article with several sections; for a short page, leave it out, and for site navigation, use Sidebar.",
+    "related": ["connected-panel", "dropdown-menu", "sidebar"]
   },
   "mdx-resource-list": {
     "summary": "ResourceList is an MDX block that lists external links, each a row with a favicon, a name, an optional note and the domain.",

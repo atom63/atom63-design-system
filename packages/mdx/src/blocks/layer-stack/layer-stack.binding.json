@@ -1,0 +1,25 @@
+{
+  "$comment": "How the web renderer draws LayerStack's recipe (packages/design/components/mdx-layer-stack/recipe.json). The title and the description are the Frame header's inside the stack, and a layer's panel is the Frame panel inside it, so they outrank the Frame's own title, description and panel rules whatever order the sheets load in; the heading, the badge, the label, the layer's title, the facets and a facet's name and text stand alone at the weight of the utilities they replace. A panel takes its wash while a pointer is over it, where the device can hover. `pnpm generate:design` reads it to write layer-stack.css.",
+  "recipe": "packages/design/components/mdx-layer-stack/recipe.json",
+  "native": "layer-stack.native.css",
+  "output": "layer-stack.css",
+  "root": ".mdx-layer-stack",
+  "slotPrefix": "--mdx-layer-stack-",
+  "parts": {
+    "root": "",
+    "title": { "at": ".mdx-layer-stack .mdx-layer-stack-title" },
+    "description": { "at": ".mdx-layer-stack .mdx-layer-stack-description" },
+    "row": { "at": ".mdx-layer-stack .a63-Frame-panel.mdx-layer-row" },
+    "head": { "at": ".mdx-layer-head" },
+    "badge": { "at": ".mdx-layer-badge" },
+    "label": { "at": ".mdx-layer-label" },
+    "row-title": { "at": ".mdx-layer-row-title" },
+    "facets": { "at": ".mdx-layer-facets" },
+    "term": { "at": ".mdx-layer-term" },
+    "def": { "at": ".mdx-layer-def" }
+  },
+  "axes": {},
+  "states": {
+    "hover": [{ "part": "row", "selectors": [":hover"], "media": "(hover: hover)" }]
+  }
+}

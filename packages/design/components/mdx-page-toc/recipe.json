@@ -1,0 +1,403 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "mdx-page-toc",
+  "description": "How PageTableOfContents lists an article's headings. The rail's title, a 12px icon and the label space-1.5 apart, is 13px on a 17px line, medium, in the primary colour, space-2 above its links, which sit space-1 apart; a rail link is 13px on a 17px line, 1px tall padding and space-2 at the end, a sub-heading space-3 in at 12px on a 16px line; it reads in the secondary colour, the primary colour under a pointer and the accent colour when current, and rings 2px out with the sm radius under keyboard focus. A list link (the floating panel and the embedded list) is at least 32px tall, padded space-1.5 by space-2, small, rounded at the md radius, a sub-heading space-5 in; it takes a hover wash and the primary colour under a pointer, the wash and an inset ring under keyboard focus, and the control hover surface in the primary colour when current. The floating panel's trigger is 44px tall, 28px from the md viewport step, with a 16px icon in the secondary colour; its body is padded space-2 and its list scrolls past 16rem; a 1px reading-progress line in the primary action colour runs along its foot. The dropdown menu is at least 14rem wide and scrolls past 18rem, a sub-heading space-3 in. The web renderer prints it as the rules of page-table-of-contents.css; the rail's sticky placement, the panel's position and the links' transition stay in the component's utilities and page-table-of-contents.native.css.",
+  "axes": ["layout", "depth"],
+  "axisDefaults": {
+    "layout": "rail",
+    "depth": "2"
+  },
+  "axisLists": {
+    "layout": "layouts",
+    "depth": "depths"
+  },
+  "rules": [
+    {
+      "description": "The rail's navigation: the title space-2 above the links.",
+      "part": "rail-nav",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-2"
+        }
+      }
+    },
+    {
+      "description": "The rail's title: 13px on a 17px line, medium, in the primary colour, its icon space-1.5 before it.",
+      "part": "title",
+      "when": {},
+      "properties": {
+        "font-size": {
+          "dim": [0.8125, "rem"]
+        },
+        "line-height": {
+          "dim": [1.0625, "rem"]
+        },
+        "gap": {
+          "var": "--a63-space-1_5"
+        },
+        "font-weight": {
+          "var": "--font-weight-medium"
+        },
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "The title's icon: 12px in the secondary colour.",
+      "part": "title-icon",
+      "when": {},
+      "properties": {
+        "inline-size": {
+          "dim": [0.75, "rem"]
+        },
+        "block-size": {
+          "dim": [0.75, "rem"]
+        },
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "The links: space-1 apart.",
+      "part": "links",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-1"
+        }
+      }
+    },
+    {
+      "description": "A link reads in the secondary colour.",
+      "part": "link",
+      "when": {},
+      "properties": {
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "A rail link: 13px on a 17px line, padded 1px tall and space-2 at the end.",
+      "part": "link",
+      "when": {
+        "layout": "rail"
+      },
+      "properties": {
+        "font-size": {
+          "dim": [0.8125, "rem"]
+        },
+        "line-height": {
+          "dim": [1.0625, "rem"]
+        },
+        "padding-block": {
+          "dim": [1, "px"]
+        },
+        "padding-inline-end": {
+          "var": "--a63-space-2"
+        }
+      }
+    },
+    {
+      "description": "A rail sub-heading: space-3 in, 12px on a 16px line.",
+      "part": "link",
+      "when": {
+        "layout": "rail",
+        "depth": "3"
+      },
+      "properties": {
+        "padding-inline-start": {
+          "var": "--a63-space-3"
+        },
+        "font-size": {
+          "var": "--typography-xs-font-size"
+        },
+        "line-height": {
+          "dim": [1, "rem"]
+        }
+      }
+    },
+    {
+      "description": "A list link: at least 32px tall, padded space-1.5 by space-2, small, rounded at the md radius.",
+      "part": "link",
+      "when": {
+        "layout": "list"
+      },
+      "properties": {
+        "min-block-size": {
+          "dim": [2, "rem"]
+        },
+        "padding-block": {
+          "var": "--a63-space-1_5"
+        },
+        "padding-inline-start": {
+          "var": "--a63-space-2"
+        },
+        "padding-inline-end": {
+          "var": "--a63-space-2"
+        },
+        "font-size": {
+          "var": "--typography-sm-font-size"
+        },
+        "line-height": {
+          "var": "--typography-sm-line-height"
+        },
+        "border-radius": {
+          "var": "--radius-md"
+        }
+      }
+    },
+    {
+      "description": "A list sub-heading: space-5 in.",
+      "part": "link",
+      "when": {
+        "layout": "list",
+        "depth": "3"
+      },
+      "properties": {
+        "padding-inline-start": {
+          "var": "--a63-space-5"
+        }
+      }
+    },
+    {
+      "description": "Under a pointer a rail link reads in the primary colour.",
+      "part": "link",
+      "when": {
+        "layout": "rail",
+        "state": "hover"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "Under a pointer a list link takes the hover wash in the primary colour.",
+      "part": "link",
+      "when": {
+        "layout": "list",
+        "state": "hover"
+      },
+      "properties": {
+        "background-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-surface-control-hover"
+                },
+                "weight": {
+                  "var": "--a63-mix-state-hover"
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        },
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "With keyboard focus a link rings 2px in the focus ring.",
+      "part": "link",
+      "when": {
+        "state": "focus-visible"
+      },
+      "properties": {
+        "outline-width": {
+          "dim": [2, "px"]
+        },
+        "outline-style": {
+          "keyword": "solid"
+        },
+        "outline-color": {
+          "var": "--a63-focus-ring"
+        }
+      }
+    },
+    {
+      "description": "With keyboard focus a rail link rings 2px out, with the sm radius.",
+      "part": "link",
+      "when": {
+        "layout": "rail",
+        "state": "focus-visible"
+      },
+      "properties": {
+        "border-radius": {
+          "var": "--radius-sm"
+        },
+        "outline-offset": {
+          "dim": [2, "px"]
+        }
+      }
+    },
+    {
+      "description": "With keyboard focus a list link rings inset, because its list scrolls and would clip an outer ring, and takes the hover wash.",
+      "part": "link",
+      "when": {
+        "layout": "list",
+        "state": "focus-visible"
+      },
+      "properties": {
+        "outline-offset": {
+          "dim": [-2, "px"]
+        },
+        "background-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-surface-control-hover"
+                },
+                "weight": {
+                  "var": "--a63-mix-state-hover"
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "The current rail link reads in the accent colour.",
+      "part": "link",
+      "when": {
+        "layout": "rail",
+        "state": "current"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-text-accent"
+        }
+      }
+    },
+    {
+      "description": "The current list link sits on the control hover surface in the primary colour.",
+      "part": "link",
+      "when": {
+        "layout": "list",
+        "state": "current"
+      },
+      "properties": {
+        "background-color": {
+          "var": "--a63-surface-control-hover"
+        },
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "The floating panel's trigger: 44px tall.",
+      "part": "trigger",
+      "when": {},
+      "properties": {
+        "block-size": {
+          "dim": [2.75, "rem"]
+        }
+      }
+    },
+    {
+      "description": "From the md viewport step the trigger is 28px tall.",
+      "part": "trigger",
+      "when": {
+        "viewport": "md"
+      },
+      "properties": {
+        "block-size": {
+          "dim": [1.75, "rem"]
+        }
+      }
+    },
+    {
+      "description": "The trigger's icon: 16px in the secondary colour.",
+      "part": "trigger-icon",
+      "when": {},
+      "properties": {
+        "inline-size": {
+          "dim": [1, "rem"]
+        },
+        "block-size": {
+          "dim": [1, "rem"]
+        },
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "The reading-progress line: 1px, in the primary action colour.",
+      "part": "progress",
+      "when": {},
+      "properties": {
+        "block-size": {
+          "dim": [1, "px"]
+        },
+        "background-color": {
+          "var": "--a63-action-primary"
+        }
+      }
+    },
+    {
+      "description": "The floating panel's body: padded space-2.",
+      "part": "panel-body",
+      "when": {},
+      "properties": {
+        "padding": {
+          "var": "--a63-space-2"
+        }
+      }
+    },
+    {
+      "description": "The floating panel's list scrolls past 16rem.",
+      "part": "scroller",
+      "when": {},
+      "properties": {
+        "max-block-size": {
+          "dim": [16, "rem"]
+        }
+      }
+    },
+    {
+      "description": "The dropdown menu: at least 14rem wide, scrolling past 18rem.",
+      "part": "menu",
+      "when": {},
+      "properties": {
+        "min-inline-size": {
+          "dim": [14, "rem"]
+        },
+        "max-block-size": {
+          "dim": [18, "rem"]
+        }
+      }
+    },
+    {
+      "description": "A sub-heading's indent in the menu: space-3.",
+      "part": "menu-indent",
+      "when": {},
+      "properties": {
+        "padding-inline-start": {
+          "var": "--a63-space-3"
+        }
+      }
+    }
+  ]
+}

@@ -4659,6 +4659,65 @@ export type MdxDocExampleVisualArchetype = (typeof mdxDocExampleVisualArchetypes
 export const mdxDocExampleVisualArchetypes: readonly [];
 
 // @public (undocumented)
+export type MdxExampleAlign = (typeof mdxExampleAligns)[number];
+
+// @public (undocumented)
+export const mdxExampleAligns: readonly ["center", "start"];
+
+// @public (undocumented)
+export interface MdxExampleContract {
+    // (undocumented)
+    aligns: readonly MdxExampleAlign[];
+    // (undocumented)
+    defaultAlign: MdxExampleAlign;
+    // (undocumented)
+    defaultPlacement: MdxExamplePlacement;
+    // (undocumented)
+    placements: readonly MdxExamplePlacement[];
+    // (undocumented)
+    slots: readonly MdxExampleSlot[];
+    // (undocumented)
+    states: readonly MdxExampleState[];
+    // (undocumented)
+    visualArchetypes: readonly MdxExampleVisualArchetype[];
+}
+
+// @public (undocumented)
+export const mdxExampleContract: {
+    defaultPlacement: "standalone";
+    defaultAlign: "center";
+    placements: readonly ["standalone", "embedded"];
+    aligns: readonly ["center", "start"];
+    states: readonly ["rest"];
+    slots: readonly ["mdx-example"];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export type MdxExamplePlacement = (typeof mdxExamplePlacements)[number];
+
+// @public (undocumented)
+export const mdxExamplePlacements: readonly ["standalone", "embedded"];
+
+// @public (undocumented)
+export type MdxExampleSlot = (typeof mdxExampleSlots)[number];
+
+// @public (undocumented)
+export const mdxExampleSlots: readonly ["mdx-example"];
+
+// @public (undocumented)
+export type MdxExampleState = (typeof mdxExampleStates)[number];
+
+// @public (undocumented)
+export const mdxExampleStates: readonly ["rest"];
+
+// @public (undocumented)
+export type MdxExampleVisualArchetype = (typeof mdxExampleVisualArchetypes)[number];
+
+// @public (undocumented)
+export const mdxExampleVisualArchetypes: readonly [];
+
+// @public (undocumented)
 export interface MdxFrameItemContract {
     // (undocumented)
     defaultTone: MdxFrameItemTone;
@@ -4770,6 +4829,41 @@ export type MdxKeyIdeaVisualArchetype = (typeof mdxKeyIdeaVisualArchetypes)[numb
 export const mdxKeyIdeaVisualArchetypes: readonly [];
 
 // @public (undocumented)
+export interface MdxLayerStackContract {
+    // (undocumented)
+    slots: readonly MdxLayerStackSlot[];
+    // (undocumented)
+    states: readonly MdxLayerStackState[];
+    // (undocumented)
+    visualArchetypes: readonly MdxLayerStackVisualArchetype[];
+}
+
+// @public (undocumented)
+export const mdxLayerStackContract: {
+    states: readonly ["hover", "rest"];
+    slots: readonly ["mdx-layer-stack"];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export type MdxLayerStackSlot = (typeof mdxLayerStackSlots)[number];
+
+// @public (undocumented)
+export const mdxLayerStackSlots: readonly ["mdx-layer-stack"];
+
+// @public (undocumented)
+export type MdxLayerStackState = (typeof mdxLayerStackStates)[number];
+
+// @public (undocumented)
+export const mdxLayerStackStates: readonly ["hover", "rest"];
+
+// @public (undocumented)
+export type MdxLayerStackVisualArchetype = (typeof mdxLayerStackVisualArchetypes)[number];
+
+// @public (undocumented)
+export const mdxLayerStackVisualArchetypes: readonly [];
+
+// @public (undocumented)
 export interface MdxMediaPlaceholderContract {
     // (undocumented)
     slots: readonly MdxMediaPlaceholderSlot[];
@@ -4796,6 +4890,41 @@ export type MdxMediaPlaceholderVisualArchetype = (typeof mdxMediaPlaceholderVisu
 export const mdxMediaPlaceholderVisualArchetypes: readonly [];
 
 // @public (undocumented)
+export interface MdxMermaidContract {
+    // (undocumented)
+    slots: readonly MdxMermaidSlot[];
+    // (undocumented)
+    states: readonly MdxMermaidState[];
+    // (undocumented)
+    visualArchetypes: readonly MdxMermaidVisualArchetype[];
+}
+
+// @public (undocumented)
+export const mdxMermaidContract: {
+    states: readonly ["focus-visible", "rest"];
+    slots: readonly ["mdx-mermaid"];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export type MdxMermaidSlot = (typeof mdxMermaidSlots)[number];
+
+// @public (undocumented)
+export const mdxMermaidSlots: readonly ["mdx-mermaid"];
+
+// @public (undocumented)
+export type MdxMermaidState = (typeof mdxMermaidStates)[number];
+
+// @public (undocumented)
+export const mdxMermaidStates: readonly ["focus-visible", "rest"];
+
+// @public (undocumented)
+export type MdxMermaidVisualArchetype = (typeof mdxMermaidVisualArchetypes)[number];
+
+// @public (undocumented)
+export const mdxMermaidVisualArchetypes: readonly [];
+
+// @public (undocumented)
 export interface MdxPageMetaContract {
     // (undocumented)
     slots: readonly MdxPageMetaSlot[];
@@ -4820,6 +4949,100 @@ export type MdxPageMetaVisualArchetype = (typeof mdxPageMetaVisualArchetypes)[nu
 
 // @public (undocumented)
 export const mdxPageMetaVisualArchetypes: readonly [];
+
+// @public (undocumented)
+export interface MdxPageSkeletonContract {
+    // (undocumented)
+    slots: readonly MdxPageSkeletonSlot[];
+    // (undocumented)
+    states: readonly MdxPageSkeletonState[];
+    // (undocumented)
+    visualArchetypes: readonly MdxPageSkeletonVisualArchetype[];
+}
+
+// @public (undocumented)
+export const mdxPageSkeletonContract: {
+    states: readonly ["rest"];
+    slots: readonly ["mdx-page-skeleton"];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export type MdxPageSkeletonSlot = (typeof mdxPageSkeletonSlots)[number];
+
+// @public (undocumented)
+export const mdxPageSkeletonSlots: readonly ["mdx-page-skeleton"];
+
+// @public (undocumented)
+export type MdxPageSkeletonState = (typeof mdxPageSkeletonStates)[number];
+
+// @public (undocumented)
+export const mdxPageSkeletonStates: readonly ["rest"];
+
+// @public (undocumented)
+export type MdxPageSkeletonVisualArchetype = (typeof mdxPageSkeletonVisualArchetypes)[number];
+
+// @public (undocumented)
+export const mdxPageSkeletonVisualArchetypes: readonly [];
+
+// @public (undocumented)
+export interface MdxPageTocContract {
+    // (undocumented)
+    defaultDepth: MdxPageTocDepth;
+    // (undocumented)
+    defaultLayout: MdxPageTocLayout;
+    // (undocumented)
+    depths: readonly MdxPageTocDepth[];
+    // (undocumented)
+    layouts: readonly MdxPageTocLayout[];
+    // (undocumented)
+    slots: readonly MdxPageTocSlot[];
+    // (undocumented)
+    states: readonly MdxPageTocState[];
+    // (undocumented)
+    visualArchetypes: readonly MdxPageTocVisualArchetype[];
+}
+
+// @public (undocumented)
+export const mdxPageTocContract: {
+    defaultLayout: "rail";
+    defaultDepth: "2";
+    layouts: readonly ["rail", "list"];
+    depths: readonly ["2", "3"];
+    states: readonly ["current", "focus-visible", "hover", "rest"];
+    slots: readonly ["mdx-page-toc"];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export type MdxPageTocDepth = (typeof mdxPageTocDepths)[number];
+
+// @public (undocumented)
+export const mdxPageTocDepths: readonly ["2", "3"];
+
+// @public (undocumented)
+export type MdxPageTocLayout = (typeof mdxPageTocLayouts)[number];
+
+// @public (undocumented)
+export const mdxPageTocLayouts: readonly ["rail", "list"];
+
+// @public (undocumented)
+export type MdxPageTocSlot = (typeof mdxPageTocSlots)[number];
+
+// @public (undocumented)
+export const mdxPageTocSlots: readonly ["mdx-page-toc"];
+
+// @public (undocumented)
+export type MdxPageTocState = (typeof mdxPageTocStates)[number];
+
+// @public (undocumented)
+export const mdxPageTocStates: readonly ["current", "focus-visible", "hover", "rest"];
+
+// @public (undocumented)
+export type MdxPageTocVisualArchetype = (typeof mdxPageTocVisualArchetypes)[number];
+
+// @public (undocumented)
+export const mdxPageTocVisualArchetypes: readonly [];
 
 // @public (undocumented)
 export interface MdxResourceListContract {

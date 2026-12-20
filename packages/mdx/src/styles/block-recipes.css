@@ -7,13 +7,15 @@
 @import '../blocks/credits-block/credits-block.css' layer(components);
 @import '../blocks/demo-stage/demo-stage.css' layer(components);
 @import '../blocks/doc-example/doc-example.css' layer(components);
+@import '../example-container/example-container.css' layer(components);
 @import '../blocks/image-compare/image-compare.css' layer(components);
 @import '../blocks/key-idea/key-idea.css' layer(components);
-@import '../blocks/layer-stack/layer-stack.css';
+@import '../blocks/layer-stack/layer-stack.css' layer(components);
 @import '../blocks/media-placeholder/media-placeholder.css' layer(components);
-@import '../blocks/mermaid-diagram/mermaid-diagram.css';
+@import '../blocks/mermaid-diagram/mermaid-diagram.css' layer(components);
+@import '../blocks/mdx-page-skeleton/mdx-page-skeleton.css' layer(components);
 @import '../blocks/page-meta/page-meta.css' layer(components);
-@import '../blocks/page-table-of-contents/page-table-of-contents.css';
+@import '../blocks/page-table-of-contents/page-table-of-contents.css' layer(components);
 @import '../blocks/resource-list/resource-list.css' layer(components);
 @import '../blocks/scroll-stage/scroll-stage.css' layer(components);
 @import '../blocks/stat-card/stat-card.css' layer(components);
