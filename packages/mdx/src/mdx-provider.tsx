@@ -37,11 +37,7 @@ export function MDXContentProvider({
     <MDXProvider components={mergedComponents}>
       <FigureLightboxHost>
         <div
-          className={clsx(
-            'min-w-0 [overflow-wrap:anywhere] [&>*]:max-w-full',
-            variantRoot[variant],
-            className
-          )}
+          className={clsx(variantRoot[variant], className)}
           data-mdx-content=""
           {...mdxProseRootProps}
         >

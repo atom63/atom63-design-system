@@ -4,11 +4,16 @@
   "maturity": "stable",
   "description": "MDX prose: the headings, body text, lists, quotes, code, tables and inline elements of an MDX article, and the flow spacing of its blocks.",
   "lists": {
+    "variants": ["article", "narrow", "docs"],
     "states": ["hover", "rest"],
     "slots": ["mdx"],
     "visualArchetypes": []
   },
   "contract": {
+    "defaultVariant": "article",
+    "variants": {
+      "$ref": "#/lists/variants"
+    },
     "states": {
       "$ref": "#/lists/states"
     },

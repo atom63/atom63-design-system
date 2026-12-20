@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import calloutRecipe from '../../design/components/mdx-callout/recipe.json'
+import proseRecipe from '../../design/components/mdx-prose/recipe.json'
 import mediaRecipe from '../../design/components/mdx-media/recipe.json'
 import { mdxStyles, mdxTypography } from './mdx-styles'
 import { articleNarrowProse } from './variants/article-narrow'
@@ -48,27 +49,41 @@ describe('mdxStyles', () => {
     expect(mdxStyles.content.li).toBe(mdxTypography.articleBody)
   })
 
-  it('keeps docs paragraph and list item typography paired', () => {
-    // Written literally, never composed at runtime — Tailwind's scanner is
-    // static, so a class built at runtime never gets a rule generated for it.
-    expect(docMdxStyles.root).toContain('[&>p]:text-base [&>p]:leading-[1.75]')
-    expect(docMdxStyles.root).toContain('[&>ul>li]:text-base [&>ul>li]:leading-relaxed')
-    expect(docMdxStyles.root).toContain('[&>ol>li]:text-base [&>ol>li]:leading-relaxed')
+  it('marks the narrow and docs variants with the mdx-prose class hooks', () => {
+    expect(articleNarrowProse).toBe('mdx-narrow')
+    expect(docMdxStyles.root.split(' ')).toContain('mdx-docs')
   })
 
   it('never expresses prose leading as a fixed step', () => {
-    // `text-base` is `15px * --typography-scale`; a fixed leading (leading-6/7)
-    // freezes while the text grows, cramping to ~1.24 at scale 1.5.
-    expect(docMdxStyles.root).not.toMatch(/:leading-\d+(\s|$)/)
+    // `text-base` is `15px * --typography-scale`; a fixed leading would freeze while the text
+    // grows, cramping as the user scales type up. Every leading in the prose recipe is a ratio or a
+    // typography line height.
+    for (const rule of proseRecipe.rules) {
+      const leading = (rule.properties as Record<string, unknown> | undefined)?.['line-height']
+      if (leading === undefined) continue
+      expect(typeof leading === 'number' || JSON.stringify(leading).includes('typography')).toBe(
+        true
+      )
+    }
   })
 
-  it('supports explicit column, wide, and bleed width intent in article and docs variants', () => {
-    for (const variant of [articleNarrowProse, docMdxStyles.root]) {
-      expect(variant).toContain("[&>[data-mdx-width='column']]")
-      expect(variant).toContain("[&>[data-mdx-width='wide']]")
-      expect(variant).toContain("[&>[data-mdx-width='bleed']]")
+  it('supports explicit column, wide, and bleed width intent in the narrow and docs variants', () => {
+    // Narrow centres the columns on its centred text; docs starts them where its prose starts.
+    const placement = (part: string, variant: string): unknown => {
+      const rule = proseRecipe.rules.find(r => {
+        const when = (r as { when?: { variant?: string | string[] } }).when?.variant
+        return (
+          r.part === part && (when === variant || (Array.isArray(when) && when.includes(variant)))
+        )
+      })
+      return (rule?.properties as Record<string, unknown> | undefined)?.['margin-inline']
     }
-    expect(articleNarrowProse).toContain('[&>div.not-mdx:not([data-mdx-width])]')
+    for (const part of ['width-column', 'width-wide']) {
+      expect(placement(part, 'narrow')).toEqual({ keyword: 'auto' })
+      expect(placement(part, 'docs')).toBe(0)
+    }
+    expect(placement('width-bleed', 'narrow')).toBe(0)
+    expect(placement('width-bleed', 'docs')).toBe(0)
   })
 
   it('keeps the two figcaption paths in sync', () => {
@@ -81,28 +96,20 @@ describe('mdxStyles', () => {
     expect(rule('raw-caption')).toEqual(rule('caption'))
   })
 
-  it('breaks out img-only paragraphs in both the bare and lightbox-wrapped shapes', () => {
-    // MdxImage wraps the <img> in a lightbox <button>, so a rule that only looks
-    // for a direct <img> child matches nothing and every markdown image stays at
-    // text width with paragraph spacing.
-    expect(articleNarrowProse).toContain('[&>p:has(>img):not(:has(>:not(img)))]')
-    expect(articleNarrowProse).toContain(
-      '[&>p:has(>button[data-pswp-src]):not(:has(>:not(button)))]'
-    )
-  })
-
   it('sets the media rhythm on the image paragraph, not on the image recipe', () => {
     // `mdxStyles.content.img` is in the media flow, which cancels its own margins where it opens or
     // closes its container: remark always wraps a markdown image in a <p> where it is the only
-    // child, so it is both first and last. The paragraph has to carry the spacing.
+    // child, so it is both first and last. The narrow article's picture paragraph carries the
+    // spacing, in both the bare and the lightbox-wrapped shapes.
     expect(mdxStyles.content.img).toBe(mdxStyles.spacing.media)
-    expect(articleNarrowProse).toContain(
-      '[&>p:has(>button[data-pswp-src]):not(:has(>:not(button)))]:!my-8'
-    )
+    expect(proseRecipe.rules.some(r => r.part === 'narrow-image-paragraph')).toBe(true)
   })
 
-  it('points --mdx-measure at the narrow column so figcaptions match the prose', () => {
-    expect(articleNarrowProse).toContain('[--mdx-measure:36rem]')
+  it('points the text measure at the narrow column so figcaptions match the prose', () => {
+    const rule = proseRecipe.rules.find(
+      r => JSON.stringify(r.when) === JSON.stringify({ variant: 'narrow' }) && r.slots
+    )
+    expect(rule?.slots).toEqual({ measure: { dim: [36, 'rem'] } })
   })
 
   it('leaves horizontal table scrolling to the DS table container', () => {

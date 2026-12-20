@@ -3,11 +3,13 @@ export {
   mdxProseContract,
   mdxProseSlots,
   mdxProseStates,
+  mdxProseVariants,
   mdxProseVisualArchetypes,
 } from './mdx-prose-contract'
 export type {
   MdxProseContract,
   MdxProseSlot,
   MdxProseState,
+  MdxProseVariant,
   MdxProseVisualArchetype,
 } from './mdx-prose-contract'

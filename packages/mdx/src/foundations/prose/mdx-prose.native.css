@@ -26,7 +26,8 @@
 }
 
 /* Opting out of the prose. A live example's own wrapper, and any skipped element that is not a
-   block, a callout, page metadata or media, drops the prose margins; a skipped element's links
+   block, a callout, page metadata or media, drops the prose's block rhythm (its inline margins
+   stay, so the narrow column and the width hooks still place it); a skipped element's links
    drop the prose underline; and a foundation preview's paragraphs keep the type the preview gives
    them. These outrank a caller's utilities on purpose: they undo the article, not the caller. */
 .mdx .example-container .not-mdx,
@@ -34,7 +35,7 @@
   .not-mdx:not(.example-container):not(.callout):not(.mdx-block):not(.mdx-page-meta):not(
     .mdx-page-nav
   ):not([data-media]) {
-  margin: 0 !important;
+  margin-block: 0 !important;
 }
 
 .mdx .not-mdx > a {

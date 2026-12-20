@@ -1,12 +1,14 @@
 {
-  "$comment": "How the web renderer draws the MDX prose recipe (packages/design/components/mdx-prose/recipe.json). The root is the article (`.mdx`, mdxStyles.root); every other part is the class hook the MDX components map puts on the element it renders (mdxStyles.headings, .text, .content and .spacing), standing alone at the weight of the utilities and base.css rule it replaces, so a block's own rules for the prose inside it and a caller's className still win. `pnpm generate:design` reads it to write mdx-prose.css.",
+  "$comment": "How the web renderer draws the MDX prose recipe (packages/design/components/mdx-prose/recipe.json). The root is the article (`.mdx`, mdxStyles.root); every other part is the class hook the MDX components map puts on the element it renders (mdxStyles.headings, .text, .content and .spacing), standing alone at the weight of the utilities and base.css rule it replaces, so a block's own rules for the prose inside it and a caller's className still win. The variant is a class on the article (`mdx-narrow`, `mdx-docs`; the article needs none), and a variant's rules reach the article's direct children and descendants from it, at the weight of the arbitrary-variant utilities they replace and above the one-class hooks. `pnpm generate:design` reads it to write mdx-prose.css.",
   "recipe": "packages/design/components/mdx-prose/recipe.json",
+  "source": "../../mdx-provider.tsx",
   "native": "mdx-prose.native.css",
   "output": "mdx-prose.css",
   "root": ".mdx",
   "slotPrefix": "--mdx-",
   "parts": {
     "root": "",
+    "child": " > *",
     "body": {
       "at": ".mdx-body"
     },
@@ -210,9 +212,60 @@
     },
     "table-caption": {
       "at": ".mdx-caption"
+    },
+    "narrow-prose": " > :is(h1, h2, h3, h4, h5, h6, p, ul, ol, dl, blockquote, hr, details)",
+    "narrow-callout": " > .callout",
+    "narrow-portable": " > :is(header.not-mdx, div.not-mdx:not([data-mdx-width]))",
+    "narrow-hero-heading": " > header.not-mdx + h2",
+    "narrow-hero-paragraph": " > header.not-mdx + p",
+    "narrow-data": " > :is(.mdx-table-wrapper, figure[data-rehype-pretty-code-figure])",
+    "narrow-example": " > .example-container",
+    "narrow-figure": " > figure",
+    "narrow-media": " > [data-media]",
+    "narrow-image-paragraph": " > :is(p:has(> img):not(:has(> :not(img))), p:has(> button[data-pswp-src]):not(:has(> :not(button))))",
+    "width-column": " > [data-mdx-width='column']",
+    "width-wide": " > [data-mdx-width='wide']",
+    "width-bleed": " > [data-mdx-width='bleed']",
+    "docs-paragraph": " > p",
+    "docs-list": " > :is(ul, ol)",
+    "docs-list-item-gap": " > :is(ul, ol) > :not(:last-child)",
+    "docs-list-item": " > :is(ul, ol) > li",
+    "docs-paragraph-list": " > p + :is(ul, ol)",
+    "docs-list-paragraph": " > :is(ul, ol) + p",
+    "docs-list-list": " > :is(ul, ol) + :is(ul, ol)",
+    "docs-quote": " > blockquote",
+    "docs-title": " > h1",
+    "docs-lead": " > h1 + p",
+    "docs-h2": " > h2",
+    "docs-first-h2": " > h2:first-child",
+    "docs-h2-paragraph": " > h2 + p",
+    "docs-h3": " > h3",
+    "docs-h3-paragraph": " > h3 + p",
+    "docs-h4": " > h4",
+    "docs-callout": " > .callout",
+    "docs-callout-stack": " > .callout + .callout",
+    "docs-component": " > :is(.example-container, .foundation-preview, div.not-mdx, .code-block)",
+    "docs-media": " > [data-media]",
+    "docs-hero": " > header.not-mdx",
+    "docs-hero-title": " > header.not-mdx h1",
+    "docs-hero-lead": " > header.not-mdx p",
+    "docs-rule": " > hr",
+    "docs-table": " > .mdx-table-wrapper",
+    "docs-code-paragraph": " > :is(p + .code-block, .code-block + p)",
+    "docs-code-h2": " > .code-block + h2",
+    "docs-code-h3": " > .code-block + h3",
+    "docs-not-prose-paragraph": " .not-prose > p",
+    "docs-inline-code": " :is(p, li) code",
+    "docs-table-element": " .mdx-table-wrapper table",
+    "docs-table-head-cell": " .mdx-table-wrapper th",
+    "docs-table-cell": " .mdx-table-wrapper td",
+    "docs-api-table": " .ds-api-table"
+  },
+  "axes": {
+    "variant": {
+      "class": "mdx-"
     }
   },
-  "axes": {},
   "states": {
     "hover": [
       {

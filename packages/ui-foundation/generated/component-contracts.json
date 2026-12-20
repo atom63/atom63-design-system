@@ -2830,7 +2830,9 @@
       "exportName": "mdxProseContract",
       "maturity": "stable",
       "description": "MDX prose: the headings, body text, lists, quotes, code, tables and inline elements of an MDX article, and the flow spacing of its blocks.",
-      "axes": [],
+      "axes": [
+        { "name": "variants", "values": ["article", "narrow", "docs"], "default": "article" }
+      ],
       "slots": ["mdx"],
       "states": ["hover", "rest"],
       "tokenSlots": [],

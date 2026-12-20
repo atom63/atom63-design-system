@@ -2689,7 +2689,8 @@
           "heading-hooks": "tested",
           "list-hooks": "tested",
           "inline-hooks": "tested",
-          "opts-out": "tested"
+          "opts-out": "tested",
+          "variant-class": "tested"
         }
       },
       "rune": {
@@ -2703,7 +2704,8 @@
           "heading-hooks": "untested",
           "list-hooks": "untested",
           "inline-hooks": "untested",
-          "opts-out": "untested"
+          "opts-out": "untested",
+          "variant-class": "untested"
         }
       }
     },

@@ -126,7 +126,8 @@
             "collapse",
             "local",
             "scroll",
-            "no-repeat"
+            "no-repeat",
+            "anywhere"
           ]
         }
       }

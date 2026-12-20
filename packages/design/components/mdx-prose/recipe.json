@@ -1,11 +1,14 @@
 {
   "$schema": "../../schema/recipe.schema.json",
   "component": "mdx-prose",
-  "description": "How MDX prose reads: the text an article is written in, element by element. The article is primary text with a 42rem text measure and a 72rem wide measure; body text (paragraphs and list items) is secondary at the base size with a relaxed 1.625 leading, paragraphs space-4 apart; headings are primary and semibold, tight from h1 to h4, from 4xl down to sm, one step larger from the sm viewport for h1 to h3, with a section gap above (ten units for h1 and h2, eight for h3, six below) and six space units of scroll margin; a heading, paragraph or lead that opens its container has no gap above it and a closing paragraph none below. Links are underlined 2px at a 4px offset in a faint ink that strengthens under a pointer; inline code is a quiet muted chip with a hairline; a code block is a bordered panel; a quote is a muted plate with a 4px start rule; lists indent space-4 with items space-2 apart; the rule is a hairline with eight units of space (ten from the sm viewport); keyboard keys, samples and outputs are small mono chips. A Markdown table sits on a bordered page-surface plate rounded at the lg radius, with a muted head, hairline rows that take a faint veil under a pointer, semibold primary head cells nine units tall and secondary body cells, a soft ink shadow on each side that has more table to scroll to, and an xs balanced caption. Blocks in the article flow keep a rhythm by kind (a block space-6, eight units from sm; a component space-5; media eight units, ten from sm; large media twelve, sixteen from sm; small media space-6), with no gap where one opens or closes its container; a callout that follows another sits space-4 below it; raw-JSX paragraphs and list items read secondary like mapped ones. The web renderer prints it as the rules of mdx-prose.css; each part is a class hook that the MDX components map puts on the element it renders.",
-  "axes": [],
+  "description": "How MDX prose reads: the text an article is written in, element by element. The article is primary text with a 42rem text measure and a 72rem wide measure; body text (paragraphs and list items) is secondary at the base size with a relaxed 1.625 leading, paragraphs space-4 apart; headings are primary and semibold, tight from h1 to h4, from 4xl down to sm, one step larger from the sm viewport for h1 to h3, with a section gap above (ten units for h1 and h2, eight for h3, six below) and six space units of scroll margin; a heading, paragraph or lead that opens its container has no gap above it and a closing paragraph none below. Links are underlined 2px at a 4px offset in a faint ink that strengthens under a pointer; inline code is a quiet muted chip with a hairline; a code block is a bordered panel; a quote is a muted plate with a 4px start rule; lists indent space-4 with items space-2 apart; the rule is a hairline with eight units of space (ten from the sm viewport); keyboard keys, samples and outputs are small mono chips. A Markdown table sits on a bordered page-surface plate rounded at the lg radius, with a muted head, hairline rows that take a faint veil under a pointer, semibold primary head cells nine units tall and secondary body cells, a soft ink shadow on each side that has more table to scroll to, and an xs balanced caption. Blocks in the article flow keep a rhythm by kind (a block space-6, eight units from sm; a component space-5; media eight units, ten from sm; large media twelve, sixteen from sm; small media space-6), with no gap where one opens or closes its container; a callout that follows another sits space-4 below it; raw-JSX paragraphs and list items read secondary like mapped ones. Two variants reshape the article: narrow (a blog or portfolio post) holds prose, callouts and heroes to a centred 36rem text column, gives tables and highlighted code the wide column and lets examples, figures, media and picture paragraphs take the full width; docs (the design-system docs) sets denser reference type (airy secondary paragraphs held to 48rem, a medium page title over a lead, semibold lg section headings, compact lists and tables, inline code at 0.875em of its text) and its own block rhythm. In both, a block that asks for the column, the wide column or a bleed gets it. The web renderer prints it as the rules of mdx-prose.css; each part is a class hook that the MDX components map puts on the element it renders.",
+  "axes": ["variant"],
+  "axisDefaults": {
+    "variant": "article"
+  },
   "rules": [
     {
-      "description": "The article: primary text, with its text and wide measures.",
+      "description": "The article: primary text, with its text and wide measures; it may shrink below its content, and a long word breaks anywhere rather than widen it.",
       "when": {},
       "slots": {
         "measure": {
@@ -16,8 +19,22 @@
         }
       },
       "properties": {
+        "min-inline-size": 0,
+        "overflow-wrap": {
+          "keyword": "anywhere"
+        },
         "color": {
           "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "Nothing directly in the article is wider than it.",
+      "part": "child",
+      "when": {},
+      "properties": {
+        "max-inline-size": {
+          "dim": [100, "%"]
         }
       }
     },
@@ -1724,6 +1741,942 @@
         },
         "color": {
           "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "Narrow: the text measure is the narrow column, 36rem, so captions and column blocks match the prose.",
+      "when": {
+        "variant": "narrow"
+      },
+      "slots": {
+        "measure": {
+          "dim": [36, "rem"]
+        }
+      }
+    },
+    {
+      "description": "Narrow: prose (headings, paragraphs, lists, quotes, rules, disclosures) sits in the centred text column.",
+      "part": "narrow-prose",
+      "when": {
+        "variant": "narrow"
+      },
+      "properties": {
+        "margin-inline": {
+          "keyword": "auto"
+        },
+        "inline-size": {
+          "dim": [100, "%"]
+        },
+        "max-inline-size": {
+          "var": "--mdx-measure"
+        }
+      }
+    },
+    {
+      "description": "Narrow: a callout is prose and sits in the text column too.",
+      "part": "narrow-callout",
+      "when": {
+        "variant": "narrow"
+      },
+      "properties": {
+        "margin-inline": {
+          "keyword": "auto"
+        },
+        "inline-size": {
+          "dim": [100, "%"]
+        },
+        "max-inline-size": {
+          "var": "--mdx-measure"
+        }
+      }
+    },
+    {
+      "description": "Narrow: a hero or other unmarked block sits in the text column.",
+      "part": "narrow-portable",
+      "when": {
+        "variant": "narrow"
+      },
+      "properties": {
+        "margin-inline": {
+          "keyword": "auto"
+        },
+        "inline-size": {
+          "dim": [100, "%"]
+        },
+        "max-inline-size": {
+          "var": "--mdx-measure"
+        }
+      }
+    },
+    {
+      "description": "Narrow: a heading after a hero sits eight units below it.",
+      "part": "narrow-hero-heading",
+      "when": {
+        "variant": "narrow"
+      },
+      "properties": {
+        "margin-block-start": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              8
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "Narrow: a paragraph after a hero sits space-6 below it.",
+      "part": "narrow-hero-paragraph",
+      "when": {
+        "variant": "narrow"
+      },
+      "properties": {
+        "margin-block-start": {
+          "var": "--a63-space-6"
+        }
+      }
+    },
+    {
+      "description": "Narrow: tables and highlighted code are data, not prose, and take the wide column.",
+      "part": "narrow-data",
+      "when": {
+        "variant": "narrow"
+      },
+      "properties": {
+        "margin-inline": {
+          "keyword": "auto"
+        },
+        "inline-size": {
+          "dim": [100, "%"]
+        },
+        "max-inline-size": {
+          "var": "--mdx-measure-wide"
+        }
+      }
+    },
+    {
+      "description": "Narrow: a live example breaks out to the full width.",
+      "part": "narrow-example",
+      "when": {
+        "variant": "narrow"
+      },
+      "properties": {
+        "margin-inline": 0,
+        "inline-size": {
+          "dim": [100, "%"]
+        },
+        "max-inline-size": {
+          "keyword": "none"
+        }
+      }
+    },
+    {
+      "description": "Narrow: a figure breaks out to the full width.",
+      "part": "narrow-figure",
+      "when": {
+        "variant": "narrow"
+      },
+      "properties": {
+        "inline-size": {
+          "dim": [100, "%"]
+        },
+        "max-inline-size": {
+          "keyword": "none"
+        }
+      }
+    },
+    {
+      "description": "Narrow: a media block takes the full width.",
+      "part": "narrow-media",
+      "when": {
+        "variant": "narrow"
+      },
+      "properties": {
+        "inline-size": {
+          "dim": [100, "%"]
+        }
+      }
+    },
+    {
+      "description": "Narrow: a paragraph that holds only a picture is media: full width, eight units above and below.",
+      "part": "narrow-image-paragraph",
+      "when": {
+        "variant": "narrow"
+      },
+      "properties": {
+        "margin-block": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              8
+            ]
+          }
+        },
+        "inline-size": {
+          "dim": [100, "%"]
+        },
+        "max-inline-size": {
+          "keyword": "none"
+        }
+      }
+    },
+    {
+      "description": "Narrow: from the sm viewport a picture paragraph takes ten units.",
+      "part": "narrow-image-paragraph",
+      "when": {
+        "variant": "narrow",
+        "viewport": "sm"
+      },
+      "properties": {
+        "margin-block": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              10
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "Narrow: a block that asks for the text column sits in the centred column.",
+      "part": "width-column",
+      "when": {
+        "variant": "narrow"
+      },
+      "properties": {
+        "margin-inline": {
+          "keyword": "auto"
+        },
+        "inline-size": {
+          "dim": [100, "%"]
+        },
+        "max-inline-size": {
+          "var": "--mdx-measure"
+        }
+      }
+    },
+    {
+      "description": "Docs: a block that asks for the text column takes its measure from the inline start, where the reference prose starts.",
+      "part": "width-column",
+      "when": {
+        "variant": "docs"
+      },
+      "properties": {
+        "margin-inline": 0,
+        "inline-size": {
+          "dim": [100, "%"]
+        },
+        "max-inline-size": {
+          "var": "--mdx-measure"
+        }
+      }
+    },
+    {
+      "description": "Narrow: a block that asks for the wide column sits in the centred wide column.",
+      "part": "width-wide",
+      "when": {
+        "variant": "narrow"
+      },
+      "properties": {
+        "margin-inline": {
+          "keyword": "auto"
+        },
+        "inline-size": {
+          "dim": [100, "%"]
+        },
+        "max-inline-size": {
+          "var": "--mdx-measure-wide"
+        }
+      }
+    },
+    {
+      "description": "Docs: a block that asks for the wide column takes its measure from the inline start.",
+      "part": "width-wide",
+      "when": {
+        "variant": "docs"
+      },
+      "properties": {
+        "margin-inline": 0,
+        "inline-size": {
+          "dim": [100, "%"]
+        },
+        "max-inline-size": {
+          "var": "--mdx-measure-wide"
+        }
+      }
+    },
+    {
+      "description": "Narrow and docs: a block that asks to bleed takes the full width.",
+      "part": "width-bleed",
+      "when": {
+        "variant": ["narrow", "docs"]
+      },
+      "properties": {
+        "margin-inline": 0,
+        "inline-size": {
+          "dim": [100, "%"]
+        },
+        "max-inline-size": {
+          "keyword": "none"
+        }
+      }
+    },
+    {
+      "description": "Docs: a paragraph is base, airy (1.75) and secondary, held to 48rem.",
+      "part": "docs-paragraph",
+      "when": {
+        "variant": "docs"
+      },
+      "properties": {
+        "max-inline-size": {
+          "dim": [48, "rem"]
+        },
+        "font-size": {
+          "var": "--typography-base-font-size"
+        },
+        "line-height": 1.75,
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "Docs: a list is held to 48rem.",
+      "part": "docs-list",
+      "when": {
+        "variant": "docs"
+      },
+      "properties": {
+        "max-inline-size": {
+          "dim": [48, "rem"]
+        }
+      }
+    },
+    {
+      "description": "Docs: list items sit space-1.5 apart.",
+      "part": "docs-list-item-gap",
+      "when": {
+        "variant": "docs"
+      },
+      "properties": {
+        "margin-block-start": 0,
+        "margin-block-end": {
+          "var": "--a63-space-1_5"
+        }
+      }
+    },
+    {
+      "description": "Docs: a list item is base and relaxed.",
+      "part": "docs-list-item",
+      "when": {
+        "variant": "docs"
+      },
+      "properties": {
+        "font-size": {
+          "var": "--typography-base-font-size"
+        },
+        "line-height": 1.625
+      }
+    },
+    {
+      "description": "Docs: a list after a paragraph sits space-2.5 below it.",
+      "part": "docs-paragraph-list",
+      "when": {
+        "variant": "docs"
+      },
+      "properties": {
+        "margin-block-start": {
+          "var": "--a63-space-2_5"
+        }
+      }
+    },
+    {
+      "description": "Docs: a paragraph after a list sits space-4 below it.",
+      "part": "docs-list-paragraph",
+      "when": {
+        "variant": "docs"
+      },
+      "properties": {
+        "margin-block-start": {
+          "var": "--a63-space-4"
+        }
+      }
+    },
+    {
+      "description": "Docs: a list after a list sits space-3 below it.",
+      "part": "docs-list-list",
+      "when": {
+        "variant": "docs"
+      },
+      "properties": {
+        "margin-block-start": {
+          "var": "--a63-space-3"
+        }
+      }
+    },
+    {
+      "description": "Docs: a quote is small and airy, held to 48rem.",
+      "part": "docs-quote",
+      "when": {
+        "variant": "docs"
+      },
+      "properties": {
+        "max-inline-size": {
+          "dim": [48, "rem"]
+        },
+        "font-size": {
+          "var": "--typography-sm-font-size"
+        },
+        "line-height": 1.75
+      }
+    },
+    {
+      "description": "Docs: the page title carries its rank through size, not weight: medium, 4xl (5xl from the sm viewport), tight, space-2 above the lead.",
+      "part": "docs-title",
+      "when": {
+        "variant": "docs"
+      },
+      "properties": {
+        "margin-block-end": {
+          "var": "--a63-space-2"
+        },
+        "font-weight": {
+          "var": "--font-weight-medium"
+        },
+        "font-size": {
+          "var": "--typography-4xl-font-size"
+        },
+        "line-height": {
+          "var": "--typography-4xl-line-height"
+        },
+        "letter-spacing": {
+          "dim": [-0.025, "em"]
+        }
+      }
+    },
+    {
+      "description": "Docs: from the sm viewport the title is 5xl.",
+      "part": "docs-title",
+      "when": {
+        "variant": "docs",
+        "viewport": "sm"
+      },
+      "properties": {
+        "font-size": {
+          "var": "--typography-5xl-font-size"
+        },
+        "line-height": {
+          "var": "--typography-5xl-line-height"
+        }
+      }
+    },
+    {
+      "description": "Docs: the lead under the title is base, airy and secondary, held to 48rem, nine units above the page.",
+      "part": "docs-lead",
+      "when": {
+        "variant": "docs"
+      },
+      "properties": {
+        "margin-block-start": 0,
+        "margin-block-end": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              9
+            ]
+          }
+        },
+        "max-inline-size": {
+          "dim": [48, "rem"]
+        },
+        "font-size": {
+          "var": "--typography-base-font-size"
+        },
+        "line-height": 1.75,
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "Docs: a section heading is denser than an article’s: semibold lg (xl from the sm viewport), tight, ten units above and space-2 below, with six units of scroll margin.",
+      "part": "docs-h2",
+      "when": {
+        "variant": "docs"
+      },
+      "properties": {
+        "margin-block-start": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              10
+            ]
+          }
+        },
+        "margin-block-end": {
+          "var": "--a63-space-2"
+        },
+        "scroll-margin-block-start": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              24
+            ]
+          }
+        },
+        "font-weight": 600,
+        "font-size": {
+          "var": "--typography-lg-font-size"
+        },
+        "line-height": {
+          "var": "--typography-lg-line-height"
+        },
+        "letter-spacing": {
+          "dim": [-0.025, "em"]
+        }
+      }
+    },
+    {
+      "description": "Docs: a section heading keeps its gap even where it opens the page.",
+      "part": "docs-first-h2",
+      "when": {
+        "variant": "docs"
+      },
+      "properties": {
+        "margin-block-start": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              10
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "Docs: from the sm viewport a section heading is xl.",
+      "part": "docs-h2",
+      "when": {
+        "variant": "docs",
+        "viewport": "sm"
+      },
+      "properties": {
+        "font-size": {
+          "var": "--typography-xl-font-size"
+        },
+        "line-height": {
+          "var": "--typography-xl-line-height"
+        }
+      }
+    },
+    {
+      "description": "Docs: the paragraph under a section heading sits right under it, space-4 above what follows, held to 48rem.",
+      "part": "docs-h2-paragraph",
+      "when": {
+        "variant": "docs"
+      },
+      "properties": {
+        "margin-block-start": 0,
+        "margin-block-end": {
+          "var": "--a63-space-4"
+        },
+        "max-inline-size": {
+          "dim": [48, "rem"]
+        }
+      }
+    },
+    {
+      "description": "Docs: a subsection heading: semibold base, tight, eight units above and space-2 below.",
+      "part": "docs-h3",
+      "when": {
+        "variant": "docs"
+      },
+      "properties": {
+        "margin-block-start": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              8
+            ]
+          }
+        },
+        "margin-block-end": {
+          "var": "--a63-space-2"
+        },
+        "font-weight": 600,
+        "font-size": {
+          "var": "--typography-base-font-size"
+        },
+        "line-height": {
+          "var": "--typography-base-line-height"
+        },
+        "letter-spacing": {
+          "dim": [-0.025, "em"]
+        }
+      }
+    },
+    {
+      "description": "Docs: the paragraph under a subsection heading sits right under it, space-3 above what follows.",
+      "part": "docs-h3-paragraph",
+      "when": {
+        "variant": "docs"
+      },
+      "properties": {
+        "margin-block-start": 0,
+        "margin-block-end": {
+          "var": "--a63-space-3"
+        }
+      }
+    },
+    {
+      "description": "Docs: a minor heading: medium sm, space-6 above and space-2 below.",
+      "part": "docs-h4",
+      "when": {
+        "variant": "docs"
+      },
+      "properties": {
+        "margin-block-start": {
+          "var": "--a63-space-6"
+        },
+        "margin-block-end": {
+          "var": "--a63-space-2"
+        },
+        "font-weight": {
+          "var": "--font-weight-medium"
+        },
+        "font-size": {
+          "var": "--typography-sm-font-size"
+        },
+        "line-height": {
+          "var": "--typography-sm-line-height"
+        }
+      }
+    },
+    {
+      "description": "Docs: a callout sits space-4 from its neighbours, space-5 from the sm viewport, even where it opens the page.",
+      "part": "docs-callout",
+      "when": {
+        "variant": "docs"
+      },
+      "properties": {
+        "margin-block": {
+          "var": "--a63-space-4"
+        }
+      }
+    },
+    {
+      "description": "Docs: from the sm viewport a callout takes space-5.",
+      "part": "docs-callout",
+      "when": {
+        "variant": "docs",
+        "viewport": "sm"
+      },
+      "properties": {
+        "margin-block": {
+          "var": "--a63-space-5"
+        }
+      }
+    },
+    {
+      "description": "Docs: a callout after a callout sits space-4 below it.",
+      "part": "docs-callout-stack",
+      "when": {
+        "variant": "docs"
+      },
+      "properties": {
+        "margin-block-start": {
+          "var": "--a63-space-4"
+        }
+      }
+    },
+    {
+      "description": "Docs: an example, a foundation preview, an unmarked block and a code block sit space-5 from their neighbours.",
+      "part": "docs-component",
+      "when": {
+        "variant": "docs"
+      },
+      "properties": {
+        "margin-block": {
+          "var": "--a63-space-5"
+        }
+      }
+    },
+    {
+      "description": "Docs: a media block sits seven units from its neighbours.",
+      "part": "docs-media",
+      "when": {
+        "variant": "docs"
+      },
+      "properties": {
+        "margin-block": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              7
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "Docs: a hero sets its title and lead space-3 apart (it opts out of the prose, so its own block margins are the caller's).",
+      "part": "docs-hero",
+      "when": {
+        "variant": "docs"
+      },
+      "properties": {
+        "gap": {
+          "var": "--a63-space-3"
+        }
+      }
+    },
+    {
+      "description": "Docs: a hero title matches the page title: medium 4xl, tight, flush with the top.",
+      "part": "docs-hero-title",
+      "when": {
+        "variant": "docs"
+      },
+      "properties": {
+        "margin-block-start": 0,
+        "font-weight": {
+          "var": "--font-weight-medium"
+        },
+        "font-size": {
+          "var": "--typography-4xl-font-size"
+        },
+        "line-height": {
+          "var": "--typography-4xl-line-height"
+        },
+        "letter-spacing": {
+          "dim": [-0.025, "em"]
+        }
+      }
+    },
+    {
+      "description": "Docs: a hero lead is base, relaxed and secondary, flush with the title.",
+      "part": "docs-hero-lead",
+      "when": {
+        "variant": "docs"
+      },
+      "properties": {
+        "margin-block-start": 0,
+        "font-size": {
+          "var": "--typography-base-font-size"
+        },
+        "line-height": 1.625,
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "Docs: a rule takes eight units.",
+      "part": "docs-rule",
+      "when": {
+        "variant": "docs"
+      },
+      "properties": {
+        "margin-block": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              8
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "Docs: a table sits space-6 from its neighbours.",
+      "part": "docs-table",
+      "when": {
+        "variant": "docs"
+      },
+      "properties": {
+        "margin-block": {
+          "var": "--a63-space-6"
+        }
+      }
+    },
+    {
+      "description": "Docs: a code block after a paragraph, or a paragraph after a code block, sits space-4 from it.",
+      "part": "docs-code-paragraph",
+      "when": {
+        "variant": "docs"
+      },
+      "properties": {
+        "margin-block-start": {
+          "var": "--a63-space-4"
+        }
+      }
+    },
+    {
+      "description": "Docs: a section heading after a code block sits twelve units below it.",
+      "part": "docs-code-h2",
+      "when": {
+        "variant": "docs"
+      },
+      "properties": {
+        "margin-block-start": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              12
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "Docs: a subsection heading after a code block sits eight units below it.",
+      "part": "docs-code-h3",
+      "when": {
+        "variant": "docs"
+      },
+      "properties": {
+        "margin-block-start": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              8
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "Docs: a paragraph inside a not-prose block keeps no margin.",
+      "part": "docs-not-prose-paragraph",
+      "when": {
+        "variant": "docs"
+      },
+      "properties": {
+        "margin": 0
+      }
+    },
+    {
+      "description": "Docs: inline code in a paragraph or list item sits at 0.875em of its text, medium, padded space-1 inline, rounded small.",
+      "part": "docs-inline-code",
+      "when": {
+        "variant": "docs"
+      },
+      "properties": {
+        "padding-inline": {
+          "var": "--a63-space-1"
+        },
+        "padding-block": 0,
+        "font-size": {
+          "dim": [0.875, "em"]
+        },
+        "font-weight": {
+          "var": "--font-weight-medium"
+        },
+        "border-radius": {
+          "var": "--radius-sm"
+        }
+      }
+    },
+    {
+      "description": "Docs: a table is at the sm size.",
+      "part": "docs-table-element",
+      "when": {
+        "variant": "docs"
+      },
+      "properties": {
+        "font-size": {
+          "var": "--typography-sm-font-size"
+        },
+        "line-height": {
+          "var": "--typography-sm-line-height"
+        }
+      }
+    },
+    {
+      "description": "Docs: a head cell is ten units tall, space-3 inline.",
+      "part": "docs-table-head-cell",
+      "when": {
+        "variant": "docs"
+      },
+      "properties": {
+        "block-size": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              10
+            ]
+          }
+        },
+        "padding-inline": {
+          "var": "--a63-space-3"
+        }
+      }
+    },
+    {
+      "description": "Docs: a body cell is padded space-3 inline and space-2.5 block.",
+      "part": "docs-table-cell",
+      "when": {
+        "variant": "docs"
+      },
+      "properties": {
+        "padding-inline": {
+          "var": "--a63-space-3"
+        },
+        "padding-block": {
+          "var": "--a63-space-2_5"
+        }
+      }
+    },
+    {
+      "description": "Docs: an API table sits space-2 below what comes before.",
+      "part": "docs-api-table",
+      "when": {
+        "variant": "docs"
+      },
+      "properties": {
+        "margin-block-start": {
+          "var": "--a63-space-2"
         }
       }
     }

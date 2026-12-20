@@ -2,6 +2,7 @@ import { render } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { ExampleContext } from '../../example-context'
 import { mdxComponents } from '../../mdx-components'
+import { MDXContentProvider } from '../../mdx-provider'
 
 const {
   h1: H1,
@@ -89,5 +90,20 @@ describe('mdx-prose hooks', () => {
     expect(container.querySelector('h2')).not.toHaveClass('mdx-h2')
     expect(container.querySelector('h3')).toBeInTheDocument()
     expect(container.querySelector('h3')).not.toHaveClass('mdx-h3')
+  })
+
+  it('marks the article with its variant', () => {
+    const article = (variant: 'article' | 'narrow' | 'docs') =>
+      render(
+        <MDXContentProvider variant={variant}>
+          <P>Body</P>
+        </MDXContentProvider>
+      ).container.querySelector('[data-mdx-content]')
+    expect(article('narrow')).toHaveClass('mdx', 'mdx-narrow')
+    expect(article('docs')).toHaveClass('mdx', 'mdx-docs')
+    const plain = article('article')
+    expect(plain).toHaveClass('mdx')
+    expect(plain).not.toHaveClass('mdx-narrow')
+    expect(plain).not.toHaveClass('mdx-docs')
   })
 })

@@ -32,19 +32,24 @@ const walk = (dir: string): void => {
     if (entry.isDirectory()) {
       if (entry.name !== 'node_modules' && entry.name !== 'dist') walk(path)
     } else if (entry.name.endsWith('.binding.json')) {
-      const recipe = (JSON.parse(readFileSync(path, 'utf8')) as { recipe?: string }).recipe ?? ''
-      const slug = /components\/([^/]+)\/recipe\.json$/.exec(recipe)?.[1]
-      if (slug) bindingDirs.set(slug, path.replace(/\.binding\.json$/, ''))
+      const binding = JSON.parse(readFileSync(path, 'utf8')) as { recipe?: string; source?: string }
+      const slug = /components\/([^/]+)\/recipe\.json$/.exec(binding.recipe ?? '')?.[1]
+      // A binding names the module that renders the component when it is not the .tsx beside it
+      // (the prose recipe's root is MDXContentProvider's article).
+      const source = binding.source
+        ? join(dirname(path), binding.source)
+        : path.replace(/\.binding\.json$/, '.tsx')
+      if (slug) bindingDirs.set(slug, source)
     }
   }
 }
 for (const pkg of ['mdx', 'widgets', 'inform']) walk(join(packagesDir, pkg, 'src'))
 
-/** The component's source: ui-react's components/<slug>/<slug>.tsx, or the .tsx beside its binding elsewhere. */
+/** The component's source: ui-react's components/<slug>/<slug>.tsx, or the module its binding names elsewhere. */
 const sourceOf = (slug: string): string => {
   const own = join(componentsDir, slug, `${slug}.tsx`)
-  const beside = bindingDirs.get(slug)
-  return existsSync(own) || !beside ? own : `${beside}.tsx`
+  const bound = bindingDirs.get(slug)
+  return existsSync(own) || !bound ? own : bound
 }
 
 const withVariants = readdirSync(contractsDir)
