@@ -76,11 +76,27 @@
     "body-last-child": {
       "role": "The last child of the body.",
       "presence": "optional"
+    },
+    "body-embedded-code": {
+      "role": "A code block embedded in the body, flush with the panel edges.",
+      "presence": "optional"
+    },
+    "body-embedded-code-viewport": {
+      "role": "The scrolling code of an embedded code block.",
+      "presence": "optional"
+    },
+    "body-embedded-code-copy": {
+      "role": "The copy control of an embedded code block.",
+      "presence": "optional"
     }
   },
   "states": {
-    "precedence": ["rest"],
+    "precedence": ["hover", "rest"],
     "values": {
+      "hover": {
+        "description": "A pointer is over the copy control of an embedded code block, so it comes to full strength.",
+        "drawn": "recipe"
+      },
       "rest": {
         "description": "The item at rest.",
         "drawn": "base",
@@ -114,6 +130,7 @@
     "description": "An MDX frame item: a toned panel with a marker, an optional eyebrow, a title and a body.",
     "lists": {
       "tones": ["neutral", "negative", "positive", "warning"],
+      "states": ["hover", "rest"],
       "slots": ["mdx-frame-item-heading", "mdx-frame-item-title", "mdx-frame-item-body"],
       "visualArchetypes": []
     },
@@ -121,6 +138,9 @@
       "defaultTone": "neutral",
       "tones": {
         "$ref": "#/lists/tones"
+      },
+      "states": {
+        "$ref": "#/lists/states"
       },
       "slots": {
         "$ref": "#/lists/slots"

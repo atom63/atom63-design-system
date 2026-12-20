@@ -1,0 +1,15 @@
+{
+  "$comment": "How the web renderer draws MdxFrame's recipe (packages/design/components/mdx-frame/recipe.json) on the Frame tray it composes. The header and the footer stand alone at one class, the weight of the base.css rules they replace, and come after Frame's own sheet. `pnpm generate:design` reads it to write mdx-frame.css.",
+  "recipe": "packages/design/components/mdx-frame/recipe.json",
+  "native": "mdx-frame.native.css",
+  "output": "mdx-frame.css",
+  "root": ".mdx-frame",
+  "slotPrefix": "--mdx-frame-",
+  "parts": {
+    "root": "",
+    "header": { "at": ".mdx-frame-header" },
+    "footer": { "at": ".mdx-frame-footer" }
+  },
+  "axes": {},
+  "states": {}
+}

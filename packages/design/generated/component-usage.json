@@ -390,6 +390,11 @@
     "when": "Use it to show a component working inside an article; to pair the example with its code in tabs, use DocExample, and for a static picture, use a figure.",
     "related": ["mdx-doc-example", "mdx-demo-stage", "mdx-technical-frame"]
   },
+  "mdx-frame": {
+    "summary": "MdxFrame is the MDX frame foundation most blocks are built on (KeyIdea, Compare, figures with a title): it composes the Frame tray, and its header and footer take the MDX insets and edges.",
+    "when": "Use it to build an MDX block that needs a tray; in an app, use Frame.",
+    "related": ["frame", "mdx-frame-item", "mdx-technical-frame"]
+  },
   "mdx-frame-item": {
     "summary": "MdxFrameItem is the panel Compare sets side by side: a marker, an optional eyebrow and a title over a body of prose or code, its marker and text in the colour of its tone.",
     "when": "It is internal to the MDX blocks that compare cases (Compare). Use those blocks; in an app, use Frame panels.",

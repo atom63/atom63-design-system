@@ -1,5 +1,5 @@
 {
-  "$comment": "How the web renderer draws an MDX frame item's recipe (packages/design/components/mdx-frame-item/recipe.json) on the frame panel it composes. The text parts stand alone at one class; the body's descendants keep the weight of the arbitrary-variant utilities they replace (one class and the element). `pnpm generate:design` reads it to write mdx-frame-item.css.",
+  "$comment": "How the web renderer draws an MDX frame item's recipe (packages/design/components/mdx-frame-item/recipe.json) on the frame panel it composes. The text parts stand alone at one class; the body's descendants keep the weight of the arbitrary-variant utilities they replace (one class and the element); an embedded code block's rules keep the weight of the base.css rules they replace, and its copy control strengthens under a pointer only where the device can hover. `pnpm generate:design` reads it to write mdx-frame-item.css.",
   "recipe": "packages/design/components/mdx-frame-item/recipe.json",
   "native": "mdx-frame-item.native.css",
   "output": "mdx-frame-item.css",
@@ -7,25 +7,87 @@
   "slotPrefix": "--mdx-frame-item-",
   "parts": {
     "root": "",
-    "inner": { "at": ".mdx-frame-item-inner" },
-    "heading": { "at": ".mdx-frame-item-heading" },
+    "inner": {
+      "at": ".mdx-frame-item-inner"
+    },
+    "heading": {
+      "at": ".mdx-frame-item-heading"
+    },
     "marker": " .mdx-frame-item-marker",
-    "eyebrow": { "at": ".mdx-frame-item-eyebrow" },
-    "title": { "at": ".mdx-frame-item-title" },
-    "body": { "at": ".mdx-frame-item-body" },
-    "body-paragraph": { "in": "body", "selector": " p" },
-    "body-list": { "in": "body", "selector": " :is(ul, ol)" },
-    "body-list-item": { "in": "body", "selector": " li" },
-    "body-code-block": { "in": "body", "selector": " .code-block" },
-    "body-first-code-block": { "in": "body", "selector": " .code-block:first-child" },
-    "body-last-code-block": { "in": "body", "selector": " .code-block:last-child" },
-    "body-inline-code": { "in": "body", "selector": " p code" },
-    "body-pre": { "in": "body", "selector": " pre:not(.code-block-pre):not(.shiki)" },
-    "body-first-child": { "in": "body", "selector": " > :first-child" },
-    "body-last-child": { "in": "body", "selector": " > :last-child" }
+    "eyebrow": {
+      "at": ".mdx-frame-item-eyebrow"
+    },
+    "title": {
+      "at": ".mdx-frame-item-title"
+    },
+    "body": {
+      "at": ".mdx-frame-item-body"
+    },
+    "body-paragraph": {
+      "in": "body",
+      "selector": " p"
+    },
+    "body-list": {
+      "in": "body",
+      "selector": " :is(ul, ol)"
+    },
+    "body-list-item": {
+      "in": "body",
+      "selector": " li"
+    },
+    "body-code-block": {
+      "in": "body",
+      "selector": " .code-block"
+    },
+    "body-first-code-block": {
+      "in": "body",
+      "selector": " .code-block:first-child"
+    },
+    "body-last-code-block": {
+      "in": "body",
+      "selector": " .code-block:last-child"
+    },
+    "body-inline-code": {
+      "in": "body",
+      "selector": " p code"
+    },
+    "body-pre": {
+      "in": "body",
+      "selector": " pre:not(.code-block-pre):not(.shiki)"
+    },
+    "body-first-child": {
+      "in": "body",
+      "selector": " > :first-child"
+    },
+    "body-last-child": {
+      "in": "body",
+      "selector": " > :last-child"
+    },
+    "body-embedded-code": {
+      "in": "body",
+      "selector": " .code-block-embedded"
+    },
+    "body-embedded-code-viewport": {
+      "in": "body",
+      "selector": " .code-block-embedded .code-block-body .a63-ScrollArea-viewport"
+    },
+    "body-embedded-code-copy": {
+      "in": "body",
+      "selector": " .code-block-embedded .code-block-copy"
+    }
   },
   "axes": {
-    "tone": { "class": "mdx-frame-item-" }
+    "tone": {
+      "class": "mdx-frame-item-"
+    }
   },
-  "states": {}
+  "states": {
+    "hover": [
+      {
+        "part": "body-embedded-code-copy",
+        "selectors": [":hover"],
+        "media": "(hover: hover)"
+      }
+    ]
+  }
 }

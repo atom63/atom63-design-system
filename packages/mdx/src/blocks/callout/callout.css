@@ -88,3 +88,55 @@
   margin-block-start: var(--a63-space-3);
   gap: var(--a63-space-2);
 }
+
+/* In the article flow a callout sits space-4 from its neighbours, space-5 from the sm viewport. */
+.callout {
+  margin-block: var(--a63-space-4);
+}
+
+/* From the sm viewport a callout takes space-5. */
+@media (min-width: 40rem) {
+  .callout {
+    margin-block: var(--a63-space-5);
+  }
+}
+
+/* A callout that opens its container has no gap above it. */
+.callout:first-child {
+  margin-block-start: 0;
+}
+
+/* A callout that closes its container has no gap below it. */
+.callout:last-child {
+  margin-block-end: 0;
+}
+
+/* A paragraph in a callout: base and relaxed, space-1.5 below what comes before. */
+.callout p {
+  margin-block-start: var(--a63-space-1_5);
+  font-size: var(--typography-base-font-size);
+  line-height: 1.625;
+}
+
+/* The first paragraph has no gap above it. */
+.callout p:first-child {
+  margin-block-start: 0;
+}
+
+/* A list in a callout sits space-1.5 below what comes before. */
+.callout :is(ul, ol) {
+  margin-block-start: var(--a63-space-1_5);
+}
+
+/* Its items sit space-1 apart. */
+.callout :is(ul, ol) > :not(:last-child) {
+  margin-block-start: 0;
+  margin-block-end: var(--a63-space-1);
+}
+
+/* A list item: base and relaxed, in the callout's own text colour. */
+.callout li {
+  font-size: var(--typography-base-font-size);
+  line-height: 1.625;
+  color: currentColor;
+}

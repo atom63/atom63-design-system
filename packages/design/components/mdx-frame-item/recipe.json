@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/recipe.schema.json",
   "component": "mdx-frame-item",
-  "description": "How an MDX frame item looks (the panel Compare and its kin set side by side): the frame panel it composes draws its surface, with no padding of its own and its text secondary; a tone sets the text and the marker in a status colour, so the panel keeps one boundary. Inside, the content is inset space-3.5 (space-4 inline from sm), the heading row sits space-2.5 above the body with a space-2 round marker in the tone's colour, an optional mono eyebrow and a small semibold title. The body is small and relaxed, spaces its paragraphs, lists and code, and sets an embedded code block flush with the panel's edges. The web renderer prints it as the rules of mdx-frame-item.css.",
+  "description": "How an MDX frame item looks (the panel Compare and its kin set side by side): the frame panel it composes draws its surface, with no padding of its own and its text secondary; a tone sets the text and the marker in a status colour, so the panel keeps one boundary. Inside, the content is inset space-3.5 (space-4 inline from sm), the heading row sits space-2.5 above the body with a space-2 round marker in the tone's colour, an optional mono eyebrow and a small semibold title. The body is small and relaxed, spaces its paragraphs, lists and code, and sets an embedded code block flush with the panel's edges: under a faint hairline on the page veil, its code inset like the content, its copy control quiet at rest and full under a pointer. The web renderer prints it as the rules of mdx-frame-item.css.",
   "axes": ["tone"],
   "axisDefaults": {
     "tone": "neutral"
@@ -467,6 +467,195 @@
       "when": {},
       "properties": {
         "margin-block-end": 0
+      }
+    },
+    {
+      "description": "An embedded code block bleeds to the panel's inline edges (its block spacing is a code block's), under a faint hairline on the page veil.",
+      "part": "body-embedded-code",
+      "when": {},
+      "properties": {
+        "margin-inline": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-3_5"
+              },
+              -1
+            ]
+          }
+        },
+        "border-block-start-width": {
+          "dim": [1, "px"]
+        },
+        "border-block-start-style": {
+          "keyword": "solid"
+        },
+        "border-block-start-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-border-subtle"
+                },
+                "weight": {
+                  "var": "--a63-mix-edge-faint"
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        },
+        "background-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-surface-page"
+                },
+                "weight": {
+                  "var": "--a63-mix-veil"
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "From sm it bleeds space-4, the inset of the content from sm.",
+      "part": "body-embedded-code",
+      "when": {
+        "viewport": "sm"
+      },
+      "properties": {
+        "margin-inline": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-4"
+              },
+              -1
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "Its code is inset like the content (space-3 block, space-3.5 at the start) and keeps fifteen units clear at the end for the copy control; code reads left to right, so the start is the left edge.",
+      "part": "body-embedded-code-viewport",
+      "when": {},
+      "properties": {
+        "padding-block": {
+          "var": "--a63-space-3"
+        },
+        "padding-inline-start": {
+          "var": "--a63-space-3_5"
+        },
+        "padding-inline-end": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              15
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "From sm its code starts space-4 in.",
+      "part": "body-embedded-code-viewport",
+      "when": {
+        "viewport": "sm"
+      },
+      "properties": {
+        "padding-inline-start": {
+          "var": "--a63-space-4"
+        }
+      }
+    },
+    {
+      "description": "Its copy control is quieter at rest, on a strong panel veil with a faint hairline.",
+      "part": "body-embedded-code-copy",
+      "when": {},
+      "properties": {
+        "opacity": 0.7,
+        "background-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-surface-panel"
+                },
+                "weight": {
+                  "var": "--a63-mix-veil-strong"
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        },
+        "box-shadow": {
+          "shadow": {
+            "inset": true,
+            "x": 0,
+            "y": 0,
+            "blur": 0,
+            "spread": {
+              "dim": [1, "px"]
+            },
+            "color": {
+              "mix": {
+                "space": "oklab",
+                "stops": [
+                  {
+                    "color": {
+                      "var": "--a63-border-subtle"
+                    },
+                    "weight": {
+                      "var": "--a63-mix-edge-faint"
+                    }
+                  },
+                  {
+                    "color": {
+                      "keyword": "transparent"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "description": "Under a pointer the copy control comes to full strength.",
+      "part": "body-embedded-code-copy",
+      "when": {
+        "state": "hover"
+      },
+      "properties": {
+        "opacity": 1
       }
     }
   ]

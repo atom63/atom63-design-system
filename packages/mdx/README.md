@@ -57,8 +57,8 @@ Stylesheet internals are split by responsibility:
 - `index.css` is the raw runtime bundle with the package Tailwind `@source`.
 - `consumer.css` is a backward-compatible alias for `index.css`.
 - `mdx-blocks.css` is the no-scan public bundle.
-- `base.css` and `block-recipes.css` are private implementation imports copied to
-  `dist` so the public CSS files resolve after publish.
+- `prose-recipes.css`, `block-recipes.css` and `foundation-recipes.css` are private
+  implementation imports copied to `dist` so the public CSS files resolve after publish.
 
 ## Provider variants
 

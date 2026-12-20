@@ -2695,6 +2695,17 @@
         }
       ],
       "slots": ["mdx-frame-item-heading", "mdx-frame-item-title", "mdx-frame-item-body"],
+      "states": ["hover", "rest"],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
+    "mdx-frame": {
+      "source": "packages/ui-foundation/contracts/components/mdx-frame.json",
+      "exportName": "mdxFrameContract",
+      "maturity": "stable",
+      "description": "An MDX frame: a tray with an optional header and footer around its panels.",
+      "axes": [],
+      "slots": [],
       "states": [],
       "tokenSlots": [],
       "visualArchetypes": []
@@ -2818,7 +2829,7 @@
       "source": "packages/ui-foundation/contracts/components/mdx-prose.json",
       "exportName": "mdxProseContract",
       "maturity": "stable",
-      "description": "MDX prose: the headings, body text, lists, quotes, code and inline elements of an MDX article.",
+      "description": "MDX prose: the headings, body text, lists, quotes, code, tables and inline elements of an MDX article, and the flow spacing of its blocks.",
       "axes": [],
       "slots": ["mdx"],
       "states": ["hover", "rest"],

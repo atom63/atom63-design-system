@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "mdx-frame",
+  "description": "How MdxFrame sets its header and footer in the Frame tray it composes: the header row is padded space-2 by space-3, and the footer sits under a faint subtle hairline. The web renderer prints it as the rules of mdx-frame.css; the tray and its panels are Frame's.",
+  "axes": [],
+  "rules": [
+    {
+      "description": "The header row: padded space-2 by space-3.",
+      "part": "header",
+      "when": {},
+      "properties": {
+        "padding-block": {
+          "var": "--a63-space-2"
+        },
+        "padding-inline": {
+          "var": "--a63-space-3"
+        }
+      }
+    },
+    {
+      "description": "The footer: a faint subtle hairline above it.",
+      "part": "footer",
+      "when": {},
+      "properties": {
+        "border-block-start-width": {
+          "dim": [1, "px"]
+        },
+        "border-block-start-style": {
+          "keyword": "solid"
+        },
+        "border-block-start-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-border-subtle"
+                },
+                "weight": {
+                  "var": "--a63-mix-edge-faint"
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "mdx-frame",
+  "intent": "Frame an MDX block: a tray with an optional header over one or more panels and an optional footer.",
+  "composes": "frame",
+  "usage": {
+    "summary": "MdxFrame is the MDX frame foundation most blocks are built on (KeyIdea, Compare, figures with a title): it composes the Frame tray, and its header and footer take the MDX insets and edges.",
+    "when": "Use it to build an MDX block that needs a tray; in an app, use Frame.",
+    "related": ["frame", "mdx-frame-item", "mdx-technical-frame"]
+  },
+  "anatomy": {
+    "root": {
+      "role": "The tray that holds the header, the panels and the footer.",
+      "presence": "always"
+    },
+    "header": {
+      "role": "The header row above the panels.",
+      "presence": "optional"
+    },
+    "footer": {
+      "role": "The footer row below the panels.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["rest"],
+    "values": {
+      "rest": {
+        "description": "The frame at rest.",
+        "drawn": "base",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "show": {
+      "description": "It shows its header, its panels and its footer in the tray.",
+      "states": ["rest"],
+      "outcomes": ["header-and-footer"]
+    }
+  },
+  "outcomes": {
+    "header-and-footer": {
+      "kind": "shared",
+      "description": "The header and the footer render with their hooks inside the tray.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/mdx/src/foundations/frame/mdx-frame.test.tsx",
+          "name": "renders the header and the footer with their hooks"
+        }
+      ]
+    }
+  },
+  "motion": "none",
+  "contract": {
+    "maturity": "stable",
+    "description": "An MDX frame: a tray with an optional header and footer around its panels.",
+    "lists": {
+      "slots": [],
+      "visualArchetypes": []
+    },
+    "contract": {
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
+    }
+  }
+}

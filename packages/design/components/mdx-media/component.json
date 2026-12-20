@@ -39,6 +39,46 @@
     "badge-icon": {
       "role": "The expand icon inside the zoom badge.",
       "presence": "optional"
+    },
+    "caption": {
+      "role": "The caption under a picture or a video.",
+      "presence": "optional"
+    },
+    "raw-caption": {
+      "role": "The caption of a figure written as raw JSX.",
+      "presence": "optional"
+    },
+    "embed": {
+      "role": "An embedded video or iframe written in Markdown.",
+      "presence": "optional"
+    },
+    "audio": {
+      "role": "An audio player written in Markdown.",
+      "presence": "optional"
+    },
+    "raw-figure": {
+      "role": "A figure written as raw JSX in the article.",
+      "presence": "optional"
+    },
+    "raw-figure-first": {
+      "role": "A raw-JSX figure that opens its container.",
+      "presence": "optional"
+    },
+    "raw-figure-last": {
+      "role": "A raw-JSX figure that closes its container.",
+      "presence": "optional"
+    },
+    "raw-video": {
+      "role": "The video of a raw-JSX figure.",
+      "presence": "optional"
+    },
+    "raw-image": {
+      "role": "The picture of a raw-JSX figure.",
+      "presence": "optional"
+    },
+    "raw-iframe": {
+      "role": "The iframe of a raw-JSX figure.",
+      "presence": "optional"
     }
   },
   "states": {

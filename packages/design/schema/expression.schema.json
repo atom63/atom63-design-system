@@ -120,7 +120,13 @@
             "sub",
             "super",
             "dotted",
-            "help"
+            "help",
+            "middle",
+            "balance",
+            "collapse",
+            "local",
+            "scroll",
+            "no-repeat"
           ]
         }
       }

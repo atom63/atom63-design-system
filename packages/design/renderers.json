@@ -558,6 +558,10 @@
         "mdx-prose": {
           "file": "packages/styles/src/recipe-cells/mdx-prose.browser.test.ts",
           "name": "MdxProse golden cells match Chromium"
+        },
+        "mdx-frame": {
+          "file": "packages/styles/src/recipe-cells/mdx-frame.browser.test.ts",
+          "name": "MdxFrame golden cells match Chromium"
         }
       },
       "transitions": {

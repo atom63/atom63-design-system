@@ -5,6 +5,7 @@
   "description": "An MDX frame item: a toned panel with a marker, an optional eyebrow, a title and a body.",
   "lists": {
     "tones": ["neutral", "negative", "positive", "warning"],
+    "states": ["hover", "rest"],
     "slots": ["mdx-frame-item-heading", "mdx-frame-item-title", "mdx-frame-item-body"],
     "visualArchetypes": []
   },
@@ -12,6 +13,9 @@
     "defaultTone": "neutral",
     "tones": {
       "$ref": "#/lists/tones"
+    },
+    "states": {
+      "$ref": "#/lists/states"
     },
     "slots": {
       "$ref": "#/lists/slots"

@@ -2,12 +2,14 @@
 export {
   mdxFrameItemContract,
   mdxFrameItemSlots,
+  mdxFrameItemStates,
   mdxFrameItemTones,
   mdxFrameItemVisualArchetypes,
 } from './mdx-frame-item-contract'
 export type {
   MdxFrameItemContract,
   MdxFrameItemSlot,
+  MdxFrameItemState,
   MdxFrameItemTone,
   MdxFrameItemVisualArchetype,
 } from './mdx-frame-item-contract'

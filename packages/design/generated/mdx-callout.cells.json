@@ -6,10 +6,12 @@
     "--a63-mix-tone-wash": ["4%","8%","4%","8%","4%","8%","4%","8%","4%","8%"],
     "--a63-space-0_5": "2px",
     "--a63-space-1": "4px",
+    "--a63-space-1_5": "6px",
     "--a63-space-2": "8px",
     "--a63-space-2_5": "10px",
     "--a63-space-3": "12px",
     "--a63-space-4": "16px",
+    "--a63-space-5": "20px",
     "--a63-status-danger": ["oklch(0.5103 0.1911 26.25)","oklch(0.622 0.2014 26.1)","oklch(0.5103 0.1911 26.25)","oklch(0.622 0.2014 26.1)","oklch(0.5103 0.1911 26.25)","oklch(0.622 0.2014 26.1)","oklch(0.5103 0.1911 26.25)","oklch(0.622 0.2014 26.1)","oklch(0.5103 0.1911 26.25)","oklch(0.622 0.2014 26.1)"],
     "--a63-status-info": ["oklch(0.5189 0.1599 261.83)","oklch(0.634 0.1686 261.7)","oklch(0.5189 0.1599 261.83)","oklch(0.634 0.1686 261.7)","oklch(0.5189 0.1599 261.83)","oklch(0.634 0.1686 261.7)","oklch(0.5189 0.1599 261.83)","oklch(0.634 0.1686 261.7)","oklch(0.5189 0.1599 261.83)","oklch(0.634 0.1686 261.7)"],
     "--a63-status-success": ["oklch(0.5835 0.1396 156.73)","oklch(0.704 0.1553 158.82)","oklch(0.5835 0.1396 156.73)","oklch(0.704 0.1553 158.82)","oklch(0.5835 0.1396 156.73)","oklch(0.704 0.1553 158.82)","oklch(0.5835 0.1396 156.73)","oklch(0.704 0.1553 158.82)","oklch(0.5835 0.1396 156.73)","oklch(0.704 0.1553 158.82)"],
@@ -52,6 +54,35 @@
       "actions": {
         "property:gap": "8px",
         "property:margin-block-start": "12px"
+      },
+      "flow": {
+        "property:margin-block": "16px"
+      },
+      "flow-first": {
+        "property:margin-block-start": "0"
+      },
+      "flow-last": {
+        "property:margin-block-end": "0"
+      },
+      "paragraph": {
+        "property:font-size": "15px",
+        "property:line-height": "1.625",
+        "property:margin-block-start": "6px"
+      },
+      "first-paragraph": {
+        "property:margin-block-start": "0"
+      },
+      "list": {
+        "property:margin-block-start": "6px"
+      },
+      "list-item-gap": {
+        "property:margin-block-end": "4px",
+        "property:margin-block-start": "0"
+      },
+      "list-item": {
+        "property:color": "currentColor",
+        "property:font-size": "15px",
+        "property:line-height": "1.625"
       }
     },
     "warning/rest": {
@@ -82,6 +113,26 @@
       },
       "icon": {
         "property:color": ["oklch(0.5835 0.1396 156.73)","oklch(0.704 0.1553 158.82)","oklch(0.5835 0.1396 156.73)","oklch(0.704 0.1553 158.82)","oklch(0.5835 0.1396 156.73)","oklch(0.704 0.1553 158.82)","oklch(0.5835 0.1396 156.73)","oklch(0.704 0.1553 158.82)","oklch(0.5835 0.1396 156.73)","oklch(0.704 0.1553 158.82)"]
+      }
+    },
+    "info/rest@sm": {
+      "flow": {
+        "property:margin-block": "20px"
+      }
+    },
+    "warning/rest@sm": {
+      "flow": {
+        "property:margin-block": "20px"
+      }
+    },
+    "error/rest@sm": {
+      "flow": {
+        "property:margin-block": "20px"
+      }
+    },
+    "success/rest@sm": {
+      "flow": {
+        "property:margin-block": "20px"
       }
     }
   },
