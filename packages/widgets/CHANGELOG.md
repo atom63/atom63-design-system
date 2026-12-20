@@ -1,5 +1,22 @@
 # @atom63/widgets
 
+## 0.1.0-beta.24
+
+### Minor Changes
+
+- [#909](https://github.com/atom63/atom63-design-system/pull/909) [`5611d2c`](https://github.com/atom63/atom63-design-system/commit/5611d2cd067e2824f06a88f7ebec320b7036a0c2) Thanks [@atom63](https://github.com/atom63)! - Draw every widget component from a recipe in `@atom63/design`: WidgetText, WidgetSurface, WidgetCard, WidgetAvatar, WidgetStateFeedback, the hosted shell, WidgetImage, the type and inset ramp, and WidgetGrid each have a component spec, a recipe and golden cells.
+  
+  - The components no longer write design values inline: type, insets and the chrome icon come from the ramp classes (`widgetTypeClass`, `widgetInsetClass`, the new `widgetChromeIconClass`), and the TypeScript ramps (`WIDGET_TYPE_RAMP`, `WIDGET_BODY_INSET`, `WIDGET_BODY_GAP`) are generated from the same recipe. Two designed values that the inline styles used to hide now draw: the compact state's title and description leading (1.25 and 1.375) and the error fallback's space-3 gap.
+  - WidgetGrid draws its grid from `widget-grid.css`; its `columns` and `gap` props only override `--widget-cols` and `--widget-gap`.
+  - `WidgetTextTone` is `neutral | muted`; `default` is a deprecated alias of `neutral`. The `displayCompact` ramp role is now `display-compact`; `displayCompact` is a deprecated alias (`widgetTypeRole`).
+  - Recipes gain `axisEnvironments` (an axis value that sets a design-system environment on the root, such as WidgetStateFeedback's compact density, computes its cells in it) and `portalParts`.
+
+### Patch Changes
+
+- [#926](https://github.com/atom63/atom63-design-system/pull/926) [`54be184`](https://github.com/atom63/atom63-design-system/commit/54be1847acbc5af0069e3a549f0e4a7a8be4bfdf) Thanks [@atom63](https://github.com/atom63)! - WidgetAvatar's status dot and WidgetStateFeedback's badge read their small shadow from the design source's `--effect-shadow-sm` instead of the Tailwind alias `--shadow-sm`. They render the same, and the golden cells now carry the shadow, so a native renderer can draw it instead of meeting an unset token.
+
+- [#911](https://github.com/atom63/atom63-design-system/pull/911) [`25c6570`](https://github.com/atom63/atom63-design-system/commit/25c65708b5164fe0eb489db567a46870a5ff73ee) Thanks [@atom63](https://github.com/atom63)! - `@atom63/widgets/tailwind.css` is generated from `packages/design/components/widget-type/utilities.json`: the widget-unit utilities and their unit are written once in the design source. The utilities are unchanged.
+
 ## 0.1.0-beta.23
 
 ### Patch Changes
