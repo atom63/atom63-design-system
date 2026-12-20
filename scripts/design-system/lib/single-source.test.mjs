@@ -3,6 +3,9 @@ import { test } from 'node:test'
 
 import {
   effectLiterals,
+  inlineLooks,
+  isLookUtility,
+  utilityLooks,
   hasOwnRules,
   isGeneratedText,
   motionLiterals,
@@ -143,4 +146,63 @@ test('comments are blanked without touching strings or line numbers', () => {
   assert.equal(stripped.split('\n').length, 3)
   assert.match(stripped, /'https:\/\/a\.b'/)
   assert.doesNotMatch(stripped, /note/)
+})
+
+test('the utilities a component writes in its classes are looks; layout keywords are not', () => {
+  const source = `
+    const ROW_CLASS = 'flex gap-2 text-sm'
+    export function A({ className }) {
+      return (
+        <div className={cn('flex w-full items-center rounded-lg p-4 hover:bg-muted', className)} placement="bottom-right">
+          <span className="text-start truncate font-medium leading-none inset-0 border" />
+        </div>
+      )
+    }
+    const button = cva('inline-flex', { variants: { size: { sm: 'h-8 px-3' } } })
+  `
+  assert.deepEqual(
+    utilityLooks(source).map(({ match, line }) => `${line} ${match}`),
+    [
+      '2 gap-2',
+      '2 text-sm',
+      '5 rounded-lg',
+      '5 p-4',
+      '5 hover:bg-muted',
+      '6 font-medium',
+      '6 leading-none',
+      '6 border',
+      '10 h-8',
+      '10 px-3',
+    ]
+  )
+})
+
+test('variants and arbitrary values are read through; a bare zero or a keyword is not a look', () => {
+  for (const token of [
+    'md:p-2',
+    '!mt-1',
+    'p-[3px]',
+    'text-[length:var(--x)]',
+    '[&>svg]:size-4',
+    'z-10',
+  ])
+    assert.equal(isLookUtility(token), true, token)
+  for (const token of [
+    'w-full',
+    'text-start',
+    'opacity-0',
+    'border-0',
+    'rounded-none',
+    'a63-Button',
+    'size-auto',
+  ])
+    assert.equal(isLookUtility(token), false, token)
+})
+
+test('an inline style is a look only where it gives a design property a literal', () => {
+  const source = `<div style={{ padding: 8, color: 'red', top: rect.top, borderRadius: '6px', opacity: on ? 1 : 0, gap: \`\${gap}px\`, margin: 0, background: 'var(--a63-x)', '--x': 3, inlineSize: '100%' }} />`
+  assert.deepEqual(
+    inlineLooks(source).map(f => f.match),
+    ['padding: 8', 'color: red', 'borderRadius: 6px']
+  )
 })
