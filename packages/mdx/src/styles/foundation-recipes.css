@@ -1,0 +1,6 @@
+/*
+ * The MDX foundations drawn from recipes (packages/design/components/mdx-*). Imported after
+ * base.css: a foundation's rules replace utilities that outranked base.css, so where the two
+ * weigh the same the recipe must come later. Keep this import-only file ordered by name.
+ */
+@import '../foundations/frame/mdx-frame-item.css' layer(components);

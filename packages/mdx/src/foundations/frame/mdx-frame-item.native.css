@@ -1,0 +1,9 @@
+/*
+ * MdxFrameItem — the structure the recipe does not draw
+ * (packages/design/components/mdx-frame-item/recipe.json holds the tone, the insets, the type and
+ * the spacing of the body). The heading row's flex layout, the clipping and the tone transition are
+ * layout utilities in the component. An embedded code block's look inside the body is still in
+ * styles/base.css until CodeBlock is drawn from its recipe.
+ */
+
+/* @recipe: the generated recipe rules go here. */

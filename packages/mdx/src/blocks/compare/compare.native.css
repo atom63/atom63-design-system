@@ -1,0 +1,8 @@
+/*
+ * MdxCompare — the structure the recipe does not draw
+ * (packages/design/components/mdx-compare/recipe.json holds the header spacing, the type and the
+ * gap). The items grid and its columns are layout utilities in the component; the items draw
+ * themselves (mdx-frame-item).
+ */
+
+/* @recipe: the generated recipe rules go here. */

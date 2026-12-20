@@ -2,7 +2,7 @@
 @import '../blocks/callout/callout.css';
 @import '../blocks/code-block/code-block.css';
 @import '../blocks/color-swatch-item/color-swatch-item.css';
-@import '../blocks/compare/compare.css';
+@import '../blocks/compare/compare.css' layer(components);
 @import '../blocks/comparison-pair/comparison-pair.css';
 @import '../blocks/credits-block/credits-block.css';
 @import '../blocks/demo-stage/demo-stage.css';
@@ -15,7 +15,7 @@
 @import '../blocks/page-table-of-contents/page-table-of-contents.css';
 @import '../blocks/resource-list/resource-list.css';
 @import '../blocks/scroll-stage/scroll-stage.css';
-@import '../blocks/stat-card/stat-card.css';
+@import '../blocks/stat-card/stat-card.css' layer(components);
 @import '../blocks/steps/steps.css';
 @import '../blocks/timeline/timeline.css';
 @import '../blocks/video-block/video-block.css';

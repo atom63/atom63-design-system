@@ -1,0 +1,133 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "mdx-frame-item",
+  "intent": "Set one option or case beside others in an MDX frame, with a tone that says how to read it.",
+  "composes": "frame",
+  "usage": {
+    "summary": "MdxFrameItem is the panel Compare sets side by side: a marker, an optional eyebrow and a title over a body of prose or code, tinted by its tone.",
+    "when": "It is internal to the MDX blocks that compare cases (Compare). Use those blocks; in an app, use Frame panels.",
+    "related": ["frame", "mdx-compare"]
+  },
+  "anatomy": {
+    "root": {
+      "role": "The frame panel the item is drawn on.",
+      "presence": "always"
+    },
+    "inner": {
+      "role": "The inset that holds the heading row and the body.",
+      "presence": "always"
+    },
+    "heading": {
+      "role": "The row of the marker and the titles.",
+      "presence": "always"
+    },
+    "marker": {
+      "role": "The round dot in the tone colour, level with the first line.",
+      "presence": "always"
+    },
+    "eyebrow": {
+      "role": "The mono line above the title.",
+      "presence": "optional"
+    },
+    "title": {
+      "role": "The item title.",
+      "presence": "always"
+    },
+    "body": {
+      "role": "The item content.",
+      "presence": "always"
+    },
+    "body-paragraph": {
+      "role": "A paragraph in the body.",
+      "presence": "optional"
+    },
+    "body-list": {
+      "role": "A list in the body.",
+      "presence": "optional"
+    },
+    "body-list-item": {
+      "role": "A list item in the body.",
+      "presence": "optional"
+    },
+    "body-code-block": {
+      "role": "A code block in the body.",
+      "presence": "optional"
+    },
+    "body-first-code-block": {
+      "role": "A code block that opens the body.",
+      "presence": "optional"
+    },
+    "body-last-code-block": {
+      "role": "A code block that ends the body.",
+      "presence": "optional"
+    },
+    "body-inline-code": {
+      "role": "Inline code in a paragraph of the body.",
+      "presence": "optional"
+    },
+    "body-pre": {
+      "role": "A plain preformatted block in the body.",
+      "presence": "optional"
+    },
+    "body-first-child": {
+      "role": "The first child of the body.",
+      "presence": "optional"
+    },
+    "body-last-child": {
+      "role": "The last child of the body.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["rest"],
+    "values": {
+      "rest": {
+        "description": "The item at rest.",
+        "drawn": "base",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "show": {
+      "description": "It shows its title over its content, in its tone.",
+      "states": ["rest"],
+      "outcomes": ["shows-title-and-content"]
+    }
+  },
+  "outcomes": {
+    "shows-title-and-content": {
+      "kind": "shared",
+      "description": "The item shows its title and its content.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/mdx/src/blocks/compare/compare.test.tsx",
+          "name": "renders Compare.Item content as before"
+        }
+      ]
+    }
+  },
+  "motion": "none",
+  "contract": {
+    "maturity": "stable",
+    "description": "An MDX frame item: a toned panel with a marker, an optional eyebrow, a title and a body.",
+    "lists": {
+      "tones": ["neutral", "negative", "positive", "warning"],
+      "slots": ["mdx-frame-item-heading", "mdx-frame-item-title", "mdx-frame-item-body"],
+      "visualArchetypes": []
+    },
+    "contract": {
+      "defaultTone": "neutral",
+      "tones": {
+        "$ref": "#/lists/tones"
+      },
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
+    }
+  }
+}

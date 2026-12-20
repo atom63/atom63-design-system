@@ -25,19 +25,23 @@ const trendClassName: Record<StatTrend, string> = {
 /**
  * MDX `StatCard` block — a static, SSR-safe metric card built on the
  * `@atom63/ui-react` `Card`. Renders a muted label, a prominent value, and an
- * optional change indicator colored by `trend` using semantic tokens.
+ * optional change indicator colored by `trend`. Its look is the recipe
+ * packages/design/components/mdx-stat-card/recipe.json.
  */
 function StatCard({ label, value, change, trend = 'neutral', className }: StatCardProps) {
   return (
     <Card className={clsx('mdx-stat-card not-mdx', className)}>
-      <CardPanel className="flex flex-col gap-1">
-        <p className="mdx-stat-card-label text-sm font-medium">{label}</p>
-        <p className="mdx-stat-card-value text-2xl leading-tight font-semibold tabular-nums">
+      <CardPanel className="mdx-stat-card-panel flex flex-col">
+        <p className="mdx-stat-card-label" data-slot="mdx-stat-card-label">
+          {label}
+        </p>
+        <p className="mdx-stat-card-value" data-slot="mdx-stat-card-value">
           {value}
         </p>
         {change != null ? (
           <p
-            className={clsx('mdx-stat-card-change text-sm font-medium', trendClassName[trend])}
+            className={clsx('mdx-stat-card-change', trendClassName[trend])}
+            data-slot="mdx-stat-card-change"
             data-testid="stat-card-change"
           >
             {change}

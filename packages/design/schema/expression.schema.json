@@ -37,7 +37,7 @@
           "type": "array",
           "prefixItems": [
             { "type": "number" },
-            { "enum": ["px", "rem", "em", "%", "deg", "vw", "vh", "ms", "s"] }
+            { "enum": ["px", "rem", "em", "%", "deg", "vw", "vh", "ch", "ms", "s"] }
           ],
           "items": false,
           "minItems": 2

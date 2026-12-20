@@ -227,34 +227,31 @@ export function MdxFrameItemPanel({
   return (
     <MdxFramePanel
       className={clsx(
-        'mdx-frame-item min-w-0 overflow-hidden p-0 transition-colors',
+        'mdx-frame-item min-w-0 overflow-hidden transition-colors',
         itemToneClasses[tone],
         className
       )}
       {...props}
     >
-      <div className="px-3.5 pt-3.5 pb-3 sm:px-4">
-        <div className="mb-2.5 flex min-w-0 items-start gap-2.5">
-          <span
-            aria-hidden
-            className={clsx('mdx-frame-item-marker mt-1.5 size-2 shrink-0 rounded-full')}
-          />
+      <div className="mdx-frame-item-inner">
+        <div
+          className="mdx-frame-item-heading flex min-w-0 items-start"
+          data-slot="mdx-frame-item-heading"
+        >
+          <span aria-hidden className="mdx-frame-item-marker shrink-0" />
           <div className="min-w-0">
-            {eyebrow ? (
-              <p className="mdx-frame-item-eyebrow mb-1 font-mono text-[0.6875rem] leading-none tracking-wider uppercase">
-                {eyebrow}
-              </p>
-            ) : null}
-            <h3 className="mdx-frame-item-title text-sm leading-snug font-semibold text-wrap">
+            {eyebrow ? <p className="mdx-frame-item-eyebrow">{eyebrow}</p> : null}
+            <h3 className="mdx-frame-item-title text-wrap" data-slot="mdx-frame-item-title">
               {title}
             </h3>
           </div>
         </div>
         <div
           className={clsx(
-            'mdx-frame-item-body text-sm leading-relaxed text-pretty [&_.code-block]:my-3 [&_.code-block]:first:mt-0 [&_.code-block]:last:mb-0 [&_li]:mt-1.5 [&_ol]:mt-3 [&_ol]:ps-4 [&_p]:mt-2 [&_p_code]:px-1 [&_p_code]:py-0.5 [&_p_code]:font-mono [&_p_code]:text-xs [&_pre:not(.code-block-pre):not(.shiki)]:mt-4 [&_pre:not(.code-block-pre):not(.shiki)]:overflow-x-auto [&_pre:not(.code-block-pre):not(.shiki)]:p-3 [&_pre:not(.code-block-pre):not(.shiki)]:text-xs [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:ps-4 [&>*:first-child]:mt-0 [&>*:last-child]:mb-0',
+            'mdx-frame-item-body text-pretty [&_pre:not(.code-block-pre):not(.shiki)]:overflow-x-auto [&_ul]:list-disc',
             bodyClassName
           )}
+          data-slot="mdx-frame-item-body"
         >
           {children}
         </div>

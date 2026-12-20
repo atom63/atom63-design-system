@@ -1,0 +1,633 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "mdx-frame-item",
+  "description": "How an MDX frame item looks (the panel Compare and its kin set side by side): a frame panel with no padding of its own, a faint edge and the page veil, its text secondary; a tone tints the edge, the fill and the text with a status colour. Inside, the content is inset space-3.5 (space-4 inline from sm), the heading row sits space-2.5 above the body with a space-2 round marker in the tone's colour, an optional mono eyebrow and a small semibold title. The body is small and relaxed, spaces its paragraphs, lists and code, and sets an embedded code block flush with the panel's edges. The web renderer prints it as the rules of mdx-frame-item.css.",
+  "axes": ["tone"],
+  "axisDefaults": {
+    "tone": "neutral"
+  },
+  "rules": [
+    {
+      "description": "The panel: no padding of its own, a faint edge, the page veil, secondary text.",
+      "when": {},
+      "properties": {
+        "padding": 0,
+        "border-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-border-subtle"
+                },
+                "weight": {
+                  "var": "--a63-mix-edge-faint"
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        },
+        "background-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-surface-page"
+                },
+                "weight": {
+                  "var": "--a63-mix-veil"
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        },
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "Negative: the danger edge, wash and text.",
+      "when": {
+        "tone": "negative"
+      },
+      "properties": {
+        "border-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-status-danger"
+                },
+                "weight": {
+                  "var": "--a63-mix-tone-edge"
+                }
+              },
+              {
+                "color": {
+                  "var": "--a63-border-subtle"
+                }
+              }
+            ]
+          }
+        },
+        "background-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-status-danger"
+                },
+                "weight": {
+                  "var": "--a63-mix-tone-wash"
+                }
+              },
+              {
+                "color": {
+                  "var": "--a63-surface-page"
+                }
+              }
+            ]
+          }
+        },
+        "color": {
+          "var": "--a63-text-danger"
+        }
+      }
+    },
+    {
+      "description": "Positive: the success edge, wash and text.",
+      "when": {
+        "tone": "positive"
+      },
+      "properties": {
+        "border-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-status-success"
+                },
+                "weight": {
+                  "var": "--a63-mix-tone-edge"
+                }
+              },
+              {
+                "color": {
+                  "var": "--a63-border-subtle"
+                }
+              }
+            ]
+          }
+        },
+        "background-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-status-success"
+                },
+                "weight": {
+                  "var": "--a63-mix-tone-wash"
+                }
+              },
+              {
+                "color": {
+                  "var": "--a63-surface-page"
+                }
+              }
+            ]
+          }
+        },
+        "color": {
+          "var": "--a63-status-success"
+        }
+      }
+    },
+    {
+      "description": "Warning: the warning edge, wash and text.",
+      "when": {
+        "tone": "warning"
+      },
+      "properties": {
+        "border-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-status-warning"
+                },
+                "weight": {
+                  "var": "--a63-mix-tone-edge"
+                }
+              },
+              {
+                "color": {
+                  "var": "--a63-border-subtle"
+                }
+              }
+            ]
+          }
+        },
+        "background-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-status-warning"
+                },
+                "weight": {
+                  "var": "--a63-mix-tone-wash"
+                }
+              },
+              {
+                "color": {
+                  "var": "--a63-surface-page"
+                }
+              }
+            ]
+          }
+        },
+        "color": {
+          "var": "--a63-status-warning"
+        }
+      }
+    },
+    {
+      "description": "The marker in the secondary ink.",
+      "part": "marker",
+      "when": {
+        "tone": "neutral"
+      },
+      "properties": {
+        "background-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-text-secondary"
+                },
+                "weight": {
+                  "var": "--a63-mix-ink-soft"
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "The marker in the danger colour.",
+      "part": "marker",
+      "when": {
+        "tone": "negative"
+      },
+      "properties": {
+        "background-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-status-danger"
+                },
+                "weight": {
+                  "var": "--a63-mix-tone-strong"
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "The marker in the success colour.",
+      "part": "marker",
+      "when": {
+        "tone": "positive"
+      },
+      "properties": {
+        "background-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-status-success"
+                },
+                "weight": {
+                  "var": "--a63-mix-tone-strong"
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "The marker in the warning colour.",
+      "part": "marker",
+      "when": {
+        "tone": "warning"
+      },
+      "properties": {
+        "background-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-status-warning"
+                },
+                "weight": {
+                  "var": "--a63-mix-tone-strong"
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "The content: inset space-3.5, space-3 below.",
+      "part": "inner",
+      "when": {},
+      "properties": {
+        "padding-inline": {
+          "var": "--a63-space-3_5"
+        },
+        "padding-block-start": {
+          "var": "--a63-space-3_5"
+        },
+        "padding-block-end": {
+          "var": "--a63-space-3"
+        }
+      }
+    },
+    {
+      "description": "From sm, inset space-4 inline.",
+      "part": "inner",
+      "when": {
+        "viewport": "sm"
+      },
+      "properties": {
+        "padding-inline": {
+          "var": "--a63-space-4"
+        }
+      }
+    },
+    {
+      "description": "The heading row: the marker and the titles space-2.5 apart, space-2.5 above the body.",
+      "part": "heading",
+      "when": {},
+      "properties": {
+        "margin-block-end": {
+          "var": "--a63-space-2_5"
+        },
+        "gap": {
+          "var": "--a63-space-2_5"
+        }
+      }
+    },
+    {
+      "description": "The marker: a space-2 dot, level with the first line.",
+      "part": "marker",
+      "when": {},
+      "properties": {
+        "margin-block-start": {
+          "var": "--a63-space-1_5"
+        },
+        "inline-size": {
+          "var": "--a63-space-2"
+        },
+        "block-size": {
+          "var": "--a63-space-2"
+        },
+        "border-radius": {
+          "var": "--radius-pill"
+        }
+      }
+    },
+    {
+      "description": "The eyebrow: mono capitals, 11px, tracked, in a soft ink of the panel text, space-1 above the title.",
+      "part": "eyebrow",
+      "when": {},
+      "properties": {
+        "margin-block-end": {
+          "var": "--a63-space-1"
+        },
+        "font-family": {
+          "var": "--font-family-mono"
+        },
+        "font-size": {
+          "dim": [0.6875, "rem"]
+        },
+        "line-height": 1,
+        "letter-spacing": {
+          "dim": [0.05, "em"]
+        },
+        "text-transform": {
+          "keyword": "uppercase"
+        },
+        "color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "keyword": "currentColor"
+                },
+                "weight": {
+                  "var": "--a63-mix-ink-soft"
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "The title: small, snug, semibold, primary.",
+      "part": "title",
+      "when": {},
+      "properties": {
+        "font-size": {
+          "var": "--typography-sm-font-size"
+        },
+        "line-height": 1.375,
+        "font-weight": 600,
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "The body: small and relaxed, secondary.",
+      "part": "body",
+      "when": {},
+      "properties": {
+        "font-size": {
+          "var": "--typography-sm-font-size"
+        },
+        "line-height": 1.625,
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "A paragraph sits space-2 below what comes before it.",
+      "part": "body-paragraph",
+      "when": {},
+      "properties": {
+        "margin-block-start": {
+          "var": "--a63-space-2"
+        }
+      }
+    },
+    {
+      "description": "A list sits space-3 below and is indented space-4.",
+      "part": "body-list",
+      "when": {},
+      "properties": {
+        "margin-block-start": {
+          "var": "--a63-space-3"
+        },
+        "padding-inline-start": {
+          "var": "--a63-space-4"
+        }
+      }
+    },
+    {
+      "description": "List items sit space-1.5 apart.",
+      "part": "body-list-item",
+      "when": {},
+      "properties": {
+        "margin-block-start": {
+          "var": "--a63-space-1_5"
+        }
+      }
+    },
+    {
+      "description": "A code block sits space-3 from its neighbours.",
+      "part": "body-code-block",
+      "when": {},
+      "properties": {
+        "margin-block": {
+          "var": "--a63-space-3"
+        }
+      }
+    },
+    {
+      "description": "A code block that opens the body sits flush with the top.",
+      "part": "body-first-code-block",
+      "when": {},
+      "properties": {
+        "margin-block-start": 0
+      }
+    },
+    {
+      "description": "A code block that ends the body sits flush with the bottom.",
+      "part": "body-last-code-block",
+      "when": {},
+      "properties": {
+        "margin-block-end": 0
+      }
+    },
+    {
+      "description": "Inline code in a paragraph: a small mono chip on the page veil.",
+      "part": "body-inline-code",
+      "when": {},
+      "properties": {
+        "padding-inline": {
+          "var": "--a63-space-1"
+        },
+        "padding-block": {
+          "var": "--a63-space-0_5"
+        },
+        "font-family": {
+          "var": "--font-family-mono"
+        },
+        "font-size": {
+          "var": "--typography-xs-font-size"
+        },
+        "line-height": {
+          "var": "--typography-xs-line-height"
+        },
+        "border-radius": {
+          "var": "--radius-sm"
+        },
+        "background-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-surface-page"
+                },
+                "weight": {
+                  "var": "--a63-mix-veil"
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "A plain pre: space-4 below what comes before, inset space-3, extra small, on a stronger veil with a hairline.",
+      "part": "body-pre",
+      "when": {},
+      "properties": {
+        "margin-block-start": {
+          "var": "--a63-space-4"
+        },
+        "padding": {
+          "var": "--a63-space-3"
+        },
+        "font-size": {
+          "var": "--typography-xs-font-size"
+        },
+        "line-height": {
+          "var": "--typography-xs-line-height"
+        },
+        "border-radius": {
+          "var": "--radius-md"
+        },
+        "border-width": {
+          "dim": [1, "px"]
+        },
+        "border-style": {
+          "keyword": "solid"
+        },
+        "border-color": {
+          "var": "--a63-border-subtle"
+        },
+        "background-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-surface-page"
+                },
+                "weight": {
+                  "var": "--a63-mix-veil-strong"
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "The first child sits flush with the top.",
+      "part": "body-first-child",
+      "when": {},
+      "properties": {
+        "margin-block-start": 0
+      }
+    },
+    {
+      "description": "The last child sits flush with the bottom.",
+      "part": "body-last-child",
+      "when": {},
+      "properties": {
+        "margin-block-end": 0
+      }
+    }
+  ]
+}

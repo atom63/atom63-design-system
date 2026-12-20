@@ -1,0 +1,18 @@
+{
+  "$schema": "../schema/component-intent.schema.json",
+  "component": "mdx-compare",
+  "maturity": "stable",
+  "description": "An MDX comparison: a framed title and description over toned items side by side.",
+  "lists": {
+    "slots": ["mdx-compare-items"],
+    "visualArchetypes": []
+  },
+  "contract": {
+    "slots": {
+      "$ref": "#/lists/slots"
+    },
+    "visualArchetypes": {
+      "$ref": "#/lists/visualArchetypes"
+    }
+  }
+}

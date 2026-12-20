@@ -438,6 +438,18 @@
         "widget-grid": {
           "file": "packages/styles/src/recipe-cells/widget-grid.browser.test.ts",
           "name": "WidgetGrid golden cells match Chromium"
+        },
+        "mdx-stat-card": {
+          "file": "packages/styles/src/recipe-cells/mdx-stat-card.browser.test.ts",
+          "name": "MdxStatCard golden cells match Chromium"
+        },
+        "mdx-frame-item": {
+          "file": "packages/styles/src/recipe-cells/mdx-frame-item.browser.test.ts",
+          "name": "MdxFrameItem golden cells match Chromium"
+        },
+        "mdx-compare": {
+          "file": "packages/styles/src/recipe-cells/mdx-compare.browser.test.ts",
+          "name": "MdxCompare golden cells match Chromium"
         }
       },
       "transitions": {

@@ -56,11 +56,16 @@ function Compare({ children, className, description, title }: CompareProps) {
       <FramedBlockHeader
         className="mdx-compare-header"
         description={resolvedDescription}
-        descriptionClassName="mdx-compare-description max-w-prose leading-relaxed text-pretty"
+        descriptionClassName="mdx-compare-description text-pretty"
         title={resolvedTitle}
-        titleClassName="mdx-compare-title text-base leading-tight text-wrap"
+        titleClassName="mdx-compare-title text-wrap"
       />
-      <div className="grid min-w-0 grid-cols-1 gap-2 @xl:grid-cols-2">{items}</div>
+      <div
+        className="mdx-compare-items grid min-w-0 grid-cols-1 @xl:grid-cols-2"
+        data-slot="mdx-compare-items"
+      >
+        {items}
+      </div>
     </FramedBlock>
   )
 }
