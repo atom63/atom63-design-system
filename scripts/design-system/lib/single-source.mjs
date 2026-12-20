@@ -206,3 +206,134 @@ export function motionLiterals(source) {
     }
   return found
 }
+
+/**
+ * The Tailwind utilities that draw a look: a colour, a step of the space, size, type, radius,
+ * shadow, opacity, blur, layer or motion scale, or an arbitrary value. Layout keywords that hold
+ * no design value (`w-full`, `inset-0`, `size-auto`, `flex-1`) and structural utilities
+ * (`flex`, `grid`, `absolute`, `overflow-hidden`, `items-center`) are not looks.
+ */
+const LOOK_UTILITY =
+  /^(?:-?)(?:p[xyse]?|p[tblr]|m[xyse]?|m[tblr]|gap(?:-[xy])?|space-[xy]|w|h|size|min-w|min-h|max-w|max-h|inset(?:-[xy])?|top|bottom|start|end|left|right|text|font|leading|tracking|bg|from|via|to|fill|stroke|border(?:-[xytrblse])?|divide(?:-[xy])?|rounded(?:-[tblrse]{1,2})?|shadow|ring(?:-offset)?|outline(?:-offset)?|opacity|blur|backdrop-blur|z|duration|ease|delay|translate-[xy]|scale(?:-[xy])?|rotate|basis)(?:-(.+))?$/
+/** Values of those families that are layout, not a design value. */
+const LAYOUT_VALUE =
+  /^(?:0|px|full|auto|screen|svh|dvh|lvh|min|max|fit|none|inherit|current|transparent|\d+\/\d+|left|right|center|top|bottom|start|end|solid|dashed|dotted|double|hidden|collapse|separate|x|y|wrap|nowrap|clip|ellipsis|balance|pretty|justify|underline|overline|line-through|no-underline|italic|not-italic|uppercase|lowercase|capitalize|normal-case|ordinal|tabular-nums|proportional-nums|lining-nums|oldstyle-nums|mono|sans|serif|inset|linear|in|out|in-out)$/
+/** Families whose bare form (`border`, `rounded`, `shadow`, `ring`) draws a look. */
+const BARE_LOOK = new Set(['border', 'rounded', 'shadow', 'ring', 'outline', 'blur', 'ease'])
+
+/** Whether one class token draws a look (variants such as `hover:` and `@md:` are read through). */
+export function isLookUtility(token) {
+  // The utility after its variants (`hover:`, `@md:`, `[&>svg]:`), a colon inside brackets kept.
+  let depth = 0
+  let cut = 0
+  for (let i = 0; i < token.length; i++) {
+    if (token[i] === '[') depth++
+    else if (token[i] === ']') depth--
+    else if (token[i] === ':' && depth === 0) cut = i + 1
+  }
+  const base = token.slice(cut).replace(/^!/, '').replace(/!$/, '')
+  if (!base || base.startsWith('a63-') || base.startsWith('[--')) return false
+  const match = LOOK_UTILITY.exec(base)
+  if (!match) return false
+  const value = match[1]
+  if (value === undefined) return BARE_LOOK.has(base.replace(/^-/, ''))
+  // Any step of the type scale's leading and tracking is a look, `leading-none` included.
+  if (/^-?(?:leading|tracking)-/.test(base)) return true
+  // `text-start`, `border-x` and friends: a side or a keyword, not a value.
+  if (LAYOUT_VALUE.test(value)) return false
+  // An arbitrary property or a variable read through the bracket syntax is still a look.
+  return true
+}
+
+/** The string literals inside a balanced span that starts at `open` (a `(` or `{`). */
+function spanAt(text, open) {
+  const close = { '(': ')', '{': '}' }[text[open]]
+  let depth = 0
+  let quote = null
+  for (let i = open; i < text.length; i++) {
+    const ch = text[i]
+    if (quote) {
+      if (ch === '\\') i++
+      else if (ch === quote) quote = null
+      continue
+    }
+    if (ch === "'" || ch === '"' || ch === '`') quote = ch
+    else if (ch === text[open]) depth++
+    else if (ch === close && --depth === 0) return text.slice(open, i + 1)
+  }
+  return text.slice(open)
+}
+
+const STRING = /(['"`])((?:\\.|(?!\1)[^\\])*)\1/g
+/** Where a component writes classes: a className, a class helper call, or a *Class constant. */
+const CLASS_SITE =
+  /\bclassName=(?=["'{])|\b(?:cn|clsx|cx|twMerge|cva|tv)\(|\b\w*(?:Class|CLASS|Classes|CLASSES|ClassName)\s*(?::[^=]*)?=\s*(?=["'`{(\[])/g
+
+/**
+ * Every look a component module writes as Tailwind utility classes rather than drawing from a
+ * recipe in packages/design: the classes of a `className`, of a `cn()` / `cva()` call and of a
+ * `*Class` constant.
+ * @returns {{ rule: string, match: string, line: number }[]}
+ */
+export function utilityLooks(source) {
+  const text = stripJsComments(source)
+  const found = new Map()
+  for (const site of text.matchAll(CLASS_SITE)) {
+    let at = site.index + site[0].length
+    while (/\s/.test(text[at] ?? '')) at++
+    const ch = text[at]
+    const span =
+      ch === '(' || ch === '{'
+        ? spanAt(text, at)
+        : site[0].endsWith('(')
+          ? spanAt(text, at - 1)
+          : (text.slice(at).match(/^(['"`])(?:\\.|(?!\1)[^\\])*\1/)?.[0] ?? '')
+    const start = text.indexOf(span, site.index)
+    for (const literal of span.matchAll(STRING)) {
+      const body = literal[2].replace(/\$\{[^}]*\}/g, m => ' '.repeat(m.length))
+      for (const token of body.matchAll(/\S+/g)) {
+        if (!isLookUtility(token[0])) continue
+        const position = start + literal.index + 1 + token.index
+        found.set(position, { rule: 'utility-look', match: token[0], line: lineAt(text, position) })
+      }
+    }
+  }
+  // A site nested in another (a className holding cn()) is scanned twice: each place counts once.
+  return [...found.values()]
+}
+
+/** The style properties that carry a design value (in camelCase, as React writes them). */
+const DESIGN_STYLE =
+  /^(?:padding|margin|gap|rowGap|columnGap|fontSize|fontWeight|fontFamily|lineHeight|letterSpacing|color|background|backgroundColor|backgroundImage|border|borderColor|borderWidth|borderRadius|boxShadow|outline|outlineColor|opacity|filter|backdropFilter|zIndex|transition|transitionDuration|transitionTimingFunction|animation|animationDuration)(?:Top|Bottom|Left|Right|Inline|Block|InlineStart|InlineEnd|BlockStart|BlockEnd|TopLeftRadius|TopRightRadius|BottomLeftRadius|BottomRightRadius|StartStartRadius|StartEndRadius|EndStartRadius|EndEndRadius)?$/
+/** Literal values that hold no design value. */
+const NEUTRAL_LITERAL = /^(?:0|0px|auto|none|inherit|initial|unset|100%|currentColor)$/
+
+/**
+ * Every design value a component module writes inline: a `style={{ … }}` property such as
+ * `padding`, `color` or `borderRadius` given a literal number or string rather than a value read
+ * at run time (a variable, a measured size, a token through `var()`).
+ * @returns {{ rule: string, match: string, line: number }[]}
+ */
+export function inlineLooks(source) {
+  const text = stripJsComments(source)
+  const found = []
+  for (const site of text.matchAll(/\bstyle=\{\{/g)) {
+    const open = site.index + site[0].length - 1
+    const span = spanAt(text, open)
+    for (const entry of span.matchAll(
+      /(?:^|[{,\s])(['"]?)([A-Za-z]+)\1\s*:\s*(-?\d*\.?\d+(?![\w.(])|(['"`])((?:\\.|(?!\4)[^\\])*)\4)/g
+    )) {
+      const [, , key, raw, quote, inner] = entry
+      if (!DESIGN_STYLE.test(key)) continue
+      const value = quote ? inner : raw
+      if (quote === '`' && value.includes('${')) continue
+      if (value.includes('var(') || NEUTRAL_LITERAL.test(value.trim())) continue
+      found.push({
+        rule: 'inline-look',
+        match: `${key}: ${value}`,
+        line: lineAt(text, open + entry.index),
+      })
+    }
+  }
+  return found
+}
