@@ -40,10 +40,8 @@ const LINE_NUMBER_THRESHOLD = 6
 
 function CodeFallback({ code, lang }: { code: string; lang?: string }) {
   return (
-    <pre className="code-block-pre m-0 overflow-visible border-0 bg-transparent p-0 font-mono text-sm leading-relaxed">
-      <code className={clsx('border-0 bg-transparent p-0 shadow-none', lang && `language-${lang}`)}>
-        {code.trim()}
-      </code>
+    <pre className="code-block-pre">
+      <code className={clsx(lang && `language-${lang}`)}>{code.trim()}</code>
     </pre>
   )
 }
@@ -69,31 +67,24 @@ function CodeBlockSurface({
     return (
       <div
         className={clsx(
-          'code-block code-block-embedded not-mdx mdx-block group/code relative min-w-0',
+          'code-block code-block-embedded not-mdx mdx-block relative min-w-0',
           resolvedSpacing === 'component' && mdxStyles.spacing.component,
           className
         )}
         data-numbered={showLineNumbers || undefined}
+        data-slot="mdx-code-block"
+        data-variant="embedded"
       >
         <ScrollArea
           className="code-block-body h-auto min-w-0"
           showScrollbarOnHover
-          viewportClassName={clsx(
-            'code-block-viewport',
-            maxHeight,
-            '[&_pre]:m-0 [&_pre]:overflow-visible [&_pre]:border-0 [&_pre]:bg-transparent [&_pre]:p-0',
-            '[&_pre]:font-mono [&_pre]:text-xs [&_pre]:leading-relaxed',
-            '[&_code]:border-0 [&_code]:bg-transparent [&_code]:p-0 [&_code]:shadow-none',
-            '[&_.line]:min-h-[1.45em]',
-            '[&_.shiki]:bg-transparent [&_.shiki]:text-[var(--shiki-light)] [&_.shiki_span]:text-[var(--shiki-light)]',
-            'dark:[&_.shiki]:text-[var(--shiki-dark)] dark:[&_.shiki_span]:text-[var(--shiki-dark)]'
-          )}
+          viewportClassName={clsx('code-block-viewport', maxHeight)}
         >
           {children}
         </ScrollArea>
         {showCopyButton ? (
           <CopyButton
-            className="code-block-copy absolute top-0 right-0 size-11 shrink-0 opacity-0 transition-opacity group-hover/code:opacity-100 focus-visible:opacity-100 md:size-7"
+            className="code-block-copy absolute top-0 right-0 shrink-0"
             label={copyLabel}
             size="icon-sm"
             value={code.trim()}
@@ -107,15 +98,17 @@ function CodeBlockSurface({
   return (
     <TechnicalFrame
       className={clsx(
-        'code-block mdx-code-block not-mdx mdx-block group/code min-w-0',
+        'code-block mdx-code-block not-mdx mdx-block min-w-0',
         resolvedSpacing === 'component' && mdxStyles.spacing.component,
         className
       )}
+      data-slot="mdx-code-block"
+      data-variant="article"
       dataNumbered={showLineNumbers}
       headerEnd={
         showCopyButton ? (
           <CopyButton
-            className="size-11 shrink-0 md:size-7"
+            className="shrink-0"
             label={copyLabel}
             size="icon-sm"
             value={code.trim()}
@@ -125,9 +118,9 @@ function CodeBlockSurface({
       }
       headerStart={
         title ? (
-          <span className="mdx-code-block-title truncate font-mono text-xs">{title}</span>
+          <span className="mdx-code-block-title truncate">{title}</span>
         ) : (
-          <span className="mdx-code-block-lang truncate font-mono text-xs">
+          <span className="mdx-code-block-lang truncate">
             {displayLanguage || fallbackLangLabel}
           </span>
         )
@@ -136,19 +129,7 @@ function CodeBlockSurface({
       width="wide"
     >
       <ScrollArea className={maxHeight} showScrollbarOnHover>
-        <div
-          className={clsx(
-            'px-4 py-3.5',
-            '[&_pre]:m-0 [&_pre]:overflow-visible [&_pre]:border-0 [&_pre]:bg-transparent [&_pre]:p-0',
-            '[&_pre]:font-mono [&_pre]:text-sm [&_pre]:leading-relaxed',
-            '[&_code]:border-0 [&_code]:bg-transparent [&_code]:p-0 [&_code]:shadow-none',
-            '[&_.line]:min-h-[1.5em]',
-            '[&_.shiki]:bg-transparent [&_.shiki]:text-[var(--shiki-light)] [&_.shiki_span]:text-[var(--shiki-light)]',
-            'dark:[&_.shiki]:text-[var(--shiki-dark)] dark:[&_.shiki_span]:text-[var(--shiki-dark)]'
-          )}
-        >
-          {children}
-        </div>
+        <div className="mdx-code-block-body">{children}</div>
       </ScrollArea>
     </TechnicalFrame>
   )

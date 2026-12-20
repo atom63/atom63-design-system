@@ -2580,6 +2580,17 @@
       "tokenSlots": [],
       "visualArchetypes": []
     },
+    "mdx-code-block": {
+      "source": "packages/ui-foundation/contracts/components/mdx-code-block.json",
+      "exportName": "mdxCodeBlockContract",
+      "maturity": "stable",
+      "description": "An MDX code block: highlighted, copyable code in an article frame or embedded flush in another surface.",
+      "axes": [{ "name": "variants", "values": ["article", "embedded"], "default": "article" }],
+      "slots": ["mdx-code-block"],
+      "states": ["focus-visible", "hover", "rest"],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
     "mdx-color-swatch": {
       "source": "packages/ui-foundation/contracts/components/mdx-color-swatch.json",
       "exportName": "mdxColorSwatchContract",

@@ -2065,6 +2065,37 @@
         }
       }
     },
+    "mdx-code-block": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "composes": "mdx-technical-frame",
+          "check": "packages/styles/src/recipe-cells/mdx-code-block.browser.test.ts › MdxCodeBlock golden cells match Chromium"
+        },
+        "outcomes": {
+          "wide-article": "tested",
+          "copy-label": "tested",
+          "no-copy": "tested",
+          "fallback-lang": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing",
+          "composes": "mdx-technical-frame"
+        },
+        "outcomes": {
+          "wide-article": "untested",
+          "copy-label": "untested",
+          "no-copy": "untested",
+          "fallback-lang": "untested"
+        }
+      }
+    },
     "mdx-color-swatch": {
       "react": {
         "role": "product",

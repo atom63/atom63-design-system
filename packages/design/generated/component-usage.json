@@ -345,6 +345,11 @@
     "when": "Use it in an article or a doc page for a note the reader must not miss; for a key takeaway, use KeyIdea; in an app, use Alert.",
     "related": ["alert", "mdx-key-idea"]
   },
+  "mdx-code-block": {
+    "summary": "CodeBlock is the MDX block for code: in an article it sits in a technical frame under its language or file name with a copy control, numbered when it runs past six lines; embedded, it sits flush in another surface with a copy control that shows on hover or focus.",
+    "when": "Use it for any code a reader may copy; to pair code with a live preview, use DocExample.",
+    "related": ["mdx-technical-frame", "mdx-doc-example", "copy-button"]
+  },
   "mdx-color-swatch": {
     "summary": "ColorSwatchItem is an MDX block for token documentation: a square chip painted from a CSS variable over a transparency checker, beside the colour’s name and its variable.",
     "when": "Use it to list the colours of a palette or a role in a doc page; for a full palette table, use a list of them.",

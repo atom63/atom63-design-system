@@ -4435,6 +4435,53 @@ export type MdxCalloutVisualArchetype = (typeof mdxCalloutVisualArchetypes)[numb
 export const mdxCalloutVisualArchetypes: readonly [];
 
 // @public (undocumented)
+export interface MdxCodeBlockContract {
+    // (undocumented)
+    defaultVariant: MdxCodeBlockVariant;
+    // (undocumented)
+    slots: readonly MdxCodeBlockSlot[];
+    // (undocumented)
+    states: readonly MdxCodeBlockState[];
+    // (undocumented)
+    variants: readonly MdxCodeBlockVariant[];
+    // (undocumented)
+    visualArchetypes: readonly MdxCodeBlockVisualArchetype[];
+}
+
+// @public (undocumented)
+export const mdxCodeBlockContract: {
+    defaultVariant: "article";
+    variants: readonly ["article", "embedded"];
+    states: readonly ["focus-visible", "hover", "rest"];
+    slots: readonly ["mdx-code-block"];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export type MdxCodeBlockSlot = (typeof mdxCodeBlockSlots)[number];
+
+// @public (undocumented)
+export const mdxCodeBlockSlots: readonly ["mdx-code-block"];
+
+// @public (undocumented)
+export type MdxCodeBlockState = (typeof mdxCodeBlockStates)[number];
+
+// @public (undocumented)
+export const mdxCodeBlockStates: readonly ["focus-visible", "hover", "rest"];
+
+// @public (undocumented)
+export type MdxCodeBlockVariant = (typeof mdxCodeBlockVariants)[number];
+
+// @public (undocumented)
+export const mdxCodeBlockVariants: readonly ["article", "embedded"];
+
+// @public (undocumented)
+export type MdxCodeBlockVisualArchetype = (typeof mdxCodeBlockVisualArchetypes)[number];
+
+// @public (undocumented)
+export const mdxCodeBlockVisualArchetypes: readonly [];
+
+// @public (undocumented)
 export interface MdxColorSwatchContract {
     // (undocumented)
     slots: readonly MdxColorSwatchSlot[];

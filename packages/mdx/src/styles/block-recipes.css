@@ -1,6 +1,6 @@
 /* Colocated MDX block recipes. Keep this import-only file ordered by block name. */
 @import '../blocks/callout/callout.css' layer(components);
-@import '../blocks/code-block/code-block.css';
+@import '../blocks/code-block/code-block.css' layer(components);
 @import '../blocks/color-swatch-item/color-swatch-item.css' layer(components);
 @import '../blocks/compare/compare.css' layer(components);
 @import '../blocks/comparison-pair/comparison-pair.css' layer(components);

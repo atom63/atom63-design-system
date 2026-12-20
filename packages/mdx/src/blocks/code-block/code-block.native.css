@@ -1,0 +1,65 @@
+/*
+ * CodeBlock: its recipe draws every look. Here stays what is not a look: code reads left to
+ * right, the highlighter's own box is reset, Shiki's dual-theme colour is picked by the colour
+ * scheme (which @atom63/styles sets wherever a mode is), the numbered gutter's counter, and the
+ * copy control's fade.
+ */
+
+/* Code reads left to right whatever the page direction, so the block fixes its
+   direction and the physical gutter below stays right in right-to-left pages. */
+.code-block {
+  direction: ltr;
+}
+
+.code-block pre {
+  margin: 0;
+  overflow: visible;
+  border: 0;
+  padding: 0;
+  background-color: transparent;
+}
+
+.code-block code {
+  border: 0;
+  padding: 0;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+/* Shiki's dual themes: each token carries its light and dark colour. */
+.code-block .shiki {
+  background-color: transparent;
+}
+
+.code-block :is(.shiki, .shiki span) {
+  color: light-dark(var(--shiki-light), var(--shiki-dark));
+}
+
+/* Line-number gutter, enabled by `data-numbered` on `.code-block`.
+   Targets both shiki (`.line`) and rehype-pretty-code (`[data-line]`) line spans. */
+.code-block[data-numbered] :where(code) {
+  counter-reset: line;
+}
+
+.code-block[data-numbered] :where(.line, [data-line])::before {
+  content: counter(line);
+  counter-increment: line;
+  display: inline-block;
+  width: 2ch;
+  margin-right: 1.25rem; /* craft-allow: physical-properties — code is always LTR */
+  text-align: right; /* craft-allow: physical-properties — code is always LTR */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.code-block-copy {
+  transition: opacity var(--a63-motion-control-feedback-duration) var(--a63-control-feedback-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .code-block-copy {
+    transition: none;
+  }
+}
+
+/* @recipe: the generated recipe rules go here. */

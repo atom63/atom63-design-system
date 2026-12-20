@@ -2107,3 +2107,17 @@ export type {
   MdxDocExampleSlot,
   MdxDocExampleVisualArchetype,
 } from './components/mdx-doc-example'
+export {
+  mdxCodeBlockContract,
+  mdxCodeBlockSlots,
+  mdxCodeBlockStates,
+  mdxCodeBlockVariants,
+  mdxCodeBlockVisualArchetypes,
+} from './components/mdx-code-block'
+export type {
+  MdxCodeBlockContract,
+  MdxCodeBlockSlot,
+  MdxCodeBlockState,
+  MdxCodeBlockVariant,
+  MdxCodeBlockVisualArchetype,
+} from './components/mdx-code-block'
