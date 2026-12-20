@@ -8,12 +8,6 @@ import { MdxFrame, MdxFrameFooter, MdxFramePanel } from '../../foundations/frame
 
 type ComparisonSide = 'before' | 'after'
 
-// Badge text color lives in the `.mdx-comparison-badge` recipe (mdx-blocks.css).
-const BADGE_STYLES: Record<ComparisonSide, string> = {
-  before: 'mdx-comparison-badge',
-  after: 'mdx-comparison-badge',
-}
-
 export type ComparisonPairProps = {
   children: ReactNode
   className?: string
@@ -42,16 +36,16 @@ function ComparisonSlot({
       {label ? (
         <div
           className={clsx(
-            'flex items-center gap-1.5 px-4 pt-3',
+            'mdx-comparison-label-row flex items-center',
             side === 'after' && '@xl:justify-end'
           )}
           data-side={side}
         >
-          <span aria-hidden className="mdx-comparison-dot size-1.5 rounded-full" />
-          <span className={clsx('text-xs font-medium', BADGE_STYLES[side])}>{label}</span>
+          <span aria-hidden className="mdx-comparison-dot rounded-full" data-side={side} />
+          <span className="mdx-comparison-badge">{label}</span>
         </div>
       ) : null}
-      <div className="flex aspect-square flex-1 items-center justify-center px-6 py-8 @xl:aspect-auto">
+      <div className="mdx-comparison-stage flex aspect-square flex-1 items-center justify-center @xl:aspect-auto">
         {children}
       </div>
     </section>
@@ -84,10 +78,7 @@ function SlowMotionSwitch({
   slow: boolean
 }) {
   return (
-    <Label
-      className="mdx-comparison-switch-label flex items-center gap-2 text-xs"
-      data-slot="label"
-    >
+    <Label className="mdx-comparison-switch-label flex items-center" data-slot="label">
       <Switch checked={slow} onCheckedChange={onToggle} />
       {label}
     </Label>
@@ -111,6 +102,7 @@ function ComparisonPair({
       <MdxFrame
         aria-label={ariaLabel}
         className={clsx('comparison-pair mdx-comparison-pair not-prose', className)}
+        data-slot="mdx-comparison-pair"
         frameClassName="mdx-comparison-frame"
         spacing="media"
       >
@@ -138,7 +130,7 @@ function ComparisonPair({
           </div>
         </MdxFramePanel>
         {speedControl ? (
-          <MdxFrameFooter className="flex items-center px-3 py-1.5">
+          <MdxFrameFooter className="mdx-comparison-footer flex items-center">
             <SlowMotionSwitch label={slowMotionLabel} onToggle={setSlow} slow={slow} />
           </MdxFrameFooter>
         ) : null}

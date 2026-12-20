@@ -494,6 +494,14 @@
         "mdx-video": {
           "file": "packages/styles/src/recipe-cells/mdx-video.browser.test.ts",
           "name": "MdxVideo golden cells match Chromium"
+        },
+        "mdx-color-swatch": {
+          "file": "packages/styles/src/recipe-cells/mdx-color-swatch.browser.test.ts",
+          "name": "MdxColorSwatch golden cells match Chromium"
+        },
+        "mdx-comparison-pair": {
+          "file": "packages/styles/src/recipe-cells/mdx-comparison-pair.browser.test.ts",
+          "name": "MdxComparisonPair golden cells match Chromium"
         }
       },
       "transitions": {

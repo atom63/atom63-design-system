@@ -345,10 +345,20 @@
     "when": "Use it in an article or a doc page for a note the reader must not miss; for a key takeaway, use KeyIdea; in an app, use Alert.",
     "related": ["alert", "mdx-key-idea"]
   },
+  "mdx-color-swatch": {
+    "summary": "ColorSwatchItem is an MDX block for token documentation: a square chip painted from a CSS variable over a transparency checker, beside the colour’s name and its variable.",
+    "when": "Use it to list the colours of a palette or a role in a doc page; for a full palette table, use a list of them.",
+    "related": ["mdx-stat-card", "frame"]
+  },
   "mdx-compare": {
     "summary": "MdxCompare is an MDX block that frames a title, a description and toned items side by side: before and after, do and do not, option against option.",
     "when": "Use it in an article or a doc page to contrast cases; for two images, use ImageCompare.",
     "related": ["mdx-frame-item", "frame"]
+  },
+  "mdx-comparison-pair": {
+    "summary": "ComparisonPair is an MDX block that frames a before and an after in one panel, side by side from the xl container step and stacked below it, each with a labelled dot, and an optional slow-motion switch in its footer.",
+    "when": "Use it to show the effect of one change on a live demo; to compare written options, use Compare.",
+    "related": ["mdx-compare", "frame", "switch"]
   },
   "mdx-credits": {
     "summary": "CreditsBlock is an MDX block that folds a list of roles and names under a Credits disclosure at the end of a page.",

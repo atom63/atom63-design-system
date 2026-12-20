@@ -1,0 +1,90 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "mdx-color-swatch",
+  "intent": "Show one colour token as a chip a reader can see, with its name and the variable that holds it.",
+  "usage": {
+    "summary": "ColorSwatchItem is an MDX block for token documentation: a square chip painted from a CSS variable over a transparency checker, beside the colour’s name and its variable.",
+    "when": "Use it to list the colours of a palette or a role in a doc page; for a full palette table, use a list of them.",
+    "related": ["mdx-stat-card", "frame"]
+  },
+  "anatomy": {
+    "root": {
+      "role": "The row of the chip and its text.",
+      "presence": "always"
+    },
+    "frame": {
+      "role": "The square chip with its edge and the transparency checker under the colour.",
+      "presence": "always"
+    },
+    "text": {
+      "role": "The name and the variable, stacked.",
+      "presence": "always"
+    },
+    "name": {
+      "role": "The colour’s name.",
+      "presence": "always"
+    },
+    "variable": {
+      "role": "The CSS variable that holds the colour.",
+      "presence": "always"
+    }
+  },
+  "states": {
+    "precedence": ["rest"],
+    "values": {
+      "rest": {
+        "description": "The swatch at rest.",
+        "drawn": "base",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "show": {
+      "description": "It paints the chip from the variable and names it.",
+      "states": ["rest"],
+      "outcomes": ["paints-from-variable", "accessible"]
+    }
+  },
+  "outcomes": {
+    "paints-from-variable": {
+      "kind": "shared",
+      "description": "It shows the name and the variable, and paints the chip from the variable.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/mdx/src/blocks/color-swatch-item/color-swatch-item.test.tsx",
+          "name": "shows the name and the variable, and paints the swatch from the variable"
+        }
+      ]
+    },
+    "accessible": {
+      "kind": "shared",
+      "description": "It has no axe violations.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/mdx/src/blocks/color-swatch-item/color-swatch-item.test.tsx",
+          "name": "has no axe violations"
+        }
+      ]
+    }
+  },
+  "motion": "none",
+  "contract": {
+    "maturity": "stable",
+    "description": "An MDX colour swatch: a chip painted from a CSS variable over a transparency checker, with its name and variable.",
+    "lists": {
+      "slots": ["mdx-color-swatch"],
+      "visualArchetypes": []
+    },
+    "contract": {
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
+    }
+  }
+}

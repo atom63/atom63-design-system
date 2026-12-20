@@ -4435,6 +4435,32 @@ export type MdxCalloutVisualArchetype = (typeof mdxCalloutVisualArchetypes)[numb
 export const mdxCalloutVisualArchetypes: readonly [];
 
 // @public (undocumented)
+export interface MdxColorSwatchContract {
+    // (undocumented)
+    slots: readonly MdxColorSwatchSlot[];
+    // (undocumented)
+    visualArchetypes: readonly MdxColorSwatchVisualArchetype[];
+}
+
+// @public (undocumented)
+export const mdxColorSwatchContract: {
+    slots: readonly ["mdx-color-swatch"];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export type MdxColorSwatchSlot = (typeof mdxColorSwatchSlots)[number];
+
+// @public (undocumented)
+export const mdxColorSwatchSlots: readonly ["mdx-color-swatch"];
+
+// @public (undocumented)
+export type MdxColorSwatchVisualArchetype = (typeof mdxColorSwatchVisualArchetypes)[number];
+
+// @public (undocumented)
+export const mdxColorSwatchVisualArchetypes: readonly [];
+
+// @public (undocumented)
 export interface MdxCompareContract {
     // (undocumented)
     slots: readonly MdxCompareSlot[];
@@ -4459,6 +4485,44 @@ export type MdxCompareVisualArchetype = (typeof mdxCompareVisualArchetypes)[numb
 
 // @public (undocumented)
 export const mdxCompareVisualArchetypes: readonly [];
+
+// @public (undocumented)
+export interface MdxComparisonPairContract {
+    // (undocumented)
+    defaultSide: MdxComparisonPairSide;
+    // (undocumented)
+    sides: readonly MdxComparisonPairSide[];
+    // (undocumented)
+    slots: readonly MdxComparisonPairSlot[];
+    // (undocumented)
+    visualArchetypes: readonly MdxComparisonPairVisualArchetype[];
+}
+
+// @public (undocumented)
+export const mdxComparisonPairContract: {
+    defaultSide: "after";
+    sides: readonly ["before", "after"];
+    slots: readonly ["mdx-comparison-pair"];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export type MdxComparisonPairSide = (typeof mdxComparisonPairSides)[number];
+
+// @public (undocumented)
+export const mdxComparisonPairSides: readonly ["before", "after"];
+
+// @public (undocumented)
+export type MdxComparisonPairSlot = (typeof mdxComparisonPairSlots)[number];
+
+// @public (undocumented)
+export const mdxComparisonPairSlots: readonly ["mdx-comparison-pair"];
+
+// @public (undocumented)
+export type MdxComparisonPairVisualArchetype = (typeof mdxComparisonPairVisualArchetypes)[number];
+
+// @public (undocumented)
+export const mdxComparisonPairVisualArchetypes: readonly [];
 
 // @public (undocumented)
 export interface MdxCreditsContract {

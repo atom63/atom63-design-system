@@ -2580,6 +2580,17 @@
       "tokenSlots": [],
       "visualArchetypes": []
     },
+    "mdx-color-swatch": {
+      "source": "packages/ui-foundation/contracts/components/mdx-color-swatch.json",
+      "exportName": "mdxColorSwatchContract",
+      "maturity": "stable",
+      "description": "An MDX colour swatch: a chip painted from a CSS variable over a transparency checker, with its name and variable.",
+      "axes": [],
+      "slots": ["mdx-color-swatch"],
+      "states": [],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
     "mdx-compare": {
       "source": "packages/ui-foundation/contracts/components/mdx-compare.json",
       "exportName": "mdxCompareContract",
@@ -2587,6 +2598,17 @@
       "description": "An MDX comparison: a framed title and description over toned items side by side.",
       "axes": [],
       "slots": ["mdx-compare-items"],
+      "states": [],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
+    "mdx-comparison-pair": {
+      "source": "packages/ui-foundation/contracts/components/mdx-comparison-pair.json",
+      "exportName": "mdxComparisonPairContract",
+      "maturity": "stable",
+      "description": "An MDX before-and-after pair: two labelled sides in one framed panel, with an optional slow-motion switch.",
+      "axes": [{ "name": "sides", "values": ["before", "after"], "default": "after" }],
+      "slots": ["mdx-comparison-pair"],
       "states": [],
       "tokenSlots": [],
       "visualArchetypes": []
