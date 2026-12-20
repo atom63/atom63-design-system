@@ -2605,7 +2605,7 @@
         "outcomes": {
           "renders-nothing-empty": "tested",
           "links-in-new-tab": "tested",
-          "hides-broken-favicon": "tested",
+          "replaces-broken-favicon": "tested",
           "falls-back": "tested",
           "accessible": "tested"
         }
@@ -2620,7 +2620,7 @@
         "outcomes": {
           "renders-nothing-empty": "untested",
           "links-in-new-tab": "untested",
-          "hides-broken-favicon": "untested",
+          "replaces-broken-favicon": "untested",
           "falls-back": "untested",
           "accessible": "untested"
         }
