@@ -1,0 +1,13 @@
+/*
+ * MdxKeyIdea: its recipe draws every look; the title and body wrap. The frame, header and panel
+ * are the MDX frame's.
+ */
+.mdx-key-idea-title {
+  text-wrap: wrap;
+}
+
+.mdx-key-idea-body {
+  text-wrap: pretty;
+}
+
+/* @recipe: the generated recipe rules go here. */

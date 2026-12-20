@@ -1973,3 +1973,25 @@ export type {
   MdxTimelineSlot,
   MdxTimelineVisualArchetype,
 } from './components/mdx-timeline'
+export {
+  mdxCalloutContract,
+  mdxCalloutSlots,
+  mdxCalloutTones,
+  mdxCalloutVisualArchetypes,
+} from './components/mdx-callout'
+export type {
+  MdxCalloutContract,
+  MdxCalloutSlot,
+  MdxCalloutTone,
+  MdxCalloutVisualArchetype,
+} from './components/mdx-callout'
+export {
+  mdxKeyIdeaContract,
+  mdxKeyIdeaSlots,
+  mdxKeyIdeaVisualArchetypes,
+} from './components/mdx-key-idea'
+export type {
+  MdxKeyIdeaContract,
+  MdxKeyIdeaSlot,
+  MdxKeyIdeaVisualArchetype,
+} from './components/mdx-key-idea'

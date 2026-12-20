@@ -1,0 +1,18 @@
+{
+  "$schema": "../schema/component-intent.schema.json",
+  "component": "mdx-key-idea",
+  "maturity": "stable",
+  "description": "An MDX key idea: a labelled takeaway framed on a faint accent wash.",
+  "lists": {
+    "slots": ["mdx-key-idea-body"],
+    "visualArchetypes": []
+  },
+  "contract": {
+    "slots": {
+      "$ref": "#/lists/slots"
+    },
+    "visualArchetypes": {
+      "$ref": "#/lists/visualArchetypes"
+    }
+  }
+}

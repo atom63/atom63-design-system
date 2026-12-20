@@ -110,7 +110,9 @@ describe('mdxStyles', () => {
   })
 
   it('keeps callout paragraph and list item typography on the compact recipe', () => {
-    expect(mdxStyles.layout.callout.base).toContain(mdxTypography.calloutBody)
+    // The box (its radius, edge, padding and base relaxed type) is the mdx-callout recipe's;
+    // the paragraphs and list items inside keep the same compact type over the MDX prose.
+    expect(mdxStyles.layout.callout.base).not.toMatch(/(^| )(rounded-lg|border|p-4)( |$)/)
     expect(mdxStyles.layout.callout.base).toContain(
       '[&_p]:mt-1.5 [&_p]:text-base [&_p]:leading-relaxed'
     )

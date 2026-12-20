@@ -34,19 +34,23 @@ export function NoticeBlock(props: NoticeBlockProps) {
   if (props.mode === 'insight') {
     const { body, className, label = 'Key idea', title } = props
     return (
-      <MdxFrame as="aside" border="off" className={className} frameClassName="mdx-insight-frame">
+      <MdxFrame
+        as="aside"
+        border="off"
+        className={clsx('mdx-key-idea', className)}
+        frameClassName="mdx-key-idea-frame"
+      >
         <MdxFrameHeader>
-          <MdxFrameDescription className="mdx-insight-eyebrow font-mono text-xs tracking-wider uppercase">
-            {label}
-          </MdxFrameDescription>
-          {title ? (
-            <MdxFrameTitle className="mdx-insight-title mt-2 text-xl leading-tight tracking-tight text-wrap">
-              {title}
-            </MdxFrameTitle>
-          ) : null}
+          <MdxFrameDescription className="mdx-key-idea-label">{label}</MdxFrameDescription>
+          {title ? <MdxFrameTitle className="mdx-key-idea-title">{title}</MdxFrameTitle> : null}
         </MdxFrameHeader>
         <MdxFramePanel surface="none">
-          <div className="mdx-insight-body max-w-prose text-base leading-relaxed text-pretty [&_p]:mt-3 [&_strong]:font-semibold [&>*:first-child]:mt-0 [&>*:last-child]:mb-0">
+          {/* The spacing of the body's paragraphs stays with the MDX prose until the prose draws
+              from a recipe: the MDX paragraph utilities would otherwise outrank it. */}
+          <div
+            className="mdx-key-idea-body [&_p]:mt-3 [&_strong]:font-semibold [&>*:first-child]:mt-0 [&>*:last-child]:mb-0"
+            data-slot="mdx-key-idea-body"
+          >
             {body}
           </div>
         </MdxFramePanel>
@@ -64,28 +68,25 @@ export function NoticeBlock(props: NoticeBlockProps) {
       data-tone={tone}
     >
       {hasStructure ? (
-        <div className="flex gap-2.5">
+        <div className="mdx-callout-row">
           {icon !== undefined ? (
-            <div className="shrink-0 pt-0.5" data-slot="icon">
+            <div className="mdx-callout-icon" data-slot="icon">
               {icon}
             </div>
           ) : null}
-          <div className="min-w-0 flex-1">
+          <div className="mdx-callout-content">
             {title !== undefined ? (
-              <div
-                className="mdx-callout-title text-base leading-6 font-semibold"
-                data-slot="title"
-              >
+              <div className="mdx-callout-title" data-slot="title">
                 {title}
               </div>
             ) : null}
             {body !== undefined ? (
-              <div className={title !== undefined ? 'mt-1' : undefined} data-slot="body">
+              <div className="mdx-callout-body" data-slot="body">
                 {body}
               </div>
             ) : null}
             {actions !== undefined ? (
-              <div className="mt-3 flex gap-2" data-slot="actions">
+              <div className="mdx-callout-actions" data-slot="actions">
                 {actions}
               </div>
             ) : null}

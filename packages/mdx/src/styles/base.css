@@ -72,31 +72,6 @@
     }
   }
 
-  /* --- MDX insight notice ------------------------------------------------ */
-  .mdx-insight-frame {
-    background: linear-gradient(
-      180deg,
-      color-mix(in oklab, var(--a63-action-primary) var(--a63-mix-tone-wash), transparent),
-      color-mix(in oklab, var(--a63-surface-muted) var(--a63-mix-veil-faint), transparent)
-    );
-  }
-
-  .mdx-insight-eyebrow {
-    color: var(--a63-text-accent);
-  }
-
-  .mdx-insight-title {
-    color: var(--a63-text-primary);
-  }
-
-  .mdx-insight-body {
-    color: var(--a63-text-secondary);
-  }
-
-  .mdx-insight-body strong {
-    color: var(--a63-text-primary);
-  }
-
   .mdx figure > video {
     margin-top: 0;
     width: 100%;

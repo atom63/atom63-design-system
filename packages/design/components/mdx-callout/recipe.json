@@ -1,0 +1,177 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "mdx-callout",
+  "description": "How MdxCallout looks: a box rounded at the lg radius, padded space-4, with a 1px edge and a wash of its tone's status colour (the mix ui-react's Alert uses), its text base and relaxed in the primary colour. Info is the default tone; warning, error and success take their status colours. With structure, the icon sits space-2.5 from the text in the tone colour, space-0.5 down; the title is base, semibold and 1.5rem tall; the body sits space-1 under a title; the actions sit space-3 below, space-2 apart. The web renderer prints it as the rules of callout.css; callout.native.css holds the layout (the row, the content's shrink, the actions' row). Its margins in the flow of an article, and the spacing of the paragraphs and lists inside it, stay with the MDX prose until the prose draws from a recipe: the MDX paragraph and list utilities would otherwise outrank them.",
+  "axes": ["tone"],
+  "axisDefaults": {
+    "tone": "info"
+  },
+  "rules": [
+    {
+      "description": "The box: lg radius, padded space-4, a 1px tone edge over a tone wash, base relaxed primary text.",
+      "when": {},
+      "slots": {
+        "tone": {
+          "var": "--a63-status-info"
+        }
+      },
+      "properties": {
+        "border-radius": {
+          "var": "--radius-lg"
+        },
+        "border-width": {
+          "dim": [1, "px"]
+        },
+        "border-style": {
+          "keyword": "solid"
+        },
+        "border-color": {
+          "mix": {
+            "space": "oklch",
+            "stops": [
+              {
+                "color": {
+                  "ref": "mdx-callout.tone"
+                },
+                "weight": {
+                  "var": "--a63-mix-tone-edge"
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        },
+        "background-color": {
+          "mix": {
+            "space": "oklch",
+            "stops": [
+              {
+                "color": {
+                  "ref": "mdx-callout.tone"
+                },
+                "weight": {
+                  "var": "--a63-mix-tone-wash"
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        },
+        "padding": {
+          "var": "--a63-space-4"
+        },
+        "font-size": {
+          "var": "--typography-base-font-size"
+        },
+        "line-height": 1.625,
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "Warning: the warning colour.",
+      "when": {
+        "tone": "warning"
+      },
+      "slots": {
+        "tone": {
+          "var": "--a63-status-warning"
+        }
+      }
+    },
+    {
+      "description": "Error: the danger colour.",
+      "when": {
+        "tone": "error"
+      },
+      "slots": {
+        "tone": {
+          "var": "--a63-status-danger"
+        }
+      }
+    },
+    {
+      "description": "Success: the success colour.",
+      "when": {
+        "tone": "success"
+      },
+      "slots": {
+        "tone": {
+          "var": "--a63-status-success"
+        }
+      }
+    },
+    {
+      "description": "The row sets the icon space-2.5 from the text.",
+      "part": "row",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-2_5"
+        }
+      }
+    },
+    {
+      "description": "The icon: space-0.5 down, in the tone colour.",
+      "part": "icon",
+      "when": {},
+      "properties": {
+        "padding-block-start": {
+          "var": "--a63-space-0_5"
+        },
+        "color": {
+          "ref": "mdx-callout.tone"
+        }
+      }
+    },
+    {
+      "description": "The title: base, semibold, 1.5rem tall, primary.",
+      "part": "title",
+      "when": {},
+      "properties": {
+        "font-size": {
+          "var": "--typography-base-font-size"
+        },
+        "line-height": {
+          "dim": [1.5, "rem"]
+        },
+        "font-weight": 600,
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "The body sits space-1 under a title.",
+      "part": "titled-body",
+      "when": {},
+      "properties": {
+        "margin-block-start": {
+          "var": "--a63-space-1"
+        }
+      }
+    },
+    {
+      "description": "The actions sit space-3 below, space-2 apart.",
+      "part": "actions",
+      "when": {},
+      "properties": {
+        "margin-block-start": {
+          "var": "--a63-space-3"
+        },
+        "gap": {
+          "var": "--a63-space-2"
+        }
+      }
+    }
+  ]
+}
