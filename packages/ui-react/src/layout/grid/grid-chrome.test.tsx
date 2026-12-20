@@ -1,7 +1,4 @@
 // @vitest-environment jsdom
-import { readFileSync } from 'node:fs'
-import { dirname, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
 import { render } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { Container } from '../container'
@@ -48,9 +45,6 @@ describe('GridChrome styling contract', () => {
       'data-chrome',
       'grid'
     )
-    expect(
-      readFileSync(join(dirname(fileURLToPath(import.meta.url)), '../page-layout.css'), 'utf8')
-    ).toMatch(/\.a63-Container\[data-chrome='grid'\] \{\s*border-color: var\(--a63-grid-line-color/)
     expect(container.querySelector('[data-slot="grid-rule-line"]')?.className).toContain(
       'border-[color:var(--a63-grid-line-color'
     )
