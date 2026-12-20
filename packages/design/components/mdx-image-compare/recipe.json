@@ -1,0 +1,310 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "mdx-image-compare",
+  "description": "How ImageCompare draws a before-and-after comparison: the stage is on the muted surface, and a block with no text rounds it at the lg radius inside a subtle hairline; the labels ride a row space-3 in from the stage's top and sides, space-3 apart, each on an on-media plate (the on-media surface inside an on-media hairline, frosted by the glass backdrop) in the on-media foreground, extra-small and medium, padded space-1 by space-2, rounded at the sm radius and at most 45% of the row; the handle is a 2px line in the on-media foreground lifted by the on-media shadow, and its grip a 36px disc on the same plate as the labels with a 16px icon, deepening to the strong on-media surface under a pointer or a press. Keyboard focus rings the stage, inset, and the grip in the on-media ring. The web renderer prints it as the rules of image-compare.css; the slider's own layout stays in the component's utilities and the plate's transition in image-compare.native.css.",
+  "axes": [
+    "orientation"
+  ],
+  "axisDefaults": {
+    "orientation": "horizontal"
+  },
+  "axisLists": {
+    "orientation": "orientations"
+  },
+  "rules": [
+    {
+      "description": "The stage: on the muted surface.",
+      "part": "stage",
+      "when": {},
+      "properties": {
+        "background-color": {
+          "var": "--a63-surface-muted"
+        }
+      }
+    },
+    {
+      "description": "With no text, the stage is a rounded picture of its own: the lg radius inside a subtle hairline.",
+      "part": "bare-stage",
+      "when": {},
+      "properties": {
+        "border-radius": {
+          "var": "--radius-lg"
+        },
+        "border-width": {
+          "dim": [
+            1,
+            "px"
+          ]
+        },
+        "border-style": {
+          "keyword": "solid"
+        },
+        "border-color": {
+          "var": "--a63-border-subtle"
+        }
+      }
+    },
+    {
+      "description": "The placeholder: on the muted surface.",
+      "part": "skeleton",
+      "when": {},
+      "properties": {
+        "background-color": {
+          "var": "--a63-surface-muted"
+        }
+      }
+    },
+    {
+      "description": "The labels' row: space-3 in from the stage's top and sides, its labels space-3 apart, above the handle.",
+      "part": "labels",
+      "when": {},
+      "properties": {
+        "inset-block-start": {
+          "var": "--a63-space-3"
+        },
+        "inset-inline": {
+          "var": "--a63-space-3"
+        },
+        "gap": {
+          "var": "--a63-space-3"
+        },
+        "z-index": 40
+      }
+    },
+    {
+      "description": "A label: extra-small and medium in the on-media foreground, on an on-media plate rounded at the sm radius, padded space-1 by space-2, at most 45% of the row.",
+      "part": "label",
+      "when": {},
+      "properties": {
+        "border-width": {
+          "var": "--a63-overlay-border-width"
+        },
+        "border-style": {
+          "keyword": "solid"
+        },
+        "border-color": {
+          "var": "--a63-on-media-border"
+        },
+        "background-color": {
+          "var": "--a63-on-media-surface"
+        },
+        "color": {
+          "var": "--a63-on-media-foreground"
+        },
+        "backdrop-filter": {
+          "var": "--a63-glass-backdrop"
+        },
+        "border-radius": {
+          "var": "--radius-sm"
+        },
+        "padding-block": {
+          "var": "--a63-space-1"
+        },
+        "padding-inline": {
+          "var": "--a63-space-2"
+        },
+        "max-inline-size": {
+          "dim": [
+            45,
+            "%"
+          ]
+        },
+        "font-size": {
+          "var": "--typography-xs-font-size"
+        },
+        "line-height": {
+          "var": "--typography-xs-line-height"
+        },
+        "font-weight": {
+          "var": "--font-weight-medium"
+        }
+      }
+    },
+    {
+      "description": "The handle: a 2px line down the stage in the on-media foreground, lifted off the picture by the on-media shadow.",
+      "part": "handle-bar",
+      "when": {},
+      "properties": {
+        "inline-size": {
+          "dim": [
+            0.125,
+            "rem"
+          ]
+        },
+        "block-size": {
+          "dim": [
+            100,
+            "%"
+          ]
+        },
+        "background-color": {
+          "var": "--a63-on-media-foreground"
+        },
+        "box-shadow": {
+          "var": "--a63-on-media-shadow"
+        }
+      }
+    },
+    {
+      "description": "Vertical, the handle runs across the stage.",
+      "part": "handle-bar",
+      "when": {
+        "orientation": "vertical"
+      },
+      "properties": {
+        "inline-size": {
+          "dim": [
+            100,
+            "%"
+          ]
+        },
+        "block-size": {
+          "dim": [
+            0.125,
+            "rem"
+          ]
+        }
+      }
+    },
+    {
+      "description": "The grip: a 36px disc on the on-media plate, above the pictures, with a grab cursor.",
+      "part": "knob",
+      "when": {},
+      "properties": {
+        "border-width": {
+          "var": "--a63-overlay-border-width"
+        },
+        "border-style": {
+          "keyword": "solid"
+        },
+        "border-color": {
+          "var": "--a63-on-media-border"
+        },
+        "background-color": {
+          "var": "--a63-on-media-surface"
+        },
+        "color": {
+          "var": "--a63-on-media-foreground"
+        },
+        "backdrop-filter": {
+          "var": "--a63-glass-backdrop"
+        },
+        "inline-size": {
+          "dim": [
+            2.25,
+            "rem"
+          ]
+        },
+        "block-size": {
+          "dim": [
+            2.25,
+            "rem"
+          ]
+        },
+        "border-radius": {
+          "dim": [
+            9999,
+            "px"
+          ]
+        },
+        "z-index": 30,
+        "cursor": {
+          "keyword": "grab"
+        }
+      }
+    },
+    {
+      "description": "The grip's icon: 16px.",
+      "part": "knob-icon",
+      "when": {},
+      "properties": {
+        "inline-size": {
+          "dim": [
+            1,
+            "rem"
+          ]
+        },
+        "block-size": {
+          "dim": [
+            1,
+            "rem"
+          ]
+        }
+      }
+    },
+    {
+      "description": "Pressed, the grip deepens to the strong on-media surface and the cursor grabs.",
+      "part": "knob",
+      "when": {
+        "state": "pressed"
+      },
+      "properties": {
+        "background-color": {
+          "var": "--a63-on-media-surface-strong"
+        },
+        "cursor": {
+          "keyword": "grabbing"
+        }
+      }
+    },
+    {
+      "description": "Under a pointer the grip deepens to the strong on-media surface.",
+      "part": "knob",
+      "when": {
+        "state": "hover"
+      },
+      "properties": {
+        "background-color": {
+          "var": "--a63-on-media-surface-strong"
+        }
+      }
+    },
+    {
+      "description": "With keyboard focus the stage rings in the on-media ring, inset, because a framed panel clips it.",
+      "part": "stage",
+      "when": {
+        "state": "focus-visible"
+      },
+      "properties": {
+        "outline-width": {
+          "var": "--a63-control-focus-ring-width"
+        },
+        "outline-style": {
+          "keyword": "solid"
+        },
+        "outline-color": {
+          "var": "--a63-on-media-ring"
+        },
+        "outline-offset": {
+          "calc": {
+            "op": "*",
+            "args": [
+              -1,
+              {
+                "var": "--a63-control-focus-ring-width"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "With keyboard focus the grip the arrow keys move rings in the on-media ring.",
+      "part": "knob",
+      "when": {
+        "state": "focus-visible"
+      },
+      "properties": {
+        "outline-width": {
+          "var": "--a63-control-focus-ring-width"
+        },
+        "outline-style": {
+          "keyword": "solid"
+        },
+        "outline-color": {
+          "var": "--a63-on-media-ring"
+        }
+      }
+    }
+  ]
+}

@@ -4697,6 +4697,53 @@ export type MdxFrameItemVisualArchetype = (typeof mdxFrameItemVisualArchetypes)[
 export const mdxFrameItemVisualArchetypes: readonly [];
 
 // @public (undocumented)
+export interface MdxImageCompareContract {
+    // (undocumented)
+    defaultOrientation: MdxImageCompareOrientation;
+    // (undocumented)
+    orientations: readonly MdxImageCompareOrientation[];
+    // (undocumented)
+    slots: readonly MdxImageCompareSlot[];
+    // (undocumented)
+    states: readonly MdxImageCompareState[];
+    // (undocumented)
+    visualArchetypes: readonly MdxImageCompareVisualArchetype[];
+}
+
+// @public (undocumented)
+export const mdxImageCompareContract: {
+    defaultOrientation: "horizontal";
+    orientations: readonly ["horizontal", "vertical"];
+    states: readonly ["focus-visible", "hover", "pressed", "rest"];
+    slots: readonly ["mdx-image-compare"];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export type MdxImageCompareOrientation = (typeof mdxImageCompareOrientations)[number];
+
+// @public (undocumented)
+export const mdxImageCompareOrientations: readonly ["horizontal", "vertical"];
+
+// @public (undocumented)
+export type MdxImageCompareSlot = (typeof mdxImageCompareSlots)[number];
+
+// @public (undocumented)
+export const mdxImageCompareSlots: readonly ["mdx-image-compare"];
+
+// @public (undocumented)
+export type MdxImageCompareState = (typeof mdxImageCompareStates)[number];
+
+// @public (undocumented)
+export const mdxImageCompareStates: readonly ["focus-visible", "hover", "pressed", "rest"];
+
+// @public (undocumented)
+export type MdxImageCompareVisualArchetype = (typeof mdxImageCompareVisualArchetypes)[number];
+
+// @public (undocumented)
+export const mdxImageCompareVisualArchetypes: readonly [];
+
+// @public (undocumented)
 export interface MdxKeyIdeaContract {
     // (undocumented)
     slots: readonly MdxKeyIdeaSlot[];

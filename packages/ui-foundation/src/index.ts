@@ -2121,3 +2121,17 @@ export type {
   MdxCodeBlockVariant,
   MdxCodeBlockVisualArchetype,
 } from './components/mdx-code-block'
+export {
+  mdxImageCompareContract,
+  mdxImageCompareOrientations,
+  mdxImageCompareSlots,
+  mdxImageCompareStates,
+  mdxImageCompareVisualArchetypes,
+} from './components/mdx-image-compare'
+export type {
+  MdxImageCompareContract,
+  MdxImageCompareOrientation,
+  MdxImageCompareSlot,
+  MdxImageCompareState,
+  MdxImageCompareVisualArchetype,
+} from './components/mdx-image-compare'

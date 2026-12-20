@@ -114,19 +114,11 @@ function ImageCompareHandle({ vertical = false }: { vertical?: boolean }) {
     <div className="flex h-full w-full items-center justify-center">
       <div
         aria-hidden
-        className={clsx(
-          'mdx-image-compare-handle-bar absolute',
-          vertical ? 'h-0.5 w-full' : 'h-full w-0.5'
-        )}
+        className="mdx-image-compare-handle-bar absolute"
+        data-orientation={vertical ? 'vertical' : 'horizontal'}
       />
-      <div
-        className={clsx(
-          'mdx-image-compare-handle-knob relative z-30 flex size-9 cursor-grab items-center justify-center rounded-full',
-          'backdrop-blur-sm',
-          'transition-colors duration-200 active:cursor-grabbing'
-        )}
-      >
-        <Icon aria-hidden className="size-4" />
+      <div className="mdx-image-compare-handle-knob relative flex items-center justify-center">
+        <Icon aria-hidden className="mdx-image-compare-handle-icon" />
       </div>
     </div>
   )
@@ -251,6 +243,7 @@ export const ImageCompare = forwardRef<HTMLDivElement, ImageCompareProps>(
     const stage = (
       <div
         className="mdx-image-compare-stage relative w-full overflow-hidden"
+        data-slot="mdx-image-compare"
         onPointerDown={handlePointerDown}
         onPointerEnter={handlePointerEnter}
         onPointerLeave={handlePointerLeave}
@@ -281,13 +274,9 @@ export const ImageCompare = forwardRef<HTMLDivElement, ImageCompareProps>(
             vertical={vertical}
           />
         </Suspense>
-        <div className="pointer-events-none absolute inset-x-3 top-3 z-40 flex items-start justify-between gap-3">
-          <span className="mdx-image-compare-label max-w-[45%] min-w-0 truncate px-2 py-1 text-xs font-medium backdrop-blur-sm">
-            {beforeLabel}
-          </span>
-          <span className="mdx-image-compare-label max-w-[45%] min-w-0 truncate px-2 py-1 text-xs font-medium backdrop-blur-sm">
-            {afterLabel}
-          </span>
+        <div className="mdx-image-compare-labels pointer-events-none absolute flex items-start justify-between">
+          <span className="mdx-image-compare-label min-w-0 truncate">{beforeLabel}</span>
+          <span className="mdx-image-compare-label min-w-0 truncate">{afterLabel}</span>
         </div>
       </div>
     )
