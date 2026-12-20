@@ -9,13 +9,13 @@ describe('Stack', () => {
     expect(el).toHaveAttribute('data-stack-gap', 'md')
     expect(el.className).toContain('flex')
     expect(el.className).toContain('flex-col')
-    expect(el.className).toContain('gap-6')
+    expect(el).toHaveAttribute('data-gap', 'md')
   })
 
   it('maps the sm and lg gaps', () => {
     const { rerender } = render(<Stack gap="sm">s</Stack>)
-    expect(screen.getByText('s').className).toContain('gap-3')
+    expect(screen.getByText('s')).toHaveAttribute('data-gap', 'sm')
     rerender(<Stack gap="lg">l</Stack>)
-    expect(screen.getByText('l').className).toContain('gap-10')
+    expect(screen.getByText('l')).toHaveAttribute('data-gap', 'lg')
   })
 })

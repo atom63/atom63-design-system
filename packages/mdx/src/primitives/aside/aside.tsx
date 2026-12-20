@@ -16,14 +16,7 @@ const sideStyles: Record<AsideSide, string> = {
 
 export function Aside({ children, className, side = 'right' }: AsideProps) {
   return (
-    <aside
-      data-aside-side={side}
-      className={clsx(
-        'text-muted-foreground my-4 text-sm leading-relaxed',
-        sideStyles[side],
-        className
-      )}
-    >
+    <aside data-aside-side={side} className={clsx('mdx-aside', sideStyles[side], className)}>
       {children}
     </aside>
   )

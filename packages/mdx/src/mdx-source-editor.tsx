@@ -17,8 +17,9 @@ function escapeHtml(s: string): string {
 
 // react-simple-code-editor's highlight prop is synchronous; shiki loads async.
 // Return escaped plain text until the shared highlighter is ready (forced
-// re-render below), then highlighted spans. Single dark theme = real inline
-// colors that don't depend on theme CSS.
+// re-render below), then highlighted spans. The spans carry both themes'
+// colours (--shiki-light / --shiki-dark); mdx-editor.native.css picks one by
+// the colour scheme, as CodeBlock does.
 function highlight(code: string): string {
   const html = highlightWithLoadedHighlighter(code)
   if (!html) return escapeHtml(code)
@@ -54,17 +55,16 @@ export function MdxSourceEditor({ value, onChange, className }: MdxSourceEditorP
   }, [])
 
   return (
-    <div className={['bg-card/40 h-full overflow-auto', className ?? ''].filter(Boolean).join(' ')}>
+    <div
+      className={['mdx-editor h-full overflow-auto', className ?? ''].filter(Boolean).join(' ')}
+      data-slot="mdx-editor"
+    >
       <Editor
+        className="mdx-editor-input"
         highlight={highlight}
         onValueChange={onChange}
-        padding={12}
-        style={{
-          fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
-          fontSize: 12,
-          lineHeight: 1.5,
-          minHeight: '100%',
-        }}
+        padding="var(--mdx-editor-pad)"
+        style={{ minHeight: '100%' }}
         textareaClassName="focus:outline-none"
         value={value}
       />

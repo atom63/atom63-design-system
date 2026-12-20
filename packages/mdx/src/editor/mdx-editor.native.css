@@ -1,0 +1,7 @@
+/* The MDX editor surfaces: what the recipe does not draw. The editor's highlighted source picks
+   Shiki's light or dark colour by the colour scheme, as CodeBlock does. */
+.mdx-editor-input span[style*='--shiki-'] {
+  color: light-dark(var(--shiki-light), var(--shiki-dark));
+}
+
+/* @recipe: the generated recipe rules go here. */

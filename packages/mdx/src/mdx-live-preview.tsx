@@ -44,7 +44,7 @@ export function MdxLivePreview({ source, components, onError }: MdxLivePreviewPr
 
   if (!Component) {
     return (
-      <div className="text-muted-foreground flex h-full items-center justify-center p-8 text-sm">
+      <div className="mdx-editor-empty flex h-full items-center justify-center">
         Start typing MDX…
       </div>
     )
@@ -52,9 +52,7 @@ export function MdxLivePreview({ source, components, onError }: MdxLivePreviewPr
 
   return (
     <MdxErrorBoundary
-      fallback={e => (
-        <div className="p-4 text-sm text-(--a63-text-danger)">Runtime error: {e.message}</div>
-      )}
+      fallback={e => <div className="mdx-editor-error">Runtime error: {e.message}</div>}
       resetKey={source}
     >
       <MDXProvider components={components}>

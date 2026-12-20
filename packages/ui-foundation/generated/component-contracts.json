@@ -2657,6 +2657,17 @@
       "tokenSlots": [],
       "visualArchetypes": []
     },
+    "mdx-editor": {
+      "source": "packages/ui-foundation/contracts/components/mdx-editor.json",
+      "exportName": "mdxEditorContract",
+      "maturity": "stable",
+      "description": "The MDX editor surfaces: the highlighted source view with its active band, the source editor, and the live preview notes.",
+      "axes": [],
+      "slots": ["mdx-editor"],
+      "states": ["focus-visible", "rest"],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
     "mdx-example": {
       "source": "packages/ui-foundation/contracts/components/mdx-example.json",
       "exportName": "mdxExampleContract",
@@ -2720,6 +2731,17 @@
       "axes": [],
       "slots": ["mdx-layer-stack"],
       "states": ["hover", "rest"],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
+    "mdx-layout": {
+      "source": "packages/ui-foundation/contracts/components/mdx-layout.json",
+      "exportName": "mdxLayoutContract",
+      "maturity": "stable",
+      "description": "The MDX layout primitives: Stack and Grid gaps, the StatGrid columns, Bleed and the margin Aside.",
+      "axes": [{ "name": "gaps", "values": ["sm", "md", "lg"], "default": "md" }],
+      "slots": ["mdx-layout"],
+      "states": ["rest"],
       "tokenSlots": [],
       "visualArchetypes": []
     },
