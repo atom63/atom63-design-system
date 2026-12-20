@@ -2055,3 +2055,35 @@ export type {
   MdxVideoSlot,
   MdxVideoVisualArchetype,
 } from './components/mdx-video'
+export {
+  mdxColorSwatchContract,
+  mdxColorSwatchSlots,
+  mdxColorSwatchVisualArchetypes,
+} from './components/mdx-color-swatch'
+export type {
+  MdxColorSwatchContract,
+  MdxColorSwatchSlot,
+  MdxColorSwatchVisualArchetype,
+} from './components/mdx-color-swatch'
+export {
+  mdxComparisonPairContract,
+  mdxComparisonPairSides,
+  mdxComparisonPairSlots,
+  mdxComparisonPairVisualArchetypes,
+} from './components/mdx-comparison-pair'
+export type {
+  MdxComparisonPairContract,
+  MdxComparisonPairSide,
+  MdxComparisonPairSlot,
+  MdxComparisonPairVisualArchetype,
+} from './components/mdx-comparison-pair'
+export {
+  mdxDemoStageContract,
+  mdxDemoStageSlots,
+  mdxDemoStageVisualArchetypes,
+} from './components/mdx-demo-stage'
+export type {
+  MdxDemoStageContract,
+  MdxDemoStageSlot,
+  MdxDemoStageVisualArchetype,
+} from './components/mdx-demo-stage'

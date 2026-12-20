@@ -20,20 +20,23 @@ export const DemoStage = forwardRef<HTMLElement, DemoStageProps>(function DemoSt
   return (
     <MdxFrame
       className={clsx('demo-stage @container', className)}
+      data-slot="mdx-demo-stage"
       frameClassName="mdx-demo-stage-frame"
       ref={ref}
       spacing="media"
       width="wide"
     >
       {hasHeader ? (
-        <MdxFrameHeader className="mdx-demo-stage-header flex-row items-center justify-between gap-3 px-3 py-2">
+        <MdxFrameHeader className="mdx-demo-stage-header flex-row items-center justify-between">
           <div className="min-w-0">{headerStart}</div>
-          {headerEnd ? <div className="flex shrink-0 items-center gap-1.5">{headerEnd}</div> : null}
+          {headerEnd ? (
+            <div className="mdx-demo-stage-header-end flex shrink-0 items-center">{headerEnd}</div>
+          ) : null}
         </MdxFrameHeader>
       ) : null}
       <MdxFramePanel
         className={clsx(
-          'mdx-demo-stage not-prose flex aspect-[4/3] items-center justify-center overflow-hidden px-4 @xl:aspect-video @xl:px-10',
+          'mdx-demo-stage not-prose flex aspect-[4/3] items-center justify-center overflow-hidden @xl:aspect-video',
           panelClassName
         )}
       >

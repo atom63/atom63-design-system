@@ -2065,6 +2065,31 @@
         }
       }
     },
+    "mdx-color-swatch": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/mdx-color-swatch.browser.test.ts › MdxColorSwatch golden cells match Chromium"
+        },
+        "outcomes": {
+          "paints-from-variable": "tested",
+          "accessible": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing"
+        },
+        "outcomes": {
+          "paints-from-variable": "untested",
+          "accessible": "untested"
+        }
+      }
+    },
     "mdx-compare": {
       "react": {
         "role": "product",
@@ -2096,6 +2121,33 @@
         }
       }
     },
+    "mdx-comparison-pair": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "composes": "frame",
+          "check": "packages/styles/src/recipe-cells/mdx-comparison-pair.browser.test.ts › MdxComparisonPair golden cells match Chromium"
+        },
+        "outcomes": {
+          "default-slow-motion-label": "tested",
+          "custom-slow-motion-label": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing",
+          "composes": "frame"
+        },
+        "outcomes": {
+          "default-slow-motion-label": "untested",
+          "custom-slow-motion-label": "untested"
+        }
+      }
+    },
     "mdx-credits": {
       "react": {
         "role": "product",
@@ -2118,6 +2170,35 @@
         "outcomes": {
           "default-label": "untested",
           "custom-label": "untested"
+        }
+      }
+    },
+    "mdx-demo-stage": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "composes": "frame",
+          "check": "packages/styles/src/recipe-cells/mdx-demo-stage.browser.test.ts › MdxDemoStage golden cells match Chromium"
+        },
+        "outcomes": {
+          "wide-framed-block": "tested",
+          "header-chrome": "tested",
+          "config-trigger": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing",
+          "composes": "frame"
+        },
+        "outcomes": {
+          "wide-framed-block": "untested",
+          "header-chrome": "untested",
+          "config-trigger": "untested"
         }
       }
     },

@@ -1,0 +1,218 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "mdx-comparison-pair",
+  "description": "How ComparisonPair frames a before and an after: the tray and the panel take a faint subtle edge; a side's label row sits space-3 under the panel's top edge and space-4 in, its dot and label space-1.5 apart; the dot is a 6px disc in the success colour at the strong tone amount, the danger colour on the before side; the label is extra-small and medium in the secondary text colour at full strength (12px text keeps 4.5:1 that way); a side's stage is padded space-8 by space-6; the footer is padded space-1.5 by space-3, and the slow-motion switch's label is extra-small in the secondary colour, space-2 from the switch. The web renderer prints it as the rules of comparison-pair.css; the panel's layout, the sides' order and the separators stay in the component's utilities.",
+  "axes": ["side"],
+  "axisDefaults": {
+    "side": "after"
+  },
+  "axisLists": {
+    "side": "sides"
+  },
+  "rules": [
+    {
+      "description": "The tray: a faint subtle edge.",
+      "part": "frame",
+      "when": {},
+      "properties": {
+        "border-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-border-subtle"
+                },
+                "weight": {
+                  "var": "--a63-mix-edge-faint"
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "The panel: a faint subtle edge.",
+      "part": "panel",
+      "when": {},
+      "properties": {
+        "border-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-border-subtle"
+                },
+                "weight": {
+                  "var": "--a63-mix-edge-faint"
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "A side's label row: space-3 under the top edge, space-4 in, the dot and the label space-1.5 apart.",
+      "part": "label-row",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-1_5"
+        },
+        "padding-inline": {
+          "var": "--a63-space-4"
+        },
+        "padding-block-start": {
+          "var": "--a63-space-3"
+        }
+      }
+    },
+    {
+      "description": "The dot: a 6px disc in the success colour at the strong tone amount.",
+      "part": "dot",
+      "when": {},
+      "properties": {
+        "inline-size": {
+          "dim": [0.375, "rem"]
+        },
+        "block-size": {
+          "dim": [0.375, "rem"]
+        },
+        "background-color": {
+          "mix": {
+            "space": "oklch",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-status-success"
+                },
+                "weight": {
+                  "var": "--a63-mix-tone-strong"
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "On the before side the dot takes the danger colour.",
+      "part": "dot",
+      "when": {
+        "side": "before"
+      },
+      "properties": {
+        "background-color": {
+          "mix": {
+            "space": "oklch",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-status-danger"
+                },
+                "weight": {
+                  "var": "--a63-mix-tone-strong"
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "The label: extra-small, medium, in the secondary colour at full strength.",
+      "part": "badge",
+      "when": {},
+      "properties": {
+        "font-size": {
+          "var": "--typography-xs-font-size"
+        },
+        "line-height": {
+          "var": "--typography-xs-line-height"
+        },
+        "font-weight": {
+          "var": "--font-weight-medium"
+        },
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "A side's stage: padded space-8 by space-6.",
+      "part": "stage",
+      "when": {},
+      "properties": {
+        "padding-block": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              8
+            ]
+          }
+        },
+        "padding-inline": {
+          "var": "--a63-space-6"
+        }
+      }
+    },
+    {
+      "description": "The footer: padded space-1.5 by space-3.",
+      "part": "footer",
+      "when": {},
+      "properties": {
+        "padding-block": {
+          "var": "--a63-space-1_5"
+        },
+        "padding-inline": {
+          "var": "--a63-space-3"
+        }
+      }
+    },
+    {
+      "description": "The slow-motion switch's label: extra-small in the secondary colour, space-2 from the switch.",
+      "part": "switch-label",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-2"
+        },
+        "font-size": {
+          "var": "--typography-xs-font-size"
+        },
+        "line-height": {
+          "var": "--typography-xs-line-height"
+        },
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    }
+  ]
+}

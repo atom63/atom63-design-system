@@ -108,6 +108,7 @@
             "ease-out",
             "start",
             "padding-box",
+            "border-box",
             "grab",
             "grabbing",
             "default",

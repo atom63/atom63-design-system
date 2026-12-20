@@ -1,0 +1,23 @@
+{
+  "$schema": "../schema/component-intent.schema.json",
+  "component": "mdx-comparison-pair",
+  "maturity": "stable",
+  "description": "An MDX before-and-after pair: two labelled sides in one framed panel, with an optional slow-motion switch.",
+  "lists": {
+    "sides": ["before", "after"],
+    "slots": ["mdx-comparison-pair"],
+    "visualArchetypes": []
+  },
+  "contract": {
+    "defaultSide": "after",
+    "sides": {
+      "$ref": "#/lists/sides"
+    },
+    "slots": {
+      "$ref": "#/lists/slots"
+    },
+    "visualArchetypes": {
+      "$ref": "#/lists/visualArchetypes"
+    }
+  }
+}
