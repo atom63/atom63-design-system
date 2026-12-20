@@ -290,35 +290,35 @@ export const mdxStyles: {
         readonly mediaSm: "my-6 first:mt-0 last:mb-0";
     };
     readonly headings: {
-        readonly h1: "text-4xl font-semibold tracking-tight scroll-mt-24 mt-10 first:mt-0 sm:text-5xl";
-        readonly h2: "text-2xl font-semibold tracking-tight scroll-mt-24 mt-10 first:mt-0 sm:text-3xl";
-        readonly h3: "text-xl font-semibold tracking-tight scroll-mt-24 mt-8 first:mt-0 sm:text-2xl";
-        readonly h4: "text-lg font-semibold tracking-tight scroll-mt-24 mt-6 first:mt-0";
-        readonly h5: "text-base font-semibold scroll-mt-24 mt-6 first:mt-0";
-        readonly h6: "mdx-h6 text-sm font-semibold scroll-mt-24 mt-6 first:mt-0";
+        readonly h1: "mdx-h1";
+        readonly h2: "mdx-h2";
+        readonly h3: "mdx-h3";
+        readonly h4: "mdx-h4";
+        readonly h5: "mdx-h5";
+        readonly h6: "mdx-h6";
     };
     readonly text: {
-        readonly paragraph: "text-base leading-relaxed text-secondary-foreground mt-4 first:mt-0 last:mb-0 [&_a]:underline [&_a]:underline-offset-4";
-        readonly lead: "mdx-text-secondary text-lg leading-relaxed mt-4 first:mt-0";
-        readonly small: "mdx-text-secondary text-sm leading-relaxed";
+        readonly paragraph: "mdx-body mdx-p";
+        readonly lead: "mdx-lead";
+        readonly small: "mdx-small";
     };
     readonly content: {
-        readonly link: "font-normal underline underline-offset-4 decoration-2 decoration-foreground/30 hover:decoration-foreground/70 transition-colors";
-        readonly strong: "font-semibold";
-        readonly em: "italic";
-        readonly del: "line-through";
-        readonly ins: "mdx-ins underline";
-        readonly inlineCode: "mdx-inline-code px-1 py-0.5 font-mono text-xs leading-snug font-medium";
-        readonly pre: "mdx-pre overflow-x-auto p-4 text-sm leading-relaxed [&_code]:bg-transparent [&_code]:border-0 [&_code]:p-0 [&_code]:font-normal [&_code]:leading-relaxed [&_code]:ring-0 [&_code]:text-sm";
-        readonly code: "font-mono text-sm leading-relaxed font-normal";
-        readonly blockquote: "mdx-blockquote mt-6 px-4 py-3 text-base italic rounded-e [&_p]:mt-2 [&_p:first-child]:mt-0";
-        readonly ul: "mt-4 list-disc space-y-2 ps-4 [&_ul]:mt-2 [&_ul]:space-y-2 [&_ul]:ps-4 [&_a]:underline [&_a]:underline-offset-4";
-        readonly ol: "mt-4 list-decimal space-y-2 ps-4 [&_ol]:mt-2 [&_ol]:space-y-2 [&_ol]:ps-4 [&_a]:underline [&_a]:underline-offset-4";
-        readonly li: "text-base leading-relaxed text-secondary-foreground";
-        readonly hr: "mdx-hr my-8 sm:my-10";
-        readonly kbd: "mdx-kbd inline-flex h-6 select-none items-center gap-1 px-2 font-mono text-xs font-medium";
+        readonly link: "mdx-link";
+        readonly strong: "mdx-strong";
+        readonly em: "mdx-em";
+        readonly del: "mdx-del";
+        readonly ins: "mdx-ins";
+        readonly inlineCode: "mdx-inline-code";
+        readonly pre: "mdx-pre";
+        readonly code: "mdx-pre-code";
+        readonly blockquote: "mdx-blockquote";
+        readonly ul: "mdx-ul";
+        readonly ol: "mdx-ol";
+        readonly li: "mdx-body";
+        readonly hr: "mdx-hr";
+        readonly kbd: "mdx-kbd";
         readonly tableWrapper: "mdx-table-wrapper mt-6 w-full overflow-hidden sm:mt-8";
-        readonly table: "w-full border-collapse text-sm [&_code]:text-xs";
+        readonly table: "w-full border-collapse text-sm";
         readonly thead: "mdx-thead";
         readonly tbody: "[&_tr:last-child]:border-0";
         readonly tr: "mdx-tr transition-colors";
@@ -331,18 +331,18 @@ export const mdxStyles: {
         readonly iframe: "mdx-media-framed my-8 first:mt-0 last:mb-0 w-full rounded-xl sm:my-10";
         readonly video: "mdx-media-framed my-8 first:mt-0 last:mb-0 w-full rounded-xl sm:my-10";
         readonly audio: "my-8 first:mt-0 last:mb-0 w-full sm:my-10";
-        readonly details: "mdx-details mt-6 p-4 [&>*:first-child:not(summary)]:mt-0 [&>summary+*]:mt-3";
-        readonly summary: "mdx-summary cursor-pointer select-none font-semibold [&::-webkit-details-marker]:hidden";
-        readonly mark: "mdx-mark rounded-sm px-1";
-        readonly sub: "text-xs align-sub";
-        readonly sup: "text-xs align-super";
-        readonly abbr: "mdx-abbr cursor-help";
-        readonly cite: "mdx-cite italic";
-        readonly dfn: "font-semibold";
+        readonly details: "mdx-details";
+        readonly summary: "mdx-summary";
+        readonly mark: "mdx-mark";
+        readonly sub: "mdx-sub";
+        readonly sup: "mdx-sup";
+        readonly abbr: "mdx-abbr";
+        readonly cite: "mdx-cite";
+        readonly dfn: "mdx-dfn";
         readonly time: "mdx-time";
-        readonly var: "font-mono italic";
-        readonly samp: "mdx-samp px-1 font-mono text-xs";
-        readonly output: "mdx-output px-2 py-1 font-mono text-xs";
+        readonly var: "mdx-var";
+        readonly samp: "mdx-samp";
+        readonly output: "mdx-output";
     };
     readonly layout: {
         readonly callout: {
@@ -374,39 +374,39 @@ export function useMdxStyle(style: string, className?: string): string;
 
 // Warnings were encountered during analysis:
 //
-// dist/mdx-provider-Czvf1tqV.d.ts:17:5 - (ae-forgotten-export) The symbol "Accordion" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Czvf1tqV.d.ts:18:5 - (ae-forgotten-export) The symbol "Callout" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Czvf1tqV.d.ts:19:5 - (ae-forgotten-export) The symbol "CodeBlock" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Czvf1tqV.d.ts:20:5 - (ae-forgotten-export) The symbol "ColorSwatchItem" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Czvf1tqV.d.ts:21:5 - (ae-forgotten-export) The symbol "Compare" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Czvf1tqV.d.ts:22:5 - (ae-forgotten-export) The symbol "ComparisonPair" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Czvf1tqV.d.ts:23:5 - (ae-forgotten-export) The symbol "CreditsBlock" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Czvf1tqV.d.ts:24:5 - (ae-forgotten-export) The symbol "DemoStageProps" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Czvf1tqV.d.ts:25:5 - (ae-forgotten-export) The symbol "ExampleContainer" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Czvf1tqV.d.ts:26:5 - (ae-forgotten-export) The symbol "FigureBlock" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Czvf1tqV.d.ts:28:9 - (ae-forgotten-export) The symbol "ImageCompareImage" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Czvf1tqV.d.ts:47:5 - (ae-forgotten-export) The symbol "KeyIdea" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Czvf1tqV.d.ts:48:5 - (ae-forgotten-export) The symbol "LayerStack" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Czvf1tqV.d.ts:49:5 - (ae-forgotten-export) The symbol "MdxPageSkeleton" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Czvf1tqV.d.ts:50:5 - (ae-forgotten-export) The symbol "MediaCaption" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Czvf1tqV.d.ts:51:5 - (ae-forgotten-export) The symbol "MediaPlaceholder" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Czvf1tqV.d.ts:52:5 - (ae-forgotten-export) The symbol "MermaidDiagram" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Czvf1tqV.d.ts:53:5 - (ae-forgotten-export) The symbol "PageMeta" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Czvf1tqV.d.ts:54:5 - (ae-forgotten-export) The symbol "PageTableOfContents" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Czvf1tqV.d.ts:55:5 - (ae-forgotten-export) The symbol "ResourceList" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Czvf1tqV.d.ts:56:5 - (ae-forgotten-export) The symbol "ScrollStage" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Czvf1tqV.d.ts:57:5 - (ae-forgotten-export) The symbol "StatCard" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Czvf1tqV.d.ts:58:5 - (ae-forgotten-export) The symbol "StatGrid" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Czvf1tqV.d.ts:59:5 - (ae-forgotten-export) The symbol "Steps" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Czvf1tqV.d.ts:60:5 - (ae-forgotten-export) The symbol "Tabs" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Czvf1tqV.d.ts:61:5 - (ae-forgotten-export) The symbol "Timeline" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Czvf1tqV.d.ts:62:5 - (ae-forgotten-export) The symbol "VideoBlock" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Czvf1tqV.d.ts:143:5 - (ae-forgotten-export) The symbol "MdxParagraph" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Czvf1tqV.d.ts:147:5 - (ae-forgotten-export) The symbol "MdxCode" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Czvf1tqV.d.ts:148:5 - (ae-forgotten-export) The symbol "MdxFigure" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Czvf1tqV.d.ts:161:5 - (ae-forgotten-export) The symbol "MdxAnchor" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Czvf1tqV.d.ts:181:5 - (ae-forgotten-export) The symbol "MdxImage" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Czvf1tqV.d.ts:240:5 - (ae-forgotten-export) The symbol "MdxComponentsMap" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-ClpkBJZK.d.ts:17:5 - (ae-forgotten-export) The symbol "Accordion" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-ClpkBJZK.d.ts:18:5 - (ae-forgotten-export) The symbol "Callout" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-ClpkBJZK.d.ts:19:5 - (ae-forgotten-export) The symbol "CodeBlock" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-ClpkBJZK.d.ts:20:5 - (ae-forgotten-export) The symbol "ColorSwatchItem" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-ClpkBJZK.d.ts:21:5 - (ae-forgotten-export) The symbol "Compare" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-ClpkBJZK.d.ts:22:5 - (ae-forgotten-export) The symbol "ComparisonPair" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-ClpkBJZK.d.ts:23:5 - (ae-forgotten-export) The symbol "CreditsBlock" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-ClpkBJZK.d.ts:24:5 - (ae-forgotten-export) The symbol "DemoStageProps" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-ClpkBJZK.d.ts:25:5 - (ae-forgotten-export) The symbol "ExampleContainer" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-ClpkBJZK.d.ts:26:5 - (ae-forgotten-export) The symbol "FigureBlock" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-ClpkBJZK.d.ts:28:9 - (ae-forgotten-export) The symbol "ImageCompareImage" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-ClpkBJZK.d.ts:47:5 - (ae-forgotten-export) The symbol "KeyIdea" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-ClpkBJZK.d.ts:48:5 - (ae-forgotten-export) The symbol "LayerStack" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-ClpkBJZK.d.ts:49:5 - (ae-forgotten-export) The symbol "MdxPageSkeleton" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-ClpkBJZK.d.ts:50:5 - (ae-forgotten-export) The symbol "MediaCaption" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-ClpkBJZK.d.ts:51:5 - (ae-forgotten-export) The symbol "MediaPlaceholder" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-ClpkBJZK.d.ts:52:5 - (ae-forgotten-export) The symbol "MermaidDiagram" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-ClpkBJZK.d.ts:53:5 - (ae-forgotten-export) The symbol "PageMeta" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-ClpkBJZK.d.ts:54:5 - (ae-forgotten-export) The symbol "PageTableOfContents" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-ClpkBJZK.d.ts:55:5 - (ae-forgotten-export) The symbol "ResourceList" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-ClpkBJZK.d.ts:56:5 - (ae-forgotten-export) The symbol "ScrollStage" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-ClpkBJZK.d.ts:57:5 - (ae-forgotten-export) The symbol "StatCard" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-ClpkBJZK.d.ts:58:5 - (ae-forgotten-export) The symbol "StatGrid" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-ClpkBJZK.d.ts:59:5 - (ae-forgotten-export) The symbol "Steps" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-ClpkBJZK.d.ts:60:5 - (ae-forgotten-export) The symbol "Tabs" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-ClpkBJZK.d.ts:61:5 - (ae-forgotten-export) The symbol "Timeline" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-ClpkBJZK.d.ts:62:5 - (ae-forgotten-export) The symbol "VideoBlock" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-ClpkBJZK.d.ts:143:5 - (ae-forgotten-export) The symbol "MdxParagraph" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-ClpkBJZK.d.ts:147:5 - (ae-forgotten-export) The symbol "MdxCode" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-ClpkBJZK.d.ts:148:5 - (ae-forgotten-export) The symbol "MdxFigure" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-ClpkBJZK.d.ts:161:5 - (ae-forgotten-export) The symbol "MdxAnchor" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-ClpkBJZK.d.ts:181:5 - (ae-forgotten-export) The symbol "MdxImage" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-ClpkBJZK.d.ts:240:5 - (ae-forgotten-export) The symbol "MdxComponentsMap" needs to be exported by the entry point index.d.ts
 
 // (No @packageDocumentation comment for this package)
 
