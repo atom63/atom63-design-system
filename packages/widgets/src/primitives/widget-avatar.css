@@ -124,7 +124,7 @@
   background-color: var(--a63-surface-muted);
   box-shadow:
     0 0 0 var(--widget-avatar-ring) var(--a63-surface-page),
-    var(--shadow-sm);
+    var(--effect-shadow-sm);
 }
 
 /* Outlined: a ring of the strong primary tone, standing off the face by the ring width. */
@@ -200,5 +200,5 @@
   border-color: var(--a63-surface-panel);
   border-radius: var(--a63-avatar-radius, var(--radius-pill));
   background-color: var(--a63-status-success);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--effect-shadow-sm);
 }
