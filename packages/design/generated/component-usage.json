@@ -380,6 +380,11 @@
     "when": "Use it in documentation to pair an example with its code; for code alone, use CodeBlock, and for a live demo with controls, use DemoStage.",
     "related": ["tabs", "mdx-technical-frame", "mdx-demo-stage"]
   },
+  "mdx-editor": {
+    "summary": "The MDX editor entry (@atom63/mdx/editor) draws three surfaces: MdxSourceView, read-only highlighted source with a band over the lines a reader is looking at; MdxSourceEditor, the editable source; and MdxLivePreview, the rendered page with its empty and error notes. The source sits in the mono face on a quiet panel well, and the editor rings inside its edge while it has keyboard focus.",
+    "when": "Use it to show or edit the MDX behind a rendered page (a source panel, a resume editor); to show a fixed snippet of code in an article, use CodeBlock.",
+    "related": ["mdx-code-block", "mdx-doc-example"]
+  },
   "mdx-example": {
     "summary": "ExampleContainer (with ExampleFrame inside it) sets a live component example apart from the prose: a rounded, outlined frame on the page surface with a faint dot grid, the example centred or left-aligned in it, and an optional title and description above. Embedded in DocExample it drops its own outline and lets the parent draw the chrome.",
     "when": "Use it to show a component working inside an article; to pair the example with its code in tabs, use DocExample, and for a static picture, use a figure.",

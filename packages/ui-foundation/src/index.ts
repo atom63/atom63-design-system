@@ -2215,3 +2215,15 @@ export type {
   MdxMediaState,
   MdxMediaVisualArchetype,
 } from './components/mdx-media'
+export {
+  mdxEditorContract,
+  mdxEditorSlots,
+  mdxEditorStates,
+  mdxEditorVisualArchetypes,
+} from './components/mdx-editor'
+export type {
+  MdxEditorContract,
+  MdxEditorSlot,
+  MdxEditorState,
+  MdxEditorVisualArchetype,
+} from './components/mdx-editor'

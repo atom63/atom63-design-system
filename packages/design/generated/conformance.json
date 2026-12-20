@@ -2266,6 +2266,31 @@
         }
       }
     },
+    "mdx-editor": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/mdx-editor.browser.test.ts › MdxEditor golden cells match Chromium"
+        },
+        "outcomes": {
+          "empty-note": "tested",
+          "error-note": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing"
+        },
+        "outcomes": {
+          "empty-note": "untested",
+          "error-note": "untested"
+        }
+      }
+    },
     "mdx-example": {
       "react": {
         "role": "product",

@@ -1,0 +1,22 @@
+{
+  "$schema": "../schema/component-intent.schema.json",
+  "component": "mdx-editor",
+  "maturity": "stable",
+  "description": "The MDX editor surfaces: the highlighted source view with its active band, the source editor, and the live preview notes.",
+  "lists": {
+    "states": ["focus-visible", "rest"],
+    "slots": ["mdx-editor"],
+    "visualArchetypes": []
+  },
+  "contract": {
+    "states": {
+      "$ref": "#/lists/states"
+    },
+    "slots": {
+      "$ref": "#/lists/slots"
+    },
+    "visualArchetypes": {
+      "$ref": "#/lists/visualArchetypes"
+    }
+  }
+}

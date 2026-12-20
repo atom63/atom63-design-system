@@ -4659,6 +4659,41 @@ export type MdxDocExampleVisualArchetype = (typeof mdxDocExampleVisualArchetypes
 export const mdxDocExampleVisualArchetypes: readonly [];
 
 // @public (undocumented)
+export interface MdxEditorContract {
+    // (undocumented)
+    slots: readonly MdxEditorSlot[];
+    // (undocumented)
+    states: readonly MdxEditorState[];
+    // (undocumented)
+    visualArchetypes: readonly MdxEditorVisualArchetype[];
+}
+
+// @public (undocumented)
+export const mdxEditorContract: {
+    states: readonly ["focus-visible", "rest"];
+    slots: readonly ["mdx-editor"];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export type MdxEditorSlot = (typeof mdxEditorSlots)[number];
+
+// @public (undocumented)
+export const mdxEditorSlots: readonly ["mdx-editor"];
+
+// @public (undocumented)
+export type MdxEditorState = (typeof mdxEditorStates)[number];
+
+// @public (undocumented)
+export const mdxEditorStates: readonly ["focus-visible", "rest"];
+
+// @public (undocumented)
+export type MdxEditorVisualArchetype = (typeof mdxEditorVisualArchetypes)[number];
+
+// @public (undocumented)
+export const mdxEditorVisualArchetypes: readonly [];
+
+// @public (undocumented)
 export type MdxExampleAlign = (typeof mdxExampleAligns)[number];
 
 // @public (undocumented)

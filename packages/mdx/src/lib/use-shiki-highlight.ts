@@ -189,7 +189,11 @@ export function highlightWithLoadedHighlighter(code: string): string | null {
     return null
   }
 
-  return instance.codeToHtml(code, { lang: 'tsx', theme: 'github-dark-dimmed' })
+  return instance.codeToHtml(code, {
+    lang: 'tsx',
+    themes: { dark: 'github-dark-dimmed', light: 'github-light-high-contrast' },
+    defaultColor: false,
+  })
 }
 
 /** Trigger (or await) the shared shiki highlighter load. */
