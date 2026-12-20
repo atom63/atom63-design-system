@@ -1,0 +1,59 @@
+{
+  "$comment": "How the web renderer draws the MDX media foundation's recipe (packages/design/components/mdx-media/recipe.json). Every part stands alone at the weight of the utilities and base.css rule it replaces: the frame, the framed hairline (also on embedded videos and iframes), the picture, the aside, the lightbox trigger, its zoom badge and the badge's icon. The badge shows while the trigger is hovered (where the device can hover) or holds keyboard focus, and always where the device cannot hover. `pnpm generate:design` reads it to write media.css.",
+  "recipe": "packages/design/components/mdx-media/recipe.json",
+  "native": "media.native.css",
+  "output": "media.css",
+  "root": ".mdx-media",
+  "slotPrefix": "--mdx-media-",
+  "parts": {
+    "root": "",
+    "frame": {
+      "at": ".mdx-media-frame"
+    },
+    "framed": {
+      "at": ".mdx-media-framed"
+    },
+    "image": {
+      "at": ".mdx-media-image"
+    },
+    "aside": {
+      "at": ".mdx-media-aside"
+    },
+    "trigger": {
+      "at": ".mdx-lightbox-trigger"
+    },
+    "badge": {
+      "at": ".mdx-lightbox-badge"
+    },
+    "badge-icon": {
+      "at": ".mdx-lightbox-badge-icon"
+    }
+  },
+  "axes": {},
+  "states": {
+    "focus-visible": [
+      {
+        "part": "trigger",
+        "selectors": [":focus-visible"]
+      },
+      {
+        "part": "badge",
+        "selectors": [":is(.mdx-lightbox-trigger:focus-visible *)"]
+      }
+    ],
+    "hover": [
+      {
+        "part": "badge",
+        "selectors": [":is(.mdx-lightbox-trigger:hover *)"],
+        "media": "(hover: hover)"
+      }
+    ],
+    "no-hover": [
+      {
+        "part": "badge",
+        "selectors": [""],
+        "media": "(hover: none)"
+      }
+    ]
+  }
+}

@@ -84,7 +84,7 @@ export function FigureBlock({
   const image = (
     <img
       alt={alt}
-      className={clsx('mt-0 w-full rounded-xl', aspectRatio && aspectRatioClasses[aspectRatio])}
+      className={clsx('mdx-media-image mt-0 w-full', aspectRatio && aspectRatioClasses[aspectRatio])}
       decoding="async"
       loading={loading}
       src={src}
@@ -96,7 +96,7 @@ export function FigureBlock({
       <FigureLightboxTrigger
         alt={alt}
         caption={caption}
-        className="overflow-hidden rounded-xl"
+        className="overflow-hidden"
         galleryId={lightboxGalleryId}
         height={dimensions.height}
         src={src}

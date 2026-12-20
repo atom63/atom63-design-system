@@ -5,4 +5,5 @@
  */
 @import '../foundations/frame/mdx-frame-item.css' layer(components);
 @import '../foundations/frame/mdx-technical-frame.css' layer(components);
+@import '../foundations/media/media.css' layer(components);
 @import '../foundations/sequence/mdx-sequence.css' layer(components);

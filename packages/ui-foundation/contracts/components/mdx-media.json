@@ -1,0 +1,22 @@
+{
+  "$schema": "../schema/component-intent.schema.json",
+  "component": "mdx-media",
+  "maturity": "stable",
+  "description": "The MDX media foundation: the rounded media frame, the aside, and the lightbox trigger with its on-media zoom badge.",
+  "lists": {
+    "states": ["focus-visible", "hover", "no-hover", "rest"],
+    "slots": ["mdx-media"],
+    "visualArchetypes": []
+  },
+  "contract": {
+    "states": {
+      "$ref": "#/lists/states"
+    },
+    "slots": {
+      "$ref": "#/lists/slots"
+    },
+    "visualArchetypes": {
+      "$ref": "#/lists/visualArchetypes"
+    }
+  }
+}

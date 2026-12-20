@@ -405,6 +405,11 @@
     "when": "Use it for a model built in layers that a reader compares facet by facet; for an ordered process, use Steps, and for dates, use Timeline.",
     "related": ["mdx-steps", "mdx-timeline", "frame"]
   },
+  "mdx-media": {
+    "summary": "The MDX media foundation draws what FigureBlock, VideoBlock and MDX images share: a frame rounded at the xl radius inside a subtle hairline, the picture rounded to match, the aside under the caption, and the lightbox trigger whose zoom badge rides an on-media plate in the corner of the picture.",
+    "when": "It is not used on its own: use FigureBlock for a picture, VideoBlock for a video, and a Markdown image for a picture in the prose; each draws from it.",
+    "related": ["mdx-video", "mdx-image-compare", "media-lightbox"]
+  },
   "mdx-media-placeholder": {
     "summary": "MediaPlaceholder is an MDX block that draws a dashed frame at the aspect ratio of media to come, with its kind and a label.",
     "when": "Use it in a draft where media will go; replace it with the image, video or diagram before the page ships.",

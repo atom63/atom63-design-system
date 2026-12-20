@@ -237,7 +237,7 @@ function MdxImage({
   const image = (
     <img
       alt={alt}
-      className="mt-0 w-full rounded-xl"
+      className="mdx-media-image mt-0 w-full"
       decoding="async"
       height={height}
       loading={loading}

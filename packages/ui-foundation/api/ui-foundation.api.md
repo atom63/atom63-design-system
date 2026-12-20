@@ -4864,6 +4864,23 @@ export type MdxLayerStackVisualArchetype = (typeof mdxLayerStackVisualArchetypes
 export const mdxLayerStackVisualArchetypes: readonly [];
 
 // @public (undocumented)
+export interface MdxMediaContract {
+    // (undocumented)
+    slots: readonly MdxMediaSlot[];
+    // (undocumented)
+    states: readonly MdxMediaState[];
+    // (undocumented)
+    visualArchetypes: readonly MdxMediaVisualArchetype[];
+}
+
+// @public (undocumented)
+export const mdxMediaContract: {
+    states: readonly ["focus-visible", "hover", "no-hover", "rest"];
+    slots: readonly ["mdx-media"];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
 export interface MdxMediaPlaceholderContract {
     // (undocumented)
     slots: readonly MdxMediaPlaceholderSlot[];
@@ -4888,6 +4905,24 @@ export type MdxMediaPlaceholderVisualArchetype = (typeof mdxMediaPlaceholderVisu
 
 // @public (undocumented)
 export const mdxMediaPlaceholderVisualArchetypes: readonly [];
+
+// @public (undocumented)
+export type MdxMediaSlot = (typeof mdxMediaSlots)[number];
+
+// @public (undocumented)
+export const mdxMediaSlots: readonly ["mdx-media"];
+
+// @public (undocumented)
+export type MdxMediaState = (typeof mdxMediaStates)[number];
+
+// @public (undocumented)
+export const mdxMediaStates: readonly ["focus-visible", "hover", "no-hover", "rest"];
+
+// @public (undocumented)
+export type MdxMediaVisualArchetype = (typeof mdxMediaVisualArchetypes)[number];
+
+// @public (undocumented)
+export const mdxMediaVisualArchetypes: readonly [];
 
 // @public (undocumented)
 export interface MdxMermaidContract {

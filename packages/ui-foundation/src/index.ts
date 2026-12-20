@@ -2203,3 +2203,15 @@ export type {
   MdxExampleState,
   MdxExampleVisualArchetype,
 } from './components/mdx-example'
+export {
+  mdxMediaContract,
+  mdxMediaSlots,
+  mdxMediaStates,
+  mdxMediaVisualArchetypes,
+} from './components/mdx-media'
+export type {
+  MdxMediaContract,
+  MdxMediaSlot,
+  MdxMediaState,
+  MdxMediaVisualArchetype,
+} from './components/mdx-media'
