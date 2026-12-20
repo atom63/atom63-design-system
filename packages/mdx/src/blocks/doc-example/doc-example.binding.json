@@ -1,0 +1,16 @@
+{
+  "$comment": "How the web renderer draws DocExample's recipe (packages/design/components/mdx-doc-example/recipe.json). The title and the preview stand alone at one class (the prose figure caption rules skip a not-prose figure, so they never reach the title); the header row is the technical frame's header inside the example, three classes, so it outranks TechnicalFrame's own header rule. The tabs are the system's Tabs and draw from its recipe. `pnpm generate:design` reads it to write doc-example.css.",
+  "recipe": "packages/design/components/mdx-doc-example/recipe.json",
+  "native": "doc-example.native.css",
+  "output": "doc-example.css",
+  "root": ".doc-example",
+  "slotPrefix": "--mdx-doc-example-",
+  "parts": {
+    "root": "",
+    "title": { "at": ".mdx-doc-example-title" },
+    "header": { "at": ".doc-example .mdx-technical-frame .mdx-technical-frame-header" },
+    "preview": { "at": ".mdx-doc-example-preview" }
+  },
+  "axes": {},
+  "states": {}
+}

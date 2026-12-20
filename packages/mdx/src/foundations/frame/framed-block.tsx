@@ -140,6 +140,10 @@ export type TechnicalFrameProps = {
   children: ReactNode
   className?: string
   dataNumbered?: boolean
+  /** The data-slot of the block built on the frame, such as `mdx-code-block`. */
+  'data-slot'?: string
+  /** The variant of the block built on the frame, for its recipe. */
+  'data-variant'?: string
   headerClassName?: string
   headerEnd?: ReactNode
   headerStart: ReactNode
@@ -152,6 +156,8 @@ export function TechnicalFrame({
   children,
   className,
   dataNumbered,
+  'data-slot': dataSlot,
+  'data-variant': dataVariant,
   headerClassName,
   headerEnd,
   headerStart,
@@ -161,12 +167,17 @@ export function TechnicalFrame({
   return (
     <MdxFrameChrome
       border={border}
-      className={className}
+      className={clsx('mdx-technical-frame', className)}
       data-mdx-width={width}
       data-numbered={dataNumbered || undefined}
+      data-variant={dataVariant}
+      {...(dataSlot ? { 'data-slot': dataSlot } : {})}
     >
       <FrameHeader
-        className={clsx('flex-row items-center justify-between gap-3 px-3 py-2', headerClassName)}
+        className={clsx(
+          'mdx-technical-frame-header flex-row items-center justify-between',
+          headerClassName
+        )}
       >
         {headerStart}
         {headerEnd}

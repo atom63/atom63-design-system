@@ -1,0 +1,194 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "mdx-code-block",
+  "description": "How CodeBlock shows code: in an article, the header names the file in the primary text colour, or else the language in the secondary colour, both extra-small in the mono face; the code sits straight on the frame's tray, so the panel has no edge, fill, gloss or shadow of its own (one boundary per block), padded space-3.5 by space-4. Embedded, the viewport is padded space-3.5 at the top and bottom, space-4 at the start and three space-4 steps at the end, which keeps the code clear of the copy control; the control is hidden until a pointer is over the block or it has keyboard focus. The code is set in the mono face, small with relaxed leading in an article and extra-small embedded, each line at least 1.5em tall (1.45em embedded); a numbered block's line numbers are in the tertiary text colour, a step quieter than secondary. The web renderer prints it as the rules of code-block.css; code-block.native.css keeps code left to right, resets the highlighter's own box, picks Shiki's light or dark colour by the colour scheme, and draws the gutter's counter.",
+  "axes": ["variant"],
+  "axisDefaults": {
+    "variant": "article"
+  },
+  "axisLists": {
+    "variant": "variants"
+  },
+  "rules": [
+    {
+      "description": "The file name: extra-small, mono, in the primary colour.",
+      "part": "title",
+      "when": {},
+      "properties": {
+        "font-family": {
+          "var": "--font-family-mono"
+        },
+        "font-size": {
+          "var": "--typography-xs-font-size"
+        },
+        "line-height": {
+          "var": "--typography-xs-line-height"
+        },
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "The language: extra-small, mono, in the secondary colour.",
+      "part": "lang",
+      "when": {},
+      "properties": {
+        "font-family": {
+          "var": "--font-family-mono"
+        },
+        "font-size": {
+          "var": "--typography-xs-font-size"
+        },
+        "line-height": {
+          "var": "--typography-xs-line-height"
+        },
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "The panel: no edge, fill, gloss or shadow, so the code sits on the frame's tray.",
+      "part": "panel",
+      "when": {},
+      "properties": {
+        "border-color": {
+          "keyword": "transparent"
+        },
+        "background-color": {
+          "keyword": "transparent"
+        },
+        "background-image": {
+          "keyword": "none"
+        },
+        "box-shadow": {
+          "keyword": "none"
+        }
+      }
+    },
+    {
+      "description": "The article code's body: padded space-3.5 by space-4.",
+      "part": "body",
+      "when": {},
+      "properties": {
+        "padding-block": {
+          "var": "--a63-space-3_5"
+        },
+        "padding-inline": {
+          "var": "--a63-space-4"
+        }
+      }
+    },
+    {
+      "description": "The embedded viewport: padded space-3.5 at the top and bottom, space-4 at the start, three space-4 steps at the end to clear the copy control.",
+      "part": "viewport",
+      "when": {},
+      "properties": {
+        "padding-block": {
+          "var": "--a63-space-3_5"
+        },
+        "padding-inline-start": {
+          "var": "--a63-space-4"
+        },
+        "padding-inline-end": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              12
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "The code: the mono face, small, relaxed leading.",
+      "part": "code",
+      "when": {},
+      "properties": {
+        "font-family": {
+          "var": "--font-family-mono"
+        },
+        "font-size": {
+          "var": "--typography-sm-font-size"
+        },
+        "line-height": 1.625
+      }
+    },
+    {
+      "description": "Embedded, the code is extra-small.",
+      "part": "code",
+      "when": {
+        "variant": "embedded"
+      },
+      "properties": {
+        "font-size": {
+          "var": "--typography-xs-font-size"
+        }
+      }
+    },
+    {
+      "description": "A line is at least 1.5em tall.",
+      "part": "line",
+      "when": {},
+      "properties": {
+        "min-block-size": {
+          "dim": [1.5, "em"]
+        }
+      }
+    },
+    {
+      "description": "Embedded, a line is at least 1.45em tall.",
+      "part": "line",
+      "when": {
+        "variant": "embedded"
+      },
+      "properties": {
+        "min-block-size": {
+          "dim": [1.45, "em"]
+        }
+      }
+    },
+    {
+      "description": "A line's number: the tertiary text colour.",
+      "part": "line-number",
+      "when": {},
+      "properties": {
+        "color": {
+          "var": "--a63-text-tertiary"
+        }
+      }
+    },
+    {
+      "description": "The embedded copy control is hidden at rest.",
+      "part": "copy",
+      "when": {},
+      "properties": {
+        "opacity": 0
+      }
+    },
+    {
+      "description": "It shows while a pointer is over the block.",
+      "part": "copy",
+      "when": {
+        "state": "hover"
+      },
+      "properties": {
+        "opacity": 1
+      }
+    },
+    {
+      "description": "It shows while it has keyboard focus.",
+      "part": "copy",
+      "when": {
+        "state": "focus-visible"
+      },
+      "properties": {
+        "opacity": 1
+      }
+    }
+  ]
+}

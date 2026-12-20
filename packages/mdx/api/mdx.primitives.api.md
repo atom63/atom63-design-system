@@ -309,6 +309,8 @@ export type TechnicalFrameProps = {
     children: ReactNode;
     className?: string;
     dataNumbered?: boolean;
+    'data-slot'?: string;
+    'data-variant'?: string;
     headerClassName?: string;
     headerEnd?: ReactNode;
     headerStart: ReactNode;

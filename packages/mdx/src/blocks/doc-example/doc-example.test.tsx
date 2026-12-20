@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import { DocExample } from './doc-example'
 
@@ -83,5 +84,20 @@ describe('DocExample slots', () => {
     )
     expect(container.querySelector('figure#slot-anchor')).not.toBeNull()
     expect(screen.getByRole('tablist', { name: 'Slot Anchor example view' })).toBeInTheDocument()
+  })
+})
+
+describe('DocExample keyboard', () => {
+  it('moves between the tabs with the arrow keys', async () => {
+    const user = userEvent.setup()
+    render(
+      <DocExample code={CODE}>
+        <div>preview content</div>
+      </DocExample>
+    )
+    await user.click(screen.getByRole('tab', { name: 'Preview' }))
+    await user.keyboard('{ArrowRight}')
+    expect(screen.getByRole('tab', { name: 'Code' })).toHaveAttribute('aria-selected', 'true')
+    expect(screen.getByText(CODE)).toBeInTheDocument()
   })
 })

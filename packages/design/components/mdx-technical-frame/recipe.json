@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "mdx-technical-frame",
+  "description": "How TechnicalFrame lays out its header row: padded space-2 by space-3, with space-3 between its start and its end. A block built on it (DocExample) may set its own header spacing. The web renderer prints it as the rules of technical-frame.css; the row's direction and alignment stay in the component's utilities.",
+  "axes": [],
+  "rules": [
+    {
+      "description": "The header row: padded space-2 by space-3, space-3 between its start and its end.",
+      "part": "header",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-3"
+        },
+        "padding-block": {
+          "var": "--a63-space-2"
+        },
+        "padding-inline": {
+          "var": "--a63-space-3"
+        }
+      }
+    }
+  ]
+}

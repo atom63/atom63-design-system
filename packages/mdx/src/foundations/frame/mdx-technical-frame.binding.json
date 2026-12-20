@@ -1,0 +1,14 @@
+{
+  "$comment": "How the web renderer draws TechnicalFrame's recipe (packages/design/components/mdx-technical-frame/recipe.json). The header row is scoped to the frame, so it outranks the Frame header's own one-class rule whatever order the sheets load in. `pnpm generate:design` reads it to write mdx-technical-frame.css.",
+  "recipe": "packages/design/components/mdx-technical-frame/recipe.json",
+  "native": "mdx-technical-frame.native.css",
+  "output": "mdx-technical-frame.css",
+  "root": ".mdx-technical-frame",
+  "slotPrefix": "--mdx-technical-frame-",
+  "parts": {
+    "root": "",
+    "header": { "at": ".mdx-technical-frame .mdx-technical-frame-header" }
+  },
+  "axes": {},
+  "states": {}
+}

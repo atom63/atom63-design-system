@@ -91,7 +91,8 @@
     border: 1px solid var(--a63-border-subtle);
   }
 
-  .mdx figure > figcaption {
+  /* A not-prose figure (DocExample) captions itself. */
+  .mdx figure:not(.not-prose) > figcaption {
     margin-top: 0.75rem;
     text-align: center;
     color: var(--a63-text-secondary);

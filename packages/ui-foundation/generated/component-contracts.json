@@ -2580,6 +2580,17 @@
       "tokenSlots": [],
       "visualArchetypes": []
     },
+    "mdx-code-block": {
+      "source": "packages/ui-foundation/contracts/components/mdx-code-block.json",
+      "exportName": "mdxCodeBlockContract",
+      "maturity": "stable",
+      "description": "An MDX code block: highlighted, copyable code in an article frame or embedded flush in another surface.",
+      "axes": [{ "name": "variants", "values": ["article", "embedded"], "default": "article" }],
+      "slots": ["mdx-code-block"],
+      "states": ["focus-visible", "hover", "rest"],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
     "mdx-color-swatch": {
       "source": "packages/ui-foundation/contracts/components/mdx-color-swatch.json",
       "exportName": "mdxColorSwatchContract",
@@ -2631,6 +2642,17 @@
       "description": "An MDX demo stage: a wide framed panel with an accent wash, optional header chrome and a controls panel.",
       "axes": [],
       "slots": ["mdx-demo-stage"],
+      "states": [],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
+    "mdx-doc-example": {
+      "source": "packages/ui-foundation/contracts/components/mdx-doc-example.json",
+      "exportName": "mdxDocExampleContract",
+      "maturity": "stable",
+      "description": "An MDX example: a live preview and its source as two tabs in a technical frame.",
+      "axes": [],
+      "slots": ["mdx-doc-example"],
       "states": [],
       "tokenSlots": [],
       "visualArchetypes": []
@@ -2736,6 +2758,17 @@
       "description": "MDX steps: numbered badges down a spine, each beside a title and its content.",
       "axes": [],
       "slots": ["mdx-steps-number"],
+      "states": [],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
+    "mdx-technical-frame": {
+      "source": "packages/ui-foundation/contracts/components/mdx-technical-frame.json",
+      "exportName": "mdxTechnicalFrameContract",
+      "maturity": "stable",
+      "description": "An MDX technical frame: a tray with a slim header row of controls over one panel.",
+      "axes": [],
+      "slots": [],
       "states": [],
       "tokenSlots": [],
       "visualArchetypes": []

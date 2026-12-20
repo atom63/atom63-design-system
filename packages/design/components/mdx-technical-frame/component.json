@@ -1,0 +1,79 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "mdx-technical-frame",
+  "intent": "Frame technical content (code, an example and its source) under a slim header row of controls.",
+  "composes": "frame",
+  "usage": {
+    "summary": "TechnicalFrame is the MDX frame foundation that CodeBlock and DocExample share: a tray with a slim header row (a start such as a language or tabs, and an end such as a copy control) over one panel.",
+    "when": "Use it to build a block whose header is a row of controls over technical content; for a titled figure, use MdxFrame with a header and a caption.",
+    "related": ["frame", "mdx-doc-example"]
+  },
+  "anatomy": {
+    "root": {
+      "role": "The tray that holds the header and the panel.",
+      "presence": "always"
+    },
+    "header": {
+      "role": "The header row: its start and its end.",
+      "presence": "always"
+    }
+  },
+  "states": {
+    "precedence": ["rest"],
+    "values": {
+      "rest": {
+        "description": "The frame at rest.",
+        "drawn": "base",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "show": {
+      "description": "It shows the block’s controls in the header row over its content.",
+      "states": ["rest"],
+      "outcomes": ["header-label", "header-copy-control"]
+    }
+  },
+  "outcomes": {
+    "header-label": {
+      "kind": "shared",
+      "description": "The header shows the code’s language, or a fallback label.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/mdx/src/blocks/code-block/code-block.test.tsx",
+          "name": "uses the default code language fallback label"
+        }
+      ]
+    },
+    "header-copy-control": {
+      "kind": "shared",
+      "description": "The header’s end holds the copy control.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/mdx/src/blocks/code-block/code-block.test.tsx",
+          "name": "uses the default English copy label on the copy control"
+        }
+      ]
+    }
+  },
+  "motion": "none",
+  "contract": {
+    "maturity": "stable",
+    "description": "An MDX technical frame: a tray with a slim header row of controls over one panel.",
+    "lists": {
+      "slots": [],
+      "visualArchetypes": []
+    },
+    "contract": {
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
+    }
+  }
+}

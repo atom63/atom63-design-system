@@ -1,0 +1,27 @@
+{
+  "$schema": "../schema/component-intent.schema.json",
+  "component": "mdx-code-block",
+  "maturity": "stable",
+  "description": "An MDX code block: highlighted, copyable code in an article frame or embedded flush in another surface.",
+  "lists": {
+    "variants": ["article", "embedded"],
+    "states": ["focus-visible", "hover", "rest"],
+    "slots": ["mdx-code-block"],
+    "visualArchetypes": []
+  },
+  "contract": {
+    "defaultVariant": "article",
+    "variants": {
+      "$ref": "#/lists/variants"
+    },
+    "states": {
+      "$ref": "#/lists/states"
+    },
+    "slots": {
+      "$ref": "#/lists/slots"
+    },
+    "visualArchetypes": {
+      "$ref": "#/lists/visualArchetypes"
+    }
+  }
+}

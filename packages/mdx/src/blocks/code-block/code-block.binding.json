@@ -1,0 +1,30 @@
+{
+  "$comment": "How the web renderer draws CodeBlock's recipe (packages/design/components/mdx-code-block/recipe.json). The block carries its variant in data-variant. The header labels, the body, the embedded viewport and the copy control stand alone at the weight of the rules and utilities they replace; the panel is the Frame panel inside the block, three classes, so it outranks the Frame panel's surface rules; the code, its lines and the gutter are the highlighter's own elements inside the block. The copy control shows while a pointer is over the block (where the device can hover) or while it has keyboard focus. `pnpm generate:design` reads it to write code-block.css.",
+  "recipe": "packages/design/components/mdx-code-block/recipe.json",
+  "native": "code-block.native.css",
+  "output": "code-block.css",
+  "root": ".code-block",
+  "slotPrefix": "--mdx-code-block-",
+  "parts": {
+    "root": "",
+    "title": { "at": ".mdx-code-block-title" },
+    "lang": { "at": ".mdx-code-block-lang" },
+    "panel": { "at": ".mdx-code-block .a63-Frame-panel.mdx-code-block-panel" },
+    "body": { "at": ".mdx-code-block-body" },
+    "viewport": { "at": ".code-block-embedded .code-block-viewport" },
+    "code": " pre",
+    "line": " .line",
+    "gutter-line": " :where(.line, [data-line])",
+    "line-number": { "in": "gutter-line", "selector": "::before" },
+    "copy": { "at": ".code-block-copy" }
+  },
+  "axes": {
+    "variant": "data-variant"
+  },
+  "states": {
+    "hover": [
+      { "part": "copy", "selectors": [":is(.code-block:hover *)"], "media": "(hover: hover)" }
+    ],
+    "focus-visible": [{ "part": "copy", "selectors": [":focus-visible"] }]
+  }
+}
