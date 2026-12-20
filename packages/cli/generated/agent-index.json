@@ -36017,6 +36017,19 @@
    ]
   },
   {
+   "cssVar": "--container-8xl",
+   "layer": "foundation",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "1408px"
+    }
+   ]
+  },
+  {
    "cssVar": "--container-lg",
    "layer": "foundation",
    "tier": "internal",

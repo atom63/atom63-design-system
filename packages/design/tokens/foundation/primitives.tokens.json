@@ -2625,6 +2625,13 @@
         "unit": "px"
       }
     },
+    "8xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1408,
+        "unit": "px"
+      }
+    },
     "lg": {
       "$type": "dimension",
       "$value": {

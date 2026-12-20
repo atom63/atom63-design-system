@@ -5,7 +5,14 @@
     "--a63-border-subtle": ["oklch(0.931 0 none)","oklch(0.3485 0 none)","oklch(0.931 0 none)","oklch(0.3485 0 none)","oklch(0.931 0 none)","oklch(0.3485 0 none)","oklch(0.931 0 none)","oklch(0.3485 0 none)","oklch(0.8731 0.0312 259.18)","oklch(0.5081 0.1951 259.18 / 0.22)"],
     "--a63-grid-line-color": null,
     "--a63-page-gutter": "24px",
-    "--a63-space-unit": "4px"
+    "--a63-space-unit": "4px",
+    "--container-2xl": "672px",
+    "--container-4xl": "896px",
+    "--container-5xl": "1024px",
+    "--container-6xl": "1152px",
+    "--container-7xl": "1280px",
+    "--container-8xl": "1408px",
+    "--container-xl": "576px"
   },
   "base": "8/all/default/flush/on/rest",
   "cells": {

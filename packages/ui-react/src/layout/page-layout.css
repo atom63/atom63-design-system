@@ -79,39 +79,39 @@
   max-inline-size: 100%;
 }
 
-/* The widest frame: at most 88rem wide. */
+/* The widest frame: at most var(--container-8xl) wide. */
 .a63-MaxWidth-widest {
-  max-inline-size: 88rem;
+  max-inline-size: var(--container-8xl);
 }
 
-/* The wider frame: at most 80rem wide. */
+/* The wider frame: at most var(--container-7xl) wide. */
 .a63-MaxWidth-wider {
-  max-inline-size: 80rem;
+  max-inline-size: var(--container-7xl);
 }
 
-/* The wide frame: at most 72rem wide. */
+/* The wide frame: at most var(--container-6xl) wide. */
 .a63-MaxWidth-wide {
-  max-inline-size: 72rem;
+  max-inline-size: var(--container-6xl);
 }
 
-/* The default frame: at most 64rem wide. */
+/* The default frame: at most var(--container-5xl) wide. */
 .a63-MaxWidth-default {
-  max-inline-size: 64rem;
+  max-inline-size: var(--container-5xl);
 }
 
-/* The narrow frame: at most 56rem wide. */
+/* The narrow frame: at most var(--container-4xl) wide. */
 .a63-MaxWidth-narrow {
-  max-inline-size: 56rem;
+  max-inline-size: var(--container-4xl);
 }
 
-/* The narrower frame: at most 42rem wide. */
+/* The narrower frame: at most var(--container-2xl) wide. */
 .a63-MaxWidth-narrower {
-  max-inline-size: 42rem;
+  max-inline-size: var(--container-2xl);
 }
 
-/* The narrowest frame: at most 36rem wide. */
+/* The narrowest frame: at most var(--container-xl) wide. */
 .a63-MaxWidth-narrowest {
-  max-inline-size: 36rem;
+  max-inline-size: var(--container-xl);
 }
 
 /* Section, tight: 8 space units below. */
@@ -259,9 +259,9 @@
   gap: calc(var(--a63-space-unit) * 8);
 }
 
-/* ReaderLayout: at most 64rem wide. */
+/* ReaderLayout: at most the 5xl container wide. */
 .a63-ReaderLayout {
-  max-inline-size: 64rem;
+  max-inline-size: var(--container-5xl);
 }
 
 /* Reading column: four units inline (six from sm, eight from lg) and eight above and below. */
@@ -284,10 +284,10 @@
   }
 }
 
-/* Reading column from the xl viewport: at most 56rem wide. */
+/* Reading column from the xl viewport: at most the 4xl container wide. */
 @media (min-width: 80rem) {
   .a63-ReaderLayout-content {
-    max-inline-size: 56rem;
+    max-inline-size: var(--container-4xl);
   }
 }
 

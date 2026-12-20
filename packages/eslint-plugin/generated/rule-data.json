@@ -1217,6 +1217,7 @@
     "--container-5xl",
     "--container-6xl",
     "--container-7xl",
+    "--container-8xl",
     "--container-lg",
     "--container-md",
     "--container-sm",
@@ -5343,6 +5344,9 @@
       "tier": "internal"
     },
     "--container-7xl": {
+      "tier": "internal"
+    },
+    "--container-8xl": {
       "tier": "internal"
     },
     "--container-lg": {

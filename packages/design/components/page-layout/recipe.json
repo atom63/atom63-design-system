@@ -235,72 +235,72 @@
       }
     },
     {
-      "description": "The widest frame: at most 88rem wide.",
+      "description": "The widest frame: at most var(--container-8xl) wide.",
       "part": "width-widest",
       "when": {},
       "properties": {
         "max-inline-size": {
-          "dim": [88, "rem"]
+          "var": "--container-8xl"
         }
       }
     },
     {
-      "description": "The wider frame: at most 80rem wide.",
+      "description": "The wider frame: at most var(--container-7xl) wide.",
       "part": "width-wider",
       "when": {},
       "properties": {
         "max-inline-size": {
-          "dim": [80, "rem"]
+          "var": "--container-7xl"
         }
       }
     },
     {
-      "description": "The wide frame: at most 72rem wide.",
+      "description": "The wide frame: at most var(--container-6xl) wide.",
       "part": "width-wide",
       "when": {},
       "properties": {
         "max-inline-size": {
-          "dim": [72, "rem"]
+          "var": "--container-6xl"
         }
       }
     },
     {
-      "description": "The default frame: at most 64rem wide.",
+      "description": "The default frame: at most var(--container-5xl) wide.",
       "part": "width-default",
       "when": {},
       "properties": {
         "max-inline-size": {
-          "dim": [64, "rem"]
+          "var": "--container-5xl"
         }
       }
     },
     {
-      "description": "The narrow frame: at most 56rem wide.",
+      "description": "The narrow frame: at most var(--container-4xl) wide.",
       "part": "width-narrow",
       "when": {},
       "properties": {
         "max-inline-size": {
-          "dim": [56, "rem"]
+          "var": "--container-4xl"
         }
       }
     },
     {
-      "description": "The narrower frame: at most 42rem wide.",
+      "description": "The narrower frame: at most var(--container-2xl) wide.",
       "part": "width-narrower",
       "when": {},
       "properties": {
         "max-inline-size": {
-          "dim": [42, "rem"]
+          "var": "--container-2xl"
         }
       }
     },
     {
-      "description": "The narrowest frame: at most 36rem wide.",
+      "description": "The narrowest frame: at most var(--container-xl) wide.",
       "part": "width-narrowest",
       "when": {},
       "properties": {
         "max-inline-size": {
-          "dim": [36, "rem"]
+          "var": "--container-xl"
         }
       }
     },
@@ -830,12 +830,12 @@
       }
     },
     {
-      "description": "ReaderLayout: at most 64rem wide.",
+      "description": "ReaderLayout: at most the 5xl container wide.",
       "part": "reader",
       "when": {},
       "properties": {
         "max-inline-size": {
-          "dim": [64, "rem"]
+          "var": "--container-5xl"
         }
       }
     },
@@ -909,14 +909,14 @@
       }
     },
     {
-      "description": "Reading column from the xl viewport: at most 56rem wide.",
+      "description": "Reading column from the xl viewport: at most the 4xl container wide.",
       "part": "reader-content",
       "when": {
         "viewport": "xl"
       },
       "properties": {
         "max-inline-size": {
-          "dim": [56, "rem"]
+          "var": "--container-4xl"
         }
       }
     },
