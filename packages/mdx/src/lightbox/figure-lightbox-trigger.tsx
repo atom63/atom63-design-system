@@ -1,4 +1,5 @@
 import { clsx } from 'clsx'
+import { Maximize2 } from 'lucide-react'
 import { MDX_FIGURE_LIGHTBOX_GALLERY_ID } from './constants'
 
 export type FigureLightboxTriggerProps = {
@@ -28,7 +29,7 @@ export function FigureLightboxTrigger({
     <button
       aria-label={label}
       className={clsx(
-        'group relative block w-full cursor-zoom-in overflow-hidden border-none bg-transparent p-0',
+        'mdx-lightbox-trigger relative block w-full cursor-zoom-in overflow-hidden border-none bg-transparent p-0',
         className
       )}
       data-gallery-id={galleryId}
@@ -42,20 +43,9 @@ export function FigureLightboxTrigger({
       {children}
       <span
         aria-hidden="true"
-        className="bg-background/90 ring-border pointer-events-none absolute top-3 right-3 flex size-8 items-center justify-center rounded-full opacity-0 ring-1 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+        className="mdx-lightbox-badge pointer-events-none absolute flex items-center justify-center"
       >
-        <svg
-          className="text-foreground size-4"
-          fill="none"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="2"
-          viewBox="0 0 24 24"
-        >
-          <title>Zoom</title>
-          <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
-        </svg>
+        <Maximize2 className="mdx-lightbox-badge-icon" />
       </span>
     </button>
   )

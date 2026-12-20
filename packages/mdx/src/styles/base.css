@@ -246,10 +246,6 @@
     color: var(--a63-text-secondary);
   }
 
-  .mdx-media-framed {
-    border: 1px solid var(--a63-border-subtle);
-  }
-
   /* --- details / summary -------------------------------------------------- */
   .mdx-details {
     border-radius: var(--radius-lg);

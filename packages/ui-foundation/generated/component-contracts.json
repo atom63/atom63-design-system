@@ -2734,6 +2734,17 @@
       "tokenSlots": [],
       "visualArchetypes": []
     },
+    "mdx-media": {
+      "source": "packages/ui-foundation/contracts/components/mdx-media.json",
+      "exportName": "mdxMediaContract",
+      "maturity": "stable",
+      "description": "The MDX media foundation: the rounded media frame, the aside, and the lightbox trigger with its on-media zoom badge.",
+      "axes": [],
+      "slots": ["mdx-media"],
+      "states": ["focus-visible", "hover", "no-hover", "rest"],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
     "mdx-mermaid": {
       "source": "packages/ui-foundation/contracts/components/mdx-mermaid.json",
       "exportName": "mdxMermaidContract",

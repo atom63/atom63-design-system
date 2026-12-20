@@ -20,7 +20,9 @@ export type MediaFrameProps = {
 
 export function MediaFrame({ bordered = true, children, className }: MediaFrameProps) {
   return (
-    <div className={clsx('overflow-hidden rounded-xl', bordered && 'mdx-media-framed', className)}>
+    <div
+      className={clsx('mdx-media-frame overflow-hidden', bordered && 'mdx-media-framed', className)}
+    >
       {children}
     </div>
   )
@@ -43,17 +45,15 @@ export function MediaFigure({
 }: MediaFigureProps) {
   return (
     <figure
-      className={clsx('not-mdx', mediaSpacingClasses[spacing], className)}
+      className={clsx('mdx-media not-mdx', mediaSpacingClasses[spacing], className)}
       data-mdx-width="wide"
+      data-slot="mdx-media"
       data-media=""
     >
       {children}
       {caption ? <MediaCaption>{caption}</MediaCaption> : null}
       {aside ? (
-        <aside
-          className="mdx-text-secondary mt-2 text-center text-xs leading-relaxed"
-          data-slot="aside"
-        >
+        <aside className="mdx-media-aside" data-slot="aside">
           {aside}
         </aside>
       ) : null}

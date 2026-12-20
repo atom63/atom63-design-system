@@ -542,6 +542,10 @@
         "mdx-example": {
           "file": "packages/styles/src/recipe-cells/mdx-example.browser.test.ts",
           "name": "MdxExample golden cells match Chromium"
+        },
+        "mdx-media": {
+          "file": "packages/styles/src/recipe-cells/mdx-media.browser.test.ts",
+          "name": "MdxMedia golden cells match Chromium"
         }
       },
       "transitions": {
