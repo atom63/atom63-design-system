@@ -1,0 +1,18 @@
+{
+  "$schema": "../schema/component-intent.schema.json",
+  "component": "mdx-page-meta",
+  "maturity": "stable",
+  "description": "An MDX page header: an eyebrow and meta row, the page title and a description.",
+  "lists": {
+    "slots": ["mdx-page-meta"],
+    "visualArchetypes": []
+  },
+  "contract": {
+    "slots": {
+      "$ref": "#/lists/slots"
+    },
+    "visualArchetypes": {
+      "$ref": "#/lists/visualArchetypes"
+    }
+  }
+}

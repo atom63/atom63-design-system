@@ -2007,3 +2007,51 @@ export type {
   MdxResourceListState,
   MdxResourceListVisualArchetype,
 } from './components/mdx-resource-list'
+export {
+  mdxPageMetaContract,
+  mdxPageMetaSlots,
+  mdxPageMetaVisualArchetypes,
+} from './components/mdx-page-meta'
+export type {
+  MdxPageMetaContract,
+  MdxPageMetaSlot,
+  MdxPageMetaVisualArchetype,
+} from './components/mdx-page-meta'
+export {
+  mdxMediaPlaceholderContract,
+  mdxMediaPlaceholderSlots,
+  mdxMediaPlaceholderVisualArchetypes,
+} from './components/mdx-media-placeholder'
+export type {
+  MdxMediaPlaceholderContract,
+  MdxMediaPlaceholderSlot,
+  MdxMediaPlaceholderVisualArchetype,
+} from './components/mdx-media-placeholder'
+export {
+  mdxScrollStageContract,
+  mdxScrollStageSlots,
+  mdxScrollStageVisualArchetypes,
+} from './components/mdx-scroll-stage'
+export type {
+  MdxScrollStageContract,
+  MdxScrollStageSlot,
+  MdxScrollStageVisualArchetype,
+} from './components/mdx-scroll-stage'
+export {
+  mdxCreditsContract,
+  mdxCreditsSlots,
+  mdxCreditsStates,
+  mdxCreditsVisualArchetypes,
+} from './components/mdx-credits'
+export type {
+  MdxCreditsContract,
+  MdxCreditsSlot,
+  MdxCreditsState,
+  MdxCreditsVisualArchetype,
+} from './components/mdx-credits'
+export { mdxVideoContract, mdxVideoSlots, mdxVideoVisualArchetypes } from './components/mdx-video'
+export type {
+  MdxVideoContract,
+  MdxVideoSlot,
+  MdxVideoVisualArchetype,
+} from './components/mdx-video'

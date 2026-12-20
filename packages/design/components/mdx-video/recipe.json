@@ -1,0 +1,50 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "mdx-video",
+  "description": "How MdxVideo draws on the MDX media frame it composes: the frame has a subtle 1px edge on the panel surface; the stage behind the video is the muted surface; the pause and play toggle sits space-3 in from the bottom and trailing edges. The web renderer prints it as the rules of video-block.css.",
+  "axes": [],
+  "rules": [
+    {
+      "description": "The frame: a subtle 1px edge on the panel surface.",
+      "part": "root",
+      "when": {},
+      "properties": {
+        "border-width": {
+          "dim": [1, "px"]
+        },
+        "border-style": {
+          "keyword": "solid"
+        },
+        "border-color": {
+          "var": "--a63-border-subtle"
+        },
+        "background-color": {
+          "var": "--a63-surface-panel"
+        }
+      }
+    },
+    {
+      "description": "The stage: the muted surface.",
+      "part": "stage",
+      "when": {},
+      "properties": {
+        "background-color": {
+          "var": "--a63-surface-muted"
+        }
+      }
+    },
+    {
+      "description": "The toggle sits space-3 in from the bottom and trailing edges.",
+      "part": "toggle",
+      "when": {},
+      "properties": {
+        "inset-block-end": {
+          "var": "--a63-space-3"
+        },
+        "inset-inline-end": {
+          "var": "--a63-space-3"
+        }
+      }
+    }
+  ]
+}

@@ -27,14 +27,15 @@ export function CreditsBlock({ credits, className, label = 'Credits' }: CreditsB
   }
 
   return (
-    <div className={clsx('not-mdx mdx-block', mdxStyles.spacing.component, className)}>
-      <Separator className="my-4" />
+    <div
+      className={clsx('not-mdx mdx-block mdx-credits', mdxStyles.spacing.component, className)}
+      data-slot="mdx-credits"
+    >
+      <Separator className="mdx-credits-separator" />
       <Collapsible onOpenChange={setIsOpen} open={isOpen}>
-        <CollapsibleTrigger className="mdx-credits-trigger group relative flex w-full cursor-pointer items-center justify-between py-1 before:pointer-events-none before:absolute before:-inset-x-3 before:inset-y-0 before:scale-[0.7] before:rounded-sm before:opacity-0 before:transition-all before:duration-200 before:ease-out hover:before:scale-100 hover:before:opacity-100 active:before:scale-[0.97]">
-          <h4 className="mdx-credits-label relative z-[1] font-serif text-sm font-bold tracking-wider uppercase">
-            {label}
-          </h4>
-          <div className="relative z-[1] size-4">
+        <CollapsibleTrigger className="mdx-credits-trigger group relative flex w-full cursor-pointer items-center justify-between">
+          <h4 className="mdx-credits-label uppercase">{label}</h4>
+          <div className="mdx-credits-toggle">
             <AnimatePresence initial={false} mode="wait">
               {isOpen ? (
                 <motion.span
@@ -45,7 +46,7 @@ export function CreditsBlock({ credits, className, label = 'Credits' }: CreditsB
                   key="minus"
                   transition={CREDITS_BLOCK_MOTION.toggle}
                 >
-                  <MinusIcon className="size-4" />
+                  <MinusIcon className="size-full" />
                 </motion.span>
               ) : (
                 <motion.span
@@ -56,7 +57,7 @@ export function CreditsBlock({ credits, className, label = 'Credits' }: CreditsB
                   key="plus"
                   transition={CREDITS_BLOCK_MOTION.toggle}
                 >
-                  <PlusIcon className="size-4" />
+                  <PlusIcon className="size-full" />
                 </motion.span>
               )}
             </AnimatePresence>
@@ -67,17 +68,15 @@ export function CreditsBlock({ credits, className, label = 'Credits' }: CreditsB
             <CollapsibleContent>
               <motion.dl
                 animate={{ height: 'auto', opacity: 1, filter: 'blur(0px)' }}
-                className="mt-6 grid grid-cols-2 gap-x-8 gap-y-4 overflow-hidden"
+                className="mdx-credits-list grid grid-cols-2 overflow-hidden"
                 exit={{ height: 0, opacity: 0, filter: 'blur(4px)' }}
                 initial={{ height: 0, opacity: 0, filter: 'blur(4px)' }}
                 transition={CREDITS_BLOCK_MOTION.panel}
               >
                 {credits.map(entry => (
-                  <div className="flex flex-col gap-0.5" key={entry.role}>
-                    <dt className="mdx-credits-role text-xs font-medium tracking-wider uppercase">
-                      {entry.role}
-                    </dt>
-                    <dd className="mdx-credits-value text-sm">{entry.credits}</dd>
+                  <div className="mdx-credits-entry flex flex-col" key={entry.role}>
+                    <dt className="mdx-credits-role uppercase">{entry.role}</dt>
+                    <dd className="mdx-credits-value">{entry.credits}</dd>
                   </div>
                 ))}
               </motion.dl>

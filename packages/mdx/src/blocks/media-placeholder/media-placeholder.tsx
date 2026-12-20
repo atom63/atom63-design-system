@@ -37,20 +37,17 @@ export function MediaPlaceholder({
   return (
     <MdxFrameSurface
       className={clsx(
-        'media-placeholder mdx-media-placeholder mx-auto flex w-full max-w-xl flex-col items-center justify-center gap-2.5 border-dashed p-6 text-center',
+        'media-placeholder mdx-media-placeholder mx-auto flex w-full flex-col items-center justify-center text-center',
         className
       )}
+      data-slot="mdx-media-placeholder"
       spacing="media"
       style={{ aspectRatio }}
     >
-      <Icon aria-hidden className="mdx-media-placeholder-icon size-6" />
-      <div className="flex flex-col items-center gap-1">
-        <span className="mdx-media-placeholder-icon text-[0.6875rem] font-medium tracking-wide uppercase">
-          {kind} placeholder
-        </span>
-        {label ? (
-          <span className="mdx-text-secondary max-w-[85%] text-sm leading-relaxed">{label}</span>
-        ) : null}
+      <Icon aria-hidden className="mdx-media-placeholder-icon" />
+      <div className="mdx-media-placeholder-text flex flex-col items-center">
+        <span className="mdx-media-placeholder-kind uppercase">{kind} placeholder</span>
+        {label ? <span className="mdx-media-placeholder-label">{label}</span> : null}
       </div>
     </MdxFrameSurface>
   )

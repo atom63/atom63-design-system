@@ -1,0 +1,139 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "mdx-credits",
+  "intent": "Credit the people behind a piece of work without spending the page on it until a reader asks.",
+  "usage": {
+    "summary": "CreditsBlock is an MDX block that folds a list of roles and names under a Credits disclosure at the end of a page.",
+    "when": "Use it once, at the end of a case study or an article; for a single author, write a byline in the page header.",
+    "related": ["collapsible", "separator"]
+  },
+  "anatomy": {
+    "root": {
+      "role": "The block.",
+      "presence": "always"
+    },
+    "separator": {
+      "role": "The hairline above the disclosure.",
+      "presence": "always"
+    },
+    "trigger": {
+      "role": "The button that opens and closes the list.",
+      "presence": "always"
+    },
+    "plate": {
+      "role": "The wash that grows in behind the trigger under the pointer.",
+      "presence": "always"
+    },
+    "label": {
+      "role": "The Credits label.",
+      "presence": "always"
+    },
+    "toggle": {
+      "role": "The box of the plus and minus glyphs.",
+      "presence": "always"
+    },
+    "icon": {
+      "role": "The plus or the minus glyph.",
+      "presence": "always"
+    },
+    "list": {
+      "role": "The two columns of roles and names.",
+      "presence": "optional"
+    },
+    "entry": {
+      "role": "One role and its names.",
+      "presence": "optional"
+    },
+    "role": {
+      "role": "The role, in small caps.",
+      "presence": "optional"
+    },
+    "value": {
+      "role": "The names in the role.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["pressed", "hover", "rest"],
+    "values": {
+      "pressed": {
+        "description": "The trigger is pressed.",
+        "drawn": "recipe"
+      },
+      "hover": {
+        "description": "A pointer is over the trigger.",
+        "drawn": "recipe"
+      },
+      "rest": {
+        "description": "The trigger at rest.",
+        "drawn": "base",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "show": {
+      "description": "It folds the credits under a labelled disclosure.",
+      "states": ["rest"],
+      "outcomes": ["default-label", "custom-label"]
+    }
+  },
+  "outcomes": {
+    "default-label": {
+      "kind": "shared",
+      "description": "It labels the disclosure Credits by default.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/mdx/src/blocks/credits-block/credits-block.test.tsx",
+          "name": "renders the default \"Credits\" label"
+        }
+      ]
+    },
+    "custom-label": {
+      "kind": "shared",
+      "description": "It takes a custom label, for another locale.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/mdx/src/blocks/credits-block/credits-block.test.tsx",
+          "name": "renders a custom label when provided (locale override)"
+        }
+      ]
+    }
+  },
+  "motion": {
+    "plate-feedback": {
+      "description": "The plate eases in, growing from 70% to full size, as a pointer comes onto the trigger, and back out as it leaves; a press shrinks it a little.",
+      "states": ["hover", "pressed"],
+      "duration": {
+        "ref": "a63.motion.control.feedback.duration"
+      },
+      "easing": {
+        "ref": "a63.control.feedback.ease"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
+    }
+  },
+  "contract": {
+    "maturity": "stable",
+    "description": "An MDX credits block: roles and names folded under a Credits disclosure.",
+    "lists": {
+      "states": ["pressed", "hover", "rest"],
+      "slots": ["mdx-credits"],
+      "visualArchetypes": []
+    },
+    "contract": {
+      "states": {
+        "$ref": "#/lists/states"
+      },
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
+    }
+  }
+}

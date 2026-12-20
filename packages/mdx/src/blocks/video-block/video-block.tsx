@@ -101,7 +101,10 @@ export function VideoBlock({
       spacing={spacing}
     >
       <MediaFrame className="mdx-video-block">
-        <div className="mdx-video-stage relative aspect-video overflow-hidden">
+        <div
+          className="mdx-video-stage relative aspect-video overflow-hidden"
+          data-slot="mdx-video-stage"
+        >
           {/* eslint-disable-next-line jsx-a11y/media-has-caption -- VideoCaptionPolicy requires captions unless the author marks the video decorative. */}
           <video
             aria-hidden={hidden || undefined}

@@ -2096,6 +2096,31 @@
         }
       }
     },
+    "mdx-credits": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/mdx-credits.browser.test.ts › MdxCredits golden cells match Chromium"
+        },
+        "outcomes": {
+          "default-label": "tested",
+          "custom-label": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing"
+        },
+        "outcomes": {
+          "default-label": "untested",
+          "custom-label": "untested"
+        }
+      }
+    },
     "mdx-frame-item": {
       "react": {
         "role": "product",
@@ -2150,6 +2175,66 @@
         }
       }
     },
+    "mdx-media-placeholder": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "composes": "frame",
+          "check": "packages/styles/src/recipe-cells/mdx-media-placeholder.browser.test.ts › MdxMediaPlaceholder golden cells match Chromium"
+        },
+        "outcomes": {
+          "defaults-to-image": "tested",
+          "shows-kind-label-ratio": "tested",
+          "icon-hidden": "tested",
+          "accessible": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing",
+          "composes": "frame"
+        },
+        "outcomes": {
+          "defaults-to-image": "untested",
+          "shows-kind-label-ratio": "untested",
+          "icon-hidden": "untested",
+          "accessible": "untested"
+        }
+      }
+    },
+    "mdx-page-meta": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/mdx-page-meta.browser.test.ts › MdxPageMeta golden cells match Chromium"
+        },
+        "outcomes": {
+          "title-is-heading": "tested",
+          "omits-meta-row": "tested",
+          "omits-separator": "tested",
+          "accessible": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing"
+        },
+        "outcomes": {
+          "title-is-heading": "untested",
+          "omits-meta-row": "untested",
+          "omits-separator": "untested",
+          "accessible": "untested"
+        }
+      }
+    },
     "mdx-resource-list": {
       "react": {
         "role": "product",
@@ -2180,6 +2265,45 @@
           "hides-broken-favicon": "untested",
           "falls-back": "untested",
           "accessible": "untested"
+        }
+      }
+    },
+    "mdx-scroll-stage": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "composes": "frame",
+          "check": "packages/styles/src/recipe-cells/mdx-scroll-stage.browser.test.ts › MdxScrollStage golden cells match Chromium"
+        },
+        "outcomes": {
+          "empty-index": "tested",
+          "greatest-ratio": "tested",
+          "ties-low": "tested",
+          "static-prose": "tested",
+          "static-media": "tested",
+          "block-root": "tested",
+          "motion-keeps-prose": "tested",
+          "disconnects-observer": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing",
+          "composes": "frame"
+        },
+        "outcomes": {
+          "empty-index": "untested",
+          "greatest-ratio": "untested",
+          "ties-low": "untested",
+          "static-prose": "untested",
+          "static-media": "untested",
+          "block-root": "untested",
+          "motion-keeps-prose": "untested",
+          "disconnects-observer": "untested"
         }
       }
     },
@@ -2294,6 +2418,59 @@
         "outcomes": {
           "shows-events": "untested",
           "marks-each-event": "untested"
+        }
+      }
+    },
+    "mdx-video": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "composes": "frame",
+          "check": "packages/styles/src/recipe-cells/mdx-video.browser.test.ts › MdxVideo golden cells match Chromium"
+        },
+        "outcomes": {
+          "names-video": "tested",
+          "english-track": "tested",
+          "track-language": "tested",
+          "track-label": "tested",
+          "decorative-no-track": "tested",
+          "mutes-autoplay": "tested",
+          "reduced-motion": "tested",
+          "pause-toggle": "tested",
+          "reduced-play": "tested",
+          "toggle-labels": "tested",
+          "no-toggle-with-controls": "tested",
+          "decorative-hidden": "tested",
+          "caption-on-ask": "tested",
+          "accessible": "tested",
+          "accessible-toggle": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing",
+          "composes": "frame"
+        },
+        "outcomes": {
+          "names-video": "untested",
+          "english-track": "untested",
+          "track-language": "untested",
+          "track-label": "untested",
+          "decorative-no-track": "untested",
+          "mutes-autoplay": "untested",
+          "reduced-motion": "untested",
+          "pause-toggle": "untested",
+          "reduced-play": "untested",
+          "toggle-labels": "untested",
+          "no-toggle-with-controls": "untested",
+          "decorative-hidden": "untested",
+          "caption-on-ask": "untested",
+          "accessible": "untested",
+          "accessible-toggle": "untested"
         }
       }
     },

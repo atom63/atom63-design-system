@@ -1,0 +1,17 @@
+{
+  "$comment": "How the web renderer draws MdxMediaPlaceholder's recipe (packages/design/components/mdx-media-placeholder/recipe.json) on the MDX frame surface it composes. Each part stands alone at one class, the weight of the rules and utilities it replaces. `pnpm generate:design` reads it to write media-placeholder.css.",
+  "recipe": "packages/design/components/mdx-media-placeholder/recipe.json",
+  "native": "media-placeholder.native.css",
+  "output": "media-placeholder.css",
+  "root": ".mdx-media-placeholder",
+  "slotPrefix": "--mdx-media-placeholder-",
+  "parts": {
+    "root": "",
+    "icon": { "at": ".mdx-media-placeholder-icon" },
+    "text": { "at": ".mdx-media-placeholder-text" },
+    "kind": { "at": ".mdx-media-placeholder-kind" },
+    "label": { "at": ".mdx-media-placeholder-label" }
+  },
+  "axes": {},
+  "states": {}
+}
