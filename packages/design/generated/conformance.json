@@ -2349,6 +2349,35 @@
         }
       }
     },
+    "mdx-layer-stack": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "composes": "frame",
+          "check": "packages/styles/src/recipe-cells/mdx-layer-stack.browser.test.ts › MdxLayerStack golden cells match Chromium"
+        },
+        "outcomes": {
+          "default-labels": "tested",
+          "custom-labels": "tested",
+          "present-facets": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing",
+          "composes": "frame"
+        },
+        "outcomes": {
+          "default-labels": "untested",
+          "custom-labels": "untested",
+          "present-facets": "untested"
+        }
+      }
+    },
     "mdx-media-placeholder": {
       "react": {
         "role": "product",

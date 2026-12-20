@@ -2135,3 +2135,15 @@ export type {
   MdxImageCompareState,
   MdxImageCompareVisualArchetype,
 } from './components/mdx-image-compare'
+export {
+  mdxLayerStackContract,
+  mdxLayerStackSlots,
+  mdxLayerStackStates,
+  mdxLayerStackVisualArchetypes,
+} from './components/mdx-layer-stack'
+export type {
+  MdxLayerStackContract,
+  MdxLayerStackSlot,
+  MdxLayerStackState,
+  MdxLayerStackVisualArchetype,
+} from './components/mdx-layer-stack'

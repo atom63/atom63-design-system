@@ -37,48 +37,47 @@ export function LayerStack({ className, description, labels, layers, title }: La
    * beside a sidebar the block can be ~400px wide on a 768px screen.
    */
   return (
-    <FramedBlock className={clsx('@container', className)}>
+    <FramedBlock
+      className={clsx('mdx-layer-stack @container', className)}
+      data-slot="mdx-layer-stack"
+    >
       <FramedBlockHeader
         description={description}
-        descriptionClassName="mt-2 max-w-prose leading-relaxed text-pretty"
+        descriptionClassName="mdx-layer-stack-description text-pretty"
         title={title}
-        titleClassName="mdx-layer-title text-lg leading-tight text-wrap"
+        titleClassName="mdx-layer-stack-title text-wrap"
       />
       {layers.map((layer, index) => (
         <MdxFramePanel
-          className="mdx-layer-row grid min-w-0 grid-cols-1 gap-4 px-4 py-4 transition-colors @md:px-5 @xl:grid-cols-[10rem_1fr] @xl:gap-5"
+          className="mdx-layer-row grid min-w-0 grid-cols-1 @xl:grid-cols-[10rem_1fr]"
           key={index}
         >
-          <div className="flex min-w-0 items-start gap-3">
-            <span className="mdx-layer-badge flex size-8 shrink-0 items-center justify-center rounded-md font-mono text-xs tabular-nums">
+          <div className="mdx-layer-head flex min-w-0 items-start">
+            <span className="mdx-layer-badge flex shrink-0 items-center justify-center tabular-nums">
               {index + 1}
             </span>
             <div className="min-w-0">
-              <p className="mdx-layer-label font-mono text-xs tracking-wider uppercase">
-                {layer.label}
-              </p>
-              <h3 className="mdx-layer-title mt-1 text-sm leading-snug font-semibold text-wrap">
-                {layer.title}
-              </h3>
+              <p className="mdx-layer-label uppercase">{layer.label}</p>
+              <h3 className="mdx-layer-row-title text-wrap">{layer.title}</h3>
             </div>
           </div>
-          <div className="grid min-w-0 grid-cols-1 gap-4 text-sm leading-relaxed @md:grid-cols-3">
+          <div className="mdx-layer-facets grid min-w-0 grid-cols-1 @md:grid-cols-3">
             {layer.metaphor ? (
               <div className="min-w-0">
-                <p className="mdx-layer-term text-xs font-medium">{resolvedLabels.metaphor}</p>
-                <div className="mdx-layer-def mt-1.5 text-pretty">{layer.metaphor}</div>
+                <p className="mdx-layer-term">{resolvedLabels.metaphor}</p>
+                <div className="mdx-layer-def text-pretty">{layer.metaphor}</div>
               </div>
             ) : null}
             {layer.description ? (
               <div className="min-w-0">
-                <p className="mdx-layer-term text-xs font-medium">{resolvedLabels.description}</p>
-                <div className="mdx-layer-def mt-1.5 text-pretty">{layer.description}</div>
+                <p className="mdx-layer-term">{resolvedLabels.description}</p>
+                <div className="mdx-layer-def text-pretty">{layer.description}</div>
               </div>
             ) : null}
             {layer.constraint ? (
               <div className="min-w-0">
-                <p className="mdx-layer-term text-xs font-medium">{resolvedLabels.constraint}</p>
-                <div className="mdx-layer-def mt-1.5 text-pretty">{layer.constraint}</div>
+                <p className="mdx-layer-term">{resolvedLabels.constraint}</p>
+                <div className="mdx-layer-def text-pretty">{layer.constraint}</div>
               </div>
             ) : null}
           </div>

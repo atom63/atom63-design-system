@@ -1,0 +1,13 @@
+/* LayerStack: what the recipe does not draw. A layer's wash eases in and out. */
+.mdx-layer-row {
+  transition: background-color var(--a63-motion-control-feedback-duration)
+    var(--a63-control-feedback-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mdx-layer-row {
+    transition: none;
+  }
+}
+
+/* @recipe: the generated recipe rules go here. */

@@ -522,6 +522,10 @@
         "mdx-image-compare": {
           "file": "packages/styles/src/recipe-cells/mdx-image-compare.browser.test.ts",
           "name": "MdxImageCompare golden cells match Chromium"
+        },
+        "mdx-layer-stack": {
+          "file": "packages/styles/src/recipe-cells/mdx-layer-stack.browser.test.ts",
+          "name": "MdxLayerStack golden cells match Chromium"
         }
       },
       "transitions": {

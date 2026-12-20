@@ -2698,6 +2698,17 @@
       "tokenSlots": [],
       "visualArchetypes": []
     },
+    "mdx-layer-stack": {
+      "source": "packages/ui-foundation/contracts/components/mdx-layer-stack.json",
+      "exportName": "mdxLayerStackContract",
+      "maturity": "stable",
+      "description": "An MDX layer stack: numbered layers in one Frame, each read across a few facets.",
+      "axes": [],
+      "slots": ["mdx-layer-stack"],
+      "states": ["hover", "rest"],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
     "mdx-media-placeholder": {
       "source": "packages/ui-foundation/contracts/components/mdx-media-placeholder.json",
       "exportName": "mdxMediaPlaceholderContract",
