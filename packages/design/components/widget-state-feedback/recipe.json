@@ -122,7 +122,7 @@
           }
         },
         "box-shadow": {
-          "var": "--shadow-sm"
+          "var": "--effect-shadow-sm"
         },
         "color": {
           "var": "--a63-text-secondary"

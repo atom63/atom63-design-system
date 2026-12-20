@@ -100,7 +100,7 @@
   border-color: var(--a63-border-subtle);
   border-radius: var(--radius-pill);
   background-color: color-mix(in oklab, var(--a63-surface-page) var(--a63-mix-veil), transparent);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--effect-shadow-sm);
   color: var(--a63-text-secondary);
 }
 
