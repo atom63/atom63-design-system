@@ -6,11 +6,7 @@
   "usage": {
     "summary": "ImageCompare is an MDX block that lays an after picture over a before picture with a draggable handle between them, labelled Before and After on plates drawn for any picture; with a title, description or caption it sits in a Frame, otherwise it is a plain rounded picture block.",
     "when": "Use it when two pictures of the same view differ in detail; to set two live states side by side, use ComparisonPair, and for a moving picture, use VideoBlock.",
-    "related": [
-      "mdx-comparison-pair",
-      "mdx-video",
-      "frame"
-    ]
+    "related": ["mdx-comparison-pair", "mdx-video", "frame"]
   },
   "anatomy": {
     "root": {
@@ -51,12 +47,7 @@
     }
   },
   "states": {
-    "precedence": [
-      "focus-visible",
-      "hover",
-      "pressed",
-      "rest"
-    ],
+    "precedence": ["focus-visible", "hover", "pressed", "rest"],
     "values": {
       "focus-visible": {
         "description": "The slider has keyboard focus: the stage and the grip ring.",
@@ -80,14 +71,8 @@
   "behavior": {
     "show": {
       "description": "It shows both pictures with their labels, in a Frame when it has text.",
-      "states": [
-        "rest"
-      ],
-      "outcomes": [
-        "both-images",
-        "default-labels",
-        "framed-text"
-      ]
+      "states": ["rest"],
+      "outcomes": ["both-images", "default-labels", "framed-text"]
     }
   },
   "outcomes": {
@@ -128,10 +113,7 @@
   "motion": {
     "grip-feedback": {
       "description": "The grip’s plate deepens as a pointer comes onto it or presses it, and settles back as it leaves.",
-      "states": [
-        "hover",
-        "pressed"
-      ],
+      "states": ["hover", "pressed"],
       "duration": {
         "ref": "a63.motion.control.feedback.duration"
       },
@@ -146,19 +128,9 @@
     "maturity": "stable",
     "description": "An MDX before-and-after picture comparison with a draggable handle and on-media labels.",
     "lists": {
-      "orientations": [
-        "horizontal",
-        "vertical"
-      ],
-      "states": [
-        "focus-visible",
-        "hover",
-        "pressed",
-        "rest"
-      ],
-      "slots": [
-        "mdx-image-compare"
-      ],
+      "orientations": ["horizontal", "vertical"],
+      "states": ["focus-visible", "hover", "pressed", "rest"],
+      "slots": ["mdx-image-compare"],
       "visualArchetypes": []
     },
     "contract": {

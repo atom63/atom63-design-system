@@ -2,9 +2,7 @@
   "$schema": "../../schema/recipe.schema.json",
   "component": "mdx-image-compare",
   "description": "How ImageCompare draws a before-and-after comparison: the stage is on the muted surface, and a block with no text rounds it at the lg radius inside a subtle hairline; the labels ride a row space-3 in from the stage's top and sides, space-3 apart, each on an on-media plate (the on-media surface inside an on-media hairline, frosted by the glass backdrop) in the on-media foreground, extra-small and medium, padded space-1 by space-2, rounded at the sm radius and at most 45% of the row; the handle is a 2px line in the on-media foreground lifted by the on-media shadow, and its grip a 36px disc on the same plate as the labels with a 16px icon, deepening to the strong on-media surface under a pointer or a press. Keyboard focus rings the stage, inset, and the grip in the on-media ring. The web renderer prints it as the rules of image-compare.css; the slider's own layout stays in the component's utilities and the plate's transition in image-compare.native.css.",
-  "axes": [
-    "orientation"
-  ],
+  "axes": ["orientation"],
   "axisDefaults": {
     "orientation": "horizontal"
   },
@@ -31,10 +29,7 @@
           "var": "--radius-lg"
         },
         "border-width": {
-          "dim": [
-            1,
-            "px"
-          ]
+          "dim": [1, "px"]
         },
         "border-style": {
           "keyword": "solid"
@@ -104,10 +99,7 @@
           "var": "--a63-space-2"
         },
         "max-inline-size": {
-          "dim": [
-            45,
-            "%"
-          ]
+          "dim": [45, "%"]
         },
         "font-size": {
           "var": "--typography-xs-font-size"
@@ -126,16 +118,10 @@
       "when": {},
       "properties": {
         "inline-size": {
-          "dim": [
-            0.125,
-            "rem"
-          ]
+          "dim": [0.125, "rem"]
         },
         "block-size": {
-          "dim": [
-            100,
-            "%"
-          ]
+          "dim": [100, "%"]
         },
         "background-color": {
           "var": "--a63-on-media-foreground"
@@ -153,16 +139,10 @@
       },
       "properties": {
         "inline-size": {
-          "dim": [
-            100,
-            "%"
-          ]
+          "dim": [100, "%"]
         },
         "block-size": {
-          "dim": [
-            0.125,
-            "rem"
-          ]
+          "dim": [0.125, "rem"]
         }
       }
     },
@@ -190,22 +170,13 @@
           "var": "--a63-glass-backdrop"
         },
         "inline-size": {
-          "dim": [
-            2.25,
-            "rem"
-          ]
+          "dim": [2.25, "rem"]
         },
         "block-size": {
-          "dim": [
-            2.25,
-            "rem"
-          ]
+          "dim": [2.25, "rem"]
         },
         "border-radius": {
-          "dim": [
-            9999,
-            "px"
-          ]
+          "dim": [9999, "px"]
         },
         "z-index": 30,
         "cursor": {
@@ -219,16 +190,10 @@
       "when": {},
       "properties": {
         "inline-size": {
-          "dim": [
-            1,
-            "rem"
-          ]
+          "dim": [1, "rem"]
         },
         "block-size": {
-          "dim": [
-            1,
-            "rem"
-          ]
+          "dim": [1, "rem"]
         }
       }
     },
