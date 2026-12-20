@@ -1,0 +1,37 @@
+/*
+ * DemoStage: its recipe draws every look. Here stays the clipping of the controls panel: the
+ * panel, its scroller and DialKit's panel clip to the radius the recipe sets in
+ * --mdx-demo-stage-config-radius, and DialKit's inline panel takes the panel's height.
+ */
+.mdx-demo-config-panel {
+  isolation: isolate;
+}
+
+.mdx-demo-config-panel,
+.mdx-demo-config-panel__scroll,
+.mdx-demo-config-panel__viewport,
+.mdx-demo-config-panel__sheet-panel {
+  overflow: hidden;
+}
+
+.mdx-demo-config-panel__scroll,
+.mdx-demo-config-panel__viewport,
+.mdx-demo-config-panel__sheet-panel {
+  border-radius: inherit;
+}
+
+.mdx-demo-config-panel .dialkit-panel,
+.mdx-demo-config-panel .dialkit-panel[data-mode='inline'],
+.mdx-demo-config-panel .dialkit-panel-wrapper,
+.mdx-demo-config-panel .dialkit-panel-inline,
+.mdx-demo-config-panel .dialkit-panel-inner {
+  border-radius: var(--mdx-demo-stage-config-radius);
+  overflow: hidden;
+}
+
+.mdx-demo-config-panel .dialkit-panel[data-mode='inline'],
+.mdx-demo-config-panel .dialkit-panel-inline {
+  max-height: inherit;
+}
+
+/* @recipe: the generated recipe rules go here. */

@@ -4560,6 +4560,32 @@ export type MdxCreditsVisualArchetype = (typeof mdxCreditsVisualArchetypes)[numb
 export const mdxCreditsVisualArchetypes: readonly [];
 
 // @public (undocumented)
+export interface MdxDemoStageContract {
+    // (undocumented)
+    slots: readonly MdxDemoStageSlot[];
+    // (undocumented)
+    visualArchetypes: readonly MdxDemoStageVisualArchetype[];
+}
+
+// @public (undocumented)
+export const mdxDemoStageContract: {
+    slots: readonly ["mdx-demo-stage"];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export type MdxDemoStageSlot = (typeof mdxDemoStageSlots)[number];
+
+// @public (undocumented)
+export const mdxDemoStageSlots: readonly ["mdx-demo-stage"];
+
+// @public (undocumented)
+export type MdxDemoStageVisualArchetype = (typeof mdxDemoStageVisualArchetypes)[number];
+
+// @public (undocumented)
+export const mdxDemoStageVisualArchetypes: readonly [];
+
+// @public (undocumented)
 export interface MdxFrameItemContract {
     // (undocumented)
     defaultTone: MdxFrameItemTone;

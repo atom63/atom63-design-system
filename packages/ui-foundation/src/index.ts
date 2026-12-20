@@ -2077,3 +2077,13 @@ export type {
   MdxComparisonPairSlot,
   MdxComparisonPairVisualArchetype,
 } from './components/mdx-comparison-pair'
+export {
+  mdxDemoStageContract,
+  mdxDemoStageSlots,
+  mdxDemoStageVisualArchetypes,
+} from './components/mdx-demo-stage'
+export type {
+  MdxDemoStageContract,
+  MdxDemoStageSlot,
+  MdxDemoStageVisualArchetype,
+} from './components/mdx-demo-stage'

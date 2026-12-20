@@ -164,7 +164,7 @@ export function DemoConfigPanel({
         pressed={isOpen}
         size="sm"
       >
-        <SlidersHorizontal aria-hidden="true" className="size-3.5" />
+        <SlidersHorizontal aria-hidden="true" />
         {label}
       </Toggle>
       {isOpen && !isMobile ? (
@@ -194,11 +194,6 @@ export function DemoConfigPanel({
           )}
           showCloseButton={false}
           side="bottom"
-          style={{
-            backgroundColor: 'var(--a63-surface-overlay)',
-            backgroundImage: 'none',
-            boxShadow: 'none',
-          }}
           variant="default"
         >
           <SheetHeader className="sr-only">

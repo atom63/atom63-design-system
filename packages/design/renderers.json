@@ -502,6 +502,10 @@
         "mdx-comparison-pair": {
           "file": "packages/styles/src/recipe-cells/mdx-comparison-pair.browser.test.ts",
           "name": "MdxComparisonPair golden cells match Chromium"
+        },
+        "mdx-demo-stage": {
+          "file": "packages/styles/src/recipe-cells/mdx-demo-stage.browser.test.ts",
+          "name": "MdxDemoStage golden cells match Chromium"
         }
       },
       "transitions": {

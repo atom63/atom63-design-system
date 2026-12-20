@@ -1,0 +1,18 @@
+{
+  "$comment": "How the web renderer draws DemoStage's recipe (packages/design/components/mdx-demo-stage/recipe.json). The header and the stage are scoped to the block, so they outrank the Frame header's and panel's own one-class rules whatever order the sheets load in; the header's end and the controls panel stand alone at one class; the controls sheet is the panel's two classes, so it outranks the Sheet's own surface. `pnpm generate:design` reads it to write demo-stage.css.",
+  "recipe": "packages/design/components/mdx-demo-stage/recipe.json",
+  "native": "demo-stage.native.css",
+  "output": "demo-stage.css",
+  "root": ".demo-stage",
+  "slotPrefix": "--mdx-demo-stage-",
+  "parts": {
+    "root": "",
+    "header": { "at": ".demo-stage .mdx-demo-stage-header" },
+    "header-end": { "at": ".mdx-demo-stage-header-end" },
+    "stage": { "at": ".demo-stage .mdx-demo-stage" },
+    "config-panel": { "at": ".mdx-demo-config-panel" },
+    "config-sheet": { "at": ".mdx-demo-config-panel.mdx-demo-config-panel--sheet" }
+  },
+  "axes": {},
+  "states": {}
+}

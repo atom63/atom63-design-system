@@ -2624,6 +2624,17 @@
       "tokenSlots": [],
       "visualArchetypes": []
     },
+    "mdx-demo-stage": {
+      "source": "packages/ui-foundation/contracts/components/mdx-demo-stage.json",
+      "exportName": "mdxDemoStageContract",
+      "maturity": "stable",
+      "description": "An MDX demo stage: a wide framed panel with an accent wash, optional header chrome and a controls panel.",
+      "axes": [],
+      "slots": ["mdx-demo-stage"],
+      "states": [],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
     "mdx-frame-item": {
       "source": "packages/ui-foundation/contracts/components/mdx-frame-item.json",
       "exportName": "mdxFrameItemContract",
