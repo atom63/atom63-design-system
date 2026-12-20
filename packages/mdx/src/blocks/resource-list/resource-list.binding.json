@@ -1,0 +1,36 @@
+{
+  "$comment": "How the web renderer draws MdxResourceList's recipe (packages/design/components/mdx-resource-list/recipe.json) on the MDX frame it composes. Each part stands alone at its class, the weight of the rules and utilities it replaces; the hairline is the item's ::before after the first, and the arrow follows the hover of its row. `pnpm generate:design` reads it to write resource-list.css.",
+  "recipe": "packages/design/components/mdx-resource-list/recipe.json",
+  "native": "resource-list.native.css",
+  "output": "resource-list.css",
+  "root": ".resource-list",
+  "slotPrefix": "--mdx-resource-list-",
+  "parts": {
+    "root": "",
+    "frame": { "at": ".mdx-resource-list-frame" },
+    "panel": { "at": ".mdx-resource-list-panel" },
+    "list": { "at": ".mdx-resource-list-grid" },
+    "item": { "at": ".mdx-resource-item" },
+    "divider": { "at": ".mdx-resource-item:not(:first-child)::before" },
+    "row": { "at": ".mdx-resource-row" },
+    "favicon": { "at": ".mdx-resource-favicon" },
+    "favicon-fallback": { "at": ".mdx-resource-favicon-fallback" },
+    "text": { "at": ".mdx-resource-text" },
+    "title-line": { "at": ".mdx-resource-title-line" },
+    "name": { "at": ".mdx-resource-name" },
+    "arrow": { "at": ".mdx-resource-arrow" },
+    "note": { "at": ".mdx-resource-note" }
+  },
+  "axes": {},
+  "states": {
+    "hover": [
+      { "part": "row", "selectors": [":hover"], "media": "(hover: hover)" },
+      {
+        "part": "arrow",
+        "selectors": [":is(.mdx-resource-row:hover *)"],
+        "media": "(hover: hover)"
+      }
+    ],
+    "focus-visible": [{ "part": "row", "selectors": [":focus-visible"] }]
+  }
+}

@@ -360,6 +360,11 @@
     "when": "Use it once or twice in an article for the idea to remember; for a warning or a note, use Callout.",
     "related": ["mdx-callout", "frame"]
   },
+  "mdx-resource-list": {
+    "summary": "ResourceList is an MDX block that lists external links, each a row with a favicon, a name, an optional note and the domain.",
+    "when": "Use it at the end of an article or a doc page for further reading; for a single link, write a link in the prose.",
+    "related": ["frame", "item"]
+  },
   "mdx-sequence": {
     "summary": "MdxSequence is the ordered list Steps and Timeline share: a spine runs from each item marker down to the next, beside a title and its text.",
     "when": "It is internal to the MDX blocks that set items in order (Steps, Timeline). Use those blocks.",

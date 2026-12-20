@@ -51,9 +51,10 @@ function ResourceRow({ item }: { item: ResourceItem }) {
   }, [])
 
   return (
-    <li className="mdx-resource-item min-w-0">
+    <li className="mdx-resource-item">
       <a
-        className="group/resource mdx-resource-row grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-center gap-3 no-underline transition-[background-color,color,box-shadow]"
+        className="mdx-resource-row"
+        data-slot="mdx-resource-list-row"
         href={item.url}
         rel="noopener noreferrer"
         target="_blank"
@@ -61,7 +62,7 @@ function ResourceRow({ item }: { item: ResourceItem }) {
         {favicon ? (
           <img
             alt=""
-            className="mdx-resource-favicon shrink-0"
+            className="mdx-resource-favicon"
             height={20}
             loading="lazy"
             ref={faviconRef}
@@ -69,16 +70,14 @@ function ResourceRow({ item }: { item: ResourceItem }) {
             width={20}
           />
         ) : (
-          <span className="mdx-resource-favicon-fallback shrink-0" />
+          <span className="mdx-resource-favicon-fallback" />
         )}
-        <span className="min-w-0">
-          <span className="mdx-resource-title-line flex min-w-0 items-center gap-1.5">
-            <span className="mdx-resource-name truncate text-sm leading-snug font-medium">
-              {item.name}
-            </span>
-            <ArrowUpRight className="mdx-resource-arrow size-3.5 shrink-0" />
+        <span className="mdx-resource-text">
+          <span className="mdx-resource-title-line">
+            <span className="mdx-resource-name">{item.name}</span>
+            <ArrowUpRight className="mdx-resource-arrow" />
           </span>
-          <span className="mdx-resource-note truncate text-xs">
+          <span className="mdx-resource-note">
             {item.note ? `${item.note} · ${hostname}` : hostname}
           </span>
         </span>
@@ -105,7 +104,7 @@ export function ResourceList({ items, className }: ResourceListProps) {
       spacing="block"
       width="wide"
     >
-      <MdxFramePanel className="mdx-resource-list-panel overflow-hidden p-0">
+      <MdxFramePanel className="mdx-resource-list-panel">
         <ul className="mdx-resource-list-grid">
           {items.map(item => (
             <ResourceRow item={item} key={item.url} />

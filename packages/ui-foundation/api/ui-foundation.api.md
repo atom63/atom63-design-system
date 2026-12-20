@@ -4525,6 +4525,41 @@ export type MdxKeyIdeaVisualArchetype = (typeof mdxKeyIdeaVisualArchetypes)[numb
 export const mdxKeyIdeaVisualArchetypes: readonly [];
 
 // @public (undocumented)
+export interface MdxResourceListContract {
+    // (undocumented)
+    slots: readonly MdxResourceListSlot[];
+    // (undocumented)
+    states: readonly MdxResourceListState[];
+    // (undocumented)
+    visualArchetypes: readonly MdxResourceListVisualArchetype[];
+}
+
+// @public (undocumented)
+export const mdxResourceListContract: {
+    states: readonly ["rest", "hover", "focus-visible"];
+    slots: readonly ["mdx-resource-list-row"];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export type MdxResourceListSlot = (typeof mdxResourceListSlots)[number];
+
+// @public (undocumented)
+export const mdxResourceListSlots: readonly ["mdx-resource-list-row"];
+
+// @public (undocumented)
+export type MdxResourceListState = (typeof mdxResourceListStates)[number];
+
+// @public (undocumented)
+export const mdxResourceListStates: readonly ["rest", "hover", "focus-visible"];
+
+// @public (undocumented)
+export type MdxResourceListVisualArchetype = (typeof mdxResourceListVisualArchetypes)[number];
+
+// @public (undocumented)
+export const mdxResourceListVisualArchetypes: readonly [];
+
+// @public (undocumented)
 export interface MdxSequenceContract {
     // (undocumented)
     slots: readonly MdxSequenceSlot[];

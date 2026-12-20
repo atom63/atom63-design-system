@@ -470,6 +470,10 @@
         "mdx-key-idea": {
           "file": "packages/styles/src/recipe-cells/mdx-key-idea.browser.test.ts",
           "name": "MdxKeyIdea golden cells match Chromium"
+        },
+        "mdx-resource-list": {
+          "file": "packages/styles/src/recipe-cells/mdx-resource-list.browser.test.ts",
+          "name": "MdxResourceList golden cells match Chromium"
         }
       },
       "transitions": {

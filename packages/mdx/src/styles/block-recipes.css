@@ -14,7 +14,7 @@
 @import '../blocks/mermaid-diagram/mermaid-diagram.css';
 @import '../blocks/page-meta/page-meta.css';
 @import '../blocks/page-table-of-contents/page-table-of-contents.css';
-@import '../blocks/resource-list/resource-list.css';
+@import '../blocks/resource-list/resource-list.css' layer(components);
 @import '../blocks/scroll-stage/scroll-stage.css';
 @import '../blocks/stat-card/stat-card.css' layer(components);
 @import '../blocks/steps/steps.css' layer(components);
