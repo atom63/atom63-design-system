@@ -31,7 +31,8 @@
 }
 
 /* Opting out of the prose. A live example's own wrapper, and any skipped element that is not a
-   block, a callout, page metadata or media, drops the prose margins; a skipped element's links
+   block, a callout, page metadata or media, drops the prose's block rhythm (its inline margins
+   stay, so the narrow column and the width hooks still place it); a skipped element's links
    drop the prose underline; and a foundation preview's paragraphs keep the type the preview gives
    them. These outrank a caller's utilities on purpose: they undo the article, not the caller. */
 .mdx .example-container .not-mdx,
@@ -39,7 +40,7 @@
   .not-mdx:not(.example-container):not(.callout):not(.mdx-block):not(.mdx-page-meta):not(
     .mdx-page-nav
   ):not([data-media]) {
-  margin: 0 !important;
+  margin-block: 0 !important;
 }
 
 .mdx .not-mdx > a {
@@ -54,11 +55,18 @@
 
 /* ── Recipe: packages/design/components/mdx-prose/recipe.json ── */
 
-/* The article: primary text, with its text and wide measures. */
+/* The article: primary text, with its text and wide measures; it may shrink below its content, and a long word breaks anywhere rather than widen it. */
 .mdx {
   --mdx-measure: 42rem;
   --mdx-measure-wide: 72rem;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   color: var(--a63-text-primary);
+}
+
+/* Nothing directly in the article is wider than it. */
+.mdx > * {
+  max-inline-size: 100%;
 }
 
 /* Body text (paragraphs and list items): secondary at the base size with a relaxed leading. */
@@ -765,18 +773,30 @@
   }
 }
 
-/* Narrow and docs: a block that asks for the text column sits in it. */
-.mdx.mdx-narrow > [data-mdx-width='column'],
-.mdx.mdx-docs > [data-mdx-width='column'] {
+/* Narrow: a block that asks for the text column sits in the centred column. */
+.mdx.mdx-narrow > [data-mdx-width='column'] {
   margin-inline: auto;
   inline-size: 100%;
   max-inline-size: var(--mdx-measure);
 }
 
-/* Narrow and docs: a block that asks for the wide column sits in it. */
-.mdx.mdx-narrow > [data-mdx-width='wide'],
-.mdx.mdx-docs > [data-mdx-width='wide'] {
+/* Docs: a block that asks for the text column takes its measure from the inline start, where the reference prose starts. */
+.mdx.mdx-docs > [data-mdx-width='column'] {
+  margin-inline: 0;
+  inline-size: 100%;
+  max-inline-size: var(--mdx-measure);
+}
+
+/* Narrow: a block that asks for the wide column sits in the centred wide column. */
+.mdx.mdx-narrow > [data-mdx-width='wide'] {
   margin-inline: auto;
+  inline-size: 100%;
+  max-inline-size: var(--mdx-measure-wide);
+}
+
+/* Docs: a block that asks for the wide column takes its measure from the inline start. */
+.mdx.mdx-docs > [data-mdx-width='wide'] {
+  margin-inline: 0;
   inline-size: 100%;
   max-inline-size: var(--mdx-measure-wide);
 }
@@ -946,9 +966,8 @@
   margin-block: calc(var(--a63-space-unit) * 7);
 }
 
-/* Docs: a hero sits eight units from its neighbours, its title and lead space-3 apart. */
+/* Docs: a hero sets its title and lead space-3 apart (it opts out of the prose, so its own block margins are the caller's). */
 .mdx.mdx-docs > header.not-mdx {
-  margin-block: calc(var(--a63-space-unit) * 8);
   gap: var(--a63-space-3);
 }
 

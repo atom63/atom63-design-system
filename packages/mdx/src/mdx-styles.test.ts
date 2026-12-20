@@ -68,10 +68,22 @@ describe('mdxStyles', () => {
   })
 
   it('supports explicit column, wide, and bleed width intent in the narrow and docs variants', () => {
-    for (const part of ['width-column', 'width-wide', 'width-bleed']) {
-      const rule = proseRecipe.rules.find(r => r.part === part)
-      expect(rule?.when).toEqual({ variant: ['narrow', 'docs'] })
+    // Narrow centres the columns on its centred text; docs starts them where its prose starts.
+    const placement = (part: string, variant: string): unknown => {
+      const rule = proseRecipe.rules.find(r => {
+        const when = (r as { when?: { variant?: string | string[] } }).when?.variant
+        return (
+          r.part === part && (when === variant || (Array.isArray(when) && when.includes(variant)))
+        )
+      })
+      return (rule?.properties as Record<string, unknown> | undefined)?.['margin-inline']
     }
+    for (const part of ['width-column', 'width-wide']) {
+      expect(placement(part, 'narrow')).toEqual({ keyword: 'auto' })
+      expect(placement(part, 'docs')).toBe(0)
+    }
+    expect(placement('width-bleed', 'narrow')).toBe(0)
+    expect(placement('width-bleed', 'docs')).toBe(0)
   })
 
   it('keeps the two figcaption paths in sync', () => {

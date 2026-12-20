@@ -8,7 +8,7 @@
   },
   "rules": [
     {
-      "description": "The article: primary text, with its text and wide measures.",
+      "description": "The article: primary text, with its text and wide measures; it may shrink below its content, and a long word breaks anywhere rather than widen it.",
       "when": {},
       "slots": {
         "measure": {
@@ -19,8 +19,22 @@
         }
       },
       "properties": {
+        "min-inline-size": 0,
+        "overflow-wrap": {
+          "keyword": "anywhere"
+        },
         "color": {
           "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "Nothing directly in the article is wider than it.",
+      "part": "child",
+      "when": {},
+      "properties": {
+        "max-inline-size": {
+          "dim": [100, "%"]
         }
       }
     },
@@ -1936,10 +1950,10 @@
       }
     },
     {
-      "description": "Narrow and docs: a block that asks for the text column sits in it.",
+      "description": "Narrow: a block that asks for the text column sits in the centred column.",
       "part": "width-column",
       "when": {
-        "variant": ["narrow", "docs"]
+        "variant": "narrow"
       },
       "properties": {
         "margin-inline": {
@@ -1954,15 +1968,47 @@
       }
     },
     {
-      "description": "Narrow and docs: a block that asks for the wide column sits in it.",
+      "description": "Docs: a block that asks for the text column takes its measure from the inline start, where the reference prose starts.",
+      "part": "width-column",
+      "when": {
+        "variant": "docs"
+      },
+      "properties": {
+        "margin-inline": 0,
+        "inline-size": {
+          "dim": [100, "%"]
+        },
+        "max-inline-size": {
+          "var": "--mdx-measure"
+        }
+      }
+    },
+    {
+      "description": "Narrow: a block that asks for the wide column sits in the centred wide column.",
       "part": "width-wide",
       "when": {
-        "variant": ["narrow", "docs"]
+        "variant": "narrow"
       },
       "properties": {
         "margin-inline": {
           "keyword": "auto"
         },
+        "inline-size": {
+          "dim": [100, "%"]
+        },
+        "max-inline-size": {
+          "var": "--mdx-measure-wide"
+        }
+      }
+    },
+    {
+      "description": "Docs: a block that asks for the wide column takes its measure from the inline start.",
+      "part": "width-wide",
+      "when": {
+        "variant": "docs"
+      },
+      "properties": {
+        "margin-inline": 0,
         "inline-size": {
           "dim": [100, "%"]
         },
@@ -2403,23 +2449,12 @@
       }
     },
     {
-      "description": "Docs: a hero sits eight units from its neighbours, its title and lead space-3 apart.",
+      "description": "Docs: a hero sets its title and lead space-3 apart (it opts out of the prose, so its own block margins are the caller's).",
       "part": "docs-hero",
       "when": {
         "variant": "docs"
       },
       "properties": {
-        "margin-block": {
-          "calc": {
-            "op": "*",
-            "args": [
-              {
-                "var": "--a63-space-unit"
-              },
-              8
-            ]
-          }
-        },
         "gap": {
           "var": "--a63-space-3"
         }

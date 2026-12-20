@@ -19,8 +19,8 @@ import { TabsList } from '@atom63/ui-react';
 import { TabsPanel } from '@atom63/ui-react';
 import { TabsTab } from '@atom63/ui-react';
 
-// @public (undocumented)
-export const articleNarrowProse: string;
+// @public
+export const articleNarrowProse = "mdx-narrow";
 
 // @public
 export const blockMdxComponents: {
@@ -83,7 +83,7 @@ export function ComparisonProvider(input: {
 
 // @public
 export const docMdxStyles: {
-    readonly root: string;
+    readonly root: "ds-doc mdx-docs max-w-none";
 };
 
 // @public

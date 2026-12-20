@@ -12,6 +12,10 @@
       "role": "The article root that sets the text colour and the measures.",
       "presence": "always"
     },
+    "child": {
+      "role": "Anything directly in the article.",
+      "presence": "optional"
+    },
     "body": {
       "role": "Body text: a paragraph or a list item.",
       "presence": "optional"

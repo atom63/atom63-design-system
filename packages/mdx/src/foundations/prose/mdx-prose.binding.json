@@ -1,12 +1,14 @@
 {
   "$comment": "How the web renderer draws the MDX prose recipe (packages/design/components/mdx-prose/recipe.json). The root is the article (`.mdx`, mdxStyles.root); every other part is the class hook the MDX components map puts on the element it renders (mdxStyles.headings, .text, .content and .spacing), standing alone at the weight of the utilities and base.css rule it replaces, so a block's own rules for the prose inside it and a caller's className still win. The variant is a class on the article (`mdx-narrow`, `mdx-docs`; the article needs none), and a variant's rules reach the article's direct children and descendants from it, at the weight of the arbitrary-variant utilities they replace and above the one-class hooks. `pnpm generate:design` reads it to write mdx-prose.css.",
   "recipe": "packages/design/components/mdx-prose/recipe.json",
+  "source": "../../mdx-provider.tsx",
   "native": "mdx-prose.native.css",
   "output": "mdx-prose.css",
   "root": ".mdx",
   "slotPrefix": "--mdx-",
   "parts": {
     "root": "",
+    "child": " > *",
     "body": {
       "at": ".mdx-body"
     },

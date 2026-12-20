@@ -5194,16 +5194,24 @@ export const mdxPageTocVisualArchetypes: readonly [];
 
 // @public (undocumented)
 export interface MdxProseContract {
+    // Warning: (ae-forgotten-export) The symbol "MdxProseVariant" needs to be exported by the entry point index.d.ts
+    //
+    // (undocumented)
+    defaultVariant: MdxProseVariant;
     // (undocumented)
     slots: readonly MdxProseSlot[];
     // (undocumented)
     states: readonly MdxProseState[];
+    // (undocumented)
+    variants: readonly MdxProseVariant[];
     // (undocumented)
     visualArchetypes: readonly MdxProseVisualArchetype[];
 }
 
 // @public (undocumented)
 export const mdxProseContract: {
+    defaultVariant: "article";
+    variants: readonly ["article", "narrow", "docs"];
     states: readonly ["hover", "rest"];
     slots: readonly ["mdx"];
     visualArchetypes: readonly [];

@@ -71,8 +71,13 @@
     "article/rest": {
       "root": {
         "property:color": ["oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.3557 0.1366 259.18)","oklch(0.695 0.121 259.18)"],
+        "property:min-inline-size": "0",
+        "property:overflow-wrap": "anywhere",
         "slot:measure": "672px",
         "slot:measure-wide": "1152px"
+      },
+      "child": {
+        "property:max-inline-size": "100%"
       },
       "body": {
         "property:color": ["oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.2642 0.1014 259.18)","oklch(0.7758 0.0564 246.45)"],
@@ -499,11 +504,11 @@
     "docs/rest": {
       "width-column": {
         "property:inline-size": "100%",
-        "property:margin-inline": "auto"
+        "property:margin-inline": "0"
       },
       "width-wide": {
         "property:inline-size": "100%",
-        "property:margin-inline": "auto"
+        "property:margin-inline": "0"
       },
       "width-bleed": {
         "property:inline-size": "100%",
@@ -602,8 +607,7 @@
         "property:margin-block": "28px"
       },
       "docs-hero": {
-        "property:gap": "12px",
-        "property:margin-block": "32px"
+        "property:gap": "12px"
       },
       "docs-hero-title": {
         "property:font-size": "23px",
