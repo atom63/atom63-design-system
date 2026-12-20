@@ -4,6 +4,31 @@ The kit's source is its own repository. A repo that uses it keeps a copy in
 `docs/harness/` and updates it with `git subtree pull` (README, "Getting and updating the kit"). `VERSION` holds the
 number below.
 
+## 4.27 (2026-12-20)
+
+- `bin/run-agreement` (Node): how often the user's answer to an inbox card was the lead's draft, by kind of card
+  (merge, pick, reflect, other), from the `log:` lines the panel and the lead already write. Reads one inbox, a repo
+  or a folder of repos; lists the cards answered otherwise. On the five atom63 repos (79 cards, 2026-12-20): 42
+  answered, 40 as drafted, 2 with words added, none different; 22 resolved with no answer logged and 15 with no
+  draft, which it can't count. Tests: `tests/agreement.test.mjs`.
+- `HARNESS_ACT_THEN_REPORT`: kinds of card (`merge`, `pick`) the user moved to "act, then report" on that count. The
+  lead lands a rendered change, or builds its recommended option, and asks "keep or revert / switch?" after, with
+  the same images. Empty by default. README "Act, then report", lead skill §4 step 7 and §6 step 1.
+- Doctor: a waiting card with no draft is a PROBLEM (`run-agreement --lint`); 15 of atom63-vite's cards had none.
+  The lead skill says a report that needs nothing is a chat line, not a card.
+- Lead skill §6 Close starts with the count: the table goes in the run record, and a kind crossing 90% over 10
+  answered cards (or falling under it) becomes a proposal card.
+- The 90% gate also needs a blind check: the user saw the draft, so the share is anchored. Before proposing a kind,
+  the lead backtests it with atom63/harness `decision-shadow-run` on `HARNESS_DECISIONS` (an agent predicts the
+  user's past answers without seeing them) and proposes only kinds that hold up there too. On the atom63 design
+  system the drafts matched 42 of 42 answers while the blind prediction agreed 66–72%.
+
+## 4.26 (2026-12-20)
+
+- `bin/run-canvas`: at close the lead can write the run record as a JSON Canvas board (a title card and one card
+  per `## ` section) into `HARNESS_CANVAS_DIR`, e.g. a vault project folder, so a person switching back sees the
+  run's shape at a glance. Off by default; needs Node. Test: `tests/run-canvas.test.sh`.
+
 ## 4.25 (2026-12-11)
 
 - Inbox panel reads a card's images on this computer with `exec` (`base64`), as it already did on other machines.
