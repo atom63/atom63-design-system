@@ -183,10 +183,17 @@ test('a class map a component spreads into its classes is read too', () => {
   column: 'mx-auto w-full max-w-[var(--mdx-measure,42rem)]',
 }
 export const articleNarrowProse = 'mdx-narrow md:text-lg'
-const mdxStyles = { root: 'mdx', heading: 'mdx-h2' }`
+const mdxStyles = { root: 'mdx', heading: 'mdx-h2' }
+const config = { display: { titleClass: 'font-semibold text-5xl', level: 1 } }
+type Config = { titleClass: string }`
   assert.deepEqual(
     utilityLooks(source).map(({ match, line }) => `${line} ${match}`),
-    ['2 max-w-[var(--mdx-measure,42rem)]', '4 md:text-lg']
+    [
+      '2 max-w-[var(--mdx-measure,42rem)]',
+      '4 md:text-lg',
+      '6 font-semibold',
+      '6 text-5xl',
+    ]
   )
 })
 

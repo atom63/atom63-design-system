@@ -266,12 +266,12 @@ function spanAt(text, open) {
 
 const STRING = /(['"`])((?:\\.|(?!\1)[^\\])*)\1/g
 /**
- * Where a component writes classes: a className, a class helper call, a *Class constant, or a
- * class map (`mdxStyles = { … }`, `docMdxStyles`, `articleNarrowProse`), an object or string a
+ * Where a component writes classes: a className, a class helper call, a *Class constant or
+ * object key (`titleClass: '…'`), or a class map (`mdxStyles = { … }`, `docMdxStyles`, `articleNarrowProse`), an object or string a
  * component spreads into its class names.
  */
 const CLASS_SITE =
-  /\bclassName=(?=["'{])|\b(?:cn|clsx|cx|twMerge|cva|tv)\(|\b\w*(?:Class|CLASS|Classes|CLASSES|ClassName|Styles|STYLES|Prose)\s*(?::[^=]*)?=\s*(?=["'`{(\[])/g
+  /\bclassName=(?=["'{])|\b(?:cn|clsx|cx|twMerge|cva|tv)\(|\b\w*(?:Class|CLASS|Classes|CLASSES|ClassName|Styles|STYLES|Prose)\s*(?::[^=\n'"`]*)?=\s*(?=["'`{(\[])|\b\w*(?:Class|ClassName)\s*:\s*(?=["'`])/g
 
 /**
  * Every look a component module writes as Tailwind utility classes rather than drawing from a
