@@ -3706,6 +3706,126 @@ const COMPONENTS = {
     },
   },
 
+  'inform-banner': {
+    contract: 'packages/ui-foundation/contracts/components/inform-banner.json',
+    /** The inform package's stylesheet, which ui-react's recipes do not hold. */
+    stylesheets: ['packages/inform/src/styles.css'],
+    markup({ severity, title, actions, dismiss }) {
+      // The border class is what the banner set before its recipe; the recipe reads data-severity.
+      return `<div class="a63-InformBanner a63-Inform-border-${severity}" data-severity="${severity}" data-slot="inform-banner" role="status"><span class="a63-Inform-slot a63-InformIconSlot" data-slot="inform-icon"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"></circle></svg></span><div class="a63-Inform-content">${title ? `<p class="a63-Inform-title a63-Inform-text-${severity}">Update ready</p>` : ''}<p class="a63-Inform-body">A new version is ready to install.</p>${actions ? '<div class="a63-InformActions"><button type="button" class="a63-Button">Reload</button></div>' : ''}</div>${dismiss ? '<button type="button" class="a63-Inform-slot a63-InformDismissButton" aria-label="Dismiss">×</button>' : ''}</div>`
+    },
+    parts: [
+      ['.a63-InformBanner', null],
+      ['.a63-InformIconSlot', null],
+      ['.a63-Inform-content', null],
+      ['.a63-Inform-title', null],
+      ['.a63-Inform-body', null],
+      ['.a63-InformActions', null],
+      ['.a63-InformDismissButton', null],
+    ],
+    forced: { hover: ['hover'], 'focus-visible': ['focus', 'focus-visible'] },
+    target: '.a63-InformDismissButton',
+    /** Every severity, with and without a title, actions and the dismiss control (at rest, hovered and focused); in every look. */
+    cases(lists) {
+      const list = []
+      for (const severity of lists.severities)
+        for (const title of [false, true])
+          for (const actions of [false, true])
+            for (const state of ['rest', 'hover', 'focus-visible'])
+              list.push({ severity, title, actions, dismiss: true, state })
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      return out
+    },
+  },
+  'inform-corner-flyout': {
+    contract: 'packages/ui-foundation/contracts/components/inform-corner-flyout.json',
+    stylesheets: ['packages/inform/src/styles.css'],
+    markup({ severity, phase, thumb }) {
+      const state = phase === 'rest' ? 'entering' : 'entered'
+      const lead = thumb
+        ? '<span class="a63-InformThumbnail" data-slot="inform-thumbnail"><img alt=""></span>'
+        : '<span class="a63-Inform-slot a63-InformIconSlot" data-slot="inform-icon"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"></circle></svg></span>'
+      return `<div data-slot="inform-flyout-stack" class="a63-InformFlyoutStack" data-placement="bottom-right" style="position:relative"><div class="a63-InformFlyoutStack-item" data-slot="inform-flyout-item"><div class="a63-InformCornerFlyout" data-severity="${severity}" data-state="${state}"${phase === 'leaving' ? ' data-leaving=""' : ''} role="status"><div class="a63-Inform-row">${lead}<div class="a63-Inform-content"><p class="a63-Inform-title a63-Inform-text-${severity}">Update ready</p><p class="a63-Inform-body">A new version is ready.</p><div class="a63-InformActions"><button type="button" class="a63-Button">Reload</button></div></div><button type="button" class="a63-Inform-slot a63-InformDismissButton" aria-label="Dismiss">×</button></div></div></div></div>`
+    },
+    parts: [
+      ['.a63-InformFlyoutStack', null],
+      ['.a63-InformFlyoutStack-item', null],
+      ['.a63-InformCornerFlyout', null],
+      ['.a63-InformThumbnail', null],
+      ['.a63-Inform-title', null],
+      ['.a63-InformActions', null],
+    ],
+    forced: {},
+    /** Every severity, entering, entered and leaving, with a glyph or a thumbnail; under reduced motion too; in every look. */
+    cases(lists) {
+      const list = []
+      for (const severity of lists.severities)
+        for (const phase of ['rest', 'entered', 'leaving'])
+          for (const thumb of [false, true])
+            for (const media of [null, 'reduced-motion'])
+              list.push({ severity, phase, thumb, state: 'rest', ...(media ? { media } : {}) })
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      return out
+    },
+  },
+  'inform-spotlight': {
+    contract: 'packages/ui-foundation/contracts/components/inform-spotlight.json',
+    stylesheets: ['packages/inform/src/styles.css'],
+    markup({ severity }) {
+      return `<div style="position:relative;block-size:220px;transform:translateZ(0)"><div class="a63-InformSpotlight" style="position:absolute"><div class="a63-InformSpotlight-cutout" style="top:20px;left:20px;width:80px;height:32px"></div><div class="a63-InformSpotlight-bubble" data-severity="${severity}" role="dialog" tabindex="-1" data-target="" style="top:64px;left:20px"><div class="a63-Inform-row"><span class="a63-Inform-slot a63-InformIconSlot" data-slot="inform-icon"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"></circle></svg></span><div class="a63-Inform-content"><p class="a63-Inform-title a63-Inform-text-${severity}">New filter</p><p class="a63-Inform-body">Narrow the list by tag.</p><div class="a63-InformActions"><button type="button" class="a63-Button">Got it</button></div></div></div></div></div></div>`
+    },
+    parts: [
+      ['.a63-InformSpotlight', null],
+      ['.a63-InformSpotlight-cutout', null],
+      ['.a63-InformSpotlight-bubble', null],
+      ['.a63-Inform-title', null],
+      ['.a63-InformActions', null],
+    ],
+    forced: { 'focus-visible': ['focus', 'focus-visible'] },
+    target: '[data-target]',
+    /** Every severity, at rest and with keyboard focus on the bubble; under reduced motion too; in every look. */
+    cases(lists) {
+      const list = []
+      for (const severity of lists.severities)
+        for (const state of ['rest', 'focus-visible'])
+          for (const media of [null, 'reduced-motion'])
+            list.push({ severity, state, ...(media ? { media } : {}) })
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      return out
+    },
+  },
+  'inform-dialog': {
+    contract: 'packages/ui-foundation/contracts/components/inform-dialog.json',
+    stylesheets: ['packages/inform/src/styles.css'],
+    markup({ severity, plate }) {
+      return `<div class="a63-Dialog-popup a63-InformDialog" data-slot="dialog-popup" data-severity="${severity}" role="dialog" style="position:relative;inset:auto;transform:none;opacity:1"><div class="a63-Dialog-header" data-slot="dialog-header">${plate ? '<div class="a63-InformMedia" data-slot="inform-media"><img alt=""></div>' : ''}<div class="a63-InformDialog-row"><span class="a63-Inform-slot a63-InformIconSlot" data-slot="inform-icon"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"></circle></svg></span><div class="a63-InformDialog-text"><h2 class="a63-Dialog-title a63-Inform-text-${severity}" data-slot="dialog-title">Update ready</h2><p class="a63-Dialog-description" data-slot="dialog-description">Reload to finish installing.</p></div></div></div></div>`
+    },
+    parts: [
+      ['.a63-InformDialog', null],
+      ['.a63-InformMedia', null],
+      ['.a63-InformDialog-row', null],
+      ['.a63-InformDialog-text', null],
+      ['.a63-Dialog-title', null],
+      ['.a63-Dialog-description', null],
+    ],
+    forced: {},
+    /** Every severity, with and without a media plate; in every look. */
+    cases(lists) {
+      const list = []
+      for (const severity of lists.severities)
+        for (const plate of [false, true]) list.push({ severity, plate, state: 'rest' })
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
+      return out
+    },
+  },
   marquee: {
     contract: 'packages/ui-foundation/contracts/components/marquee.json',
     markup({ orientation, paused, pauseOnHover, toggle }) {
@@ -4715,6 +4835,7 @@ function page(root, component, cases) {
 @import url('${fileUrl('packages/styles/src/index.css')}');
 @import url('${fileUrl('packages/ui-react/src/styles/reset.css')}');
 @import url('${fileUrl('packages/ui-react/src/styles/recipes.css')}');
+${(component.stylesheets ?? []).map(file => `@import url('${fileUrl(file)}');`).join('\n')}
 *, *::before, *::after { transition-duration: 0s !important; transition-delay: 0s !important; animation-play-state: paused !important; }
 </style></head><body>${rows.join('\n')}</body></html>`
 }

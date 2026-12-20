@@ -2124,6 +2124,96 @@
       "tokenSlots": [],
       "visualArchetypes": ["overlay", "surface", "trigger"]
     },
+    "inform-banner": {
+      "source": "packages/ui-foundation/contracts/components/inform-banner.json",
+      "exportName": "informBannerContract",
+      "maturity": "stable",
+      "description": "The in-flow surface of @atom63/inform: a bordered row whose edge takes the severity's colour, info staying neutral.",
+      "axes": [
+        { "name": "severities", "values": ["info", "success", "warning", "error"] },
+        {
+          "name": "severitys",
+          "values": ["info", "success", "warning", "error"],
+          "default": "info"
+        }
+      ],
+      "slots": ["inform-banner", "inform-icon"],
+      "states": [],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
+    "inform-corner-flyout": {
+      "source": "packages/ui-foundation/contracts/components/inform-corner-flyout.json",
+      "exportName": "informCornerFlyoutContract",
+      "maturity": "stable",
+      "description": "The persistent corner surface of @atom63/inform: a card on the overlay surface, stacked in one corner.",
+      "axes": [
+        { "name": "severities", "values": ["info", "success", "warning", "error"] },
+        {
+          "name": "severitys",
+          "values": ["info", "success", "warning", "error"],
+          "default": "info"
+        }
+      ],
+      "slots": ["inform-icon", "inform-thumbnail"],
+      "states": ["rest", "entered", "leaving"],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
+    "inform-dialog": {
+      "source": "packages/ui-foundation/contracts/components/inform-dialog.json",
+      "exportName": "informDialogContract",
+      "maturity": "stable",
+      "description": "The blocking surface of @atom63/inform: a Dialog that carries the message beside its glyph.",
+      "axes": [
+        { "name": "severities", "values": ["info", "success", "warning", "error"] },
+        {
+          "name": "severitys",
+          "values": ["info", "success", "warning", "error"],
+          "default": "info"
+        }
+      ],
+      "slots": ["inform-icon", "inform-media"],
+      "states": [],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
+    "inform-spotlight": {
+      "source": "packages/ui-foundation/contracts/components/inform-spotlight.json",
+      "exportName": "informSpotlightContract",
+      "maturity": "stable",
+      "description": "The guiding surface of @atom63/inform: a cutout in the scrim over an anchor and a bubble beside it.",
+      "axes": [
+        { "name": "severities", "values": ["info", "success", "warning", "error"] },
+        {
+          "name": "severitys",
+          "values": ["info", "success", "warning", "error"],
+          "default": "info"
+        }
+      ],
+      "slots": ["inform-icon"],
+      "states": ["rest", "focus-visible"],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
+    "inform": {
+      "source": "packages/ui-foundation/contracts/components/inform.json",
+      "exportName": "informContract",
+      "maturity": "stable",
+      "description": "The parts every @atom63/inform surface shares, and the tone its title takes from the surface's severity.",
+      "axes": [
+        { "name": "severities", "values": ["info", "success", "warning", "error"] },
+        {
+          "name": "severitys",
+          "values": ["info", "success", "warning", "error"],
+          "default": "info"
+        }
+      ],
+      "slots": ["inform-icon", "inform-thumbnail", "inform-media"],
+      "states": ["rest", "hover", "focus-visible"],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
     "input-otp": {
       "source": "packages/ui-foundation/contracts/components/input-otp.json",
       "exportName": "inputOTPContract",

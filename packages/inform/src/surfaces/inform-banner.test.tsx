@@ -149,7 +149,6 @@ describe('InformBanner', () => {
 
     const banner = screen.getByRole('status')
     expect(banner).toHaveAttribute('data-severity', 'error')
-    expect(banner).toHaveClass('a63-Inform-border-error')
   })
 
   it('gives each severity a distinct default glyph', () => {

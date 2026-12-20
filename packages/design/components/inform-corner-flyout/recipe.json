@@ -1,0 +1,84 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "inform-corner-flyout",
+  "description": "How InformCornerFlyout looks: a raised card on the overlay surface (the overlay border, radius, fill, gloss, texture, backdrop and shadow, as Popover and Dialog draw it), inset by space-4, its text primary. Actions sit space-2 below the body. The web renderer prints it as the rules of inform-corner-flyout.css; inform-corner-flyout.native.css holds the entrance and exit (the fade and the slide in from below and out toward the edge, still under reduced motion) and the stack that places the cards in a corner.",
+  "axes": [],
+  "rules": [
+    {
+      "description": "The card: the overlay surface, inset by space-4, in the primary text.",
+      "when": {},
+      "properties": {
+        "padding": {
+          "var": "--a63-space-4"
+        },
+        "border-width": {
+          "var": "--a63-overlay-border-width"
+        },
+        "border-style": {
+          "var": "--a63-overlay-border-style"
+        },
+        "border-color": {
+          "var": "--a63-border-subtle"
+        },
+        "border-radius": {
+          "var": "--a63-overlay-radius",
+          "fallback": {
+            "var": "--radius-2xl"
+          }
+        },
+        "background-color": {
+          "var": "--a63-surface-overlay"
+        },
+        "background-image": {
+          "list": [
+            {
+              "var": "--a63-overlay-gloss"
+            },
+            {
+              "var": "--a63-overlay-texture-image"
+            }
+          ]
+        },
+        "background-blend-mode": {
+          "list": [
+            {
+              "keyword": "normal"
+            },
+            {
+              "var": "--a63-overlay-texture-blend"
+            }
+          ]
+        },
+        "backdrop-filter": {
+          "var": "--a63-overlay-backdrop"
+        },
+        "box-shadow": {
+          "list": [
+            {
+              "var": "--a63-overlay-inner-shadow",
+              "fallback": {
+                "keyword": "none"
+              }
+            },
+            {
+              "var": "--a63-overlay-shadow"
+            }
+          ]
+        },
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "Actions sit space-2 below the body.",
+      "part": "actions",
+      "when": {},
+      "properties": {
+        "margin-block-start": {
+          "var": "--a63-space-2"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "inform",
+  "intent": "Give every inform surface the same parts: line-sized gutters for the glyph and the dismiss control, a text block whose title speaks in the severity's tone, an action strip and a media plate.",
+  "usage": {
+    "summary": "The parts @atom63/inform's surfaces share. The banner, corner flyout, dialog and spotlight compose them, so a notice reads the same wherever it appears.",
+    "when": "Reach for a surface (InformBanner, InformCornerFlyout, InformDialog, InformSpotlight); use the parts directly only to build a surface of your own.",
+    "related": ["inform-banner", "inform-corner-flyout", "inform-dialog", "inform-spotlight"]
+  },
+  "anatomy": {
+    "root": {
+      "role": "The surface that carries the severity: a banner, a corner flyout, a dialog popup or a spotlight bubble.",
+      "presence": "always"
+    },
+    "slot": {
+      "role": "A gutter slot, one line of the small type tall, so its content sits on the first line of text.",
+      "presence": "optional"
+    },
+    "icon": {
+      "role": "The leading glyph inside the icon slot.",
+      "presence": "optional"
+    },
+    "dismiss": {
+      "role": "The control that dismisses the notice, in a gutter slot with a 24px hit area.",
+      "presence": "optional"
+    },
+    "row": {
+      "role": "The row that lays the gutters beside the text block.",
+      "presence": "optional"
+    },
+    "content": {
+      "role": "The text block: the title, the body and the actions, stacked.",
+      "presence": "optional"
+    },
+    "title": {
+      "role": "The title, in the severity's tone.",
+      "presence": "optional"
+    },
+    "dialog-title": {
+      "role": "An inform dialog's title, the dialog's own, in the severity's tone.",
+      "presence": "optional"
+    },
+    "body": {
+      "role": "The message.",
+      "presence": "always"
+    },
+    "actions": {
+      "role": "The action buttons.",
+      "presence": "optional"
+    },
+    "thumbnail": {
+      "role": "A square image that stands in for the glyph on a corner flyout.",
+      "presence": "optional"
+    },
+    "media": {
+      "role": "A 16:9 image or video above a dialog's text.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["focus-visible", "hover", "rest"],
+    "values": {
+      "rest": {
+        "description": "The parts in the surface's severity.",
+        "drawn": "base",
+        "required": true
+      },
+      "hover": {
+        "description": "The pointer is over the dismiss control; it reaches the primary text.",
+        "drawn": "recipe"
+      },
+      "focus-visible": {
+        "description": "The dismiss control has keyboard focus, shown by the focus ring.",
+        "drawn": "recipe",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "dismiss": {
+      "description": "The dismiss control is a labelled button, reachable from the keyboard, with a 24px hit area around its one-line box.",
+      "states": ["rest", "hover", "focus-visible"],
+      "outcomes": ["dismisses-from-the-keyboard", "keeps-a-touch-target"]
+    },
+    "align": {
+      "description": "The gutters are one line tall, so the glyph and the dismiss control sit on the first line of a message of any length.",
+      "states": ["rest"],
+      "outcomes": ["aligns-gutters-to-the-first-line"]
+    }
+  },
+  "outcomes": {
+    "dismisses-from-the-keyboard": {
+      "kind": "accessibility",
+      "description": "The dismiss control is reachable from the keyboard, draws its focus ring on :focus-visible only, and calls onDismiss.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/inform/src/surfaces/inform-banner.test.tsx",
+          "name": "exposes the dismiss control to the keyboard"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/inform/src/styles.test.ts",
+          "name": "draws focus rings on :focus-visible only"
+        }
+      ]
+    },
+    "keeps-a-touch-target": {
+      "kind": "accessibility",
+      "description": "The dismiss control keeps a 24px target without growing its one-line box.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/inform/src/surfaces/inform-banner.test.tsx",
+          "name": "keeps a 24px touch target without growing the control box"
+        }
+      ]
+    },
+    "aligns-gutters-to-the-first-line": {
+      "kind": "shared",
+      "description": "Both gutter slots are one line of text tall and need no per-slot offset.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/inform/src/surfaces/inform-banner.test.tsx",
+          "name": "sizes both gutter slots to one line of text"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/inform/src/surfaces/inform-banner.test.tsx",
+          "name": "keeps its gutters on the first line for a multi-line message"
+        }
+      ]
+    }
+  },
+  "motion": {
+    "dismiss-feedback": {
+      "description": "The dismiss control's colour eases to the primary text on hover and back.",
+      "states": ["hover"],
+      "duration": {
+        "ref": "a63.motion.control.feedback.duration"
+      },
+      "easing": {
+        "ref": "a63.control.feedback.ease"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
+    }
+  },
+  "contract": {
+    "maturity": "stable",
+    "description": "The parts every @atom63/inform surface shares, and the tone its title takes from the surface's severity.",
+    "lists": {
+      "severities": ["info", "success", "warning", "error"],
+      "slots": ["inform-icon", "inform-thumbnail", "inform-media"],
+      "states": ["rest", "hover", "focus-visible"],
+      "visualArchetypes": []
+    },
+    "contract": {
+      "defaultSeverity": "info",
+      "severities": {
+        "$ref": "#/lists/severities"
+      },
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "states": {
+        "$ref": "#/lists/states"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
+    }
+  }
+}

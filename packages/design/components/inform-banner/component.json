@@ -1,0 +1,122 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "inform-banner",
+  "intent": "Tell people something in the flow of the page without interrupting them: a bordered row that scrolls away with the content.",
+  "composes": "inform",
+  "usage": {
+    "summary": "InformBanner is the in-flow surface of the inform pattern: a notice in the page, coloured by its severity only where the severity is loud.",
+    "when": "Use it for a message that can wait in the page; use the corner flyout or the dialog when it must reach someone wherever they are.",
+    "related": ["alert", "message", "toaster"]
+  },
+  "anatomy": {
+    "root": {
+      "role": "The row: a bordered, transparent box that lays its gutters and its text out from the top.",
+      "presence": "always"
+    },
+    "icon": {
+      "role": "The leading glyph, one line tall, on the first line of text.",
+      "presence": "optional"
+    },
+    "content": {
+      "role": "The title, the body and the actions, stacked.",
+      "presence": "always"
+    },
+    "actions": {
+      "role": "The action buttons under the text.",
+      "presence": "optional"
+    },
+    "dismiss": {
+      "role": "The control that dismisses the notice.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["rest"],
+    "values": {
+      "rest": {
+        "description": "The notice in its severity.",
+        "drawn": "base",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "announce": {
+      "description": "It is a polite status region, so a screen reader reads it when it appears without moving focus.",
+      "states": ["rest"],
+      "outcomes": ["announces-politely", "marks-its-severity"]
+    },
+    "dismiss": {
+      "description": "When it is dismissable, a keyboard-reachable control dismisses it.",
+      "states": ["rest"],
+      "outcomes": ["dismisses-from-the-keyboard"]
+    }
+  },
+  "outcomes": {
+    "announces-politely": {
+      "kind": "accessibility",
+      "description": "The body sits inside a polite status region.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/inform/src/surfaces/inform-banner.test.tsx",
+          "name": "renders the body inside a polite status region"
+        }
+      ]
+    },
+    "marks-its-severity": {
+      "kind": "shared",
+      "description": "The severity is on the element, and each severity has its own default glyph.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/inform/src/surfaces/inform-banner.test.tsx",
+          "name": "marks the severity on the element for styling hooks"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/inform/src/surfaces/inform-banner.test.tsx",
+          "name": "gives each severity a distinct default glyph"
+        }
+      ]
+    },
+    "dismisses-from-the-keyboard": {
+      "kind": "accessibility",
+      "description": "The dismiss control is reachable from the keyboard and calls onDismiss.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/inform/src/surfaces/inform-banner.test.tsx",
+          "name": "exposes the dismiss control to the keyboard"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/inform/src/surfaces/inform-banner.test.tsx",
+          "name": "calls onDismiss when the dismiss control is activated"
+        }
+      ]
+    }
+  },
+  "motion": "none",
+  "contract": {
+    "maturity": "stable",
+    "description": "The in-flow surface of @atom63/inform: a bordered row whose edge takes the severity's colour, info staying neutral.",
+    "lists": {
+      "severities": ["info", "success", "warning", "error"],
+      "slots": ["inform-banner", "inform-icon"],
+      "visualArchetypes": []
+    },
+    "contract": {
+      "defaultSeverity": "info",
+      "severities": {
+        "$ref": "#/lists/severities"
+      },
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
+    }
+  }
+}

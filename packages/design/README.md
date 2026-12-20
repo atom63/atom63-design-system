@@ -59,7 +59,9 @@ the component's contract does not list, or on an axis the recipe does not declar
 caller, such as `expanded`).
 
 A renderer draws a recipe through its binding. The web binding
-(`packages/ui-react/src/components/<name>/<name>.binding.json`) gives the root class, each part's
+(`packages/ui-react/src/components/<name>/<name>.binding.json`, or `<name>.binding.json` beside
+the stylesheet it writes in inform, widgets or mdx, as `packages/inform/src/surfaces/` holds
+InformBanner's) gives the root class, each part's
 selector, the attribute of each axis and the selectors of each state (on the root, or on a part
 with `{ "part", "selectors" }`, as Slider's thumb takes its focus and drag), and names the native
 stylesheet (`<name>.native.css`): the structure that paints the slots (layout, pseudo-elements,

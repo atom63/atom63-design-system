@@ -3581,6 +3581,223 @@ export type IconTheme = (typeof iconThemes)[number];
 export const iconThemes: readonly ["realistic", "color", "neutral", "primary"];
 
 // @public (undocumented)
+export interface InformBannerContract {
+    // (undocumented)
+    defaultSeverity: InformBannerSeverity;
+    // (undocumented)
+    severities: readonly InformBannerSeverity[];
+    // (undocumented)
+    slots: readonly InformBannerSlot[];
+    // (undocumented)
+    visualArchetypes: readonly InformBannerVisualArchetype[];
+}
+
+// @public (undocumented)
+export const informBannerContract: {
+    defaultSeverity: "info";
+    severities: readonly ["info", "success", "warning", "error"];
+    slots: readonly ["inform-banner", "inform-icon"];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export const informBannerSeverities: readonly ["info", "success", "warning", "error"];
+
+// @public (undocumented)
+export type InformBannerSeverity = (typeof informBannerSeverities)[number];
+
+// @public (undocumented)
+export type InformBannerSlot = (typeof informBannerSlots)[number];
+
+// @public (undocumented)
+export const informBannerSlots: readonly ["inform-banner", "inform-icon"];
+
+// @public (undocumented)
+export type InformBannerVisualArchetype = (typeof informBannerVisualArchetypes)[number];
+
+// @public (undocumented)
+export const informBannerVisualArchetypes: readonly [];
+
+// @public (undocumented)
+export interface InformContract {
+    // (undocumented)
+    defaultSeverity: InformSeverity;
+    // (undocumented)
+    severities: readonly InformSeverity[];
+    // (undocumented)
+    slots: readonly InformSlot[];
+    // (undocumented)
+    states: readonly InformState[];
+    // (undocumented)
+    visualArchetypes: readonly InformVisualArchetype[];
+}
+
+// @public (undocumented)
+export const informContract: {
+    defaultSeverity: "info";
+    severities: readonly ["info", "success", "warning", "error"];
+    slots: readonly ["inform-icon", "inform-thumbnail", "inform-media"];
+    states: readonly ["rest", "hover", "focus-visible"];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export interface InformCornerFlyoutContract {
+    // (undocumented)
+    defaultSeverity: InformCornerFlyoutSeverity;
+    // (undocumented)
+    severities: readonly InformCornerFlyoutSeverity[];
+    // (undocumented)
+    slots: readonly InformCornerFlyoutSlot[];
+    // (undocumented)
+    states: readonly InformCornerFlyoutState[];
+    // (undocumented)
+    visualArchetypes: readonly InformCornerFlyoutVisualArchetype[];
+}
+
+// @public (undocumented)
+export const informCornerFlyoutContract: {
+    defaultSeverity: "info";
+    severities: readonly ["info", "success", "warning", "error"];
+    slots: readonly ["inform-icon", "inform-thumbnail"];
+    states: readonly ["rest", "entered", "leaving"];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export const informCornerFlyoutSeverities: readonly ["info", "success", "warning", "error"];
+
+// @public (undocumented)
+export type InformCornerFlyoutSeverity = (typeof informCornerFlyoutSeverities)[number];
+
+// @public (undocumented)
+export type InformCornerFlyoutSlot = (typeof informCornerFlyoutSlots)[number];
+
+// @public (undocumented)
+export const informCornerFlyoutSlots: readonly ["inform-icon", "inform-thumbnail"];
+
+// @public (undocumented)
+export type InformCornerFlyoutState = (typeof informCornerFlyoutStates)[number];
+
+// @public (undocumented)
+export const informCornerFlyoutStates: readonly ["rest", "entered", "leaving"];
+
+// @public (undocumented)
+export type InformCornerFlyoutVisualArchetype = (typeof informCornerFlyoutVisualArchetypes)[number];
+
+// @public (undocumented)
+export const informCornerFlyoutVisualArchetypes: readonly [];
+
+// @public (undocumented)
+export interface InformDialogContract {
+    // (undocumented)
+    defaultSeverity: InformDialogSeverity;
+    // (undocumented)
+    severities: readonly InformDialogSeverity[];
+    // (undocumented)
+    slots: readonly InformDialogSlot[];
+    // (undocumented)
+    visualArchetypes: readonly InformDialogVisualArchetype[];
+}
+
+// @public (undocumented)
+export const informDialogContract: {
+    defaultSeverity: "info";
+    severities: readonly ["info", "success", "warning", "error"];
+    slots: readonly ["inform-icon", "inform-media"];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export const informDialogSeverities: readonly ["info", "success", "warning", "error"];
+
+// @public (undocumented)
+export type InformDialogSeverity = (typeof informDialogSeverities)[number];
+
+// @public (undocumented)
+export type InformDialogSlot = (typeof informDialogSlots)[number];
+
+// @public (undocumented)
+export const informDialogSlots: readonly ["inform-icon", "inform-media"];
+
+// @public (undocumented)
+export type InformDialogVisualArchetype = (typeof informDialogVisualArchetypes)[number];
+
+// @public (undocumented)
+export const informDialogVisualArchetypes: readonly [];
+
+// @public (undocumented)
+export const informSeverities: readonly ["info", "success", "warning", "error"];
+
+// @public (undocumented)
+export type InformSeverity = (typeof informSeverities)[number];
+
+// @public (undocumented)
+export type InformSlot = (typeof informSlots)[number];
+
+// @public (undocumented)
+export const informSlots: readonly ["inform-icon", "inform-thumbnail", "inform-media"];
+
+// @public (undocumented)
+export interface InformSpotlightContract {
+    // (undocumented)
+    defaultSeverity: InformSpotlightSeverity;
+    // (undocumented)
+    severities: readonly InformSpotlightSeverity[];
+    // (undocumented)
+    slots: readonly InformSpotlightSlot[];
+    // (undocumented)
+    states: readonly InformSpotlightState[];
+    // (undocumented)
+    visualArchetypes: readonly InformSpotlightVisualArchetype[];
+}
+
+// @public (undocumented)
+export const informSpotlightContract: {
+    defaultSeverity: "info";
+    severities: readonly ["info", "success", "warning", "error"];
+    slots: readonly ["inform-icon"];
+    states: readonly ["rest", "focus-visible"];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export const informSpotlightSeverities: readonly ["info", "success", "warning", "error"];
+
+// @public (undocumented)
+export type InformSpotlightSeverity = (typeof informSpotlightSeverities)[number];
+
+// @public (undocumented)
+export type InformSpotlightSlot = (typeof informSpotlightSlots)[number];
+
+// @public (undocumented)
+export const informSpotlightSlots: readonly ["inform-icon"];
+
+// @public (undocumented)
+export type InformSpotlightState = (typeof informSpotlightStates)[number];
+
+// @public (undocumented)
+export const informSpotlightStates: readonly ["rest", "focus-visible"];
+
+// @public (undocumented)
+export type InformSpotlightVisualArchetype = (typeof informSpotlightVisualArchetypes)[number];
+
+// @public (undocumented)
+export const informSpotlightVisualArchetypes: readonly [];
+
+// @public (undocumented)
+export type InformState = (typeof informStates)[number];
+
+// @public (undocumented)
+export const informStates: readonly ["rest", "hover", "focus-visible"];
+
+// @public (undocumented)
+export type InformVisualArchetype = (typeof informVisualArchetypes)[number];
+
+// @public (undocumented)
+export const informVisualArchetypes: readonly [];
+
+// @public (undocumented)
 export interface InputContract {
     // (undocumented)
     defaultSize: InputSize;

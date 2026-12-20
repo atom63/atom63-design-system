@@ -9,7 +9,6 @@ import { resolveInformIcon } from './severity-icon'
 import { InformActions } from './inform-actions'
 import { placeBubble } from './place-bubble'
 import type { BubbleSize } from './place-bubble'
-import { SEVERITY_TEXT_CLASS } from './severity'
 import type { InformSurfaceProps } from './types'
 import { useAnchorRect, useViewportSize } from './use-anchor-rect'
 import { informSeverity } from '../core/types'
@@ -233,7 +232,7 @@ export function InformSpotlight({
           {resolvedIcon === null ? null : <InformIconSlot>{resolvedIcon}</InformIconSlot>}
           <div className="a63-Inform-content">
             {title === undefined ? null : (
-              <p className={cn('a63-Inform-title', SEVERITY_TEXT_CLASS[severity])} id={titleId}>
+              <p className="a63-Inform-title" id={titleId}>
                 {title}
               </p>
             )}

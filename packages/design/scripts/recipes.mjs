@@ -1,8 +1,8 @@
 /**
  * Prints component recipes (ADR 0010, Phase 3) as CSS for the web renderer. A recipe in
  * `components/<name>/recipe.json` is design data: ordered rules that set slot values and part
- * properties by axis value and state. The component's web binding (`<name>.binding.json` in
- * @atom63/ui-react) says how the web draws them: the root class, each part's selector, the
+ * properties by axis value and state. The component's web binding (`<name>.binding.json` beside
+ * the stylesheet it writes, in ui-react, inform, widgets or mdx) says how the web draws them: the root class, each part's selector, the
  * attribute of each axis and the selectors of each state. Its `native` file is the structure
  * that paints the slots (layout, pseudo-elements, keyframes); the recipe rules go where it
  * says `@recipe`.
@@ -19,13 +19,25 @@ import { axesOf } from '../lib/recipe.mjs'
 const designDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const root = path.resolve(designDir, '../..')
 
-const componentsDir = 'packages/ui-react/src/components'
+/**
+ * The packages that render components on the web and may hold recipe bindings: ui-react's
+ * components, and the packages built on it (inform's surfaces, widgets' cards, mdx's blocks).
+ */
+export const webPackages = ['ui-react', 'inform', 'widgets', 'mdx']
 
-/** Every web binding of a recipe (`<name>/<name>.binding.json` in @atom63/ui-react), by repository path. */
-export const recipeBindings = readdirSync(path.join(root, componentsDir), { withFileTypes: true })
-  .filter(e => e.isDirectory())
-  .map(e => `${componentsDir}/${e.name}/${e.name}.binding.json`)
-  .filter(file => existsSync(path.join(root, file)))
+const bindingsUnder = dir =>
+  existsSync(path.join(root, dir))
+    ? readdirSync(path.join(root, dir), { recursive: true })
+        .filter(file => file.endsWith('.binding.json'))
+        .map(file => `${dir}/${file.split(path.sep).join('/')}`)
+    : []
+
+/**
+ * Every web binding of a recipe (`<name>.binding.json` beside the stylesheet it writes, in
+ * `src` of a web package), by repository path.
+ */
+export const recipeBindings = webPackages
+  .flatMap(name => bindingsUnder(`packages/${name}/src`))
   .sort()
 
 /**

@@ -13,7 +13,6 @@ import { InformIconSlot } from './icon-slot'
 import { InformMedia } from './media-slot'
 import { resolveInformIcon } from './severity-icon'
 import { InformActions } from './inform-actions'
-import { SEVERITY_TEXT_CLASS } from './severity'
 import type { InformSurfaceProps } from './types'
 import { informSeverity } from '../core/types'
 
@@ -77,9 +76,7 @@ export function InformDialog({
               inform dialog sit differently from every other dialog in the app.
             */}
             <div className="a63-InformDialog-text">
-              {title === undefined ? null : (
-                <DialogTitle className={SEVERITY_TEXT_CLASS[severity]}>{title}</DialogTitle>
-              )}
+              {title === undefined ? null : <DialogTitle>{title}</DialogTitle>}
               <DialogDescription>{body}</DialogDescription>
             </div>
           </div>

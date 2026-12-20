@@ -7,7 +7,6 @@ import { InformIconSlot } from './icon-slot'
 import { InformThumbnail } from './media-slot'
 import { resolveInformIcon } from './severity-icon'
 import { InformActions } from './inform-actions'
-import { SEVERITY_TEXT_CLASS } from './severity'
 import type { InformSurfaceProps } from './types'
 import { informSeverity } from '../core/types'
 
@@ -117,9 +116,7 @@ export function InformCornerFlyout({
           <InformIconSlot>{resolvedIcon}</InformIconSlot>
         )}
         <div className="a63-Inform-content">
-          {title === undefined ? null : (
-            <p className={cn('a63-Inform-title', SEVERITY_TEXT_CLASS[severity])}>{title}</p>
-          )}
+          {title === undefined ? null : <p className="a63-Inform-title">{title}</p>}
           <p className="a63-Inform-body">{body}</p>
           {actions === undefined ? null : <InformActions actions={actions} />}
         </div>

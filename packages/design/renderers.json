@@ -366,6 +366,26 @@
         "spot": {
           "file": "packages/styles/src/recipe-cells/spot.browser.test.ts",
           "name": "Spot golden cells match Chromium"
+        },
+        "inform-banner": {
+          "file": "packages/styles/src/recipe-cells/inform-banner.browser.test.ts",
+          "name": "InformBanner golden cells match Chromium"
+        },
+        "inform": {
+          "file": "packages/styles/src/recipe-cells/inform.browser.test.ts",
+          "name": "Inform parts golden cells match Chromium"
+        },
+        "inform-corner-flyout": {
+          "file": "packages/styles/src/recipe-cells/inform-corner-flyout.browser.test.ts",
+          "name": "InformCornerFlyout golden cells match Chromium"
+        },
+        "inform-dialog": {
+          "file": "packages/styles/src/recipe-cells/inform-dialog.browser.test.ts",
+          "name": "InformDialog golden cells match Chromium"
+        },
+        "inform-spotlight": {
+          "file": "packages/styles/src/recipe-cells/inform-spotlight.browser.test.ts",
+          "name": "InformSpotlight golden cells match Chromium"
         }
       },
       "transitions": {

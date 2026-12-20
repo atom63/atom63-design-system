@@ -1,0 +1,37 @@
+/*
+ * InformSpotlight's structure: a fixed layer over the page with a cutout over
+ * the anchor and a bubble beside it. Positions come from script (the anchor's
+ * viewport rect), so they are physical `top` / `left` values. The look (the
+ * cutout's radius and scrim, the bubble's overlay surface and focus ring) is
+ * the recipe's (packages/design/components/inform-spotlight).
+ */
+
+.a63-InformSpotlight {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-layer-scrim);
+}
+
+/*
+ * The cutout is an empty box over the anchor carrying a huge shadow spread:
+ * visually a hole in the scrim, without clip-path math, and it keeps a
+ * token-driven radius.
+ */
+.a63-InformSpotlight-cutout {
+  position: absolute;
+  transition: opacity var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+}
+
+.a63-InformSpotlight-bubble {
+  position: absolute;
+  box-sizing: border-box;
+  inline-size: min(20rem, calc(100vw - 2rem));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a63-InformSpotlight-cutout {
+    transition: none;
+  }
+}
+
+/* @recipe: the generated recipe rules go here. */

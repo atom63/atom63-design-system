@@ -636,7 +636,7 @@
         "./styles/mdx-blocks.css",
         "./styles/shadcn.css"
       ],
-      "files": ["API.md", "CONTRIBUTING.md", "dist", "src/**/*.css"],
+      "files": ["API.md", "CONTRIBUTING.md", "dist", "src/**/*.css", "!src/**/*.native.css"],
       "sideEffects": ["*.css", "**/*.css"],
       "peerDependencies": {
         "@atom63/ui-react": "workspace:^0.2.0-beta.29",
@@ -716,7 +716,7 @@
         "./updates",
         "./vite"
       ],
-      "files": ["dist", "src/**/*.css"],
+      "files": ["dist", "src/**/*.css", "!src/**/*.native.css"],
       "sideEffects": ["*.css", "**/*.css"],
       "peerDependencies": {
         "@atom63/ui-react": "workspace:^0.2.0-beta.29",
@@ -826,7 +826,7 @@
         "./styles.css",
         "./tailwind.css"
       ],
-      "files": ["dist", "src/**/*.css"],
+      "files": ["dist", "src/**/*.css", "!src/**/*.native.css"],
       "sideEffects": ["*.css", "**/*.css"],
       "peerDependencies": {
         "@atom63/ui-react": "workspace:^0.2.0-beta.29",
