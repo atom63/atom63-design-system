@@ -1,0 +1,18 @@
+{
+  "$schema": "../schema/component-intent.schema.json",
+  "component": "color-slider",
+  "maturity": "stable",
+  "description": "A colour choice on the system Slider: the colours on its track, the chosen one in its thumb.",
+  "lists": {
+    "slots": ["color-slider"],
+    "visualArchetypes": []
+  },
+  "contract": {
+    "slots": {
+      "$ref": "#/lists/slots"
+    },
+    "visualArchetypes": {
+      "$ref": "#/lists/visualArchetypes"
+    }
+  }
+}

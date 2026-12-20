@@ -1,0 +1,124 @@
+/*
+ * MediaLightbox's structure: the view-transition morph that carries a tile
+ * into the viewer and back, the name isolation it needs, and the zoom cursor's
+ * layout. The look of the chrome over the photo (the on-media palette and
+ * backplate, the caller's toolbar Buttons, the paging rule, the zoom cursor's
+ * surface) is the recipe's (packages/design/components/media-lightbox).
+ */
+
+/*
+ * MediaLightbox — view-transition morph.
+ *
+ * Scoped to `.a63-media-lightbox-vt`, which the lightbox puts on <html> only for
+ * the duration of its own transition, so route and theme transitions keep their
+ * own timing. `*-in` / `*-out` split open from close: the same UA snapshots
+ * mean opposite things on the way back.
+ */
+
+.a63-media-lightbox-vt::view-transition-group(root) {
+  animation: none;
+}
+
+.a63-media-lightbox-vt::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/*
+ * Opening: hide the outgoing page so it cannot plus-lighter-zoom under the
+ * photo. Closing: fade the lightbox overlay out over the morph — snapping it
+ * off (`display: none`) left a hitch where the dim was gone and the tile had
+ * not arrived yet.
+ */
+.a63-media-lightbox-vt-in::view-transition-old(root) {
+  display: none;
+}
+
+.a63-media-lightbox-vt-out::view-transition-old(root) {
+  animation-duration: var(--a63-lightbox-vt-duration, var(--a63-motion-duration-overlay));
+  animation-timing-function: var(--a63-lightbox-vt-easing, var(--a63-motion-ease-emphasized));
+  mix-blend-mode: normal;
+}
+
+.a63-media-lightbox-vt::view-transition-group(a63-media-lightbox-media) {
+  overflow: clip;
+  animation-duration: var(--a63-lightbox-vt-duration, var(--a63-motion-duration-overlay));
+  animation-timing-function: var(--a63-lightbox-vt-easing, var(--a63-motion-ease-emphasized));
+  z-index: 1;
+}
+
+.a63-media-lightbox-vt-out::view-transition-group(a63-media-lightbox-media) {
+  border-radius: var(--a63-lightbox-morph-radius, var(--radius-lg, 8px));
+}
+
+.a63-media-lightbox-vt::view-transition-image-pair(a63-media-lightbox-media) {
+  isolation: isolate;
+}
+
+.a63-media-lightbox-vt::view-transition-old(a63-media-lightbox-media),
+.a63-media-lightbox-vt::view-transition-new(a63-media-lightbox-media) {
+  height: 100%;
+  width: 100%;
+  mix-blend-mode: normal;
+  object-position: center;
+}
+
+/*
+ * Open: tile (cover) uncrops into the frame (contain).
+ * Close: the frame (contain) recrops into the tile (cover). Using the open
+ * pairing on the way back recropped the large photo mid-flight.
+ */
+.a63-media-lightbox-vt-in::view-transition-old(a63-media-lightbox-media),
+.a63-media-lightbox-vt-out::view-transition-new(a63-media-lightbox-media) {
+  object-fit: cover;
+}
+
+.a63-media-lightbox-vt-in::view-transition-new(a63-media-lightbox-media),
+.a63-media-lightbox-vt-out::view-transition-old(a63-media-lightbox-media) {
+  object-fit: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a63-media-lightbox-vt::view-transition-group(a63-media-lightbox-media),
+  .a63-media-lightbox-vt::view-transition-old(a63-media-lightbox-media),
+  .a63-media-lightbox-vt::view-transition-new(a63-media-lightbox-media),
+  .a63-media-lightbox-vt-out::view-transition-old(root) {
+    animation: none;
+  }
+}
+
+/*
+ * Name isolation. `startViewTransition` snapshots the whole document, so any
+ * element that already carries a `view-transition-name` — a route transition,
+ * a theme swap, a widget morph — would be captured as its own group and paint
+ * over the lightbox. While the lightbox owns the transition, nothing else does.
+ */
+.a63-media-lightbox-vt *:not([data-a63-morph-target]) {
+  view-transition-name: none;
+}
+
+.a63-media-lightbox-vt [data-a63-morph-target] {
+  view-transition-name: a63-media-lightbox-media !important;
+}
+
+/*
+ * Pointer-following plus on the enlarge target — same overlay surface as
+ * Carousel's cursorIndicator, instead of the system zoom cursor.
+ */
+[data-zoom-cursor-active] {
+  cursor: none;
+}
+
+.a63-media-lightbox-zoom-cursor {
+  pointer-events: none;
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  width: max(2.5rem, var(--a63-control-min-target, 2.75rem));
+  height: max(2.5rem, var(--a63-control-min-target, 2.75rem));
+  transform: translate(-50%, -50%);
+  align-items: center;
+  justify-content: center;
+}
+
+/* @recipe: the generated recipe rules go here. */

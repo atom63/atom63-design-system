@@ -957,6 +957,33 @@
         }
       }
     },
+    "color-slider": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "composes": "slider",
+          "check": "packages/styles/src/recipe-cells/color-slider.browser.test.ts › ColorSlider golden cells match Chromium"
+        },
+        "outcomes": {
+          "reads-the-colour-by-name": "tested",
+          "paints-the-track-with-the-options": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing",
+          "composes": "slider"
+        },
+        "outcomes": {
+          "reads-the-colour-by-name": "untested",
+          "paints-the-track-with-the-options": "untested"
+        }
+      }
+    },
     "combobox": {
       "react": {
         "role": "product",
@@ -1594,6 +1621,31 @@
         }
       }
     },
+    "image": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/image.browser.test.ts › Image golden cells match Chromium"
+        },
+        "outcomes": {
+          "reserves-its-box": "tested",
+          "shows-a-placeholder-while-loading": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing"
+        },
+        "outcomes": {
+          "reserves-its-box": "untested",
+          "shows-a-placeholder-while-loading": "untested"
+        }
+      }
+    },
     "inform": {
       "react": {
         "role": "product",
@@ -1983,6 +2035,33 @@
           "pauses-on-hover-and-focus": "untested",
           "a-toggle-pauses-it": "untested",
           "still-under-reduced-motion": "untested"
+        }
+      }
+    },
+    "media-lightbox": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/media-lightbox.browser.test.ts › MediaLightbox golden cells match Chromium"
+        },
+        "outcomes": {
+          "presents-a-labelled-modal": "tested",
+          "moves-from-the-keyboard": "tested",
+          "follows-the-pointer-with-a-plus": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing"
+        },
+        "outcomes": {
+          "presents-a-labelled-modal": "untested",
+          "moves-from-the-keyboard": "untested",
+          "follows-the-pointer-with-a-plus": "untested"
         }
       }
     },
@@ -3001,7 +3080,7 @@
         "role": "conformance",
         "required": false,
         "cells": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-design/tests/golden.rs › every_recipe_reaches_its_golden_cells",
           "commit": "3979e88",
           "values": 880
@@ -3543,6 +3622,31 @@
           "opens-on-hover-and-focus": "untested",
           "sits-above-its-trigger": "untested",
           "escape-hides-the-label": "untested"
+        }
+      }
+    },
+    "ui-provider": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/ui-provider.browser.test.ts › UIProvider golden cells match Chromium"
+        },
+        "outcomes": {
+          "keeps-the-reset-overridable": "tested",
+          "stamps-its-mode": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing"
+        },
+        "outcomes": {
+          "keeps-the-reset-overridable": "untested",
+          "stamps-its-mode": "untested"
         }
       }
     }

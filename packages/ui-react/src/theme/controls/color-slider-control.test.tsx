@@ -51,8 +51,8 @@ describe('ColorSliderControl', () => {
       />
     )
     const root = document.querySelector<HTMLElement>('[data-slot="color-slider"]')
-    expect(root?.style.getPropertyValue('--a63-color-slider-thumb')).toBe('var(--color-c)')
-    expect(root?.style.getPropertyValue('--a63-color-slider-track')).toBe(
+    expect(root?.style.getPropertyValue('--color-slider-thumb')).toBe('var(--color-c)')
+    expect(root?.style.getPropertyValue('--color-slider-track')).toBe(
       'linear-gradient(to right in oklch, var(--color-a) 0%, var(--color-b) 50%, var(--color-c) 100%)'
     )
   })

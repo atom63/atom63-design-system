@@ -239,6 +239,8 @@
           "tokens": {
             "--a63-radius-control": "var(--radius, 0.5rem)",
             "--a63-control-radius": "var(--radius, 0.5rem)",
+            "--a63-track-rail-radius": "9999px",
+            "--a63-track-knob-radius": "9999px",
             "--a63-control-gap": "0.5rem",
             "--a63-control-font-family": "inherit",
             "--a63-control-font-weight": {

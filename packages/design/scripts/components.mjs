@@ -402,6 +402,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     process.exit(1)
   }
   console.log(
-    `check:completeness: ${specs} component specs (anatomy, states, behaviour, outcomes, motion) cover all ${contracts} ui-react components and ${specs - contracts} in other packages; ${deferred} of them defer their motion to Phase 5.`
+    `check:completeness: ${specs} component specs (anatomy, states, behaviour, outcomes, motion) cover all ${contracts} components in ui-react's components directory and ${specs - contracts} elsewhere (media, theme, styles and other packages); ${deferred} of them defer their motion to Phase 5.`
   )
 }

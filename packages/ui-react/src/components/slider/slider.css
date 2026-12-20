@@ -54,13 +54,11 @@
   position: relative;
   width: 100%;
   height: var(--slider-rail);
-  border-radius: var(--radius-pill);
 }
 
 .a63-Slider-indicator {
   position: absolute;
   height: 100%;
-  border-radius: var(--radius-pill);
 }
 
 .a63-Slider-thumb {
@@ -70,7 +68,6 @@
   height: var(--slider-thumb);
   border-width: 1px;
   border-style: solid;
-  border-radius: var(--radius-pill);
   outline: none;
   transition: scale var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
 }
@@ -105,24 +102,27 @@
   --slider-thumb: var(--a63-control-icon-size-md);
 }
 
-/* The rail: a recessed well over the muted surface. */
+/* The rail: a recessed well over the muted surface, with the rail corner the theme gives it. */
 .a63-Slider .a63-Slider-track {
   background-color: var(--a63-surface-muted);
   box-shadow: var(--a63-track-shadow);
+  border-radius: var(--a63-track-rail-radius);
 }
 
-/* The filled portion: the brand accent. */
+/* The filled portion: the brand accent, with the rail corner the theme gives it. */
 .a63-Slider .a63-Slider-indicator {
   background-color: var(--a63-action-primary);
+  border-radius: var(--a63-track-rail-radius);
 }
 
-/* The thumb: a raised control on the overlay surface, edged in the input border, with the control shadow and a 1px contact shadow under it. */
+/* The thumb: a raised control on the overlay surface, edged in the input border, with the control shadow and a 1px contact shadow under it, in the knob corner the theme gives it. */
 .a63-Slider .a63-Slider-thumb {
   border-color: var(--a63-border-input);
   background-color: var(--a63-surface-overlay);
   box-shadow:
     var(--a63-control-shadow),
     0 1px 2px color-mix(in oklch, var(--a63-shadow-color) var(--a63-mix-shadow), transparent);
+  border-radius: var(--a63-track-knob-radius);
 }
 
 /* tone="neutral": the primary text colour on the muted track. */

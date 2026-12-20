@@ -298,6 +298,8 @@
     --a63-toggle-on-background: var(--a63-action-neutral);
     --a63-toggle-on-foreground: var(--a63-action-neutral-foreground);
     --a63-toggle-radius: var(--a63-control-radius);
+    --a63-track-knob-radius: var(--radius-pill);
+    --a63-track-rail-radius: var(--radius-pill);
     --a63-track-shadow: inset 0 1px 1px color-mix(in oklch, black 6%, transparent);
     --a63-trigger-border-width: var(--a63-control-border-width);
     --a63-trigger-focus-ring-width: var(--a63-control-focus-ring-width);

@@ -49,13 +49,11 @@
   position: relative;
   width: 100%;
   height: var(--slider-rail);
-  border-radius: var(--radius-pill);
 }
 
 .a63-Slider-indicator {
   position: absolute;
   height: 100%;
-  border-radius: var(--radius-pill);
 }
 
 .a63-Slider-thumb {
@@ -65,7 +63,6 @@
   height: var(--slider-thumb);
   border-width: 1px;
   border-style: solid;
-  border-radius: var(--radius-pill);
   outline: none;
   transition: scale var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
 }

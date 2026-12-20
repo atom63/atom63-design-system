@@ -158,7 +158,7 @@ export const themeRegistry = [
       {
         lever: 'corner',
         note: 'Boxy controls, at the small radius.',
-        tokens: 1,
+        tokens: 3,
       },
       {
         lever: 'focus',
@@ -214,7 +214,7 @@ export const themeRegistry = [
       {
         lever: 'corner',
         note: 'Squarer controls, at the small radius.',
-        tokens: 1,
+        tokens: 3,
       },
     ],
   },

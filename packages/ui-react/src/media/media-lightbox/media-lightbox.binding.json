@@ -1,0 +1,29 @@
+{
+  "$comment": "How the web renderer draws MediaLightbox's recipe (packages/design/components/media-lightbox/recipe.json): the lightbox as the root, which carries the on-media palette as --a63-lightbox-on-media-* (the names its markup reads) and data-paging while the track moves; the built-in controls, the caller's toolbar and actions Buttons (which set Button's own slots) and the zoom cursor stand alone at their own weight. `pnpm generate:design` reads it to write media-lightbox.css.",
+  "recipe": "packages/design/components/media-lightbox/recipe.json",
+  "native": "media-lightbox.native.css",
+  "output": "media-lightbox.css",
+  "root": "[data-slot='media-lightbox']",
+  "slotPrefix": "--a63-lightbox-on-media-",
+  "parts": {
+    "root": "",
+    "control": { "at": ".a63-media-lightbox-on-media" },
+    "toolbar-icon-button": {
+      "at": "[data-slot='media-lightbox-toolbar'] .a63-Button:is([data-size^='icon'])",
+      "slotPrefix": "--button-"
+    },
+    "glass-button": {
+      "at": ":is([data-slot='media-lightbox-toolbar'], [data-slot='media-lightbox-actions']) .a63-Button:is([data-variant='overlay'], [data-variant='glass'])",
+      "slotPrefix": "--button-"
+    },
+    "chrome-button": {
+      "at": ":is([data-slot='media-lightbox-toolbar'], [data-slot='media-lightbox-actions']) .a63-Button"
+    },
+    "zoom-cursor": { "at": ".a63-media-lightbox-zoom-cursor" }
+  },
+  "axes": {},
+  "states": {
+    "hover": [{ "part": "control", "selectors": [":hover"] }],
+    "paging": ["[data-paging]"]
+  }
+}

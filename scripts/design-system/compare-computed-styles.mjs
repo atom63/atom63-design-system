@@ -3826,6 +3826,96 @@ const COMPONENTS = {
       return out
     },
   },
+  image: {
+    contract: 'packages/ui-foundation/contracts/components/image.json',
+    markup() {
+      return `<div class="a63-Image" data-slot="image" style="position:relative;inline-size:80px;block-size:60px;border-radius:8px"><img alt=""></div>`
+    },
+    parts: [
+      ['.a63-Image', null],
+      ['.a63-Image', '::after'],
+    ],
+    forced: {},
+    /** The edge, in forced colours too; in every look. */
+    cases() {
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks)
+        for (const media of [null, 'forced-colors'])
+          out.push({ state: 'rest', ...look, ...(media ? { media } : {}) })
+      return out
+    },
+  },
+  'ui-provider': {
+    contract: 'packages/ui-foundation/contracts/components/ui-provider.json',
+    markup() {
+      return `<div class="a63-UIProvider"><p class="probe-text">Text</p><button type="button" class="probe-button">Go</button><div class="a63-Atom63Theme" data-a63-mode="dark"><p class="probe-nested">Nested</p></div></div>`
+    },
+    parts: [
+      ['.a63-UIProvider', null],
+      ['.probe-text', null],
+      ['.probe-button', null],
+      ['.a63-Atom63Theme', null],
+      ['.probe-nested', null],
+    ],
+    forced: {},
+    /** The scope, a control in it and a nested theme scope; in every look. */
+    cases() {
+      return THEMES.flatMap(theme =>
+        MODES.map(mode => ({ state: 'rest', theme, mode, brand: 'blue' }))
+      )
+    },
+  },
+  'media-lightbox': {
+    contract: 'packages/ui-foundation/contracts/components/media-lightbox.json',
+    markup({ paging }) {
+      return `<div data-slot="media-lightbox"${paging ? ' data-paging=""' : ''} style="position:relative"><button type="button" class="a63-media-lightbox-on-media" data-target="" aria-label="Close">×</button><div data-slot="media-lightbox-toolbar"><button type="button" class="a63-Button probe-icon" data-slot="button" data-size="icon-sm" data-variant="ghost" aria-label="Share">s</button><button type="button" class="a63-Button probe-glass" data-slot="button" data-size="sm" data-variant="glass">Glass</button><button type="button" class="a63-Button probe-overlay" data-slot="button" data-size="sm" data-variant="overlay">Overlay</button></div><div data-slot="media-lightbox-actions"><button type="button" class="a63-Button probe-action" data-slot="button" data-size="sm" data-variant="outline">Save</button></div><div class="a63-media-lightbox-zoom-cursor"></div></div>`
+    },
+    parts: [
+      ["[data-slot='media-lightbox']", null],
+      ['.a63-media-lightbox-on-media', null],
+      ['.probe-icon', null],
+      ['.probe-glass', null],
+      ['.probe-overlay', null],
+      ['.probe-action', null],
+      ['.a63-media-lightbox-zoom-cursor', null],
+    ],
+    forced: { hover: ['hover'] },
+    target: '[data-target]',
+    /** At rest and paging, with a built-in control at rest and hovered; in every look. */
+    cases() {
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks)
+        for (const paging of [false, true])
+          for (const state of ['rest', 'hover']) out.push({ paging, state, ...look })
+      return out
+    },
+  },
+  'color-slider': {
+    contract: 'packages/ui-foundation/contracts/components/color-slider.json',
+    markup({ dir }) {
+      return `<div class="a63-ColorSlider" data-slot="color-slider" dir="${dir}" style="inline-size:200px;--color-slider-track:linear-gradient(to right in oklch, red, blue);--color-slider-track-rtl:linear-gradient(to left in oklch, red, blue);--color-slider-thumb:blue;--a63-color-slider-track:linear-gradient(to right in oklch, red, blue);--a63-color-slider-track-rtl:linear-gradient(to left in oklch, red, blue);--a63-color-slider-thumb:blue"><div class="a63-Slider" data-slot="slider" data-orientation="horizontal" data-tone="neutral"><div class="a63-Slider-control"><div class="a63-Slider-track"><div class="a63-Slider-indicator" style="inline-size:50%"></div><div class="a63-Slider-thumb" style="inset-inline-start:50%"><input type="range" aria-label="Colour" style="opacity:0;position:absolute"></div></div></div></div></div>`
+    },
+    parts: [
+      ['.a63-ColorSlider', null],
+      ['.a63-Slider', null],
+      ['.a63-Slider-track', null],
+      ['.a63-Slider-indicator', null],
+      ['.a63-Slider-thumb', null],
+    ],
+    forced: {},
+    /** Left to right and right to left, under reduced motion too; in every look. */
+    cases() {
+      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
+      const out = []
+      for (const look of looks)
+        for (const dir of ['ltr', 'rtl'])
+          for (const media of [null, 'reduced-motion'])
+            out.push({ dir, state: 'rest', ...look, ...(media ? { media } : {}) })
+      return out
+    },
+  },
   marquee: {
     contract: 'packages/ui-foundation/contracts/components/marquee.json',
     markup({ orientation, paused, pauseOnHover, toggle }) {

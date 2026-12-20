@@ -1,0 +1,18 @@
+{
+  "$schema": "../schema/component-intent.schema.json",
+  "component": "image",
+  "maturity": "stable",
+  "description": "The system's picture: a reserved box, a loading Skeleton and a hairline edge inside it.",
+  "lists": {
+    "slots": ["image"],
+    "visualArchetypes": []
+  },
+  "contract": {
+    "slots": {
+      "$ref": "#/lists/slots"
+    },
+    "visualArchetypes": {
+      "$ref": "#/lists/visualArchetypes"
+    }
+  }
+}

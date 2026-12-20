@@ -1049,6 +1049,18 @@
               }
             },
             "track": {
+              "rail": {
+                "radius": {
+                  "$type": "dimension",
+                  "$value": "{a63.control.radius}"
+                }
+              },
+              "knob": {
+                "radius": {
+                  "$type": "dimension",
+                  "$value": "{a63.control.radius}"
+                }
+              },
               "shadow": {
                 "$type": "shadow",
                 "$value": [
@@ -1995,6 +2007,22 @@
                 "$type": "dimension",
                 "$value": "{radius.sm}",
                 "$description": "Again on a nested radius scope, which recomputes the control radius from the --radius-* ramp: without this it would fall back to the default control radius there."
+              }
+            },
+            "track": {
+              "rail": {
+                "radius": {
+                  "$type": "dimension",
+                  "$value": "{a63.control.radius}",
+                  "$description": "Again on a nested radius scope, so the rail follows the control radius the scope recomputes."
+                }
+              },
+              "knob": {
+                "radius": {
+                  "$type": "dimension",
+                  "$value": "{a63.control.radius}",
+                  "$description": "Again on a nested radius scope, so the knob follows the control radius the scope recomputes."
+                }
               }
             }
           }

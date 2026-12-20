@@ -1,0 +1,96 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "color-slider",
+  "intent": "Choose a colour, or a mix between two, on a slider whose track shows the colours it chooses between.",
+  "composes": "slider",
+  "usage": {
+    "summary": "ColorSliderControl picks one of a list of preset colours and ColorRangeControl a mix between two; both are the system Slider with the colours painted on its track and the chosen one in its thumb.",
+    "when": "Use them in an appearance or theme panel where the choice is a colour; use Slider for a number and SegmentedControl for a few named choices.",
+    "related": ["slider", "segmented-control"]
+  },
+  "anatomy": {
+    "root": {
+      "role": "The wrapper that carries the track and thumb colours.",
+      "presence": "always"
+    },
+    "slider": {
+      "role": "The system Slider inside, with a thicker rail and a larger thumb.",
+      "presence": "always"
+    },
+    "thumb": {
+      "role": "Slider's thumb, filled with the chosen colour inside a ring of the overlay surface.",
+      "presence": "always"
+    }
+  },
+  "states": {
+    "precedence": ["rest"],
+    "values": {
+      "rest": {
+        "description": "The track painted with the colours and the thumb with the chosen one; hover, focus, drag and disabled are Slider's.",
+        "drawn": "base",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "choose": {
+      "description": "It is a named slider: the arrow keys and the pointer move the thumb and report the colour, and a screen reader reads the option name.",
+      "states": ["rest"],
+      "outcomes": ["reads-the-colour-by-name", "paints-the-track-with-the-options"]
+    }
+  },
+  "outcomes": {
+    "reads-the-colour-by-name": {
+      "kind": "shared",
+      "description": "The slider is named and its value text is the chosen option's name.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/theme/controls/color-slider-control.test.tsx",
+          "name": "is a named slider that reads the chosen colour by name"
+        }
+      ]
+    },
+    "paints-the-track-with-the-options": {
+      "kind": "shared",
+      "description": "The track is a gradient through the options in order and the thumb holds the chosen colour.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/theme/controls/color-slider-control.test.tsx",
+          "name": "paints the track with the options and the thumb with the chosen one"
+        }
+      ]
+    }
+  },
+  "motion": {
+    "thumb-feedback": {
+      "description": "The thumb eases its scale as Slider's does, and its colour as the choice moves from one option to the next.",
+      "states": ["rest"],
+      "duration": {
+        "ref": "a63.motion.control.feedback.duration"
+      },
+      "easing": {
+        "ref": "a63.control.feedback.ease"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
+    }
+  },
+  "contract": {
+    "maturity": "stable",
+    "description": "A colour choice on the system Slider: the colours on its track, the chosen one in its thumb.",
+    "lists": {
+      "slots": ["color-slider"],
+      "visualArchetypes": []
+    },
+    "contract": {
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
+    }
+  }
+}

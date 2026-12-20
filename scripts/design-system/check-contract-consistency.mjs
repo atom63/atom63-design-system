@@ -62,8 +62,11 @@ function sourceFor(component) {
   return sources.join('\n')
 }
 
-/** The other web packages, whose components live as `<name>.tsx` modules, not directories. */
-const moduleRoots = ['inform', 'widgets', 'mdx'].map(name =>
+/**
+ * Where a component lives as a `<name>.tsx` module rather than a component directory: ui-react's
+ * media and theme modules, and the other web packages.
+ */
+const moduleRoots = ['ui-react', 'inform', 'widgets', 'mdx'].map(name =>
   path.join(root, `packages/${name}/src`)
 )
 
