@@ -79,6 +79,46 @@
           "var": "--a63-space-2"
         }
       }
+    },
+    {
+      "description": "The stack: up to 22rem wide, a space-4 in from its corner. Collapsed, each card behind the front one peeks out 14px and draws 5% narrower; expanded, the cards stand item-spacing apart.",
+      "part": "stack",
+      "when": {},
+      "slots": {
+        "edge": {
+          "var": "--a63-space-4"
+        },
+        "peek": {
+          "dim": [14, "px"]
+        },
+        "scale-step": 0.05,
+        "gap": {
+          "var": "--a63-spacing-item"
+        }
+      },
+      "properties": {
+        "inline-size": {
+          "fn": "min",
+          "args": [
+            {
+              "dim": [22, "rem"]
+            },
+            {
+              "calc": {
+                "op": "-",
+                "args": [
+                  {
+                    "dim": [100, "vw"]
+                  },
+                  {
+                    "dim": [2, "rem"]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
     }
   ]
 }

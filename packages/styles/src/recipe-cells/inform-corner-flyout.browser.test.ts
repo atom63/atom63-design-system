@@ -7,7 +7,10 @@ import table from '../../../design/generated/inform-corner-flyout.cells.json'
 import binding from '../../../inform/src/surfaces/inform-corner-flyout.binding.json'
 import { checkCells, host, type Drawn } from './cells'
 
-/** The card as the web binding draws a cell, with its action strip, in its entrance state. */
+/**
+ * The card as the web binding draws a cell, with its action strip, in its entrance state, and the
+ * stack that places the cards beside it.
+ */
 function draw(id: string): Promise<Drawn> {
   const root = document.createElement('div')
   root.className = 'a63-InformCornerFlyout'
@@ -17,8 +20,16 @@ function draw(id: string): Promise<Drawn> {
   actions.className = 'a63-InformActions'
   const probe = document.createElement('i')
   root.append(actions, probe)
-  host.replaceChildren(root)
-  return Promise.resolve({ elements: { root, actions }, probes: { root: probe } })
+  const stack = document.createElement('div')
+  stack.className = 'a63-InformFlyoutStack'
+  stack.dataset.placement = 'bottom-right'
+  const stackProbe = document.createElement('i')
+  stack.append(stackProbe)
+  host.replaceChildren(root, stack)
+  return Promise.resolve({
+    elements: { root, actions, stack },
+    probes: { root: probe, stack: stackProbe },
+  })
 }
 
 describe('InformCornerFlyout golden cells match Chromium', () => {
