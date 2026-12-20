@@ -518,6 +518,10 @@
         "mdx-code-block": {
           "file": "packages/styles/src/recipe-cells/mdx-code-block.browser.test.ts",
           "name": "MdxCodeBlock golden cells match Chromium"
+        },
+        "mdx-image-compare": {
+          "file": "packages/styles/src/recipe-cells/mdx-image-compare.browser.test.ts",
+          "name": "MdxImageCompare golden cells match Chromium"
         }
       },
       "transitions": {

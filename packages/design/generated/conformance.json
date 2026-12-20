@@ -2291,6 +2291,35 @@
         }
       }
     },
+    "mdx-image-compare": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "composes": "frame",
+          "check": "packages/styles/src/recipe-cells/mdx-image-compare.browser.test.ts › MdxImageCompare golden cells match Chromium"
+        },
+        "outcomes": {
+          "both-images": "tested",
+          "default-labels": "tested",
+          "framed-text": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing",
+          "composes": "frame"
+        },
+        "outcomes": {
+          "both-images": "untested",
+          "default-labels": "untested",
+          "framed-text": "untested"
+        }
+      }
+    },
     "mdx-key-idea": {
       "react": {
         "role": "product",

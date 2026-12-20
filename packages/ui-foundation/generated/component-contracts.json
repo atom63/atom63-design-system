@@ -2674,6 +2674,19 @@
       "tokenSlots": [],
       "visualArchetypes": []
     },
+    "mdx-image-compare": {
+      "source": "packages/ui-foundation/contracts/components/mdx-image-compare.json",
+      "exportName": "mdxImageCompareContract",
+      "maturity": "stable",
+      "description": "An MDX before-and-after picture comparison with a draggable handle and on-media labels.",
+      "axes": [
+        { "name": "orientations", "values": ["horizontal", "vertical"], "default": "horizontal" }
+      ],
+      "slots": ["mdx-image-compare"],
+      "states": ["focus-visible", "hover", "pressed", "rest"],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
     "mdx-key-idea": {
       "source": "packages/ui-foundation/contracts/components/mdx-key-idea.json",
       "exportName": "mdxKeyIdeaContract",

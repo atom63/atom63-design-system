@@ -1,0 +1,13 @@
+/* ImageCompare: what the recipe does not draw. The grip's plate eases between rest, hover and press. */
+.mdx-image-compare-handle-knob {
+  transition: background-color var(--a63-motion-control-feedback-duration)
+    var(--a63-control-feedback-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mdx-image-compare-handle-knob {
+    transition: none;
+  }
+}
+
+/* @recipe: the generated recipe rules go here. */
