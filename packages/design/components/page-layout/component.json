@@ -5,7 +5,7 @@
   "usage": {
     "summary": "The page layout primitives (Page, Container, Section, ReaderLayout and the max-width frames GridChrome shares) set a route's outer padding, its content width and its vertical rhythm.",
     "when": "Use Page once per route, a Container for a centred column of content, a Section for each region of a long page and ReaderLayout for an article with a side column; for a titled group of content inside a page, use a Card or a Frame.",
-    "related": ["page-title", "frame"]
+    "related": ["section-header", "page-title", "frame"]
   },
   "anatomy": {
     "root": {

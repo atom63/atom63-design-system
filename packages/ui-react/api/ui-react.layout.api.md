@@ -180,10 +180,10 @@ export interface GridRuleProps extends Omit<ComponentPropsWithoutRef<'div'>, 'ch
 export function Page(input: PageProps): ReactElement;
 
 // @public (undocumented)
-export const pageIndexHeroDescriptionClassName = "text-lg";
+export const pageIndexHeroDescriptionClassName = "a63-PageIndexHero-description";
 
 // @public
-export const pageIndexHeroTitleClassName = "text-balance font-secondary text-4xl tracking-tight md:text-6xl";
+export const pageIndexHeroTitleClassName = "a63-PageIndexHero-title";
 
 // @public (undocumented)
 export interface PageProps extends useRender.ComponentProps<'main'> {
@@ -271,7 +271,7 @@ export function useGridChrome(): GridChromeContextValue | null;
 
 // Warnings were encountered during analysis:
 //
-// dist/layout/index.d.ts:347:5 - (ae-forgotten-export) The symbol "AppViewResizeSide" needs to be exported by the entry point index.d.ts
+// dist/layout/index.d.ts:352:5 - (ae-forgotten-export) The symbol "AppViewResizeSide" needs to be exported by the entry point index.d.ts
 
 // (No @packageDocumentation comment for this package)
 

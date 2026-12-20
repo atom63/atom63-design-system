@@ -2279,3 +2279,17 @@ export type {
   PageLayoutTop,
   PageLayoutVisualArchetype,
 } from './components/page-layout'
+export {
+  sectionHeaderAligns,
+  sectionHeaderContract,
+  sectionHeaderSlots,
+  sectionHeaderVariants,
+  sectionHeaderVisualArchetypes,
+} from './components/section-header'
+export type {
+  SectionHeaderAlign,
+  SectionHeaderContract,
+  SectionHeaderSlot,
+  SectionHeaderVariant,
+  SectionHeaderVisualArchetype,
+} from './components/section-header'

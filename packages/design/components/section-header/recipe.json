@@ -1,0 +1,590 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "section-header",
+  "description": "How SectionHeader sets its title and description: six variants from a display hero to an uppercase label, each a type step, weight, measure and gap; the display variant grows one step from the md viewport; start, centre or end alignment; and the index-page hero class hooks, which win over the variant they sit in. The web renderer prints it as the rules of section-header.css.",
+  "axes": ["variant", "align"],
+  "axisDefaults": {
+    "variant": "primary",
+    "align": "start"
+  },
+  "axisLists": {
+    "variant": "variants",
+    "align": "aligns"
+  },
+  "rules": [
+    {
+      "description": "Header: an unbroken token (a URL, a long compound) wraps instead of overflowing a phone.",
+      "part": "root",
+      "when": {},
+      "properties": {
+        "overflow-wrap": {
+          "keyword": "anywhere"
+        }
+      }
+    },
+    {
+      "description": "display title.",
+      "part": "title",
+      "when": {
+        "variant": "display"
+      },
+      "properties": {
+        "font-family": {
+          "var": "--a63-font-display"
+        },
+        "text-wrap": {
+          "keyword": "balance"
+        },
+        "max-inline-size": {
+          "var": "--container-3xl"
+        },
+        "font-weight": 600,
+        "font-size": {
+          "var": "--typography-5xl-font-size"
+        },
+        "line-height": 1
+      }
+    },
+    {
+      "description": "display title from the md viewport: one step larger.",
+      "part": "title",
+      "when": {
+        "variant": "display",
+        "viewport": "md"
+      },
+      "properties": {
+        "font-size": {
+          "var": "--typography-6xl-font-size"
+        }
+      }
+    },
+    {
+      "description": "display description.",
+      "part": "description",
+      "when": {
+        "variant": "display"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-text-secondary"
+        },
+        "text-wrap": {
+          "keyword": "balance"
+        },
+        "margin-block-start": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              4
+            ]
+          }
+        },
+        "max-inline-size": {
+          "var": "--container-2xl"
+        },
+        "font-size": {
+          "var": "--typography-lg-font-size"
+        },
+        "line-height": 1.625
+      }
+    },
+    {
+      "description": "display description from the md viewport: one step larger.",
+      "part": "description",
+      "when": {
+        "variant": "display",
+        "viewport": "md"
+      },
+      "properties": {
+        "font-size": {
+          "var": "--typography-xl-font-size"
+        }
+      }
+    },
+    {
+      "description": "primary title.",
+      "part": "title",
+      "when": {
+        "variant": "primary"
+      },
+      "properties": {
+        "font-family": {
+          "var": "--a63-font-display"
+        },
+        "text-wrap": {
+          "keyword": "balance"
+        },
+        "max-inline-size": {
+          "var": "--container-2xl"
+        },
+        "font-weight": 600,
+        "font-size": {
+          "var": "--typography-3xl-font-size"
+        },
+        "line-height": 1.25
+      }
+    },
+    {
+      "description": "primary description.",
+      "part": "description",
+      "when": {
+        "variant": "primary"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-text-secondary"
+        },
+        "text-wrap": {
+          "keyword": "balance"
+        },
+        "margin-block-start": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              2
+            ]
+          }
+        },
+        "max-inline-size": {
+          "var": "--container-2xl"
+        },
+        "font-size": {
+          "var": "--typography-base-font-size"
+        },
+        "line-height": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              7
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "secondary title.",
+      "part": "title",
+      "when": {
+        "variant": "secondary"
+      },
+      "properties": {
+        "font-family": {
+          "var": "--a63-font-display"
+        },
+        "text-wrap": {
+          "keyword": "balance"
+        },
+        "max-inline-size": {
+          "var": "--container-2xl"
+        },
+        "font-weight": 600,
+        "font-size": {
+          "var": "--typography-2xl-font-size"
+        },
+        "line-height": 1.25
+      }
+    },
+    {
+      "description": "secondary description.",
+      "part": "description",
+      "when": {
+        "variant": "secondary"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-text-secondary"
+        },
+        "text-wrap": {
+          "keyword": "balance"
+        },
+        "margin-block-start": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              2
+            ]
+          }
+        },
+        "max-inline-size": {
+          "var": "--container-xl"
+        },
+        "font-size": {
+          "var": "--typography-sm-font-size"
+        },
+        "line-height": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              6
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "muted title.",
+      "part": "title",
+      "when": {
+        "variant": "muted"
+      },
+      "properties": {
+        "font-family": {
+          "var": "--a63-font-display"
+        },
+        "text-wrap": {
+          "keyword": "balance"
+        },
+        "max-inline-size": {
+          "var": "--container-xl"
+        },
+        "font-weight": {
+          "var": "--font-weight-medium"
+        },
+        "font-size": {
+          "var": "--typography-lg-font-size"
+        },
+        "line-height": 1.375
+      }
+    },
+    {
+      "description": "muted description.",
+      "part": "description",
+      "when": {
+        "variant": "muted"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-text-secondary"
+        },
+        "text-wrap": {
+          "keyword": "balance"
+        },
+        "margin-block-start": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              1.5
+            ]
+          }
+        },
+        "max-inline-size": {
+          "var": "--container-lg"
+        },
+        "font-size": {
+          "var": "--typography-sm-font-size"
+        },
+        "line-height": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              6
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "subtle title.",
+      "part": "title",
+      "when": {
+        "variant": "subtle"
+      },
+      "properties": {
+        "text-wrap": {
+          "keyword": "balance"
+        },
+        "max-inline-size": {
+          "var": "--container-lg"
+        },
+        "font-weight": {
+          "var": "--font-weight-medium"
+        },
+        "font-size": {
+          "var": "--typography-base-font-size"
+        },
+        "line-height": 1.375,
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "subtle description.",
+      "part": "description",
+      "when": {
+        "variant": "subtle"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-text-secondary"
+        },
+        "text-wrap": {
+          "keyword": "balance"
+        },
+        "margin-block-start": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              1
+            ]
+          }
+        },
+        "max-inline-size": {
+          "var": "--container-md"
+        },
+        "font-size": {
+          "var": "--typography-sm-font-size"
+        },
+        "line-height": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              5
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "label title.",
+      "part": "title",
+      "when": {
+        "variant": "label"
+      },
+      "properties": {
+        "font-weight": {
+          "var": "--font-weight-medium"
+        },
+        "color": {
+          "var": "--a63-text-secondary"
+        },
+        "font-size": {
+          "var": "--typography-xs-font-size"
+        },
+        "line-height": {
+          "var": "--typography-xs-line-height"
+        },
+        "text-transform": {
+          "keyword": "uppercase"
+        },
+        "letter-spacing": {
+          "dim": [0.16, "em"]
+        }
+      }
+    },
+    {
+      "description": "label description.",
+      "part": "description",
+      "when": {
+        "variant": "label"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-text-secondary"
+        },
+        "text-wrap": {
+          "keyword": "balance"
+        },
+        "margin-block-start": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              1
+            ]
+          }
+        },
+        "max-inline-size": {
+          "var": "--container-md"
+        },
+        "font-size": {
+          "var": "--typography-sm-font-size"
+        },
+        "line-height": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              5
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "A label title in Japanese, Korean or Chinese keeps normal tracking: letter-spacing pulls CJK glyphs apart.",
+      "part": "title-cjk",
+      "when": {
+        "variant": "label"
+      },
+      "properties": {
+        "letter-spacing": 0
+      }
+    },
+    {
+      "description": "Centred: the header centres any inline content of its own.",
+      "part": "root",
+      "when": {
+        "align": "center"
+      },
+      "properties": {
+        "text-align": {
+          "keyword": "center"
+        }
+      }
+    },
+    {
+      "description": "End-aligned: the header aligns any inline content of its own to the end.",
+      "part": "root",
+      "when": {
+        "align": "end"
+      },
+      "properties": {
+        "text-align": {
+          "keyword": "end"
+        }
+      }
+    },
+    {
+      "description": "Centred: the title centres its measure and its lines.",
+      "part": "title",
+      "when": {
+        "align": "center"
+      },
+      "properties": {
+        "margin-inline": {
+          "keyword": "auto"
+        },
+        "text-align": {
+          "keyword": "center"
+        }
+      }
+    },
+    {
+      "description": "End-aligned: the title sits at the end and its lines align to it.",
+      "part": "title",
+      "when": {
+        "align": "end"
+      },
+      "properties": {
+        "margin-inline-start": {
+          "keyword": "auto"
+        },
+        "text-align": {
+          "keyword": "end"
+        }
+      }
+    },
+    {
+      "description": "Centred: the description centres its measure and its lines.",
+      "part": "description",
+      "when": {
+        "align": "center"
+      },
+      "properties": {
+        "margin-inline": {
+          "keyword": "auto"
+        },
+        "text-align": {
+          "keyword": "center"
+        }
+      }
+    },
+    {
+      "description": "End-aligned: the description sits at the end and its lines align to it.",
+      "part": "description",
+      "when": {
+        "align": "end"
+      },
+      "properties": {
+        "margin-inline-start": {
+          "keyword": "auto"
+        },
+        "text-align": {
+          "keyword": "end"
+        }
+      }
+    },
+    {
+      "description": "Index-page hero title: the display font at the 4xl step (its line height too), tight tracking, balanced lines.",
+      "part": "hero-title",
+      "when": {},
+      "properties": {
+        "font-family": {
+          "var": "--a63-font-display"
+        },
+        "font-size": {
+          "var": "--typography-4xl-font-size"
+        },
+        "line-height": {
+          "var": "--typography-4xl-line-height"
+        },
+        "letter-spacing": {
+          "dim": [-0.025, "em"]
+        },
+        "text-wrap": {
+          "keyword": "balance"
+        }
+      }
+    },
+    {
+      "description": "Index-page hero title from the md viewport: the 6xl step.",
+      "part": "hero-title",
+      "when": {
+        "viewport": "md"
+      },
+      "properties": {
+        "font-size": {
+          "var": "--typography-6xl-font-size"
+        },
+        "line-height": {
+          "var": "--typography-6xl-line-height"
+        }
+      }
+    },
+    {
+      "description": "Index-page hero description: the lg step at every viewport, over the display variant’s larger md step.",
+      "part": "hero-description",
+      "when": {},
+      "properties": {
+        "font-size": {
+          "var": "--typography-lg-font-size"
+        },
+        "line-height": {
+          "var": "--typography-lg-line-height"
+        }
+      }
+    }
+  ]
+}

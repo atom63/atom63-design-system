@@ -1,0 +1,28 @@
+{
+  "$schema": "../schema/component-intent.schema.json",
+  "component": "section-header",
+  "maturity": "stable",
+  "description": "SectionHeader: a title and an optional description in six typographic variants, aligned to the start, the centre or the end.",
+  "lists": {
+    "variants": ["display", "primary", "secondary", "muted", "subtle", "label"],
+    "aligns": ["start", "center", "end"],
+    "slots": ["section-header", "section-header-title", "section-header-description"],
+    "visualArchetypes": []
+  },
+  "contract": {
+    "defaultVariant": "primary",
+    "defaultAlign": "start",
+    "variants": {
+      "$ref": "#/lists/variants"
+    },
+    "aligns": {
+      "$ref": "#/lists/aligns"
+    },
+    "slots": {
+      "$ref": "#/lists/slots"
+    },
+    "visualArchetypes": {
+      "$ref": "#/lists/visualArchetypes"
+    }
+  }
+}
