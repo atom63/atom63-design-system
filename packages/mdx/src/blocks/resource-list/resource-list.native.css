@@ -1,0 +1,102 @@
+/*
+ * MdxResourceList: the layout its recipe leaves out. The frame and the panel clip; the list is
+ * one column, two from the small viewport, with no bullets; the hairline sits at the top of each
+ * item after the first, none above the second item when it heads the second column. A row is a
+ * grid of the favicon and the text, centred, with no underline, easing its fill and edge on the
+ * control feedback motion; the name and the note truncate; the arrow nudges up and out on the
+ * same motion when its row is hovered.
+ */
+.mdx-resource-list-frame,
+.mdx-resource-list-panel {
+  overflow: hidden;
+}
+
+.mdx-resource-list-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  list-style: none;
+}
+
+@media (min-width: 40rem) {
+  .mdx-resource-list-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.mdx-resource-item {
+  position: relative;
+  min-width: 0;
+}
+
+.mdx-resource-item:not(:first-child)::before {
+  position: absolute;
+  top: 0;
+  content: '';
+}
+
+@media (min-width: 40rem) {
+  .mdx-resource-item:nth-child(2)::before {
+    display: none;
+  }
+}
+
+.mdx-resource-row {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  text-decoration-line: none;
+  transition-property: background-color, color, box-shadow;
+  transition-duration: var(--a63-control-feedback-duration);
+  transition-timing-function: var(--a63-control-feedback-ease);
+}
+
+.mdx-resource-favicon,
+.mdx-resource-favicon-fallback {
+  box-sizing: border-box;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.mdx-resource-favicon-fallback {
+  display: block;
+}
+
+.mdx-resource-text {
+  min-width: 0;
+}
+
+.mdx-resource-title-line {
+  display: flex;
+  width: fit-content;
+  min-width: 0;
+  max-width: 100%;
+  align-items: center;
+}
+
+.mdx-resource-name,
+.mdx-resource-note {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mdx-resource-arrow {
+  flex-shrink: 0;
+  transition:
+    color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
+    transform var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+}
+
+@media (hover: hover) {
+  .mdx-resource-row:hover .mdx-resource-arrow {
+    transform: translate(
+      var(--a63-control-border-width),
+      calc(-1 * var(--a63-control-border-width))
+    );
+  }
+}
+
+/* @recipe: the generated recipe rules go here. */

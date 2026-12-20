@@ -1,0 +1,628 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "mdx-resource-list",
+  "description": "How MdxResourceList looks on the MDX frame it composes: the frame carries a faint inset edge and a soft drop shadow in a wash of the primary ink; the panel fills with a strong page veil over the muted surface and has no padding of its own. The list is inset space-2 with rows space-1 apart, two columns space-3 apart from the small viewport; a faint hairline parts each row from the one before, starting past the favicon, none above the first row of each column. A row is a link at least space-8 tall, padded space-2 by space-3 and rounded at the lg radius, its favicon space-3 from the text; hovered it fills with the control hover state over the panel, and keyboard focus draws the focus ring space-1 out. The favicon is a tile two space-3 steps square, padded space-1 and rounded at the md radius, on a faint veil of the muted surface inside a faint inset edge; with no favicon, the tile shows a dot of the primary action colour on a quiet muted fill. The name is small, snug and medium in the primary colour, space-1.5 from a space-3.5 arrow in a faint secondary ink that turns a soft primary when the row is hovered; the note is extra-small and secondary, half a space-1 under the name. The web renderer prints it as the rules of resource-list.css; resource-list.native.css holds the layout (the clipping, the columns, the hairline's place, the row's grid and its transition, the truncation, the arrow's nudge).",
+  "axes": [],
+  "rules": [
+    {
+      "description": "The frame: a faint inset edge and a soft drop shadow in a wash of the primary ink.",
+      "part": "frame",
+      "when": {},
+      "properties": {
+        "box-shadow": {
+          "list": [
+            {
+              "shadow": {
+                "inset": true,
+                "x": 0,
+                "y": 0,
+                "blur": 0,
+                "spread": {
+                  "dim": [1, "px"]
+                },
+                "color": {
+                  "mix": {
+                    "space": "oklab",
+                    "stops": [
+                      {
+                        "color": {
+                          "var": "--a63-border-subtle"
+                        },
+                        "weight": {
+                          "var": "--a63-mix-edge-faint"
+                        }
+                      },
+                      {
+                        "color": {
+                          "keyword": "transparent"
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "shadow": {
+                "x": 0,
+                "y": {
+                  "dim": [10, "px"]
+                },
+                "blur": {
+                  "dim": [24, "px"]
+                },
+                "color": {
+                  "mix": {
+                    "space": "oklab",
+                    "stops": [
+                      {
+                        "color": {
+                          "var": "--a63-text-primary"
+                        },
+                        "weight": {
+                          "var": "--a63-mix-ink-wash"
+                        }
+                      },
+                      {
+                        "color": {
+                          "keyword": "transparent"
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "description": "The panel: a strong page veil over the muted surface, no padding of its own.",
+      "part": "panel",
+      "when": {},
+      "properties": {
+        "padding": 0,
+        "background-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-surface-page"
+                },
+                "weight": {
+                  "var": "--a63-mix-veil-strong"
+                }
+              },
+              {
+                "color": {
+                  "var": "--a63-surface-muted"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "The list: inset space-2, rows space-1 apart.",
+      "part": "list",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-1"
+        },
+        "padding": {
+          "var": "--a63-space-2"
+        }
+      }
+    },
+    {
+      "description": "From the small viewport, the two columns stand space-3 apart.",
+      "part": "list",
+      "when": {
+        "viewport": "sm"
+      },
+      "properties": {
+        "column-gap": {
+          "var": "--a63-space-3"
+        }
+      }
+    },
+    {
+      "description": "The hairline before a row: faint, from past the favicon to space-3 short of the row's end.",
+      "part": "divider",
+      "when": {},
+      "properties": {
+        "inset-inline-start": {
+          "calc": {
+            "op": "+",
+            "args": [
+              {
+                "op": "+",
+                "args": [
+                  {
+                    "var": "--a63-space-3"
+                  },
+                  {
+                    "op": "*",
+                    "args": [
+                      {
+                        "var": "--a63-space-3"
+                      },
+                      2
+                    ]
+                  }
+                ]
+              },
+              {
+                "var": "--a63-space-3"
+              }
+            ]
+          }
+        },
+        "inset-inline-end": {
+          "var": "--a63-space-3"
+        },
+        "block-size": {
+          "dim": [1, "px"]
+        },
+        "background-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-border-subtle"
+                },
+                "weight": {
+                  "var": "--a63-mix-edge-faint"
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "A row: at least space-8 tall, padded space-2 by space-3, lg radius, the favicon space-3 from the text.",
+      "part": "row",
+      "when": {},
+      "properties": {
+        "min-block-size": {
+          "calc": {
+            "op": "+",
+            "args": [
+              {
+                "var": "--a63-space-6"
+              },
+              {
+                "var": "--a63-space-2"
+              }
+            ]
+          }
+        },
+        "padding-block": {
+          "var": "--a63-space-2"
+        },
+        "padding-inline": {
+          "var": "--a63-space-3"
+        },
+        "border-radius": {
+          "var": "--radius-lg"
+        },
+        "background-color": {
+          "keyword": "transparent"
+        },
+        "gap": {
+          "var": "--a63-space-3"
+        }
+      }
+    },
+    {
+      "description": "A hovered row fills with the control hover state over the panel.",
+      "part": "row",
+      "when": {
+        "state": "hover"
+      },
+      "properties": {
+        "background-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-surface-control-hover"
+                },
+                "weight": {
+                  "var": "--a63-mix-state-hover"
+                }
+              },
+              {
+                "color": {
+                  "var": "--a63-surface-panel"
+                }
+              }
+            ]
+          }
+        },
+        "box-shadow": {
+          "keyword": "none"
+        }
+      }
+    },
+    {
+      "description": "Keyboard focus draws the focus ring space-1 out.",
+      "part": "row",
+      "when": {
+        "state": "focus-visible"
+      },
+      "properties": {
+        "outline": {
+          "seq": [
+            {
+              "var": "--a63-control-focus-ring-width"
+            },
+            {
+              "keyword": "solid"
+            },
+            {
+              "var": "--a63-control-focus-ring-color",
+              "fallback": {
+                "var": "--a63-focus-ring"
+              }
+            }
+          ]
+        },
+        "outline-offset": {
+          "var": "--a63-space-1"
+        }
+      }
+    },
+    {
+      "description": "The favicon: a tile two space-3 steps square, on a faint veil inside a faint edge.",
+      "part": "favicon",
+      "when": {},
+      "properties": {
+        "inline-size": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-3"
+              },
+              2
+            ]
+          }
+        },
+        "block-size": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-3"
+              },
+              2
+            ]
+          }
+        },
+        "padding": {
+          "var": "--a63-space-1"
+        },
+        "border-radius": {
+          "var": "--radius-md"
+        },
+        "background-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-surface-muted"
+                },
+                "weight": {
+                  "var": "--a63-mix-veil-faint"
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        },
+        "box-shadow": {
+          "shadow": {
+            "inset": true,
+            "x": 0,
+            "y": 0,
+            "blur": 0,
+            "spread": {
+              "dim": [1, "px"]
+            },
+            "color": {
+              "mix": {
+                "space": "oklab",
+                "stops": [
+                  {
+                    "color": {
+                      "var": "--a63-border-subtle"
+                    },
+                    "weight": {
+                      "var": "--a63-mix-edge-faint"
+                    }
+                  },
+                  {
+                    "color": {
+                      "keyword": "transparent"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "description": "With no favicon, the tile shows a dot of the primary action colour on a quiet muted fill.",
+      "part": "favicon-fallback",
+      "when": {},
+      "properties": {
+        "inline-size": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-3"
+              },
+              2
+            ]
+          }
+        },
+        "block-size": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-3"
+              },
+              2
+            ]
+          }
+        },
+        "padding": {
+          "var": "--a63-space-1"
+        },
+        "border-radius": {
+          "var": "--radius-md"
+        },
+        "background-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-surface-muted"
+                },
+                "weight": {
+                  "var": "--a63-mix-fill-quiet"
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        },
+        "box-shadow": {
+          "shadow": {
+            "inset": true,
+            "x": 0,
+            "y": 0,
+            "blur": 0,
+            "spread": {
+              "dim": [1, "px"]
+            },
+            "color": {
+              "mix": {
+                "space": "oklab",
+                "stops": [
+                  {
+                    "color": {
+                      "var": "--a63-border-subtle"
+                    },
+                    "weight": {
+                      "var": "--a63-mix-edge-faint"
+                    }
+                  },
+                  {
+                    "color": {
+                      "keyword": "transparent"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "background-image": {
+          "gradient": {
+            "kind": "radial",
+            "prelude": [
+              {
+                "keyword": "circle"
+              },
+              {
+                "keyword": "at"
+              },
+              {
+                "dim": [35, "%"]
+              },
+              {
+                "dim": [35, "%"]
+              }
+            ],
+            "stops": [
+              {
+                "color": {
+                  "mix": {
+                    "space": "oklab",
+                    "stops": [
+                      {
+                        "color": {
+                          "var": "--a63-action-primary"
+                        },
+                        "weight": {
+                          "var": "--a63-mix-tone-edge"
+                        }
+                      },
+                      {
+                        "color": {
+                          "keyword": "transparent"
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                },
+                "position": {
+                  "dim": [42, "%"]
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "The title line sets the name space-1.5 from the arrow.",
+      "part": "title-line",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-1_5"
+        }
+      }
+    },
+    {
+      "description": "The name: small, snug, medium, primary.",
+      "part": "name",
+      "when": {},
+      "properties": {
+        "font-size": {
+          "var": "--typography-sm-font-size"
+        },
+        "line-height": 1.375,
+        "font-weight": {
+          "var": "--font-weight-medium"
+        },
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "The arrow: space-3.5 square, in a faint secondary ink.",
+      "part": "arrow",
+      "when": {},
+      "properties": {
+        "inline-size": {
+          "var": "--a63-space-3_5"
+        },
+        "block-size": {
+          "var": "--a63-space-3_5"
+        },
+        "color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-text-secondary"
+                },
+                "weight": {
+                  "var": "--a63-mix-ink-faint"
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "When the row is hovered the arrow turns a soft primary.",
+      "part": "arrow",
+      "when": {
+        "state": "hover"
+      },
+      "properties": {
+        "color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-text-primary"
+                },
+                "weight": {
+                  "var": "--a63-mix-ink-soft"
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "The note: extra-small, secondary, half a space-1 under the name.",
+      "part": "note",
+      "when": {},
+      "properties": {
+        "margin-block-start": {
+          "calc": {
+            "op": "/",
+            "args": [
+              {
+                "var": "--a63-space-1"
+              },
+              2
+            ]
+          }
+        },
+        "font-size": {
+          "var": "--typography-xs-font-size"
+        },
+        "line-height": {
+          "var": "--typography-xs-line-height"
+        },
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    }
+  ]
+}

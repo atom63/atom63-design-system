@@ -1995,3 +1995,15 @@ export type {
   MdxKeyIdeaSlot,
   MdxKeyIdeaVisualArchetype,
 } from './components/mdx-key-idea'
+export {
+  mdxResourceListContract,
+  mdxResourceListSlots,
+  mdxResourceListStates,
+  mdxResourceListVisualArchetypes,
+} from './components/mdx-resource-list'
+export type {
+  MdxResourceListContract,
+  MdxResourceListSlot,
+  MdxResourceListState,
+  MdxResourceListVisualArchetype,
+} from './components/mdx-resource-list'

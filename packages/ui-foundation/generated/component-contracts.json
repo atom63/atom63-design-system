@@ -2619,6 +2619,17 @@
       "tokenSlots": [],
       "visualArchetypes": []
     },
+    "mdx-resource-list": {
+      "source": "packages/ui-foundation/contracts/components/mdx-resource-list.json",
+      "exportName": "mdxResourceListContract",
+      "maturity": "stable",
+      "description": "An MDX resource list: external links in compact rows, each a favicon, a name, a note and the domain.",
+      "axes": [],
+      "slots": ["mdx-resource-list-row"],
+      "states": ["rest", "hover", "focus-visible"],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
     "mdx-sequence": {
       "source": "packages/ui-foundation/contracts/components/mdx-sequence.json",
       "exportName": "mdxSequenceContract",

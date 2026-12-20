@@ -2150,6 +2150,39 @@
         }
       }
     },
+    "mdx-resource-list": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "composes": "frame",
+          "check": "packages/styles/src/recipe-cells/mdx-resource-list.browser.test.ts › MdxResourceList golden cells match Chromium"
+        },
+        "outcomes": {
+          "renders-nothing-empty": "tested",
+          "links-in-new-tab": "tested",
+          "hides-broken-favicon": "tested",
+          "falls-back": "tested",
+          "accessible": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing",
+          "composes": "frame"
+        },
+        "outcomes": {
+          "renders-nothing-empty": "untested",
+          "links-in-new-tab": "untested",
+          "hides-broken-favicon": "untested",
+          "falls-back": "untested",
+          "accessible": "untested"
+        }
+      }
+    },
     "mdx-sequence": {
       "react": {
         "role": "product",
