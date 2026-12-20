@@ -69,6 +69,7 @@
         "property:max-inline-size": "224px"
       },
       "title": {
+        "property:font-weight": "500",
         "property:line-height": "1.25"
       },
       "description": {

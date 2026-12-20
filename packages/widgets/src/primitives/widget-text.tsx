@@ -6,7 +6,7 @@ import {
   type ReactElement,
 } from 'react'
 import type { WidgetTypeRampRole } from '../layout'
-import { typeStyle } from '../layout/widget-type'
+import { widgetTypeClass } from '../layout/widget-type'
 import type { WidgetSize } from '../types'
 import { cn } from '../utils'
 import { useWidgetSurfaceSize } from './widget-surface'
@@ -61,19 +61,18 @@ export function WidgetText({
     'data-tone': tone,
     'data-variant': variant,
   }
-  const sizeStyle = typeStyle(variant, resolvedSize)
+  const typeClass = widgetTypeClass(variant, resolvedSize)
 
   if (render && isValidElement(render)) {
     return cloneElement(render, {
       ...shared,
-      className: cn('a63-WidgetText', render.props.className, className),
-      style: { ...sizeStyle, ...render.props.style },
+      className: cn('a63-WidgetText', typeClass, render.props.className, className),
       ...(children !== undefined ? { children } : {}),
     })
   }
 
   return (
-    <span {...shared} className={cn('a63-WidgetText', className)} style={sizeStyle}>
+    <span {...shared} className={cn('a63-WidgetText', typeClass, className)}>
       {children}
     </span>
   )

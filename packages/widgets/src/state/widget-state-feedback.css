@@ -144,6 +144,11 @@
   gap: var(--a63-space-1_5);
 }
 
+/* The title: the body step at medium weight. */
+.a63-WidgetStateFeedback-title {
+  font-weight: 500;
+}
+
 /* Compact: the title at a 1.25 line height. */
 .a63-WidgetStateFeedback[data-density='compact'] .a63-WidgetStateFeedback-title {
   line-height: 1.25;

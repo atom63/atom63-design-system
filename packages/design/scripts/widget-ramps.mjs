@@ -21,8 +21,14 @@ export function widgetRamps(recipe) {
   const type = {}
   const inset = {}
   const gap = {}
+  let icon
   for (const rule of recipe.rules) {
     const { role, insetSize } = rule.when
+    if (rule.part === 'chrome-icon')
+      icon = {
+        designPx: number(rule.slots.px, undefined, 'chrome icon px'),
+        floorPx: number(rule.slots.floor, 'px', 'chrome icon floor'),
+      }
     if (role !== undefined) {
       const at = `role ${role}`
       const steps = SIZES.map(size => number(rule.slots[size], undefined, `${at} ${size}`))
@@ -49,12 +55,13 @@ export function widgetRamps(recipe) {
     for (const size of SIZES)
       if (table[size] === undefined)
         throw new Error(`${widgetRampsSource}: no ${name} for the ${size} footprint`)
-  return { type, inset, gap }
+  if (!icon) throw new Error(`${widgetRampsSource}: no chrome-icon rule`)
+  return { type, icon, inset, gap }
 }
 
 /** The TypeScript module, after the banner. */
 export function renderWidgetRamps(recipe, banner) {
-  const { type, inset, gap } = widgetRamps(recipe)
+  const { type, icon, inset, gap } = widgetRamps(recipe)
   const literal = value => JSON.stringify(value, null, 2)
   return `${banner}
 
@@ -63,6 +70,9 @@ export function renderWidgetRamps(recipe, banner) {
  * case, unitless leading and floor in CSS px. widget-units.css prints the same values as classes.
  */
 export const WIDGET_TYPE_RAMP_VALUES = ${literal(type)} as const
+
+/** The glyph beside chrome type: its design-px and its floor in CSS px. */
+export const WIDGET_CHROME_ICON_VALUES = ${literal(icon)} as const
 
 /** The body inset in design px, per footprint. */
 export const WIDGET_BODY_INSET_VALUES = ${literal(inset)} as const

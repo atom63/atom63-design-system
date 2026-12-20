@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react'
 import type { WidgetSize } from '../types'
 import { WIDGET_TYPE_FLOOR, type WidgetTypeFloorRole } from './widget-units'
 import { wu, wuClamp } from './widget-unit-style'
-import { WIDGET_TYPE_RAMP_VALUES } from './widget-ramps.generated'
+import { WIDGET_CHROME_ICON_VALUES, WIDGET_TYPE_RAMP_VALUES } from './widget-ramps.generated'
 
 /**
  * Intent roles for widget content type.
@@ -142,8 +142,8 @@ export const WIDGET_TYPE_RAMP = {
   chrome: {
     ...WIDGET_TYPE_RAMP_VALUES.chrome,
     // The header icon sits just above the cap height.
-    iconDesignPx: 14,
-    iconFloorPx: 11,
+    iconDesignPx: WIDGET_CHROME_ICON_VALUES.designPx,
+    iconFloorPx: WIDGET_CHROME_ICON_VALUES.floorPx,
   },
 } as const satisfies Record<WidgetTypeRampRole, WidgetTypeRecipe>
 
@@ -231,8 +231,18 @@ export function typeStyle(
 }
 
 /**
+ * Class name for the glyph beside chrome type (a card title's icon): sized on
+ * the chrome step, floored, from `@atom63/widgets/styles.css`.
+ */
+export function widgetChromeIconClass(): string {
+  return 'a63-WidgetChromeIcon'
+}
+
+/**
  * Leading icon box for `WidgetCardTitle` — sized from the chrome recipe so the
  * glyph tracks the quiet header label.
+ *
+ * @deprecated A `style` prop fails `atom63/no-inline-style`. Use `widgetChromeIconClass()`.
  */
 export function widgetChromeIconStyle(): CSSProperties {
   const recipe: WidgetTypeRecipe = WIDGET_TYPE_RAMP.chrome

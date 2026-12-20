@@ -16,28 +16,28 @@
 /* ── Recipe: packages/design/components/widget-type/recipe.json ── */
 
 /* The type size: the larger of the floor and the design-px for the footprint (medium unless set) times the widget unit. */
-.a63-WidgetType {
+:where(.a63-WidgetType) {
   --widget-type-px: var(--widget-type-medium);
   font-size: max(var(--widget-type-floor, 0px), calc(var(--widget-type-px) * var(--widget-u, 1px)));
 }
 
 /* The small footprint. */
-.a63-WidgetType.a63-WidgetType-small {
+:where(.a63-WidgetType).a63-WidgetType-small {
   --widget-type-px: var(--widget-type-small);
 }
 
 /* The medium footprint. */
-.a63-WidgetType.a63-WidgetType-medium {
+:where(.a63-WidgetType).a63-WidgetType-medium {
   --widget-type-px: var(--widget-type-medium);
 }
 
 /* The large footprint. */
-.a63-WidgetType.a63-WidgetType-large {
+:where(.a63-WidgetType).a63-WidgetType-large {
   --widget-type-px: var(--widget-type-large);
 }
 
 /* Chrome: quiet uppercase identity on the chrome header, 14 design px floored to 10px, medium weight on a single line, tracked 0.025em. */
-.a63-WidgetType.a63-WidgetType-chrome {
+:where(.a63-WidgetType).a63-WidgetType-chrome {
   --widget-type-small: 14;
   --widget-type-medium: 14;
   --widget-type-large: 14;
@@ -49,7 +49,7 @@
 }
 
 /* Label: the smallest supporting labels, 15 design px floored to 11px, medium weight at 1.5. */
-.a63-WidgetType.a63-WidgetType-label {
+:where(.a63-WidgetType).a63-WidgetType-label {
   --widget-type-small: 15;
   --widget-type-medium: 15;
   --widget-type-large: 15;
@@ -59,7 +59,7 @@
 }
 
 /* Body: default reading copy, 17 design px floored to 12px, regular weight at 1.5. */
-.a63-WidgetType.a63-WidgetType-body {
+:where(.a63-WidgetType).a63-WidgetType-body {
   --widget-type-small: 17;
   --widget-type-medium: 17;
   --widget-type-large: 17;
@@ -69,7 +69,7 @@
 }
 
 /* Name: compact identity, 18, 19 or 22 design px floored to 12px, semibold at 1.5. */
-.a63-WidgetType.a63-WidgetType-name {
+:where(.a63-WidgetType).a63-WidgetType-name {
   --widget-type-small: 18;
   --widget-type-medium: 19;
   --widget-type-large: 22;
@@ -79,7 +79,7 @@
 }
 
 /* Title: content headings, 20, 22 or 24 design px floored to 12px, semibold at 1.5. */
-.a63-WidgetType.a63-WidgetType-title {
+:where(.a63-WidgetType).a63-WidgetType-title {
   --widget-type-small: 20;
   --widget-type-medium: 22;
   --widget-type-large: 24;
@@ -89,7 +89,7 @@
 }
 
 /* Headline: a featured content name, 26, 28 or 32 design px floored to 12px, semibold at 1.18 (the display serif's tall ascenders fought at 1.12). */
-.a63-WidgetType.a63-WidgetType-headline {
+:where(.a63-WidgetType).a63-WidgetType-headline {
   --widget-type-small: 26;
   --widget-type-medium: 28;
   --widget-type-large: 32;
@@ -99,7 +99,7 @@
 }
 
 /* Stat: mid-weight figures, 22, 23 or 26 design px floored to 12px, semibold at 1.5. */
-.a63-WidgetType.a63-WidgetType-stat {
+:where(.a63-WidgetType).a63-WidgetType-stat {
   --widget-type-small: 22;
   --widget-type-medium: 23;
   --widget-type-large: 26;
@@ -109,7 +109,7 @@
 }
 
 /* Display: hero figures, 48, 44 or 64 design px, unfloored, semibold on a single line. */
-.a63-WidgetType.a63-WidgetType-display {
+:where(.a63-WidgetType).a63-WidgetType-display {
   --widget-type-small: 48;
   --widget-type-medium: 44;
   --widget-type-large: 64;
@@ -119,13 +119,21 @@
 }
 
 /* Display compact: dense hero digits, 40, 34 or 52 design px, unfloored, semibold on a single line. */
-.a63-WidgetType.a63-WidgetType-displayCompact {
+:where(.a63-WidgetType).a63-WidgetType-displayCompact {
   --widget-type-small: 40;
   --widget-type-medium: 34;
   --widget-type-large: 52;
   --widget-type-floor: 0px;
   font-weight: 600;
   line-height: 1;
+}
+
+/* The chrome icon: the glyph beside chrome type, 14 design px floored to 11px, just above the cap height. */
+.a63-WidgetChromeIcon {
+  --widget-type-px: 14;
+  --widget-type-floor: 11px;
+  inline-size: max(var(--widget-type-floor), calc(var(--widget-type-px) * var(--widget-u, 1px)));
+  block-size: max(var(--widget-type-floor), calc(var(--widget-type-px) * var(--widget-u, 1px)));
 }
 
 /* The body inset: the inline sides and the block end, in widget units. */

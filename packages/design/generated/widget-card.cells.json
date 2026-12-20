@@ -7,7 +7,8 @@
     "--a63-space-1": "4px",
     "--a63-space-2": "8px",
     "--a63-space-3": "12px",
-    "--a63-text-secondary": ["oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.2642 0.1014 259.18)","oklch(0.7758 0.0564 246.45)"]
+    "--a63-text-secondary": ["oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.2642 0.1014 259.18)","oklch(0.7758 0.0564 246.45)"],
+    "--widget-u": null
   },
   "base": "medium/medium/rest",
   "cells": {
@@ -16,7 +17,9 @@
         "property:gap": "8px"
       },
       "header": {
-        "property:block-size": "44px"
+        "property:block-size": "44px",
+        "property:column-gap": "8px",
+        "property:padding-block-end": "0"
       },
       "header-start": {
         "property:gap": "4px"
@@ -46,7 +49,11 @@
         "property:gap": "12px"
       }
     },
-    "medium/small/rest": {},
+    "medium/small/rest": {
+      "header": {
+        "property:column-gap": "6px"
+      }
+    },
     "medium/large/rest": {
       "header": {
         "property:block-size": "48px"

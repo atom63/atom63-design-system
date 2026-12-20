@@ -35,7 +35,7 @@
       }
     },
     {
-      "description": "The header row: eleven 4px steps tall.",
+      "description": "The header row: eleven 4px steps tall, inset at the inline sides like the body (the inset classes it carries) but not at the block end, its groups 8 design px apart.",
       "part": "header",
       "when": {},
       "properties": {
@@ -47,6 +47,50 @@
                 "var": "--a63-space-1"
               },
               11
+            ]
+          }
+        },
+        "padding-block-end": 0,
+        "column-gap": {
+          "calc": {
+            "op": "*",
+            "args": [
+              8,
+              {
+                "var": "--widget-u",
+                "fallback": {
+                  "dim": [
+                    1,
+                    "px"
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "On the small footprint: its groups 6 design px apart.",
+      "part": "header",
+      "when": {
+        "headerSize": "small"
+      },
+      "properties": {
+        "column-gap": {
+          "calc": {
+            "op": "*",
+            "args": [
+              6,
+              {
+                "var": "--widget-u",
+                "fallback": {
+                  "dim": [
+                    1,
+                    "px"
+                  ]
+                }
+              }
             ]
           }
         }

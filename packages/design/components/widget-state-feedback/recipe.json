@@ -2,7 +2,10 @@
   "$schema": "../../schema/recipe.schema.json",
   "component": "widget-state-feedback",
   "description": "How a widget's loading, empty and error state looks: it pads itself and draws no border or fill, so it renders the same wherever it is mounted. Compact (the one-row footprints) stacks a 32px badge, a space-4 glyph and up to two lines of secondary description space-2 apart in a space-2 by space-3 inset; large (the 2x2 footprint) steps up to a 40px badge, a space-5 glyph, space-3 apart in a space-6 by space-5 inset at least 128px tall. The badge is a pill edged in the subtle border over a veil of the page with the small shadow, its glyph secondary; for an error it takes the danger border, a fill of the danger status at the tone-fill amount and the danger text. The error's recovery actions sit space-2 apart in a 32px row, and the details popover lists the message in the mono face on the muted surface. The web renderer prints it as the rules of widget-state-feedback.css; widget-state-feedback.native.css holds the flex layout, the margins it resets and the two-line clamp.",
-  "axes": ["density", "kind"],
+  "axes": [
+    "density",
+    "kind"
+  ],
   "axisEnvironments": {
     "density": {
       "compact": {
@@ -10,7 +13,11 @@
       }
     }
   },
-  "portalParts": ["details", "details-header", "details-message"],
+  "portalParts": [
+    "details",
+    "details-header",
+    "details-message"
+  ],
   "axisLists": {
     "density": "densities",
     "kind": "kinds"
@@ -257,6 +264,14 @@
       }
     },
     {
+      "description": "The title: the body step at medium weight.",
+      "part": "title",
+      "when": {},
+      "properties": {
+        "font-weight": 500
+      }
+    },
+    {
       "description": "Compact: the title at a 1.25 line height.",
       "part": "title",
       "when": {
@@ -357,7 +372,10 @@
             "op": "-",
             "args": [
               {
-                "dim": [100, "vw"]
+                "dim": [
+                  100,
+                  "vw"
+                ]
               },
               {
                 "op": "*",

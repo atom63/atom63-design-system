@@ -89,6 +89,12 @@ export const WIDGET_TYPE_RAMP_VALUES = {
   },
 } as const
 
+/** The glyph beside chrome type: its design-px and its floor in CSS px. */
+export const WIDGET_CHROME_ICON_VALUES = {
+  designPx: 14,
+  floorPx: 11,
+} as const
+
 /** The body inset in design px, per footprint. */
 export const WIDGET_BODY_INSET_VALUES = {
   small: 16,

@@ -293,6 +293,76 @@
       }
     },
     {
+      "description": "The chrome icon: the glyph beside chrome type, 14 design px floored to 11px, just above the cap height.",
+      "part": "chrome-icon",
+      "when": {},
+      "slots": {
+        "px": 14,
+        "floor": {
+          "dim": [
+            11,
+            "px"
+          ]
+        }
+      },
+      "properties": {
+        "inline-size": {
+          "fn": "max",
+          "args": [
+            {
+              "ref": "widget-type.floor"
+            },
+            {
+              "calc": {
+                "op": "*",
+                "args": [
+                  {
+                    "ref": "widget-type.px"
+                  },
+                  {
+                    "var": "--widget-u",
+                    "fallback": {
+                      "dim": [
+                        1,
+                        "px"
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "block-size": {
+          "fn": "max",
+          "args": [
+            {
+              "ref": "widget-type.floor"
+            },
+            {
+              "calc": {
+                "op": "*",
+                "args": [
+                  {
+                    "ref": "widget-type.px"
+                  },
+                  {
+                    "var": "--widget-u",
+                    "fallback": {
+                      "dim": [
+                        1,
+                        "px"
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
       "description": "The body inset: the inline sides and the block end, in widget units.",
       "part": "inset",
       "when": {},

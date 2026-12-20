@@ -129,9 +129,16 @@
   gap: var(--a63-space-3);
 }
 
-/* The header row: eleven 4px steps tall. */
+/* The header row: eleven 4px steps tall, inset at the inline sides like the body (the inset classes it carries) but not at the block end, its groups 8 design px apart. */
 .a63-WidgetCardHeader {
   block-size: calc(var(--a63-space-1) * 11);
+  padding-block-end: 0;
+  column-gap: calc(8 * var(--widget-u, 1px));
+}
+
+/* On the small footprint: its groups 6 design px apart. */
+.a63-WidgetCardHeader[data-size='small'] {
+  column-gap: calc(6 * var(--widget-u, 1px));
 }
 
 /* On the large footprint: twelve. */

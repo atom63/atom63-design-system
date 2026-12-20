@@ -34,6 +34,9 @@
     "clamp-relief-emoji": {
       "role": "A clamped line with room for emoji ink.",
       "presence": "optional"
+    },
+    "chrome-icon": {
+      "role": "The glyph beside chrome type (a card title's icon), sized on the chrome step."
     }
   },
   "states": {
