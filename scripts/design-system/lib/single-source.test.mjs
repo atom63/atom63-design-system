@@ -177,6 +177,19 @@ test('the utilities a component writes in its classes are looks; layout keywords
   )
 })
 
+test('a class map a component spreads into its classes is read too', () => {
+  // mdxStyles and Section's width map held prose looks the className scan never saw.
+  const source = `const widthStyles: Record<Width, string> = {
+  column: 'mx-auto w-full max-w-[var(--mdx-measure,42rem)]',
+}
+export const articleNarrowProse = 'mdx-narrow md:text-lg'
+const mdxStyles = { root: 'mdx', heading: 'mdx-h2' }`
+  assert.deepEqual(
+    utilityLooks(source).map(({ match, line }) => `${line} ${match}`),
+    ['2 max-w-[var(--mdx-measure,42rem)]', '4 md:text-lg']
+  )
+})
+
 test('variants and arbitrary values are read through; a bare zero or a keyword is not a look', () => {
   for (const token of [
     'md:p-2',
