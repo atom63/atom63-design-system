@@ -2,7 +2,7 @@
 
 import { clsx } from 'clsx'
 import { ArrowUpRight } from 'lucide-react'
-import { useEffect, useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { MdxFrame, MdxFramePanel } from '../../foundations/frame/framed-block'
 
 export type ResourceItem = {
@@ -38,17 +38,23 @@ function ResourceRow({ item }: { item: ResourceItem }) {
   const favicon = useMemo(() => getFaviconUrl(item.url), [item.url])
   const hostname = useMemo(() => getHostname(item.url), [item.url])
   const faviconRef = useRef<HTMLImageElement>(null)
+  // A favicon that fails to load gives its place to the fallback tile, so the text keeps its
+  // column. The listener goes on through a ref (no onError on a non-interactive img), and an image
+  // that already failed before it was attached (server-rendered markup) is caught on mount.
+  const [failedFavicon, setFailedFavicon] = useState<string | null>(null)
+  const faviconFailed = favicon !== null && failedFavicon === favicon
 
-  // Attach the error listener via ref to avoid onError on a non-interactive img.
   useEffect(() => {
     const img = faviconRef.current
-    if (!img) return
-    const hide = () => {
-      img.style.display = 'none'
+    if (!img || !favicon || faviconFailed) return
+    const fail = () => setFailedFavicon(favicon)
+    if (img.complete && img.naturalWidth === 0 && img.currentSrc) {
+      fail()
+      return
     }
-    img.addEventListener('error', hide)
-    return () => img.removeEventListener('error', hide)
-  }, [])
+    img.addEventListener('error', fail)
+    return () => img.removeEventListener('error', fail)
+  }, [favicon, faviconFailed])
 
   return (
     <li className="mdx-resource-item">
@@ -59,7 +65,7 @@ function ResourceRow({ item }: { item: ResourceItem }) {
         rel="noopener noreferrer"
         target="_blank"
       >
-        {favicon ? (
+        {favicon && !faviconFailed ? (
           <img
             alt=""
             className="mdx-resource-favicon"
