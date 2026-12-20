@@ -1,0 +1,18 @@
+{
+  "$schema": "../schema/component-intent.schema.json",
+  "component": "mdx-doc-example",
+  "maturity": "stable",
+  "description": "An MDX example: a live preview and its source as two tabs in a technical frame.",
+  "lists": {
+    "slots": ["mdx-doc-example"],
+    "visualArchetypes": []
+  },
+  "contract": {
+    "slots": {
+      "$ref": "#/lists/slots"
+    },
+    "visualArchetypes": {
+      "$ref": "#/lists/visualArchetypes"
+    }
+  }
+}

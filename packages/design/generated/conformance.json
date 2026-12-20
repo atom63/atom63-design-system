@@ -2202,6 +2202,39 @@
         }
       }
     },
+    "mdx-doc-example": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "composes": "tabs",
+          "check": "packages/styles/src/recipe-cells/mdx-doc-example.browser.test.ts › MdxDocExample golden cells match Chromium"
+        },
+        "outcomes": {
+          "tab-labels": "tested",
+          "copy-label": "tested",
+          "slots": "tested",
+          "anchor": "tested",
+          "arrow-keys": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing",
+          "composes": "tabs"
+        },
+        "outcomes": {
+          "tab-labels": "untested",
+          "copy-label": "untested",
+          "slots": "untested",
+          "anchor": "untested",
+          "arrow-keys": "untested"
+        }
+      }
+    },
     "mdx-frame-item": {
       "react": {
         "role": "product",
@@ -2472,6 +2505,33 @@
         "outcomes": {
           "shows-steps": "untested",
           "numbers-in-order": "untested"
+        }
+      }
+    },
+    "mdx-technical-frame": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "composes": "frame",
+          "check": "packages/styles/src/recipe-cells/mdx-technical-frame.browser.test.ts › MdxTechnicalFrame golden cells match Chromium"
+        },
+        "outcomes": {
+          "header-label": "tested",
+          "header-copy-control": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing",
+          "composes": "frame"
+        },
+        "outcomes": {
+          "header-label": "untested",
+          "header-copy-control": "untested"
         }
       }
     },

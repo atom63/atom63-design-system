@@ -2087,3 +2087,23 @@ export type {
   MdxDemoStageSlot,
   MdxDemoStageVisualArchetype,
 } from './components/mdx-demo-stage'
+export {
+  mdxTechnicalFrameContract,
+  mdxTechnicalFrameSlots,
+  mdxTechnicalFrameVisualArchetypes,
+} from './components/mdx-technical-frame'
+export type {
+  MdxTechnicalFrameContract,
+  MdxTechnicalFrameSlot,
+  MdxTechnicalFrameVisualArchetype,
+} from './components/mdx-technical-frame'
+export {
+  mdxDocExampleContract,
+  mdxDocExampleSlots,
+  mdxDocExampleVisualArchetypes,
+} from './components/mdx-doc-example'
+export type {
+  MdxDocExampleContract,
+  MdxDocExampleSlot,
+  MdxDocExampleVisualArchetype,
+} from './components/mdx-doc-example'

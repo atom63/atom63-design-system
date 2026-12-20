@@ -44,7 +44,7 @@ export const mdxStyles = {
     // Raw JSX figures bypass component mapping — spacing via root selectors.
     // (figure>video|img|iframe|figcaption color/border/radius → mdx-blocks.css)
     '[&_figure]:my-8 [&_figure:first-child]:mt-0 [&_figure:last-child]:mb-0 sm:[&_figure]:my-10',
-    '[&_figure>figcaption]:mx-auto [&_figure>figcaption]:mt-2 [&_figure>figcaption]:max-w-[var(--mdx-measure,42rem)] [&_figure>figcaption]:text-center [&_figure>figcaption]:text-xs [&_figure>figcaption]:leading-snug [&_figure>figcaption]:text-balance',
+    '[&_figure:not(.not-prose)>figcaption]:mx-auto [&_figure:not(.not-prose)>figcaption]:mt-2 [&_figure:not(.not-prose)>figcaption]:max-w-[var(--mdx-measure,42rem)] [&_figure:not(.not-prose)>figcaption]:text-center [&_figure:not(.not-prose)>figcaption]:text-xs [&_figure:not(.not-prose)>figcaption]:leading-snug [&_figure:not(.not-prose)>figcaption]:text-balance',
     // Reset only the live demo wrapper; rendered components keep their own internal rhythm.
     '[&_.example-container_.not-mdx]:!m-0',
     '[&_.not-mdx:not(.example-container):not(.callout):not(.mdx-block):not(.mdx-page-meta):not(.mdx-page-nav):not([data-media])]:!m-0',

@@ -75,7 +75,7 @@ describe('mdxStyles', () => {
     // They must render the same caption; they had drifted on text alignment.
     for (const token of ['mt-2', 'text-center', 'text-xs', 'leading-snug', 'text-balance']) {
       expect(mdxStyles.content.figcaption).toContain(token)
-      expect(mdxStyles.root).toContain(`[&_figure>figcaption]:${token}`)
+      expect(mdxStyles.root).toContain(`[&_figure:not(.not-prose)>figcaption]:${token}`)
     }
   })
 

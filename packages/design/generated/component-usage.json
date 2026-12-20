@@ -370,6 +370,11 @@
     "when": "Use it for a live demo or a single centrepiece visual; to compare two states, use ComparisonPair, and for a static figure, use FigureBlock.",
     "related": ["mdx-comparison-pair", "frame", "sheet", "toggle"]
   },
+  "mdx-doc-example": {
+    "summary": "DocExample is an MDX block that frames a live preview and its source as two tabs in a technical frame, with an optional title above it and a copy control that shows on the code tab.",
+    "when": "Use it in documentation to pair an example with its code; for code alone, use CodeBlock, and for a live demo with controls, use DemoStage.",
+    "related": ["tabs", "mdx-technical-frame", "mdx-demo-stage"]
+  },
   "mdx-frame-item": {
     "summary": "MdxFrameItem is the panel Compare sets side by side: a marker, an optional eyebrow and a title over a body of prose or code, its marker and text in the colour of its tone.",
     "when": "It is internal to the MDX blocks that compare cases (Compare). Use those blocks; in an app, use Frame panels.",
@@ -414,6 +419,11 @@
     "summary": "Steps is an MDX block that numbers its steps 1 to n in document order, each a badge on a spine beside a title and its content.",
     "when": "Use it in an article or a doc page for a procedure the reader follows in order; for dated events, use Timeline.",
     "related": ["mdx-sequence", "mdx-timeline"]
+  },
+  "mdx-technical-frame": {
+    "summary": "TechnicalFrame is the MDX frame foundation that CodeBlock and DocExample share: a tray with a slim header row (a start such as a language or tabs, and an end such as a copy control) over one panel.",
+    "when": "Use it to build a block whose header is a row of controls over technical content; for a titled figure, use MdxFrame with a header and a caption.",
+    "related": ["frame", "mdx-doc-example"]
   },
   "mdx-timeline": {
     "summary": "Timeline is an MDX block that sets events down a spine, each a date and a dot beside a title and its content.",

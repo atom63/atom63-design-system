@@ -1,8 +1,8 @@
 'use client'
 
-import { CopyButton } from '@atom63/ui-react'
+import { CopyButton, Tabs, TabsList, TabsPanel, TabsTab } from '@atom63/ui-react'
 import { clsx } from 'clsx'
-import { type KeyboardEvent, type ReactNode, useId, useRef, useState } from 'react'
+import { type ReactNode, useState } from 'react'
 import { ExampleContainer } from '../../example-container'
 import { TechnicalFrame } from '../../foundations/frame/framed-block'
 import { mdxStyles } from '../../mdx-styles'
@@ -42,9 +42,6 @@ function slugifyTitle(title: string) {
     .replace(/\s+/g, '-')
 }
 
-const tabButtonClass =
-  'mdx-doc-example-tab h-11 px-3 font-medium text-xs transition-colors motion-reduce:transition-none md:h-7'
-
 export function DocExample({
   title,
   code,
@@ -59,9 +56,6 @@ export function DocExample({
   align = 'center',
   wide = false,
 }: DocExampleProps) {
-  const baseId = useId()
-  const previewId = `${baseId}-preview`
-  const codeId = `${baseId}-code`
   const [tab, setTab] = useState<'preview' | 'code'>('preview')
 
   const slotTitle = pickSlot(children, DocExampleTitleSlot)
@@ -76,38 +70,6 @@ export function DocExample({
   const codeContent = slotCode ?? <DocExampleCode code={code} lang={lang} />
 
   const headingId = titleString ? slugifyTitle(titleString) : undefined
-  const previewTabRef = useRef<HTMLButtonElement>(null)
-  const codeTabRef = useRef<HTMLButtonElement>(null)
-
-  const handleTabKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    const nextTab = (() => {
-      if (event.key === 'Home') {
-        return 'preview'
-      }
-
-      if (event.key === 'End') {
-        return 'code'
-      }
-
-      if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
-        return tab === 'preview' ? 'code' : 'preview'
-      }
-
-      return null
-    })()
-
-    if (!nextTab) {
-      return
-    }
-
-    event.preventDefault()
-    setTab(nextTab)
-    window.requestAnimationFrame(() => {
-      const nextRef = nextTab === 'preview' ? previewTabRef : codeTabRef
-      nextRef.current?.focus()
-    })
-  }
-
   return (
     <figure
       className={clsx(
@@ -117,106 +79,63 @@ export function DocExample({
         className
       )}
       data-mdx-width="wide"
+      data-slot="mdx-doc-example"
       id={headingId}
     >
       {resolvedTitle ? (
-        <figcaption
-          className="mdx-doc-example-title mb-2.5 text-sm font-medium tracking-tight"
-          data-slot="title"
-        >
+        <figcaption className="mdx-doc-example-title" data-slot="title">
           {resolvedTitle}
         </figcaption>
       ) : null}
 
-      <TechnicalFrame
-        className="doc-example-shell"
-        headerClassName="gap-4 px-4 py-0.5 md:py-1.5"
-        headerEnd={
-          <div
-            className={clsx(
-              'flex shrink-0 items-center justify-center',
-              tab !== 'code' && 'pointer-events-none opacity-0'
-            )}
-          >
-            <CopyButton
-              aria-hidden={tab !== 'code'}
-              className="size-11 md:size-7"
-              copiedLabel={copiedLabel}
-              label={copyCodeLabel}
-              size="icon-sm"
-              successMessage={copiedAnnouncement}
-              tabIndex={tab === 'code' ? 0 : -1}
-              value={code.trim()}
-              variant="ghost"
-            />
-          </div>
-        }
-        headerStart={
-          <div
-            aria-label={titleString ? `${titleString} example view` : 'Component example view'}
-            className="mdx-doc-example-tablist inline-flex h-12 items-center p-0.5 md:h-8"
-            onKeyDown={handleTabKeyDown}
-            role="tablist"
-            tabIndex={-1}
-          >
-            <button
-              aria-controls={previewId}
-              aria-selected={tab === 'preview'}
-              className={tabButtonClass}
-              data-active={tab === 'preview'}
-              id={`${baseId}-tab-preview`}
-              ref={previewTabRef}
-              role="tab"
-              tabIndex={tab === 'preview' ? 0 : -1}
-              type="button"
-              onClick={() => {
-                setTab('preview')
-              }}
-            >
-              {previewLabel}
-            </button>
-            <button
-              aria-controls={codeId}
-              aria-selected={tab === 'code'}
-              className={tabButtonClass}
-              data-active={tab === 'code'}
-              id={`${baseId}-tab-code`}
-              ref={codeTabRef}
-              role="tab"
-              tabIndex={tab === 'code' ? 0 : -1}
-              type="button"
-              onClick={() => {
-                setTab('code')
-              }}
-            >
-              {codeLabel}
-            </button>
-          </div>
-        }
-        panelClassName="overflow-hidden p-0"
+      <Tabs
+        onValueChange={value => {
+          setTab(value === 'code' ? 'code' : 'preview')
+        }}
+        value={tab}
       >
-        {tab === 'preview' ? (
-          <div
-            aria-labelledby={`${baseId}-tab-preview`}
-            className="doc-example-preview mdx-doc-example-preview"
-            id={previewId}
-            role="tabpanel"
-          >
+        <TechnicalFrame
+          className="doc-example-shell"
+          headerEnd={
+            <div
+              className={clsx(
+                'flex shrink-0 items-center justify-center',
+                tab !== 'code' && 'pointer-events-none opacity-0'
+              )}
+            >
+              <CopyButton
+                aria-hidden={tab !== 'code'}
+                copiedLabel={copiedLabel}
+                label={copyCodeLabel}
+                size="icon-sm"
+                successMessage={copiedAnnouncement}
+                tabIndex={tab === 'code' ? 0 : -1}
+                value={code.trim()}
+                variant="ghost"
+              />
+            </div>
+          }
+          headerStart={
+            <TabsList
+              aria-label={titleString ? `${titleString} example view` : 'Component example view'}
+              size="sm"
+            >
+              <TabsTab value="preview">{previewLabel}</TabsTab>
+              <TabsTab value="code">{codeLabel}</TabsTab>
+            </TabsList>
+          }
+          panelClassName="overflow-hidden p-0"
+        >
+          <TabsPanel className="doc-example-preview mdx-doc-example-preview" value="preview">
             <ExampleContainer align={align} embedded wide={wide}>
               {previewContent}
             </ExampleContainer>
-          </div>
-        ) : (
-          <div
-            aria-labelledby={`${baseId}-tab-code`}
-            className="doc-example-code"
-            id={codeId}
-            role="tabpanel"
-          >
+          </TabsPanel>
+          <TabsPanel className="doc-example-code" value="code">
             {codeContent}
-          </div>
-        )}
-      </TechnicalFrame>
+          </TabsPanel>
+        </TechnicalFrame>
+      </Tabs>
     </figure>
   )
 }

@@ -4586,6 +4586,32 @@ export type MdxDemoStageVisualArchetype = (typeof mdxDemoStageVisualArchetypes)[
 export const mdxDemoStageVisualArchetypes: readonly [];
 
 // @public (undocumented)
+export interface MdxDocExampleContract {
+    // (undocumented)
+    slots: readonly MdxDocExampleSlot[];
+    // (undocumented)
+    visualArchetypes: readonly MdxDocExampleVisualArchetype[];
+}
+
+// @public (undocumented)
+export const mdxDocExampleContract: {
+    slots: readonly ["mdx-doc-example"];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export type MdxDocExampleSlot = (typeof mdxDocExampleSlots)[number];
+
+// @public (undocumented)
+export const mdxDocExampleSlots: readonly ["mdx-doc-example"];
+
+// @public (undocumented)
+export type MdxDocExampleVisualArchetype = (typeof mdxDocExampleVisualArchetypes)[number];
+
+// @public (undocumented)
+export const mdxDocExampleVisualArchetypes: readonly [];
+
+// @public (undocumented)
 export interface MdxFrameItemContract {
     // (undocumented)
     defaultTone: MdxFrameItemTone;
@@ -4851,6 +4877,32 @@ export type MdxStepsVisualArchetype = (typeof mdxStepsVisualArchetypes)[number];
 
 // @public (undocumented)
 export const mdxStepsVisualArchetypes: readonly [];
+
+// @public (undocumented)
+export interface MdxTechnicalFrameContract {
+    // (undocumented)
+    slots: readonly MdxTechnicalFrameSlot[];
+    // (undocumented)
+    visualArchetypes: readonly MdxTechnicalFrameVisualArchetype[];
+}
+
+// @public (undocumented)
+export const mdxTechnicalFrameContract: {
+    slots: readonly [];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export type MdxTechnicalFrameSlot = (typeof mdxTechnicalFrameSlots)[number];
+
+// @public (undocumented)
+export const mdxTechnicalFrameSlots: readonly [];
+
+// @public (undocumented)
+export type MdxTechnicalFrameVisualArchetype = (typeof mdxTechnicalFrameVisualArchetypes)[number];
+
+// @public (undocumented)
+export const mdxTechnicalFrameVisualArchetypes: readonly [];
 
 // @public (undocumented)
 export interface MdxTimelineContract {

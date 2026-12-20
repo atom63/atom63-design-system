@@ -2635,6 +2635,17 @@
       "tokenSlots": [],
       "visualArchetypes": []
     },
+    "mdx-doc-example": {
+      "source": "packages/ui-foundation/contracts/components/mdx-doc-example.json",
+      "exportName": "mdxDocExampleContract",
+      "maturity": "stable",
+      "description": "An MDX example: a live preview and its source as two tabs in a technical frame.",
+      "axes": [],
+      "slots": ["mdx-doc-example"],
+      "states": [],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
     "mdx-frame-item": {
       "source": "packages/ui-foundation/contracts/components/mdx-frame-item.json",
       "exportName": "mdxFrameItemContract",
@@ -2736,6 +2747,17 @@
       "description": "MDX steps: numbered badges down a spine, each beside a title and its content.",
       "axes": [],
       "slots": ["mdx-steps-number"],
+      "states": [],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
+    "mdx-technical-frame": {
+      "source": "packages/ui-foundation/contracts/components/mdx-technical-frame.json",
+      "exportName": "mdxTechnicalFrameContract",
+      "maturity": "stable",
+      "description": "An MDX technical frame: a tray with a slim header row of controls over one panel.",
+      "axes": [],
+      "slots": [],
       "states": [],
       "tokenSlots": [],
       "visualArchetypes": []

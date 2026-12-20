@@ -161,12 +161,15 @@ export function TechnicalFrame({
   return (
     <MdxFrameChrome
       border={border}
-      className={className}
+      className={clsx('mdx-technical-frame', className)}
       data-mdx-width={width}
       data-numbered={dataNumbered || undefined}
     >
       <FrameHeader
-        className={clsx('flex-row items-center justify-between gap-3 px-3 py-2', headerClassName)}
+        className={clsx(
+          'mdx-technical-frame-header flex-row items-center justify-between',
+          headerClassName
+        )}
       >
         {headerStart}
         {headerEnd}
