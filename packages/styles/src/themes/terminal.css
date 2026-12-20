@@ -523,5 +523,9 @@
     ) {
     /* Again on a nested radius scope, which recomputes the control radius from the --radius-* ramp: without this it would fall back to the default control radius there. */
     --a63-control-radius: var(--radius-sm);
+    /* Again on a nested radius scope, so the rail follows the control radius the scope recomputes. */
+    --a63-track-rail-radius: var(--a63-control-radius);
+    /* Again on a nested radius scope, so the knob follows the control radius the scope recomputes. */
+    --a63-track-knob-radius: var(--a63-control-radius);
   }
 }

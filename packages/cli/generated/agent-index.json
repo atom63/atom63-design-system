@@ -25833,7 +25833,15 @@
      "value": "var(--a63-control-radius)"
     },
     {
+     "scope": "[data-a63-theme='retro'] [data-a63-radius]:not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * )",
+     "value": "var(--a63-control-radius)"
+    },
+    {
      "scope": "[data-a63-theme='terminal']",
+     "value": "var(--a63-control-radius)"
+    },
+    {
+     "scope": "[data-a63-theme='terminal'] [data-a63-radius]:not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * )",
      "value": "var(--a63-control-radius)"
     },
     {
@@ -25858,7 +25866,15 @@
      "value": "var(--a63-control-radius)"
     },
     {
+     "scope": "[data-a63-theme='retro'] [data-a63-radius]:not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * )",
+     "value": "var(--a63-control-radius)"
+    },
+    {
      "scope": "[data-a63-theme='terminal']",
+     "value": "var(--a63-control-radius)"
+    },
+    {
+     "scope": "[data-a63-theme='terminal'] [data-a63-radius]:not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * )",
      "value": "var(--a63-control-radius)"
     },
     {
