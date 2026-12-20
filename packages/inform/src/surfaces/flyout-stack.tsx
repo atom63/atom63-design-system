@@ -5,25 +5,28 @@ import { cn } from '../lib/cn'
 
 export type InformFlyoutPlacement = 'bottom-right' | 'bottom-left' | 'top-right' | 'top-left'
 
+/** The measurements the stylesheet draws the stack from. */
+type StackStyle = CSSProperties & {
+  '--inform-flyout-count': number
+  '--inform-flyout-offset'?: string
+  '--inform-flyout-front'?: string
+  '--inform-flyout-total'?: string
+}
+
+type ItemStyle = CSSProperties & {
+  '--inform-flyout-index': number
+  '--inform-flyout-before'?: string
+}
+
 export type InformFlyoutStackProps = {
   children: ReactNode
   placement?: InformFlyoutPlacement
-  /** CSS length for the inset on the anchored edge. Pass app chrome clearance here. */
+  /**
+   * CSS length for the inset on the anchored edge, in place of the recipe's
+   * (space-4). Pass app chrome clearance here.
+   */
   offset?: string
   className?: string
-}
-
-/** How much of each card behind the front one stays visible when collapsed. */
-const PEEK_PX = 14
-
-/** How much narrower each card behind the front one looks. */
-const SCALE_STEP = 0.05
-
-/** Gap between cards once the stack is expanded. */
-const EXPANDED_GAP_PX = 8
-
-function isTopAnchored(placement: InformFlyoutPlacement): boolean {
-  return placement.startsWith('top')
 }
 
 /**
@@ -35,19 +38,19 @@ function isTopAnchored(placement: InformFlyoutPlacement): boolean {
  * anywhere inside, which is what keeps a keyboard able to reach the back cards
  * — expands it into the full list.
  *
- * The offsets have to be measured rather than expressed in CSS: each card sits
- * relative to the height of the ones in front of it, and those heights depend
- * on their content.
+ * The geometry is the recipe's (inform-corner-flyout, part `stack`). Only the
+ * heights are measured here, because each expanded card sits below the ones in
+ * front of it and their heights depend on their content; the stylesheet turns
+ * them into offsets.
  */
 export function InformFlyoutStack({
   children,
   className,
-  offset = '1rem',
+  offset,
   placement = 'bottom-right',
 }: InformFlyoutStackProps): ReactElement {
   const items = Children.toArray(children)
   const count = items.length
-  const top = isTopAnchored(placement)
 
   const [expanded, setExpanded] = useState(false)
   const [heights, setHeights] = useState<number[]>([])
@@ -89,30 +92,25 @@ export function InformFlyoutStack({
     }
   }, [measure, count, expanded])
 
-  const heightOf = (index: number): number => heights[index] ?? 0
+  const measured = heights.length === count && heights.some(height => height > 0)
+  const heightsBefore = (index: number): number =>
+    heights.slice(0, index).reduce((sum, height) => sum + height, 0)
 
-  const offsetFor = (index: number): number => {
-    if (!expanded) return index * PEEK_PX
-    let total = 0
-    for (let i = 0; i < index; i += 1) total += heightOf(i) + EXPANDED_GAP_PX
-    return total
+  // Custom properties only: the stylesheet draws the stack from them.
+  const stackStyle: StackStyle = {
+    '--inform-flyout-count': count,
+    ...(offset === undefined ? {} : { '--inform-flyout-offset': offset }),
+    ...(measured
+      ? {
+          '--inform-flyout-front': `${heights[0] ?? 0}px`,
+          '--inform-flyout-total': `${heightsBefore(count)}px`,
+        }
+      : {}),
   }
 
-  const totalHeight = items.reduce<number>((sum, _item, index) => sum + heightOf(index), 0)
-  const containerHeight = expanded
-    ? totalHeight + (count - 1) * EXPANDED_GAP_PX
-    : heightOf(0) + (count - 1) * PEEK_PX
-
-  const itemStyle = (index: number): CSSProperties => ({
-    position: 'absolute',
-    insetInline: 0,
-    [top ? 'top' : 'bottom']: 0,
-    // Cards in front must paint over the ones behind them.
-    zIndex: count - index,
-    transform: `translateY(${(top ? 1 : -1) * offsetFor(index)}px) scale(${
-      expanded ? 1 : 1 - index * SCALE_STEP
-    })`,
-    transformOrigin: top ? 'top center' : 'bottom center',
+  const itemStyle = (index: number): ItemStyle => ({
+    '--inform-flyout-index': index,
+    ...(measured ? { '--inform-flyout-before': `${heightsBefore(index)}px` } : {}),
   })
 
   return (
@@ -122,6 +120,7 @@ export function InformFlyoutStack({
       // back, so the page stays clickable through the gaps between them.
       className={cn('a63-InformFlyoutStack', className)}
       data-expanded={expanded ? '' : undefined}
+      data-measured={measured ? '' : undefined}
       data-placement={placement}
       data-slot="inform-flyout-stack"
       data-testid="inform-flyout-stack"
@@ -137,10 +136,7 @@ export function InformFlyoutStack({
       onMouseLeave={() => {
         setExpanded(false)
       }}
-      style={{
-        [top ? 'top' : 'bottom']: offset,
-        height: containerHeight === 0 ? undefined : containerHeight,
-      }}
+      style={stackStyle}
     >
       {items.map((item, index) => (
         <div

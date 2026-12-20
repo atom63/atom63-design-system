@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 
 import { declarations } from '../test/css'
@@ -18,13 +18,27 @@ function renderStack(count = 3, props: Record<string, unknown> = {}): HTMLElemen
   return screen.getByTestId('inform-flyout-stack')
 }
 
+/** A rule's declarations with the spaces Prettier wraps inside parentheses removed. */
+function tight(selector: string): Record<string, string> {
+  return Object.fromEntries(
+    Object.entries(declarations(selector)).map(([property, value]) => [
+      property,
+      value.replace(/\(\s+/g, '(').replace(/\s+\)/g, ')'),
+    ])
+  )
+}
+
 function items(stack: HTMLElement): HTMLElement[] {
   return [...stack.querySelectorAll<HTMLElement>('[data-slot="inform-flyout-item"]')]
 }
 
 describe('InformFlyoutStack', () => {
-  it('applies the supplied inset on its anchored edge', () => {
-    expect(renderStack(1, { offset: '6rem' }).style.bottom).toBe('6rem')
+  it('passes a supplied inset to the stylesheet, and leaves the recipe inset otherwise', () => {
+    expect(
+      renderStack(1, { offset: '6rem' }).style.getPropertyValue('--inform-flyout-offset')
+    ).toBe('6rem')
+    cleanup()
+    expect(renderStack(1).style.getPropertyValue('--inform-flyout-offset')).toBe('')
   })
 
   it.each([
@@ -34,9 +48,21 @@ describe('InformFlyoutStack', () => {
     ['top-left', 'top'],
   ] as const)('anchors to %s', (placement, edge) => {
     const stack = renderStack(1, { offset: '2rem', placement })
+    const anchor = placement.startsWith('top') ? "^='top'" : "^='bottom'"
 
     expect(stack).toHaveAttribute('data-placement', placement)
-    expect(stack.style.getPropertyValue(edge)).toBe('2rem')
+    expect(declarations(`.a63-InformFlyoutStack[data-placement${anchor}]`)[edge]).toBe(
+      'var(--inform-flyout-offset, var(--inform-corner-flyout-edge))'
+    )
+  })
+
+  it('takes its geometry from the recipe', () => {
+    expect(declarations('.a63-InformFlyoutStack')).toMatchObject({
+      '--inform-corner-flyout-edge': 'var(--a63-space-4)',
+      '--inform-corner-flyout-peek': '14px',
+      '--inform-corner-flyout-scale-step': '0.05',
+      '--inform-corner-flyout-gap': 'var(--a63-spacing-item)',
+    })
   })
 
   it('defaults to the bottom-right corner', () => {
@@ -50,30 +76,31 @@ describe('InformFlyoutStack', () => {
    */
   it('keeps DOM order and paints the front card on top', () => {
     const stack = renderStack(3)
-    const layers = items(stack).map(item => Number(item.style.zIndex))
 
     expect(stack.textContent).toContain('card 0')
-    expect(layers[0]).toBeGreaterThan(layers[1] ?? 0)
-    expect(layers[1]).toBeGreaterThan(layers[2] ?? 0)
+    expect(stack.style.getPropertyValue('--inform-flyout-count')).toBe('3')
+    expect(items(stack).map(item => item.style.getPropertyValue('--inform-flyout-index'))).toEqual([
+      '0',
+      '1',
+      '2',
+    ])
+    expect(declarations('.a63-InformFlyoutStack-item')['z-index']).toBe(
+      'calc(var(--inform-flyout-count, 1) - var(--inform-flyout-index))'
+    )
   })
 
   /*
    * Collapsed, cards behind the front one are scaled down so they read as a
-   * stack rather than a list — the visual the pattern borrows from toasts.
+   * stack rather than a list — the visual the pattern borrows from toasts —
+   * and each peeks out from behind the one in front.
    */
-  it('scales the cards behind the front one down when collapsed', () => {
-    const [front, second, third] = items(renderStack(3))
-
-    expect(front?.style.transform).toContain('scale(1)')
-    expect(second?.style.transform).toContain('scale(0.95)')
-    expect(third?.style.transform).toContain('scale(0.9)')
-  })
-
-  it('offsets each card behind the front one so it peeks out', () => {
-    const [front, second] = items(renderStack(3))
-
-    expect(front?.style.transform).toContain('translateY(0px)')
-    expect(second?.style.transform).toContain('translateY(-14px)')
+  it('narrows and peeks the cards behind the front one when collapsed', () => {
+    expect(tight('.a63-InformFlyoutStack-item')).toMatchObject({
+      '--inform-flyout-shift':
+        'calc(var(--inform-flyout-index) * var(--inform-corner-flyout-peek))',
+      '--inform-flyout-scale':
+        'calc(1 - var(--inform-flyout-index) * var(--inform-corner-flyout-scale-step))',
+    })
   })
 
   it('expands on hover and collapses again on leave', () => {
@@ -81,7 +108,9 @@ describe('InformFlyoutStack', () => {
 
     fireEvent.mouseEnter(stack)
     expect(stack).toHaveAttribute('data-expanded')
-    expect(items(stack)[1]?.style.transform).toContain('scale(1)')
+    expect(
+      declarations('.a63-InformFlyoutStack[data-expanded] .a63-InformFlyoutStack-item')
+    ).toMatchObject({ '--inform-flyout-scale': '1' })
 
     fireEvent.mouseLeave(stack)
     expect(stack).not.toHaveAttribute('data-expanded')
@@ -126,12 +155,5 @@ describe('InformFlyoutStack', () => {
     for (const item of items(stack)) expect(item).toHaveClass('a63-InformFlyoutStack-item')
     expect(declarations('.a63-InformFlyoutStack')['pointer-events']).toBe('none')
     expect(declarations('.a63-InformFlyoutStack-item')['pointer-events']).toBe('auto')
-  })
-
-  it('renders a single card with no offset or scaling', () => {
-    const [only] = items(renderStack(1))
-
-    expect(only?.style.transform).toContain('translateY(0px)')
-    expect(only?.style.transform).toContain('scale(1)')
   })
 })
