@@ -21,7 +21,7 @@ describe('MdxPageSkeleton', () => {
 
   it('draws one more header chip for a lesson than for a docs page', () => {
     const { container, rerender } = render(<MdxPageSkeleton variant="docs" />)
-    const chips = () => container.querySelectorAll('header .flex > *').length
+    const chips = () => container.querySelectorAll('.mdx-page-skeleton-meta > *').length
     const docsChips = chips()
 
     rerender(<MdxPageSkeleton variant="lesson" />)

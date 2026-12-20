@@ -1,0 +1,22 @@
+{
+  "$schema": "../schema/component-intent.schema.json",
+  "component": "mdx-page-skeleton",
+  "maturity": "stable",
+  "description": "The loading state of an MDX page: Skeleton lines where the header, contents, sections and rail will be.",
+  "lists": {
+    "states": ["rest"],
+    "slots": ["mdx-page-skeleton"],
+    "visualArchetypes": []
+  },
+  "contract": {
+    "states": {
+      "$ref": "#/lists/states"
+    },
+    "slots": {
+      "$ref": "#/lists/slots"
+    },
+    "visualArchetypes": {
+      "$ref": "#/lists/visualArchetypes"
+    }
+  }
+}

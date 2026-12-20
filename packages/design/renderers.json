@@ -534,6 +534,10 @@
         "mdx-page-toc": {
           "file": "packages/styles/src/recipe-cells/mdx-page-toc.browser.test.ts",
           "name": "MdxPageToc golden cells match Chromium"
+        },
+        "mdx-page-skeleton": {
+          "file": "packages/styles/src/recipe-cells/mdx-page-skeleton.browser.test.ts",
+          "name": "MdxPageSkeleton golden cells match Chromium"
         }
       },
       "transitions": {

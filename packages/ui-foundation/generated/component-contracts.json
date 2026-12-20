@@ -2742,6 +2742,17 @@
       "tokenSlots": [],
       "visualArchetypes": []
     },
+    "mdx-page-skeleton": {
+      "source": "packages/ui-foundation/contracts/components/mdx-page-skeleton.json",
+      "exportName": "mdxPageSkeletonContract",
+      "maturity": "stable",
+      "description": "The loading state of an MDX page: Skeleton lines where the header, contents, sections and rail will be.",
+      "axes": [],
+      "slots": ["mdx-page-skeleton"],
+      "states": ["rest"],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
     "mdx-page-toc": {
       "source": "packages/ui-foundation/contracts/components/mdx-page-toc.json",
       "exportName": "mdxPageTocContract",

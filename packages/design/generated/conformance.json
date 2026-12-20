@@ -2473,6 +2473,35 @@
         }
       }
     },
+    "mdx-page-skeleton": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "broken",
+          "composes": "skeleton",
+          "check": "packages/styles/src/recipe-cells/mdx-page-skeleton.browser.test.ts › MdxPageSkeleton golden cells match Chromium"
+        },
+        "outcomes": {
+          "polite-status": "tested",
+          "hidden-rail": "tested",
+          "lesson-chip": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing",
+          "composes": "skeleton"
+        },
+        "outcomes": {
+          "polite-status": "untested",
+          "hidden-rail": "untested",
+          "lesson-chip": "untested"
+        }
+      }
+    },
     "mdx-page-toc": {
       "react": {
         "role": "product",

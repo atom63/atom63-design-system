@@ -2175,3 +2175,15 @@ export type {
   MdxPageTocState,
   MdxPageTocVisualArchetype,
 } from './components/mdx-page-toc'
+export {
+  mdxPageSkeletonContract,
+  mdxPageSkeletonSlots,
+  mdxPageSkeletonStates,
+  mdxPageSkeletonVisualArchetypes,
+} from './components/mdx-page-skeleton'
+export type {
+  MdxPageSkeletonContract,
+  MdxPageSkeletonSlot,
+  MdxPageSkeletonState,
+  MdxPageSkeletonVisualArchetype,
+} from './components/mdx-page-skeleton'

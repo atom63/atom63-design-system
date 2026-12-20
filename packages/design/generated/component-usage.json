@@ -415,6 +415,11 @@
     "when": "Use it once, at the top of an article or a doc page; for a section heading inside the page, write a heading in the prose.",
     "related": ["mdx-key-idea", "mdx-callout"]
   },
+  "mdx-page-skeleton": {
+    "summary": "MdxPageSkeleton is the loading state of an MDX page: Skeleton lines in the places the page header, the inline contents, the first sections and the side rail will take, announced politely as loading.",
+    "when": "Use it as the fallback while a docs page or a lesson loads; for one block that loads on its own, use that block’s own placeholder or a Skeleton.",
+    "related": ["skeleton", "mdx-page-toc", "mdx-page-meta"]
+  },
   "mdx-page-toc": {
     "summary": "PageTableOfContents lists an article’s headings and marks the one in view: as a sticky rail beside the article on wide screens, as a floating connected panel with a reading-progress line on narrow ones, as a dropdown menu, or as a plain list embedded in another surface.",
     "when": "Use it on a long article with several sections; for a short page, leave it out, and for site navigation, use Sidebar.",
