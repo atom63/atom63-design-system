@@ -5,10 +5,7 @@
   "usage": {
     "summary": "WidgetAvatar is a ui-react Avatar sized for widget tiles, with a presence dot, a busy ring and an optional shuffle control over the photo.",
     "when": "Use it for a person inside a widget; use Avatar elsewhere.",
-    "related": [
-      "avatar",
-      "widget-card"
-    ]
+    "related": ["avatar", "widget-card"]
   },
   "anatomy": {
     "root": {
@@ -37,13 +34,7 @@
     }
   },
   "states": {
-    "precedence": [
-      "rest",
-      "hover",
-      "focus-visible",
-      "busy",
-      "outlined"
-    ],
+    "precedence": ["rest", "outlined", "focus-visible", "hover", "busy"],
     "values": {
       "rest": {
         "description": "The avatar, its shuffle control hidden.",
@@ -71,34 +62,18 @@
   "behavior": {
     "shuffle": {
       "description": "The shuffle control shows only when the caller passes onShuffle, calls it on a click and is disabled while busy.",
-      "states": [
-        "rest",
-        "hover",
-        "focus-visible",
-        "busy"
-      ],
-      "outcomes": [
-        "shows-shuffle-only-with-a-handler",
-        "disables-while-busy"
-      ]
+      "states": ["rest", "hover", "focus-visible", "busy"],
+      "outcomes": ["shows-shuffle-only-with-a-handler", "disables-while-busy"]
     },
     "presence": {
       "description": "The presence dot shows only when a status is set.",
-      "states": [
-        "rest"
-      ],
-      "outcomes": [
-        "shows-presence-only-when-set"
-      ]
+      "states": ["rest"],
+      "outcomes": ["shows-presence-only-when-set"]
     },
     "size": {
       "description": "The face fills the box of its size, whatever order the stylesheets load in.",
-      "states": [
-        "rest"
-      ],
-      "outcomes": [
-        "fills-its-box"
-      ]
+      "states": ["rest"],
+      "outcomes": ["fills-its-box"]
     }
   },
   "outcomes": {
@@ -150,11 +125,7 @@
   "motion": {
     "reveal": {
       "description": "The shuffle control fades in on hover, focus and busy; its glyph turns half a turn on hover.",
-      "states": [
-        "hover",
-        "focus-visible",
-        "busy"
-      ],
+      "states": ["hover", "focus-visible", "busy"],
       "duration": {
         "ref": "duration.normal"
       },
@@ -169,23 +140,9 @@
     "maturity": "stable",
     "description": "A person in a widget: a sized Avatar with presence, busy and shuffle.",
     "lists": {
-      "sizes": [
-        "sm",
-        "md",
-        "lg",
-        "xl"
-      ],
-      "slots": [
-        "widget-avatar",
-        "widget-avatar-status"
-      ],
-      "states": [
-        "rest",
-        "hover",
-        "focus-visible",
-        "busy",
-        "outlined"
-      ],
+      "sizes": ["sm", "md", "lg", "xl"],
+      "slots": ["widget-avatar", "widget-avatar-status"],
+      "states": ["rest", "hover", "focus-visible", "busy", "outlined"],
       "visualArchetypes": []
     },
     "contract": {

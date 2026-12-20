@@ -3706,6 +3706,56 @@
         }
       }
     },
+    "widget-hosted-shell": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "missing"
+        },
+        "outcomes": {
+          "shows-a-loading-shell": "tested",
+          "shows-an-error-card": "tested",
+          "crossfades-without-remounting": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing"
+        },
+        "outcomes": {
+          "shows-a-loading-shell": "untested",
+          "shows-an-error-card": "untested",
+          "crossfades-without-remounting": "untested"
+        }
+      }
+    },
+    "widget-image": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "missing"
+        },
+        "outcomes": {
+          "mounts-at-once": "tested",
+          "crossfades-the-next-frame": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing"
+        },
+        "outcomes": {
+          "mounts-at-once": "untested",
+          "crossfades-the-next-frame": "untested"
+        }
+      }
+    },
     "widget-state-feedback": {
       "react": {
         "role": "product",
@@ -3781,6 +3831,28 @@
           "sizes-on-the-ramp": "untested",
           "takes-the-card-size": "untested",
           "mutes-in-the-secondary-colour": "untested"
+        }
+      }
+    },
+    "widget-type": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "missing"
+        },
+        "outcomes": {
+          "classes-match-the-helpers": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing"
+        },
+        "outcomes": {
+          "classes-match-the-helpers": "untested"
         }
       }
     }

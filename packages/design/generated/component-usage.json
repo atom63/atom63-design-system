@@ -608,6 +608,16 @@
     "when": "Use it for a widget with a title row; use WidgetSurface for a bare tile.",
     "related": ["widget-surface", "widget-text"]
   },
+  "widget-hosted-shell": {
+    "summary": "WidgetHostedShell is the frame a host puts around a widget module: a loading shell while the module loads, an error fallback if it fails, and crossfade layers for the content and the title when the widget changes size.",
+    "when": "Use it in a host that loads widgets as modules; a widget itself draws WidgetCard or WidgetSurface.",
+    "related": ["widget-card", "widget-state-feedback"]
+  },
+  "widget-image": {
+    "summary": "WidgetImage is a picture sized for a widget: it covers a 1:1, 16:9 or 2:3 box, crossfades the next frame over the held one, and shows its alt text when there is no picture.",
+    "when": "Use it for a picture inside a widget; use Image elsewhere.",
+    "related": ["image", "widget-card"]
+  },
   "widget-state-feedback": {
     "summary": "WidgetStateFeedback is a widget's loading, empty and error state: a badge, a title and a description, and for an error a retry and a details disclosure, at the compact or the large density.",
     "when": "Use it for any widget that is not showing its content; use FeedbackState outside widgets.",
@@ -622,5 +632,10 @@
     "summary": "WidgetText is a widget's text: a step of the widget type ramp, sized for the tile's footprint, in the widget's foreground or, muted, the secondary text colour.",
     "when": "Use it for every line of text inside a widget; use the design system type outside widgets.",
     "related": ["widget-surface", "widget-card"]
+  },
+  "widget-type": {
+    "summary": "The widget type ramp and body inset are classes (widgetTypeClass, widgetInsetClass, widgetClampReliefClass) and inline-style helpers that read the same values, in design px times the unit a host publishes.",
+    "when": "Use them for text and padding inside a widget; WidgetText applies the ramp for you.",
+    "related": ["widget-text", "widget-card"]
   }
 }

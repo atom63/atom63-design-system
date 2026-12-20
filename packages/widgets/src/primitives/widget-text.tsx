@@ -11,7 +11,10 @@ import type { WidgetSize } from '../types'
 import { cn } from '../utils'
 import { useWidgetSurfaceSize } from './widget-surface'
 
-export type WidgetTextTone = 'default' | 'muted'
+export type WidgetTextTone = 'neutral' | 'muted'
+
+/** A tone WidgetText accepts: `default` is the deprecated name of `neutral`. */
+export type WidgetTextToneInput = WidgetTextTone | 'default'
 
 export interface WidgetTextProps extends Omit<HTMLAttributes<HTMLElement>, 'style'> {
   /** A step of the widget type ramp: `display` for the hero value, `label` for supporting text. */
@@ -21,8 +24,11 @@ export interface WidgetTextProps extends Omit<HTMLAttributes<HTMLElement>, 'styl
    * `WidgetCard` or `WidgetSurface`, then `medium`.
    */
   size?: WidgetSize
-  /** `muted` rests in the secondary text color, for labels under a value. @default 'default' */
-  tone?: WidgetTextTone
+  /**
+   * `neutral` takes the widget's foreground; `muted` rests in the secondary text color, for labels
+   * under a value. `default` is the deprecated name of `neutral`. @default 'neutral'
+   */
+  tone?: WidgetTextToneInput
   /**
    * The element to render, such as a router link: `render={<Link to="/" />}`.
    * It receives the text's class, data attributes and type size. @default <span />
@@ -42,10 +48,11 @@ export function WidgetText({
   className,
   render,
   size,
-  tone = 'default',
+  tone: toneInput = 'neutral',
   variant,
   ...props
 }: WidgetTextProps) {
+  const tone: WidgetTextTone = toneInput === 'default' ? 'neutral' : toneInput
   const surfaceSize = useWidgetSurfaceSize()
   const resolvedSize = size ?? surfaceSize ?? 'medium'
   const shared = {

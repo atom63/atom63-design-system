@@ -5,10 +5,7 @@
   "usage": {
     "summary": "WidgetStateFeedback is a widget's loading, empty and error state: a badge, a title and a description, and for an error a retry and a details disclosure, at the compact or the large density.",
     "when": "Use it for any widget that is not showing its content; use FeedbackState outside widgets.",
-    "related": [
-      "feedback-state",
-      "widget-card"
-    ]
+    "related": ["feedback-state", "widget-card"]
   },
   "anatomy": {
     "root": {
@@ -61,9 +58,7 @@
     }
   },
   "states": {
-    "precedence": [
-      "rest"
-    ],
+    "precedence": ["rest"],
     "values": {
       "rest": {
         "description": "The state at its kind and density.",
@@ -75,9 +70,7 @@
   "behavior": {
     "recover": {
       "description": "An error offers a retry and a details disclosure whose strings come from labels, at a density that follows the footprint.",
-      "states": [
-        "rest"
-      ],
+      "states": ["rest"],
       "outcomes": [
         "keeps-compact-errors-minimal",
         "uses-large-density-on-2x2",
@@ -125,19 +118,9 @@
     "maturity": "stable",
     "description": "A widget's loading, empty and error state, compact or large.",
     "lists": {
-      "densities": [
-        "compact",
-        "large"
-      ],
-      "kinds": [
-        "loading",
-        "empty",
-        "error"
-      ],
-      "slots": [
-        "widget-state-feedback",
-        "widget-state-actions"
-      ],
+      "densities": ["compact", "large"],
+      "kinds": ["loading", "empty", "error"],
+      "slots": ["widget-state-feedback", "widget-state-actions"],
       "visualArchetypes": []
     },
     "contract": {

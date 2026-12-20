@@ -5,10 +5,7 @@
   "usage": {
     "summary": "WidgetText is a widget's text: a step of the widget type ramp, sized for the tile's footprint, in the widget's foreground or, muted, the secondary text colour.",
     "when": "Use it for every line of text inside a widget; use the design system type outside widgets.",
-    "related": [
-      "widget-surface",
-      "widget-card"
-    ]
+    "related": ["widget-surface", "widget-card"]
   },
   "anatomy": {
     "root": {
@@ -17,9 +14,7 @@
     }
   },
   "states": {
-    "precedence": [
-      "rest"
-    ],
+    "precedence": ["rest"],
     "values": {
       "rest": {
         "description": "The text at its ramp step and tone.",
@@ -31,14 +26,8 @@
   "behavior": {
     "size": {
       "description": "It takes its footprint from the enclosing card or surface and sizes itself on the ramp in widget units.",
-      "states": [
-        "rest"
-      ],
-      "outcomes": [
-        "sizes-on-the-ramp",
-        "takes-the-card-size",
-        "mutes-in-the-secondary-colour"
-      ]
+      "states": ["rest"],
+      "outcomes": ["sizes-on-the-ramp", "takes-the-card-size", "mutes-in-the-secondary-colour"]
     }
   },
   "outcomes": {
@@ -55,7 +44,7 @@
     },
     "takes-the-card-size": {
       "kind": "shared",
-      "description": "Without a size of its own it takes the enclosing card’s.",
+      "description": "Without a size of its own it takes the enclosing card\u2019s.",
       "tests": [
         {
           "renderer": "react",
@@ -81,17 +70,12 @@
     "maturity": "stable",
     "description": "A widget's text on the widget type ramp, in the widget foreground or muted.",
     "lists": {
-      "tones": [
-        "default",
-        "muted"
-      ],
-      "slots": [
-        "widget-text"
-      ],
+      "tones": ["neutral", "muted"],
+      "slots": ["widget-text"],
       "visualArchetypes": []
     },
     "contract": {
-      "defaultTone": "default",
+      "defaultTone": "neutral",
       "tones": {
         "$ref": "#/lists/tones"
       },

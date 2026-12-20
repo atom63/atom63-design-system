@@ -4,7 +4,7 @@
   "maturity": "stable",
   "description": "A widget's themed tile: the rim shell and the card face, from the widget contract.",
   "lists": {
-    "slots": ["widget-surface"],
+    "slots": [],
     "visualArchetypes": []
   },
   "contract": {

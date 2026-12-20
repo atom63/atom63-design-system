@@ -4,12 +4,12 @@
   "maturity": "stable",
   "description": "A widget's text on the widget type ramp, in the widget foreground or muted.",
   "lists": {
-    "tones": ["default", "muted"],
+    "tones": ["neutral", "muted"],
     "slots": ["widget-text"],
     "visualArchetypes": []
   },
   "contract": {
-    "defaultTone": "default",
+    "defaultTone": "neutral",
     "tones": {
       "$ref": "#/lists/tones"
     },

@@ -6,10 +6,7 @@
   "usage": {
     "summary": "WidgetCard is a widget tile with anatomy: a WidgetSurface whose header carries a quiet title and actions, and whose content holds blocks, text groups and rows, spaced for the tile's footprint.",
     "when": "Use it for a widget with a title row; use WidgetSurface for a bare tile.",
-    "related": [
-      "widget-surface",
-      "widget-text"
-    ]
+    "related": ["widget-surface", "widget-text"]
   },
   "anatomy": {
     "root": {
@@ -50,9 +47,7 @@
     }
   },
   "states": {
-    "precedence": [
-      "rest"
-    ],
+    "precedence": ["rest"],
     "values": {
       "rest": {
         "description": "The card at its footprint.",
@@ -64,9 +59,7 @@
   "behavior": {
     "layout": {
       "description": "It steps its spacing and header height up for the large footprint and keeps the title quiet and on the label's scale.",
-      "states": [
-        "rest"
-      ],
+      "states": ["rest"],
       "outcomes": [
         "steps-up-for-the-large-footprint",
         "keeps-the-title-quiet",
@@ -114,16 +107,8 @@
     "maturity": "stable",
     "description": "A widget tile's anatomy: header, quiet title and content, spaced for the footprint.",
     "lists": {
-      "sizes": [
-        "small",
-        "medium",
-        "large"
-      ],
-      "slots": [
-        "widget-card",
-        "widget-card-header",
-        "widget-card-title"
-      ],
+      "sizes": ["small", "medium", "large"],
+      "slots": ["widget-card", "widget-card-header", "widget-card-title"],
       "visualArchetypes": []
     },
     "contract": {

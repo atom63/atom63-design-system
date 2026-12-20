@@ -43,6 +43,7 @@ import {
   componentMotionSource,
   componentMotionTargets,
 } from './component-motion.mjs'
+import { renderWidgetRamps, widgetRampsOutput, widgetRampsSource } from './widget-ramps.mjs'
 import {
   compatBridgeOutput,
   compatBridgeSource,
@@ -142,6 +143,14 @@ export const PRIMARY_BUDGET = ${literal(budget('single-primary'))}
     output: compatBridgeOutput,
     render: data => renderCompatBridge(data, readManifest()),
   },
+  // The widget type ramp and insets, for the inline-style helpers that read them in TypeScript.
+  {
+    source: widgetRampsSource,
+    schema: 'schema/recipe.schema.json',
+    schemaRefs: ['schema/expression.schema.json'],
+    output: widgetRampsOutput,
+    render: data => renderWidgetRamps(data, banner(widgetRampsSource)),
+  },
   // The springs and tweens components run in JavaScript, one module per component.
   ...componentMotionTargets().map(({ output, render }) => ({
     source: componentMotionSource,
@@ -162,7 +171,9 @@ const readJson = file => JSON.parse(readFileSync(path.join(designDir, file), 'ut
  * as `<source><path>: <message>`.
  */
 export function validate(target, data = readJson(target.source)) {
-  const check = new Ajv2020({ allErrors: true }).compile(readJson(target.schema))
+  const ajv = new Ajv2020({ allErrors: true })
+  for (const ref of target.schemaRefs ?? []) ajv.addSchema(readJson(ref))
+  const check = ajv.compile(readJson(target.schema))
   if (check(data)) return { data, problems: [] }
   const problems = check.errors.map(({ instancePath, message, params }) => {
     const detail = params.additionalProperty ?? params.allowedValues?.join(', ')

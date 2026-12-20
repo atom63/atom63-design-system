@@ -5,10 +5,7 @@
   "usage": {
     "summary": "WidgetSurface is a widget's tile: the rim shell casts the shadow and carries the rim, and the face inside it carries the card material and the foreground. Themes and widget kinds restyle it through the --a63-widget-* tokens.",
     "when": "Use it for a widget tile drawn without a header; use WidgetCard for a tile with a title row.",
-    "related": [
-      "widget-text",
-      "card"
-    ]
+    "related": ["widget-text", "card"]
   },
   "anatomy": {
     "root": {
@@ -25,9 +22,7 @@
     }
   },
   "states": {
-    "precedence": [
-      "rest"
-    ],
+    "precedence": ["rest"],
     "values": {
       "rest": {
         "description": "The tile in its theme and kind.",
@@ -39,14 +34,8 @@
   "behavior": {
     "frame": {
       "description": "It wraps the face in the rim shell and routes the caller's classes to the box each belongs to.",
-      "states": [
-        "rest"
-      ],
-      "outcomes": [
-        "draws-the-face-material",
-        "draws-the-rim-shell",
-        "routes-classes-to-the-face"
-      ]
+      "states": ["rest"],
+      "outcomes": ["draws-the-face-material", "draws-the-rim-shell", "routes-classes-to-the-face"]
     }
   },
   "outcomes": {
@@ -89,9 +78,7 @@
     "maturity": "stable",
     "description": "A widget's themed tile: the rim shell and the card face, from the widget contract.",
     "lists": {
-      "slots": [
-        "widget-surface"
-      ],
+      "slots": [],
       "visualArchetypes": []
     },
     "contract": {
