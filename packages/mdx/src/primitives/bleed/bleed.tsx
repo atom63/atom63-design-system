@@ -10,7 +10,7 @@ export function Bleed({ children, className }: BleedProps) {
   return (
     <div
       data-bleed=""
-      className={clsx('relative left-1/2 w-screen max-w-[100vw] -translate-x-1/2', className)}
+      className={clsx('mdx-bleed relative left-1/2 w-screen -translate-x-1/2', className)}
     >
       {children}
     </div>

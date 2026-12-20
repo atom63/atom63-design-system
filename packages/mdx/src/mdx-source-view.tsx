@@ -10,10 +10,10 @@ export interface MdxSourceViewProps {
   className?: string
 }
 
-// Matches the forced `--pre` line-height and padding below, so the active-range
-// band lines up with shiki's rendered lines.
-const LINE_HEIGHT = '1.5em'
-const PRE_PADDING = '0.75rem' // Tailwind p-3
+// The block padding and line height the recipe (mdx-editor) gives the source, so the
+// active-range band lines up with shiki's rendered lines at any density.
+const LINE_HEIGHT = 'var(--mdx-editor-line)'
+const PRE_PADDING = 'var(--mdx-editor-pad)'
 
 /**
  * Read-only, syntax-highlighted view of MDX source. Presentation-only — no
@@ -40,7 +40,7 @@ export function MdxSourceView({ source, activeRange, className }: MdxSourceViewP
   const overlay = activeRange ? (
     <div
       aria-hidden
-      className="bg-primary/10 pointer-events-none absolute inset-x-0"
+      className="mdx-editor-band pointer-events-none absolute inset-x-0"
       ref={activeRef}
       style={{
         // The shiki <pre> is padded by PRE_PADDING; offset the band to match.
@@ -53,17 +53,18 @@ export function MdxSourceView({ source, activeRange, className }: MdxSourceViewP
   return (
     <div
       className={[
-        'bg-card/40 relative h-full overflow-auto font-mono text-xs [&_code]:leading-[1.5em] [&_pre]:!m-0 [&_pre]:!bg-transparent [&_pre]:p-3 [&_pre]:leading-[1.5em]',
+        'mdx-editor relative h-full overflow-auto [&_pre]:!m-0 [&_pre]:!bg-transparent',
         className ?? '',
       ]
         .filter(Boolean)
         .join(' ')}
+      data-slot="mdx-editor"
     >
       {overlay}
       {html ? (
         <div className="relative" dangerouslySetInnerHTML={{ __html: html }} />
       ) : (
-        <pre className="text-muted-foreground m-0 p-3 leading-[1.5em]">{source}</pre>
+        <pre className="mdx-editor-fallback m-0">{source}</pre>
       )}
     </div>
   )

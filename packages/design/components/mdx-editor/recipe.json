@@ -1,0 +1,206 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "mdx-editor",
+  "description": "How the MDX editor surfaces draw: the source sits on the panel surface at the quiet fill strength, in the mono face, extra-small; its block is padded space-3 and every line is 1.5em, so the band over the lines a reader is looking at lands on them at any density; the band marks them as the system marks highlighted code lines, in the accent's tone fill with a 2px accent bar at the inline start. The plain source shown before highlighting is in the secondary colour. While the editor has keyboard focus it rings inside its edge in the field focus ring. The preview's empty note is small, in the secondary colour, padded space-8; its error note is small, in the danger colour, padded space-4. The web renderer prints it as the rules of mdx-editor.css; the scrolling, the band's place (from the --mdx-editor-pad and --mdx-editor-line slots) and the reset of the highlighter's own box stay in the components, and mdx-editor.native.css picks the editor's Shiki colour by the colour scheme.",
+  "axes": [],
+  "rules": [
+    {
+      "description": "The source: on the panel surface at the quiet fill strength, mono and extra-small; its block padding is space-3 and its line 1.5em.",
+      "part": "root",
+      "when": {},
+      "slots": {
+        "pad": {
+          "var": "--a63-space-3"
+        },
+        "line": {
+          "dim": [1.5, "em"]
+        }
+      },
+      "properties": {
+        "background-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-surface-panel"
+                },
+                "weight": {
+                  "var": "--a63-mix-fill-quiet"
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        },
+        "font-family": {
+          "var": "--font-family-mono"
+        },
+        "font-size": {
+          "var": "--typography-xs-font-size"
+        }
+      }
+    },
+    {
+      "description": "The band over the active lines, as the system marks highlighted code lines: the accent's tone fill, with a 2px accent bar at the inline start.",
+      "part": "band",
+      "when": {},
+      "properties": {
+        "background-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-action-primary"
+                },
+                "weight": {
+                  "var": "--a63-mix-tone-fill"
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        },
+        "border-inline-start-width": {
+          "dim": [2, "px"]
+        },
+        "border-inline-start-style": {
+          "keyword": "solid"
+        },
+        "border-inline-start-color": {
+          "var": "--a63-action-primary"
+        }
+      }
+    },
+    {
+      "description": "The source block: padded by the block padding, each line on the line grid.",
+      "part": "code",
+      "when": {},
+      "properties": {
+        "padding": {
+          "ref": "mdx-editor.pad"
+        },
+        "line-height": {
+          "ref": "mdx-editor.line"
+        }
+      }
+    },
+    {
+      "description": "A line of source on the line grid.",
+      "part": "line",
+      "when": {},
+      "properties": {
+        "line-height": {
+          "ref": "mdx-editor.line"
+        }
+      }
+    },
+    {
+      "description": "The plain source before highlighting: the secondary colour.",
+      "part": "fallback",
+      "when": {},
+      "properties": {
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "The editable source: on the line grid.",
+      "part": "input",
+      "when": {},
+      "properties": {
+        "line-height": {
+          "ref": "mdx-editor.line"
+        }
+      }
+    },
+    {
+      "description": "With keyboard focus the editor rings inside its edge in the field focus ring, because the panel clips anything outside it.",
+      "part": "root",
+      "when": {
+        "state": "focus-visible"
+      },
+      "properties": {
+        "outline-width": {
+          "var": "--a63-control-focus-ring-width"
+        },
+        "outline-style": {
+          "keyword": "solid"
+        },
+        "outline-color": {
+          "var": "--a63-field-focus-ring",
+          "fallback": {
+            "var": "--a63-focus-ring"
+          }
+        },
+        "outline-offset": {
+          "calc": {
+            "op": "*",
+            "args": [
+              -1,
+              {
+                "var": "--a63-control-focus-ring-width"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "The preview's empty note: small, in the secondary colour, padded space-8.",
+      "part": "empty",
+      "when": {},
+      "properties": {
+        "padding": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              8
+            ]
+          }
+        },
+        "font-size": {
+          "var": "--typography-sm-font-size"
+        },
+        "line-height": {
+          "var": "--typography-sm-line-height"
+        },
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "The preview's error note: small, in the danger colour, padded space-4.",
+      "part": "error",
+      "when": {},
+      "properties": {
+        "padding": {
+          "var": "--a63-space-4"
+        },
+        "font-size": {
+          "var": "--typography-sm-font-size"
+        },
+        "line-height": {
+          "var": "--typography-sm-line-height"
+        },
+        "color": {
+          "var": "--a63-text-danger"
+        }
+      }
+    }
+  ]
+}

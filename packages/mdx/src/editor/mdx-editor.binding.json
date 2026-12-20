@@ -1,0 +1,22 @@
+{
+  "$comment": "How the web renderer draws the MDX editor surfaces' recipe (packages/design/components/mdx-editor/recipe.json). The root is the source surface of MdxSourceView and of MdxSourceEditor; the source block and its lines are the highlighter's pre and code inside it, at the weight of the descendant utilities they replace; the band, the plain fallback, the editable source and the preview's two notes stand alone. The editor has keyboard focus while its text area does. `pnpm generate:design` reads it to write mdx-editor.css.",
+  "recipe": "packages/design/components/mdx-editor/recipe.json",
+  "native": "mdx-editor.native.css",
+  "output": "mdx-editor.css",
+  "root": ".mdx-editor",
+  "slotPrefix": "--mdx-editor-",
+  "parts": {
+    "root": "",
+    "band": { "at": ".mdx-editor-band" },
+    "code": { "in": "root", "selector": " pre" },
+    "line": { "in": "root", "selector": " code" },
+    "fallback": { "at": ".mdx-editor-fallback" },
+    "input": { "at": ".mdx-editor-input" },
+    "empty": { "at": ".mdx-editor-empty" },
+    "error": { "at": ".mdx-editor-error" }
+  },
+  "axes": {},
+  "states": {
+    "focus-visible": [{ "part": "root", "selectors": [":has(textarea:focus-visible)"] }]
+  }
+}

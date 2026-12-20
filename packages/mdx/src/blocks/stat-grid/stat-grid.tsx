@@ -17,7 +17,9 @@ function StatGrid({ children, className }: StatGridProps) {
       className={clsx('not-mdx mdx-block @container', mdxStyles.spacing.block, className)}
       data-mdx-width="wide"
     >
-      <div className="grid grid-cols-1 gap-4 @md:grid-cols-2 @2xl:grid-cols-3">{children}</div>
+      <div className="mdx-stat-grid grid grid-cols-1 @md:grid-cols-2 @2xl:grid-cols-3">
+        {children}
+      </div>
     </div>
   )
 }

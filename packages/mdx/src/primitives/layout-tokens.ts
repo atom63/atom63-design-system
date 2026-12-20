@@ -1,7 +1,4 @@
 export type LayoutGap = 'sm' | 'md' | 'lg'
 
-export const gapClass: Record<LayoutGap, string> = {
-  sm: 'gap-3',
-  md: 'gap-6',
-  lg: 'gap-10',
-}
+/** The class that spaces a Stack or Grid; its gap (data-gap) picks the step in mdx-layout.css. */
+export const gappedClass = 'mdx-layout-gapped'

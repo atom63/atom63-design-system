@@ -380,6 +380,11 @@
     "when": "Use it in documentation to pair an example with its code; for code alone, use CodeBlock, and for a live demo with controls, use DemoStage.",
     "related": ["tabs", "mdx-technical-frame", "mdx-demo-stage"]
   },
+  "mdx-editor": {
+    "summary": "The MDX editor entry (@atom63/mdx/editor) draws three surfaces: MdxSourceView, read-only highlighted source with a band over the lines a reader is looking at; MdxSourceEditor, the editable source; and MdxLivePreview, the rendered page with its empty and error notes. The source sits in the mono face on a quiet panel well, and the editor rings inside its edge while it has keyboard focus.",
+    "when": "Use it to show or edit the MDX behind a rendered page (a source panel, a resume editor); to show a fixed snippet of code in an article, use CodeBlock.",
+    "related": ["mdx-code-block", "mdx-doc-example"]
+  },
   "mdx-example": {
     "summary": "ExampleContainer (with ExampleFrame inside it) sets a live component example apart from the prose: a rounded, outlined frame on the page surface with a faint dot grid, the example centred or left-aligned in it, and an optional title and description above. Embedded in DocExample it drops its own outline and lets the parent draw the chrome.",
     "when": "Use it to show a component working inside an article; to pair the example with its code in tabs, use DocExample, and for a static picture, use a figure.",
@@ -404,6 +409,11 @@
     "summary": "LayerStack is an MDX block that stacks a system’s layers as numbered rows in one Frame: each row names its layer and reads it across up to three facets (by default its metaphor, its role in the system and its AI constraint), side by side once the block is wide enough.",
     "when": "Use it for a model built in layers that a reader compares facet by facet; for an ordered process, use Steps, and for dates, use Timeline.",
     "related": ["mdx-steps", "mdx-timeline", "frame"]
+  },
+  "mdx-layout": {
+    "summary": "The MDX layout primitives (Stack, Grid, StatGrid, Bleed and Aside) arrange blocks inside an article. Stack and Grid space their children by a small, medium or large gap; StatGrid sets stat cards in one to three columns by its own width; Bleed breaks a block out to the full viewport width; Aside sets a small secondary note in the margin on a wide page.",
+    "when": "Use them to arrange blocks in MDX; for a framed group with a title, use a Frame, and for a figure, use FigureBlock.",
+    "related": ["mdx-stat-card", "mdx-media", "frame"]
   },
   "mdx-media": {
     "summary": "The MDX media foundation draws what FigureBlock, VideoBlock and MDX images share: a frame rounded at the xl radius inside a subtle hairline, the picture rounded to match, the aside under the caption, and the lightbox trigger whose zoom badge rides an on-media plate in the corner of the picture.",
