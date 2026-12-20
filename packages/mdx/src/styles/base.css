@@ -28,102 +28,6 @@
       color-mix(in oklab, var(--a63-border-subtle) var(--a63-mix-edge-faint), transparent);
   }
 
-  .mdx-frame-item {
-    border-color: color-mix(
-      in oklab,
-      var(--a63-border-subtle) var(--a63-mix-edge-faint),
-      transparent
-    );
-    background-color: color-mix(in oklab, var(--a63-surface-page) var(--a63-mix-veil), transparent);
-    color: var(--a63-text-secondary);
-  }
-
-  .mdx-frame-item-negative {
-    border-color: color-mix(
-      in oklab,
-      var(--a63-status-danger) var(--a63-mix-tone-edge),
-      var(--a63-border-subtle)
-    );
-    background-color: color-mix(
-      in oklab,
-      var(--a63-status-danger) var(--a63-mix-tone-wash),
-      var(--a63-surface-page)
-    );
-    color: var(--a63-text-danger);
-  }
-
-  .mdx-frame-item-positive {
-    border-color: color-mix(
-      in oklab,
-      var(--a63-status-success) var(--a63-mix-tone-edge),
-      var(--a63-border-subtle)
-    );
-    background-color: color-mix(
-      in oklab,
-      var(--a63-status-success) var(--a63-mix-tone-wash),
-      var(--a63-surface-page)
-    );
-    color: var(--a63-status-success);
-  }
-
-  .mdx-frame-item-warning {
-    border-color: color-mix(
-      in oklab,
-      var(--a63-status-warning) var(--a63-mix-tone-edge),
-      var(--a63-border-subtle)
-    );
-    background-color: color-mix(
-      in oklab,
-      var(--a63-status-warning) var(--a63-mix-tone-wash),
-      var(--a63-surface-page)
-    );
-    color: var(--a63-status-warning);
-  }
-
-  .mdx-frame-item-neutral .mdx-frame-item-marker {
-    background-color: color-mix(
-      in oklab,
-      var(--a63-text-secondary) var(--a63-mix-ink-soft),
-      transparent
-    );
-  }
-
-  .mdx-frame-item-negative .mdx-frame-item-marker {
-    background-color: color-mix(
-      in oklab,
-      var(--a63-status-danger) var(--a63-mix-tone-strong),
-      transparent
-    );
-  }
-
-  .mdx-frame-item-positive .mdx-frame-item-marker {
-    background-color: color-mix(
-      in oklab,
-      var(--a63-status-success) var(--a63-mix-tone-strong),
-      transparent
-    );
-  }
-
-  .mdx-frame-item-warning .mdx-frame-item-marker {
-    background-color: color-mix(
-      in oklab,
-      var(--a63-status-warning) var(--a63-mix-tone-strong),
-      transparent
-    );
-  }
-
-  .mdx-frame-item-eyebrow {
-    color: color-mix(in oklab, currentColor var(--a63-mix-ink-soft), transparent);
-  }
-
-  .mdx-frame-item-title {
-    color: var(--a63-text-primary);
-  }
-
-  .mdx-frame-item-body {
-    color: var(--a63-text-secondary);
-  }
-
   .mdx-frame-item-body .code-block-embedded {
     margin: var(--a63-space-3) calc(var(--a63-space-3_5, var(--a63-space-3)) * -1) 0;
     border-top: 1px solid
@@ -166,21 +70,6 @@
     .mdx-frame-item-body .code-block-embedded .code-block-copy:hover {
       opacity: 1;
     }
-  }
-
-  .mdx-frame-item-body p code {
-    border-radius: var(--radius-sm);
-    background-color: color-mix(in oklab, var(--a63-surface-page) var(--a63-mix-veil), transparent);
-  }
-
-  .mdx-frame-item-body pre:not(.code-block-pre):not(.shiki) {
-    border-radius: var(--radius-md);
-    border: 1px solid var(--a63-border-subtle);
-    background-color: color-mix(
-      in oklab,
-      var(--a63-surface-page) var(--a63-mix-veil-strong),
-      transparent
-    );
   }
 
   /* --- MDX insight notice ------------------------------------------------ */

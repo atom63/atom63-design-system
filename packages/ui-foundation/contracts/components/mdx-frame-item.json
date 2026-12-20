@@ -1,0 +1,23 @@
+{
+  "$schema": "../schema/component-intent.schema.json",
+  "component": "mdx-frame-item",
+  "maturity": "stable",
+  "description": "An MDX frame item: a toned panel with a marker, an optional eyebrow, a title and a body.",
+  "lists": {
+    "tones": ["neutral", "negative", "positive", "warning"],
+    "slots": ["mdx-frame-item-heading", "mdx-frame-item-title", "mdx-frame-item-body"],
+    "visualArchetypes": []
+  },
+  "contract": {
+    "defaultTone": "neutral",
+    "tones": {
+      "$ref": "#/lists/tones"
+    },
+    "slots": {
+      "$ref": "#/lists/slots"
+    },
+    "visualArchetypes": {
+      "$ref": "#/lists/visualArchetypes"
+    }
+  }
+}

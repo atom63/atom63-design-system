@@ -2038,6 +2038,95 @@
         }
       }
     },
+    "mdx-compare": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "composes": "mdx-frame-item",
+          "check": "packages/styles/src/recipe-cells/mdx-compare.browser.test.ts › MdxCompare golden cells match Chromium"
+        },
+        "outcomes": {
+          "shows-title-and-description": "tested",
+          "takes-slots": "tested",
+          "prefers-the-slot": "tested",
+          "shows-items": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing",
+          "composes": "mdx-frame-item"
+        },
+        "outcomes": {
+          "shows-title-and-description": "untested",
+          "takes-slots": "untested",
+          "prefers-the-slot": "untested",
+          "shows-items": "untested"
+        }
+      }
+    },
+    "mdx-frame-item": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "composes": "frame",
+          "check": "packages/styles/src/recipe-cells/mdx-frame-item.browser.test.ts › MdxFrameItem golden cells match Chromium"
+        },
+        "outcomes": {
+          "shows-title-and-content": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing",
+          "composes": "frame"
+        },
+        "outcomes": {
+          "shows-title-and-content": "untested"
+        }
+      }
+    },
+    "mdx-stat-card": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "composes": "card",
+          "check": "packages/styles/src/recipe-cells/mdx-stat-card.browser.test.ts › MdxStatCard golden cells match Chromium"
+        },
+        "outcomes": {
+          "shows-label-and-value": "tested",
+          "colours-an-upward-change": "tested",
+          "colours-a-downward-change": "tested",
+          "mutes-a-neutral-change": "tested",
+          "omits-an-absent-change": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing",
+          "composes": "card"
+        },
+        "outcomes": {
+          "shows-label-and-value": "untested",
+          "colours-an-upward-change": "untested",
+          "colours-a-downward-change": "untested",
+          "mutes-a-neutral-change": "untested",
+          "omits-an-absent-change": "untested"
+        }
+      }
+    },
     "media-lightbox": {
       "react": {
         "role": "product",

@@ -1913,3 +1913,37 @@ export type {
   WidgetGridSlot,
   WidgetGridVisualArchetype,
 } from './components/widget-grid'
+export {
+  mdxCompareContract,
+  mdxCompareSlots,
+  mdxCompareVisualArchetypes,
+} from './components/mdx-compare'
+export type {
+  MdxCompareContract,
+  MdxCompareSlot,
+  MdxCompareVisualArchetype,
+} from './components/mdx-compare'
+export {
+  mdxFrameItemContract,
+  mdxFrameItemSlots,
+  mdxFrameItemTones,
+  mdxFrameItemVisualArchetypes,
+} from './components/mdx-frame-item'
+export type {
+  MdxFrameItemContract,
+  MdxFrameItemSlot,
+  MdxFrameItemTone,
+  MdxFrameItemVisualArchetype,
+} from './components/mdx-frame-item'
+export {
+  mdxStatCardContract,
+  mdxStatCardSlots,
+  mdxStatCardTrends,
+  mdxStatCardVisualArchetypes,
+} from './components/mdx-stat-card'
+export type {
+  MdxStatCardContract,
+  MdxStatCardSlot,
+  MdxStatCardTrend,
+  MdxStatCardVisualArchetype,
+} from './components/mdx-stat-card'

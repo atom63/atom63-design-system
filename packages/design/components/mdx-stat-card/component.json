@@ -1,0 +1,135 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "mdx-stat-card",
+  "intent": "Show one metric in prose: a label, the value and how it changed.",
+  "composes": "card",
+  "usage": {
+    "summary": "MdxStatCard is an MDX block that puts one metric on a Card: a muted label, the value large in tabular figures, and an optional change coloured by its trend.",
+    "when": "Use it in an article or a doc page to call out a number; group several in a StatGrid. In an app, use Stat.",
+    "related": ["card", "stat"]
+  },
+  "anatomy": {
+    "root": {
+      "role": "The Card the metric sits on.",
+      "presence": "always"
+    },
+    "panel": {
+      "role": "The Card panel that stacks the label, the value and the change.",
+      "presence": "always"
+    },
+    "label": {
+      "role": "The caption above the value, in the secondary text colour.",
+      "presence": "always"
+    },
+    "value": {
+      "role": "The metric, large and semibold in tabular figures.",
+      "presence": "always"
+    },
+    "change": {
+      "role": "How the metric changed, coloured by its trend.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["rest"],
+    "values": {
+      "rest": {
+        "description": "The metric at rest.",
+        "drawn": "base",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "show": {
+      "description": "It shows the label and the value, and the change in the colour of its trend when one is given.",
+      "states": ["rest"],
+      "outcomes": [
+        "shows-label-and-value",
+        "colours-an-upward-change",
+        "colours-a-downward-change",
+        "mutes-a-neutral-change",
+        "omits-an-absent-change"
+      ]
+    }
+  },
+  "outcomes": {
+    "shows-label-and-value": {
+      "kind": "shared",
+      "description": "The label and the value are shown.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/mdx/src/blocks/stat-card/stat-card.test.tsx",
+          "name": "renders label and value"
+        }
+      ]
+    },
+    "colours-an-upward-change": {
+      "kind": "shared",
+      "description": "A change with the up trend is drawn in the success colour.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/mdx/src/blocks/stat-card/stat-card.test.tsx",
+          "name": "renders the change and colors it with the up trend recipe"
+        }
+      ]
+    },
+    "colours-a-downward-change": {
+      "kind": "shared",
+      "description": "A change with the down trend is drawn in the danger text colour.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/mdx/src/blocks/stat-card/stat-card.test.tsx",
+          "name": "colors the change with the down trend recipe"
+        }
+      ]
+    },
+    "mutes-a-neutral-change": {
+      "kind": "shared",
+      "description": "A neutral change rests in the secondary text colour.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/mdx/src/blocks/stat-card/stat-card.test.tsx",
+          "name": "colors the change with the neutral trend recipe"
+        }
+      ]
+    },
+    "omits-an-absent-change": {
+      "kind": "shared",
+      "description": "Without a change there is no change element.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/mdx/src/blocks/stat-card/stat-card.test.tsx",
+          "name": "omits the change element when no change is provided"
+        }
+      ]
+    }
+  },
+  "motion": "none",
+  "contract": {
+    "maturity": "stable",
+    "description": "An MDX metric card: label, value and a change coloured by its trend.",
+    "lists": {
+      "trends": ["neutral", "up", "down"],
+      "slots": ["mdx-stat-card-label", "mdx-stat-card-value", "mdx-stat-card-change"],
+      "visualArchetypes": []
+    },
+    "contract": {
+      "defaultTrend": "neutral",
+      "trends": {
+        "$ref": "#/lists/trends"
+      },
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
+    }
+  }
+}

@@ -2567,6 +2567,45 @@
       "tokenSlots": [],
       "visualArchetypes": []
     },
+    "mdx-compare": {
+      "source": "packages/ui-foundation/contracts/components/mdx-compare.json",
+      "exportName": "mdxCompareContract",
+      "maturity": "stable",
+      "description": "An MDX comparison: a framed title and description over toned items side by side.",
+      "axes": [],
+      "slots": ["mdx-compare-items"],
+      "states": [],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
+    "mdx-frame-item": {
+      "source": "packages/ui-foundation/contracts/components/mdx-frame-item.json",
+      "exportName": "mdxFrameItemContract",
+      "maturity": "stable",
+      "description": "An MDX frame item: a toned panel with a marker, an optional eyebrow, a title and a body.",
+      "axes": [
+        {
+          "name": "tones",
+          "values": ["neutral", "negative", "positive", "warning"],
+          "default": "neutral"
+        }
+      ],
+      "slots": ["mdx-frame-item-heading", "mdx-frame-item-title", "mdx-frame-item-body"],
+      "states": [],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
+    "mdx-stat-card": {
+      "source": "packages/ui-foundation/contracts/components/mdx-stat-card.json",
+      "exportName": "mdxStatCardContract",
+      "maturity": "stable",
+      "description": "An MDX metric card: label, value and a change coloured by its trend.",
+      "axes": [{ "name": "trends", "values": ["neutral", "up", "down"], "default": "neutral" }],
+      "slots": ["mdx-stat-card-label", "mdx-stat-card-value", "mdx-stat-card-change"],
+      "states": [],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
     "media-lightbox": {
       "source": "packages/ui-foundation/contracts/components/media-lightbox.json",
       "exportName": "mediaLightboxContract",

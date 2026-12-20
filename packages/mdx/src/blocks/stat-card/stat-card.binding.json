@@ -1,0 +1,28 @@
+{
+  "$comment": "How the web renderer draws MdxStatCard's recipe (packages/design/components/mdx-stat-card/recipe.json) on the Card it composes. The panel is the Card's content, so its gap outweighs the Card's own (`.mdx-stat-card.a63-Card .mdx-stat-card-panel`); the text parts stand alone at one class, the weight of the utilities they replace. `pnpm generate:design` reads it to write stat-card.css.",
+  "recipe": "packages/design/components/mdx-stat-card/recipe.json",
+  "native": "stat-card.native.css",
+  "output": "stat-card.css",
+  "root": ".mdx-stat-card",
+  "slotPrefix": "--mdx-stat-card-",
+  "parts": {
+    "root": "",
+    "panel": ".a63-Card .mdx-stat-card-panel",
+    "label": {
+      "at": ".mdx-stat-card-label"
+    },
+    "value": {
+      "at": ".mdx-stat-card-value"
+    },
+    "change": {
+      "at": ".mdx-stat-card-change"
+    }
+  },
+  "axes": {
+    "trend": {
+      "part": "change",
+      "class": "mdx-stat-card-change-"
+    }
+  },
+  "states": {}
+}
