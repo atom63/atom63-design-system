@@ -526,6 +526,10 @@
         "mdx-layer-stack": {
           "file": "packages/styles/src/recipe-cells/mdx-layer-stack.browser.test.ts",
           "name": "MdxLayerStack golden cells match Chromium"
+        },
+        "mdx-mermaid": {
+          "file": "packages/styles/src/recipe-cells/mdx-mermaid.browser.test.ts",
+          "name": "MdxMermaid golden cells match Chromium"
         }
       },
       "transitions": {

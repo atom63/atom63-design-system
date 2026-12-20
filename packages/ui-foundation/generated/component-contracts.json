@@ -2720,6 +2720,17 @@
       "tokenSlots": [],
       "visualArchetypes": []
     },
+    "mdx-mermaid": {
+      "source": "packages/ui-foundation/contracts/components/mdx-mermaid.json",
+      "exportName": "mdxMermaidContract",
+      "maturity": "stable",
+      "description": "An MDX Mermaid diagram: rendered source in a Frame with zoom and pan.",
+      "axes": [],
+      "slots": ["mdx-mermaid"],
+      "states": ["focus-visible", "rest"],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
     "mdx-page-meta": {
       "source": "packages/ui-foundation/contracts/components/mdx-page-meta.json",
       "exportName": "mdxPageMetaContract",

@@ -1,0 +1,22 @@
+{
+  "$schema": "../schema/component-intent.schema.json",
+  "component": "mdx-mermaid",
+  "maturity": "stable",
+  "description": "An MDX Mermaid diagram: rendered source in a Frame with zoom and pan.",
+  "lists": {
+    "states": ["focus-visible", "rest"],
+    "slots": ["mdx-mermaid"],
+    "visualArchetypes": []
+  },
+  "contract": {
+    "states": {
+      "$ref": "#/lists/states"
+    },
+    "slots": {
+      "$ref": "#/lists/slots"
+    },
+    "visualArchetypes": {
+      "$ref": "#/lists/visualArchetypes"
+    }
+  }
+}

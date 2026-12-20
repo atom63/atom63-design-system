@@ -2147,3 +2147,15 @@ export type {
   MdxLayerStackState,
   MdxLayerStackVisualArchetype,
 } from './components/mdx-layer-stack'
+export {
+  mdxMermaidContract,
+  mdxMermaidSlots,
+  mdxMermaidStates,
+  mdxMermaidVisualArchetypes,
+} from './components/mdx-mermaid'
+export type {
+  MdxMermaidContract,
+  MdxMermaidSlot,
+  MdxMermaidState,
+  MdxMermaidVisualArchetype,
+} from './components/mdx-mermaid'

@@ -2409,6 +2409,41 @@
         }
       }
     },
+    "mdx-mermaid": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "composes": "frame",
+          "check": "packages/styles/src/recipe-cells/mdx-mermaid.browser.test.ts › MdxMermaid golden cells match Chromium"
+        },
+        "outcomes": {
+          "default-labels": "tested",
+          "partial-labels": "tested",
+          "animated-prop": "tested",
+          "reduced-motion": "tested",
+          "static-default": "tested",
+          "no-third-party-fonts": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing",
+          "composes": "frame"
+        },
+        "outcomes": {
+          "default-labels": "untested",
+          "partial-labels": "untested",
+          "animated-prop": "untested",
+          "reduced-motion": "untested",
+          "static-default": "untested",
+          "no-third-party-fonts": "untested"
+        }
+      }
+    },
     "mdx-page-meta": {
       "react": {
         "role": "product",

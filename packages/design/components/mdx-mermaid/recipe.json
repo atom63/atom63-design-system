@@ -1,0 +1,274 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "mdx-mermaid",
+  "description": "How MermaidDiagram frames a diagram: the header is padded space-2 by space-3 with space-3 between the title and the controls; the title is small and medium in the primary colour, the word Diagram in the secondary colour when there is no title; the controls sit space-1 apart, the zoom readout a 44px mono, extra-small, centred column in the secondary colour; the stage and the canvas are at least 20rem tall, the stage rings inset in the focus ring under keyboard focus, and the rendered diagram is laid at most 44rem wide in the primary colour; a parse error is padded space-4 under a subtle hairline, its message small in the danger colour and its source space-3 under it, small, padded space-4 on a faint muted wash inside a subtle hairline rounded at the lg radius; the rendering note is padded space-4, small, in the secondary colour. The web renderer prints it as the rules of mermaid-diagram.css; the panning cursor, the canvas's centring and its zoom transition stay in the component's utilities and mermaid-diagram.native.css.",
+  "axes": [],
+  "rules": [
+    {
+      "description": "The header: padded space-2 by space-3, space-3 between the title and the controls.",
+      "part": "header",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-3"
+        },
+        "padding-block": {
+          "var": "--a63-space-2"
+        },
+        "padding-inline": {
+          "var": "--a63-space-3"
+        }
+      }
+    },
+    {
+      "description": "The title: small and medium in the primary colour.",
+      "part": "title",
+      "when": {},
+      "properties": {
+        "font-size": {
+          "var": "--typography-sm-font-size"
+        },
+        "line-height": {
+          "var": "--typography-sm-line-height"
+        },
+        "font-weight": {
+          "var": "--font-weight-medium"
+        },
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "With no title, the word Diagram is in the secondary colour.",
+      "part": "placeholder-title",
+      "when": {},
+      "properties": {
+        "font-size": {
+          "var": "--typography-sm-font-size"
+        },
+        "line-height": {
+          "var": "--typography-sm-line-height"
+        },
+        "font-weight": {
+          "var": "--font-weight-medium"
+        },
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "The controls: space-1 apart.",
+      "part": "controls",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-1"
+        }
+      }
+    },
+    {
+      "description": "The zoom readout: a 44px mono, extra-small, centred column in the secondary colour.",
+      "part": "zoom",
+      "when": {},
+      "properties": {
+        "inline-size": {
+          "dim": [2.75, "rem"]
+        },
+        "font-family": {
+          "var": "--font-family-mono"
+        },
+        "font-size": {
+          "var": "--typography-xs-font-size"
+        },
+        "line-height": {
+          "var": "--typography-xs-line-height"
+        },
+        "text-align": {
+          "keyword": "center"
+        },
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "The scroller: text in it is in the primary colour.",
+      "part": "scroll",
+      "when": {},
+      "properties": {
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "The stage: at least 20rem tall.",
+      "part": "stage",
+      "when": {},
+      "properties": {
+        "min-block-size": {
+          "dim": [20, "rem"]
+        }
+      }
+    },
+    {
+      "description": "With keyboard focus the stage rings in the focus ring, inset, because the panel clips it.",
+      "part": "stage",
+      "when": {
+        "state": "focus-visible"
+      },
+      "properties": {
+        "outline-width": {
+          "var": "--a63-control-focus-ring-width"
+        },
+        "outline-style": {
+          "keyword": "solid"
+        },
+        "outline-color": {
+          "var": "--a63-focus-ring"
+        },
+        "outline-offset": {
+          "calc": {
+            "op": "*",
+            "args": [
+              -1,
+              {
+                "var": "--a63-control-focus-ring-width"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "The canvas: at least 20rem tall.",
+      "part": "canvas",
+      "when": {},
+      "properties": {
+        "min-block-size": {
+          "dim": [20, "rem"]
+        }
+      }
+    },
+    {
+      "description": "The diagram: at most 44rem wide, drawn in the primary colour.",
+      "part": "diagram",
+      "when": {},
+      "properties": {
+        "max-inline-size": {
+          "dim": [44, "rem"]
+        },
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "A parse error: padded space-4 under a subtle hairline, its message and source space-3 apart.",
+      "part": "error",
+      "when": {},
+      "properties": {
+        "padding": {
+          "var": "--a63-space-4"
+        },
+        "gap": {
+          "var": "--a63-space-3"
+        },
+        "border-block-start-width": {
+          "dim": [1, "px"]
+        },
+        "border-block-start-style": {
+          "keyword": "solid"
+        },
+        "border-block-start-color": {
+          "var": "--a63-border-subtle"
+        }
+      }
+    },
+    {
+      "description": "The error message: small, in the danger colour.",
+      "part": "error-text",
+      "when": {},
+      "properties": {
+        "font-size": {
+          "var": "--typography-sm-font-size"
+        },
+        "line-height": {
+          "var": "--typography-sm-line-height"
+        },
+        "color": {
+          "var": "--a63-text-danger"
+        }
+      }
+    },
+    {
+      "description": "The failed source: small, padded space-4 on a faint muted wash inside a subtle hairline rounded at the lg radius.",
+      "part": "error-source",
+      "when": {},
+      "properties": {
+        "font-size": {
+          "var": "--typography-sm-font-size"
+        },
+        "line-height": {
+          "var": "--typography-sm-line-height"
+        },
+        "padding": {
+          "var": "--a63-space-4"
+        },
+        "border-radius": {
+          "var": "--radius-lg"
+        },
+        "border-width": {
+          "dim": [1, "px"]
+        },
+        "border-style": {
+          "keyword": "solid"
+        },
+        "border-color": {
+          "var": "--a63-border-subtle"
+        },
+        "background-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-surface-muted"
+                },
+                "weight": {
+                  "var": "--a63-mix-veil-faint"
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "The rendering note: padded space-4, small, in the secondary colour.",
+      "part": "rendering",
+      "when": {},
+      "properties": {
+        "font-size": {
+          "var": "--typography-sm-font-size"
+        },
+        "line-height": {
+          "var": "--typography-sm-line-height"
+        },
+        "padding": {
+          "var": "--a63-space-4"
+        },
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    }
+  ]
+}
