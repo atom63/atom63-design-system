@@ -1,14 +1,4 @@
 {
-  "mdx-blocks-resourcelist--default": {
-    "one-boundary": {
-      "div[slot=frame] \"Emil Kowalskiemilkowal.skiRauno Freiber…\"": 1
-    }
-  },
-  "mdx-blocks-resourcelist--with-notes": {
-    "one-boundary": {
-      "div[slot=frame] \"Emil KowalskiAnimation & interaction cr…\"": 1
-    }
-  },
   "mdx-primitives-bleed--default": {
     "one-boundary": {
       "div \"This block breaks out of the narrow col…\"": 1
