@@ -31,6 +31,7 @@ Ask the user for these before starting, and write them into `harness.conf` in st
 | `HARNESS_DECISIONS`, `HARNESS_ROADMAP` | Where the user's decisions, outcomes and open questions are recorded | `docs/DECISIONS.md`             |
 | `HARNESS_MAIN`                         | The main branch, if it isn't `main`                                  | `master`                        |
 | `HARNESS_LAND` | `pr` when main only takes pull requests (a ruleset or branch protection): `run-land` pushes the branch, opens a pull request with auto-merge (squash) and keeps the worktree; `run-land --finish <branch>` pulls main and cleans up after the merge. Needs `gh`, logged in. Empty: merge locally | `pr` |
+| `HARNESS_ACT_THEN_REPORT` | Empty at setup. Later, kinds of card (`merge`, `pick`) the user moved to "act, then report" on `run-agreement`'s count (README, "Act, then report") | `merge` |
 | `HARNESS_PUSH_URL` | Push main here after each land (a full URL; empty: never push). The user allows it with a permission rule for that URL | `git@git.example.com:you/repo.git` |
 
 ## 1. Herdr Core (the user)

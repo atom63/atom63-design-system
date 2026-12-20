@@ -17,9 +17,12 @@ const element = (tag: string, className: string, data: Record<string, string> = 
  * A Sidebar as the web binding draws a cell: a wrapper holding the desktop column (its variant,
  * side and state) with its gap, container and surface, a header with a search field, a
  * separator, a group with its label, action and a menu (a row button with its badge and action,
- * a static row, and a nested list with one nested row), a footer and the content beside it;
- * then a static column in its own variant, and the content beside an inset column in a second
- * wrapper, as the content plate is read only there. The cell's states go on the elements that
+ * a static row with a badge of its own, and a nested list with one nested row), a footer and the
+ * content beside it; then a static column in its own variant in a wrapper of its own (the
+ * --sidebar-* aliases are declared on the wrapper, as SidebarProvider renders it), and the
+ * content beside an inset column in a third wrapper, as the content plate is read only there.
+ * The badge beside the row button is the row badge, which follows the row's state; the menu
+ * badge's own look is read on the badge beside the static row. The cell's states go on the elements that
  * show them: the row and the nested row are current, disabled, open or pressed; hover and focus
  * are forced on every element that answers them. A cell id ending `@md` is drawn at that width.
  */
@@ -72,7 +75,8 @@ async function draw(id: string): Promise<Drawn> {
   const rowItem = element('li', 'a63-Sidebar-menu-item')
   const menuRow = element('div', 'a63-Sidebar-menu-row', { size: menuRowSize })
   menuRow.textContent = 'Archive'
-  rowItem.append(menuRow)
+  const rowBadge = element('div', 'a63-Sidebar-menu-badge')
+  rowItem.append(menuRow, rowBadge)
   const subItem = element('li', 'a63-Sidebar-menu-item')
   const menuSub = element('ul', 'a63-Sidebar-menu-sub')
   const subButton = element('a', 'a63-Sidebar-menu-sub-button', {
@@ -96,6 +100,8 @@ async function draw(id: string): Promise<Drawn> {
     slot: 'sidebar',
     variant: staticVariant,
   })
+  const stillWrapper = element('div', 'a63-Sidebar-wrapper')
+  stillWrapper.append(still)
   const plateWrapper = element('div', 'a63-Sidebar-wrapper')
   const plate = element('main', 'a63-Sidebar-inset')
   plateWrapper.append(element('div', '', { slot: 'sidebar', variant: 'inset' }), plate)
@@ -128,7 +134,7 @@ async function draw(id: string): Promise<Drawn> {
     'menu-button': menuButton,
     'menu-row': menuRow,
     'menu-action': menuAction,
-    'menu-badge': badge,
+    'menu-badge': rowBadge,
     'row-badge': badge,
     'menu-sub': menuSub,
     'menu-sub-button': subButton,
@@ -139,7 +145,7 @@ async function draw(id: string): Promise<Drawn> {
     probes[name] = document.createElement('i')
     node.append(probes[name])
   }
-  host.replaceChildren(wrapper, still, plateWrapper)
+  host.replaceChildren(wrapper, stillWrapper, plateWrapper)
   const pseudo: string[] = []
   if (states.includes('hover')) pseudo.push('hover')
   if (states.includes('pressed')) pseudo.push('active')

@@ -10,7 +10,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { aliasTarget } from '../../../apps/figma-plugin/src/dtcg.mjs'
-import { format, Unevaluable } from '../lib/evaluate.mjs'
+import { evaluate, format, Unevaluable } from '../lib/evaluate.mjs'
 import { holding, values } from '../lib/recipe.mjs'
 import { lookWinners, tokenResolver } from './derivation-values.mjs'
 import {
@@ -196,14 +196,28 @@ export function cellTable(name, all = cellLooks()) {
   const resolversOf = looks =>
     looks.map(look => {
       const resolve = tokenResolver(look.winners)
-      return reference => {
+      const token = reference => {
         if (!reference.startsWith('--')) return resolve(aliasTarget(reference))
+        // A custom property a caller may set (`aliases`): its default, read in the same look.
+        if (recipe.aliases?.[reference])
+          return evaluate(recipe.aliases[reference], {
+            ref: path => {
+              const value = token(path)
+              if (value === undefined) throw new Unevaluable(`${path} is not set`)
+              return value
+            },
+            variable: token,
+            self: () => {
+              throw new Unevaluable('an alias has no token of its own to read')
+            },
+          })
         const value = resolve(reference.slice(2))
         // Unset in the dataset but set by hand-written CSS: its fallback is not what draws.
         if (value === undefined && nativeOnly.has(reference))
           throw new Unevaluable(`${reference} is set only in native CSS`)
         return value
       }
+      return token
     })
   const resolvers = new Map()
   const tokensAt = (viewports = [], environment = {}) => {

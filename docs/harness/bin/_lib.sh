@@ -18,6 +18,8 @@ if [ -n "$_main" ] && [ -f "$_main/.harness.conf" ]; then
 fi
 : "${HARNESS_WORKTREES:=.claude/worktrees}" "${HARNESS_RUNS:=.runs}" "${HARNESS_MAIN:=main}"
 : "${HARNESS_MODEL:=claude-opus-5-5}" "${HARNESS_USER_FILES:=}" "${HARNESS_DECISIONS:=}" "${HARNESS_ROADMAP:=}"
+: "${HARNESS_CANVAS_DIR:=}"
+: "${HARNESS_ACT_THEN_REPORT:=}"
 
 # Herdr Core's CLI is `hc`; some installs only link `herdr-core`.
 if [ -z "${HC:-}" ]; then

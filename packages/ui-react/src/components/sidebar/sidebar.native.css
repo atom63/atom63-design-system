@@ -1,32 +1,12 @@
 /*
  * Sidebar: the structure the recipe does not draw. Its look (fills, edges, plates, rows, type,
  * spacing, every state) is generated from packages/design/components/sidebar/recipe.json into
- * sidebar.css; this file holds the --sidebar-* aliases the recipe reads (callers may set them, as
- * the docs site does), the layout (the column's width, the fixed container and its safe-area
+ * sidebar.css, with the --sidebar-* aliases it reads (callers may set them, as the docs site
+ * does; the recipe holds their defaults and the binding the scopes they are declared on). This
+ * file holds the layout (the column's width, the fixed container and its safe-area
  * padding, the rail, collapsing to icons or off the canvas, the phone sheet), the touch targets,
  * the transitions and reduced motion.
- *
- * The aliases: the sidebar fill is --a63-surface-sidebar (the muted surface in light mode, the
- * page in dark), its text the primary text, its plate the sidebar selection (or the control
- * hover), its edge the subtle border and its ring the focus ring.
  */
-
-/*
- * A custom property that names another one is resolved where it is declared, so
- * aliases declared on the wrapper would keep the wrapper's mode inside a nested
- * mode scope (a dark sidebar on a light app: <UIProvider mode="dark"><Sidebar>).
- * Every UIProvider or Atom63Theme scope inside the wrapper declares them again
- * and resolves them for its own mode.
- */
-.a63-Sidebar-wrapper,
-.a63-Sidebar-wrapper :is(.a63-UIProvider, .a63-Atom63Theme) {
-  --sidebar-bg: var(--a63-surface-sidebar);
-  --sidebar-fg: var(--a63-text-primary);
-  --sidebar-accent: var(--a63-surface-sidebar-selected, var(--a63-surface-control-hover));
-  --sidebar-accent-fg: var(--a63-text-primary);
-  --sidebar-border: var(--a63-border-subtle);
-  --sidebar-ring: var(--a63-focus-ring);
-}
 
 .a63-Sidebar-wrapper {
   display: flex;
@@ -46,22 +26,11 @@
 }
 
 /*
- * Mobile drawer body (rendered inside Sheet).
- *
- * Without a PortalContainerProvider, the Sheet portals to <body>, so the drawer
- * is NOT a descendant of .a63-Sidebar-wrapper and inherits none of the
- * --sidebar-* aliases declared there. They stay redeclared locally so the body
- * fallback remains complete; a scoped portal can additionally inherit the dark
- * region's token values.
+ * Mobile drawer body (rendered inside Sheet). Without a PortalContainerProvider, the Sheet
+ * portals to <body>, outside .a63-Sidebar-wrapper, so the binding declares the --sidebar-*
+ * aliases on it too.
  */
 .a63-Sidebar-mobile {
-  --sidebar-bg: var(--a63-surface-sidebar);
-  --sidebar-fg: var(--a63-text-primary);
-  --sidebar-accent: var(--a63-surface-sidebar-selected, var(--a63-surface-control-hover));
-  --sidebar-accent-fg: var(--a63-text-primary);
-  --sidebar-border: var(--a63-border-subtle);
-  --sidebar-ring: var(--a63-focus-ring);
-
   width: var(--sidebar-width);
   padding: 0;
   background-color: var(--sidebar-bg);
