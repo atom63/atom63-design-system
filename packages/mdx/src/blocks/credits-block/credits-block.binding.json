@@ -1,0 +1,26 @@
+{
+  "$comment": "How the web renderer draws MdxCredits's recipe (packages/design/components/mdx-credits/recipe.json). Each part stands alone at one class, the weight of the rules and utilities it replaces; the plate is the trigger's ::before, so the trigger carries the hover and pressed states. `pnpm generate:design` reads it to write credits-block.css.",
+  "recipe": "packages/design/components/mdx-credits/recipe.json",
+  "native": "credits-block.native.css",
+  "output": "credits-block.css",
+  "root": ".mdx-credits",
+  "slotPrefix": "--mdx-credits-",
+  "parts": {
+    "root": "",
+    "separator": { "at": ".mdx-credits-separator" },
+    "trigger": { "at": ".mdx-credits-trigger" },
+    "plate": { "in": "trigger", "selector": "::before" },
+    "label": { "at": ".mdx-credits-label" },
+    "toggle": { "at": ".mdx-credits-toggle" },
+    "icon": { "at": ".mdx-credits-icon" },
+    "list": { "at": ".mdx-credits-list" },
+    "entry": { "at": ".mdx-credits-entry" },
+    "role": { "at": ".mdx-credits-role" },
+    "value": { "at": ".mdx-credits-value" }
+  },
+  "axes": {},
+  "states": {
+    "hover": [{ "part": "trigger", "selectors": [":hover"], "media": "(hover: hover)" }],
+    "pressed": [{ "part": "trigger", "selectors": [":active"] }]
+  }
+}

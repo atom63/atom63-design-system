@@ -83,22 +83,27 @@ function resolveSteps(children: ReactNode): ResolvedStep[] {
   return steps
 }
 
-// Color/surface/border/radius live in the `.mdx-scroll-stage-*` recipes
-// (mdx-blocks.css); only geometry stays inline here.
+// Every look comes from the mdx-scroll-stage recipe (scroll-stage.css); the classes here are
+// layout only.
 const proseClassName =
-  'mdx-scroll-stage-prose text-pretty leading-relaxed [&>*:first-child]:mt-0 [&>*:last-child]:mb-0'
+  'mdx-scroll-stage-prose text-pretty [&>*:first-child]:mt-0 [&>*:last-child]:mb-0'
 
 const mediaWrapperClassName = 'mdx-scroll-stage-media overflow-hidden p-0'
 
 /** Static stacked layout: media inline above prose, everything visible. */
 function StackedStage({ steps, className }: { steps: ResolvedStep[]; className?: string }) {
   return (
-    <div className={clsx('not-mdx mdx-block', mdxStyles.spacing.block, className)}>
-      <div className="flex flex-col gap-10">
+    <div
+      className={clsx('not-mdx mdx-block mdx-scroll-stage', mdxStyles.spacing.block, className)}
+      data-slot="mdx-scroll-stage"
+    >
+      <div className="mdx-scroll-stage-stack flex flex-col">
         {steps.map(step => (
           <div className={step.className} key={step.key}>
             <MdxFramePanel className={mediaWrapperClassName}>{step.media}</MdxFramePanel>
-            <div className={clsx('mt-4', proseClassName)}>{step.children}</div>
+            <div className={clsx('mdx-scroll-stage-stacked-prose', proseClassName)}>
+              {step.children}
+            </div>
           </div>
         ))}
       </div>
@@ -139,23 +144,32 @@ function PinnedStage({ steps, className }: { steps: ResolvedStep[]; className?: 
   const activeStep = steps[activeIndex] ?? steps[0]
 
   return (
-    <div className={clsx('not-mdx mdx-block @container', mdxStyles.spacing.block, className)}>
+    <div
+      className={clsx(
+        'not-mdx mdx-block mdx-scroll-stage @container',
+        mdxStyles.spacing.block,
+        className
+      )}
+      data-slot="mdx-scroll-stage"
+    >
       {/* Narrower than 48rem: stacked media inline above prose. */}
-      <div className="flex flex-col gap-10 @3xl:hidden">
+      <div className="mdx-scroll-stage-stack flex flex-col @3xl:hidden">
         {steps.map(step => (
           <div className={step.className} key={step.key}>
             <MdxFramePanel className={mediaWrapperClassName}>{step.media}</MdxFramePanel>
-            <div className={clsx('mt-4', proseClassName)}>{step.children}</div>
+            <div className={clsx('mdx-scroll-stage-stacked-prose', proseClassName)}>
+              {step.children}
+            </div>
           </div>
         ))}
       </div>
 
       {/* 48rem and wider: two-column pinned layout. */}
-      <div className="hidden gap-10 @3xl:grid @3xl:grid-cols-2">
+      <div className="mdx-scroll-stage-columns hidden @3xl:grid @3xl:grid-cols-2">
         <div className="flex flex-col">
           {steps.map((step, index) => (
             <div
-              className={clsx('flex min-h-[70vh] flex-col justify-center', step.className)}
+              className={clsx('mdx-scroll-stage-step flex flex-col justify-center', step.className)}
               data-step-index={index}
               key={step.key}
               ref={node => {
@@ -167,7 +181,7 @@ function PinnedStage({ steps, className }: { steps: ResolvedStep[]; className?: 
           ))}
         </div>
         <div className="hidden @3xl:block">
-          <div className="sticky top-24 flex h-[70vh] items-center">
+          <div className="mdx-scroll-stage-sticky sticky flex items-center">
             <MdxFramePanel className={clsx('relative w-full', mediaWrapperClassName)}>
               <AnimatePresence initial={false} mode="sync">
                 <motion.div

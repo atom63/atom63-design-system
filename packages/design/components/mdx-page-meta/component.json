@@ -1,0 +1,112 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "mdx-page-meta",
+  "intent": "Open a page with its title, a one-line description and the facts a reader checks first.",
+  "usage": {
+    "summary": "PageMeta is an MDX block that heads a page: an eyebrow and meta row, the page title and a description.",
+    "when": "Use it once, at the top of an article or a doc page; for a section heading inside the page, write a heading in the prose.",
+    "related": ["mdx-key-idea", "mdx-callout"]
+  },
+  "anatomy": {
+    "root": {
+      "role": "The header of the page.",
+      "presence": "always"
+    },
+    "meta-row": {
+      "role": "The mono row of the eyebrow and the meta.",
+      "presence": "optional"
+    },
+    "heading": {
+      "role": "The title and the description.",
+      "presence": "always"
+    },
+    "title": {
+      "role": "The page title, the h1.",
+      "presence": "always"
+    },
+    "description": {
+      "role": "The one-line description under the title.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["rest"],
+    "values": {
+      "rest": {
+        "description": "The header at rest.",
+        "drawn": "base",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "show": {
+      "description": "It heads the page with its title, description and meta row.",
+      "states": ["rest"],
+      "outcomes": ["title-is-heading", "omits-meta-row", "omits-separator", "accessible"]
+    }
+  },
+  "outcomes": {
+    "title-is-heading": {
+      "kind": "shared",
+      "description": "The title is the page heading, with the description and the meta row.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/mdx/src/blocks/page-meta/page-meta.test.tsx",
+          "name": "renders the title as the page heading, with description and meta row"
+        }
+      ]
+    },
+    "omits-meta-row": {
+      "kind": "shared",
+      "description": "With neither eyebrow nor meta, the meta row and its separator are left out.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/mdx/src/blocks/page-meta/page-meta.test.tsx",
+          "name": "omits the meta row and separator when neither eyebrow nor meta is given"
+        }
+      ]
+    },
+    "omits-separator": {
+      "kind": "shared",
+      "description": "With only one of eyebrow and meta, the separator is left out.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/mdx/src/blocks/page-meta/page-meta.test.tsx",
+          "name": "omits the separator when only one of eyebrow and meta is given"
+        }
+      ]
+    },
+    "accessible": {
+      "kind": "shared",
+      "description": "It has no axe violations.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/mdx/src/blocks/page-meta/page-meta.test.tsx",
+          "name": "has no axe violations"
+        }
+      ]
+    }
+  },
+  "motion": "none",
+  "contract": {
+    "maturity": "stable",
+    "description": "An MDX page header: an eyebrow and meta row, the page title and a description.",
+    "lists": {
+      "slots": ["mdx-page-meta"],
+      "visualArchetypes": []
+    },
+    "contract": {
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
+    }
+  }
+}

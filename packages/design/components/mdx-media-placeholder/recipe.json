@@ -1,0 +1,146 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "mdx-media-placeholder",
+  "description": "How MdxMediaPlaceholder draws on the MDX frame surface it composes: a dashed subtle edge on a faint veil of the muted surface, held to the 36rem reading column with space-6 inside and space-2_5 between the icon and the text; the icon is space-6 square in a soft ink of the secondary text colour; the kind is 11px medium uppercase tracked 0.025em in the same soft ink, space-1 above the label; the label is small and relaxed in the secondary colour, held to 85% of the frame. The web renderer prints it as the rules of media-placeholder.css.",
+  "axes": [],
+  "rules": [
+    {
+      "description": "The frame: a dashed subtle edge on a faint veil of the muted surface, the 36rem column, space-6 inside, space-2_5 between icon and text.",
+      "part": "root",
+      "when": {},
+      "properties": {
+        "border-style": {
+          "keyword": "dashed"
+        },
+        "border-color": {
+          "var": "--a63-border-subtle"
+        },
+        "background-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-surface-muted"
+                },
+                "weight": {
+                  "var": "--a63-mix-veil-faint"
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        },
+        "max-inline-size": {
+          "dim": [36, "rem"]
+        },
+        "padding": {
+          "var": "--a63-space-6"
+        },
+        "gap": {
+          "var": "--a63-space-2_5"
+        }
+      }
+    },
+    {
+      "description": "The icon: space-6 square, in a soft ink of the secondary colour.",
+      "part": "icon",
+      "when": {},
+      "properties": {
+        "inline-size": {
+          "var": "--a63-space-6"
+        },
+        "block-size": {
+          "var": "--a63-space-6"
+        },
+        "color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-text-secondary"
+                },
+                "weight": {
+                  "var": "--a63-mix-ink-soft"
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "The kind and the label sit space-1 apart.",
+      "part": "text",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-1"
+        }
+      }
+    },
+    {
+      "description": "The kind: 11px medium uppercase tracked 0.025em, in the soft ink.",
+      "part": "kind",
+      "when": {},
+      "properties": {
+        "font-size": {
+          "dim": [0.6875, "rem"]
+        },
+        "font-weight": {
+          "var": "--font-weight-medium"
+        },
+        "letter-spacing": {
+          "dim": [0.025, "em"]
+        },
+        "color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-text-secondary"
+                },
+                "weight": {
+                  "var": "--a63-mix-ink-soft"
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "The label: small and relaxed in the secondary colour, held to 85% of the frame.",
+      "part": "label",
+      "when": {},
+      "properties": {
+        "max-inline-size": {
+          "dim": [85, "%"]
+        },
+        "font-size": {
+          "var": "--typography-sm-font-size"
+        },
+        "line-height": 1.625,
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    }
+  ]
+}

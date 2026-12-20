@@ -1,0 +1,8 @@
+/*
+ * MdxVideo: its recipe draws every look on the MDX media frame; the toggle is placed in the stage.
+ */
+.mdx-video-toggle {
+  position: absolute;
+}
+
+/* @recipe: the generated recipe rules go here. */

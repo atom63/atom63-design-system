@@ -474,6 +474,26 @@
         "mdx-resource-list": {
           "file": "packages/styles/src/recipe-cells/mdx-resource-list.browser.test.ts",
           "name": "MdxResourceList golden cells match Chromium"
+        },
+        "mdx-page-meta": {
+          "file": "packages/styles/src/recipe-cells/mdx-page-meta.browser.test.ts",
+          "name": "MdxPageMeta golden cells match Chromium"
+        },
+        "mdx-media-placeholder": {
+          "file": "packages/styles/src/recipe-cells/mdx-media-placeholder.browser.test.ts",
+          "name": "MdxMediaPlaceholder golden cells match Chromium"
+        },
+        "mdx-scroll-stage": {
+          "file": "packages/styles/src/recipe-cells/mdx-scroll-stage.browser.test.ts",
+          "name": "MdxScrollStage golden cells match Chromium"
+        },
+        "mdx-credits": {
+          "file": "packages/styles/src/recipe-cells/mdx-credits.browser.test.ts",
+          "name": "MdxCredits golden cells match Chromium"
+        },
+        "mdx-video": {
+          "file": "packages/styles/src/recipe-cells/mdx-video.browser.test.ts",
+          "name": "MdxVideo golden cells match Chromium"
         }
       },
       "transitions": {

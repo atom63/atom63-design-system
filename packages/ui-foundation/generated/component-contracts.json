@@ -2591,6 +2591,17 @@
       "tokenSlots": [],
       "visualArchetypes": []
     },
+    "mdx-credits": {
+      "source": "packages/ui-foundation/contracts/components/mdx-credits.json",
+      "exportName": "mdxCreditsContract",
+      "maturity": "stable",
+      "description": "An MDX credits block: roles and names folded under a Credits disclosure.",
+      "axes": [],
+      "slots": ["mdx-credits"],
+      "states": ["pressed", "hover", "rest"],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
     "mdx-frame-item": {
       "source": "packages/ui-foundation/contracts/components/mdx-frame-item.json",
       "exportName": "mdxFrameItemContract",
@@ -2619,6 +2630,28 @@
       "tokenSlots": [],
       "visualArchetypes": []
     },
+    "mdx-media-placeholder": {
+      "source": "packages/ui-foundation/contracts/components/mdx-media-placeholder.json",
+      "exportName": "mdxMediaPlaceholderContract",
+      "maturity": "stable",
+      "description": "An MDX media placeholder: a dashed frame at the aspect ratio of media to come, with its kind and a label.",
+      "axes": [],
+      "slots": ["mdx-media-placeholder"],
+      "states": [],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
+    "mdx-page-meta": {
+      "source": "packages/ui-foundation/contracts/components/mdx-page-meta.json",
+      "exportName": "mdxPageMetaContract",
+      "maturity": "stable",
+      "description": "An MDX page header: an eyebrow and meta row, the page title and a description.",
+      "axes": [],
+      "slots": ["mdx-page-meta"],
+      "states": [],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
     "mdx-resource-list": {
       "source": "packages/ui-foundation/contracts/components/mdx-resource-list.json",
       "exportName": "mdxResourceListContract",
@@ -2627,6 +2660,17 @@
       "axes": [],
       "slots": ["mdx-resource-list-row"],
       "states": ["rest", "hover", "focus-visible"],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
+    "mdx-scroll-stage": {
+      "source": "packages/ui-foundation/contracts/components/mdx-scroll-stage.json",
+      "exportName": "mdxScrollStageContract",
+      "maturity": "stable",
+      "description": "An MDX scroll stage: step prose scrolling beside pinned media, stacked in narrow containers.",
+      "axes": [],
+      "slots": ["mdx-scroll-stage"],
+      "states": [],
       "tokenSlots": [],
       "visualArchetypes": []
     },
@@ -2670,6 +2714,17 @@
       "description": "An MDX timeline: dated events down a spine, each a dot beside a title and its content.",
       "axes": [],
       "slots": ["mdx-timeline-date", "mdx-timeline-dot"],
+      "states": [],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
+    "mdx-video": {
+      "source": "packages/ui-foundation/contracts/components/mdx-video.json",
+      "exportName": "mdxVideoContract",
+      "maturity": "stable",
+      "description": "An MDX video: an MP4 in a framed 16:9 stage, captioned, with a pause toggle when it autoplays without controls.",
+      "axes": [],
+      "slots": ["mdx-video-stage"],
       "states": [],
       "tokenSlots": [],
       "visualArchetypes": []

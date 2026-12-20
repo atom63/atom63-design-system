@@ -4461,6 +4461,41 @@ export type MdxCompareVisualArchetype = (typeof mdxCompareVisualArchetypes)[numb
 export const mdxCompareVisualArchetypes: readonly [];
 
 // @public (undocumented)
+export interface MdxCreditsContract {
+    // (undocumented)
+    slots: readonly MdxCreditsSlot[];
+    // (undocumented)
+    states: readonly MdxCreditsState[];
+    // (undocumented)
+    visualArchetypes: readonly MdxCreditsVisualArchetype[];
+}
+
+// @public (undocumented)
+export const mdxCreditsContract: {
+    states: readonly ["pressed", "hover", "rest"];
+    slots: readonly ["mdx-credits"];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export type MdxCreditsSlot = (typeof mdxCreditsSlots)[number];
+
+// @public (undocumented)
+export const mdxCreditsSlots: readonly ["mdx-credits"];
+
+// @public (undocumented)
+export type MdxCreditsState = (typeof mdxCreditsStates)[number];
+
+// @public (undocumented)
+export const mdxCreditsStates: readonly ["pressed", "hover", "rest"];
+
+// @public (undocumented)
+export type MdxCreditsVisualArchetype = (typeof mdxCreditsVisualArchetypes)[number];
+
+// @public (undocumented)
+export const mdxCreditsVisualArchetypes: readonly [];
+
+// @public (undocumented)
 export interface MdxFrameItemContract {
     // (undocumented)
     defaultTone: MdxFrameItemTone;
@@ -4525,6 +4560,58 @@ export type MdxKeyIdeaVisualArchetype = (typeof mdxKeyIdeaVisualArchetypes)[numb
 export const mdxKeyIdeaVisualArchetypes: readonly [];
 
 // @public (undocumented)
+export interface MdxMediaPlaceholderContract {
+    // (undocumented)
+    slots: readonly MdxMediaPlaceholderSlot[];
+    // (undocumented)
+    visualArchetypes: readonly MdxMediaPlaceholderVisualArchetype[];
+}
+
+// @public (undocumented)
+export const mdxMediaPlaceholderContract: {
+    slots: readonly ["mdx-media-placeholder"];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export type MdxMediaPlaceholderSlot = (typeof mdxMediaPlaceholderSlots)[number];
+
+// @public (undocumented)
+export const mdxMediaPlaceholderSlots: readonly ["mdx-media-placeholder"];
+
+// @public (undocumented)
+export type MdxMediaPlaceholderVisualArchetype = (typeof mdxMediaPlaceholderVisualArchetypes)[number];
+
+// @public (undocumented)
+export const mdxMediaPlaceholderVisualArchetypes: readonly [];
+
+// @public (undocumented)
+export interface MdxPageMetaContract {
+    // (undocumented)
+    slots: readonly MdxPageMetaSlot[];
+    // (undocumented)
+    visualArchetypes: readonly MdxPageMetaVisualArchetype[];
+}
+
+// @public (undocumented)
+export const mdxPageMetaContract: {
+    slots: readonly ["mdx-page-meta"];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export type MdxPageMetaSlot = (typeof mdxPageMetaSlots)[number];
+
+// @public (undocumented)
+export const mdxPageMetaSlots: readonly ["mdx-page-meta"];
+
+// @public (undocumented)
+export type MdxPageMetaVisualArchetype = (typeof mdxPageMetaVisualArchetypes)[number];
+
+// @public (undocumented)
+export const mdxPageMetaVisualArchetypes: readonly [];
+
+// @public (undocumented)
 export interface MdxResourceListContract {
     // (undocumented)
     slots: readonly MdxResourceListSlot[];
@@ -4558,6 +4645,32 @@ export type MdxResourceListVisualArchetype = (typeof mdxResourceListVisualArchet
 
 // @public (undocumented)
 export const mdxResourceListVisualArchetypes: readonly [];
+
+// @public (undocumented)
+export interface MdxScrollStageContract {
+    // (undocumented)
+    slots: readonly MdxScrollStageSlot[];
+    // (undocumented)
+    visualArchetypes: readonly MdxScrollStageVisualArchetype[];
+}
+
+// @public (undocumented)
+export const mdxScrollStageContract: {
+    slots: readonly ["mdx-scroll-stage"];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export type MdxScrollStageSlot = (typeof mdxScrollStageSlots)[number];
+
+// @public (undocumented)
+export const mdxScrollStageSlots: readonly ["mdx-scroll-stage"];
+
+// @public (undocumented)
+export type MdxScrollStageVisualArchetype = (typeof mdxScrollStageVisualArchetypes)[number];
+
+// @public (undocumented)
+export const mdxScrollStageVisualArchetypes: readonly [];
 
 // @public (undocumented)
 export interface MdxSequenceContract {
@@ -4674,6 +4787,32 @@ export type MdxTimelineVisualArchetype = (typeof mdxTimelineVisualArchetypes)[nu
 
 // @public (undocumented)
 export const mdxTimelineVisualArchetypes: readonly [];
+
+// @public (undocumented)
+export interface MdxVideoContract {
+    // (undocumented)
+    slots: readonly MdxVideoSlot[];
+    // (undocumented)
+    visualArchetypes: readonly MdxVideoVisualArchetype[];
+}
+
+// @public (undocumented)
+export const mdxVideoContract: {
+    slots: readonly ["mdx-video-stage"];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export type MdxVideoSlot = (typeof mdxVideoSlots)[number];
+
+// @public (undocumented)
+export const mdxVideoSlots: readonly ["mdx-video-stage"];
+
+// @public (undocumented)
+export type MdxVideoVisualArchetype = (typeof mdxVideoVisualArchetypes)[number];
+
+// @public (undocumented)
+export const mdxVideoVisualArchetypes: readonly [];
 
 // @public (undocumented)
 export interface MediaLightboxContract {

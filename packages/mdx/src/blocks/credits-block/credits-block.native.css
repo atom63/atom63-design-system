@@ -1,0 +1,20 @@
+/*
+ * MdxCredits: its recipe draws every look. The plate is the trigger's ::before, laid out here and
+ * eased with the control feedback, which drops to no time under reduced motion.
+ */
+.mdx-credits-trigger::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  pointer-events: none;
+  transition:
+    opacity var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
+    scale var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+}
+
+.mdx-credits-label,
+.mdx-credits-toggle {
+  position: relative;
+}
+
+/* @recipe: the generated recipe rules go here. */

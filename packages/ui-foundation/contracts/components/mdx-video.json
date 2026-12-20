@@ -1,0 +1,18 @@
+{
+  "$schema": "../schema/component-intent.schema.json",
+  "component": "mdx-video",
+  "maturity": "stable",
+  "description": "An MDX video: an MP4 in a framed 16:9 stage, captioned, with a pause toggle when it autoplays without controls.",
+  "lists": {
+    "slots": ["mdx-video-stage"],
+    "visualArchetypes": []
+  },
+  "contract": {
+    "slots": {
+      "$ref": "#/lists/slots"
+    },
+    "visualArchetypes": {
+      "$ref": "#/lists/visualArchetypes"
+    }
+  }
+}

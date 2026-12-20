@@ -2,17 +2,12 @@
   "hand-written-stylesheet | packages/mdx/src/blocks/code-block/code-block.css | stylesheet": 1,
   "hand-written-stylesheet | packages/mdx/src/blocks/color-swatch-item/color-swatch-item.css | stylesheet": 1,
   "hand-written-stylesheet | packages/mdx/src/blocks/comparison-pair/comparison-pair.css | stylesheet": 1,
-  "hand-written-stylesheet | packages/mdx/src/blocks/credits-block/credits-block.css | stylesheet": 1,
   "hand-written-stylesheet | packages/mdx/src/blocks/demo-stage/demo-stage.css | stylesheet": 1,
   "hand-written-stylesheet | packages/mdx/src/blocks/doc-example/doc-example.css | stylesheet": 1,
   "hand-written-stylesheet | packages/mdx/src/blocks/image-compare/image-compare.css | stylesheet": 1,
   "hand-written-stylesheet | packages/mdx/src/blocks/layer-stack/layer-stack.css | stylesheet": 1,
-  "hand-written-stylesheet | packages/mdx/src/blocks/media-placeholder/media-placeholder.css | stylesheet": 1,
   "hand-written-stylesheet | packages/mdx/src/blocks/mermaid-diagram/mermaid-diagram.css | stylesheet": 1,
-  "hand-written-stylesheet | packages/mdx/src/blocks/page-meta/page-meta.css | stylesheet": 1,
   "hand-written-stylesheet | packages/mdx/src/blocks/page-table-of-contents/page-table-of-contents.css | stylesheet": 1,
-  "hand-written-stylesheet | packages/mdx/src/blocks/scroll-stage/scroll-stage.css | stylesheet": 1,
-  "hand-written-stylesheet | packages/mdx/src/blocks/video-block/video-block.css | stylesheet": 1,
   "hand-written-stylesheet | packages/mdx/src/primitives/motion-tokens.css | stylesheet": 1,
   "hand-written-stylesheet | packages/mdx/src/styles/base.css | stylesheet": 1
 }

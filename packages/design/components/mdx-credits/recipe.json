@@ -1,0 +1,218 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "mdx-credits",
+  "description": "How MdxCredits draws its disclosure: a hairline space-4 above and below; the trigger has space-1 above and below its label; behind it a plate reaching space-3 past each side, small radius, a hover wash of the control-hover surface, rests at 70% and transparent, grows to full size and opacity under the pointer and to 97% while pressed; the label is serif small bold uppercase tracked 0.05em in the secondary colour and the plus and minus glyphs sit in a space-4 box in the secondary colour, both above the plate; the open list is two columns space-8 apart with rows space-4 apart, space-6 under the trigger; each role is extra-small medium uppercase tracked 0.05em in the secondary colour, space-0_5 above its names, which are small in the primary colour. The web renderer prints it as the rules of credits-block.css.",
+  "axes": [],
+  "rules": [
+    {
+      "description": "The hairline sits space-4 above and below.",
+      "part": "separator",
+      "when": {},
+      "properties": {
+        "margin-block": {
+          "var": "--a63-space-4"
+        }
+      }
+    },
+    {
+      "description": "The trigger has space-1 above and below its label.",
+      "part": "trigger",
+      "when": {},
+      "properties": {
+        "padding-block": {
+          "var": "--a63-space-1"
+        }
+      }
+    },
+    {
+      "description": "The plate reaches space-3 past each side, small radius, a hover wash of the control-hover surface; at rest it is 70% and transparent.",
+      "part": "plate",
+      "when": {},
+      "properties": {
+        "inset-inline": {
+          "calc": {
+            "op": "*",
+            "args": [
+              -1,
+              {
+                "var": "--a63-space-3"
+              }
+            ]
+          }
+        },
+        "border-radius": {
+          "var": "--radius-sm"
+        },
+        "background-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-surface-control-hover"
+                },
+                "weight": {
+                  "var": "--a63-mix-state-hover"
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        },
+        "opacity": 0,
+        "scale": 0.7
+      }
+    },
+    {
+      "description": "Under the pointer the plate grows to full size and opacity.",
+      "part": "plate",
+      "when": {
+        "state": "hover"
+      },
+      "properties": {
+        "opacity": 1,
+        "scale": 1
+      }
+    },
+    {
+      "description": "Pressed, the plate shrinks to 97%.",
+      "part": "plate",
+      "when": {
+        "state": "pressed"
+      },
+      "properties": {
+        "scale": 0.97
+      }
+    },
+    {
+      "description": "The label: serif small bold uppercase tracked 0.05em, secondary, above the plate.",
+      "part": "label",
+      "when": {},
+      "properties": {
+        "z-index": 1,
+        "font-family": {
+          "var": "--font-family-serif"
+        },
+        "font-size": {
+          "var": "--typography-sm-font-size"
+        },
+        "line-height": {
+          "var": "--typography-sm-line-height"
+        },
+        "font-weight": 700,
+        "letter-spacing": {
+          "dim": [0.05, "em"]
+        },
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "The glyph box: space-4 square, above the plate.",
+      "part": "toggle",
+      "when": {},
+      "properties": {
+        "z-index": 1,
+        "inline-size": {
+          "var": "--a63-space-4"
+        },
+        "block-size": {
+          "var": "--a63-space-4"
+        }
+      }
+    },
+    {
+      "description": "The glyph: space-4 square, secondary.",
+      "part": "icon",
+      "when": {},
+      "properties": {
+        "inline-size": {
+          "var": "--a63-space-4"
+        },
+        "block-size": {
+          "var": "--a63-space-4"
+        },
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "The list: two columns space-8 apart, rows space-4 apart, space-6 under the trigger.",
+      "part": "list",
+      "when": {},
+      "properties": {
+        "margin-block-start": {
+          "var": "--a63-space-6"
+        },
+        "column-gap": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              8
+            ]
+          }
+        },
+        "row-gap": {
+          "var": "--a63-space-4"
+        }
+      }
+    },
+    {
+      "description": "A role sits space-0_5 above its names.",
+      "part": "entry",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-0_5"
+        }
+      }
+    },
+    {
+      "description": "The role: extra-small medium uppercase tracked 0.05em, secondary.",
+      "part": "role",
+      "when": {},
+      "properties": {
+        "font-size": {
+          "var": "--typography-xs-font-size"
+        },
+        "line-height": {
+          "var": "--typography-xs-line-height"
+        },
+        "font-weight": {
+          "var": "--font-weight-medium"
+        },
+        "letter-spacing": {
+          "dim": [0.05, "em"]
+        },
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "The names: small, primary.",
+      "part": "value",
+      "when": {},
+      "properties": {
+        "font-size": {
+          "var": "--typography-sm-font-size"
+        },
+        "line-height": {
+          "var": "--typography-sm-line-height"
+        },
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    }
+  ]
+}

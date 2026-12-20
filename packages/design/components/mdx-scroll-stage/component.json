@@ -1,0 +1,178 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "mdx-scroll-stage",
+  "intent": "Walk a reader through steps whose media stays in view while the prose of each step scrolls past.",
+  "composes": "frame",
+  "usage": {
+    "summary": "ScrollStage is an MDX block that pins the media of the current step beside the prose of the steps from a wide container, and stacks media above prose below it.",
+    "when": "Use it for a walkthrough of three or more steps that each change one picture; for steps without media, use Steps.",
+    "related": ["mdx-steps", "frame"]
+  },
+  "anatomy": {
+    "root": {
+      "role": "The block, a query container.",
+      "presence": "always"
+    },
+    "stack": {
+      "role": "The steps stacked, media above prose.",
+      "presence": "optional"
+    },
+    "columns": {
+      "role": "The prose column and the pinned media column, from a wide container.",
+      "presence": "optional"
+    },
+    "step": {
+      "role": "One step of prose in the pinned layout, a viewport-tall band.",
+      "presence": "optional"
+    },
+    "sticky": {
+      "role": "The pinned media, a viewport-tall band held in view.",
+      "presence": "optional"
+    },
+    "media": {
+      "role": "The panel that frames a step media.",
+      "presence": "always"
+    },
+    "prose": {
+      "role": "The prose of a step.",
+      "presence": "always"
+    },
+    "stacked-prose": {
+      "role": "The prose of a stacked step, under its media.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["rest"],
+    "values": {
+      "rest": {
+        "description": "The stage at rest.",
+        "drawn": "base",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "show": {
+      "description": "It shows every step, pinned from a wide container or stacked under reduced motion and in narrow containers.",
+      "states": ["rest"],
+      "outcomes": [
+        "empty-index",
+        "greatest-ratio",
+        "ties-low",
+        "static-prose",
+        "static-media",
+        "block-root",
+        "motion-keeps-prose",
+        "disconnects-observer"
+      ]
+    }
+  },
+  "outcomes": {
+    "empty-index": {
+      "kind": "shared",
+      "description": "The active step of an empty list is 0.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/mdx/src/blocks/scroll-stage/scroll-stage.test.tsx",
+          "name": "returns 0 for an empty list"
+        }
+      ]
+    },
+    "greatest-ratio": {
+      "kind": "shared",
+      "description": "The active step is the one most in view.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/mdx/src/blocks/scroll-stage/scroll-stage.test.tsx",
+          "name": "returns the index of the entry with the greatest ratio"
+        }
+      ]
+    },
+    "ties-low": {
+      "kind": "shared",
+      "description": "A tie goes to the lower step.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/mdx/src/blocks/scroll-stage/scroll-stage.test.tsx",
+          "name": "breaks ties toward the lowest index"
+        }
+      ]
+    },
+    "static-prose": {
+      "kind": "shared",
+      "description": "Under reduced motion every step prose shows.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/mdx/src/blocks/scroll-stage/scroll-stage.test.tsx",
+          "name": "renders each step prose in the static (reduced-motion) path"
+        }
+      ]
+    },
+    "static-media": {
+      "kind": "shared",
+      "description": "Under reduced motion every step media shows inline.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/mdx/src/blocks/scroll-stage/scroll-stage.test.tsx",
+          "name": "renders each step media inline in the static (reduced-motion) path"
+        }
+      ]
+    },
+    "block-root": {
+      "kind": "shared",
+      "description": "The root is an MDX block outside the prose.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/mdx/src/blocks/scroll-stage/scroll-stage.test.tsx",
+          "name": "renders the not-mdx mdx-block root"
+        }
+      ]
+    },
+    "motion-keeps-prose": {
+      "kind": "shared",
+      "description": "The pinned layout loses no prose.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/mdx/src/blocks/scroll-stage/scroll-stage.test.tsx",
+          "name": "renders all steps in the motion path too (no prose lost)"
+        }
+      ]
+    },
+    "disconnects-observer": {
+      "kind": "shared",
+      "description": "The observer disconnects on unmount.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/mdx/src/blocks/scroll-stage/scroll-stage.test.tsx",
+          "name": "disconnects the IntersectionObserver on unmount in the motion path"
+        }
+      ]
+    }
+  },
+  "motion": "none",
+  "contract": {
+    "maturity": "stable",
+    "description": "An MDX scroll stage: step prose scrolling beside pinned media, stacked in narrow containers.",
+    "lists": {
+      "slots": ["mdx-scroll-stage"],
+      "visualArchetypes": []
+    },
+    "contract": {
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
+    }
+  }
+}

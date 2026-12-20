@@ -1,0 +1,118 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "mdx-scroll-stage",
+  "description": "How MdxScrollStage lays out its steps: stacked steps sit ten space units apart with the prose space-4 under its media; from a wide container the prose column and the media column sit ten units apart, each prose step a 70vh band and the media pinned in a 70vh band 24 space units from the top; the media panel has a large radius, a subtle 1px edge and the panel surface; the prose is relaxed in the secondary text colour. The web renderer prints it as the rules of scroll-stage.css.",
+  "axes": [],
+  "rules": [
+    {
+      "description": "Stacked steps sit ten space units apart.",
+      "part": "stack",
+      "when": {},
+      "properties": {
+        "gap": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              10
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "The prose and media columns sit ten space units apart.",
+      "part": "columns",
+      "when": {},
+      "properties": {
+        "gap": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              10
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "A pinned prose step is a 70vh band.",
+      "part": "step",
+      "when": {},
+      "properties": {
+        "min-block-size": {
+          "dim": [70, "vh"]
+        }
+      }
+    },
+    {
+      "description": "The pinned media is a 70vh band held 24 space units from the top.",
+      "part": "sticky",
+      "when": {},
+      "properties": {
+        "inset-block-start": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              24
+            ]
+          }
+        },
+        "block-size": {
+          "dim": [70, "vh"]
+        }
+      }
+    },
+    {
+      "description": "The media panel: a large radius, a subtle 1px edge and the panel surface.",
+      "part": "media",
+      "when": {},
+      "properties": {
+        "border-radius": {
+          "var": "--radius-lg"
+        },
+        "border-width": {
+          "dim": [1, "px"]
+        },
+        "border-style": {
+          "keyword": "solid"
+        },
+        "border-color": {
+          "var": "--a63-border-subtle"
+        },
+        "background-color": {
+          "var": "--a63-surface-panel"
+        }
+      }
+    },
+    {
+      "description": "The prose: relaxed, in the secondary colour.",
+      "part": "prose",
+      "when": {},
+      "properties": {
+        "line-height": 1.625,
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "A stacked step prose sits space-4 under its media.",
+      "part": "stacked-prose",
+      "when": {},
+      "properties": {
+        "margin-block-start": {
+          "var": "--a63-space-4"
+        }
+      }
+    }
+  ]
+}
