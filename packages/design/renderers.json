@@ -562,6 +562,10 @@
         "mdx-frame": {
           "file": "packages/styles/src/recipe-cells/mdx-frame.browser.test.ts",
           "name": "MdxFrame golden cells match Chromium"
+        },
+        "page-layout": {
+          "file": "packages/styles/src/recipe-cells/page-layout.browser.test.ts",
+          "name": "PageLayout golden cells match Chromium"
         }
       },
       "transitions": {

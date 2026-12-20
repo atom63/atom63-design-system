@@ -25,12 +25,9 @@ export interface PageProps extends useRender.ComponentProps<'main'> {
  */
 export function Page({ className, noPadding = false, render, ...props }: PageProps): ReactElement {
   const defaultProps = {
-    className: cn(
-      'min-h-full',
-      !noPadding &&
-        'pt-8 pb-[calc(--spacing(20)+var(--a63-safe-area-bottom))] px-[max(var(--a63-safe-area-left),var(--a63-safe-area-right))]',
-      className
-    ),
+    // The page-layout recipe pads a padded Page (page-layout.css).
+    className: cn('a63-Page min-h-full', className),
+    'data-padded': noPadding ? undefined : '',
     'data-slot': 'page',
   }
   return useRender({

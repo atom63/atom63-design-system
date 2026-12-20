@@ -39,22 +39,6 @@ export interface ContainerProps {
   padding?: ContainerPadding
 }
 
-const gapStyles: Record<ContainerGap, string> = {
-  0: 'gap-0',
-  2: 'gap-2',
-  4: 'gap-4',
-  6: 'gap-6',
-  8: 'gap-8',
-  10: 'gap-10',
-  12: 'gap-12',
-}
-
-const paddingStyles: Record<ContainerPadding, string> = {
-  all: 'px-(--a63-page-gutter) py-6',
-  x: 'px-(--a63-page-gutter)',
-  none: 'p-0',
-}
-
 export function Container({
   children,
   chrome = 'none',
@@ -69,16 +53,16 @@ export function Container({
   return (
     <div
       className={cn(
-        'flex min-w-0 flex-col',
-        gapStyles[gap],
+        // The page-layout recipe draws the gap, the padding and the rails' colour.
+        'a63-Container flex min-w-0 flex-col',
         containerFrameClassName(maxWidth),
-        paddingStyles[padding],
-        showGridBorder &&
-          'relative border-y-0 border-[color:var(--a63-grid-line-color,var(--a63-border-subtle))]',
+        showGridBorder && 'relative border-y-0',
         showGridBorder && (grid?.lineStyle === 'solid' ? 'border-solid' : 'border-dashed'),
         className
       )}
       data-chrome={showGridBorder ? 'grid' : undefined}
+      data-gap={gap}
+      data-padding={padding}
       data-slot="container"
       style={
         showGridBorder

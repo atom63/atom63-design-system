@@ -1,0 +1,9 @@
+/* The page layout primitives. Page's bottom and side padding carry the safe-area insets, device
+   values only the browser knows: 20 space units plus the bottom inset below, and the wider side
+   inset on each side (0 outside a notched or standalone screen). The recipe draws the rest. */
+.a63-Page[data-padded] {
+  padding-block-end: calc(var(--a63-space-unit) * 20 + var(--a63-safe-area-bottom));
+  padding-inline: max(var(--a63-safe-area-left), var(--a63-safe-area-right));
+}
+
+/* @recipe: the generated recipe rules go here. */

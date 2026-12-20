@@ -5905,6 +5905,92 @@ export type OsSystem = (typeof osSystems)[number];
 export const osSystems: readonly ["macos", "windows"];
 
 // @public (undocumented)
+export interface PageLayoutContract {
+    // (undocumented)
+    defaultGap: PageLayoutGap;
+    // (undocumented)
+    defaultPadding: PageLayoutPadding;
+    // (undocumented)
+    defaultSectionGap: PageLayoutSectionGap;
+    // (undocumented)
+    defaultSpacing: PageLayoutSpacing;
+    // (undocumented)
+    defaultTop: PageLayoutTop;
+    // (undocumented)
+    gaps: readonly PageLayoutGap[];
+    // (undocumented)
+    paddings: readonly PageLayoutPadding[];
+    // (undocumented)
+    sectionGaps: readonly PageLayoutSectionGap[];
+    // (undocumented)
+    slots: readonly PageLayoutSlot[];
+    // (undocumented)
+    spacings: readonly PageLayoutSpacing[];
+    // (undocumented)
+    tops: readonly PageLayoutTop[];
+    // (undocumented)
+    visualArchetypes: readonly PageLayoutVisualArchetype[];
+}
+
+// @public (undocumented)
+export const pageLayoutContract: {
+    defaultGap: "8";
+    defaultPadding: "all";
+    defaultSpacing: "default";
+    defaultTop: "flush";
+    defaultSectionGap: "on";
+    gaps: readonly ["0", "2", "4", "6", "8", "10", "12"];
+    paddings: readonly ["all", "x", "none"];
+    spacings: readonly ["tight", "default", "loose", "generous", "spacious"];
+    tops: readonly ["flush", "spaced"];
+    sectionGaps: readonly ["on", "off"];
+    slots: readonly ["page", "container", "section", "reader-layout", "reader-layout-content", "reader-layout-aside"];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export type PageLayoutGap = (typeof pageLayoutGaps)[number];
+
+// @public (undocumented)
+export const pageLayoutGaps: readonly ["0", "2", "4", "6", "8", "10", "12"];
+
+// @public (undocumented)
+export type PageLayoutPadding = (typeof pageLayoutPaddings)[number];
+
+// @public (undocumented)
+export const pageLayoutPaddings: readonly ["all", "x", "none"];
+
+// @public (undocumented)
+export type PageLayoutSectionGap = (typeof pageLayoutSectionGaps)[number];
+
+// @public (undocumented)
+export const pageLayoutSectionGaps: readonly ["on", "off"];
+
+// @public (undocumented)
+export type PageLayoutSlot = (typeof pageLayoutSlots)[number];
+
+// @public (undocumented)
+export const pageLayoutSlots: readonly ["page", "container", "section", "reader-layout", "reader-layout-content", "reader-layout-aside"];
+
+// @public (undocumented)
+export type PageLayoutSpacing = (typeof pageLayoutSpacings)[number];
+
+// @public (undocumented)
+export const pageLayoutSpacings: readonly ["tight", "default", "loose", "generous", "spacious"];
+
+// @public (undocumented)
+export type PageLayoutTop = (typeof pageLayoutTops)[number];
+
+// @public (undocumented)
+export const pageLayoutTops: readonly ["flush", "spaced"];
+
+// @public (undocumented)
+export type PageLayoutVisualArchetype = (typeof pageLayoutVisualArchetypes)[number];
+
+// @public (undocumented)
+export const pageLayoutVisualArchetypes: readonly [];
+
+// @public (undocumented)
 export interface PageTitleContract {
     // (undocumented)
     defaultDisplay: PageTitleDisplay;

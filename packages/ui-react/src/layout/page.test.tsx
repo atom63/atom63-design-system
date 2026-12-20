@@ -1,4 +1,7 @@
 // @vitest-environment jsdom
+import { readFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { Page } from './page'
@@ -15,13 +18,15 @@ describe('Page', () => {
     expect(page.tagName).toBe('MAIN')
     expect(page).toHaveAttribute('data-slot', 'page')
     expect(page).toHaveAttribute('id', 'content')
-    expect(page).toHaveClass(
-      'min-h-full',
-      'pt-8',
-      'pb-[calc(--spacing(20)+var(--a63-safe-area-bottom))]',
-      'px-[max(var(--a63-safe-area-left),var(--a63-safe-area-right))]',
-      'custom'
+    expect(page).toHaveClass('a63-Page', 'min-h-full', 'custom')
+    // page-layout.css pads a padded Page, its bottom and sides by the safe-area insets.
+    expect(page).toHaveAttribute('data-padded')
+    const css = readFileSync(
+      join(dirname(fileURLToPath(import.meta.url)), './page-layout.css'),
+      'utf8'
     )
+    expect(css).toContain('var(--a63-safe-area-bottom)')
+    expect(css).toContain('max(var(--a63-safe-area-left), var(--a63-safe-area-right))')
     expect(page).toHaveTextContent('Content')
   })
 

@@ -20,12 +20,12 @@ export function ReaderLayout({
   reserveAside = false,
 }: ReaderLayoutProps) {
   return (
-    <div className={cn('mx-auto flex w-full max-w-5xl', className)} data-slot="reader-layout">
+    <div
+      className={cn('a63-ReaderLayout mx-auto flex w-full', className)}
+      data-slot="reader-layout"
+    >
       <article
-        className={cn(
-          'min-w-0 flex-1 space-y-8 px-4 pt-8 pb-8 sm:px-6 lg:px-8 xl:max-w-4xl',
-          contentClassName
-        )}
+        className={cn('a63-ReaderLayout-content min-w-0 flex-1', contentClassName)}
         data-slot="reader-layout-content"
       >
         {children}
@@ -33,7 +33,7 @@ export function ReaderLayout({
       {aside || reserveAside ? (
         <div
           aria-hidden={aside ? undefined : true}
-          className={cn('hidden w-64 shrink-0 px-4 pt-8 xl:block', asideClassName)}
+          className={cn('a63-ReaderLayout-aside hidden shrink-0 xl:block', asideClassName)}
           data-slot="reader-layout-aside"
         >
           {aside}
