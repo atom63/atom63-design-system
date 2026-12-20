@@ -4382,6 +4382,17 @@
       "tokenSlots": [],
       "visualArchetypes": []
     },
+    "widget-grid": {
+      "source": "packages/ui-foundation/contracts/components/widget-grid.json",
+      "exportName": "widgetGridContract",
+      "maturity": "stable",
+      "description": "A fixed grid of square widget cells.",
+      "axes": [],
+      "slots": ["widget-grid", "widget-grid-tracks"],
+      "states": [],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
     "widget-hosted-shell": {
       "source": "packages/ui-foundation/contracts/components/widget-hosted-shell.json",
       "exportName": "widgetHostedShellContract",
@@ -4458,7 +4469,7 @@
             "headline",
             "stat",
             "display",
-            "displayCompact"
+            "display-compact"
           ],
           "default": "body"
         },

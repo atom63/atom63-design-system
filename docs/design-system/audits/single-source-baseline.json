@@ -21,13 +21,5 @@
   "hand-written-stylesheet | packages/mdx/src/blocks/video-block/video-block.css | stylesheet": 1,
   "hand-written-stylesheet | packages/mdx/src/primitives/motion-tokens.css | stylesheet": 1,
   "hand-written-stylesheet | packages/mdx/src/styles/base.css | stylesheet": 1,
-  "hand-written-stylesheet | packages/widgets/src/layout/widget-layout.css | stylesheet": 1,
-  "hand-written-stylesheet | packages/widgets/src/layout/widget-units.css | stylesheet": 1,
-  "hand-written-stylesheet | packages/widgets/src/primitives/widget-avatar.css | stylesheet": 1,
-  "hand-written-stylesheet | packages/widgets/src/primitives/widget-card.css | stylesheet": 1,
-  "hand-written-stylesheet | packages/widgets/src/primitives/widget-surface.css | stylesheet": 1,
-  "hand-written-stylesheet | packages/widgets/src/primitives/widget-text.css | stylesheet": 1,
-  "hand-written-stylesheet | packages/widgets/src/runtime/widget-runtime.css | stylesheet": 1,
-  "hand-written-stylesheet | packages/widgets/src/state/widget-state-feedback.css | stylesheet": 1,
   "hand-written-stylesheet | packages/widgets/src/tailwind.css | stylesheet": 1
 }

@@ -6,6 +6,7 @@ import {
   type ReactNode,
 } from 'react'
 import type { WidgetSize } from '../types'
+import { cn } from '../utils'
 
 const WidgetSizeContext = createContext<WidgetSize>('small')
 
@@ -27,8 +28,8 @@ export function WidgetSizeProvider({ children, size }: WidgetSizeProviderProps) 
 }
 
 type WidgetGridStyle = CSSProperties & {
-  '--widget-cols': string
-  '--widget-gap': string
+  '--widget-cols'?: string
+  '--widget-gap'?: string
 }
 
 export interface WidgetGridProps extends ComponentPropsWithRef<'div'> {
@@ -40,40 +41,30 @@ export interface WidgetGridProps extends ComponentPropsWithRef<'div'> {
 
 /**
  * Widget grid container. Owns track count and gap, and publishes both as custom
- * properties so each tile's cell-derived unit can divide them out.
- *
- * Tracks are explicit rather than `auto-fill`: with intrinsic tracks a narrow
- * container resolves to one column and a `span 2` tile would create an implicit
- * second column and overflow.
- *
- * Rows are sized here rather than on the tile: an element cannot resolve
- * container-query units against the `@container` it establishes itself, so the
- * grid is wrapped in a container and `grid-auto-rows` resolves `100cqi` against
- * that ancestor. Tiles just fill their area, and spanning tiles inherit the
- * inter-row gaps from the grid.
+ * properties (`--widget-cols`, `--widget-gap`) so each tile's cell-derived unit
+ * can divide them out. The defaults and the grid come from
+ * `@atom63/widgets/styles.css`; `columns` and `gap` set the two properties inline.
  */
 export function WidgetGrid({
   children,
-  columns = 2,
-  gap = 12,
+  className,
+  columns,
+  gap,
   ref,
   style,
   ...props
 }: WidgetGridProps) {
-  const gridStyle: WidgetGridStyle = {
-    '--widget-cols': String(columns),
-    '--widget-gap': `${gap}px`,
-    display: 'grid',
-    gap: `${gap}px`,
-    gridAutoRows:
-      'calc((100cqi - (var(--widget-cols) - 1) * var(--widget-gap)) / var(--widget-cols))',
-    gridTemplateColumns: 'repeat(var(--widget-cols), minmax(0, 1fr))',
+  const tracksStyle: WidgetGridStyle = {
+    ...(columns === undefined ? null : { '--widget-cols': String(columns) }),
+    ...(gap === undefined ? null : { '--widget-gap': `${gap}px` }),
     ...style,
   }
 
   return (
-    <div ref={ref} style={{ containerType: 'inline-size' }} {...props}>
-      <div style={gridStyle}>{children}</div>
+    <div className={cn('a63-WidgetGrid', className)} data-slot="widget-grid" ref={ref} {...props}>
+      <div className="a63-WidgetGrid-tracks" data-slot="widget-grid-tracks" style={tracksStyle}>
+        {children}
+      </div>
     </div>
   )
 }

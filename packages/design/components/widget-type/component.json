@@ -5,10 +5,7 @@
   "usage": {
     "summary": "The widget type ramp and body inset are classes (widgetTypeClass, widgetInsetClass, widgetClampReliefClass) and inline-style helpers that read the same values, in design px times the unit a host publishes.",
     "when": "Use them for text and padding inside a widget; WidgetText applies the ramp for you.",
-    "related": [
-      "widget-text",
-      "widget-card"
-    ]
+    "related": ["widget-text", "widget-card"]
   },
   "anatomy": {
     "root": {
@@ -36,13 +33,12 @@
       "presence": "optional"
     },
     "chrome-icon": {
-      "role": "The glyph beside chrome type (a card title's icon), sized on the chrome step."
+      "role": "The glyph beside chrome type (a card title's icon), sized on the chrome step.",
+      "presence": "optional"
     }
   },
   "states": {
-    "precedence": [
-      "rest"
-    ],
+    "precedence": ["rest"],
     "values": {
       "rest": {
         "description": "The text and insets at the footprint.",
@@ -54,12 +50,8 @@
   "behavior": {
     "scale": {
       "description": "The classes compute what the inline-style helpers compute, at every unit a host may publish.",
-      "states": [
-        "rest"
-      ],
-      "outcomes": [
-        "classes-match-the-helpers"
-      ]
+      "states": ["rest"],
+      "outcomes": ["classes-match-the-helpers"]
     }
   },
   "outcomes": {
@@ -89,13 +81,9 @@
         "headline",
         "stat",
         "display",
-        "displayCompact"
+        "display-compact"
       ],
-      "sizes": [
-        "small",
-        "medium",
-        "large"
-      ],
+      "sizes": ["small", "medium", "large"],
       "slots": [],
       "visualArchetypes": []
     },

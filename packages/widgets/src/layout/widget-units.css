@@ -119,7 +119,7 @@
 }
 
 /* Display compact: dense hero digits, 40, 34 or 52 design px, unfloored, semibold on a single line. */
-:where(.a63-WidgetType).a63-WidgetType-displayCompact {
+:where(.a63-WidgetType).a63-WidgetType-display-compact {
   --widget-type-small: 40;
   --widget-type-medium: 34;
   --widget-type-large: 52;

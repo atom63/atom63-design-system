@@ -15,7 +15,7 @@ export const widgetTypeRoles = [
   'headline',
   'stat',
   'display',
-  'displayCompact',
+  'display-compact',
 ] as const
 export const widgetTypeSizes = ['small', 'medium', 'large'] as const
 export const widgetTypeSlots = [] as const

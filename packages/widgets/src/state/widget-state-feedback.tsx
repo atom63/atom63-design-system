@@ -149,9 +149,7 @@ export const WidgetStateFeedback = memo<WidgetStateFeedbackProps>(
           />
         </div>
         <div className="a63-WidgetStateFeedback-text">
-          <p
-            className={cn('a63-WidgetStateFeedback-title', widgetTypeClass('body', typeSize))}
-          >
+          <p className={cn('a63-WidgetStateFeedback-title', widgetTypeClass('body', typeSize))}>
             {copy.title}
           </p>
           {description ? (

@@ -1807,3 +1807,109 @@ export type {
 } from './components/media-lightbox'
 export { uiProviderContract, uiProviderVisualArchetypes } from './components/ui-provider'
 export type { UiProviderContract, UiProviderVisualArchetype } from './components/ui-provider'
+export {
+  widgetTextContract,
+  widgetTextSlots,
+  widgetTextTones,
+  widgetTextVisualArchetypes,
+} from './components/widget-text'
+export type {
+  WidgetTextContract,
+  WidgetTextSlot,
+  WidgetTextTone,
+  WidgetTextVisualArchetype,
+} from './components/widget-text'
+export {
+  widgetSurfaceContract,
+  widgetSurfaceSlots,
+  widgetSurfaceVisualArchetypes,
+} from './components/widget-surface'
+export type {
+  WidgetSurfaceContract,
+  WidgetSurfaceSlot,
+  WidgetSurfaceVisualArchetype,
+} from './components/widget-surface'
+export {
+  widgetCardContract,
+  widgetCardSizes,
+  widgetCardSlots,
+  widgetCardVisualArchetypes,
+} from './components/widget-card'
+export type {
+  WidgetCardContract,
+  WidgetCardSize,
+  WidgetCardSlot,
+  WidgetCardVisualArchetype,
+} from './components/widget-card'
+export {
+  widgetAvatarContract,
+  widgetAvatarSizes,
+  widgetAvatarSlots,
+  widgetAvatarStates,
+  widgetAvatarVisualArchetypes,
+} from './components/widget-avatar'
+export type {
+  WidgetAvatarContract,
+  WidgetAvatarSize,
+  WidgetAvatarSlot,
+  WidgetAvatarState,
+  WidgetAvatarVisualArchetype,
+} from './components/widget-avatar'
+export {
+  widgetStateFeedbackContract,
+  widgetStateFeedbackDensities,
+  widgetStateFeedbackKinds,
+  widgetStateFeedbackSlots,
+  widgetStateFeedbackVisualArchetypes,
+} from './components/widget-state-feedback'
+export type {
+  WidgetStateFeedbackContract,
+  WidgetStateFeedbackDensity,
+  WidgetStateFeedbackKind,
+  WidgetStateFeedbackSlot,
+  WidgetStateFeedbackVisualArchetype,
+} from './components/widget-state-feedback'
+export {
+  widgetHostedShellContract,
+  widgetHostedShellSlots,
+  widgetHostedShellVisualArchetypes,
+} from './components/widget-hosted-shell'
+export type {
+  WidgetHostedShellContract,
+  WidgetHostedShellSlot,
+  WidgetHostedShellVisualArchetype,
+} from './components/widget-hosted-shell'
+export {
+  widgetImageContract,
+  widgetImageSlots,
+  widgetImageVisualArchetypes,
+} from './components/widget-image'
+export type {
+  WidgetImageContract,
+  WidgetImageSlot,
+  WidgetImageVisualArchetype,
+} from './components/widget-image'
+export {
+  widgetTypeContract,
+  widgetTypeRoles,
+  widgetTypeSizes,
+  widgetTypeSlots,
+  widgetTypeVisualArchetypes,
+} from './components/widget-type'
+export type {
+  WidgetTypeContract,
+  WidgetTypeRole,
+  WidgetTypeSize,
+  WidgetTypeSlot,
+  WidgetTypeVisualArchetype,
+} from './components/widget-type'
+export {
+  widgetGridContract,
+  widgetGridSlots,
+  widgetGridVisualArchetypes,
+} from './components/widget-grid'
+export type {
+  WidgetGridContract,
+  WidgetGridSlot,
+  WidgetGridVisualArchetype,
+} from './components/widget-grid'

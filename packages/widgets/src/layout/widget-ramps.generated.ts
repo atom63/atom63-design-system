@@ -77,7 +77,7 @@ export const WIDGET_TYPE_RAMP_VALUES = {
     leading: 1,
     floorPx: 0,
   },
-  displayCompact: {
+  'display-compact': {
     designPx: {
       small: 40,
       medium: 34,

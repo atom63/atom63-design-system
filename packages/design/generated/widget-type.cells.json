@@ -109,7 +109,7 @@
         "slot:small": "48"
       }
     },
-    "displayCompact/medium/medium/rest": {
+    "display-compact/medium/medium/rest": {
       "root": {
         "property:font-size": "34px",
         "property:font-weight": "600",

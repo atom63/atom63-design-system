@@ -13,6 +13,7 @@ const here = path.dirname(fileURLToPath(import.meta.url))
 export const STYLESHEETS = [
   'layout/widget-layout',
   'layout/widget-units',
+  'layout/widget-grid',
   'primitives/widget-surface',
   'primitives/widget-card',
   'primitives/widget-avatar',

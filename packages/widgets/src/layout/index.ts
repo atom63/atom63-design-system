@@ -32,6 +32,7 @@ export {
 export {
   WIDGET_TYPE_RAMP,
   WIDGET_TYPE_ROLE_FLOOR,
+  widgetChromeIconClass,
   widgetChromeIconStyle,
   widgetClampRelief,
   widgetClampReliefClass,
@@ -39,6 +40,8 @@ export {
   widgetTypeDesignPx,
   widgetTypeStyle,
   type WidgetTypeRampRole,
+  type WidgetTypeRampRoleInput,
+  widgetTypeRole,
   type WidgetTypeStyleOptions,
 } from './widget-type'
 export {

@@ -2,10 +2,7 @@
   "$schema": "../../schema/recipe.schema.json",
   "component": "widget-card",
   "description": "How a WidgetCard's anatomy is spaced and quietened: its direct children space-2 apart (space-3 on the large footprint, where the canvas has room), a header row eleven 4px steps tall (twelve on the large footprint), the header's start group space-1 apart and its end group space-2, a title of icon and label space-0.5 apart in the secondary text softened to the ink-soft amount so the chrome stays quiet beside the content, and text groups and rows space-1 apart. Horizontal insets and type sizes are inline styles in widget units. The web renderer prints it as the rules of widget-card.css; widget-card.native.css holds the flex layout, the clipping and the cap-height trim of the title.",
-  "axes": [
-    "size",
-    "headerSize"
-  ],
+  "axes": ["size", "headerSize"],
   "axisDefaults": {
     "headerSize": "medium"
   },
@@ -59,10 +56,7 @@
               {
                 "var": "--widget-u",
                 "fallback": {
-                  "dim": [
-                    1,
-                    "px"
-                  ]
+                  "dim": [1, "px"]
                 }
               }
             ]
@@ -85,10 +79,7 @@
               {
                 "var": "--widget-u",
                 "fallback": {
-                  "dim": [
-                    1,
-                    "px"
-                  ]
+                  "dim": [1, "px"]
                 }
               }
             ]

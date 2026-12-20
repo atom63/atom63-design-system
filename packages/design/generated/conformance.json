@@ -3655,7 +3655,8 @@
         "role": "product",
         "required": true,
         "cells": {
-          "status": "missing"
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/widget-avatar.browser.test.ts › WidgetAvatar golden cells match Chromium"
         },
         "outcomes": {
           "shows-shuffle-only-with-a-handler": "tested",
@@ -3683,8 +3684,9 @@
         "role": "product",
         "required": true,
         "cells": {
-          "status": "missing",
-          "composes": "widget-surface"
+          "status": "checked",
+          "composes": "widget-surface",
+          "check": "packages/styles/src/recipe-cells/widget-card.browser.test.ts › WidgetCard golden cells match Chromium"
         },
         "outcomes": {
           "steps-up-for-the-large-footprint": "tested",
@@ -3706,12 +3708,36 @@
         }
       }
     },
+    "widget-grid": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/widget-grid.browser.test.ts › WidgetGrid golden cells match Chromium"
+        },
+        "outcomes": {
+          "publishes-tracks-and-gutter": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing"
+        },
+        "outcomes": {
+          "publishes-tracks-and-gutter": "untested"
+        }
+      }
+    },
     "widget-hosted-shell": {
       "react": {
         "role": "product",
         "required": true,
         "cells": {
-          "status": "missing"
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/widget-hosted-shell.browser.test.ts › Hosted widget shell golden cells match Chromium"
         },
         "outcomes": {
           "shows-a-loading-shell": "tested",
@@ -3737,7 +3763,8 @@
         "role": "product",
         "required": true,
         "cells": {
-          "status": "missing"
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/widget-image.browser.test.ts › WidgetImage golden cells match Chromium"
         },
         "outcomes": {
           "mounts-at-once": "tested",
@@ -3761,7 +3788,8 @@
         "role": "product",
         "required": true,
         "cells": {
-          "status": "missing"
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/widget-state-feedback.browser.test.ts › WidgetStateFeedback golden cells match Chromium"
         },
         "outcomes": {
           "keeps-compact-errors-minimal": "tested",
@@ -3787,7 +3815,8 @@
         "role": "product",
         "required": true,
         "cells": {
-          "status": "missing"
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/widget-surface.browser.test.ts › WidgetSurface golden cells match Chromium"
         },
         "outcomes": {
           "draws-the-face-material": "tested",
@@ -3813,7 +3842,8 @@
         "role": "product",
         "required": true,
         "cells": {
-          "status": "missing"
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/widget-text.browser.test.ts › WidgetText golden cells match Chromium"
         },
         "outcomes": {
           "sizes-on-the-ramp": "tested",
@@ -3839,7 +3869,8 @@
         "role": "product",
         "required": true,
         "cells": {
-          "status": "missing"
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/widget-type.browser.test.ts › Widget type ramp golden cells match Chromium"
         },
         "outcomes": {
           "classes-match-the-helpers": "tested"

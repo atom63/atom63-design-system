@@ -13,7 +13,7 @@
       "headline",
       "stat",
       "display",
-      "displayCompact"
+      "display-compact"
     ],
     "sizes": ["small", "medium", "large"],
     "slots": [],

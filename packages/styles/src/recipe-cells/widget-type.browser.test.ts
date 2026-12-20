@@ -9,7 +9,7 @@ import { checkCells, host, type Drawn } from './cells'
 
 /**
  * The type ramp as the web binding draws a cell: text in its role and footprint classes inside
- * a body inset in its own footprint.
+ * a body inset in its own footprint, beside a chrome icon.
  */
 function draw(id: string): Promise<Drawn> {
   const [role, size, insetSize] = id.split('/')
@@ -18,12 +18,19 @@ function draw(id: string): Promise<Drawn> {
   const root = document.createElement('p')
   root.className = `a63-WidgetType a63-WidgetType-${role} a63-WidgetType-${size}`
   root.textContent = 'Sunny'
-  inset.append(root)
-  const probes = { root: document.createElement('i'), inset: document.createElement('i') }
+  const chromeIcon = document.createElement('span')
+  chromeIcon.className = 'a63-WidgetChromeIcon'
+  inset.append(chromeIcon, root)
+  const probes = {
+    root: document.createElement('i'),
+    inset: document.createElement('i'),
+    'chrome-icon': document.createElement('i'),
+  }
+  chromeIcon.append(probes['chrome-icon'])
   root.append(probes.root)
   inset.append(probes.inset)
   host.replaceChildren(inset)
-  return Promise.resolve({ elements: { root, inset }, probes })
+  return Promise.resolve({ elements: { root, inset, 'chrome-icon': chromeIcon }, probes })
 }
 
 describe('Widget type ramp golden cells match Chromium', () => {

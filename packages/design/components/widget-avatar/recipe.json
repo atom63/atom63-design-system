@@ -2,9 +2,7 @@
   "$schema": "../../schema/recipe.schema.json",
   "component": "widget-avatar",
   "description": "How WidgetAvatar looks: a ui-react Avatar filling a box of 12, 16, 20 or 24 4px steps (sm, md, lg, xl), on the muted surface, ringed 2px in the page colour against whatever sits behind it with the small shadow, and kept 4px clear of its host so the outer rings never clip. Outlined, a 2px ring of the strong primary tone stands 2px off it; busy, a pulsing ring of the same tone sits 4px out. A presence dot of the success status sits on the circle's lower-end arc (a percentage inset per size, not the bounding-box corner), edged 2px in the panel colour. The shuffle control over the photo uses the on-media tokens, which hold contrast on any picture: a scrim rising from the bottom in the on-media surface, its glyph in the on-media foreground with the on-media shadow, hidden until the avatar is hovered (where the pointer hovers), focused or busy, and ringed in the on-media ring on keyboard focus. The web renderer prints it as the rules of widget-avatar.css; widget-avatar.native.css holds the boxes, the fades, the spin, the pulse and reduced motion.",
-  "axes": [
-    "size"
-  ],
+  "axes": ["size"],
   "rules": [
     {
       "description": "Medium: a 64px avatar, a space-3.5 dot 6% in, a 4.5-step glyph; rings of 2px, painting 4px out.",
@@ -25,10 +23,7 @@
           "var": "--a63-space-3_5"
         },
         "dot-inset": {
-          "dim": [
-            6,
-            "%"
-          ]
+          "dim": [6, "%"]
         },
         "icon": {
           "calc": {
@@ -42,16 +37,10 @@
           }
         },
         "ring": {
-          "dim": [
-            2,
-            "px"
-          ]
+          "dim": [2, "px"]
         },
         "ring-outer": {
-          "dim": [
-            4,
-            "px"
-          ]
+          "dim": [4, "px"]
         }
       },
       "properties": {
@@ -81,10 +70,7 @@
           "var": "--a63-space-3"
         },
         "dot-inset": {
-          "dim": [
-            5,
-            "%"
-          ]
+          "dim": [5, "%"]
         },
         "icon": {
           "var": "--a63-space-4"
@@ -112,10 +98,7 @@
           "var": "--a63-space-4"
         },
         "dot-inset": {
-          "dim": [
-            7,
-            "%"
-          ]
+          "dim": [7, "%"]
         },
         "icon": {
           "var": "--a63-space-5"
@@ -151,10 +134,7 @@
           }
         },
         "dot-inset": {
-          "dim": [
-            7,
-            "%"
-          ]
+          "dim": [7, "%"]
         },
         "icon": {
           "var": "--a63-space-6"
@@ -167,10 +147,7 @@
       "when": {},
       "slots": {
         "size": {
-          "dim": [
-            100,
-            "%"
-          ]
+          "dim": [100, "%"]
         }
       },
       "properties": {
@@ -388,10 +365,7 @@
       "properties": {
         "opacity": 1,
         "outline-width": {
-          "dim": [
-            2,
-            "px"
-          ]
+          "dim": [2, "px"]
         },
         "outline-style": {
           "keyword": "solid"
@@ -400,10 +374,7 @@
           "var": "--a63-on-media-ring"
         },
         "outline-offset": {
-          "dim": [
-            1,
-            "px"
-          ]
+          "dim": [1, "px"]
         }
       }
     },
@@ -446,10 +417,7 @@
           "ref": "widget-avatar.dot"
         },
         "border-width": {
-          "dim": [
-            2,
-            "px"
-          ]
+          "dim": [2, "px"]
         },
         "border-style": {
           "keyword": "solid"

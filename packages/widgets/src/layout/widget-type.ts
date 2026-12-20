@@ -32,10 +32,18 @@ export const WIDGET_TYPE_ROLE_FLOOR = {
   /** Hero figures — temperature, big totals. Unfloored. */
   display: 'display',
   /** Dense hero digits (clock faces beside a second column). Unfloored. */
-  displayCompact: 'display',
+  'display-compact': 'display',
 } as const satisfies Record<string, WidgetTypeFloorRole>
 
 export type WidgetTypeRampRole = keyof typeof WIDGET_TYPE_ROLE_FLOOR
+
+/** A ramp role as callers may still write it: `displayCompact` is the deprecated name of `display-compact`. */
+export type WidgetTypeRampRoleInput = WidgetTypeRampRole | 'displayCompact'
+
+/** The canonical name of a ramp role (`displayCompact` → `display-compact`). */
+export function widgetTypeRole(role: WidgetTypeRampRoleInput): WidgetTypeRampRole {
+  return role === 'displayCompact' ? 'display-compact' : role
+}
 
 type SteppedDesignPx = Record<WidgetSize, number>
 
@@ -93,7 +101,7 @@ interface WidgetTypeRecipe {
  * | headline | 26     | 19.1    |
  * | display  | 48     | 35.3    |
  *
- * `display` / `displayCompact` are unchanged: they never floored, so their
+ * `display` / `display-compact` are unchanged: they never floored, so their
  * rendered figures were already the calibrated ones.
  *
  * ## The footprint columns are a curve, not three free values
@@ -161,8 +169,11 @@ function resolveDesignPx(designPx: number | SteppedDesignPx, size: WidgetSize): 
 }
 
 /** Design-px target for a ramp role at a footprint. */
-export function widgetTypeDesignPx(role: WidgetTypeRampRole, size: WidgetSize = 'medium'): number {
-  return resolveDesignPx(WIDGET_TYPE_RAMP[role].designPx, size)
+export function widgetTypeDesignPx(
+  role: WidgetTypeRampRoleInput,
+  size: WidgetSize = 'medium'
+): number {
+  return resolveDesignPx(WIDGET_TYPE_RAMP[widgetTypeRole(role)].designPx, size)
 }
 
 /**
@@ -175,8 +186,11 @@ export function widgetTypeDesignPx(role: WidgetTypeRampRole, size: WidgetSize = 
  * <h3 className={cn(widgetTypeClass('title', size), 'line-clamp-2')}>{title}</h3>
  * <span className={cn(widgetTypeClass('label'), 'font-semibold')}>{count}</span>
  */
-export function widgetTypeClass(role: WidgetTypeRampRole, size: WidgetSize = 'medium'): string {
-  return `a63-WidgetType a63-WidgetType-${role} a63-WidgetType-${size}`
+export function widgetTypeClass(
+  role: WidgetTypeRampRoleInput,
+  size: WidgetSize = 'medium'
+): string {
+  return `a63-WidgetType a63-WidgetType-${widgetTypeRole(role)} a63-WidgetType-${size}`
 }
 
 /**
@@ -190,7 +204,7 @@ export function widgetTypeClass(role: WidgetTypeRampRole, size: WidgetSize = 'me
  * a weight or leading with a utility (`font-medium`, `leading-none`).
  */
 export function widgetTypeStyle(
-  role: WidgetTypeRampRole,
+  role: WidgetTypeRampRoleInput,
   size: WidgetSize = 'medium',
   options?: WidgetTypeStyleOptions
 ): CSSProperties {
@@ -199,10 +213,11 @@ export function widgetTypeStyle(
 
 /** `widgetTypeStyle` without the deprecation, for the package's own components. */
 export function typeStyle(
-  role: WidgetTypeRampRole,
+  roleInput: WidgetTypeRampRoleInput,
   size: WidgetSize = 'medium',
   options?: WidgetTypeStyleOptions
 ): CSSProperties {
+  const role = widgetTypeRole(roleInput)
   // Narrow `as const` recipes omit optional fields; widen to the recipe shape.
   const recipe: WidgetTypeRecipe = WIDGET_TYPE_RAMP[role]
   const floorRole = WIDGET_TYPE_ROLE_FLOOR[role]

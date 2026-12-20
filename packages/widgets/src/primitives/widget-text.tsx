@@ -5,7 +5,7 @@ import {
   isValidElement,
   type ReactElement,
 } from 'react'
-import type { WidgetTypeRampRole } from '../layout'
+import { type WidgetTypeRampRoleInput, widgetTypeRole } from '../layout'
 import { widgetTypeClass } from '../layout/widget-type'
 import type { WidgetSize } from '../types'
 import { cn } from '../utils'
@@ -18,7 +18,7 @@ export type WidgetTextToneInput = WidgetTextTone | 'default'
 
 export interface WidgetTextProps extends Omit<HTMLAttributes<HTMLElement>, 'style'> {
   /** A step of the widget type ramp: `display` for the hero value, `label` for supporting text. */
-  variant: WidgetTypeRampRole
+  variant: WidgetTypeRampRoleInput
   /**
    * The footprint the text is sized for. Defaults to the enclosing
    * `WidgetCard` or `WidgetSurface`, then `medium`.
@@ -59,7 +59,7 @@ export function WidgetText({
     ...props,
     'data-slot': 'widget-text',
     'data-tone': tone,
-    'data-variant': variant,
+    'data-variant': widgetTypeRole(variant),
   }
   const typeClass = widgetTypeClass(variant, resolvedSize)
 

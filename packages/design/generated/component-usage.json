@@ -608,6 +608,11 @@
     "when": "Use it for a widget with a title row; use WidgetSurface for a bare tile.",
     "related": ["widget-surface", "widget-text"]
   },
+  "widget-grid": {
+    "summary": "WidgetGrid lays widget tiles on a fixed number of tracks with square rows, and publishes its track count and gutter so each tile derives its widget unit from its cell.",
+    "when": "Use it to arrange widgets in a board; a single widget renders in WidgetViewport alone.",
+    "related": ["widget-surface", "widget-card"]
+  },
   "widget-hosted-shell": {
     "summary": "WidgetHostedShell is the frame a host puts around a widget module: a loading shell while the module loads, an error fallback if it fails, and crossfade layers for the content and the title when the widget changes size.",
     "when": "Use it in a host that loads widgets as modules; a widget itself draws WidgetCard or WidgetSurface.",

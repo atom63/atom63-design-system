@@ -2,11 +2,7 @@
   "$schema": "../../schema/recipe.schema.json",
   "component": "widget-type",
   "description": "The widget type ramp and the widget body insets, in design px on the 256 widget canvas times --widget-u, the unit a host publishes on the tile (1px where none is). Each role sets its design-px for each footprint, its floor in CSS px (none for the hero figures, which a floor would distort) and its weight, leading, tracking and case; the footprint picks the design-px, and the size is the larger of the floor and the design-px times the unit. The body inset is 16 design px on the small footprint and 22 on the others, with a gap of 11 (16 on the large); the clamp relief gives descenders 0.24em (0.55em for emoji) under a line clamp and hands it back to layout. The web renderer prints it as the rules of widget-units.css, and the inline-style helpers read the same values from widget-ramps.generated.ts.",
-  "axes": [
-    "role",
-    "size",
-    "insetSize"
-  ],
+  "axes": ["role", "size", "insetSize"],
   "axisDefaults": {
     "role": "body",
     "insetSize": "medium"
@@ -32,10 +28,7 @@
             {
               "var": "--widget-type-floor",
               "fallback": {
-                "dim": [
-                  0,
-                  "px"
-                ]
+                "dim": [0, "px"]
               }
             },
             {
@@ -48,10 +41,7 @@
                   {
                     "var": "--widget-u",
                     "fallback": {
-                      "dim": [
-                        1,
-                        "px"
-                      ]
+                      "dim": [1, "px"]
                     }
                   }
                 ]
@@ -104,20 +94,14 @@
         "medium": 14,
         "large": 14,
         "floor": {
-          "dim": [
-            10,
-            "px"
-          ]
+          "dim": [10, "px"]
         }
       },
       "properties": {
         "font-weight": 500,
         "line-height": 1,
         "letter-spacing": {
-          "dim": [
-            0.025,
-            "em"
-          ]
+          "dim": [0.025, "em"]
         },
         "text-transform": {
           "keyword": "uppercase"
@@ -134,10 +118,7 @@
         "medium": 15,
         "large": 15,
         "floor": {
-          "dim": [
-            11,
-            "px"
-          ]
+          "dim": [11, "px"]
         }
       },
       "properties": {
@@ -155,10 +136,7 @@
         "medium": 17,
         "large": 17,
         "floor": {
-          "dim": [
-            12,
-            "px"
-          ]
+          "dim": [12, "px"]
         }
       },
       "properties": {
@@ -176,10 +154,7 @@
         "medium": 19,
         "large": 22,
         "floor": {
-          "dim": [
-            12,
-            "px"
-          ]
+          "dim": [12, "px"]
         }
       },
       "properties": {
@@ -197,10 +172,7 @@
         "medium": 22,
         "large": 24,
         "floor": {
-          "dim": [
-            12,
-            "px"
-          ]
+          "dim": [12, "px"]
         }
       },
       "properties": {
@@ -218,10 +190,7 @@
         "medium": 28,
         "large": 32,
         "floor": {
-          "dim": [
-            12,
-            "px"
-          ]
+          "dim": [12, "px"]
         }
       },
       "properties": {
@@ -239,10 +208,7 @@
         "medium": 23,
         "large": 26,
         "floor": {
-          "dim": [
-            12,
-            "px"
-          ]
+          "dim": [12, "px"]
         }
       },
       "properties": {
@@ -260,10 +226,7 @@
         "medium": 44,
         "large": 64,
         "floor": {
-          "dim": [
-            0,
-            "px"
-          ]
+          "dim": [0, "px"]
         }
       },
       "properties": {
@@ -274,17 +237,14 @@
     {
       "description": "Display compact: dense hero digits, 40, 34 or 52 design px, unfloored, semibold on a single line.",
       "when": {
-        "role": "displayCompact"
+        "role": "display-compact"
       },
       "slots": {
         "small": 40,
         "medium": 34,
         "large": 52,
         "floor": {
-          "dim": [
-            0,
-            "px"
-          ]
+          "dim": [0, "px"]
         }
       },
       "properties": {
@@ -299,10 +259,7 @@
       "slots": {
         "px": 14,
         "floor": {
-          "dim": [
-            11,
-            "px"
-          ]
+          "dim": [11, "px"]
         }
       },
       "properties": {
@@ -322,10 +279,7 @@
                   {
                     "var": "--widget-u",
                     "fallback": {
-                      "dim": [
-                        1,
-                        "px"
-                      ]
+                      "dim": [1, "px"]
                     }
                   }
                 ]
@@ -349,10 +303,7 @@
                   {
                     "var": "--widget-u",
                     "fallback": {
-                      "dim": [
-                        1,
-                        "px"
-                      ]
+                      "dim": [1, "px"]
                     }
                   }
                 ]
@@ -377,10 +328,7 @@
               {
                 "var": "--widget-u",
                 "fallback": {
-                  "dim": [
-                    1,
-                    "px"
-                  ]
+                  "dim": [1, "px"]
                 }
               }
             ]
@@ -396,10 +344,7 @@
               {
                 "var": "--widget-u",
                 "fallback": {
-                  "dim": [
-                    1,
-                    "px"
-                  ]
+                  "dim": [1, "px"]
                 }
               }
             ]
@@ -455,10 +400,7 @@
               {
                 "var": "--widget-u",
                 "fallback": {
-                  "dim": [
-                    1,
-                    "px"
-                  ]
+                  "dim": [1, "px"]
                 }
               }
             ]
@@ -481,10 +423,7 @@
               {
                 "var": "--widget-u",
                 "fallback": {
-                  "dim": [
-                    1,
-                    "px"
-                  ]
+                  "dim": [1, "px"]
                 }
               }
             ]
@@ -498,10 +437,7 @@
       "when": {},
       "slots": {
         "clamp-relief": {
-          "dim": [
-            0.24,
-            "em"
-          ]
+          "dim": [0.24, "em"]
         }
       },
       "properties": {
@@ -527,10 +463,7 @@
       "when": {},
       "slots": {
         "clamp-relief": {
-          "dim": [
-            0.55,
-            "em"
-          ]
+          "dim": [0.55, "em"]
         }
       }
     }
