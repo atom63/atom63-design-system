@@ -1,17 +1,17 @@
 {
   "mdx-blocks-resourcelist--default": {
     "one-boundary": {
-      "div[slot=frame] \"Emil Kowalskiemilkowal.skiRauno Freiber\u2026\"": 1
+      "div[slot=frame] \"Emil Kowalskiemilkowal.skiRauno Freiber…\"": 1
     }
   },
   "mdx-blocks-resourcelist--with-notes": {
     "one-boundary": {
-      "div[slot=frame] \"Emil KowalskiAnimation & interaction cr\u2026\"": 1
+      "div[slot=frame] \"Emil KowalskiAnimation & interaction cr…\"": 1
     }
   },
   "mdx-primitives-bleed--default": {
     "one-boundary": {
-      "div \"This block breaks out of the narrow col\u2026\"": 1
+      "div \"This block breaks out of the narrow col…\"": 1
     }
   },
   "mdx-prose-typography--full-page": {
@@ -30,7 +30,7 @@
   },
   "templates-blocks-data-table-section--selected-phone": {
     "one-boundary": {
-      "li \"SO-2202CustomerLumen StudioStatusPendin\u2026\"": 1
+      "li \"SO-2202CustomerLumen StudioStatusPendin…\"": 1
     }
   },
   "tokens-aliases--surfaces": {
@@ -55,39 +55,39 @@
   },
   "ui-react-appearancepanel--dark": {
     "one-boundary": {
-      "div \"PreferencesAdjust the surface, accent, \u2026\"": 1
+      "div \"PreferencesAdjust the surface, accent, …\"": 1
     }
   },
   "ui-react-appearancepanel--playground": {
     "one-boundary": {
-      "div \"PreferencesAdjust the surface, accent, \u2026\"": 1
+      "div \"PreferencesAdjust the surface, accent, …\"": 1
     }
   },
   "ui-react-command--endpoints": {
     "one-boundary": {
-      "div \"NavigateHomeBlogTimelineActionsPreferen\u2026\"": 3
+      "div \"NavigateHomeBlogTimelineActionsPreferen…\"": 3
     }
   },
   "ui-react-command--forced-colors": {
     "one-boundary": {
-      "div \"NavigateHomeBlogTimelineActionsPreferen\u2026\"": 1
+      "div \"NavigateHomeBlogTimelineActionsPreferen…\"": 1
     }
   },
   "ui-react-command--inline": {
     "one-boundary": {
-      "div \"NavigateHomeBlogTimelineActionsPreferen\u2026\"": 1
+      "div \"NavigateHomeBlogTimelineActionsPreferen…\"": 1
     }
   },
   "ui-react-command--themes": {
     "one-boundary": {
-      "div \"NavigateHomeBlogTimelineActionsPreferen\u2026\"": 8
+      "div \"NavigateHomeBlogTimelineActionsPreferen…\"": 8
     }
   },
   "ui-react-frame--endpoints": {
     "one-boundary": {
-      "div[slot=frame] \"Compact extensionEndpoint-aware surface\u2026\"": 1,
+      "div[slot=frame] \"Compact extensionEndpoint-aware surface…\"": 1,
       "div[slot=frame] \"WebEndpoint-aware surface chrome.Panel\"": 1,
-      "div[slot=frame] \"iOS touchEndpoint-aware surface chrome.\u2026\"": 1
+      "div[slot=frame] \"iOS touchEndpoint-aware surface chrome.…\"": 1
     }
   },
   "ui-react-frame--themes": {
