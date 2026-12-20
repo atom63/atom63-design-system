@@ -415,6 +415,11 @@
     "when": "Use it once, at the top of an article or a doc page; for a section heading inside the page, write a heading in the prose.",
     "related": ["mdx-key-idea", "mdx-callout"]
   },
+  "mdx-page-toc": {
+    "summary": "PageTableOfContents lists an article’s headings and marks the one in view: as a sticky rail beside the article on wide screens, as a floating connected panel with a reading-progress line on narrow ones, as a dropdown menu, or as a plain list embedded in another surface.",
+    "when": "Use it on a long article with several sections; for a short page, leave it out, and for site navigation, use Sidebar.",
+    "related": ["connected-panel", "dropdown-menu", "sidebar"]
+  },
   "mdx-resource-list": {
     "summary": "ResourceList is an MDX block that lists external links, each a row with a favicon, a name, an optional note and the domain.",
     "when": "Use it at the end of an article or a doc page for further reading; for a single link, write a link in the prose.",

@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/component-intent.schema.json",
+  "component": "mdx-page-toc",
+  "maturity": "stable",
+  "description": "An MDX page table of contents: the article’s headings as a rail, a floating panel, a menu or a list.",
+  "lists": {
+    "layouts": ["rail", "list"],
+    "depths": ["2", "3"],
+    "states": ["current", "focus-visible", "hover", "rest"],
+    "slots": ["mdx-page-toc"],
+    "visualArchetypes": []
+  },
+  "contract": {
+    "defaultLayout": "rail",
+    "defaultDepth": "2",
+    "layouts": {
+      "$ref": "#/lists/layouts"
+    },
+    "depths": {
+      "$ref": "#/lists/depths"
+    },
+    "states": {
+      "$ref": "#/lists/states"
+    },
+    "slots": {
+      "$ref": "#/lists/slots"
+    },
+    "visualArchetypes": {
+      "$ref": "#/lists/visualArchetypes"
+    }
+  }
+}

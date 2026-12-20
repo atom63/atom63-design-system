@@ -2473,6 +2473,41 @@
         }
       }
     },
+    "mdx-page-toc": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "composes": "connected-panel",
+          "check": "packages/styles/src/recipe-cells/mdx-page-toc.browser.test.ts › MdxPageToc golden cells match Chromium"
+        },
+        "outcomes": {
+          "unique-ids": "tested",
+          "menu-closes": "tested",
+          "embedded-navigates": "tested",
+          "last-heading": "tested",
+          "follows-scroll": "tested",
+          "no-scroll-root": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing",
+          "composes": "connected-panel"
+        },
+        "outcomes": {
+          "unique-ids": "untested",
+          "menu-closes": "untested",
+          "embedded-navigates": "untested",
+          "last-heading": "untested",
+          "follows-scroll": "untested",
+          "no-scroll-root": "untested"
+        }
+      }
+    },
     "mdx-resource-list": {
       "react": {
         "role": "product",

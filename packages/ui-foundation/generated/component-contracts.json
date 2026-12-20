@@ -2742,6 +2742,20 @@
       "tokenSlots": [],
       "visualArchetypes": []
     },
+    "mdx-page-toc": {
+      "source": "packages/ui-foundation/contracts/components/mdx-page-toc.json",
+      "exportName": "mdxPageTocContract",
+      "maturity": "stable",
+      "description": "An MDX page table of contents: the article’s headings as a rail, a floating panel, a menu or a list.",
+      "axes": [
+        { "name": "layouts", "values": ["rail", "list"], "default": "rail" },
+        { "name": "depths", "values": ["2", "3"], "default": "2" }
+      ],
+      "slots": ["mdx-page-toc"],
+      "states": ["current", "focus-visible", "hover", "rest"],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
     "mdx-resource-list": {
       "source": "packages/ui-foundation/contracts/components/mdx-resource-list.json",
       "exportName": "mdxResourceListContract",

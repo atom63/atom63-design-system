@@ -57,19 +57,16 @@ const DEFAULT_SCROLL_OFFSET = 96
 const DEFAULT_SMOOTH_SCROLL_DURATION = 420
 const activeScrollAnimations = new WeakMap<HTMLElement, number>()
 
-function getLinkClass(item: TocItem, variant: TableOfContentsVariant) {
+function getLinkClass(variant: TableOfContentsVariant) {
   const compactList = variant === 'embedded' || variant === 'inline'
 
-  // Color/surface/border/radius live in the `.mdx-toc-link*` recipes
-  // (mdx-blocks.css), keyed on data-active / data-depth. Only layout geometry
-  // stays as inline utilities here.
-  return clsx(
-    'mdx-toc-link relative transition-colors duration-150',
-    compactList && 'mdx-toc-link-inline flex min-h-8 items-center px-2 py-1.5 text-sm',
-    variant === 'rail' && 'mdx-toc-link-rail block py-px pe-2 text-[0.8125rem] leading-[1.0625rem]',
-    compactList && item.depth === 3 && 'ps-5',
-    variant === 'rail' && item.depth === 3 && 'ps-3 text-xs leading-4'
-  )
+  // The look lives in the mdx-page-toc recipe, keyed on data-layout, data-depth and
+  // data-active; only the display stays here.
+  return clsx('mdx-toc-link relative', compactList ? 'flex items-center' : 'block')
+}
+
+function getLinkLayout(variant: TableOfContentsVariant) {
+  return variant === 'rail' ? 'rail' : 'list'
 }
 
 function easeOutCubic(progress: number) {
@@ -217,13 +214,18 @@ export function PageTableOfContents({
 
   if (variant === 'embedded') {
     return (
-      <nav aria-label={label} className={clsx('flex flex-col gap-1', className)}>
+      <nav
+        aria-label={label}
+        className={clsx('mdx-toc mdx-toc-links flex flex-col', className)}
+        data-slot="mdx-page-toc"
+      >
         {items.map(item => (
           <a
             aria-current={item.id === activeId ? 'location' : undefined}
-            className={getLinkClass(item, variant)}
+            className={getLinkClass(variant)}
             data-active={item.id === activeId}
             data-depth={item.depth}
+            data-layout={getLinkLayout(variant)}
             href={`#${item.id}`}
             key={item.id}
             onClick={event => handleItemClick(event, item)}
@@ -249,10 +251,10 @@ export function PageTableOfContents({
             />
           }
         >
-          <ListTree aria-hidden className="size-4" />
+          <ListTree aria-hidden />
           {label}
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="max-h-72 min-w-56 overflow-y-auto">
+        <DropdownMenuContent align="end" className="mdx-toc-menu overflow-y-auto">
           {items.map(item => (
             <DropdownMenuItem
               key={item.id}
@@ -263,7 +265,9 @@ export function PageTableOfContents({
                   href={`#${item.id}`}
                   onClick={event => handleItemClick(event, item)}
                 >
-                  <span className={clsx(item.depth === 3 && 'ps-3')}>{item.title}</span>
+                  <span className={clsx(item.depth === 3 && 'mdx-toc-menu-indent')}>
+                    {item.title}
+                  </span>
                 </a>
               }
             />
@@ -280,7 +284,7 @@ export function PageTableOfContents({
 
     return createPortal(
       <div
-        className={clsx('pointer-events-none', inlinePositionClassName, className)}
+        className={clsx('mdx-toc pointer-events-none', inlinePositionClassName, className)}
         data-page-nav=""
         ref={menuRef}
       >
@@ -293,15 +297,15 @@ export function PageTableOfContents({
         >
           <ConnectedPanelTrigger
             aria-label="Open page navigation"
-            className="h-11 md:h-7"
-            icon={<ListTree aria-hidden className="mdx-toc-icon size-4 shrink-0" />}
+            className="mdx-toc-trigger"
+            icon={<ListTree aria-hidden className="mdx-toc-icon shrink-0" />}
             summary={activeLabel}
           />
           {showProgress ? (
-            <span className="pointer-events-none absolute right-0 bottom-0 left-0 h-px bg-transparent">
+            <span className="pointer-events-none absolute inset-x-0 bottom-0">
               <motion.span
                 animate={{ scaleX: scrollProgress / 100 }}
-                className="mdx-toc-progress block h-full origin-left"
+                className="mdx-toc-progress block origin-left"
                 initial={false}
                 transition={
                   reducedMotion ? { duration: 0 } : PAGE_TABLE_OF_CONTENTS_MOTION.progress
@@ -310,15 +314,20 @@ export function PageTableOfContents({
             </span>
           ) : null}
           <ConnectedPanelContent>
-            <ConnectedPanelBody className="p-2">
-              <nav aria-label={label} className="flex flex-col gap-1">
-                <div className="scrollbar-reveal max-h-64 overflow-y-auto overscroll-contain">
+            <ConnectedPanelBody className="mdx-toc-panel-body">
+              <nav
+                aria-label={label}
+                className="mdx-toc-links flex flex-col"
+                data-slot="mdx-page-toc"
+              >
+                <div className="mdx-toc-scroller scrollbar-reveal overflow-y-auto overscroll-contain">
                   {items.map(item => (
                     <a
                       aria-current={item.id === activeId ? 'location' : undefined}
-                      className={getLinkClass(item, variant)}
+                      className={getLinkClass(variant)}
                       data-active={item.id === activeId}
                       data-depth={item.depth}
+                      data-layout={getLinkLayout(variant)}
                       href={`#${item.id}`}
                       key={item.id}
                       onClick={event => handleItemClick(event, item)}
@@ -337,24 +346,25 @@ export function PageTableOfContents({
   }
 
   return (
-    <aside
-      className={clsx(
-        'not-mdx mdx-page-nav sticky top-8 hidden max-h-[calc(100dvh-4rem)] overflow-y-auto xl:block',
-        className
-      )}
-    >
-      <nav aria-label={label} className="flex flex-col gap-2" data-page-nav="">
-        <p className="mdx-toc-title flex items-center gap-1.5 text-[0.8125rem] leading-[1.0625rem] font-medium">
-          <ListTree aria-hidden className="mdx-toc-icon size-3" />
+    <aside className={clsx('not-mdx mdx-toc mdx-page-nav hidden xl:block', className)}>
+      <nav
+        aria-label={label}
+        className="mdx-toc-rail-nav flex flex-col"
+        data-page-nav=""
+        data-slot="mdx-page-toc"
+      >
+        <p className="mdx-toc-title flex items-center">
+          <ListTree aria-hidden className="mdx-toc-title-icon" />
           {label}
         </p>
-        <div className="flex flex-col gap-1">
+        <div className="mdx-toc-links flex flex-col">
           {items.map(item => (
             <a
               aria-current={item.id === activeId ? 'location' : undefined}
-              className={getLinkClass(item, variant)}
+              className={getLinkClass(variant)}
               data-active={item.id === activeId}
               data-depth={item.depth}
+              data-layout={getLinkLayout(variant)}
               href={`#${item.id}`}
               key={item.id}
               onClick={event => handleItemClick(event, item)}

@@ -2159,3 +2159,19 @@ export type {
   MdxMermaidState,
   MdxMermaidVisualArchetype,
 } from './components/mdx-mermaid'
+export {
+  mdxPageTocContract,
+  mdxPageTocDepths,
+  mdxPageTocLayouts,
+  mdxPageTocSlots,
+  mdxPageTocStates,
+  mdxPageTocVisualArchetypes,
+} from './components/mdx-page-toc'
+export type {
+  MdxPageTocContract,
+  MdxPageTocDepth,
+  MdxPageTocLayout,
+  MdxPageTocSlot,
+  MdxPageTocState,
+  MdxPageTocVisualArchetype,
+} from './components/mdx-page-toc'

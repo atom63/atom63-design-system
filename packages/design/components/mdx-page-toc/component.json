@@ -1,0 +1,213 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "mdx-page-toc",
+  "intent": "Let a reader see where they are in a long article and jump to any of its sections.",
+  "composes": "connected-panel",
+  "usage": {
+    "summary": "PageTableOfContents lists an article’s headings and marks the one in view: as a sticky rail beside the article on wide screens, as a floating connected panel with a reading-progress line on narrow ones, as a dropdown menu, or as a plain list embedded in another surface.",
+    "when": "Use it on a long article with several sections; for a short page, leave it out, and for site navigation, use Sidebar.",
+    "related": ["connected-panel", "dropdown-menu", "sidebar"]
+  },
+  "anatomy": {
+    "root": {
+      "role": "The contents in any of its layouts.",
+      "presence": "always"
+    },
+    "rail-nav": {
+      "role": "The rail’s navigation: its title above its links.",
+      "presence": "optional"
+    },
+    "title": {
+      "role": "The rail’s title: an icon and the label.",
+      "presence": "optional"
+    },
+    "title-icon": {
+      "role": "The icon before the rail’s title.",
+      "presence": "optional"
+    },
+    "links": {
+      "role": "The column of links.",
+      "presence": "optional"
+    },
+    "link": {
+      "role": "A link to one heading.",
+      "presence": "always"
+    },
+    "trigger": {
+      "role": "The floating panel’s trigger, which shows the heading in view.",
+      "presence": "optional"
+    },
+    "trigger-icon": {
+      "role": "The icon on the floating panel’s trigger.",
+      "presence": "optional"
+    },
+    "progress": {
+      "role": "The reading-progress line along the floating panel’s foot.",
+      "presence": "optional"
+    },
+    "panel-body": {
+      "role": "The floating panel’s body around its links.",
+      "presence": "optional"
+    },
+    "scroller": {
+      "role": "The floating panel’s scrolling list.",
+      "presence": "optional"
+    },
+    "menu": {
+      "role": "The dropdown menu of headings.",
+      "presence": "optional"
+    },
+    "menu-indent": {
+      "role": "A sub-heading’s indent in the dropdown menu.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["current", "focus-visible", "hover", "rest"],
+    "values": {
+      "current": {
+        "description": "The link to the heading in view.",
+        "drawn": "recipe"
+      },
+      "focus-visible": {
+        "description": "A link has keyboard focus, so it rings.",
+        "drawn": "recipe"
+      },
+      "hover": {
+        "description": "A pointer is over a link, so it reads in the primary colour (and a list link takes a wash).",
+        "drawn": "recipe"
+      },
+      "rest": {
+        "description": "A link to a heading out of view.",
+        "drawn": "base",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "show": {
+      "description": "It lists the headings, follows the one in view and scrolls to a heading on a click.",
+      "states": ["rest"],
+      "outcomes": [
+        "unique-ids",
+        "menu-closes",
+        "embedded-navigates",
+        "last-heading",
+        "follows-scroll",
+        "no-scroll-root"
+      ]
+    }
+  },
+  "outcomes": {
+    "unique-ids": {
+      "kind": "shared",
+      "description": "Headings get unique ids even when authored ids collide.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/mdx/src/blocks/page-table-of-contents/page-table-of-contents.test.tsx",
+          "name": "generates unique ids when authored ids collide with generated slugs"
+        }
+      ]
+    },
+    "menu-closes": {
+      "kind": "shared",
+      "description": "The menu opens and closes after a heading is chosen.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/mdx/src/blocks/page-table-of-contents/page-table-of-contents.test.tsx",
+          "name": "opens the compact menu and closes it after selecting a heading"
+        }
+      ]
+    },
+    "embedded-navigates": {
+      "kind": "shared",
+      "description": "The embedded list reports navigation.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/mdx/src/blocks/page-table-of-contents/page-table-of-contents.test.tsx",
+          "name": "renders an embedded list and reports navigation"
+        }
+      ]
+    },
+    "last-heading": {
+      "kind": "shared",
+      "description": "At the bottom of the page the last heading is current.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/mdx/src/blocks/page-table-of-contents/page-table-of-contents.test.tsx",
+          "name": "marks the last heading once the reader reaches the bottom"
+        }
+      ]
+    },
+    "follows-scroll": {
+      "kind": "shared",
+      "description": "The current heading follows the scroll.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/mdx/src/blocks/page-table-of-contents/reading-position.test.tsx",
+          "name": "lists the headings, follows the scroll and the heading in view"
+        }
+      ]
+    },
+    "no-scroll-root": {
+      "kind": "shared",
+      "description": "Without a scroll root it reports nothing.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/mdx/src/blocks/page-table-of-contents/reading-position.test.tsx",
+          "name": "reports nothing when the page has no scroll root"
+        }
+      ]
+    }
+  },
+  "motion": {
+    "link-feedback": {
+      "description": "A link’s colour and wash ease as a pointer comes onto it or it becomes current.",
+      "states": ["hover", "current"],
+      "duration": {
+        "ref": "a63.motion.duration.fast"
+      },
+      "easing": {
+        "ref": "a63.motion.ease.standard"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
+    }
+  },
+  "contract": {
+    "maturity": "stable",
+    "description": "An MDX page table of contents: the article’s headings as a rail, a floating panel, a menu or a list.",
+    "lists": {
+      "layouts": ["rail", "list"],
+      "depths": ["2", "3"],
+      "states": ["current", "focus-visible", "hover", "rest"],
+      "slots": ["mdx-page-toc"],
+      "visualArchetypes": []
+    },
+    "contract": {
+      "defaultLayout": "rail",
+      "defaultDepth": "2",
+      "layouts": {
+        "$ref": "#/lists/layouts"
+      },
+      "depths": {
+        "$ref": "#/lists/depths"
+      },
+      "states": {
+        "$ref": "#/lists/states"
+      },
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
+    }
+  }
+}
