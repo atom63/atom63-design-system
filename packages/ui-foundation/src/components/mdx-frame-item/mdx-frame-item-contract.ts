@@ -7,6 +7,7 @@ import type { VisualArchetypeId } from '../../visual-archetypes'
 // An MDX frame item: a toned panel with a marker, an optional eyebrow, a title and a body.
 
 export const mdxFrameItemTones = ['neutral', 'negative', 'positive', 'warning'] as const
+export const mdxFrameItemStates = ['hover', 'rest'] as const
 export const mdxFrameItemSlots = [
   'mdx-frame-item-heading',
   'mdx-frame-item-title',
@@ -15,12 +16,14 @@ export const mdxFrameItemSlots = [
 export const mdxFrameItemVisualArchetypes = [] as const satisfies readonly VisualArchetypeId[]
 
 export type MdxFrameItemTone = (typeof mdxFrameItemTones)[number]
+export type MdxFrameItemState = (typeof mdxFrameItemStates)[number]
 export type MdxFrameItemSlot = (typeof mdxFrameItemSlots)[number]
 export type MdxFrameItemVisualArchetype = (typeof mdxFrameItemVisualArchetypes)[number]
 
 export interface MdxFrameItemContract {
   defaultTone: MdxFrameItemTone
   tones: readonly MdxFrameItemTone[]
+  states: readonly MdxFrameItemState[]
   slots: readonly MdxFrameItemSlot[]
   visualArchetypes: readonly MdxFrameItemVisualArchetype[]
 }
@@ -28,6 +31,7 @@ export interface MdxFrameItemContract {
 export const mdxFrameItemContract = {
   defaultTone: 'neutral',
   tones: mdxFrameItemTones,
+  states: mdxFrameItemStates,
   slots: mdxFrameItemSlots,
   visualArchetypes: mdxFrameItemVisualArchetypes,
 } satisfies MdxFrameItemContract

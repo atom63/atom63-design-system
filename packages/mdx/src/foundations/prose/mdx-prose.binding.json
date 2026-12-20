@@ -1,5 +1,5 @@
 {
-  "$comment": "How the web renderer draws the MDX prose recipe (packages/design/components/mdx-prose/recipe.json). The root is the article (`.mdx`, mdxStyles.root); every other part is the class hook the MDX components map puts on the element it renders (mdxStyles.headings, .text and .content), standing alone at the weight of the utilities and base.css rule it replaces, so a block's own rules for the prose inside it and a caller's className still win. `pnpm generate:design` reads it to write mdx-prose.css.",
+  "$comment": "How the web renderer draws the MDX prose recipe (packages/design/components/mdx-prose/recipe.json). The root is the article (`.mdx`, mdxStyles.root); every other part is the class hook the MDX components map puts on the element it renders (mdxStyles.headings, .text, .content and .spacing), standing alone at the weight of the utilities and base.css rule it replaces, so a block's own rules for the prose inside it and a caller's className still win. `pnpm generate:design` reads it to write mdx-prose.css.",
   "recipe": "packages/design/components/mdx-prose/recipe.json",
   "native": "mdx-prose.native.css",
   "output": "mdx-prose.css",
@@ -7,59 +7,222 @@
   "slotPrefix": "--mdx-",
   "parts": {
     "root": "",
-    "body": { "at": ".mdx-body" },
-    "paragraph": { "at": ".mdx-p" },
-    "lead": { "at": ".mdx-lead" },
-    "small": { "at": ".mdx-small" },
-    "text-secondary": { "at": ".mdx-text-secondary" },
-    "heading": { "at": ":is(.mdx-h1, .mdx-h2, .mdx-h3, .mdx-h4, .mdx-h5, .mdx-h6)" },
-    "h1": { "at": ".mdx-h1" },
-    "h2": { "at": ".mdx-h2" },
-    "h3": { "at": ".mdx-h3" },
-    "h4": { "at": ".mdx-h4" },
-    "h5": { "at": ".mdx-h5" },
-    "h6": { "at": ".mdx-h6" },
+    "body": {
+      "at": ".mdx-body"
+    },
+    "paragraph": {
+      "at": ".mdx-p"
+    },
+    "lead": {
+      "at": ".mdx-lead"
+    },
+    "small": {
+      "at": ".mdx-small"
+    },
+    "text-secondary": {
+      "at": ".mdx-text-secondary"
+    },
+    "heading": {
+      "at": ":is(.mdx-h1, .mdx-h2, .mdx-h3, .mdx-h4, .mdx-h5, .mdx-h6)"
+    },
+    "h1": {
+      "at": ".mdx-h1"
+    },
+    "h2": {
+      "at": ".mdx-h2"
+    },
+    "h3": {
+      "at": ".mdx-h3"
+    },
+    "h4": {
+      "at": ".mdx-h4"
+    },
+    "h5": {
+      "at": ".mdx-h5"
+    },
+    "h6": {
+      "at": ".mdx-h6"
+    },
     "flow-first": {
       "at": ":is(.mdx-h1, .mdx-h2, .mdx-h3, .mdx-h4, .mdx-h5, .mdx-h6, .mdx-p, .mdx-lead):first-child"
     },
-    "flow-last": { "at": ".mdx-p:last-child" },
-    "link": { "at": ".mdx-link" },
-    "inline-link": { "at": ":is(.mdx-p, .mdx-ul, .mdx-ol) a" },
-    "strong": { "at": ".mdx-strong" },
-    "emphasis": { "at": ".mdx-em" },
-    "deleted": { "at": ".mdx-del" },
-    "inserted": { "at": ".mdx-ins" },
-    "inline-code": { "at": ".mdx-inline-code" },
-    "code-block": { "at": ".mdx-pre" },
-    "code-block-code": { "at": ".mdx-pre code" },
-    "block-code": { "at": ".mdx-pre-code" },
-    "quote": { "at": ".mdx-blockquote" },
-    "quote-paragraph": { "at": ".mdx-blockquote p" },
-    "quote-paragraph-first": { "at": ".mdx-blockquote p:first-child" },
-    "list": { "at": ":is(.mdx-ul, .mdx-ol)" },
-    "bullet-list": { "at": ".mdx-ul" },
-    "numbered-list": { "at": ".mdx-ol" },
-    "nested-list": { "at": ":is(.mdx-ul, .mdx-ol) :is(ul, ol)" },
-    "list-item-gap": { "at": ":where(.mdx-ul, .mdx-ol) > :not(:last-child)" },
-    "rule": { "at": ".mdx-hr" },
-    "keyboard": { "at": ".mdx-kbd" },
-    "details": { "at": ".mdx-details" },
-    "details-first": { "at": ".mdx-details > :first-child:not(summary)" },
-    "details-after-summary": { "at": ".mdx-details > summary + *" },
-    "summary": { "at": ".mdx-summary" },
-    "mark": { "at": ".mdx-mark" },
-    "subscript": { "at": ".mdx-sub" },
-    "superscript": { "at": ".mdx-sup" },
-    "abbreviation": { "at": ".mdx-abbr" },
-    "citation": { "at": ".mdx-cite" },
-    "definition": { "at": ".mdx-dfn" },
-    "time": { "at": ".mdx-time" },
-    "variable": { "at": ".mdx-var" },
-    "sample": { "at": ".mdx-samp" },
-    "output": { "at": ".mdx-output" }
+    "flow-last": {
+      "at": ".mdx-p:last-child"
+    },
+    "link": {
+      "at": ".mdx-link"
+    },
+    "inline-link": {
+      "at": ":is(.mdx-p, .mdx-ul, .mdx-ol) a"
+    },
+    "strong": {
+      "at": ".mdx-strong"
+    },
+    "emphasis": {
+      "at": ".mdx-em"
+    },
+    "deleted": {
+      "at": ".mdx-del"
+    },
+    "inserted": {
+      "at": ".mdx-ins"
+    },
+    "inline-code": {
+      "at": ".mdx-inline-code"
+    },
+    "code-block": {
+      "at": ".mdx-pre"
+    },
+    "code-block-code": {
+      "at": ".mdx-pre code"
+    },
+    "block-code": {
+      "at": ".mdx-pre-code"
+    },
+    "quote": {
+      "at": ".mdx-blockquote"
+    },
+    "quote-paragraph": {
+      "at": ".mdx-blockquote p"
+    },
+    "quote-paragraph-first": {
+      "at": ".mdx-blockquote p:first-child"
+    },
+    "list": {
+      "at": ":is(.mdx-ul, .mdx-ol)"
+    },
+    "bullet-list": {
+      "at": ".mdx-ul"
+    },
+    "numbered-list": {
+      "at": ".mdx-ol"
+    },
+    "nested-list": {
+      "at": ":is(.mdx-ul, .mdx-ol) :is(ul, ol)"
+    },
+    "list-item-gap": {
+      "at": ":where(.mdx-ul, .mdx-ol) > :not(:last-child)"
+    },
+    "rule": {
+      "at": ".mdx-hr"
+    },
+    "keyboard": {
+      "at": ".mdx-kbd"
+    },
+    "details": {
+      "at": ".mdx-details"
+    },
+    "details-first": {
+      "at": ".mdx-details > :first-child:not(summary)"
+    },
+    "details-after-summary": {
+      "at": ".mdx-details > summary + *"
+    },
+    "summary": {
+      "at": ".mdx-summary"
+    },
+    "mark": {
+      "at": ".mdx-mark"
+    },
+    "subscript": {
+      "at": ".mdx-sub"
+    },
+    "superscript": {
+      "at": ".mdx-sup"
+    },
+    "abbreviation": {
+      "at": ".mdx-abbr"
+    },
+    "citation": {
+      "at": ".mdx-cite"
+    },
+    "definition": {
+      "at": ".mdx-dfn"
+    },
+    "time": {
+      "at": ".mdx-time"
+    },
+    "variable": {
+      "at": ".mdx-var"
+    },
+    "sample": {
+      "at": ".mdx-samp"
+    },
+    "output": {
+      "at": ".mdx-output"
+    },
+    "raw-body": {
+      "at": ".mdx :where(p, li):not(.not-mdx *)"
+    },
+    "raw-strong": {
+      "at": ".mdx :where(strong):not(.not-mdx *)"
+    },
+    "raw-deleted": {
+      "at": ".mdx :where(del):not(.not-mdx *)"
+    },
+    "flow-block": {
+      "at": ".mdx-flow-block"
+    },
+    "flow-component": {
+      "at": ".mdx-flow-component"
+    },
+    "flow-media": {
+      "at": ".mdx-flow-media"
+    },
+    "flow-media-lg": {
+      "at": ".mdx-flow-media-lg"
+    },
+    "flow-media-sm": {
+      "at": ".mdx-flow-media-sm"
+    },
+    "flow-item-first": {
+      "at": ":is(.mdx-flow-block, .mdx-flow-component, .mdx-flow-media, .mdx-flow-media-lg, .mdx-flow-media-sm):first-child"
+    },
+    "flow-item-last": {
+      "at": ":is(.mdx-flow-block, .mdx-flow-component, .mdx-flow-media, .mdx-flow-media-lg, .mdx-flow-media-sm):last-child"
+    },
+    "callout-stack": {
+      "at": ".mdx > .callout + .callout"
+    },
+    "table-wrapper": {
+      "at": ".mdx-table-wrapper"
+    },
+    "table-scroller": {
+      "at": ".mdx-table-wrapper [data-slot='table-container'][data-overflowing]"
+    },
+    "table": {
+      "at": ".mdx-table"
+    },
+    "table-head": {
+      "at": ".mdx-thead"
+    },
+    "table-last-row": {
+      "at": ".mdx-tbody tr:last-child"
+    },
+    "table-row": {
+      "at": ".mdx-tr"
+    },
+    "table-head-cell": {
+      "at": ".mdx-th"
+    },
+    "table-cell": {
+      "at": ".mdx-td"
+    },
+    "table-caption": {
+      "at": ".mdx-caption"
+    }
   },
   "axes": {},
   "states": {
-    "hover": [{ "part": "link", "selectors": [":hover"] }]
+    "hover": [
+      {
+        "part": "link",
+        "selectors": [":hover"]
+      },
+      {
+        "part": "table-row",
+        "selectors": [":hover"]
+      }
+    ]
   }
 }

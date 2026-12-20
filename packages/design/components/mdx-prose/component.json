@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/component.schema.json",
   "component": "mdx-prose",
-  "intent": "Set the text an MDX article is written in: its headings, paragraphs, lists, quotes, code and inline elements.",
+  "intent": "Set the text an MDX article is written in: its headings, paragraphs, lists, quotes, code, tables and inline elements, and the rhythm of the blocks between them.",
   "usage": {
     "summary": "MDX prose is how the elements written in Markdown read inside an article: the MDX components map renders each one with its class hook, and the article root (mdxStyles.root) sets the text colour and the measures. Blocks keep their own rules for the prose inside them, and an element given a skip class or rendered inside an example drops the prose look.",
     "when": "It applies on its own to every element written in Markdown in an MDX article; render an article with mdxStyles.root (or an ArticleMDXContentProvider) to get it. For a component outside MDX, use the Prose component.",
@@ -203,13 +203,93 @@
     "output": {
       "role": "The result of a calculation.",
       "presence": "optional"
+    },
+    "raw-body": {
+      "role": "A paragraph or list item written as raw JSX.",
+      "presence": "optional"
+    },
+    "raw-strong": {
+      "role": "Strong text written as raw JSX.",
+      "presence": "optional"
+    },
+    "raw-deleted": {
+      "role": "Deleted text written as raw JSX.",
+      "presence": "optional"
+    },
+    "flow-block": {
+      "role": "A block in the article flow (Tabs, Accordion, a stat grid, a diagram).",
+      "presence": "optional"
+    },
+    "flow-component": {
+      "role": "A component in the article flow (an example, the credits, a code block).",
+      "presence": "optional"
+    },
+    "flow-media": {
+      "role": "A figure, video or picture block in the article flow.",
+      "presence": "optional"
+    },
+    "flow-media-lg": {
+      "role": "A large media block in the article flow.",
+      "presence": "optional"
+    },
+    "flow-media-sm": {
+      "role": "A small media block in the article flow.",
+      "presence": "optional"
+    },
+    "flow-item-first": {
+      "role": "A block, component or media item that opens its container.",
+      "presence": "optional"
+    },
+    "flow-item-last": {
+      "role": "A block, component or media item that closes its container.",
+      "presence": "optional"
+    },
+    "callout-stack": {
+      "role": "A callout that follows another callout directly in the article.",
+      "presence": "optional"
+    },
+    "table-wrapper": {
+      "role": "The plate a Markdown table sits on.",
+      "presence": "optional"
+    },
+    "table-scroller": {
+      "role": "The scroll container of a table wider than its column.",
+      "presence": "optional"
+    },
+    "table": {
+      "role": "The table element.",
+      "presence": "optional"
+    },
+    "table-head": {
+      "role": "The table head.",
+      "presence": "optional"
+    },
+    "table-last-row": {
+      "role": "The last row of the table body.",
+      "presence": "optional"
+    },
+    "table-row": {
+      "role": "A table row.",
+      "presence": "optional"
+    },
+    "table-head-cell": {
+      "role": "A head cell.",
+      "presence": "optional"
+    },
+    "table-cell": {
+      "role": "A body cell.",
+      "presence": "optional"
+    },
+    "table-caption": {
+      "role": "The table caption.",
+      "presence": "optional"
     }
   },
   "states": {
     "precedence": ["hover", "rest"],
     "values": {
       "hover": {
-        "description": "A pointer is over a link, so its underline strengthens.",
+        "description": "A pointer is over a link, so its underline strengthens, or over a table row, so the row takes a veil.",
         "drawn": "recipe"
       },
       "rest": {
@@ -299,7 +379,7 @@
   },
   "contract": {
     "maturity": "stable",
-    "description": "MDX prose: the headings, body text, lists, quotes, code and inline elements of an MDX article.",
+    "description": "MDX prose: the headings, body text, lists, quotes, code, tables and inline elements of an MDX article, and the flow spacing of its blocks.",
     "lists": {
       "states": ["hover", "rest"],
       "slots": ["mdx"],

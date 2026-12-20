@@ -39,6 +39,38 @@
     "actions": {
       "role": "The row of actions.",
       "presence": "optional"
+    },
+    "flow": {
+      "role": "The callout in the article flow.",
+      "presence": "always"
+    },
+    "flow-first": {
+      "role": "A callout that opens its container.",
+      "presence": "optional"
+    },
+    "flow-last": {
+      "role": "A callout that closes its container.",
+      "presence": "optional"
+    },
+    "paragraph": {
+      "role": "A paragraph inside the callout.",
+      "presence": "optional"
+    },
+    "first-paragraph": {
+      "role": "The first paragraph of its parent inside the callout.",
+      "presence": "optional"
+    },
+    "list": {
+      "role": "A list inside the callout.",
+      "presence": "optional"
+    },
+    "list-item-gap": {
+      "role": "A list item followed by another inside the callout.",
+      "presence": "optional"
+    },
+    "list-item": {
+      "role": "A list item inside the callout.",
+      "presence": "optional"
     }
   },
   "states": {

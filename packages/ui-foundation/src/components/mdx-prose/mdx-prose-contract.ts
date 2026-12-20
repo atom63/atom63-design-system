@@ -4,7 +4,8 @@
 
 import type { VisualArchetypeId } from '../../visual-archetypes'
 
-// MDX prose: the headings, body text, lists, quotes, code and inline elements of an MDX article.
+// MDX prose: the headings, body text, lists, quotes, code, tables and inline elements of an MDX
+// article, and the flow spacing of its blocks.
 
 export const mdxProseStates = ['hover', 'rest'] as const
 export const mdxProseSlots = ['mdx'] as const

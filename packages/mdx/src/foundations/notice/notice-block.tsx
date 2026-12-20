@@ -1,6 +1,6 @@
 import { clsx } from 'clsx'
 import type { ReactNode } from 'react'
-import { type CalloutType, mdxStyles } from '../../mdx-styles'
+import type { CalloutType } from '../../mdx-styles'
 import {
   MdxFrame,
   MdxFrameDescription,
@@ -45,12 +45,7 @@ export function NoticeBlock(props: NoticeBlockProps) {
           {title ? <MdxFrameTitle className="mdx-key-idea-title">{title}</MdxFrameTitle> : null}
         </MdxFrameHeader>
         <MdxFramePanel surface="none">
-          {/* The spacing of the body's paragraphs stays with the MDX prose until the prose draws
-              from a recipe: the MDX paragraph utilities would otherwise outrank it. */}
-          <div
-            className="mdx-key-idea-body [&_p]:mt-3 [&_strong]:font-semibold [&>*:first-child]:mt-0 [&>*:last-child]:mb-0"
-            data-slot="mdx-key-idea-body"
-          >
+          <div className="mdx-key-idea-body" data-slot="mdx-key-idea-body">
             {body}
           </div>
         </MdxFramePanel>
@@ -63,10 +58,7 @@ export function NoticeBlock(props: NoticeBlockProps) {
     icon !== undefined || title !== undefined || body !== undefined || actions !== undefined
 
   return (
-    <div
-      className={clsx('callout not-mdx', mdxStyles.layout.callout.base, className)}
-      data-tone={tone}
-    >
+    <div className={clsx('callout not-mdx', className)} data-tone={tone}>
       {hasStructure ? (
         <div className="mdx-callout-row">
           {icon !== undefined ? (

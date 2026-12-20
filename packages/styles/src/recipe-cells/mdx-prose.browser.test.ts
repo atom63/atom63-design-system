@@ -16,7 +16,7 @@ const el = (tag: string, className = '', ...children: Node[]): HTMLElement => {
 const text = (value: string) => document.createTextNode(value)
 
 /** An article as the MDX components map renders it, with one element per prose part; the hover
- * cell forces the link under a pointer through DevTools. */
+ * cell forces the link and a table row under a pointer through DevTools. */
 async function draw(id: string): Promise<Drawn> {
   const flowFirst = el('p', 'mdx-body mdx-p', text('Opens the article.'))
   const h = [1, 2, 3, 4, 5, 6].map(level =>
@@ -93,6 +93,46 @@ async function draw(id: string): Promise<Drawn> {
   const details = el('details', 'mdx-details', summary, afterSummary)
   const detailsFirst = el('p', '', text('No summary.'))
   const bare = el('details', 'mdx-details', detailsFirst)
+  const rawStrong = el('strong', '', text('raw strong'))
+  const rawDeleted = el('del', '', text('raw deleted'))
+  const rawBody = el('p', '', text('A raw paragraph.'), rawStrong, rawDeleted)
+  const flowItemFirst = el('div', 'mdx-flow-block', text('Opens the flow.'))
+  const flowBlock = el('div', 'mdx-flow-block', text('Block.'))
+  const flowComponent = el('div', 'mdx-flow-component', text('Component.'))
+  const flowMedia = el('div', 'mdx-flow-media', text('Media.'))
+  const flowMediaLg = el('div', 'mdx-flow-media-lg', text('Large media.'))
+  const flowMediaSm = el('div', 'mdx-flow-media-sm', text('Small media.'))
+  const flowItemLast = el('div', 'mdx-flow-media', text('Closes the flow.'))
+  const flow = el(
+    'div',
+    '',
+    flowItemFirst,
+    flowBlock,
+    flowComponent,
+    flowMedia,
+    flowMediaLg,
+    flowMediaSm,
+    flowItemLast
+  )
+  const calloutStack = el('div', 'callout', text('Second callout.'))
+  const headCell = el('th', 'mdx-th', text('Name'))
+  const headRow = el('tr', 'mdx-tr', headCell)
+  const tableHead = el('thead', 'mdx-thead', headRow)
+  const tableCell = el('td', 'mdx-td', text('Value'))
+  const tableRow = el('tr', 'mdx-tr', tableCell)
+  const tableLastRow = el('tr', 'mdx-tr', el('td', 'mdx-td', text('Last')))
+  const tableCaption = el('caption', 'mdx-caption', text('A caption.'))
+  const tableElement = el(
+    'table',
+    'mdx-table',
+    tableCaption,
+    tableHead,
+    el('tbody', 'mdx-tbody', tableRow, tableLastRow)
+  )
+  const tableScroller = el('div', '', tableElement)
+  tableScroller.dataset.slot = 'table-container'
+  tableScroller.dataset.overflowing = ''
+  const tableWrapper = el('div', 'mdx-table-wrapper', tableScroller)
   const flowLast = el('p', 'mdx-body mdx-p', text('Closes the article.'))
   const root = el(
     'article',
@@ -115,10 +155,15 @@ async function draw(id: string): Promise<Drawn> {
     rule,
     details,
     bare,
+    rawBody,
+    flow,
+    el('div', 'callout', text('First callout.')),
+    calloutStack,
+    tableWrapper,
     flowLast
   )
   host.replaceChildren(root)
-  if (id.split('@')[0] === 'hover') await force(link, ['hover'])
+  if (id.split('@')[0] === 'hover') await force([link, tableRow], ['hover'])
   return {
     elements: {
       root,
@@ -170,6 +215,26 @@ async function draw(id: string): Promise<Drawn> {
       variable,
       sample,
       output,
+      'raw-body': rawBody,
+      'raw-strong': rawStrong,
+      'raw-deleted': rawDeleted,
+      'flow-block': flowBlock,
+      'flow-component': flowComponent,
+      'flow-media': flowMedia,
+      'flow-media-lg': flowMediaLg,
+      'flow-media-sm': flowMediaSm,
+      'flow-item-first': flowItemFirst,
+      'flow-item-last': flowItemLast,
+      'callout-stack': calloutStack,
+      'table-wrapper': tableWrapper,
+      'table-scroller': tableScroller,
+      table: tableElement,
+      'table-head': tableHead,
+      'table-last-row': tableLastRow,
+      'table-row': tableRow,
+      'table-head-cell': headCell,
+      'table-cell': tableCell,
+      'table-caption': tableCaption,
     },
     probes: { root: probe },
   }

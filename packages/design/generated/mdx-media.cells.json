@@ -14,6 +14,7 @@
     "--a63-space-4": "16px",
     "--a63-space-unit": "4px",
     "--a63-text-secondary": ["oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.2642 0.1014 259.18)","oklch(0.7758 0.0564 246.45)"],
+    "--mdx-measure": null,
     "--radius-full": "28px",
     "--radius-xl": "14px",
     "--typography-xs-font-size": "12px"
@@ -58,6 +59,62 @@
       "badge-icon": {
         "property:block-size": "16px",
         "property:inline-size": "16px"
+      },
+      "caption": {
+        "property:color": ["oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.2642 0.1014 259.18)","oklch(0.7758 0.0564 246.45)"],
+        "property:font-size": "12px",
+        "property:line-height": "1.375",
+        "property:margin-block-start": "8px",
+        "property:margin-inline": "auto",
+        "property:max-inline-size": "672px",
+        "property:text-align": "center",
+        "property:text-wrap": "balance"
+      },
+      "raw-caption": {
+        "property:color": ["oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.2642 0.1014 259.18)","oklch(0.7758 0.0564 246.45)"],
+        "property:font-size": "12px",
+        "property:line-height": "1.375",
+        "property:margin-block-start": "8px",
+        "property:margin-inline": "auto",
+        "property:max-inline-size": "672px",
+        "property:text-align": "center",
+        "property:text-wrap": "balance"
+      },
+      "embed": {
+        "property:border-radius": "14px",
+        "property:inline-size": "100%"
+      },
+      "audio": {
+        "property:inline-size": "100%"
+      },
+      "raw-figure": {
+        "property:margin-block": "32px"
+      },
+      "raw-figure-first": {
+        "property:margin-block-start": "0"
+      },
+      "raw-figure-last": {
+        "property:margin-block-end": "0"
+      },
+      "raw-video": {
+        "property:border-color": ["oklch(0.931 0 none)","oklch(0.3485 0 none)","oklch(0.931 0 none)","oklch(0.3485 0 none)","oklch(0.931 0 none)","oklch(0.3485 0 none)","oklch(0.931 0 none)","oklch(0.3485 0 none)","oklch(0.8731 0.0312 259.18)","oklch(0.5081 0.1951 259.18 / 0.22)"],
+        "property:border-radius": "14px",
+        "property:border-style": "solid",
+        "property:border-width": "1px",
+        "property:inline-size": "100%",
+        "property:margin-block-start": "0"
+      },
+      "raw-image": {
+        "property:border-radius": "14px",
+        "property:inline-size": "100%",
+        "property:margin-block-start": "0"
+      },
+      "raw-iframe": {
+        "property:border-color": ["oklch(0.931 0 none)","oklch(0.3485 0 none)","oklch(0.931 0 none)","oklch(0.3485 0 none)","oklch(0.931 0 none)","oklch(0.3485 0 none)","oklch(0.931 0 none)","oklch(0.3485 0 none)","oklch(0.8731 0.0312 259.18)","oklch(0.5081 0.1951 259.18 / 0.22)"],
+        "property:border-radius": "14px",
+        "property:border-style": "solid",
+        "property:border-width": "1px",
+        "property:inline-size": "100%"
       }
     },
     "no-hover": {
@@ -79,6 +136,41 @@
       },
       "badge": {
         "property:opacity": "1"
+      }
+    },
+    "rest@sm": {
+      "raw-figure": {
+        "property:margin-block": "40px"
+      }
+    },
+    "no-hover@sm": {
+      "badge": {
+        "property:opacity": "1"
+      },
+      "raw-figure": {
+        "property:margin-block": "40px"
+      }
+    },
+    "hover@sm": {
+      "badge": {
+        "property:opacity": "1"
+      },
+      "raw-figure": {
+        "property:margin-block": "40px"
+      }
+    },
+    "focus-visible@sm": {
+      "trigger": {
+        "property:outline-color": "oklch(1 0 none / 0.9)",
+        "property:outline-offset": ["-3px","-3px","-4px","-4px","-3px","-3px","-2px","-2px","-3px","-3px"],
+        "property:outline-style": "solid",
+        "property:outline-width": ["3px","3px","4px","4px","3px","3px","2px","2px","3px","3px"]
+      },
+      "badge": {
+        "property:opacity": "1"
+      },
+      "raw-figure": {
+        "property:margin-block": "40px"
       }
     }
   },

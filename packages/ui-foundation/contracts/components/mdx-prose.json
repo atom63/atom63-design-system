@@ -2,7 +2,7 @@
   "$schema": "../schema/component-intent.schema.json",
   "component": "mdx-prose",
   "maturity": "stable",
-  "description": "MDX prose: the headings, body text, lists, quotes, code and inline elements of an MDX article.",
+  "description": "MDX prose: the headings, body text, lists, quotes, code, tables and inline elements of an MDX article, and the flow spacing of its blocks.",
   "lists": {
     "states": ["hover", "rest"],
     "slots": ["mdx"],

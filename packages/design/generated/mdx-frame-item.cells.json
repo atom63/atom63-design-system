@@ -3,6 +3,7 @@
   "looks": ["default/blue/light","default/blue/dark","aqua/blue/light","aqua/blue/dark","modern/blue/light","modern/blue/dark","retro/blue/light","retro/blue/dark","terminal/blue/light","terminal/blue/dark"],
   "tokens": {
     "--a63-border-subtle": ["oklch(0.931 0 none)","oklch(0.3485 0 none)","oklch(0.931 0 none)","oklch(0.3485 0 none)","oklch(0.931 0 none)","oklch(0.3485 0 none)","oklch(0.931 0 none)","oklch(0.3485 0 none)","oklch(0.8731 0.0312 259.18)","oklch(0.5081 0.1951 259.18 / 0.22)"],
+    "--a63-mix-edge-faint": "20%",
     "--a63-mix-ink-soft": "70%",
     "--a63-mix-tone-strong": "70%",
     "--a63-mix-veil": "72%",
@@ -15,10 +16,12 @@
     "--a63-space-3": "12px",
     "--a63-space-3_5": "14px",
     "--a63-space-4": "16px",
+    "--a63-space-unit": "4px",
     "--a63-status-danger": ["oklch(0.5103 0.1911 26.25)","oklch(0.622 0.2014 26.1)","oklch(0.5103 0.1911 26.25)","oklch(0.622 0.2014 26.1)","oklch(0.5103 0.1911 26.25)","oklch(0.622 0.2014 26.1)","oklch(0.5103 0.1911 26.25)","oklch(0.622 0.2014 26.1)","oklch(0.5103 0.1911 26.25)","oklch(0.622 0.2014 26.1)"],
     "--a63-status-success": ["oklch(0.5835 0.1396 156.73)","oklch(0.704 0.1553 158.82)","oklch(0.5835 0.1396 156.73)","oklch(0.704 0.1553 158.82)","oklch(0.5835 0.1396 156.73)","oklch(0.704 0.1553 158.82)","oklch(0.5835 0.1396 156.73)","oklch(0.704 0.1553 158.82)","oklch(0.5835 0.1396 156.73)","oklch(0.704 0.1553 158.82)"],
     "--a63-status-warning": ["oklch(0.6318 0.1409 65.77)","oklch(0.7678 0.1646 71.75)","oklch(0.6318 0.1409 65.77)","oklch(0.7678 0.1646 71.75)","oklch(0.6318 0.1409 65.77)","oklch(0.7678 0.1646 71.75)","oklch(0.6318 0.1409 65.77)","oklch(0.7678 0.1646 71.75)","oklch(0.6318 0.1409 65.77)","oklch(0.7678 0.1646 71.75)"],
     "--a63-surface-page": ["oklch(0.9821 0 none)","oklch(0.1776 0 none)","oklch(0.964 0.0103 259.35)","oklch(0.2041 0.0124 259.35)","oklch(0.9821 0 none)","oklch(0.1776 0 none)","oklch(0.9821 0 none)","oklch(0.1776 0 none)","oklch(0.9946 0 none)","oklch(0.2041 0.0156 259.18)"],
+    "--a63-surface-panel": ["oklch(0.9911 0 none)","oklch(0.2134 0 none)","oklch(0.9762 0.0083 259.35)","oklch(0.2378 0.0124 259.35)","oklch(0.9911 0 none)","oklch(0.2134 0 none)","oklch(0.9911 0 none)","oklch(0.2134 0 none)","oklch(0.9893 0 none)","oklch(0.237 0.0156 259.18)"],
     "--a63-text-danger": ["oklch(0.5103 0.1911 26.25)","oklch(0.7662 0.1385 26.61)","oklch(0.5103 0.1911 26.25)","oklch(0.7662 0.1385 26.61)","oklch(0.5103 0.1911 26.25)","oklch(0.7662 0.1385 26.61)","oklch(0.5103 0.1911 26.25)","oklch(0.7662 0.1385 26.61)","oklch(0.5103 0.1911 26.25)","oklch(0.7662 0.1385 26.61)"],
     "--a63-text-primary": ["oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.3557 0.1366 259.18)","oklch(0.695 0.121 259.18)"],
     "--a63-text-secondary": ["oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.2642 0.1014 259.18)","oklch(0.7758 0.0564 246.45)"],
@@ -115,6 +118,28 @@
       },
       "body-last-child": {
         "property:margin-block-end": "0"
+      },
+      "body-embedded-code": {
+        "property:background-color": ["oklch(0.9821 0 none / 0.72)","oklch(0.1776 0 none / 0.72)","oklch(0.964 0.0103 259.35 / 0.72)","oklch(0.2041 0.0124 259.35 / 0.72)","oklch(0.9821 0 none / 0.72)","oklch(0.1776 0 none / 0.72)","oklch(0.9821 0 none / 0.72)","oklch(0.1776 0 none / 0.72)","oklch(0.9946 0 none / 0.72)","oklch(0.2041 0.0156 259.18 / 0.72)"],
+        "property:border-block-start-color": ["oklch(0.931 0 none / 0.2)","oklch(0.3485 0 none / 0.2)","oklch(0.931 0 none / 0.2)","oklch(0.3485 0 none / 0.2)","oklch(0.931 0 none / 0.2)","oklch(0.3485 0 none / 0.2)","oklch(0.931 0 none / 0.2)","oklch(0.3485 0 none / 0.2)","oklch(0.8731 0.0312 259.18 / 0.2)","oklch(0.5081 0.1951 259.18 / 0.044)"],
+        "property:border-block-start-style": "solid",
+        "property:border-block-start-width": "1px",
+        "property:margin-inline": "-14px"
+      },
+      "body-embedded-code-viewport": {
+        "property:padding-block": "12px",
+        "property:padding-inline-end": "60px",
+        "property:padding-inline-start": "14px"
+      },
+      "body-embedded-code-copy": {
+        "property:background-color": ["oklch(0.9911 0 none / 0.88)","oklch(0.2134 0 none / 0.88)","oklch(0.9762 0.0083 259.35 / 0.88)","oklch(0.2378 0.0124 259.35 / 0.88)","oklch(0.9911 0 none / 0.88)","oklch(0.2134 0 none / 0.88)","oklch(0.9911 0 none / 0.88)","oklch(0.2134 0 none / 0.88)","oklch(0.9893 0 none / 0.88)","oklch(0.237 0.0156 259.18 / 0.88)"],
+        "property:box-shadow": ["inset 0px 0px 0px 1px oklch(0.931 0 none / 0.2)","inset 0px 0px 0px 1px oklch(0.3485 0 none / 0.2)","inset 0px 0px 0px 1px oklch(0.931 0 none / 0.2)","inset 0px 0px 0px 1px oklch(0.3485 0 none / 0.2)","inset 0px 0px 0px 1px oklch(0.931 0 none / 0.2)","inset 0px 0px 0px 1px oklch(0.3485 0 none / 0.2)","inset 0px 0px 0px 1px oklch(0.931 0 none / 0.2)","inset 0px 0px 0px 1px oklch(0.3485 0 none / 0.2)","inset 0px 0px 0px 1px oklch(0.8731 0.0312 259.18 / 0.2)","inset 0px 0px 0px 1px oklch(0.5081 0.1951 259.18 / 0.044)"],
+        "property:opacity": "0.7"
+      }
+    },
+    "neutral/hover": {
+      "body-embedded-code-copy": {
+        "property:opacity": "1"
       }
     },
     "negative/rest": {
@@ -125,12 +150,22 @@
         "property:background-color": ["oklch(0.5103 0.1911 26.25 / 0.7)","oklch(0.622 0.2014 26.1 / 0.7)","oklch(0.5103 0.1911 26.25 / 0.7)","oklch(0.622 0.2014 26.1 / 0.7)","oklch(0.5103 0.1911 26.25 / 0.7)","oklch(0.622 0.2014 26.1 / 0.7)","oklch(0.5103 0.1911 26.25 / 0.7)","oklch(0.622 0.2014 26.1 / 0.7)","oklch(0.5103 0.1911 26.25 / 0.7)","oklch(0.622 0.2014 26.1 / 0.7)"]
       }
     },
+    "negative/hover": {
+      "body-embedded-code-copy": {
+        "property:opacity": "1"
+      }
+    },
     "positive/rest": {
       "root": {
         "property:color": ["oklch(0.5835 0.1396 156.73)","oklch(0.704 0.1553 158.82)","oklch(0.5835 0.1396 156.73)","oklch(0.704 0.1553 158.82)","oklch(0.5835 0.1396 156.73)","oklch(0.704 0.1553 158.82)","oklch(0.5835 0.1396 156.73)","oklch(0.704 0.1553 158.82)","oklch(0.5835 0.1396 156.73)","oklch(0.704 0.1553 158.82)"]
       },
       "marker": {
         "property:background-color": ["oklch(0.5835 0.1396 156.73 / 0.7)","oklch(0.704 0.1553 158.82 / 0.7)","oklch(0.5835 0.1396 156.73 / 0.7)","oklch(0.704 0.1553 158.82 / 0.7)","oklch(0.5835 0.1396 156.73 / 0.7)","oklch(0.704 0.1553 158.82 / 0.7)","oklch(0.5835 0.1396 156.73 / 0.7)","oklch(0.704 0.1553 158.82 / 0.7)","oklch(0.5835 0.1396 156.73 / 0.7)","oklch(0.704 0.1553 158.82 / 0.7)"]
+      }
+    },
+    "positive/hover": {
+      "body-embedded-code-copy": {
+        "property:opacity": "1"
       }
     },
     "warning/rest": {
@@ -141,24 +176,109 @@
         "property:background-color": ["oklch(0.6318 0.1409 65.77 / 0.7)","oklch(0.7678 0.1646 71.75 / 0.7)","oklch(0.6318 0.1409 65.77 / 0.7)","oklch(0.7678 0.1646 71.75 / 0.7)","oklch(0.6318 0.1409 65.77 / 0.7)","oklch(0.7678 0.1646 71.75 / 0.7)","oklch(0.6318 0.1409 65.77 / 0.7)","oklch(0.7678 0.1646 71.75 / 0.7)","oklch(0.6318 0.1409 65.77 / 0.7)","oklch(0.7678 0.1646 71.75 / 0.7)"]
       }
     },
+    "warning/hover": {
+      "body-embedded-code-copy": {
+        "property:opacity": "1"
+      }
+    },
     "neutral/rest@sm": {
       "inner": {
         "property:padding-inline": "16px"
+      },
+      "body-embedded-code": {
+        "property:margin-inline": "-16px"
+      },
+      "body-embedded-code-viewport": {
+        "property:padding-inline-start": "16px"
+      }
+    },
+    "neutral/hover@sm": {
+      "inner": {
+        "property:padding-inline": "16px"
+      },
+      "body-embedded-code": {
+        "property:margin-inline": "-16px"
+      },
+      "body-embedded-code-viewport": {
+        "property:padding-inline-start": "16px"
+      },
+      "body-embedded-code-copy": {
+        "property:opacity": "1"
       }
     },
     "negative/rest@sm": {
       "inner": {
         "property:padding-inline": "16px"
+      },
+      "body-embedded-code": {
+        "property:margin-inline": "-16px"
+      },
+      "body-embedded-code-viewport": {
+        "property:padding-inline-start": "16px"
+      }
+    },
+    "negative/hover@sm": {
+      "inner": {
+        "property:padding-inline": "16px"
+      },
+      "body-embedded-code": {
+        "property:margin-inline": "-16px"
+      },
+      "body-embedded-code-viewport": {
+        "property:padding-inline-start": "16px"
+      },
+      "body-embedded-code-copy": {
+        "property:opacity": "1"
       }
     },
     "positive/rest@sm": {
       "inner": {
         "property:padding-inline": "16px"
+      },
+      "body-embedded-code": {
+        "property:margin-inline": "-16px"
+      },
+      "body-embedded-code-viewport": {
+        "property:padding-inline-start": "16px"
+      }
+    },
+    "positive/hover@sm": {
+      "inner": {
+        "property:padding-inline": "16px"
+      },
+      "body-embedded-code": {
+        "property:margin-inline": "-16px"
+      },
+      "body-embedded-code-viewport": {
+        "property:padding-inline-start": "16px"
+      },
+      "body-embedded-code-copy": {
+        "property:opacity": "1"
       }
     },
     "warning/rest@sm": {
       "inner": {
         "property:padding-inline": "16px"
+      },
+      "body-embedded-code": {
+        "property:margin-inline": "-16px"
+      },
+      "body-embedded-code-viewport": {
+        "property:padding-inline-start": "16px"
+      }
+    },
+    "warning/hover@sm": {
+      "inner": {
+        "property:padding-inline": "16px"
+      },
+      "body-embedded-code": {
+        "property:margin-inline": "-16px"
+      },
+      "body-embedded-code-viewport": {
+        "property:padding-inline-start": "16px"
+      },
+      "body-embedded-code-copy": {
+        "property:opacity": "1"
       }
     }
   },

@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest'
+import calloutRecipe from '../../design/components/mdx-callout/recipe.json'
+import mediaRecipe from '../../design/components/mdx-media/recipe.json'
 import { mdxStyles, mdxTypography } from './mdx-styles'
 import { articleNarrowProse } from './variants/article-narrow'
 import { docMdxStyles } from './variants/docs'
@@ -70,13 +72,13 @@ describe('mdxStyles', () => {
   })
 
   it('keeps the two figcaption paths in sync', () => {
-    // Captions reach the page two ways — the component mapping (markdown images
-    // and MediaCaption) and root selectors (raw JSX `<figure><figcaption>`).
-    // They must render the same caption; they had drifted on text alignment.
-    for (const token of ['mt-2', 'text-center', 'text-xs', 'leading-snug', 'text-balance']) {
-      expect(mdxStyles.content.figcaption).toContain(token)
-      expect(mdxStyles.root).toContain(`[&_figure:not(.not-prose)>figcaption]:${token}`)
-    }
+    // Captions reach the page two ways: the component mapping (markdown images and MediaCaption)
+    // and the article's rules for raw JSX `<figure><figcaption>`. The mdx-media recipe draws both
+    // and they must render the same caption; they had drifted on text alignment.
+    const rule = (part: string) => mediaRecipe.rules.find(r => r.part === part)?.properties
+    expect(mdxStyles.content.figcaption).toBe('mdx-figcaption')
+    expect(rule('caption')).toBeDefined()
+    expect(rule('raw-caption')).toEqual(rule('caption'))
   })
 
   it('breaks out img-only paragraphs in both the bare and lightbox-wrapped shapes', () => {
@@ -90,10 +92,10 @@ describe('mdxStyles', () => {
   })
 
   it('sets the media rhythm on the image paragraph, not on the image recipe', () => {
-    // `mdxStyles.content.img` cancels its own `my-8` via `first:mt-0 last:mb-0`:
-    // remark always wraps a markdown image in a <p> where it is the only child,
-    // so it is both first and last. The paragraph has to carry the spacing.
-    expect(mdxStyles.content.img).toContain('first:mt-0')
+    // `mdxStyles.content.img` is in the media flow, which cancels its own margins where it opens or
+    // closes its container: remark always wraps a markdown image in a <p> where it is the only
+    // child, so it is both first and last. The paragraph has to carry the spacing.
+    expect(mdxStyles.content.img).toBe(mdxStyles.spacing.media)
     expect(articleNarrowProse).toContain(
       '[&>p:has(>button[data-pswp-src]):not(:has(>:not(button)))]:!my-8'
     )
@@ -110,14 +112,10 @@ describe('mdxStyles', () => {
   })
 
   it('keeps callout paragraph and list item typography on the compact recipe', () => {
-    // The box (its radius, edge, padding and base relaxed type) is the mdx-callout recipe's;
-    // the paragraphs and list items inside keep the same compact type over the MDX prose.
-    expect(mdxStyles.layout.callout.base).not.toMatch(/(^| )(rounded-lg|border|p-4)( |$)/)
-    expect(mdxStyles.layout.callout.base).toContain(
-      '[&_p]:mt-1.5 [&_p]:text-base [&_p]:leading-relaxed'
-    )
-    expect(mdxStyles.layout.callout.base).toContain(
-      '[&_li]:text-base [&_li]:leading-relaxed [&_li]:text-inherit'
-    )
+    // The callout's recipe sets the paragraphs and list items inside it in its compact type, over
+    // the MDX prose: base and relaxed, the list items in the callout's own colour.
+    const rule = (part: string) => calloutRecipe.rules.find(r => r.part === part)?.properties
+    expect(rule('paragraph')).toMatchObject({ 'line-height': 1.625 })
+    expect(rule('list-item')).toMatchObject({ 'line-height': 1.625, color: { keyword: 'currentColor' } })
   })
 })

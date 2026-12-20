@@ -5,7 +5,8 @@
  */
 /* MDX prose: what the recipe does not draw. A keyboard key lays its glyphs out in a row; an inline
    code chip redraws its box on each line it wraps across; a summary hides WebKit's disclosure
-   marker; and a link eases its underline colour. */
+   marker; a link eases its underline colour (a table row eases its veil with the Table's own control
+   feedback). */
 .mdx-kbd {
   display: inline-flex;
 }
@@ -27,6 +28,28 @@
   .mdx-link {
     transition: none;
   }
+}
+
+/* Opting out of the prose. A live example's own wrapper, and any skipped element that is not a
+   block, a callout, page metadata or media, drops the prose margins; a skipped element's links
+   drop the prose underline; and a foundation preview's paragraphs keep the type the preview gives
+   them. These outrank a caller's utilities on purpose: they undo the article, not the caller. */
+.mdx .example-container .not-mdx,
+.mdx
+  .not-mdx:not(.example-container):not(.callout):not(.mdx-block):not(.mdx-page-meta):not(
+    .mdx-page-nav
+  ):not([data-media]) {
+  margin: 0 !important;
+}
+
+.mdx .not-mdx > a {
+  text-decoration-line: none !important;
+}
+
+.mdx .foundation-preview p {
+  margin: 0 !important;
+  font-size: unset !important;
+  line-height: unset !important;
 }
 
 /* ── Recipe: packages/design/components/mdx-prose/recipe.json ── */
@@ -460,4 +483,201 @@
   border-style: solid;
   border-color: var(--a63-border-subtle);
   background-color: var(--a63-surface-muted);
+}
+
+/* Body text written as raw JSX (a paragraph or list item the components map does not render) is secondary, unless it sits in an opted-out block. */
+.mdx :where(p, li):not(.not-mdx *) {
+  color: var(--a63-text-secondary);
+}
+
+/* Raw strong text is primary. */
+.mdx :where(strong):not(.not-mdx *) {
+  color: var(--a63-text-primary);
+}
+
+/* Raw deleted text is secondary. */
+.mdx :where(del):not(.not-mdx *) {
+  color: var(--a63-text-secondary);
+}
+
+/* A block in the article flow: space-6 above and below, eight units from the sm viewport. */
+.mdx-flow-block {
+  margin-block: var(--a63-space-6);
+}
+
+/* From the sm viewport a block takes eight units. */
+@media (min-width: 40rem) {
+  .mdx-flow-block {
+    margin-block: calc(var(--a63-space-unit) * 8);
+  }
+}
+
+/* A component in the article flow: space-5 above and below. */
+.mdx-flow-component {
+  margin-block: var(--a63-space-5);
+}
+
+/* Media in the article flow: eight units above and below, ten from the sm viewport. */
+.mdx-flow-media {
+  margin-block: calc(var(--a63-space-unit) * 8);
+}
+
+/* From the sm viewport media take ten units. */
+@media (min-width: 40rem) {
+  .mdx-flow-media {
+    margin-block: calc(var(--a63-space-unit) * 10);
+  }
+}
+
+/* Large media: twelve units above and below, sixteen from the sm viewport. */
+.mdx-flow-media-lg {
+  margin-block: calc(var(--a63-space-unit) * 12);
+}
+
+/* From the sm viewport large media take sixteen units. */
+@media (min-width: 40rem) {
+  .mdx-flow-media-lg {
+    margin-block: calc(var(--a63-space-unit) * 16);
+  }
+}
+
+/* Small media: space-6 above and below. */
+.mdx-flow-media-sm {
+  margin-block: var(--a63-space-6);
+}
+
+/* A block, component or media item that opens its container has no gap above it. */
+:is(
+  .mdx-flow-block,
+  .mdx-flow-component,
+  .mdx-flow-media,
+  .mdx-flow-media-lg,
+  .mdx-flow-media-sm
+):first-child {
+  margin-block-start: 0;
+}
+
+/* A block, component or media item that closes its container has no gap below it. */
+:is(
+  .mdx-flow-block,
+  .mdx-flow-component,
+  .mdx-flow-media,
+  .mdx-flow-media-lg,
+  .mdx-flow-media-sm
+):last-child {
+  margin-block-end: 0;
+}
+
+/* A callout that follows another callout sits space-4 below it. */
+.mdx > .callout + .callout {
+  margin-block-start: var(--a63-space-4);
+}
+
+/* A table: a full-width bordered plate on the page surface, rounded at the lg radius and clipped to it, space-6 above (eight units from the sm viewport). */
+.mdx-table-wrapper {
+  margin-block-start: var(--a63-space-6);
+  inline-size: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  border-width: 1px;
+  border-style: solid;
+  border-color: var(--a63-border-subtle);
+  background-color: var(--a63-surface-page);
+}
+
+/* From the sm viewport a table takes eight units above. */
+@media (min-width: 40rem) {
+  .mdx-table-wrapper {
+    margin-block-start: calc(var(--a63-space-unit) * 8);
+  }
+}
+
+/* A table wider than its column shows a soft ink shadow on each side that has more table to scroll to: two page-surface covers ride the content and hide a shadow whose edge is flush. */
+.mdx-table-wrapper [data-slot='table-container'][data-overflowing] {
+  background-image:
+    linear-gradient(to right, var(--a63-surface-page), transparent 2rem),
+    linear-gradient(to left, var(--a63-surface-page), transparent 2rem),
+    linear-gradient(
+      to right,
+      color-mix(in oklab, var(--a63-text-primary) var(--a63-mix-ink-faint), transparent),
+      transparent 1rem
+    ),
+    linear-gradient(
+      to left,
+      color-mix(in oklab, var(--a63-text-primary) var(--a63-mix-ink-faint), transparent),
+      transparent 1rem
+    );
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat;
+  background-size:
+    2.5rem 100%,
+    2.5rem 100%,
+    1rem 100%,
+    1rem 100%;
+  background-position:
+    left center,
+    right center,
+    left center,
+    right center;
+  background-attachment: local, local, scroll, scroll;
+}
+
+/* The table itself: full width, collapsed borders, at the sm size. */
+.mdx-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--typography-sm-font-size);
+  line-height: var(--typography-sm-line-height);
+}
+
+/* The head: a muted fill. */
+.mdx-thead {
+  background-color: var(--a63-surface-muted);
+}
+
+/* The last body row drops its hairline, the plate draws the edge. */
+.mdx-tbody tr:last-child {
+  border-width: 0;
+}
+
+/* A row: a subtle hairline below. */
+.mdx-tr {
+  border-block-end-width: 1px;
+  border-block-end-style: solid;
+  border-block-end-color: var(--a63-border-subtle);
+}
+
+/* Under a pointer a row takes a faint veil of the muted fill. */
+.mdx-tr:hover {
+  background-color: color-mix(
+    in oklab,
+    var(--a63-surface-muted) var(--a63-mix-veil-faint),
+    transparent
+  );
+}
+
+/* A head cell: nine units tall, space-3 inline, start-aligned and centred on the row, semibold primary. */
+.mdx-th {
+  block-size: calc(var(--a63-space-unit) * 9);
+  padding-inline: var(--a63-space-3);
+  text-align: start;
+  vertical-align: middle;
+  font-weight: 600;
+  color: var(--a63-text-primary);
+}
+
+/* A body cell: space-3 inline and space-2 block, centred on the row, secondary. */
+.mdx-td {
+  padding-inline: var(--a63-space-3);
+  padding-block: var(--a63-space-2);
+  vertical-align: middle;
+  color: var(--a63-text-secondary);
+}
+
+/* The caption: xs and balanced, secondary, space-3 below the table. */
+.mdx-caption {
+  margin-block-start: var(--a63-space-3);
+  text-wrap: balance;
+  font-size: var(--typography-xs-font-size);
+  line-height: var(--typography-xs-line-height);
+  color: var(--a63-text-secondary);
 }

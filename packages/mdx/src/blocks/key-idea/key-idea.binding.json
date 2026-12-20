@@ -7,11 +7,30 @@
   "slotPrefix": "--mdx-key-idea-",
   "parts": {
     "root": "",
-    "frame": { "at": ".mdx-key-idea-frame" },
-    "label": { "at": ".mdx-key-idea-label" },
-    "title": { "at": ".mdx-key-idea-title" },
-    "body": { "at": ".mdx-key-idea-body" },
-    "body-strong": { "at": ".mdx-key-idea-body strong" }
+    "frame": {
+      "at": ".mdx-key-idea-frame"
+    },
+    "label": {
+      "at": ".mdx-key-idea-label"
+    },
+    "title": {
+      "at": ".mdx-key-idea-title"
+    },
+    "body": {
+      "at": ".mdx-key-idea-body"
+    },
+    "body-strong": {
+      "at": ".mdx-key-idea-body strong"
+    },
+    "body-paragraph": {
+      "at": ".mdx-key-idea-body p"
+    },
+    "body-first-child": {
+      "at": ".mdx-key-idea-body > :first-child"
+    },
+    "body-last-child": {
+      "at": ".mdx-key-idea-body > :last-child"
+    }
   },
   "axes": {},
   "states": {}

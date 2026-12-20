@@ -32,6 +32,18 @@
     "body-strong": {
       "role": "Strong text in the body.",
       "presence": "optional"
+    },
+    "body-paragraph": {
+      "role": "A paragraph in the body.",
+      "presence": "optional"
+    },
+    "body-first-child": {
+      "role": "What opens the body.",
+      "presence": "always"
+    },
+    "body-last-child": {
+      "role": "What closes the body.",
+      "presence": "always"
     }
   },
   "states": {

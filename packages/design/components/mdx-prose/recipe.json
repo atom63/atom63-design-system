@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/recipe.schema.json",
   "component": "mdx-prose",
-  "description": "How MDX prose reads: the text an article is written in, element by element. The article is primary text with a 42rem text measure and a 72rem wide measure; body text (paragraphs and list items) is secondary at the base size with a relaxed 1.625 leading, paragraphs space-4 apart; headings are primary and semibold, tight from h1 to h4, from 4xl down to sm, one step larger from the sm viewport for h1 to h3, with a section gap above (ten units for h1 and h2, eight for h3, six below) and six space units of scroll margin; a heading, paragraph or lead that opens its container has no gap above it and a closing paragraph none below. Links are underlined 2px at a 4px offset in a faint ink that strengthens under a pointer; inline code is a quiet muted chip with a hairline; a code block is a bordered panel; a quote is a muted plate with a 4px start rule; lists indent space-4 with items space-2 apart; the rule is a hairline with eight units of space (ten from the sm viewport); keyboard keys, samples and outputs are small mono chips. The web renderer prints it as the rules of mdx-prose.css; each part is a class hook that the MDX components map puts on the element it renders.",
+  "description": "How MDX prose reads: the text an article is written in, element by element. The article is primary text with a 42rem text measure and a 72rem wide measure; body text (paragraphs and list items) is secondary at the base size with a relaxed 1.625 leading, paragraphs space-4 apart; headings are primary and semibold, tight from h1 to h4, from 4xl down to sm, one step larger from the sm viewport for h1 to h3, with a section gap above (ten units for h1 and h2, eight for h3, six below) and six space units of scroll margin; a heading, paragraph or lead that opens its container has no gap above it and a closing paragraph none below. Links are underlined 2px at a 4px offset in a faint ink that strengthens under a pointer; inline code is a quiet muted chip with a hairline; a code block is a bordered panel; a quote is a muted plate with a 4px start rule; lists indent space-4 with items space-2 apart; the rule is a hairline with eight units of space (ten from the sm viewport); keyboard keys, samples and outputs are small mono chips. A Markdown table sits on a bordered page-surface plate rounded at the lg radius, with a muted head, hairline rows that take a faint veil under a pointer, semibold primary head cells nine units tall and secondary body cells, a soft ink shadow on each side that has more table to scroll to, and an xs balanced caption. Blocks in the article flow keep a rhythm by kind (a block space-6, eight units from sm; a component space-5; media eight units, ten from sm; large media twelve, sixteen from sm; small media space-6), with no gap where one opens or closes its container; a callout that follows another sits space-4 below it; raw-JSX paragraphs and list items read secondary like mapped ones. The web renderer prints it as the rules of mdx-prose.css; each part is a class hook that the MDX components map puts on the element it renders.",
   "axes": [],
   "rules": [
     {
@@ -1060,6 +1060,670 @@
         },
         "background-color": {
           "var": "--a63-surface-muted"
+        }
+      }
+    },
+    {
+      "description": "Body text written as raw JSX (a paragraph or list item the components map does not render) is secondary, unless it sits in an opted-out block.",
+      "part": "raw-body",
+      "when": {},
+      "properties": {
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "Raw strong text is primary.",
+      "part": "raw-strong",
+      "when": {},
+      "properties": {
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "Raw deleted text is secondary.",
+      "part": "raw-deleted",
+      "when": {},
+      "properties": {
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "A block in the article flow: space-6 above and below, eight units from the sm viewport.",
+      "part": "flow-block",
+      "when": {},
+      "properties": {
+        "margin-block": {
+          "var": "--a63-space-6"
+        }
+      }
+    },
+    {
+      "description": "From the sm viewport a block takes eight units.",
+      "part": "flow-block",
+      "when": {
+        "viewport": "sm"
+      },
+      "properties": {
+        "margin-block": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              8
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "A component in the article flow: space-5 above and below.",
+      "part": "flow-component",
+      "when": {},
+      "properties": {
+        "margin-block": {
+          "var": "--a63-space-5"
+        }
+      }
+    },
+    {
+      "description": "Media in the article flow: eight units above and below, ten from the sm viewport.",
+      "part": "flow-media",
+      "when": {},
+      "properties": {
+        "margin-block": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              8
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "From the sm viewport media take ten units.",
+      "part": "flow-media",
+      "when": {
+        "viewport": "sm"
+      },
+      "properties": {
+        "margin-block": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              10
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "Large media: twelve units above and below, sixteen from the sm viewport.",
+      "part": "flow-media-lg",
+      "when": {},
+      "properties": {
+        "margin-block": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              12
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "From the sm viewport large media take sixteen units.",
+      "part": "flow-media-lg",
+      "when": {
+        "viewport": "sm"
+      },
+      "properties": {
+        "margin-block": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              16
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "Small media: space-6 above and below.",
+      "part": "flow-media-sm",
+      "when": {},
+      "properties": {
+        "margin-block": {
+          "var": "--a63-space-6"
+        }
+      }
+    },
+    {
+      "description": "A block, component or media item that opens its container has no gap above it.",
+      "part": "flow-item-first",
+      "when": {},
+      "properties": {
+        "margin-block-start": 0
+      }
+    },
+    {
+      "description": "A block, component or media item that closes its container has no gap below it.",
+      "part": "flow-item-last",
+      "when": {},
+      "properties": {
+        "margin-block-end": 0
+      }
+    },
+    {
+      "description": "A callout that follows another callout sits space-4 below it.",
+      "part": "callout-stack",
+      "when": {},
+      "properties": {
+        "margin-block-start": {
+          "var": "--a63-space-4"
+        }
+      }
+    },
+    {
+      "description": "A table: a full-width bordered plate on the page surface, rounded at the lg radius and clipped to it, space-6 above (eight units from the sm viewport).",
+      "part": "table-wrapper",
+      "when": {},
+      "properties": {
+        "margin-block-start": {
+          "var": "--a63-space-6"
+        },
+        "inline-size": {
+          "dim": [100, "%"]
+        },
+        "overflow": {
+          "keyword": "hidden"
+        },
+        "border-radius": {
+          "var": "--radius-lg"
+        },
+        "border-width": {
+          "dim": [1, "px"]
+        },
+        "border-style": {
+          "keyword": "solid"
+        },
+        "border-color": {
+          "var": "--a63-border-subtle"
+        },
+        "background-color": {
+          "var": "--a63-surface-page"
+        }
+      }
+    },
+    {
+      "description": "From the sm viewport a table takes eight units above.",
+      "part": "table-wrapper",
+      "when": {
+        "viewport": "sm"
+      },
+      "properties": {
+        "margin-block-start": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              8
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "A table wider than its column shows a soft ink shadow on each side that has more table to scroll to: two page-surface covers ride the content and hide a shadow whose edge is flush.",
+      "part": "table-scroller",
+      "when": {},
+      "properties": {
+        "background-image": {
+          "list": [
+            {
+              "gradient": {
+                "kind": "linear",
+                "prelude": [
+                  {
+                    "keyword": "to"
+                  },
+                  {
+                    "keyword": "right"
+                  }
+                ],
+                "stops": [
+                  {
+                    "color": {
+                      "var": "--a63-surface-page"
+                    }
+                  },
+                  {
+                    "color": {
+                      "keyword": "transparent"
+                    },
+                    "position": {
+                      "dim": [2, "rem"]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "gradient": {
+                "kind": "linear",
+                "prelude": [
+                  {
+                    "keyword": "to"
+                  },
+                  {
+                    "keyword": "left"
+                  }
+                ],
+                "stops": [
+                  {
+                    "color": {
+                      "var": "--a63-surface-page"
+                    }
+                  },
+                  {
+                    "color": {
+                      "keyword": "transparent"
+                    },
+                    "position": {
+                      "dim": [2, "rem"]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "gradient": {
+                "kind": "linear",
+                "prelude": [
+                  {
+                    "keyword": "to"
+                  },
+                  {
+                    "keyword": "right"
+                  }
+                ],
+                "stops": [
+                  {
+                    "color": {
+                      "mix": {
+                        "space": "oklab",
+                        "stops": [
+                          {
+                            "color": {
+                              "var": "--a63-text-primary"
+                            },
+                            "weight": {
+                              "var": "--a63-mix-ink-faint"
+                            }
+                          },
+                          {
+                            "color": {
+                              "keyword": "transparent"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "color": {
+                      "keyword": "transparent"
+                    },
+                    "position": {
+                      "dim": [1, "rem"]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "gradient": {
+                "kind": "linear",
+                "prelude": [
+                  {
+                    "keyword": "to"
+                  },
+                  {
+                    "keyword": "left"
+                  }
+                ],
+                "stops": [
+                  {
+                    "color": {
+                      "mix": {
+                        "space": "oklab",
+                        "stops": [
+                          {
+                            "color": {
+                              "var": "--a63-text-primary"
+                            },
+                            "weight": {
+                              "var": "--a63-mix-ink-faint"
+                            }
+                          },
+                          {
+                            "color": {
+                              "keyword": "transparent"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "color": {
+                      "keyword": "transparent"
+                    },
+                    "position": {
+                      "dim": [1, "rem"]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "background-repeat": {
+          "list": [
+            {
+              "keyword": "no-repeat"
+            },
+            {
+              "keyword": "no-repeat"
+            },
+            {
+              "keyword": "no-repeat"
+            },
+            {
+              "keyword": "no-repeat"
+            }
+          ]
+        },
+        "background-size": {
+          "list": [
+            {
+              "seq": [
+                {
+                  "dim": [2.5, "rem"]
+                },
+                {
+                  "dim": [100, "%"]
+                }
+              ]
+            },
+            {
+              "seq": [
+                {
+                  "dim": [2.5, "rem"]
+                },
+                {
+                  "dim": [100, "%"]
+                }
+              ]
+            },
+            {
+              "seq": [
+                {
+                  "dim": [1, "rem"]
+                },
+                {
+                  "dim": [100, "%"]
+                }
+              ]
+            },
+            {
+              "seq": [
+                {
+                  "dim": [1, "rem"]
+                },
+                {
+                  "dim": [100, "%"]
+                }
+              ]
+            }
+          ]
+        },
+        "background-position": {
+          "list": [
+            {
+              "seq": [
+                {
+                  "keyword": "left"
+                },
+                {
+                  "keyword": "center"
+                }
+              ]
+            },
+            {
+              "seq": [
+                {
+                  "keyword": "right"
+                },
+                {
+                  "keyword": "center"
+                }
+              ]
+            },
+            {
+              "seq": [
+                {
+                  "keyword": "left"
+                },
+                {
+                  "keyword": "center"
+                }
+              ]
+            },
+            {
+              "seq": [
+                {
+                  "keyword": "right"
+                },
+                {
+                  "keyword": "center"
+                }
+              ]
+            }
+          ]
+        },
+        "background-attachment": {
+          "list": [
+            {
+              "keyword": "local"
+            },
+            {
+              "keyword": "local"
+            },
+            {
+              "keyword": "scroll"
+            },
+            {
+              "keyword": "scroll"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "description": "The table itself: full width, collapsed borders, at the sm size.",
+      "part": "table",
+      "when": {},
+      "properties": {
+        "inline-size": {
+          "dim": [100, "%"]
+        },
+        "border-collapse": {
+          "keyword": "collapse"
+        },
+        "font-size": {
+          "var": "--typography-sm-font-size"
+        },
+        "line-height": {
+          "var": "--typography-sm-line-height"
+        }
+      }
+    },
+    {
+      "description": "The head: a muted fill.",
+      "part": "table-head",
+      "when": {},
+      "properties": {
+        "background-color": {
+          "var": "--a63-surface-muted"
+        }
+      }
+    },
+    {
+      "description": "The last body row drops its hairline, the plate draws the edge.",
+      "part": "table-last-row",
+      "when": {},
+      "properties": {
+        "border-width": 0
+      }
+    },
+    {
+      "description": "A row: a subtle hairline below.",
+      "part": "table-row",
+      "when": {},
+      "properties": {
+        "border-block-end-width": {
+          "dim": [1, "px"]
+        },
+        "border-block-end-style": {
+          "keyword": "solid"
+        },
+        "border-block-end-color": {
+          "var": "--a63-border-subtle"
+        }
+      }
+    },
+    {
+      "description": "Under a pointer a row takes a faint veil of the muted fill.",
+      "part": "table-row",
+      "when": {
+        "state": "hover"
+      },
+      "properties": {
+        "background-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-surface-muted"
+                },
+                "weight": {
+                  "var": "--a63-mix-veil-faint"
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "A head cell: nine units tall, space-3 inline, start-aligned and centred on the row, semibold primary.",
+      "part": "table-head-cell",
+      "when": {},
+      "properties": {
+        "block-size": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              9
+            ]
+          }
+        },
+        "padding-inline": {
+          "var": "--a63-space-3"
+        },
+        "text-align": {
+          "keyword": "start"
+        },
+        "vertical-align": {
+          "keyword": "middle"
+        },
+        "font-weight": 600,
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "A body cell: space-3 inline and space-2 block, centred on the row, secondary.",
+      "part": "table-cell",
+      "when": {},
+      "properties": {
+        "padding-inline": {
+          "var": "--a63-space-3"
+        },
+        "padding-block": {
+          "var": "--a63-space-2"
+        },
+        "vertical-align": {
+          "keyword": "middle"
+        },
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "The caption: xs and balanced, secondary, space-3 below the table.",
+      "part": "table-caption",
+      "when": {},
+      "properties": {
+        "margin-block-start": {
+          "var": "--a63-space-3"
+        },
+        "text-wrap": {
+          "keyword": "balance"
+        },
+        "font-size": {
+          "var": "--typography-xs-font-size"
+        },
+        "line-height": {
+          "var": "--typography-xs-line-height"
+        },
+        "color": {
+          "var": "--a63-text-secondary"
         }
       }
     }

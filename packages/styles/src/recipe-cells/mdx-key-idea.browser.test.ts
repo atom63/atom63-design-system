@@ -23,12 +23,28 @@ function draw(): Promise<Drawn> {
   body.className = 'mdx-key-idea-body'
   const strong = document.createElement('strong')
   strong.textContent = 'stable inputs'
-  body.append('A useful system defines ', strong, '.')
+  const first = document.createElement('p')
+  first.append('A useful system defines ', strong, '.')
+  const paragraph = document.createElement('p')
+  paragraph.textContent = 'It names what it leaves out.'
+  const last = document.createElement('p')
+  last.textContent = 'And says why.'
+  body.append(first, paragraph, last)
   frame.append(label, title, body)
   root.append(frame)
   host.replaceChildren(root)
   return Promise.resolve({
-    elements: { root, frame, label, title, body, 'body-strong': strong },
+    elements: {
+      root,
+      frame,
+      label,
+      title,
+      body,
+      'body-strong': strong,
+      'body-paragraph': paragraph,
+      'body-first-child': first,
+      'body-last-child': last,
+    },
     probes: {},
   })
 }

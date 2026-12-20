@@ -53,7 +53,23 @@
   color: var(--a63-text-secondary);
 }
 
-/* Strong text in the primary colour. */
+/* Strong text: semibold, in the primary colour. */
 .mdx-key-idea-body strong {
+  font-weight: 600;
   color: var(--a63-text-primary);
+}
+
+/* Paragraphs in the body sit space-3 apart. */
+.mdx-key-idea-body p {
+  margin-block-start: var(--a63-space-3);
+}
+
+/* What opens the body has no gap above it. */
+.mdx-key-idea-body > :first-child {
+  margin-block-start: 0;
+}
+
+/* What closes the body has no gap below it. */
+.mdx-key-idea-body > :last-child {
+  margin-block-end: 0;
 }
