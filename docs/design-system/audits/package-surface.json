@@ -29,7 +29,7 @@
       "directory": "packages/design",
       "manifestPath": "packages/design/package.json",
       "name": "@atom63/design",
-      "version": "0.1.0-beta.4",
+      "version": "0.1.0-beta.5",
       "private": false,
       "exports": {
         "./package.json": "./package.json",
@@ -88,7 +88,7 @@
       "directory": "packages/styles",
       "manifestPath": "packages/styles/package.json",
       "name": "@atom63/styles",
-      "version": "0.1.0-beta.41",
+      "version": "0.1.0-beta.42",
       "private": false,
       "exports": {
         ".": "./src/index.css",
@@ -264,7 +264,7 @@
       "directory": "packages/ui-foundation",
       "manifestPath": "packages/ui-foundation/package.json",
       "name": "@atom63/ui-foundation",
-      "version": "0.2.0-beta.37",
+      "version": "0.2.0-beta.38",
       "private": false,
       "exports": {
         ".": {
@@ -293,7 +293,7 @@
       "directory": "packages/ui-react",
       "manifestPath": "packages/ui-react/package.json",
       "name": "@atom63/ui-react",
-      "version": "0.2.0-beta.57",
+      "version": "0.2.0-beta.58",
       "private": false,
       "exports": {
         ".": {
@@ -564,7 +564,7 @@
       "directory": "packages/mdx",
       "manifestPath": "packages/mdx/package.json",
       "name": "@atom63/mdx",
-      "version": "0.4.0-beta.45",
+      "version": "0.4.0-beta.46",
       "private": false,
       "exports": {
         ".": {
@@ -676,7 +676,7 @@
       "directory": "packages/inform",
       "manifestPath": "packages/inform/package.json",
       "name": "@atom63/inform",
-      "version": "0.2.0-beta.19",
+      "version": "0.2.0-beta.20",
       "private": false,
       "exports": {
         ".": {
@@ -790,7 +790,7 @@
       "directory": "packages/widgets",
       "manifestPath": "packages/widgets/package.json",
       "name": "@atom63/widgets",
-      "version": "0.1.0-beta.23",
+      "version": "0.1.0-beta.24",
       "private": false,
       "exports": {
         ".": {
