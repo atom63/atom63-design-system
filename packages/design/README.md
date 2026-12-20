@@ -15,6 +15,7 @@ generator in `scripts/` stays in the repository.
 | `rules/agent-rules.json`   | `schema/agent-rules.schema.json`  | `packages/cli/src/rules.mjs`: `atom63 rules`, `atom63 agents` and the AGENTS.md block                |
 | `rubric/craft-rubric.json` | `schema/craft-rubric.schema.json` | `scripts/design-system/lib/craft-rubric.generated.mjs`: the craft rubric docs page, review and judge |
 | `policies/composition.json` | `schema/composition.schema.json` | `packages/eslint-plugin/src/core/policies.generated.mjs`: the composition policies and the budgets the lint rules read (`single-primary`) |
+| `policies/containers.json` | `schema/containers.schema.json` | the container query of each container step a recipe rule names (`when.container`), for a component laid out by the width it is given (Timeline's date column); `scripts/policies.test.mjs` holds them to Tailwind's `--container-*` |
 | `policies/viewports.json` | `schema/viewports.schema.json` | the media query of each viewport step a recipe rule names (`when.viewport`), read by `scripts/recipes.mjs`; `scripts/policies.test.mjs` holds the type scale's `@media` steps and Tailwind's `--breakpoint-*` to the same widths |
 | `components/button/recipe.json` | `schema/recipe.schema.json` | `packages/ui-react/src/components/button/button.css`, through `button.binding.json` |
 | `components/<name>/component.json` (all 98) | `schema/component.schema.json` | `packages/ui-foundation/contracts/components/<name>.json` from its `contract` block, with `crossRenderer` projected from the spec; `generated/transitions.json` from its transitions; `generated/component-usage.json` from its `usage` |
@@ -52,7 +53,7 @@ Chromium computes a different value from the generated CSS for any look.
 A component's look (which slot takes which value for each axis value and state) is design data in
 `components/<name>/recipe.json` (`schema/recipe.schema.json`). It declares its `axes` (Button's are
 variant, size, shape and tone; any list the contract keeps as `<axis>s`, with a `default<Axis>`,
-can be one), then ordered rules, each a `when` (axis values and states, with `except` for a state that must not hold, and `viewport` for a page-shell component whose layout follows the screen: a step of `policies/viewports.json` the screen must reach), the `slots`
+can be one), then ordered rules, each a `when` (axis values and states, with `except` for a state that must not hold, and `viewport` for a page-shell component whose layout follows the screen: a step of `policies/viewports.json` the screen must reach, or `container` for one laid out by the width it is given: a step of `policies/containers.json` its nearest query container must reach), the `slots`
 it sets and the `properties` it sets on a part. Values are expression trees; `{button.bg}` reads
 a slot and `{a63.surface.page}` a token. `pnpm check:generated` fails on an axis value or state
 the component's contract does not list, or on an axis the recipe does not declare (`externalStates` names the few the contract leaves to the
@@ -82,17 +83,19 @@ difference from the hand-written stylesheet across every axis and state.
 `lib/recipe.mjs` is a recipe's meaning without CSS, for a renderer that is not a browser. A rule
 applies to a part of a cell (a value for each of the recipe's axes, and `states`) when every axis it names lists
 the cell's value, the cell holds one of the states it names and none of its `except` states, and
-its `viewports` (the steps its width reaches) include the one it names. Where
+its `viewports` (the steps its width reaches) include the one it names, and its `containers` (the
+container steps its query container reaches) the container step it names. Where
 two rules set the same slot or property, the one with more conditions wins (one per axis it names,
-one for naming a state; a viewport counts none, as a media query adds no weight); between equals,
+one for naming a state; a viewport or a container step counts none, as a media or container query
+adds no weight); between equals,
 the later one. A part other than the root inherits the
 root's computed slots. The web prints each condition as one attribute or pseudo-class, and a
-viewport as a `min-width` media query, so its cascade orders the rules the same way.
+viewport as a `min-width` media query and a container step as a `min-width` container query, so its cascade orders the rules the same way.
 
 `pnpm generate:design` runs that interpreter over every recipe and writes
 `generated/<name>.cells.json`. The recipe's first axis is drawn in every own state, every value of
 the other axes at rest, and a value the rules name together with primary values on those in every
-state, and where a rule names a viewport step, every cell again at that width (`…@md`), reading the tokens as they are there (the type scale's larger steps): for Button, 90 cells (every variant in every state, every size and shape, and the muted
+state, and where a rule names a viewport step, every cell again at that width (`…@md`), reading the tokens as they are there (the type scale's larger steps), and where one names a container step, every base cell again in a query container that wide (`…@cq-md`): for Button, 90 cells (every variant in every state, every size and shape, and the muted
 tone). Each cell is given in every theme, in light and dark. The base cell is
 listed in full, a cell at rest as what differs from the base, and a cell in a state as what differs
 from the same instance at rest (`cellIn()` expands one). `tokens` holds, in each look, the value
