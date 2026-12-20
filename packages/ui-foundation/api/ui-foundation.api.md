@@ -4397,6 +4397,108 @@ export const marqueeStates: readonly ["running", "paused", "hover-paused", "redu
 export const marqueeVisualArchetypes: readonly [];
 
 // @public (undocumented)
+export interface MdxCompareContract {
+    // (undocumented)
+    slots: readonly MdxCompareSlot[];
+    // (undocumented)
+    visualArchetypes: readonly MdxCompareVisualArchetype[];
+}
+
+// @public (undocumented)
+export const mdxCompareContract: {
+    slots: readonly ["mdx-compare-items"];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export type MdxCompareSlot = (typeof mdxCompareSlots)[number];
+
+// @public (undocumented)
+export const mdxCompareSlots: readonly ["mdx-compare-items"];
+
+// @public (undocumented)
+export type MdxCompareVisualArchetype = (typeof mdxCompareVisualArchetypes)[number];
+
+// @public (undocumented)
+export const mdxCompareVisualArchetypes: readonly [];
+
+// @public (undocumented)
+export interface MdxFrameItemContract {
+    // (undocumented)
+    defaultTone: MdxFrameItemTone;
+    // (undocumented)
+    slots: readonly MdxFrameItemSlot[];
+    // (undocumented)
+    tones: readonly MdxFrameItemTone[];
+    // (undocumented)
+    visualArchetypes: readonly MdxFrameItemVisualArchetype[];
+}
+
+// @public (undocumented)
+export const mdxFrameItemContract: {
+    defaultTone: "neutral";
+    tones: readonly ["neutral", "negative", "positive", "warning"];
+    slots: readonly ["mdx-frame-item-heading", "mdx-frame-item-title", "mdx-frame-item-body"];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export type MdxFrameItemSlot = (typeof mdxFrameItemSlots)[number];
+
+// @public (undocumented)
+export const mdxFrameItemSlots: readonly ["mdx-frame-item-heading", "mdx-frame-item-title", "mdx-frame-item-body"];
+
+// @public (undocumented)
+export type MdxFrameItemTone = (typeof mdxFrameItemTones)[number];
+
+// @public (undocumented)
+export const mdxFrameItemTones: readonly ["neutral", "negative", "positive", "warning"];
+
+// @public (undocumented)
+export type MdxFrameItemVisualArchetype = (typeof mdxFrameItemVisualArchetypes)[number];
+
+// @public (undocumented)
+export const mdxFrameItemVisualArchetypes: readonly [];
+
+// @public (undocumented)
+export interface MdxStatCardContract {
+    // (undocumented)
+    defaultTrend: MdxStatCardTrend;
+    // (undocumented)
+    slots: readonly MdxStatCardSlot[];
+    // (undocumented)
+    trends: readonly MdxStatCardTrend[];
+    // (undocumented)
+    visualArchetypes: readonly MdxStatCardVisualArchetype[];
+}
+
+// @public (undocumented)
+export const mdxStatCardContract: {
+    defaultTrend: "neutral";
+    trends: readonly ["neutral", "up", "down"];
+    slots: readonly ["mdx-stat-card-label", "mdx-stat-card-value", "mdx-stat-card-change"];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export type MdxStatCardSlot = (typeof mdxStatCardSlots)[number];
+
+// @public (undocumented)
+export const mdxStatCardSlots: readonly ["mdx-stat-card-label", "mdx-stat-card-value", "mdx-stat-card-change"];
+
+// @public (undocumented)
+export type MdxStatCardTrend = (typeof mdxStatCardTrends)[number];
+
+// @public (undocumented)
+export const mdxStatCardTrends: readonly ["neutral", "up", "down"];
+
+// @public (undocumented)
+export type MdxStatCardVisualArchetype = (typeof mdxStatCardVisualArchetypes)[number];
+
+// @public (undocumented)
+export const mdxStatCardVisualArchetypes: readonly [];
+
+// @public (undocumented)
 export interface MediaLightboxContract {
     // (undocumented)
     slots: readonly MediaLightboxSlot[];

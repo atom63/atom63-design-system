@@ -29,7 +29,16 @@ function draw(id: string): Promise<Drawn> {
   const codeBlock = el('div', 'code-block', document.createTextNode('b'))
   const pre = el('pre', '', document.createTextNode('c'))
   const lastChild = el('div', 'code-block', document.createTextNode('d'))
-  const body = el('div', 'mdx-frame-item-body', firstChild, paragraph, list, codeBlock, pre, lastChild)
+  const body = el(
+    'div',
+    'mdx-frame-item-body',
+    firstChild,
+    paragraph,
+    list,
+    codeBlock,
+    pre,
+    lastChild
+  )
   const inner = el('div', 'mdx-frame-item-inner', heading, body)
   const root = el('div', `mdx-frame-item mdx-frame-item-${tone}`, inner)
   host.replaceChildren(root)
