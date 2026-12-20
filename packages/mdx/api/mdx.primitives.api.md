@@ -81,7 +81,7 @@ export function getRevealMotionProps(reduced: boolean, delay?: number): {
         margin: string;
     };
     transition: {
-        duration: 0.3;
+        duration: 0.25;
         ease: readonly [0.2, 0, 0, 1];
         delay: number;
     };
@@ -106,7 +106,7 @@ export function getStaggerVariants(reduced: boolean): {
             opacity: number;
             y: number;
             transition: {
-                duration: 0.3;
+                duration: 0.25;
                 ease: readonly [0.2, 0, 0, 1];
             };
         };
@@ -232,8 +232,8 @@ export type MdxFrameWidth = 'column' | 'wide' | 'bleed';
 // @public
 export const motionDurations: {
     readonly fast: 0.15;
-    readonly base: 0.3;
-    readonly slow: 0.6;
+    readonly base: 0.25;
+    readonly slow: 0.5;
 };
 
 // @public (undocumented)

@@ -1,6 +1,6 @@
 {
   "$schema": "../schema/component-motion.schema.json",
-  "description": "The springs and tweens components run in JavaScript (Motion), where a CSS custom property cannot reach. Values a motion token already holds are referenced as that token. `pnpm generate:design` prints each component's entries as its own module, src/\u2026/component-motion/<component>.generated.ts, so a component's motion ships in that component's chunk; the curves code reads by name go to curves.generated.ts.",
+  "description": "The springs and tweens components run in JavaScript (Motion), where a CSS custom property cannot reach. Values a motion token already holds are referenced as that token. `pnpm generate:design` prints each component's entries as its own module, src/…/component-motion/<component>.generated.ts, so a component's motion ships in that component's chunk; the curves code reads by name go to curves.generated.ts.",
   "curves": {
     "outQuad": {
       "points": [0.25, 0.46, 0.45, 0.94],
@@ -325,6 +325,56 @@
             },
             "ease": {
               "curve": "compareHandle"
+            }
+          }
+        }
+      }
+    },
+    "mdx-motion": {
+      "package": "mdx",
+      "description": "The motion scale @atom63/mdx exports as motionDurations and motionEasings, read by Reveal, Stagger, ScrollStage and the Mermaid line draw. Every step is a motion token, so prose motion keeps the system timing and goes to zero under reduced motion like any other token-driven transition.",
+      "motion": {
+        "fast": {
+          "description": "A small change that should register without drawing the eye.",
+          "tween": {
+            "duration": {
+              "token": "a63.motion.duration.fast"
+            },
+            "ease": {
+              "token": "a63.motion.ease.standard"
+            }
+          }
+        },
+        "base": {
+          "description": "A block or a staggered item revealing as it scrolls in, and a scroll stage swapping its step.",
+          "tween": {
+            "duration": {
+              "token": "a63.motion.duration.normal"
+            },
+            "ease": {
+              "token": "a63.motion.ease.standard"
+            }
+          }
+        },
+        "slow": {
+          "description": "A line drawing itself in, such as a Mermaid diagram edge.",
+          "tween": {
+            "duration": {
+              "token": "a63.motion.duration.slow"
+            },
+            "ease": {
+              "token": "a63.motion.ease.standard"
+            }
+          }
+        },
+        "emphasized": {
+          "description": "An entrance that should lead the eye: the system emphasized curve on the base duration.",
+          "tween": {
+            "duration": {
+              "token": "a63.motion.duration.normal"
+            },
+            "ease": {
+              "token": "a63.motion.ease.emphasized"
             }
           }
         }

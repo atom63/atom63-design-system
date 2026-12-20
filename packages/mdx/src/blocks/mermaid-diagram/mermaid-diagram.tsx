@@ -7,7 +7,6 @@ import type { PointerEvent, ReactNode } from 'react'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { MdxFrameChrome, MdxFrameHeader, MdxFramePanel } from '../../foundations/frame/framed-block'
 import { mdxStyles } from '../../mdx-styles'
-import { motionDurations } from '../../primitives/motion-tokens'
 import { useMdxReducedMotion } from '../../primitives/use-reduced-motion'
 
 export type MermaidDiagramLabels = {
@@ -51,7 +50,6 @@ export interface MermaidDiagramProps {
  * paths are skipped so this never throws off the render path.
  */
 function drawInPaths(svg: SVGSVGElement): void {
-  const durationMs = motionDurations.slow * 1000
   for (const path of svg.querySelectorAll('path')) {
     const total = path.getTotalLength?.()
     if (!total || Number.isNaN(total)) {
@@ -62,7 +60,8 @@ function drawInPaths(svg: SVGSVGElement): void {
     path.style.strokeDashoffset = String(total)
     // Force layout so the starting offset is committed before we transition.
     void path.getBoundingClientRect()
-    path.style.transition = `stroke-dashoffset ${durationMs}ms var(--mdx-ease-standard, ease-out)`
+    path.style.transition =
+      'stroke-dashoffset var(--a63-motion-duration-slow) var(--a63-motion-ease-standard)'
     path.style.strokeDashoffset = '0'
   }
 }

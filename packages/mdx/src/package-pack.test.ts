@@ -1,3 +1,4 @@
+/// <reference types="node" />
 import { execFile } from 'node:child_process'
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'

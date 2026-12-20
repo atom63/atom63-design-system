@@ -1,5 +1,4 @@
 {
-  "hand-written-stylesheet | packages/mdx/src/primitives/motion-tokens.css | stylesheet": 1,
   "hand-written-stylesheet | packages/mdx/src/styles/base.css | stylesheet": 1,
   "inline-look | packages/mdx/src/mdx-source-editor.tsx | fontFamily: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace": 1,
   "inline-look | packages/mdx/src/mdx-source-editor.tsx | fontSize: 12": 1,
