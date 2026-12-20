@@ -116,6 +116,9 @@ describe('mdxStyles', () => {
     // the MDX prose: base and relaxed, the list items in the callout's own colour.
     const rule = (part: string) => calloutRecipe.rules.find(r => r.part === part)?.properties
     expect(rule('paragraph')).toMatchObject({ 'line-height': 1.625 })
-    expect(rule('list-item')).toMatchObject({ 'line-height': 1.625, color: { keyword: 'currentColor' } })
+    expect(rule('list-item')).toMatchObject({
+      'line-height': 1.625,
+      color: { keyword: 'currentColor' },
+    })
   })
 })

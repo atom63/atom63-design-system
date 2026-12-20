@@ -4753,11 +4753,29 @@ export type MdxExampleVisualArchetype = (typeof mdxExampleVisualArchetypes)[numb
 export const mdxExampleVisualArchetypes: readonly [];
 
 // @public (undocumented)
+export interface MdxFrameContract {
+    // (undocumented)
+    slots: readonly MdxFrameSlot[];
+    // (undocumented)
+    visualArchetypes: readonly MdxFrameVisualArchetype[];
+}
+
+// @public (undocumented)
+export const mdxFrameContract: {
+    slots: readonly [];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
 export interface MdxFrameItemContract {
     // (undocumented)
     defaultTone: MdxFrameItemTone;
     // (undocumented)
     slots: readonly MdxFrameItemSlot[];
+    // Warning: (ae-forgotten-export) The symbol "MdxFrameItemState" needs to be exported by the entry point index.d.ts
+    //
+    // (undocumented)
+    states: readonly MdxFrameItemState[];
     // (undocumented)
     tones: readonly MdxFrameItemTone[];
     // (undocumented)
@@ -4768,6 +4786,7 @@ export interface MdxFrameItemContract {
 export const mdxFrameItemContract: {
     defaultTone: "neutral";
     tones: readonly ["neutral", "negative", "positive", "warning"];
+    states: readonly ["hover", "rest"];
     slots: readonly ["mdx-frame-item-heading", "mdx-frame-item-title", "mdx-frame-item-body"];
     visualArchetypes: readonly [];
 };
@@ -4789,6 +4808,18 @@ export type MdxFrameItemVisualArchetype = (typeof mdxFrameItemVisualArchetypes)[
 
 // @public (undocumented)
 export const mdxFrameItemVisualArchetypes: readonly [];
+
+// @public (undocumented)
+export type MdxFrameSlot = (typeof mdxFrameSlots)[number];
+
+// @public (undocumented)
+export const mdxFrameSlots: readonly [];
+
+// @public (undocumented)
+export type MdxFrameVisualArchetype = (typeof mdxFrameVisualArchetypes)[number];
+
+// @public (undocumented)
+export const mdxFrameVisualArchetypes: readonly [];
 
 // @public (undocumented)
 export interface MdxImageCompareContract {
