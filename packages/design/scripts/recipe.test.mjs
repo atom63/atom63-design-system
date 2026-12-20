@@ -81,6 +81,19 @@ test('the cell table carries the tokens each viewport step changes, for its cell
   assert.equal(cellTable('button').viewports, undefined)
 })
 
+test('an axis value that sets a system environment computes its cells in that environment', () => {
+  // WidgetStateFeedback's compact density is the system's compact density on its root, so its
+  // spacing tokens shrink there: the cells and the table's environment block both say so.
+  const table = cellTable('widget-state-feedback')
+  const { attributes, tokens } = table.environments['density=compact']
+  assert.deepEqual(attributes, { 'data-a63-density': 'compact' })
+  const space = '--a63-space-2'
+  assert.ok(space in tokens)
+  assert.notEqual(tokens[space], table.tokens[space])
+  assert.equal(table.cells['compact/loading/rest'].root['property:gap'], tokens[space])
+  assert.equal(cellTable('button').environments, undefined)
+})
+
 test('any axis a rule names counts, not only the four Button has', () => {
   const vertical = { orientation: 'vertical', states: ['rest'] }
   assert.ok(applies({ when: { orientation: 'vertical' } }, vertical))

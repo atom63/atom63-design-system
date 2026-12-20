@@ -55,6 +55,12 @@ export function cellsOf(name) {
   const cells = new Map()
   const add = (axes, asked) => {
     const cell = { ...base, ...axes, states: holding(asked, spec) }
+    // An axis value the root also carries as a system environment (compact density).
+    const environment = Object.assign(
+      {},
+      ...Object.entries(recipe.axisEnvironments ?? {}).map(([axis, values]) => values[cell[axis]])
+    )
+    if (Object.keys(environment).length) cell.environment = environment
     const id = [
       ...recipe.axes.map(axis => cell[axis] ?? '-'),
       [...cell.states].sort().join('+'),
@@ -152,16 +158,19 @@ export function cellTable(name, all = cellLooks()) {
   const parts = [...new Set(recipe.rules.map(rule => rule.part ?? 'root'))]
   const cells = cellsOf(name)
   const nativeOnly = nativeProperties()
-  // A cell at a viewport step reads the tokens as they are at that width (the type scale grows).
-  const looksAt = new Map([['', all]])
-  const atViewports = (viewports = []) => {
-    const key = viewports.join(' ')
+  // A cell at a viewport step reads the tokens as they are at that width (the type scale grows),
+  // and a cell whose root carries a system environment (compact density) as they are in it.
+  const keyOf = (viewports = [], environment = {}) =>
+    `${viewports.join(' ')}|${JSON.stringify(environment)}`
+  const looksAt = new Map([[keyOf(), all]])
+  const atViewports = (viewports = [], environment = {}) => {
+    const key = keyOf(viewports, environment)
     if (!looksAt.has(key)) {
       const media = viewportSteps.filter(step => viewports.includes(step.id)).map(s => s.media)
       const ids = all.map(look => look.id)
       looksAt.set(
         key,
-        lookWinners(media).filter(look => ids.includes(look.id))
+        lookWinners(media, environment).filter(look => ids.includes(look.id))
       )
     }
     return looksAt.get(key)
@@ -179,20 +188,23 @@ export function cellTable(name, all = cellLooks()) {
       }
     })
   const resolvers = new Map()
-  const tokensAt = (viewports = []) => {
-    const key = viewports.join(' ')
-    if (!resolvers.has(key)) resolvers.set(key, resolversOf(atViewports(viewports)))
+  const tokensAt = (viewports = [], environment = {}) => {
+    const key = keyOf(viewports, environment)
+    if (!resolvers.has(key)) resolvers.set(key, resolversOf(atViewports(viewports, environment)))
     return resolvers.get(key)
   }
   const tokensOf = tokensAt()
   const unevaluable = {}
   const table = {}
   for (const [id, cell] of cells) {
-    const perLook = tokensAt(cell.viewports).map(token => {
+    // A part drawn in a portal, outside the root, is outside the environment the root carries.
+    const outside = tokensAt(cell.viewports)
+    const perLook = tokensAt(cell.viewports, cell.environment).map((token, look) => {
       const rootValues = values(recipe, cell, 'root', token)
       const byPart = { root: rootValues }
       for (const part of parts.filter(p => p !== 'root')) {
-        const own = values(recipe, cell, part, token, rootValues.slots)
+        const portalled = (recipe.portalParts ?? []).includes(part)
+        const own = values(recipe, cell, part, portalled ? outside[look] : token, rootValues.slots)
         const declared = new Set(
           recipe.rules
             .filter(r => (r.part ?? 'root') === part)
@@ -304,10 +316,25 @@ export function cellTable(name, all = cellLooks()) {
     }
     if (Object.keys(changed).length) viewports[step] = changed
   }
+  // The same tokens in each environment an axis value sets on the root (`density=compact`),
+  // where they differ from the base: a renderer reads these over `tokens` for those cells.
+  const environments = {}
+  for (const [axis, values] of Object.entries(recipe.axisEnvironments ?? {}))
+    for (const [value, environment] of Object.entries(values)) {
+      const at = tokensAt([], environment)
+      const changed = {}
+      for (const token of Object.keys(tokens)) {
+        const { value: inIt, error } = tokenValues(at, token)
+        if (error !== undefined) unevaluable[`token ${token}@${axis}=${value}`] ??= error
+        else if (JSON.stringify(inIt) !== JSON.stringify(tokens[token])) changed[token] = inIt
+      }
+      environments[`${axis}=${value}`] = { attributes: environment, tokens: changed }
+    }
   return {
     looks: all.map(look => look.id),
     tokens,
     ...(Object.keys(viewports).length ? { viewports } : {}),
+    ...(Object.keys(environments).length ? { environments } : {}),
     base: baseId,
     cells: table,
     unevaluable: Object.fromEntries(Object.entries(unevaluable).sort()),
@@ -352,7 +379,25 @@ ${Object.entries(table.viewports)
   },
 `
     : ''
-}  "base": ${JSON.stringify(table.base)},
+}${
+    table.environments
+      ? `  "environments": {
+${Object.entries(table.environments)
+  .map(
+    ([key, { attributes, tokens }]) =>
+      `    ${JSON.stringify(key)}: {\n      "attributes": ${JSON.stringify(attributes)},\n      "tokens": {${
+        Object.keys(tokens).length
+          ? `\n${Object.entries(tokens)
+              .map(entry => line('        ', entry))
+              .join(',\n')}\n      }`
+          : '}'
+      }\n    }`
+  )
+  .join(',\n')}
+  },
+`
+      : ''
+  }  "base": ${JSON.stringify(table.base)},
   "cells": {
 ${cells}
   },
