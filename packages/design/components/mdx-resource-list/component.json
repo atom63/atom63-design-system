@@ -14,7 +14,7 @@
       "presence": "always"
     },
     "frame": {
-      "role": "The frame, with its edge and shadow.",
+      "role": "The frame: Frame's own tray and resting shadow, as on every framed block.",
       "presence": "always"
     },
     "panel": {
@@ -42,7 +42,7 @@
       "presence": "optional"
     },
     "favicon-fallback": {
-      "role": "The tile shown when there is no favicon.",
+      "role": "The tile shown when there is no favicon or it fails to load.",
       "presence": "optional"
     },
     "text": {
@@ -91,7 +91,7 @@
       "outcomes": [
         "renders-nothing-empty",
         "links-in-new-tab",
-        "hides-broken-favicon",
+        "replaces-broken-favicon",
         "falls-back",
         "accessible"
       ]
@@ -120,14 +120,14 @@
         }
       ]
     },
-    "hides-broken-favicon": {
+    "replaces-broken-favicon": {
       "kind": "shared",
-      "description": "A favicon that fails to load is hidden.",
+      "description": "A favicon that fails to load gives its place to the fallback tile, so the text keeps its column.",
       "tests": [
         {
           "renderer": "react",
           "file": "packages/mdx/src/blocks/resource-list/resource-list.test.tsx",
-          "name": "hides a favicon that fails to load"
+          "name": "swaps a favicon that fails to load for the fallback tile, so the text keeps its column"
         }
       ]
     },

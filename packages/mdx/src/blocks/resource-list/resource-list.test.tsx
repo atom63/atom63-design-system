@@ -27,13 +27,19 @@ describe('ResourceList', () => {
     expect(screen.getByText('developer.mozilla.org')).toBeInTheDocument()
   })
 
-  it('hides a favicon that fails to load', () => {
+  it('swaps a favicon that fails to load for the fallback tile, so the text keeps its column', () => {
     const { container } = render(<ResourceList items={[items[1] as (typeof items)[number]]} />)
 
     const favicon = container.querySelector('img') as HTMLImageElement
     expect(favicon).toHaveAttribute('alt', '')
     fireEvent.error(favicon)
-    expect(favicon.style.display).toBe('none')
+
+    const row = screen.getByRole('link', { name: /MDN/ })
+    expect(row.querySelector('img')).toBeNull()
+    // The row is a two-column grid: the tile first, the text second, whatever the favicon did.
+    expect(row.children).toHaveLength(2)
+    expect(row.children[0]).toHaveClass('mdx-resource-favicon-fallback')
+    expect(row.children[1]).toHaveClass('mdx-resource-text')
   })
 
   it('falls back to a placeholder and the raw text when the url does not parse', () => {
