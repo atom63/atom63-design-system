@@ -410,6 +410,11 @@
     "when": "Use it for a model built in layers that a reader compares facet by facet; for an ordered process, use Steps, and for dates, use Timeline.",
     "related": ["mdx-steps", "mdx-timeline", "frame"]
   },
+  "mdx-layout": {
+    "summary": "The MDX layout primitives (Stack, Grid, StatGrid, Bleed and Aside) arrange blocks inside an article. Stack and Grid space their children by a small, medium or large gap; StatGrid sets stat cards in one to three columns by its own width; Bleed breaks a block out to the full viewport width; Aside sets a small secondary note in the margin on a wide page.",
+    "when": "Use them to arrange blocks in MDX; for a framed group with a title, use a Frame, and for a figure, use FigureBlock.",
+    "related": ["mdx-stat-card", "mdx-media", "frame"]
+  },
   "mdx-media": {
     "summary": "The MDX media foundation draws what FigureBlock, VideoBlock and MDX images share: a frame rounded at the xl radius inside a subtle hairline, the picture rounded to match, the aside under the caption, and the lightbox trigger whose zoom badge rides an on-media plate in the corner of the picture.",
     "when": "It is not used on its own: use FigureBlock for a picture, VideoBlock for a video, and a Markdown image for a picture in the prose; each draws from it.",

@@ -4899,6 +4899,53 @@ export type MdxLayerStackVisualArchetype = (typeof mdxLayerStackVisualArchetypes
 export const mdxLayerStackVisualArchetypes: readonly [];
 
 // @public (undocumented)
+export interface MdxLayoutContract {
+    // (undocumented)
+    defaultGap: MdxLayoutGap;
+    // (undocumented)
+    gaps: readonly MdxLayoutGap[];
+    // (undocumented)
+    slots: readonly MdxLayoutSlot[];
+    // (undocumented)
+    states: readonly MdxLayoutState[];
+    // (undocumented)
+    visualArchetypes: readonly MdxLayoutVisualArchetype[];
+}
+
+// @public (undocumented)
+export const mdxLayoutContract: {
+    defaultGap: "md";
+    gaps: readonly ["sm", "md", "lg"];
+    states: readonly ["rest"];
+    slots: readonly ["mdx-layout"];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export type MdxLayoutGap = (typeof mdxLayoutGaps)[number];
+
+// @public (undocumented)
+export const mdxLayoutGaps: readonly ["sm", "md", "lg"];
+
+// @public (undocumented)
+export type MdxLayoutSlot = (typeof mdxLayoutSlots)[number];
+
+// @public (undocumented)
+export const mdxLayoutSlots: readonly ["mdx-layout"];
+
+// @public (undocumented)
+export type MdxLayoutState = (typeof mdxLayoutStates)[number];
+
+// @public (undocumented)
+export const mdxLayoutStates: readonly ["rest"];
+
+// @public (undocumented)
+export type MdxLayoutVisualArchetype = (typeof mdxLayoutVisualArchetypes)[number];
+
+// @public (undocumented)
+export const mdxLayoutVisualArchetypes: readonly [];
+
+// @public (undocumented)
 export interface MdxMediaContract {
     // (undocumented)
     slots: readonly MdxMediaSlot[];

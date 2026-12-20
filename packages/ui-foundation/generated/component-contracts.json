@@ -2734,6 +2734,17 @@
       "tokenSlots": [],
       "visualArchetypes": []
     },
+    "mdx-layout": {
+      "source": "packages/ui-foundation/contracts/components/mdx-layout.json",
+      "exportName": "mdxLayoutContract",
+      "maturity": "stable",
+      "description": "The MDX layout primitives: Stack and Grid gaps, the StatGrid columns, Bleed and the margin Aside.",
+      "axes": [{ "name": "gaps", "values": ["sm", "md", "lg"], "default": "md" }],
+      "slots": ["mdx-layout"],
+      "states": ["rest"],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
     "mdx-media-placeholder": {
       "source": "packages/ui-foundation/contracts/components/mdx-media-placeholder.json",
       "exportName": "mdxMediaPlaceholderContract",

@@ -1,6 +1,6 @@
 import { clsx } from 'clsx'
 import type { ReactNode } from 'react'
-import { gapClass, type LayoutGap } from '../layout-tokens'
+import { gappedClass, type LayoutGap } from '../layout-tokens'
 
 export type StackProps = {
   children: ReactNode
@@ -10,7 +10,12 @@ export type StackProps = {
 
 export function Stack({ children, className, gap = 'md' }: StackProps) {
   return (
-    <div data-stack-gap={gap} className={clsx('flex flex-col', gapClass[gap], className)}>
+    <div
+      className={clsx('flex flex-col', gappedClass, className)}
+      data-gap={gap}
+      data-slot="mdx-layout"
+      data-stack-gap={gap}
+    >
       {children}
     </div>
   )

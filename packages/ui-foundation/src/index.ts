@@ -2227,3 +2227,17 @@ export type {
   MdxEditorState,
   MdxEditorVisualArchetype,
 } from './components/mdx-editor'
+export {
+  mdxLayoutContract,
+  mdxLayoutGaps,
+  mdxLayoutSlots,
+  mdxLayoutStates,
+  mdxLayoutVisualArchetypes,
+} from './components/mdx-layout'
+export type {
+  MdxLayoutContract,
+  MdxLayoutGap,
+  MdxLayoutSlot,
+  MdxLayoutState,
+  MdxLayoutVisualArchetype,
+} from './components/mdx-layout'
