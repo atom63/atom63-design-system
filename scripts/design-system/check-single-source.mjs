@@ -1,7 +1,9 @@
 /**
  * The single-source gate: every design value comes from packages/design (ADR 0010). See
- * lib/single-source.mjs for the four rules (`token-definition`, `hand-written-stylesheet`,
- * `effect-literal`, `motion-literal`).
+ * lib/single-source.mjs for the six rules (`token-definition`, `hand-written-stylesheet`,
+ * `effect-literal`, `motion-literal`, and `utility-look` and `inline-look`: a look a component
+ * module writes as Tailwind utilities or as a literal in an inline style, so no renderer but the
+ * web can draw it).
  *
  * What the gate does not repeat: `pnpm check:generated` proves every generated file (token copies,
  * contracts, recipe stylesheets, theme registry, cells) matches its source and that no copy is
@@ -26,9 +28,11 @@ import { stylesSrcDir, tokenSourceKeys } from '../../packages/design/scripts/tok
 import {
   effectLiterals,
   hasOwnRules,
+  inlineLooks,
   isGeneratedText,
   motionLiterals,
   tokenDefinitions,
+  utilityLooks,
 } from './lib/single-source.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
@@ -81,6 +85,8 @@ for (const file of tracked) {
       violations.push({ file, rule: 'hand-written-stylesheet', match: 'stylesheet', line: 1 })
   } else if (inComponents) {
     for (const found of motionLiterals(text)) violations.push({ file, ...found })
+    for (const found of utilityLooks(text)) violations.push({ file, ...found })
+    for (const found of inlineLooks(text)) violations.push({ file, ...found })
   }
 }
 
@@ -115,6 +121,10 @@ const HINTS = {
     'write the look as packages/design/components/<name>/recipe.json with a <name>.binding.json and <name>.native.css (`pnpm ds:new` scaffolds them), then `pnpm generate:design`',
   'effect-literal':
     'read the filter from a token (--a63-scrim-backdrop, --a63-glass-backdrop, --a63-on-media-shadow, the --blur-* scale); a missing value goes into packages/design/tokens',
+  'utility-look':
+    "draw the look from the component's recipe (a part rule in packages/design/components/<name>/recipe.json, or the class of a component that already draws it) instead of Tailwind utilities in the component; layout keywords (flex, w-full, inset-0) are fine",
+  'inline-look':
+    'move the value into the recipe; keep `style` for values read at run time (a measured size, a prop published as a custom property)',
   'motion-literal':
     'read MOTION_SPRING, MOTION_TRANSITION, MOTION_DURATION_MS or MOTION_EASE from @atom63/styles/motion; a missing value goes into packages/design/tokens/motion',
 }

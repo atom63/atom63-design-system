@@ -137,6 +137,14 @@ nowhere else (ADR 0010). It fails on four kinds of hand-written value:
   in a component package's TypeScript. Read `MOTION_SPRING`, `MOTION_TRANSITION`,
   `MOTION_DURATION_MS` or `MOTION_EASE` from `@atom63/styles/motion`; a missing value goes into
   `packages/design/tokens/motion`.
+- `utility-look`: a Tailwind utility that draws a look (a colour, a step of the space, size, type,
+  radius, shadow, opacity, layer or motion scale, or an arbitrary value) in a component module's
+  `className`, `cn()` / `cva()` call or `*Class` constant. The look belongs in the component's
+  recipe, where every renderer can read it; a native renderer cannot draw `p-4`. Layout keywords
+  that hold no design value (`flex`, `w-full`, `inset-0`, `text-start`, `opacity-0`) pass.
+- `inline-look`: a design property (`padding`, `color`, `borderRadius`, `fontSize`, …) given a
+  literal in an inline `style={{ … }}`. Keep `style` for values read at run time (a measured size,
+  a prop published as a custom property); move a fixed value into the recipe.
 
 Findings that predate the gate are listed in `docs/design-system/audits/single-source-baseline.json`
 and may only shrink: a migration runs `pnpm check:single-source --write` and commits the smaller
