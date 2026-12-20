@@ -56,7 +56,8 @@
   },
   "files": [
     "dist",
-    "src/**/*.css"
+    "src/**/*.css",
+    "!src/**/*.native.css"
   ],
   "scripts": {
     "build": "tsup",

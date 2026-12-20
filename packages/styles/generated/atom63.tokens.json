@@ -66,7 +66,7 @@
   ],
   "summary": {
     "sourceFiles": 61,
-    "declarations": 2905,
+    "declarations": 2909,
     "uniqueCssVariables": 1428,
     "publicCssVariables": 219
   },
@@ -20443,6 +20443,19 @@
       "cssVar": "--a63-track-knob-radius",
       "type": "radius",
       "value": "var(--a63-control-radius)",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "source": "packages/design/tokens/themes/retro/theme.resolver.json#/sets/04-data-a63-theme-retro-radius-scope",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-control-radius"],
+      "scope": "[data-a63-theme='retro'] [data-a63-radius]:not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * )"
+    },
+    {
+      "name": "a63-track-knob-radius",
+      "cssVar": "--a63-track-knob-radius",
+      "type": "radius",
+      "value": "var(--a63-control-radius)",
       "sourceFile": "packages/styles/src/themes/terminal.css",
       "source": "packages/design/tokens/themes/terminal/theme.resolver.json#/sets/01-data-a63-theme-terminal",
       "layer": "theme",
@@ -20450,6 +20463,19 @@
       "tier": "internal",
       "aliases": ["--a63-control-radius"],
       "scope": "[data-a63-theme='terminal']"
+    },
+    {
+      "name": "a63-track-knob-radius",
+      "cssVar": "--a63-track-knob-radius",
+      "type": "radius",
+      "value": "var(--a63-control-radius)",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "source": "packages/design/tokens/themes/terminal/theme.resolver.json#/sets/04-data-a63-theme-terminal-radius-scope",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-control-radius"],
+      "scope": "[data-a63-theme='terminal'] [data-a63-radius]:not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * )"
     },
     {
       "name": "a63-track-knob-radius",
@@ -20495,6 +20521,19 @@
       "cssVar": "--a63-track-rail-radius",
       "type": "radius",
       "value": "var(--a63-control-radius)",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "source": "packages/design/tokens/themes/retro/theme.resolver.json#/sets/04-data-a63-theme-retro-radius-scope",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-control-radius"],
+      "scope": "[data-a63-theme='retro'] [data-a63-radius]:not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * )"
+    },
+    {
+      "name": "a63-track-rail-radius",
+      "cssVar": "--a63-track-rail-radius",
+      "type": "radius",
+      "value": "var(--a63-control-radius)",
       "sourceFile": "packages/styles/src/themes/terminal.css",
       "source": "packages/design/tokens/themes/terminal/theme.resolver.json#/sets/01-data-a63-theme-terminal",
       "layer": "theme",
@@ -20502,6 +20541,19 @@
       "tier": "internal",
       "aliases": ["--a63-control-radius"],
       "scope": "[data-a63-theme='terminal']"
+    },
+    {
+      "name": "a63-track-rail-radius",
+      "cssVar": "--a63-track-rail-radius",
+      "type": "radius",
+      "value": "var(--a63-control-radius)",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "source": "packages/design/tokens/themes/terminal/theme.resolver.json#/sets/04-data-a63-theme-terminal-radius-scope",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-control-radius"],
+      "scope": "[data-a63-theme='terminal'] [data-a63-radius]:not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * )"
     },
     {
       "name": "a63-track-rail-radius",

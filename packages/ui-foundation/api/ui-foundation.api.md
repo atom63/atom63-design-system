@@ -1853,6 +1853,32 @@ export type CollapsibleVisualArchetype = (typeof collapsibleVisualArchetypes)[nu
 export const collapsibleVisualArchetypes: readonly ["trigger"];
 
 // @public (undocumented)
+export interface ColorSliderContract {
+    // (undocumented)
+    slots: readonly ColorSliderSlot[];
+    // (undocumented)
+    visualArchetypes: readonly ColorSliderVisualArchetype[];
+}
+
+// @public (undocumented)
+export const colorSliderContract: {
+    slots: readonly ["color-slider"];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export type ColorSliderSlot = (typeof colorSliderSlots)[number];
+
+// @public (undocumented)
+export const colorSliderSlots: readonly ["color-slider"];
+
+// @public (undocumented)
+export type ColorSliderVisualArchetype = (typeof colorSliderVisualArchetypes)[number];
+
+// @public (undocumented)
+export const colorSliderVisualArchetypes: readonly [];
+
+// @public (undocumented)
 export interface ComboboxContract {
     // (undocumented)
     defaultSize: ComboboxSize;
@@ -3581,6 +3607,32 @@ export type IconTheme = (typeof iconThemes)[number];
 export const iconThemes: readonly ["realistic", "color", "neutral", "primary"];
 
 // @public (undocumented)
+export interface ImageContract {
+    // (undocumented)
+    slots: readonly ImageSlot[];
+    // (undocumented)
+    visualArchetypes: readonly ImageVisualArchetype[];
+}
+
+// @public (undocumented)
+export const imageContract: {
+    slots: readonly ["image"];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export type ImageSlot = (typeof imageSlots)[number];
+
+// @public (undocumented)
+export const imageSlots: readonly ["image"];
+
+// @public (undocumented)
+export type ImageVisualArchetype = (typeof imageVisualArchetypes)[number];
+
+// @public (undocumented)
+export const imageVisualArchetypes: readonly [];
+
+// @public (undocumented)
 export interface InformBannerContract {
     // (undocumented)
     defaultSeverity: InformBannerSeverity;
@@ -4343,6 +4395,41 @@ export const marqueeStates: readonly ["running", "paused", "hover-paused", "redu
 
 // @public (undocumented)
 export const marqueeVisualArchetypes: readonly [];
+
+// @public (undocumented)
+export interface MediaLightboxContract {
+    // (undocumented)
+    slots: readonly MediaLightboxSlot[];
+    // (undocumented)
+    states: readonly MediaLightboxState[];
+    // (undocumented)
+    visualArchetypes: readonly MediaLightboxVisualArchetype[];
+}
+
+// @public (undocumented)
+export const mediaLightboxContract: {
+    slots: readonly ["media-lightbox", "media-lightbox-toolbar", "media-lightbox-actions"];
+    states: readonly ["rest", "hover", "paging"];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export type MediaLightboxSlot = (typeof mediaLightboxSlots)[number];
+
+// @public (undocumented)
+export const mediaLightboxSlots: readonly ["media-lightbox", "media-lightbox-toolbar", "media-lightbox-actions"];
+
+// @public (undocumented)
+export type MediaLightboxState = (typeof mediaLightboxStates)[number];
+
+// @public (undocumented)
+export const mediaLightboxStates: readonly ["rest", "hover", "paging"];
+
+// @public (undocumented)
+export type MediaLightboxVisualArchetype = (typeof mediaLightboxVisualArchetypes)[number];
+
+// @public (undocumented)
+export const mediaLightboxVisualArchetypes: readonly [];
 
 // @public (undocumented)
 export interface MediaTileContract {
@@ -7262,7 +7349,7 @@ export const themeRegistry: readonly [{
     }, {
         readonly lever: "corner";
         readonly note: "Boxy controls, at the small radius.";
-        readonly tokens: 1;
+        readonly tokens: 3;
     }, {
         readonly lever: "focus";
         readonly note: "A 2px focus ring.";
@@ -7306,7 +7393,7 @@ export const themeRegistry: readonly [{
     }, {
         readonly lever: "corner";
         readonly note: "Squarer controls, at the small radius.";
-        readonly tokens: 1;
+        readonly tokens: 3;
     }];
 }];
 
@@ -7699,6 +7786,23 @@ export interface UIEnvironment {
     // (undocumented)
     theme: Theme;
 }
+
+// @public (undocumented)
+export interface UiProviderContract {
+    // (undocumented)
+    visualArchetypes: readonly UiProviderVisualArchetype[];
+}
+
+// @public (undocumented)
+export const uiProviderContract: {
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export type UiProviderVisualArchetype = (typeof uiProviderVisualArchetypes)[number];
+
+// @public (undocumented)
+export const uiProviderVisualArchetypes: readonly [];
 
 // @public (undocumented)
 export interface VisualArchetype {
