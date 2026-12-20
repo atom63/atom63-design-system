@@ -1,0 +1,111 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "mdx-sequence",
+  "intent": "Lay out ordered items down a spine, each a marker beside a title and its text.",
+  "composes": "frame",
+  "usage": {
+    "summary": "MdxSequence is the ordered list Steps and Timeline share: a spine runs from each item marker down to the next, beside a title and its text.",
+    "when": "It is internal to the MDX blocks that set items in order (Steps, Timeline). Use those blocks.",
+    "related": ["frame", "mdx-steps", "mdx-timeline"]
+  },
+  "anatomy": {
+    "root": {
+      "role": "The ordered list, a query container its items lay out by.",
+      "presence": "always"
+    },
+    "marker": {
+      "role": "The column that holds an item marker over its spine.",
+      "presence": "always"
+    },
+    "spine": {
+      "role": "The line from an item marker down to the next item.",
+      "presence": "always"
+    },
+    "last-spine": {
+      "role": "The spine of the last item, not drawn.",
+      "presence": "always"
+    },
+    "body": {
+      "role": "The title and text of an item.",
+      "presence": "always"
+    },
+    "last-body": {
+      "role": "The body of the last item.",
+      "presence": "always"
+    },
+    "title": {
+      "role": "The item title.",
+      "presence": "always"
+    },
+    "text": {
+      "role": "The item content.",
+      "presence": "always"
+    },
+    "text-first-child": {
+      "role": "The first child of the content.",
+      "presence": "optional"
+    },
+    "text-last-child": {
+      "role": "The last child of the content.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["rest"],
+    "values": {
+      "rest": {
+        "description": "The sequence at rest.",
+        "drawn": "base",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "show": {
+      "description": "It shows its items in order, as an ordered list.",
+      "states": ["rest"],
+      "outcomes": ["is-an-ordered-list", "shows-titles-and-content"]
+    }
+  },
+  "outcomes": {
+    "is-an-ordered-list": {
+      "kind": "shared",
+      "description": "The items are an ordered list.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/mdx/src/blocks/steps/steps.test.tsx",
+          "name": "renders as an ordered list for accessibility"
+        }
+      ]
+    },
+    "shows-titles-and-content": {
+      "kind": "shared",
+      "description": "Each item shows its title and its content.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/mdx/src/blocks/timeline/timeline.test.tsx",
+          "name": "renders each item date, title, and content"
+        }
+      ]
+    }
+  },
+  "motion": "none",
+  "contract": {
+    "maturity": "stable",
+    "description": "An MDX sequence: ordered items down a spine, each a marker beside a title and its text.",
+    "lists": {
+      "slots": ["mdx-sequence-title", "mdx-sequence-text", "mdx-sequence-spine"],
+      "visualArchetypes": []
+    },
+    "contract": {
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
+    }
+  }
+}

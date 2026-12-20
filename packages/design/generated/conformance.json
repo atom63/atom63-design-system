@@ -2094,6 +2094,33 @@
         }
       }
     },
+    "mdx-sequence": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "composes": "frame",
+          "check": "packages/styles/src/recipe-cells/mdx-sequence.browser.test.ts › MdxSequence golden cells match Chromium"
+        },
+        "outcomes": {
+          "is-an-ordered-list": "tested",
+          "shows-titles-and-content": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing",
+          "composes": "frame"
+        },
+        "outcomes": {
+          "is-an-ordered-list": "untested",
+          "shows-titles-and-content": "untested"
+        }
+      }
+    },
     "mdx-stat-card": {
       "react": {
         "role": "product",
@@ -2124,6 +2151,60 @@
           "colours-a-downward-change": "untested",
           "mutes-a-neutral-change": "untested",
           "omits-an-absent-change": "untested"
+        }
+      }
+    },
+    "mdx-steps": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "composes": "mdx-sequence",
+          "check": "packages/styles/src/recipe-cells/mdx-steps.browser.test.ts › MdxSteps golden cells match Chromium"
+        },
+        "outcomes": {
+          "shows-steps": "tested",
+          "numbers-in-order": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing",
+          "composes": "mdx-sequence"
+        },
+        "outcomes": {
+          "shows-steps": "untested",
+          "numbers-in-order": "untested"
+        }
+      }
+    },
+    "mdx-timeline": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "composes": "mdx-sequence",
+          "check": "packages/styles/src/recipe-cells/mdx-timeline.browser.test.ts › MdxTimeline golden cells match Chromium"
+        },
+        "outcomes": {
+          "shows-events": "tested",
+          "marks-each-event": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing",
+          "composes": "mdx-sequence"
+        },
+        "outcomes": {
+          "shows-events": "untested",
+          "marks-each-event": "untested"
         }
       }
     },

@@ -3,7 +3,7 @@ import { Children, cloneElement, isValidElement, type ReactElement, type ReactNo
 import {
   SequenceBlock,
   SequenceBody,
-  SequenceSpine,
+  SequenceMarker,
 } from '../../foundations/sequence/sequence-block'
 
 export type StepsProps = {
@@ -27,16 +27,16 @@ export type StepsStepProps = {
  */
 function StepsStep({ title, children, className, index = 1 }: StepsStepProps) {
   return (
-    <li className={clsx('group relative grid grid-cols-[2.25rem_1fr] gap-4', className)}>
-      <div className="flex flex-col items-center">
+    <li className={clsx('mdx-steps-step', className)}>
+      <SequenceMarker>
         <span
-          className="mdx-steps-number z-10 flex size-8 shrink-0 items-center justify-center rounded-full font-mono text-sm tabular-nums"
+          className="mdx-steps-number"
+          data-slot="mdx-steps-number"
           data-testid="steps-step-number"
         >
           {index}
         </span>
-        <SequenceSpine />
-      </div>
+      </SequenceMarker>
       <SequenceBody title={title}>{children}</SequenceBody>
     </li>
   )
@@ -69,7 +69,7 @@ function Steps({ children, className }: StepsProps) {
     { nodes: [], step: 0 }
   )
 
-  return <SequenceBlock className={className}>{numbered}</SequenceBlock>
+  return <SequenceBlock className={clsx('mdx-steps', className)}>{numbered}</SequenceBlock>
 }
 
 Steps.Step = StepsStep

@@ -450,6 +450,18 @@
         "mdx-compare": {
           "file": "packages/styles/src/recipe-cells/mdx-compare.browser.test.ts",
           "name": "MdxCompare golden cells match Chromium"
+        },
+        "mdx-sequence": {
+          "file": "packages/styles/src/recipe-cells/mdx-sequence.browser.test.ts",
+          "name": "MdxSequence golden cells match Chromium"
+        },
+        "mdx-steps": {
+          "file": "packages/styles/src/recipe-cells/mdx-steps.browser.test.ts",
+          "name": "MdxSteps golden cells match Chromium"
+        },
+        "mdx-timeline": {
+          "file": "packages/styles/src/recipe-cells/mdx-timeline.browser.test.ts",
+          "name": "MdxTimeline golden cells match Chromium"
         }
       },
       "transitions": {

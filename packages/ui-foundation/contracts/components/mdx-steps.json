@@ -1,0 +1,18 @@
+{
+  "$schema": "../schema/component-intent.schema.json",
+  "component": "mdx-steps",
+  "maturity": "stable",
+  "description": "MDX steps: numbered badges down a spine, each beside a title and its content.",
+  "lists": {
+    "slots": ["mdx-steps-number"],
+    "visualArchetypes": []
+  },
+  "contract": {
+    "slots": {
+      "$ref": "#/lists/slots"
+    },
+    "visualArchetypes": {
+      "$ref": "#/lists/visualArchetypes"
+    }
+  }
+}

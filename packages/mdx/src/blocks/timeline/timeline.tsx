@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 import {
   SequenceBlock,
   SequenceBody,
-  SequenceSpine,
+  SequenceMarker,
 } from '../../foundations/sequence/sequence-block'
 
 export type TimelineProps = {
@@ -26,22 +26,17 @@ export type TimelineItemProps = {
  */
 function TimelineItem({ date, title, children, className }: TimelineItemProps) {
   return (
-    <li
-      className={clsx(
-        'group relative grid grid-cols-[auto_1.25rem_1fr] gap-x-3 @md:grid-cols-[6rem_1.25rem_1fr] @md:gap-x-4',
-        className
-      )}
-    >
-      <div className="mdx-timeline-date pt-0.5 font-mono text-xs tracking-wider uppercase tabular-nums @md:text-sm">
+    <li className={clsx('mdx-timeline-item', className)}>
+      <div className="mdx-timeline-date" data-slot="mdx-timeline-date">
         {date}
       </div>
-      <div className="flex flex-col items-center">
+      <SequenceMarker>
         <span
-          className="mdx-timeline-dot z-10 mt-1 size-3 shrink-0 rounded-full border-2"
+          className="mdx-timeline-dot"
+          data-slot="mdx-timeline-dot"
           data-testid="timeline-item-dot"
         />
-        <SequenceSpine />
-      </div>
+      </SequenceMarker>
       <SequenceBody title={title}>{children}</SequenceBody>
     </li>
   )
@@ -53,7 +48,7 @@ function TimelineItem({ date, title, children, className }: TimelineItemProps) {
  * card per item. Static/SSR-safe (no client interactivity or motion).
  */
 function Timeline({ children, className }: TimelineProps) {
-  return <SequenceBlock className={className}>{children}</SequenceBlock>
+  return <SequenceBlock className={clsx('mdx-timeline', className)}>{children}</SequenceBlock>
 }
 
 Timeline.Item = TimelineItem

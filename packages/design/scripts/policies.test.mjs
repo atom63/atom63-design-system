@@ -77,6 +77,20 @@ test('the schema rejects a policy with no check or an unknown kind', () => {
   )
 })
 
+test("the container steps are the widths Tailwind's container queries break at", () => {
+  const source = JSON.parse(read('packages/design/policies/containers.json'))
+  const check = new Ajv2020({ allErrors: true }).compile(
+    JSON.parse(read('packages/design/schema/containers.schema.json'))
+  )
+  assert.ok(check(source), JSON.stringify(check.errors))
+  const tailwind = Object.fromEntries(
+    [
+      ...read('node_modules/tailwindcss/theme.css').matchAll(/--container-([a-z0-9]+): ([^;]+);/g),
+    ].map(([, id, min]) => [id, min])
+  )
+  assert.deepEqual(Object.fromEntries(source.steps.map(({ id, min }) => [id, min])), tailwind)
+})
+
 test('the viewport steps are the widths the type scale and Tailwind break at', () => {
   const source = JSON.parse(read('packages/design/policies/viewports.json'))
   const check = new Ajv2020({ allErrors: true }).compile(

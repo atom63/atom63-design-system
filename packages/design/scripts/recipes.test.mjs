@@ -396,3 +396,23 @@ test('a root can be a list, each selector keeping its own weight', () => {
     /\.a63-Input:not\(\[data-unstyled\]\)\[data-variant='filled'\],\n\.a63-InputGroup\[data-variant='filled'\] \{/
   )
 })
+
+test('a rule that names a container step prints inside that container query', () => {
+  // Timeline widens its date column from its list's md width, not the viewport's: the list is
+  // the query container, so the event's rule sits in `@container`, the steps Tailwind's `@md:`
+  // used.
+  const timeline = renderRecipes().find(({ output }) => output.endsWith('timeline/timeline.css'))
+  assert.match(
+    timeline.css,
+    /@container \(min-width: 28rem\) \{\n {2}\.mdx-timeline-item \{\n {4}--mdx-timeline-date-column: 6rem;/
+  )
+  const unknown = {
+    ...button,
+    rules: [{ description: 'x', when: { container: 'huge' }, properties: { gap: 0 } }],
+  }
+  assert.ok(
+    recipeProblems(unknown, 'button').some(p =>
+      p.includes('not a step of policies/containers.json')
+    )
+  )
+})
