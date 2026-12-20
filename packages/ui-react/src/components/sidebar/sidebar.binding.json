@@ -1,74 +1,193 @@
 {
-  "$comment": "How the web renderer draws Sidebar's recipe (packages/design/components/sidebar/recipe.json): the desktop column as the root, carrying its variant and side; every other part an element of its own, as rows, groups and the static column also render in the phone sheet and outside the root (a rule that tests the root's variant or side then reads the part inside it); a static column's variant, a row's variant, size and tone, a static row's size and a nested row's size and tone on those elements; a row's badge read again beside its row (`~`), so it can follow the row's state; the content plate beside an inset sidebar is the content area inside a wrapper that holds one. Each state goes on the element that shows it; an action's hover holds only where a pointer can hover, as it always has. `pnpm generate:design` reads it to write sidebar.css.",
+  "$comment": "How the web renderer draws Sidebar's recipe (packages/design/components/sidebar/recipe.json): the desktop column as the root, carrying its variant and side; every other part an element of its own, as rows, groups and the static column also render in the phone sheet and outside the root (a rule that tests the root's variant or side then reads the part inside it); a static column's variant, a row's variant, size and tone, a static row's size and a nested row's size and tone on those elements; a row's badge read again beside its row (`~`), so it can follow the row's state; the content plate beside an inset sidebar is the content area inside a wrapper that holds one. Each state goes on the element that shows it; an action's hover holds only where a pointer can hover, as it always has. `pnpm generate:design` reads it to write sidebar.css. The recipe's aliases (the --sidebar-* custom properties a caller may set) are declared on the wrapper, on every UIProvider or Atom63Theme scope inside it (a custom property that names another resolves where it is declared, so a nested mode scope declares them again for its own mode) and on the phone sheet, which may portal outside the wrapper.",
   "recipe": "packages/design/components/sidebar/recipe.json",
   "native": "sidebar.native.css",
   "output": "sidebar.css",
   "root": ".a63-Sidebar-root",
   "slotPrefix": "--sidebar-",
+  "aliasScopes": [
+    ".a63-Sidebar-wrapper",
+    ".a63-Sidebar-wrapper :is(.a63-UIProvider, .a63-Atom63Theme)",
+    ".a63-Sidebar-mobile"
+  ],
   "parts": {
     "root": "",
-    "static": { "at": ".a63-Sidebar--static" },
-    "gap": { "at": ".a63-Sidebar-gap" },
-    "container": { "at": ".a63-Sidebar-container" },
-    "inner": { "at": ".a63-Sidebar-inner" },
-    "inset": { "at": ".a63-Sidebar-inset" },
+    "static": {
+      "at": ".a63-Sidebar--static"
+    },
+    "gap": {
+      "at": ".a63-Sidebar-gap"
+    },
+    "container": {
+      "at": ".a63-Sidebar-container"
+    },
+    "inner": {
+      "at": ".a63-Sidebar-inner"
+    },
+    "inset": {
+      "at": ".a63-Sidebar-inset"
+    },
     "inset-plate": {
       "at": ".a63-Sidebar-wrapper:has([data-slot='sidebar'][data-variant='inset']) .a63-Sidebar-inset"
     },
-    "input": { "at": ".a63-Sidebar-input" },
-    "header": { "at": ".a63-Sidebar-header" },
-    "footer": { "at": ".a63-Sidebar-footer" },
-    "separator": { "at": ".a63-Sidebar-separator" },
-    "group": { "at": ".a63-Sidebar-group" },
-    "group-label": { "at": ".a63-Sidebar-group-label" },
-    "group-action": { "at": ".a63-Sidebar-group-action" },
-    "menu": { "at": ".a63-Sidebar-menu" },
-    "menu-button": { "at": ".a63-Sidebar-menu-button" },
-    "menu-row": { "at": ".a63-Sidebar-menu-row" },
-    "menu-action": { "at": ".a63-Sidebar-menu-action" },
-    "menu-badge": { "at": ".a63-Sidebar-menu-badge" },
-    "row-badge": { "in": "menu-button", "selector": " ~ .a63-Sidebar-menu-badge" },
-    "menu-sub": { "at": ".a63-Sidebar-menu-sub" },
-    "menu-sub-button": { "at": ".a63-Sidebar-menu-sub-button" }
+    "input": {
+      "at": ".a63-Sidebar-input"
+    },
+    "header": {
+      "at": ".a63-Sidebar-header"
+    },
+    "footer": {
+      "at": ".a63-Sidebar-footer"
+    },
+    "separator": {
+      "at": ".a63-Sidebar-separator"
+    },
+    "group": {
+      "at": ".a63-Sidebar-group"
+    },
+    "group-label": {
+      "at": ".a63-Sidebar-group-label"
+    },
+    "group-action": {
+      "at": ".a63-Sidebar-group-action"
+    },
+    "menu": {
+      "at": ".a63-Sidebar-menu"
+    },
+    "menu-button": {
+      "at": ".a63-Sidebar-menu-button"
+    },
+    "menu-row": {
+      "at": ".a63-Sidebar-menu-row"
+    },
+    "menu-action": {
+      "at": ".a63-Sidebar-menu-action"
+    },
+    "menu-badge": {
+      "at": ".a63-Sidebar-menu-badge"
+    },
+    "row-badge": {
+      "in": "menu-button",
+      "selector": " ~ .a63-Sidebar-menu-badge"
+    },
+    "menu-sub": {
+      "at": ".a63-Sidebar-menu-sub"
+    },
+    "menu-sub-button": {
+      "at": ".a63-Sidebar-menu-sub-button"
+    }
   },
   "axes": {
     "variant": "data-variant",
     "side": "data-side",
-    "staticVariant": { "part": "static", "attribute": "data-variant" },
-    "menuButtonVariant": { "part": "menu-button", "attribute": "data-variant" },
-    "menuButtonSize": { "part": "menu-button", "attribute": "data-size" },
-    "menuButtonTone": { "part": "menu-button", "attribute": "data-tone" },
-    "menuRowSize": { "part": "menu-row", "attribute": "data-size" },
-    "menuSubButtonSize": { "part": "menu-sub-button", "attribute": "data-size" },
-    "menuSubButtonTone": { "part": "menu-sub-button", "attribute": "data-tone" }
+    "staticVariant": {
+      "part": "static",
+      "attribute": "data-variant"
+    },
+    "menuButtonVariant": {
+      "part": "menu-button",
+      "attribute": "data-variant"
+    },
+    "menuButtonSize": {
+      "part": "menu-button",
+      "attribute": "data-size"
+    },
+    "menuButtonTone": {
+      "part": "menu-button",
+      "attribute": "data-tone"
+    },
+    "menuRowSize": {
+      "part": "menu-row",
+      "attribute": "data-size"
+    },
+    "menuSubButtonSize": {
+      "part": "menu-sub-button",
+      "attribute": "data-size"
+    },
+    "menuSubButtonTone": {
+      "part": "menu-sub-button",
+      "attribute": "data-tone"
+    }
   },
   "states": {
     "collapsed": ["[data-state='collapsed']"],
     "hover": [
-      { "part": "menu-button", "selectors": [":hover"] },
-      { "part": "menu-sub-button", "selectors": [":hover"] },
-      { "part": "group-action", "selectors": [":hover"], "media": "(hover: hover)" },
-      { "part": "menu-action", "selectors": [":hover"], "media": "(hover: hover)" }
+      {
+        "part": "menu-button",
+        "selectors": [":hover"]
+      },
+      {
+        "part": "menu-sub-button",
+        "selectors": [":hover"]
+      },
+      {
+        "part": "group-action",
+        "selectors": [":hover"],
+        "media": "(hover: hover)"
+      },
+      {
+        "part": "menu-action",
+        "selectors": [":hover"],
+        "media": "(hover: hover)"
+      }
     ],
     "pressed": [
-      { "part": "menu-button", "selectors": [":active"] },
-      { "part": "menu-sub-button", "selectors": [":active"] }
+      {
+        "part": "menu-button",
+        "selectors": [":active"]
+      },
+      {
+        "part": "menu-sub-button",
+        "selectors": [":active"]
+      }
     ],
-    "open": [{ "part": "menu-button", "selectors": ["[data-open]"] }],
+    "open": [
+      {
+        "part": "menu-button",
+        "selectors": ["[data-open]"]
+      }
+    ],
     "focus-visible": [
-      { "part": "group-label", "selectors": [":focus-visible"] },
-      { "part": "group-action", "selectors": [":focus-visible"] },
-      { "part": "menu-button", "selectors": [":focus-visible"] },
-      { "part": "menu-action", "selectors": [":focus-visible"] },
-      { "part": "menu-sub-button", "selectors": [":focus-visible"] }
+      {
+        "part": "group-label",
+        "selectors": [":focus-visible"]
+      },
+      {
+        "part": "group-action",
+        "selectors": [":focus-visible"]
+      },
+      {
+        "part": "menu-button",
+        "selectors": [":focus-visible"]
+      },
+      {
+        "part": "menu-action",
+        "selectors": [":focus-visible"]
+      },
+      {
+        "part": "menu-sub-button",
+        "selectors": [":focus-visible"]
+      }
     ],
     "disabled": [
-      { "part": "menu-button", "selectors": [":disabled", "[aria-disabled='true']"] },
-      { "part": "menu-sub-button", "selectors": [":disabled", "[aria-disabled='true']"] }
+      {
+        "part": "menu-button",
+        "selectors": [":disabled", "[aria-disabled='true']"]
+      },
+      {
+        "part": "menu-sub-button",
+        "selectors": [":disabled", "[aria-disabled='true']"]
+      }
     ],
     "current": [
-      { "part": "menu-button", "selectors": ["[data-active='true']"] },
-      { "part": "menu-sub-button", "selectors": ["[data-active='true']"] }
+      {
+        "part": "menu-button",
+        "selectors": ["[data-active='true']"]
+      },
+      {
+        "part": "menu-sub-button",
+        "selectors": ["[data-active='true']"]
+      }
     ]
   }
 }
