@@ -597,5 +597,50 @@
     "summary": "UIProvider is the root of an Atom63 app: it resolves the theme, mode and brand, and its scoped reset sets the text that components and plain markup inherit.",
     "when": "Wrap the app once in UIProvider; wrap a region in Atom63Theme to give it another mode or theme.",
     "related": ["app-view", "portal-container"]
+  },
+  "widget-avatar": {
+    "summary": "WidgetAvatar is a ui-react Avatar sized for widget tiles, with a presence dot, a busy ring and an optional shuffle control over the photo.",
+    "when": "Use it for a person inside a widget; use Avatar elsewhere.",
+    "related": ["avatar", "widget-card"]
+  },
+  "widget-card": {
+    "summary": "WidgetCard is a widget tile with anatomy: a WidgetSurface whose header carries a quiet title and actions, and whose content holds blocks, text groups and rows, spaced for the tile's footprint.",
+    "when": "Use it for a widget with a title row; use WidgetSurface for a bare tile.",
+    "related": ["widget-surface", "widget-text"]
+  },
+  "widget-grid": {
+    "summary": "WidgetGrid lays widget tiles on a fixed number of tracks with square rows, and publishes its track count and gutter so each tile derives its widget unit from its cell.",
+    "when": "Use it to arrange widgets in a board; a single widget renders in WidgetViewport alone.",
+    "related": ["widget-surface", "widget-card"]
+  },
+  "widget-hosted-shell": {
+    "summary": "WidgetHostedShell is the frame a host puts around a widget module: a loading shell while the module loads, an error fallback if it fails, and crossfade layers for the content and the title when the widget changes size.",
+    "when": "Use it in a host that loads widgets as modules; a widget itself draws WidgetCard or WidgetSurface.",
+    "related": ["widget-card", "widget-state-feedback"]
+  },
+  "widget-image": {
+    "summary": "WidgetImage is a picture sized for a widget: it covers a 1:1, 16:9 or 2:3 box, crossfades the next frame over the held one, and shows its alt text when there is no picture.",
+    "when": "Use it for a picture inside a widget; use Image elsewhere.",
+    "related": ["image", "widget-card"]
+  },
+  "widget-state-feedback": {
+    "summary": "WidgetStateFeedback is a widget's loading, empty and error state: a badge, a title and a description, and for an error a retry and a details disclosure, at the compact or the large density.",
+    "when": "Use it for any widget that is not showing its content; use FeedbackState outside widgets.",
+    "related": ["feedback-state", "widget-card"]
+  },
+  "widget-surface": {
+    "summary": "WidgetSurface is a widget's tile: the rim shell casts the shadow and carries the rim, and the face inside it carries the card material and the foreground. Themes and widget kinds restyle it through the --a63-widget-* tokens.",
+    "when": "Use it for a widget tile drawn without a header; use WidgetCard for a tile with a title row.",
+    "related": ["widget-text", "card"]
+  },
+  "widget-text": {
+    "summary": "WidgetText is a widget's text: a step of the widget type ramp, sized for the tile's footprint, in the widget's foreground or, muted, the secondary text colour.",
+    "when": "Use it for every line of text inside a widget; use the design system type outside widgets.",
+    "related": ["widget-surface", "widget-card"]
+  },
+  "widget-type": {
+    "summary": "The widget type ramp and body inset are classes (widgetTypeClass, widgetInsetClass, widgetClampReliefClass) and inline-style helpers that read the same values, in design px times the unit a host publishes.",
+    "when": "Use them for text and padding inside a widget; WidgetText applies the ramp for you.",
+    "related": ["widget-text", "widget-card"]
   }
 }

@@ -1,0 +1,18 @@
+{
+  "$schema": "../schema/component-intent.schema.json",
+  "component": "widget-grid",
+  "maturity": "stable",
+  "description": "A fixed grid of square widget cells.",
+  "lists": {
+    "slots": ["widget-grid", "widget-grid-tracks"],
+    "visualArchetypes": []
+  },
+  "contract": {
+    "slots": {
+      "$ref": "#/lists/slots"
+    },
+    "visualArchetypes": {
+      "$ref": "#/lists/visualArchetypes"
+    }
+  }
+}

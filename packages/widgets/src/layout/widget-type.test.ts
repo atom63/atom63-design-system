@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { WIDGET_CANONICAL_CELL_PX, WIDGET_TYPE_FLOOR, WIDGET_UNIT_BASE_PX } from './widget-units'
 import {
+  widgetTypeClass,
   WIDGET_TYPE_RAMP,
   WIDGET_TYPE_ROLE_FLOOR,
   widgetChromeIconStyle,
@@ -82,7 +83,10 @@ describe('WIDGET_TYPE_RAMP', () => {
     // 2×1 is a SHORT tile, so the hero figure steps DOWN rather than up.
     expect(widgetTypeDesignPx('display', 'medium')).toBe(44)
     expect(widgetTypeDesignPx('display', 'large')).toBe(64)
+    expect(widgetTypeDesignPx('display-compact', 'medium')).toBe(34)
+    // The deprecated name still resolves.
     expect(widgetTypeDesignPx('displayCompact', 'medium')).toBe(34)
+    expect(widgetTypeClass('displayCompact')).toContain('a63-WidgetType-display-compact')
   })
 
   // Footprint columns are a curve against a FLAT body, not three free values.

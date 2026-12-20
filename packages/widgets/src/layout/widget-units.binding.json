@@ -1,0 +1,45 @@
+{
+  "$comment": "How the web renderer draws the widget type ramp's recipe (packages/design/components/widget-type/recipe.json): the type class as the root (at no weight, so a component's own part rule after it, such as a state title's weight, wins), its role and footprint as classes beside it (a63-WidgetType-<role>, a63-WidgetType-<size>); the body inset with its footprint class, its face and gap classes, and the chrome icon, the clamp relief and its emoji class stand alone at their own weight and set the --widget-* unit properties. `pnpm generate:design` reads it to write widget-units.css.",
+  "recipe": "packages/design/components/widget-type/recipe.json",
+  "native": "widget-units.native.css",
+  "output": "widget-units.css",
+  "root": ":where(.a63-WidgetType)",
+  "slotPrefix": "--widget-type-",
+  "parts": {
+    "root": "",
+    "inset": {
+      "at": ".a63-WidgetInset",
+      "slotPrefix": "--widget-"
+    },
+    "inset-face": {
+      "at": ".a63-WidgetInset-face"
+    },
+    "inset-gap": {
+      "at": ".a63-WidgetInset-gap"
+    },
+    "clamp-relief": {
+      "at": ".a63-WidgetClampRelief",
+      "slotPrefix": "--widget-"
+    },
+    "clamp-relief-emoji": {
+      "at": ".a63-WidgetClampRelief-emoji",
+      "slotPrefix": "--widget-"
+    },
+    "chrome-icon": {
+      "at": ".a63-WidgetChromeIcon"
+    }
+  },
+  "axes": {
+    "role": {
+      "class": "a63-WidgetType-"
+    },
+    "size": {
+      "class": "a63-WidgetType-"
+    },
+    "insetSize": {
+      "part": "inset",
+      "class": "a63-WidgetInset-"
+    }
+  },
+  "states": {}
+}

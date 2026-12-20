@@ -1,0 +1,57 @@
+/*
+ * WidgetSurface's structure: the rim shell and the card face as boxes, and the
+ * face's material layer. The look (the rim, the radii, the shadow, the
+ * foreground and the material's fill and blur) is the recipe's
+ * (packages/design/components/widget-surface), drawn from the widget contract
+ * (`--a63-widget-*` in @atom63/styles contracts/widget.css).
+ */
+
+/*
+ * The rim shell. `background-origin: border-box` paints a gradient rim under
+ * the border instead of inside it. The z-index scopes the face's material
+ * pseudo to this surface; unlike `isolation` it creates no backdrop root, so the
+ * face's backdrop-filter still samples the page.
+ */
+.a63-WidgetSurface {
+  position: relative;
+  z-index: var(--z-layer-default);
+  box-sizing: border-box;
+  overflow: hidden;
+  background-origin: border-box;
+}
+
+/*
+ * The card face. Not positioned: a host can compose this class with its own
+ * absolute positioning.
+ */
+.a63-WidgetSurface-face {
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: hidden;
+}
+
+/*
+ * The material sits on an isolated layer behind the content, not on the face
+ * itself: decoupling the blur from the content paint avoids Chrome's
+ * backdrop-filter flicker and radius bleed. Only the standard backdrop-filter
+ * is authored.
+ */
+.a63-WidgetSurface-face::before {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-layer-below);
+  border-radius: inherit;
+  content: '';
+  pointer-events: none;
+}
+
+/* The face as WidgetSurface renders it: positioned, so it anchors ::before. */
+.a63-WidgetSurface-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+/* @recipe: the generated recipe rules go here. */

@@ -1,0 +1,11 @@
+/*
+ * WidgetText's structure: the type size is an inline style in widget units (it
+ * resolves against the host's `--widget-u`), and this sheet resets the margin a
+ * `<p>` or heading brings. The tone is the recipe's
+ * (packages/design/components/widget-text).
+ */
+.a63-WidgetText {
+  margin: 0;
+}
+
+/* @recipe: the generated recipe rules go here. */

@@ -1,6 +1,6 @@
 import { act, render, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { WidgetImage } from './image'
+import { WidgetImage } from './widget-image'
 
 class MockImage {
   static instances: MockImage[] = []

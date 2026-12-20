@@ -7905,6 +7905,333 @@ export const visualArchetypes: {
     };
 };
 
+// @public (undocumented)
+export interface WidgetAvatarContract {
+    // (undocumented)
+    defaultSize: WidgetAvatarSize;
+    // (undocumented)
+    sizes: readonly WidgetAvatarSize[];
+    // (undocumented)
+    slots: readonly WidgetAvatarSlot[];
+    // (undocumented)
+    states: readonly WidgetAvatarState[];
+    // (undocumented)
+    visualArchetypes: readonly WidgetAvatarVisualArchetype[];
+}
+
+// @public (undocumented)
+export const widgetAvatarContract: {
+    defaultSize: "md";
+    sizes: readonly ["sm", "md", "lg", "xl"];
+    slots: readonly ["widget-avatar", "widget-avatar-status"];
+    states: readonly ["rest", "hover", "focus-visible", "busy", "outlined"];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export type WidgetAvatarSize = (typeof widgetAvatarSizes)[number];
+
+// @public (undocumented)
+export const widgetAvatarSizes: readonly ["sm", "md", "lg", "xl"];
+
+// @public (undocumented)
+export type WidgetAvatarSlot = (typeof widgetAvatarSlots)[number];
+
+// @public (undocumented)
+export const widgetAvatarSlots: readonly ["widget-avatar", "widget-avatar-status"];
+
+// @public (undocumented)
+export type WidgetAvatarState = (typeof widgetAvatarStates)[number];
+
+// @public (undocumented)
+export const widgetAvatarStates: readonly ["rest", "hover", "focus-visible", "busy", "outlined"];
+
+// @public (undocumented)
+export type WidgetAvatarVisualArchetype = (typeof widgetAvatarVisualArchetypes)[number];
+
+// @public (undocumented)
+export const widgetAvatarVisualArchetypes: readonly [];
+
+// @public (undocumented)
+export interface WidgetCardContract {
+    // (undocumented)
+    defaultSize: WidgetCardSize;
+    // (undocumented)
+    sizes: readonly WidgetCardSize[];
+    // (undocumented)
+    slots: readonly WidgetCardSlot[];
+    // (undocumented)
+    visualArchetypes: readonly WidgetCardVisualArchetype[];
+}
+
+// @public (undocumented)
+export const widgetCardContract: {
+    defaultSize: "medium";
+    sizes: readonly ["small", "medium", "large"];
+    slots: readonly ["widget-card", "widget-card-header", "widget-card-title"];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export type WidgetCardSize = (typeof widgetCardSizes)[number];
+
+// @public (undocumented)
+export const widgetCardSizes: readonly ["small", "medium", "large"];
+
+// @public (undocumented)
+export type WidgetCardSlot = (typeof widgetCardSlots)[number];
+
+// @public (undocumented)
+export const widgetCardSlots: readonly ["widget-card", "widget-card-header", "widget-card-title"];
+
+// @public (undocumented)
+export type WidgetCardVisualArchetype = (typeof widgetCardVisualArchetypes)[number];
+
+// @public (undocumented)
+export const widgetCardVisualArchetypes: readonly [];
+
+// @public (undocumented)
+export interface WidgetGridContract {
+    // (undocumented)
+    slots: readonly WidgetGridSlot[];
+    // (undocumented)
+    visualArchetypes: readonly WidgetGridVisualArchetype[];
+}
+
+// @public (undocumented)
+export const widgetGridContract: {
+    slots: readonly ["widget-grid", "widget-grid-tracks"];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export type WidgetGridSlot = (typeof widgetGridSlots)[number];
+
+// @public (undocumented)
+export const widgetGridSlots: readonly ["widget-grid", "widget-grid-tracks"];
+
+// @public (undocumented)
+export type WidgetGridVisualArchetype = (typeof widgetGridVisualArchetypes)[number];
+
+// @public (undocumented)
+export const widgetGridVisualArchetypes: readonly [];
+
+// @public (undocumented)
+export interface WidgetHostedShellContract {
+    // (undocumented)
+    slots: readonly WidgetHostedShellSlot[];
+    // (undocumented)
+    visualArchetypes: readonly WidgetHostedShellVisualArchetype[];
+}
+
+// @public (undocumented)
+export const widgetHostedShellContract: {
+    slots: readonly [];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export type WidgetHostedShellSlot = (typeof widgetHostedShellSlots)[number];
+
+// @public (undocumented)
+export const widgetHostedShellSlots: readonly [];
+
+// @public (undocumented)
+export type WidgetHostedShellVisualArchetype = (typeof widgetHostedShellVisualArchetypes)[number];
+
+// @public (undocumented)
+export const widgetHostedShellVisualArchetypes: readonly [];
+
+// @public (undocumented)
+export interface WidgetImageContract {
+    // (undocumented)
+    slots: readonly WidgetImageSlot[];
+    // (undocumented)
+    visualArchetypes: readonly WidgetImageVisualArchetype[];
+}
+
+// @public (undocumented)
+export const widgetImageContract: {
+    slots: readonly ["widget-image"];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export type WidgetImageSlot = (typeof widgetImageSlots)[number];
+
+// @public (undocumented)
+export const widgetImageSlots: readonly ["widget-image"];
+
+// @public (undocumented)
+export type WidgetImageVisualArchetype = (typeof widgetImageVisualArchetypes)[number];
+
+// @public (undocumented)
+export const widgetImageVisualArchetypes: readonly [];
+
+// @public (undocumented)
+export interface WidgetStateFeedbackContract {
+    // (undocumented)
+    defaultDensity: WidgetStateFeedbackDensity;
+    // (undocumented)
+    defaultKind: WidgetStateFeedbackKind;
+    // (undocumented)
+    densities: readonly WidgetStateFeedbackDensity[];
+    // (undocumented)
+    kinds: readonly WidgetStateFeedbackKind[];
+    // (undocumented)
+    slots: readonly WidgetStateFeedbackSlot[];
+    // (undocumented)
+    visualArchetypes: readonly WidgetStateFeedbackVisualArchetype[];
+}
+
+// @public (undocumented)
+export const widgetStateFeedbackContract: {
+    defaultDensity: "compact";
+    defaultKind: "loading";
+    densities: readonly ["compact", "large"];
+    kinds: readonly ["loading", "empty", "error"];
+    slots: readonly ["widget-state-feedback", "widget-state-actions"];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export const widgetStateFeedbackDensities: readonly ["compact", "large"];
+
+// @public (undocumented)
+export type WidgetStateFeedbackDensity = (typeof widgetStateFeedbackDensities)[number];
+
+// @public (undocumented)
+export type WidgetStateFeedbackKind = (typeof widgetStateFeedbackKinds)[number];
+
+// @public (undocumented)
+export const widgetStateFeedbackKinds: readonly ["loading", "empty", "error"];
+
+// @public (undocumented)
+export type WidgetStateFeedbackSlot = (typeof widgetStateFeedbackSlots)[number];
+
+// @public (undocumented)
+export const widgetStateFeedbackSlots: readonly ["widget-state-feedback", "widget-state-actions"];
+
+// @public (undocumented)
+export type WidgetStateFeedbackVisualArchetype = (typeof widgetStateFeedbackVisualArchetypes)[number];
+
+// @public (undocumented)
+export const widgetStateFeedbackVisualArchetypes: readonly [];
+
+// @public (undocumented)
+export interface WidgetSurfaceContract {
+    // (undocumented)
+    slots: readonly WidgetSurfaceSlot[];
+    // (undocumented)
+    visualArchetypes: readonly WidgetSurfaceVisualArchetype[];
+}
+
+// @public (undocumented)
+export const widgetSurfaceContract: {
+    slots: readonly [];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export type WidgetSurfaceSlot = (typeof widgetSurfaceSlots)[number];
+
+// @public (undocumented)
+export const widgetSurfaceSlots: readonly [];
+
+// @public (undocumented)
+export type WidgetSurfaceVisualArchetype = (typeof widgetSurfaceVisualArchetypes)[number];
+
+// @public (undocumented)
+export const widgetSurfaceVisualArchetypes: readonly [];
+
+// @public (undocumented)
+export interface WidgetTextContract {
+    // (undocumented)
+    defaultTone: WidgetTextTone;
+    // (undocumented)
+    slots: readonly WidgetTextSlot[];
+    // (undocumented)
+    tones: readonly WidgetTextTone[];
+    // (undocumented)
+    visualArchetypes: readonly WidgetTextVisualArchetype[];
+}
+
+// @public (undocumented)
+export const widgetTextContract: {
+    defaultTone: "neutral";
+    tones: readonly ["neutral", "muted"];
+    slots: readonly ["widget-text"];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export type WidgetTextSlot = (typeof widgetTextSlots)[number];
+
+// @public (undocumented)
+export const widgetTextSlots: readonly ["widget-text"];
+
+// @public (undocumented)
+export type WidgetTextTone = (typeof widgetTextTones)[number];
+
+// @public (undocumented)
+export const widgetTextTones: readonly ["neutral", "muted"];
+
+// @public (undocumented)
+export type WidgetTextVisualArchetype = (typeof widgetTextVisualArchetypes)[number];
+
+// @public (undocumented)
+export const widgetTextVisualArchetypes: readonly [];
+
+// @public (undocumented)
+export interface WidgetTypeContract {
+    // (undocumented)
+    defaultRole: WidgetTypeRole;
+    // (undocumented)
+    defaultSize: WidgetTypeSize;
+    // (undocumented)
+    roles: readonly WidgetTypeRole[];
+    // (undocumented)
+    sizes: readonly WidgetTypeSize[];
+    // (undocumented)
+    slots: readonly WidgetTypeSlot[];
+    // (undocumented)
+    visualArchetypes: readonly WidgetTypeVisualArchetype[];
+}
+
+// @public (undocumented)
+export const widgetTypeContract: {
+    defaultRole: "body";
+    defaultSize: "medium";
+    roles: readonly ["chrome", "label", "body", "name", "title", "headline", "stat", "display", "display-compact"];
+    sizes: readonly ["small", "medium", "large"];
+    slots: readonly [];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export type WidgetTypeRole = (typeof widgetTypeRoles)[number];
+
+// @public (undocumented)
+export const widgetTypeRoles: readonly ["chrome", "label", "body", "name", "title", "headline", "stat", "display", "display-compact"];
+
+// @public (undocumented)
+export type WidgetTypeSize = (typeof widgetTypeSizes)[number];
+
+// @public (undocumented)
+export const widgetTypeSizes: readonly ["small", "medium", "large"];
+
+// @public (undocumented)
+export type WidgetTypeSlot = (typeof widgetTypeSlots)[number];
+
+// @public (undocumented)
+export const widgetTypeSlots: readonly [];
+
+// @public (undocumented)
+export type WidgetTypeVisualArchetype = (typeof widgetTypeVisualArchetypes)[number];
+
+// @public (undocumented)
+export const widgetTypeVisualArchetypes: readonly [];
+
 // (No @packageDocumentation comment for this package)
 
 ```

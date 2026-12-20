@@ -1,5 +1,5 @@
 import type { ComponentProps, ReactNode } from 'react'
-import { insetStyle } from '../layout/widget-inset'
+import { widgetInsetClass } from '../layout/widget-inset'
 import { WidgetBlock, WidgetBlockFooter, WidgetCard } from '../primitives'
 import { cn } from '../utils'
 import { WIDGET_FILL_STYLE } from './widget-fill'
@@ -73,7 +73,7 @@ export function WidgetHostedShell({
     >
       {header}
       {footer ? (
-        <WidgetBlock style={insetStyle(size, header ? 'body' : 'face')}>
+        <WidgetBlock className={widgetInsetClass(size, header ? 'body' : 'face')}>
           {transition}
           <WidgetBlockFooter>{footer}</WidgetBlockFooter>
         </WidgetBlock>

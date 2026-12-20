@@ -71,24 +71,26 @@ export const WIDGET_TYPE_FLOOR: {
 // @public
 export const WIDGET_TYPE_RAMP: {
     readonly chrome: {
+        readonly iconDesignPx: 14;
+        readonly iconFloorPx: 11;
         readonly designPx: 14;
         readonly weight: 500;
         readonly trackingEm: 0.025;
         readonly transform: "uppercase";
         readonly leading: 1;
         readonly floorPx: 10;
-        readonly iconDesignPx: 14;
-        readonly iconFloorPx: 11;
     };
     readonly label: {
         readonly designPx: 15;
         readonly weight: 500;
         readonly leading: 1.5;
+        readonly floorPx: 11;
     };
     readonly body: {
         readonly designPx: 17;
         readonly weight: 400;
         readonly leading: 1.5;
+        readonly floorPx: 12;
     };
     readonly name: {
         readonly designPx: {
@@ -98,6 +100,7 @@ export const WIDGET_TYPE_RAMP: {
         };
         readonly weight: 600;
         readonly leading: 1.5;
+        readonly floorPx: 12;
     };
     readonly title: {
         readonly designPx: {
@@ -107,6 +110,7 @@ export const WIDGET_TYPE_RAMP: {
         };
         readonly weight: 600;
         readonly leading: 1.5;
+        readonly floorPx: 12;
     };
     readonly headline: {
         readonly designPx: {
@@ -116,6 +120,7 @@ export const WIDGET_TYPE_RAMP: {
         };
         readonly weight: 600;
         readonly leading: 1.18;
+        readonly floorPx: 12;
     };
     readonly stat: {
         readonly designPx: {
@@ -125,6 +130,7 @@ export const WIDGET_TYPE_RAMP: {
         };
         readonly weight: 600;
         readonly leading: 1.5;
+        readonly floorPx: 12;
     };
     readonly display: {
         readonly designPx: {
@@ -134,8 +140,9 @@ export const WIDGET_TYPE_RAMP: {
         };
         readonly weight: 600;
         readonly leading: 1;
+        readonly floorPx: 0;
     };
-    readonly displayCompact: {
+    readonly 'display-compact': {
         readonly designPx: {
             readonly small: 40;
             readonly medium: 34;
@@ -143,6 +150,7 @@ export const WIDGET_TYPE_RAMP: {
         };
         readonly weight: 600;
         readonly leading: 1;
+        readonly floorPx: 0;
     };
 };
 
@@ -156,7 +164,7 @@ export const WIDGET_TYPE_ROLE_FLOOR: {
     readonly headline: "body";
     readonly stat: "body";
     readonly display: "display";
-    readonly displayCompact: "display";
+    readonly 'display-compact': "display";
 };
 
 // @public
@@ -166,6 +174,9 @@ export const WIDGET_UNIT_BASE_PX = 256;
 export const WIDGET_UNIT_SPAN: Record<WidgetSize, WidgetUnitSpan>;
 
 // @public
+export function widgetChromeIconClass(): string;
+
+// @public @deprecated
 export function widgetChromeIconStyle(): CSSProperties;
 
 // @public @deprecated
@@ -285,10 +296,10 @@ export interface WidgetSizeStyleOptions {
 }
 
 // @public
-export function widgetTypeClass(role: WidgetTypeRampRole, size?: WidgetSize): string;
+export function widgetTypeClass(role: WidgetTypeRampRoleInput, size?: WidgetSize): string;
 
 // @public
-export function widgetTypeDesignPx(role: WidgetTypeRampRole, size?: WidgetSize): number;
+export function widgetTypeDesignPx(role: WidgetTypeRampRoleInput, size?: WidgetSize): number;
 
 // @public
 export type WidgetTypeFloorRole = keyof typeof WIDGET_TYPE_FLOOR;
@@ -296,11 +307,17 @@ export type WidgetTypeFloorRole = keyof typeof WIDGET_TYPE_FLOOR;
 // @public (undocumented)
 export type WidgetTypeRampRole = keyof typeof WIDGET_TYPE_ROLE_FLOOR;
 
+// @public
+export type WidgetTypeRampRoleInput = WidgetTypeRampRole | 'displayCompact';
+
 // @public @deprecated (undocumented)
 export type WidgetTypeRole = WidgetTypeFloorRole;
 
+// @public
+export function widgetTypeRole(role: WidgetTypeRampRoleInput): WidgetTypeRampRole;
+
 // @public @deprecated
-export function widgetTypeStyle(role: WidgetTypeRampRole, size?: WidgetSize, options?: WidgetTypeStyleOptions): CSSProperties;
+export function widgetTypeStyle(role: WidgetTypeRampRoleInput, size?: WidgetSize, options?: WidgetTypeStyleOptions): CSSProperties;
 
 // @public (undocumented)
 export interface WidgetTypeStyleOptions {

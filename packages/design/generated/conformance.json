@@ -3649,6 +3649,243 @@
           "stamps-its-mode": "untested"
         }
       }
+    },
+    "widget-avatar": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/widget-avatar.browser.test.ts › WidgetAvatar golden cells match Chromium"
+        },
+        "outcomes": {
+          "shows-shuffle-only-with-a-handler": "tested",
+          "disables-while-busy": "tested",
+          "shows-presence-only-when-set": "tested",
+          "fills-its-box": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing"
+        },
+        "outcomes": {
+          "shows-shuffle-only-with-a-handler": "untested",
+          "disables-while-busy": "untested",
+          "shows-presence-only-when-set": "untested",
+          "fills-its-box": "untested"
+        }
+      }
+    },
+    "widget-card": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "composes": "widget-surface",
+          "check": "packages/styles/src/recipe-cells/widget-card.browser.test.ts › WidgetCard golden cells match Chromium"
+        },
+        "outcomes": {
+          "steps-up-for-the-large-footprint": "tested",
+          "keeps-the-title-quiet": "tested",
+          "centres-the-icon-on-the-capitals": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing",
+          "composes": "widget-surface"
+        },
+        "outcomes": {
+          "steps-up-for-the-large-footprint": "untested",
+          "keeps-the-title-quiet": "untested",
+          "centres-the-icon-on-the-capitals": "untested"
+        }
+      }
+    },
+    "widget-grid": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/widget-grid.browser.test.ts › WidgetGrid golden cells match Chromium"
+        },
+        "outcomes": {
+          "publishes-tracks-and-gutter": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing"
+        },
+        "outcomes": {
+          "publishes-tracks-and-gutter": "untested"
+        }
+      }
+    },
+    "widget-hosted-shell": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/widget-hosted-shell.browser.test.ts › Hosted widget shell golden cells match Chromium"
+        },
+        "outcomes": {
+          "shows-a-loading-shell": "tested",
+          "shows-an-error-card": "tested",
+          "crossfades-without-remounting": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing"
+        },
+        "outcomes": {
+          "shows-a-loading-shell": "untested",
+          "shows-an-error-card": "untested",
+          "crossfades-without-remounting": "untested"
+        }
+      }
+    },
+    "widget-image": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/widget-image.browser.test.ts › WidgetImage golden cells match Chromium"
+        },
+        "outcomes": {
+          "mounts-at-once": "tested",
+          "crossfades-the-next-frame": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing"
+        },
+        "outcomes": {
+          "mounts-at-once": "untested",
+          "crossfades-the-next-frame": "untested"
+        }
+      }
+    },
+    "widget-state-feedback": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/widget-state-feedback.browser.test.ts › WidgetStateFeedback golden cells match Chromium"
+        },
+        "outcomes": {
+          "keeps-compact-errors-minimal": "tested",
+          "uses-large-density-on-2x2": "tested",
+          "translates-every-string": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing"
+        },
+        "outcomes": {
+          "keeps-compact-errors-minimal": "untested",
+          "uses-large-density-on-2x2": "untested",
+          "translates-every-string": "untested"
+        }
+      }
+    },
+    "widget-surface": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/widget-surface.browser.test.ts › WidgetSurface golden cells match Chromium"
+        },
+        "outcomes": {
+          "draws-the-face-material": "tested",
+          "draws-the-rim-shell": "tested",
+          "routes-classes-to-the-face": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing"
+        },
+        "outcomes": {
+          "draws-the-face-material": "untested",
+          "draws-the-rim-shell": "untested",
+          "routes-classes-to-the-face": "untested"
+        }
+      }
+    },
+    "widget-text": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/widget-text.browser.test.ts › WidgetText golden cells match Chromium"
+        },
+        "outcomes": {
+          "sizes-on-the-ramp": "tested",
+          "takes-the-card-size": "tested",
+          "mutes-in-the-secondary-colour": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing"
+        },
+        "outcomes": {
+          "sizes-on-the-ramp": "untested",
+          "takes-the-card-size": "untested",
+          "mutes-in-the-secondary-colour": "untested"
+        }
+      }
+    },
+    "widget-type": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/widget-type.browser.test.ts › Widget type ramp golden cells match Chromium"
+        },
+        "outcomes": {
+          "classes-match-the-helpers": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing"
+        },
+        "outcomes": {
+          "classes-match-the-helpers": "untested"
+        }
+      }
     }
   }
 }

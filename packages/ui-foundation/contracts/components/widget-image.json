@@ -1,0 +1,18 @@
+{
+  "$schema": "../schema/component-intent.schema.json",
+  "component": "widget-image",
+  "maturity": "stable",
+  "description": "A widget's picture at a fixed aspect ratio, with an empty state.",
+  "lists": {
+    "slots": ["widget-image"],
+    "visualArchetypes": []
+  },
+  "contract": {
+    "slots": {
+      "$ref": "#/lists/slots"
+    },
+    "visualArchetypes": {
+      "$ref": "#/lists/visualArchetypes"
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "widget-text",
+  "intent": "Set text on the widget type ramp, sized in widget units so it scales with the tile.",
+  "usage": {
+    "summary": "WidgetText is a widget's text: a step of the widget type ramp, sized for the tile's footprint, in the widget's foreground or, muted, the secondary text colour.",
+    "when": "Use it for every line of text inside a widget; use the design system type outside widgets.",
+    "related": ["widget-surface", "widget-card"]
+  },
+  "anatomy": {
+    "root": {
+      "role": "The text element, a span by default or the element passed as render.",
+      "presence": "always"
+    }
+  },
+  "states": {
+    "precedence": ["rest"],
+    "values": {
+      "rest": {
+        "description": "The text at its ramp step and tone.",
+        "drawn": "base",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "size": {
+      "description": "It takes its footprint from the enclosing card or surface and sizes itself on the ramp in widget units.",
+      "states": ["rest"],
+      "outcomes": ["sizes-on-the-ramp", "takes-the-card-size", "mutes-in-the-secondary-colour"]
+    }
+  },
+  "outcomes": {
+    "sizes-on-the-ramp": {
+      "kind": "shared",
+      "description": "The text is sized from the widget type ramp for its footprint.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/widgets/src/primitives/widget-text.test.tsx",
+          "name": "renders a span sized on the type ramp"
+        }
+      ]
+    },
+    "takes-the-card-size": {
+      "kind": "shared",
+      "description": "Without a size of its own it takes the enclosing card\u2019s.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/widgets/src/primitives/widget-text.test.tsx",
+          "name": "takes its size from the enclosing card"
+        }
+      ]
+    },
+    "mutes-in-the-secondary-colour": {
+      "kind": "shared",
+      "description": "Muted text rests in the secondary text colour.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/widgets/src/primitives/widget-text.test.tsx",
+          "name": "rests muted text in the secondary text color"
+        }
+      ]
+    }
+  },
+  "motion": "none",
+  "contract": {
+    "maturity": "stable",
+    "description": "A widget's text on the widget type ramp, in the widget foreground or muted.",
+    "lists": {
+      "tones": ["neutral", "muted"],
+      "slots": ["widget-text"],
+      "visualArchetypes": []
+    },
+    "contract": {
+      "defaultTone": "neutral",
+      "tones": {
+        "$ref": "#/lists/tones"
+      },
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
+    }
+  }
+}

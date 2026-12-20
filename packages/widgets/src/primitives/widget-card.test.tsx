@@ -66,7 +66,7 @@ describe('WidgetCard', () => {
 
   it('steps the card gap and header height up for the large footprint', () => {
     expect(declarations('.a63-WidgetCard').gap).toBe('var(--a63-space-2)')
-    expect(declarations("[data-widget-surface-size='large'] > .a63-WidgetCard").gap).toBe(
+    expect(declarations(".a63-WidgetCard:is([data-widget-surface-size='large'] > *)").gap).toBe(
       'var(--a63-space-3)'
     )
     expect(declarations('.a63-WidgetCardHeader')['block-size']).toBe(
@@ -92,12 +92,20 @@ describe('WidgetCard', () => {
       'data-size',
       size
     )
-    expect(
-      container.querySelector('[data-slot="widget-card-header"]')?.getAttribute('style') ?? ''
-    ).toContain(`calc(${inset} * var(--widget-u`)
-    expect(
-      container.querySelector('[data-slot="widget-card-content"]')?.getAttribute('style') ?? ''
-    ).toContain(`calc(${inset} * var(--widget-u`)
+    // The body inset ramp's classes: the header pads inline only, the content inline and below
+    // with the stack gap.
+    const header = container.querySelector('[data-slot="widget-card-header"]')
+    expect(header).toHaveClass('a63-WidgetInset', `a63-WidgetInset-${size}`)
+    expect(header).not.toHaveClass('a63-WidgetInset-gap')
+    expect(declarations('.a63-WidgetCardHeader')['padding-block-end']).toBe('0')
+    expect(container.querySelector('[data-slot="widget-card-content"]')).toHaveClass(
+      'a63-WidgetInset',
+      `a63-WidgetInset-${size}`,
+      'a63-WidgetInset-gap'
+    )
+    expect(declarations(`.a63-WidgetInset.a63-WidgetInset-${size}`)['--widget-inset']).toBe(
+      String(inset)
+    )
   })
 
   it('uses the quiet shared hierarchy for widget header labels', () => {
@@ -113,11 +121,14 @@ describe('WidgetCard', () => {
     expect(declarations('.a63-WidgetCardTitle-text').color).toBe(
       'color-mix(in oklab, var(--a63-text-secondary) var(--a63-mix-ink-soft), transparent)'
     )
-    // The inline values the role writes; getComputedStyle resolves em to px.
-    expect(title?.style.fontWeight).toBe('500')
-    expect(title?.style.textTransform).toBe('uppercase')
-    expect(title?.style.letterSpacing).toBe('0.025em')
-    expect(title?.getAttribute('style') ?? '').toContain('max(10px')
+    // The chrome step of the type ramp.
+    expect(title).toHaveClass('a63-WidgetType', 'a63-WidgetType-chrome')
+    expect(declarations(':where(.a63-WidgetType).a63-WidgetType-chrome')).toMatchObject({
+      '--widget-type-floor': '10px',
+      'font-weight': '500',
+      'letter-spacing': '0.025em',
+      'text-transform': 'uppercase',
+    })
   })
 
   it('keeps the chrome leading icon on the same scale as the label', () => {
@@ -132,7 +143,8 @@ describe('WidgetCard', () => {
     const icon = container.querySelector('[data-slot="widget-card-title-icon"]')
     expect(icon).toHaveClass('a63-WidgetCardTitle-icon')
     expect(declarations('.a63-WidgetCardTitle-icon > svg')['inline-size']).toBe('100%')
-    expect(icon?.getAttribute('style') ?? '').toContain('max(11px')
+    expect(icon).toHaveClass('a63-WidgetChromeIcon')
+    expect(declarations('.a63-WidgetChromeIcon')['--widget-type-floor']).toBe('11px')
     expect(declarations('.a63-WidgetCardTitle').gap).toBe('var(--a63-space-0_5)')
   })
 

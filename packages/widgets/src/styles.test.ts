@@ -53,9 +53,10 @@ describe('@atom63/widgets/styles.css', () => {
     for (const name of STYLESHEETS) {
       expect(readStylesheet(`${name}.css`)).not.toMatch(/:focus(?![-\w])/)
     }
-    expect(declarations('.a63-WidgetAvatar-shuffle:focus-visible').outline).toContain(
-      'var(--a63-on-media-ring)'
-    )
+    expect(declarations('.a63-WidgetAvatar-shuffle:focus-visible')).toMatchObject({
+      'outline-style': 'solid',
+      'outline-color': 'var(--a63-on-media-ring)',
+    })
   })
 
   it('stops the spinners under reduced motion', () => {

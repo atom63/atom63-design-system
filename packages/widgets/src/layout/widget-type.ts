@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react'
 import type { WidgetSize } from '../types'
 import { WIDGET_TYPE_FLOOR, type WidgetTypeFloorRole } from './widget-units'
 import { wu, wuClamp } from './widget-unit-style'
+import { WIDGET_CHROME_ICON_VALUES, WIDGET_TYPE_RAMP_VALUES } from './widget-ramps.generated'
 
 /**
  * Intent roles for widget content type.
@@ -31,10 +32,18 @@ export const WIDGET_TYPE_ROLE_FLOOR = {
   /** Hero figures — temperature, big totals. Unfloored. */
   display: 'display',
   /** Dense hero digits (clock faces beside a second column). Unfloored. */
-  displayCompact: 'display',
+  'display-compact': 'display',
 } as const satisfies Record<string, WidgetTypeFloorRole>
 
 export type WidgetTypeRampRole = keyof typeof WIDGET_TYPE_ROLE_FLOOR
+
+/** A ramp role as callers may still write it: `displayCompact` is the deprecated name of `display-compact`. */
+export type WidgetTypeRampRoleInput = WidgetTypeRampRole | 'displayCompact'
+
+/** The canonical name of a ramp role (`displayCompact` → `display-compact`). */
+export function widgetTypeRole(role: WidgetTypeRampRoleInput): WidgetTypeRampRole {
+  return role === 'displayCompact' ? 'display-compact' : role
+}
 
 type SteppedDesignPx = Record<WidgetSize, number>
 
@@ -92,7 +101,7 @@ interface WidgetTypeRecipe {
  * | headline | 26     | 19.1    |
  * | display  | 48     | 35.3    |
  *
- * `display` / `displayCompact` are unchanged: they never floored, so their
+ * `display` / `display-compact` are unchanged: they never floored, so their
  * rendered figures were already the calibrated ones.
  *
  * ## The footprint columns are a curve, not three free values
@@ -133,67 +142,16 @@ interface WidgetTypeRecipe {
  * bigger jump than the curve gives is usually the wrong role for the job.
  */
 export const WIDGET_TYPE_RAMP = {
-  // Every role carries a unitless `leading`, so widget type never inherits the
-  // page's line height. @atom63/styles sets `body` to the body role with a FIXED
-  // 23px line height (#241); a 12.5px widget row inheriting that sits on a
-  // 1.84x line instead of the 1.5x it was designed on. Unitless leading scales
-  // with each role's own size. Reading roles use 1.5 (the browser/Tailwind
-  // default they were calibrated against); hero figures use 1, which every
-  // shipped display call site already passed.
+  // The values come from the widget-type recipe in packages/design, which also prints
+  // widget-units.css, so the classes and these inline styles cannot drift apart. Every role
+  // carries a unitless `leading`: @atom63/styles sets `body` to a FIXED 23px line height (#241),
+  // and a 12.5px widget row inheriting it would sit on a 1.84x line instead of 1.5x.
+  ...WIDGET_TYPE_RAMP_VALUES,
   chrome: {
-    // Mid quiet chrome: ~10.3px at OS63 (14×188/256), floored to 10 — between
-    // the old text-xs (~12) and the too-quiet 9px experiment.
-    designPx: 14,
-    weight: 500,
-    trackingEm: 0.025,
-    transform: 'uppercase',
-    leading: 1,
-    floorPx: 10,
-    // Icon sits just above the cap height.
-    iconDesignPx: 14,
-    iconFloorPx: 11,
-  },
-  label: {
-    designPx: 15,
-    weight: 500,
-    leading: 1.5,
-  },
-  body: {
-    designPx: 17,
-    weight: 400,
-    leading: 1.5,
-  },
-  name: {
-    designPx: { small: 18, medium: 19, large: 22 },
-    weight: 600,
-    leading: 1.5,
-  },
-  title: {
-    designPx: { small: 20, medium: 22, large: 24 },
-    weight: 600,
-    leading: 1.5,
-  },
-  headline: {
-    designPx: { small: 26, medium: 28, large: 32 },
-    weight: 600,
-    // Display serif (Hedvig Letters Serif) with tall ascenders — 1.12 read as
-    // two lines fighting for the same band once the headline cleared its floor.
-    leading: 1.18,
-  },
-  stat: {
-    designPx: { small: 22, medium: 23, large: 26 },
-    weight: 600,
-    leading: 1.5,
-  },
-  display: {
-    designPx: { small: 48, medium: 44, large: 64 },
-    weight: 600,
-    leading: 1,
-  },
-  displayCompact: {
-    designPx: { small: 40, medium: 34, large: 52 },
-    weight: 600,
-    leading: 1,
+    ...WIDGET_TYPE_RAMP_VALUES.chrome,
+    // The header icon sits just above the cap height.
+    iconDesignPx: WIDGET_CHROME_ICON_VALUES.designPx,
+    iconFloorPx: WIDGET_CHROME_ICON_VALUES.floorPx,
   },
 } as const satisfies Record<WidgetTypeRampRole, WidgetTypeRecipe>
 
@@ -211,8 +169,11 @@ function resolveDesignPx(designPx: number | SteppedDesignPx, size: WidgetSize): 
 }
 
 /** Design-px target for a ramp role at a footprint. */
-export function widgetTypeDesignPx(role: WidgetTypeRampRole, size: WidgetSize = 'medium'): number {
-  return resolveDesignPx(WIDGET_TYPE_RAMP[role].designPx, size)
+export function widgetTypeDesignPx(
+  role: WidgetTypeRampRoleInput,
+  size: WidgetSize = 'medium'
+): number {
+  return resolveDesignPx(WIDGET_TYPE_RAMP[widgetTypeRole(role)].designPx, size)
 }
 
 /**
@@ -225,8 +186,11 @@ export function widgetTypeDesignPx(role: WidgetTypeRampRole, size: WidgetSize = 
  * <h3 className={cn(widgetTypeClass('title', size), 'line-clamp-2')}>{title}</h3>
  * <span className={cn(widgetTypeClass('label'), 'font-semibold')}>{count}</span>
  */
-export function widgetTypeClass(role: WidgetTypeRampRole, size: WidgetSize = 'medium'): string {
-  return `a63-WidgetType a63-WidgetType-${role} a63-WidgetType-${size}`
+export function widgetTypeClass(
+  role: WidgetTypeRampRoleInput,
+  size: WidgetSize = 'medium'
+): string {
+  return `a63-WidgetType a63-WidgetType-${widgetTypeRole(role)} a63-WidgetType-${size}`
 }
 
 /**
@@ -240,7 +204,7 @@ export function widgetTypeClass(role: WidgetTypeRampRole, size: WidgetSize = 'me
  * a weight or leading with a utility (`font-medium`, `leading-none`).
  */
 export function widgetTypeStyle(
-  role: WidgetTypeRampRole,
+  role: WidgetTypeRampRoleInput,
   size: WidgetSize = 'medium',
   options?: WidgetTypeStyleOptions
 ): CSSProperties {
@@ -249,10 +213,11 @@ export function widgetTypeStyle(
 
 /** `widgetTypeStyle` without the deprecation, for the package's own components. */
 export function typeStyle(
-  role: WidgetTypeRampRole,
+  roleInput: WidgetTypeRampRoleInput,
   size: WidgetSize = 'medium',
   options?: WidgetTypeStyleOptions
 ): CSSProperties {
+  const role = widgetTypeRole(roleInput)
   // Narrow `as const` recipes omit optional fields; widen to the recipe shape.
   const recipe: WidgetTypeRecipe = WIDGET_TYPE_RAMP[role]
   const floorRole = WIDGET_TYPE_ROLE_FLOOR[role]
@@ -281,8 +246,18 @@ export function typeStyle(
 }
 
 /**
+ * Class name for the glyph beside chrome type (a card title's icon): sized on
+ * the chrome step, floored, from `@atom63/widgets/styles.css`.
+ */
+export function widgetChromeIconClass(): string {
+  return 'a63-WidgetChromeIcon'
+}
+
+/**
  * Leading icon box for `WidgetCardTitle` — sized from the chrome recipe so the
  * glyph tracks the quiet header label.
+ *
+ * @deprecated A `style` prop fails `atom63/no-inline-style`. Use `widgetChromeIconClass()`.
  */
 export function widgetChromeIconStyle(): CSSProperties {
   const recipe: WidgetTypeRecipe = WIDGET_TYPE_RAMP.chrome

@@ -5,24 +5,30 @@ import {
   isValidElement,
   type ReactElement,
 } from 'react'
-import type { WidgetTypeRampRole } from '../layout'
-import { typeStyle } from '../layout/widget-type'
+import { type WidgetTypeRampRoleInput, widgetTypeRole } from '../layout'
+import { widgetTypeClass } from '../layout/widget-type'
 import type { WidgetSize } from '../types'
 import { cn } from '../utils'
 import { useWidgetSurfaceSize } from './widget-surface'
 
-export type WidgetTextTone = 'default' | 'muted'
+export type WidgetTextTone = 'neutral' | 'muted'
+
+/** A tone WidgetText accepts: `default` is the deprecated name of `neutral`. */
+export type WidgetTextToneInput = WidgetTextTone | 'default'
 
 export interface WidgetTextProps extends Omit<HTMLAttributes<HTMLElement>, 'style'> {
   /** A step of the widget type ramp: `display` for the hero value, `label` for supporting text. */
-  variant: WidgetTypeRampRole
+  variant: WidgetTypeRampRoleInput
   /**
    * The footprint the text is sized for. Defaults to the enclosing
    * `WidgetCard` or `WidgetSurface`, then `medium`.
    */
   size?: WidgetSize
-  /** `muted` rests in the secondary text color, for labels under a value. @default 'default' */
-  tone?: WidgetTextTone
+  /**
+   * `neutral` takes the widget's foreground; `muted` rests in the secondary text color, for labels
+   * under a value. `default` is the deprecated name of `neutral`. @default 'neutral'
+   */
+  tone?: WidgetTextToneInput
   /**
    * The element to render, such as a router link: `render={<Link to="/" />}`.
    * It receives the text's class, data attributes and type size. @default <span />
@@ -42,31 +48,31 @@ export function WidgetText({
   className,
   render,
   size,
-  tone = 'default',
+  tone: toneInput = 'neutral',
   variant,
   ...props
 }: WidgetTextProps) {
+  const tone: WidgetTextTone = toneInput === 'default' ? 'neutral' : toneInput
   const surfaceSize = useWidgetSurfaceSize()
   const resolvedSize = size ?? surfaceSize ?? 'medium'
   const shared = {
     ...props,
     'data-slot': 'widget-text',
     'data-tone': tone,
-    'data-variant': variant,
+    'data-variant': widgetTypeRole(variant),
   }
-  const sizeStyle = typeStyle(variant, resolvedSize)
+  const typeClass = widgetTypeClass(variant, resolvedSize)
 
   if (render && isValidElement(render)) {
     return cloneElement(render, {
       ...shared,
-      className: cn('a63-WidgetText', render.props.className, className),
-      style: { ...sizeStyle, ...render.props.style },
+      className: cn('a63-WidgetText', typeClass, render.props.className, className),
       ...(children !== undefined ? { children } : {}),
     })
   }
 
   return (
-    <span {...shared} className={cn('a63-WidgetText', className)} style={sizeStyle}>
+    <span {...shared} className={cn('a63-WidgetText', typeClass, className)}>
       {children}
     </span>
   )

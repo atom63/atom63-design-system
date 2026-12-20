@@ -1,0 +1,164 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "widget-avatar",
+  "intent": "Show a person in a widget, with their presence and an optional control to shuffle to another.",
+  "usage": {
+    "summary": "WidgetAvatar is a ui-react Avatar sized for widget tiles, with a presence dot, a busy ring and an optional shuffle control over the photo.",
+    "when": "Use it for a person inside a widget; use Avatar elsewhere.",
+    "related": ["avatar", "widget-card"]
+  },
+  "anatomy": {
+    "root": {
+      "role": "The avatar box, sized per footprint and kept clear of its host.",
+      "presence": "always"
+    },
+    "avatar": {
+      "role": "The ui-react Avatar filling the box, ringed against the page.",
+      "presence": "always"
+    },
+    "busy-ring": {
+      "role": "The pulsing ring shown while a shuffle loads.",
+      "presence": "optional"
+    },
+    "shuffle": {
+      "role": "The control over the photo that shuffles to another person.",
+      "presence": "optional"
+    },
+    "shuffle-icon": {
+      "role": "The shuffle control's glyph.",
+      "presence": "optional"
+    },
+    "status": {
+      "role": "The presence dot on the lower-end arc.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["rest", "outlined", "focus-visible", "hover", "busy"],
+    "values": {
+      "rest": {
+        "description": "The avatar, its shuffle control hidden.",
+        "drawn": "base",
+        "required": true
+      },
+      "hover": {
+        "description": "Hovered where the pointer hovers: the shuffle control shows and its glyph turns.",
+        "drawn": "recipe"
+      },
+      "focus-visible": {
+        "description": "The shuffle control has keyboard focus: it shows, ringed in the on-media ring.",
+        "drawn": "recipe"
+      },
+      "busy": {
+        "description": "A shuffle is loading: the control shows, disabled, over a pulsing ring.",
+        "drawn": "recipe"
+      },
+      "outlined": {
+        "description": "The avatar is marked, ringed in the strong primary tone.",
+        "drawn": "recipe"
+      }
+    }
+  },
+  "behavior": {
+    "shuffle": {
+      "description": "The shuffle control shows only when the caller passes onShuffle, calls it on a click and is disabled while busy.",
+      "states": ["rest", "hover", "focus-visible", "busy"],
+      "outcomes": ["shows-shuffle-only-with-a-handler", "disables-while-busy"]
+    },
+    "presence": {
+      "description": "The presence dot shows only when a status is set.",
+      "states": ["rest"],
+      "outcomes": ["shows-presence-only-when-set"]
+    },
+    "size": {
+      "description": "The face fills the box of its size, whatever order the stylesheets load in.",
+      "states": ["rest"],
+      "outcomes": ["fills-its-box"]
+    }
+  },
+  "outcomes": {
+    "shows-shuffle-only-with-a-handler": {
+      "kind": "shared",
+      "description": "The shuffle control is there only when onShuffle is given.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/widgets/src/primitives/widget-avatar.test.tsx",
+          "name": "shows the shuffle affordance only when onShuffle is provided"
+        }
+      ]
+    },
+    "disables-while-busy": {
+      "kind": "shared",
+      "description": "A click calls onShuffle, and the control is disabled while busy.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/widgets/src/primitives/widget-avatar.test.tsx",
+          "name": "invokes onShuffle on click and disables while busy"
+        }
+      ]
+    },
+    "shows-presence-only-when-set": {
+      "kind": "shared",
+      "description": "The presence dot renders only with a status.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/widgets/src/primitives/widget-avatar.test.tsx",
+          "name": "renders the presence dot only when status is set"
+        }
+      ]
+    },
+    "fills-its-box": {
+      "kind": "shared",
+      "description": "The face fills the 48, 64 and 80px boxes when recipes load again after widgets.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/widgets/src/primitives/widget-avatar.cascade.test.ts",
+          "name": "fills the 48/64/80 token box when recipes load again after widgets"
+        }
+      ]
+    }
+  },
+  "motion": {
+    "reveal": {
+      "description": "The shuffle control fades in on hover, focus and busy; its glyph turns half a turn on hover.",
+      "states": ["hover", "focus-visible", "busy"],
+      "duration": {
+        "ref": "duration.normal"
+      },
+      "easing": {
+        "ref": "ease.standard"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
+    }
+  },
+  "contract": {
+    "maturity": "stable",
+    "description": "A person in a widget: a sized Avatar with presence, busy and shuffle.",
+    "lists": {
+      "sizes": ["sm", "md", "lg", "xl"],
+      "slots": ["widget-avatar", "widget-avatar-status"],
+      "states": ["rest", "hover", "focus-visible", "busy", "outlined"],
+      "visualArchetypes": []
+    },
+    "contract": {
+      "defaultSize": "md",
+      "sizes": {
+        "$ref": "#/lists/sizes"
+      },
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "states": {
+        "$ref": "#/lists/states"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
+    }
+  }
+}

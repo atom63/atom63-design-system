@@ -1,0 +1,71 @@
+/*
+ * WidgetStateFeedback's structure: loading, empty and error laid out as a
+ * centred column of badge, text and actions, and the error details popover
+ * (in a portal, outside the widget). The look (the spacing and sizes per
+ * density, the badge, the error tone and the details message) is the recipe's
+ * (packages/design/components/widget-state-feedback).
+ */
+.a63-WidgetStateFeedback {
+  display: flex;
+  box-sizing: border-box;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 0;
+}
+
+.a63-WidgetStateFeedback-badge {
+  display: flex;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+}
+
+.a63-WidgetStateFeedback-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.a63-WidgetStateFeedback-title,
+.a63-WidgetStateFeedback-description {
+  margin: 0;
+}
+
+/* Compact: the description clamps to two lines. */
+.a63-WidgetStateFeedback[data-density='compact'] .a63-WidgetStateFeedback-description {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* ── Error actions ─────────────────────────────────────────────────────── */
+.a63-WidgetStateFeedback-actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+}
+
+.a63-WidgetStateFeedback-action {
+  flex-shrink: 0;
+}
+
+.a63-WidgetErrorDetails-header {
+  display: flex;
+  flex-direction: column;
+  text-align: start;
+}
+
+.a63-WidgetErrorDetails-message {
+  margin: 0;
+  overflow: auto;
+  text-align: start;
+  overflow-wrap: break-word;
+  user-select: text;
+}
+
+/* @recipe: the generated recipe rules go here. */

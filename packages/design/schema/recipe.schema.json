@@ -45,6 +45,26 @@
       "propertyNames": { "pattern": "^[a-z][a-zA-Z]*$" },
       "additionalProperties": { "type": "string", "pattern": "^[a-z][a-zA-Z]*$" }
     },
+    "axisEnvironments": {
+      "description": "Axis values the component also carries as a design-system environment on its root (a widget state's compact density is the compact density of the whole system): axis → value → the environment attributes it sets. Every token under the root then takes that environment's value, so the cells of that value are computed in it.",
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z][a-zA-Z]*$" },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": { "pattern": "^data-a63-[a-z][a-z-]*$" },
+          "additionalProperties": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "portalParts": {
+      "description": "Parts drawn in a portal, outside the root (a popover a part opens): an environment the root carries through `axisEnvironments` does not reach them.",
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
     "externalStates": {
       "description": "States the recipe reads that the component's contract does not list (a state another component sets on it), each with what it means.",
       "type": "object",

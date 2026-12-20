@@ -136,13 +136,16 @@ export interface WidgetTextProps extends Omit<HTMLAttributes<HTMLElement>, 'styl
         style?: CSSProperties;
     }>;
     size?: WidgetSize;
-    tone?: WidgetTextTone;
-    // Warning: (ae-forgotten-export) The symbol "WidgetTypeRampRole" needs to be exported by the entry point index.d.ts
-    variant: WidgetTypeRampRole;
+    tone?: WidgetTextToneInput;
+    // Warning: (ae-forgotten-export) The symbol "WidgetTypeRampRoleInput" needs to be exported by the entry point index.d.ts
+    variant: WidgetTypeRampRoleInput;
 }
 
 // @public (undocumented)
-export type WidgetTextTone = 'default' | 'muted';
+export type WidgetTextTone = 'neutral' | 'muted';
+
+// @public
+export type WidgetTextToneInput = WidgetTextTone | 'default';
 
 // (No @packageDocumentation comment for this package)
 

@@ -1,17 +1,24 @@
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
+import { declarations } from '../test/css'
 import { WidgetGrid, WidgetSizeProvider, useWidgetSize } from './widget-grid'
 
 describe('WidgetGrid', () => {
-  it('publishes column count and gap as custom properties', () => {
+  it('publishes the track count and gutter to its tiles', () => {
     render(
       <WidgetGrid data-testid="grid">
         <div />
       </WidgetGrid>
     )
-    const grid = screen.getByTestId('grid').firstElementChild as HTMLElement
-    expect(grid.style.getPropertyValue('--widget-cols')).toBe('2')
-    expect(grid.style.getPropertyValue('--widget-gap')).toBe('12px')
+    const tracks = screen.getByTestId('grid').firstElementChild as HTMLElement
+    expect(tracks).toHaveClass('a63-WidgetGrid-tracks')
+    // The defaults come from the stylesheet, so a tile reads them through the cascade.
+    expect(tracks.getAttribute('style')).toBeNull()
+    expect(declarations('.a63-WidgetGrid-tracks')).toMatchObject({
+      '--widget-cols': '2',
+      '--widget-gap': '12px',
+      gap: 'var(--widget-gap)',
+    })
   })
 
   it('honours explicit columns and gap', () => {
@@ -20,19 +27,15 @@ describe('WidgetGrid', () => {
         <div />
       </WidgetGrid>
     )
-    const grid = screen.getByTestId('grid').firstElementChild as HTMLElement
-    expect(grid.style.getPropertyValue('--widget-cols')).toBe('3')
-    expect(grid.style.getPropertyValue('--widget-gap')).toBe('8px')
+    const tracks = screen.getByTestId('grid').firstElementChild as HTMLElement
+    expect(tracks.style.getPropertyValue('--widget-cols')).toBe('3')
+    expect(tracks.style.getPropertyValue('--widget-gap')).toBe('8px')
   })
 
   it('uses explicit tracks so a span can never exceed the column count', () => {
-    render(
-      <WidgetGrid data-testid="grid">
-        <div />
-      </WidgetGrid>
+    expect(declarations('.a63-WidgetGrid-tracks')['grid-template-columns']).toBe(
+      'repeat(var(--widget-cols), minmax(0, 1fr))'
     )
-    const grid = screen.getByTestId('grid').firstElementChild as HTMLElement
-    expect(grid.style.gridTemplateColumns).toBe('repeat(var(--widget-cols), minmax(0, 1fr))')
   })
 
   it('wraps the grid in a container so grid-auto-rows can resolve cqi', () => {
@@ -41,11 +44,13 @@ describe('WidgetGrid', () => {
         <div />
       </WidgetGrid>
     )
-    const wrapper = screen.getByTestId('grid')
-    expect(wrapper.style.containerType).toBe('inline-size')
-    expect((wrapper.firstElementChild as HTMLElement).style.gridAutoRows).toBe(
-      'calc((100cqi - (var(--widget-cols) - 1) * var(--widget-gap)) / var(--widget-cols))'
-    )
+    expect(screen.getByTestId('grid')).toHaveClass('a63-WidgetGrid')
+    expect(declarations('.a63-WidgetGrid')['container-type']).toBe('inline-size')
+    expect(
+      declarations('.a63-WidgetGrid-tracks')
+        ['grid-auto-rows']?.replace(/\(\s+/g, '(')
+        .replace(/\s+\)/g, ')')
+    ).toBe('calc((100cqi - (var(--widget-cols) - 1) * var(--widget-gap)) / var(--widget-cols))')
   })
 
   it('forwards ref to the grid element', () => {

@@ -4359,6 +4359,126 @@
       "states": [],
       "tokenSlots": [],
       "visualArchetypes": []
+    },
+    "widget-avatar": {
+      "source": "packages/ui-foundation/contracts/components/widget-avatar.json",
+      "exportName": "widgetAvatarContract",
+      "maturity": "stable",
+      "description": "A person in a widget: a sized Avatar with presence, busy and shuffle.",
+      "axes": [{ "name": "sizes", "values": ["sm", "md", "lg", "xl"], "default": "md" }],
+      "slots": ["widget-avatar", "widget-avatar-status"],
+      "states": ["rest", "hover", "focus-visible", "busy", "outlined"],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
+    "widget-card": {
+      "source": "packages/ui-foundation/contracts/components/widget-card.json",
+      "exportName": "widgetCardContract",
+      "maturity": "stable",
+      "description": "A widget tile's anatomy: header, quiet title and content, spaced for the footprint.",
+      "axes": [{ "name": "sizes", "values": ["small", "medium", "large"], "default": "medium" }],
+      "slots": ["widget-card", "widget-card-header", "widget-card-title"],
+      "states": [],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
+    "widget-grid": {
+      "source": "packages/ui-foundation/contracts/components/widget-grid.json",
+      "exportName": "widgetGridContract",
+      "maturity": "stable",
+      "description": "A fixed grid of square widget cells.",
+      "axes": [],
+      "slots": ["widget-grid", "widget-grid-tracks"],
+      "states": [],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
+    "widget-hosted-shell": {
+      "source": "packages/ui-foundation/contracts/components/widget-hosted-shell.json",
+      "exportName": "widgetHostedShellContract",
+      "maturity": "stable",
+      "description": "The hosted widget shell: loading and error fallbacks and the crossfade layers.",
+      "axes": [],
+      "slots": [],
+      "states": [],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
+    "widget-image": {
+      "source": "packages/ui-foundation/contracts/components/widget-image.json",
+      "exportName": "widgetImageContract",
+      "maturity": "stable",
+      "description": "A widget's picture at a fixed aspect ratio, with an empty state.",
+      "axes": [],
+      "slots": ["widget-image"],
+      "states": [],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
+    "widget-state-feedback": {
+      "source": "packages/ui-foundation/contracts/components/widget-state-feedback.json",
+      "exportName": "widgetStateFeedbackContract",
+      "maturity": "stable",
+      "description": "A widget's loading, empty and error state, compact or large.",
+      "axes": [
+        { "name": "densities", "values": ["compact", "large"] },
+        { "name": "kinds", "values": ["loading", "empty", "error"], "default": "loading" },
+        { "name": "densitys", "values": ["compact", "large"], "default": "compact" }
+      ],
+      "slots": ["widget-state-feedback", "widget-state-actions"],
+      "states": [],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
+    "widget-surface": {
+      "source": "packages/ui-foundation/contracts/components/widget-surface.json",
+      "exportName": "widgetSurfaceContract",
+      "maturity": "stable",
+      "description": "A widget's themed tile: the rim shell and the card face, from the widget contract.",
+      "axes": [],
+      "slots": [],
+      "states": [],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
+    "widget-text": {
+      "source": "packages/ui-foundation/contracts/components/widget-text.json",
+      "exportName": "widgetTextContract",
+      "maturity": "stable",
+      "description": "A widget's text on the widget type ramp, in the widget foreground or muted.",
+      "axes": [{ "name": "tones", "values": ["neutral", "muted"], "default": "neutral" }],
+      "slots": ["widget-text"],
+      "states": [],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
+    "widget-type": {
+      "source": "packages/ui-foundation/contracts/components/widget-type.json",
+      "exportName": "widgetTypeContract",
+      "maturity": "stable",
+      "description": "The widget type ramp and body insets, in widget units.",
+      "axes": [
+        {
+          "name": "roles",
+          "values": [
+            "chrome",
+            "label",
+            "body",
+            "name",
+            "title",
+            "headline",
+            "stat",
+            "display",
+            "display-compact"
+          ],
+          "default": "body"
+        },
+        { "name": "sizes", "values": ["small", "medium", "large"], "default": "medium" }
+      ],
+      "slots": [],
+      "states": [],
+      "tokenSlots": [],
+      "visualArchetypes": []
     }
   }
 }

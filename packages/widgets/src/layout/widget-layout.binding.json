@@ -1,0 +1,14 @@
+{
+  "$comment": "How the web renderer draws WidgetImage's recipe (packages/design/components/widget-image/recipe.json): the picture box as the root; the empty box (drawn in its place when there is no picture) stands alone at its own weight. `pnpm generate:design` reads it to write widget-layout.css, with the widget viewport's structure.",
+  "recipe": "packages/design/components/widget-image/recipe.json",
+  "native": "widget-layout.native.css",
+  "output": "widget-layout.css",
+  "root": ".a63-WidgetImage",
+  "slotPrefix": "--widget-image-",
+  "parts": {
+    "root": "",
+    "empty": { "at": ".a63-WidgetImage-empty" }
+  },
+  "axes": {},
+  "states": {}
+}

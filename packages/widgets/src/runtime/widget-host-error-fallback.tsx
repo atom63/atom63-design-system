@@ -1,6 +1,7 @@
 import { Button } from '@atom63/ui-react'
 import { AlertCircle, RefreshCw } from 'lucide-react'
-import { typeStyle } from '../layout/widget-type'
+import { widgetTypeClass } from '../layout/widget-type'
+import { cn } from '../utils'
 import { DEFAULT_WIDGET_ERROR_LABELS } from '../state/types'
 import { WidgetCard, WidgetCardContent, WidgetCardHeader, WidgetCardTitle } from '../primitives'
 import type { WidgetSize } from '../types'
@@ -33,7 +34,7 @@ export function WidgetHostErrorFallback({
         </WidgetCardHeader>
         <WidgetCardContent className="a63-WidgetHostErrorFallback-content">
           {message ? (
-            <p className="a63-WidgetHostErrorFallback-message" style={typeStyle('body', size)}>
+            <p className={cn('a63-WidgetHostErrorFallback-message', widgetTypeClass('body', size))}>
               {message}
             </p>
           ) : null}

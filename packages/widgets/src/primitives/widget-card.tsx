@@ -1,8 +1,7 @@
 import type React from 'react'
 import type { CSSProperties } from 'react'
-import { WIDGET_BODY_INSET, widgetChromeIconStyle, wu } from '../layout'
-import { insetStyle } from '../layout/widget-inset'
-import { typeStyle } from '../layout/widget-type'
+import { widgetInsetClass } from '../layout/widget-inset'
+import { widgetChromeIconClass, widgetTypeClass } from '../layout/widget-type'
 import type { WidgetSize } from '../types'
 import { cn } from '../utils'
 import { useWidgetSurfaceSize, WidgetSurface } from './widget-surface'
@@ -66,14 +65,14 @@ export function WidgetCardHeader({ children, className, style }: WidgetCardHeade
 
   return (
     <div
-      className={cn('a63-WidgetCardHeader', className)}
+      className={cn(
+        'a63-WidgetCardHeader',
+        widgetInsetClass(size, 'body', { gap: false }),
+        className
+      )}
       data-size={size}
       data-slot="widget-card-header"
-      style={{
-        paddingInline: wu(WIDGET_BODY_INSET[size]),
-        columnGap: wu(size === 'small' ? 6 : 8),
-        ...style,
-      }}
+      style={style}
     >
       {children}
     </div>
@@ -130,9 +129,9 @@ export function WidgetCardContent({ children, className, style }: WidgetCardCont
 
   return (
     <div
-      className={cn('a63-WidgetCardContent', className)}
+      className={cn('a63-WidgetCardContent', widgetInsetClass(size, 'body'), className)}
       data-slot="widget-card-content"
-      style={{ ...insetStyle(size, 'body'), ...style }}
+      style={style}
     >
       {children}
     </div>
@@ -205,17 +204,15 @@ export function WidgetCardTitle({ children, icon, className }: WidgetCardTitlePr
     <div className={cn('a63-WidgetCardTitle', className)} data-slot="widget-card-title">
       {icon && (
         <span
-          className="a63-WidgetCardTitle-icon"
+          className={cn('a63-WidgetCardTitle-icon', widgetChromeIconClass())}
           data-slot="widget-card-title-icon"
-          style={widgetChromeIconStyle()}
         >
           {icon}
         </span>
       )}
       <div
-        className="a63-WidgetCardTitle-text"
+        className={cn('a63-WidgetCardTitle-text', widgetTypeClass('chrome'))}
         data-slot="widget-card-title-text"
-        style={typeStyle('chrome')}
       >
         {children}
       </div>

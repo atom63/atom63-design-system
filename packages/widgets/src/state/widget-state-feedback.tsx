@@ -9,7 +9,7 @@ import {
 } from '@atom63/ui-react'
 import { AlertTriangle, Ellipsis, Inbox, LoaderCircle, RefreshCw } from 'lucide-react'
 import { memo } from 'react'
-import { widgetTypeStyle } from '../layout'
+import { widgetTypeClass } from '../layout'
 import { useWidgetSurfaceSize } from '../primitives'
 import type { WidgetSize } from '../types'
 import { cn } from '../utils'
@@ -149,16 +149,15 @@ export const WidgetStateFeedback = memo<WidgetStateFeedbackProps>(
           />
         </div>
         <div className="a63-WidgetStateFeedback-text">
-          <p
-            className="a63-WidgetStateFeedback-title"
-            style={widgetTypeStyle('body', typeSize, { weight: 500 })}
-          >
+          <p className={cn('a63-WidgetStateFeedback-title', widgetTypeClass('body', typeSize))}>
             {copy.title}
           </p>
           {description ? (
             <p
-              className="a63-WidgetStateFeedback-description"
-              style={widgetTypeStyle('body', typeSize)}
+              className={cn(
+                'a63-WidgetStateFeedback-description',
+                widgetTypeClass('body', typeSize)
+              )}
             >
               {description}
             </p>

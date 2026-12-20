@@ -1,0 +1,23 @@
+{
+  "$schema": "../schema/component-intent.schema.json",
+  "component": "widget-card",
+  "maturity": "stable",
+  "description": "A widget tile's anatomy: header, quiet title and content, spaced for the footprint.",
+  "lists": {
+    "sizes": ["small", "medium", "large"],
+    "slots": ["widget-card", "widget-card-header", "widget-card-title"],
+    "visualArchetypes": []
+  },
+  "contract": {
+    "defaultSize": "medium",
+    "sizes": {
+      "$ref": "#/lists/sizes"
+    },
+    "slots": {
+      "$ref": "#/lists/slots"
+    },
+    "visualArchetypes": {
+      "$ref": "#/lists/visualArchetypes"
+    }
+  }
+}

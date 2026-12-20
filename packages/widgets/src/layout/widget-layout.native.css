@@ -1,0 +1,107 @@
+/*
+ * Widget layout's structure: the viewport that publishes the design unit, and
+ * WidgetImage. The grid and the presentation canvas are inline styles, because
+ * their values are computed per footprint and per host cell. The empty
+ * picture's look is the recipe's (packages/design/components/widget-image).
+ */
+
+/* The viewport is a size container: tile content resolves `cqi` against it. */
+.a63-WidgetViewport {
+  position: relative;
+  min-inline-size: 0;
+  container-type: inline-size;
+}
+
+.a63-WidgetViewport-fill {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+/*
+ * Touch targets. A widget pins --a63-control-min-target to 24px so controls
+ * keep their proportion in the tile (widget-scale.ts). On a coarse pointer the
+ * hit area still reaches 44 physical px: the Button's hit-area pseudo-element
+ * grows to --widget-interaction-target (44px over the presentation scale, or
+ * 44px where a host sets no scale) without growing the control.
+ */
+@media (pointer: coarse) {
+  :is(
+      .a63-WidgetViewport,
+      .a63-WidgetSurface,
+      .a63-WidgetCard,
+      .a63-WidgetStateFeedback,
+      .a63-WidgetHostFallback
+    )
+    .a63-Button:not([data-size='tile'])::before {
+    min-width: max(100%, var(--widget-interaction-target, 44px));
+    min-height: max(100%, var(--widget-interaction-target, 44px));
+  }
+}
+
+:is([data-a63-input='touch'], [data-input='touch'])
+  :is(
+    .a63-WidgetViewport,
+    .a63-WidgetSurface,
+    .a63-WidgetCard,
+    .a63-WidgetStateFeedback,
+    .a63-WidgetHostFallback
+  )
+  .a63-Button:not([data-size='tile'])::before {
+  min-width: max(100%, var(--widget-interaction-target, 44px));
+  min-height: max(100%, var(--widget-interaction-target, 44px));
+}
+
+/* ── WidgetImage ───────────────────────────────────────────────────────── */
+.a63-WidgetImage {
+  position: relative;
+  overflow: hidden;
+}
+
+:is(.a63-WidgetImage, .a63-WidgetImage-empty)[data-aspect='1/1'] {
+  aspect-ratio: 1 / 1;
+}
+
+:is(.a63-WidgetImage, .a63-WidgetImage-empty)[data-aspect='16/9'] {
+  aspect-ratio: 16 / 9;
+}
+
+:is(.a63-WidgetImage, .a63-WidgetImage-empty)[data-aspect='2/3'] {
+  aspect-ratio: 2 / 3;
+}
+
+.a63-WidgetImage-empty {
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+}
+
+.a63-WidgetImage-skeleton,
+.a63-WidgetImage-img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.a63-WidgetImage-img {
+  object-fit: cover;
+}
+
+/* The incoming frame fades in over the held one, then replaces it. */
+.a63-WidgetImage-incoming {
+  opacity: 0;
+  transition: opacity var(--duration-333) var(--ease-standard);
+}
+
+.a63-WidgetImage-incoming[data-shown] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a63-WidgetImage-incoming {
+    transition: none;
+  }
+}
+
+/* @recipe: the generated recipe rules go here. */

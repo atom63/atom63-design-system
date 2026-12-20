@@ -1,0 +1,79 @@
+/*
+ * WidgetAvatar's structure: a ui-react Avatar with a presence dot, a busy ring
+ * and an optional shuffle overlay, laid out over the avatar's box. The look
+ * (the per-size geometry, the rings, the scrim, the dot and when the shuffle
+ * shows) is the recipe's (packages/design/components/widget-avatar).
+ */
+.a63-WidgetAvatar {
+  position: relative;
+  flex-shrink: 0;
+  inline-size: var(--widget-avatar-size);
+  block-size: var(--widget-avatar-size);
+}
+
+/* The face fills the token box. The selector is more specific than the
+ * ui-react `.a63-Avatar` default so a later same-layer recipes injection
+ * cannot shrink the face to 32px. */
+.a63-WidgetAvatar .a63-WidgetAvatar-avatar {
+  inline-size: 100%;
+  block-size: 100%;
+  transition: outline-color var(--duration-normal) var(--ease-standard);
+}
+
+.a63-WidgetAvatar-busyRing {
+  position: absolute;
+  inset: 0;
+  animation: a63-widget-pulse calc(var(--duration-slower) * 2) var(--ease-inout) infinite;
+  pointer-events: none;
+}
+
+.a63-WidgetAvatar-shuffle {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  transition: opacity var(--duration-normal) var(--ease-standard);
+}
+
+.a63-WidgetAvatar-shuffle:disabled {
+  cursor: default;
+}
+
+.a63-WidgetAvatar-shuffleIcon {
+  transition: transform var(--duration-333) var(--ease-standard);
+}
+
+@media (hover: hover) {
+  .a63-WidgetAvatar:hover .a63-WidgetAvatar-shuffleIcon:not(.a63-Widget-spin) {
+    transform: rotate(180deg);
+  }
+}
+
+.a63-WidgetAvatar-status {
+  position: absolute;
+  box-sizing: border-box;
+}
+
+@keyframes a63-widget-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a63-WidgetAvatar-busyRing {
+    animation: none;
+  }
+
+  .a63-WidgetAvatar-shuffle,
+  .a63-WidgetAvatar-shuffleIcon {
+    transition: none;
+  }
+}
+
+/* @recipe: the generated recipe rules go here. */

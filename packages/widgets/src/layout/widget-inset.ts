@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react'
 import type { WidgetSize } from '../types'
+import { WIDGET_BODY_GAP_VALUES, WIDGET_BODY_INSET_VALUES } from './widget-ramps.generated'
 import { wu } from './widget-unit-style'
 
 /**
@@ -9,23 +10,16 @@ import { wu } from './widget-unit-style'
  * - 16 × 188/256 ≈ 11.75px (was `px-3`)
  * - 22 × 188/256 ≈ 16.1px (was `px-4`)
  *
- * Prefer `widgetInsetStyle` over local `wuStyle.p(…)` or `px-3` / `p-3.5`.
+ * Generated from the widget-type recipe in packages/design (it also prints the
+ * `.a63-WidgetInset-*` classes). Prefer `widgetInsetStyle` over local `wuStyle.p(…)` or `px-3` / `p-3.5`.
  */
-export const WIDGET_BODY_INSET = {
-  small: 16,
-  medium: 22,
-  large: 22,
-} as const satisfies Record<WidgetSize, number>
+export const WIDGET_BODY_INSET = WIDGET_BODY_INSET_VALUES satisfies Record<WidgetSize, number>
 
 /**
  * Shared stack gap in design-px between body children.
  * ≈ Tailwind `gap-2` / `gap-3` at the OS63 cell.
  */
-export const WIDGET_BODY_GAP = {
-  small: 11,
-  medium: 11,
-  large: 16,
-} as const satisfies Record<WidgetSize, number>
+export const WIDGET_BODY_GAP = WIDGET_BODY_GAP_VALUES satisfies Record<WidgetSize, number>
 
 export type WidgetInsetMode =
   /** Full-face chrome-less body — padding on all sides. */

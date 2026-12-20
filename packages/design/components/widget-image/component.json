@@ -1,0 +1,91 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "widget-image",
+  "intent": "Show a picture in a widget at a fixed aspect ratio, crossfading when it changes.",
+  "usage": {
+    "summary": "WidgetImage is a picture sized for a widget: it covers a 1:1, 16:9 or 2:3 box, crossfades the next frame over the held one, and shows its alt text when there is no picture.",
+    "when": "Use it for a picture inside a widget; use Image elsewhere.",
+    "related": ["image", "widget-card"]
+  },
+  "anatomy": {
+    "root": {
+      "role": "The picture box at its aspect ratio.",
+      "presence": "always"
+    },
+    "empty": {
+      "role": "The box drawn in its place when there is no picture, holding the alt text.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["rest"],
+    "values": {
+      "rest": {
+        "description": "The picture, or the empty box.",
+        "drawn": "base",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "show": {
+      "description": "It mounts the picture at once, and crossfades the next frame over the held one.",
+      "states": ["rest"],
+      "outcomes": ["mounts-at-once", "crossfades-the-next-frame"]
+    }
+  },
+  "outcomes": {
+    "mounts-at-once": {
+      "kind": "shared",
+      "description": "The img is in the DOM from the first render.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/widgets/src/widget-image.test.tsx",
+          "name": "mounts the img immediately so covers stay in the DOM"
+        }
+      ]
+    },
+    "crossfades-the-next-frame": {
+      "kind": "shared",
+      "description": "A new frame fades in over the held poster.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/widgets/src/widget-image.test.tsx",
+          "name": "crossfades the next frame over the held poster on shuffle"
+        }
+      ]
+    }
+  },
+  "motion": {
+    "crossfade": {
+      "description": "The incoming frame fades in over the held one.",
+      "states": ["rest"],
+      "duration": {
+        "ref": "duration.333"
+      },
+      "easing": {
+        "ref": "ease.standard"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
+    }
+  },
+  "contract": {
+    "maturity": "stable",
+    "description": "A widget's picture at a fixed aspect ratio, with an empty state.",
+    "lists": {
+      "slots": ["widget-image"],
+      "visualArchetypes": []
+    },
+    "contract": {
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
+    }
+  }
+}

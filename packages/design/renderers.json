@@ -402,6 +402,42 @@
         "color-slider": {
           "file": "packages/styles/src/recipe-cells/color-slider.browser.test.ts",
           "name": "ColorSlider golden cells match Chromium"
+        },
+        "widget-text": {
+          "file": "packages/styles/src/recipe-cells/widget-text.browser.test.ts",
+          "name": "WidgetText golden cells match Chromium"
+        },
+        "widget-surface": {
+          "file": "packages/styles/src/recipe-cells/widget-surface.browser.test.ts",
+          "name": "WidgetSurface golden cells match Chromium"
+        },
+        "widget-card": {
+          "file": "packages/styles/src/recipe-cells/widget-card.browser.test.ts",
+          "name": "WidgetCard golden cells match Chromium"
+        },
+        "widget-avatar": {
+          "file": "packages/styles/src/recipe-cells/widget-avatar.browser.test.ts",
+          "name": "WidgetAvatar golden cells match Chromium"
+        },
+        "widget-state-feedback": {
+          "file": "packages/styles/src/recipe-cells/widget-state-feedback.browser.test.ts",
+          "name": "WidgetStateFeedback golden cells match Chromium"
+        },
+        "widget-hosted-shell": {
+          "file": "packages/styles/src/recipe-cells/widget-hosted-shell.browser.test.ts",
+          "name": "Hosted widget shell golden cells match Chromium"
+        },
+        "widget-image": {
+          "file": "packages/styles/src/recipe-cells/widget-image.browser.test.ts",
+          "name": "WidgetImage golden cells match Chromium"
+        },
+        "widget-type": {
+          "file": "packages/styles/src/recipe-cells/widget-type.browser.test.ts",
+          "name": "Widget type ramp golden cells match Chromium"
+        },
+        "widget-grid": {
+          "file": "packages/styles/src/recipe-cells/widget-grid.browser.test.ts",
+          "name": "WidgetGrid golden cells match Chromium"
         }
       },
       "transitions": {

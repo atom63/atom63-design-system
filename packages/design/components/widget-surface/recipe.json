@@ -1,0 +1,92 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "widget-surface",
+  "description": "How a widget's surface looks, drawn from the widget contract (--a63-widget-* in @atom63/styles contracts/widget.css), so themes and widget kinds restyle it by setting those tokens. The rim shell is the true tile edge: a border of the rim width in the rim colour (a border, not padding, so a bevel theme's per-side colours mitre around any radius), filled with the rim colour and image painted under the border, in the widget radius, casting the widget shadow and blurring the page by the rim backdrop. The face inside it is edged in the widget border, in the outer radius less the rim width so the two curves stay concentric, and sets the widget foreground. Its material sits on a layer behind the content: the widget background colour, image and blend over the widget backdrop blur. The web renderer prints it as the rules of widget-surface.css; widget-surface.native.css holds the boxes, the stacking and the material layer's geometry.",
+  "axes": [],
+  "rules": [
+    {
+      "description": "The rim shell: the rim border, colour and image (painted from the border box), the widget radius and shadow, and the rim backdrop.",
+      "when": {},
+      "properties": {
+        "border-width": {
+          "var": "--a63-widget-rim-width"
+        },
+        "border-style": {
+          "keyword": "solid"
+        },
+        "border-color": {
+          "var": "--a63-widget-rim-border-color"
+        },
+        "border-radius": {
+          "var": "--a63-widget-radius"
+        },
+        "background-color": {
+          "var": "--a63-widget-rim-color"
+        },
+        "background-image": {
+          "var": "--a63-widget-rim-image"
+        },
+        "backdrop-filter": {
+          "var": "--a63-widget-rim-backdrop"
+        },
+        "box-shadow": {
+          "var": "--a63-widget-shadow"
+        }
+      }
+    },
+    {
+      "description": "The face: the widget border, the outer radius less the rim width, and the widget foreground.",
+      "part": "face",
+      "when": {},
+      "properties": {
+        "border-width": {
+          "var": "--a63-widget-border-width"
+        },
+        "border-style": {
+          "var": "--a63-widget-border-style"
+        },
+        "border-color": {
+          "var": "--a63-widget-border-color"
+        },
+        "border-radius": {
+          "calc": {
+            "op": "-",
+            "args": [
+              {
+                "var": "--a63-widget-radius",
+                "fallback": {
+                  "var": "--radius-xl"
+                }
+              },
+              {
+                "var": "--a63-widget-rim-width"
+              }
+            ]
+          }
+        },
+        "color": {
+          "var": "--a63-widget-foreground"
+        }
+      }
+    },
+    {
+      "description": "The material behind the content: the widget background colour, image and blend over the widget backdrop.",
+      "part": "material",
+      "when": {},
+      "properties": {
+        "background-color": {
+          "var": "--a63-widget-background-color"
+        },
+        "background-image": {
+          "var": "--a63-widget-background-image"
+        },
+        "background-blend-mode": {
+          "var": "--a63-widget-background-blend"
+        },
+        "backdrop-filter": {
+          "var": "--a63-widget-backdrop"
+        }
+      }
+    }
+  ]
+}

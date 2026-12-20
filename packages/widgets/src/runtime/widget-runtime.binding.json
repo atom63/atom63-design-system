@@ -1,0 +1,17 @@
+{
+  "$comment": "How the web renderer draws the hosted widget shell's recipe (packages/design/components/widget-hosted-shell/recipe.json): the host fallback as the root; the in-shell spinner glyph and the error fallback's content, glyph and message stand alone at their own weight. `pnpm generate:design` reads it to write widget-runtime.css.",
+  "recipe": "packages/design/components/widget-hosted-shell/recipe.json",
+  "native": "widget-runtime.native.css",
+  "output": "widget-runtime.css",
+  "root": ".a63-WidgetHostFallback",
+  "slotPrefix": "--widget-hosted-shell-",
+  "parts": {
+    "root": "",
+    "fallback-icon": { "at": ".a63-WidgetContentFallback-icon" },
+    "error-content": { "at": ".a63-WidgetHostErrorFallback-content" },
+    "error-icon": { "at": ".a63-WidgetHostErrorFallback-icon" },
+    "error-message": { "at": ".a63-WidgetHostErrorFallback-message" }
+  },
+  "axes": {},
+  "states": {}
+}

@@ -1,7 +1,7 @@
 import { render } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { axe } from 'vitest-axe'
-import { widgetTypeStyle } from '../layout'
+import { widgetTypeClass } from '../layout'
 import { declarations } from '../test/css'
 import { WidgetCard } from './widget-card'
 import { WidgetText } from './widget-text'
@@ -23,7 +23,8 @@ describe('WidgetText', () => {
     expect(element.tagName).toBe('SPAN')
     expect(element).toHaveClass('a63-WidgetText')
     expect(element.getAttribute('data-variant')).toBe('display')
-    expect(element.style.fontSize).toBe(String(widgetTypeStyle('display', 'small').fontSize))
+    expect(element).toHaveClass(...widgetTypeClass('display', 'small').split(' '))
+    expect(element.getAttribute('style')).toBeNull()
   })
 
   it('takes its size from the enclosing card', () => {
@@ -32,7 +33,7 @@ describe('WidgetText', () => {
         <WidgetText variant="label">Now</WidgetText>
       </WidgetCard>
     )
-    expect(text(container).style.fontSize).toBe(String(widgetTypeStyle('label', 'large').fontSize))
+    expect(text(container)).toHaveClass('a63-WidgetType-label', 'a63-WidgetType-large')
   })
 
   it('rests muted text in the secondary text color', () => {
@@ -48,6 +49,15 @@ describe('WidgetText', () => {
     expect(declarations('.a63-WidgetText').margin).toBe('0')
   })
 
+  it('reads the deprecated default tone as neutral', () => {
+    const { container } = render(
+      <WidgetText tone="default" variant="label">
+        Lisbon
+      </WidgetText>
+    )
+    expect(text(container).getAttribute('data-tone')).toBe('neutral')
+  })
+
   it('renders the element passed as render, keeping its props', async () => {
     const { container } = render(
       // eslint-disable-next-line jsx-a11y/anchor-has-content -- WidgetText passes its children in.
@@ -60,7 +70,7 @@ describe('WidgetText', () => {
     expect(element.getAttribute('href')).toBe('/writing/hello')
     expect(element).toHaveClass('a63-WidgetText', 'custom')
     expect(element.textContent).toBe('Hello')
-    expect(element.style.fontWeight).not.toBe('')
+    expect(element).toHaveClass('a63-WidgetType-headline')
     expect(await axe(container)).toHaveNoViolations()
   })
 })
