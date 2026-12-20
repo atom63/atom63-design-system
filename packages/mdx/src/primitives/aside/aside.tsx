@@ -9,14 +9,15 @@ export type AsideProps = {
   side?: AsideSide
 }
 
-const sideStyles: Record<AsideSide, string> = {
-  right: 'xl:float-right xl:clear-right xl:-me-64 xl:ms-8 xl:w-56',
-  left: 'xl:float-left xl:clear-left xl:-ms-64 xl:me-8 xl:w-56',
+// The float stays a utility; the width and the hang into the margin come from the mdx-layout recipe.
+const sideFloat: Record<AsideSide, string> = {
+  right: 'xl:float-right xl:clear-right',
+  left: 'xl:float-left xl:clear-left',
 }
 
 export function Aside({ children, className, side = 'right' }: AsideProps) {
   return (
-    <aside data-aside-side={side} className={clsx('mdx-aside', sideStyles[side], className)}>
+    <aside data-aside-side={side} className={clsx('mdx-aside', sideFloat[side], className)}>
       {children}
     </aside>
   )

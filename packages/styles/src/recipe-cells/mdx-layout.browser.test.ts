@@ -21,11 +21,47 @@ async function draw(id: string): Promise<Drawn> {
   const statGrid = el('div', 'mdx-stat-grid')
   const bleed = el('div', 'mdx-bleed')
   const aside = el('aside', 'mdx-aside')
+  const section = (width: string) => {
+    const node = el('section', 'mdx-section')
+    node.dataset.sectionWidth = width
+    return node
+  }
+  const sectionColumn = section('column')
+  const sectionWide = section('wide')
+  const sectionBleed = section('bleed')
+  const side = (value: string) => {
+    const node = el('aside', 'mdx-aside')
+    node.dataset.asideSide = value
+    return node
+  }
+  const asideEnd = side('right')
+  const asideStart = side('left')
   const root = el('div', 'mdx-layout')
-  root.append(gapped, statGrid, bleed, aside)
+  root.append(
+    gapped,
+    statGrid,
+    bleed,
+    aside,
+    sectionColumn,
+    sectionWide,
+    sectionBleed,
+    asideEnd,
+    asideStart
+  )
   host.replaceChildren(root)
   return {
-    elements: { root, gapped, 'stat-grid': statGrid, bleed, aside },
+    elements: {
+      root,
+      gapped,
+      'stat-grid': statGrid,
+      bleed,
+      aside,
+      'section-column': sectionColumn,
+      'section-wide': sectionWide,
+      'section-bleed': sectionBleed,
+      'aside-end': asideEnd,
+      'aside-start': asideStart,
+    },
     probes: {},
   }
 }

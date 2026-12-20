@@ -7,6 +7,8 @@
     "--a63-space-6": "24px",
     "--a63-space-unit": "4px",
     "--a63-text-secondary": ["oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.2642 0.1014 259.18)","oklch(0.7758 0.0564 246.45)"],
+    "--mdx-measure": null,
+    "--mdx-measure-wide": null,
     "--typography-sm-font-size": "13px"
   },
   "base": "md/rest",
@@ -17,6 +19,20 @@
       },
       "stat-grid": {
         "property:gap": "16px"
+      },
+      "section-column": {
+        "property:inline-size": "100%",
+        "property:margin-inline": "auto",
+        "property:max-inline-size": "672px"
+      },
+      "section-wide": {
+        "property:inline-size": "100%",
+        "property:margin-inline": "auto",
+        "property:max-inline-size": "1152px"
+      },
+      "section-bleed": {
+        "property:inline-size": "100%",
+        "property:max-inline-size": "none"
       },
       "aside": {
         "property:color": ["oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.2642 0.1014 259.18)","oklch(0.7758 0.0564 246.45)"],
@@ -33,6 +49,42 @@
     "lg/rest": {
       "gapped": {
         "property:gap": "40px"
+      }
+    },
+    "md/rest@xl": {
+      "aside-end": {
+        "property:inline-size": "224px",
+        "property:margin-inline-end": "-256px",
+        "property:margin-inline-start": "32px"
+      },
+      "aside-start": {
+        "property:inline-size": "224px",
+        "property:margin-inline-end": "32px",
+        "property:margin-inline-start": "-256px"
+      }
+    },
+    "sm/rest@xl": {
+      "aside-end": {
+        "property:inline-size": "224px",
+        "property:margin-inline-end": "-256px",
+        "property:margin-inline-start": "32px"
+      },
+      "aside-start": {
+        "property:inline-size": "224px",
+        "property:margin-inline-end": "32px",
+        "property:margin-inline-start": "-256px"
+      }
+    },
+    "lg/rest@xl": {
+      "aside-end": {
+        "property:inline-size": "224px",
+        "property:margin-inline-end": "-256px",
+        "property:margin-inline-start": "32px"
+      },
+      "aside-start": {
+        "property:inline-size": "224px",
+        "property:margin-inline-end": "32px",
+        "property:margin-inline-start": "-256px"
       }
     }
   },

@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/recipe.schema.json",
   "component": "mdx-layout",
-  "description": "How the MDX layout primitives space an article's blocks: a Stack or Grid sets its children space-3 apart at the small gap, space-6 at the medium (its default) and ten space units at the large; StatGrid sets its stat cards space-4 apart; Bleed is never wider than the viewport; Aside is a small, relaxed note in the secondary colour, space-4 above and below. The web renderer prints it as the rules of mdx-layout.css; the flex column, the grid columns by container width, Bleed's centring and Aside's float into the margin stay in the components' utilities.",
+  "description": "How the MDX layout primitives space an article's blocks: a Stack or Grid sets its children space-3 apart at the small gap, space-6 at the medium (its default) and ten space units at the large; StatGrid sets its stat cards space-4 apart; Bleed is never wider than the viewport; a Section takes the text column, the wide column or the full width; Aside is a small, relaxed note in the secondary colour, space-4 above and below, and from the xl viewport it hangs in the page margin on its side. The web renderer prints it as the rules of mdx-layout.css; the flex column, the grid columns by container width, Bleed's centring and Aside's float stay in the components' utilities.",
   "axes": ["gap"],
   "axisDefaults": {
     "gap": "md"
@@ -71,6 +71,141 @@
       "properties": {
         "max-inline-size": {
           "dim": [100, "vw"]
+        }
+      }
+    },
+    {
+      "description": "Section: the text column, centred.",
+      "part": "section-column",
+      "when": {},
+      "properties": {
+        "margin-inline": {
+          "keyword": "auto"
+        },
+        "inline-size": {
+          "dim": [100, "%"]
+        },
+        "max-inline-size": {
+          "var": "--mdx-measure",
+          "fallback": {
+            "dim": [42, "rem"]
+          }
+        }
+      }
+    },
+    {
+      "description": "Section: the wide column, centred.",
+      "part": "section-wide",
+      "when": {},
+      "properties": {
+        "margin-inline": {
+          "keyword": "auto"
+        },
+        "inline-size": {
+          "dim": [100, "%"]
+        },
+        "max-inline-size": {
+          "var": "--mdx-measure-wide",
+          "fallback": {
+            "dim": [72, "rem"]
+          }
+        }
+      }
+    },
+    {
+      "description": "Section: the full width.",
+      "part": "section-bleed",
+      "when": {},
+      "properties": {
+        "inline-size": {
+          "dim": [100, "%"]
+        },
+        "max-inline-size": {
+          "keyword": "none"
+        }
+      }
+    },
+    {
+      "description": "Aside at the end: from the xl viewport it hangs 14rem wide in the inline-end margin, two space units from the text.",
+      "part": "aside-end",
+      "when": {
+        "viewport": "xl"
+      },
+      "properties": {
+        "inline-size": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              56
+            ]
+          }
+        },
+        "margin-inline-start": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              8
+            ]
+          }
+        },
+        "margin-inline-end": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              -64
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "Aside at the start: the mirror, in the inline-start margin.",
+      "part": "aside-start",
+      "when": {
+        "viewport": "xl"
+      },
+      "properties": {
+        "inline-size": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              56
+            ]
+          }
+        },
+        "margin-inline-end": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              8
+            ]
+          }
+        },
+        "margin-inline-start": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-unit"
+              },
+              -64
+            ]
+          }
         }
       }
     },

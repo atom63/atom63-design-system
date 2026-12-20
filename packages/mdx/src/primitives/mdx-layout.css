@@ -32,6 +32,44 @@
   max-inline-size: 100vw;
 }
 
+/* Section: the text column, centred. */
+.mdx-section[data-section-width='column'] {
+  margin-inline: auto;
+  inline-size: 100%;
+  max-inline-size: var(--mdx-measure, 42rem);
+}
+
+/* Section: the wide column, centred. */
+.mdx-section[data-section-width='wide'] {
+  margin-inline: auto;
+  inline-size: 100%;
+  max-inline-size: var(--mdx-measure-wide, 72rem);
+}
+
+/* Section: the full width. */
+.mdx-section[data-section-width='bleed'] {
+  inline-size: 100%;
+  max-inline-size: none;
+}
+
+/* Aside at the end: from the xl viewport it hangs 14rem wide in the inline-end margin, two space units from the text. */
+@media (min-width: 80rem) {
+  .mdx-aside[data-aside-side='right'] {
+    inline-size: calc(var(--a63-space-unit) * 56);
+    margin-inline-start: calc(var(--a63-space-unit) * 8);
+    margin-inline-end: calc(var(--a63-space-unit) * -64);
+  }
+}
+
+/* Aside at the start: the mirror, in the inline-start margin. */
+@media (min-width: 80rem) {
+  .mdx-aside[data-aside-side='left'] {
+    inline-size: calc(var(--a63-space-unit) * 56);
+    margin-inline-end: calc(var(--a63-space-unit) * 8);
+    margin-inline-start: calc(var(--a63-space-unit) * -64);
+  }
+}
+
 /* Aside: small and relaxed in the secondary colour, space-4 above and below. */
 .mdx-aside {
   margin-block: var(--a63-space-4);
