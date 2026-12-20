@@ -681,3 +681,352 @@
   line-height: var(--typography-xs-line-height);
   color: var(--a63-text-secondary);
 }
+
+/* Narrow: the text measure is the narrow column, 36rem, so captions and column blocks match the prose. */
+.mdx.mdx-narrow {
+  --mdx-measure: 36rem;
+}
+
+/* Narrow: prose (headings, paragraphs, lists, quotes, rules, disclosures) sits in the centred text column. */
+.mdx.mdx-narrow > :is(h1, h2, h3, h4, h5, h6, p, ul, ol, dl, blockquote, hr, details) {
+  margin-inline: auto;
+  inline-size: 100%;
+  max-inline-size: var(--mdx-measure);
+}
+
+/* Narrow: a callout is prose and sits in the text column too. */
+.mdx.mdx-narrow > .callout {
+  margin-inline: auto;
+  inline-size: 100%;
+  max-inline-size: var(--mdx-measure);
+}
+
+/* Narrow: a hero or other unmarked block sits in the text column. */
+.mdx.mdx-narrow > :is(header.not-mdx, div.not-mdx:not([data-mdx-width])) {
+  margin-inline: auto;
+  inline-size: 100%;
+  max-inline-size: var(--mdx-measure);
+}
+
+/* Narrow: a heading after a hero sits eight units below it. */
+.mdx.mdx-narrow > header.not-mdx + h2 {
+  margin-block-start: calc(var(--a63-space-unit) * 8);
+}
+
+/* Narrow: a paragraph after a hero sits space-6 below it. */
+.mdx.mdx-narrow > header.not-mdx + p {
+  margin-block-start: var(--a63-space-6);
+}
+
+/* Narrow: tables and highlighted code are data, not prose, and take the wide column. */
+.mdx.mdx-narrow > :is(.mdx-table-wrapper, figure[data-rehype-pretty-code-figure]) {
+  margin-inline: auto;
+  inline-size: 100%;
+  max-inline-size: var(--mdx-measure-wide);
+}
+
+/* Narrow: a live example breaks out to the full width. */
+.mdx.mdx-narrow > .example-container {
+  margin-inline: 0;
+  inline-size: 100%;
+  max-inline-size: none;
+}
+
+/* Narrow: a figure breaks out to the full width. */
+.mdx.mdx-narrow > figure {
+  inline-size: 100%;
+  max-inline-size: none;
+}
+
+/* Narrow: a media block takes the full width. */
+.mdx.mdx-narrow > [data-media] {
+  inline-size: 100%;
+}
+
+/* Narrow: a paragraph that holds only a picture is media: full width, eight units above and below. */
+.mdx.mdx-narrow
+  > :is(
+    p:has(> img):not(:has(> :not(img))),
+    p:has(> button[data-pswp-src]):not(:has(> :not(button)))
+  ) {
+  margin-block: calc(var(--a63-space-unit) * 8);
+  inline-size: 100%;
+  max-inline-size: none;
+}
+
+/* Narrow: from the sm viewport a picture paragraph takes ten units. */
+@media (min-width: 40rem) {
+  .mdx.mdx-narrow
+    > :is(
+      p:has(> img):not(:has(> :not(img))),
+      p:has(> button[data-pswp-src]):not(:has(> :not(button)))
+    ) {
+    margin-block: calc(var(--a63-space-unit) * 10);
+  }
+}
+
+/* Narrow and docs: a block that asks for the text column sits in it. */
+.mdx.mdx-narrow > [data-mdx-width='column'],
+.mdx.mdx-docs > [data-mdx-width='column'] {
+  margin-inline: auto;
+  inline-size: 100%;
+  max-inline-size: var(--mdx-measure);
+}
+
+/* Narrow and docs: a block that asks for the wide column sits in it. */
+.mdx.mdx-narrow > [data-mdx-width='wide'],
+.mdx.mdx-docs > [data-mdx-width='wide'] {
+  margin-inline: auto;
+  inline-size: 100%;
+  max-inline-size: var(--mdx-measure-wide);
+}
+
+/* Narrow and docs: a block that asks to bleed takes the full width. */
+.mdx.mdx-narrow > [data-mdx-width='bleed'],
+.mdx.mdx-docs > [data-mdx-width='bleed'] {
+  margin-inline: 0;
+  inline-size: 100%;
+  max-inline-size: none;
+}
+
+/* Docs: a paragraph is base, airy (1.75) and secondary, held to 48rem. */
+.mdx.mdx-docs > p {
+  max-inline-size: 48rem;
+  font-size: var(--typography-base-font-size);
+  line-height: 1.75;
+  color: var(--a63-text-secondary);
+}
+
+/* Docs: a list is held to 48rem. */
+.mdx.mdx-docs > :is(ul, ol) {
+  max-inline-size: 48rem;
+}
+
+/* Docs: list items sit space-1.5 apart. */
+.mdx.mdx-docs > :is(ul, ol) > :not(:last-child) {
+  margin-block-start: 0;
+  margin-block-end: var(--a63-space-1_5);
+}
+
+/* Docs: a list item is base and relaxed. */
+.mdx.mdx-docs > :is(ul, ol) > li {
+  font-size: var(--typography-base-font-size);
+  line-height: 1.625;
+}
+
+/* Docs: a list after a paragraph sits space-2.5 below it. */
+.mdx.mdx-docs > p + :is(ul, ol) {
+  margin-block-start: var(--a63-space-2_5);
+}
+
+/* Docs: a paragraph after a list sits space-4 below it. */
+.mdx.mdx-docs > :is(ul, ol) + p {
+  margin-block-start: var(--a63-space-4);
+}
+
+/* Docs: a list after a list sits space-3 below it. */
+.mdx.mdx-docs > :is(ul, ol) + :is(ul, ol) {
+  margin-block-start: var(--a63-space-3);
+}
+
+/* Docs: a quote is small and airy, held to 48rem. */
+.mdx.mdx-docs > blockquote {
+  max-inline-size: 48rem;
+  font-size: var(--typography-sm-font-size);
+  line-height: 1.75;
+}
+
+/* Docs: the page title carries its rank through size, not weight: medium, 4xl (5xl from the sm viewport), tight, space-2 above the lead. */
+.mdx.mdx-docs > h1 {
+  margin-block-end: var(--a63-space-2);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--typography-4xl-font-size);
+  line-height: var(--typography-4xl-line-height);
+  letter-spacing: -0.025em;
+}
+
+/* Docs: from the sm viewport the title is 5xl. */
+@media (min-width: 40rem) {
+  .mdx.mdx-docs > h1 {
+    font-size: var(--typography-5xl-font-size);
+    line-height: var(--typography-5xl-line-height);
+  }
+}
+
+/* Docs: the lead under the title is base, airy and secondary, held to 48rem, nine units above the page. */
+.mdx.mdx-docs > h1 + p {
+  margin-block-start: 0;
+  margin-block-end: calc(var(--a63-space-unit) * 9);
+  max-inline-size: 48rem;
+  font-size: var(--typography-base-font-size);
+  line-height: 1.75;
+  color: var(--a63-text-secondary);
+}
+
+/* Docs: a section heading is denser than an article’s: semibold lg (xl from the sm viewport), tight, ten units above and space-2 below, with six units of scroll margin. */
+.mdx.mdx-docs > h2 {
+  margin-block-start: calc(var(--a63-space-unit) * 10);
+  margin-block-end: var(--a63-space-2);
+  scroll-margin-block-start: calc(var(--a63-space-unit) * 24);
+  font-weight: 600;
+  font-size: var(--typography-lg-font-size);
+  line-height: var(--typography-lg-line-height);
+  letter-spacing: -0.025em;
+}
+
+/* Docs: a section heading keeps its gap even where it opens the page. */
+.mdx.mdx-docs > h2:first-child {
+  margin-block-start: calc(var(--a63-space-unit) * 10);
+}
+
+/* Docs: from the sm viewport a section heading is xl. */
+@media (min-width: 40rem) {
+  .mdx.mdx-docs > h2 {
+    font-size: var(--typography-xl-font-size);
+    line-height: var(--typography-xl-line-height);
+  }
+}
+
+/* Docs: the paragraph under a section heading sits right under it, space-4 above what follows, held to 48rem. */
+.mdx.mdx-docs > h2 + p {
+  margin-block-start: 0;
+  margin-block-end: var(--a63-space-4);
+  max-inline-size: 48rem;
+}
+
+/* Docs: a subsection heading: semibold base, tight, eight units above and space-2 below. */
+.mdx.mdx-docs > h3 {
+  margin-block-start: calc(var(--a63-space-unit) * 8);
+  margin-block-end: var(--a63-space-2);
+  font-weight: 600;
+  font-size: var(--typography-base-font-size);
+  line-height: var(--typography-base-line-height);
+  letter-spacing: -0.025em;
+}
+
+/* Docs: the paragraph under a subsection heading sits right under it, space-3 above what follows. */
+.mdx.mdx-docs > h3 + p {
+  margin-block-start: 0;
+  margin-block-end: var(--a63-space-3);
+}
+
+/* Docs: a minor heading: medium sm, space-6 above and space-2 below. */
+.mdx.mdx-docs > h4 {
+  margin-block-start: var(--a63-space-6);
+  margin-block-end: var(--a63-space-2);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--typography-sm-font-size);
+  line-height: var(--typography-sm-line-height);
+}
+
+/* Docs: a callout sits space-4 from its neighbours, space-5 from the sm viewport, even where it opens the page. */
+.mdx.mdx-docs > .callout {
+  margin-block: var(--a63-space-4);
+}
+
+/* Docs: from the sm viewport a callout takes space-5. */
+@media (min-width: 40rem) {
+  .mdx.mdx-docs > .callout {
+    margin-block: var(--a63-space-5);
+  }
+}
+
+/* Docs: a callout after a callout sits space-4 below it. */
+.mdx.mdx-docs > .callout + .callout {
+  margin-block-start: var(--a63-space-4);
+}
+
+/* Docs: an example, a foundation preview, an unmarked block and a code block sit space-5 from their neighbours. */
+.mdx.mdx-docs > :is(.example-container, .foundation-preview, div.not-mdx, .code-block) {
+  margin-block: var(--a63-space-5);
+}
+
+/* Docs: a media block sits seven units from its neighbours. */
+.mdx.mdx-docs > [data-media] {
+  margin-block: calc(var(--a63-space-unit) * 7);
+}
+
+/* Docs: a hero sits eight units from its neighbours, its title and lead space-3 apart. */
+.mdx.mdx-docs > header.not-mdx {
+  margin-block: calc(var(--a63-space-unit) * 8);
+  gap: var(--a63-space-3);
+}
+
+/* Docs: a hero title matches the page title: medium 4xl, tight, flush with the top. */
+.mdx.mdx-docs > header.not-mdx h1 {
+  margin-block-start: 0;
+  font-weight: var(--font-weight-medium);
+  font-size: var(--typography-4xl-font-size);
+  line-height: var(--typography-4xl-line-height);
+  letter-spacing: -0.025em;
+}
+
+/* Docs: a hero lead is base, relaxed and secondary, flush with the title. */
+.mdx.mdx-docs > header.not-mdx p {
+  margin-block-start: 0;
+  font-size: var(--typography-base-font-size);
+  line-height: 1.625;
+  color: var(--a63-text-secondary);
+}
+
+/* Docs: a rule takes eight units. */
+.mdx.mdx-docs > hr {
+  margin-block: calc(var(--a63-space-unit) * 8);
+}
+
+/* Docs: a table sits space-6 from its neighbours. */
+.mdx.mdx-docs > .mdx-table-wrapper {
+  margin-block: var(--a63-space-6);
+}
+
+/* Docs: a code block after a paragraph, or a paragraph after a code block, sits space-4 from it. */
+.mdx.mdx-docs > :is(p + .code-block, .code-block + p) {
+  margin-block-start: var(--a63-space-4);
+}
+
+/* Docs: a section heading after a code block sits twelve units below it. */
+.mdx.mdx-docs > .code-block + h2 {
+  margin-block-start: calc(var(--a63-space-unit) * 12);
+}
+
+/* Docs: a subsection heading after a code block sits eight units below it. */
+.mdx.mdx-docs > .code-block + h3 {
+  margin-block-start: calc(var(--a63-space-unit) * 8);
+}
+
+/* Docs: a paragraph inside a not-prose block keeps no margin. */
+.mdx.mdx-docs .not-prose > p {
+  margin: 0;
+}
+
+/* Docs: inline code in a paragraph or list item sits at 0.875em of its text, medium, padded space-1 inline, rounded small. */
+.mdx.mdx-docs :is(p, li) code {
+  padding-inline: var(--a63-space-1);
+  padding-block: 0;
+  font-size: 0.875em;
+  font-weight: var(--font-weight-medium);
+  border-radius: var(--radius-sm);
+}
+
+/* Docs: a table is at the sm size. */
+.mdx.mdx-docs .mdx-table-wrapper table {
+  font-size: var(--typography-sm-font-size);
+  line-height: var(--typography-sm-line-height);
+}
+
+/* Docs: a head cell is ten units tall, space-3 inline. */
+.mdx.mdx-docs .mdx-table-wrapper th {
+  block-size: calc(var(--a63-space-unit) * 10);
+  padding-inline: var(--a63-space-3);
+}
+
+/* Docs: a body cell is padded space-3 inline and space-2.5 block. */
+.mdx.mdx-docs .mdx-table-wrapper td {
+  padding-inline: var(--a63-space-3);
+  padding-block: var(--a63-space-2_5);
+}
+
+/* Docs: an API table sits space-2 below what comes before. */
+.mdx.mdx-docs .ds-api-table {
+  margin-block-start: var(--a63-space-2);
+}

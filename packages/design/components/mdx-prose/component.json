@@ -283,6 +283,194 @@
     "table-caption": {
       "role": "The table caption.",
       "presence": "optional"
+    },
+    "narrow-prose": {
+      "role": "Narrow: a heading, paragraph, list, quote, rule or disclosure directly in the article.",
+      "presence": "optional"
+    },
+    "narrow-callout": {
+      "role": "Narrow: a callout directly in the article.",
+      "presence": "optional"
+    },
+    "narrow-portable": {
+      "role": "Narrow: a hero or an unmarked block directly in the article.",
+      "presence": "optional"
+    },
+    "narrow-hero-heading": {
+      "role": "Narrow: a section heading right after a hero.",
+      "presence": "optional"
+    },
+    "narrow-hero-paragraph": {
+      "role": "Narrow: a paragraph right after a hero.",
+      "presence": "optional"
+    },
+    "narrow-data": {
+      "role": "Narrow: a table or a highlighted code figure directly in the article.",
+      "presence": "optional"
+    },
+    "narrow-example": {
+      "role": "Narrow: a live example directly in the article.",
+      "presence": "optional"
+    },
+    "narrow-figure": {
+      "role": "Narrow: a figure directly in the article.",
+      "presence": "optional"
+    },
+    "narrow-media": {
+      "role": "Narrow: a media block directly in the article.",
+      "presence": "optional"
+    },
+    "narrow-image-paragraph": {
+      "role": "Narrow: a paragraph that holds only a picture.",
+      "presence": "optional"
+    },
+    "width-column": {
+      "role": "A block that asks for the text column.",
+      "presence": "optional"
+    },
+    "width-wide": {
+      "role": "A block that asks for the wide column.",
+      "presence": "optional"
+    },
+    "width-bleed": {
+      "role": "A block that asks to bleed to the full width.",
+      "presence": "optional"
+    },
+    "docs-paragraph": {
+      "role": "Docs: a paragraph directly in the page.",
+      "presence": "optional"
+    },
+    "docs-list": {
+      "role": "Docs: a list directly in the page.",
+      "presence": "optional"
+    },
+    "docs-list-item-gap": {
+      "role": "Docs: a list item followed by another.",
+      "presence": "optional"
+    },
+    "docs-list-item": {
+      "role": "Docs: a list item.",
+      "presence": "optional"
+    },
+    "docs-paragraph-list": {
+      "role": "Docs: a list right after a paragraph.",
+      "presence": "optional"
+    },
+    "docs-list-paragraph": {
+      "role": "Docs: a paragraph right after a list.",
+      "presence": "optional"
+    },
+    "docs-list-list": {
+      "role": "Docs: a list right after a list.",
+      "presence": "optional"
+    },
+    "docs-quote": {
+      "role": "Docs: a quote directly in the page.",
+      "presence": "optional"
+    },
+    "docs-title": {
+      "role": "Docs: the page title.",
+      "presence": "optional"
+    },
+    "docs-lead": {
+      "role": "Docs: the lead under the page title.",
+      "presence": "optional"
+    },
+    "docs-h2": {
+      "role": "Docs: a section heading.",
+      "presence": "optional"
+    },
+    "docs-first-h2": {
+      "role": "Docs: a section heading that opens the page.",
+      "presence": "optional"
+    },
+    "docs-h2-paragraph": {
+      "role": "Docs: the paragraph right under a section heading.",
+      "presence": "optional"
+    },
+    "docs-h3": {
+      "role": "Docs: a subsection heading.",
+      "presence": "optional"
+    },
+    "docs-h3-paragraph": {
+      "role": "Docs: the paragraph right under a subsection heading.",
+      "presence": "optional"
+    },
+    "docs-h4": {
+      "role": "Docs: a minor heading.",
+      "presence": "optional"
+    },
+    "docs-callout": {
+      "role": "Docs: a callout directly in the page.",
+      "presence": "optional"
+    },
+    "docs-callout-stack": {
+      "role": "Docs: a callout right after a callout.",
+      "presence": "optional"
+    },
+    "docs-component": {
+      "role": "Docs: an example, foundation preview, unmarked block or code block directly in the page.",
+      "presence": "optional"
+    },
+    "docs-media": {
+      "role": "Docs: a media block directly in the page.",
+      "presence": "optional"
+    },
+    "docs-hero": {
+      "role": "Docs: a hero directly in the page.",
+      "presence": "optional"
+    },
+    "docs-hero-title": {
+      "role": "Docs: the title of a hero.",
+      "presence": "optional"
+    },
+    "docs-hero-lead": {
+      "role": "Docs: the lead of a hero.",
+      "presence": "optional"
+    },
+    "docs-rule": {
+      "role": "Docs: a rule directly in the page.",
+      "presence": "optional"
+    },
+    "docs-table": {
+      "role": "Docs: a table directly in the page.",
+      "presence": "optional"
+    },
+    "docs-code-paragraph": {
+      "role": "Docs: a code block after a paragraph, or a paragraph after a code block.",
+      "presence": "optional"
+    },
+    "docs-code-h2": {
+      "role": "Docs: a section heading right after a code block.",
+      "presence": "optional"
+    },
+    "docs-code-h3": {
+      "role": "Docs: a subsection heading right after a code block.",
+      "presence": "optional"
+    },
+    "docs-not-prose-paragraph": {
+      "role": "Docs: a paragraph directly in a not-prose block.",
+      "presence": "optional"
+    },
+    "docs-inline-code": {
+      "role": "Docs: inline code in a paragraph or a list item.",
+      "presence": "optional"
+    },
+    "docs-table-element": {
+      "role": "Docs: a table element.",
+      "presence": "optional"
+    },
+    "docs-table-head-cell": {
+      "role": "Docs: a table head cell.",
+      "presence": "optional"
+    },
+    "docs-table-cell": {
+      "role": "Docs: a table body cell.",
+      "presence": "optional"
+    },
+    "docs-api-table": {
+      "role": "Docs: an API table.",
+      "presence": "optional"
     }
   },
   "states": {
@@ -303,7 +491,14 @@
     "show": {
       "description": "Each element written in Markdown renders with its prose hook, unless it opts out.",
       "states": ["rest"],
-      "outcomes": ["paragraph-hooks", "heading-hooks", "list-hooks", "inline-hooks", "opts-out"]
+      "outcomes": [
+        "paragraph-hooks",
+        "heading-hooks",
+        "list-hooks",
+        "inline-hooks",
+        "opts-out",
+        "variant-class"
+      ]
     }
   },
   "outcomes": {
@@ -361,6 +556,17 @@
           "name": "drops the prose hooks for a skip class and inside an example"
         }
       ]
+    },
+    "variant-class": {
+      "kind": "shared",
+      "description": "The provider marks the article with its variant, and the article variant with none.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/mdx/src/foundations/prose/mdx-prose.test.tsx",
+          "name": "marks the article with its variant"
+        }
+      ]
     }
   },
   "motion": {
@@ -381,11 +587,16 @@
     "maturity": "stable",
     "description": "MDX prose: the headings, body text, lists, quotes, code, tables and inline elements of an MDX article, and the flow spacing of its blocks.",
     "lists": {
+      "variants": ["article", "narrow", "docs"],
       "states": ["hover", "rest"],
       "slots": ["mdx"],
       "visualArchetypes": []
     },
     "contract": {
+      "defaultVariant": "article",
+      "variants": {
+        "$ref": "#/lists/variants"
+      },
       "states": {
         "$ref": "#/lists/states"
       },
