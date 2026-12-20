@@ -170,7 +170,7 @@
               ]
             },
             {
-              "var": "--shadow-sm"
+              "var": "--effect-shadow-sm"
             }
           ]
         }
@@ -435,7 +435,7 @@
           "var": "--a63-status-success"
         },
         "box-shadow": {
-          "var": "--shadow-sm"
+          "var": "--effect-shadow-sm"
         }
       }
     }
