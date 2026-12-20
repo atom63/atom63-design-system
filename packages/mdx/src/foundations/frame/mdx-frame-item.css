@@ -13,60 +13,24 @@
 
 /* ── Recipe: packages/design/components/mdx-frame-item/recipe.json ── */
 
-/* The panel: no padding of its own, a faint edge, the page veil, secondary text. */
+/* The panel: the frame panel draws its surface; no padding of its own, secondary text. */
 .mdx-frame-item {
   padding: 0;
-  border-color: color-mix(
-    in oklab,
-    var(--a63-border-subtle) var(--a63-mix-edge-faint),
-    transparent
-  );
-  background-color: color-mix(in oklab, var(--a63-surface-page) var(--a63-mix-veil), transparent);
   color: var(--a63-text-secondary);
 }
 
-/* Negative: the danger edge, wash and text. */
+/* Negative: the danger text. */
 .mdx-frame-item.mdx-frame-item-negative {
-  border-color: color-mix(
-    in oklab,
-    var(--a63-status-danger) var(--a63-mix-tone-edge),
-    var(--a63-border-subtle)
-  );
-  background-color: color-mix(
-    in oklab,
-    var(--a63-status-danger) var(--a63-mix-tone-wash),
-    var(--a63-surface-page)
-  );
   color: var(--a63-text-danger);
 }
 
-/* Positive: the success edge, wash and text. */
+/* Positive: the success text. */
 .mdx-frame-item.mdx-frame-item-positive {
-  border-color: color-mix(
-    in oklab,
-    var(--a63-status-success) var(--a63-mix-tone-edge),
-    var(--a63-border-subtle)
-  );
-  background-color: color-mix(
-    in oklab,
-    var(--a63-status-success) var(--a63-mix-tone-wash),
-    var(--a63-surface-page)
-  );
   color: var(--a63-status-success);
 }
 
-/* Warning: the warning edge, wash and text. */
+/* Warning: the warning text. */
 .mdx-frame-item.mdx-frame-item-warning {
-  border-color: color-mix(
-    in oklab,
-    var(--a63-status-warning) var(--a63-mix-tone-edge),
-    var(--a63-border-subtle)
-  );
-  background-color: color-mix(
-    in oklab,
-    var(--a63-status-warning) var(--a63-mix-tone-wash),
-    var(--a63-surface-page)
-  );
   color: var(--a63-status-warning);
 }
 

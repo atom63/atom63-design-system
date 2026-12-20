@@ -4,7 +4,7 @@
   "intent": "Set one option or case beside others in an MDX frame, with a tone that says how to read it.",
   "composes": "frame",
   "usage": {
-    "summary": "MdxFrameItem is the panel Compare sets side by side: a marker, an optional eyebrow and a title over a body of prose or code, tinted by its tone.",
+    "summary": "MdxFrameItem is the panel Compare sets side by side: a marker, an optional eyebrow and a title over a body of prose or code, its marker and text in the colour of its tone.",
     "when": "It is internal to the MDX blocks that compare cases (Compare). Use those blocks; in an app, use Frame panels.",
     "related": ["frame", "mdx-compare"]
   },
