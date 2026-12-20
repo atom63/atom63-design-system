@@ -4659,6 +4659,65 @@ export type MdxDocExampleVisualArchetype = (typeof mdxDocExampleVisualArchetypes
 export const mdxDocExampleVisualArchetypes: readonly [];
 
 // @public (undocumented)
+export type MdxExampleAlign = (typeof mdxExampleAligns)[number];
+
+// @public (undocumented)
+export const mdxExampleAligns: readonly ["center", "start"];
+
+// @public (undocumented)
+export interface MdxExampleContract {
+    // (undocumented)
+    aligns: readonly MdxExampleAlign[];
+    // (undocumented)
+    defaultAlign: MdxExampleAlign;
+    // (undocumented)
+    defaultPlacement: MdxExamplePlacement;
+    // (undocumented)
+    placements: readonly MdxExamplePlacement[];
+    // (undocumented)
+    slots: readonly MdxExampleSlot[];
+    // (undocumented)
+    states: readonly MdxExampleState[];
+    // (undocumented)
+    visualArchetypes: readonly MdxExampleVisualArchetype[];
+}
+
+// @public (undocumented)
+export const mdxExampleContract: {
+    defaultPlacement: "standalone";
+    defaultAlign: "center";
+    placements: readonly ["standalone", "embedded"];
+    aligns: readonly ["center", "start"];
+    states: readonly ["rest"];
+    slots: readonly ["mdx-example"];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export type MdxExamplePlacement = (typeof mdxExamplePlacements)[number];
+
+// @public (undocumented)
+export const mdxExamplePlacements: readonly ["standalone", "embedded"];
+
+// @public (undocumented)
+export type MdxExampleSlot = (typeof mdxExampleSlots)[number];
+
+// @public (undocumented)
+export const mdxExampleSlots: readonly ["mdx-example"];
+
+// @public (undocumented)
+export type MdxExampleState = (typeof mdxExampleStates)[number];
+
+// @public (undocumented)
+export const mdxExampleStates: readonly ["rest"];
+
+// @public (undocumented)
+export type MdxExampleVisualArchetype = (typeof mdxExampleVisualArchetypes)[number];
+
+// @public (undocumented)
+export const mdxExampleVisualArchetypes: readonly [];
+
+// @public (undocumented)
 export interface MdxFrameItemContract {
     // (undocumented)
     defaultTone: MdxFrameItemTone;

@@ -7,6 +7,7 @@
 @import '../blocks/credits-block/credits-block.css' layer(components);
 @import '../blocks/demo-stage/demo-stage.css' layer(components);
 @import '../blocks/doc-example/doc-example.css' layer(components);
+@import '../example-container/example-container.css' layer(components);
 @import '../blocks/image-compare/image-compare.css' layer(components);
 @import '../blocks/key-idea/key-idea.css' layer(components);
 @import '../blocks/layer-stack/layer-stack.css' layer(components);

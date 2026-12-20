@@ -1,0 +1,6 @@
+/* ExampleContainer: what the recipe does not draw. The stage stacks above the frame's dot grid. */
+.mdx-example-stage {
+  z-index: 10;
+}
+
+/* @recipe: the generated recipe rules go here. */

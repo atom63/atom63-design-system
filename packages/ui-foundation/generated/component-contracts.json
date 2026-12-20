@@ -2657,6 +2657,20 @@
       "tokenSlots": [],
       "visualArchetypes": []
     },
+    "mdx-example": {
+      "source": "packages/ui-foundation/contracts/components/mdx-example.json",
+      "exportName": "mdxExampleContract",
+      "maturity": "stable",
+      "description": "An MDX example: a live component on a dotted frame, with an optional title and description.",
+      "axes": [
+        { "name": "placements", "values": ["standalone", "embedded"], "default": "standalone" },
+        { "name": "aligns", "values": ["center", "start"], "default": "center" }
+      ],
+      "slots": ["mdx-example"],
+      "states": ["rest"],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
     "mdx-frame-item": {
       "source": "packages/ui-foundation/contracts/components/mdx-frame-item.json",
       "exportName": "mdxFrameItemContract",

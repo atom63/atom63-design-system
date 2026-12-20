@@ -2187,3 +2187,19 @@ export type {
   MdxPageSkeletonState,
   MdxPageSkeletonVisualArchetype,
 } from './components/mdx-page-skeleton'
+export {
+  mdxExampleAligns,
+  mdxExampleContract,
+  mdxExamplePlacements,
+  mdxExampleSlots,
+  mdxExampleStates,
+  mdxExampleVisualArchetypes,
+} from './components/mdx-example'
+export type {
+  MdxExampleAlign,
+  MdxExampleContract,
+  MdxExamplePlacement,
+  MdxExampleSlot,
+  MdxExampleState,
+  MdxExampleVisualArchetype,
+} from './components/mdx-example'

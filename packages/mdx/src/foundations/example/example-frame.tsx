@@ -18,22 +18,16 @@ export function ExampleFrame({
   return (
     <div
       className={clsx(
-        'relative overflow-hidden bg-[var(--a63-surface-page)]',
-        embedded
-          ? 'flex min-h-[6.5rem] items-center px-5 py-6 sm:px-8 sm:py-7'
-          : 'rounded-xl border border-[var(--a63-border-subtle)] p-6 sm:p-7',
-        '[background-size:20px_20px]',
-        embedded
-          ? '[background-image:radial-gradient(color-mix(in_oklab,var(--a63-border-subtle)_40%,transparent)_1px,transparent_1px)]'
-          : '[background-image:radial-gradient(var(--a63-border-subtle)_1px,transparent_1px)]',
+        'mdx-example-frame relative overflow-hidden',
+        embedded && 'flex items-center',
         className
       )}
+      data-placement={embedded ? 'embedded' : 'standalone'}
     >
       <ExampleContext.Provider value={true}>
         <div
           className={clsx(
-            'not-mdx relative z-10 flex w-full flex-wrap',
-            embedded ? 'gap-3' : 'gap-4',
+            'mdx-example-stage not-mdx relative flex w-full flex-wrap',
             align === 'center' && 'items-center justify-center [&>*]:mx-auto',
             align === 'left' && 'items-start justify-start'
           )}

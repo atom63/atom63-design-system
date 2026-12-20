@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/component-intent.schema.json",
+  "component": "mdx-example",
+  "maturity": "stable",
+  "description": "An MDX example: a live component on a dotted frame, with an optional title and description.",
+  "lists": {
+    "placements": ["standalone", "embedded"],
+    "aligns": ["center", "start"],
+    "states": ["rest"],
+    "slots": ["mdx-example"],
+    "visualArchetypes": []
+  },
+  "contract": {
+    "defaultPlacement": "standalone",
+    "defaultAlign": "center",
+    "placements": {
+      "$ref": "#/lists/placements"
+    },
+    "aligns": {
+      "$ref": "#/lists/aligns"
+    },
+    "states": {
+      "$ref": "#/lists/states"
+    },
+    "slots": {
+      "$ref": "#/lists/slots"
+    },
+    "visualArchetypes": {
+      "$ref": "#/lists/visualArchetypes"
+    }
+  }
+}

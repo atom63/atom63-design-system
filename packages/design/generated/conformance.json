@@ -2266,6 +2266,35 @@
         }
       }
     },
+    "mdx-example": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/mdx-example.browser.test.ts › MdxExample golden cells match Chromium"
+        },
+        "outcomes": {
+          "header-content": "tested",
+          "no-empty-header": "tested",
+          "wide-figure": "tested",
+          "embedded-margin": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing"
+        },
+        "outcomes": {
+          "header-content": "untested",
+          "no-empty-header": "untested",
+          "wide-figure": "untested",
+          "embedded-margin": "untested"
+        }
+      }
+    },
     "mdx-frame-item": {
       "react": {
         "role": "product",
@@ -2478,7 +2507,7 @@
         "role": "product",
         "required": true,
         "cells": {
-          "status": "broken",
+          "status": "checked",
           "composes": "skeleton",
           "check": "packages/styles/src/recipe-cells/mdx-page-skeleton.browser.test.ts › MdxPageSkeleton golden cells match Chromium"
         },

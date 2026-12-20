@@ -538,6 +538,10 @@
         "mdx-page-skeleton": {
           "file": "packages/styles/src/recipe-cells/mdx-page-skeleton.browser.test.ts",
           "name": "MdxPageSkeleton golden cells match Chromium"
+        },
+        "mdx-example": {
+          "file": "packages/styles/src/recipe-cells/mdx-example.browser.test.ts",
+          "name": "MdxExample golden cells match Chromium"
         }
       },
       "transitions": {

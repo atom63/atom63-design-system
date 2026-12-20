@@ -35,15 +35,15 @@ export function ExampleContainer({
         embedded ? 'my-0' : mdxStyles.spacing.component
       )}
       data-mdx-width={wide ? 'wide' : 'column'}
+      data-slot="mdx-example"
     >
       {(title || description) && (
-        <header className={clsx('mb-3 flex flex-col gap-1', align === 'center' && 'text-center')}>
-          {title ? (
-            <p className="text-foreground text-sm font-semibold tracking-tight">{title}</p>
-          ) : null}
-          {description ? (
-            <p className="text-muted-foreground text-sm leading-relaxed">{description}</p>
-          ) : null}
+        <header
+          className="mdx-example-header flex flex-col"
+          data-align={align === 'left' ? 'start' : 'center'}
+        >
+          {title ? <p className="mdx-example-title">{title}</p> : null}
+          {description ? <p className="mdx-example-description">{description}</p> : null}
         </header>
       )}
       <ExampleFrame align={align} className={className} embedded={embedded}>
