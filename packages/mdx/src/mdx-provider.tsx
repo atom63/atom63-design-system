@@ -1,6 +1,7 @@
 import { MDXProvider } from '@mdx-js/react'
 import { clsx } from 'clsx'
 import type { ReactNode } from 'react'
+import { mdxProseRootProps } from './foundations/prose/mdx-prose'
 import { FigureLightboxHost } from './lightbox/figure-lightbox-host'
 import { mdxComponents } from './mdx-components'
 import { mdxStyles } from './mdx-styles'
@@ -42,6 +43,7 @@ export function MDXContentProvider({
             className
           )}
           data-mdx-content=""
+          {...mdxProseRootProps}
         >
           {children}
         </div>

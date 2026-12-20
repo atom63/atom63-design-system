@@ -2241,3 +2241,15 @@ export type {
   MdxLayoutState,
   MdxLayoutVisualArchetype,
 } from './components/mdx-layout'
+export {
+  mdxProseContract,
+  mdxProseSlots,
+  mdxProseStates,
+  mdxProseVisualArchetypes,
+} from './components/mdx-prose'
+export type {
+  MdxProseContract,
+  MdxProseSlot,
+  MdxProseState,
+  MdxProseVisualArchetype,
+} from './components/mdx-prose'
