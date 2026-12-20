@@ -1,0 +1,18 @@
+{
+  "$schema": "../schema/component-intent.schema.json",
+  "component": "mdx-sequence",
+  "maturity": "stable",
+  "description": "An MDX sequence: ordered items down a spine, each a marker beside a title and its text.",
+  "lists": {
+    "slots": ["mdx-sequence-title", "mdx-sequence-text", "mdx-sequence-spine"],
+    "visualArchetypes": []
+  },
+  "contract": {
+    "slots": {
+      "$ref": "#/lists/slots"
+    },
+    "visualArchetypes": {
+      "$ref": "#/lists/visualArchetypes"
+    }
+  }
+}

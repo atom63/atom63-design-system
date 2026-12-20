@@ -1,0 +1,134 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "mdx-timeline",
+  "description": "How MdxTimeline looks on the sequence it composes: each event sets its date column at its own width and a 1.25rem marker column space-3 apart, and from the container's md width a 6rem date column space-4 apart; the date is mono extra-small uppercase tabular figures tracked 0.05em in the secondary colour, space-0.5 down to meet the title, small from md; the dot is a space-3 round mark in the primary text colour, ringed 2px in the page surface and 1px in the subtle border, space-1 down, over the spine. The web renderer prints it as the rules of timeline.css; timeline.native.css holds the layout (the event's grid from the column slots).",
+  "axes": [],
+  "rules": [
+    {
+      "description": "An event: the date column at its own width and a 1.25rem marker column, space-3 apart.",
+      "part": "item",
+      "when": {},
+      "slots": {
+        "date-column": {
+          "keyword": "auto"
+        },
+        "marker-column": {
+          "dim": [1.25, "rem"]
+        }
+      },
+      "properties": {
+        "column-gap": {
+          "var": "--a63-space-3"
+        }
+      }
+    },
+    {
+      "description": "From the container's md width: a 6rem date column, space-4 apart.",
+      "part": "item",
+      "when": {
+        "container": "md"
+      },
+      "slots": {
+        "date-column": {
+          "dim": [6, "rem"]
+        }
+      },
+      "properties": {
+        "column-gap": {
+          "var": "--a63-space-4"
+        }
+      }
+    },
+    {
+      "description": "The date: mono extra-small uppercase tabular figures tracked 0.05em, secondary, space-0.5 down.",
+      "part": "date",
+      "when": {},
+      "properties": {
+        "padding-block-start": {
+          "var": "--a63-space-0_5"
+        },
+        "font-family": {
+          "var": "--font-family-mono"
+        },
+        "font-size": {
+          "var": "--typography-xs-font-size"
+        },
+        "line-height": {
+          "var": "--typography-xs-line-height"
+        },
+        "letter-spacing": {
+          "dim": [0.05, "em"]
+        },
+        "text-transform": {
+          "keyword": "uppercase"
+        },
+        "font-variant-numeric": {
+          "keyword": "tabular-nums"
+        },
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "From the container's md width the date is small.",
+      "part": "date",
+      "when": {
+        "container": "md"
+      },
+      "properties": {
+        "font-size": {
+          "var": "--typography-sm-font-size"
+        },
+        "line-height": {
+          "var": "--typography-sm-line-height"
+        }
+      }
+    },
+    {
+      "description": "The dot: a space-3 round mark in the primary text colour, ringed 2px in the page surface and 1px in the subtle border, space-1 down, over the spine.",
+      "part": "dot",
+      "when": {},
+      "properties": {
+        "margin-block-start": {
+          "var": "--a63-space-1"
+        },
+        "inline-size": {
+          "var": "--a63-space-3"
+        },
+        "block-size": {
+          "var": "--a63-space-3"
+        },
+        "border-radius": {
+          "var": "--radius-pill"
+        },
+        "border-width": {
+          "dim": [2, "px"]
+        },
+        "border-style": {
+          "keyword": "solid"
+        },
+        "border-color": {
+          "var": "--a63-surface-page"
+        },
+        "background-color": {
+          "var": "--a63-text-primary"
+        },
+        "box-shadow": {
+          "shadow": {
+            "x": 0,
+            "y": 0,
+            "blur": 0,
+            "spread": {
+              "dim": [1, "px"]
+            },
+            "color": {
+              "var": "--a63-border-subtle"
+            }
+          }
+        },
+        "z-index": 10
+      }
+    }
+  ]
+}

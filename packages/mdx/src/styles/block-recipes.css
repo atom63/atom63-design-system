@@ -16,6 +16,6 @@
 @import '../blocks/resource-list/resource-list.css';
 @import '../blocks/scroll-stage/scroll-stage.css';
 @import '../blocks/stat-card/stat-card.css' layer(components);
-@import '../blocks/steps/steps.css';
-@import '../blocks/timeline/timeline.css';
+@import '../blocks/steps/steps.css' layer(components);
+@import '../blocks/timeline/timeline.css' layer(components);
 @import '../blocks/video-block/video-block.css';

@@ -79,6 +79,14 @@ export const viewportSteps = JSON.parse(
   readFileSync(path.join(designDir, 'policies/viewports.json'), 'utf8')
 ).steps.map(step => ({ ...step, media: `(min-width: ${step.min})` }))
 
+/**
+ * The container steps a rule may name under `when.container` (policies/containers.json), narrowest
+ * first, each with the container query it holds under.
+ */
+export const containerSteps = JSON.parse(
+  readFileSync(path.join(designDir, 'policies/containers.json'), 'utf8')
+).steps.map(step => ({ ...step, query: `(min-width: ${step.min})` }))
+
 const readJson = file => JSON.parse(readFileSync(path.join(root, file), 'utf8'))
 
 /** A component's contract: the `contract` block of its spec, the one source ui-foundation's JSON is generated from. */
@@ -171,6 +179,13 @@ export function recipeProblems(recipe, file) {
     )
       problems.push(
         `${at}: viewport "${rule.when.viewport}" is not a step of policies/viewports.json`
+      )
+    if (
+      rule.when.container !== undefined &&
+      !containerSteps.some(step => step.id === rule.when.container)
+    )
+      problems.push(
+        `${at}: container "${rule.when.container}" is not a step of policies/containers.json`
       )
     for (const state of [...asList(rule.when.state), ...asList(rule.when.except?.state)])
       if (!states.has(state))
@@ -317,6 +332,9 @@ export function selectorOf(rule, binding) {
   return selectors.join(',\n')
 }
 
+/** CSS one level in. */
+const indent = css => css.replace(/^(?=.)/gm, '  ')
+
 const comment = (text, indent = '') => `${indent}/* ${text.replaceAll('*/', '* /')} */\n`
 
 /**
@@ -360,9 +378,11 @@ function ruleCss(rule, binding) {
   if (lines.length === 0) return ''
   const head = rule.description ? comment(rule.description) : ''
   const css = `${selectorOf(rule, binding)} {\n${lines.join('\n')}\n}\n`
+  const container = containerSteps.find(step => step.id === rule.when.container)?.query
+  const contained = container ? `@container ${container} {\n${indent(css)}}\n` : css
   const media = mediaOf(rule, binding)
-  if (!media) return `${head}${css}`
-  return `${head}@media ${media} {\n${css.replace(/^(?=.)/gm, '  ')}}\n`
+  if (!media) return `${head}${contained}`
+  return `${head}@media ${media} {\n${indent(contained)}}\n`
 }
 
 /**

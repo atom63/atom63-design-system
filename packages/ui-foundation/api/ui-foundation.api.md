@@ -4461,6 +4461,32 @@ export type MdxFrameItemVisualArchetype = (typeof mdxFrameItemVisualArchetypes)[
 export const mdxFrameItemVisualArchetypes: readonly [];
 
 // @public (undocumented)
+export interface MdxSequenceContract {
+    // (undocumented)
+    slots: readonly MdxSequenceSlot[];
+    // (undocumented)
+    visualArchetypes: readonly MdxSequenceVisualArchetype[];
+}
+
+// @public (undocumented)
+export const mdxSequenceContract: {
+    slots: readonly ["mdx-sequence-title", "mdx-sequence-text", "mdx-sequence-spine"];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export type MdxSequenceSlot = (typeof mdxSequenceSlots)[number];
+
+// @public (undocumented)
+export const mdxSequenceSlots: readonly ["mdx-sequence-title", "mdx-sequence-text", "mdx-sequence-spine"];
+
+// @public (undocumented)
+export type MdxSequenceVisualArchetype = (typeof mdxSequenceVisualArchetypes)[number];
+
+// @public (undocumented)
+export const mdxSequenceVisualArchetypes: readonly [];
+
+// @public (undocumented)
 export interface MdxStatCardContract {
     // (undocumented)
     defaultTrend: MdxStatCardTrend;
@@ -4497,6 +4523,58 @@ export type MdxStatCardVisualArchetype = (typeof mdxStatCardVisualArchetypes)[nu
 
 // @public (undocumented)
 export const mdxStatCardVisualArchetypes: readonly [];
+
+// @public (undocumented)
+export interface MdxStepsContract {
+    // (undocumented)
+    slots: readonly MdxStepsSlot[];
+    // (undocumented)
+    visualArchetypes: readonly MdxStepsVisualArchetype[];
+}
+
+// @public (undocumented)
+export const mdxStepsContract: {
+    slots: readonly ["mdx-steps-number"];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export type MdxStepsSlot = (typeof mdxStepsSlots)[number];
+
+// @public (undocumented)
+export const mdxStepsSlots: readonly ["mdx-steps-number"];
+
+// @public (undocumented)
+export type MdxStepsVisualArchetype = (typeof mdxStepsVisualArchetypes)[number];
+
+// @public (undocumented)
+export const mdxStepsVisualArchetypes: readonly [];
+
+// @public (undocumented)
+export interface MdxTimelineContract {
+    // (undocumented)
+    slots: readonly MdxTimelineSlot[];
+    // (undocumented)
+    visualArchetypes: readonly MdxTimelineVisualArchetype[];
+}
+
+// @public (undocumented)
+export const mdxTimelineContract: {
+    slots: readonly ["mdx-timeline-date", "mdx-timeline-dot"];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export type MdxTimelineSlot = (typeof mdxTimelineSlots)[number];
+
+// @public (undocumented)
+export const mdxTimelineSlots: readonly ["mdx-timeline-date", "mdx-timeline-dot"];
+
+// @public (undocumented)
+export type MdxTimelineVisualArchetype = (typeof mdxTimelineVisualArchetypes)[number];
+
+// @public (undocumented)
+export const mdxTimelineVisualArchetypes: readonly [];
 
 // @public (undocumented)
 export interface MediaLightboxContract {

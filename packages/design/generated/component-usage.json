@@ -350,10 +350,25 @@
     "when": "It is internal to the MDX blocks that compare cases (Compare). Use those blocks; in an app, use Frame panels.",
     "related": ["frame", "mdx-compare"]
   },
+  "mdx-sequence": {
+    "summary": "MdxSequence is the ordered list Steps and Timeline share: a spine runs from each item marker down to the next, beside a title and its text.",
+    "when": "It is internal to the MDX blocks that set items in order (Steps, Timeline). Use those blocks.",
+    "related": ["frame", "mdx-steps", "mdx-timeline"]
+  },
   "mdx-stat-card": {
     "summary": "MdxStatCard is an MDX block that puts one metric on a Card: a muted label, the value large in tabular figures, and an optional change coloured by its trend.",
     "when": "Use it in an article or a doc page to call out a number; group several in a StatGrid. In an app, use Stat.",
     "related": ["card", "stat"]
+  },
+  "mdx-steps": {
+    "summary": "Steps is an MDX block that numbers its steps 1 to n in document order, each a badge on a spine beside a title and its content.",
+    "when": "Use it in an article or a doc page for a procedure the reader follows in order; for dated events, use Timeline.",
+    "related": ["mdx-sequence", "mdx-timeline"]
+  },
+  "mdx-timeline": {
+    "summary": "Timeline is an MDX block that sets events down a spine, each a date and a dot beside a title and its content.",
+    "when": "Use it in an article or a case study for events in time order; for a procedure, use Steps.",
+    "related": ["mdx-sequence", "mdx-steps"]
   },
   "media-lightbox": {
     "summary": "MediaLightbox is the full-screen viewer for a gallery: a modal track of slides with chrome that floats over the photo on its own on-media backplate.",

@@ -124,6 +124,11 @@
               "type": "string",
               "pattern": "^[a-z0-9]+$"
             },
+            "container": {
+              "description": "A step of policies/containers.json: the rule holds only where the nearest query container is at least that wide. For a component that sits in a column and follows the width it is given (DS rule 11). Like a viewport, a container adds no weight, so the rule must come after the one it overrides.",
+              "type": "string",
+              "pattern": "^[a-z0-9]+$"
+            },
             "except": {
               "description": "A state that keeps the rule from applying.",
               "type": "object",
@@ -137,7 +142,7 @@
             }
           },
           "patternProperties": {
-            "^(?!state$|except$|viewport$)[a-z][a-zA-Z]*$": {
+            "^(?!state$|except$|viewport$|container$)[a-z][a-zA-Z]*$": {
               "$ref": "#/$defs/values"
             }
           }

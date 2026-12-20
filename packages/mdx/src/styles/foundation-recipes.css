@@ -4,3 +4,4 @@
  * weigh the same the recipe must come later. Keep this import-only file ordered by name.
  */
 @import '../foundations/frame/mdx-frame-item.css' layer(components);
+@import '../foundations/sequence/mdx-sequence.css' layer(components);

@@ -11,7 +11,7 @@ export function SequenceBlock({ children, className }: SequenceBlockProps) {
   return (
     <MdxFrame border="off" className={className}>
       <MdxFramePanel surface="none">
-        <ol className="@container grid grid-cols-1 gap-0">{children}</ol>
+        <ol className="mdx-sequence">{children}</ol>
       </MdxFramePanel>
     </MdxFrame>
   )
@@ -25,15 +25,27 @@ export type SequenceBodyProps = {
 
 export function SequenceBody({ children, className, title }: SequenceBodyProps) {
   return (
-    <div className={clsx('min-w-0 pb-6 group-last:pb-0', className)}>
-      <h3 className="mdx-steps-title text-base leading-snug font-semibold text-wrap">{title}</h3>
-      <div className="mdx-steps-body mt-1.5 text-sm leading-relaxed text-pretty [&>*:first-child]:mt-0 [&>*:last-child]:mb-0">
+    <div className={clsx('mdx-sequence-body', className)}>
+      <h3 className="mdx-sequence-title" data-slot="mdx-sequence-title">
+        {title}
+      </h3>
+      <div className="mdx-sequence-text" data-slot="mdx-sequence-text">
         {children}
       </div>
     </div>
   )
 }
 
-export function SequenceSpine() {
-  return <span aria-hidden className="mdx-steps-spine mt-1 w-px flex-1 group-last:hidden" />
+export type SequenceMarkerProps = {
+  children: ReactNode
+}
+
+/** The column that centres an item's marker over the spine down to the next item. */
+export function SequenceMarker({ children }: SequenceMarkerProps) {
+  return (
+    <div className="mdx-sequence-marker">
+      {children}
+      <span aria-hidden className="mdx-sequence-spine" data-slot="mdx-sequence-spine" />
+    </div>
+  )
 }

@@ -10,6 +10,7 @@ import { cdp, page, userEvent } from 'vitest/browser'
 
 import { fromOklab, fromOklch, fromSrgb, toRgba } from '../../../design/lib/color.mjs'
 import { cellIn } from '../../../design/lib/recipe.mjs'
+import containers from '../../../design/policies/containers.json'
 import viewports from '../../../design/policies/viewports.json'
 import '../../../ui-react/src/styles/reset.css'
 import '../../../ui-react/src/styles/recipes.css'
@@ -240,7 +241,27 @@ async function atViewport(id: string) {
 afterEach(async () => {
   if (wide) await page.viewport(PHONE.width, PHONE.height)
   wide = false
+  inContainer()
 })
+
+/**
+ * Makes the body a query container for a cell: a cell whose id ends `@cq-<step>` (a recipe rule
+ * names that container step) sits in a container exactly that wide; every other cell in none,
+ * where no container query matches.
+ */
+function inContainer(id = '') {
+  const step = /@cq-([a-z0-9]+)$/.exec(id)?.[1]
+  const body = document.body.style
+  if (step === undefined) {
+    body.removeProperty('container-type')
+    body.removeProperty('inline-size')
+    return
+  }
+  const min = containers.steps.find(entry => entry.id === step)?.min
+  if (min === undefined) throw new Error(`${id}: no container step ${step}`)
+  body.setProperty('container-type', 'inline-size')
+  body.setProperty('inline-size', min)
+}
 
 /**
  * One test per look: draw every cell of `table` with `draw` (which reads the cell id: the axis
@@ -267,6 +288,7 @@ export function checkCells(
       let checked = 0
       for (const id of Object.keys(table.cells)) {
         await atViewport(id)
+        inContainer(id)
         const { elements, probes, pseudos = {} } = await draw(id)
         const cell = cellIn(table, id, look) as Record<string, Record<string, string>>
         for (const [part, fields] of Object.entries(cell)) {

@@ -1,0 +1,70 @@
+{
+  "$schema": "../schema/containers.schema.json",
+  "steps": [
+    {
+      "id": "3xs",
+      "min": "16rem",
+      "description": "A narrow rail or a phone column with chrome beside it."
+    },
+    {
+      "id": "2xs",
+      "min": "18rem",
+      "description": "A container at least 18rem wide."
+    },
+    {
+      "id": "xs",
+      "min": "20rem",
+      "description": "A container at least 20rem wide."
+    },
+    {
+      "id": "sm",
+      "min": "24rem",
+      "description": "A phone-width column: room for a second line of controls."
+    },
+    {
+      "id": "md",
+      "min": "28rem",
+      "description": "A reading column on a phone on its side: room for a date column beside a card."
+    },
+    {
+      "id": "lg",
+      "min": "32rem",
+      "description": "A container at least 32rem wide."
+    },
+    {
+      "id": "xl",
+      "min": "36rem",
+      "description": "A wide reading column: room for two panels side by side."
+    },
+    {
+      "id": "2xl",
+      "min": "42rem",
+      "description": "The reading measure of an article column."
+    },
+    {
+      "id": "3xl",
+      "min": "48rem",
+      "description": "A wide content column, as wide as a tablet."
+    },
+    {
+      "id": "4xl",
+      "min": "56rem",
+      "description": "A container at least 56rem wide."
+    },
+    {
+      "id": "5xl",
+      "min": "64rem",
+      "description": "A container at least 64rem wide."
+    },
+    {
+      "id": "6xl",
+      "min": "72rem",
+      "description": "A container at least 72rem wide."
+    },
+    {
+      "id": "7xl",
+      "min": "80rem",
+      "description": "A container at least 80rem wide."
+    }
+  ]
+}

@@ -13,7 +13,14 @@ import { aliasTarget } from '../../../apps/figma-plugin/src/dtcg.mjs'
 import { format, Unevaluable } from '../lib/evaluate.mjs'
 import { holding, values } from '../lib/recipe.mjs'
 import { lookWinners, tokenResolver } from './derivation-values.mjs'
-import { axisDefault, axisValues, contractLists, specContract, viewportSteps } from './recipes.mjs'
+import {
+  axisDefault,
+  axisValues,
+  containerSteps,
+  contractLists,
+  specContract,
+  viewportSteps,
+} from './recipes.mjs'
 
 const designDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const readJson = file => JSON.parse(readFileSync(path.join(designDir, file), 'utf8'))
@@ -38,7 +45,8 @@ export const cellsOutput = name => `packages/design/generated/${name}.cells.json
  * in every state instead. A component with no axes is drawn at rest and in each own state. Cell
  * ids read the axis values in the recipe's order (`-` for an optional axis left unset), then the
  * states: `primary/…/state+state`. Where a rule names a viewport step, every cell comes again at
- * that width, its id ending `@<step>`.
+ * that width, its id ending `@<step>`; where one names a container step, every cell comes again in a
+ * query container that wide, its id ending `@cq-<step>`.
  */
 export function cellsOf(name) {
   const contract = specContract(name)
@@ -110,6 +118,16 @@ export function cellsOf(name) {
     const viewports = steps.slice(0, steps.indexOf(step) + 1)
     for (const [id, cell] of [...cells].filter(([id]) => !id.includes('@')))
       cells.set(`${id}@${step}`, { ...cell, viewports })
+  }
+  // Every base cell again in a query container at each container step a rule names, the steps
+  // up to it holding: `primary/…/state@cq-md`. A container query changes no token, so these
+  // cells read the tokens of the base.
+  const roomy = new Set(recipe.rules.map(rule => rule.when.container).filter(Boolean))
+  const sizes = containerSteps.map(step => step.id)
+  for (const step of sizes.filter(id => roomy.has(id))) {
+    const containers = sizes.slice(0, sizes.indexOf(step) + 1)
+    for (const [id, cell] of [...cells].filter(([id]) => !id.includes('@')))
+      cells.set(`${id}@cq-${step}`, { ...cell, containers })
   }
   return cells
 }

@@ -12,11 +12,14 @@
  * - it names no state, or the cell holds at least one of the states it names;
  * - the cell holds none of its `except` states;
  * - it names no viewport, or the cell is at least that wide: a cell's `viewports` lists the steps
- *   of policies/viewports.json its width reaches (none at the base, the narrowest).
+ *   of policies/viewports.json its width reaches (none at the base, the narrowest);
+ * - it names no container, or the cell's query container is at least that wide: a cell's
+ *   `containers` lists the steps of policies/containers.json its container reaches (none at the
+ *   base: no query container, or one narrower than every step).
  *
  * Where two rules set the same slot or property, the one with more conditions wins: each axis it
- * names counts one, and naming a state counts one (an `except` and a viewport count none, as a
- * media query adds no weight to a selector). Between rules with as many conditions, the later one
+ * names counts one, and naming a state counts one (an `except`, a viewport and a container count
+ * none, as a media or container query adds no weight to a selector). Between rules with as many conditions, the later one
  * wins. (The web prints each condition as one attribute or
  * pseudo-class, so its cascade orders them the same way.) A slot is read as
  * `{<component>.<slot>}`: its value on the same part, after every rule. A part other than the
@@ -28,9 +31,9 @@ import { evaluate, Unevaluable } from './evaluate.mjs'
 const asList = value => (value === undefined ? [] : Array.isArray(value) ? value : [value])
 
 /** The keys of a rule's `when` that are not axes. */
-const NOT_AXES = new Set(['state', 'except', 'viewport'])
+const NOT_AXES = new Set(['state', 'except', 'viewport', 'container'])
 
-/** The axes a rule names: every key of its `when` but `state`, `except` and `viewport`. */
+/** The axes a rule names: every key of its `when` but `state`, `except`, `viewport` and `container`. */
 export const axesOf = rule => Object.keys(rule.when).filter(key => !NOT_AXES.has(key))
 
 /** Whether `rule` applies to `part` of `cell`. */
@@ -43,6 +46,7 @@ export function applies(rule, cell, part = 'root') {
   const states = asList(rule.when.state)
   if (states.length && !states.some(state => cell.states.includes(state))) return false
   if (rule.when.viewport && !(cell.viewports ?? []).includes(rule.when.viewport)) return false
+  if (rule.when.container && !(cell.containers ?? []).includes(rule.when.container)) return false
   return !asList(rule.when.except?.state).some(state => cell.states.includes(state))
 }
 

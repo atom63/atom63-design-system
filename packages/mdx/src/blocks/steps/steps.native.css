@@ -1,0 +1,18 @@
+/*
+ * MdxSteps: the layout its recipe leaves out. A step is a grid of the marker column (the
+ * recipe's marker-column slot) and the body; the badge centres its number and never shrinks.
+ */
+.mdx-steps-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--mdx-steps-marker-column) 1fr;
+}
+
+.mdx-steps-number {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+}
+
+/* @recipe: the generated recipe rules go here. */
