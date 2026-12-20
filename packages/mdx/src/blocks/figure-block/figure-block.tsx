@@ -84,7 +84,10 @@ export function FigureBlock({
   const image = (
     <img
       alt={alt}
-      className={clsx('mdx-media-image mt-0 w-full', aspectRatio && aspectRatioClasses[aspectRatio])}
+      className={clsx(
+        'mdx-media-image mt-0 w-full',
+        aspectRatio && aspectRatioClasses[aspectRatio]
+      )}
       decoding="async"
       loading={loading}
       src={src}

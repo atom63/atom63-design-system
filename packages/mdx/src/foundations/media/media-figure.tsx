@@ -20,7 +20,9 @@ export type MediaFrameProps = {
 
 export function MediaFrame({ bordered = true, children, className }: MediaFrameProps) {
   return (
-    <div className={clsx('mdx-media-frame overflow-hidden', bordered && 'mdx-media-framed', className)}>
+    <div
+      className={clsx('mdx-media-frame overflow-hidden', bordered && 'mdx-media-framed', className)}
+    >
       {children}
     </div>
   )
