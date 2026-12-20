@@ -1,0 +1,5 @@
+/*
+ * MDX prose drawn from its recipe (packages/design/components/mdx-prose). Imported before the blocks:
+ * a block's own rules for the prose inside it weigh the same as a prose part, so they must come later.
+ */
+@import '../foundations/prose/mdx-prose.css' layer(components);

@@ -9,15 +9,6 @@
  *   .mdx  .mdx-block  .not-mdx  .callout  .mdx-table-wrapper
  * ------------------------------------------------------------------------- */
 @layer components {
-  /* Raw JSX (<figure><video/></figure>) bypasses the component map, so it is
-     styled here via descendant selectors on the .mdx root. Mirrors the
-     mdxStyles.content.* rules so markdown syntax and raw JSX stay consistent. */
-  .mdx {
-    --mdx-measure: 42rem;
-    --mdx-measure-wide: 72rem;
-    color: var(--a63-text-primary);
-  }
-
   /* --- MDX frame chrome --------------------------------------------------- */
   .mdx-frame-header {
     padding: var(--a63-space-2) var(--a63-space-3);
@@ -107,65 +98,7 @@
     color: var(--a63-text-primary);
   }
 
-  .mdx-h6 {
-    color: var(--a63-text-secondary);
-  }
-
-  .mdx-text-secondary {
-    color: var(--a63-text-secondary);
-  }
-
   .mdx :where(del):not(.not-mdx *) {
-    color: var(--a63-text-secondary);
-  }
-
-  /* --- inline code -------------------------------------------------------- */
-  .mdx-inline-code {
-    border-radius: var(--radius-sm);
-    background-color: color-mix(
-      in oklab,
-      var(--a63-surface-muted) var(--a63-mix-fill-quiet),
-      transparent
-    );
-    color: var(--a63-text-primary);
-    box-shadow: inset 0 0 0 0.5px var(--a63-surface-control-hover);
-    /* The chip is an inline box, so a code span that wraps is split across
-       lines. Without `clone` the radius, padding and inset hairline are drawn
-       once around the whole fragment set, leaving the first line sheared off
-       flat on the right and the second missing its left edge. `clone` redraws
-       the full box on each line instead. */
-    -webkit-box-decoration-break: clone;
-    box-decoration-break: clone;
-  }
-
-  /* --- code blocks (pre) -------------------------------------------------- */
-  .mdx-pre {
-    border-radius: var(--radius-lg);
-    border: 1px solid var(--a63-border-subtle);
-    background-color: var(--a63-surface-panel);
-  }
-
-  /* --- blockquote --------------------------------------------------------- */
-  .mdx-blockquote {
-    border-inline-start: 4px solid var(--a63-border-subtle);
-    background-color: color-mix(
-      in oklab,
-      var(--a63-surface-muted) var(--a63-mix-fill-quiet),
-      transparent
-    );
-    color: var(--a63-text-secondary);
-  }
-
-  /* --- hr ----------------------------------------------------------------- */
-  .mdx-hr {
-    border-top: 1px solid var(--a63-border-subtle);
-  }
-
-  /* --- kbd ---------------------------------------------------------------- */
-  .mdx-kbd {
-    border-radius: var(--radius-lg);
-    border: 1px solid var(--a63-border-subtle);
-    background-color: var(--a63-surface-muted);
     color: var(--a63-text-secondary);
   }
 
@@ -244,54 +177,5 @@
   /* --- media caption (component-mapped) ----------------------------------- */
   .mdx-figcaption {
     color: var(--a63-text-secondary);
-  }
-
-  /* --- details / summary -------------------------------------------------- */
-  .mdx-details {
-    border-radius: var(--radius-lg);
-    border: 1px solid var(--a63-border-subtle);
-    background-color: var(--a63-surface-panel);
-  }
-
-  .mdx-summary {
-    color: var(--a63-text-primary);
-  }
-
-  /* --- misc semantics ----------------------------------------------------- */
-  .mdx-mark {
-    color: var(--a63-text-primary);
-    background-color: color-mix(
-      in oklch,
-      var(--a63-status-warning) var(--a63-mix-tone-fill-hover),
-      transparent
-    );
-  }
-
-  .mdx-ins {
-    text-decoration-color: color-mix(
-      in oklch,
-      var(--a63-status-success) var(--a63-mix-tone-strong),
-      transparent
-    );
-  }
-
-  .mdx-abbr {
-    border-bottom: 1px dotted var(--a63-text-secondary);
-  }
-
-  .mdx-cite,
-  .mdx-time {
-    color: var(--a63-text-secondary);
-  }
-
-  .mdx-samp {
-    border-radius: var(--radius-lg);
-    background-color: var(--a63-surface-muted);
-  }
-
-  .mdx-output {
-    border-radius: var(--radius-lg);
-    border: 1px solid var(--a63-border-subtle);
-    background-color: var(--a63-surface-muted);
   }
 }

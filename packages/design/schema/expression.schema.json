@@ -113,7 +113,14 @@
             "grabbing",
             "default",
             "round",
-            "paused"
+            "paused",
+            "italic",
+            "disc",
+            "decimal",
+            "sub",
+            "super",
+            "dotted",
+            "help"
           ]
         }
       }

@@ -5162,6 +5162,41 @@ export type MdxPageTocVisualArchetype = (typeof mdxPageTocVisualArchetypes)[numb
 export const mdxPageTocVisualArchetypes: readonly [];
 
 // @public (undocumented)
+export interface MdxProseContract {
+    // (undocumented)
+    slots: readonly MdxProseSlot[];
+    // (undocumented)
+    states: readonly MdxProseState[];
+    // (undocumented)
+    visualArchetypes: readonly MdxProseVisualArchetype[];
+}
+
+// @public (undocumented)
+export const mdxProseContract: {
+    states: readonly ["hover", "rest"];
+    slots: readonly ["mdx"];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export type MdxProseSlot = (typeof mdxProseSlots)[number];
+
+// @public (undocumented)
+export const mdxProseSlots: readonly ["mdx"];
+
+// @public (undocumented)
+export type MdxProseState = (typeof mdxProseStates)[number];
+
+// @public (undocumented)
+export const mdxProseStates: readonly ["hover", "rest"];
+
+// @public (undocumented)
+export type MdxProseVisualArchetype = (typeof mdxProseVisualArchetypes)[number];
+
+// @public (undocumented)
+export const mdxProseVisualArchetypes: readonly [];
+
+// @public (undocumented)
 export interface MdxResourceListContract {
     // (undocumented)
     slots: readonly MdxResourceListSlot[];

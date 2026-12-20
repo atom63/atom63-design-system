@@ -16,20 +16,12 @@
  * styling will be inconsistent between markdown syntax and raw JSX usage.
  */
 
-const inlineLinkTreatment = '[&_a]:underline [&_a]:underline-offset-4'
-
-/* Prose leading is expressed as a RATIO, never a fixed step. `text-base` is
- * `15px * --typography-scale` (a user-adjustable personalization axis), so a
- * fixed `leading-7` freezes at 28px while the text grows — 1.87 at scale 1,
- * but 1.24 at scale 1.5, where lines nearly collide.
- *
- * Scoped classes (`[&>p]:text-base`, …) are always written out literally at the
- * point of use. They cannot be composed from these tokens by a helper: Tailwind's
- * scanner is a static lexer over source text, so a class assembled at runtime is
- * never seen and no rule is generated for it. */
+/* Body text reads from the mdx-prose recipe (packages/design/components/mdx-prose): `mdx-body` sets
+ * paragraphs and list items secondary at the base size with a relaxed 1.625 leading (a ratio, so it
+ * follows the `--typography-scale` personalization axis), and `mdx-p` spaces paragraphs. */
 export const mdxTypography = {
-  articleBody: 'text-base leading-relaxed text-secondary-foreground',
-  articleBodySpacing: 'mt-4 first:mt-0 last:mb-0',
+  articleBody: 'mdx-body',
+  articleBodySpacing: 'mdx-p',
 } as const
 
 export const mdxStyles = {
@@ -63,65 +55,55 @@ export const mdxStyles = {
     mediaSm: 'my-6 first:mt-0 last:mb-0',
   },
 
+  // Headings, body text and the content elements below are class hooks of the mdx-prose recipe
+  // (packages/design/components/mdx-prose, generated into foundations/prose/mdx-prose.css).
   headings: {
-    h1: 'text-4xl font-semibold tracking-tight scroll-mt-24 mt-10 first:mt-0 sm:text-5xl',
-    h2: 'text-2xl font-semibold tracking-tight scroll-mt-24 mt-10 first:mt-0 sm:text-3xl',
-    h3: 'text-xl font-semibold tracking-tight scroll-mt-24 mt-8 first:mt-0 sm:text-2xl',
-    h4: 'text-lg font-semibold tracking-tight scroll-mt-24 mt-6 first:mt-0',
-    h5: 'text-base font-semibold scroll-mt-24 mt-6 first:mt-0',
-    h6: 'mdx-h6 text-sm font-semibold scroll-mt-24 mt-6 first:mt-0',
+    h1: 'mdx-h1',
+    h2: 'mdx-h2',
+    h3: 'mdx-h3',
+    h4: 'mdx-h4',
+    h5: 'mdx-h5',
+    h6: 'mdx-h6',
   },
 
   text: {
-    paragraph: `${mdxTypography.articleBody} ${mdxTypography.articleBodySpacing} ${inlineLinkTreatment}`,
-    lead: 'mdx-text-secondary text-lg leading-relaxed mt-4 first:mt-0',
-    small: 'mdx-text-secondary text-sm leading-relaxed',
+    paragraph: `${mdxTypography.articleBody} ${mdxTypography.articleBodySpacing}`,
+    lead: 'mdx-lead',
+    small: 'mdx-small',
   },
 
-  // NOTE (tailwind-independence): FOUNDATION styling (color / surface / border /
-  // shadow / radius) for these elements lives in styles/mdx-blocks.css keyed on
-  // --a63-* and applied via the `.mdx-*` recipe classes referenced below.
-  // Only LAYOUT/TYPOGRAPHY geometry stays as Tailwind utilities here; those are
-  // pure geometry and override cleanly via @layer components.
+  // The content elements: the prose ones are mdx-prose class hooks (see headings above). Tables and
+  // media still pair a base.css hook with layout utilities until they draw from the recipe too.
   content: {
-    // links — decoration color still Tailwind (decorative underline tint, no
-    // --a63-* equivalent; renders via shadcn compat when Tailwind is present)
-    link: 'font-normal underline underline-offset-4 decoration-2 decoration-foreground/30 hover:decoration-foreground/70 transition-colors',
+    link: 'mdx-link',
 
-    // emphasis (color via `.mdx strong`/`.mdx del` recipes in mdx-blocks.css)
-    strong: 'font-semibold',
-    em: 'italic',
-    del: 'line-through',
-    ins: 'mdx-ins underline',
+    strong: 'mdx-strong',
+    em: 'mdx-em',
+    del: 'mdx-del',
+    ins: 'mdx-ins',
 
-    // inline code
-    inlineCode: 'mdx-inline-code px-1 py-0.5 font-mono text-xs leading-snug font-medium',
+    inlineCode: 'mdx-inline-code',
 
-    // code blocks (pre)
-    pre: 'mdx-pre overflow-x-auto p-4 text-sm leading-relaxed [&_code]:bg-transparent [&_code]:border-0 [&_code]:p-0 [&_code]:font-normal [&_code]:leading-relaxed [&_code]:ring-0 [&_code]:text-sm',
-    code: 'font-mono text-sm leading-relaxed font-normal', // used inside <pre><code>
+    // code blocks (pre) without highlighting, and the code inside them
+    pre: 'mdx-pre',
+    code: 'mdx-pre-code',
 
-    // blockquote
-    blockquote:
-      'mdx-blockquote mt-6 px-4 py-3 text-base italic rounded-e [&_p]:mt-2 [&_p:first-child]:mt-0',
+    blockquote: 'mdx-blockquote',
 
-    // lists
-    ul: `mt-4 list-disc space-y-2 ps-4 [&_ul]:mt-2 [&_ul]:space-y-2 [&_ul]:ps-4 ${inlineLinkTreatment}`,
-    ol: `mt-4 list-decimal space-y-2 ps-4 [&_ol]:mt-2 [&_ol]:space-y-2 [&_ol]:ps-4 ${inlineLinkTreatment}`,
+    ul: 'mdx-ul',
+    ol: 'mdx-ol',
     li: mdxTypography.articleBody,
 
-    // hr
-    hr: 'mdx-hr my-8 sm:my-10',
+    hr: 'mdx-hr',
 
-    // kbd
-    kbd: 'mdx-kbd inline-flex h-6 select-none items-center gap-1 px-2 font-mono text-xs font-medium',
+    kbd: 'mdx-kbd',
 
     // tables (wrap recommended)
     /* Clips to the wrapper's own radius/border only. The horizontal scroller is
      * the DS Table's `.a63-Table-container` inside it, so an `overflow-x-auto`
      * here never scrolled — its scrollWidth always equalled its clientWidth. */
     tableWrapper: 'mdx-table-wrapper mt-6 w-full overflow-hidden sm:mt-8',
-    table: 'w-full border-collapse text-sm [&_code]:text-xs',
+    table: 'w-full border-collapse text-sm',
     thead: 'mdx-thead',
     tbody: '[&_tr:last-child]:border-0',
     tr: 'mdx-tr transition-colors',
@@ -144,22 +126,19 @@ export const mdxStyles = {
     video: 'mdx-media-framed my-8 first:mt-0 last:mb-0 w-full rounded-xl sm:my-10',
     audio: 'my-8 first:mt-0 last:mb-0 w-full sm:my-10',
 
-    // details/summary
-    details: 'mdx-details mt-6 p-4 [&>*:first-child:not(summary)]:mt-0 [&>summary+*]:mt-3',
-    summary:
-      'mdx-summary cursor-pointer select-none font-semibold [&::-webkit-details-marker]:hidden',
+    details: 'mdx-details',
+    summary: 'mdx-summary',
 
-    // misc semantics
-    mark: 'mdx-mark rounded-sm px-1',
-    sub: 'text-xs align-sub',
-    sup: 'text-xs align-super',
-    abbr: 'mdx-abbr cursor-help',
-    cite: 'mdx-cite italic',
-    dfn: 'font-semibold',
+    mark: 'mdx-mark',
+    sub: 'mdx-sub',
+    sup: 'mdx-sup',
+    abbr: 'mdx-abbr',
+    cite: 'mdx-cite',
+    dfn: 'mdx-dfn',
     time: 'mdx-time',
-    var: 'font-mono italic',
-    samp: 'mdx-samp px-1 font-mono text-xs',
-    output: 'mdx-output px-2 py-1 font-mono text-xs',
+    var: 'mdx-var',
+    samp: 'mdx-samp',
+    output: 'mdx-output',
   },
 
   layout: {
