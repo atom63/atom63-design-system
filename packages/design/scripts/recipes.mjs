@@ -427,7 +427,23 @@ export function renderRecipes() {
       .map(rule => ruleCss(rule, binding))
       .filter(Boolean)
       .join('\n')
-    const recipeBlock = `/* ── Recipe: ${binding.recipe} ── */\n\n${rules}`
+    // The custom properties a caller may set, with their defaults, on the scopes the binding
+    // names (outside the root, where a caller sets them).
+    const aliases = Object.entries(recipe.aliases ?? {})
+    if (aliases.length && !binding.aliasScopes?.length)
+      return {
+        output,
+        css: null,
+        problems: [
+          `${bindingFile}: the recipe declares aliases but the binding names no aliasScopes`,
+        ],
+      }
+    const aliasBlock = aliases.length
+      ? `${binding.aliasScopes.join(',\n')} {\n${aliases
+          .map(([name, tree]) => `  ${name}: ${cssOf(tree)};`)
+          .join('\n')}\n}\n\n`
+      : ''
+    const recipeBlock = `/* ── Recipe: ${binding.recipe} ── */\n\n${aliasBlock}${rules}`
     const inline = binding.inline ? inlineStyles(recipe, binding, dir) : null
     if (inline?.problems.length) return { output, css: null, problems: inline.problems }
     return {

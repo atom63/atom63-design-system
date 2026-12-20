@@ -1,5 +1,17 @@
 # @atom63/inform
 
+## 0.2.0-beta.20
+
+### Minor Changes
+
+- [#907](https://github.com/atom63/atom63-design-system/pull/907) [`2797376`](https://github.com/atom63/atom63-design-system/commit/2797376c8521708dac8dd11b5563aef726b369b7) Thanks [@atom63](https://github.com/atom63)! - The inform surfaces are drawn from recipes (`packages/design/components/inform`, `inform-banner`, `inform-corner-flyout`, `inform-dialog` and `inform-spotlight`), the first components outside `@atom63/ui-react` to be: the recipe pipeline now reads web bindings from inform, widgets and mdx as well. Nothing looks different. Every surface now styles its title and the banner its edge from `data-severity`, so the surfaces no longer add `a63-Inform-text-*` or `a63-Inform-border-*` classes, and `SEVERITY_TEXT_CLASS` and `SEVERITY_BORDER_CLASS` are removed: a surface of your own styles itself from `data-severity` the same way. The banner sets `data-slot="inform-banner"`. `@atom63/ui-foundation` exports the five contracts.
+
+- [#906](https://github.com/atom63/atom63-design-system/pull/906) [`e77b565`](https://github.com/atom63/atom63-design-system/commit/e77b5655999b33af0552d645c88196a3824793f2) Thanks [@atom63](https://github.com/atom63)! - The error severity is now named `error`, as every other status list in the design system names it (Alert, Toast, FeedbackState, ChatSteps). `InformSeverity` is `'info' | 'success' | 'warning' | 'error'`, surfaces render `data-severity="error"`, and the part classes are `a63-Inform-border-error` and `a63-Inform-text-error`. Surfaces and messages still accept `danger` through the new `InformSeverityInput` type and read it as `error`; `danger` is deprecated and will be removed in a later release. `informSeverity()` normalises a severity the same way.
+
+### Patch Changes
+
+- [#912](https://github.com/atom63/atom63-design-system/pull/912) [`f869508`](https://github.com/atom63/atom63-design-system/commit/f869508c8073fd57f8c50da17e62694d16dff697) Thanks [@atom63](https://github.com/atom63)! - InformFlyoutStack takes its geometry from the corner flyout recipe (part `stack`): the edge inset, the 14px peek, the 5% narrowing per card and the item-spacing gap are recipe slots, and the stack's width is a recipe value. The component only measures card heights and passes them as custom properties; the stylesheet draws the offsets. Placement and rendering are unchanged.
+
 ## 0.2.0-beta.19
 
 ### Patch Changes

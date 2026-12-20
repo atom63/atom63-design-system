@@ -82,6 +82,18 @@ for kv in "DECISIONS:${HARNESS_DECISIONS:-}" "ROADMAP:${HARNESS_ROADMAP:-}"; do
   elif [ -n "$main" ] && [ -f "$main/$f" ]; then ok "HARNESS_$k: $f"
   else problem "HARNESS_$k names $f, which doesn't exist" "create it with a title and a line saying what goes there, and commit it"; fi
 done
+# Every card that waits on the user carries a draft: it can be answered with one press, and run-agreement can
+# measure it.
+if [ -n "$main" ] && [ -f "$main/$HARNESS_RUNS/inbox.md" ]; then
+  if ! command -v node >/dev/null 2>&1; then note "no node on PATH: inbox cards not checked"
+  elif nodraft=$(node "$HARNESS_DIR/bin/run-agreement" --lint "$main/$HARNESS_RUNS/inbox.md" 2>&1); then ok "every open inbox card has a draft"
+  else problem "inbox cards waiting with no draft: $(printf '%s' "$nodraft" | awk '{print $2}' | tr -d : | tr '\n' ' ')" \
+    "add a draft: (the answer you recommend, as the user would send it) to each, or close it if it needs nothing (templates/inbox.md)"; fi
+fi
+for k in $HARNESS_ACT_THEN_REPORT; do
+  case $k in merge|pick) ok "act, then report: $k (README, \"Act, then report\")" ;;
+  *) problem "HARNESS_ACT_THEN_REPORT names $k" "use merge and / or pick" ;; esac
+done
 # The Herdr app's mods are copies of the kit's (bin/run-herdr-ui): after a kit update, install them again.
 app=${HERDR_APP_HOME:-$HOME/.config/herdr-app}
 if command -v herdr-app >/dev/null 2>&1 && [ -d "$app/mods" ]; then
