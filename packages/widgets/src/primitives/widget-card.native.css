@@ -1,0 +1,115 @@
+/*
+ * WidgetCard's structure: the layout of the header, content, blocks, title and
+ * text rows. Horizontal insets and type sizes are inline styles authored in
+ * design px (`widgetInsetStyle`, `widgetTypeStyle`), because they resolve
+ * against the host's `--widget-u`. The rhythm (the gaps and the header height,
+ * by footprint) and the quiet title colour are the recipe's
+ * (packages/design/components/widget-card).
+ */
+
+/* A hosted shell with a header anchors title and body to opposite ends. */
+.a63-WidgetHostedShell-anchored {
+  justify-content: space-between;
+}
+
+.a63-WidgetCardHeader {
+  display: flex;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: space-between;
+  inline-size: 100%;
+  min-inline-size: 0;
+  overflow: hidden;
+}
+
+.a63-WidgetCardHeader-start {
+  display: flex;
+  flex-grow: 1;
+  align-items: center;
+  min-inline-size: 0;
+}
+
+.a63-WidgetCardHeader-end {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.a63-WidgetCardContent {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  overflow: hidden;
+}
+
+.a63-WidgetBlock {
+  display: flex;
+  flex: 1 1 0%;
+  flex-direction: column;
+  min-block-size: 0;
+}
+
+.a63-WidgetBlock-header,
+.a63-WidgetBlock-footer {
+  flex-shrink: 0;
+}
+
+.a63-WidgetBlock-content {
+  display: flex;
+  flex: 1 1 0%;
+  flex-direction: column;
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+
+.a63-WidgetCardTitle {
+  display: flex;
+  align-items: center;
+  min-inline-size: 0;
+  overflow: hidden;
+}
+
+.a63-WidgetCardTitle-icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+}
+
+.a63-WidgetCardTitle-icon > svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.a63-WidgetCardTitle-text {
+  min-inline-size: 0;
+  /* Trim the line box to the cap height so the row centres the icon on the
+     capitals, not on the font's ascent and descent, which sat the caps high.
+     The padding keeps room for accents and descenders inside the clip, and
+     the matching negative margin hands it back to layout, so the box the row
+     aligns stays the trimmed one. Without text-box support the box is the
+     full line, as before. */
+  padding-block: 0.24em;
+  margin-block: -0.24em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-box: trim-both cap alphabetic;
+  white-space: nowrap;
+}
+
+.a63-WidgetCardTextGroup {
+  display: flex;
+  flex: 1 1 0%;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.a63-WidgetCardRow {
+  display: flex;
+  align-items: center;
+  min-inline-size: 0;
+  white-space: nowrap;
+}
+
+/* @recipe: the generated recipe rules go here. */

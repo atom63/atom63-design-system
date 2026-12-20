@@ -1,0 +1,142 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "widget-card",
+  "intent": "Lay out a widget tile as a header and content, with the quiet chrome and spacing every widget shares.",
+  "composes": "widget-surface",
+  "usage": {
+    "summary": "WidgetCard is a widget tile with anatomy: a WidgetSurface whose header carries a quiet title and actions, and whose content holds blocks, text groups and rows, spaced for the tile's footprint.",
+    "when": "Use it for a widget with a title row; use WidgetSurface for a bare tile.",
+    "related": [
+      "widget-surface",
+      "widget-text"
+    ]
+  },
+  "anatomy": {
+    "root": {
+      "role": "The card face (WidgetSurface's), spacing its direct children.",
+      "presence": "always"
+    },
+    "header": {
+      "role": "The title row, its height following the footprint.",
+      "presence": "optional"
+    },
+    "header-start": {
+      "role": "The header's leading group, holding the title.",
+      "presence": "optional"
+    },
+    "header-end": {
+      "role": "The header's trailing group, holding actions.",
+      "presence": "optional"
+    },
+    "title": {
+      "role": "The quiet title: an icon and a label.",
+      "presence": "optional"
+    },
+    "title-icon": {
+      "role": "The title's leading icon.",
+      "presence": "optional"
+    },
+    "title-text": {
+      "role": "The title's label, trimmed to its cap height.",
+      "presence": "optional"
+    },
+    "text-group": {
+      "role": "A stack of text lines.",
+      "presence": "optional"
+    },
+    "row": {
+      "role": "A row of inline items.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": [
+      "rest"
+    ],
+    "values": {
+      "rest": {
+        "description": "The card at its footprint.",
+        "drawn": "base",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "layout": {
+      "description": "It steps its spacing and header height up for the large footprint and keeps the title quiet and on the label's scale.",
+      "states": [
+        "rest"
+      ],
+      "outcomes": [
+        "steps-up-for-the-large-footprint",
+        "keeps-the-title-quiet",
+        "centres-the-icon-on-the-capitals"
+      ]
+    }
+  },
+  "outcomes": {
+    "steps-up-for-the-large-footprint": {
+      "kind": "shared",
+      "description": "The card gap and header height step up for the large footprint.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/widgets/src/primitives/widget-card.test.tsx",
+          "name": "steps the card gap and header height up for the large footprint"
+        }
+      ]
+    },
+    "keeps-the-title-quiet": {
+      "kind": "shared",
+      "description": "The title label rests in the softened secondary text.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/widgets/src/primitives/widget-card.test.tsx",
+          "name": "uses the quiet shared hierarchy for widget header labels"
+        }
+      ]
+    },
+    "centres-the-icon-on-the-capitals": {
+      "kind": "shared",
+      "description": "The label is trimmed to its cap height, so the icon centres on the capitals.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/widgets/src/primitives/widget-card.test.tsx",
+          "name": "trims the label to its cap height so the icon centres on the capitals"
+        }
+      ]
+    }
+  },
+  "motion": "none",
+  "contract": {
+    "maturity": "stable",
+    "description": "A widget tile's anatomy: header, quiet title and content, spaced for the footprint.",
+    "lists": {
+      "sizes": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "slots": [
+        "widget-card",
+        "widget-card-header",
+        "widget-card-title"
+      ],
+      "visualArchetypes": []
+    },
+    "contract": {
+      "defaultSize": "medium",
+      "sizes": {
+        "$ref": "#/lists/sizes"
+      },
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
+    }
+  }
+}

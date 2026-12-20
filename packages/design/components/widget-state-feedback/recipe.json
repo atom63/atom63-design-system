@@ -1,0 +1,425 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "widget-state-feedback",
+  "description": "How a widget's loading, empty and error state looks: it pads itself and draws no border or fill, so it renders the same wherever it is mounted. Compact (the one-row footprints) stacks a 32px badge, a space-4 glyph and up to two lines of secondary description space-2 apart in a space-2 by space-3 inset; large (the 2x2 footprint) steps up to a 40px badge, a space-5 glyph, space-3 apart in a space-6 by space-5 inset at least 128px tall. The badge is a pill edged in the subtle border over a veil of the page with the small shadow, its glyph secondary; for an error it takes the danger border, a fill of the danger status at the tone-fill amount and the danger text. The error's recovery actions sit space-2 apart in a 32px row, and the details popover lists the message in the mono face on the muted surface. The web renderer prints it as the rules of widget-state-feedback.css; widget-state-feedback.native.css holds the flex layout, the margins it resets and the two-line clamp.",
+  "axes": [
+    "density",
+    "kind"
+  ],
+  "axisLists": {
+    "density": "densities",
+    "kind": "kinds"
+  },
+  "rules": [
+    {
+      "description": "The state, compact: centred text, space-2 apart, inset space-2 by space-3.",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-2"
+        },
+        "padding-block": {
+          "var": "--a63-space-2"
+        },
+        "padding-inline": {
+          "var": "--a63-space-3"
+        },
+        "text-align": {
+          "keyword": "center"
+        }
+      }
+    },
+    {
+      "description": "Large: space-3 apart, inset space-6 by space-5, at least 128px tall.",
+      "when": {
+        "density": "large"
+      },
+      "properties": {
+        "gap": {
+          "var": "--a63-space-3"
+        },
+        "min-block-size": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-1"
+              },
+              32
+            ]
+          }
+        },
+        "padding-block": {
+          "var": "--a63-space-6"
+        },
+        "padding-inline": {
+          "var": "--a63-space-5"
+        }
+      }
+    },
+    {
+      "description": "The badge: a 32px pill edged in the subtle border over a veil of the page, with the small shadow; its glyph secondary.",
+      "part": "badge",
+      "when": {},
+      "properties": {
+        "inline-size": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-1"
+              },
+              8
+            ]
+          }
+        },
+        "block-size": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-1"
+              },
+              8
+            ]
+          }
+        },
+        "border-width": {
+          "var": "--a63-control-border-width"
+        },
+        "border-style": {
+          "keyword": "solid"
+        },
+        "border-color": {
+          "var": "--a63-border-subtle"
+        },
+        "border-radius": {
+          "var": "--radius-pill"
+        },
+        "background-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-surface-page"
+                },
+                "weight": {
+                  "var": "--a63-mix-veil"
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        },
+        "box-shadow": {
+          "var": "--shadow-sm"
+        },
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "Large: a 40px badge.",
+      "part": "badge",
+      "when": {
+        "density": "large"
+      },
+      "properties": {
+        "inline-size": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-1"
+              },
+              10
+            ]
+          }
+        },
+        "block-size": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-1"
+              },
+              10
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "An error: the danger border, a fill of the danger status at the tone-fill amount, the danger text.",
+      "part": "badge",
+      "when": {
+        "kind": "error"
+      },
+      "properties": {
+        "border-color": {
+          "var": "--a63-border-danger"
+        },
+        "background-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-status-danger"
+                },
+                "weight": {
+                  "var": "--a63-mix-tone-fill"
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        },
+        "color": {
+          "var": "--a63-text-danger"
+        }
+      }
+    },
+    {
+      "description": "The glyph: space-4.",
+      "part": "icon",
+      "when": {},
+      "properties": {
+        "inline-size": {
+          "var": "--a63-space-4"
+        },
+        "block-size": {
+          "var": "--a63-space-4"
+        }
+      }
+    },
+    {
+      "description": "Large: space-5.",
+      "part": "icon",
+      "when": {
+        "density": "large"
+      },
+      "properties": {
+        "inline-size": {
+          "var": "--a63-space-5"
+        },
+        "block-size": {
+          "var": "--a63-space-5"
+        }
+      }
+    },
+    {
+      "description": "The text: title and description space-1 apart, at most 256px wide.",
+      "part": "text",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-1"
+        },
+        "max-inline-size": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-1"
+              },
+              64
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "Large: space-1.5 apart.",
+      "part": "text",
+      "when": {
+        "density": "large"
+      },
+      "properties": {
+        "gap": {
+          "var": "--a63-space-1_5"
+        }
+      }
+    },
+    {
+      "description": "Compact: the title at a 1.25 line height.",
+      "part": "title",
+      "when": {
+        "density": "compact"
+      },
+      "properties": {
+        "line-height": 1.25
+      }
+    },
+    {
+      "description": "The description: the secondary text.",
+      "part": "description",
+      "when": {},
+      "properties": {
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "Compact: at a 1.375 line height.",
+      "part": "description",
+      "when": {
+        "density": "compact"
+      },
+      "properties": {
+        "line-height": 1.375
+      }
+    },
+    {
+      "description": "The error's recovery actions: space-2 apart, in a row at least 32px tall.",
+      "part": "actions",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-2"
+        },
+        "min-block-size": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-1"
+              },
+              8
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "The retry glyph: space-3.",
+      "part": "retry-icon",
+      "when": {},
+      "properties": {
+        "inline-size": {
+          "var": "--a63-space-3"
+        },
+        "block-size": {
+          "var": "--a63-space-3"
+        }
+      }
+    },
+    {
+      "description": "The details glyph: space-3.5.",
+      "part": "details-icon",
+      "when": {},
+      "properties": {
+        "inline-size": {
+          "var": "--a63-space-3_5"
+        },
+        "block-size": {
+          "var": "--a63-space-3_5"
+        }
+      }
+    },
+    {
+      "description": "The error details popover: space-3 apart and inset, 288px wide but never wider than the viewport less two space-4 margins.",
+      "part": "details",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-3"
+        },
+        "inline-size": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-1"
+              },
+              72
+            ]
+          }
+        },
+        "max-inline-size": {
+          "calc": {
+            "op": "-",
+            "args": [
+              {
+                "dim": [
+                  100,
+                  "vw"
+                ]
+              },
+              {
+                "op": "*",
+                "args": [
+                  {
+                    "var": "--a63-space-4"
+                  },
+                  2
+                ]
+              }
+            ]
+          }
+        },
+        "padding": {
+          "var": "--a63-space-3"
+        }
+      }
+    },
+    {
+      "description": "The details header: its lines space-1 apart.",
+      "part": "details-header",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-1"
+        }
+      }
+    },
+    {
+      "description": "The details message: at most 128px tall, inset space-2 on the muted surface in the medium radius, secondary text in the mono face at the extra-small size and a 1.625 line height.",
+      "part": "details-message",
+      "when": {},
+      "properties": {
+        "max-block-size": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-space-1"
+              },
+              32
+            ]
+          }
+        },
+        "padding": {
+          "var": "--a63-space-2"
+        },
+        "border-radius": {
+          "var": "--radius-md"
+        },
+        "background-color": {
+          "var": "--a63-surface-muted"
+        },
+        "color": {
+          "var": "--a63-text-secondary"
+        },
+        "font-family": {
+          "var": "--font-mono"
+        },
+        "font-size": {
+          "var": "--typography-xs-font-size"
+        },
+        "line-height": 1.625
+      }
+    }
+  ]
+}

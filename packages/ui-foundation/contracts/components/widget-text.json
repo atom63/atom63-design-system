@@ -1,0 +1,23 @@
+{
+  "$schema": "../schema/component-intent.schema.json",
+  "component": "widget-text",
+  "maturity": "stable",
+  "description": "A widget's text on the widget type ramp, in the widget foreground or muted.",
+  "lists": {
+    "tones": ["default", "muted"],
+    "slots": ["widget-text"],
+    "visualArchetypes": []
+  },
+  "contract": {
+    "defaultTone": "default",
+    "tones": {
+      "$ref": "#/lists/tones"
+    },
+    "slots": {
+      "$ref": "#/lists/slots"
+    },
+    "visualArchetypes": {
+      "$ref": "#/lists/visualArchetypes"
+    }
+  }
+}

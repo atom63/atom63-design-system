@@ -267,11 +267,17 @@ export function selectorOf(rule, binding) {
     // where the element takes no attribute of ours (Sonner renders the toast).
     // An attribute axis may name the value the element carries for each of the recipe's values
     // (`values: { status: 'true' }`), where a library writes its own (Sonner's data-rich-colors).
-    const { part: on, attribute, class: prefix, values: written = {} } = axisOf(axis)
+    // An axis may also be an attribute its parent carries (`{ parent: 'data-widget-surface-size' }`),
+    // where the element itself takes none: `:is([attr='v'] > *)` keeps the weight of the parent test.
+    const { part: on, attribute, class: prefix, parent, values: written = {} } = axisOf(axis)
     add(
       on,
       values.map(value =>
-        prefix === undefined ? `[${attribute}='${written[value] ?? value}']` : `.${prefix}${value}`
+        parent !== undefined
+          ? `:is([${parent}='${written[value] ?? value}'] > *)`
+          : prefix === undefined
+            ? `[${attribute}='${written[value] ?? value}']`
+            : `.${prefix}${value}`
       ),
       `axis "${axis}"`
     )

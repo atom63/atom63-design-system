@@ -1,0 +1,106 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "widget-surface",
+  "intent": "Give a widget its themed tile: a rim shell at the tile edge and a card face with its material, all from the widget contract.",
+  "usage": {
+    "summary": "WidgetSurface is a widget's tile: the rim shell casts the shadow and carries the rim, and the face inside it carries the card material and the foreground. Themes and widget kinds restyle it through the --a63-widget-* tokens.",
+    "when": "Use it for a widget tile drawn without a header; use WidgetCard for a tile with a title row.",
+    "related": [
+      "widget-text",
+      "card"
+    ]
+  },
+  "anatomy": {
+    "root": {
+      "role": "The rim shell: the true tile edge, carrying the rim border, fill, shadow and backdrop.",
+      "presence": "always"
+    },
+    "face": {
+      "role": "The card face inside the rim, in the inner radius, setting the foreground.",
+      "presence": "always"
+    },
+    "material": {
+      "role": "The face's material on a layer behind the content: the card fill and its backdrop blur.",
+      "presence": "always"
+    }
+  },
+  "states": {
+    "precedence": [
+      "rest"
+    ],
+    "values": {
+      "rest": {
+        "description": "The tile in its theme and kind.",
+        "drawn": "base",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "frame": {
+      "description": "It wraps the face in the rim shell and routes the caller's classes to the box each belongs to.",
+      "states": [
+        "rest"
+      ],
+      "outcomes": [
+        "draws-the-face-material",
+        "draws-the-rim-shell",
+        "routes-classes-to-the-face"
+      ]
+    }
+  },
+  "outcomes": {
+    "draws-the-face-material": {
+      "kind": "shared",
+      "description": "The face carries the themed card material.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/widgets/src/primitives/widget-surface.test.tsx",
+          "name": "applies the themed widget chrome on the face"
+        }
+      ]
+    },
+    "draws-the-rim-shell": {
+      "kind": "shared",
+      "description": "The rim shell carries the rim border and the drop shadow.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/widgets/src/primitives/widget-surface.test.tsx",
+          "name": "wraps the face in a rim shell carrying the rim border and drop shadow"
+        }
+      ]
+    },
+    "routes-classes-to-the-face": {
+      "kind": "shared",
+      "description": "A caller's class lands on the face, not the shell.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/widgets/src/primitives/widget-surface.test.tsx",
+          "name": "routes consumer className to the face, not the shell"
+        }
+      ]
+    }
+  },
+  "motion": "none",
+  "contract": {
+    "maturity": "stable",
+    "description": "A widget's themed tile: the rim shell and the card face, from the widget contract.",
+    "lists": {
+      "slots": [
+        "widget-surface"
+      ],
+      "visualArchetypes": []
+    },
+    "contract": {
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
+    }
+  }
+}

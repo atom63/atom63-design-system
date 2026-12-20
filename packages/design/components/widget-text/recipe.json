@@ -1,0 +1,21 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "widget-text",
+  "description": "How WidgetText looks: the default tone inherits the widget's foreground, and the muted tone rests in the secondary text colour, for a label under a value. The type size is an inline style in widget units, set from the widget type ramp. The web renderer prints it as the rules of widget-text.css; widget-text.native.css drops the margin a paragraph or heading brings.",
+  "axes": [
+    "tone"
+  ],
+  "rules": [
+    {
+      "description": "Muted: the secondary text colour.",
+      "when": {
+        "tone": "muted"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    }
+  ]
+}

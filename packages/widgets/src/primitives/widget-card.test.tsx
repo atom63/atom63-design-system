@@ -66,7 +66,7 @@ describe('WidgetCard', () => {
 
   it('steps the card gap and header height up for the large footprint', () => {
     expect(declarations('.a63-WidgetCard').gap).toBe('var(--a63-space-2)')
-    expect(declarations("[data-widget-surface-size='large'] > .a63-WidgetCard").gap).toBe(
+    expect(declarations(".a63-WidgetCard:is([data-widget-surface-size='large'] > *)").gap).toBe(
       'var(--a63-space-3)'
     )
     expect(declarations('.a63-WidgetCardHeader')['block-size']).toBe(

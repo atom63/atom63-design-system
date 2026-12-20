@@ -1,0 +1,18 @@
+{
+  "$schema": "../schema/component-intent.schema.json",
+  "component": "widget-surface",
+  "maturity": "stable",
+  "description": "A widget's themed tile: the rim shell and the card face, from the widget contract.",
+  "lists": {
+    "slots": ["widget-surface"],
+    "visualArchetypes": []
+  },
+  "contract": {
+    "slots": {
+      "$ref": "#/lists/slots"
+    },
+    "visualArchetypes": {
+      "$ref": "#/lists/visualArchetypes"
+    }
+  }
+}
