@@ -6,22 +6,21 @@ import { agentsBlock, markers, ruleEnforcementErrors, syncAgentsBlock } from './
 import { rules } from './rules.mjs'
 
 describe('AGENTS.md section', () => {
-  it('states every rule and its reason from the rule table', () => {
+  it('states every rule, with its reason unless a check enforces it', () => {
     const block = agentsBlock()
     for (const rule of rules) {
       assert.ok(block.includes(rule.rule), rule.id)
-      assert.ok(block.includes(rule.why), rule.id)
+      if (rule.check) {
+        assert.ok(!block.includes(rule.why), `${rule.id} leaves its reason to the check`)
+        for (const check of [rule.check].flat()) assert.ok(block.includes(`\`${check}\``), rule.id)
+      } else assert.ok(block.includes(rule.why), rule.id)
     }
     assert.ok(block.startsWith(markers.start) && block.endsWith(markers.end))
   })
 
   it('says for every rule how it is enforced, or why it is not', () => {
     assert.deepEqual(ruleEnforcementErrors(), [])
-    const block = agentsBlock()
-    for (const rule of rules) {
-      for (const text of [rule.checkedBy, rule.unchecked].filter(Boolean))
-        assert.ok(block.includes(text), rule.id)
-    }
+    assert.match(agentsBlock(), /`atom63 rules` gives each rule with its reason/)
   })
 
   it('flags a rule with neither a check nor a reason', () => {
