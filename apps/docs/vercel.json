@@ -219,6 +219,16 @@
       "statusCode": 301
     },
     {
+      "source": "/architecture/decision-adr-0011-production-only-hosting-previews-on-own-machine",
+      "destination": "/docs/adr-0011-production-only-hosting-previews-on-own-machine",
+      "statusCode": 301
+    },
+    {
+      "source": "/architecture/decision-adr-0011-production-only-hosting-previews-on-own-machine.md",
+      "destination": "/docs/adr-0011-production-only-hosting-previews-on-own-machine.md",
+      "statusCode": 301
+    },
+    {
       "source": "/architecture/decision-adrs",
       "destination": "/docs/decisions",
       "statusCode": 301
