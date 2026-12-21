@@ -71,6 +71,11 @@ version for coding agents.
   (`pnpm --filter @atom63/cli sync:agents-md`).
 - **Verify the way CI does.** CI builds only some packages per job, so delete a workspace
   package's `dist` before checking code that newly imports it.
+- **Deploys:** Vercel builds no previews. It deploys the docs site and Storybook to production only for a
+  "chore: version packages" merge or a `main` commit whose message carries `[deploy]` (the `ignoreCommand` in
+  `apps/docs/vercel.json` and `apps/storybook/vercel.json`), because a build on every merge cost the most Vercel
+  build minutes. When the site must update before the next release, put `[deploy]` in the merge commit's message
+  (the squash subject, for example `commit_title` on the merge API); a pull request title alone can be dropped.
 - **Merge one pull request at a time.** CI tests a pull request merged into the current `main`, so each merge
   can stale the generated files of every other open pull request. Before merging, merge `main` in, regenerate
   (the commands are in [`docs/runs/_common.md`](docs/runs/_common.md)), wait for green, and check that `main`
