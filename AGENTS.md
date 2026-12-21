@@ -76,6 +76,10 @@ version for coding agents.
   `apps/docs/vercel.json` and `apps/storybook/vercel.json`), because a build on every merge cost the most Vercel
   build minutes. When the site must update before the next release, put `[deploy]` in the merge commit's message
   (the squash subject, for example `commit_title` on the merge API); a pull request title alone can be dropped.
+- **Previews:** a branch preview runs on YZ's Mac mini, not Vercel: a self-hosted runner builds the branch and
+  `tailscale serve` shows it on YZ's tailnet, with the link in a PR comment (ADR 0011; the kit and its setup are
+  lead-harness `preview/README.md`, in `docs/harness/preview/` once synced). A cloud session can't open it: review a
+  visible change through the `visual` and `docs-visual` CI screenshots instead.
 - **Merge one pull request at a time.** CI tests a pull request merged into the current `main`, so each merge
   can stale the generated files of every other open pull request. Before merging, merge `main` in, regenerate
   (the commands are in [`docs/runs/_common.md`](docs/runs/_common.md)), wait for green, and check that `main`

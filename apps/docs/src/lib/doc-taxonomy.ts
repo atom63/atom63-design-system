@@ -40,6 +40,7 @@ export const NAV_LABEL_OVERRIDES: Record<string, string> = {
   'decision-adr-0008-figma-scratchpad-code-source': 'ADR 0008: Figma scratchpad',
   'decision-adr-0009-opinionated-open-source-for-ai-products': 'ADR 0009: Positioning',
   'decision-adr-0010-one-code-source-design-point-of-view': 'ADR 0010: One code source',
+  'decision-adr-0011-production-only-hosting-previews-on-own-machine': 'ADR 0011: Production-only hosting',
   'foundation-z-index': 'Z-index',
   icon: 'Icons',
   'pattern-layout': 'Page layout',
