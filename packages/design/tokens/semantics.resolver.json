@@ -119,6 +119,42 @@
                 "$extensions": { "io.atom63.derive": { "dim": [60, "%"] } },
                 "$description": "Focus edge: how much of the accent a focused field's border takes over its input border. Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-focus-edge), <base>)."
               },
+              "grid-line": {
+                "$type": "number",
+                "$value": 50,
+                "$extensions": { "io.atom63.derive": { "dim": [50, "%"] } },
+                "$description": "Grid line: the neutral tone's page rails and section rules of GridChrome, a subtle border thinned so the frame recedes behind content. Mix it as the first stop's weight: color-mix(in oklab, var(--a63-border-subtle) var(--a63-mix-grid-line), transparent)."
+              },
+              "grid-guide": {
+                "$type": "number",
+                "$value": 24,
+                "$extensions": { "io.atom63.derive": { "dim": [24, "%"] } },
+                "$description": "Grid guide: the neutral tone's inner column guides of GridChrome, fainter than its rails and rules. Mix it as the first stop's weight: color-mix(in oklab, var(--a63-border-subtle) var(--a63-mix-grid-guide), transparent)."
+              },
+              "grid-mark": {
+                "$type": "number",
+                "$value": 58,
+                "$extensions": { "io.atom63.derive": { "dim": [58, "%"] } },
+                "$description": "Grid mark: the neutral tone's crosshair marks where a GridChrome rule meets a rail, a step stronger than the line they sit on. Mix it as the first stop's weight: color-mix(in oklab, var(--a63-border-subtle) var(--a63-mix-grid-mark), transparent)."
+              },
+              "grid-line-quiet": {
+                "$type": "number",
+                "$value": 34,
+                "$extensions": { "io.atom63.derive": { "dim": [34, "%"] } },
+                "$description": "Grid line quiet: the subtle tone's GridChrome rails and rules. Mix it as the first stop's weight: color-mix(in oklab, var(--a63-border-subtle) var(--a63-mix-grid-line-quiet), transparent)."
+              },
+              "grid-guide-quiet": {
+                "$type": "number",
+                "$value": 16,
+                "$extensions": { "io.atom63.derive": { "dim": [16, "%"] } },
+                "$description": "Grid guide quiet: the subtle tone's GridChrome column guides. Mix it as the first stop's weight: color-mix(in oklab, var(--a63-border-subtle) var(--a63-mix-grid-guide-quiet), transparent)."
+              },
+              "grid-mark-quiet": {
+                "$type": "number",
+                "$value": 42,
+                "$extensions": { "io.atom63.derive": { "dim": [42, "%"] } },
+                "$description": "Grid mark quiet: the subtle tone's GridChrome crosshair marks. Mix it as the first stop's weight: color-mix(in oklab, var(--a63-border-subtle) var(--a63-mix-grid-mark-quiet), transparent)."
+              },
               "ink-soft": {
                 "$type": "number",
                 "$value": 70,

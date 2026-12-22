@@ -287,6 +287,12 @@
     "--a63-mix-fill-quiet",
     "--a63-mix-focus-edge",
     "--a63-mix-focus-soft",
+    "--a63-mix-grid-guide",
+    "--a63-mix-grid-guide-quiet",
+    "--a63-mix-grid-line",
+    "--a63-mix-grid-line-quiet",
+    "--a63-mix-grid-mark",
+    "--a63-mix-grid-mark-quiet",
     "--a63-mix-ink-faint",
     "--a63-mix-ink-lean",
     "--a63-mix-ink-soft",
@@ -2502,6 +2508,24 @@
       "tier": "internal"
     },
     "--a63-mix-focus-soft": {
+      "tier": "internal"
+    },
+    "--a63-mix-grid-guide": {
+      "tier": "internal"
+    },
+    "--a63-mix-grid-guide-quiet": {
+      "tier": "internal"
+    },
+    "--a63-mix-grid-line": {
+      "tier": "internal"
+    },
+    "--a63-mix-grid-line-quiet": {
+      "tier": "internal"
+    },
+    "--a63-mix-grid-mark": {
+      "tier": "internal"
+    },
+    "--a63-mix-grid-mark-quiet": {
       "tier": "internal"
     },
     "--a63-mix-ink-faint": {

@@ -53,25 +53,16 @@ export function Container({
   return (
     <div
       className={cn(
-        // The page-layout recipe draws the gap, the padding and the rails' colour.
+        // The page-layout recipe draws the gap and the padding; the grid-chrome recipe, a grid
+        // Container's rails.
         'a63-Container flex min-w-0 flex-col',
         containerFrameClassName(maxWidth),
-        showGridBorder && 'relative border-y-0',
-        showGridBorder && (grid?.lineStyle === 'solid' ? 'border-solid' : 'border-dashed'),
         className
       )}
       data-chrome={showGridBorder ? 'grid' : undefined}
       data-gap={gap}
       data-padding={padding}
       data-slot="container"
-      style={
-        showGridBorder
-          ? {
-              borderInlineEndWidth: 'var(--a63-grid-hairline-width, 1px)',
-              borderInlineStartWidth: 'var(--a63-grid-hairline-width, 1px)',
-            }
-          : undefined
-      }
     >
       {children}
     </div>

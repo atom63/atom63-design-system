@@ -1,0 +1,53 @@
+{
+  "$comment": "How the web renderer draws GridChrome's recipe (packages/design/components/grid-chrome/recipe.json). The chrome carries its tone and line style and sets them as slots its hairline parts inherit; a rule, guides or grid Container outside any chrome set the neutral slots on themselves at zero weight. Every hairline part stands alone at one class. `pnpm generate:design` reads it to write grid-chrome.css.",
+  "recipe": "packages/design/components/grid-chrome/recipe.json",
+  "native": "grid-chrome.native.css",
+  "output": "grid-chrome.css",
+  "root": ".a63-GridChrome",
+  "slotPrefix": "--grid-chrome-",
+  "source": "chrome.tsx",
+  "parts": {
+    "root": "",
+    "standalone": {
+      "at": ":where(.a63-GridRule, .a63-GridGuides, .a63-Container[data-chrome='grid']):where(:not(.a63-GridChrome *))"
+    },
+    "rails-root": {
+      "at": ".a63-GridChrome-rails-root"
+    },
+    "rails": {
+      "at": ".a63-GridChrome-rails"
+    },
+    "content": {
+      "at": ".a63-GridChrome-content"
+    },
+    "container-rails": {
+      "at": ".a63-Container[data-chrome='grid']"
+    },
+    "rule": {
+      "at": ".a63-GridRule"
+    },
+    "rule-line": {
+      "at": ".a63-GridRule-line"
+    },
+    "crosshair": {
+      "at": ".a63-GridCrosshair"
+    },
+    "crosshair-start": {
+      "at": ".a63-GridRule-crosshair-start"
+    },
+    "crosshair-end": {
+      "at": ".a63-GridRule-crosshair-end"
+    },
+    "guide": {
+      "at": ".a63-GridGuides-guide"
+    },
+    "guides": {
+      "at": ".a63-GridGuides"
+    }
+  },
+  "axes": {
+    "tone": "data-tone",
+    "lineStyle": "data-line-style"
+  },
+  "states": {}
+}

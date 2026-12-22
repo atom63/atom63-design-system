@@ -265,6 +265,11 @@
     "when": "Use it for application chrome with distinct regions; use Card for content-first composition.",
     "related": ["card", "connected-panel"]
   },
+  "grid-chrome": {
+    "summary": "GridChrome draws the technical page frame: continuous rails down the sides of a max-width column, GridRule hairlines across it with crosshair marks at the rails, GridGuides for inner columns, and a grid Container that draws its own rails when the chrome does not.",
+    "when": "Wrap the whole scroll document (header, main, footer) in one GridChrome so a single pair of rails meets every band; use GridRule between page bands. For a boxed group of content use a Card or a Frame, and for a plain divider a Separator.",
+    "related": ["page-layout", "separator", "frame"]
+  },
   "hover-card": {
     "summary": "Hover Card reveals contextual preview content from a hover- or focusable trigger.",
     "when": "Keep essential information outside the card because hover is not available in every input mode.",
@@ -538,7 +543,7 @@
   "page-layout": {
     "summary": "The page layout primitives (Page, Container, Section, ReaderLayout and the max-width frames GridChrome shares) set a route's outer padding, its content width and its vertical rhythm.",
     "when": "Use Page once per route, a Container for a centred column of content, a Section for each region of a long page and ReaderLayout for an article with a side column; for a titled group of content inside a page, use a Card or a Frame.",
-    "related": ["section-header", "page-title", "frame"]
+    "related": ["section-header", "page-title", "frame", "grid-chrome"]
   },
   "page-skeleton": {
     "summary": "PageSkeleton is the loading state of a listing page: Skeleton blocks where the header, the filters and the items will be, the items drawn as a list, cards or a grid, announced politely as loading.",

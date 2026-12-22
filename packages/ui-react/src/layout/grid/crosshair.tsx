@@ -2,8 +2,8 @@ import type { ComponentPropsWithoutRef } from 'react'
 import { cn } from '../../lib/cn'
 
 /**
- * Four-point sparkle at a rail / crossbar junction (Firecrawl-style).
- * Decorative — parent should set `aria-hidden`.
+ * Four-point sparkle at a rail / crossbar junction (Firecrawl-style), in the grid mark colour
+ * of the grid-chrome recipe. Decorative — parent should set `aria-hidden`.
  */
 export function GridCrosshair({
   className,
@@ -11,10 +11,8 @@ export function GridCrosshair({
 }: Omit<ComponentPropsWithoutRef<'svg'>, 'children' | 'viewBox'>) {
   return (
     <svg
-      className={cn(
-        'size-3 text-[color:var(--a63-grid-crosshair-color,var(--input,var(--a63-border-subtle)))]',
-        className
-      )}
+      className={cn('a63-GridCrosshair', className)}
+      data-slot="grid-crosshair"
       fill="currentColor"
       overflow="visible"
       viewBox="0 0 24 24"

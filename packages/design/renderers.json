@@ -574,6 +574,10 @@
         "page-skeleton": {
           "file": "packages/styles/src/recipe-cells/page-skeleton.browser.test.ts",
           "name": "PageSkeleton golden cells match Chromium"
+        },
+        "grid-chrome": {
+          "file": "packages/styles/src/recipe-cells/grid-chrome.browser.test.ts",
+          "name": "GridChrome golden cells match Chromium"
         }
       },
       "transitions": {

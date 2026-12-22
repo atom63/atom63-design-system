@@ -1,0 +1,184 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "grid-chrome",
+  "intent": "Frame a page in hairlines: rails down the sides of its content column, rules across it with a mark where they meet, and optional column guides.",
+  "usage": {
+    "summary": "GridChrome draws the technical page frame: continuous rails down the sides of a max-width column, GridRule hairlines across it with crosshair marks at the rails, GridGuides for inner columns, and a grid Container that draws its own rails when the chrome does not.",
+    "when": "Wrap the whole scroll document (header, main, footer) in one GridChrome so a single pair of rails meets every band; use GridRule between page bands. For a boxed group of content use a Card or a Frame, and for a plain divider a Separator.",
+    "related": [
+      "page-layout",
+      "separator",
+      "frame"
+    ]
+  },
+  "anatomy": {
+    "root": {
+      "role": "The chrome: a full-height column that sets the tone and the line style for every hairline inside it.",
+      "presence": "always"
+    },
+    "standalone": {
+      "role": "A rule, guides or a grid Container used outside any GridChrome, carrying the neutral tone itself.",
+      "presence": "optional"
+    },
+    "rails-root": {
+      "role": "The layer that holds the rails above the page and its sticky header.",
+      "presence": "optional"
+    },
+    "rails": {
+      "role": "The two rails down the sides of the max-width frame.",
+      "presence": "optional"
+    },
+    "content": {
+      "role": "The page content, one layer under the rails.",
+      "presence": "always"
+    },
+    "container-rails": {
+      "role": "A grid Container drawing its own rails when the chrome has none.",
+      "presence": "optional"
+    },
+    "rule": {
+      "role": "A GridRule: a hairline-tall band across the page.",
+      "presence": "optional"
+    },
+    "rule-line": {
+      "role": "The rule's hairline, across the frame or the whole page.",
+      "presence": "optional"
+    },
+    "crosshair": {
+      "role": "A crosshair mark where a rule meets a rail.",
+      "presence": "optional"
+    },
+    "crosshair-start": {
+      "role": "The mark on the start rail.",
+      "presence": "optional"
+    },
+    "crosshair-end": {
+      "role": "The mark on the end rail.",
+      "presence": "optional"
+    },
+    "guides": {
+      "role": "The layer of column guides, filling the section it sits in.",
+      "presence": "optional"
+    },
+    "guide": {
+      "role": "A column guide inside the frame, from the md viewport step.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": [
+      "rest"
+    ],
+    "values": {
+      "rest": {
+        "description": "The frame at rest; it is decorative and never interactive.",
+        "drawn": "base",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "frame": {
+      "description": "It frames the page in hairlines of one tone and line style and keeps them out of assistive technology.",
+      "states": [
+        "rest"
+      ],
+      "outcomes": [
+        "tone-style",
+        "decorative",
+        "logical-guides",
+        "container-rails"
+      ]
+    }
+  },
+  "outcomes": {
+    "tone-style": {
+      "kind": "shared",
+      "description": "The chrome marks its tone and line style for the recipe and keeps the caller’s colour overrides.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/layout/grid/grid-chrome.test.tsx",
+          "name": "marks its tone and line style and keeps the caller overrides"
+        }
+      ]
+    },
+    "decorative": {
+      "kind": "shared",
+      "description": "Rails, rules and guides are hidden from assistive technology.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/layout/grid/grid-chrome.test.tsx",
+          "name": "hides the rails, rules and guides from assistive technology"
+        }
+      ]
+    },
+    "logical-guides": {
+      "kind": "shared",
+      "description": "Guides sit at their column edges from the start side, and a rule marks the start and end rails, so the frame mirrors in right-to-left text.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/layout/grid/grid-chrome.test.tsx",
+          "name": "places guides and crosshairs by logical sides"
+        }
+      ]
+    },
+    "container-rails": {
+      "kind": "shared",
+      "description": "A grid Container draws its own rails only when the chrome draws none.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/layout/grid/grid-chrome.test.tsx",
+          "name": "draws container rails only when the chrome has none"
+        }
+      ]
+    }
+  },
+  "motion": "none",
+  "contract": {
+    "maturity": "stable",
+    "description": "GridChrome: page rails, rules with crosshair marks and column guides in hairlines, in three tones and a dashed or solid line.",
+    "lists": {
+      "tones": [
+        "subtle",
+        "neutral",
+        "strong"
+      ],
+      "lineStyles": [
+        "dashed",
+        "solid"
+      ],
+      "slots": [
+        "grid-chrome",
+        "grid-chrome-rails-root",
+        "grid-chrome-rails",
+        "grid-rule",
+        "grid-rule-line",
+        "grid-rule-crosshairs",
+        "grid-crosshair",
+        "grid-guides",
+        "grid-guide"
+      ],
+      "visualArchetypes": []
+    },
+    "contract": {
+      "defaultTone": "neutral",
+      "defaultLineStyle": "dashed",
+      "tones": {
+        "$ref": "#/lists/tones"
+      },
+      "lineStyles": {
+        "$ref": "#/lists/lineStyles"
+      },
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
+    }
+  }
+}

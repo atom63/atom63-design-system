@@ -2305,3 +2305,17 @@ export type {
   PageSkeletonState,
   PageSkeletonVisualArchetype,
 } from './components/page-skeleton'
+export {
+  gridChromeContract,
+  gridChromeLineStyles,
+  gridChromeSlots,
+  gridChromeTones,
+  gridChromeVisualArchetypes,
+} from './components/grid-chrome'
+export type {
+  GridChromeContract,
+  GridChromeLineStyle,
+  GridChromeSlot,
+  GridChromeTone,
+  GridChromeVisualArchetype,
+} from './components/grid-chrome'

@@ -5,7 +5,12 @@
   "usage": {
     "summary": "The page layout primitives (Page, Container, Section, ReaderLayout and the max-width frames GridChrome shares) set a route's outer padding, its content width and its vertical rhythm.",
     "when": "Use Page once per route, a Container for a centred column of content, a Section for each region of a long page and ReaderLayout for an article with a side column; for a titled group of content inside a page, use a Card or a Frame.",
-    "related": ["section-header", "page-title", "frame"]
+    "related": [
+      "section-header",
+      "page-title",
+      "frame",
+      "grid-chrome"
+    ]
   },
   "anatomy": {
     "root": {
@@ -18,10 +23,6 @@
     },
     "container": {
       "role": "A Container: a centred column of content, its children spaced by its gap and padded by its padding.",
-      "presence": "optional"
-    },
-    "container-grid": {
-      "role": "A Container that draws the grid chrome's rails on its sides.",
       "presence": "optional"
     },
     "width-fluid": {
@@ -78,7 +79,9 @@
     }
   },
   "states": {
-    "precedence": ["rest"],
+    "precedence": [
+      "rest"
+    ],
     "values": {
       "rest": {
         "description": "The layout at rest.",
@@ -90,7 +93,9 @@
   "behavior": {
     "show": {
       "description": "It pads, centres and spaces its content as asked.",
-      "states": ["rest"],
+      "states": [
+        "rest"
+      ],
       "outcomes": [
         "page-insets",
         "page-render",
@@ -162,11 +167,35 @@
     "maturity": "stable",
     "description": "The page layout primitives: Page insets, Container gap and padding, the max-width frames, Section spacing and ReaderLayout.",
     "lists": {
-      "gaps": ["0", "2", "4", "6", "8", "10", "12"],
-      "paddings": ["all", "x", "none"],
-      "spacings": ["tight", "default", "loose", "generous", "spacious"],
-      "tops": ["flush", "spaced"],
-      "sectionGaps": ["on", "off"],
+      "gaps": [
+        "0",
+        "2",
+        "4",
+        "6",
+        "8",
+        "10",
+        "12"
+      ],
+      "paddings": [
+        "all",
+        "x",
+        "none"
+      ],
+      "spacings": [
+        "tight",
+        "default",
+        "loose",
+        "generous",
+        "spacious"
+      ],
+      "tops": [
+        "flush",
+        "spaced"
+      ],
+      "sectionGaps": [
+        "on",
+        "off"
+      ],
       "slots": [
         "page",
         "container",

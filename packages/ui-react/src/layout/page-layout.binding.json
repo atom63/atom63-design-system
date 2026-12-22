@@ -13,9 +13,6 @@
     "container": {
       "at": ".a63-Container"
     },
-    "container-grid": {
-      "at": ".a63-Container[data-chrome='grid']"
-    },
     "width-fluid": {
       "at": ".a63-MaxWidth-fluid"
     },

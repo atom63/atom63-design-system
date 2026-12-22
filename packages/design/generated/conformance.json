@@ -1584,6 +1584,35 @@
         }
       }
     },
+    "grid-chrome": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/grid-chrome.browser.test.ts › GridChrome golden cells match Chromium"
+        },
+        "outcomes": {
+          "tone-style": "tested",
+          "decorative": "tested",
+          "logical-guides": "tested",
+          "container-rails": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing"
+        },
+        "outcomes": {
+          "tone-style": "untested",
+          "decorative": "untested",
+          "logical-guides": "untested",
+          "container-rails": "untested"
+        }
+      }
+    },
     "hover-card": {
       "react": {
         "role": "product",
@@ -3286,7 +3315,7 @@
         "role": "product",
         "required": true,
         "cells": {
-          "status": "broken",
+          "status": "checked",
           "composes": "skeleton",
           "check": "packages/styles/src/recipe-cells/page-skeleton.browser.test.ts › PageSkeleton golden cells match Chromium"
         },

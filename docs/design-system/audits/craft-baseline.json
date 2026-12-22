@@ -98,7 +98,6 @@
   "raw-z-index | packages/mdx/src/blocks/image-compare/image-compare.css | z-index: 40": 1,
   "raw-z-index | packages/mdx/src/blocks/page-table-of-contents/page-table-of-contents.tsx | z-30": 1,
   "raw-z-index | packages/ui-react/src/components/card/card.css | z-index: 50": 1,
-  "raw-z-index | packages/ui-react/src/layout/grid/chrome.tsx | z-[60]": 1,
   "raw-z-index | packages/ui-react/src/media/media-lightbox/media-lightbox.tsx | z-20": 2,
   "raw-z-index | packages/ui-react/src/media/media-lightbox/parts/content.tsx | z-50": 2,
   "token-role | packages/mdx/src/blocks/timeline/timeline.css | background-color: var(--a63-text-primary)": 1,
