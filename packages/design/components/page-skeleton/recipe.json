@@ -30,22 +30,13 @@
       "when": {},
       "properties": {
         "block-size": {
-          "dim": [
-            2,
-            "rem"
-          ]
+          "dim": [2, "rem"]
         },
         "inline-size": {
-          "dim": [
-            12,
-            "rem"
-          ]
+          "dim": [12, "rem"]
         },
         "max-inline-size": {
-          "dim": [
-            100,
-            "%"
-          ]
+          "dim": [100, "%"]
         }
       }
     },
@@ -55,22 +46,13 @@
       "when": {},
       "properties": {
         "block-size": {
-          "dim": [
-            1.25,
-            "rem"
-          ]
+          "dim": [1.25, "rem"]
         },
         "inline-size": {
-          "dim": [
-            24,
-            "rem"
-          ]
+          "dim": [24, "rem"]
         },
         "max-inline-size": {
-          "dim": [
-            100,
-            "%"
-          ]
+          "dim": [100, "%"]
         }
       }
     },
@@ -100,22 +82,13 @@
       "when": {},
       "properties": {
         "block-size": {
-          "dim": [
-            2.25,
-            "rem"
-          ]
+          "dim": [2.25, "rem"]
         },
         "inline-size": {
-          "dim": [
-            4,
-            "rem"
-          ]
+          "dim": [4, "rem"]
         },
         "max-inline-size": {
-          "dim": [
-            100,
-            "%"
-          ]
+          "dim": [100, "%"]
         }
       }
     },
@@ -125,22 +98,13 @@
       "when": {},
       "properties": {
         "block-size": {
-          "dim": [
-            2.25,
-            "rem"
-          ]
+          "dim": [2.25, "rem"]
         },
         "inline-size": {
-          "dim": [
-            6,
-            "rem"
-          ]
+          "dim": [6, "rem"]
         },
         "max-inline-size": {
-          "dim": [
-            100,
-            "%"
-          ]
+          "dim": [100, "%"]
         }
       }
     },
@@ -150,22 +114,13 @@
       "when": {},
       "properties": {
         "block-size": {
-          "dim": [
-            2.25,
-            "rem"
-          ]
+          "dim": [2.25, "rem"]
         },
         "inline-size": {
-          "dim": [
-            8,
-            "rem"
-          ]
+          "dim": [8, "rem"]
         },
         "max-inline-size": {
-          "dim": [
-            100,
-            "%"
-          ]
+          "dim": [100, "%"]
         }
       }
     },
@@ -175,22 +130,13 @@
       "when": {},
       "properties": {
         "block-size": {
-          "dim": [
-            2.25,
-            "rem"
-          ]
+          "dim": [2.25, "rem"]
         },
         "inline-size": {
-          "dim": [
-            12,
-            "rem"
-          ]
+          "dim": [12, "rem"]
         },
         "max-inline-size": {
-          "dim": [
-            100,
-            "%"
-          ]
+          "dim": [100, "%"]
         }
       }
     },
@@ -210,22 +156,13 @@
       "when": {},
       "properties": {
         "block-size": {
-          "dim": [
-            2.5,
-            "rem"
-          ]
+          "dim": [2.5, "rem"]
         },
         "inline-size": {
-          "dim": [
-            16,
-            "rem"
-          ]
+          "dim": [16, "rem"]
         },
         "max-inline-size": {
-          "dim": [
-            100,
-            "%"
-          ]
+          "dim": [100, "%"]
         }
       }
     },
@@ -235,22 +172,13 @@
       "when": {},
       "properties": {
         "block-size": {
-          "dim": [
-            2.5,
-            "rem"
-          ]
+          "dim": [2.5, "rem"]
         },
         "inline-size": {
-          "dim": [
-            8,
-            "rem"
-          ]
+          "dim": [8, "rem"]
         },
         "max-inline-size": {
-          "dim": [
-            100,
-            "%"
-          ]
+          "dim": [100, "%"]
         }
       }
     },
@@ -310,16 +238,10 @@
       "when": {},
       "properties": {
         "block-size": {
-          "dim": [
-            3,
-            "rem"
-          ]
+          "dim": [3, "rem"]
         },
         "inline-size": {
-          "dim": [
-            3,
-            "rem"
-          ]
+          "dim": [3, "rem"]
         },
         "border-radius": {
           "var": "--radius-sm"
@@ -332,10 +254,7 @@
       "when": {},
       "properties": {
         "block-size": {
-          "dim": [
-            12,
-            "rem"
-          ]
+          "dim": [12, "rem"]
         },
         "border-radius": {
           "var": "--radius-sm"
@@ -349,10 +268,7 @@
       "properties": {
         "aspect-ratio": {
           "op": "/",
-          "args": [
-            1,
-            1
-          ]
+          "args": [1, 1]
         },
         "border-radius": {
           "var": "--radius-sm"
@@ -365,10 +281,7 @@
       "when": {},
       "properties": {
         "block-size": {
-          "dim": [
-            1.25,
-            "rem"
-          ]
+          "dim": [1.25, "rem"]
         }
       }
     },
@@ -378,10 +291,7 @@
       "when": {},
       "properties": {
         "block-size": {
-          "dim": [
-            1,
-            "rem"
-          ]
+          "dim": [1, "rem"]
         }
       }
     },
@@ -391,10 +301,7 @@
       "when": {},
       "properties": {
         "block-size": {
-          "dim": [
-            0.75,
-            "rem"
-          ]
+          "dim": [0.75, "rem"]
         }
       }
     },
@@ -414,22 +321,13 @@
       "when": {},
       "properties": {
         "block-size": {
-          "dim": [
-            1.5,
-            "rem"
-          ]
+          "dim": [1.5, "rem"]
         },
         "inline-size": {
-          "dim": [
-            4,
-            "rem"
-          ]
+          "dim": [4, "rem"]
         },
         "max-inline-size": {
-          "dim": [
-            100,
-            "%"
-          ]
+          "dim": [100, "%"]
         }
       }
     },
@@ -439,22 +337,13 @@
       "when": {},
       "properties": {
         "block-size": {
-          "dim": [
-            1.5,
-            "rem"
-          ]
+          "dim": [1.5, "rem"]
         },
         "inline-size": {
-          "dim": [
-            5,
-            "rem"
-          ]
+          "dim": [5, "rem"]
         },
         "max-inline-size": {
-          "dim": [
-            100,
-            "%"
-          ]
+          "dim": [100, "%"]
         }
       }
     }
