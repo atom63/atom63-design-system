@@ -40,6 +40,10 @@
             }
           ]
         },
+        "partial": {
+          "description": "The check catches only part of the rule, so the AGENTS.md block keeps the reason for the rest.",
+          "const": true
+        },
         "checkedBy": {
           "$ref": "#/$defs/sentence",
           "description": "Another check that enforces it, as a sentence."

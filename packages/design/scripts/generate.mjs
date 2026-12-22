@@ -95,6 +95,7 @@ export const targets = [
  * prints them, and the AGENTS.md snippet is generated from the same table.
  * Every rule says how it is enforced, or why it is not:
  * - \`check\`: the \`check:craft\` rule (or rules) that enforces it;
+ *   \`partial\` when it catches only part of the rule;
  * - \`checkedBy\`: another check that enforces it, as a sentence;
  * - \`unchecked\`: why no check can enforce it mechanically.
  * The source's schema requires exactly one of them.

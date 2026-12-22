@@ -6,14 +6,15 @@ import { agentsBlock, markers, ruleEnforcementErrors, syncAgentsBlock } from './
 import { rules } from './rules.mjs'
 
 describe('AGENTS.md section', () => {
-  it('states every rule, with its reason unless a check enforces it', () => {
+  it('states every rule, with its reason unless a check fully enforces it', () => {
     const block = agentsBlock()
     for (const rule of rules) {
       assert.ok(block.includes(rule.rule), rule.id)
-      if (rule.check) {
+      for (const check of [rule.check ?? []].flat())
+        assert.ok(block.includes(`\`${check}\``), rule.id)
+      if (rule.check && !rule.partial)
         assert.ok(!block.includes(rule.why), `${rule.id} leaves its reason to the check`)
-        for (const check of [rule.check].flat()) assert.ok(block.includes(`\`${check}\``), rule.id)
-      } else assert.ok(block.includes(rule.why), rule.id)
+      else assert.ok(block.includes(rule.why), rule.id)
     }
     assert.ok(block.startsWith(markers.start) && block.endsWith(markers.end))
   })
@@ -42,7 +43,12 @@ describe('AGENTS.md section', () => {
     const block = agentsBlock({ variant: 'docs' })
     assert.match(block, /https:\/\/system\.atom63\.io\/llms\.txt/)
     assert.doesNotMatch(block, /atom63 search/)
-    for (const rule of rules) assert.ok(block.includes(rule.rule), rule.id)
+    assert.doesNotMatch(block, /check:craft|atom63 rules/)
+    for (const rule of rules) {
+      assert.ok(block.includes(rule.rule), rule.id)
+      assert.ok(block.includes(rule.why), `${rule.id} keeps its reason without the CLI`)
+    }
+    assert.match(block, /Checked by the craft rules in `@atom63\/eslint-plugin`/)
   })
 
   it('replaces only the marked block', () => {

@@ -7,6 +7,7 @@
  * prints them, and the AGENTS.md snippet is generated from the same table.
  * Every rule says how it is enforced, or why it is not:
  * - `check`: the `check:craft` rule (or rules) that enforces it;
+ *   `partial` when it catches only part of the rule;
  * - `checkedBy`: another check that enforces it, as a sentence;
  * - `unchecked`: why no check can enforce it mechanically.
  * The source's schema requires exactly one of them.
@@ -71,6 +72,7 @@ export const rules = [
     rule: 'Draw content that carries its own colours (illustrations, game pieces, map series, story rings, category marks) with the `--a63-category-{hue}` palette: 17 hues and 5 neutrals, each with `-subtle` and `-subtle-foreground`, as utilities such as `bg-category-green` and `text-category-green-subtle-foreground`. Chart series take `--a63-chart-1` to `--a63-chart-5`, which keep apart from the brand; the `Chart` component reads them for you. For another shade, mix two tokens with `color-mix(in oklch, var(--a63-category-green) 75%, var(--a63-text-primary))`, never a colour keyword or value.',
     why: 'The palette follows the theme and the mode, so content stays legible in dark mode. A literal colour, or a keyword such as `black` inside `color-mix()`, fails `raw-color` and makes a vibe case invalid.',
     check: ['raw-color'],
+    partial: true,
   },
   {
     id: 'logical-directions',
@@ -83,6 +85,7 @@ export const rules = [
     rule: 'Lay out a component by the width it is given, not by the viewport: switch its columns, direction or visibility with container queries (`@container` on the component, `@md:` and `@xl:` inside), and keep `sm:` / `md:` / `lg:` for page shells. Give every grid a column template at the base (`grid-cols-1` is `minmax(0, 1fr)`), so its content cannot widen it.',
     why: 'A component sits in a column beside a sidebar or a rail as often as across the page; at a 768px viewport that column can be 410px wide, and a viewport breakpoint splits it anyway and squeezes its text. A grid with no template sizes its implicit column to its content, so a large image or a long word widens the page; WebKit, which every iPhone browser uses, does this even for an image with `max-width: 100%`. The Storybook craft test renders every story at phone width and fails one that scrolls the page sideways.',
     check: 'grid-columns',
+    partial: true,
   },
   {
     id: 'focus-visible',
