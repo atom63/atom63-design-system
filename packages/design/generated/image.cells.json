@@ -3,7 +3,12 @@
   "looks": ["default/blue/light","default/blue/dark","aqua/blue/light","aqua/blue/dark","modern/blue/light","modern/blue/dark","retro/blue/light","retro/blue/dark","terminal/blue/light","terminal/blue/dark"],
   "tokens": {
     "--a63-mix-ink-wash": ["6%","10%","6%","10%","6%","10%","6%","10%","6%","10%"],
-    "--a63-text-primary": ["oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.3557 0.1366 259.18)","oklch(0.695 0.121 259.18)"]
+    "--a63-space-unit": "4px",
+    "--a63-surface-muted": ["oklch(0.9551 0 none)","oklch(0.252 0 none)","oklch(0.9551 0 none)","oklch(0.252 0 none)","oklch(0.9551 0 none)","oklch(0.252 0 none)","oklch(0.9551 0 none)","oklch(0.252 0 none)","oklch(0.9551 0 none)","oklch(0.252 0 none)"],
+    "--a63-text-primary": ["oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.3557 0.1366 259.18)","oklch(0.695 0.121 259.18)"],
+    "--a63-text-secondary": ["oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.2642 0.1014 259.18)","oklch(0.7758 0.0564 246.45)"],
+    "--typography-sm-font-size": "13px",
+    "--typography-sm-line-height": "20px"
   },
   "base": "rest",
   "cells": {
@@ -13,6 +18,16 @@
         "property:outline-offset": "-1px",
         "property:outline-style": "solid",
         "property:outline-width": "1px"
+      },
+      "placeholder": {
+        "property:background-color": ["oklch(0.9551 0 none)","oklch(0.252 0 none)","oklch(0.9551 0 none)","oklch(0.252 0 none)","oklch(0.9551 0 none)","oklch(0.252 0 none)","oklch(0.9551 0 none)","oklch(0.252 0 none)","oklch(0.9551 0 none)","oklch(0.252 0 none)"],
+        "property:padding-block": "32px",
+        "property:padding-inline": "32px"
+      },
+      "placeholder-text": {
+        "property:color": ["oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.2642 0.1014 259.18)","oklch(0.7758 0.0564 246.45)"],
+        "property:font-size": "13px",
+        "property:line-height": "20px"
       }
     }
   },

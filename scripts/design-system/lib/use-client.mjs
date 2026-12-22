@@ -25,6 +25,7 @@
 // lightbox internals and the theme entry.
 export const serverSafeByPackage = {
   '@atom63/ui-react': [
+    'src/lib/component-motion/image.generated.ts',
     'src/lib/component-motion/media-lightbox.generated.ts',
     'src/media/media-lightbox/direction.ts',
     'src/media/media-lightbox/labels.ts',

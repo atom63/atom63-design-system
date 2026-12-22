@@ -3,7 +3,7 @@
   "component": "image",
   "intent": "Show a picture at a reserved size, with a placeholder while it loads and a faint edge that keeps it bounded on any page.",
   "usage": {
-    "summary": "Image is the system's picture: it reserves its box from the aspect ratio, shows a Skeleton while it loads, reveals the picture, and draws a hairline edge just inside it.",
+    "summary": "Image is the system's picture: it reserves its box from the aspect ratio, shows a Skeleton while it loads, reveals the picture, draws a hairline edge just inside it, and stands a muted placeholder in for a missing or failed picture.",
     "when": "Use it for every content image; use MediaTile for a picture that is also a link or a control, and Avatar for a person.",
     "related": ["media-tile", "avatar", "skeleton"]
   },
@@ -15,6 +15,22 @@
     "edge": {
       "role": "The 1px hairline just inside the picture, over it.",
       "presence": "always"
+    },
+    "placeholder": {
+      "role": "The muted stand-in for a missing or failed picture, in place of the container.",
+      "presence": "optional"
+    },
+    "placeholder-text": {
+      "role": "The placeholder's note: the fallback or error text.",
+      "presence": "optional"
+    },
+    "skeleton": {
+      "role": "The loading Skeleton, in the container's corner.",
+      "presence": "optional"
+    },
+    "fill": {
+      "role": "The picture drawn as a background for a fixed ratio, covering the box.",
+      "presence": "optional"
     }
   },
   "states": {
@@ -31,7 +47,11 @@
     "load": {
       "description": "It reserves its box before the picture arrives, shows the Skeleton while it loads and reports its natural size once it has.",
       "states": ["rest"],
-      "outcomes": ["reserves-its-box", "shows-a-placeholder-while-loading"]
+      "outcomes": [
+        "reserves-its-box",
+        "shows-a-placeholder-while-loading",
+        "stands-in-for-a-missing-picture"
+      ]
     }
   },
   "outcomes": {
@@ -54,6 +74,17 @@
           "renderer": "react",
           "file": "packages/ui-react/src/media/image.test.tsx",
           "name": "shows the system Skeleton, with its own fill and shimmer, while the picture loads"
+        }
+      ]
+    },
+    "stands-in-for-a-missing-picture": {
+      "kind": "shared",
+      "description": "With no picture, a muted placeholder with the fallback text stands in its place.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/media/image.test.tsx",
+          "name": "stands a placeholder in for a missing picture"
         }
       ]
     }

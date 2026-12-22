@@ -276,7 +276,7 @@
     "related": ["preview-card", "tooltip", "popover"]
   },
   "image": {
-    "summary": "Image is the system's picture: it reserves its box from the aspect ratio, shows a Skeleton while it loads, reveals the picture, and draws a hairline edge just inside it.",
+    "summary": "Image is the system's picture: it reserves its box from the aspect ratio, shows a Skeleton while it loads, reveals the picture, draws a hairline edge just inside it, and stands a muted placeholder in for a missing or failed picture.",
     "when": "Use it for every content image; use MediaTile for a picture that is also a link or a control, and Avatar for a person.",
     "related": ["media-tile", "avatar", "skeleton"]
   },
@@ -772,6 +772,21 @@
     "summary": "UIProvider is the root of an Atom63 app: it resolves the theme, mode and brand, and its scoped reset sets the text that components and plain markup inherit.",
     "when": "Wrap the app once in UIProvider; wrap a region in Atom63Theme to give it another mode or theme.",
     "related": ["app-view", "portal-container"]
+  },
+  "video": {
+    "summary": "Video is a video element with its sources typed from their extensions; a single video file plays as a silent, looping, inline thumbnail.",
+    "when": "Use it for a film in a layout of your own; use VideoThumbnail for a tile in a grid, which plays only in view, and VideoModal for a preview that opens full size.",
+    "related": ["video-modal", "image"]
+  },
+  "video-dialog": {
+    "summary": "VideoDialog is the media layer's modal player: a scrim and a centred player holding a local video or a Vimeo or YouTube embed, mounted only while it is open, pausing the page's other videos meanwhile.",
+    "when": "Use it to open a film from a trigger of your own; VideoModal pairs it with a playing preview. For a picture or a gallery, use MediaLightbox.",
+    "related": ["video-modal", "media-lightbox", "dialog"]
+  },
+  "video-modal": {
+    "summary": "VideoModal is a playing preview of a film (a local video, or a Vimeo embed or thumbnail) with a full-screen trigger over it that opens VideoDialog.",
+    "when": "Use it for a hero or case-study film that should move on the page and open on request; for a silent tile in a grid, use VideoThumbnail, and for a film with controls in the flow of an article, the MDX VideoBlock.",
+    "related": ["video-dialog", "video", "image"]
   },
   "widget-avatar": {
     "summary": "WidgetAvatar is a ui-react Avatar sized for widget tiles, with a presence dot, a busy ring and an optional shuffle control over the photo.",

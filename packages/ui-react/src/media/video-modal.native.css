@@ -1,0 +1,37 @@
+/*
+ * VideoModal: what the recipe does not carry. The recipe (packages/design/components/video-modal/
+ * recipe.json, printed below the marker) paints the preview's scale, the trigger's veil and focus
+ * ring, the glyph's plate and ring, the loading veil and the empty note; this file holds the
+ * trigger's place over the preview and the transitions (a normal-length move in the standard
+ * ease, none under reduced motion).
+ */
+
+.a63-VideoModal-trigger {
+  z-index: var(--z-layer-raised);
+  transition: opacity var(--a63-motion-duration-normal) var(--a63-motion-ease-standard);
+}
+
+.a63-VideoModal-preview,
+.a63-VideoModal-plate,
+.a63-VideoModal-ring {
+  transition: scale var(--a63-motion-duration-normal) var(--a63-motion-ease-standard);
+}
+
+.a63-VideoModal-ring {
+  display: block;
+}
+
+.a63-VideoModal-glyph {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a63-VideoModal-trigger,
+  .a63-VideoModal-preview,
+  .a63-VideoModal-plate,
+  .a63-VideoModal-ring {
+    transition: none;
+  }
+}
+
+/* @recipe: the generated recipe rules go here. */

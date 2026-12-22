@@ -1,0 +1,22 @@
+{
+  "$schema": "../schema/component-intent.schema.json",
+  "component": "video-modal",
+  "maturity": "stable",
+  "description": "A playing film preview with a full-screen trigger over it that opens VideoDialog.",
+  "lists": {
+    "states": ["focus-visible", "hover", "rest"],
+    "slots": ["video-modal"],
+    "visualArchetypes": []
+  },
+  "contract": {
+    "states": {
+      "$ref": "#/lists/states"
+    },
+    "slots": {
+      "$ref": "#/lists/slots"
+    },
+    "visualArchetypes": {
+      "$ref": "#/lists/visualArchetypes"
+    }
+  }
+}

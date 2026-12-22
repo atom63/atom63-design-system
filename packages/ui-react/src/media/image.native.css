@@ -2,8 +2,8 @@
  * Image's structure: the edge is an ::after over the image, so it follows the
  * container's radius, costs no layout space and never takes a click. Opt out
  * per image with `[data-slot='image']::after { content: none; }`. The look
- * (the hairline and its colour) is the recipe's
- * (packages/design/components/image).
+ * (the hairline and its colour, and the placeholder) is
+ * the recipe's (packages/design/components/image).
  */
 .a63-Image::after {
   content: '';
@@ -18,6 +18,18 @@
   .a63-Image::after {
     content: none;
   }
+}
+
+/* The loading Skeleton takes the container's corner, which may be rounder or square. */
+.a63-Image > .a63-Image-skeleton {
+  border-radius: inherit;
+}
+
+/* A picture drawn as a background (a fixed ratio) covers its box from the centre. */
+.a63-Image-fill {
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
 }
 
 /* @recipe: the generated recipe rules go here. */

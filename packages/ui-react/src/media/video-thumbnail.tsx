@@ -15,9 +15,16 @@
  * until it plays: give grids a poster.
  */
 
+import { motion } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
+import { IMAGE_MOTION } from '../lib/component-motion/image.generated'
 import { cn } from '../lib/cn'
+import { useReducedMotion } from './hooks/use-reduced-motion'
 import { Image } from './image'
+
+/** The fade of the first frame: Image's reveal, so a video tile and a photo tile arrive alike. */
+const REVEAL_TRANSITION = IMAGE_MOTION.reveal
+const STILL_TRANSITION = { duration: 0 }
 
 /** Map file extension to MIME type for <source type="...">. */
 const VIDEO_MIME: Record<string, string> = {
@@ -103,6 +110,7 @@ function PlayingThumbnail({
   const isHoveredRef = useRef(false)
   // A poster is a frame to show at once, so there is nothing to fade in.
   const [revealed, setRevealed] = useState(Boolean(poster))
+  const reducedMotion = useReducedMotion()
 
   useEffect(() => {
     const video = videoRef.current
@@ -173,13 +181,12 @@ function PlayingThumbnail({
   }, [playback])
 
   return (
-    <video
-      className={cn(
-        'transition-opacity duration-400 ease-out motion-reduce:transition-none',
-        revealed ? 'opacity-100' : 'opacity-0',
-        className
-      )}
+    <motion.video
+      animate={{ opacity: revealed ? 1 : 0 }}
+      className={cn('a63-VideoThumbnail', className)}
       data-playback={playback}
+      data-slot="video-thumbnail"
+      initial={false}
       loop
       muted
       playsInline
@@ -187,8 +194,9 @@ function PlayingThumbnail({
       // A video that waits for the pointer or never plays should not fetch until asked.
       preload={playback === 'auto' ? 'auto' : poster ? 'none' : 'metadata'}
       ref={videoRef}
+      transition={reducedMotion ? STILL_TRANSITION : REVEAL_TRANSITION}
     >
       <source src={src} type={type ?? videoMimeType(src)} />
-    </video>
+    </motion.video>
   )
 }

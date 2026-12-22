@@ -1,0 +1,26 @@
+{
+  "$comment": "How the web renderer draws VideoDialog's recipe (packages/design/components/video-dialog/recipe.json): the player popup as the root; the scrim and the viewport stand alone, outside it; entering and leaving show on the player and the scrim. `pnpm generate:design` reads it to write video-dialog.css.",
+  "recipe": "packages/design/components/video-dialog/recipe.json",
+  "native": "video-dialog.native.css",
+  "output": "video-dialog.css",
+  "root": ".a63-VideoDialog",
+  "slotPrefix": "--video-dialog-",
+  "source": "video-dialog.tsx",
+  "parts": {
+    "root": "",
+    "backdrop": { "at": ".a63-VideoDialog-backdrop" },
+    "viewport": { "at": ".a63-VideoDialog-viewport" },
+    "media": { "at": ".a63-VideoDialog-media" }
+  },
+  "axes": {},
+  "states": {
+    "starting": [
+      { "part": "root", "selectors": ["[data-starting-style]"] },
+      { "part": "backdrop", "selectors": ["[data-starting-style]"] }
+    ],
+    "ending": [
+      { "part": "root", "selectors": ["[data-ending-style]"] },
+      { "part": "backdrop", "selectors": ["[data-ending-style]"] }
+    ]
+  }
+}

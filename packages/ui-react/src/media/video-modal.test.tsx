@@ -14,7 +14,9 @@ describe('VideoModal trigger', () => {
   it('shows the trigger to a keyboard user, not only on hover', () => {
     render(<VideoModal title="Reel" />)
     const trigger = screen.getByRole('button', { name: 'Watch full reel' })
-    expect(trigger.className).toContain('focus-visible:opacity-100')
-    expect(trigger.className).toContain('focus-visible:outline-2')
+    // The recipe shows the trigger on :focus-visible as well as under the pointer
+    // (packages/design/components/video-modal; the cells check it in Chromium).
+    expect(trigger).toHaveClass('a63-VideoModal-trigger')
+    expect(trigger.closest('[data-slot="video-modal"]')).toHaveClass('a63-VideoModal')
   })
 })

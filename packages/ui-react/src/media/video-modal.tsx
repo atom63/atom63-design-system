@@ -34,14 +34,9 @@ export interface VideoModalProps {
 /** The glyph inside the full-screen trigger. Decorative: the trigger button carries the name. */
 const MaximizeGlyph = () => {
   return (
-    <span
-      aria-hidden="true"
-      className="rounded-full bg-[var(--a63-on-media-surface-strong)] p-2 transition-transform duration-300 group-hover:scale-110"
-    >
-      <span className="block rounded-full bg-gradient-to-b from-[color-mix(in_oklch,var(--a63-on-media-foreground)_var(--a63-mix-ink-wash),transparent)] to-transparent p-3 transition-transform duration-300 group-hover:scale-110">
-        <span className="flex h-8 w-8 items-center justify-center text-[var(--a63-on-media-foreground)]">
-          <Maximize className="h-8 w-8" />
-        </span>
+    <span aria-hidden="true" className="a63-VideoModal-plate">
+      <span className="a63-VideoModal-ring">
+        <Maximize className="a63-VideoModal-glyph" />
       </span>
     </span>
   )
@@ -61,7 +56,6 @@ export const VideoModal = ({
   const videoRef = useRef<HTMLVideoElement>(null)
   const previewIframeRef = useRef<HTMLIFrameElement>(null)
   const [isPlaying, setIsPlaying] = useState(mode === 'autoplay' && !isVimeo)
-  const [isHovering, setIsHovering] = useState(false)
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [hasInitialized, setHasInitialized] = useState(false)
   const playPromiseRef = useRef<Promise<void> | null>(null)
@@ -150,14 +144,6 @@ export const VideoModal = ({
     }
   }, [isModalOpen, isVimeo, mode])
 
-  const handleMouseEnter = useCallback(() => {
-    setIsHovering(true)
-  }, [])
-
-  const handleMouseLeave = useCallback(() => {
-    setIsHovering(false)
-  }, [])
-
   const handleModalOpenChange = useCallback((open: boolean) => {
     setIsModalOpen(open)
   }, [])
@@ -169,16 +155,12 @@ export const VideoModal = ({
     }
   }, [])
 
-  const getButtonOpacity = () => {
-    return isHovering ? 'opacity-100' : 'opacity-0'
-  }
-
   const renderPreviewContent = () => {
     if (isVimeo && vimeoId) {
       // For autoplay mode, show embedded Vimeo player with skeleton background
       if (mode === 'autoplay') {
         return (
-          <div className="relative h-full w-full scale-[1.02] overflow-hidden transition-transform duration-300 group-hover:scale-[1.04]">
+          <div className="a63-VideoModal-preview relative h-full w-full overflow-hidden">
             <iframe
               allow="autoplay; fullscreen; picture-in-picture"
               className="absolute inset-0 h-full w-full"
@@ -207,7 +189,7 @@ export const VideoModal = ({
           <Image
             alt={alt || `${title} video thumbnail`}
             className="h-full w-full"
-            imageClassName="scale-[1.02] object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+            imageClassName="a63-VideoModal-preview object-cover"
             src={vimeoThumbnail}
           />
         )
@@ -217,7 +199,7 @@ export const VideoModal = ({
     if (!isVimeo && videoSources.length > 0) {
       return (
         <Video
-          className="h-full w-full scale-[1.02] object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+          className="a63-VideoModal-preview h-full w-full object-cover"
           fallbackText="Your browser does not support the video tag."
           ref={videoRef}
           sources={videoSources}
@@ -227,14 +209,21 @@ export const VideoModal = ({
     }
 
     return (
-      <div className="flex h-full w-full items-center justify-center bg-[var(--a63-surface-muted)] text-[var(--a63-text-secondary)]">
+      <div className="a63-VideoModal-empty flex h-full w-full items-center justify-center">
         No video available
       </div>
     )
   }
 
   return (
-    <div className={cn('group relative h-full w-full overflow-hidden', aspectRatio, className)}>
+    <div
+      className={cn(
+        'a63-VideoModal relative h-full w-full overflow-hidden',
+        aspectRatio,
+        className
+      )}
+      data-slot="video-modal"
+    >
       {/* Preview Content */}
       {renderPreviewContent()}
 
@@ -247,15 +236,8 @@ export const VideoModal = ({
         trigger={
           <button
             aria-label={`Watch full ${title.toLowerCase()}`}
-            className={cn(
-              'absolute inset-0 z-10 flex items-center justify-center',
-              'bg-[var(--a63-on-media-veil-strong)] transition-opacity duration-300',
-              'focus-visible:opacity-100 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-on-media-ring focus-visible:outline-solid',
-              getButtonOpacity()
-            )}
+            className="a63-VideoModal-trigger absolute inset-0 flex items-center justify-center"
             onKeyDown={handleKeyDown}
-            onMouseEnter={handleMouseEnter}
-            onMouseLeave={handleMouseLeave}
             type="button"
           >
             <MaximizeGlyph />
@@ -267,8 +249,8 @@ export const VideoModal = ({
 
       {/* Loading indicator */}
       {isPlaying && videoRef.current?.readyState === 0 && (
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-[var(--a63-on-media-veil)]">
-          <LoaderCircle className="size-6 animate-spin" />
+        <div className="a63-VideoModal-loading pointer-events-none absolute inset-0 flex items-center justify-center">
+          <LoaderCircle className="a63-VideoModal-spinner animate-spin" />
         </div>
       )}
     </div>

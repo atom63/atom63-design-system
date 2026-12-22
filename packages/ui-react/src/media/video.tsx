@@ -59,7 +59,13 @@ const Video = forwardRef<HTMLVideoElement, VideoProps>(
       : {}
 
     return (
-      <video className={cn('h-auto w-full', className)} ref={ref} {...thumbnailProps} {...props}>
+      <video
+        className={cn('a63-Video h-auto w-full', className)}
+        data-slot="video"
+        ref={ref}
+        {...thumbnailProps}
+        {...props}
+      >
         {sources.map(source => (
           <source
             key={source.src}
@@ -67,7 +73,7 @@ const Video = forwardRef<HTMLVideoElement, VideoProps>(
             type={source.type || detectVideoType(source.src)}
           />
         ))}
-        <p className="p-4 text-center text-muted-foreground">{fallbackText}</p>
+        <p className="a63-Video-fallback">{fallbackText}</p>
       </video>
     )
   }

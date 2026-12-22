@@ -431,11 +431,12 @@
    PageTitle bar. */
   --a63-page-gutter: var(--a63-space-6);
 
-  /* The spacing hierarchy, read by the Steps and PageSkeleton recipes. */
+  /* The spacing hierarchy, read by the Steps, PageSkeleton and video recipes. */
   --a63-spacing-tight: var(--a63-space-1);
   --a63-spacing-item: var(--a63-space-2);
   --a63-spacing-group: var(--a63-space-4);
   --a63-spacing-section: var(--a63-space-6);
+  --a63-spacing-inset: var(--a63-space-4);
 
   /* Space half steps, type and motion. */
   --a63-space-0_5: 0.125rem;

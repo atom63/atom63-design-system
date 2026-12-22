@@ -1,5 +1,5 @@
 {
-  "$comment": "How the web renderer draws Image's recipe (packages/design/components/image/recipe.json): the container as the root and the edge as its ::after. `pnpm generate:design` reads it to write image.css.",
+  "$comment": "How the web renderer draws Image's recipe (packages/design/components/image/recipe.json): the container as the root and the edge as its ::after; the placeholder for a missing or failed picture and its text stand alone (they replace the container). `pnpm generate:design` reads it to write image.css.",
   "recipe": "packages/design/components/image/recipe.json",
   "native": "image.native.css",
   "output": "image.css",
@@ -7,7 +7,13 @@
   "slotPrefix": "--image-",
   "parts": {
     "root": "",
-    "edge": "::after"
+    "edge": "::after",
+    "placeholder": {
+      "at": ".a63-Image-placeholder"
+    },
+    "placeholder-text": {
+      "at": ".a63-Image-placeholder-text"
+    }
   },
   "axes": {},
   "states": {}
