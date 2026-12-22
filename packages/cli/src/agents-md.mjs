@@ -47,16 +47,17 @@ const list = items =>
  * points them at the published docs, for projects that cannot run the CLI yet.
  */
 export function agentsSection({ variant = 'cli' } = {}) {
+  // This section is loaded into every agent session of every project that
+  // embeds it, so it carries only what an agent acts on. A rule a check
+  // enforces drops its reason: the check's message says what is wrong when it
+  // fires. Judgement rules keep theirs. `atom63 rules` prints every rule with
+  // its reason and how it is enforced.
   const ruleLines = rules.map(
     (rule, position) =>
-      `${position + 1}. ${rule.rule} ${rule.why}${
+      `${position + 1}. ${rule.rule}${
         rule.check
-          ? ` In the design system repo, \`check:craft\` enforces it as ${list(
-              [rule.check].flat().map(check => `\`${check}\``)
-            )}.`
-          : ''
-      }${rule.checkedBy ? ` ${rule.checkedBy}` : ''}${
-        rule.unchecked ? ` Not checked mechanically: ${rule.unchecked}` : ''
+          ? ` \`check:craft\`: ${list([rule.check].flat().map(check => `\`${check}\``))}.`
+          : ` ${rule.why}`
       }`
   )
   return [
@@ -66,6 +67,9 @@ export function agentsSection({ variant = 'cli' } = {}) {
     '',
     '### Rules',
     '',
+    ...(variant === 'docs'
+      ? []
+      : ['`atom63 rules` gives each rule with its reason and how it is checked.', '']),
     ...ruleLines,
   ].join('\n')
 }

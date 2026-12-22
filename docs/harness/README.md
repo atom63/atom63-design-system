@@ -41,8 +41,10 @@ repo it came from. It holds:
 | `bin/run-guard`   | a Claude Code hook (`hooks/guard.mjs`, tested): refuses `hc wait … &`, the lead's `cd` into a worktree, a pane's edit outside its worktree |
 | `bin/run-herdr-ui` | installs the Herdr app pieces on this machine: the Inbox panel and Message a session (`--panel`, `--key`) |
 | `herdr-app/`       | those Herdr app mods (`lead-inbox`, `say`) and their installer, with tests (`node --test`)               |
+| `bin/run-agreement` | how often the user's answer was the lead's draft, by kind of card (`--lint`: waiting cards with no draft); Node |
 | `bin/run-say`     | you, to any session: pick a live agent terminal from a list (or name it), type a message; it arrives as `User: …`                           |
 | `bin/run-doctor`  | checks the machine and repo; `doctor: ok` or PROBLEM / FIX                                                                                  |
+| `bin/run-canvas`  | at close, the run record as an Obsidian board (`<run>.canvas`) in `HARNESS_CANVAS_DIR`; optional, needs Node |
 | `bin/run-smoke`   | end-to-end check of the mechanics in a throwaway repo (no Claude, no cost)                                                                  |
 | `skill/lead/`     | the lead's Claude Code skill, copied into `.claude/skills/lead`                                                                             |
 | `skill/no-prose/` | optional, manual `/no-prose`: moves enforceable rules into checks, prunes the rest; with `eval.md`, the blinded-eval guide                  |
@@ -224,6 +226,21 @@ landed:
 - A choice between options: each option's image, with its gain and cost under it.
 - No SHAs, paths or test counts unless the user needs one to act. Never call something done that still waits on
   the user. Write in the user's language.
+
+**Act, then report.** Every card carries the lead's draft and the panel logs what the user sent, so the inbox is a
+record of how often the lead's call was the user's. `bin/run-agreement` counts it by kind of card (merge, pick,
+reflect, other): as drafted (the draft, part of it, or a plain yes), added (the draft plus the user's own words),
+different, and the cards it can't count (closed unsent, no answer logged, no draft). It reads one inbox, a repo,
+or a folder of repos, and prints the cards that weren't answered as drafted: each is a correction worth reading.
+
+A kind the user agreed with at 90% or more, over at least 10 answered cards, can move from "ask first" to "act,
+then report" once it also holds up blind. The user saw each draft before answering, so the share is anchored; the
+lead backtests the kind with atom63/harness `decision-shadow-run`, where an agent predicts the user's past decisions
+without seeing them (on the atom63 design system: drafts 42 of 42, blind 66–72%). Then the user says so (their words go in `HARNESS_DECISIONS`) and the kind goes in
+`HARNESS_ACT_THEN_REPORT`. Then the lead acts on its own pick and sends the card after, with the same images: "Landed
+<pane>: keep or revert?", "Picked B: keep or switch?". Those answers keep the count going, and a kind whose
+share falls under 90% goes back to "ask first". `HARNESS_USER_FILES`, spending and anything external stay ask-first
+whatever the count. The lead runs the count at every close (`skill/lead/` §6).
 
 ### 6. Critique round
 
@@ -419,6 +436,7 @@ hc attach <pane>                      # the user, to steer a pane directly (ctrl
 docs/harness/bin/run-say               # the user, to message any session from a list (as User: …)
 hc kill <pane>                        # before merging its branch
 docs/harness/bin/run-herdr-ui --panel  # this machine: the Inbox beside Files / Changes
+node docs/harness/bin/run-agreement ~/Projects  # how often answers were the lead's draft, by kind, every repo
 
 codex exec --sandbox read-only -C <worktree> '<prompt>' < /dev/null
 ```
