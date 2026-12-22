@@ -3286,7 +3286,7 @@
         "role": "product",
         "required": true,
         "cells": {
-          "status": "broken",
+          "status": "checked",
           "composes": "skeleton",
           "check": "packages/styles/src/recipe-cells/page-skeleton.browser.test.ts › PageSkeleton golden cells match Chromium"
         },
