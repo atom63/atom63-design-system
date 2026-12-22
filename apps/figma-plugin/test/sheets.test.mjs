@@ -2,6 +2,8 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { buildScripts } from '../scripts/build.mjs'
 import { buildSheetScripts, buildSpecScripts, SHEET_CHARS } from '../scripts/build-sheets.mjs'
+import { buildReview } from '../scripts/build-review.mjs'
+import { carrierPng, readCarrier } from '../scripts/carrier.mjs'
 import { drafts, parseTarget, snippet } from '../scripts/feedback.mjs'
 import { loadTable, SHEETS } from '../src/sheets.mjs'
 import { buildSpec } from '../src/spec.mjs'
@@ -60,6 +62,11 @@ function fakeFigma() {
         if (variable.resolvedType !== 'FLOAT') throw new Error(`${field}: not a number variable`)
         n.boundVariables[field] = { type: 'VARIABLE_ALIAS', id: variable.id }
       },
+      data: {},
+      setSharedPluginData(ns, key, value) {
+        n.data[`${ns}/${key}`] = value
+      },
+      getSharedPluginData: (ns, key) => n.data[`${ns}/${key}`] ?? '',
       modes: {},
       setExplicitVariableModeForCollection(collection, modeId) {
         if (!collection.modes.some(m => m.modeId === modeId)) throw new Error('unknown mode')
@@ -69,6 +76,10 @@ function fakeFigma() {
     return n
   }
   const root = node('DOCUMENT')
+  root.insertChild = (i, c) => {
+    root.children = root.children.filter(k => k !== c)
+    root.children.splice(i, 0, c)
+  }
   const data = new Map()
   root.setSharedPluginData = (ns, key, value) => data.set(`${ns}/${key}`, value)
   root.getSharedPluginData = (ns, key) => data.get(`${ns}/${key}`) ?? ''
@@ -86,6 +97,7 @@ function fakeFigma() {
     createText: () => node('TEXT'),
     createEllipse: () => node('ELLIPSE'),
     createFrame: () => node('FRAME'),
+    createRectangle: () => node('RECTANGLE'),
     createAutoLayout: (d, props) =>
       Object.assign(node('FRAME', true), typeof d === 'object' ? d : props || {}),
     async loadFontAsync() {},
@@ -219,4 +231,54 @@ test('feedback maps a comment on a spec row to a draft with the spec entry', () 
   assert.match(out[0].body, /components\/popover\/component\.json`, `\/states\/open`/)
   assert.match(out[0].body, /"drawn": "structure"/)
   assert.match(out[1].body, /non-modal panel/)
+})
+
+test('the carrier picture gives back every script', () => {
+  const files = { 'a.js': 'return 1', 'b.js': `return "${'é·—'.repeat(40000)}"` }
+  assert.deepEqual(readCarrier(new Uint8Array(carrierPng(files))), files)
+})
+
+test('a redraw keeps a board a person edited, and never touches the Handoff page', async () => {
+  const files = await buildReview({
+    renders: [
+      {
+        component: 'radio',
+        page: 'Radio',
+        title: 'Radio',
+        atlases: [{ file: 'radio-1.png', size: [100, 50] }],
+        lines: [[{ story: 's', label: 'default', atlas: 0, x: 0, y: 0, w: 50, h: 50 }]],
+      },
+    ],
+  })
+  const figma = fakeFigma()
+  globalThis.figma = figma
+  figma.root.setSharedPluginData('atom63', 'render-hashes', JSON.stringify({ 'radio-1.png': 'h' }))
+  const run = name => new AsyncFunction('figma', files[name])(figma)
+  for (const name of ['00-drawer.js', 'radio-01.js', 'render-01.js', 'index.js']) await run(name)
+  const page = name => figma.root.children.find(p => p.name === name)
+  const handoff = page('Handoff')
+  assert.deepEqual(
+    handoff.children.map(n => n.name),
+    ['a63-handoff/guide']
+  )
+  assert.equal(figma.root.children[1], handoff)
+  assert.deepEqual((await run('edits.js')).edited, [])
+
+  const drawing = figma.createFrame()
+  drawing.name = 'a63-sheet/radio/aqua/blue/light'
+  handoff.appendChild(drawing)
+  const board = page('Radio').children.find(n => n.name === 'a63-sheet/radio/default/blue/dark')
+  const find = n => (/ · /.test(n.name) ? n : n.children.map(find).find(Boolean))
+  const tile = find(board)
+  tile.opacity = 0.42
+  const { edited } = await run('edits.js')
+  assert.deepEqual(
+    edited.map(e => [e.board, e.edits]),
+    [[board.name, [tile.name]]]
+  )
+  const { kept } = await run('radio-01.js')
+  assert.equal(kept.length, 1)
+  assert.ok(handoff.children.includes(board))
+  assert.ok(handoff.children.includes(drawing))
+  assert.equal(page('Radio').children.filter(n => n.name.startsWith('a63-sheet/')).length, 11)
 })

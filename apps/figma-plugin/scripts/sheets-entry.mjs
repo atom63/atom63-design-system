@@ -338,6 +338,114 @@ function topLevel(page, name) {
   return page.children.filter(n => n.name === name)
 }
 
+// ---------------------------------------------------------------- hand edits
+
+/** The page a person draws on. No script writes to it, apart from its guide. */
+const HANDOFF = 'Handoff'
+const MARKS = ['atom63', 'marks']
+const isUnit = n => / · /.test(n.name)
+
+/** What a node looks like, without what a token sync may change under a bound variable. */
+function looks(node) {
+  const paints = list =>
+    Array.isArray(list)
+      ? list.map(p =>
+          p.boundVariables && p.boundVariables.color
+            ? p.boundVariables.color.id
+            : [p.type, p.color, p.opacity, p.visible, p.gradientStops, p.imageHash]
+        )
+      : 'mixed'
+  const bound = node.boundVariables || {}
+  const number = (key, field = key) => (bound[field] ? 0 : Math.round((node[key] || 0) * 10))
+  const out = [node.type, paints(node.fills), paints(node.strokes), node.opacity, node.visible]
+  if (node.type === 'TEXT')
+    out.push(node.characters, node.fontSize, node.fontName, node.lineHeight, node.letterSpacing)
+  else out.push(number('strokeWeight'), number('topLeftRadius'), number('bottomRightRadius'))
+  if (node.layoutMode && node.layoutMode !== 'NONE')
+    out.push(number('itemSpacing'), number('paddingLeft'), number('paddingTop'), node.layoutMode)
+  else if (node.type !== 'TEXT') out.push(Math.round(node.width), Math.round(node.height))
+  out.push((node.effects || []).length, (node.children || []).map(looks))
+  return out
+}
+
+function hash(text) {
+  let h = 0
+  for (let i = 0; i < text.length; i++) h = (h * 31 + text.charCodeAt(i)) % 1000000007
+  return h.toString(36)
+}
+
+/** A hash per addressed layer (tile, spec row) of a board, and one for the rest of the board. */
+function marksOf(board) {
+  const marks = {}
+  let rest = 0
+  const visit = n => {
+    rest++
+    if (n !== board && isUnit(n)) marks[n.name] = hash(JSON.stringify(looks(n)))
+    else for (const child of n.children || []) visit(child)
+  }
+  visit(board)
+  marks[''] = String(rest)
+  return marks
+}
+
+const mark = board => board.setSharedPluginData(MARKS[0], MARKS[1], JSON.stringify(marksOf(board)))
+
+/** The addressed layers a person changed, removed or added since the board was drawn. */
+function editsOf(board) {
+  const stored = board.getSharedPluginData(MARKS[0], MARKS[1])
+  if (!stored) return []
+  const before = JSON.parse(stored)
+  const now = marksOf(board)
+  return [...new Set([...Object.keys(before), ...Object.keys(now)])]
+    .filter(k => before[k] !== now[k])
+    .map(k => k || '(layers outside the tiles)')
+}
+
+/** Removes a board that is about to be redrawn; one a person edited moves to Handoff instead. */
+async function retire(board) {
+  const edits = editsOf(board)
+  if (!edits.length) {
+    board.remove()
+    return undefined
+  }
+  const page = await handoffPage()
+  const right = Math.max(0, ...page.children.map(n => n.x + n.width))
+  page.appendChild(board)
+  board.x = right + GAP
+  board.y = 0
+  board.name = `edited ${board.name}`
+  return { board: board.name, id: board.id, edits }
+}
+
+async function handoffPage() {
+  let page = figma.root.children.find(p => p.name === HANDOFF)
+  if (!page) {
+    page = figma.createPage()
+    page.name = HANDOFF
+  }
+  if (page.loadAsync) await page.loadAsync()
+  return page
+}
+
+/**
+ * What a person changed on the generated boards of `pages` (all by default), and what is on the
+ * Handoff page. Run it before a token sync or a redraw.
+ */
+export async function runEdits(pages) {
+  const edited = []
+  for (const page of figma.root.children) {
+    if (page.name === HANDOFF || (pages && !pages.includes(page.name))) continue
+    if (page.loadAsync) await page.loadAsync()
+    for (const n of page.children) {
+      if (!n.name.startsWith(PREFIX) && !n.name.startsWith(SPEC_PREFIX)) continue
+      const edits = editsOf(n)
+      if (edits.length) edited.push({ page: page.name, board: n.name, id: n.id, edits })
+    }
+  }
+  const page = await handoffPage()
+  return { edited, handoff: page.children.map(n => ({ id: n.id, type: n.type, name: n.name })) }
+}
+
 /** Where the next board goes: right of its theme's boards, below the themes drawn before it. */
 function placeBoard(page, board, theme, top) {
   const boards = page.children.filter(
@@ -363,9 +471,9 @@ async function drawHeader(page, sheet) {
   h.strokes = [{ type: 'SOLID', color: { r: 0.88, g: 0.88, b: 0.9 } }]
   h.appendChild(uiText(sheet.title, { size: 28, bold: true }))
   const lines = [
-    `Generated from ${sheet.source} at ${sheet.stamp} (${sheet.date}). A projection: do not edit; regenerate.`,
+    `Generated from ${sheet.source} at ${sheet.stamp} (${sheet.date}). A projection: the next redraw replaces it.`,
     `Rows: ${sheet.axisNames} (state left out). Columns: state. One board per look (theme / brand / mode).`,
-    'Feedback: comment on a tile (its layer name is the cell id and look). Comments become source-gap issues against packages/design.',
+    'Feedback: comment on a tile, or copy a tile or a board to the Handoff page and draw the change there. Layer names carry the cell id and look.',
   ]
   for (const line of lines) h.appendChild(uiText(line, { size: 13, color: MUTED, width: 1100 }))
   if (sheet.notProjected.length)
@@ -487,11 +595,12 @@ export async function run(sheet, packed, palette, { header }) {
   stats.bound = stats.literal = 0
   stats.mismatched = []
   const created = []
+  const kept = []
   let top = 0
   const head = topLevel(page, `${PREFIX}${sheet.component}/header`)[0]
   if (header) {
     for (const old of page.children.filter(n => n.name.startsWith(`${PREFIX}${sheet.component}/`)))
-      old.remove()
+      kept.push(await retire(old))
     const h = await drawHeader(page, sheet)
     page.appendChild(h)
     created.push(h.id)
@@ -499,17 +608,20 @@ export async function run(sheet, packed, palette, { header }) {
   } else if (head) top = head.y + head.height + GAP
   for (const board of boards) {
     const name = `${PREFIX}${sheet.component}/${board.look}`
-    for (const old of topLevel(page, name)) old.remove()
+    for (const old of topLevel(page, name)) kept.push(await retire(old))
     const node = drawBoard(sheet, board, packed, palette)
     page.appendChild(node)
     const theme = board.look.split('/')[0]
     placeBoard(page, node, theme, top)
+    mark(node)
     created.push(node.id)
   }
   return {
     page: page.id,
     created,
     failedFonts,
+    // Boards a person had edited: moved to the Handoff page, not removed.
+    kept: kept.filter(Boolean),
     boards: boards.map(b => b.look),
     // Bound values, literal paints, and bindings dropped because the variable disagreed.
     variables: {
@@ -565,13 +677,13 @@ function drawSpec(sheet, meta) {
   b.strokes = [{ type: 'SOLID', color: RULE }]
   b.appendChild(uiText(`${sheet.title} — spec`, { size: 28, bold: true }))
   const lines = [
-    `Generated from ${sheet.source} at ${meta.stamp} (${meta.date}). A projection: do not edit; regenerate.`,
+    `Generated from ${sheet.source} at ${meta.stamp} (${meta.date}). A projection: the next redraw replaces it.`,
     sheet.cells
       ? 'How it looks per look: the golden-cells boards on this page.'
       : sheet.composes
         ? `No recipe of its own: it composes ${sheet.composes}, whose page shows how it looks.`
         : 'No recipe yet: this page shows the spec only. Its look comes from its parts’ components and tokens until it has golden cells.',
-    'Feedback: comment on a row (its layer name is the spec entry). Comments become source-gap issues against the spec.',
+    'Feedback: comment on a row (its layer name is the spec entry), or draw the change on the Handoff page.',
   ]
   for (const line of lines) b.appendChild(uiText(line, { size: 13, color: MUTED, width: SPEC_W }))
   const intent = uiText(sheet.intent, { size: 16, width: SPEC_W })
@@ -605,6 +717,7 @@ export async function runSpecs(meta, data) {
   await figma.loadFontAsync(UI)
   await figma.loadFontAsync(UI_BOLD)
   const drawn = []
+  const kept = []
   for (const sheet of sheets) {
     let page = figma.root.children.find(p => p.name === sheet.page)
     if (!page) {
@@ -613,13 +726,151 @@ export async function runSpecs(meta, data) {
     }
     if (page.loadAsync) await page.loadAsync()
     const name = `${SPEC_PREFIX}${sheet.component}/spec`
-    for (const old of topLevel(page, name)) old.remove()
+    for (const old of topLevel(page, name)) kept.push(await retire(old))
     const board = drawSpec(sheet, meta)
     page.appendChild(board)
+    mark(board)
     const cells = page.children.filter(n => n.name.startsWith(`${PREFIX}${sheet.component}/`))
     board.x = cells.length ? Math.min(...cells.map(n => n.x)) - board.width - GAP : 0
     board.y = 0
     drawn.push({ component: sheet.component, page: page.id, board: board.id })
   }
+  return { drawn, kept: kept.filter(Boolean) }
+}
+
+// ---------------------------------------------------------------- renders
+
+const RENDER_PREFIX = 'a63-render/'
+
+/**
+ * Draws what the browser renders, from the visual baselines (scripts/build-renders.mjs): one
+ * board per component, each story a crop of the component's atlas image. `hashes` maps an atlas
+ * file to its image hash in this file. The board sits left of everything else on the page.
+ */
+export async function runRenders(meta, sheets, hashes) {
+  await figma.loadFontAsync(UI)
+  await figma.loadFontAsync(UI_BOLD)
+  const drawn = []
+  for (const sheet of sheets) {
+    let page = figma.root.children.find(p => p.name === sheet.page)
+    if (!page) {
+      page = figma.createPage()
+      page.name = sheet.page
+    }
+    if (page.loadAsync) await page.loadAsync()
+    const name = `${RENDER_PREFIX}${sheet.component}`
+    for (const old of topLevel(page, name)) old.remove()
+    const b = figma.createAutoLayout('VERTICAL', { name, itemSpacing: 24 })
+    b.paddingLeft = b.paddingRight = b.paddingTop = b.paddingBottom = 32
+    b.cornerRadius = 12
+    b.fills = [{ type: 'SOLID', color: { r: 0.96, g: 0.96, b: 0.97 } }]
+    b.strokes = [{ type: 'SOLID', color: RULE }]
+    b.appendChild(uiText(`${sheet.title} — rendered`, { size: 28, bold: true }))
+    b.appendChild(
+      uiText(
+        `The Storybook visual baselines at ${meta.stamp} (${meta.date}): pictures of the real component, to look at. The editable boards are to the right.`,
+        { size: 13, color: MUTED, width: SPEC_W }
+      )
+    )
+    for (const line of sheet.lines) {
+      const row = figma.createAutoLayout('HORIZONTAL', { name: 'row', itemSpacing: 32 })
+      row.fills = []
+      row.counterAxisAlignItems = 'MIN'
+      for (const t of line) {
+        const cell = figma.createAutoLayout('VERTICAL', { name: t.story, itemSpacing: 8 })
+        cell.fills = []
+        cell.appendChild(uiText(t.label, { size: 12, color: MUTED }))
+        const r = figma.createRectangle()
+        r.name = `${sheet.component} · render/${t.story}`
+        r.resize(t.w, t.h)
+        r.cornerRadius = 8
+        const [W, H] = sheet.atlases[t.atlas].size
+        r.fills = [
+          {
+            type: 'IMAGE',
+            scaleMode: 'CROP',
+            imageHash: hashes[sheet.atlases[t.atlas].file],
+            imageTransform: [
+              [t.w / W, 0, t.x / W],
+              [0, t.h / H, t.y / H],
+            ],
+          },
+        ]
+        cell.appendChild(r)
+        row.appendChild(cell)
+      }
+      b.appendChild(row)
+    }
+    page.appendChild(b)
+    const others = page.children.filter(n => n !== b)
+    b.x = others.length ? Math.min(...others.map(n => n.x)) - b.width - GAP : 0
+    b.y = 0
+    drawn.push({ component: sheet.component, page: page.id, board: b.id })
+  }
   return { drawn }
+}
+
+// ---------------------------------------------------------------- index
+
+/** Draws the review index and the Handoff guide, and puts the pages in the index's order. */
+export async function runIndex(meta, { index, guide, groups }) {
+  await figma.loadFontAsync(UI)
+  await figma.loadFontAsync(UI_BOLD)
+  const doc = (name, blocks) => {
+    const f = figma.createAutoLayout('VERTICAL', { name, itemSpacing: 12 })
+    f.paddingLeft = f.paddingRight = f.paddingTop = f.paddingBottom = 40
+    f.cornerRadius = 12
+    f.fills = [{ type: 'SOLID', color: { r: 1, g: 1, b: 1 } }]
+    f.strokes = [{ type: 'SOLID', color: RULE }]
+    for (const [kind, text] of blocks)
+      f.appendChild(
+        kind === 'h1'
+          ? uiText(text, { size: 32, bold: true, width: 960 })
+          : kind === 'h2'
+            ? uiText(text, { size: 18, bold: true, width: 960 })
+            : uiText(text, { size: 14, color: kind === 'note' ? MUTED : INK, width: 960 })
+      )
+    return f
+  }
+  const review = figma.root.children[0]
+  if (review.loadAsync) await review.loadAsync()
+  const indexName = `${PREFIX}review/index`
+  for (const old of topLevel(review, indexName)) old.remove()
+  const board = doc(indexName, index)
+  review.appendChild(board)
+  const links = new Map(figma.root.children.map(p => [p.name, p]))
+  for (const group of groups) {
+    const list = uiText(group.pages.join('\n'), { size: 14, width: 960 })
+    let at = 0
+    for (const name of group.pages) {
+      const page = links.get(name)
+      if (page && list.setRangeHyperlink)
+        list.setRangeHyperlink(at, at + name.length, { type: 'NODE', value: page.id })
+      at += name.length + 1
+    }
+    board.appendChild(uiText(`${group.title} (${group.pages.length})`, { size: 18, bold: true }))
+    board.appendChild(list)
+  }
+  const handoff = await handoffPage()
+  const guideName = 'a63-handoff/guide'
+  for (const old of topLevel(handoff, guideName)) old.remove()
+  const g = doc(guideName, guide)
+  handoff.appendChild(g)
+  g.x = -g.width - GAP
+  g.y = 0
+  // Review, Handoff, then each group behind a divider; pages the index does not know stay last.
+  const order = [review, handoff]
+  const dividers = figma.root.children.filter(p => /^-+$/.test(p.name))
+  for (const group of groups) {
+    let divider = dividers.shift()
+    if (!divider) {
+      divider = figma.createPage()
+      divider.name = '---'
+    }
+    order.push(divider, ...group.pages.map(n => links.get(n)).filter(Boolean))
+  }
+  order.forEach((page, i) => {
+    if (figma.root.children[i] !== page) figma.root.insertChild(i, page)
+  })
+  return { index: board.id, handoff: handoff.id, guide: g.id, pages: figma.root.children.length }
 }

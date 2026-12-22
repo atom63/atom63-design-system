@@ -7,10 +7,12 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "build:sheets": "node scripts/build-sheets.mjs",
+    "build:review": "node scripts/build-renders.mjs && node scripts/build-review.mjs",
     "feedback": "node scripts/feedback.mjs",
     "test": "node --test \"test/*.test.mjs\""
   },
   "devDependencies": {
-    "fflate": "^0.8.3"
+    "fflate": "^0.8.3",
+    "pngjs": "^7.0.0"
   }
 }

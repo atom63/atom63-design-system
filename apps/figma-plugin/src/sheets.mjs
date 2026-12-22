@@ -10,7 +10,7 @@
  * listed in `NOT_IN_CELLS` and printed on the sheet, so they read as source gaps, not as facts.
  */
 import { execFileSync } from 'node:child_process'
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { cellIn } from '../../../packages/design/lib/recipe.mjs'
@@ -20,8 +20,8 @@ import { evalAs, splitTop, toRgba } from './css.mjs'
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..')
 const generated = path.join(repo, 'packages/design/generated')
 
-/** The components with a drawer, in sheet order. */
-export const SHEETS = [
+/** The components drawn first, in sheet order: the ones with a layout of their own, then parts. */
+const ORDERED = [
   'button',
   'badge',
   'switch',
@@ -71,6 +71,16 @@ export const SHEETS = [
   'label',
   'property-row',
   'scroll-area',
+]
+
+/** Every component with a cells table; one without a layout of its own is drawn by `parts`. */
+export const SHEETS = [
+  ...ORDERED,
+  ...readdirSync(generated)
+    .filter(f => f.endsWith('.cells.json'))
+    .map(f => f.slice(0, -'.cells.json'.length))
+    .filter(name => !ORDERED.includes(name))
+    .sort(),
 ]
 
 /** Values a drawer uses that the cells table does not carry, per component. */
@@ -151,7 +161,7 @@ const px = value => {
 const num = value => (value === undefined ? undefined : Number(value))
 
 /** A CSS colour as Figma's sRGB 0–1 with alpha, rounded; undefined for none or unparsable. */
-export function rgba(text) {
+function evalRgba(text) {
   if (!text || text === 'none') return undefined
   try {
     const { r, g, b, a } = toRgba(evalAs('COLOR', text))
@@ -162,6 +172,12 @@ export function rgba(text) {
   }
 }
 
+const colors = new Map()
+/** `evalRgba`, remembered: the binding asks about the same few hundred values for every tile. */
+export function rgba(text) {
+  if (!colors.has(text)) colors.set(text, evalRgba(text))
+  return colors.get(text)?.slice()
+}
 const round4 = v => Math.round(v * 10000) / 10000
 
 /** Gradient stops as [position 0–1, r, g, b, a]; a stop without a position is spaced evenly. */
@@ -1858,28 +1874,15 @@ const DRAWERS = {
   calendar,
   'dropdown-menu': dropdownMenu,
   toaster,
-  'app-view': parts,
-  breadcrumb: parts,
-  'chat-composer': parts,
-  'chat-conversation': parts,
-  'chat-steps': parts,
-  'chat-suggestions': parts,
-  'chat-typing-indicator': parts,
-  collapsible: parts,
-  command: parts,
-  kbd: parts,
-  label: parts,
-  'property-row': parts,
-  'scroll-area': parts,
 }
 
 // ---------------------------------------------------------------- sheet
 
-/** The source commit the sheet is drawn from (short sha, `-dirty` when the tree has changes). */
+/** The last commit that changed `packages/design` (short sha, `-dirty` when it has local changes). */
 export function sourceStamp() {
   const git = args => execFileSync('git', args, { cwd: repo, encoding: 'utf8' }).trim()
   try {
-    const sha = git(['rev-parse', '--short', 'HEAD'])
+    const sha = git(['log', '-1', '--format=%h', '--', 'packages/design'])
     const dirty = git(['status', '--porcelain', '--', 'packages/design']) ? '-dirty' : ''
     return `${sha}${dirty}`
   } catch {
@@ -1894,8 +1897,7 @@ export function sourceStamp() {
  */
 export function buildSheet(name, { stamp = sourceStamp(), pageColors = {}, bind = true } = {}) {
   const table = loadTable(name)
-  const draw = DRAWERS[name]
-  if (!draw) throw new Error(`no Figma drawer for ${name}`)
+  const draw = DRAWERS[name] ?? parts
   const ids = Object.keys(table.cells)
   const instanceOf = id => id.split('/').slice(0, -1).join('/')
   const stateOf = id => id.split('/').at(-1)
@@ -1925,8 +1927,7 @@ export function buildSheet(name, { stamp = sourceStamp(), pageColors = {}, bind 
     rows,
     cols,
     notProjected: Object.keys(table.unevaluable ?? {}),
-    notInCells:
-      NOT_IN_CELLS[name] ?? (DRAWERS[name] === parts ? [GENERIC] : [DRAWN, ...(EXTRA[name] ?? [])]),
+    notInCells: NOT_IN_CELLS[name] ?? (DRAWERS[name] ? [DRAWN, ...(EXTRA[name] ?? [])] : [GENERIC]),
     boards,
   }
 }
