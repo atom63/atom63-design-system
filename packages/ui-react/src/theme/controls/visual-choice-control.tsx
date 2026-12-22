@@ -3,18 +3,6 @@
 import type * as React from 'react'
 import { cn } from '../../lib/cn'
 
-/**
- * The rich preview-card look ported from the old `@atom63/theme` appearance
- * controls, with shadcn tokens translated to the DS `--a63-*` layer.
- */
-const VISUAL_CHOICE_BUTTON_CLASS =
-  'group relative flex flex-col items-center justify-center gap-1.5 overflow-hidden rounded-[calc(var(--radius-lg)+2px)] border border-[var(--a63-border-subtle)] bg-[var(--a63-surface-panel)] px-2 py-2 text-center text-[var(--a63-text-secondary)] transition-[background-color,border-color,box-shadow,color,transform] duration-150 ease-out motion-reduce:transition-none hover:-translate-y-px hover:border-[var(--a63-border-control)] hover:text-[var(--a63-text-primary)] hover:shadow-sm motion-reduce:hover:translate-y-0 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-(--a63-focus-ring) active:translate-y-0 active:scale-[0.99] motion-reduce:active:scale-100 data-[state=checked]:border-[var(--a63-action-neutral)] data-[state=checked]:text-[var(--a63-text-primary)] data-[state=checked]:hover:border-[var(--a63-action-neutral)]'
-
-const COLUMN_CLASS = {
-  3: 'grid-cols-[repeat(auto-fit,minmax(min(4.5rem,100%),1fr))]',
-  4: 'grid-cols-[repeat(auto-fit,minmax(min(4.5rem,100%),1fr))]',
-} as const
-
 export interface VisualChoiceOption<T extends string> {
   id: T
   name: string
@@ -55,8 +43,9 @@ export function VisualChoiceControl<T extends string>({
 }: VisualChoiceControlProps<T>): React.ReactElement {
   return (
     <fieldset
-      // craft-allow: grid-columns — the column template comes from COLUMN_CLASS.
-      className={cn('grid min-w-0 gap-2 border-0 p-0', COLUMN_CLASS[columns], className)}
+      // craft-allow: grid-columns — the column template is in visual-choice-control.native.css.
+      className={cn('a63-VisualChoiceControl grid min-w-0', className)}
+      data-columns={columns}
       data-slot="visual-choice-control"
     >
       <legend className="sr-only">{label}</legend>
@@ -65,7 +54,7 @@ export function VisualChoiceControl<T extends string>({
         return (
           <button
             aria-pressed={selected}
-            className={VISUAL_CHOICE_BUTTON_CLASS}
+            className="a63-VisualChoiceControl-option relative flex flex-col items-center justify-center overflow-hidden text-center"
             data-labels={hideLabels ? 'hidden' : undefined}
             data-slot="visual-choice-option"
             data-state={selected ? 'checked' : 'unchecked'}
@@ -76,7 +65,7 @@ export function VisualChoiceControl<T extends string>({
             {option.renderVisual(selected)}
             <span
               className={cn(
-                'max-w-full truncate text-xs leading-none font-medium',
+                'a63-VisualChoiceControl-label max-w-full truncate',
                 hideLabels && 'sr-only'
               )}
             >

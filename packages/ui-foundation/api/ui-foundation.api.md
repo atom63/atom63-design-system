@@ -425,6 +425,94 @@ export type AnimatedCheckVisualArchetype = (typeof animatedCheckVisualArchetypes
 export const animatedCheckVisualArchetypes: readonly [];
 
 // @public (undocumented)
+export interface AppearanceMenuContract {
+    // (undocumented)
+    slots: readonly AppearanceMenuSlot[];
+    // (undocumented)
+    visualArchetypes: readonly AppearanceMenuVisualArchetype[];
+}
+
+// @public (undocumented)
+export const appearanceMenuContract: {
+    slots: readonly ["appearance-menu-popover", "appearance-menu-trigger"];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export type AppearanceMenuSlot = (typeof appearanceMenuSlots)[number];
+
+// @public (undocumented)
+export const appearanceMenuSlots: readonly ["appearance-menu-popover", "appearance-menu-trigger"];
+
+// @public (undocumented)
+export type AppearanceMenuVisualArchetype = (typeof appearanceMenuVisualArchetypes)[number];
+
+// @public (undocumented)
+export const appearanceMenuVisualArchetypes: readonly [];
+
+// @public (undocumented)
+export interface AppearancePanelContract {
+    // (undocumented)
+    defaultFont: AppearancePanelFont;
+    // (undocumented)
+    defaultRadius: AppearancePanelRadii;
+    // (undocumented)
+    defaultTypeScale: AppearancePanelTypeScale;
+    // (undocumented)
+    fonts: readonly AppearancePanelFont[];
+    // (undocumented)
+    radii: readonly AppearancePanelRadii[];
+    // (undocumented)
+    slots: readonly AppearancePanelSlot[];
+    // (undocumented)
+    typeScales: readonly AppearancePanelTypeScale[];
+    // (undocumented)
+    visualArchetypes: readonly AppearancePanelVisualArchetype[];
+}
+
+// @public (undocumented)
+export const appearancePanelContract: {
+    defaultFont: "sans";
+    defaultTypeScale: "normal";
+    defaultRadius: "default";
+    fonts: readonly ["sans", "serif", "mono", "pixel"];
+    typeScales: readonly ["compact", "normal", "comfortable", "large"];
+    radii: readonly ["none", "subtle", "default", "round"];
+    slots: readonly ["appearance-panel", "appearance-section", "appearance-section-value", "appearance-mode-preview", "appearance-font-preview", "appearance-type-scale-preview", "appearance-radius-preview", "appearance-theme-preview"];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export type AppearancePanelFont = (typeof appearancePanelFonts)[number];
+
+// @public (undocumented)
+export const appearancePanelFonts: readonly ["sans", "serif", "mono", "pixel"];
+
+// @public (undocumented)
+export type AppearancePanelRadii = (typeof appearancePanelRadii)[number];
+
+// @public (undocumented)
+export const appearancePanelRadii: readonly ["none", "subtle", "default", "round"];
+
+// @public (undocumented)
+export type AppearancePanelSlot = (typeof appearancePanelSlots)[number];
+
+// @public (undocumented)
+export const appearancePanelSlots: readonly ["appearance-panel", "appearance-section", "appearance-section-value", "appearance-mode-preview", "appearance-font-preview", "appearance-type-scale-preview", "appearance-radius-preview", "appearance-theme-preview"];
+
+// @public (undocumented)
+export type AppearancePanelTypeScale = (typeof appearancePanelTypeScales)[number];
+
+// @public (undocumented)
+export const appearancePanelTypeScales: readonly ["compact", "normal", "comfortable", "large"];
+
+// @public (undocumented)
+export type AppearancePanelVisualArchetype = (typeof appearancePanelVisualArchetypes)[number];
+
+// @public (undocumented)
+export const appearancePanelVisualArchetypes: readonly [];
+
+// @public (undocumented)
 export type AppViewBarDivider = (typeof appViewBarDividers)[number];
 
 // @public (undocumented)
@@ -8096,6 +8184,41 @@ export type Surface = (typeof surfaces)[number];
 export const surfaces: readonly ["gray", "mauve", "slate", "sage", "olive", "sand"];
 
 // @public (undocumented)
+export interface SwatchTokenControlContract {
+    // (undocumented)
+    slots: readonly SwatchTokenControlSlot[];
+    // (undocumented)
+    states: readonly SwatchTokenControlState[];
+    // (undocumented)
+    visualArchetypes: readonly SwatchTokenControlVisualArchetype[];
+}
+
+// @public (undocumented)
+export const swatchTokenControlContract: {
+    slots: readonly ["swatch-token-control", "swatch-option", "swatch"];
+    states: readonly ["focus-visible", "selected", "hover", "rest"];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export type SwatchTokenControlSlot = (typeof swatchTokenControlSlots)[number];
+
+// @public (undocumented)
+export const swatchTokenControlSlots: readonly ["swatch-token-control", "swatch-option", "swatch"];
+
+// @public (undocumented)
+export type SwatchTokenControlState = (typeof swatchTokenControlStates)[number];
+
+// @public (undocumented)
+export const swatchTokenControlStates: readonly ["focus-visible", "selected", "hover", "rest"];
+
+// @public (undocumented)
+export type SwatchTokenControlVisualArchetype = (typeof swatchTokenControlVisualArchetypes)[number];
+
+// @public (undocumented)
+export const swatchTokenControlVisualArchetypes: readonly [];
+
+// @public (undocumented)
 export interface SwitchContract {
     accessibility: A11yPatternBinding;
     // (undocumented)
@@ -9289,6 +9412,41 @@ export const visualArchetypes: {
         readonly contracts: readonly ["surface"];
     };
 };
+
+// @public (undocumented)
+export interface VisualChoiceControlContract {
+    // (undocumented)
+    slots: readonly VisualChoiceControlSlot[];
+    // (undocumented)
+    states: readonly VisualChoiceControlState[];
+    // (undocumented)
+    visualArchetypes: readonly VisualChoiceControlVisualArchetype[];
+}
+
+// @public (undocumented)
+export const visualChoiceControlContract: {
+    slots: readonly ["visual-choice-control", "visual-choice-option"];
+    states: readonly ["selected", "focus-visible", "pressed", "hover", "rest"];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export type VisualChoiceControlSlot = (typeof visualChoiceControlSlots)[number];
+
+// @public (undocumented)
+export const visualChoiceControlSlots: readonly ["visual-choice-control", "visual-choice-option"];
+
+// @public (undocumented)
+export type VisualChoiceControlState = (typeof visualChoiceControlStates)[number];
+
+// @public (undocumented)
+export const visualChoiceControlStates: readonly ["selected", "focus-visible", "pressed", "hover", "rest"];
+
+// @public (undocumented)
+export type VisualChoiceControlVisualArchetype = (typeof visualChoiceControlVisualArchetypes)[number];
+
+// @public (undocumented)
+export const visualChoiceControlVisualArchetypes: readonly [];
 
 // @public (undocumented)
 export interface WidgetAvatarContract {

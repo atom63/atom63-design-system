@@ -1,0 +1,197 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "appearance-panel",
+  "intent": "Let a person tune how the product looks, one labelled choice at a time, each shown as what it does.",
+  "usage": {
+    "summary": "AppearancePanel stacks the personalization sections (mode, theme, primary, surface, type scale, radius, font and the rest), each a title over its control, with a preview card for every choice that has one.",
+    "when": "Use it inside a settings surface; for the floating flyout opened by the shortcut, use AppearanceMenu, which wraps it.",
+    "related": [
+      "visual-choice-control",
+      "swatch-token-control",
+      "color-slider",
+      "segmented-control"
+    ]
+  },
+  "anatomy": {
+    "root": {
+      "role": "The panel.",
+      "presence": "always"
+    },
+    "sections": {
+      "role": "The column of sections, a group step apart.",
+      "presence": "always"
+    },
+    "section": {
+      "role": "One personalization axis: its header over its control.",
+      "presence": "always"
+    },
+    "header": {
+      "role": "The section's title row: the title at the start, the current value at the end.",
+      "presence": "always"
+    },
+    "title": {
+      "role": "The name of the axis.",
+      "presence": "always"
+    },
+    "value": {
+      "role": "The current choice, for controls that show no label of their own.",
+      "presence": "optional"
+    },
+    "range-value": {
+      "role": "A range control's value, in figures that keep their width.",
+      "presence": "optional"
+    },
+    "preview": {
+      "role": "A choice card's preview box, in primary text.",
+      "presence": "optional"
+    },
+    "mode-preview": {
+      "role": "The window mockup of a colour mode.",
+      "presence": "optional"
+    },
+    "mode-outline": {
+      "role": "The mode mockup's window outline.",
+      "presence": "optional"
+    },
+    "font-preview": {
+      "role": "\"Aa\" set in a typeface.",
+      "presence": "optional"
+    },
+    "type-scale-preview": {
+      "role": "The type-scale preview: the glyph beside its lines.",
+      "presence": "optional"
+    },
+    "type-glyph": {
+      "role": "\"Aa\" at a type scale.",
+      "presence": "optional"
+    },
+    "type-lines": {
+      "role": "Two text lines beside the type-scale glyph.",
+      "presence": "optional"
+    },
+    "type-line": {
+      "role": "One text line of the type-scale preview.",
+      "presence": "optional"
+    },
+    "type-line-short": {
+      "role": "The shorter, fainter second line.",
+      "presence": "optional"
+    },
+    "radius-preview": {
+      "role": "The box that holds a radius corner.",
+      "presence": "optional"
+    },
+    "corner": {
+      "role": "The corner a radius option rounds.",
+      "presence": "optional"
+    },
+    "theme-preview": {
+      "role": "A theme card's preview, in the theme's app face.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["rest"],
+    "values": {
+      "rest": {
+        "description": "Every section shows its control at the current choice.",
+        "drawn": "base",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "sections": {
+      "description": "One titled section per axis the product offers, in a fixed order.",
+      "states": ["rest"],
+      "outcomes": ["section-per-axis", "sections-allowlist", "type-scale-readout", "range-readout"]
+    }
+  },
+  "outcomes": {
+    "section-per-axis": {
+      "kind": "shared",
+      "description": "A section per default axis, under its title.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/theme/appearance/appearance-panel.test.tsx",
+          "name": "renders a section per default axis with its title"
+        }
+      ]
+    },
+    "sections-allowlist": {
+      "kind": "shared",
+      "description": "A sections list limits the panel to those axes.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/theme/appearance/appearance-panel.test.tsx",
+          "name": "honors the sections allowlist"
+        }
+      ]
+    },
+    "type-scale-readout": {
+      "kind": "shared",
+      "description": "The type scale reads its choice out in the header, since its cards show only a preview.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/theme/appearance/appearance-panel.test.tsx",
+          "name": "reads out the type scale, whose cards show only a preview"
+        }
+      ]
+    },
+    "range-readout": {
+      "kind": "shared",
+      "description": "A range control shows its label and its value, and Off at the minimum.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/theme/controls/range-token-control.test.tsx",
+          "name": "shows \"Off\" at the minimum"
+        }
+      ]
+    }
+  },
+  "motion": "none",
+  "contract": {
+    "maturity": "stable",
+    "description": "The personalization sections, each a title over its control, with a preview card for each choice.",
+    "lists": {
+      "fonts": ["sans", "serif", "mono", "pixel"],
+      "typeScales": ["compact", "normal", "comfortable", "large"],
+      "radii": ["none", "subtle", "default", "round"],
+      "slots": [
+        "appearance-panel",
+        "appearance-section",
+        "appearance-section-value",
+        "appearance-mode-preview",
+        "appearance-font-preview",
+        "appearance-type-scale-preview",
+        "appearance-radius-preview",
+        "appearance-theme-preview"
+      ],
+      "visualArchetypes": []
+    },
+    "contract": {
+      "defaultFont": "sans",
+      "defaultTypeScale": "normal",
+      "defaultRadius": "default",
+      "fonts": {
+        "$ref": "#/lists/fonts"
+      },
+      "typeScales": {
+        "$ref": "#/lists/typeScales"
+      },
+      "radii": {
+        "$ref": "#/lists/radii"
+      },
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
+    }
+  }
+}

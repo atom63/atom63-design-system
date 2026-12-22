@@ -590,6 +590,26 @@
         "video": {
           "file": "packages/styles/src/recipe-cells/video.browser.test.ts",
           "name": "Video golden cells match Chromium"
+        },
+        "progressive-blur": {
+          "file": "packages/styles/src/recipe-cells/progressive-blur.browser.test.ts",
+          "name": "ProgressiveBlur golden cells match Chromium"
+        },
+        "appearance-panel": {
+          "file": "packages/styles/src/recipe-cells/appearance-panel.browser.test.ts",
+          "name": "AppearancePanel golden cells match Chromium"
+        },
+        "visual-choice-control": {
+          "file": "packages/styles/src/recipe-cells/visual-choice-control.browser.test.ts",
+          "name": "VisualChoiceControl golden cells match Chromium"
+        },
+        "swatch-token-control": {
+          "file": "packages/styles/src/recipe-cells/swatch-token-control.browser.test.ts",
+          "name": "SwatchTokenControl golden cells match Chromium"
+        },
+        "appearance-menu": {
+          "file": "packages/styles/src/recipe-cells/appearance-menu.browser.test.ts",
+          "name": "AppearanceMenu golden cells match Chromium"
         }
       },
       "transitions": {

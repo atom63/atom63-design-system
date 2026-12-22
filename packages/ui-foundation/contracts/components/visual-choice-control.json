@@ -1,0 +1,22 @@
+{
+  "$schema": "../schema/component-intent.schema.json",
+  "component": "visual-choice-control",
+  "maturity": "stable",
+  "description": "A grid of toggle cards that each preview their choice.",
+  "lists": {
+    "slots": ["visual-choice-control", "visual-choice-option"],
+    "states": ["selected", "focus-visible", "pressed", "hover", "rest"],
+    "visualArchetypes": []
+  },
+  "contract": {
+    "slots": {
+      "$ref": "#/lists/slots"
+    },
+    "states": {
+      "$ref": "#/lists/states"
+    },
+    "visualArchetypes": {
+      "$ref": "#/lists/visualArchetypes"
+    }
+  }
+}

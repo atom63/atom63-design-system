@@ -340,6 +340,12 @@
   border-radius: var(--a63-control-radius) !important;
 }
 
+/* The status glyph: 16px square, the icon size of a dense row. */
+.a63-Toaster .a63-Toast [data-icon] svg {
+  width: 1rem;
+  height: 1rem;
+}
+
 /* The close button of a default toast takes the control hover fill under a
    pointer. Sonner's sheet is unlayered, hence !important. */
 .a63-Toaster [data-sonner-toast]:not(.a63-Toast--inverse) [data-close-button]:hover {

@@ -1,0 +1,44 @@
+/*
+ * AppearanceMenu: the recipe (packages/design/components/appearance-menu/recipe.json, printed
+ * below the marker) places the flyout and draws its Frame, panel, header and body. Here: its
+ * entrance (it rises in from below its corner and fades in, in the overlay motion, and sinks back
+ * out; under reduced motion it appears in place), the heights the Frame and its scroll area keep
+ * to on a short screen, and the trigger's shortcut, which a phone has no keyboard for.
+ */
+
+.a63-AppearanceMenu {
+  transition-property: translate, opacity;
+  transition-duration: var(--a63-motion-duration-overlay);
+  transition-timing-function: var(--a63-motion-ease-overlay);
+}
+
+.a63-AppearanceMenu[data-state='closed'] {
+  opacity: 0;
+  translate: 0 calc(100% + var(--a63-spacing-group));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a63-AppearanceMenu {
+    transition: none;
+  }
+
+  .a63-AppearanceMenu[data-state='closed'] {
+    translate: none;
+  }
+}
+
+.a63-AppearanceMenu-frame {
+  max-block-size: min(86svh, 42rem);
+}
+
+.a63-AppearanceMenu-scroll {
+  block-size: min(60svh, 32rem);
+}
+
+@media (width < 40rem) {
+  .a63-AppearanceMenu-trigger-shortcut {
+    display: none;
+  }
+}
+
+/* @recipe: the generated recipe rules go here. */

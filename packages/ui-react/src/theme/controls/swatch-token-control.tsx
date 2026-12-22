@@ -33,16 +33,20 @@ export function SwatchTokenControl<T extends string>({
   return (
     <div
       aria-label={label}
-      className={cn('flex flex-wrap items-center gap-2.5 p-1', className)}
+      className={cn('a63-SwatchTokenControl flex flex-wrap items-center', className)}
       data-slot="swatch-token-control"
       role="radiogroup"
     >
       {options.map(option => (
-        <label className="relative flex" data-slot="swatch-option" key={option.id}>
+        <label
+          className="a63-SwatchTokenControl-option relative flex"
+          data-slot="swatch-option"
+          key={option.id}
+        >
           <input
             aria-label={option.name}
             checked={option.id === value}
-            className="peer absolute inset-0 m-0 cursor-pointer appearance-none rounded-full"
+            className="a63-SwatchTokenControl-input peer absolute inset-0 m-0 cursor-pointer appearance-none"
             name={name}
             onChange={() => onChange(option.id)}
             type="radio"
@@ -50,7 +54,7 @@ export function SwatchTokenControl<T extends string>({
           />
           <span
             aria-hidden="true"
-            className="pointer-events-none block size-6 rounded-full ring-1 ring-[var(--a63-border-subtle)] outline-offset-2 transition-[outline-color,transform] duration-150 ease-out ring-inset peer-checked:outline-2 peer-checked:outline-[var(--a63-action-neutral)] peer-checked:outline-solid peer-hover:scale-105 peer-focus-visible:outline-2 peer-focus-visible:outline-(--a63-focus-ring) peer-focus-visible:outline-solid motion-reduce:transition-none motion-reduce:peer-hover:scale-100"
+            className="a63-SwatchTokenControl-swatch pointer-events-none block"
             data-slot="swatch"
             style={{ background: swatch(option.id) }}
           />

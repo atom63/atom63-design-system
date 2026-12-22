@@ -336,6 +336,50 @@
       "tokenSlots": [],
       "visualArchetypes": ["surface"]
     },
+    "appearance-menu": {
+      "source": "packages/ui-foundation/contracts/components/appearance-menu.json",
+      "exportName": "appearanceMenuContract",
+      "maturity": "stable",
+      "description": "The floating personalization flyout around AppearancePanel, and its trigger.",
+      "axes": [],
+      "slots": ["appearance-menu-popover", "appearance-menu-trigger"],
+      "states": [],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
+    "appearance-panel": {
+      "source": "packages/ui-foundation/contracts/components/appearance-panel.json",
+      "exportName": "appearancePanelContract",
+      "maturity": "stable",
+      "description": "The personalization sections, each a title over its control, with a preview card for each choice.",
+      "axes": [
+        { "name": "fonts", "values": ["sans", "serif", "mono", "pixel"], "default": "sans" },
+        {
+          "name": "typeScales",
+          "values": ["compact", "normal", "comfortable", "large"],
+          "default": "normal"
+        },
+        { "name": "radii", "values": ["none", "subtle", "default", "round"] },
+        {
+          "name": "radiuss",
+          "values": ["none", "subtle", "default", "round"],
+          "default": "default"
+        }
+      ],
+      "slots": [
+        "appearance-panel",
+        "appearance-section",
+        "appearance-section-value",
+        "appearance-mode-preview",
+        "appearance-font-preview",
+        "appearance-type-scale-preview",
+        "appearance-radius-preview",
+        "appearance-theme-preview"
+      ],
+      "states": [],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
     "art-plate": {
       "source": "packages/ui-foundation/contracts/components/art-plate.json",
       "exportName": "artPlateContract",
@@ -4231,6 +4275,17 @@
         }
       }
     },
+    "swatch-token-control": {
+      "source": "packages/ui-foundation/contracts/components/swatch-token-control.json",
+      "exportName": "swatchTokenControlContract",
+      "maturity": "stable",
+      "description": "A row of round colour swatches, each a native radio.",
+      "axes": [],
+      "slots": ["swatch-token-control", "swatch-option", "swatch"],
+      "states": ["focus-visible", "selected", "hover", "rest"],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
     "switch": {
       "source": "packages/ui-foundation/contracts/components/switch.json",
       "exportName": "switchContract",
@@ -4839,6 +4894,17 @@
       "axes": [],
       "slots": ["video"],
       "states": [],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
+    "visual-choice-control": {
+      "source": "packages/ui-foundation/contracts/components/visual-choice-control.json",
+      "exportName": "visualChoiceControlContract",
+      "maturity": "stable",
+      "description": "A grid of toggle cards that each preview their choice.",
+      "axes": [],
+      "slots": ["visual-choice-control", "visual-choice-option"],
+      "states": ["selected", "focus-visible", "pressed", "hover", "rest"],
       "tokenSlots": [],
       "visualArchetypes": []
     },
