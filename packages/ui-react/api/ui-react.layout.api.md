@@ -191,7 +191,7 @@ export interface PageProps extends useRender.ComponentProps<'main'> {
 }
 
 // @public (undocumented)
-export function PageSkeleton(input: PageSkeletonProps): React_2.JSX.Element;
+export function PageSkeleton(input: PageSkeletonProps): React_2.ReactElement;
 
 // @public (undocumented)
 export interface PageSkeletonProps {
