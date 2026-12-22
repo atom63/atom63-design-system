@@ -78,9 +78,9 @@ describe('MediaLightbox render items', () => {
     const [pageSlide, photoSlide] = document.querySelectorAll<HTMLElement>(
       '[data-slot="media-lightbox-slide"]'
     )
-    expect(pageSlide?.className).toContain('pt-[var(--a63-media-lightbox-inset-top)]')
-    expect(pageSlide?.className).toContain('pb-[var(--a63-media-lightbox-inset-bottom)]')
-    expect(photoSlide?.className).not.toContain('pt-[var(--a63-media-lightbox-inset-top)]')
+    // The render-slide class pads by the published insets (media-lightbox.native.css).
+    expect(pageSlide).toHaveClass('a63-MediaLightbox-render-slide')
+    expect(photoSlide).not.toHaveClass('a63-MediaLightbox-render-slide')
 
     // The custom box is not held to the photo's 92vw cap, which clipped
     // content sized to the slide (`100cqw`).

@@ -154,27 +154,22 @@ function MediaError({
   return (
     <div
       className={cn(
-        'a63-media-lightbox-on-media pointer-events-auto flex items-center rounded-2xl text-sm',
-        compact
-          ? 'absolute inset-x-0 bottom-3 mx-auto w-max max-w-[calc(100%-1.5rem)] gap-2 py-1.5 ps-3 pe-1.5'
-          : 'flex-col gap-3 px-6 py-5 text-center'
+        'a63-media-lightbox-on-media a63-MediaLightbox-error pointer-events-auto flex items-center',
+        compact ? 'absolute inset-x-0 mx-auto w-max' : 'flex-col text-center'
       )}
+      data-compact={compact ? '' : undefined}
       data-slot="media-lightbox-error"
       role="alert"
     >
-      <ImageOff aria-hidden className={cn('shrink-0', compact ? 'size-4' : 'size-8')} />
+      <ImageOff aria-hidden className="a63-MediaLightbox-error-icon shrink-0" />
       <span className="min-w-0">{labels.imageError}</span>
       <button
-        className={cn(
-          'flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3 font-medium outline-none',
-          'border border-[var(--a63-lightbox-on-media-border)] bg-[var(--a63-lightbox-on-media-surface-hover)]',
-          'focus-visible:outline-2 focus-visible:outline-(--a63-lightbox-on-media-ring) focus-visible:outline-solid'
-        )}
+        className="a63-MediaLightbox-retry flex shrink-0 items-center"
         data-slot="media-lightbox-retry"
         onClick={onRetry}
         type="button"
       >
-        <RotateCw aria-hidden className="size-4" />
+        <RotateCw aria-hidden className="a63-MediaLightbox-retry-icon" />
         {labels.retry}
       </button>
     </div>

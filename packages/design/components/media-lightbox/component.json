@@ -31,10 +31,122 @@
     "zoom-cursor": {
       "role": "The plus that follows the pointer over a picture that can be enlarged.",
       "presence": "optional"
+    },
+    "backdrop": {
+      "role": "The opaque backdrop behind the viewer.",
+      "presence": "always"
+    },
+    "preset-backdrop": {
+      "role": "The preset's backdrop, which follows the theme from sm up.",
+      "presence": "always"
+    },
+    "strip": {
+      "role": "The track's row of slides.",
+      "presence": "always"
+    },
+    "thumbnails": {
+      "role": "The scrolling strip of thumbnails.",
+      "presence": "optional"
+    },
+    "icon": {
+      "role": "A glyph in a built-in control.",
+      "presence": "always"
+    },
+    "button": {
+      "role": "A floating built-in control: close, appearance, destination or a chevron.",
+      "presence": "always"
+    },
+    "capsule": {
+      "role": "The one plate the zoom-out and zoom-in pair shares.",
+      "presence": "optional"
+    },
+    "capsule-button": {
+      "role": "A zoom button inside the capsule.",
+      "presence": "optional"
+    },
+    "divider": {
+      "role": "The hairline between the two zoom buttons.",
+      "presence": "optional"
+    },
+    "controls": {
+      "role": "The cluster of controls at the top trailing corner.",
+      "presence": "always"
+    },
+    "toolbar": {
+      "role": "The caller's controls at the head of the cluster.",
+      "presence": "optional"
+    },
+    "chevron-start": {
+      "role": "The previous chevron and its place at the leading edge.",
+      "presence": "optional"
+    },
+    "chevron-end": {
+      "role": "The next chevron and its place at the trailing edge.",
+      "presence": "optional"
+    },
+    "dock": {
+      "role": "The bottom dock: caption, counter, actions and thumbnails over the lower edge.",
+      "presence": "always"
+    },
+    "dock-inner": {
+      "role": "The dock's centred column.",
+      "presence": "always"
+    },
+    "caption-row": {
+      "role": "The row of the caption and the counter.",
+      "presence": "always"
+    },
+    "actions": {
+      "role": "The caller's actions in the dock.",
+      "presence": "optional"
+    },
+    "caption": {
+      "role": "The item's caption.",
+      "presence": "optional"
+    },
+    "counter": {
+      "role": "The position counter, shown where there is no strip.",
+      "presence": "optional"
+    },
+    "thumb": {
+      "role": "A thumbnail in the strip.",
+      "presence": "optional"
+    },
+    "frame": {
+      "role": "The photo's frame, which the morph lands on.",
+      "presence": "always"
+    },
+    "error": {
+      "role": "A failed photo's notice.",
+      "presence": "optional"
+    },
+    "error-compact": {
+      "role": "The notice as a small bar over a thumbnail that did load.",
+      "presence": "optional"
+    },
+    "error-panel": {
+      "role": "The notice as a panel in place of the photo.",
+      "presence": "optional"
+    },
+    "error-compact-icon": {
+      "role": "The bar's glyph.",
+      "presence": "optional"
+    },
+    "error-panel-icon": {
+      "role": "The panel's glyph.",
+      "presence": "optional"
+    },
+    "retry": {
+      "role": "The button that asks for the photo again.",
+      "presence": "optional"
+    },
+    "retry-icon": {
+      "role": "Retry's glyph.",
+      "presence": "optional"
     }
   },
   "states": {
-    "precedence": ["paging", "hover", "rest"],
+    "precedence": ["paging", "disabled", "focus-visible", "selected", "hover", "rest"],
     "values": {
       "rest": {
         "description": "Open on one slide.",
@@ -42,13 +154,25 @@
         "required": true
       },
       "hover": {
-        "description": "The pointer is over a built-in control; it takes the strong on-media surface.",
+        "description": "The pointer is over a built-in control, a capsule button or a thumbnail.",
         "drawn": "recipe"
       },
       "paging": {
         "description": "The track is moving between slides; nothing blurs over the moving photo.",
         "drawn": "recipe",
         "required": true
+      },
+      "focus-visible": {
+        "description": "A built-in control, a thumbnail or retry has keyboard focus; it draws the on-media ring.",
+        "drawn": "recipe"
+      },
+      "selected": {
+        "description": "The thumbnail of the item on screen: full strength and ringed.",
+        "drawn": "recipe"
+      },
+      "disabled": {
+        "description": "A built-in control with nowhere to go dims to 30%.",
+        "drawn": "recipe"
       }
     }
   },
@@ -132,8 +256,17 @@
     "maturity": "stable",
     "description": "The full-screen gallery viewer and the on-media chrome it floats over the photo.",
     "lists": {
-      "slots": ["media-lightbox", "media-lightbox-toolbar", "media-lightbox-actions"],
-      "states": ["rest", "hover", "paging"],
+      "slots": [
+        "media-lightbox",
+        "media-lightbox-toolbar",
+        "media-lightbox-actions",
+        "media-lightbox-backdrop",
+        "media-lightbox-strip",
+        "media-lightbox-thumbnails",
+        "media-lightbox-error",
+        "media-lightbox-retry"
+      ],
+      "states": ["rest", "hover", "selected", "focus-visible", "disabled", "paging"],
       "visualArchetypes": []
     },
     "contract": {

@@ -34,9 +34,9 @@ export function LightboxAppearanceToggle({
   const defaultProps = {
     'aria-label': item ? labels.appearance(item.title, target) : undefined,
     children: isDark ? (
-      <Sun aria-hidden className="size-5" />
+      <Sun aria-hidden className="a63-MediaLightbox-icon" />
     ) : (
-      <Moon aria-hidden className="size-5" />
+      <Moon aria-hidden className="a63-MediaLightbox-icon" />
     ),
     className,
     'data-slot': 'media-lightbox-appearance-toggle',
@@ -102,7 +102,10 @@ export function LightboxDestination({
       {...props}
     >
       {children ?? (
-        <DestinationIndicator className="size-5" kind={external ? 'external' : 'internal'} />
+        <DestinationIndicator
+          className="a63-MediaLightbox-icon"
+          kind={external ? 'external' : 'internal'}
+        />
       )}
     </DestinationLink>
   )

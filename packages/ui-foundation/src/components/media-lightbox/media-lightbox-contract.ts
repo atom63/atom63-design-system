@@ -10,8 +10,20 @@ export const mediaLightboxSlots = [
   'media-lightbox',
   'media-lightbox-toolbar',
   'media-lightbox-actions',
+  'media-lightbox-backdrop',
+  'media-lightbox-strip',
+  'media-lightbox-thumbnails',
+  'media-lightbox-error',
+  'media-lightbox-retry',
 ] as const
-export const mediaLightboxStates = ['rest', 'hover', 'paging'] as const
+export const mediaLightboxStates = [
+  'rest',
+  'hover',
+  'selected',
+  'focus-visible',
+  'disabled',
+  'paging',
+] as const
 export const mediaLightboxVisualArchetypes = [] as const satisfies readonly VisualArchetypeId[]
 
 export type MediaLightboxSlot = (typeof mediaLightboxSlots)[number]

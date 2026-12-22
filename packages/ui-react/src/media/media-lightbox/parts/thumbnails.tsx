@@ -104,7 +104,7 @@ export function LightboxThumbnails({
       )
     }),
     className: cn(
-      'flex max-w-full [scrollbar-width:none] gap-1.5 overflow-x-auto snap-x',
+      'flex max-w-full [scrollbar-width:none] overflow-x-auto snap-x',
       '[&::-webkit-scrollbar]:hidden',
       className
     ),

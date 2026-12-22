@@ -48,8 +48,11 @@ describe('Lightbox.Content', () => {
 
   it('puts the backdrop on the same fixed layer as the content', () => {
     renderContent()
+    // Both fixed; the recipe puts both on the overlay layer (the cells check it).
     const backdrop = document.querySelector('[data-slot="media-lightbox-backdrop"]')
-    expect(backdrop).toHaveClass('fixed', 'inset-0', 'z-50')
+    const content = document.querySelector('[data-slot="media-lightbox"]')
+    expect(backdrop).toHaveClass('fixed', 'inset-0')
+    expect(content).toHaveClass('fixed', 'inset-0')
   })
 
   it('closes when the backdrop is pressed', async () => {

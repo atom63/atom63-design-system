@@ -236,7 +236,7 @@ export function LightboxContent({
         {children}
       </LightboxZoomOptionsRegistryProvider>
     ),
-    className: cn('fixed inset-0 z-50 flex flex-col', className),
+    className: cn('fixed inset-0 flex flex-col', className),
     'data-open': '',
     'data-pulling': 'false',
     'data-slot': 'media-lightbox',
@@ -282,7 +282,7 @@ export function LightboxBackdrop({
     // a translucent blur would forbid. It portals next to `Content`, so it
     // needs `Content`'s fixed layer too: `absolute` left it under any
     // positioned page chrome with a z-index, such as a sticky header.
-    className: cn('fixed inset-0 z-50 bg-[var(--a63-media-stage)]', className),
+    className: cn('fixed inset-0', className),
     'data-slot': 'media-lightbox-backdrop',
     onClick: close,
   }

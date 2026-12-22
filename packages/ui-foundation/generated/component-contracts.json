@@ -2956,8 +2956,17 @@
       "maturity": "stable",
       "description": "The full-screen gallery viewer and the on-media chrome it floats over the photo.",
       "axes": [],
-      "slots": ["media-lightbox", "media-lightbox-toolbar", "media-lightbox-actions"],
-      "states": ["rest", "hover", "paging"],
+      "slots": [
+        "media-lightbox",
+        "media-lightbox-toolbar",
+        "media-lightbox-actions",
+        "media-lightbox-backdrop",
+        "media-lightbox-strip",
+        "media-lightbox-thumbnails",
+        "media-lightbox-error",
+        "media-lightbox-retry"
+      ],
+      "states": ["rest", "hover", "selected", "focus-visible", "disabled", "paging"],
       "tokenSlots": [],
       "visualArchetypes": []
     },

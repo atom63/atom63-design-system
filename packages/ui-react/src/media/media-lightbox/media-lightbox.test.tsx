@@ -83,13 +83,11 @@ describe('MediaLightbox', () => {
     renderLightbox({ index: 0 })
 
     const backdrop = document.querySelector('[data-slot="media-lightbox-backdrop"]')
-    const className = backdrop?.className ?? ''
-    // From the thumbnail-strip breakpoint up the backdrop follows the theme
-    // surface; below it the photo sits on the media stage, black in every
-    // theme, as a phone's own photo viewer shows it.
-    expect(className).toContain('bg-[var(--a63-media-stage)]')
-    expect(className).toContain('sm:bg-[var(--a63-surface-page)]')
-    expect(className).not.toMatch(/backdrop-blur/)
+    // The recipe paints it: the media stage, black in every theme, and from the
+    // thumbnail-strip breakpoint up the theme's page (the preset's class). No
+    // blur, which would keep the page behind painting; the cells check the paint.
+    expect(backdrop).toHaveClass('a63-MediaLightbox-backdrop')
+    expect(backdrop?.className ?? '').not.toMatch(/backdrop-blur/)
   })
 
   it('squares the photo off below the thumbnail-strip breakpoint', () => {
@@ -98,9 +96,11 @@ describe('MediaLightbox', () => {
     const frame = document.querySelector(
       '[data-slot="media-lightbox-slide"][data-active] [data-slot="media-lightbox-frame"]'
     )
-    const radii = (frame?.className ?? '').split(/\s+/).filter(name => name.includes('rounded'))
-    // Rounded only from `sm` up; edge to edge on a phone.
-    expect(radii).toEqual(['sm:rounded-2xl'])
+    // Rounded only from `sm` up, by the recipe's viewport rule; edge to edge on a phone.
+    expect(frame).toHaveClass('a63-MediaLightbox-frame')
+    expect((frame?.className ?? '').split(/\s+/).filter(name => name.includes('rounded'))).toEqual(
+      []
+    )
   })
 
   it('lays every item out as its own slide on the track, reachable only when active', () => {
