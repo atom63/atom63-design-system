@@ -37,67 +37,32 @@ function isInternalFocusMove(event: FocusEvent, rootRef: RefObject<HTMLElement |
  * does not jump back to full strength the moment the idle timer also wants
  * it gone.
  */
-function chromeOpacityClassName(): string {
-  return cn(
-    'opacity-[calc((1-var(--a63-media-lightbox-chrome-hidden,0))*(1-var(--a63-media-lightbox-pull,0)))]',
-    'transition-opacity duration-[var(--a63-control-feedback-duration,200ms)] motion-reduce:transition-none'
-  )
-}
-
 function chromeOpacityStyle(chrome: ChromeAutoHide): CSSProperties {
   return { '--a63-media-lightbox-chrome-hidden': chrome.visible ? '0' : '1' } as CSSProperties
 }
 
 /**
- * The preset-private button look every floating and dock control shares.
- *
- * Each control is now a headless `Lightbox.*` part (mechanism and
- * accessibility only, no color, no layout), so this is a className, not a
- * component: `glass` floats on the photo *or* the backdrop margin around it
- * (a non-full-bleed photo leaves that margin exposed), so it carries its own
- * opaque-enough backplate (`.a63-media-lightbox-on-media`) rather than
- * tinting whatever is behind it. `ghost` sits inside the dock, a surface that
- * owns its own background, so it follows the theme like the rest of the
- * dock's text.
+ * The preset-private button looks every floating control shares; the recipe
+ * (packages/design/components/media-lightbox) draws them. Each control is a
+ * headless `Lightbox.*` part (mechanism and accessibility only, no colour, no
+ * layout), so the look is a class, not a component: `button` floats on the
+ * photo *or* the backdrop margin around it (a non-full-bleed photo leaves that
+ * margin exposed), so it carries its own opaque-enough on-media backplate
+ * rather than tinting whatever is behind it. `capsule-button` sits inside the
+ * zoom capsule, whose wrapper draws the one surface the pair shares.
  */
-function lightboxIconButtonClassName(tone: 'glass' | 'ghost' | 'capsule' = 'glass'): string {
-  return cn(
-    'flex size-11 items-center justify-center outline-none',
-    'transition-colors duration-[var(--a63-control-feedback-duration,200ms)]',
-    'disabled:pointer-events-none disabled:opacity-30',
-    // The capsule's own surface is drawn by its wrapper, so its buttons carry
-    // no border, no background and no radius of their own — two glass pills
-    // inside a third would read as a seam rather than one control.
-    tone !== 'capsule' && 'rounded-full',
-    tone === 'glass' &&
-      cn(
-        'a63-media-lightbox-on-media',
-        'focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-(--a63-lightbox-on-media-ring)'
-      ),
-    tone === 'capsule' &&
-      cn(
-        'text-[var(--a63-lightbox-on-media-fg)]',
-        'hover:bg-[var(--a63-lightbox-on-media-surface-hover)]',
-        'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-solid',
-        'focus-visible:outline-(--a63-lightbox-on-media-ring)'
-      ),
-    tone === 'ghost' &&
-      cn(
-        'rounded-full text-[var(--a63-text-primary)] hover:bg-[var(--a63-surface-control-hover)]',
-        'focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-(--a63-focus-ring)'
-      )
-  )
-}
+const BUTTON_CLASS_NAME =
+  'a63-media-lightbox-on-media a63-MediaLightbox-button flex items-center justify-center'
+const CAPSULE_BUTTON_CLASS_NAME =
+  'a63-MediaLightbox-capsule-button flex items-center justify-center'
+const ICON_CLASS_NAME = 'a63-MediaLightbox-icon'
 
 /**
  * The side chevrons. Below `md` they sit on the picture rather than beside it,
  * so the one with nowhere to go steps out of the way instead of resting there
- * dimmed; from `md` up it stays, dimmed, as the gallery's edge.
+ * dimmed; from `md` up it stays, dimmed, as the gallery's edge (native CSS).
  */
-const CHEVRON_CLASS_NAME = cn(
-  lightboxIconButtonClassName('glass'),
-  'max-md:data-[disabled]:invisible'
-)
+const CHEVRON_CLASS_NAME = `${BUTTON_CLASS_NAME} a63-MediaLightbox-chevron`
 
 /**
  * Close, top right, and — while there is more than one item — the side
@@ -130,16 +95,12 @@ function PresetFloatingChrome({
 
   return (
     <div
-      className={cn('pointer-events-none absolute inset-0 z-20', chromeOpacityClassName())}
+      className="a63-MediaLightbox-chrome pointer-events-none absolute inset-0"
       style={chromeOpacityStyle(chrome)}
     >
       <motion.div
         animate={viewTransition ? undefined : { opacity: 1 }}
-        className={cn(
-          'pointer-events-none absolute inset-0',
-          'pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)]',
-          'pl-[env(safe-area-inset-left)]'
-        )}
+        className="a63-MediaLightbox-chrome-safe pointer-events-none absolute inset-0"
         exit={viewTransition ? undefined : { opacity: 0, transition: CHROME_OUT }}
         initial={viewTransition ? undefined : { opacity: 0 }}
         onBlur={chrome.releaseFocus}
@@ -158,7 +119,10 @@ function PresetFloatingChrome({
           with two directions.
         */}
         <div
-          className={cn('absolute top-4 right-4 flex items-center gap-1.5', pointerEventsClassName)}
+          className={cn(
+            'a63-MediaLightbox-controls absolute flex items-center',
+            pointerEventsClassName
+          )}
           data-slot="media-lightbox-controls"
         >
           {/*
@@ -168,42 +132,34 @@ function PresetFloatingChrome({
           */}
           {toolbarContent != null ? (
             <div
-              className="flex items-center gap-1.5"
+              className="a63-MediaLightbox-toolbar flex items-center"
               data-a63-no-drag=""
               data-slot="media-lightbox-toolbar"
             >
               {toolbarContent}
             </div>
           ) : null}
-          <Lightbox.AppearanceToggle className={lightboxIconButtonClassName('glass')} />
-          <Lightbox.Destination className={lightboxIconButtonClassName('glass')} />
+          <Lightbox.AppearanceToggle className={BUTTON_CLASS_NAME} />
+          <Lightbox.Destination className={BUTTON_CLASS_NAME} />
           {/*
             Zoom's pair shares one capsule — see the divider below. Left out
             for an item that cannot zoom (a `render` page, by default), where
             it would only cover the top of the content.
           */}
           {isZoomable(item) && !failed ? (
-            <div
-              className={cn(
-                'a63-media-lightbox-on-media flex items-center overflow-hidden',
-                'rounded-full'
-              )}
-            >
-              <Lightbox.ZoomOut className={lightboxIconButtonClassName('capsule')}>
-                <ZoomOut aria-hidden className="size-5" />
+            <div className="a63-media-lightbox-on-media a63-MediaLightbox-capsule flex items-center overflow-hidden">
+              <Lightbox.ZoomOut className={CAPSULE_BUTTON_CLASS_NAME}>
+                <ZoomOut aria-hidden className={ICON_CLASS_NAME} />
               </Lightbox.ZoomOut>
               {/* Hairline, not a gap: the two are one control. */}
-              <span
-                aria-hidden
-                className="h-5 w-px shrink-0 bg-[var(--a63-lightbox-on-media-border)]"
-              />
-              <Lightbox.ZoomIn className={lightboxIconButtonClassName('capsule')}>
-                <ZoomIn aria-hidden className="size-5" />
+              <span aria-hidden className="a63-MediaLightbox-divider shrink-0" />
+              <Lightbox.ZoomIn className={CAPSULE_BUTTON_CLASS_NAME}>
+                <ZoomIn aria-hidden className={ICON_CLASS_NAME} />
               </Lightbox.ZoomIn>
             </div>
           ) : null}
-          <Lightbox.Close className={lightboxIconButtonClassName('glass')}>
-            <X aria-hidden className="size-5" />
+          <Lightbox.Close className={BUTTON_CLASS_NAME}>
+            <X aria-hidden className={ICON_CLASS_NAME} />
           </Lightbox.Close>
         </div>
         {/*
@@ -223,24 +179,26 @@ function PresetFloatingChrome({
           <>
             <div
               className={cn(
-                'absolute top-1/2 left-2 -translate-y-1/2 md:left-4',
+                'a63-MediaLightbox-chevron-anchor absolute top-1/2 -translate-y-1/2',
                 pointerEventsClassName
               )}
+              data-side="start"
               data-slot="media-lightbox-previous-anchor"
             >
               <Lightbox.Previous className={CHEVRON_CLASS_NAME}>
-                <ChevronLeft aria-hidden className="size-5" />
+                <ChevronLeft aria-hidden className={ICON_CLASS_NAME} />
               </Lightbox.Previous>
             </div>
             <div
               className={cn(
-                'absolute top-1/2 right-2 -translate-y-1/2 md:right-4',
+                'a63-MediaLightbox-chevron-anchor absolute top-1/2 -translate-y-1/2',
                 pointerEventsClassName
               )}
+              data-side="end"
               data-slot="media-lightbox-next-anchor"
             >
               <Lightbox.Next className={CHEVRON_CLASS_NAME}>
-                <ChevronRight aria-hidden className="size-5" />
+                <ChevronRight aria-hidden className={ICON_CLASS_NAME} />
               </Lightbox.Next>
             </div>
           </>
@@ -284,8 +242,7 @@ function Dock({
   return (
     <div
       className={cn(
-        'absolute inset-x-0 bottom-0 z-20',
-        chromeOpacityClassName(),
+        'a63-MediaLightbox-chrome a63-MediaLightbox-dock-layer absolute inset-x-0 bottom-0',
         pointerEventsClassName
       )}
       onBlur={chrome.releaseFocus}
@@ -324,14 +281,10 @@ function Dock({
           on-media foreground there.
         */}
         <div
-          className={cn(
-            'flex w-full flex-col items-center gap-2.5',
-            'px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]',
-            'text-[var(--a63-on-media-foreground)] sm:text-[var(--a63-text-primary)]'
-          )}
+          className="a63-MediaLightbox-dock flex w-full flex-col items-center"
           data-slot="media-lightbox-dock"
         >
-          <div className="flex w-full max-w-[min(92vw,1400px)] flex-col items-center gap-2.5">
+          <div className="a63-MediaLightbox-dock-inner flex w-full flex-col items-center">
             {/*
             `dir="auto"` on the counter only. "3 of 7" is a run of digits
             either side of a word, which a right-to-left paragraph reorders
@@ -341,14 +294,9 @@ function Dock({
             is one run of prose, so it never reorders, and `auto` would drag
             its alignment away from the paragraph it belongs to.
           */}
-            <div className="flex max-w-full items-baseline justify-center gap-3">
+            <div className="a63-MediaLightbox-caption-row flex max-w-full items-baseline justify-center">
               {item?.caption ? (
-                <Lightbox.Caption
-                  className={cn(
-                    'min-w-0 truncate text-center text-sm',
-                    'text-[var(--a63-on-media-foreground)] sm:text-[var(--a63-text-secondary)]'
-                  )}
-                />
+                <Lightbox.Caption className="a63-MediaLightbox-caption min-w-0 truncate text-center" />
               ) : null}
               {/*
                 The strip already shows position, and `Lightbox.Status`
@@ -365,10 +313,7 @@ function Dock({
                   // the picture's lower edge, so bare text read on the black
                   // stage and vanished on a white photo or a white `render`
                   // page (#544); the backplate holds contrast on all three.
-                  className={cn(
-                    'a63-media-lightbox-on-media shrink-0 rounded-full px-2.5 py-0.5',
-                    'font-mono text-xs tabular-nums'
-                  )}
+                  className="a63-media-lightbox-on-media a63-MediaLightbox-counter shrink-0"
                 />
               ) : null}
             </div>
@@ -380,7 +325,7 @@ function Dock({
             */}
             {actionsContent != null ? (
               <div
-                className="flex max-w-full items-center justify-start gap-2 overflow-x-auto sm:justify-center"
+                className="a63-MediaLightbox-actions flex max-w-full items-center justify-start overflow-x-auto sm:justify-center"
                 data-a63-no-drag=""
                 data-slot="media-lightbox-actions"
               >
@@ -395,23 +340,14 @@ function Dock({
                 layout keeps its place) leaves room for the active ring and the
                 focus outline on every side, the strip's ends included.
               */
-              <Lightbox.Thumbnails className="-m-1 max-w-[calc(100%+--spacing(2))] min-w-0 justify-start p-1 sm:justify-center">
+              <Lightbox.Thumbnails className="a63-MediaLightbox-strip min-w-0 justify-start sm:justify-center">
                 {thumbnail => (
                   <Lightbox.Thumbnail
-                    className={cn(
-                      'relative h-11 w-14 shrink-0 snap-center overflow-hidden rounded-md outline-none',
-                      'bg-[var(--a63-lightbox-on-media-surface)]',
-                      'focus-visible:outline-2 focus-visible:outline-(--a63-lightbox-on-media-ring) focus-visible:outline-solid',
-                      // Opacity alone. The thumbs used to scale between
-                      // states as well, which put a size change next to the
-                      // photo's own dissolve and read as the picture being
-                      // zoomed rather than crossfaded.
-                      'transition-opacity duration-[var(--a63-control-feedback-duration,200ms)]',
-                      'ease-[var(--a63-motion-ease-emphasized,ease-out)] motion-reduce:transition-none',
-                      thumbnail.isActive
-                        ? 'opacity-100 ring-2 ring-[var(--a63-lightbox-on-media-fg)]'
-                        : 'opacity-50 hover:opacity-80'
-                    )}
+                    // Opacity and the ring alone mark the active thumb (the recipe). The
+                    // thumbs used to scale between states as well, which put a size change
+                    // next to the photo's own dissolve and read as the picture being zoomed
+                    // rather than crossfaded.
+                    className="a63-MediaLightbox-thumb relative shrink-0 snap-center overflow-hidden"
                     key={thumbnail.item.id}
                   />
                 )}
@@ -528,8 +464,8 @@ function ChromeInsets(): null {
  * `useChromeAutoHide`'s `pinned`). The slide is the size container, so content
  * sized `100cqw` by `100cqh` fills exactly the clear area.
  */
-const RENDER_SLIDE_CLASS_NAME =
-  'pt-[var(--a63-media-lightbox-inset-top)] pb-[var(--a63-media-lightbox-inset-bottom)]'
+/** A `render` page keeps clear of the chrome's measured insets (native CSS). */
+const RENDER_SLIDE_CLASS_NAME = 'a63-MediaLightbox-render-slide'
 
 /** Reveals the chrome for a mouse; on touch it answers to taps alone. */
 function revealFor(chrome: ChromeAutoHide) {
@@ -617,7 +553,7 @@ export function MediaLightbox({
           stage, black in every theme, the way a phone's own photo viewer
           shows it. From `sm` up the backdrop follows the theme.
         */}
-          <Lightbox.Backdrop className="bg-[var(--a63-media-stage)] sm:bg-[var(--a63-surface-page)]" />
+          <Lightbox.Backdrop className="a63-MediaLightbox-backdrop" />
           <Lightbox.Content
             className={className}
             onKeyDownCapture={chrome.reveal}
@@ -631,7 +567,7 @@ export function MediaLightbox({
               }}
             />
             <Lightbox.Viewport
-              className="relative z-10 min-h-0 flex-1"
+              className="relative min-h-0 flex-1"
               onPointerDown={revealFor(chrome)}
             >
               <Lightbox.Slides>
@@ -652,7 +588,7 @@ export function MediaLightbox({
                     under zoom; below it the photo runs edge to edge on the
                     black stage with square corners.
                   */}
-                    <Lightbox.Frame className="sm:rounded-2xl">
+                    <Lightbox.Frame className="a63-MediaLightbox-frame">
                       <Lightbox.Zoom>
                         <Lightbox.Media />
                       </Lightbox.Zoom>

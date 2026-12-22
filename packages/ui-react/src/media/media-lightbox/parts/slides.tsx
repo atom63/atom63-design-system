@@ -30,7 +30,7 @@ export function LightboxViewport({
   const { stageRef } = useLightboxRefs()
 
   const defaultProps = {
-    className: cn('relative z-10 min-h-0 flex-1', className),
+    className: cn('relative min-h-0 flex-1', className),
     'data-slot': 'media-lightbox-viewport',
   }
 
@@ -122,7 +122,6 @@ export function LightboxSlides({
     <div
       className={cn(
         'flex h-full w-full',
-        'gap-[var(--a63-media-lightbox-gap,var(--a63-space-4))]',
         // The transform is physical; this flips it for a strip that runs
         // right to left, so the position arithmetic stays in reading order.
         '[--a63-media-lightbox-track-sign:1] rtl:[--a63-media-lightbox-track-sign:-1]'

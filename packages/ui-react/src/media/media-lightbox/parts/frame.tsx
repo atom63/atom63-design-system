@@ -243,25 +243,6 @@ export function LightboxFrame({
       // clips at the viewport — which is the whole screen, and the only
       // boundary a zoom should answer to.
       !isZoomed && 'overflow-hidden',
-      // With the shape known the frame can size itself from the slide, which
-      // is the only definite box in the chain. Without it the frame has to
-      // wait for the photo, and a placeholder inside would be sizing itself
-      // against a box that is sizing itself against the placeholder.
-      //
-      // Both of the slide's axes, via its size container: width follows the
-      // slide, and the ceiling on that width is the width this aspect ratio
-      // would reach at the slide's full height. Whichever runs out first
-      // wins, which is exactly `object-contain`'s rule — but applied to the
-      // frame, so the frame *is* the picture rather than a box the picture is
-      // letterboxed inside. That matters beyond neatness: everything the
-      // frame owns is addressed to its own edges. The morph flies the
-      // thumbnail to them, the corner radius is drawn on them, and the
-      // full-bleed close area begins outside them — so a frame larger than
-      // the photo overshoots the morph, rounds corners nobody can see, and
-      // covers taps meant for the close area with bands that look exactly
-      // like backdrop.
-      slideAspect !== undefined &&
-        'h-auto max-h-[100cqh] w-[100cqw] max-w-[calc(100cqh*var(--a63-lightbox-aspect))]',
       className
     ),
     // Only carried by the active slide, and only when the browser itself owns
@@ -269,6 +250,9 @@ export function LightboxFrame({
     // the browser's snapshot pairing (see `view-transition.ts`'s "name
     // isolation").
     ...(isActive && viewTransition ? { [MORPH_TARGET_ATTRIBUTE]: '' } : {}),
+    // With the shape known the frame sizes itself from the slide (native CSS,
+    // `[data-shaped]`; see media-lightbox.native.css for why).
+    ...(slideAspect !== undefined ? { 'data-shaped': '' } : {}),
     'data-slot': 'media-lightbox-frame',
     style: {
       ...(slideAspect === undefined

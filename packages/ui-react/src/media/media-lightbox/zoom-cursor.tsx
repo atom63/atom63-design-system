@@ -121,7 +121,7 @@ export function MediaLightboxZoomCursor({
           style={{ left: x, top: y }}
           transition={reducedMotion ? { duration: 0 } : ZOOM_CURSOR_FADE}
         >
-          <Plus aria-hidden className="size-5" />
+          <Plus aria-hidden className="a63-MediaLightbox-icon" />
         </motion.div>
       ) : null}
     </AnimatePresence>

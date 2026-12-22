@@ -1,7 +1,8 @@
 /*
  * MediaLightbox's structure: the view-transition morph that carries a tile
- * into the viewer and back, the name isolation it needs, and the zoom cursor's
- * layout. The look of the chrome over the photo (the on-media palette and
+ * into the viewer and back, the name isolation it needs, the zoom cursor's
+ * layout, and the preset's stacking, chrome fade, safe-area insets and the
+ * frame's sizing from its slide. The look of the chrome over the photo (the on-media palette and
  * backplate, the caller's toolbar Buttons, the paging rule, the zoom cursor's
  * surface) is the recipe's (packages/design/components/media-lightbox).
  */
@@ -119,6 +120,135 @@
   transform: translate(-50%, -50%);
   align-items: center;
   justify-content: center;
+}
+
+/* ── The viewer's layers ──────────────────────────────────────────────── */
+
+/* The slides sit over the full-bleed close area; the chrome over the slides. */
+[data-slot='media-lightbox-viewport'] {
+  z-index: var(--z-layer-raised);
+}
+
+/*
+ * The chrome's layer owns one opacity: the auto-hide and the pull-to-dismiss
+ * fades multiplied. Motion writes the open and close fade to the inner layer's
+ * style.opacity, so this one has to be a separate element or it never lands.
+ */
+.a63-MediaLightbox-chrome {
+  z-index: calc(var(--z-layer-raised) * 2);
+  opacity: calc(
+    (1 - var(--a63-media-lightbox-chrome-hidden, 0)) * (1 - var(--a63-media-lightbox-pull, 0))
+  );
+  transition: opacity var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+}
+
+/*
+ * The floating chrome keeps clear of the notch and the rounded corners. Both
+ * sides take the larger side inset, so the inset holds in either direction.
+ */
+.a63-MediaLightbox-chrome-safe {
+  padding-block-start: env(safe-area-inset-top);
+  padding-inline: max(env(safe-area-inset-left), env(safe-area-inset-right));
+}
+
+/* The dock clears the home indicator, never by less than its own inset. */
+.a63-MediaLightbox-dock {
+  padding-block-end: max(var(--a63-spacing-group), env(safe-area-inset-bottom));
+}
+
+/* The dock's column follows the photo's own width cap. */
+.a63-MediaLightbox-dock-inner {
+  max-inline-size: min(92vw, 1400px);
+}
+
+/*
+ * The strip scrolls, so it clips whatever its thumbs draw outside their box.
+ * The padding (cancelled by the negative margin, so the layout keeps its
+ * place) leaves room for the active ring and the focus outline on every side.
+ */
+.a63-MediaLightbox-strip {
+  margin: calc(var(--a63-space-1) * -1);
+  padding: var(--a63-space-1);
+  max-inline-size: calc(100% + var(--a63-space-2));
+}
+
+.a63-MediaLightbox-button,
+.a63-MediaLightbox-capsule-button,
+.a63-MediaLightbox-thumb,
+.a63-MediaLightbox-retry {
+  outline: none;
+}
+
+.a63-MediaLightbox-button,
+.a63-MediaLightbox-capsule-button {
+  transition:
+    background-color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
+    opacity var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+}
+
+.a63-MediaLightbox-button:disabled,
+.a63-MediaLightbox-capsule-button:disabled {
+  pointer-events: none;
+}
+
+/* Opacity alone: a size change beside the photo's dissolve read as a zoom. */
+.a63-MediaLightbox-thumb {
+  transition: opacity var(--a63-control-feedback-duration) var(--a63-motion-ease-emphasized);
+}
+
+/*
+ * Below md the chevrons sit on the picture, so the one with nowhere to go
+ * steps out of the way; from md up it stays, dimmed, as the gallery's edge.
+ */
+@media (width < 48rem) {
+  .a63-MediaLightbox-chevron[data-disabled] {
+    visibility: hidden;
+  }
+}
+
+/* In a right-to-left gallery previous sits on the right: its chevron points there. */
+.a63-MediaLightbox-chevron:dir(rtl) .a63-MediaLightbox-icon {
+  scale: -1 1;
+}
+
+/* A `render` page keeps clear of the chrome's measured insets. */
+.a63-MediaLightbox-render-slide {
+  padding-block: var(--a63-media-lightbox-inset-top, 0px) var(--a63-media-lightbox-inset-bottom, 0px);
+}
+
+/*
+ * With the shape known the frame can size itself from the slide, which
+ * is the only definite box in the chain. Without it the frame has to
+ * wait for the photo, and a placeholder inside would be sizing itself
+ * against a box that is sizing itself against the placeholder.
+ *
+ * Both of the slide's axes, via its size container: width follows the
+ * slide, and the ceiling on that width is the width this aspect ratio
+ * would reach at the slide's full height. Whichever runs out first
+ * wins, which is exactly `object-contain`'s rule — but applied to the
+ * frame, so the frame *is* the picture rather than a box the picture is
+ * letterboxed inside. That matters beyond neatness: everything the
+ * frame owns is addressed to its own edges. The morph flies the
+ * thumbnail to them, the corner radius is drawn on them, and the
+ * full-bleed close area begins outside them — so a frame larger than
+ * the photo overshoots the morph, rounds corners nobody can see, and
+ * covers taps meant for the close area with bands that look exactly
+ * like backdrop.
+ */
+[data-slot='media-lightbox-frame'][data-shaped] {
+  block-size: auto;
+  max-block-size: 100cqh;
+  inline-size: 100cqw;
+  max-inline-size: calc(100cqh * var(--a63-lightbox-aspect, 1));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a63-MediaLightbox-chrome,
+  .a63-MediaLightbox-button,
+  .a63-MediaLightbox-capsule-button,
+  .a63-MediaLightbox-thumb {
+    transition: none;
+  }
 }
 
 /* @recipe: the generated recipe rules go here. */

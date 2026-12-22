@@ -92,6 +92,8 @@ describe('MediaLightbox thumbnail strip focus ring', () => {
     // The strip scrolls (overflow-x: auto), which clips paint outside its
     // padding box: the 2px ring and outline need the room on every side.
     const strip = document.querySelector('[data-slot="media-lightbox-thumbnails"]')
-    expect(strip).toHaveClass('overflow-x-auto', 'p-1', '-m-1')
+    // The strip class pads it by space-1 and cancels that with a negative margin
+    // (media-lightbox.native.css), leaving room for the ring and the outline.
+    expect(strip).toHaveClass('overflow-x-auto', 'a63-MediaLightbox-strip')
   })
 })

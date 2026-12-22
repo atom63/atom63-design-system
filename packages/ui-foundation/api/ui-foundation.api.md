@@ -5526,8 +5526,8 @@ export interface MediaLightboxContract {
 
 // @public (undocumented)
 export const mediaLightboxContract: {
-    slots: readonly ["media-lightbox", "media-lightbox-toolbar", "media-lightbox-actions"];
-    states: readonly ["rest", "hover", "paging"];
+    slots: readonly ["media-lightbox", "media-lightbox-toolbar", "media-lightbox-actions", "media-lightbox-backdrop", "media-lightbox-strip", "media-lightbox-thumbnails", "media-lightbox-error", "media-lightbox-retry"];
+    states: readonly ["rest", "hover", "selected", "focus-visible", "disabled", "paging"];
     visualArchetypes: readonly [];
 };
 
@@ -5535,13 +5535,13 @@ export const mediaLightboxContract: {
 export type MediaLightboxSlot = (typeof mediaLightboxSlots)[number];
 
 // @public (undocumented)
-export const mediaLightboxSlots: readonly ["media-lightbox", "media-lightbox-toolbar", "media-lightbox-actions"];
+export const mediaLightboxSlots: readonly ["media-lightbox", "media-lightbox-toolbar", "media-lightbox-actions", "media-lightbox-backdrop", "media-lightbox-strip", "media-lightbox-thumbnails", "media-lightbox-error", "media-lightbox-retry"];
 
 // @public (undocumented)
 export type MediaLightboxState = (typeof mediaLightboxStates)[number];
 
 // @public (undocumented)
-export const mediaLightboxStates: readonly ["rest", "hover", "paging"];
+export const mediaLightboxStates: readonly ["rest", "hover", "selected", "focus-visible", "disabled", "paging"];
 
 // @public (undocumented)
 export type MediaLightboxVisualArchetype = (typeof mediaLightboxVisualArchetypes)[number];
