@@ -6,11 +6,7 @@
   "usage": {
     "summary": "PageSkeleton is the loading state of a listing page: Skeleton blocks where the header, the filters and the items will be, the items drawn as a list, cards or a grid, announced politely as loading.",
     "when": "Use it as the fallback while a listing page (a list of projects, posts or files) loads; for an MDX page use MdxPageSkeleton, and for one block that loads on its own, a Skeleton.",
-    "related": [
-      "skeleton",
-      "mdx-page-skeleton",
-      "page-layout"
-    ]
+    "related": ["skeleton", "mdx-page-skeleton", "page-layout"]
   },
   "anatomy": {
     "root": {
@@ -123,9 +119,7 @@
     }
   },
   "states": {
-    "precedence": [
-      "rest"
-    ],
+    "precedence": ["rest"],
     "values": {
       "rest": {
         "description": "The content is loading; the shimmer comes from Skeleton.",
@@ -137,15 +131,8 @@
   "behavior": {
     "announce": {
       "description": "It tells assistive technology the content is loading and draws the parts it is asked for.",
-      "states": [
-        "rest"
-      ],
-      "outcomes": [
-        "polite-status",
-        "optional-parts",
-        "item-count",
-        "container-grid"
-      ]
+      "states": ["rest"],
+      "outcomes": ["polite-status", "optional-parts", "item-count", "container-grid"]
     }
   },
   "outcomes": {
@@ -199,12 +186,8 @@
     "maturity": "stable",
     "description": "The loading state of a listing page: Skeleton blocks where the header, the filters and the items will be.",
     "lists": {
-      "states": [
-        "rest"
-      ],
-      "slots": [
-        "page-skeleton"
-      ],
+      "states": ["rest"],
+      "slots": ["page-skeleton"],
       "visualArchetypes": []
     },
     "contract": {
