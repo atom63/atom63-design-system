@@ -200,8 +200,10 @@ return await new Function('figma', 'hash', 'names', figma.root.getSharedPluginDa
 1. `save_file_version`, then upload the carriers to a temporary page with `upload_assets` (its hosts
    need `www.figma.com` and `mcp.figma.com` in the environment's network settings). The image hash
    is the file's SHA-1. Run `install.js` once with `use_figma`.
-2. Run `edits.js` first and read what the person changed. Act on it, or leave it on `Handoff`.
-3. Run `00-drawer.js` and `tokens/00-engine.js`, then `tokens/chunk-NN-sync.js`, the sheets and
+2. Run `00-drawer.js` (it draws nothing), then `edits.js` until its `next` is empty: a call reads for
+   30 seconds and the next one goes on from there. Act on what the person changed, or leave it on
+   `Handoff`.
+3. Run `tokens/00-engine.js`, then `tokens/chunk-NN-sync.js`, the sheets and
    the specs.
 4. Run `render.js` with the hash of each `renders-N.png`, then `index.js` from `scripts.png`, which
    redraws the index and the guide and orders the pages.

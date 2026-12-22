@@ -291,6 +291,20 @@ test('a redraw keeps a board a person edited, and never touches the Handoff page
     edited.map(e => [e.board, e.edits]),
     [[board.name, [tile.name]]]
   )
+  // A file too large for one call: each call reads one board and the next one goes on from there.
+  const stored = figma.root.getSharedPluginData('atom63', 'sheets-drawer')
+  const drawer = new Function(`${stored.slice(stored.indexOf('\n') + 1)}\nreturn a63Sheets`)()
+  const found = []
+  let calls = 0
+  let part
+  do {
+    part = await drawer.runEdits(undefined, -1)
+    found.push(...part.edited.map(e => e.board))
+    calls++
+  } while (part.next && calls < 50)
+  assert.deepEqual(found, [board.name])
+  // Ten looks, the page header and the index.
+  assert.equal(calls, 12)
   const { kept } = await run('radio-01.js')
   assert.equal(kept.length, 1)
   assert.ok(handoff.children.includes(board))

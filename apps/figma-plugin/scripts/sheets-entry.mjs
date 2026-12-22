@@ -429,23 +429,51 @@ async function handoffPage() {
   return page
 }
 
+/** Where the next `runEdits` call goes on, and how long one call may read. */
+const EDITS_NEXT = ['atom63', 'edits-next']
+const EDITS_MS = 30000
+
 /**
  * What a person changed on the generated boards of `pages` (all by default), and what is on the
- * Handoff page. Run it before a token sync or a redraw.
+ * Handoff page. Run it before a token sync or a redraw. Reading every layer of the file takes
+ * minutes, so a call stops after `ms`: call it again while `next` names a board.
  */
-export async function runEdits(pages) {
+export async function runEdits(pages, ms = EDITS_MS) {
+  const start = Date.now()
   const edited = []
+  let from = figma.root.getSharedPluginData(EDITS_NEXT[0], EDITS_NEXT[1])
+  // The board to go on from is gone (a page renamed or removed since): start over.
+  if (from && !figma.root.children.some(p => from.startsWith(`${p.id} `))) from = ''
+  let read = 0
+  let next = ''
   for (const page of figma.root.children) {
     if (page.name === HANDOFF || (pages && !pages.includes(page.name))) continue
+    if (from && !from.startsWith(`${page.id} `)) continue
     if (page.loadAsync) await page.loadAsync()
-    for (const n of page.children) {
-      if (!n.name.startsWith(PREFIX) && !n.name.startsWith(SPEC_PREFIX)) continue
+    const boards = page.children.filter(
+      n => n.name.startsWith(PREFIX) || n.name.startsWith(SPEC_PREFIX)
+    )
+    const at = from ? boards.findIndex(n => from === `${page.id} ${n.id}`) : 0
+    from = ''
+    for (const n of boards.slice(Math.max(0, at))) {
+      if (read && Date.now() - start > ms) {
+        next = `${page.id} ${n.id}`
+        break
+      }
+      read++
       const edits = editsOf(n)
       if (edits.length) edited.push({ page: page.name, board: n.name, id: n.id, edits })
     }
+    if (next) break
   }
+  figma.root.setSharedPluginData(EDITS_NEXT[0], EDITS_NEXT[1], next)
   const page = await handoffPage()
-  return { edited, handoff: page.children.map(n => ({ id: n.id, type: n.type, name: n.name })) }
+  return {
+    edited,
+    read,
+    next,
+    handoff: page.children.map(n => ({ id: n.id, type: n.type, name: n.name })),
+  }
 }
 
 /** Where the next board goes: right of its theme's boards, below the themes drawn before it. */
