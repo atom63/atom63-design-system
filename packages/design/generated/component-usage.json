@@ -538,7 +538,7 @@
   "page-layout": {
     "summary": "The page layout primitives (Page, Container, Section, ReaderLayout and the max-width frames GridChrome shares) set a route's outer padding, its content width and its vertical rhythm.",
     "when": "Use Page once per route, a Container for a centred column of content, a Section for each region of a long page and ReaderLayout for an article with a side column; for a titled group of content inside a page, use a Card or a Frame.",
-    "related": ["page-title", "frame"]
+    "related": ["section-header", "page-title", "frame"]
   },
   "page-title": {
     "summary": "A phone screen's large title with an optional back link, a meta line and trailing actions; it collapses into a compact sticky bar once the large title scrolls away.",
@@ -619,6 +619,11 @@
     "summary": "Search Field provides a clearable search input with shared keyboard and form behavior.",
     "when": "Use it for text filtering and search queries; use Autocomplete when results also select a value.",
     "related": ["input", "autocomplete", "command"]
+  },
+  "section-header": {
+    "summary": "SectionHeader titles a page, a Section or a group: a heading and an optional line of description, from a display hero down to an uppercase label.",
+    "when": "Use it at the top of a page or a Section, with the Section's aria-labelledby pointing at its titleId; for the title of a card or a panel, use the component's own header.",
+    "related": ["page-layout", "page-title"]
   },
   "segmented-control": {
     "summary": "Segmented Control presents one active value on a shared track with a moving indicator.",

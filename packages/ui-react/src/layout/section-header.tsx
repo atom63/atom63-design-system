@@ -1,11 +1,15 @@
 import type { ReactNode } from 'react'
 import { cn } from '../lib/cn'
 
-/** Typography for index-style page heroes (projects, resources, …). */
-export const pageIndexHeroTitleClassName =
-  'text-balance font-secondary text-4xl tracking-tight md:text-6xl'
+/**
+ * Class hooks for index-style page heroes (projects, resources, …): pass them as
+ * `titleClassName` and `descriptionClassName`. The section-header recipe sets the
+ * hero title in the display font at the 4xl step (6xl from md) and the
+ * description at the lg step.
+ */
+export const pageIndexHeroTitleClassName = 'a63-PageIndexHero-title'
 
-export const pageIndexHeroDescriptionClassName = 'text-lg'
+export const pageIndexHeroDescriptionClassName = 'a63-PageIndexHero-description'
 
 export type SectionHeaderLevel = 1 | 2 | 3 | 4 | 5 | 6
 export type SectionHeaderVariant =
@@ -48,11 +52,13 @@ const headingTags: Record<SectionHeaderLevel, 'h1' | 'h2' | 'h3' | 'h4' | 'h5' |
   6: 'h6',
 } as const
 
-type SectionHeaderVariantConfig = {
-  DescTag: 'p'
-  defaultLevel?: SectionHeaderLevel
-  descClass: string
-  titleClass: string
+const defaultLevels: Record<SectionHeaderVariant, SectionHeaderLevel | undefined> = {
+  display: 1,
+  primary: 1,
+  secondary: 2,
+  muted: 3,
+  subtle: 4,
+  label: undefined,
 }
 
 export function SectionHeader({
@@ -66,78 +72,32 @@ export function SectionHeader({
   variant = 'primary',
   align: alignProp = 'start',
 }: SectionHeaderProps) {
-  const variantConfig = {
-    display: {
-      DescTag: 'p' as const,
-      titleClass:
-        'max-w-3xl text-balance font-heading font-semibold text-5xl leading-none md:text-6xl',
-      descClass:
-        'mt-4 max-w-2xl text-balance text-lg text-muted-foreground leading-relaxed md:text-xl',
-      defaultLevel: 1,
-    },
-    primary: {
-      DescTag: 'p' as const,
-      titleClass: 'max-w-2xl text-balance font-heading font-semibold text-3xl leading-tight',
-      descClass: 'mt-2 max-w-2xl text-balance text-muted-foreground text-base leading-7',
-      defaultLevel: 1,
-    },
-    secondary: {
-      DescTag: 'p' as const,
-      titleClass: 'max-w-2xl text-balance font-heading font-semibold text-2xl leading-tight',
-      descClass: 'mt-2 max-w-xl text-balance text-muted-foreground text-sm leading-6',
-      defaultLevel: 2,
-    },
-    muted: {
-      DescTag: 'p' as const,
-      titleClass: 'max-w-xl text-balance font-heading font-medium text-lg leading-snug',
-      descClass: 'mt-1.5 max-w-lg text-balance text-muted-foreground text-sm leading-6',
-      defaultLevel: 3,
-    },
-    subtle: {
-      DescTag: 'p' as const,
-      titleClass: 'max-w-lg text-balance font-medium text-base leading-snug text-foreground',
-      descClass: 'mt-1 max-w-md text-balance text-muted-foreground text-sm leading-5',
-      defaultLevel: 4,
-    },
-    label: {
-      DescTag: 'p' as const,
-      // Letter-spacing pulls CJK glyphs apart, so those languages keep normal tracking.
-      titleClass:
-        'font-medium text-muted-foreground text-xs uppercase tracking-[0.16em] [&:lang(ja)]:tracking-normal [&:lang(ko)]:tracking-normal [&:lang(zh)]:tracking-normal',
-      descClass: 'mt-1 max-w-md text-balance text-muted-foreground text-sm leading-5',
-      defaultLevel: undefined,
-    },
-  } satisfies Record<SectionHeaderVariant, SectionHeaderVariantConfig>
-
-  const { DescTag, titleClass, descClass, defaultLevel } = variantConfig[variant]
-  const titleLevel = level ?? defaultLevel
+  const titleLevel = level ?? defaultLevels[variant]
   const TitleTag = titleLevel ? headingTags[titleLevel] : 'p'
-
   const align = alignProp === 'left' ? 'start' : alignProp === 'right' ? 'end' : alignProp
-  const alignClasses = {
-    center: 'mx-auto text-center',
-    end: 'ms-auto text-end',
-    start: '',
-  }
 
   return (
+    // The section-header recipe sets the type, measure and alignment by variant and align (section-header.css).
     <div
-      className={cn(
-        // An unbroken token (a URL, a long compound) wraps instead of overflowing a phone.
-        '[overflow-wrap:anywhere]',
-        align === 'center' && 'text-center',
-        align === 'end' && 'text-end',
-        className
-      )}
+      className={cn('a63-SectionHeader', className)}
+      data-align={align}
       data-slot="section-header"
+      data-variant={variant}
     >
-      <TitleTag className={cn(titleClass, alignClasses[align], titleClassName)} id={titleId}>
+      <TitleTag
+        className={cn('a63-SectionHeader-title', titleClassName)}
+        data-slot="section-header-title"
+        id={titleId}
+      >
         {title}
       </TitleTag>
       {description ? (
-        <DescTag className={cn(descClass, alignClasses[align], descriptionClassName)}>
+        <p
+          className={cn('a63-SectionHeader-description', descriptionClassName)}
+          data-slot="section-header-description"
+        >
           {description}
-        </DescTag>
+        </p>
       ) : null}
     </div>
   )

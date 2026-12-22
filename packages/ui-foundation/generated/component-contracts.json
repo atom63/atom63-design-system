@@ -3612,6 +3612,24 @@
         }
       }
     },
+    "section-header": {
+      "source": "packages/ui-foundation/contracts/components/section-header.json",
+      "exportName": "sectionHeaderContract",
+      "maturity": "stable",
+      "description": "SectionHeader: a title and an optional description in six typographic variants, aligned to the start, the centre or the end.",
+      "axes": [
+        {
+          "name": "variants",
+          "values": ["display", "primary", "secondary", "muted", "subtle", "label"],
+          "default": "primary"
+        },
+        { "name": "aligns", "values": ["start", "center", "end"], "default": "start" }
+      ],
+      "slots": ["section-header", "section-header-title", "section-header-description"],
+      "states": [],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
     "segmented-control": {
       "source": "packages/ui-foundation/contracts/components/segmented-control.json",
       "exportName": "segmentedControlContract",

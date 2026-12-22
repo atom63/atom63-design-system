@@ -107,6 +107,7 @@
             "step-end",
             "ease-out",
             "start",
+            "end",
             "padding-box",
             "border-box",
             "grab",

@@ -1,0 +1,104 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "section-header",
+  "intent": "Title a page or a region of it: a heading at a level the page needs, an optional description below, set in one of six typographic steps.",
+  "usage": {
+    "summary": "SectionHeader titles a page, a Section or a group: a heading and an optional line of description, from a display hero down to an uppercase label.",
+    "when": "Use it at the top of a page or a Section, with the Section's aria-labelledby pointing at its titleId; for the title of a card or a panel, use the component's own header.",
+    "related": ["page-layout", "page-title"]
+  },
+  "anatomy": {
+    "root": {
+      "role": "The header block; it wraps an unbroken token instead of overflowing.",
+      "presence": "always"
+    },
+    "title": {
+      "role": "The title: a heading at the variant's level (or the one asked), a paragraph for a label.",
+      "presence": "always"
+    },
+    "title-cjk": {
+      "role": "A label title in Japanese, Korean or Chinese, which keeps normal tracking.",
+      "presence": "optional"
+    },
+    "description": {
+      "role": "The description under the title.",
+      "presence": "optional"
+    },
+    "hero-title": {
+      "role": "An index-page hero title (pageIndexHeroTitleClassName): the display font at a larger step.",
+      "presence": "optional"
+    },
+    "hero-description": {
+      "role": "An index-page hero description (pageIndexHeroDescriptionClassName).",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["rest"],
+    "values": {
+      "rest": {
+        "description": "The header at rest.",
+        "drawn": "base",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "show": {
+      "description": "It sets its title and description in the variant's step and aligns them.",
+      "states": ["rest"],
+      "outcomes": ["heading-level", "variant-align"]
+    }
+  },
+  "outcomes": {
+    "heading-level": {
+      "kind": "shared",
+      "description": "The title is a heading at the variant's level unless another level is asked; a label title is a paragraph.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/layout/section-header.test.tsx",
+          "name": "renders the title at the variant heading level unless another is asked"
+        }
+      ]
+    },
+    "variant-align": {
+      "kind": "shared",
+      "description": "The header marks its variant and its alignment for the recipe; left and right map to start and end.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/layout/section-header.test.tsx",
+          "name": "marks its variant and alignment, mapping left and right to start and end"
+        }
+      ]
+    }
+  },
+  "motion": "none",
+  "contract": {
+    "maturity": "stable",
+    "description": "SectionHeader: a title and an optional description in six typographic variants, aligned to the start, the centre or the end.",
+    "lists": {
+      "variants": ["display", "primary", "secondary", "muted", "subtle", "label"],
+      "aligns": ["start", "center", "end"],
+      "slots": ["section-header", "section-header-title", "section-header-description"],
+      "visualArchetypes": []
+    },
+    "contract": {
+      "defaultVariant": "primary",
+      "defaultAlign": "start",
+      "variants": {
+        "$ref": "#/lists/variants"
+      },
+      "aligns": {
+        "$ref": "#/lists/aligns"
+      },
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
+    }
+  }
+}

@@ -3771,6 +3771,31 @@
         }
       }
     },
+    "section-header": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/section-header.browser.test.ts › SectionHeader golden cells match Chromium"
+        },
+        "outcomes": {
+          "heading-level": "tested",
+          "variant-align": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing"
+        },
+        "outcomes": {
+          "heading-level": "untested",
+          "variant-align": "untested"
+        }
+      }
+    },
     "segmented-control": {
       "react": {
         "role": "product",

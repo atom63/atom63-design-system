@@ -43,7 +43,7 @@ const walk = (dir: string): void => {
     }
   }
 }
-for (const pkg of ['mdx', 'widgets', 'inform']) walk(join(packagesDir, pkg, 'src'))
+for (const pkg of ['ui-react', 'mdx', 'widgets', 'inform']) walk(join(packagesDir, pkg, 'src'))
 
 /** The component's source: ui-react's components/<slug>/<slug>.tsx, or the module its binding names elsewhere. */
 const sourceOf = (slug: string): string => {

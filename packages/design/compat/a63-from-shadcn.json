@@ -607,7 +607,8 @@
             "--a63-space-1_5": "0.375rem",
             "--a63-space-2_5": "0.625rem",
             "--a63-space-3_5": "0.875rem",
-            "--a63-font-app": "inherit"
+            "--a63-font-app": "inherit",
+            "--a63-font-display": "var(--a63-font-app)"
           }
         },
         {

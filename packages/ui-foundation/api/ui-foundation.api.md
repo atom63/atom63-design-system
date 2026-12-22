@@ -7129,6 +7129,56 @@ export type SearchFieldVisualArchetype = (typeof searchFieldVisualArchetypes)[nu
 export const searchFieldVisualArchetypes: readonly ["field", "action"];
 
 // @public (undocumented)
+export type SectionHeaderAlign = (typeof sectionHeaderAligns)[number];
+
+// @public (undocumented)
+export const sectionHeaderAligns: readonly ["start", "center", "end"];
+
+// @public (undocumented)
+export interface SectionHeaderContract {
+    // (undocumented)
+    aligns: readonly SectionHeaderAlign[];
+    // (undocumented)
+    defaultAlign: SectionHeaderAlign;
+    // (undocumented)
+    defaultVariant: SectionHeaderVariant;
+    // (undocumented)
+    slots: readonly SectionHeaderSlot[];
+    // (undocumented)
+    variants: readonly SectionHeaderVariant[];
+    // (undocumented)
+    visualArchetypes: readonly SectionHeaderVisualArchetype[];
+}
+
+// @public (undocumented)
+export const sectionHeaderContract: {
+    defaultVariant: "primary";
+    defaultAlign: "start";
+    variants: readonly ["display", "primary", "secondary", "muted", "subtle", "label"];
+    aligns: readonly ["start", "center", "end"];
+    slots: readonly ["section-header", "section-header-title", "section-header-description"];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export type SectionHeaderSlot = (typeof sectionHeaderSlots)[number];
+
+// @public (undocumented)
+export const sectionHeaderSlots: readonly ["section-header", "section-header-title", "section-header-description"];
+
+// @public (undocumented)
+export type SectionHeaderVariant = (typeof sectionHeaderVariants)[number];
+
+// @public (undocumented)
+export const sectionHeaderVariants: readonly ["display", "primary", "secondary", "muted", "subtle", "label"];
+
+// @public (undocumented)
+export type SectionHeaderVisualArchetype = (typeof sectionHeaderVisualArchetypes)[number];
+
+// @public (undocumented)
+export const sectionHeaderVisualArchetypes: readonly [];
+
+// @public (undocumented)
 export interface SegmentedControlContract {
     // (undocumented)
     defaultSize: SegmentedControlSize;

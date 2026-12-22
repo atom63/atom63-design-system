@@ -566,6 +566,10 @@
         "page-layout": {
           "file": "packages/styles/src/recipe-cells/page-layout.browser.test.ts",
           "name": "PageLayout golden cells match Chromium"
+        },
+        "section-header": {
+          "file": "packages/styles/src/recipe-cells/section-header.browser.test.ts",
+          "name": "SectionHeader golden cells match Chromium"
         }
       },
       "transitions": {
