@@ -12,7 +12,8 @@ rules block.
 | --- | --- |
 | Skills audit applied: Claude Code loads 106 skill descriptions (about 6.3k tokens), down from 128 (about 9.2k) | atom63/harness #79 |
 | Global AGENTS.md 4.2k to 2.4k tokens; storage rules moved into a `mini-storage` skill; `skills-lint` errors above 3,000 | atom63/harness #79 |
-| The generated rules block names the check instead of the reason for the 8 rules `check:craft` enforces (this AGENTS.md about 5.9k to 5.1k tokens) | this pull request |
+| The generated rules block names the check instead of the reason for the 8 rules `check:craft` enforces (this AGENTS.md about 5.9k to 5.1k tokens) | #938 |
+| Follow-up from an independent review: rules a check covers only in part (`partial`) keep their reason, the docs variant keeps every reason, and checks are named for where a project runs them | this pull request |
 
 ## Gotchas worth keeping
 
@@ -23,6 +24,15 @@ rules block.
 - Most of this AGENTS.md is the hand-written "How to work here" (about 2.2k tokens), not the generated rules. The
   rules block keeps the reasons for its judgement rules, so cutting it saved less than estimated (about 0.8k, not 1.2k
   to 1.5k).
+
+## Review follow-up (2026-12-22)
+
+An independent review of #938 and harness #79 found that the category palette and fluid layout rules are only
+partly checked (a `raw-color` or `grid-columns` pass says nothing about container queries or choosing the palette),
+so dropping their reasons lost guidance; and that the docs variant named `check:craft`, which consumer projects
+don't run, while having no `atom63 rules` to give the reasons back. YZ accepted the suggested fixes ("听你的建议").
+The slimming of the global AGENTS.md in harness #79 had also deleted about ten clauses outright; they were restored
+before it merged.
 
 ## Open
 
