@@ -48,18 +48,20 @@ const list = items =>
  */
 export function agentsSection({ variant = 'cli' } = {}) {
   // This section is loaded into every agent session of every project that
-  // embeds it, so it carries only what an agent acts on. A rule a check
-  // enforces drops its reason: the check's message says what is wrong when it
-  // fires. Judgement rules keep theirs. `atom63 rules` prints every rule with
-  // its reason and how it is enforced.
-  const ruleLines = rules.map(
-    (rule, position) =>
-      `${position + 1}. ${rule.rule}${
-        rule.check
-          ? ` \`check:craft\`: ${list([rule.check].flat().map(check => `\`${check}\``))}.`
-          : ` ${rule.why}`
-      }`
-  )
+  // embeds it, so it carries only what an agent acts on. With the CLI, a rule
+  // the craft rules fully enforce drops its reason: the check says what is
+  // wrong when it fires, and `atom63 rules` prints every reason. A rule they
+  // check only in part (`partial`) keeps it. Without the CLI there is no
+  // `atom63 rules`, so every rule keeps its reason.
+  const where =
+    variant === 'docs' ? 'the craft rules in `@atom63/eslint-plugin`' : 'the craft rules'
+  const ruleLines = rules.map((rule, position) => {
+    const checks = rule.check
+      ? ` Checked by ${where}: ${list([rule.check].flat().map(check => `\`${check}\``))}.`
+      : ''
+    const why = !rule.check || rule.partial || variant === 'docs' ? ` ${rule.why}` : ''
+    return `${position + 1}. ${rule.rule}${why}${checks}`
+  })
   return [
     '## Building UI with Atom63',
     '',
