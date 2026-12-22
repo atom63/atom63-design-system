@@ -59,6 +59,12 @@
   /* The mix scale: how much of a colour a mix takes, named by purpose (the foundation's
    values; tone wash and ink wash rise in .dark below). */
   --a63-mix-edge-faint: 20%;
+  --a63-mix-grid-guide: 24%;
+  --a63-mix-grid-guide-quiet: 16%;
+  --a63-mix-grid-line: 50%;
+  --a63-mix-grid-line-quiet: 34%;
+  --a63-mix-grid-mark: 58%;
+  --a63-mix-grid-mark-quiet: 42%;
   --a63-mix-edge-soft: 60%;
   --a63-mix-fill-quiet: 50%;
   --a63-mix-focus-edge: 60%;

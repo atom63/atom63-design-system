@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/recipe.schema.json",
   "component": "page-layout",
-  "description": "How the page layout primitives pad, centre and space a page: Page pads its main region eight units from the top; a Container spaces its children by its gap and pads by the page gutter; the max-width frames run from 36rem to 88rem; a Section pads above and below by its spacing preset, growing at the sm and md viewports, and is flush at the top unless asked; ReaderLayout centres a reading column with an aside. The web renderer prints it as the rules of page-layout.css; page-layout.native.css holds Page's bottom and side padding, which add the safe-area insets; flex direction, centring and the grid rails' border styles stay in the components' utilities.",
+  "description": "How the page layout primitives pad, centre and space a page: Page pads its main region eight units from the top; a Container spaces its children by its gap and pads by the page gutter; the max-width frames run from 36rem to 88rem; a Section pads above and below by its spacing preset, growing at the sm and md viewports, and is flush at the top unless asked; ReaderLayout centres a reading column with an aside. The web renderer prints it as the rules of page-layout.css; page-layout.native.css holds Page's bottom and side padding, which add the safe-area insets; flex direction and centring stay in the components' utilities, and a grid Container's rails come from the grid-chrome recipe.",
   "axes": ["gap", "padding", "spacing", "top", "sectionGap"],
   "axisDefaults": {
     "gap": "8",
@@ -209,19 +209,6 @@
       },
       "properties": {
         "padding": 0
-      }
-    },
-    {
-      "description": "Container in the grid chrome: its side rails in the grid line colour.",
-      "part": "container-grid",
-      "when": {},
-      "properties": {
-        "border-color": {
-          "var": "--a63-grid-line-color",
-          "fallback": {
-            "var": "--a63-border-subtle"
-          }
-        }
       }
     },
     {

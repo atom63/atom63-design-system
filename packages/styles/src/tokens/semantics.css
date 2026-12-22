@@ -51,6 +51,18 @@
     --a63-mix-focus-soft: 50%;
     /* Focus edge: how much of the accent a focused field's border takes over its input border. Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-focus-edge), <base>). */
     --a63-mix-focus-edge: 60%;
+    /* Grid line: the neutral tone's page rails and section rules of GridChrome, a subtle border thinned so the frame recedes behind content. Mix it as the first stop's weight: color-mix(in oklab, var(--a63-border-subtle) var(--a63-mix-grid-line), transparent). */
+    --a63-mix-grid-line: 50%;
+    /* Grid guide: the neutral tone's inner column guides of GridChrome, fainter than its rails and rules. Mix it as the first stop's weight: color-mix(in oklab, var(--a63-border-subtle) var(--a63-mix-grid-guide), transparent). */
+    --a63-mix-grid-guide: 24%;
+    /* Grid mark: the neutral tone's crosshair marks where a GridChrome rule meets a rail, a step stronger than the line they sit on. Mix it as the first stop's weight: color-mix(in oklab, var(--a63-border-subtle) var(--a63-mix-grid-mark), transparent). */
+    --a63-mix-grid-mark: 58%;
+    /* Grid line quiet: the subtle tone's GridChrome rails and rules. Mix it as the first stop's weight: color-mix(in oklab, var(--a63-border-subtle) var(--a63-mix-grid-line-quiet), transparent). */
+    --a63-mix-grid-line-quiet: 34%;
+    /* Grid guide quiet: the subtle tone's GridChrome column guides. Mix it as the first stop's weight: color-mix(in oklab, var(--a63-border-subtle) var(--a63-mix-grid-guide-quiet), transparent). */
+    --a63-mix-grid-guide-quiet: 16%;
+    /* Grid mark quiet: the subtle tone's GridChrome crosshair marks. Mix it as the first stop's weight: color-mix(in oklab, var(--a63-border-subtle) var(--a63-mix-grid-mark-quiet), transparent). */
+    --a63-mix-grid-mark-quiet: 42%;
     /* Ink soft: text or an icon one step quieter than its colour, such as a caption or a meta line. Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-ink-soft), <base>). */
     --a63-mix-ink-soft: 70%;
     /* Ink faint: a text colour used as a quiet mark, such as a scroll thumb, a pagination dot or a strikethrough. Mix it as the first stop's weight: color-mix(in oklab, <colour> var(--a63-mix-ink-faint), <base>). */

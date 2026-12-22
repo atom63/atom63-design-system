@@ -3566,6 +3566,56 @@ export function getA11yPattern(id: A11yPatternId): A11yPatternContract;
 export function getCrossRendererContract<Id extends CrossRendererContractId>(id: Id): CrossRendererContractById<Id>;
 
 // @public (undocumented)
+export interface GridChromeContract {
+    // (undocumented)
+    defaultLineStyle: GridChromeLineStyle;
+    // (undocumented)
+    defaultTone: GridChromeTone;
+    // (undocumented)
+    lineStyles: readonly GridChromeLineStyle[];
+    // (undocumented)
+    slots: readonly GridChromeSlot[];
+    // (undocumented)
+    tones: readonly GridChromeTone[];
+    // (undocumented)
+    visualArchetypes: readonly GridChromeVisualArchetype[];
+}
+
+// @public (undocumented)
+export const gridChromeContract: {
+    defaultTone: "neutral";
+    defaultLineStyle: "dashed";
+    tones: readonly ["subtle", "neutral", "strong"];
+    lineStyles: readonly ["dashed", "solid"];
+    slots: readonly ["grid-chrome", "grid-chrome-rails-root", "grid-chrome-rails", "grid-rule", "grid-rule-line", "grid-rule-crosshairs", "grid-crosshair", "grid-guides", "grid-guide"];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export type GridChromeLineStyle = (typeof gridChromeLineStyles)[number];
+
+// @public (undocumented)
+export const gridChromeLineStyles: readonly ["dashed", "solid"];
+
+// @public (undocumented)
+export type GridChromeSlot = (typeof gridChromeSlots)[number];
+
+// @public (undocumented)
+export const gridChromeSlots: readonly ["grid-chrome", "grid-chrome-rails-root", "grid-chrome-rails", "grid-rule", "grid-rule-line", "grid-rule-crosshairs", "grid-crosshair", "grid-guides", "grid-guide"];
+
+// @public (undocumented)
+export type GridChromeTone = (typeof gridChromeTones)[number];
+
+// @public (undocumented)
+export const gridChromeTones: readonly ["subtle", "neutral", "strong"];
+
+// @public (undocumented)
+export type GridChromeVisualArchetype = (typeof gridChromeVisualArchetypes)[number];
+
+// @public (undocumented)
+export const gridChromeVisualArchetypes: readonly [];
+
+// @public (undocumented)
 export interface HoverCardContract {
     // (undocumented)
     slots: readonly HoverCardSlot[];

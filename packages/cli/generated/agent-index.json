@@ -299,6 +299,11 @@
      "frameVisualArchetypes",
      "getA11yPattern",
      "getCrossRendererContract",
+     "gridChromeContract",
+     "gridChromeLineStyles",
+     "gridChromeSlots",
+     "gridChromeTones",
+     "gridChromeVisualArchetypes",
      "hoverCardContract",
      "hoverCardSlots",
      "hoverCardStates",
@@ -21400,6 +21405,84 @@
     {
      "scope": ":root",
      "value": "50%"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-mix-grid-guide",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "24%"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-mix-grid-guide-quiet",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "16%"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-mix-grid-line",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "50%"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-mix-grid-line-quiet",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "34%"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-mix-grid-mark",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "58%"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-mix-grid-mark-quiet",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "42%"
     }
    ]
   },

@@ -66,6 +66,24 @@
             "--a63-mix-edge-faint": {
               "from": "foundation"
             },
+            "--a63-mix-grid-guide": {
+              "from": "foundation"
+            },
+            "--a63-mix-grid-guide-quiet": {
+              "from": "foundation"
+            },
+            "--a63-mix-grid-line": {
+              "from": "foundation"
+            },
+            "--a63-mix-grid-line-quiet": {
+              "from": "foundation"
+            },
+            "--a63-mix-grid-mark": {
+              "from": "foundation"
+            },
+            "--a63-mix-grid-mark-quiet": {
+              "from": "foundation"
+            },
             "--a63-mix-edge-soft": {
               "from": "foundation"
             },

@@ -3,12 +3,7 @@
 import { type ComponentPropsWithoutRef, createContext, type ReactNode, useContext } from 'react'
 import { cn } from '../../lib/cn'
 import { containerFrameClassName, type ContainerMaxWidth } from '../max-width'
-import {
-  gridChromeStyle,
-  type GridChromeLineStyle,
-  type GridChromeStyle,
-  type GridChromeTone,
-} from './style'
+import type { GridChromeLineStyle, GridChromeStyle, GridChromeTone } from './style'
 
 export interface GridChromeContextValue {
   crosshairs: boolean
@@ -45,9 +40,10 @@ export interface GridChromeProps extends Omit<ComponentPropsWithoutRef<'div'>, '
   lineStyle?: GridChromeLineStyle
   maxWidth?: ContainerMaxWidth
   /**
-   * Central color preset for rails, rules, guides, and crosshairs.
-   * Override individual values with CSS variables on `style`.
-   * @default 'default'
+   * Central color preset for rails, rules, guides, and crosshairs, drawn by the
+   * grid-chrome recipe. Override individual values with the `GRID_CHROME_VARS`
+   * CSS variables on `style`.
+   * @default 'neutral'
    */
   tone?: GridChromeTone
   style?: GridChromeStyle
@@ -68,43 +64,33 @@ export function GridChrome({
   lineStyle = 'dashed',
   maxWidth = 'default',
   style,
-  tone = 'default',
+  tone = 'neutral',
   ...props
 }: GridChromeProps) {
   return (
     <GridChromeContext.Provider value={{ crosshairs, fixedRails, lineStyle, maxWidth }}>
       <div
-        className={cn('relative isolate flex min-h-svh flex-col', className)}
+        className={cn('a63-GridChrome', className)}
+        data-line-style={lineStyle}
         data-slot="grid-chrome"
-        style={gridChromeStyle({ lineStyle, style, tone })}
+        data-tone={tone === 'default' ? 'neutral' : tone}
+        style={style}
         {...props}
       >
         {fixedRails ? (
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 z-[60]"
-            data-slot="grid-chrome-rails-root"
-          >
+          <div aria-hidden className="a63-GridChrome-rails-root" data-slot="grid-chrome-rails-root">
             {/*
-              z-60 sits above sticky header (z-50) so backdrop-blur never frosts
-              the hairlines. Width is constrained here (not sticky-on-self) so
-              max-w + mx-auto stay aligned with the scrollport.
+              The rails sit above a sticky header so its backdrop blur never frosts the hairlines.
+              Width is constrained here (not sticky-on-self) so the max-width frame stays aligned
+              with the scrollport.
             */}
             <div
-              className={cn(
-                'h-full min-h-svh border-y-0 border-[color:var(--a63-grid-line-color)]',
-                lineStyle === 'solid' ? 'border-solid' : 'border-dashed',
-                containerFrameClassName(maxWidth)
-              )}
+              className={cn('a63-GridChrome-rails', containerFrameClassName(maxWidth))}
               data-slot="grid-chrome-rails"
-              style={{
-                borderLeftWidth: 'var(--a63-grid-hairline-width)',
-                borderRightWidth: 'var(--a63-grid-hairline-width)',
-              }}
             />
           </div>
         ) : null}
-        <div className="relative z-1 flex min-h-svh flex-1 flex-col">{children}</div>
+        <div className="a63-GridChrome-content">{children}</div>
       </div>
     </GridChromeContext.Provider>
   )

@@ -7,67 +7,80 @@ import { GridGuides } from './guides'
 import { GridRule } from './rule'
 import { GRID_CHROME_VARS } from './style'
 
-describe('GridChrome styling contract', () => {
-  it('emits shared grid CSS variables from the chrome root', () => {
+describe('GridChrome', () => {
+  it('marks its tone and line style and keeps the caller overrides', () => {
     const { container } = render(
       <GridChrome
+        lineStyle="solid"
         style={{
           [GRID_CHROME_VARS.lineColor]: 'red',
           [GRID_CHROME_VARS.guideColor]: 'blue',
           [GRID_CHROME_VARS.crosshairColor]: 'green',
         }}
+        tone="strong"
       >
+        <GridRule />
+      </GridChrome>
+    )
+
+    const chrome = container.querySelector<HTMLElement>('[data-slot="grid-chrome"]')
+    expect(chrome).toHaveAttribute('data-tone', 'strong')
+    expect(chrome).toHaveAttribute('data-line-style', 'solid')
+    expect(chrome?.style.getPropertyValue(GRID_CHROME_VARS.lineColor)).toBe('red')
+    expect(chrome?.style.getPropertyValue(GRID_CHROME_VARS.guideColor)).toBe('blue')
+    expect(chrome?.style.getPropertyValue(GRID_CHROME_VARS.crosshairColor)).toBe('green')
+    // The recipe draws the tone: no colour is written inline.
+    expect(
+      render(<GridChrome>{null}</GridChrome>).container.firstElementChild?.getAttribute('style')
+    ).toBeNull()
+  })
+
+  it('hides the rails, rules and guides from assistive technology', () => {
+    const { container } = render(
+      <GridChrome>
         <GridRule />
         <GridGuides />
       </GridChrome>
     )
 
-    const chrome = container.querySelector('[data-slot="grid-chrome"]') as HTMLElement
-    expect(chrome.style.getPropertyValue(GRID_CHROME_VARS.lineColor)).toBe('red')
-    expect(chrome.style.getPropertyValue(GRID_CHROME_VARS.guideColor)).toBe('blue')
-    expect(chrome.style.getPropertyValue(GRID_CHROME_VARS.crosshairColor)).toBe('green')
-    expect(chrome.style.getPropertyValue(GRID_CHROME_VARS.hairlineWidth)).toBe('1px')
-    expect(chrome.style.getPropertyValue(GRID_CHROME_VARS.lineStyle)).toBe('dashed')
+    for (const slot of ['grid-chrome-rails-root', 'grid-rule', 'grid-guides']) {
+      expect(container.querySelector(`[data-slot="${slot}"]`)).toHaveAttribute(
+        'aria-hidden',
+        'true'
+      )
+    }
   })
 
-  it('uses shared variables for rails, rules, guides, crosshairs, and container rails', () => {
+  it('places guides and crosshairs by logical sides', () => {
     const { container } = render(
-      <GridChrome fixedRails={false}>
-        <Container chrome="grid">
-          <GridRule />
-          <GridGuides />
-        </Container>
+      <GridChrome>
+        <GridRule />
+        <GridGuides columns={4} />
       </GridChrome>
     )
 
-    // A grid Container's rails take the line colour from the page-layout recipe.
-    expect(container.querySelector('[data-slot="container"]')).toHaveAttribute(
-      'data-chrome',
-      'grid'
-    )
-    expect(container.querySelector('[data-slot="grid-rule-line"]')?.className).toContain(
-      'border-[color:var(--a63-grid-line-color'
-    )
-    expect(container.querySelector('[data-slot="grid-guide"]')?.className).toContain(
-      'border-[color:var(--a63-grid-guide-color'
-    )
-    expect(container.querySelector('[data-slot="container"]')?.className).toContain('border-dashed')
-    expect(container.querySelector('[data-slot="grid-rule-line"]')?.className).toContain(
-      'border-dashed'
-    )
-    expect(container.querySelector('[data-slot="grid-guide"]')?.className).toContain(
-      'border-dashed'
-    )
-    // Logical widths, so the rails follow the writing direction.
-    const rails = container.querySelector<HTMLElement>('[data-slot="container"]')?.style
-    expect(rails?.borderInlineStartWidth).toBe('var(--a63-grid-hairline-width, 1px)')
-    expect(rails?.borderInlineEndWidth).toBe('var(--a63-grid-hairline-width, 1px)')
-    expect(rails?.borderLeftWidth).toBe('')
-    expect(container.querySelector('[data-slot="grid-rule"]')?.getAttribute('style')).toContain(
-      'var(--a63-grid-hairline-width'
-    )
-    expect(
-      container.querySelector('[data-slot="grid-rule-crosshairs"] svg')?.getAttribute('class')
-    ).toContain('text-[color:var(--a63-grid-crosshair-color')
+    const guides = [...container.querySelectorAll<HTMLElement>('[data-slot="grid-guide"]')]
+    expect(guides.map(guide => guide.style.getPropertyValue('--grid-guide-at'))).toEqual([
+      '25%',
+      '50%',
+      '75%',
+    ])
+    expect(guides.every(guide => guide.style.left === '')).toBe(true)
+    const marks = container.querySelectorAll('[data-slot="grid-rule-crosshairs"] svg')
+    expect(marks[0]).toHaveClass('a63-GridRule-crosshair-start')
+    expect(marks[1]).toHaveClass('a63-GridRule-crosshair-end')
+    expect(marks[0]?.getAttribute('style')).toBeNull()
+  })
+
+  it('draws container rails only when the chrome has none', () => {
+    const rails = (fixedRails: boolean) =>
+      render(
+        <GridChrome fixedRails={fixedRails}>
+          <Container chrome="grid">{null}</Container>
+        </GridChrome>
+      ).container.querySelector('[data-slot="container"]')
+
+    expect(rails(false)).toHaveAttribute('data-chrome', 'grid')
+    expect(rails(true)).not.toHaveAttribute('data-chrome')
   })
 })

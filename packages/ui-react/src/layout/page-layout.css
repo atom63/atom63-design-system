@@ -69,11 +69,6 @@
   padding: 0;
 }
 
-/* Container in the grid chrome: its side rails in the grid line colour. */
-.a63-Container[data-chrome='grid'] {
-  border-color: var(--a63-grid-line-color, var(--a63-border-subtle));
-}
-
 /* The fluid frame: at most 100% wide. */
 .a63-MaxWidth-fluid {
   max-inline-size: 100%;

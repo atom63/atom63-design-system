@@ -30,7 +30,7 @@ const meta = {
     },
     tone: {
       control: 'inline-radio',
-      options: ['subtle', 'default', 'strong'],
+      options: ['subtle', 'neutral', 'strong'],
     },
   },
   args: {
@@ -38,7 +38,7 @@ const meta = {
     fixedRails: true,
     crosshairs: true,
     lineStyle: 'dashed',
-    tone: 'default',
+    tone: 'neutral',
     // Required prop; every story renders its own content.
     children: null,
   },

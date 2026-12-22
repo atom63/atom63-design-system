@@ -2119,6 +2119,30 @@
       "tokenSlots": [],
       "visualArchetypes": ["surface"]
     },
+    "grid-chrome": {
+      "source": "packages/ui-foundation/contracts/components/grid-chrome.json",
+      "exportName": "gridChromeContract",
+      "maturity": "stable",
+      "description": "GridChrome: page rails, rules with crosshair marks and column guides in hairlines, in three tones and a dashed or solid line.",
+      "axes": [
+        { "name": "tones", "values": ["subtle", "neutral", "strong"], "default": "neutral" },
+        { "name": "lineStyles", "values": ["dashed", "solid"], "default": "dashed" }
+      ],
+      "slots": [
+        "grid-chrome",
+        "grid-chrome-rails-root",
+        "grid-chrome-rails",
+        "grid-rule",
+        "grid-rule-line",
+        "grid-rule-crosshairs",
+        "grid-crosshair",
+        "grid-guides",
+        "grid-guide"
+      ],
+      "states": [],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
     "hover-card": {
       "source": "packages/ui-foundation/contracts/components/hover-card.json",
       "exportName": "hoverCardContract",
