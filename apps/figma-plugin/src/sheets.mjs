@@ -105,6 +105,7 @@ const DRAWN =
 const GENERIC =
   'drawn part by part: each part is a labelled box in a column, so the layout is the drawer’s; fills, edges, corners, heights, padding and type come from the cells'
 const EXTRA = {
+  checkbox: ['the check and dash glyphs are text; the box’s 1px border width (native CSS)'],
   amount: ['text colour: inherited from the page, not in the cells'],
   slider: [
     'thumb fill white with an indicator-coloured border (thumb colours are not in the cells)',
@@ -1791,6 +1792,7 @@ function parts(table, cell, id, look) {
   const text = rgba(root['property:color']) ?? ink(look)
   const first = value => (value === undefined ? undefined : px(String(value).split(' ')[0]))
   const rows = Object.entries(cell).map(([part, p]) => {
+    const width = px(p['property:inline-size']) ?? px(p['property:width'])
     const height =
       px(p['property:height']) ??
       px(p['property:block-size']) ??
@@ -1807,37 +1809,85 @@ function parts(table, cell, id, look) {
     // A part with neither fill nor edge draws nothing of its own on the web; the sheet outlines
     // it with a dashed hairline in the text colour so its place in the anatomy still reads.
     const ghost = !fill && !edge
-    return {
-      shape: 'box',
-      lay: 'row',
+    const label = {
+      shape: 'text',
+      c: part,
+      f: rgba(p['property:color']) ?? text,
+      z: px(p['property:font-size']) ?? px(root['property:font-size']) ?? 12,
+      lh: px(p['property:line-height']),
+      font: face(p['property:font-family'] ?? root['property:font-family'], fontFor(look)),
+      wt: weight(p['property:font-weight']),
+    }
+    const paint = {
       n: part,
       h: height,
-      minW: px(p['property:inline-size']) ?? px(p['property:min-width']) ?? 96,
-      px: px(p['property:padding-inline']) ?? pad ?? 8,
-      py: height === undefined ? (px(p['property:padding-block']) ?? pad ?? 4) : 0,
       r: px(p['property:border-radius']),
       f: fill,
       s: ghost ? [text[0], text[1], text[2], 0.35] : edge,
       sw: ghost ? 1 : edge ? (px(p['property:border-width']) ?? 1) : undefined,
       dash: ghost || undefined,
       o: num(p['property:opacity']),
-      k: [
-        {
-          shape: 'text',
-          c: part,
-          f: rgba(p['property:color']) ?? text,
-          z: px(p['property:font-size']) ?? px(root['property:font-size']) ?? 12,
-          lh: px(p['property:line-height']),
-          font: face(p['property:font-family'] ?? root['property:font-family'], fontFor(look)),
-          wt: weight(p['property:font-weight']),
-        },
-      ],
+    }
+    // A part too small to hold its name (a dot, a glyph, a handle) is drawn at its size beside it.
+    if (width > 0 && width < 56 && height > 0)
+      return {
+        shape: 'box',
+        lay: 'row',
+        gap: 8,
+        n: `${part} row`,
+        k: [
+          { shape: 'box', lay: 'row', ...paint, w: width },
+          { ...label, z: 12, lh: undefined },
+        ],
+      }
+    return {
+      shape: 'box',
+      lay: 'row',
+      ...paint,
+      minW: width ?? px(p['property:min-width']) ?? 96,
+      px: px(p['property:padding-inline']) ?? pad ?? 8,
+      py: height === undefined ? (px(p['property:padding-block']) ?? pad ?? 4) : 0,
+      k: [label],
     }
   })
   return { shape: 'box', lay: 'col', gap: 4, al: 'MIN', ca: 'MIN', k: rows }
 }
 
+/** The box, with its check or dash where the state shows one. */
+function checkbox(table, cell, id, look) {
+  const root = cell.root
+  const mark = cell.indicator ?? {}
+  const size = px(root['slot:size'])
+  const shown = has(id, 'checked') || has(id, 'indeterminate')
+  const box = {
+    shape: 'box',
+    lay: 'row',
+    w: size,
+    h: size,
+    r: px(root['property:border-radius']),
+    f:
+      (shown && rgba(mark['property:background-color'])) || rgba(root['property:background-color']),
+    s: rgba(root['property:border-color']),
+    sw: 1,
+    o: num(root['property:opacity']),
+    k: shown
+      ? [
+          {
+            shape: 'text',
+            c: has(id, 'indeterminate') ? '–' : '✓',
+            f: rgba(mark['property:color']) ?? ink(look),
+            z: px(root['slot:glyph-size']) ?? 12,
+            font: 'Inter',
+            wt: 'Regular',
+          },
+        ]
+      : [],
+  }
+  return { ...box, ring: ringOf(table, cell, id, look, 'root') }
+}
+
 const DRAWERS = {
+  checkbox,
   button,
   badge,
   switch: switchDrawer,

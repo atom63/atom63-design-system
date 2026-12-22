@@ -184,20 +184,34 @@ board to `Handoff` (as `edited <name>`) instead of removing it.
 After a change to `packages/design` lands on `main`, refresh the file: it should always show `main`.
 
 ```sh
-pnpm --filter @atom63/figma-plugin build:review   # dist/renders/*.png, dist/review/carrier.png and runner.js
+pnpm --filter @atom63/figma-plugin build:review   # dist/review: scripts.png, renders-N.png, install.js
 ```
 
-1. `save_file_version`, then upload `carrier.png` with `upload_assets` (its hosts need
-   `mcp.figma.com` in the environment's network settings). The picture holds every script, so
-   nothing is copied out by hand (`scripts/carrier.mjs`). Put its image hash in `runner.js`.
-2. Run `edits.js` through `runner.js` first and read what the person changed. Act on it, or leave
-   it on `Handoff`.
+`scripts.png` and the `renders-N.png` files are carriers: pictures whose pixels are the built scripts
+and the Storybook baselines (`scripts/carrier.mjs`), so nothing is copied out by hand. A script in one
+runs through the runner that `install.js` stores in the file:
+
+```js
+await (await figma.getNodeByIdAsync('<upload page>')).loadAsync()
+return await new Function('figma', 'hash', 'names', figma.root.getSharedPluginData('atom63', 'runner'))(
+  figma, '<image hash>', ['edits.js'])
+```
+
+1. `save_file_version`, then upload the carriers to a temporary page with `upload_assets` (its hosts
+   need `www.figma.com` and `mcp.figma.com` in the environment's network settings). The image hash
+   is the file's SHA-1. Run `install.js` once with `use_figma`.
+2. Run `edits.js` first and read what the person changed. Act on it, or leave it on `Handoff`.
 3. Run `00-drawer.js` and `tokens/00-engine.js`, then `tokens/chunk-NN-sync.js`, the sheets and
-   the specs, a few names per call.
-4. Upload the atlases in `dist/renders`, store `{ file: image hash }` as shared plugin data
-   `atom63`/`render-hashes`, and run `render-NN.js`. Then `index.js`, which redraws the index and
-   the guide and orders the pages.
-5. Remove the uploaded carrier and atlas frames.
+   the specs.
+4. Run `render.js` with the hash of each `renders-N.png`, then `index.js` from `scripts.png`, which
+   redraws the index and the guide and orders the pages.
+5. Remove the temporary page and take screenshots of a few pages.
+
+Two limits of `use_figma`: a call is cut off after 60 seconds (the work goes on, but its result is
+lost, and work that runs on for minutes is rolled back), and calls to one file mostly wait for each
+other. A sheet takes 1 to 60 seconds, so keep the list of names left
+in shared plugin data, drop a name as soon as it is drawn, and start no new one after 30 seconds. An
+image is only found once the page that holds it is loaded.
 
 ## Tests
 

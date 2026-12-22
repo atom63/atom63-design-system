@@ -356,7 +356,9 @@ function looks(node) {
         )
       : 'mixed'
   const bound = node.boundVariables || {}
-  const number = (key, field = key) => (bound[field] ? 0 : Math.round((node[key] || 0) * 10))
+  // A border drawn on some sides only has a `figma.mixed` weight, a symbol.
+  const number = key =>
+    bound[key] ? 0 : typeof node[key] === 'symbol' ? 'mixed' : Math.round((node[key] || 0) * 10)
   const out = [node.type, paints(node.fills), paints(node.strokes), node.opacity, node.visible]
   if (node.type === 'TEXT')
     out.push(node.characters, node.fontSize, node.fontName, node.lineHeight, node.letterSpacing)

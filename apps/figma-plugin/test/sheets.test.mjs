@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { buildScripts } from '../scripts/build.mjs'
 import { buildSheetScripts, buildSpecScripts, SHEET_CHARS } from '../scripts/build-sheets.mjs'
-import { buildReview } from '../scripts/build-review.mjs'
+import { buildReview, INSTALL, renderCarriers } from '../scripts/build-review.mjs'
 import { carrierPng, readCarrier } from '../scripts/carrier.mjs'
 import { drafts, parseTarget, snippet } from '../scripts/feedback.mjs'
 import { loadTable, SHEETS } from '../src/sheets.mjs'
@@ -233,28 +233,43 @@ test('feedback maps a comment on a spec row to a draft with the spec entry', () 
   assert.match(out[1].body, /non-modal panel/)
 })
 
-test('the carrier picture gives back every script', () => {
-  const files = { 'a.js': 'return 1', 'b.js': `return "${'é·—'.repeat(40000)}"` }
-  assert.deepEqual(readCarrier(new Uint8Array(carrierPng(files))), files)
+test('the carrier picture gives back every file', () => {
+  const files = { 'a.js': 'return 1', 'b.js': `return "${'é·—'.repeat(40000)}"`, 'c.png': [0, 255] }
+  const carrier = readCarrier(new Uint8Array(carrierPng(files)))
+  assert.deepEqual(carrier.names, Object.keys(files))
+  assert.equal(carrier.text('a.js'), files['a.js'])
+  assert.equal(carrier.text('b.js'), files['b.js'])
+  assert.deepEqual([...carrier.bytes('c.png')], [0, 255])
 })
 
 test('a redraw keeps a board a person edited, and never touches the Handoff page', async () => {
-  const files = await buildReview({
-    renders: [
-      {
-        component: 'radio',
-        page: 'Radio',
-        title: 'Radio',
-        atlases: [{ file: 'radio-1.png', size: [100, 50] }],
-        lines: [[{ story: 's', label: 'default', atlas: 0, x: 0, y: 0, w: 50, h: 50 }]],
-      },
-    ],
-  })
+  const radio = {
+    component: 'radio',
+    page: 'Radio',
+    title: 'Radio',
+    atlases: [{ file: 'radio-1.png', size: [100, 50] }],
+    lines: [[{ story: 's', label: 'default', atlas: 0, x: 0, y: 0, w: 50, h: 50 }]],
+  }
+  const scripts = await buildReview()
+  const [renders] = await renderCarriers([radio], () => Buffer.from([1, 2, 3]))
   const figma = fakeFigma()
   globalThis.figma = figma
-  figma.root.setSharedPluginData('atom63', 'render-hashes', JSON.stringify({ 'radio-1.png': 'h' }))
-  const run = name => new AsyncFunction('figma', files[name])(figma)
-  for (const name of ['00-drawer.js', 'radio-01.js', 'render-01.js', 'index.js']) await run(name)
+  // Through the stored runner and the carriers, as in the file.
+  const images = { s: carrierPng(scripts), r: carrierPng(renders) }
+  figma.getImageByHash = hash => ({ getBytesAsync: async () => new Uint8Array(images[hash]) })
+  figma.createImage = bytes => ({ hash: `image-${bytes.length}` })
+  await new AsyncFunction('figma', INSTALL)(figma)
+  const runner = new Function(
+    'figma',
+    'hash',
+    'names',
+    figma.root.getSharedPluginData('atom63', 'runner')
+  )
+  const run = async (name, hash = 's') => (await runner(figma, hash, [name]))[name]
+  await run('00-drawer.js')
+  await run('radio-01.js')
+  await run('render.js', 'r')
+  await run('index.js')
   const page = name => figma.root.children.find(p => p.name === name)
   const handoff = page('Handoff')
   assert.deepEqual(

@@ -19,29 +19,43 @@ const chunk = (type, data) => {
   return out
 }
 
-/** `{ file: text }` as an RGB PNG: the length in the first four bytes, then the JSON. */
+/**
+ * `{ file: text or bytes }` as an RGB PNG: the length of a JSON table of contents in the first
+ * four bytes, the table (`file → [start, length]`), then the files.
+ */
 export function carrierPng(files) {
-  const json = Buffer.from(JSON.stringify(files))
+  const toc = {}
+  const blobs = []
+  let at = 0
+  for (const [file, content] of Object.entries(files)) {
+    const blob = Buffer.from(content)
+    toc[file] = [at, blob.length]
+    blobs.push(blob)
+    at += blob.length
+  }
+  const head = Buffer.from(JSON.stringify(toc))
+  const length = Buffer.alloc(4)
+  length.writeUInt32BE(head.length, 0)
+  const data = Buffer.concat([length, head, ...blobs])
   const row = WIDTH * 3
-  const height = Math.ceil((json.length + 4) / row)
+  const height = Math.ceil(data.length / row)
   const pixels = Buffer.alloc(row * height)
-  pixels.writeUInt32BE(json.length, 0)
-  json.copy(pixels, 4)
+  data.copy(pixels)
   const raw = Buffer.alloc((row + 1) * height)
   for (let y = 0; y < height; y++) pixels.copy(raw, y * (row + 1) + 1, y * row, (y + 1) * row)
-  const head = Buffer.alloc(13)
-  head.writeUInt32BE(WIDTH, 0)
-  head.writeUInt32BE(height, 4)
-  head.set([8, 2, 0, 0, 0], 8)
+  const ihdr = Buffer.alloc(13)
+  ihdr.writeUInt32BE(WIDTH, 0)
+  ihdr.writeUInt32BE(height, 4)
+  ihdr.set([8, 2, 0, 0, 0], 8)
   return Buffer.concat([
     Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
-    chunk('IHDR', head),
+    chunk('IHDR', ihdr),
     chunk('IDAT', deflateSync(raw, { level: 0 })),
     chunk('IEND', Buffer.alloc(0)),
   ])
 }
 
-/** Runs in the file: the scripts in a carrier picture's bytes. */
+/** Runs in the file: `{ names, bytes(file), text(file) }` of a carrier picture's bytes. */
 export function readCarrier(bytes) {
   const u32 = (b, i) => ((b[i] << 24) | (b[i + 1] << 16) | (b[i + 2] << 8) | b[i + 3]) >>> 0
   const width = u32(bytes, 16)
@@ -70,9 +84,17 @@ export function readCarrier(bytes) {
   const pixels = new Uint8Array(row * height)
   for (let y = 0; y < height; y++)
     pixels.set(raw.subarray(y * (row + 1) + 1, (y + 1) * (row + 1)), y * row)
-  const length = u32(pixels, 0)
-  let text = ''
-  for (let i = 4; i < length + 4; i += 8192)
-    text += String.fromCharCode(...pixels.subarray(i, Math.min(i + 8192, length + 4)))
-  return JSON.parse(decodeURIComponent(escape(text)))
+  const decode = part => {
+    let text = ''
+    for (let i = 0; i < part.length; i += 8192)
+      text += String.fromCharCode(...part.subarray(i, i + 8192))
+    return decodeURIComponent(escape(text))
+  }
+  const start = 4 + u32(pixels, 0)
+  const toc = JSON.parse(decode(pixels.subarray(4, start)))
+  const part = file => {
+    if (!toc[file]) throw new Error(`Not in the carrier: ${file}`)
+    return pixels.slice(start + toc[file][0], start + toc[file][0] + toc[file][1])
+  }
+  return { names: Object.keys(toc), bytes: part, text: file => decode(part(file)) }
 }
