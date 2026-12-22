@@ -540,6 +540,11 @@
     "when": "Use Page once per route, a Container for a centred column of content, a Section for each region of a long page and ReaderLayout for an article with a side column; for a titled group of content inside a page, use a Card or a Frame.",
     "related": ["section-header", "page-title", "frame"]
   },
+  "page-skeleton": {
+    "summary": "PageSkeleton is the loading state of a listing page: Skeleton blocks where the header, the filters and the items will be, the items drawn as a list, cards or a grid, announced politely as loading.",
+    "when": "Use it as the fallback while a listing page (a list of projects, posts or files) loads; for an MDX page use MdxPageSkeleton, and for one block that loads on its own, a Skeleton.",
+    "related": ["skeleton", "mdx-page-skeleton", "page-layout"]
+  },
   "page-title": {
     "summary": "A phone screen's large title with an optional back link, a meta line and trailing actions; it collapses into a compact sticky bar once the large title scrolls away.",
     "when": "Use it as the first child of a phone page, in place of a hand-made h1, so the title, back link and actions sit in one bar.",

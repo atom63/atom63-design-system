@@ -1,0 +1,92 @@
+{
+  "$comment": "How the web renderer draws PageSkeleton's recipe (packages/design/components/page-skeleton/recipe.json). The blocks are Skeletons, so each block part is written under the root to outrank Skeleton's own corner rules; the stacks and rows stand alone at the weight of the utilities they replace. `pnpm generate:design` reads it to write page-skeleton.css.",
+  "recipe": "packages/design/components/page-skeleton/recipe.json",
+  "native": "page-skeleton.native.css",
+  "output": "page-skeleton.css",
+  "root": ".a63-PageSkeleton",
+  "slotPrefix": "--page-skeleton-",
+  "source": "page-skeleton.tsx",
+  "parts": {
+    "root": "",
+    "header": {
+      "at": ".a63-PageSkeleton-header"
+    },
+    "title": {
+      "at": ".a63-PageSkeleton .a63-PageSkeleton-title"
+    },
+    "lede": {
+      "at": ".a63-PageSkeleton .a63-PageSkeleton-lede"
+    },
+    "filters": {
+      "at": ".a63-PageSkeleton-filters"
+    },
+    "chips": {
+      "at": ".a63-PageSkeleton-chips"
+    },
+    "chip-sm": {
+      "at": ".a63-PageSkeleton .a63-PageSkeleton-chip-sm"
+    },
+    "chip-md": {
+      "at": ".a63-PageSkeleton .a63-PageSkeleton-chip-md"
+    },
+    "chip-lg": {
+      "at": ".a63-PageSkeleton .a63-PageSkeleton-chip-lg"
+    },
+    "chip-xl": {
+      "at": ".a63-PageSkeleton .a63-PageSkeleton-chip-xl"
+    },
+    "controls": {
+      "at": ".a63-PageSkeleton-controls"
+    },
+    "search": {
+      "at": ".a63-PageSkeleton .a63-PageSkeleton-search"
+    },
+    "sort": {
+      "at": ".a63-PageSkeleton .a63-PageSkeleton-sort"
+    },
+    "items": {
+      "at": ".a63-PageSkeleton-items"
+    },
+    "item": {
+      "at": ".a63-PageSkeleton-item"
+    },
+    "row": {
+      "at": ".a63-PageSkeleton-row"
+    },
+    "lines": {
+      "at": ".a63-PageSkeleton-lines"
+    },
+    "row-lines": {
+      "at": ".a63-PageSkeleton-row-lines"
+    },
+    "thumb": {
+      "at": ".a63-PageSkeleton .a63-PageSkeleton-thumb"
+    },
+    "cover": {
+      "at": ".a63-PageSkeleton .a63-PageSkeleton-cover"
+    },
+    "tile": {
+      "at": ".a63-PageSkeleton .a63-PageSkeleton-tile"
+    },
+    "heading": {
+      "at": ".a63-PageSkeleton .a63-PageSkeleton-heading"
+    },
+    "line": {
+      "at": ".a63-PageSkeleton .a63-PageSkeleton-line"
+    },
+    "caption": {
+      "at": ".a63-PageSkeleton .a63-PageSkeleton-caption"
+    },
+    "tags": {
+      "at": ".a63-PageSkeleton-tags"
+    },
+    "tag": {
+      "at": ".a63-PageSkeleton .a63-PageSkeleton-tag"
+    },
+    "tag-wide": {
+      "at": ".a63-PageSkeleton .a63-PageSkeleton-tag-wide"
+    }
+  },
+  "axes": {},
+  "states": {}
+}

@@ -594,10 +594,12 @@
           }
         },
         {
-          "comment": "The spacing hierarchy, read by the Steps recipe.",
+          "comment": "The spacing hierarchy, read by the Steps and PageSkeleton recipes.",
           "tokens": {
             "--a63-spacing-tight": "var(--a63-space-1)",
-            "--a63-spacing-item": "var(--a63-space-2)"
+            "--a63-spacing-item": "var(--a63-space-2)",
+            "--a63-spacing-group": "var(--a63-space-4)",
+            "--a63-spacing-section": "var(--a63-space-6)"
           }
         },
         {
