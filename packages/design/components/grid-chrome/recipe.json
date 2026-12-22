@@ -2,10 +2,7 @@
   "$schema": "../../schema/recipe.schema.json",
   "component": "grid-chrome",
   "description": "How GridChrome frames a page in hairlines: rails down the sides of its max-width frame, rules across it with a crosshair mark where a rule meets each rail, inner column guides and a grid Container's rails. A tone sets three colours, each the subtle border mixed toward transparent: lines (rails and rules), guides and marks, the guides fainter and the marks a step stronger than the line; the strong tone draws the control border for lines and marks and the subtle border for guides. The line style (dashed by default, or solid) and the hairline width (1px) are shared by every stroke. A caller overrides a colour, the style or the width with the --a63-grid-* variables, and a rule, guides or grid Container outside a GridChrome take the neutral tone and dashed strokes themselves. The rails sit one layer above a sticky header. The web renderer prints it as the rules of grid-chrome.css; the positioning, the max-width frames and the guides' hiding below the md viewport step are its structure.",
-  "axes": [
-    "tone",
-    "lineStyle"
-  ],
+  "axes": ["tone", "lineStyle"],
   "axisDefaults": {
     "tone": "neutral",
     "lineStyle": "dashed"
@@ -299,19 +296,13 @@
         "border-inline-start-width": {
           "var": "--a63-grid-hairline-width",
           "fallback": {
-            "dim": [
-              1,
-              "px"
-            ]
+            "dim": [1, "px"]
           }
         },
         "border-inline-end-width": {
           "var": "--a63-grid-hairline-width",
           "fallback": {
-            "dim": [
-              1,
-              "px"
-            ]
+            "dim": [1, "px"]
           }
         },
         "border-inline-start-style": {
@@ -348,19 +339,13 @@
         "border-inline-start-width": {
           "var": "--a63-grid-hairline-width",
           "fallback": {
-            "dim": [
-              1,
-              "px"
-            ]
+            "dim": [1, "px"]
           }
         },
         "border-inline-end-width": {
           "var": "--a63-grid-hairline-width",
           "fallback": {
-            "dim": [
-              1,
-              "px"
-            ]
+            "dim": [1, "px"]
           }
         },
         "border-inline-start-style": {
@@ -397,10 +382,7 @@
         "block-size": {
           "var": "--a63-grid-hairline-width",
           "fallback": {
-            "dim": [
-              1,
-              "px"
-            ]
+            "dim": [1, "px"]
           }
         }
       }
@@ -413,10 +395,7 @@
         "border-block-start-width": {
           "var": "--a63-grid-hairline-width",
           "fallback": {
-            "dim": [
-              1,
-              "px"
-            ]
+            "dim": [1, "px"]
           }
         },
         "border-block-start-style": {
@@ -442,16 +421,10 @@
           "var": "--z-layer-raised"
         },
         "block-size": {
-          "dim": [
-            0.75,
-            "rem"
-          ]
+          "dim": [0.75, "rem"]
         },
         "inline-size": {
-          "dim": [
-            0.75,
-            "rem"
-          ]
+          "dim": [0.75, "rem"]
         },
         "color": {
           "var": "--a63-grid-crosshair-color",
@@ -476,20 +449,14 @@
                   {
                     "var": "--a63-grid-hairline-width",
                     "fallback": {
-                      "dim": [
-                        1,
-                        "px"
-                      ]
+                      "dim": [1, "px"]
                     }
                   },
                   2
                 ]
               },
               {
-                "dim": [
-                  0.375,
-                  "rem"
-                ]
+                "dim": [0.375, "rem"]
               }
             ]
           }
@@ -504,20 +471,14 @@
                   {
                     "var": "--a63-grid-hairline-width",
                     "fallback": {
-                      "dim": [
-                        1,
-                        "px"
-                      ]
+                      "dim": [1, "px"]
                     }
                   },
                   2
                 ]
               },
               {
-                "dim": [
-                  0.375,
-                  "rem"
-                ]
+                "dim": [0.375, "rem"]
               }
             ]
           }
@@ -539,20 +500,14 @@
                   {
                     "var": "--a63-grid-hairline-width",
                     "fallback": {
-                      "dim": [
-                        1,
-                        "px"
-                      ]
+                      "dim": [1, "px"]
                     }
                   },
                   2
                 ]
               },
               {
-                "dim": [
-                  0.375,
-                  "rem"
-                ]
+                "dim": [0.375, "rem"]
               }
             ]
           }
@@ -567,20 +522,14 @@
                   {
                     "var": "--a63-grid-hairline-width",
                     "fallback": {
-                      "dim": [
-                        1,
-                        "px"
-                      ]
+                      "dim": [1, "px"]
                     }
                   },
                   2
                 ]
               },
               {
-                "dim": [
-                  0.375,
-                  "rem"
-                ]
+                "dim": [0.375, "rem"]
               }
             ]
           }
@@ -605,10 +554,7 @@
         "border-inline-start-width": {
           "var": "--a63-grid-hairline-width",
           "fallback": {
-            "dim": [
-              1,
-              "px"
-            ]
+            "dim": [1, "px"]
           }
         },
         "border-inline-start-style": {

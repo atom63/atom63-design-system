@@ -5,11 +5,7 @@
   "usage": {
     "summary": "GridChrome draws the technical page frame: continuous rails down the sides of a max-width column, GridRule hairlines across it with crosshair marks at the rails, GridGuides for inner columns, and a grid Container that draws its own rails when the chrome does not.",
     "when": "Wrap the whole scroll document (header, main, footer) in one GridChrome so a single pair of rails meets every band; use GridRule between page bands. For a boxed group of content use a Card or a Frame, and for a plain divider a Separator.",
-    "related": [
-      "page-layout",
-      "separator",
-      "frame"
-    ]
+    "related": ["page-layout", "separator", "frame"]
   },
   "anatomy": {
     "root": {
@@ -66,9 +62,7 @@
     }
   },
   "states": {
-    "precedence": [
-      "rest"
-    ],
+    "precedence": ["rest"],
     "values": {
       "rest": {
         "description": "The frame at rest; it is decorative and never interactive.",
@@ -80,15 +74,8 @@
   "behavior": {
     "frame": {
       "description": "It frames the page in hairlines of one tone and line style and keeps them out of assistive technology.",
-      "states": [
-        "rest"
-      ],
-      "outcomes": [
-        "tone-style",
-        "decorative",
-        "logical-guides",
-        "container-rails"
-      ]
+      "states": ["rest"],
+      "outcomes": ["tone-style", "decorative", "logical-guides", "container-rails"]
     }
   },
   "outcomes": {
@@ -142,15 +129,8 @@
     "maturity": "stable",
     "description": "GridChrome: page rails, rules with crosshair marks and column guides in hairlines, in three tones and a dashed or solid line.",
     "lists": {
-      "tones": [
-        "subtle",
-        "neutral",
-        "strong"
-      ],
-      "lineStyles": [
-        "dashed",
-        "solid"
-      ],
+      "tones": ["subtle", "neutral", "strong"],
+      "lineStyles": ["dashed", "solid"],
       "slots": [
         "grid-chrome",
         "grid-chrome-rails-root",
