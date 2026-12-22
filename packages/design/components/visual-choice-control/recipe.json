@@ -1,0 +1,132 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "visual-choice-control",
+  "description": "How VisualChoiceControl looks: the cards sit in the three or four equal columns the caller asks for, an item step apart. A card sits on the panel fill inside a subtle edge at the control border width, rounded 2px past the large radius, an item step in, its preview a tight step over its name, which is extra small, medium weight and in the secondary text colour. Under the pointer the edge takes the control border and the name primary text; pressed, the card settles to 99%; focused from the keyboard it draws the focus ring as a 2px outline; chosen, it takes the neutral action colour as its edge and primary text, and keeps them under the pointer. The web renderer prints it as the rules of visual-choice-control.css; visual-choice-control.native.css holds the fieldset reset, the column template and the transitions (control feedback, none under reduced motion).",
+  "axes": [],
+  "rules": [
+    {
+      "description": "The group: its cards an item step apart.",
+      "part": "root",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-spacing-item"
+        }
+      }
+    },
+    {
+      "description": "A card: the panel fill inside a subtle edge, 2px past the large radius, an item step in, its preview a tight step over its name, in secondary text.",
+      "part": "option",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-spacing-tight"
+        },
+        "padding-block": {
+          "var": "--a63-spacing-item"
+        },
+        "padding-inline": {
+          "var": "--a63-spacing-item"
+        },
+        "border-width": {
+          "var": "--a63-control-border-width"
+        },
+        "border-style": {
+          "keyword": "solid"
+        },
+        "border-color": {
+          "var": "--a63-border-subtle"
+        },
+        "border-radius": {
+          "calc": {
+            "op": "+",
+            "args": [
+              {
+                "var": "--radius-lg"
+              },
+              {
+                "dim": [2, "px"]
+              }
+            ]
+          }
+        },
+        "background-color": {
+          "var": "--a63-surface-panel"
+        },
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "Under the pointer: the control edge and primary text.",
+      "part": "option",
+      "when": {
+        "state": "hover"
+      },
+      "properties": {
+        "border-color": {
+          "var": "--a63-border-control"
+        },
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "Pressed: the card settles to 99%.",
+      "part": "option",
+      "when": {
+        "state": "pressed"
+      },
+      "properties": {
+        "scale": 0.99
+      }
+    },
+    {
+      "description": "Focused from the keyboard: the focus ring as a 2px outline.",
+      "part": "option",
+      "when": {
+        "state": "focus-visible"
+      },
+      "properties": {
+        "outline-width": {
+          "dim": [2, "px"]
+        },
+        "outline-style": {
+          "keyword": "solid"
+        },
+        "outline-color": {
+          "var": "--a63-focus-ring"
+        }
+      }
+    },
+    {
+      "description": "Chosen: the neutral action colour as its edge, and primary text, under the pointer too.",
+      "part": "option",
+      "when": {
+        "state": "selected"
+      },
+      "properties": {
+        "border-color": {
+          "var": "--a63-action-neutral"
+        },
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "The name: extra small, medium weight, on a single line.",
+      "part": "label",
+      "when": {},
+      "properties": {
+        "font-size": {
+          "var": "--typography-xs-font-size"
+        },
+        "font-weight": 500,
+        "line-height": 1
+      }
+    }
+  ]
+}

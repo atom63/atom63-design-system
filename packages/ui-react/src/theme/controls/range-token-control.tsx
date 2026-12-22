@@ -24,10 +24,13 @@ export function RangeTokenControl({
 }: RangeTokenControlProps): React.ReactElement {
   const valueLabel = value === min ? 'Off' : `${value}%`
   return (
-    <div className="grid grid-cols-1 gap-2.5" data-slot="range-token-control">
-      <div className="flex items-center justify-between gap-3">
-        <span className="text-sm font-medium text-[var(--a63-text-primary)]">{label}</span>
-        <span className="min-w-10 text-end text-xs font-medium text-[var(--a63-text-secondary)] tabular-nums">
+    <div
+      className="a63-AppearanceSection a63-RangeTokenControl flex min-w-0 flex-col"
+      data-slot="range-token-control"
+    >
+      <div className="a63-AppearanceSection-header flex items-center justify-between">
+        <span className="a63-AppearanceSection-title">{label}</span>
+        <span className="a63-AppearanceSection-value a63-RangeTokenControl-value text-end">
           {valueLabel}
         </span>
       </div>

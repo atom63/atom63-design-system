@@ -207,6 +207,60 @@
         }
       }
     },
+    "appearance-menu": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "composes": "frame",
+          "check": "packages/styles/src/recipe-cells/appearance-menu.browser.test.ts › AppearanceMenu golden cells match Chromium"
+        },
+        "outcomes": {
+          "panel-inside": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing",
+          "composes": "frame"
+        },
+        "outcomes": {
+          "panel-inside": "untested"
+        }
+      }
+    },
+    "appearance-panel": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/appearance-panel.browser.test.ts › AppearancePanel golden cells match Chromium"
+        },
+        "outcomes": {
+          "section-per-axis": "tested",
+          "sections-allowlist": "tested",
+          "type-scale-readout": "tested",
+          "range-readout": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing"
+        },
+        "outcomes": {
+          "section-per-axis": "untested",
+          "sections-allowlist": "untested",
+          "type-scale-readout": "untested",
+          "range-readout": "untested"
+        }
+      }
+    },
     "art-plate": {
       "react": {
         "role": "product",
@@ -3565,6 +3619,10 @@
       "react": {
         "role": "product",
         "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/progressive-blur.browser.test.ts › ProgressiveBlur golden cells match Chromium"
+        },
         "outcomes": {
           "ramps-towards-its-edge": "tested",
           "stays-out-of-the-way": "tested"
@@ -3573,6 +3631,9 @@
       "rune": {
         "role": "conformance",
         "required": false,
+        "cells": {
+          "status": "missing"
+        },
         "outcomes": {
           "ramps-towards-its-edge": "untested",
           "stays-out-of-the-way": "untested"
@@ -4250,6 +4311,29 @@
         }
       }
     },
+    "swatch-token-control": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/swatch-token-control.browser.test.ts › SwatchTokenControl golden cells match Chromium"
+        },
+        "outcomes": {
+          "named-radios": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing"
+        },
+        "outcomes": {
+          "named-radios": "untested"
+        }
+      }
+    },
     "switch": {
       "react": {
         "role": "product",
@@ -4779,6 +4863,31 @@
         "outcomes": {
           "one-named-trigger": "untested",
           "keyboard-trigger": "untested"
+        }
+      }
+    },
+    "visual-choice-control": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/visual-choice-control.browser.test.ts › VisualChoiceControl golden cells match Chromium"
+        },
+        "outcomes": {
+          "named-group": "tested",
+          "click-chooses": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing"
+        },
+        "outcomes": {
+          "named-group": "untested",
+          "click-chooses": "untested"
         }
       }
     },

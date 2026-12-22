@@ -11,7 +11,7 @@ import { checkCells, host, type Drawn } from './cells'
  * A toast as the web binding draws a cell, in the markup Sonner renders: the host list, and in it
  * a toast with the variant's class, the tone as Sonner's data-type, the status tint as its
  * data-rich-colors and the recipe's inline style for the variant (as Toaster passes it to
- * Sonner), holding an icon, the message and its
+ * Sonner), holding an icon with its glyph, the message and its
  * description, a cancel, an action and a close button. The toast holds a probe for its slots.
  */
 async function draw(id: string): Promise<Drawn> {
@@ -29,6 +29,8 @@ async function draw(id: string): Promise<Drawn> {
   if (tint === 'status') toast.dataset.richColors = 'true'
   Object.assign(toast.style, toastRecipeStyle[variant])
   const icon = element('div', 'data-icon')
+  const glyph = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+  icon.append(glyph)
   const content = element('div', 'data-content')
   const title = element('div', 'data-title')
   title.textContent = 'Saved'
@@ -48,6 +50,7 @@ async function draw(id: string): Promise<Drawn> {
       root,
       toast,
       icon,
+      glyph: glyph as unknown as HTMLElement,
       message: title,
       description,
       cancel,

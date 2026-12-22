@@ -51,6 +51,10 @@
     "close-button": {
       "role": "The button that dismisses the toast, at its corner.",
       "presence": "optional"
+    },
+    "glyph": {
+      "role": "The status glyph inside the icon: 16px.",
+      "presence": "optional"
     }
   },
   "states": {

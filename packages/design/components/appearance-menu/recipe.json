@@ -1,0 +1,123 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "appearance-menu",
+  "description": "How AppearanceMenu looks: the flyout sits a group step in from the bottom and inline edges of the screen on the popover layer; from the small viewport up it keeps to the inline end, 24rem wide. It is a Frame on the overlay shadow whose panel takes the overlay surface edge to edge, with no padding of its own: the Frame header (its title and description, the close button at the end, set a tight step into the corner so its glyph lines up with the text) sits over a hairline of the subtle border, and the AppearancePanel below it is padded as the header is, the Frame panel's 20px inline and 16px block. The footer is the Frame footer, with the shortcut as a Kbd. The web renderer prints it as the rules of appearance-menu.css; appearance-menu.native.css holds the heights the flyout and its scroll area keep to on short screens, and hides the trigger's shortcut on a phone.",
+  "axes": [],
+  "rules": [
+    {
+      "description": "The flyout: a group step in from the bottom and inline edges, on the popover layer.",
+      "part": "root",
+      "when": {},
+      "properties": {
+        "z-index": {
+          "var": "--z-layer-popover",
+          "fallback": 970
+        },
+        "inset-inline-start": {
+          "var": "--a63-spacing-group"
+        },
+        "inset-inline-end": {
+          "var": "--a63-spacing-group"
+        },
+        "inset-block-end": {
+          "var": "--a63-spacing-group"
+        }
+      }
+    },
+    {
+      "description": "From the small viewport up, the flyout keeps to the inline end, 24rem wide.",
+      "part": "root",
+      "when": {
+        "viewport": "sm"
+      },
+      "properties": {
+        "inset-inline-start": {
+          "keyword": "auto"
+        },
+        "width": {
+          "dim": [24, "rem"]
+        }
+      }
+    },
+    {
+      "description": "The Frame: the overlay shadow.",
+      "part": "frame",
+      "when": {},
+      "properties": {
+        "box-shadow": {
+          "var": "--a63-overlay-shadow"
+        }
+      }
+    },
+    {
+      "description": "The Frame's panel: the overlay surface, edge to edge.",
+      "part": "panel",
+      "when": {},
+      "properties": {
+        "background-color": {
+          "var": "--a63-surface-overlay"
+        },
+        "padding-block": 0,
+        "padding-inline": 0
+      }
+    },
+    {
+      "description": "The header: over a hairline of the subtle border.",
+      "part": "header",
+      "when": {},
+      "properties": {
+        "border-block-end-width": {
+          "var": "--a63-control-border-width"
+        },
+        "border-block-end-style": {
+          "keyword": "solid"
+        },
+        "border-block-end-color": {
+          "var": "--a63-border-subtle"
+        }
+      }
+    },
+    {
+      "description": "The close button: a tight step into the corner, so its glyph lines up with the text.",
+      "part": "close",
+      "when": {},
+      "properties": {
+        "margin-block-start": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-spacing-tight"
+              },
+              -1
+            ]
+          }
+        },
+        "margin-inline-end": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-spacing-tight"
+              },
+              -1
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "The panel body: padded as the header is, 20px inline and 16px block.",
+      "part": "body",
+      "when": {},
+      "properties": {
+        "padding-block": {
+          "var": "--a63-space-4"
+        },
+        "padding-inline": {
+          "var": "--a63-space-5"
+        }
+      }
+    }
+  ]
+}

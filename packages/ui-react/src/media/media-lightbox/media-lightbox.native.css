@@ -213,7 +213,8 @@
 
 /* A `render` page keeps clear of the chrome's measured insets. */
 .a63-MediaLightbox-render-slide {
-  padding-block: var(--a63-media-lightbox-inset-top, 0px) var(--a63-media-lightbox-inset-bottom, 0px);
+  padding-block: var(--a63-media-lightbox-inset-top, 0px)
+    var(--a63-media-lightbox-inset-bottom, 0px);
 }
 
 /*

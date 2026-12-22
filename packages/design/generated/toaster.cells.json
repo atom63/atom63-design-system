@@ -68,6 +68,10 @@
       },
       "action": {
         "property:border-radius": ["10px","10px","8px","8px","10px","10px","6px","6px","6px","6px"]
+      },
+      "glyph": {
+        "property:height": "16px",
+        "property:width": "16px"
       }
     },
     "default/neutral/none/visible": {},

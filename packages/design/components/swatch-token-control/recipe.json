@@ -1,0 +1,116 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "swatch-token-control",
+  "description": "How SwatchTokenControl looks: the swatches sit an item step apart, a tight step in from the row's edge so their rings have room. A swatch is a 24px dot, round, inside a hairline of the subtle border drawn on its inside edge; its colour is the option's own, set on it by the component. Under the pointer it grows 5%. The chosen swatch wears a 2px ring of the neutral action colour 2px outside it; focused from the keyboard, the focus ring takes that place. The radio over the swatch is round too, so the pointer area matches the dot. The web renderer prints it as the rules of swatch-token-control.css; swatch-token-control.native.css holds the transitions (control feedback, none under reduced motion).",
+  "axes": [],
+  "rules": [
+    {
+      "description": "The row: the swatches an item step apart, a tight step in.",
+      "part": "root",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-spacing-item"
+        },
+        "padding-block": {
+          "var": "--a63-spacing-tight"
+        },
+        "padding-inline": {
+          "var": "--a63-spacing-tight"
+        }
+      }
+    },
+    {
+      "description": "The radio: round, so the pointer area matches the dot.",
+      "part": "input",
+      "when": {},
+      "properties": {
+        "border-radius": {
+          "dim": [50, "%"]
+        }
+      }
+    },
+    {
+      "description": "A swatch: a 24px round dot inside a hairline of the subtle border, its ring set 2px out.",
+      "part": "swatch",
+      "when": {},
+      "properties": {
+        "width": {
+          "dim": [1.5, "rem"]
+        },
+        "height": {
+          "dim": [1.5, "rem"]
+        },
+        "border-radius": {
+          "var": "--radius-pill",
+          "fallback": {
+            "dim": [9999, "px"]
+          }
+        },
+        "box-shadow": {
+          "shadow": {
+            "inset": true,
+            "x": 0,
+            "y": 0,
+            "blur": 0,
+            "spread": {
+              "dim": [1, "px"]
+            },
+            "color": {
+              "var": "--a63-border-subtle"
+            }
+          }
+        },
+        "outline-offset": {
+          "dim": [2, "px"]
+        }
+      }
+    },
+    {
+      "description": "Under the pointer, the swatch grows 5%.",
+      "part": "swatch",
+      "when": {
+        "state": "hover"
+      },
+      "properties": {
+        "scale": 1.05
+      }
+    },
+    {
+      "description": "Chosen: a 2px ring of the neutral action colour.",
+      "part": "swatch",
+      "when": {
+        "state": "selected"
+      },
+      "properties": {
+        "outline-width": {
+          "dim": [2, "px"]
+        },
+        "outline-style": {
+          "keyword": "solid"
+        },
+        "outline-color": {
+          "var": "--a63-action-neutral"
+        }
+      }
+    },
+    {
+      "description": "Focused from the keyboard: the focus ring in its place.",
+      "part": "swatch",
+      "when": {
+        "state": "focus-visible"
+      },
+      "properties": {
+        "outline-width": {
+          "dim": [2, "px"]
+        },
+        "outline-style": {
+          "keyword": "solid"
+        },
+        "outline-color": {
+          "var": "--a63-focus-ring"
+        }
+      }
+    }
+  ]
+}

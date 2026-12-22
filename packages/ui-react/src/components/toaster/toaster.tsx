@@ -156,14 +156,11 @@ export function Toaster({
       offset={offset}
       ref={setSection}
       icons={{
-        error: statusIcon(<OctagonXIcon aria-hidden className="size-4" />, labels.error),
-        info: statusIcon(<InfoIcon aria-hidden className="size-4" />, labels.info),
-        loading: statusIcon(
-          <Loader2Icon aria-hidden className="size-4 animate-spin" />,
-          labels.loading
-        ),
-        success: statusIcon(<CircleCheckIcon aria-hidden className="size-4" />, labels.success),
-        warning: statusIcon(<TriangleAlertIcon aria-hidden className="size-4" />, labels.warning),
+        error: statusIcon(<OctagonXIcon aria-hidden />, labels.error),
+        info: statusIcon(<InfoIcon aria-hidden />, labels.info),
+        loading: statusIcon(<Loader2Icon aria-hidden className="animate-spin" />, labels.loading),
+        success: statusIcon(<CircleCheckIcon aria-hidden />, labels.success),
+        warning: statusIcon(<TriangleAlertIcon aria-hidden />, labels.warning),
       }}
       style={{ zIndex: 'var(--z-layer-toast)', ...style }}
       {...props}

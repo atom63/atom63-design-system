@@ -661,6 +661,19 @@
           "var": "--a63-control-radius"
         }
       }
+    },
+    {
+      "description": "The status glyph: 16px square, the icon size of a dense row.",
+      "part": "glyph",
+      "when": {},
+      "properties": {
+        "width": {
+          "dim": [1, "rem"]
+        },
+        "height": {
+          "dim": [1, "rem"]
+        }
+      }
     }
   ]
 }

@@ -52,7 +52,7 @@ export function ProgressiveBlur({
     <div
       aria-hidden
       className={cn(
-        'pointer-events-none absolute inset-x-0 z-10',
+        'a63-ProgressiveBlur pointer-events-none absolute inset-x-0',
         position === 'top' ? 'top-0' : position === 'bottom' ? 'bottom-0' : 'inset-y-0',
         className
       )}

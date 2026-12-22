@@ -1,0 +1,40 @@
+/*
+ * VisualChoiceControl: the recipe (packages/design/components/visual-choice-control/recipe.json,
+ * printed below the marker) draws the gaps, the cards and their states. Here the fieldset's own
+ * edge and padding are reset, the cards laid out in the columns the caller asks for, and eased
+ * between their states in the control feedback motion.
+ */
+
+.a63-VisualChoiceControl {
+  grid-template-columns: repeat(var(--visual-choice-control-columns, 4), minmax(0, 1fr));
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+/* The columns the caller asks for, each an equal share of the width. */
+.a63-VisualChoiceControl[data-columns='3'] {
+  --visual-choice-control-columns: 3;
+}
+
+.a63-VisualChoiceControl-option {
+  outline: none;
+  transition-property: background-color, border-color, color, scale;
+  transition-duration: var(--a63-control-feedback-duration);
+  transition-timing-function: var(--a63-control-feedback-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a63-VisualChoiceControl-option {
+    transition: none;
+  }
+}
+
+/* @recipe: the generated recipe rules go here. */
+
+/* Under reduced motion a pressed card does not move. */
+@media (prefers-reduced-motion: reduce) {
+  .a63-VisualChoiceControl-option:active {
+    scale: none;
+  }
+}

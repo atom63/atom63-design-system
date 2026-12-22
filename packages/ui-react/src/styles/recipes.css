@@ -27,6 +27,7 @@
 @import '../components/radio/radio.css' layer(components);
 @import '../components/scroll-area/scroll-area.css' layer(components);
 @import '../components/popover/popover.css' layer(components);
+@import '../components/progressive-blur/progressive-blur.css' layer(components);
 @import '../components/scrollable-list/scrollable-list.css' layer(components);
 @import '../components/segmented-control/segmented-control.css' layer(components);
 @import '../components/select/select.css' layer(components);
@@ -104,6 +105,10 @@
 @import '../media/video-dialog.css' layer(components);
 @import '../media/video-modal.css' layer(components);
 @import '../theme/controls/color-slider-control.css' layer(components);
+@import '../theme/controls/visual-choice-control.css' layer(components);
+@import '../theme/controls/swatch-token-control.css' layer(components);
+@import '../theme/appearance/appearance-panel.css' layer(components);
+@import '../theme/appearance/appearance-menu.css' layer(components);
 /* Document-level ::view-transition pseudos — deliberately unlayered so they are
    not outranked by an app's own transition rules. */
 @import '../media/media-lightbox/media-lightbox.css';

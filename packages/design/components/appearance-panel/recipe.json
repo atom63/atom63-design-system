@@ -1,0 +1,399 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "appearance-panel",
+  "description": "How AppearancePanel looks: its sections stack a group step apart, and each sets its header an item step over its control. The header puts the axis title at the start in primary text, small and medium weight, and the current value at the end in secondary text, extra small and medium weight, an item step at least from the title; a range control's value keeps its figures' width. A choice card's preview fills its card at 48px tall in primary text: a colour mode as a window mockup 44px tall outlined in the subtle border, a typeface as an 'Aa' at the 2xl size, a type scale as a semibold 'Aa' at its size beside two lines of the current colour (20px at half strength, 12px at three tenths, 2px thick and 2px apart, a tight step from the glyph), a radius as a 20px corner of two 2px edges in the current colour rounded by its option, and a theme as its small primary Button in the theme's app face. The web renderer prints it as the rules of appearance-panel.css; the layout (flex, grid, centring) is utilities in the components.",
+  "axes": ["font", "typeScale", "radius"],
+  "axisDefaults": {
+    "font": "sans",
+    "typeScale": "normal",
+    "radius": "default"
+  },
+  "axisLists": {
+    "radius": "radii"
+  },
+  "rules": [
+    {
+      "description": "The sections: a group step apart.",
+      "part": "sections",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-spacing-group"
+        }
+      }
+    },
+    {
+      "description": "A section: its header an item step over its control.",
+      "part": "section",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-spacing-item"
+        }
+      }
+    },
+    {
+      "description": "The header: the title and the value an item step apart at least.",
+      "part": "header",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-spacing-item"
+        }
+      }
+    },
+    {
+      "description": "The title: primary text, small, medium weight.",
+      "part": "title",
+      "when": {},
+      "properties": {
+        "font-size": {
+          "var": "--typography-sm-font-size"
+        },
+        "line-height": {
+          "var": "--typography-sm-line-height"
+        },
+        "font-weight": 500,
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "The value: secondary text, extra small, medium weight.",
+      "part": "value",
+      "when": {},
+      "properties": {
+        "font-size": {
+          "var": "--typography-xs-font-size"
+        },
+        "line-height": {
+          "var": "--typography-xs-line-height"
+        },
+        "font-weight": 500,
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "A range control's value: figures that keep their width, at least 40px wide so the row holds still as it changes.",
+      "part": "range-value",
+      "when": {},
+      "properties": {
+        "font-variant-numeric": {
+          "keyword": "tabular-nums"
+        },
+        "min-width": {
+          "dim": [2.5, "rem"]
+        }
+      }
+    },
+    {
+      "description": "A choice card's preview: 48px tall, in primary text.",
+      "part": "preview",
+      "when": {},
+      "properties": {
+        "height": {
+          "dim": [3, "rem"]
+        },
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "The mode mockup: 44px tall.",
+      "part": "mode-preview",
+      "when": {},
+      "properties": {
+        "height": {
+          "dim": [2.75, "rem"]
+        }
+      }
+    },
+    {
+      "description": "The mode mockup's window outline: the subtle border.",
+      "part": "mode-outline",
+      "when": {},
+      "properties": {
+        "stroke": {
+          "var": "--a63-border-subtle"
+        }
+      }
+    },
+    {
+      "description": "The typeface 'Aa': the 2xl size on a single line.",
+      "part": "font-preview",
+      "when": {},
+      "properties": {
+        "font-size": {
+          "var": "--typography-2xl-font-size"
+        },
+        "line-height": 1
+      }
+    },
+    {
+      "description": "In the sans option, the sans face.",
+      "part": "font-preview",
+      "when": {
+        "font": "sans"
+      },
+      "properties": {
+        "font-family": {
+          "var": "--font-family-sans"
+        }
+      }
+    },
+    {
+      "description": "In the serif option, the serif face.",
+      "part": "font-preview",
+      "when": {
+        "font": "serif"
+      },
+      "properties": {
+        "font-family": {
+          "var": "--font-family-serif"
+        }
+      }
+    },
+    {
+      "description": "In the mono option, the mono face.",
+      "part": "font-preview",
+      "when": {
+        "font": "mono"
+      },
+      "properties": {
+        "font-family": {
+          "var": "--font-family-mono"
+        }
+      }
+    },
+    {
+      "description": "In the pixel option, the pixel face.",
+      "part": "font-preview",
+      "when": {
+        "font": "pixel"
+      },
+      "properties": {
+        "font-family": {
+          "var": "--font-family-pixel"
+        }
+      }
+    },
+    {
+      "description": "The type-scale preview: the glyph a tight step from its lines.",
+      "part": "type-scale-preview",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-spacing-tight"
+        }
+      }
+    },
+    {
+      "description": "The type-scale 'Aa': semibold on a single line.",
+      "part": "type-glyph",
+      "when": {},
+      "properties": {
+        "font-weight": 600,
+        "line-height": 1
+      }
+    },
+    {
+      "description": "At the compact scale, the small size.",
+      "part": "type-glyph",
+      "when": {
+        "typeScale": "compact"
+      },
+      "properties": {
+        "font-size": {
+          "var": "--typography-sm-font-size"
+        }
+      }
+    },
+    {
+      "description": "At the normal scale, the base size.",
+      "part": "type-glyph",
+      "when": {
+        "typeScale": "normal"
+      },
+      "properties": {
+        "font-size": {
+          "var": "--typography-base-font-size"
+        }
+      }
+    },
+    {
+      "description": "At the comfortable scale, the large size.",
+      "part": "type-glyph",
+      "when": {
+        "typeScale": "comfortable"
+      },
+      "properties": {
+        "font-size": {
+          "var": "--typography-lg-font-size"
+        }
+      }
+    },
+    {
+      "description": "At the large scale, the xl size.",
+      "part": "type-glyph",
+      "when": {
+        "typeScale": "large"
+      },
+      "properties": {
+        "font-size": {
+          "var": "--typography-xl-font-size"
+        }
+      }
+    },
+    {
+      "description": "The two lines: 2px apart.",
+      "part": "type-lines",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-0_5"
+        }
+      }
+    },
+    {
+      "description": "A line: 20px by 2px of the current colour at half strength, round.",
+      "part": "type-line",
+      "when": {},
+      "properties": {
+        "width": {
+          "dim": [1.25, "rem"]
+        },
+        "height": {
+          "var": "--a63-space-0_5"
+        },
+        "border-radius": {
+          "var": "--radius-pill",
+          "fallback": {
+            "dim": [9999, "px"]
+          }
+        },
+        "background-color": {
+          "keyword": "currentColor"
+        },
+        "opacity": 0.5
+      }
+    },
+    {
+      "description": "The second line: 12px, at three tenths.",
+      "part": "type-line-short",
+      "when": {},
+      "properties": {
+        "width": {
+          "dim": [0.75, "rem"]
+        },
+        "opacity": 0.3
+      }
+    },
+    {
+      "description": "The radius preview: 32px tall, in primary text.",
+      "part": "radius-preview",
+      "when": {},
+      "properties": {
+        "height": {
+          "dim": [2, "rem"]
+        },
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "The corner: a 20px square drawn by its top and inline-end edges, 2px of the current colour.",
+      "part": "corner",
+      "when": {},
+      "properties": {
+        "width": {
+          "dim": [1.25, "rem"]
+        },
+        "height": {
+          "dim": [1.25, "rem"]
+        },
+        "border-block-start-width": {
+          "dim": [2, "px"]
+        },
+        "border-inline-end-width": {
+          "dim": [2, "px"]
+        },
+        "border-block-start-style": {
+          "keyword": "solid"
+        },
+        "border-inline-end-style": {
+          "keyword": "solid"
+        },
+        "border-block-start-color": {
+          "keyword": "currentColor"
+        },
+        "border-inline-end-color": {
+          "keyword": "currentColor"
+        }
+      }
+    },
+    {
+      "description": "Under the none option, the corner is square.",
+      "part": "corner",
+      "when": {
+        "radius": "none"
+      },
+      "properties": {
+        "border-start-end-radius": 0
+      }
+    },
+    {
+      "description": "Under the subtle option, the corner rounds 4px.",
+      "part": "corner",
+      "when": {
+        "radius": "subtle"
+      },
+      "properties": {
+        "border-start-end-radius": {
+          "dim": [0.25, "rem"]
+        }
+      }
+    },
+    {
+      "description": "Under the default option, the corner rounds 9px.",
+      "part": "corner",
+      "when": {
+        "radius": "default"
+      },
+      "properties": {
+        "border-start-end-radius": {
+          "dim": [0.5625, "rem"]
+        }
+      }
+    },
+    {
+      "description": "Under the round option, the corner is a quarter circle.",
+      "part": "corner",
+      "when": {
+        "radius": "round"
+      },
+      "properties": {
+        "border-start-end-radius": {
+          "var": "--radius-pill",
+          "fallback": {
+            "dim": [9999, "px"]
+          }
+        }
+      }
+    },
+    {
+      "description": "The theme preview: the theme's app face.",
+      "part": "theme-preview",
+      "when": {},
+      "properties": {
+        "font-family": {
+          "var": "--a63-font-app"
+        }
+      }
+    }
+  ]
+}

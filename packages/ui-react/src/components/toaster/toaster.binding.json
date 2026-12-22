@@ -31,6 +31,10 @@
     "action": {
       "in": "toast",
       "selector": " [data-button]"
+    },
+    "glyph": {
+      "in": "toast",
+      "selector": " [data-icon] svg"
     }
   },
   "axes": {

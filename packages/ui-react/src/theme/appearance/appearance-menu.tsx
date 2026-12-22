@@ -2,7 +2,6 @@
 
 import {
   type ComponentProps,
-  type CSSProperties,
   type KeyboardEvent as ReactKeyboardEvent,
   useCallback,
   useEffect,
@@ -13,7 +12,15 @@ import {
 import { X } from 'lucide-react'
 import { createPortal } from 'react-dom'
 import { Button } from '../../components/button'
-import { Frame, FrameFooter, FramePanel } from '../../components/frame'
+import {
+  Frame,
+  FrameDescription,
+  FrameFooter,
+  FrameHeader,
+  FramePanel,
+  FrameTitle,
+} from '../../components/frame'
+import { Kbd } from '../../components/kbd'
 import { ScrollArea } from '../../components/scroll-area'
 import { ATOM63_FLYOUT_TRANSITION_CSS } from '../../lib/motion'
 import { AppearancePanel } from './appearance-panel'
@@ -22,7 +29,6 @@ import type { PersonalizationController } from '../core/types'
 import { cn } from '../../lib/cn'
 
 const DEFAULT_SHORTCUT_LABEL = 'Cmd+,'
-const FLYOUT_CLOSED_TRANSFORM = 'translate3d(0, calc(100% + 0.75rem), 0)'
 
 export interface AppearanceMenuProps {
   /**
@@ -57,22 +63,6 @@ export interface AppearanceMenuTriggerProps extends Omit<
   onOpenChange: (open: boolean) => void
   open: boolean
   shortcutLabel?: string
-}
-
-function getMenuMotionStyle(open: boolean, reduceMotion: boolean): CSSProperties {
-  if (reduceMotion) {
-    return { opacity: open ? 1 : 0, transform: 'translate3d(0, 0, 0)' }
-  }
-  return {
-    opacity: open ? 1 : 0,
-    transform: open ? 'translate3d(0, 0, 0)' : FLYOUT_CLOSED_TRANSFORM,
-    transition: [
-      `transform ${ATOM63_FLYOUT_TRANSITION_CSS.duration} ${ATOM63_FLYOUT_TRANSITION_CSS.easing}`,
-      `opacity ${ATOM63_FLYOUT_TRANSITION_CSS.duration} ${ATOM63_FLYOUT_TRANSITION_CSS.easing}`,
-      `filter ${ATOM63_FLYOUT_TRANSITION_CSS.duration} ${ATOM63_FLYOUT_TRANSITION_CSS.easing}`,
-    ].join(', '),
-    willChange: 'transform, opacity, filter',
-  }
 }
 
 /**
@@ -197,30 +187,24 @@ export function AppearanceMenu({
       ? createPortal(
           <div
             aria-labelledby={titleId}
-            className="fixed inset-x-3 bottom-3 z-[var(--z-layer-popover,970)] w-auto rounded-2xl backdrop-blur-2xl sm:right-4 sm:bottom-4 sm:left-auto sm:w-[24rem]"
+            className="a63-AppearanceMenu fixed"
             data-slot="appearance-menu-popover"
             data-state={visible ? 'open' : 'closed'}
             ref={panelRef}
             role="dialog"
-            style={getMenuMotionStyle(visible, reduceMotion)}
           >
-            <Frame
-              className={cn('bg-muted shadow-xl', panelClassName ?? '')}
-              style={{ maxHeight: 'min(86svh, 42rem)' }}
-            >
-              <FramePanel className="flex min-h-0 flex-1 flex-col overflow-hidden bg-background/84 p-0 backdrop-blur-xl">
-                <header className="flex items-start justify-between gap-3 border-b border-border/80 px-4 py-3">
+            <Frame className={cn('a63-AppearanceMenu-frame flex flex-col', panelClassName)}>
+              <FramePanel className="a63-AppearanceMenu-panel flex min-h-0 flex-1 flex-col overflow-hidden">
+                <FrameHeader className="a63-AppearanceMenu-header flex-row items-start justify-between">
                   <div className="min-w-0">
-                    <h2 className="text-sm font-semibold" id={titleId}>
+                    <FrameTitle aria-level={2} id={titleId} role="heading">
                       {title}
-                    </h2>
-                    {description ? (
-                      <p className="mt-0.5 text-xs text-muted-foreground">{description}</p>
-                    ) : null}
+                    </FrameTitle>
+                    {description ? <FrameDescription>{description}</FrameDescription> : null}
                   </div>
                   <Button
                     aria-label={closeLabel}
-                    className="-me-1 -mt-1 shrink-0"
+                    className="a63-AppearanceMenu-close shrink-0"
                     onClick={() => setOpen(false)}
                     size="icon-sm"
                     tone="muted"
@@ -229,16 +213,15 @@ export function AppearanceMenu({
                   >
                     <X aria-hidden />
                   </Button>
-                </header>
+                </FrameHeader>
 
                 <ScrollArea
-                  className="overflow-hidden"
+                  className="a63-AppearanceMenu-scroll overflow-hidden"
                   orientation="vertical"
                   scrollFade
                   showScrollbarOnHover
-                  style={{ height: 'min(60svh, 32rem)' }}
                 >
-                  <div className="p-4">
+                  <div className="a63-AppearanceMenu-body">
                     <AppearancePanel
                       autoBrand={autoBrand}
                       controller={controller}
@@ -248,10 +231,8 @@ export function AppearanceMenu({
                 </ScrollArea>
               </FramePanel>
 
-              <FrameFooter className="flex items-center justify-between gap-3 px-4 py-3">
-                <kbd className="rounded border border-border/70 bg-background px-1.5 py-0.5 text-[11px] font-medium text-muted-foreground">
-                  {shortcutLabel}
-                </kbd>
+              <FrameFooter className="a63-AppearanceMenu-footer flex items-center justify-between">
+                <Kbd>{shortcutLabel}</Kbd>
                 <Button onClick={controller.reset} size="sm" type="button" variant="secondary">
                   {resetLabel}
                 </Button>
@@ -311,9 +292,7 @@ export function AppearanceMenuTrigger({
       {...props}
     >
       <span>{label}</span>
-      <kbd className="hidden rounded border border-border/70 bg-background/70 px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground sm:inline">
-        {shortcutLabel}
-      </kbd>
+      <Kbd className="a63-AppearanceMenu-trigger-shortcut">{shortcutLabel}</Kbd>
     </Button>
   )
 }
