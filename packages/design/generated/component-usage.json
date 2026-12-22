@@ -29,6 +29,21 @@
     "when": "Wrap a product view that has no site header or footer; pass layout=\"phone\" for a phone app screen. A window takes chrome=\"flush\" for columns to its edges, panelWidth for the side panel (18rem by default), and overlay for a control floating over the main region. For a multi-pane app, add rail (an icon column before the panel), aside (a thread or details pane after the main region, from lg up) and topBarSpan=\"main\" (the top bar starts after the panel, which runs full height).",
     "related": ["sidebar", "tabs"]
   },
+  "appearance-menu": {
+    "summary": "AppearanceMenu is the floating flyout around AppearancePanel: a Frame in the bottom corner with a header (title, description, close), the panel in a scroll area, and a footer with the shortcut and a reset button. Its trigger shows the shortcut beside its label.",
+    "when": "Use it on a web page, opened by its trigger or the Cmd+, shortcut; in a settings surface of your own, render AppearancePanel directly.",
+    "related": ["appearance-panel", "frame", "kbd", "popover"]
+  },
+  "appearance-panel": {
+    "summary": "AppearancePanel stacks the personalization sections (mode, theme, primary, surface, type scale, radius, font and the rest), each a title over its control, with a preview card for every choice that has one.",
+    "when": "Use it inside a settings surface; for the floating flyout opened by the shortcut, use AppearanceMenu, which wraps it.",
+    "related": [
+      "visual-choice-control",
+      "swatch-token-control",
+      "color-slider",
+      "segmented-control"
+    ]
+  },
   "art-plate": {
     "summary": "Art Plate shows a full-bleed picture that owns its crop and keeps a safe area for headline and product UI.",
     "when": "Use Art Plate for a landing hero, a section band or a portfolio cover where the picture leads and content sits in a calm region of it.",
@@ -695,6 +710,11 @@
     "when": "Put segments under a list row's title and the labelled variant in a project header. Keep the labels to a word or two so five fit a phone. Use Progress for a continuous amount and Tabs for steps the user moves between.",
     "related": ["progress", "chat-steps", "tabs"]
   },
+  "swatch-token-control": {
+    "summary": "SwatchTokenControl is a row of round colour swatches, each a native radio named by its option.",
+    "when": "Use it for a handful of named colours (a surface tone); for a continuous hue use ColorSlider, and for choices that are not colours VisualChoiceControl or SegmentedControl.",
+    "related": ["color-slider", "visual-choice-control", "appearance-panel", "radio"]
+  },
   "switch": {
     "summary": "Switch changes one setting between immediate on and off states.",
     "when": "Label the setting rather than the state, and use Checkbox when submission is deferred.",
@@ -787,6 +807,11 @@
     "summary": "VideoModal is a playing preview of a film (a local video, or a Vimeo embed or thumbnail) with a full-screen trigger over it that opens VideoDialog.",
     "when": "Use it for a hero or case-study film that should move on the page and open on request; for a silent tile in a grid, use VideoThumbnail, and for a film with controls in the flow of an article, the MDX VideoBlock.",
     "related": ["video-dialog", "video", "image"]
+  },
+  "visual-choice-control": {
+    "summary": "VisualChoiceControl is a grid of toggle cards, each rendering its own preview (a window mockup, an \"Aa\" in a typeface, a radius corner) over its name.",
+    "when": "Use it for a personalization axis whose options read best as pictures; for named options use SegmentedControl, and for colours SwatchTokenControl or ColorSlider.",
+    "related": ["appearance-panel", "swatch-token-control", "segmented-control", "toggle-group"]
   },
   "widget-avatar": {
     "summary": "WidgetAvatar is a ui-react Avatar sized for widget tiles, with a presence dot, a busy ring and an optional shuffle control over the photo.",

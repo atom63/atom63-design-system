@@ -1,0 +1,104 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "swatch-token-control",
+  "intent": "Pick one colour from a short row by sight.",
+  "usage": {
+    "summary": "SwatchTokenControl is a row of round colour swatches, each a native radio named by its option.",
+    "when": "Use it for a handful of named colours (a surface tone); for a continuous hue use ColorSlider, and for choices that are not colours VisualChoiceControl or SegmentedControl.",
+    "related": ["color-slider", "visual-choice-control", "appearance-panel", "radio"]
+  },
+  "anatomy": {
+    "root": {
+      "role": "The radiogroup: the swatches in a wrapping row.",
+      "presence": "always"
+    },
+    "option": {
+      "role": "One swatch and its radio.",
+      "presence": "always"
+    },
+    "input": {
+      "role": "The native radio over the swatch, round, taking the pointer and the keyboard.",
+      "presence": "always"
+    },
+    "swatch": {
+      "role": "The round colour dot, painted with the option's colour.",
+      "presence": "always"
+    }
+  },
+  "states": {
+    "precedence": ["focus-visible", "selected", "hover", "rest"],
+    "values": {
+      "focus-visible": {
+        "description": "The radio has keyboard focus: the focus ring around the swatch.",
+        "drawn": "recipe"
+      },
+      "selected": {
+        "description": "The current colour: a neutral ring around the swatch.",
+        "drawn": "recipe"
+      },
+      "hover": {
+        "description": "A pointer is over the swatch: it grows 5%.",
+        "drawn": "recipe"
+      },
+      "rest": {
+        "description": "A 24px dot inside a hairline of the subtle border.",
+        "drawn": "base",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "choose": {
+      "description": "Each swatch is a radio named by its option; choosing one calls onChange with its id.",
+      "states": ["rest", "selected"],
+      "outcomes": ["named-radios"]
+    }
+  },
+  "outcomes": {
+    "named-radios": {
+      "kind": "shared",
+      "description": "A radio per swatch, named by the option, that calls onChange with its id.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/theme/controls/swatch-token-control.test.tsx",
+          "name": "renders a radio per swatch, named by the option, and calls onChange with the id"
+        }
+      ]
+    }
+  },
+  "motion": {
+    "swatch-feedback": {
+      "description": "The ring fades in around the chosen or focused swatch, and a swatch grows 5% under the pointer and back.",
+      "states": ["hover", "selected", "focus-visible"],
+      "duration": {
+        "ref": "a63.control.feedback.duration"
+      },
+      "easing": {
+        "ref": "a63.control.feedback.ease"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
+    }
+  },
+  "contract": {
+    "maturity": "stable",
+    "description": "A row of round colour swatches, each a native radio.",
+    "lists": {
+      "slots": ["swatch-token-control", "swatch-option", "swatch"],
+      "states": ["focus-visible", "selected", "hover", "rest"],
+      "visualArchetypes": []
+    },
+    "contract": {
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "states": {
+        "$ref": "#/lists/states"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
+    }
+  }
+}

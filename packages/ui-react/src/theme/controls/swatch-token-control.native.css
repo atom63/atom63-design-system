@@ -1,0 +1,26 @@
+/*
+ * SwatchTokenControl: the recipe (packages/design/components/swatch-token-control/recipe.json,
+ * printed below the marker) draws the row, the swatches and their rings. The rings and the hover
+ * growth ease in the control feedback motion, and hold still under reduced motion.
+ */
+
+.a63-SwatchTokenControl-swatch {
+  transition-property: outline-color, scale;
+  transition-duration: var(--a63-control-feedback-duration);
+  transition-timing-function: var(--a63-control-feedback-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a63-SwatchTokenControl-swatch {
+    transition: none;
+  }
+}
+
+/* @recipe: the generated recipe rules go here. */
+
+/* Under reduced motion a swatch does not grow. */
+@media (prefers-reduced-motion: reduce) {
+  .a63-SwatchTokenControl-input:hover + .a63-SwatchTokenControl-swatch {
+    scale: none;
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "$comment": "How the web renderer draws AppearanceMenu's recipe (packages/design/components/appearance-menu/recipe.json): the fixed flyout as the root, and inside it the Frame, its panel, header and close button and the panel body, scoped under the root so they win over Frame's own surface and padding rules; the trigger's shortcut is a standalone hook. `pnpm generate:design` reads it to write appearance-menu.css.",
+  "recipe": "packages/design/components/appearance-menu/recipe.json",
+  "native": "appearance-menu.native.css",
+  "output": "appearance-menu.css",
+  "root": ".a63-AppearanceMenu",
+  "slotPrefix": "--appearance-menu-",
+  "source": "appearance-menu.tsx",
+  "parts": {
+    "root": "",
+    "frame": " .a63-AppearanceMenu-frame",
+    "panel": " .a63-AppearanceMenu-panel",
+    "header": " .a63-AppearanceMenu-header",
+    "close": " .a63-AppearanceMenu-close",
+    "body": " .a63-AppearanceMenu-body",
+    "trigger-shortcut": { "at": ".a63-AppearanceMenu-trigger-shortcut" }
+  },
+  "axes": {},
+  "states": {}
+}

@@ -1,8 +1,7 @@
 'use client'
 
-import { type CSSProperties, useId } from 'react'
+import { useId } from 'react'
 import { Button } from '../../components/button'
-import { cn } from '../../lib/cn'
 import type { ColorMode, FontFamily, RadiusScale, ThemeId, TypeScale } from '../core/types'
 
 /*
@@ -69,7 +68,7 @@ function ModeWindowContent({
 function ModeWindowOutline() {
   return (
     <rect
-      className="stroke-[var(--a63-border-subtle)]"
+      className="a63-AppearancePreview-outline"
       fill="none"
       height={MODE_WINDOW.height}
       rx={MODE_WINDOW.rx}
@@ -91,7 +90,7 @@ export function ModePreview({ mode }: { mode: ColorMode }) {
   return (
     <svg
       aria-hidden="true"
-      className="h-11 w-full shrink-0 drop-shadow-sm"
+      className="a63-AppearancePreview-mode w-full shrink-0"
       data-slot="appearance-mode-preview"
       fill="none"
       viewBox="0 0 112 80"
@@ -159,23 +158,13 @@ export function ModePreview({ mode }: { mode: ColorMode }) {
   )
 }
 
-/** Option id → the DS foundation font-family stack to preview it in. */
-const FONT_FAMILY_VAR: Record<FontFamily, string> = {
-  sans: 'var(--font-family-sans)',
-  serif: 'var(--font-family-serif)',
-  mono: 'var(--font-family-mono)',
-  pixel: 'var(--font-family-pixel)',
-}
-
 export function FontPreview({ font }: { font: FontFamily }) {
-  const style = { fontFamily: FONT_FAMILY_VAR[font] } satisfies CSSProperties
-
   return (
     <span
       aria-hidden="true"
-      className="flex h-12 w-full items-center justify-center text-2xl leading-none text-[var(--a63-text-primary)] transition-colors"
+      className="a63-AppearancePreview a63-AppearancePreview-font flex w-full items-center justify-center"
+      data-font={font}
       data-slot="appearance-font-preview"
-      style={style}
     >
       Aa
     </span>
@@ -183,23 +172,18 @@ export function FontPreview({ font }: { font: FontFamily }) {
 }
 
 export function TypeScalePreview({ scale }: { scale: TypeScale }) {
-  const previewClassName = {
-    compact: 'text-sm',
-    comfortable: 'text-lg',
-    large: 'text-xl',
-    normal: 'text-base',
-  }[scale]
-
   return (
     <span
       aria-hidden="true"
-      className="flex h-12 w-full items-center justify-center gap-1 text-[var(--a63-text-primary)]"
+      className="a63-AppearancePreview a63-AppearancePreview-type-scale flex w-full items-center justify-center"
       data-slot="appearance-type-scale-preview"
     >
-      <span className={cn('leading-none font-semibold', previewClassName)}>Aa</span>
-      <span className="grid grid-cols-1 gap-0.5">
-        <span className="block h-0.5 w-5 rounded-full bg-current opacity-50" />
-        <span className="block h-0.5 w-3 rounded-full bg-current opacity-30" />
+      <span className="a63-AppearancePreview-type-glyph" data-scale={scale}>
+        Aa
+      </span>
+      <span className="a63-AppearancePreview-type-lines grid grid-cols-1">
+        <span className="a63-AppearancePreview-type-line block" />
+        <span className="a63-AppearancePreview-type-line a63-AppearancePreview-type-line-short block" />
       </span>
     </span>
   )
@@ -208,22 +192,12 @@ export function TypeScalePreview({ scale }: { scale: TypeScale }) {
 /* A radius card draws one corner: the top and inline-end edges of a square, rounded by the
    option's radius, so the four choices read as a step from square to round. */
 export function RadiusPreview({ radius }: { radius: RadiusScale }) {
-  const cornerRadius = {
-    none: '0px',
-    subtle: '4px',
-    default: '9px',
-    round: '9999px',
-  }[radius]
-  const style = {
-    borderStartEndRadius: cornerRadius,
-  } satisfies CSSProperties
-
   return (
     <span
-      className="flex h-8 w-full items-center justify-center text-[var(--a63-text-primary)]"
+      className="a63-AppearancePreview-radius flex w-full items-center justify-center"
       data-slot="appearance-radius-preview"
     >
-      <span className="block size-5 border-e-2 border-t-2 border-current" style={style} />
+      <span className="a63-AppearancePreview-corner block" data-radius={radius} />
     </span>
   )
 }
@@ -235,7 +209,7 @@ export function ThemePreview({ theme }: { theme: ThemeId }) {
   return (
     <span
       aria-hidden="true"
-      className="flex h-12 w-full items-center justify-center font-(family-name:--a63-font-app)"
+      className="a63-AppearancePreview a63-AppearancePreview-theme flex w-full items-center justify-center"
       data-a63-theme={theme}
       data-slot="appearance-theme-preview"
     >

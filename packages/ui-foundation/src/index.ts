@@ -2345,3 +2345,53 @@ export type {
 } from './components/video-modal'
 export { videoContract, videoSlots, videoVisualArchetypes } from './components/video'
 export type { VideoContract, VideoSlot, VideoVisualArchetype } from './components/video'
+export {
+  appearancePanelContract,
+  appearancePanelFonts,
+  appearancePanelRadii,
+  appearancePanelSlots,
+  appearancePanelTypeScales,
+  appearancePanelVisualArchetypes,
+} from './components/appearance-panel'
+export type {
+  AppearancePanelContract,
+  AppearancePanelFont,
+  AppearancePanelRadii,
+  AppearancePanelSlot,
+  AppearancePanelTypeScale,
+  AppearancePanelVisualArchetype,
+} from './components/appearance-panel'
+export {
+  visualChoiceControlContract,
+  visualChoiceControlSlots,
+  visualChoiceControlStates,
+  visualChoiceControlVisualArchetypes,
+} from './components/visual-choice-control'
+export type {
+  VisualChoiceControlContract,
+  VisualChoiceControlSlot,
+  VisualChoiceControlState,
+  VisualChoiceControlVisualArchetype,
+} from './components/visual-choice-control'
+export {
+  swatchTokenControlContract,
+  swatchTokenControlSlots,
+  swatchTokenControlStates,
+  swatchTokenControlVisualArchetypes,
+} from './components/swatch-token-control'
+export type {
+  SwatchTokenControlContract,
+  SwatchTokenControlSlot,
+  SwatchTokenControlState,
+  SwatchTokenControlVisualArchetype,
+} from './components/swatch-token-control'
+export {
+  appearanceMenuContract,
+  appearanceMenuSlots,
+  appearanceMenuVisualArchetypes,
+} from './components/appearance-menu'
+export type {
+  AppearanceMenuContract,
+  AppearanceMenuSlot,
+  AppearanceMenuVisualArchetype,
+} from './components/appearance-menu'

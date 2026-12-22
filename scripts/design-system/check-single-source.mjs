@@ -63,8 +63,11 @@ const tracked = execFileSync('git', ['ls-files', '-z'], { cwd: root, encoding: '
   .filter(Boolean)
   .filter(file => existsSync(path.join(root, file)))
 
+// Tests and Storybook code: stories, and the review scaffolding they share (`story-*.tsx`: the
+// theme and contract probe frames around a story), which no package entry ships.
 const isTest = file =>
   /\.(test|stories|spec)\.[cm]?[jt]sx?$/.test(file) ||
+  /(^|\/)story-[\w-]+\.tsx$/.test(file) ||
   /\.d\.[cm]?ts$/.test(file) ||
   /(^|\/)(test|tests|__tests__|recipe-cells)\//.test(file)
 
