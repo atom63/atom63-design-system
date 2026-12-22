@@ -12,10 +12,9 @@ describe('Container', () => {
       </>
     )
     const [all, inline, none] = container.querySelectorAll('[data-slot="container"]')
-    expect(all?.className).toContain('px-(--a63-page-gutter)')
-    expect(all?.className).toContain('py-6')
-    expect(inline?.className).toContain('px-(--a63-page-gutter)')
-    expect(none?.className).toContain('p-0')
-    expect(none?.className).not.toContain('--a63-page-gutter')
+    // The page-layout recipe pads each by its data-padding (its cells check the rules).
+    expect(all).toHaveAttribute('data-padding', 'all')
+    expect(inline).toHaveAttribute('data-padding', 'x')
+    expect(none).toHaveAttribute('data-padding', 'none')
   })
 })

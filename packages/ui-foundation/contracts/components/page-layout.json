@@ -1,0 +1,50 @@
+{
+  "$schema": "../schema/component-intent.schema.json",
+  "component": "page-layout",
+  "maturity": "stable",
+  "description": "The page layout primitives: Page insets, Container gap and padding, the max-width frames, Section spacing and ReaderLayout.",
+  "lists": {
+    "gaps": ["0", "2", "4", "6", "8", "10", "12"],
+    "paddings": ["all", "x", "none"],
+    "spacings": ["tight", "default", "loose", "generous", "spacious"],
+    "tops": ["flush", "spaced"],
+    "sectionGaps": ["on", "off"],
+    "slots": [
+      "page",
+      "container",
+      "section",
+      "reader-layout",
+      "reader-layout-content",
+      "reader-layout-aside"
+    ],
+    "visualArchetypes": []
+  },
+  "contract": {
+    "defaultGap": "8",
+    "defaultPadding": "all",
+    "defaultSpacing": "default",
+    "defaultTop": "flush",
+    "defaultSectionGap": "on",
+    "gaps": {
+      "$ref": "#/lists/gaps"
+    },
+    "paddings": {
+      "$ref": "#/lists/paddings"
+    },
+    "spacings": {
+      "$ref": "#/lists/spacings"
+    },
+    "tops": {
+      "$ref": "#/lists/tops"
+    },
+    "sectionGaps": {
+      "$ref": "#/lists/sectionGaps"
+    },
+    "slots": {
+      "$ref": "#/lists/slots"
+    },
+    "visualArchetypes": {
+      "$ref": "#/lists/visualArchetypes"
+    }
+  }
+}

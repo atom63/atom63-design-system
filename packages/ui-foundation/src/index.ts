@@ -2259,3 +2259,23 @@ export type {
   MdxFrameSlot,
   MdxFrameVisualArchetype,
 } from './components/mdx-frame'
+export {
+  pageLayoutContract,
+  pageLayoutGaps,
+  pageLayoutPaddings,
+  pageLayoutSectionGaps,
+  pageLayoutSlots,
+  pageLayoutSpacings,
+  pageLayoutTops,
+  pageLayoutVisualArchetypes,
+} from './components/page-layout'
+export type {
+  PageLayoutContract,
+  PageLayoutGap,
+  PageLayoutPadding,
+  PageLayoutSectionGap,
+  PageLayoutSlot,
+  PageLayoutSpacing,
+  PageLayoutTop,
+  PageLayoutVisualArchetype,
+} from './components/page-layout'

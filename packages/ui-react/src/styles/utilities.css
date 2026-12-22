@@ -489,15 +489,6 @@
   .max-w-3xl {
     max-width: var(--container-3xl);
   }
-  .max-w-4xl {
-    max-width: var(--container-4xl);
-  }
-  .max-w-5xl {
-    max-width: var(--container-5xl);
-  }
-  .max-w-6xl {
-    max-width: var(--container-6xl);
-  }
   .max-w-7xl {
     max-width: var(--container-7xl);
   }
@@ -647,9 +638,6 @@
   .justify-start {
     justify-content: flex-start;
   }
-  .gap-0 {
-    gap: 0px;
-  }
   .gap-0\.5 {
     gap: calc(var(--spacing) * 0.5);
   }
@@ -673,15 +661,6 @@
   }
   .gap-6 {
     gap: calc(var(--spacing) * 6);
-  }
-  .gap-8 {
-    gap: calc(var(--spacing) * 8);
-  }
-  .gap-10 {
-    gap: calc(var(--spacing) * 10);
-  }
-  .gap-12 {
-    gap: calc(var(--spacing) * 12);
   }
   .gap-\[var\(--a63-media-lightbox-gap\,var\(--a63-space-4\)\)\] {
     gap: var(--a63-media-lightbox-gap,var(--a63-space-4));
@@ -710,11 +689,6 @@
     --tw-space-y-reverse: 0;
     margin-block-start: calc(calc(var(--spacing) * 6) * var(--tw-space-y-reverse));
     margin-block-end: calc(calc(var(--spacing) * 6) * calc(1 - var(--tw-space-y-reverse)));
-  }
-  :where(.space-y-8 > :not(:last-child)) {
-    --tw-space-y-reverse: 0;
-    margin-block-start: calc(calc(var(--spacing) * 8) * var(--tw-space-y-reverse));
-    margin-block-end: calc(calc(var(--spacing) * 8) * calc(1 - var(--tw-space-y-reverse)));
   }
   .truncate {
     overflow: hidden;
@@ -800,9 +774,6 @@
   }
   .border-\[color\:var\(--a63-grid-line-color\)\] {
     border-color: var(--a63-grid-line-color);
-  }
-  .border-\[color\:var\(--a63-grid-line-color\,var\(--a63-border-subtle\)\)\] {
-    border-color: var(--a63-grid-line-color,var(--a63-border-subtle));
   }
   .border-\[color\:var\(--a63-grid-line-color\,var\(--input\,var\(--a63-border-subtle\)\)\)\] {
     border-color: var(--a63-grid-line-color,var(--input,var(--a63-border-subtle)));
@@ -936,9 +907,6 @@
   .p-8 {
     padding: calc(var(--spacing) * 8);
   }
-  .px-\(--a63-page-gutter\) {
-    padding-inline: var(--a63-page-gutter);
-  }
   .px-1\.5 {
     padding-inline: calc(var(--spacing) * 1.5);
   }
@@ -956,9 +924,6 @@
   }
   .px-6 {
     padding-inline: calc(var(--spacing) * 6);
-  }
-  .px-\[max\(var\(--a63-safe-area-left\)\,var\(--a63-safe-area-right\)\)\] {
-    padding-inline: max(var(--a63-safe-area-left), var(--a63-safe-area-right));
   }
   .py-0\.5 {
     padding-block: calc(var(--spacing) * 0.5);
@@ -978,35 +943,14 @@
   .py-5 {
     padding-block: calc(var(--spacing) * 5);
   }
-  .py-6 {
-    padding-block: calc(var(--spacing) * 6);
-  }
-  .py-8 {
-    padding-block: calc(var(--spacing) * 8);
-  }
-  .py-16 {
-    padding-block: calc(var(--spacing) * 16);
-  }
-  .py-20 {
-    padding-block: calc(var(--spacing) * 20);
-  }
-  .py-24 {
-    padding-block: calc(var(--spacing) * 24);
-  }
   .ps-3 {
     padding-inline-start: calc(var(--spacing) * 3);
   }
   .pe-1\.5 {
     padding-inline-end: calc(var(--spacing) * 1.5);
   }
-  .pt-0 {
-    padding-top: 0px;
-  }
   .pt-3 {
     padding-top: calc(var(--spacing) * 3);
-  }
-  .pt-8 {
-    padding-top: calc(var(--spacing) * 8);
   }
   .pt-\[env\(safe-area-inset-top\)\] {
     padding-top: env(safe-area-inset-top);
@@ -1016,12 +960,6 @@
   }
   .pr-\[env\(safe-area-inset-right\)\] {
     padding-right: env(safe-area-inset-right);
-  }
-  .pb-8 {
-    padding-bottom: calc(var(--spacing) * 8);
-  }
-  .pb-\[calc\(--spacing\(20\)\+var\(--a63-safe-area-bottom\)\)\] {
-    padding-bottom: calc(calc(var(--spacing) * 20) + var(--a63-safe-area-bottom));
   }
   .pb-\[max\(0\.75rem\,env\(safe-area-inset-bottom\)\)\] {
     padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
@@ -1545,12 +1483,6 @@
     .sm\:px-6 {
       padding-inline: calc(var(--spacing) * 6);
     }
-    .sm\:py-28 {
-      padding-block: calc(var(--spacing) * 28);
-    }
-    .sm\:py-32 {
-      padding-block: calc(var(--spacing) * 32);
-    }
     .sm\:ps-6 {
       padding-inline-start: calc(var(--spacing) * 6);
     }
@@ -1571,18 +1503,6 @@
     .md\:block {
       display: block;
     }
-    .md\:py-20 {
-      padding-block: calc(var(--spacing) * 20);
-    }
-    .md\:py-32 {
-      padding-block: calc(var(--spacing) * 32);
-    }
-    .md\:py-40 {
-      padding-block: calc(var(--spacing) * 40);
-    }
-    .md\:pt-0 {
-      padding-top: 0px;
-    }
     .md\:text-6xl {
       font-size: var(--typography-6xl-font-size);
       line-height: var(--tw-leading, var(--typography-6xl-line-height));
@@ -1596,16 +1516,10 @@
     .lg\:grid-cols-3 {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
-    .lg\:px-8 {
-      padding-inline: calc(var(--spacing) * 8);
-    }
   }
   @media (width >= 80rem) {
     .xl\:block {
       display: block;
-    }
-    .xl\:max-w-4xl {
-      max-width: var(--container-4xl);
     }
   }
   .rtl\:\[--a63-media-lightbox-track-sign\:-1\]:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *) {

@@ -15,13 +15,9 @@ describe('Page', () => {
     expect(page.tagName).toBe('MAIN')
     expect(page).toHaveAttribute('data-slot', 'page')
     expect(page).toHaveAttribute('id', 'content')
-    expect(page).toHaveClass(
-      'min-h-full',
-      'pt-8',
-      'pb-[calc(--spacing(20)+var(--a63-safe-area-bottom))]',
-      'px-[max(var(--a63-safe-area-left),var(--a63-safe-area-right))]',
-      'custom'
-    )
+    expect(page).toHaveClass('a63-Page', 'min-h-full', 'custom')
+    // page-layout.css pads a padded Page, its bottom and sides by the safe-area insets (its cells check the rules).
+    expect(page).toHaveAttribute('data-padded')
     expect(page).toHaveTextContent('Content')
   })
 

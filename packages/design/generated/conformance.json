@@ -3250,6 +3250,37 @@
         }
       }
     },
+    "page-layout": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/page-layout.browser.test.ts › PageLayout golden cells match Chromium"
+        },
+        "outcomes": {
+          "page-insets": "tested",
+          "page-render": "tested",
+          "container-gutter": "tested",
+          "section-spacing": "tested",
+          "reader-aside": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing"
+        },
+        "outcomes": {
+          "page-insets": "untested",
+          "page-render": "untested",
+          "container-gutter": "untested",
+          "section-spacing": "untested",
+          "reader-aside": "untested"
+        }
+      }
+    },
     "page-title": {
       "react": {
         "role": "product",

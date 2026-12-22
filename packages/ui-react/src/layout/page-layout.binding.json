@@ -1,0 +1,82 @@
+{
+  "$comment": "How the web renderer draws the page layout primitives' recipe (packages/design/components/page-layout/recipe.json): Page's insets, Container's gap and padding, the max-width frames (standalone class hooks Container and the grid chrome share), Section's spacing preset and ReaderLayout. Each part stands alone at the weight of the utilities it replaces. `pnpm generate:design` reads it to write page-layout.css.",
+  "recipe": "packages/design/components/page-layout/recipe.json",
+  "native": "page-layout.native.css",
+  "output": "page-layout.css",
+  "root": ".a63-PageLayout",
+  "slotPrefix": "--page-layout-",
+  "parts": {
+    "root": "",
+    "page-padded": {
+      "at": ".a63-Page[data-padded]"
+    },
+    "container": {
+      "at": ".a63-Container"
+    },
+    "container-grid": {
+      "at": ".a63-Container[data-chrome='grid']"
+    },
+    "width-fluid": {
+      "at": ".a63-MaxWidth-fluid"
+    },
+    "width-widest": {
+      "at": ".a63-MaxWidth-widest"
+    },
+    "width-wider": {
+      "at": ".a63-MaxWidth-wider"
+    },
+    "width-wide": {
+      "at": ".a63-MaxWidth-wide"
+    },
+    "width-default": {
+      "at": ".a63-MaxWidth-default"
+    },
+    "width-narrow": {
+      "at": ".a63-MaxWidth-narrow"
+    },
+    "width-narrower": {
+      "at": ".a63-MaxWidth-narrower"
+    },
+    "width-narrowest": {
+      "at": ".a63-MaxWidth-narrowest"
+    },
+    "section": {
+      "at": ".a63-Section"
+    },
+    "reader": {
+      "at": ".a63-ReaderLayout"
+    },
+    "reader-content": {
+      "at": ".a63-ReaderLayout-content"
+    },
+    "reader-flow": {
+      "at": ":where(.a63-ReaderLayout-content > :not(:last-child))"
+    },
+    "reader-aside": {
+      "at": ".a63-ReaderLayout-aside"
+    }
+  },
+  "axes": {
+    "gap": {
+      "part": "container",
+      "attribute": "data-gap"
+    },
+    "padding": {
+      "part": "container",
+      "attribute": "data-padding"
+    },
+    "spacing": {
+      "part": "section",
+      "attribute": "data-spacing"
+    },
+    "top": {
+      "part": "section",
+      "attribute": "data-top"
+    },
+    "sectionGap": {
+      "part": "section",
+      "attribute": "data-gap"
+    }
+  },
+  "states": {}
+}

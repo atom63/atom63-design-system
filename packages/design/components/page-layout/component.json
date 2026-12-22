@@ -1,0 +1,209 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "page-layout",
+  "intent": "Lay out a page: its main region with the safe-area insets, centred frames of a set width, sections spaced by a preset, and a reading column with an aside.",
+  "usage": {
+    "summary": "The page layout primitives (Page, Container, Section, ReaderLayout and the max-width frames GridChrome shares) set a route's outer padding, its content width and its vertical rhythm.",
+    "when": "Use Page once per route, a Container for a centred column of content, a Section for each region of a long page and ReaderLayout for an article with a side column; for a titled group of content inside a page, use a Card or a Frame.",
+    "related": ["page-title", "frame"]
+  },
+  "anatomy": {
+    "root": {
+      "role": "The page layout family.",
+      "presence": "always"
+    },
+    "page-padded": {
+      "role": "A Page that pads its main region by the safe-area insets.",
+      "presence": "optional"
+    },
+    "container": {
+      "role": "A Container: a centred column of content, its children spaced by its gap and padded by its padding.",
+      "presence": "optional"
+    },
+    "container-grid": {
+      "role": "A Container that draws the grid chrome's rails on its sides.",
+      "presence": "optional"
+    },
+    "width-fluid": {
+      "role": "A frame as wide as its parent.",
+      "presence": "optional"
+    },
+    "width-widest": {
+      "role": "The widest frame.",
+      "presence": "optional"
+    },
+    "width-wider": {
+      "role": "A wider frame.",
+      "presence": "optional"
+    },
+    "width-wide": {
+      "role": "A wide frame.",
+      "presence": "optional"
+    },
+    "width-default": {
+      "role": "The default frame.",
+      "presence": "optional"
+    },
+    "width-narrow": {
+      "role": "A narrow frame.",
+      "presence": "optional"
+    },
+    "width-narrower": {
+      "role": "A narrower frame.",
+      "presence": "optional"
+    },
+    "width-narrowest": {
+      "role": "The narrowest frame.",
+      "presence": "optional"
+    },
+    "section": {
+      "role": "A Section: a page region padded above and below by its spacing preset, its children spaced by it.",
+      "presence": "optional"
+    },
+    "reader": {
+      "role": "A ReaderLayout: the reading column and its aside, centred.",
+      "presence": "optional"
+    },
+    "reader-content": {
+      "role": "The reading column.",
+      "presence": "optional"
+    },
+    "reader-flow": {
+      "role": "A block in the reading column, spaced from the next.",
+      "presence": "optional"
+    },
+    "reader-aside": {
+      "role": "The aside beside the reading column on a wide screen.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["rest"],
+    "values": {
+      "rest": {
+        "description": "The layout at rest.",
+        "drawn": "base",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "show": {
+      "description": "It pads, centres and spaces its content as asked.",
+      "states": ["rest"],
+      "outcomes": [
+        "page-insets",
+        "page-render",
+        "container-gutter",
+        "section-spacing",
+        "reader-aside"
+      ]
+    }
+  },
+  "outcomes": {
+    "page-insets": {
+      "kind": "shared",
+      "description": "A Page pads its main region by the safe-area insets unless told not to.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/layout/page.test.tsx",
+          "name": "renders the main landmark by default"
+        }
+      ]
+    },
+    "page-render": {
+      "kind": "shared",
+      "description": "A Page renders the element it is given instead of main.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/layout/page.test.tsx",
+          "name": "renders the given element instead of main when render is set"
+        }
+      ]
+    },
+    "container-gutter": {
+      "kind": "shared",
+      "description": "A Container pads inline by the page gutter, so it follows the phone form factor.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/layout/container.test.tsx",
+          "name": "pads inline by the page gutter, so it follows the phone form factor"
+        }
+      ]
+    },
+    "section-spacing": {
+      "kind": "shared",
+      "description": "A Section is padded and gapped by its spacing preset, flush at the top unless asked.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/layout/section.test.tsx",
+          "name": "marks its spacing, top and gap for the recipe"
+        }
+      ]
+    },
+    "reader-aside": {
+      "kind": "shared",
+      "description": "ReaderLayout keeps the aside column when asked, hidden from assistive technology while empty.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/layout/reader-layout.test.tsx",
+          "name": "reserves an empty aside column hidden from assistive technology"
+        }
+      ]
+    }
+  },
+  "motion": "none",
+  "contract": {
+    "maturity": "stable",
+    "description": "The page layout primitives: Page insets, Container gap and padding, the max-width frames, Section spacing and ReaderLayout.",
+    "lists": {
+      "gaps": ["0", "2", "4", "6", "8", "10", "12"],
+      "paddings": ["all", "x", "none"],
+      "spacings": ["tight", "default", "loose", "generous", "spacious"],
+      "tops": ["flush", "spaced"],
+      "sectionGaps": ["on", "off"],
+      "slots": [
+        "page",
+        "container",
+        "section",
+        "reader-layout",
+        "reader-layout-content",
+        "reader-layout-aside"
+      ],
+      "visualArchetypes": []
+    },
+    "contract": {
+      "defaultGap": "8",
+      "defaultPadding": "all",
+      "defaultSpacing": "default",
+      "defaultTop": "flush",
+      "defaultSectionGap": "on",
+      "gaps": {
+        "$ref": "#/lists/gaps"
+      },
+      "paddings": {
+        "$ref": "#/lists/paddings"
+      },
+      "spacings": {
+        "$ref": "#/lists/spacings"
+      },
+      "tops": {
+        "$ref": "#/lists/tops"
+      },
+      "sectionGaps": {
+        "$ref": "#/lists/sectionGaps"
+      },
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
+    }
+  }
+}

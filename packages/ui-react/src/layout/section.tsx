@@ -17,22 +17,6 @@ export interface SectionProps extends Omit<ComponentPropsWithRef<'section'>, 'ch
   spacing?: 'tight' | 'default' | 'loose' | 'generous' | 'spacious'
 }
 
-const paddingClasses = {
-  tight: 'py-8',
-  default: 'py-16',
-  loose: 'py-16 md:py-20',
-  generous: 'py-20 sm:py-28 md:py-32',
-  spacious: 'py-24 sm:py-32 md:py-40',
-}
-
-const gapClasses = {
-  tight: 'gap-4',
-  default: 'gap-6',
-  loose: 'gap-8',
-  generous: 'gap-6',
-  spacious: 'gap-8',
-}
-
 /**
  * A page region: renders `<section>` with a spacing preset. Name the region
  * with `aria-labelledby` pointing at its heading (or `aria-label`), so it is
@@ -49,13 +33,12 @@ export function Section({
   return (
     <section
       {...props}
-      className={cn(
-        paddingClasses[spacing],
-        gap && ['flex flex-col', gapClasses[spacing]],
-        removeTopSpacing && 'pt-0 md:pt-0',
-        className
-      )}
+      // The page-layout recipe pads and gaps it by its spacing preset (page-layout.css).
+      className={cn('a63-Section', gap && 'flex flex-col', className)}
+      data-gap={gap ? 'on' : 'off'}
       data-slot="section"
+      data-spacing={spacing}
+      data-top={removeTopSpacing ? 'flush' : 'spaced'}
     >
       {children}
     </section>

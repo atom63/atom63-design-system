@@ -553,6 +553,14 @@
      "numberFieldStates",
      "numberFieldVisualArchetypes",
      "osSystems",
+     "pageLayoutContract",
+     "pageLayoutGaps",
+     "pageLayoutPaddings",
+     "pageLayoutSectionGaps",
+     "pageLayoutSlots",
+     "pageLayoutSpacings",
+     "pageLayoutTops",
+     "pageLayoutVisualArchetypes",
      "pageTitleContract",
      "pageTitleDisplays",
      "pageTitleSlots",
@@ -36012,6 +36020,19 @@
     {
      "scope": ":root",
      "value": "1280px"
+    }
+   ]
+  },
+  {
+   "cssVar": "--container-8xl",
+   "layer": "foundation",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "1408px"
     }
    ]
   },

@@ -40,8 +40,10 @@ describe('GridChrome styling contract', () => {
       </GridChrome>
     )
 
-    expect(container.querySelector('[data-slot="container"]')?.className).toContain(
-      'border-[color:var(--a63-grid-line-color'
+    // A grid Container's rails take the line colour from the page-layout recipe.
+    expect(container.querySelector('[data-slot="container"]')).toHaveAttribute(
+      'data-chrome',
+      'grid'
     )
     expect(container.querySelector('[data-slot="grid-rule-line"]')?.className).toContain(
       'border-[color:var(--a63-grid-line-color'

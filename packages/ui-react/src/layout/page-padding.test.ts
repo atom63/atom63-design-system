@@ -47,3 +47,14 @@ describe('Page inline padding', () => {
     expect('<Page className="py-4">'.match(inlinePadding)).toBeNull()
   })
 })
+
+describe('Page safe-area padding', () => {
+  it('pads a padded Page below and on its sides by the safe-area insets', () => {
+    const css = readFileSync(
+      join(dirname(fileURLToPath(import.meta.url)), 'page-layout.native.css'),
+      'utf8'
+    )
+    expect(css).toMatch(/\.a63-Page\[data-padded\] \{[^}]*var\(--a63-safe-area-bottom\)/)
+    expect(css).toContain('max(var(--a63-safe-area-left), var(--a63-safe-area-right))')
+  })
+})

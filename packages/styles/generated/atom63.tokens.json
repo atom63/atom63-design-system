@@ -66,8 +66,8 @@
   ],
   "summary": {
     "sourceFiles": 61,
-    "declarations": 2909,
-    "uniqueCssVariables": 1428,
+    "declarations": 2910,
+    "uniqueCssVariables": 1429,
     "publicCssVariables": 219
   },
   "publicTier": {
@@ -31211,6 +31211,18 @@
       "cssVar": "--container-7xl",
       "type": "dimension",
       "value": "1280px",
+      "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
+      "source": "packages/design/tokens/foundation/primitives.tokens.json#",
+      "layer": "foundation",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root"
+    },
+    {
+      "name": "container-8xl",
+      "cssVar": "--container-8xl",
+      "type": "dimension",
+      "value": "1408px",
       "sourceFile": "packages/styles/src/tokens/foundation/primitives.css",
       "source": "packages/design/tokens/foundation/primitives.tokens.json#",
       "layer": "foundation",

@@ -3176,6 +3176,34 @@
       "tokenSlots": [],
       "visualArchetypes": ["field"]
     },
+    "page-layout": {
+      "source": "packages/ui-foundation/contracts/components/page-layout.json",
+      "exportName": "pageLayoutContract",
+      "maturity": "stable",
+      "description": "The page layout primitives: Page insets, Container gap and padding, the max-width frames, Section spacing and ReaderLayout.",
+      "axes": [
+        { "name": "gaps", "values": ["0", "2", "4", "6", "8", "10", "12"], "default": "8" },
+        { "name": "paddings", "values": ["all", "x", "none"], "default": "all" },
+        {
+          "name": "spacings",
+          "values": ["tight", "default", "loose", "generous", "spacious"],
+          "default": "default"
+        },
+        { "name": "tops", "values": ["flush", "spaced"], "default": "flush" },
+        { "name": "sectionGaps", "values": ["on", "off"], "default": "on" }
+      ],
+      "slots": [
+        "page",
+        "container",
+        "section",
+        "reader-layout",
+        "reader-layout-content",
+        "reader-layout-aside"
+      ],
+      "states": [],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
     "page-title": {
       "source": "packages/ui-foundation/contracts/components/page-title.json",
       "exportName": "pageTitleContract",
