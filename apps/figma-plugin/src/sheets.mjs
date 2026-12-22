@@ -10,7 +10,7 @@
  * listed in `NOT_IN_CELLS` and printed on the sheet, so they read as source gaps, not as facts.
  */
 import { execFileSync } from 'node:child_process'
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { cellIn } from '../../../packages/design/lib/recipe.mjs'
@@ -20,8 +20,8 @@ import { evalAs, splitTop, toRgba } from './css.mjs'
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..')
 const generated = path.join(repo, 'packages/design/generated')
 
-/** The components with a drawer, in sheet order. */
-export const SHEETS = [
+/** The components drawn first, in sheet order: the ones with a layout of their own, then parts. */
+const ORDERED = [
   'button',
   'badge',
   'switch',
@@ -73,6 +73,16 @@ export const SHEETS = [
   'scroll-area',
 ]
 
+/** Every component with a cells table; one without a layout of its own is drawn by `parts`. */
+export const SHEETS = [
+  ...ORDERED,
+  ...readdirSync(generated)
+    .filter(f => f.endsWith('.cells.json'))
+    .map(f => f.slice(0, -'.cells.json'.length))
+    .filter(name => !ORDERED.includes(name))
+    .sort(),
+]
+
 /** Values a drawer uses that the cells table does not carry, per component. */
 export const NOT_IN_CELLS = {
   button: [
@@ -95,6 +105,7 @@ const DRAWN =
 const GENERIC =
   'drawn part by part: each part is a labelled box in a column, so the layout is the drawer’s; fills, edges, corners, heights, padding and type come from the cells'
 const EXTRA = {
+  checkbox: ['the check and dash glyphs are text; the box’s 1px border width (native CSS)'],
   amount: ['text colour: inherited from the page, not in the cells'],
   slider: [
     'thumb fill white with an indicator-coloured border (thumb colours are not in the cells)',
@@ -151,7 +162,7 @@ const px = value => {
 const num = value => (value === undefined ? undefined : Number(value))
 
 /** A CSS colour as Figma's sRGB 0–1 with alpha, rounded; undefined for none or unparsable. */
-export function rgba(text) {
+function evalRgba(text) {
   if (!text || text === 'none') return undefined
   try {
     const { r, g, b, a } = toRgba(evalAs('COLOR', text))
@@ -162,6 +173,12 @@ export function rgba(text) {
   }
 }
 
+const colors = new Map()
+/** `evalRgba`, remembered: the binding asks about the same few hundred values for every tile. */
+export function rgba(text) {
+  if (!colors.has(text)) colors.set(text, evalRgba(text))
+  return colors.get(text)?.slice()
+}
 const round4 = v => Math.round(v * 10000) / 10000
 
 /** Gradient stops as [position 0–1, r, g, b, a]; a stop without a position is spaced evenly. */
@@ -1775,6 +1792,7 @@ function parts(table, cell, id, look) {
   const text = rgba(root['property:color']) ?? ink(look)
   const first = value => (value === undefined ? undefined : px(String(value).split(' ')[0]))
   const rows = Object.entries(cell).map(([part, p]) => {
+    const width = px(p['property:inline-size']) ?? px(p['property:width'])
     const height =
       px(p['property:height']) ??
       px(p['property:block-size']) ??
@@ -1791,37 +1809,85 @@ function parts(table, cell, id, look) {
     // A part with neither fill nor edge draws nothing of its own on the web; the sheet outlines
     // it with a dashed hairline in the text colour so its place in the anatomy still reads.
     const ghost = !fill && !edge
-    return {
-      shape: 'box',
-      lay: 'row',
+    const label = {
+      shape: 'text',
+      c: part,
+      f: rgba(p['property:color']) ?? text,
+      z: px(p['property:font-size']) ?? px(root['property:font-size']) ?? 12,
+      lh: px(p['property:line-height']),
+      font: face(p['property:font-family'] ?? root['property:font-family'], fontFor(look)),
+      wt: weight(p['property:font-weight']),
+    }
+    const paint = {
       n: part,
       h: height,
-      minW: px(p['property:inline-size']) ?? px(p['property:min-width']) ?? 96,
-      px: px(p['property:padding-inline']) ?? pad ?? 8,
-      py: height === undefined ? (px(p['property:padding-block']) ?? pad ?? 4) : 0,
       r: px(p['property:border-radius']),
       f: fill,
       s: ghost ? [text[0], text[1], text[2], 0.35] : edge,
       sw: ghost ? 1 : edge ? (px(p['property:border-width']) ?? 1) : undefined,
       dash: ghost || undefined,
       o: num(p['property:opacity']),
-      k: [
-        {
-          shape: 'text',
-          c: part,
-          f: rgba(p['property:color']) ?? text,
-          z: px(p['property:font-size']) ?? px(root['property:font-size']) ?? 12,
-          lh: px(p['property:line-height']),
-          font: face(p['property:font-family'] ?? root['property:font-family'], fontFor(look)),
-          wt: weight(p['property:font-weight']),
-        },
-      ],
+    }
+    // A part too small to hold its name (a dot, a glyph, a handle) is drawn at its size beside it.
+    if (width > 0 && width < 56 && height > 0)
+      return {
+        shape: 'box',
+        lay: 'row',
+        gap: 8,
+        n: `${part} row`,
+        k: [
+          { shape: 'box', lay: 'row', ...paint, w: width },
+          { ...label, z: 12, lh: undefined },
+        ],
+      }
+    return {
+      shape: 'box',
+      lay: 'row',
+      ...paint,
+      minW: width ?? px(p['property:min-width']) ?? 96,
+      px: px(p['property:padding-inline']) ?? pad ?? 8,
+      py: height === undefined ? (px(p['property:padding-block']) ?? pad ?? 4) : 0,
+      k: [label],
     }
   })
   return { shape: 'box', lay: 'col', gap: 4, al: 'MIN', ca: 'MIN', k: rows }
 }
 
+/** The box, with its check or dash where the state shows one. */
+function checkbox(table, cell, id, look) {
+  const root = cell.root
+  const mark = cell.indicator ?? {}
+  const size = px(root['slot:size'])
+  const shown = has(id, 'checked') || has(id, 'indeterminate')
+  const box = {
+    shape: 'box',
+    lay: 'row',
+    w: size,
+    h: size,
+    r: px(root['property:border-radius']),
+    f:
+      (shown && rgba(mark['property:background-color'])) || rgba(root['property:background-color']),
+    s: rgba(root['property:border-color']),
+    sw: 1,
+    o: num(root['property:opacity']),
+    k: shown
+      ? [
+          {
+            shape: 'text',
+            c: has(id, 'indeterminate') ? '–' : '✓',
+            f: rgba(mark['property:color']) ?? ink(look),
+            z: px(root['slot:glyph-size']) ?? 12,
+            font: 'Inter',
+            wt: 'Regular',
+          },
+        ]
+      : [],
+  }
+  return { ...box, ring: ringOf(table, cell, id, look, 'root') }
+}
+
 const DRAWERS = {
+  checkbox,
   button,
   badge,
   switch: switchDrawer,
@@ -1858,28 +1924,15 @@ const DRAWERS = {
   calendar,
   'dropdown-menu': dropdownMenu,
   toaster,
-  'app-view': parts,
-  breadcrumb: parts,
-  'chat-composer': parts,
-  'chat-conversation': parts,
-  'chat-steps': parts,
-  'chat-suggestions': parts,
-  'chat-typing-indicator': parts,
-  collapsible: parts,
-  command: parts,
-  kbd: parts,
-  label: parts,
-  'property-row': parts,
-  'scroll-area': parts,
 }
 
 // ---------------------------------------------------------------- sheet
 
-/** The source commit the sheet is drawn from (short sha, `-dirty` when the tree has changes). */
+/** The last commit that changed `packages/design` (short sha, `-dirty` when it has local changes). */
 export function sourceStamp() {
   const git = args => execFileSync('git', args, { cwd: repo, encoding: 'utf8' }).trim()
   try {
-    const sha = git(['rev-parse', '--short', 'HEAD'])
+    const sha = git(['log', '-1', '--format=%h', '--', 'packages/design'])
     const dirty = git(['status', '--porcelain', '--', 'packages/design']) ? '-dirty' : ''
     return `${sha}${dirty}`
   } catch {
@@ -1894,8 +1947,7 @@ export function sourceStamp() {
  */
 export function buildSheet(name, { stamp = sourceStamp(), pageColors = {}, bind = true } = {}) {
   const table = loadTable(name)
-  const draw = DRAWERS[name]
-  if (!draw) throw new Error(`no Figma drawer for ${name}`)
+  const draw = DRAWERS[name] ?? parts
   const ids = Object.keys(table.cells)
   const instanceOf = id => id.split('/').slice(0, -1).join('/')
   const stateOf = id => id.split('/').at(-1)
@@ -1925,8 +1977,7 @@ export function buildSheet(name, { stamp = sourceStamp(), pageColors = {}, bind 
     rows,
     cols,
     notProjected: Object.keys(table.unevaluable ?? {}),
-    notInCells:
-      NOT_IN_CELLS[name] ?? (DRAWERS[name] === parts ? [GENERIC] : [DRAWN, ...(EXTRA[name] ?? [])]),
+    notInCells: NOT_IN_CELLS[name] ?? (DRAWERS[name] ? [DRAWN, ...(EXTRA[name] ?? [])] : [GENERIC]),
     boards,
   }
 }

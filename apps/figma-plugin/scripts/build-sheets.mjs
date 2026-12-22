@@ -27,6 +27,14 @@ import { buildSpecSheet, SPECS } from '../src/spec-sheets.mjs'
  */
 export const SHEET_CHARS = 30000
 
+/**
+ * Layers per script. Figma draws about 150 a second, use_figma is cut off after 60 seconds, and a
+ * call that runs on for minutes is rolled back whole. One board can hold more; it goes alone.
+ */
+export const SHEET_LAYERS = 5000
+const layersOf = box => (box.k ?? []).reduce((n, k) => n + layersOf(k), 1)
+const layersIn = board => board.tiles.reduce((n, [, , box]) => n + layersOf(box) + 1, 0)
+
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const repo = path.resolve(root, '../..')
 
@@ -172,7 +180,8 @@ function columnWidth(boards, cols = []) {
 /** The text a component's label shows. */
 const LABELS = { button: 'Button', badge: 'Badge' }
 
-const title = name => name.replace(/(^|-)(\w)/g, (_, s, c) => (s ? ' ' : '') + c.toUpperCase())
+export const title = name =>
+  name.replace(/(^|-)(\w)/g, (_, s, c) => (s ? ' ' : '') + c.toUpperCase())
 
 /**
  * The drawer is stored in the file once (`sheets-00-drawer.js`, shared plugin data on the
@@ -196,6 +205,9 @@ export function loaderFor(code) {
     `const a63Sheets = new Function(stored.slice(${hash.length + 1}) + '\\nreturn a63Sheets')();\n`
   return { hash, install, load }
 }
+
+/** The lines that load the stored drawer as `a63Sheets`. */
+export const drawerLoader = async () => loaderFor(await drawer()).load
 
 export async function buildSheetScripts(names = SHEETS) {
   const { install, load: code } = loaderFor(await drawer())
@@ -250,7 +262,9 @@ export async function buildSheetScripts(names = SHEETS) {
     const chunks = [[]]
     for (const board of boards) {
       const last = chunks[chunks.length - 1]
-      if (last.length && size([...last, board]) > SHEET_CHARS) chunks.push([board])
+      const next = [...last, board]
+      const layers = next.reduce((n, b) => n + layersIn(b), 0)
+      if (last.length && (layers > SHEET_LAYERS || size(next) > SHEET_CHARS)) chunks.push([board])
       else last.push(board)
     }
     for (const chunk of chunks)

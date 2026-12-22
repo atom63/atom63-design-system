@@ -11,6 +11,7 @@ import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import { declarations } from '../../../packages/design/lib/recipe.mjs'
 import { cellsOf } from '../../../packages/design/scripts/recipe-values.mjs'
 import { aliasTarget } from './dtcg.mjs'
 import { buildSpec } from './spec.mjs'
@@ -28,19 +29,7 @@ export const recipeOf = name =>
  */
 export function tokenOf(recipe, cell, part, key) {
   const prefix = `${recipe.component}.`
-  const own = part => {
-    const slots = {}
-    const properties = {}
-    const rules = recipe.rules
-      .map((rule, index) => ({ rule, index }))
-      .filter(({ rule }) => applies(rule, cell, part))
-      .sort((x, y) => weight(x.rule) - weight(y.rule) || x.index - y.index)
-    for (const { rule } of rules) {
-      Object.assign(slots, rule.slots)
-      Object.assign(properties, rule.properties)
-    }
-    return { slots, properties }
-  }
+  const own = part => declarations(recipe, cell, part)
   const mine = own(part)
   const root = part === 'root' ? mine : own('root')
   const follow = (tree, seen) => {
@@ -65,22 +54,6 @@ export function tokenOf(recipe, cell, part, key) {
   }
   return follow(mine.properties[name], new Set())
 }
-
-// The rule matching of packages/design/lib/recipe.mjs, kept local so the walk above sees trees.
-const asList = value => (value === undefined ? [] : Array.isArray(value) ? value : [value])
-const axesOf = rule => Object.keys(rule.when).filter(key => key !== 'state' && key !== 'except')
-function applies(rule, cell, part) {
-  if ((rule.part ?? 'root') !== part) return false
-  for (const axis of axesOf(rule)) {
-    const values = asList(rule.when[axis])
-    if (values.length && !values.includes(cell[axis])) return false
-  }
-  const states = asList(rule.when.state)
-  if (states.length && !states.some(state => cell.states.includes(state))) return false
-  return !asList(rule.when.except?.state).some(state => cell.states.includes(state))
-}
-const weight = rule =>
-  axesOf(rule).filter(axis => asList(rule.when[axis]).length).length + (rule.when.state ? 1 : 0)
 
 let variables
 /**
@@ -107,6 +80,9 @@ export function cellTokens(name, table = name) {
   const index = variableIndex()
   const out = {}
   for (const [id, cell] of cells) {
+    // Another environment (a phone, compact density) gives a token another value than the
+    // variable's, so those cells stay literal.
+    if (Object.keys(cell.environment ?? {}).length) continue
     const parts = new Set(['root', ...recipe.rules.map(rule => rule.part ?? 'root')])
     const fields = {}
     for (const part of parts) {

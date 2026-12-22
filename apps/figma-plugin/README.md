@@ -111,11 +111,11 @@ pnpm --filter @atom63/figma-plugin feedback comments.json names.json --file <fil
 ```
 
 - `src/sheets.mjs` turns each cell into a box tree through a drawer per component: every
-  component with a cells table has a sheet (49). 36 have a layout of their own (the controls,
+  component with a cells table has a sheet (152 with Search Field; a new table is picked up by
+  itself). 36 have a layout of their own (the controls,
   the overlays Dialog, Alert Dialog, Dropdown Menu and Toaster, the fields Input, Textarea and
   Search Field, and the collections Card, Item, Avatar, Calendar, Carousel and Toggle Group); the
-  other 13 (App View, Breadcrumb, the chat parts, Collapsible, Command, Kbd, Label, Property Row,
-  Scroll Area) are drawn part by part by the generic `parts` drawer, each part a labelled box
+  others are drawn part by part by the generic `parts` drawer, each part a labelled box
   with its fill, edge, corner, height, padding and type from the cells. Search Field has no recipe of its own: it composes Input and is drawn from
   `input.cells.json` (`COMPOSES`). A value the drawer needs that the cells do not hold (font
   family and weight, a layout size) is listed in `NOT_IN_CELLS` and printed on the sheet as a
@@ -146,10 +146,10 @@ pnpm --filter @atom63/figma-plugin feedback comments.json names.json --file <fil
   value the recipe computes (a mix, a `calc()`, a fallback, a gradient, a shadow) stays a
   literal, and its layer name ends in ` — literal: <what> ← <cell fields>`. Run
   the token sync first: without the variables every value is drawn literal.
-- Spec sheets (`src/spec-sheets.mjs`): every component's spec (`component.json`, all 92) drawn
+- Spec sheets (`src/spec-sheets.mjs`): every component's spec (`component.json`, every one) drawn
   as tables on its page: intent, anatomy, states in precedence order, behaviour with its
   transitions, outcomes with their test counts, motion and contract. The spec board sits left of
-  the cells boards and is replaced on its own, so a component with no cells table (43 today) still
+  the cells boards and is replaced on its own, so a component with no cells table still
   has a page to review. `build-sheets.mjs` writes them as `spec-NN.js`, eight components a script,
   loading the same stored drawer. A row is named `<component> · spec/<section>/<key>`, the JSON
   pointer of the spec entry it draws.
@@ -164,9 +164,56 @@ fake Figma and draws every sheet there, checks that every cell is drawn once per
 bound variable disagrees with the cell, draws every spec sheet and checks a row per spec entry,
 and runs the feedback mapping for tiles, boards and spec rows.
 
-After a change to `packages/design` lands on `main`, rebuild the sheets of the components it
-touched and run their scripts again (the drawer first when its hash changed): the file always
-shows `main`, and a comment that led to the change can be resolved.
+- Render sheets (`src/renders.mjs`): what the browser draws, from the Storybook visual baselines,
+  cropped to the ink and laid out one board per component, left of everything else. A cell shows a
+  part's values; only a render shows the component. They are pictures, to look at.
+
+### Handoff: changes a person draws
+
+The `Handoff` page is the person's. They copy a tile or a board there, change it, and say so; its
+guide tells them how. No script writes to that page except for the guide, and copies keep their layer
+names, so each changed tile still says its cell and look. The change then goes into
+`packages/design` like a comment does; the drawing itself is never imported (ADR 0010).
+
+A board edited in place is noticed too. Every drawn board stores a hash per tile and spec row
+(shared plugin data `atom63`/`marks`); `edits.js` lists what differs, and a redraw moves an edited
+board to `Handoff` (as `edited <name>`) instead of removing it.
+
+### Refresh the review file
+
+After a change to `packages/design` lands on `main`, refresh the file: it should always show `main`.
+
+```sh
+pnpm --filter @atom63/figma-plugin build:review   # dist/review: scripts.png, renders-N.png, install.js
+```
+
+`scripts.png` and the `renders-N.png` files are carriers: pictures whose pixels are the built scripts
+and the Storybook baselines (`scripts/carrier.mjs`), so nothing is copied out by hand. A script in one
+runs through the runner that `install.js` stores in the file:
+
+```js
+await (await figma.getNodeByIdAsync('<upload page>')).loadAsync()
+return await new Function('figma', 'hash', 'names', figma.root.getSharedPluginData('atom63', 'runner'))(
+  figma, '<image hash>', ['edits.js'])
+```
+
+1. `save_file_version`, then upload the carriers to a temporary page with `upload_assets` (its hosts
+   need `www.figma.com` and `mcp.figma.com` in the environment's network settings). The image hash
+   is the file's SHA-1. Run `install.js` once with `use_figma`.
+2. Run `00-drawer.js` (it draws nothing), then `edits.js` until its `next` is empty: a call reads for
+   30 seconds and the next one goes on from there. Act on what the person changed, or leave it on
+   `Handoff`.
+3. Run `tokens/00-engine.js`, then `tokens/chunk-NN-sync.js`, the sheets and
+   the specs.
+4. Run `render.js` with the hash of each `renders-N.png`, then `index.js` from `scripts.png`, which
+   redraws the index and the guide and orders the pages.
+5. Remove the temporary page and take screenshots of a few pages.
+
+Two limits of `use_figma`: a call is cut off after 60 seconds (the work goes on, but its result is
+lost, and work that runs on for minutes is rolled back), and calls to one file mostly wait for each
+other. A sheet takes 1 to 60 seconds, so keep the list of names left
+in shared plugin data, drop a name as soon as it is drawn, and start no new one after 30 seconds. An
+image is only found once the page that holds it is loaded.
 
 ## Tests
 
