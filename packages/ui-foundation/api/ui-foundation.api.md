@@ -5991,6 +5991,41 @@ export type PageLayoutVisualArchetype = (typeof pageLayoutVisualArchetypes)[numb
 export const pageLayoutVisualArchetypes: readonly [];
 
 // @public (undocumented)
+export interface PageSkeletonContract {
+    // (undocumented)
+    slots: readonly PageSkeletonSlot[];
+    // (undocumented)
+    states: readonly PageSkeletonState[];
+    // (undocumented)
+    visualArchetypes: readonly PageSkeletonVisualArchetype[];
+}
+
+// @public (undocumented)
+export const pageSkeletonContract: {
+    states: readonly ["rest"];
+    slots: readonly ["page-skeleton"];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export type PageSkeletonSlot = (typeof pageSkeletonSlots)[number];
+
+// @public (undocumented)
+export const pageSkeletonSlots: readonly ["page-skeleton"];
+
+// @public (undocumented)
+export type PageSkeletonState = (typeof pageSkeletonStates)[number];
+
+// @public (undocumented)
+export const pageSkeletonStates: readonly ["rest"];
+
+// @public (undocumented)
+export type PageSkeletonVisualArchetype = (typeof pageSkeletonVisualArchetypes)[number];
+
+// @public (undocumented)
+export const pageSkeletonVisualArchetypes: readonly [];
+
+// @public (undocumented)
 export interface PageTitleContract {
     // (undocumented)
     defaultDisplay: PageTitleDisplay;

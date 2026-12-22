@@ -1,0 +1,205 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "page-skeleton",
+  "intent": "Hold the shape of a listing page while its content loads, so the page does not jump when it arrives.",
+  "composes": "skeleton",
+  "usage": {
+    "summary": "PageSkeleton is the loading state of a listing page: Skeleton blocks where the header, the filters and the items will be, the items drawn as a list, cards or a grid, announced politely as loading.",
+    "when": "Use it as the fallback while a listing page (a list of projects, posts or files) loads; for an MDX page use MdxPageSkeleton, and for one block that loads on its own, a Skeleton.",
+    "related": ["skeleton", "mdx-page-skeleton", "page-layout"]
+  },
+  "anatomy": {
+    "root": {
+      "role": "The status region that announces the content is loading.",
+      "presence": "always"
+    },
+    "header": {
+      "role": "The header placeholder: a title and a lede.",
+      "presence": "optional"
+    },
+    "title": {
+      "role": "The page title placeholder.",
+      "presence": "optional"
+    },
+    "lede": {
+      "role": "The lede placeholder under the title.",
+      "presence": "optional"
+    },
+    "filters": {
+      "role": "The filter placeholder: a row of chips over a row of controls.",
+      "presence": "optional"
+    },
+    "chips": {
+      "role": "The row of filter chips, wrapping on a narrow column.",
+      "presence": "optional"
+    },
+    "chip-sm": {
+      "role": "A small filter chip.",
+      "presence": "optional"
+    },
+    "chip-md": {
+      "role": "A medium filter chip.",
+      "presence": "optional"
+    },
+    "chip-lg": {
+      "role": "A large filter chip.",
+      "presence": "optional"
+    },
+    "chip-xl": {
+      "role": "The widest filter chip.",
+      "presence": "optional"
+    },
+    "controls": {
+      "role": "The row of the search field and the sort control.",
+      "presence": "optional"
+    },
+    "search": {
+      "role": "The search field placeholder.",
+      "presence": "optional"
+    },
+    "sort": {
+      "role": "The sort control placeholder.",
+      "presence": "optional"
+    },
+    "items": {
+      "role": "The items: a stack, or for the grid variant a grid whose columns follow the width it is given.",
+      "presence": "always"
+    },
+    "item": {
+      "role": "A card or grid tile: a picture over its lines.",
+      "presence": "optional"
+    },
+    "row": {
+      "role": "A list row: a thumbnail beside its lines.",
+      "presence": "optional"
+    },
+    "lines": {
+      "role": "A card's or tile's text lines.",
+      "presence": "optional"
+    },
+    "row-lines": {
+      "role": "A list row's text lines, taking the rest of the row.",
+      "presence": "optional"
+    },
+    "thumb": {
+      "role": "The list row's square thumbnail.",
+      "presence": "optional"
+    },
+    "cover": {
+      "role": "The card's cover picture.",
+      "presence": "optional"
+    },
+    "tile": {
+      "role": "The grid tile's square picture.",
+      "presence": "optional"
+    },
+    "heading": {
+      "role": "The card's heading line.",
+      "presence": "optional"
+    },
+    "line": {
+      "role": "A text line.",
+      "presence": "always"
+    },
+    "caption": {
+      "role": "The grid tile's caption line.",
+      "presence": "optional"
+    },
+    "tags": {
+      "role": "The card's row of tags.",
+      "presence": "optional"
+    },
+    "tag": {
+      "role": "A tag placeholder.",
+      "presence": "optional"
+    },
+    "tag-wide": {
+      "role": "A wider tag placeholder.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["rest"],
+    "values": {
+      "rest": {
+        "description": "The content is loading; the shimmer comes from Skeleton.",
+        "drawn": "base",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "announce": {
+      "description": "It tells assistive technology the content is loading and draws the parts it is asked for.",
+      "states": ["rest"],
+      "outcomes": ["polite-status", "optional-parts", "item-count", "container-grid"]
+    }
+  },
+  "outcomes": {
+    "polite-status": {
+      "kind": "shared",
+      "description": "It is a busy, polite status named as loading content.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/layout/page-skeleton.test.tsx",
+          "name": "announces loading politely with an accessible name"
+        }
+      ]
+    },
+    "optional-parts": {
+      "kind": "shared",
+      "description": "The header and the filters can be left out.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/layout/page-skeleton.test.tsx",
+          "name": "drops the header and the filters on request"
+        }
+      ]
+    },
+    "item-count": {
+      "kind": "shared",
+      "description": "It draws as many items as it is asked for, in the shape of its variant.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/layout/page-skeleton.test.tsx",
+          "name": "draws the asked number of items in the shape of its variant"
+        }
+      ]
+    },
+    "container-grid": {
+      "kind": "shared",
+      "description": "The grid variant lays out by the width it is given, from one column.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/layout/page-skeleton.test.tsx",
+          "name": "lays the grid out by its container, from one column"
+        }
+      ]
+    }
+  },
+  "motion": "none",
+  "contract": {
+    "maturity": "stable",
+    "description": "The loading state of a listing page: Skeleton blocks where the header, the filters and the items will be.",
+    "lists": {
+      "states": ["rest"],
+      "slots": ["page-skeleton"],
+      "visualArchetypes": []
+    },
+    "contract": {
+      "states": {
+        "$ref": "#/lists/states"
+      },
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
+    }
+  }
+}

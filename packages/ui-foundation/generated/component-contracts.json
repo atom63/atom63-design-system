@@ -3204,6 +3204,17 @@
       "tokenSlots": [],
       "visualArchetypes": []
     },
+    "page-skeleton": {
+      "source": "packages/ui-foundation/contracts/components/page-skeleton.json",
+      "exportName": "pageSkeletonContract",
+      "maturity": "stable",
+      "description": "The loading state of a listing page: Skeleton blocks where the header, the filters and the items will be.",
+      "axes": [],
+      "slots": ["page-skeleton"],
+      "states": ["rest"],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
     "page-title": {
       "source": "packages/ui-foundation/contracts/components/page-title.json",
       "exportName": "pageTitleContract",

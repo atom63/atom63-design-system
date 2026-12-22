@@ -1,0 +1,351 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "page-skeleton",
+  "description": "How PageSkeleton holds the shape of a listing page, spaced from the spacing hierarchy: the header, the filters and the items stack a section step apart; the header's title (32px by 12rem) and lede (20px by 24rem) and the filters' two rows sit a group step apart; the filter chips (36px tall, 4, 6, 8 and 12rem wide) and the search and sort controls (40px tall, 16 and 8rem wide) sit an item step apart; no fixed width is wider than its column. The items stack, or fill the grid, a section step apart; inside an item the picture sits a group step from its lines, and the lines and tags an item step apart. A list row has a 48px square thumbnail; a card a 12rem cover, a 20px heading, 16px lines and two 24px tags (4 and 5rem); a grid tile a square picture, a 16px line and a 12px caption. Pictures take the sm radius. The web renderer prints it as the rules of page-skeleton.css; the stacks' direction, the grid and its columns (by container query) and the line widths given as fractions are its structure.",
+  "axes": [],
+  "rules": [
+    {
+      "description": "The header, the filters and the items stack a section step apart.",
+      "part": "root",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-spacing-section"
+        }
+      }
+    },
+    {
+      "description": "The header's title and lede sit a group step apart.",
+      "part": "header",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-spacing-group"
+        }
+      }
+    },
+    {
+      "description": "The title: a 32px block 12rem wide.",
+      "part": "title",
+      "when": {},
+      "properties": {
+        "block-size": {
+          "dim": [2, "rem"]
+        },
+        "inline-size": {
+          "dim": [12, "rem"]
+        },
+        "max-inline-size": {
+          "dim": [100, "%"]
+        }
+      }
+    },
+    {
+      "description": "The lede: a 20px block 24rem wide, no wider than its column.",
+      "part": "lede",
+      "when": {},
+      "properties": {
+        "block-size": {
+          "dim": [1.25, "rem"]
+        },
+        "inline-size": {
+          "dim": [24, "rem"]
+        },
+        "max-inline-size": {
+          "dim": [100, "%"]
+        }
+      }
+    },
+    {
+      "description": "The filters' two rows sit a group step apart.",
+      "part": "filters",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-spacing-group"
+        }
+      }
+    },
+    {
+      "description": "The filter chips sit an item step apart.",
+      "part": "chips",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-spacing-item"
+        }
+      }
+    },
+    {
+      "description": "A small filter chip: 36px tall, 4rem wide.",
+      "part": "chip-sm",
+      "when": {},
+      "properties": {
+        "block-size": {
+          "dim": [2.25, "rem"]
+        },
+        "inline-size": {
+          "dim": [4, "rem"]
+        },
+        "max-inline-size": {
+          "dim": [100, "%"]
+        }
+      }
+    },
+    {
+      "description": "A medium filter chip: 36px tall, 6rem wide.",
+      "part": "chip-md",
+      "when": {},
+      "properties": {
+        "block-size": {
+          "dim": [2.25, "rem"]
+        },
+        "inline-size": {
+          "dim": [6, "rem"]
+        },
+        "max-inline-size": {
+          "dim": [100, "%"]
+        }
+      }
+    },
+    {
+      "description": "A large filter chip: 36px tall, 8rem wide.",
+      "part": "chip-lg",
+      "when": {},
+      "properties": {
+        "block-size": {
+          "dim": [2.25, "rem"]
+        },
+        "inline-size": {
+          "dim": [8, "rem"]
+        },
+        "max-inline-size": {
+          "dim": [100, "%"]
+        }
+      }
+    },
+    {
+      "description": "The widest filter chip: 36px tall, 12rem wide.",
+      "part": "chip-xl",
+      "when": {},
+      "properties": {
+        "block-size": {
+          "dim": [2.25, "rem"]
+        },
+        "inline-size": {
+          "dim": [12, "rem"]
+        },
+        "max-inline-size": {
+          "dim": [100, "%"]
+        }
+      }
+    },
+    {
+      "description": "The search and sort controls sit an item step apart.",
+      "part": "controls",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-spacing-item"
+        }
+      }
+    },
+    {
+      "description": "The search field: 40px tall, 16rem wide.",
+      "part": "search",
+      "when": {},
+      "properties": {
+        "block-size": {
+          "dim": [2.5, "rem"]
+        },
+        "inline-size": {
+          "dim": [16, "rem"]
+        },
+        "max-inline-size": {
+          "dim": [100, "%"]
+        }
+      }
+    },
+    {
+      "description": "The sort control: 40px tall, 8rem wide.",
+      "part": "sort",
+      "when": {},
+      "properties": {
+        "block-size": {
+          "dim": [2.5, "rem"]
+        },
+        "inline-size": {
+          "dim": [8, "rem"]
+        },
+        "max-inline-size": {
+          "dim": [100, "%"]
+        }
+      }
+    },
+    {
+      "description": "The items stack, or fill the grid, a section step apart.",
+      "part": "items",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-spacing-section"
+        }
+      }
+    },
+    {
+      "description": "A card or tile: its picture a group step from its lines.",
+      "part": "item",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-spacing-group"
+        }
+      }
+    },
+    {
+      "description": "A list row: its thumbnail a group step from its lines.",
+      "part": "row",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-spacing-group"
+        }
+      }
+    },
+    {
+      "description": "An item's lines sit an item step apart.",
+      "part": "lines",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-spacing-item"
+        }
+      }
+    },
+    {
+      "description": "A list row's lines sit an item step apart.",
+      "part": "row-lines",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-spacing-item"
+        }
+      }
+    },
+    {
+      "description": "The list thumbnail: a 48px square at the sm radius.",
+      "part": "thumb",
+      "when": {},
+      "properties": {
+        "block-size": {
+          "dim": [3, "rem"]
+        },
+        "inline-size": {
+          "dim": [3, "rem"]
+        },
+        "border-radius": {
+          "var": "--radius-sm"
+        }
+      }
+    },
+    {
+      "description": "The card cover: 12rem tall at the sm radius.",
+      "part": "cover",
+      "when": {},
+      "properties": {
+        "block-size": {
+          "dim": [12, "rem"]
+        },
+        "border-radius": {
+          "var": "--radius-sm"
+        }
+      }
+    },
+    {
+      "description": "The grid tile: a square at the sm radius.",
+      "part": "tile",
+      "when": {},
+      "properties": {
+        "aspect-ratio": {
+          "op": "/",
+          "args": [1, 1]
+        },
+        "border-radius": {
+          "var": "--radius-sm"
+        }
+      }
+    },
+    {
+      "description": "The card heading: a 20px line.",
+      "part": "heading",
+      "when": {},
+      "properties": {
+        "block-size": {
+          "dim": [1.25, "rem"]
+        }
+      }
+    },
+    {
+      "description": "A text line: 16px tall.",
+      "part": "line",
+      "when": {},
+      "properties": {
+        "block-size": {
+          "dim": [1, "rem"]
+        }
+      }
+    },
+    {
+      "description": "The grid caption: a 12px line.",
+      "part": "caption",
+      "when": {},
+      "properties": {
+        "block-size": {
+          "dim": [0.75, "rem"]
+        }
+      }
+    },
+    {
+      "description": "The card's tags sit an item step apart.",
+      "part": "tags",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-spacing-item"
+        }
+      }
+    },
+    {
+      "description": "A tag: 24px tall, 4rem wide.",
+      "part": "tag",
+      "when": {},
+      "properties": {
+        "block-size": {
+          "dim": [1.5, "rem"]
+        },
+        "inline-size": {
+          "dim": [4, "rem"]
+        },
+        "max-inline-size": {
+          "dim": [100, "%"]
+        }
+      }
+    },
+    {
+      "description": "A wider tag: 24px tall, 5rem wide.",
+      "part": "tag-wide",
+      "when": {},
+      "properties": {
+        "block-size": {
+          "dim": [1.5, "rem"]
+        },
+        "inline-size": {
+          "dim": [5, "rem"]
+        },
+        "max-inline-size": {
+          "dim": [100, "%"]
+        }
+      }
+    }
+  ]
+}

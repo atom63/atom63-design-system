@@ -2293,3 +2293,15 @@ export type {
   SectionHeaderVariant,
   SectionHeaderVisualArchetype,
 } from './components/section-header'
+export {
+  pageSkeletonContract,
+  pageSkeletonSlots,
+  pageSkeletonStates,
+  pageSkeletonVisualArchetypes,
+} from './components/page-skeleton'
+export type {
+  PageSkeletonContract,
+  PageSkeletonSlot,
+  PageSkeletonState,
+  PageSkeletonVisualArchetype,
+} from './components/page-skeleton'

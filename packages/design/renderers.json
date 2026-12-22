@@ -570,6 +570,10 @@
         "section-header": {
           "file": "packages/styles/src/recipe-cells/section-header.browser.test.ts",
           "name": "SectionHeader golden cells match Chromium"
+        },
+        "page-skeleton": {
+          "file": "packages/styles/src/recipe-cells/page-skeleton.browser.test.ts",
+          "name": "PageSkeleton golden cells match Chromium"
         }
       },
       "transitions": {
