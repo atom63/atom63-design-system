@@ -4800,6 +4800,39 @@
       "tokenSlots": [],
       "visualArchetypes": []
     },
+    "video-dialog": {
+      "source": "packages/ui-foundation/contracts/components/video-dialog.json",
+      "exportName": "videoDialogContract",
+      "maturity": "stable",
+      "description": "A modal film player on the overlay layer: a scrim and a centred player on the media stage.",
+      "axes": [],
+      "slots": ["video-dialog"],
+      "states": ["starting", "ending", "rest"],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
+    "video-modal": {
+      "source": "packages/ui-foundation/contracts/components/video-modal.json",
+      "exportName": "videoModalContract",
+      "maturity": "stable",
+      "description": "A playing film preview with a full-screen trigger over it that opens VideoDialog.",
+      "axes": [],
+      "slots": ["video-modal"],
+      "states": ["focus-visible", "hover", "rest"],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
+    "video": {
+      "source": "packages/ui-foundation/contracts/components/video.json",
+      "exportName": "videoContract",
+      "maturity": "stable",
+      "description": "A video element with typed sources and a fallback note.",
+      "axes": [],
+      "slots": ["video"],
+      "states": [],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
     "widget-avatar": {
       "source": "packages/ui-foundation/contracts/components/widget-avatar.json",
       "exportName": "widgetAvatarContract",

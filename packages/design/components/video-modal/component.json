@@ -1,0 +1,132 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "video-modal",
+  "intent": "Show a film playing quietly in place, and open it full size from one obvious control.",
+  "composes": "video-dialog",
+  "usage": {
+    "summary": "VideoModal is a playing preview of a film (a local video, or a Vimeo embed or thumbnail) with a full-screen trigger over it that opens VideoDialog.",
+    "when": "Use it for a hero or case-study film that should move on the page and open on request; for a silent tile in a grid, use VideoThumbnail, and for a film with controls in the flow of an article, the MDX VideoBlock.",
+    "related": ["video-dialog", "video", "image"]
+  },
+  "anatomy": {
+    "root": {
+      "role": "The preview frame, in the aspect ratio it is given.",
+      "presence": "always"
+    },
+    "preview": {
+      "role": "The playing preview, a hair larger than the frame.",
+      "presence": "optional"
+    },
+    "trigger": {
+      "role": "The full-screen button that opens the player, veiling the preview when shown.",
+      "presence": "always"
+    },
+    "plate": {
+      "role": "The round on-media plate around the maximise glyph's ring.",
+      "presence": "always"
+    },
+    "ring": {
+      "role": "The round wash around the maximise glyph.",
+      "presence": "always"
+    },
+    "glyph": {
+      "role": "The maximise glyph.",
+      "presence": "always"
+    },
+    "loading": {
+      "role": "The veil over the preview while it loads.",
+      "presence": "optional"
+    },
+    "spinner": {
+      "role": "The spinner on the loading veil.",
+      "presence": "optional"
+    },
+    "empty": {
+      "role": "The note shown when there is no video.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["focus-visible", "hover", "rest"],
+    "values": {
+      "focus-visible": {
+        "description": "The trigger has keyboard focus: it shows, with the on-media ring.",
+        "drawn": "recipe"
+      },
+      "hover": {
+        "description": "A pointer is over the preview: the trigger shows and the preview and glyph lean in.",
+        "drawn": "recipe"
+      },
+      "rest": {
+        "description": "The preview plays; the trigger waits invisible.",
+        "drawn": "base",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "open": {
+      "description": "One named button over the preview opens the player, and shows itself to the keyboard as well as to the pointer.",
+      "states": ["rest"],
+      "outcomes": ["one-named-trigger", "keyboard-trigger"]
+    }
+  },
+  "outcomes": {
+    "one-named-trigger": {
+      "kind": "shared",
+      "description": "The trigger is one named button with nothing interactive inside it.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/media/video-modal.test.tsx",
+          "name": "renders one named button with no interactive element inside it"
+        }
+      ]
+    },
+    "keyboard-trigger": {
+      "kind": "shared",
+      "description": "The trigger carries the recipe hook that shows it on keyboard focus, not only under the pointer.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/media/video-modal.test.tsx",
+          "name": "shows the trigger to a keyboard user, not only on hover"
+        }
+      ]
+    }
+  },
+  "motion": {
+    "preview-lean": {
+      "description": "Under the pointer the trigger fades in and the preview, the plate and the ring scale up a little, and all ease back as it leaves.",
+      "states": ["hover", "focus-visible"],
+      "duration": {
+        "ref": "a63.motion.duration.normal"
+      },
+      "easing": {
+        "ref": "a63.motion.ease.standard"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
+    }
+  },
+  "contract": {
+    "maturity": "stable",
+    "description": "A playing film preview with a full-screen trigger over it that opens VideoDialog.",
+    "lists": {
+      "states": ["focus-visible", "hover", "rest"],
+      "slots": ["video-modal"],
+      "visualArchetypes": []
+    },
+    "contract": {
+      "states": {
+        "$ref": "#/lists/states"
+      },
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
+    }
+  }
+}

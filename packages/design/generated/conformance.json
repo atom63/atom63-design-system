@@ -1660,7 +1660,8 @@
         },
         "outcomes": {
           "reserves-its-box": "tested",
-          "shows-a-placeholder-while-loading": "tested"
+          "shows-a-placeholder-while-loading": "tested",
+          "stands-in-for-a-missing-picture": "tested"
         }
       },
       "rune": {
@@ -1671,7 +1672,8 @@
         },
         "outcomes": {
           "reserves-its-box": "untested",
-          "shows-a-placeholder-while-loading": "untested"
+          "shows-a-placeholder-while-loading": "untested",
+          "stands-in-for-a-missing-picture": "untested"
         }
       }
     },
@@ -4700,6 +4702,83 @@
         "outcomes": {
           "keeps-the-reset-overridable": "untested",
           "stamps-its-mode": "untested"
+        }
+      }
+    },
+    "video": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/video.browser.test.ts › Video golden cells match Chromium"
+        },
+        "outcomes": {
+          "typed-sources": "tested",
+          "thumbnail-loop": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing"
+        },
+        "outcomes": {
+          "typed-sources": "untested",
+          "thumbnail-loop": "untested"
+        }
+      }
+    },
+    "video-dialog": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/video-dialog.browser.test.ts › VideoDialog golden cells match Chromium"
+        },
+        "outcomes": {
+          "mounts-while-open": "tested",
+          "names-the-player": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing"
+        },
+        "outcomes": {
+          "mounts-while-open": "untested",
+          "names-the-player": "untested"
+        }
+      }
+    },
+    "video-modal": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "composes": "video-dialog",
+          "check": "packages/styles/src/recipe-cells/video-modal.browser.test.ts › VideoModal golden cells match Chromium"
+        },
+        "outcomes": {
+          "one-named-trigger": "tested",
+          "keyboard-trigger": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing",
+          "composes": "video-dialog"
+        },
+        "outcomes": {
+          "one-named-trigger": "untested",
+          "keyboard-trigger": "untested"
         }
       }
     },

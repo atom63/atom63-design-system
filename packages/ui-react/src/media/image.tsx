@@ -267,14 +267,14 @@ const LoadedImage = ({
     return (
       <div
         className={cn(
-          'flex items-center justify-center bg-muted p-8',
+          'a63-Image-placeholder flex items-center justify-center',
           getAspectRatioClass(),
           containerClassName,
           className
         )}
         {...props}
       >
-        <span className="text-sm text-muted-foreground">{fallbackText}</span>
+        <span className="a63-Image-placeholder-text">{fallbackText}</span>
       </div>
     )
   }
@@ -283,14 +283,14 @@ const LoadedImage = ({
     return (
       <div
         className={cn(
-          'flex items-center justify-center bg-muted p-8',
+          'a63-Image-placeholder flex items-center justify-center',
           getAspectRatioClass(),
           containerClassName,
           className
         )}
         {...props}
       >
-        <span className="text-sm text-muted-foreground">{errorText}</span>
+        <span className="a63-Image-placeholder-text">{errorText}</span>
       </div>
     )
   }
@@ -314,7 +314,7 @@ const LoadedImage = ({
         // loading on a muted card, where a pulse of the same muted fill did not.
         // The corner comes from the container, which may be rounder or square.
         <Skeleton
-          className={cn('absolute inset-0 size-full rounded-[inherit]', skeletonClassName)}
+          className={cn('a63-Image-skeleton absolute inset-0 size-full', skeletonClassName)}
         />
       )}
       {imageSrc && (
@@ -409,7 +409,7 @@ const ImageDisplayComponent = ({
       {skipAnimation ? (
         // Static for mobile/reduced motion/already animated - no animation conflicts
         <div
-          className={cn('absolute inset-0 bg-cover bg-center bg-no-repeat', imageClassName)}
+          className={cn('a63-Image-fill absolute inset-0', imageClassName)}
           style={{
             backgroundImage: `url("${imageSrc}")`,
             pointerEvents: 'none',
@@ -419,7 +419,7 @@ const ImageDisplayComponent = ({
         // Framer Motion for desktop - but only animate on initial load
         <motion.div
           animate={IMAGE_REVEAL_ANIMATE}
-          className={cn('absolute inset-0 bg-cover bg-center bg-no-repeat', imageClassName)}
+          className={cn('a63-Image-fill absolute inset-0', imageClassName)}
           initial={IMAGE_REVEAL_INITIAL}
           style={{
             backgroundImage: `url("${imageSrc}")`,
@@ -498,12 +498,12 @@ const ResponsiveImage = ({
         // loading on a muted card, where a pulse of the same muted fill did not.
         // The corner comes from the container, which may be rounder or square.
         <Skeleton
-          className={cn('absolute inset-0 size-full rounded-[inherit]', skeletonClassName)}
+          className={cn('a63-Image-skeleton absolute inset-0 size-full', skeletonClassName)}
         />
       )}
       {hasError ? (
-        <div className="absolute inset-0 flex items-center justify-center bg-muted p-8">
-          <span className="text-sm text-muted-foreground">{errorText}</span>
+        <div className="a63-Image-placeholder absolute inset-0 flex items-center justify-center">
+          <span className="a63-Image-placeholder-text">{errorText}</span>
         </div>
       ) : (
         <picture>

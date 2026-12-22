@@ -9094,6 +9094,102 @@ export type UiProviderVisualArchetype = (typeof uiProviderVisualArchetypes)[numb
 export const uiProviderVisualArchetypes: readonly [];
 
 // @public (undocumented)
+export interface VideoContract {
+    // (undocumented)
+    slots: readonly VideoSlot[];
+    // (undocumented)
+    visualArchetypes: readonly VideoVisualArchetype[];
+}
+
+// @public (undocumented)
+export const videoContract: {
+    slots: readonly ["video"];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export interface VideoDialogContract {
+    // (undocumented)
+    slots: readonly VideoDialogSlot[];
+    // (undocumented)
+    states: readonly VideoDialogState[];
+    // (undocumented)
+    visualArchetypes: readonly VideoDialogVisualArchetype[];
+}
+
+// @public (undocumented)
+export const videoDialogContract: {
+    states: readonly ["starting", "ending", "rest"];
+    slots: readonly ["video-dialog"];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export type VideoDialogSlot = (typeof videoDialogSlots)[number];
+
+// @public (undocumented)
+export const videoDialogSlots: readonly ["video-dialog"];
+
+// @public (undocumented)
+export type VideoDialogState = (typeof videoDialogStates)[number];
+
+// @public (undocumented)
+export const videoDialogStates: readonly ["starting", "ending", "rest"];
+
+// @public (undocumented)
+export type VideoDialogVisualArchetype = (typeof videoDialogVisualArchetypes)[number];
+
+// @public (undocumented)
+export const videoDialogVisualArchetypes: readonly [];
+
+// @public (undocumented)
+export interface VideoModalContract {
+    // (undocumented)
+    slots: readonly VideoModalSlot[];
+    // (undocumented)
+    states: readonly VideoModalState[];
+    // (undocumented)
+    visualArchetypes: readonly VideoModalVisualArchetype[];
+}
+
+// @public (undocumented)
+export const videoModalContract: {
+    states: readonly ["focus-visible", "hover", "rest"];
+    slots: readonly ["video-modal"];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export type VideoModalSlot = (typeof videoModalSlots)[number];
+
+// @public (undocumented)
+export const videoModalSlots: readonly ["video-modal"];
+
+// @public (undocumented)
+export type VideoModalState = (typeof videoModalStates)[number];
+
+// @public (undocumented)
+export const videoModalStates: readonly ["focus-visible", "hover", "rest"];
+
+// @public (undocumented)
+export type VideoModalVisualArchetype = (typeof videoModalVisualArchetypes)[number];
+
+// @public (undocumented)
+export const videoModalVisualArchetypes: readonly [];
+
+// @public (undocumented)
+export type VideoSlot = (typeof videoSlots)[number];
+
+// @public (undocumented)
+export const videoSlots: readonly ["video"];
+
+// @public (undocumented)
+export type VideoVisualArchetype = (typeof videoVisualArchetypes)[number];
+
+// @public (undocumented)
+export const videoVisualArchetypes: readonly [];
+
+// @public (undocumented)
 export interface VisualArchetype {
     // (undocumented)
     components: readonly string[];

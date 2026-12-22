@@ -96,7 +96,7 @@ export const VideoDialog = ({
         <iframe
           allow="autoplay; fullscreen; picture-in-picture"
           allowFullScreen
-          className="aspect-video w-full"
+          className="a63-VideoDialog-media"
           frameBorder="0"
           ref={iframeRef}
           src={`https://player.vimeo.com/video/${vimeoId}?autoplay=1&loop=1&muted=1`}
@@ -110,7 +110,7 @@ export const VideoDialog = ({
         <iframe
           allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
           allowFullScreen
-          className="aspect-video w-full"
+          className="a63-VideoDialog-media"
           frameBorder="0"
           ref={iframeRef}
           src={`https://www.youtube.com/embed/${youtubeId}?autoplay=1&loop=1&mute=1&controls=1&playlist=${youtubeId}`}
@@ -122,7 +122,7 @@ export const VideoDialog = ({
     return (
       <video
         autoPlay
-        className="aspect-video w-full"
+        className="a63-VideoDialog-media"
         controls
         loop
         muted
@@ -153,23 +153,15 @@ export const VideoDialog = ({
       <Dialog.Trigger render={trigger} />
       <Dialog.Portal>
         {/*
-          Stack above app modals/drawers (`--z-layer-modal`: 600). Tailwind z-40/50
-          sat under the case-study detail chrome and made the player unreachable.
+          Stacks above app modals and drawers on the overlay layer (the recipe's z-index): the
+          player must stay reachable over a case study's detail chrome.
         */}
-        <Dialog.Backdrop
-          className="fixed inset-0 z-(--z-layer-overlay) bg-[var(--a63-media-scrim)] backdrop-blur-sm transition-opacity duration-200 data-ending-style:opacity-0 data-starting-style:opacity-0"
-          data-media-overlay="video"
-        />
-        <Dialog.Viewport
-          className="fixed inset-0 z-(--z-layer-overlay) grid grid-cols-1 place-items-center p-4"
-          data-media-overlay="video"
-        >
+        <Dialog.Backdrop className="a63-VideoDialog-backdrop" data-media-overlay="video" />
+        <Dialog.Viewport className="a63-VideoDialog-viewport" data-media-overlay="video">
           <Dialog.Popup
-            className={cn(
-              'relative w-full max-w-7xl origin-center overflow-hidden rounded-2xl bg-[var(--a63-media-stage)] transition-[opacity,scale] duration-200 outline-none data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0',
-              className
-            )}
+            className={cn('a63-VideoDialog', className)}
             data-media-overlay="video"
+            data-slot="video-dialog"
           >
             <Dialog.Title className="sr-only">{title}</Dialog.Title>
             <Dialog.Description className="sr-only">

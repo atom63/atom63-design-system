@@ -2319,3 +2319,29 @@ export type {
   GridChromeTone,
   GridChromeVisualArchetype,
 } from './components/grid-chrome'
+export {
+  videoDialogContract,
+  videoDialogSlots,
+  videoDialogStates,
+  videoDialogVisualArchetypes,
+} from './components/video-dialog'
+export type {
+  VideoDialogContract,
+  VideoDialogSlot,
+  VideoDialogState,
+  VideoDialogVisualArchetype,
+} from './components/video-dialog'
+export {
+  videoModalContract,
+  videoModalSlots,
+  videoModalStates,
+  videoModalVisualArchetypes,
+} from './components/video-modal'
+export type {
+  VideoModalContract,
+  VideoModalSlot,
+  VideoModalState,
+  VideoModalVisualArchetype,
+} from './components/video-modal'
+export { videoContract, videoSlots, videoVisualArchetypes } from './components/video'
+export type { VideoContract, VideoSlot, VideoVisualArchetype } from './components/video'

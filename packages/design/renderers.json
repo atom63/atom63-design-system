@@ -578,6 +578,18 @@
         "grid-chrome": {
           "file": "packages/styles/src/recipe-cells/grid-chrome.browser.test.ts",
           "name": "GridChrome golden cells match Chromium"
+        },
+        "video-dialog": {
+          "file": "packages/styles/src/recipe-cells/video-dialog.browser.test.ts",
+          "name": "VideoDialog golden cells match Chromium"
+        },
+        "video-modal": {
+          "file": "packages/styles/src/recipe-cells/video-modal.browser.test.ts",
+          "name": "VideoModal golden cells match Chromium"
+        },
+        "video": {
+          "file": "packages/styles/src/recipe-cells/video.browser.test.ts",
+          "name": "Video golden cells match Chromium"
         }
       },
       "transitions": {

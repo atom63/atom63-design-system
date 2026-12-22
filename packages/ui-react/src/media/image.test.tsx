@@ -79,4 +79,13 @@ describe('Image loading placeholder', () => {
     expect(skeleton).toHaveClass('a63-Skeleton')
     expect(skeleton).not.toHaveClass('animate-pulse')
   })
+
+  it('stands a placeholder in for a missing picture', () => {
+    const { container } = render(<Image fallbackText="No picture" />)
+    const placeholder = container.firstElementChild
+    expect(placeholder).toHaveClass('a63-Image-placeholder')
+    expect(placeholder?.querySelector('.a63-Image-placeholder-text')).toHaveTextContent(
+      'No picture'
+    )
+  })
 })
