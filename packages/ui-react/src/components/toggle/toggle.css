@@ -144,6 +144,7 @@
 /* On, neutral: the high-emphasis neutral solid. */
 .a63-Toggle[data-tone='neutral'][data-pressed] {
   --toggle-shadow: var(--a63-toggle-shadow, none);
+  --toggle-gloss: var(--a63-toggle-on-gloss, none);
   background-color: var(--toggle-on-background);
   color: var(--toggle-on-foreground);
 }
@@ -151,6 +152,7 @@
 /* On, accent: the selection accent. */
 .a63-Toggle[data-tone='accent'][data-pressed] {
   --toggle-shadow: var(--a63-toggle-shadow, none);
+  --toggle-gloss: var(--a63-toggle-primary-gloss, none);
   background-color: var(--toggle-primary-background);
   color: var(--toggle-primary-foreground);
 }

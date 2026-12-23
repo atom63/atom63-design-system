@@ -201,9 +201,12 @@
           }
         },
         "background-image": {
-          "var": "--a63-segment-selected-gloss",
+          "var": "--a63-segment-primary-gloss",
           "fallback": {
-            "keyword": "none"
+            "var": "--a63-segment-selected-gloss",
+            "fallback": {
+              "keyword": "none"
+            }
           }
         },
         "box-shadow": {
@@ -221,7 +224,8 @@
             "var": "--a63-action-primary-foreground"
           }
         }
-      }
+      },
+      "slots": {}
     },
     {
       "description": "A selected subtle cell keeps the cell’s fill and shows its state in the accent text colour alone, as a subtle Toggle does.",
@@ -233,9 +237,13 @@
       },
       "properties": {
         "color": {
-          "var": "--a63-text-accent"
+          "var": "--a63-segment-subtle-foreground",
+          "fallback": {
+            "var": "--a63-text-accent"
+          }
         }
-      }
+      },
+      "slots": {}
     },
     {
       "description": "pills: separate capsules that wrap, with an item gap between them.",
@@ -266,18 +274,31 @@
           "var": "--radius-pill"
         },
         "border-color": {
-          "keyword": "transparent"
+          "var": "--a63-segment-pill-border",
+          "fallback": {
+            "keyword": "transparent"
+          }
         },
         "background-color": {
-          "var": "--a63-control-well-background"
+          "var": "--a63-segment-pill-background",
+          "fallback": {
+            "var": "--a63-control-well-background"
+          }
         },
         "background-image": {
-          "keyword": "none"
+          "var": "--a63-segment-pill-gloss",
+          "fallback": {
+            "keyword": "none"
+          }
         },
         "color": {
-          "var": "--a63-text-primary"
+          "var": "--a63-segment-pill-label",
+          "fallback": {
+            "var": "--a63-text-primary"
+          }
         }
-      }
+      },
+      "slots": {}
     },
     {
       "description": "Hover on a pill that is not selected: the control hover surface.",
@@ -291,7 +312,10 @@
       },
       "properties": {
         "background-color": {
-          "var": "--a63-surface-control-hover"
+          "var": "--a63-segment-pill-hover-background",
+          "fallback": {
+            "var": "--a63-surface-control-hover"
+          }
         }
       }
     },
@@ -305,7 +329,10 @@
       },
       "properties": {
         "border-color": {
-          "keyword": "transparent"
+          "var": "--a63-segment-pill-selected-border",
+          "fallback": {
+            "keyword": "transparent"
+          }
         },
         "box-shadow": {
           "var": "--a63-segment-selected-shadow",
@@ -314,12 +341,19 @@
           }
         },
         "background-color": {
-          "var": "--a63-action-neutral"
+          "var": "--a63-segment-pill-selected-background",
+          "fallback": {
+            "var": "--a63-action-neutral"
+          }
         },
         "color": {
-          "var": "--a63-action-neutral-foreground"
+          "var": "--a63-segment-pill-selected-label",
+          "fallback": {
+            "var": "--a63-action-neutral-foreground"
+          }
         }
-      }
+      },
+      "slots": {}
     },
     {
       "description": "A selected accent pill: the primary solid, with the theme’s primary segment shadow.",
@@ -331,7 +365,10 @@
       },
       "properties": {
         "border-color": {
-          "keyword": "transparent"
+          "var": "--a63-segment-pill-primary-border",
+          "fallback": {
+            "keyword": "transparent"
+          }
         },
         "box-shadow": {
           "var": "--a63-segment-primary-shadow",
@@ -343,12 +380,28 @@
           }
         },
         "background-color": {
-          "var": "--a63-action-primary"
+          "var": "--a63-segment-pill-primary-background",
+          "fallback": {
+            "var": "--a63-action-primary"
+          }
         },
         "color": {
-          "var": "--a63-action-primary-foreground"
+          "var": "--a63-segment-pill-primary-label",
+          "fallback": {
+            "var": "--a63-action-primary-foreground"
+          }
+        },
+        "background-image": {
+          "var": "--a63-segment-primary-gloss",
+          "fallback": {
+            "var": "--a63-segment-pill-gloss",
+            "fallback": {
+              "keyword": "none"
+            }
+          }
         }
-      }
+      },
+      "slots": {}
     },
     {
       "description": "A selected subtle pill keeps the muted fill, in the accent text colour.",
@@ -360,9 +413,13 @@
       },
       "properties": {
         "color": {
-          "var": "--a63-text-accent"
+          "var": "--a63-segment-subtle-foreground",
+          "fallback": {
+            "var": "--a63-text-accent"
+          }
         }
-      }
+      },
+      "slots": {}
     },
     {
       "description": "ghost: plain items that wrap, with a tight gap between them.",

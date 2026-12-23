@@ -97,12 +97,18 @@
   --switch-thumb: var(--a63-switch-thumb-size);
   --switch-thumb-aspect: var(--a63-switch-thumb-aspect, 1);
   /* The off track is a solid fill at the input border's contrast (3:1 on the surface, WCAG 1.4.11) with its border in the same colour, so off and on are the same filled pill and only the colour changes. */
-  --switch-track: var(--a63-selection-track-off, var(--a63-border-input));
-  --switch-border: var(
-    --a63-selection-track-border,
-    var(--a63-selection-border, var(--switch-track))
+  --switch-track: var(
+    --a63-switch-off-background,
+    var(--a63-selection-track-off, var(--a63-border-input))
   );
-  --switch-accent: var(--a63-selection-accent, var(--a63-action-primary));
+  --switch-border: var(
+    --a63-switch-off-border,
+    var(--a63-selection-track-border, var(--a63-selection-border, var(--switch-track)))
+  );
+  --switch-accent: var(
+    --a63-switch-on-background,
+    var(--a63-selection-accent, var(--a63-action-primary))
+  );
   --switch-focus-ring: var(--a63-selection-focus-ring, var(--a63-focus-ring));
   --switch-thumb-bg: var(--a63-selection-thumb);
   /* craft-allow: raw-color — the selection contract's own default, for hosts that skip the contracts */
@@ -111,12 +117,15 @@
     color-mix(in oklch, black var(--a63-mix-veil), transparent)
   );
   --switch-shadow: var(--a63-choice-box-shadow, none);
-  --switch-shadow-checked: var(--a63-choice-box-shadow-checked, var(--switch-shadow));
+  --switch-shadow-checked: var(
+    --a63-switch-on-shadow,
+    var(--a63-choice-box-shadow-checked, var(--switch-shadow))
+  );
   --switch-current-shadow: var(--switch-shadow);
-  --switch-gloss-checked: var(--a63-choice-indicator-gloss, none);
+  --switch-gloss-checked: var(--a63-switch-on-gloss, var(--a63-choice-indicator-gloss, none));
   border-color: var(--switch-border);
   background-color: var(--switch-track);
-  background-image: none;
+  background-image: var(--a63-switch-off-gloss, none);
   box-shadow: var(--switch-current-shadow);
 }
 
@@ -124,13 +133,13 @@
 .a63-Switch .a63-Switch-thumb {
   --switch-thumb-x: 0;
   --switch-thumb-sx: 1;
-  border-color: color-mix(
-    in oklch,
-    var(--a63-shadow-color) var(--a63-mix-shadow-faint),
-    transparent
+  border-color: var(
+    --a63-switch-thumb-border,
+    color-mix(in oklch, var(--a63-shadow-color) var(--a63-mix-shadow-faint), transparent)
   );
   box-shadow: 0 1px 2px
     color-mix(in oklch, var(--a63-shadow-color) var(--a63-mix-shadow), transparent);
+  background-image: var(--a63-switch-thumb-gloss, none);
 }
 
 /* On: the accent fills the track and its edge. */
@@ -138,7 +147,7 @@
   --switch-current-shadow: var(--switch-shadow-checked);
   background-color: var(--switch-accent);
   background-image: var(--switch-gloss-checked);
-  border-color: var(--switch-accent);
+  border-color: var(--a63-switch-on-border, var(--switch-accent));
 }
 
 /* On: the thumb slides one thumb width to the end, and a press squashes it from that end. */

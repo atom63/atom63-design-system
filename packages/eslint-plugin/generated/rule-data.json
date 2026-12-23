@@ -443,15 +443,30 @@
     "--a63-segment-gap",
     "--a63-segment-gloss",
     "--a63-segment-hover-foreground",
+    "--a63-segment-inset",
+    "--a63-segment-pill-background",
+    "--a63-segment-pill-border",
+    "--a63-segment-pill-gloss",
+    "--a63-segment-pill-hover-background",
+    "--a63-segment-pill-label",
+    "--a63-segment-pill-primary-background",
+    "--a63-segment-pill-primary-border",
+    "--a63-segment-pill-primary-label",
+    "--a63-segment-pill-selected-background",
+    "--a63-segment-pill-selected-border",
+    "--a63-segment-pill-selected-label",
     "--a63-segment-plate-background",
     "--a63-segment-plate-shadow",
     "--a63-segment-primary-background",
     "--a63-segment-primary-foreground",
+    "--a63-segment-primary-gloss",
+    "--a63-segment-primary-plate-shadow",
     "--a63-segment-primary-shadow",
     "--a63-segment-selected-background",
     "--a63-segment-selected-foreground",
     "--a63-segment-selected-gloss",
     "--a63-segment-selected-shadow",
+    "--a63-segment-subtle-foreground",
     "--a63-segment-track-background",
     "--a63-segment-track-border",
     "--a63-segment-track-gloss",
@@ -517,6 +532,7 @@
     "--a63-surface-overlay",
     "--a63-surface-page",
     "--a63-surface-panel",
+    "--a63-surface-radius",
     "--a63-surface-raised-shadow",
     "--a63-surface-recessed",
     "--a63-surface-shadow",
@@ -525,9 +541,30 @@
     "--a63-surface-texture-blend",
     "--a63-surface-texture-image",
     "--a63-surface-tint",
+    "--a63-switch-off-background",
+    "--a63-switch-off-border",
+    "--a63-switch-off-gloss",
+    "--a63-switch-on-background",
+    "--a63-switch-on-border",
+    "--a63-switch-on-gloss",
+    "--a63-switch-on-shadow",
     "--a63-switch-thumb-aspect",
+    "--a63-switch-thumb-border",
+    "--a63-switch-thumb-gloss",
     "--a63-switch-thumb-inset",
     "--a63-switch-thumb-size",
+    "--a63-tabs-attached-border",
+    "--a63-tabs-attached-selected-border",
+    "--a63-tabs-attached-selected-shadow",
+    "--a63-tabs-hover-label",
+    "--a63-tabs-label",
+    "--a63-tabs-plate-background",
+    "--a63-tabs-plate-gloss",
+    "--a63-tabs-plate-shadow",
+    "--a63-tabs-selected-label",
+    "--a63-tabs-track-background",
+    "--a63-tabs-track-gloss",
+    "--a63-tabs-track-shadow",
     "--a63-text-accent",
     "--a63-text-danger",
     "--a63-text-info",
@@ -542,6 +579,8 @@
     "--a63-toggle-group-gap",
     "--a63-toggle-on-background",
     "--a63-toggle-on-foreground",
+    "--a63-toggle-on-gloss",
+    "--a63-toggle-primary-gloss",
     "--a63-toggle-radius",
     "--a63-toggle-shadow",
     "--a63-toggle-shadow-active",
@@ -3050,6 +3089,42 @@
     "--a63-segment-hover-foreground": {
       "tier": "internal"
     },
+    "--a63-segment-inset": {
+      "tier": "internal"
+    },
+    "--a63-segment-pill-background": {
+      "tier": "internal"
+    },
+    "--a63-segment-pill-border": {
+      "tier": "internal"
+    },
+    "--a63-segment-pill-gloss": {
+      "tier": "internal"
+    },
+    "--a63-segment-pill-hover-background": {
+      "tier": "internal"
+    },
+    "--a63-segment-pill-label": {
+      "tier": "internal"
+    },
+    "--a63-segment-pill-primary-background": {
+      "tier": "internal"
+    },
+    "--a63-segment-pill-primary-border": {
+      "tier": "internal"
+    },
+    "--a63-segment-pill-primary-label": {
+      "tier": "internal"
+    },
+    "--a63-segment-pill-selected-background": {
+      "tier": "internal"
+    },
+    "--a63-segment-pill-selected-border": {
+      "tier": "internal"
+    },
+    "--a63-segment-pill-selected-label": {
+      "tier": "internal"
+    },
     "--a63-segment-plate-background": {
       "tier": "internal"
     },
@@ -3060,6 +3135,12 @@
       "tier": "internal"
     },
     "--a63-segment-primary-foreground": {
+      "tier": "internal"
+    },
+    "--a63-segment-primary-gloss": {
+      "tier": "internal"
+    },
+    "--a63-segment-primary-plate-shadow": {
       "tier": "internal"
     },
     "--a63-segment-primary-shadow": {
@@ -3075,6 +3156,9 @@
       "tier": "internal"
     },
     "--a63-segment-selected-shadow": {
+      "tier": "internal"
+    },
+    "--a63-segment-subtle-foreground": {
       "tier": "internal"
     },
     "--a63-segment-track-background": {
@@ -3279,6 +3363,9 @@
     "--a63-surface-panel": {
       "tier": "public"
     },
+    "--a63-surface-radius": {
+      "tier": "internal"
+    },
     "--a63-surface-raised-shadow": {
       "tier": "internal"
     },
@@ -3303,13 +3390,76 @@
     "--a63-surface-tint": {
       "tier": "internal"
     },
+    "--a63-switch-off-background": {
+      "tier": "internal"
+    },
+    "--a63-switch-off-border": {
+      "tier": "internal"
+    },
+    "--a63-switch-off-gloss": {
+      "tier": "internal"
+    },
+    "--a63-switch-on-background": {
+      "tier": "internal"
+    },
+    "--a63-switch-on-border": {
+      "tier": "internal"
+    },
+    "--a63-switch-on-gloss": {
+      "tier": "internal"
+    },
+    "--a63-switch-on-shadow": {
+      "tier": "internal"
+    },
     "--a63-switch-thumb-aspect": {
+      "tier": "internal"
+    },
+    "--a63-switch-thumb-border": {
+      "tier": "internal"
+    },
+    "--a63-switch-thumb-gloss": {
       "tier": "internal"
     },
     "--a63-switch-thumb-inset": {
       "tier": "internal"
     },
     "--a63-switch-thumb-size": {
+      "tier": "internal"
+    },
+    "--a63-tabs-attached-border": {
+      "tier": "internal"
+    },
+    "--a63-tabs-attached-selected-border": {
+      "tier": "internal"
+    },
+    "--a63-tabs-attached-selected-shadow": {
+      "tier": "internal"
+    },
+    "--a63-tabs-hover-label": {
+      "tier": "internal"
+    },
+    "--a63-tabs-label": {
+      "tier": "internal"
+    },
+    "--a63-tabs-plate-background": {
+      "tier": "internal"
+    },
+    "--a63-tabs-plate-gloss": {
+      "tier": "internal"
+    },
+    "--a63-tabs-plate-shadow": {
+      "tier": "internal"
+    },
+    "--a63-tabs-selected-label": {
+      "tier": "internal"
+    },
+    "--a63-tabs-track-background": {
+      "tier": "internal"
+    },
+    "--a63-tabs-track-gloss": {
+      "tier": "internal"
+    },
+    "--a63-tabs-track-shadow": {
       "tier": "internal"
     },
     "--a63-text-accent": {
@@ -3352,6 +3502,12 @@
       "tier": "internal"
     },
     "--a63-toggle-on-foreground": {
+      "tier": "internal"
+    },
+    "--a63-toggle-on-gloss": {
+      "tier": "internal"
+    },
+    "--a63-toggle-primary-gloss": {
       "tier": "internal"
     },
     "--a63-toggle-radius": {

@@ -222,8 +222,10 @@
   border: var(--a63-surface-border-width) var(--a63-surface-border-style) var(--a63-border-subtle);
   /* Accent seam bar: the panel's top edge is the brand-accent connector the tab
      strip sits on; the active primary tab flows into it. */
-  border-top: 2px solid var(--a63-action-primary);
+  border-top: 2px solid var(--a63-tabs-attached-selected-border, var(--a63-action-primary));
   border-radius: var(--a63-surface-radius, 0 0 var(--radius-md) var(--radius-md));
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
   background-color: var(--a63-surface-panel);
   background-image: var(--a63-surface-gloss), var(--a63-surface-texture-image);
   background-blend-mode: normal, var(--a63-surface-texture-blend);

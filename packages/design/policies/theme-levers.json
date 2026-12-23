@@ -11,7 +11,7 @@
       "id": "corner",
       "name": "Corners",
       "description": "How round controls and surfaces are.",
-      "match": ["-radius$"]
+      "match": ["-radius$", "segment-inset$"]
     },
     {
       "id": "type",
@@ -47,7 +47,7 @@
         "-color$",
         "-opacity$",
         "muted-blend$",
-        "^--a63-(surface|text|toggle|selection|action|badge)-"
+        "^--a63-(surface|text|toggle|selection|action|badge|segment|tabs)-"
       ]
     }
   ]

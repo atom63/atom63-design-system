@@ -412,7 +412,6 @@
       0 4px 6px -1px color-mix(in oklch, black 10%, transparent),
       0 2px 4px -2px color-mix(in oklch, black 10%, transparent);
     --a63-segment-foreground: var(--a63-text-secondary);
-    --a63-segment-gloss: none;
     --a63-segment-plate-background: var(--a63-segment-selected-background);
     --a63-segment-primary-background: var(--a63-action-primary);
     --a63-segment-primary-foreground: var(--a63-action-primary-foreground);

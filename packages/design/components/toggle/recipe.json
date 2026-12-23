@@ -233,6 +233,12 @@
           "fallback": {
             "keyword": "none"
           }
+        },
+        "gloss": {
+          "var": "--a63-toggle-on-gloss",
+          "fallback": {
+            "keyword": "none"
+          }
         }
       },
       "properties": {
@@ -253,6 +259,12 @@
       "slots": {
         "shadow": {
           "var": "--a63-toggle-shadow",
+          "fallback": {
+            "keyword": "none"
+          }
+        },
+        "gloss": {
+          "var": "--a63-toggle-primary-gloss",
           "fallback": {
             "keyword": "none"
           }

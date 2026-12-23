@@ -8718,30 +8718,30 @@ export const themeRegistry: readonly [{
 }, {
     readonly id: "aqua";
     readonly name: "Aqua";
-    readonly summary: "Glossy gel: a top-half sheen, a specular rim, a tinted drop and a pinstripe overlay texture.";
+    readonly summary: "Early Mac OS X gel: glossy pale controls, blue for what is chosen, and flat pinstriped panes.";
     readonly default: false;
     readonly modeSplit: true;
     readonly defining: readonly ["material", "depth"];
     readonly levers: readonly [{
         readonly lever: "material";
-        readonly note: "A glossy top-half sheen and specular highlight on controls, blurred translucent surfaces and a pinstripe overlay texture.";
-        readonly tokens: 21;
+        readonly note: "Pressable controls are gel: light at the top, pooled along the bottom, over a pale fill. Panes are flat and pinstriped; overlays keep a striped glass.";
+        readonly tokens: 31;
     }, {
         readonly lever: "depth";
-        readonly note: "A gel edge in each Button’s own colour, and the deep gel drop shadow under surfaces and overlays, its signature edge.";
-        readonly tokens: 17;
+        readonly note: "A gel edge in each control’s own colour over a short soft drop; a pane has a hairline and the same drop, and overlays keep the deep one.";
+        readonly tokens: 24;
     }, {
         readonly lever: "paint";
-        readonly note: "Its own page and panel greys in each mode, with menus and segments on lighter fills.";
-        readonly tokens: 30;
+        readonly note: "Its own page and panel greys per mode, grey-white gel bars with the front tab in the brand’s gel, and pale flat badges.";
+        readonly tokens: 49;
     }, {
         readonly lever: "edge";
         readonly note: "Surfaces drop their border and keep the gel shadow alone.";
-        readonly tokens: 5;
+        readonly tokens: 13;
     }, {
         readonly lever: "corner";
-        readonly note: "Rounder controls, at the medium radius, and pill Buttons.";
-        readonly tokens: 2;
+        readonly note: "Pill Buttons, controls at the medium radius, nearly square panes, and segments that fill their bar edge to edge.";
+        readonly tokens: 4;
     }, {
         readonly lever: "focus";
         readonly note: "A wide 4px focus halo.";

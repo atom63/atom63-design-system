@@ -16,24 +16,33 @@
           "fallback": 1
         },
         "track": {
-          "var": "--a63-selection-track-off",
+          "var": "--a63-switch-off-background",
           "fallback": {
-            "var": "--a63-border-input"
+            "var": "--a63-selection-track-off",
+            "fallback": {
+              "var": "--a63-border-input"
+            }
           }
         },
         "border": {
-          "var": "--a63-selection-track-border",
+          "var": "--a63-switch-off-border",
           "fallback": {
-            "var": "--a63-selection-border",
+            "var": "--a63-selection-track-border",
             "fallback": {
-              "ref": "switch.track"
+              "var": "--a63-selection-border",
+              "fallback": {
+                "ref": "switch.track"
+              }
             }
           }
         },
         "accent": {
-          "var": "--a63-selection-accent",
+          "var": "--a63-switch-on-background",
           "fallback": {
-            "var": "--a63-action-primary"
+            "var": "--a63-selection-accent",
+            "fallback": {
+              "var": "--a63-action-primary"
+            }
           }
         },
         "focus-ring": {
@@ -75,18 +84,24 @@
           }
         },
         "shadow-checked": {
-          "var": "--a63-choice-box-shadow-checked",
+          "var": "--a63-switch-on-shadow",
           "fallback": {
-            "ref": "switch.shadow"
+            "var": "--a63-choice-box-shadow-checked",
+            "fallback": {
+              "ref": "switch.shadow"
+            }
           }
         },
         "current-shadow": {
           "ref": "switch.shadow"
         },
         "gloss-checked": {
-          "var": "--a63-choice-indicator-gloss",
+          "var": "--a63-switch-on-gloss",
           "fallback": {
-            "keyword": "none"
+            "var": "--a63-choice-indicator-gloss",
+            "fallback": {
+              "keyword": "none"
+            }
           }
         }
       },
@@ -98,7 +113,10 @@
           "ref": "switch.track"
         },
         "background-image": {
-          "keyword": "none"
+          "var": "--a63-switch-off-gloss",
+          "fallback": {
+            "keyword": "none"
+          }
         },
         "box-shadow": {
           "ref": "switch.current-shadow"
@@ -119,23 +137,26 @@
       },
       "properties": {
         "border-color": {
-          "mix": {
-            "space": "oklch",
-            "stops": [
-              {
-                "color": {
-                  "var": "--a63-shadow-color"
+          "var": "--a63-switch-thumb-border",
+          "fallback": {
+            "mix": {
+              "space": "oklch",
+              "stops": [
+                {
+                  "color": {
+                    "var": "--a63-shadow-color"
+                  },
+                  "weight": {
+                    "var": "--a63-mix-shadow-faint"
+                  }
                 },
-                "weight": {
-                  "var": "--a63-mix-shadow-faint"
+                {
+                  "color": {
+                    "keyword": "transparent"
+                  }
                 }
-              },
-              {
-                "color": {
-                  "keyword": "transparent"
-                }
-              }
-            ]
+              ]
+            }
           }
         },
         "box-shadow": {
@@ -168,6 +189,12 @@
               }
             }
           }
+        },
+        "background-image": {
+          "var": "--a63-switch-thumb-gloss",
+          "fallback": {
+            "keyword": "none"
+          }
         }
       }
     },
@@ -189,7 +216,10 @@
           "ref": "switch.gloss-checked"
         },
         "border-color": {
-          "ref": "switch.accent"
+          "var": "--a63-switch-on-border",
+          "fallback": {
+            "ref": "switch.accent"
+          }
         }
       }
     },

@@ -162,7 +162,6 @@
       inset -1px -1px 0 color-mix(in oklch, black 22%, transparent), var(--retro-bevel-drop-md);
     --a63-segment-background: var(--a63-surface-panel);
     --a63-segment-foreground: var(--a63-text-secondary);
-    --a63-segment-gloss: none;
     --a63-segment-primary-background: var(--a63-action-primary);
     --a63-segment-primary-foreground: var(--a63-action-primary-foreground);
     --a63-segment-primary-shadow: var(--a63-control-shadow-active);

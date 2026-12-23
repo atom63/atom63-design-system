@@ -194,7 +194,7 @@
     var(--segmented-control-size-floor),
     var(--segmented-control-content-floor)
   );
-  --segmented-control-inset: 3px;
+  --segmented-control-inset: var(--a63-segment-inset, 3px);
   --segmented-control-radius: var(--a63-control-radius);
   --segmented-control-active-radius: max(
     0px,
@@ -250,7 +250,7 @@
     var(--segmented-control-size-floor),
     var(--segmented-control-content-floor)
   );
-  --segmented-control-inset: 2px;
+  --segmented-control-inset: var(--a63-segment-inset, 2px);
   --segmented-control-font-size: var(--a63-control-font-size-sm);
   --segmented-control-item-padding: var(--a63-control-padding-inline-sm);
 }
@@ -268,7 +268,7 @@
     var(--a63-control-min-size-lg, var(--a63-control-min-size)) + 2 *
       var(--a63-control-border-width)
   );
-  --segmented-control-inset: 4px;
+  --segmented-control-inset: var(--a63-segment-inset, 4px);
   --segmented-control-font-size: var(--a63-control-font-size-lg);
   --segmented-control-item-padding: var(--a63-control-padding-inline-lg);
 }
@@ -281,8 +281,8 @@
 /* tone="accent": the plate takes the primary action fill. */
 .a63-SegmentedControl[data-tone='accent'] .a63-SegmentedControl-indicator {
   background-color: var(--a63-segment-primary-background, var(--a63-action-primary));
-  background-image: var(--a63-segment-selected-gloss, none);
-  box-shadow: var(--a63-control-shadow);
+  background-image: var(--a63-segment-primary-gloss, var(--a63-segment-selected-gloss, none));
+  box-shadow: var(--a63-segment-primary-plate-shadow, var(--a63-control-shadow));
 }
 
 /* Hover, where a pointer can hover: the segment goes to full contrast. */

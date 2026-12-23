@@ -54,7 +54,12 @@
       inset 0 1px 0 color-mix(in oklch, white 60%, transparent), var(--aqua-overlay-drop);
     --a63-overlay-highlight-opacity: 0.75;
     --a63-overlay-highlight: color-mix(in oklch, white 60%, transparent);
-    --a63-overlay-gloss: var(--a63-surface-gloss);
+    --a63-overlay-gloss: linear-gradient(
+      to bottom,
+      color-mix(in oklch, white 22%, transparent) 0%,
+      color-mix(in oklch, white 4%, transparent) 48%,
+      transparent 72%
+    );
     /* Aqua pinstripe: faint horizontal hairlines, the Aqua signature. Chrome and floating surfaces only (overlay contract): window chrome, widgets, menus, popovers, dialogs. Static content surfaces stay clean. */
     --a63-overlay-texture-image: repeating-linear-gradient(
       to bottom,
@@ -70,10 +75,10 @@
       color-mix(in oklch, white 60%, transparent),
       color-mix(in oklch, white 12%, transparent)
     );
+    /* A hairline and a short soft drop, the edge of a pane. */
     --a63-surface-shadow:
-      inset 0 1px 0 color-mix(in oklch, white 55%, transparent),
-      0 6px 16px -6px color-mix(in oklch, black 22%, transparent),
-      0 1px 3px -1px color-mix(in oklch, black 12%, transparent);
+      0 0 0 1px color-mix(in oklch, black 14%, transparent),
+      0 2px 5px color-mix(in oklch, black 22%, transparent);
     /* Aqua surfaces/overlays are glassy: translucent backdrop blur + a top gel
           sheen + a bright specular rim. Shared frost uses --blur-lg; gel blur is
           skin-only (between lg and xl). */
@@ -81,14 +86,12 @@
     --a63-surface-highlight: color-mix(in oklch, white 55%, transparent);
     --a63-surface-highlight-opacity: 0.75;
     --a63-surface-raised-shadow: var(--a63-surface-shadow);
-    --a63-surface-gloss: linear-gradient(
-      to bottom,
-      color-mix(in oklch, white 22%, transparent) 0%,
-      color-mix(in oklch, white 4%, transparent) 48%,
-      transparent 72%
-    );
+    /* A Mac OS X pane is flat: the gel belongs to its controls. */
+    --a63-surface-gloss: none;
     /* Aqua surfaces draw their edge with the gel drop shadow alone (one-boundary): no border. */
     --a63-surface-border-width: 0px;
+    /* Panes are nearly square; the pills are the round things. */
+    --a63-surface-radius: var(--radius-md);
     /* Menus need a quieter, more even backplate than larger Aqua overlays so
           dense rows remain legible from top to bottom. */
     --a63-menu-popup-background: color-mix(in oklab, var(--a63-surface-overlay) 92%, white);
@@ -114,38 +117,56 @@
       color-mix(in oklch, white 34%, transparent),
       transparent 58%
     );
-    --a63-segment-track-shadow: var(--a63-track-shadow);
-    --a63-segment-track-border: var(--a63-border-subtle);
-    --a63-segment-track-gloss: none;
-    --a63-segment-foreground: var(--a63-text-secondary);
-    --a63-segment-hover-foreground: var(--a63-text-primary);
-    --a63-segment-gloss:
-      linear-gradient(
-        180deg,
-        color-mix(in oklch, white 10%, transparent) 0%,
-        color-mix(in oklch, white 4%, transparent) 46%,
-        color-mix(in oklch, black 6%, transparent) 54%,
-        color-mix(in oklch, white 2%, transparent) 100%
-      ),
-      linear-gradient(180deg, var(--a63-surface-panel) 0%, var(--a63-surface-muted) 100%);
-    --a63-segment-selected-background: var(--a63-surface-panel);
-    --a63-segment-selected-foreground: var(--a63-text-primary);
+    /* A bar of gel: shaded along the top, resting on the page like a Button. */
+    --a63-segment-track-shadow:
+      inset 0 1px 1px color-mix(in oklch, black 20%, transparent),
+      0 1px 1px color-mix(in oklch, black 22%, transparent),
+      0 2px 3px color-mix(in oklch, black 14%, transparent);
+    --a63-segment-track-gloss: var(--a63-action-control-group-gloss);
+    --a63-segment-foreground: var(--a63-action-control-label);
+    --a63-segment-hover-foreground: var(--a63-action-control-label);
+    --a63-segment-selected-foreground: var(--a63-action-control-label);
+    /* A selected cell is set into the bar. */
     --a63-segment-selected-shadow:
-      inset 0 1px 0 color-mix(in oklch, white 35%, transparent),
-      inset 0 2px 6px color-mix(in oklch, black 14%, transparent);
-    --a63-segment-selected-gloss: linear-gradient(
-      180deg,
-      color-mix(in oklch, white 28%, transparent) 0%,
-      color-mix(in oklch, white 10%, transparent) 42%,
-      color-mix(in oklch, black 10%, transparent) 58%,
-      color-mix(in oklch, white 4%, transparent) 100%
-    );
-    --a63-segment-primary-background: var(--a63-action-primary);
-    --a63-segment-primary-foreground: var(--a63-action-primary-foreground);
+      inset 0 1px 2px color-mix(in oklch, black 30%, transparent),
+      inset 0 0 0 1px color-mix(in oklch, black 12%, transparent);
+    --a63-segment-selected-gloss: var(--a63-action-control-group-gloss);
+    --a63-segment-primary-background: var(--a63-action-primary-background);
+    --a63-segment-primary-foreground: var(--a63-action-primary-label);
     --a63-segment-primary-shadow:
-      inset 0 1px 0 color-mix(in oklch, white 28%, transparent),
-      inset 0 2px 8px color-mix(in oklch, black 36%, transparent);
+      inset 0 1px 2px color-mix(in oklab, var(--a63-brand-700) 80%, transparent),
+      inset 0 0 0 1px color-mix(in oklab, var(--a63-brand-700) 40%, transparent);
+    /* The blue gel’s rim is a deeper blue, not grey. */
+    --a63-segment-primary-plate-shadow:
+      0 0 0 1px color-mix(in oklab, var(--a63-brand-700) 82%, black),
+      inset 0 1px 2px color-mix(in oklab, var(--a63-brand-700) 80%, transparent);
+    /* The light in blue gel. The fill is pale in both modes, so the light is too. */
+    --a63-segment-primary-gloss: linear-gradient(
+      to bottom,
+      color-mix(in oklch, white 86%, transparent) 0%,
+      color-mix(in oklch, white 40%, transparent) 42%,
+      transparent 48%,
+      color-mix(in oklch, white 62%, transparent) 100%
+    );
     --a63-segment-disabled-opacity: 0.4;
+    /* The selected cell fills the bar edge to edge, as a Mac OS X tab does. */
+    --a63-segment-inset: 0px;
+    /* The rim falls on the track’s border. */
+    --a63-segment-plate-shadow:
+      0 0 0 1px color-mix(in oklch, black 42%, transparent),
+      inset 0 1px 2px color-mix(in oklch, black 30%, transparent);
+    --a63-segment-gloss: var(--a63-action-control-group-gloss);
+    --a63-segment-pill-gloss: var(--a63-action-control-group-gloss);
+    --a63-segment-pill-background: var(--a63-segment-background);
+    --a63-segment-pill-hover-background: var(--a63-action-control-hover-background);
+    --a63-segment-pill-border: var(--a63-segment-track-border);
+    --a63-segment-pill-label: var(--a63-action-control-label);
+    --a63-segment-pill-selected-background: var(--a63-segment-selected-background);
+    --a63-segment-pill-selected-label: var(--a63-action-control-label);
+    --a63-segment-pill-selected-border: var(--a63-segment-track-border);
+    --a63-segment-pill-primary-background: var(--a63-action-primary-background);
+    --a63-segment-pill-primary-label: var(--a63-action-primary-label);
+    --a63-segment-pill-primary-border: var(--a63-tabs-attached-selected-border);
     /* Weather is an Aqua sky material rather than a live condition gradient. */
     --a63-weather-background-color: transparent;
     --a63-weather-foreground: white;
@@ -195,6 +216,46 @@
     --a63-action-destructive-label: var(--surface-light-12);
     /* A badge is flat: Mac OS X kept its gel for what can be pressed and drew status as plain text. `0 0 #0000` rather than `none`, so it can sit in a shadow list. */
     --a63-badge-shadow: 0 0 #0000;
+    --a63-tabs-track-background: var(--a63-segment-track-background);
+    --a63-tabs-track-gloss: var(--a63-segment-track-gloss);
+    /* The segment bar, with its rim drawn as a shadow: a Tabs track has no border. */
+    --a63-tabs-track-shadow:
+      inset 0 0 0 1px var(--a63-segment-track-border),
+      inset 0 1px 1px color-mix(in oklch, black 20%, transparent),
+      0 1px 1px color-mix(in oklch, black 22%, transparent),
+      0 2px 3px color-mix(in oklch, black 14%, transparent);
+    --a63-tabs-label: var(--a63-action-control-label);
+    --a63-tabs-hover-label: var(--a63-action-control-label);
+    --a63-tabs-selected-label: var(--a63-action-primary-label);
+    /* The front tab is blue gel, as in Mac OS X 10.0: here the accent is the selection. */
+    --a63-tabs-plate-background: var(--a63-action-primary-background);
+    --a63-tabs-plate-gloss: var(--a63-segment-primary-gloss);
+    --a63-tabs-plate-shadow:
+      inset 0 0 0 1px color-mix(in oklab, var(--a63-brand-700) 82%, black),
+      inset 0 2px 2px color-mix(in oklab, var(--a63-brand-700) 55%, transparent);
+    --a63-tabs-attached-border: var(--a63-segment-track-border);
+    --a63-tabs-attached-selected-border: color-mix(in oklab, var(--a63-brand-700) 82%, black);
+    --a63-tabs-attached-selected-shadow: inset 0 1px 2px
+      color-mix(in oklab, var(--a63-brand-700) 60%, transparent);
+    --a63-switch-on-background: var(--a63-action-primary-background);
+    --a63-switch-on-border: var(--a63-tabs-attached-selected-border);
+    --a63-switch-on-gloss: var(--a63-segment-primary-gloss);
+    --a63-switch-on-shadow: inset 0 2px 3px
+      color-mix(in oklab, var(--a63-brand-700) 65%, transparent);
+    --a63-switch-thumb-border: color-mix(in oklch, black 42%, transparent);
+    /* A white gel bead: a sheen over the top half, light pooled at the bottom. */
+    --a63-switch-thumb-gloss: linear-gradient(
+      to bottom,
+      white 0%,
+      var(--surface-light-2) 44%,
+      var(--surface-light-7) 52%,
+      white 100%
+    );
+    --a63-toggle-on-background: var(--a63-segment-selected-background);
+    --a63-toggle-on-foreground: var(--a63-action-control-label);
+    --a63-toggle-on-gloss: var(--a63-action-control-group-gloss);
+    --a63-toggle-primary-gloss: var(--a63-segment-primary-gloss);
+    --a63-toggle-shadow: var(--a63-segment-selected-shadow);
   }
 
   /* source: packages/design/tokens/themes/aqua/theme.resolver.json#/sets/02-data-a63-theme-aqua-is-root-light-data-a63-mode- */
@@ -211,6 +272,14 @@
       color-mix(in oklab, var(--surface-light-1) 96%, var(--color-brand-blue-500))
         calc(calc(100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
       var(--a63-brand-50) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
+    );
+    /* The pinstripe of the first Mac OS X, drawn on every pane. */
+    --a63-surface-texture-image: repeating-linear-gradient(
+      to bottom,
+      color-mix(in oklch, black 3.5%, transparent) 0px,
+      color-mix(in oklch, black 3.5%, transparent) 1px,
+      transparent 1px,
+      transparent 4px
     );
     --a63-weather-border-color: color-mix(in oklch, var(--a63-action-primary) 32%, transparent);
     --a63-weather-background-image:
@@ -275,6 +344,20 @@
       var(--surface-light-1)
     );
     --a63-badge-destructive-label: var(--color-danger-900);
+    /* The accent text, deep enough to read on gel. */
+    --a63-segment-subtle-foreground: var(--a63-brand-800);
+    --a63-segment-track-background: var(--surface-light-7);
+    --a63-segment-track-border: color-mix(in oklab, var(--surface-light-7) 62%, black);
+    --a63-segment-background: var(--surface-light-7);
+    /* A fifth darker than the bar, as Mac OS X drew the selected button of a pair. */
+    --a63-segment-selected-background: color-mix(in oklab, var(--surface-light-7) 82%, black);
+    --a63-switch-off-background: var(--surface-light-6);
+    --a63-switch-off-border: color-mix(in oklab, var(--surface-light-7) 52%, black);
+    --a63-switch-off-gloss: linear-gradient(
+      to bottom,
+      transparent 45%,
+      color-mix(in oklch, white 55%, transparent) 100%
+    );
   }
 
   /* source: packages/design/tokens/themes/aqua/theme.resolver.json#/sets/03-data-a63-theme-aqua-is-dark-data-a63-mode-dark */
@@ -291,6 +374,14 @@
       color-mix(in oklab, var(--surface-dark-2) 94%, var(--color-brand-blue-500))
         calc(calc(100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
       var(--a63-brand-900) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
+    );
+    /* The pinstripe of the first Mac OS X, drawn on every pane. */
+    --a63-surface-texture-image: repeating-linear-gradient(
+      to bottom,
+      color-mix(in oklch, white 3.5%, transparent) 0px,
+      color-mix(in oklch, white 3.5%, transparent) 1px,
+      transparent 1px,
+      transparent 4px
     );
     /* Lift neutral menu rows above the striped gray backplate without turning the
           hover state into the stronger primary-selection treatment. */
@@ -312,31 +403,12 @@
         color-mix(in oklab, var(--a63-action-primary) 58%, var(--surface-dark-6) 42%),
         color-mix(in oklab, var(--a63-action-primary) 36%, var(--surface-dark-3) 64%)
       );
-    /* Dark gel: quieter sheen so the mid-line doesn't blow out to a white band. */
-    --a63-segment-gloss:
-      linear-gradient(
-        180deg,
-        color-mix(in oklch, white 8%, transparent) 0%,
-        color-mix(in oklch, white 2%, transparent) 48%,
-        color-mix(in oklch, black 14%, transparent) 100%
-      ),
-      linear-gradient(
-        180deg,
-        color-mix(in oklch, var(--a63-surface-panel) 88%, white) 0%,
-        var(--a63-surface-muted) 100%
-      );
-    --a63-segment-selected-shadow:
-      inset 0 1px 0 color-mix(in oklch, white 22%, transparent),
-      inset 0 3px 8px color-mix(in oklch, black 28%, transparent);
-    --a63-segment-selected-gloss: linear-gradient(
-      180deg,
-      color-mix(in oklch, white 18%, transparent) 0%,
-      color-mix(in oklch, white 4%, transparent) 40%,
-      color-mix(in oklch, black 18%, transparent) 100%
-    );
-    --a63-segment-primary-shadow:
-      inset 0 1px 0 color-mix(in oklch, white 22%, transparent),
-      inset 0 3px 10px color-mix(in oklch, black 42%, transparent);
+    /* The accent text, deep enough to read on gel. */
+    --a63-segment-subtle-foreground: var(--a63-brand-100);
+    --a63-segment-track-background: var(--surface-dark-7);
+    --a63-segment-track-border: color-mix(in oklab, var(--surface-dark-7) 45%, black);
+    --a63-segment-background: var(--surface-dark-7);
+    --a63-segment-selected-background: color-mix(in oklab, var(--surface-dark-7) 55%, black);
     /* The plain button in dark is smoked gel. */
     --a63-action-control-background: var(--surface-dark-7);
     --a63-action-control-hover-background: var(--surface-dark-8);
@@ -379,6 +451,13 @@
       var(--surface-dark-3)
     );
     --a63-badge-destructive-label: var(--color-danger-100);
+    --a63-switch-off-background: var(--surface-dark-5);
+    --a63-switch-off-border: var(--surface-dark-9);
+    --a63-switch-off-gloss: linear-gradient(
+      to bottom,
+      transparent 45%,
+      color-mix(in oklch, white 14%, transparent) 100%
+    );
   }
 
   /* source: packages/design/tokens/themes/aqua/theme.resolver.json#/$extensions/io.atom63.css/rescope */
@@ -549,78 +628,46 @@
       transparent 1px,
       transparent 2px
     );
-    --a63-segment-foreground: var(--a63-text-secondary);
-    --a63-segment-gloss: var(
+    --a63-segment-background: var(--a63-if-light, var(--surface-light-7))
+      var(--a63-if-dark, var(--surface-dark-7));
+    --a63-segment-foreground: var(--a63-action-control-label);
+    --a63-segment-hover-foreground: var(--a63-action-control-label);
+    --a63-segment-pill-background: var(--a63-segment-background);
+    --a63-segment-pill-border: var(--a63-segment-track-border);
+    --a63-segment-pill-hover-background: var(--a63-action-control-hover-background);
+    --a63-segment-pill-label: var(--a63-action-control-label);
+    --a63-segment-pill-primary-background: var(--a63-action-primary-background);
+    --a63-segment-pill-primary-border: var(--a63-tabs-attached-selected-border);
+    --a63-segment-pill-primary-label: var(--a63-action-primary-label);
+    --a63-segment-pill-selected-background: var(--a63-segment-selected-background);
+    --a63-segment-pill-selected-border: var(--a63-segment-track-border);
+    --a63-segment-pill-selected-label: var(--a63-action-control-label);
+    --a63-segment-primary-background: var(--a63-action-primary-background);
+    --a63-segment-primary-foreground: var(--a63-action-primary-label);
+    --a63-segment-primary-plate-shadow:
+      0 0 0 1px color-mix(in oklab, var(--a63-brand-700) 82%, black),
+      inset 0 1px 2px color-mix(in oklab, var(--a63-brand-700) 80%, transparent);
+    --a63-segment-primary-shadow:
+      inset 0 1px 2px color-mix(in oklab, var(--a63-brand-700) 80%, transparent),
+      inset 0 0 0 1px color-mix(in oklab, var(--a63-brand-700) 40%, transparent);
+    --a63-segment-selected-background: var(
         --a63-if-light,
-        linear-gradient(
-          180deg,
-          color-mix(in oklch, white 10%, transparent) 0%,
-          color-mix(in oklch, white 4%, transparent) 46%,
-          color-mix(in oklch, black 6%, transparent) 54%,
-          color-mix(in oklch, white 2%, transparent) 100%
-        ),
-        linear-gradient(180deg, var(--a63-surface-panel) 0%, var(--a63-surface-muted) 100%)
+        color-mix(in oklab, var(--surface-light-7) 82%, black)
       )
-      var(
-        --a63-if-dark,
-        linear-gradient(
-          180deg,
-          color-mix(in oklch, white 8%, transparent) 0%,
-          color-mix(in oklch, white 2%, transparent) 48%,
-          color-mix(in oklch, black 14%, transparent) 100%
-        ),
-        linear-gradient(
-          180deg,
-          color-mix(in oklch, var(--a63-surface-panel) 88%, white) 0%,
-          var(--a63-surface-muted) 100%
-        )
-      );
-    --a63-segment-hover-foreground: var(--a63-text-primary);
-    --a63-segment-primary-background: var(--a63-action-primary);
-    --a63-segment-primary-foreground: var(--a63-action-primary-foreground);
-    --a63-segment-primary-shadow: var(
+      var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-7) 55%, black));
+    --a63-segment-selected-foreground: var(--a63-action-control-label);
+    --a63-segment-selected-shadow:
+      inset 0 1px 2px color-mix(in oklch, black 30%, transparent),
+      inset 0 0 0 1px color-mix(in oklch, black 12%, transparent);
+    --a63-segment-subtle-foreground: var(--a63-if-light, var(--a63-brand-800))
+      var(--a63-if-dark, var(--a63-brand-100));
+    --a63-segment-track-background: var(--a63-if-light, var(--surface-light-7))
+      var(--a63-if-dark, var(--surface-dark-7));
+    --a63-segment-track-border: var(
         --a63-if-light,
-        inset 0 1px 0 color-mix(in oklch, white 28%, transparent),
-        inset 0 2px 8px color-mix(in oklch, black 36%, transparent)
+        color-mix(in oklab, var(--surface-light-7) 62%, black)
       )
-      var(
-        --a63-if-dark,
-        inset 0 1px 0 color-mix(in oklch, white 22%, transparent),
-        inset 0 3px 10px color-mix(in oklch, black 42%, transparent)
-      );
-    --a63-segment-selected-background: var(--a63-surface-panel);
-    --a63-segment-selected-foreground: var(--a63-text-primary);
-    --a63-segment-selected-gloss: var(
-        --a63-if-light,
-        linear-gradient(
-          180deg,
-          color-mix(in oklch, white 28%, transparent) 0%,
-          color-mix(in oklch, white 10%, transparent) 42%,
-          color-mix(in oklch, black 10%, transparent) 58%,
-          color-mix(in oklch, white 4%, transparent) 100%
-        )
-      )
-      var(
-        --a63-if-dark,
-        linear-gradient(
-          180deg,
-          color-mix(in oklch, white 18%, transparent) 0%,
-          color-mix(in oklch, white 4%, transparent) 40%,
-          color-mix(in oklch, black 18%, transparent) 100%
-        )
-      );
-    --a63-segment-selected-shadow: var(
-        --a63-if-light,
-        inset 0 1px 0 color-mix(in oklch, white 35%, transparent),
-        inset 0 2px 6px color-mix(in oklch, black 14%, transparent)
-      )
-      var(
-        --a63-if-dark,
-        inset 0 1px 0 color-mix(in oklch, white 22%, transparent),
-        inset 0 3px 8px color-mix(in oklch, black 28%, transparent)
-      );
-    --a63-segment-track-border: var(--a63-border-subtle);
-    --a63-segment-track-shadow: var(--a63-track-shadow);
+      var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-7) 45%, black));
     --a63-surface-backdrop: saturate(1.4) blur(var(--blur-lg));
     --a63-surface-page: var(
         --a63-if-light,
@@ -658,6 +705,80 @@
           var(--a63-brand-900) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
         )
       );
+    --a63-surface-texture-image: var(
+        --a63-if-light,
+        repeating-linear-gradient(
+          to bottom,
+          color-mix(in oklch, black 3.5%, transparent) 0px,
+          color-mix(in oklch, black 3.5%, transparent) 1px,
+          transparent 1px,
+          transparent 4px
+        )
+      )
+      var(
+        --a63-if-dark,
+        repeating-linear-gradient(
+          to bottom,
+          color-mix(in oklch, white 3.5%, transparent) 0px,
+          color-mix(in oklch, white 3.5%, transparent) 1px,
+          transparent 1px,
+          transparent 4px
+        )
+      );
+    --a63-switch-off-background: var(--a63-if-light, var(--surface-light-6))
+      var(--a63-if-dark, var(--surface-dark-5));
+    --a63-switch-off-border: var(
+        --a63-if-light,
+        color-mix(in oklab, var(--surface-light-7) 52%, black)
+      )
+      var(--a63-if-dark, var(--surface-dark-9));
+    --a63-switch-off-gloss: var(
+        --a63-if-light,
+        linear-gradient(
+          to bottom,
+          transparent 45%,
+          color-mix(in oklch, white 55%, transparent) 100%
+        )
+      )
+      var(
+        --a63-if-dark,
+        linear-gradient(
+          to bottom,
+          transparent 45%,
+          color-mix(in oklch, white 14%, transparent) 100%
+        )
+      );
+    --a63-switch-on-background: var(--a63-action-primary-background);
+    --a63-switch-on-border: var(--a63-tabs-attached-selected-border);
+    --a63-switch-on-shadow: inset 0 2px 3px
+      color-mix(in oklab, var(--a63-brand-700) 65%, transparent);
+    --a63-switch-thumb-gloss: linear-gradient(
+      to bottom,
+      white 0%,
+      var(--surface-light-2) 44%,
+      var(--surface-light-7) 52%,
+      white 100%
+    );
+    --a63-tabs-attached-border: var(--a63-segment-track-border);
+    --a63-tabs-attached-selected-border: color-mix(in oklab, var(--a63-brand-700) 82%, black);
+    --a63-tabs-attached-selected-shadow: inset 0 1px 2px
+      color-mix(in oklab, var(--a63-brand-700) 60%, transparent);
+    --a63-tabs-hover-label: var(--a63-action-control-label);
+    --a63-tabs-label: var(--a63-action-control-label);
+    --a63-tabs-plate-background: var(--a63-action-primary-background);
+    --a63-tabs-plate-shadow:
+      inset 0 0 0 1px color-mix(in oklab, var(--a63-brand-700) 82%, black),
+      inset 0 2px 2px color-mix(in oklab, var(--a63-brand-700) 55%, transparent);
+    --a63-tabs-selected-label: var(--a63-action-primary-label);
+    --a63-tabs-track-background: var(--a63-segment-track-background);
+    --a63-tabs-track-shadow:
+      inset 0 0 0 1px var(--a63-segment-track-border),
+      inset 0 1px 1px color-mix(in oklch, black 20%, transparent),
+      0 1px 1px color-mix(in oklch, black 22%, transparent),
+      0 2px 3px color-mix(in oklch, black 14%, transparent);
+    --a63-toggle-on-background: var(--a63-segment-selected-background);
+    --a63-toggle-on-foreground: var(--a63-action-control-label);
+    --a63-toggle-shadow: var(--a63-segment-selected-shadow);
     --a63-track-shadow:
       inset 0 2px 3px color-mix(in oklch, black 14%, transparent),
       inset 0 -1px 0 color-mix(in oklch, white 45%, transparent);
