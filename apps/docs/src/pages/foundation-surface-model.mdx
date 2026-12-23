@@ -32,7 +32,11 @@ The tokens matter because they let components share intent. A dialog and a dropd
 
 ## Controls on a muted ground
 
-A segment or slider track, a secondary Button, a pill Toggle and a muted Badge fill with `--a63-control-well-background`. On the page that is the muted surface, so a control placed on a container that is itself muted would vanish into it. Mark that container, and everything inside draws its well one step below the muted surface, in light and dark:
+A segment or slider track, a secondary Button, a pill Toggle, a muted Badge, a filled Input, a Kbd and an Avatar fallback fill with `--a63-control-well-background`. On the page that is the muted surface, so a control placed on a container that is itself muted would vanish into it.
+
+The components that paint a muted surface handle this for you: Frame, a filled Card, a muted inset ItemGroup, the Dialog, AlertDialog, Sheet and Drawer footers, Sidebar and the side columns of a flush AppView. Everything inside them draws its fill one step deeper, and a FramePanel or a Card nested in one goes back to the normal fill.
+
+Where you draw the container yourself, name its ground:
 
 ```tsx
 <div className="bg-muted rounded-2xl p-inset" data-a63-ground="muted">
@@ -40,7 +44,7 @@ A segment or slider track, a secondary Button, a pill Toggle and a muted Badge f
 </div>
 ```
 
-The attribute moves only the well, never the container's own fill. When a page or panel surface sits inside the block, put `data-a63-ground="base"` on it so its controls return to the normal well.
+Use `muted` for `--a63-surface-muted`, `sidebar` for `--a63-surface-sidebar`, and `base` for a page or panel surface inside either. The attribute moves only the control fills, never the container's own fill. Set it on a component too when you change that component's background with a class.
 
 ## Elevation rules
 

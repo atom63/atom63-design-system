@@ -1508,6 +1508,11 @@
                       }
                     },
                     "$description": "The control fill on a muted container: one step below the muted surface in both modes."
+                  },
+                  "background-sidebar": {
+                    "$type": "color",
+                    "$value": "{a63.control.well.background-deep}",
+                    "$description": "The control fill on the sidebar surface, which is the muted surface in light mode and the page surface in dark mode: the deep well in light, the normal one in dark."
                   }
                 },
                 "outline": {
@@ -2848,6 +2853,11 @@
                       }
                     },
                     "$description": "The control fill on a muted container: one step below the muted surface in both modes."
+                  },
+                  "background-sidebar": {
+                    "$type": "color",
+                    "$value": "{a63.surface.muted}",
+                    "$description": "The control fill on the sidebar surface, which is the muted surface in light mode and the page surface in dark mode: the deep well in light, the normal one in dark."
                   }
                 },
                 "outline": {

@@ -23,7 +23,11 @@ import {
   DialogPanel,
   DialogPopup,
   DialogTitle,
+  Input,
   Kbd,
+  Progress,
+  SegmentedControl,
+  Slider,
   UIProvider,
   useCardCursor,
 } from '@atom63/ui-react'
@@ -109,6 +113,51 @@ export const Variants: Story = {
     </div>
   ),
 }
+
+/* The same controls on a default card and on a filled one. The filled card paints the muted
+   surface, which is also the resting fill of a control, so it declares `data-a63-ground="muted"`
+   and every fill inside it sits one step deeper. */
+function QuietControls() {
+  return (
+    <CardContent>
+      <div style={{ display: 'grid', gap: 16 }}>
+        <SegmentedControl
+          aria-label="View"
+          defaultValue="list"
+          items={[
+            { value: 'list', label: 'List' },
+            { value: 'grid', label: 'Grid' },
+          ]}
+        />
+        <Slider aria-label="Volume" defaultValue={40} />
+        <Progress aria-label="Upload" value={60} />
+        <Input aria-label="Name" placeholder="Name" variant="filled" />
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <Button size="sm" variant="secondary">
+            Reset
+          </Button>
+          <Badge variant="muted">Draft</Badge>
+          <Kbd>K</Kbd>
+        </div>
+      </div>
+    </CardContent>
+  )
+}
+
+export const ControlsOnFilled: Story = {
+  render: () => (
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 20 }}>
+      <Card style={{ width: 280 }}>
+        <QuietControls />
+      </Card>
+      <Card style={{ width: 280 }} variant="filled">
+        <QuietControls />
+      </Card>
+    </div>
+  ),
+}
+
+export const ControlsOnFilledDark: Story = { ...ControlsOnFilled, globals: { mode: 'dark' } }
 
 /* One boundary per card. `filled` is a muted card on the page with no border;
    `elevated` is a white card on a muted ground, lifted by a soft shadow with no

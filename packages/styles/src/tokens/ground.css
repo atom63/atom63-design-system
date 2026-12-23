@@ -4,7 +4,7 @@
  *
  * Ground: the surface a control sits on.
  *
- * Controls such as a segment or slider track, a secondary Button, a pill Toggle and a muted Badge fill with --a63-control-well-background, which is the muted surface. On a container that is itself painted muted they would vanish. [data-a63-ground="muted"] on that container moves the well one step below it for everything inside; [data-a63-ground="base"] on a page or panel surface nested in it moves the well back. The attribute changes only the well, never the container's own fill. A nested brand, surface, panel or mode scope starts from base again.
+ * Controls such as a segment or slider track, a secondary Button, a pill Toggle, a muted Badge, a filled Input, a Kbd and an Avatar fallback fill with --a63-control-well-background, which is the muted surface. On a container that is itself painted muted they would vanish. [data-a63-ground="muted"] on that container moves the well one step below it for everything inside; [data-a63-ground="base"] on a page or panel surface nested in it moves the well back. [data-a63-ground="sidebar"] does it for the sidebar surface, which is muted only in light mode. Frame, a filled Card, a muted inset ItemGroup, the Dialog, AlertDialog, Sheet and Drawer footers, Sidebar and AppView's flush side columns set the attribute themselves; a container drawn by hand sets it. The attribute changes only the well, never the container's own fill. A nested brand, surface, panel or mode scope starts from base again.
  */
 @layer theme, base, components, utilities, a63.tokens, a63.themes;
 @layer a63.tokens {
@@ -16,5 +16,10 @@
   /* source: packages/design/tokens/ground.resolver.json#/modifiers/ground/contexts/muted */
   [data-a63-ground='muted'] {
     --a63-control-well-background: var(--a63-control-well-background-deep);
+  }
+
+  /* source: packages/design/tokens/ground.resolver.json#/modifiers/ground/contexts/sidebar */
+  [data-a63-ground='sidebar'] {
+    --a63-control-well-background: var(--a63-control-well-background-sidebar);
   }
 }

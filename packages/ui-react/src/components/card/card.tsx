@@ -14,6 +14,7 @@ import { useRender } from '@base-ui/react/use-render'
 import type * as React from 'react'
 
 import { cn } from '../../lib/cn'
+import { groundOf } from '../../lib/ground'
 import { Button, type ButtonProps } from '../button'
 
 /** A content/footer padding: a single preset, or `{ base, sm }` where `sm`
@@ -47,6 +48,12 @@ export type CardProps = useRender.ComponentProps<'div'> & {
   nested?: boolean
 }
 
+/* The variants that do not paint the panel surface. */
+const CARD_SURFACE: Partial<Record<CardVariant, 'muted' | 'none'>> = {
+  filled: 'muted',
+  ghost: 'none',
+}
+
 export function Card({
   className,
   render,
@@ -59,6 +66,7 @@ export function Card({
   const defaultProps = {
     className: cn('a63-Card', className),
     'data-slot': 'card',
+    'data-a63-ground': groundOf(CARD_SURFACE[variant] ?? 'card'),
     'data-variant': variant,
     'data-padding': resolvedPadding,
     'data-nested': nested || undefined,
