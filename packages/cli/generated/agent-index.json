@@ -27835,7 +27835,7 @@
    "type": "color",
    "values": [
     {
-     "scope": "[data-widget-kind='weather'], [data-widget-kind='location'][data-weather-tone]",
+     "scope": "[data-widget-kind='weather'][data-weather-tone], [data-widget-kind='location'][data-weather-tone]",
      "value": "linear-gradient( 135deg, color-mix( in oklch, var(--a63-weather-condition-start) var(--a63-weather-condition-color-strength), var(--a63-weather-condition-mode-color) ), color-mix( in oklch, var(--a63-weather-condition-end) var(--a63-weather-condition-color-strength), var(--a63-weather-condition-mode-color) ) )"
     }
    ]
@@ -28223,7 +28223,7 @@
      "value": "var(--a63-overlay-backdrop)"
     },
     {
-     "scope": "[data-widget-kind='weather'], [data-widget-kind='location'][data-weather-tone]",
+     "scope": "[data-widget-kind='weather'][data-weather-tone], [data-widget-kind='location'][data-weather-tone]",
      "value": "var(--a63-weather-backdrop)"
     },
     {
@@ -28251,7 +28251,7 @@
      "value": "normal, var(--a63-overlay-texture-blend)"
     },
     {
-     "scope": "[data-widget-kind='weather'], [data-widget-kind='location'][data-weather-tone]",
+     "scope": "[data-widget-kind='weather'][data-weather-tone], [data-widget-kind='location'][data-weather-tone]",
      "value": "var(--a63-weather-background-blend)"
     },
     {
@@ -28275,7 +28275,7 @@
      "value": "color-mix(in oklab, var(--a63-surface-overlay) 82%, transparent)"
     },
     {
-     "scope": "[data-widget-kind='weather'], [data-widget-kind='location'][data-weather-tone]",
+     "scope": "[data-widget-kind='weather'][data-weather-tone], [data-widget-kind='location'][data-weather-tone]",
      "value": "var(--a63-weather-background-color)"
     },
     {
@@ -28319,7 +28319,7 @@
      "value": "var(--a63-overlay-gloss), var(--a63-overlay-texture-image)"
     },
     {
-     "scope": "[data-widget-kind='weather'], [data-widget-kind='location'][data-weather-tone]",
+     "scope": "[data-widget-kind='weather'][data-weather-tone], [data-widget-kind='location'][data-weather-tone]",
      "value": "var( --a63-weather-background-image, var(--a63-weather-condition-background-image) )"
     },
     {
@@ -28407,7 +28407,7 @@
      "value": "var(--a63-text-primary)"
     },
     {
-     "scope": "[data-widget-kind='weather'], [data-widget-kind='location'][data-weather-tone]",
+     "scope": "[data-widget-kind='weather'][data-weather-tone], [data-widget-kind='location'][data-weather-tone]",
      "value": "var(--a63-weather-foreground)"
     },
     {

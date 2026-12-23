@@ -8,6 +8,8 @@ A project thread, not a lead run. It reviewed the 32 `mode-branch` findings left
   vanished on a bright picture in dark, and `bg-input` painted a dark block behind a coverless article in light.
 - `--a63-paper` and `--a63-paper-foreground` (#665) ship from this repository, for the seven sticky note findings.
 - Two Storybook findings stay: they choose between a light and a dark wallpaper image, not a colour.
+- The weather face now needs a `data-weather-tone`. An error or empty weather tile had its white text without the
+  gradient behind it, unreadable in light.
 
 These choices are the thread's recommendations. YZ was shown mock-ups and has not commented on them.
 
@@ -20,6 +22,7 @@ These choices are the thread's recommendations. YZ was shown mock-ups and has no
 
 ## Open
 
+- The paper tokens (#965) and the weather face missed styles beta.44; both ship in the beta after it.
 - After the beta with the paper tokens reaches atom63-vite: move the sticky note to one pale yellow paper in both
   modes, mixed from `--a63-paper` and `--a63-paper-foreground`.
 - atom63/resume (`text-[black]`) and atom63/slides (`print:bg-[white]`) can use the same tokens.
