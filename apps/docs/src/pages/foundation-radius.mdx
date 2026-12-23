@@ -65,6 +65,8 @@ When a component has an outer rounded surface and inner children, the inner radi
 
 That is why several components use `calc(var(--radius-lg) - 1px)` or similar values for pseudo-elements and nested controls. The inner corner follows the outer corner instead of inventing a new shape.
 
+Card does this on its own: it draws the 3xl corner on a page, `--radius-lg` inside a dialog, sheet, drawer or frame panel, and `--radius-md` inside a popover, so it is never rounder than the surface around it. In a panel you draw yourself, pass it `nested`. The Storybook craft check `nested-radius` fails a story that gets this wrong.
+
 ## Usage guidance
 
 | Element | Typical radius |

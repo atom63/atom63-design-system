@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/recipe.schema.json",
   "component": "card",
-  "description": "How a Card and its parts look in each variant, padding, label tone and title size, and in each state: the value of each slot and, where a value is drawn straight onto a part, that property. The surface reads the surface levers: the panel fill under the surface gloss and texture, the subtle border at the surface border width and style, the surface radius (else the card radius, three extra-large steps; two for overlay), its inner shadow and resting shadow, in primary text. filled trades the border and shadow for the muted fill, elevated the border for the raised shadow, ghost draws no shell and shows a wash in half the muted fill on hover and focus. An interactive or overlay card lifts on hover and focus: the control border and the resting shadow with a soft drop under it. The padding steps the card’s inset, which the media frame subtracts from the card radius so its corners stay concentric. The header, content and footer step their own padding and gaps; the title is bold at the xl type step (the heading face at 2xl when lg), the description secondary at sm, the label primary or secondary. The cursor label is a pill in the on-media colours. The web renderer prints it as the custom properties and rules of card.css; card.native.css holds the layout, the lift’s translation and stacking, the wash’s box and scale, the media frames and overlay positions, the line clamps, the link wrapper, the padding a wide card steps up to, the media zoom, the cursor label’s position and reduced motion.",
+  "description": "How a Card and its parts look in each variant, padding, label tone and title size, and in each state: the value of each slot and, where a value is drawn straight onto a part, that property. The surface reads the surface levers: the panel fill under the surface gloss and texture, the subtle border at the surface border width and style, the surface radius (else the card radius, three extra-large steps; two for overlay; nested in a panel, dialog, sheet, drawer or frame the lg step and inside a popover the md step, so a card is never rounder than the surface around it), its inner shadow and resting shadow, in primary text. filled trades the border and shadow for the muted fill, elevated the border for the raised shadow, ghost draws no shell and shows a wash in half the muted fill on hover and focus. An interactive or overlay card lifts on hover and focus: the control border and the resting shadow with a soft drop under it. The padding steps the card’s inset, which the media frame subtracts from the card radius so its corners stay concentric. The header, content and footer step their own padding and gaps; the title is bold at the xl type step (the heading face at 2xl when lg), the description secondary at sm, the label primary or secondary. The cursor label is a pill in the on-media colours. The web renderer prints it as the custom properties and rules of card.css; card.native.css holds the layout, the lift’s translation and stacking, the wash’s box and scale, the media frames and overlay positions, the line clamps, the link wrapper, the padding a wide card steps up to, the media zoom, the cursor label’s position and reduced motion.",
   "axes": [
     "variant",
     "padding",
@@ -20,6 +20,10 @@
   "axisLists": {
     "headerPadding": "paddings",
     "footerPadding": "contentPaddings"
+  },
+  "externalStates": {
+    "nested": "The card sits in a rounded panel: it carries `nested`, or it is inside a dialog, alert dialog, sheet, drawer or frame panel.",
+    "in-popover": "The card sits inside a popover, hover card or preview card, whose corner is the lg step."
   },
   "rules": [
     {
@@ -236,6 +240,28 @@
       "slots": {
         "radius": {
           "var": "--radius-2xl"
+        }
+      }
+    },
+    {
+      "description": "Nested in a panel, a dialog, a sheet, a drawer or a frame panel: the lg corner, tighter than the corner around it, in every variant.",
+      "when": {
+        "state": "nested"
+      },
+      "slots": {
+        "radius": {
+          "var": "--radius-lg"
+        }
+      }
+    },
+    {
+      "description": "Inside a popover, hover card or preview card: the md corner, tighter than the lg corner around it, in every variant.",
+      "when": {
+        "state": "in-popover"
+      },
+      "slots": {
+        "radius": {
+          "var": "--radius-md"
         }
       }
     },

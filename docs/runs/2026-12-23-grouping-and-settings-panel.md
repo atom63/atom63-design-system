@@ -10,6 +10,9 @@ ours in atom63/atom63-vite#678 and asked whether the craft harness has a problem
 - `settings-section` lays out by its own width, centres its switches, and has a `compact` form and a `labelAside`
   for a panel, with `Panel` and `NarrowColumn` stories.
 - The craft rubric has a Grouping criterion, the eighth (totals now run to 24; older reports to 21).
+- Nested corners: YZ found the group cards on the redone Debug page too round ("这几个grouping的radius也很不对吧，太大了").
+  Card drew 22px everywhere, while Dialog is 18px, a FramePanel 14px and Popover 10px. Card now steps down inside them,
+  takes `nested` in a panel an app draws, and the runtime craft check `nested-radius` holds every story to it.
 - atom63-vite gets `@atom63/cli` and a rule to start UI from `atom63 build`.
 
 ## Gotchas worth keeping
@@ -19,6 +22,10 @@ ours in atom63/atom63-vite#678 and asked whether the craft harness has a problem
 - `atom63 check` passes #678's files. Nothing automated sees grouping; only a person or a judge looking at a
   screenshot does.
 - `settings-section` split into two columns at the `lg` viewport, so it broke in a 384px panel on a wide screen.
+- The `Panel` story shipped in #958 with 22px cards in a 14px panel, and nobody saw it: a screenshot reviewed for one
+  fault hides the next. `nested-radius` would have failed it.
+- `one-boundary` and `nested-outline` only see surfaces, so a panel drawn as a bordered `div` escapes them.
+  `nested-radius` compares with any element that draws a rounded box.
 
 ## Open
 
