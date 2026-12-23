@@ -334,6 +334,8 @@
       var(--a63-text-primary) 6%,
       var(--a63-surface-muted)
     );
+    /* The control fill on the sidebar surface, which is the muted surface in light mode and the page surface in dark mode: the deep well in light, the normal one in dark. */
+    --a63-control-well-background-sidebar: var(--a63-control-well-background-deep);
     /* Outline controls (the outline Button and the button-group ConnectedPanel): the fill at rest. Dark mode tints it from the control border instead of the panel. */
     --a63-control-outline-background: var(--a63-surface-panel);
     /* Outline controls: the fill on hover and press. Light: three quarters of the hover plate. Dark: the control border at 64%, its lightness capped at 0.38. */
@@ -600,6 +602,8 @@
       var(--a63-surface-page) 75%,
       var(--a63-surface-muted)
     );
+    /* The control fill on the sidebar surface, which is the muted surface in light mode and the page surface in dark mode: the deep well in light, the normal one in dark. */
+    --a63-control-well-background-sidebar: var(--a63-surface-muted);
     --a63-control-outline-background: oklch(
       from var(--a63-border-control) min(l, 0.38) c h / calc(alpha * 0.32)
     );
@@ -936,6 +940,11 @@
         color-mix(in oklab, var(--a63-text-primary) 6%, var(--a63-surface-muted))
       )
       var(--a63-if-dark, color-mix(in oklab, var(--a63-surface-page) 75%, var(--a63-surface-muted)));
+    --a63-control-well-background-sidebar: var(
+        --a63-if-light,
+        var(--a63-control-well-background-deep)
+      )
+      var(--a63-if-dark, var(--a63-surface-muted));
     --a63-control-outline-background: var(--a63-if-light, var(--a63-surface-panel))
       var(
         --a63-if-dark,

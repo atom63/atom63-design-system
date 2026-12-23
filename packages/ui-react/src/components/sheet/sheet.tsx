@@ -234,6 +234,8 @@ export function SheetFooter({
   const defaultProps = {
     className: cn('a63-Sheet-footer', className),
     'data-slot': 'sheet-footer',
+    // The footer's own fill is a muted wash; `bare` has none.
+    'data-a63-ground': variant === 'bare' ? undefined : 'muted',
     'data-variant': variant,
   }
 

@@ -6,7 +6,7 @@
  * transition, the tap floor, the text field inside it, the placeholder, autofill
  * and type-specific polish, the unstyled form that nests in a group, the group's
  * addon layout and block layout, the in-field button's quiet look (Button's own
- * hooks), the dropped shadow, side surfaces and reduced motion.
+ * hooks), the dropped shadow and reduced motion.
  */
 
 .a63-Input:not([data-unstyled]),
@@ -227,17 +227,6 @@
 .a63-Input[data-shadow='false']:not([data-unstyled]),
 .a63-InputGroup[data-shadow='false'] {
   --input-shadow: 0 0 #0000;
-}
-
-/* On the muted side surfaces (an AppView panel or rail, a sidebar) the muted
-   well is the surface itself, so a filled field takes the control hover fill,
-   which the sidebar's own items use, to stay visible. */
-:is([data-slot='app-view-panel'], [data-slot='app-view-rail'], [data-slot='sidebar'])
-  :is(
-    .a63-Input[data-variant='filled']:not([data-unstyled]),
-    .a63-InputGroup[data-variant='filled']
-  ) {
-  --input-background: var(--a63-surface-control-hover);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -11,6 +11,7 @@ import {
 import * as React from 'react'
 
 import { cn } from '../../lib/cn'
+import type { Ground } from '../../lib/ground'
 import { mergeRefs } from '../../lib/merge-refs'
 import {
   type AppViewResizeBounds,
@@ -243,6 +244,8 @@ export function AppView({
       ) : null}
     </>
   )
+  // Flush side columns are drawn on the sidebar surface, inset ones on the panel surface.
+  const sideGround: Ground = chrome === 'flush' ? 'sidebar' : 'base'
   return (
     <div
       className={cn('a63-AppView', className)}
@@ -263,14 +266,20 @@ export function AppView({
       {spansMain ? null : header}
       <div data-slot="app-view-body">
         {rail && isWindow ? (
-          // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a scroll region takes focus so a keyboard can scroll it.
-          <aside aria-label={railLabel} data-slot="app-view-rail" tabIndex={0}>
+          <aside
+            aria-label={railLabel}
+            data-a63-ground={sideGround}
+            data-slot="app-view-rail"
+            // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a scroll region takes focus so a keyboard can scroll it.
+            tabIndex={0}
+          >
             {rail}
           </aside>
         ) : null}
         {panel && isWindow ? (
           <aside
             aria-label={panelLabel}
+            data-a63-ground={sideGround}
             data-slot="app-view-panel"
             id={panelId}
             ref={panelRef}

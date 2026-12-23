@@ -27,4 +27,28 @@ those here and not work around them in learn ("等 DS 修").
 
 - After a release: bump learn, put `muted` on `.learn-demo-frame` and `.vocab-stage`, and `base` on `.vocab-chat` and
   the accent-budget card.
-- Input, Kbd, Avatar and similar fills still use `--a63-surface-muted`. learn's check did not flag them.
+
+# Follow-up, same day: the system's own containers
+
+A second project thread checked whether #878 shows outside learn, which YZ is pausing ("learn那边要pause项目，可以先不管").
+
+## Outcome
+
+- A sweep of all 1,347 stories in four themes and two modes found it here: "Reset all" in the appearance menu and the
+  Tabs track in every MDX DocExample sat on a Frame at a lightness step of 0. Avatars vanished in a light sidebar.
+  14 pages of atom63.io and 12 of OS63 showed none in their default state.
+- #954 left these as they were, because nothing in the system set its attribute. Now the containers that paint a muted
+  surface set `data-a63-ground` themselves, and a page or panel surface nested in one sets it back.
+- New ground value `sidebar`: that surface is muted in light mode and the page in dark mode.
+- Filled Input and Textarea, Kbd and the Avatar fallback read the same token. This replaces a special case in Input for
+  side surfaces, whose light fill was only 0.012 off the sidebar.
+- `apps/storybook/invariants/control-ground.test.ts` holds it: every muted container with every quiet control in it.
+
+## Gotchas worth keeping
+
+- A new container that paints the muted surface needs `data-a63-ground` and a line in that test's CONTAINERS.
+- A consumer that recolours a component's background with a class must set the attribute on it too.
+
+## Open
+
+- Aqua light draws the muted surface only 0.008 off the page, so there a control fill leans on its inset shadow.

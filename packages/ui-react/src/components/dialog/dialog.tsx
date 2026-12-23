@@ -207,6 +207,8 @@ export function DialogFooter({
   const defaultProps = {
     className: cn('a63-Dialog-footer', className),
     'data-slot': 'dialog-footer',
+    // The footer's own fill is a muted wash; `bare` has none.
+    'data-a63-ground': variant === 'bare' ? undefined : 'muted',
     'data-variant': variant,
   }
   return useRender({

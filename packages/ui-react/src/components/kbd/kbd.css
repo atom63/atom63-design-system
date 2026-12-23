@@ -37,7 +37,7 @@
   border-style: solid;
   border-color: var(--a63-border-subtle);
   border-radius: var(--radius-sm);
-  background-color: var(--a63-surface-muted);
+  background-color: var(--a63-control-well-background);
   box-shadow: var(--a63-marker-shadow);
   color: var(--a63-text-secondary);
   font-family: var(--a63-control-font-family);
