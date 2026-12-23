@@ -167,6 +167,16 @@ describe('type scale axis', () => {
   })
 })
 
+/** The weight a control draws at: the token is an expression, so read what it computes to. */
+function controlFontWeight() {
+  const probe = document.createElement('span')
+  probe.style.fontWeight = 'var(--a63-control-font-weight)'
+  document.body.append(probe)
+  const { fontWeight } = getComputedStyle(probe)
+  probe.remove()
+  return fontWeight
+}
+
 describe('font family axis', () => {
   it('defaults --a63-font-app to the sans stack and publishes medium weight', () => {
     expect(cssVar('--a63-font-app')).toContain('Geist')
@@ -185,6 +195,28 @@ describe('font family axis', () => {
     // Pixel resolves to Doto (Google Fonts) — the self-hosted Geist Pixel faces
     // were retired when the apps moved their pixel axis to Doto.
     expect(cssVar('--a63-font-app')).toContain('Doto')
+  })
+
+  it('carries controls along, except where the theme has a control face of its own', () => {
+    const el = root()
+    el.setAttribute('data-a63-font', 'pixel')
+    expect(cssVar('--a63-control-font-family')).toContain('Doto')
+
+    el.setAttribute('data-a63-theme', 'terminal')
+    expect(cssVar('--a63-control-font-family')).toContain('Geist Mono')
+  })
+
+  it('raises the weights for pixel, whose thin dots vanish at 400', () => {
+    const el = root()
+    el.setAttribute('data-a63-font', 'pixel')
+    expect(cssVar('--font-weight-normal')).toBe('800')
+    expect(cssVar('--a63-type-body-font-weight-medium')).toBe('900')
+    expect(controlFontWeight()).toBe('900')
+    // iOS draws controls at 600 or heavier; the pixel weight is heavier.
+    el.setAttribute('data-a63-design-language', 'ios')
+    expect(controlFontWeight()).toBe('900')
+    el.setAttribute('data-a63-font', 'sans')
+    expect(controlFontWeight()).toBe('600')
   })
 })
 
@@ -259,7 +291,7 @@ describe('design language axis', () => {
   it('leaves the control ramp on the web defaults when unset', () => {
     expect(resolvedHeight('xs')).toBe('24px')
     expect(resolvedHeight('md')).toBe('32px')
-    expect(cssVar('--a63-control-font-weight')).toBe('500')
+    expect(controlFontWeight()).toBe('500')
   })
 
   it('actually applies the iOS control ramp', () => {
@@ -274,7 +306,7 @@ describe('design language axis', () => {
     expect(resolvedHeight('md')).toBe('44px')
     expect(resolvedHeight('lg')).toBe('48px')
     expect(resolvedHeight('xl')).toBe('52px')
-    expect(cssVar('--a63-control-font-weight')).toBe('600')
+    expect(controlFontWeight()).toBe('600')
     expect(cssVar('--a63-control-press-transform')).toBe('scale(0.97)')
   })
 

@@ -366,44 +366,6 @@ const CAUSES: Cause[] = [
     },
   },
   {
-    cause: 'the primary text and the neutral selection on the muted, overlay and menu fills',
-    worst: '3.90 at terminal/dark brand=green surface=- tint=98%',
-    pairs: {
-      '--a63-selected-foreground on --a63-selected-background < 4.5:1': {
-        contexts: 403,
-        fingerprint: '5cc1b66c',
-        worst: 3.91,
-      },
-      '--a63-text-primary on --a63-surface-muted < 4.5:1': {
-        contexts: 403,
-        fingerprint: '5cc1b66c',
-        worst: 3.91,
-      },
-      '--a63-text-primary on --a63-surface-overlay < 4.5:1': {
-        contexts: 1086,
-        fingerprint: '4217feaf',
-        worst: 3.9,
-      },
-      'var(--a63-selected-foreground) on var(--a63-selected-background) < 4.5:1': {
-        contexts: 403,
-        fingerprint: '5cc1b66c',
-        worst: 3.91,
-      },
-      'var(--a63-text-primary) on var(--a63-menu-popup-background, var(--a63-surface-overlay)) < 4.5:1':
-        { contexts: 1086, fingerprint: '4217feaf', worst: 3.9 },
-      'var(--a63-text-primary) on var(--a63-surface-muted) < 4.5:1': {
-        contexts: 403,
-        fingerprint: '5cc1b66c',
-        worst: 3.91,
-      },
-      'var(--a63-text-primary) on var(--a63-surface-overlay) < 4.5:1': {
-        contexts: 1086,
-        fingerprint: '4217feaf',
-        worst: 3.9,
-      },
-    },
-  },
-  {
     cause: '--a63-text-danger on the muted fill',
     worst: '4.47 at modern/light brand=rose surface=- tint=99%',
     pairs: {

@@ -43,6 +43,11 @@ with an old value still loads as the new name (`parsePersonalization`, `withColo
 (`applyPersonalization`). Catalog-only axes would be declared for planning but not
 yet wired — none today.
 
+**Font** sets the family and the weights. `UIProvider` applies both; an app without it sets
+`font-family: var(--a63-font-app)` and `font-weight: var(--font-weight-normal)` on its root. Controls
+follow through `--a63-control-font-family`, unless the theme sets `--a63-control-font-face` (Terminal's
+mono). `pixel` raises normal to 800 and the heavier steps to 900.
+
 **Surface tint** is a *scalar* (0–100%), not a discrete attribute: it bends the
 neutrals toward the brand hue. Rather than mixing all 24 raw ramp stops (as a
 Tailwind app would — 144 mixes), we mix only the **~6 semantic surface/border

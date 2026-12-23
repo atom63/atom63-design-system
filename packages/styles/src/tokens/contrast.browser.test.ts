@@ -285,6 +285,31 @@ describe('brand contrast (WCAG AA)', () => {
     expect(failures, failures.join('\n')).toEqual([])
   })
 
+  /* A title must read before its help line: each text step has less contrast than the one above it. */
+  it('orders primary, secondary and tertiary text by contrast on every brand ramp', () => {
+    const failures: string[] = []
+    const steps = ['--a63-text-primary', '--a63-text-secondary', '--a63-text-tertiary']
+    for (const brand of brands) {
+      root().setAttribute('data-a63-brand', brand)
+      for (const theme of themes) {
+        for (const mode of modes) {
+          applyThemeMode(theme, mode)
+          const panel = parseCssColor(resolvePaintedColor('--a63-surface-panel', 'background'))
+          const ratios = steps.map(step =>
+            contrastRatio(parseCssColor(resolvePaintedColor(step, 'color')), panel)
+          )
+          const [primary = 0, secondary = 0, tertiary = 0] = ratios
+          if (primary <= secondary || secondary <= tertiary) {
+            failures.push(
+              `${brand} ${theme}/${mode}: ${ratios.map(ratio => ratio.toFixed(2)).join(' / ')}`
+            )
+          }
+        }
+      }
+    }
+    expect(failures, failures.join('\n')).toEqual([])
+  })
+
   it('keeps a selected item readable on every brand ramp', () => {
     const failures: string[] = []
     // The neutral selection (the default) and the opt-in accent selection.
