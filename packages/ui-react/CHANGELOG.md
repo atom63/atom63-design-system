@@ -1,5 +1,20 @@
 # @atom63/ui-react
 
+## 0.2.0-beta.61
+
+### Minor Changes
+
+- [#966](https://github.com/atom63/atom63-design-system/pull/966) [`9bdf164`](https://github.com/atom63/atom63-design-system/commit/9bdf1641b2d20c62b346484008c73359b784af92) Thanks [@atom63](https://github.com/atom63)! - Controls stay visible on the system's own muted containers. Frame, a filled Card, a muted inset ItemGroup, the Dialog, AlertDialog, Sheet and Drawer footers, Sidebar and the side columns of a flush AppView now set `data-a63-ground` themselves, so a secondary Button, a Tabs or segment track, a Slider or a Badge inside them draws its fill one step deeper; a FramePanel or Card nested in one goes back to the normal fill. A filled Input and Textarea, Kbd and the Avatar fallback follow the ground too. New ground value `sidebar`, for `--a63-surface-sidebar`.
+
+### Patch Changes
+
+- [#969](https://github.com/atom63/atom63-design-system/pull/969) [`ee69364`](https://github.com/atom63/atom63-design-system/commit/ee69364aaed951dc03fb689faaa66615d2cba3ef) Thanks [@atom63](https://github.com/atom63)! - Calendar no longer overflows a container narrower than seven full cells. On a 320px screen with iOS touch cells, the
+  seven columns now narrow together to the width there is, and the dates stay square. At any wider size nothing changes.
+  
+  Pagination's list now holds its visually hidden labels, so a list that scrolls no longer widens the page with it.
+- Updated dependencies [[`9bdf164`](https://github.com/atom63/atom63-design-system/commit/9bdf1641b2d20c62b346484008c73359b784af92), [`ad0c0b3`](https://github.com/atom63/atom63-design-system/commit/ad0c0b3b0c2a7acc71582202311268a8bcdc2087), [`ca5ffea`](https://github.com/atom63/atom63-design-system/commit/ca5ffeafa22afe32ecf5e6f0b4223153c99072c3)]:
+  - @atom63/styles@0.1.0-beta.45
+
 ## 0.2.0-beta.60
 
 ### Minor Changes
