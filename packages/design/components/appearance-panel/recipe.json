@@ -127,6 +127,9 @@
         "font-size": {
           "var": "--typography-2xl-font-size"
         },
+        "font-weight": {
+          "var": "--font-weight-normal"
+        },
         "line-height": 1
       }
     },

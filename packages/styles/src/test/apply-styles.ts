@@ -11,6 +11,7 @@ export function root(): HTMLElement {
 export function resetRoot(): void {
   const el = document.documentElement
   for (const attr of [
+    'data-a63-theme',
     'data-a63-radius',
     'data-a63-type-scale',
     'data-a63-font',

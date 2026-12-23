@@ -141,7 +141,7 @@
   --a63-track-knob-radius: 9999px;
   --a63-control-gap: 0.5rem;
   --a63-control-font-family: inherit;
-  --a63-control-font-weight: 500;
+  --a63-control-font-weight: max(500, 1);
   --a63-control-font-size-xs: 0.75rem;
   --a63-control-font-size-sm: 0.75rem;
   --a63-control-font-size-md: 0.875rem;

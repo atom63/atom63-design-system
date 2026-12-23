@@ -598,7 +598,20 @@
             "control": {
               "font": {
                 "weight": {
-                  "$type": "number",
+                  "$type": "fontWeight",
+                  "$value": "{font.weight.semibold}",
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "fn": "max",
+                      "args": [
+                        { "var": "--font-weight-medium", "fallback": 500 },
+                        { "ref": "a63.control.font.weight-min" }
+                      ]
+                    }
+                  }
+                },
+                "weight-min": {
+                  "$type": "fontWeight",
                   "$value": 600
                 },
                 "size": {
