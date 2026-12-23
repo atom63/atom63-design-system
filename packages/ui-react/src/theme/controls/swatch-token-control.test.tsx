@@ -23,4 +23,18 @@ describe('SwatchTokenControl', () => {
     fireEvent.click(screen.getByRole('radio', { name: 'Orange' }))
     expect(onChange).toHaveBeenCalledWith('orange')
   })
+
+  it('puts one plate behind the chosen swatch', () => {
+    const { container } = render(
+      <SwatchTokenControl
+        onChange={() => {}}
+        options={BRAND_OPTIONS}
+        swatch={brandSwatch}
+        value="blue"
+      />
+    )
+    const plates = container.querySelectorAll('[data-slot="swatch-plate"]')
+    expect(plates).toHaveLength(1)
+    expect(plates[0]).not.toHaveAttribute('hidden')
+  })
 })

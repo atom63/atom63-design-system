@@ -7,13 +7,15 @@ import binding from '../../../ui-react/src/theme/controls/visual-choice-control.
 import { checkCells, force, host, type Drawn } from './cells'
 
 /**
- * A VisualChoiceControl as the web binding draws a cell: the fieldset and one card with its name.
+ * A VisualChoiceControl as the web binding draws a cell: the fieldset, the plate and one card with its name.
  * The card is chosen (data-state="checked") in the selected cell; hover, press and keyboard focus
  * are forced on it.
  */
 async function draw(id: string): Promise<Drawn> {
   const root = document.createElement('fieldset')
   root.className = 'a63-VisualChoiceControl'
+  const plate = document.createElement('span')
+  plate.className = 'a63-VisualChoiceControl-plate'
   const option = document.createElement('button')
   option.type = 'button'
   option.className = 'a63-VisualChoiceControl-option'
@@ -22,12 +24,12 @@ async function draw(id: string): Promise<Drawn> {
   label.className = 'a63-VisualChoiceControl-label'
   label.textContent = 'Auto'
   option.append(label)
-  root.append(option)
+  root.append(plate, option)
   host.replaceChildren(root)
   if (id === 'hover') await force(option, ['hover'])
   if (id === 'pressed') await force(option, ['active'])
   if (id === 'focus-visible') await force(option, ['focus', 'focus-visible'])
-  return { elements: { root, option, label }, probes: {} }
+  return { elements: { root, plate, option, label }, probes: {} }
 }
 
 describe('VisualChoiceControl golden cells match Chromium', () => {

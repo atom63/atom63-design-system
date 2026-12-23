@@ -711,7 +711,7 @@
     "related": ["progress", "chat-steps", "tabs"]
   },
   "swatch-token-control": {
-    "summary": "SwatchTokenControl is a row of round colour swatches, each a native radio named by its option.",
+    "summary": "SwatchTokenControl is a tray of round colour swatches, each a native radio named by its option, with a raised plate behind the chosen one.",
     "when": "Use it for a handful of named colours (a surface tone); for a continuous hue use ColorSlider, and for choices that are not colours VisualChoiceControl or SegmentedControl.",
     "related": ["color-slider", "visual-choice-control", "appearance-panel", "radio"]
   },
@@ -809,7 +809,7 @@
     "related": ["video-dialog", "video", "image"]
   },
   "visual-choice-control": {
-    "summary": "VisualChoiceControl is a grid of toggle cards, each rendering its own preview (a window mockup, an \"Aa\" in a typeface, a radius corner) over its name.",
+    "summary": "VisualChoiceControl is a tray of toggle cards, each rendering its own preview (a window mockup, an \"Aa\" in a typeface, a radius corner) over its name, with a raised plate behind the chosen one.",
     "when": "Use it for a personalization axis whose options read best as pictures; for named options use SegmentedControl, and for colours SwatchTokenControl or ColorSlider.",
     "related": ["appearance-panel", "swatch-token-control", "segmented-control", "toggle-group"]
   },

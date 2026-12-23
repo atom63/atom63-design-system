@@ -64,9 +64,9 @@
   }
 }
 
-/* The Frame: the overlay shadow. */
+/* The Frame: the overlay's inner edge and shadow, as every floating surface draws them. */
 .a63-AppearanceMenu .a63-AppearanceMenu-frame {
-  box-shadow: var(--a63-overlay-shadow);
+  box-shadow: var(--a63-overlay-inner-shadow, none), var(--a63-overlay-shadow);
 }
 
 /* The Frame's panel: the overlay surface, edge to edge. */

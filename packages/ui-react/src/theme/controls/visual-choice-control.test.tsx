@@ -32,4 +32,22 @@ describe('VisualChoiceControl', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Charlie' }))
     expect(onChange).toHaveBeenCalledWith('c')
   })
+
+  it('puts one plate behind the chosen card, and none when no card is chosen', () => {
+    const { container, rerender } = render(
+      <VisualChoiceControl label="Test axis" onChange={() => {}} options={OPTIONS} value="b" />
+    )
+    const plate = () => container.querySelectorAll('[data-slot="visual-choice-plate"]')
+    expect(plate()).toHaveLength(1)
+    expect(plate()[0]).not.toHaveAttribute('hidden')
+    rerender(
+      <VisualChoiceControl<string>
+        label="Test axis"
+        onChange={() => {}}
+        options={OPTIONS}
+        value="missing"
+      />
+    )
+    expect(plate()[0]).toHaveAttribute('hidden')
+  })
 })

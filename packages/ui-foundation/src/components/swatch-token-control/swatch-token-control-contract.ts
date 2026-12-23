@@ -4,9 +4,14 @@
 
 import type { VisualArchetypeId } from '../../visual-archetypes'
 
-// A row of round colour swatches, each a native radio.
+// A tray of round colour swatches, each a native radio, with a raised plate behind the chosen one.
 
-export const swatchTokenControlSlots = ['swatch-token-control', 'swatch-option', 'swatch'] as const
+export const swatchTokenControlSlots = [
+  'swatch-token-control',
+  'swatch-option',
+  'swatch',
+  'swatch-plate',
+] as const
 export const swatchTokenControlStates = ['focus-visible', 'selected', 'hover', 'rest'] as const
 export const swatchTokenControlVisualArchetypes = [] as const satisfies readonly VisualArchetypeId[]
 
