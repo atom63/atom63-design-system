@@ -5,6 +5,7 @@
 '@atom63/ui-react': minor
 '@atom63/create': patch
 '@atom63/cli': patch
+'@atom63/eslint-plugin': patch
 ---
 
 The theme gives the default and the user's choice wins: every personalization axis now works in every theme.
