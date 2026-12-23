@@ -158,7 +158,7 @@
     "maturity": "stable",
     "description": "The personalization sections, each a title over its control, with a preview card for each choice.",
     "lists": {
-      "fonts": ["sans", "serif", "mono", "pixel"],
+      "fonts": ["theme", "sans", "serif", "mono", "pixel"],
       "typeScales": ["compact", "normal", "comfortable", "large"],
       "radii": ["none", "subtle", "default", "round"],
       "slots": [
@@ -174,7 +174,7 @@
       "visualArchetypes": []
     },
     "contract": {
-      "defaultFont": "sans",
+      "defaultFont": "theme",
       "defaultTypeScale": "normal",
       "defaultRadius": "default",
       "fonts": {

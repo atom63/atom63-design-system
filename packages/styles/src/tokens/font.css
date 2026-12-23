@@ -7,8 +7,9 @@
  * --a63-font-app is the active application font stack; a consumer applies it on
  * the app root (e.g. `font-family: var(--a63-font-app)` on body). [data-a63-font]
  * remaps it to one of the four foundation family stacks (foundation/fonts.css).
- * Defaults to the sans stack. Controls follow it through --a63-control-font-family,
- * unless the theme has a control face of its own (--a63-control-font-face).
+ * Defaults to the sans stack. A theme may set a control face of its own (--a63-control-font-face, Terminal's mono).
+ * `theme` (also no attribute) follows it; sans, serif, mono and pixel are the user's
+ * choice (--a63-font-choice) and win over it, on controls and text alike.
  * Pixel also raises the font weights, so set `font-weight: var(--font-weight-normal)`
  * on the app root beside the family.
  *
@@ -17,6 +18,8 @@
  * :root resolved.
  */
 @layer theme, base, components, utilities, a63.tokens, a63.themes;
+@import './font.native.css' layer(a63.tokens);
+
 @layer a63.tokens {
   /* source: packages/design/tokens/font.resolver.json#/sets/base */
   :root {
@@ -32,7 +35,10 @@
   /* source: packages/design/tokens/font.resolver.json#/sets/font-scope */
   [data-a63-font] {
     --a63-font-display: var(--a63-font-app);
-    --a63-control-font-family: var(--a63-control-font-face, var(--a63-font-app));
+    --a63-control-font-family: var(
+      --a63-font-choice,
+      var(--a63-control-font-face, var(--a63-font-app))
+    );
   }
 
   /* source: packages/design/tokens/font.resolver.json#/sets/weight-scope */
@@ -43,9 +49,20 @@
     );
   }
 
+  /* source: packages/design/tokens/font.resolver.json#/modifiers/font/contexts/theme */
+  [data-a63-font='theme'] {
+    --a63-font-app: var(--font-family-sans);
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+  }
+
   /* source: packages/design/tokens/font.resolver.json#/modifiers/font/contexts/sans */
   [data-a63-font='sans'] {
     --a63-font-app: var(--font-family-sans);
+    /* The family the user chose. Unset where the font axis follows the theme. */
+    --a63-font-choice: var(--font-family-sans);
     --font-weight-normal: 400;
     --font-weight-medium: 500;
     --font-weight-semibold: 600;
@@ -55,6 +72,7 @@
   /* source: packages/design/tokens/font.resolver.json#/modifiers/font/contexts/serif */
   [data-a63-font='serif'] {
     --a63-font-app: var(--font-family-serif);
+    --a63-font-choice: var(--font-family-serif);
     --font-weight-normal: 400;
     --font-weight-medium: 500;
     --font-weight-semibold: 600;
@@ -64,6 +82,7 @@
   /* source: packages/design/tokens/font.resolver.json#/modifiers/font/contexts/mono */
   [data-a63-font='mono'] {
     --a63-font-app: var(--font-family-mono);
+    --a63-font-choice: var(--font-family-mono);
     --font-weight-normal: 400;
     --font-weight-medium: 500;
     --font-weight-semibold: 600;
@@ -73,6 +92,7 @@
   /* source: packages/design/tokens/font.resolver.json#/modifiers/font/contexts/pixel */
   [data-a63-font='pixel'] {
     --a63-font-app: var(--font-family-pixel);
+    --a63-font-choice: var(--font-family-pixel);
     /* Doto draws its strokes as thin dots: at 400 small text all but disappears on a surface. The axis starts at 800, and every heavier step is 900. */
     --font-weight-normal: 800;
     --font-weight-medium: 900;

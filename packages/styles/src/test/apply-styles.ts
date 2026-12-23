@@ -12,6 +12,10 @@ export function resetRoot(): void {
   const el = document.documentElement
   for (const attr of [
     'data-a63-theme',
+    'data-a63-mode',
+    'data-a63-surface',
+    'data-a63-panel',
+    'data-a63-density',
     'data-a63-radius',
     'data-a63-type-scale',
     'data-a63-font',
@@ -22,6 +26,7 @@ export function resetRoot(): void {
   ]) {
     el.removeAttribute(attr)
   }
+  el.classList.remove('dark', 'light')
   el.removeAttribute('style')
 }
 

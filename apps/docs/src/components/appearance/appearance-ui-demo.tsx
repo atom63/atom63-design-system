@@ -58,7 +58,7 @@ const demoController: PersonalizationController = {
     surfaceTint: 12,
     typeScale: 'normal',
     radius: 'default',
-    font: 'sans',
+    font: 'theme',
     os: 'macos',
     iconTheme: 'color',
     wallpaper: null,

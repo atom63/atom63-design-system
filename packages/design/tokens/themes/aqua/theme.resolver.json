@@ -3185,21 +3185,52 @@
                       "stops": [
                         {
                           "color": {
-                            "ref": "surface.light.2"
+                            "mix": {
+                              "space": "oklab",
+                              "stops": [
+                                {
+                                  "color": {
+                                    "ref": "surface.light.2"
+                                  },
+                                  "weight": {
+                                    "dim": [95, "%"]
+                                  }
+                                },
+                                {
+                                  "color": {
+                                    "ref": "color.brand.blue.500"
+                                  }
+                                }
+                              ]
+                            }
                           },
                           "weight": {
-                            "dim": [95, "%"]
+                            "calc": {
+                              "op": "-",
+                              "args": [
+                                {
+                                  "dim": [100, "%"]
+                                },
+                                {
+                                  "ref": "a63.surface.tint"
+                                }
+                              ]
+                            }
                           }
                         },
                         {
                           "color": {
-                            "ref": "color.brand.blue.500"
+                            "ref": "a63.brand.50"
+                          },
+                          "weight": {
+                            "ref": "a63.surface.tint"
                           }
                         }
                       ]
                     }
                   }
-                }
+                },
+                "$description": "Aqua's cool page. The tint goes to brand 50, a step lighter than the default page's brand 100: this page starts darker, and a deeper tint would take subtle badges and ghost hovers below their contrast floors."
               },
               "panel": {
                 "$type": "color",
@@ -3211,15 +3242,65 @@
                       "stops": [
                         {
                           "color": {
-                            "ref": "surface.light.1"
+                            "mix": {
+                              "space": "oklab",
+                              "stops": [
+                                {
+                                  "color": {
+                                    "ref": "surface.light.1"
+                                  },
+                                  "weight": {
+                                    "dim": [96, "%"]
+                                  }
+                                },
+                                {
+                                  "color": {
+                                    "ref": "color.brand.blue.500"
+                                  }
+                                }
+                              ]
+                            }
                           },
                           "weight": {
-                            "dim": [96, "%"]
+                            "calc": {
+                              "op": "*",
+                              "args": [
+                                {
+                                  "calc": {
+                                    "op": "-",
+                                    "args": [
+                                      {
+                                        "dim": [100, "%"]
+                                      },
+                                      {
+                                        "ref": "a63.surface.tint"
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "ref": "a63.surface.opacity"
+                                }
+                              ]
+                            }
                           }
                         },
                         {
                           "color": {
-                            "ref": "color.brand.blue.500"
+                            "ref": "a63.brand.50"
+                          },
+                          "weight": {
+                            "calc": {
+                              "op": "*",
+                              "args": [
+                                {
+                                  "ref": "a63.surface.tint"
+                                },
+                                {
+                                  "ref": "a63.surface.opacity"
+                                }
+                              ]
+                            }
                           }
                         }
                       ]
@@ -3489,21 +3570,52 @@
                       "stops": [
                         {
                           "color": {
-                            "ref": "surface.dark.1"
+                            "mix": {
+                              "space": "oklab",
+                              "stops": [
+                                {
+                                  "color": {
+                                    "ref": "surface.dark.1"
+                                  },
+                                  "weight": {
+                                    "dim": [95, "%"]
+                                  }
+                                },
+                                {
+                                  "color": {
+                                    "ref": "color.brand.blue.500"
+                                  }
+                                }
+                              ]
+                            }
                           },
                           "weight": {
-                            "dim": [94, "%"]
+                            "calc": {
+                              "op": "-",
+                              "args": [
+                                {
+                                  "dim": [100, "%"]
+                                },
+                                {
+                                  "ref": "a63.surface.tint"
+                                }
+                              ]
+                            }
                           }
                         },
                         {
                           "color": {
-                            "ref": "color.brand.blue.500"
+                            "ref": "a63.brand.950"
+                          },
+                          "weight": {
+                            "ref": "a63.surface.tint"
                           }
                         }
                       ]
                     }
                   }
-                }
+                },
+                "$description": "Aqua's cool page, tinted like the default one."
               },
               "panel": {
                 "$type": "color",
@@ -3515,15 +3627,65 @@
                       "stops": [
                         {
                           "color": {
-                            "ref": "surface.dark.2"
+                            "mix": {
+                              "space": "oklab",
+                              "stops": [
+                                {
+                                  "color": {
+                                    "ref": "surface.dark.2"
+                                  },
+                                  "weight": {
+                                    "dim": [94, "%"]
+                                  }
+                                },
+                                {
+                                  "color": {
+                                    "ref": "color.brand.blue.500"
+                                  }
+                                }
+                              ]
+                            }
                           },
                           "weight": {
-                            "dim": [94, "%"]
+                            "calc": {
+                              "op": "*",
+                              "args": [
+                                {
+                                  "calc": {
+                                    "op": "-",
+                                    "args": [
+                                      {
+                                        "dim": [100, "%"]
+                                      },
+                                      {
+                                        "ref": "a63.surface.tint"
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "ref": "a63.surface.opacity"
+                                }
+                              ]
+                            }
                           }
                         },
                         {
                           "color": {
-                            "ref": "color.brand.blue.500"
+                            "ref": "a63.brand.900"
+                          },
+                          "weight": {
+                            "calc": {
+                              "op": "*",
+                              "args": [
+                                {
+                                  "ref": "a63.surface.tint"
+                                },
+                                {
+                                  "ref": "a63.surface.opacity"
+                                }
+                              ]
+                            }
                           }
                         }
                       ]

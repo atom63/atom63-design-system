@@ -197,13 +197,33 @@ describe('font family axis', () => {
     expect(cssVar('--a63-font-app')).toContain('Doto')
   })
 
-  it('carries controls along, except where the theme has a control face of its own', () => {
+  it("follows the theme's control face by default, and lets a chosen font win over it", () => {
     const el = root()
-    el.setAttribute('data-a63-font', 'pixel')
-    expect(cssVar('--a63-control-font-family')).toContain('Doto')
-
     el.setAttribute('data-a63-theme', 'terminal')
     expect(cssVar('--a63-control-font-family')).toContain('Geist Mono')
+    el.setAttribute('data-a63-font', 'theme')
+    expect(cssVar('--a63-control-font-family')).toContain('Geist Mono')
+
+    el.setAttribute('data-a63-font', 'serif')
+    expect(cssVar('--a63-control-font-family')).toContain('Brawler')
+    // Sans is a choice too, not the same as no choice.
+    el.setAttribute('data-a63-font', 'sans')
+    expect(cssVar('--a63-control-font-family')).not.toContain('Geist Mono')
+  })
+
+  it('carries a chosen font into a nested theme, and lets a nested scope follow the theme again', () => {
+    root().setAttribute('data-a63-font', 'pixel')
+    const theme = document.createElement('div')
+    theme.setAttribute('data-a63-theme', 'terminal')
+    const follow = document.createElement('div')
+    follow.setAttribute('data-a63-font', 'theme')
+    theme.append(follow)
+    document.body.append(theme)
+    const face = (el: HTMLElement) =>
+      getComputedStyle(el).getPropertyValue('--a63-control-font-family')
+    expect(face(theme)).toContain('Doto')
+    expect(face(follow)).toContain('Geist Mono')
+    theme.remove()
   })
 
   it('raises the weights for pixel, whose thin dots vanish at 400', () => {
@@ -410,18 +430,14 @@ describe('panel axis', () => {
     theme.remove()
   })
 
-  it('leaves a theme with its own material alone', () => {
+  it("lowers the opacity of a theme's own panel fill and keeps its backdrop", () => {
     root().setAttribute('data-a63-theme', 'aqua')
     const solid = paint()
+    expect(alphaOf(solid.panel)).toBe(1)
     root().setAttribute('data-a63-panel', 'translucent')
     const translucent = paint()
-    expect(translucent.panel).toBe(solid.panel)
+    expect(alphaOf(translucent.panel)).toBeCloseTo(0.8, 2)
     expect(translucent.backdrop).toBe(solid.backdrop)
-    const nested = document.createElement('div')
-    nested.setAttribute('data-a63-panel', 'translucent')
-    document.body.append(nested)
-    expect(paint(nested).panel).toBe(solid.panel)
-    nested.remove()
   })
 })
 
@@ -459,7 +475,7 @@ describe('panel axis: text on a translucent panel', () => {
 
   it('keeps every text role at 4.5:1 on a translucent panel and overlay over the page', () => {
     const failures: string[] = []
-    for (const theme of ['modern', 'retro'])
+    for (const theme of ['modern', 'aqua', 'retro', 'terminal'])
       for (const mode of ['light', 'dark'])
         for (const tint of [0, 50, 100]) {
           const el = root()

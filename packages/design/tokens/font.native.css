@@ -1,0 +1,9 @@
+/*
+ * CSS-native value of the font axis: `initial`, which has no DTCG type. Listed in
+ * native-values.json. Following the theme drops a family chosen on a scope above, so
+ * --a63-control-font-family falls back to the theme's control face.
+ */
+
+[data-a63-font='theme'] {
+  --a63-font-choice: initial;
+}

@@ -31,7 +31,7 @@ const DEFAULT_STATE: PersonalizationState = {
   typeScale: 'normal',
   radius: 'default',
   panel: 'solid',
-  font: 'sans',
+  font: 'theme',
   os: 'macos',
   iconTheme: 'realistic',
   wallpaper: null,

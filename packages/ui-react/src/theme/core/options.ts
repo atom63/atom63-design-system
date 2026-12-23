@@ -64,6 +64,7 @@ export const PANEL_OPTIONS = [
 ] as const satisfies readonly PersonalizationOption<PanelMaterial>[]
 
 export const FONT_OPTIONS = [
+  { id: 'theme', name: 'Theme' },
   { id: 'sans', name: 'Sans' },
   { id: 'serif', name: 'Serif' },
   { id: 'mono', name: 'Mono' },

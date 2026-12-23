@@ -29,7 +29,7 @@ Attribute stamp map (canonical vs OS63/Storybook bridges):
 | Type scale | `data-a63-type-scale` | compact, **normal**, comfortable, large | appearance | ✅ |
 | Radius | `data-a63-radius` | none, subtle, **default**, round | appearance | ✅ |
 | Panel | `data-a63-panel` | **solid**, translucent | appearance | ✅ |
-| Font | `data-a63-font` | **sans**, serif, mono, pixel | appearance | ✅ |
+| Font | `data-a63-font` | **theme**, sans, serif, mono, pixel | appearance | ✅ |
 | OS | `data-a63-os` | **macos**, windows | system | ✅ |
 | Icon theme | `data-a63-icon-theme` | **realistic**, color, neutral, primary | system | ✅ |
 
@@ -59,8 +59,8 @@ tokens** the system actually consumes, in `tokens/semantics.css`, each toward a
 That's ~12 `color-mix`es instead of 144, and it resolves correctly because those
 tokens sit at the mode scope, co-located with surface + brand + tint on the
 personalization root. It reuses the `--a63-brand-*` ramp (this is what earns most
-of the ramp's "unused" stops). Themes that fully re-skin surfaces (aqua/terminal)
-own their surface identity and don't receive the brand tint.
+of the ramp's "unused" stops). Themes that re-skin surfaces (aqua/terminal) mix
+the same tint into their own page and panel fills.
 
 ## What each axis owns — the token build/harden checklist
 
@@ -112,10 +112,11 @@ Status: ✅ built · 🟡 partial · 🔲 planned
 - ✅ `--a63-surface-opacity` via `tokens/panel.css`: 1 when solid, 0.8 when translucent. It scales both stops of the `--a63-surface-panel` and `--a63-surface-overlay` mixes, so cards, menus, popovers and dialogs let what is behind them show through
 - ✅ backdrop via `tokens/panel.native.css`: `--a63-panel-backdrop` blurs and saturates what shows through a translucent fill (none when solid); `--a63-surface-backdrop` and `--a63-overlay-backdrop` read it by default
 - ✅ nested scopes — `[data-a63-panel]` is a colour scope, so a nested scope recomputes its fills
-- A theme with its own surface material (aqua, terminal) declares its fills and backdrops in the theme layer and keeps them on either value: the axis changes the default material, not a theme's
+- A theme with its own surface material (aqua, terminal) declares its fills in the theme layer and scales them by the same opacity; it may keep a backdrop of its own
 
 **Font** — *UI type personality.*
 - ✅ font family mapping via `tokens/font.css`
+- ✅ `theme` (the default) follows the theme: the app font is sans and controls take the theme's own face (`--a63-control-font-face`, Terminal's mono). `sans`, `serif`, `mono` and `pixel` are the user's choice (`--a63-font-choice`) and win over the theme on controls too
 
 **OS** — *chrome frame structure (window controls, launcher geometry); peer of Theme.*
 - ✅ window + launcher structure — `os/macos.css` + `os/windows.css` under `[data-a63-os]`
@@ -126,9 +127,14 @@ Status: ✅ built · 🟡 partial · 🔲 planned
 
 ## Principles
 
+- **The theme gives the default; the user's choice wins.** Every appearance axis changes what is
+  drawn in every theme, a theme's signature included (Terminal in a serif). A theme value an axis
+  also drives is composed with the axis (tint, opacity, `--radius-multiplier`, `--typography-scale`,
+  `--a63-density-scale`), never a constant that hides it.
+  `packages/styles/src/tokens/axis-coverage.browser.test.ts` checks each axis in each theme and mode.
 - **Orthogonal ownership.** No two axes own the same token group. Design language
-  owns sizing/feedback; theme owns material skin; panel owns only the default
-  fill opacity a theme without its own material uses; radius / type scale / font are
+  owns sizing/feedback; theme owns material skin; panel owns the opacity
+  of the panel and overlay fills; radius / type scale / font are
   their own axes; brand owns the primary ramp; mode owns luminance; OS owns chrome
   structure.
 - **Inherit, don't reset.** `UIProvider` only stamps the attributes for

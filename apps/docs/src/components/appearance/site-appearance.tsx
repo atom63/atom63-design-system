@@ -28,7 +28,7 @@ export const DEFAULT_SITE_APPEARANCE: SiteAppearance = {
   typeScale: 'normal',
   radius: 'default',
   panel: 'solid',
-  font: 'sans',
+  font: 'theme',
   os: 'macos',
   iconTheme: 'color',
   wallpaper: null,

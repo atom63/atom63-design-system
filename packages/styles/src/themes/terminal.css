@@ -145,8 +145,17 @@
       var(--a63-action-primary) 16%,
       color-mix(in oklab, var(--surface-light-6) 50%, white)
     );
-    --a63-surface-page: color-mix(in oklab, var(--surface-light-1) 60%, white);
-    --a63-surface-panel: color-mix(in oklab, var(--surface-light-2) 60%, white);
+    --a63-surface-page: color-mix(
+      in oklab,
+      color-mix(in oklab, var(--surface-light-1) 60%, white) calc(100% - var(--a63-surface-tint)),
+      var(--a63-brand-100) var(--a63-surface-tint)
+    );
+    --a63-surface-panel: color-mix(
+      in oklab,
+      color-mix(in oklab, var(--surface-light-2) 60%, white)
+        calc(calc(100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
+      var(--a63-brand-50) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
+    );
     /* A neutral field fill: the phosphor border marks the field, so a blue-tinted fill would read as a field stuck in focus. */
     --a63-field-background: var(--surface-light-2);
     --a63-action-neutral: color-mix(in oklab, var(--surface-light-3) 60%, white);
@@ -232,8 +241,18 @@
       transparent
     );
     --a63-border-subtle: color-mix(in oklch, var(--a63-action-primary) 22%, transparent);
-    --a63-surface-page: color-mix(in oklab, var(--surface-dark-1) 92%, var(--a63-action-primary));
-    --a63-surface-panel: color-mix(in oklab, var(--surface-dark-2) 92%, var(--a63-action-primary));
+    --a63-surface-page: color-mix(
+      in oklab,
+      color-mix(in oklab, var(--surface-dark-1) 92%, var(--a63-action-primary))
+        calc(100% - var(--a63-surface-tint)),
+      var(--a63-brand-950) var(--a63-surface-tint)
+    );
+    --a63-surface-panel: color-mix(
+      in oklab,
+      color-mix(in oklab, var(--surface-dark-2) 92%, var(--a63-action-primary))
+        calc(calc(100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
+      var(--a63-brand-900) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
+    );
     /* The hover and selection plate in dark: the page 0.04 darker in OKLab lightness, at 80%, so it sits below the page, the panel and the overlay alike. The phosphor text follows the brand, and a lighter plate (one at the panel's lightness) left it under 4.5:1 with a dark brand and the hover out of sight on the panel. */
     --a63-surface-control-hover: oklab(from var(--a63-surface-page) calc(l - 0.04) a b / 0.8);
     --a63-surface-sidebar-selected: oklab(from var(--a63-surface-page) calc(l - 0.04) a b / 0.8);
@@ -424,10 +443,42 @@
           )
       )
       var(--a63-if-dark, oklab(from var(--a63-surface-page) calc(l - 0.04) a b / 0.8));
-    --a63-surface-page: var(--a63-if-light, color-mix(in oklab, var(--surface-light-1) 60%, white))
-      var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-1) 92%, var(--a63-action-primary)));
-    --a63-surface-panel: var(--a63-if-light, color-mix(in oklab, var(--surface-light-2) 60%, white))
-      var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-2) 92%, var(--a63-action-primary)));
+    --a63-surface-page: var(
+        --a63-if-light,
+        color-mix(
+          in oklab,
+          color-mix(in oklab, var(--surface-light-1) 60%, white)
+            calc(100% - var(--a63-surface-tint)),
+          var(--a63-brand-100) var(--a63-surface-tint)
+        )
+      )
+      var(
+        --a63-if-dark,
+        color-mix(
+          in oklab,
+          color-mix(in oklab, var(--surface-dark-1) 92%, var(--a63-action-primary))
+            calc(100% - var(--a63-surface-tint)),
+          var(--a63-brand-950) var(--a63-surface-tint)
+        )
+      );
+    --a63-surface-panel: var(
+        --a63-if-light,
+        color-mix(
+          in oklab,
+          color-mix(in oklab, var(--surface-light-2) 60%, white)
+            calc(calc(100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
+          var(--a63-brand-50) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
+        )
+      )
+      var(
+        --a63-if-dark,
+        color-mix(
+          in oklab,
+          color-mix(in oklab, var(--surface-dark-2) 92%, var(--a63-action-primary))
+            calc(calc(100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
+          var(--a63-brand-900) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
+        )
+      );
     --a63-surface-sidebar-selected: var(
         --a63-if-light,
         var(

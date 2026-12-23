@@ -240,7 +240,7 @@ export function AppearancePanel({
         {has('font') && (
           <AppearanceSection title="Font">
             <VisualChoiceControl
-              columns={4}
+              columns={3}
               label="Font"
               onChange={controller.setFont}
               options={FONT_OPTIONS.map(o => ({

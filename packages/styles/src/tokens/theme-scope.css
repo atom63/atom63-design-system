@@ -121,7 +121,10 @@
     --a63-control-focus-ring-color: var(--a63-focus-ring);
     --a63-control-focus-ring-width: 3px;
     --a63-control-font-face: initial;
-    --a63-control-font-family: var(--a63-control-font-face, var(--a63-font-app));
+    --a63-control-font-family: var(
+      --a63-font-choice,
+      var(--a63-control-font-face, var(--a63-font-app))
+    );
     --a63-control-gloss: none;
     --a63-control-highlight: none;
     --a63-control-outline-background: var(--a63-if-light, var(--a63-surface-panel))

@@ -91,7 +91,7 @@ function PersonalizationShell({ axes, children }: { axes: Axes; children: ReactN
       surfaceTint: axes.surfaceTint,
       typeScale: axes.typeScale,
       radius: axes.radius,
-      font: 'sans',
+      font: 'theme',
       os: axes.os,
       iconTheme: 'color',
       wallpaper: null,

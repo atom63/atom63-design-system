@@ -52,8 +52,11 @@
     );
     /* The lightest weight a control takes. iOS sets 600; a font with heavier steps (pixel) goes past it. */
     --a63-control-font-weight-min: 1;
-    /* Controls and labels take the app font, so the font axis reaches them. A theme with a control face of its own (Terminal's mono) sets --a63-control-font-face. */
-    --a63-control-font-family: var(--a63-control-font-face, var(--a63-font-app));
+    /* Controls and labels take the family the user chose (--a63-font-choice), then the theme's control face (Terminal's mono sets --a63-control-font-face), then the app font. */
+    --a63-control-font-family: var(
+      --a63-font-choice,
+      var(--a63-control-font-face, var(--a63-font-app))
+    );
     --a63-control-font-size-xs: var(--typography-xs-font-size);
     --a63-control-font-size-sm: var(--typography-sm-font-size);
     --a63-control-font-size-md: var(--typography-md-font-size);
