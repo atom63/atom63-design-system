@@ -8725,31 +8725,31 @@ export const themeRegistry: readonly [{
     readonly levers: readonly [{
         readonly lever: "material";
         readonly note: "A glossy top-half sheen and specular highlight on controls, blurred translucent surfaces and a pinstripe overlay texture.";
-        readonly tokens: 19;
+        readonly tokens: 21;
     }, {
         readonly lever: "depth";
-        readonly note: "A soft drop tinted by each control's fill, and the deep gel drop shadow under surfaces and overlays, its signature edge.";
-        readonly tokens: 15;
+        readonly note: "A gel edge in each Button’s own colour, and the deep gel drop shadow under surfaces and overlays, its signature edge.";
+        readonly tokens: 16;
     }, {
         readonly lever: "paint";
         readonly note: "Its own page and panel greys in each mode, with menus and segments on lighter fills.";
-        readonly tokens: 15;
+        readonly tokens: 24;
     }, {
         readonly lever: "edge";
         readonly note: "Surfaces drop their border and keep the gel shadow alone.";
-        readonly tokens: 4;
+        readonly tokens: 5;
     }, {
         readonly lever: "corner";
-        readonly note: "Rounder controls, at the medium radius.";
-        readonly tokens: 1;
+        readonly note: "Rounder controls, at the medium radius, and pill Buttons.";
+        readonly tokens: 2;
     }, {
         readonly lever: "focus";
         readonly note: "A wide 4px focus halo.";
         readonly tokens: 1;
     }, {
         readonly lever: "type";
-        readonly note: "Weather text carries a soft dark shadow to hold its contrast over the gradient.";
-        readonly tokens: 1;
+        readonly note: "Button labels cast a soft shadow into the gel, and weather text carries a soft dark shadow to hold its contrast over the gradient.";
+        readonly tokens: 2;
     }];
 }, {
     readonly id: "retro";

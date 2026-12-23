@@ -103,7 +103,7 @@ export const themeRegistry = [
       },
       {
         lever: 'depth',
-        note: "A soft drop tinted by each control's fill, and the deep gel drop shadow under surfaces and overlays, its signature edge.",
+        note: 'A gel edge in each Button’s own colour, and the deep gel drop shadow under surfaces and overlays, its signature edge.',
         tokens: 16,
       },
       {
@@ -118,7 +118,7 @@ export const themeRegistry = [
       },
       {
         lever: 'corner',
-        note: 'Rounder controls, at the medium radius.',
+        note: 'Rounder controls, at the medium radius, and pill Buttons.',
         tokens: 2,
       },
       {
@@ -128,7 +128,7 @@ export const themeRegistry = [
       },
       {
         lever: 'type',
-        note: 'Weather text carries a soft dark shadow to hold its contrast over the gradient.',
+        note: 'Button labels cast a soft shadow into the gel, and weather text carries a soft dark shadow to hold its contrast over the gradient.',
         tokens: 2,
       },
     ],
