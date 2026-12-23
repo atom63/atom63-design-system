@@ -111,14 +111,14 @@ describe('theme-private material under data-a63-theme', () => {
     expect(cssVar('--a63-segment-selected-shadow')).toContain('inset')
   })
 
-  it('aqua dark mode uses a quieter segment press stack', () => {
+  it('aqua presses the selected segment into its bar in both modes, on a cell of the mode’s own grey', () => {
     root().setAttribute('data-a63-theme', 'aqua')
-    const lightSelected = cssVar('--a63-segment-selected-shadow')
+    const lightFill = cssVar('--a63-segment-selected-background')
+    expect(cssVar('--a63-segment-selected-shadow')).toContain('inset')
     root().setAttribute('data-a63-mode', 'dark')
     root().classList.add('dark')
-    const darkSelected = cssVar('--a63-segment-selected-shadow')
-    expect(darkSelected).not.toBe(lightSelected)
-    expect(darkSelected).toContain('inset')
+    expect(cssVar('--a63-segment-selected-shadow')).toContain('inset')
+    expect(cssVar('--a63-segment-selected-background')).not.toBe(lightFill)
   })
 
   it('retro sets chunky bevel chrome', () => {
