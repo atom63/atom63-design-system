@@ -52,7 +52,8 @@ card a Copy reply button; the user pastes `[<id>] <reply>` into your terminal, w
    starting.
 2. Before recommending items, check `HARNESS_ROADMAP`'s In Progress against `git log --since=<its date>`: an item
    already merged is stale, so update the roadmap first, then recommend.
-3. Agree the items with the user: two or three, independent, each an hour or more. Fewer or smaller: don't use
+3. Pick two or three independent items, each an hour or more, from what the user asked for. Tell them the split in a
+   line or two and start; wait only when it changes the scope they gave. Fewer or smaller: don't use
    panes, unless the user asks for a small test run of the harness itself (a first run after setup).
 4. `.runs/<date>-<slug>/RUN.md` from `templates/RUN.md`. One section per pane.
 5. **Open the code for each item** and fix its owned paths from what you find, not from the plan. Name exact files
@@ -62,9 +63,10 @@ card a Copy reply button; the user pastes `[<id>] <reply>` into your terminal, w
    renames a token also reaches every generated list and baseline that names tokens (token catalogs, lint rule
    data, agent indexes, snapshot or nested-scope baselines): find them before the brief (`git grep -l` an existing
    token's name outside its source) and list them too, so the pane regenerates them instead of stopping.
-6. A decision a pane needs before it can start (taste, naming, scope): ask now, as an inbox card. Visual: render
-   the options and open them for the user (the card's `detail:` names the folder); never describe a look in words
-   only.
+6. A decision a pane needs before it can start (design direction, product scope, a name users see): ask now, as an
+   inbox card. Settle the rest yourself (internal names, the approach, the order) and log it in `RUN.md`. Visual:
+   render the options and open them for the user (the card's `detail:` names the folder); never describe a look in
+   words only.
 7. Record each decision at once in `HARNESS_DECISIONS` / `HARNESS_ROADMAP` (ask where, if they're empty), on a
    short docs branch, merged now.
 8. A shared contract several panes need: its own small branch, merged before they start.

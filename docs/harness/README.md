@@ -45,6 +45,7 @@ repo it came from. It holds:
 | `bin/run-say`     | you, to any session: pick a live agent terminal from a list (or name it), type a message; it arrives as `User: …`                           |
 | `bin/run-doctor`  | checks the machine and repo; `doctor: ok` or PROBLEM / FIX                                                                                  |
 | `bin/run-canvas`  | at close, the run record as an Obsidian board (`<run>.canvas`) in `HARNESS_CANVAS_DIR`; optional, needs Node |
+| `preview/`        | optional: branch previews on your own machine, served to your tailnet, so the hosting platform only builds production ([preview/README.md](preview/README.md)) |
 | `bin/run-smoke`   | end-to-end check of the mechanics in a throwaway repo (no Claude, no cost)                                                                  |
 | `skill/lead/`     | the lead's Claude Code skill, copied into `.claude/skills/lead`                                                                             |
 | `skill/no-prose/` | optional, manual `/no-prose`: moves enforceable rules into checks, prunes the rest; with `eval.md`, the blinded-eval guide                  |
@@ -81,7 +82,7 @@ the work is mostly taste (the user's attention, not agent time, is the limit).
 ## Roles
 
 - **User**: talks to the lead. May attach to any pane (`hc attach <pane>`) to watch or steer it. Decides taste,
-  naming, new rules, and every merge that changes what a person sees.
+  names users see, new rules, and every merge that changes what a person sees.
 - **Lead**: one session in the **main checkout**. It never develops there; it coordinates, records, reviews and
   merges (a fast-forward merge has to run from main anyway).
 - **Pane**: one session per item, started by the lead, in its own worktree and branch from `main`. Owns the paths
@@ -122,8 +123,8 @@ make every pane's branch conflict).
    noticed. Both were caught here, before any pane started.
 4. Any file two panes must both touch: say who owns it, or, if it's generated, that both regenerate it on
    conflict.
-5. A decision the user must make before a pane can start (taste, density, naming): ask it now, with rendered
-   options if it's visual.
+5. A decision the user must make before a pane can start (taste, density, a name users see): ask it now, with
+   rendered options if it's visual. The lead settles the rest and logs it.
 6. A shared contract (types, an interface) several panes need goes first, as its own small branch, merged before
    they start.
 

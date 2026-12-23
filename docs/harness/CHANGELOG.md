@@ -4,6 +4,41 @@ The kit's source is its own repository. A repo that uses it keeps a copy in
 `docs/harness/` and updates it with `git subtree pull` (README, "Getting and updating the kit"). `VERSION` holds the
 number below.
 
+## 4.32 (2026-12-22)
+
+- Kickoff: the lead picks the items from the user's request, says the split and starts, instead of waiting for it to be
+  agreed. Before a pane starts, only design direction, product scope and names users see go to the user; the lead
+  settles internal names, the approach and the order, and logs them. Merge and pick cards are unchanged.
+- `HARNESS_MODEL` defaults to `claude-opus-5-6`. A repo that sets its own value in `.harness.conf` keeps it.
+
+## 4.31 (2026-12-22)
+
+- `preview/serve.mjs`: `PREVIEW_HOME` (a URL) redirects the index page to a page of your own that shows the same list, for
+  a machine with several local sites in one design. Unset, nothing changes, and `/index` always shows the built-in page.
+
+## 4.30 (2026-12-22)
+
+- `preview/serve.mjs`: the index names each preview by branch, with the repo, the app and the time in the reader's own
+  time zone, and follows light or dark. `/hub.json` on the index port gives the same list as JSON
+  (`{"recent": [{title, note, port, time}]}`), for a page that gathers several local sites. Test in
+  `tests/preview.test.mjs`.
+
+## 4.29 (2026-12-22)
+
+- `preview/serve.mjs`: `PREVIEW_REDIRECTS` (`<prefix>=<url>`, space-separated) sends a file the build doesn't hold
+  under one of those prefixes to the bucket with a 302, as the hosting platform's rewrites do in production. Found on
+  atom63-vite's first preview, whose portfolio images live in R2 and showed as broken. Preview README "Media", plist
+  template, test in `tests/preview.test.mjs`.
+
+## 4.28 (2026-12-21)
+
+- `preview/` (optional, Node): branch previews on your own machine instead of the hosting platform. A self-hosted
+  runner builds each pushed branch, `publish.mjs` puts the build in a slot, `serve.mjs` serves each slot on its own
+  loopback port, and `tailscale serve` exposes the ports to the tailnet only. The pull request gets one comment with
+  the links; deleting the branch frees its slots. `workflow.yml` is the Actions template (push and delete events, so a
+  fork's code never runs on the machine), `README.md` the setup. Made after Vercel preview and per-merge builds of the
+  atom63 projects reached 12,100 build CPU minutes in 20 days. Tests: `tests/preview.test.mjs`.
+
 ## 4.27 (2026-12-20)
 
 - `bin/run-agreement` (Node): how often the user's answer to an inbox card was the lead's draft, by kind of card
