@@ -1,6 +1,7 @@
 import { beforeAll, describe, expect, it } from 'vitest'
 import manifest from '../../generated/atom63.tokens.json'
 import { root } from '../test/apply-styles'
+import { floorIn, SHADCN_FLOOR } from '../test/shadcn-floor'
 import { themeIds } from '../test/themes'
 
 /*
@@ -187,19 +188,6 @@ const UNPAIRED: Record<string, string> = {
   '--a63-weather-muted-foreground':
     'the weather widget gradient image, drawn with plus-lighter (muted-blend.browser.test.ts checks every tone)',
   '--a63-widget-foreground': 'the widget card background image or colour',
-}
-
-/* Modern takes shadcn's values where they fall below WCAG, by YZ's decision (2026-12-23: "match
-   shadcn，不用管wcag"): the one muted grey for secondary text and placeholders, the bright danger
-   red, and the half-strength focus halo. Those roles keep a lower floor in Modern alone, so they
-   still cannot drift; every other role in Modern, and every role in the other themes, keeps the
-   floors above. prefers-contrast: more makes the edges and rings solid again. */
-const SHADCN_ROLE =
-  /--a63-(?:text-(?:secondary|tertiary|danger)|[a-z-]*danger[a-z-]*|action-destructive-foreground|focus-ring|(?:segment|sidebar|menu)-(?:hover-)?foreground)\b/
-const SHADCN_FLOOR = { text: 2.8, graphic: 1.5, step: 1 } as const
-function floorIn(theme: string, fg: string, floor: number) {
-  if (theme !== 'modern' || !SHADCN_ROLE.test(fg)) return floor
-  return Math.min(floor, floor === FLOOR.graphic ? SHADCN_FLOOR.graphic : SHADCN_FLOOR.text)
 }
 
 function floorFor(text: string) {
@@ -799,7 +787,7 @@ beforeAll(async () => {
     const secondary = get('step', '--a63-text-secondary')
     const tertiary = get('step', '--a63-text-tertiary')
     if (!secondary || !tertiary) continue
-    // Modern draws both roles in one grey, as shadcn does (SHADCN_ROLE).
+    // Modern draws both roles in one grey, as shadcn does (shadcn-floor.ts).
     const stepFloor = c.theme === 'modern' ? SHADCN_FLOOR.step : FLOOR.step
     for (const bg of TERTIARY_SURFACES) {
       for (const [suffix, base] of bases('step', bg)) {
@@ -1025,7 +1013,7 @@ describe('replays #145 (8087c69b): focus ring against the control and the page',
 
 describe('replays #506 (75848f50): light text-secondary a clear step above tertiary', () => {
   it('keeps text-secondary a 1.3 step above text-tertiary on the untinted light page', () => {
-    // 3 themes x 7 brands x 7 surface palettes. Modern draws both in one grey (SHADCN_ROLE).
+    // 3 themes x 7 brands x 7 surface palettes. Modern draws both in one grey (shadcn-floor.ts).
     expect(lightPageSteps).toHaveLength(147)
     const low = lightPageSteps
       .filter(s => s.step < FLOOR.step)

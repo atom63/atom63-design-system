@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { root } from '../test/apply-styles'
+import { floorIn } from '../test/shadcn-floor'
 import { themeIds } from '../test/themes'
 
 /** WCAG AA normal-text minimum (body / secondary on surfaces). */
@@ -182,7 +183,8 @@ describe('core semantic contrast (WCAG AA)', () => {
       for (const mode of modes) {
         applyThemeMode(theme, mode)
 
-        for (const { fg, bg, min } of pairs) {
+        for (const { fg, bg, min: wcag } of pairs) {
+          const min = floorIn(theme, fg, wcag)
           const fgCss = resolvePaintedColor(fg, 'color')
           const bgCss = resolvePaintedColor(bg, 'background')
           const fgRgb = parseCssColor(fgCss)
@@ -222,7 +224,8 @@ describe('core semantic contrast (WCAG AA)', () => {
         scope.setAttribute('data-a63-mode', mode)
         document.body.replaceChildren(scope)
 
-        for (const { fg, bg, min } of pairs) {
+        for (const { fg, bg, min: wcag } of pairs) {
+          const min = floorIn(theme, fg, wcag)
           const fgCss = resolvePaintedColor(fg, 'color', scope)
           const bgCss = resolvePaintedColor(bg, 'background', scope)
           const ratio = contrastRatio(parseCssColor(fgCss), parseCssColor(bgCss))
@@ -269,7 +272,8 @@ describe('brand contrast (WCAG AA)', () => {
       for (const theme of themes) {
         for (const mode of modes) {
           applyThemeMode(theme, mode)
-          for (const { fg, bg, min } of brandPairs) {
+          for (const { fg, bg, min: wcag } of brandPairs) {
+            const min = floorIn(theme, fg, wcag)
             const fgCss = resolvePaintedColor(fg, 'color')
             const bgCss = resolvePaintedColor(bg, 'background')
             const ratio = contrastRatio(parseCssColor(fgCss), parseCssColor(bgCss))
@@ -299,7 +303,9 @@ describe('brand contrast (WCAG AA)', () => {
             contrastRatio(parseCssColor(resolvePaintedColor(step, 'color')), panel)
           )
           const [primary = 0, secondary = 0, tertiary = 0] = ratios
-          if (primary <= secondary || secondary <= tertiary) {
+          // Modern draws the last two in one grey, as shadcn does (shadcn-floor.ts).
+          const ordered = theme === 'modern' ? secondary >= tertiary : secondary > tertiary
+          if (primary <= secondary || !ordered) {
             failures.push(
               `${brand} ${theme}/${mode}: ${ratios.map(ratio => ratio.toFixed(2)).join(' / ')}`
             )
@@ -409,7 +415,8 @@ describe('nested brand-only and surface-only scopes', () => {
           const scope = document.createElement('div')
           scope.setAttribute(attribute, value)
           document.body.replaceChildren(scope)
-          for (const { fg, bg, min } of [...pairs, ...brandPairs]) {
+          for (const { fg, bg, min: wcag } of [...pairs, ...brandPairs]) {
+            const min = floorIn(theme, fg, wcag)
             const fgCss = resolvePaintedColor(fg, 'color', scope)
             const bgCss = resolvePaintedColor(bg, 'background', scope)
             const ratio = contrastRatio(parseCssColor(fgCss), parseCssColor(bgCss))
@@ -479,7 +486,7 @@ describe('nested mode-only and theme-only scopes', () => {
 
 /* The surface-tint slider (0-100%) bends the page, panel and muted surfaces toward
    the brand. The second and third text greys keep 4.5:1 on all three at every
-   tint, on every brand, theme and mode. */
+   tint, on every brand, theme and mode; Modern's grey keeps its own floor. */
 const tints = ['0%', '50%', '100%'] as const
 const tintTextPairs = [
   ['--a63-text-secondary', '--a63-surface-page'],
@@ -509,9 +516,10 @@ describe('surface tint contrast (WCAG AA)', () => {
               const fgCss = resolvePaintedColor(fg, 'color')
               const bgCss = resolvePaintedColor(bg, 'background')
               const ratio = contrastRatio(parseCssColor(fgCss), parseCssColor(bgCss))
-              if (ratio < AA_TEXT) {
+              const min = floorIn(theme, fg, AA_TEXT)
+              if (ratio < min) {
                 failures.push(
-                  `tint ${tint} ${brand} ${theme}/${mode} ${fg} on ${bg}: ${ratio.toFixed(2)}:1 < ${AA_TEXT}:1`
+                  `tint ${tint} ${brand} ${theme}/${mode} ${fg} on ${bg}: ${ratio.toFixed(2)}:1 < ${min}:1`
                 )
               }
             }
@@ -629,8 +637,9 @@ describe('placeholder sits below the value', () => {
               field
             )
             const where = `${brand ?? 'default'}/${theme}/${mode} on ${bg}`
-            if (placeholder < AA_TEXT)
-              failures.push(`${where}: placeholder ${placeholder.toFixed(2)}:1 < ${AA_TEXT}:1`)
+            const min = floorIn(theme, '--a63-text-tertiary', AA_TEXT)
+            if (placeholder < min)
+              failures.push(`${where}: placeholder ${placeholder.toFixed(2)}:1 < ${min}:1`)
             if (value / placeholder < PLACEHOLDER_STEP)
               failures.push(
                 `${where}: value ${value.toFixed(2)}:1 vs placeholder ${placeholder.toFixed(2)}:1, step ${(value / placeholder).toFixed(2)} < ${PLACEHOLDER_STEP}`

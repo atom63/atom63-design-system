@@ -51,7 +51,7 @@ function expectCompact(element: HTMLElement) {
   expect(height(element, token('--a63-control-padding-inline-md'))).toBe('8.75px')
   expect(height(element, token('--a63-control-gap'))).toBe('5.25px')
   expect(height(element, token('--a63-trigger-gap'))).toBe('5.25px')
-  expect(height(element, token('--a63-row-padding-block-sm'))).toBe('11px')
+  expect(height(element, token('--a63-row-padding-block-sm'))).toBe('9px')
   expect(height(element, token('--a63-menu-item-padding-inline'))).toBe('5.25px')
 }
 
@@ -59,7 +59,7 @@ function expectComfortable(element: HTMLElement) {
   expect(height(element, token('--a63-space-4'))).toBe('16px')
   expect(height(element, controlHeight('md'))).toBe('32px')
   expect(height(element, token('--a63-control-padding-inline-md'))).toBe('10px')
-  expect(height(element, token('--a63-row-padding-block-sm'))).toBe('12px')
+  expect(height(element, token('--a63-row-padding-block-sm'))).toBe('10px')
 }
 
 describe('density', () => {

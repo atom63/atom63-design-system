@@ -104,7 +104,7 @@ describe('phone form factor', () => {
     const phone = scope({ 'data-a63-form-factor': 'phone' })
     expect(fontSize(phone, secondary)).toBe('15px')
     expect(fontSize(phone, '--a63-control-font-size-sm')).toBe('17px')
-    expect(fontSize(scope(), secondary)).toBe('12px')
+    expect(fontSize(scope(), secondary)).toBe('13px')
   })
 
   it('gives the switch the iOS 26 proportions: a wide pill knob on a 63 by 28 track', () => {

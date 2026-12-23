@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { resetRoot, root } from '../test/apply-styles'
+import { floorIn } from '../test/shadcn-floor'
 import { themeIds } from '../test/themes'
 
 /*
@@ -88,7 +89,9 @@ describe('ground', () => {
               paint(text, block),
               paint('--a63-control-well-background', block)
             )
-            expect(ratio, `${text} at brand ${brand}, tint ${tint}`).toBeGreaterThanOrEqual(AA_TEXT)
+            expect(ratio, `${text} at brand ${brand}, tint ${tint}`).toBeGreaterThanOrEqual(
+              floorIn(theme, text, AA_TEXT)
+            )
           }
 
           expect(paint('--a63-control-well-background', ground('base', block))).toBe(muted)

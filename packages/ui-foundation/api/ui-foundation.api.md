@@ -8696,20 +8696,24 @@ export const themeRegistry: readonly [{
     readonly defining: readonly ["paint", "edge"];
     readonly levers: readonly [{
         readonly lever: "paint";
-        readonly note: "A white page and panels with near-black ink; dark mode sits panels one step above a near-black page.";
-        readonly tokens: 15;
+        readonly note: "White page and panels with near-black ink, one muted grey and a bright red; dark panels sit one step above the page.";
+        readonly tokens: 27;
     }, {
         readonly lever: "edge";
         readonly note: "One light hairline draws each surface; the segmented track has none.";
-        readonly tokens: 8;
+        readonly tokens: 10;
     }, {
         readonly lever: "depth";
         readonly note: "Controls, fields and cards are flat; only floating surfaces cast a short, soft drop.";
-        readonly tokens: 11;
+        readonly tokens: 12;
     }, {
         readonly lever: "material";
         readonly note: "Segments carry no gloss, and widget rims are drawn in the subtle border colour.";
         readonly tokens: 3;
+    }, {
+        readonly lever: "focus";
+        readonly note: "A soft 3px halo in the brand colour at half strength; a highlighted menu row is its fill alone. Solid under prefers-contrast: more.";
+        readonly tokens: 2;
     }];
 }, {
     readonly id: "aqua";
