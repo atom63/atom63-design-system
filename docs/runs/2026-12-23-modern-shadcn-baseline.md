@@ -17,6 +17,13 @@
 
 - "另外我希望我门的modern，去match shadcn呈现的样式作为visual 的baseline"
 
+## Chosen by recommendation, not by YZ
+
+- Modern's field borders, unchecked boxes and off switches default to shadcn's light edge, about 1.26:1. That default is
+  below the 3:1 of WCAG 1.4.11. Under `prefers-contrast: more` they return to 3:1. The agents took this option on their
+  own recommendation; YZ has not picked it. To go back, point `--a63-field-border`, `--a63-selection-border` and
+  `--a63-selection-track-off` in the Modern theme at `--a63-border-input`.
+
 ## Kept different from shadcn on purpose
 
 - The brand accent on switches, checkboxes, links and the focus ring.
@@ -33,6 +40,4 @@
 
 ## Open
 
-- Modern's field borders, unchecked boxes and off switches sit near 1.26:1, as in shadcn, below WCAG 1.4.11's 3:1. They
-  return to 3:1 under `prefers-contrast: more`. YZ decides whether that is the default.
 - A consumer's `CardFooter` that holds a line of text now shows the band; it needs `variant="bare"` on upgrade.
