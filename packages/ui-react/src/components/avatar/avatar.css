@@ -289,7 +289,7 @@
 /* The fallback: the muted fill in secondary text; initials scale with the frame at 40% of its diameter, so two letters keep clear space at every size and form factor. */
 .a63-Avatar .a63-Avatar-fallback {
   border-radius: var(--avatar-radius);
-  background-color: var(--a63-surface-muted);
+  background-color: var(--a63-control-well-background);
   color: var(--a63-text-secondary);
   font-size: calc(var(--avatar-size) * 0.4);
 }
@@ -399,7 +399,7 @@
   width: calc(var(--a63-space-unit) * 8);
   height: calc(var(--a63-space-unit) * 8);
   border-radius: var(--a63-avatar-radius, var(--radius-pill));
-  background-color: var(--a63-surface-muted);
+  background-color: var(--a63-control-well-background);
   box-shadow: 0 0 0 calc(var(--a63-control-border-width) * 2)
     var(--a63-avatar-group-ring, var(--a63-surface-page));
   color: var(--a63-text-secondary);

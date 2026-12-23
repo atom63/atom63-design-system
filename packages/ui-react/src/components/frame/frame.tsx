@@ -12,6 +12,7 @@ import type * as React from 'react'
 import { createContext, useContext } from 'react'
 
 import { cn } from '../../lib/cn'
+import { groundOf } from '../../lib/ground'
 
 /*
  * Frame — OS-style window/flyout chrome. Faithful port of prod @atom63/ui frame.tsx.
@@ -64,6 +65,7 @@ export function Frame({
     <FrameChromeContext.Provider value={{ panel: chrome.panel }}>
       <div
         className={cn('a63-Frame', className)}
+        data-a63-ground={groundOf(chrome.tray)}
         data-frame-border={chrome.border}
         data-frame-panel={chrome.panel}
         data-frame-tray={chrome.tray}
@@ -95,6 +97,7 @@ export function FramePanel({
   return (
     <div
       className={cn('a63-Frame-panel', className)}
+      data-a63-ground={groundOf(resolvedSurface)}
       data-frame-border={resolvedBorder}
       data-frame-surface={resolvedSurface}
       data-slot="frame-panel"

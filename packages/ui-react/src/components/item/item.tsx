@@ -18,6 +18,7 @@ import { createContext, useContext } from 'react'
 import type * as React from 'react'
 
 import { cn } from '../../lib/cn'
+import { groundOf } from '../../lib/ground'
 import { Separator } from '../separator'
 
 /* Item — a flexible list/row primitive (media · content · actions). Faithful to
@@ -50,6 +51,7 @@ export function ItemGroup({
     <ItemGroupContext.Provider value>
       <div
         className={cn('a63-ItemGroup', className)}
+        data-a63-ground={variant === 'inset' ? groundOf(surface) : undefined}
         data-slot="item-group"
         data-surface={surface}
         data-variant={variant}

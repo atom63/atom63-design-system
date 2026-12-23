@@ -93,6 +93,16 @@ describe('ground', () => {
 
           expect(paint('--a63-control-well-background', ground('base', block))).toBe(muted)
           block.remove()
+
+          // The sidebar surface is muted in light mode and the page in dark mode, so its well is not one step.
+          const column = ground('sidebar')
+          const sidebar = lightness(paint('--a63-surface-sidebar', column))
+          const well = lightness(paint('--a63-control-well-background', column))
+          expect(
+            Math.abs(sidebar - well),
+            `off the sidebar at brand ${brand}, tint ${tint}`
+          ).toBeGreaterThanOrEqual(STEP)
+          column.remove()
         }
       })
     }

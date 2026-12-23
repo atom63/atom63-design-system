@@ -872,7 +872,7 @@ describe('contrast invariants: the domain', () => {
       panel: [],
       // Moves only the control well, and only on a marked container. The walk is on base;
       // ground.browser.test.ts measures the labels on the muted value.
-      ground: ['base', 'muted'],
+      ground: ['base', 'muted', 'sidebar'],
       // The OS chrome paints (caption buttons, taskbar) are declared under Windows only; every
       // context is walked with it set, which changes no other colour.
       os: ['windows'],

@@ -67,8 +67,8 @@
   ],
   "summary": {
     "sourceFiles": 62,
-    "declarations": 2941,
-    "uniqueCssVariables": 1444,
+    "declarations": 2946,
+    "uniqueCssVariables": 1445,
     "publicCssVariables": 221
   },
   "publicTier": {
@@ -10843,6 +10843,19 @@
       "name": "a63-control-well-background",
       "cssVar": "--a63-control-well-background",
       "type": "color",
+      "value": "var(--a63-control-well-background-sidebar)",
+      "sourceFile": "packages/styles/src/tokens/ground.css",
+      "source": "packages/design/tokens/ground.resolver.json#/modifiers/ground/contexts/sidebar",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-control-well-background-sidebar"],
+      "scope": "[data-a63-ground='sidebar']"
+    },
+    {
+      "name": "a63-control-well-background",
+      "cssVar": "--a63-control-well-background",
+      "type": "color",
       "value": "var(--a63-surface-muted)",
       "sourceFile": "packages/styles/src/tokens/semantics.css",
       "source": "packages/design/tokens/semantics.resolver.json#/modifiers/mode/contexts/dark",
@@ -10939,6 +10952,68 @@
         "--a63-surface-muted",
         "--a63-surface-page",
         "--a63-text-primary"
+      ],
+      "scope": ":where([data-a63-theme])"
+    },
+    {
+      "name": "a63-control-well-background-sidebar",
+      "cssVar": "--a63-control-well-background-sidebar",
+      "type": "color",
+      "value": "var(--a63-surface-muted)",
+      "sourceFile": "packages/styles/src/tokens/semantics.css",
+      "source": "packages/design/tokens/semantics.resolver.json#/modifiers/mode/contexts/dark",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-surface-muted"],
+      "scope": ":is(.dark, [data-a63-mode='dark'])"
+    },
+    {
+      "name": "a63-control-well-background-sidebar",
+      "cssVar": "--a63-control-well-background-sidebar",
+      "type": "color",
+      "value": "var(--a63-control-well-background-deep)",
+      "sourceFile": "packages/styles/src/tokens/semantics.css",
+      "source": "packages/design/tokens/semantics.resolver.json#/modifiers/mode/contexts/light",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-control-well-background-deep"],
+      "scope": ":root, .light, [data-a63-mode='light']"
+    },
+    {
+      "name": "a63-control-well-background-sidebar",
+      "cssVar": "--a63-control-well-background-sidebar",
+      "type": "color",
+      "value": "var( --a63-if-light, var(--a63-control-well-background-deep) ) var(--a63-if-dark, var(--a63-surface-muted))",
+      "sourceFile": "packages/styles/src/tokens/semantics.css",
+      "source": "packages/design/tokens/semantics.resolver.json#/$extensions/io.atom63.css/rescope",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": [
+        "--a63-control-well-background-deep",
+        "--a63-if-dark",
+        "--a63-if-light",
+        "--a63-surface-muted"
+      ],
+      "scope": "[data-a63-brand], [data-a63-surface], [data-a63-panel]"
+    },
+    {
+      "name": "a63-control-well-background-sidebar",
+      "cssVar": "--a63-control-well-background-sidebar",
+      "type": "color",
+      "value": "var( --a63-if-light, var(--a63-control-well-background-deep) ) var(--a63-if-dark, var(--a63-surface-muted))",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "source": "packages/design/tokens/theme-scope.resolver.json#/sets/theme-scope",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": [
+        "--a63-control-well-background-deep",
+        "--a63-if-dark",
+        "--a63-if-light",
+        "--a63-surface-muted"
       ],
       "scope": ":where([data-a63-theme])"
     },

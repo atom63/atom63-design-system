@@ -122,6 +122,11 @@
         color-mix(in oklab, var(--a63-text-primary) 6%, var(--a63-surface-muted))
       )
       var(--a63-if-dark, color-mix(in oklab, var(--a63-surface-page) 75%, var(--a63-surface-muted)));
+    --a63-control-well-background-sidebar: var(
+        --a63-if-light,
+        var(--a63-control-well-background-deep)
+      )
+      var(--a63-if-dark, var(--a63-surface-muted));
     --a63-elevation-1: var(--a63-surface-shadow);
     --a63-elevation-2: var(--a63-surface-raised-shadow);
     --a63-elevation-3: var(--a63-overlay-shadow);

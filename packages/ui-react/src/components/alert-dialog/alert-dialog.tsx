@@ -195,6 +195,7 @@ export function AlertDialogFooter({
   return (
     <div
       className={cn('a63-AlertDialog-footer', className)}
+      data-a63-ground={variant === 'bare' ? undefined : 'muted'}
       data-slot="alert-dialog-footer"
       data-variant={variant}
       {...props}

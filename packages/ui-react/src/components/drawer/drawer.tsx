@@ -253,6 +253,7 @@ export function DrawerFooter({
   return (
     <div
       className={cn('a63-Drawer-footer', className)}
+      data-a63-ground={variant === 'bare' ? undefined : 'muted'}
       data-slot="drawer-footer"
       data-variant={variant}
       {...props}

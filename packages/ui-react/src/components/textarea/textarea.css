@@ -110,7 +110,7 @@
 
 /* Filled: a muted well with no shadow; the border keeps its width, transparent, so the field does not move. */
 .a63-Textarea:not([data-unstyled])[data-variant='filled'] {
-  --textarea-background: var(--a63-surface-muted);
+  --textarea-background: var(--a63-control-well-background);
   --textarea-shadow: 0 0 #0000;
   border-block-start-color: transparent;
   border-inline-end-color: transparent;

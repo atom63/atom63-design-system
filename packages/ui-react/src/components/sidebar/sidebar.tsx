@@ -19,6 +19,7 @@ import { PanelLeft } from 'lucide-react'
 import * as React from 'react'
 
 import { cn } from '../../lib/cn'
+import type { Ground } from '../../lib/ground'
 import { useUILabels } from '../../labels'
 import { Button } from '../button'
 import { Input } from '../input'
@@ -252,12 +253,15 @@ function Sidebar({
   // The sheet's sides are physical, so a start-side sidebar opens from the right under RTL.
   const direction = useDirection()
   const isRtl = (dir ?? direction) === 'rtl'
+  // A plain column has no fill, so its controls keep the ground of the page around it.
+  const ground: Ground | undefined = variant === 'plain' ? undefined : 'sidebar'
   const sheetSide = isRtl ? (side === 'left' ? 'right' : 'left') : side
 
   if (collapsible === 'none') {
     return (
       <div
         className={cn('a63-Sidebar', 'a63-Sidebar--static', className)}
+        data-a63-ground={ground}
         data-collapsible="none"
         data-side={side}
         data-slot="sidebar"
@@ -291,7 +295,9 @@ function Sidebar({
             <SheetTitle>{mobileTitle}</SheetTitle>
             <SheetDescription>{mobileDescription}</SheetDescription>
           </SheetHeader>
-          <div className="a63-Sidebar-mobile-inner">{children}</div>
+          <div className="a63-Sidebar-mobile-inner" data-a63-ground={ground}>
+            {children}
+          </div>
         </SheetContent>
       </Sheet>
     )
@@ -316,7 +322,12 @@ function Sidebar({
         inert={state === 'collapsed' && collapsible === 'offcanvas'}
         {...props}
       >
-        <div className="a63-Sidebar-inner" data-sidebar="sidebar" data-slot="sidebar-inner">
+        <div
+          className="a63-Sidebar-inner"
+          data-a63-ground={ground}
+          data-sidebar="sidebar"
+          data-slot="sidebar-inner"
+        >
           {children}
         </div>
       </div>
