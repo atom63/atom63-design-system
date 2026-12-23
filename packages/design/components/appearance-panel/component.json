@@ -42,7 +42,7 @@
       "presence": "optional"
     },
     "preview": {
-      "role": "A choice card's preview box, in primary text.",
+      "role": "A choice card's preview box, in its card's text colour.",
       "presence": "optional"
     },
     "mode-preview": {

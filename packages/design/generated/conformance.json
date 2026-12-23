@@ -4320,7 +4320,8 @@
           "check": "packages/styles/src/recipe-cells/swatch-token-control.browser.test.ts › SwatchTokenControl golden cells match Chromium"
         },
         "outcomes": {
-          "named-radios": "tested"
+          "named-radios": "tested",
+          "plate-follows": "tested"
         }
       },
       "rune": {
@@ -4330,7 +4331,8 @@
           "status": "missing"
         },
         "outcomes": {
-          "named-radios": "untested"
+          "named-radios": "untested",
+          "plate-follows": "untested"
         }
       }
     },
@@ -4876,7 +4878,8 @@
         },
         "outcomes": {
           "named-group": "tested",
-          "click-chooses": "tested"
+          "click-chooses": "tested",
+          "plate-follows": "tested"
         }
       },
       "rune": {
@@ -4887,7 +4890,8 @@
         },
         "outcomes": {
           "named-group": "untested",
-          "click-chooses": "untested"
+          "click-chooses": "untested",
+          "plate-follows": "untested"
         }
       }
     },

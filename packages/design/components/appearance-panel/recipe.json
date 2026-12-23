@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/recipe.schema.json",
   "component": "appearance-panel",
-  "description": "How AppearancePanel looks: its sections stack a group step apart, and each sets its header an item step over its control. The header puts the axis title at the start in primary text, small and medium weight, and the current value at the end in secondary text, extra small and medium weight, an item step at least from the title; a range control's value keeps its figures' width. A choice card's preview fills its card at 48px tall in primary text: a colour mode as a window mockup 44px tall outlined in the subtle border, a typeface as an 'Aa' at the 2xl size, a type scale as a semibold 'Aa' at its size beside two lines of the current colour (20px at half strength, 12px at three tenths, 2px thick and 2px apart, a tight step from the glyph), a radius as a 20px corner of two 2px edges in the current colour rounded by its option, and a theme as its small primary Button in the theme's app face. The web renderer prints it as the rules of appearance-panel.css; the layout (flex, grid, centring) is utilities in the components.",
+  "description": "How AppearancePanel looks: its sections stack a group step apart, and each sets its header an item step over its control. The header puts the axis title at the start in primary text, small and medium weight, and the current value at the end in secondary text, extra small and medium weight, an item step at least from the title; a range control's value keeps its figures' width. A choice card's preview fills its card at 48px tall in its card's text colour: a colour mode as a window mockup 44px tall outlined in the subtle border, a typeface as an 'Aa' at the 2xl size, a type scale as a semibold 'Aa' at its size beside two lines of the current colour (20px at half strength, 12px at three tenths, 2px thick and 2px apart, a tight step from the glyph), a radius as a 20px corner of two 2px edges in the current colour rounded by its option, and a theme as its small primary Button in the theme's app face. The web renderer prints it as the rules of appearance-panel.css; the layout (flex, grid, centring) is utilities in the components.",
   "axes": ["font", "typeScale", "radius"],
   "axisDefaults": {
     "font": "sans",
@@ -90,15 +90,12 @@
       }
     },
     {
-      "description": "A choice card's preview: 48px tall, in primary text.",
+      "description": "A choice card's preview: 48px tall, in its card's text colour.",
       "part": "preview",
       "when": {},
       "properties": {
         "height": {
           "dim": [3, "rem"]
-        },
-        "color": {
-          "var": "--a63-text-primary"
         }
       }
     },
@@ -293,15 +290,12 @@
       }
     },
     {
-      "description": "The radius preview: 32px tall, in primary text.",
+      "description": "The radius preview: 32px tall, in its card's text colour.",
       "part": "radius-preview",
       "when": {},
       "properties": {
         "height": {
           "dim": [2, "rem"]
-        },
-        "color": {
-          "var": "--a63-text-primary"
         }
       }
     },

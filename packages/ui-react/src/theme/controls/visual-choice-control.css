@@ -5,16 +5,17 @@
  */
 /*
  * VisualChoiceControl: the recipe (packages/design/components/visual-choice-control/recipe.json,
- * printed below the marker) draws the gaps, the cards and their states. Here the fieldset's own
- * edge and padding are reset, the cards laid out in the columns the caller asks for, and eased
- * between their states in the control feedback motion.
+ * printed below the marker) draws the tray, the plate, the cards and their states. Here the
+ * fieldset's own margin is reset, the cards laid out in the columns the caller asks for and eased
+ * between their states in the control feedback motion, and the plate slides behind the chosen
+ * card, at the box the component measures (use-selection-plate.ts).
  */
 
 .a63-VisualChoiceControl {
   grid-template-columns: repeat(var(--visual-choice-control-columns, 4), minmax(0, 1fr));
-  border: 0;
+  position: relative;
+  isolation: isolate;
   margin: 0;
-  padding: 0;
 }
 
 /* The columns the caller asks for, each an equal share of the width. */
@@ -22,14 +23,35 @@
   --visual-choice-control-columns: 3;
 }
 
+/* The plate, at the offset and size the component measures; the cards sit over it. */
+.a63-VisualChoiceControl-plate {
+  position: absolute;
+  top: 0;
+  /* craft-allow: physical-properties — the component measures the plate's offset from the tray's physical left edge (offsetLeft), in either direction */
+  left: 0;
+  width: var(--selection-plate-width);
+  height: var(--selection-plate-height);
+  translate: var(--selection-plate-left) var(--selection-plate-top);
+  transition-property: translate, width, height;
+  transition-duration: var(--a63-control-feedback-duration);
+  transition-timing-function: var(--a63-control-feedback-ease);
+  pointer-events: none;
+}
+
+.a63-VisualChoiceControl-plate[hidden] {
+  display: none;
+}
+
 .a63-VisualChoiceControl-option {
+  z-index: 1;
   outline: none;
-  transition-property: background-color, border-color, color, scale;
+  transition-property: color, scale;
   transition-duration: var(--a63-control-feedback-duration);
   transition-timing-function: var(--a63-control-feedback-ease);
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .a63-VisualChoiceControl-plate,
   .a63-VisualChoiceControl-option {
     transition: none;
   }
@@ -37,29 +59,40 @@
 
 /* ── Recipe: packages/design/components/visual-choice-control/recipe.json ── */
 
-/* The group: its cards an item step apart. */
+/* The tray: recessed, in the segment track treatment, with a hairline edge, a tight step around the cards. */
 .a63-VisualChoiceControl {
-  gap: var(--a63-spacing-item);
+  padding-block: var(--a63-spacing-tight);
+  padding-inline: var(--a63-spacing-tight);
+  border-width: var(--a63-control-border-width);
+  border-style: solid;
+  border-color: var(--a63-segment-track-border, var(--a63-border-subtle));
+  border-radius: var(--radius-xl);
+  background-color: var(--a63-segment-track-background, var(--a63-surface-muted));
+  background-image: var(--a63-segment-track-gloss, none);
+  box-shadow: var(--a63-segment-track-shadow, var(--a63-track-shadow));
 }
 
-/* A card: the panel fill inside a subtle edge, 2px past the large radius, an item step in, its preview a tight step over its name, in secondary text. */
+/* The plate behind the chosen card: raised, in the selected segment treatment, its corners inside the inset. */
+.a63-VisualChoiceControl-plate {
+  border-radius: max(0px, calc(var(--radius-xl) - var(--a63-spacing-tight)));
+  background-color: var(--a63-segment-selected-background, var(--a63-surface-overlay));
+  background-image: var(--a63-segment-selected-gloss, none);
+  box-shadow: var(--a63-control-shadow);
+}
+
+/* A card: an item step in, its preview a tight step over its name, in secondary text. */
 .a63-VisualChoiceControl-option {
   gap: var(--a63-spacing-tight);
   padding-block: var(--a63-spacing-item);
   padding-inline: var(--a63-spacing-item);
-  border-width: var(--a63-control-border-width);
-  border-style: solid;
-  border-color: var(--a63-border-subtle);
-  border-radius: calc(var(--radius-lg) + 2px);
-  background-color: var(--a63-surface-panel);
-  color: var(--a63-text-secondary);
+  border-radius: max(0px, calc(var(--radius-xl) - var(--a63-spacing-tight)));
+  color: var(--a63-segment-foreground, var(--a63-text-secondary));
 }
 
-/* Under the pointer: the control edge and primary text. */
+/* Under the pointer: primary text. */
 @media (hover: hover) {
   .a63-VisualChoiceControl-option:hover {
-    border-color: var(--a63-border-control);
-    color: var(--a63-text-primary);
+    color: var(--a63-segment-hover-foreground, var(--a63-text-primary));
   }
 }
 
@@ -75,10 +108,9 @@
   outline-color: var(--a63-focus-ring);
 }
 
-/* Chosen: the neutral action colour as its edge, and primary text, under the pointer too. */
+/* Chosen: primary text over the plate, under the pointer too. */
 .a63-VisualChoiceControl-option[data-state='checked'] {
-  border-color: var(--a63-action-neutral);
-  color: var(--a63-text-primary);
+  color: var(--a63-segment-selected-foreground, var(--a63-text-primary));
 }
 
 /* The name: extra small, medium weight, on a single line. */
@@ -92,5 +124,16 @@
 @media (prefers-reduced-motion: reduce) {
   .a63-VisualChoiceControl-option:active {
     scale: none;
+  }
+}
+
+/* Forced colors drop the plate's fill and shadow, so it takes the system selection colour. */
+@media (forced-colors: active) {
+  .a63-VisualChoiceControl-plate {
+    background-color: Highlight;
+  }
+  .a63-VisualChoiceControl-option[data-state='checked'] {
+    forced-color-adjust: none;
+    color: HighlightText;
   }
 }
