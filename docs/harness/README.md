@@ -49,6 +49,7 @@ repo it came from. It holds:
 | `bin/run-smoke`   | end-to-end check of the mechanics in a throwaway repo (no Claude, no cost)                                                                  |
 | `skill/lead/`     | the lead's Claude Code skill, copied into `.claude/skills/lead`                                                                             |
 | `skill/no-prose/` | optional, manual `/no-prose`: moves enforceable rules into checks, prunes the rest; with `eval.md`, the blinded-eval guide                  |
+| `skill/ui-review/` | an independent reviewer that sees only the screenshots; `bin/ui-review` writes its prompt, checks its answer and counts the trial ([below](#ui-review-on-trial)); Node |
 | `templates/`      | `RUN.md`, `pane-task.md`, `pane-rules.md`, `review.md`, `inbox.md`                                                                                      |
 
 The scripts need only POSIX `sh`, `git` and Herdr Core (the optional guard hook and the Herdr app mods need Node).
@@ -183,10 +184,11 @@ A pane's `READY <sha>` puts it in the queue. Take them one by one:
    names; by default Codex if it's installed, else a fresh Claude subagent with the same prompt (a different model catches more; a fresh context still helps). Always for a branch the
    lead will merge itself; for others when it's more than a few lines of code. After fixes, re-review as
    `templates/review.md` says (at most one re-review per item).
-5. **Visual critique** (an image-only subagent) when the change is visual and important.
-6. **The landing rule.** The lead merges without asking only when the full check passes, nothing a person sees
-   changes (step 3 found no difference), and the branch doesn't touch the repo's taste, token or agent-config
-   files. Everything else goes under "For you" in `RUN.md` with the SHA and the images.
+5. **UI review** (`skill/ui-review/`, an image-only subagent) when the change is visible. On trial: see [UI review](#ui-review-on-trial).
+6. **The landing rule.** The lead merges without asking when the full check passes, nothing a person sees changes
+   (step 3 found no difference) or the user moved merges to "act, then report" (§5), and the branch touches no
+   `HARNESS_USER_FILES`. The lead's own records never need a card, and some merges always do: `skill/lead/` §4
+   step 7 has both lists. Everything else goes under "For you" in `RUN.md` with the SHA and the images.
 7. **Merge.** Head still the reviewed SHA and the pane idle (`hc get <pane>`); any new commit or user steer clears
    `READY`. Copy `TASK.md` into `evidence/<pane>/`, `hc kill <pane>`, then
    `docs/harness/bin/run-land <pane> <sha>` from main (it checks the SHA and runs the full check). Commit the
@@ -240,13 +242,42 @@ lead backtests the kind with atom63/harness `decision-shadow-run`, where an agen
 without seeing them (on the atom63 design system: drafts 42 of 42, blind 66–72%). Then the user says so (their words go in `HARNESS_DECISIONS`) and the kind goes in
 `HARNESS_ACT_THEN_REPORT`. Then the lead acts on its own pick and sends the card after, with the same images: "Landed
 <pane>: keep or revert?", "Picked B: keep or switch?". Those answers keep the count going, and a kind whose
-share falls under 90% goes back to "ask first". `HARNESS_USER_FILES`, spending and anything external stay ask-first
-whatever the count. The lead runs the count at every close (`skill/lead/` §6).
+share falls under 90% goes back to "ask first". `HARNESS_USER_FILES` and the always-ask list (`skill/lead/` §4 step 7:
+production, publishing, spending, unrecoverable deletes, permissions, a new product or design direction) stay
+ask-first whatever the count. The lead runs the count at every close (`skill/lead/` §6).
 
 ### 6. Critique round
 
 At most one per round of work: a fresh image-only critic, a scorecard, P1 / P2 / P3, a keep list. The lead maps
 findings to panes; P3s go on one Later line.
+
+#### UI review (on trial)
+
+`skill/ui-review/` works with or without a run: a single session or a cloud thread uses it the same way. One Sonnet
+subagent sees one to four screenshots and one line on what the screen is for, and scores the four criteria of the
+design system's craft rubric that a still image can show: grouping, hierarchy, spacing rhythm and alignment. The
+rubric is read from the design system at run time, never copied here.
+
+Each round leaves a line in the pull request's body, with its token count, and the user's verdict goes beside it.
+`node docs/harness/bin/ui-review report <owner/repo> ...` counts them. The rule for keeping it, set before the first
+real pull request: decide at 8 pull requests with a verdict, or on 2027-01-20, whichever comes first.
+
+- **Keep** when it caught at least 2 real problems and raised no more false alarms than it caught.
+- **Remove** otherwise. With fewer than 4 verdicts by that date there isn't enough to decide on: say so and ask.
+
+First test (2026-12-23), three versions of one debug panel (atom63-vite #678), reviewers blind to which was which:
+
+| Reviewer | First version, which the user rejected | Second version | Third version |
+| --- | --- | --- | --- |
+| Sonnet | grouping 1 (2 of 2 runs) | grouping 3 | grouping 3 (2 of 2 runs) |
+| Haiku | grouping 1 | not run | grouping 1, wrongly: the color key already had its own row |
+
+About 60,000 tokens and 15 to 21 seconds a round for the three Sonnet runs whose count was read, in a session with many connectors,
+as an `Explore` subagent. The `ui-reviewer` agent has only the Read tool, so it should cost less; not measured yet.
+The reviewer finds what the rubric describes and little more: with the rubric as it was before the grouping criterion
+(atom63-design-system #958), Sonnet passed the rejected version (one run). That criterion was written after this very
+panel, so the test doesn't show that the reviewer finds problems nobody has described. When the user rejects a
+screen it passed, the usual fix is a rubric criterion, not a longer prompt.
 
 ### 7. Handoffs
 
@@ -261,7 +292,8 @@ findings to panes; P3s go on one Later line.
 
 Every pane merged or parked (a parked worktree stays, and the roadmap says so). Write `docs/runs/<slug>.md`:
 `RUN.md` minus live state, plus a retrospective (what broke, what it cost, what to change in this guide). Merge it
-(ask the user first if `docs/runs/` is under `HARNESS_USER_FILES`). Changes to this guide go to its own repository
+without asking: it is the lead's own record. Keep `docs/runs/` out of `HARNESS_USER_FILES`, and list
+`docs/runs/_common.md`, the pane rules, instead. Changes to this guide go to its own repository
 as a patch, not into the repo's copy (see "Getting and updating the kit").
 
 ## The Herdr app: Inbox and Message a session (optional)
