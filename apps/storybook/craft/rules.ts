@@ -10,6 +10,8 @@
  *   not make the page scroll sideways.
  * - `one-boundary` and `nested-outline`: a surface draws one edge, and an
  *   outlined surface does not sit directly inside another (./boundaries.ts).
+ * - `nested-radius`: a surface is no rounder than the rounded container it sits
+ *   close inside (./nested-radius.ts).
  * - `accent-cues`: a view (a template story) spends the accent on one or two
  *   cues (./accent.ts).
  *
@@ -20,6 +22,7 @@
 
 import { checkAccentCues } from './accent'
 import { checkBoundaries } from './boundaries'
+import { checkNestedRadius } from './nested-radius'
 
 export const CRAFT_RULES = [
   'disabled-hover',
@@ -28,6 +31,7 @@ export const CRAFT_RULES = [
   'horizontal-overflow',
   'one-boundary',
   'nested-outline',
+  'nested-radius',
   'accent-cues',
 ] as const
 export type CraftRule = (typeof CRAFT_RULES)[number]
@@ -685,6 +689,7 @@ export async function runCraftChecks(
   if (enabled('one-boundary') || enabled('nested-outline')) {
     violations.push(...checkBoundaries(document.body).filter(found => enabled(found.rule)))
   }
+  if (enabled('nested-radius')) violations.push(...checkNestedRadius(document.body))
   if (options.view && enabled('accent-cues')) violations.push(...checkAccentCues(document.body))
   return violations
 }

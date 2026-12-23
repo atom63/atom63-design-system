@@ -325,6 +325,33 @@
   --card-radius: var(--radius-2xl);
 }
 
+/* Nested in a panel, a dialog, a sheet, a drawer or a frame panel: the lg corner, tighter than the corner around it, in every variant. */
+.a63-Card[data-nested],
+.a63-Card:is(
+  :is(
+      [data-slot='dialog-popup'],
+      [data-slot='alert-dialog-popup'],
+      [data-slot='sheet-popup'],
+      [data-slot='drawer-content'],
+      [data-slot='frame-panel']
+    )
+    *
+) {
+  --card-radius: var(--radius-lg);
+}
+
+/* Inside a popover, hover card or preview card: the md corner, tighter than the lg corner around it, in every variant. */
+.a63-Card:is(
+  :is(
+      [data-slot='popover-content'],
+      [data-slot='hover-card-content'],
+      [data-slot='preview-card-content']
+    )
+    *
+) {
+  --card-radius: var(--radius-md);
+}
+
 /* ghost: no shell, only the wash under the pointer. */
 .a63-Card[data-variant='ghost'] {
   border-color: transparent;

@@ -41,6 +41,14 @@
       "checks": [{ "kind": "runtime", "name": "nested-outline" }]
     },
     {
+      "id": "nested-radius",
+      "agentRule": "nested-radius",
+      "scope": "element",
+      "budget": "A surface set close inside a rounded container is no rounder than it. Close means at most 32px from both of its sides. A pill or a circle is a shape of its own and does not count, nor does a container with square corners.",
+      "max": 0,
+      "checks": [{ "kind": "runtime", "name": "nested-radius" }]
+    },
+    {
       "id": "hierarchy",
       "scope": "view",
       "budget": "The view scores at least the pass score on the craft rubric's hierarchy criterion.",
