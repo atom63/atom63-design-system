@@ -9,28 +9,23 @@
  * but get their own namespace so momentary "pressed" styling never has to stand
  * in for persistent selected/on styling (Toggle/Segment).
  *
- * Axis-dependent colour hooks are intentionally not declared at :root. Recipes
- * should consume them at the use-site with live semantic fallbacks, e.g.
- *   --a63-action-control-background -> var(--a63-action-neutral)
- *   --a63-action-control-foreground -> var(--a63-action-neutral-foreground)
- *   --a63-action-primary-background -> var(--a63-action-primary)
- *   --a63-action-danger-background  -> var(--a63-action-danger)
+ * Hooks a theme may set, and does not have to. They are not declared here: the Button
+ * recipe reads each with a live fallback, so an unset one follows the shared token,
+ * a nested --a63-control-radius included. Aqua sets them for its gel buttons.
+ *   --a63-action-control-radius, -border-width       -> --a63-control-radius, -border-width
+ *   --a63-action-control-shadow, -shadow-active, -shadow-tint, -text-shadow -> --a63-control-*
+ *   --a63-action-control-gloss, -highlight           -> --a63-control-gloss, -highlight
+ *   --a63-action-control-background, -hover-background, -label -> --a63-action-neutral*
+ *   --a63-action-primary-background, -hover-background, -label      -> --a63-action-primary*
+ *   --a63-action-destructive-background, -hover-background, -label  -> --a63-action-destructive*
+ *   --a63-action-control-group-gloss (one light across a welded ButtonGroup) -> the control gloss
  */
 @layer theme, base, components, utilities, a63.tokens, a63.themes;
 @layer a63.tokens {
   /* source: packages/design/tokens/contracts/action.tokens.json# */
   :root {
-    --a63-action-control-border-width: var(--a63-control-border-width);
     --a63-action-control-focus-ring-width: var(--a63-control-focus-ring-width);
     --a63-action-control-gap: var(--a63-control-gap);
-    --a63-action-control-radius: var(--a63-control-radius);
-    --a63-action-control-shadow: var(--a63-control-shadow);
-    --a63-action-control-shadow-active: var(--a63-control-shadow-active);
-    --a63-action-control-shadow-flat: var(--a63-control-shadow-flat);
-    --a63-action-control-shadow-tint: var(--a63-control-shadow-tint);
-    --a63-action-control-text-shadow: var(--a63-control-text-shadow);
-    --a63-action-control-gloss: var(--a63-control-gloss);
-    --a63-action-control-highlight: var(--a63-control-highlight);
     --a63-action-control-press-transform: var(--a63-control-press-transform);
     --a63-action-disabled-opacity: 0.56;
     /* How far a disabled Button with a fill or a border swaps to the neutral disabled colours: 100% takes them, 0% keeps the button's own. A theme that sets 0% fades the button with --a63-action-disabled-solid-opacity. */

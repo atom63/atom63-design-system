@@ -153,15 +153,6 @@
                 }
               },
               "shadow": {
-                "tint": {
-                  "$type": "number",
-                  "$value": 40,
-                  "$extensions": {
-                    "io.atom63.derive": {
-                      "dim": [40, "%"]
-                    }
-                  }
-                },
                 "$root": {
                   "$type": "shadow",
                   "$value": [
@@ -683,111 +674,6 @@
                     }
                   }
                 }
-              },
-              "highlight": {
-                "$type": "gradient",
-                "$value": [
-                  {
-                    "color": {
-                      "colorSpace": "srgb",
-                      "components": [1, 1, 1],
-                      "alpha": 0.82
-                    },
-                    "position": 0
-                  },
-                  {
-                    "color": {
-                      "colorSpace": "srgb",
-                      "components": [1, 1, 1],
-                      "alpha": 0.3
-                    },
-                    "position": 0.55
-                  },
-                  {
-                    "color": {
-                      "colorSpace": "srgb",
-                      "components": [0, 0, 0],
-                      "alpha": 0
-                    },
-                    "position": 1
-                  }
-                ],
-                "$extensions": {
-                  "io.atom63.derive": {
-                    "gradient": {
-                      "kind": "linear",
-                      "prelude": [
-                        {
-                          "keyword": "to"
-                        },
-                        {
-                          "keyword": "bottom"
-                        }
-                      ],
-                      "stops": [
-                        {
-                          "color": {
-                            "mix": {
-                              "space": "oklch",
-                              "stops": [
-                                {
-                                  "color": {
-                                    "keyword": "white"
-                                  },
-                                  "weight": {
-                                    "dim": [82, "%"]
-                                  }
-                                },
-                                {
-                                  "color": {
-                                    "keyword": "transparent"
-                                  }
-                                }
-                              ]
-                            }
-                          },
-                          "position": {
-                            "dim": [0, "%"]
-                          }
-                        },
-                        {
-                          "color": {
-                            "mix": {
-                              "space": "oklch",
-                              "stops": [
-                                {
-                                  "color": {
-                                    "keyword": "white"
-                                  },
-                                  "weight": {
-                                    "dim": [30, "%"]
-                                  }
-                                },
-                                {
-                                  "color": {
-                                    "keyword": "transparent"
-                                  }
-                                }
-                              ]
-                            }
-                          },
-                          "position": {
-                            "dim": [55, "%"]
-                          }
-                        },
-                        {
-                          "color": {
-                            "keyword": "transparent"
-                          },
-                          "position": {
-                            "dim": [100, "%"]
-                          }
-                        }
-                      ]
-                    }
-                  }
-                },
-                "$description": "Two layers, matching production: (1) a defined rounded reflection panel in the top of the button (the recipe highlight part), a bright white to transparent glass highlight with a crisp shape and edges; (2) a subtle near-white dome underneath (gloss) for the overall convex sheen."
               },
               "gloss": {
                 "$type": "gradient",
@@ -3160,6 +3046,478 @@
                   }
                 }
               }
+            },
+            "action": {
+              "control": {
+                "radius": {
+                  "$type": "dimension",
+                  "$value": "{radius.full}",
+                  "$description": "A pill by default. The radius axis counts twice, so its subtle step reads as a rounded rectangle and not as a slightly tighter pill.",
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [
+                          {
+                            "ref": "radius.full"
+                          },
+                          {
+                            "ref": "radius.multiplier"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                "border-width": {
+                  "$type": "dimension",
+                  "$value": {
+                    "value": 0,
+                    "unit": "px"
+                  },
+                  "$description": "The gel edge is drawn inside the fill; a border would leave a pale line around it."
+                },
+                "shadow": {
+                  "$root": {
+                    "$type": "shadow",
+                    "$value": [
+                      {
+                        "color": {
+                          "colorSpace": "srgb",
+                          "components": [0, 0, 0],
+                          "alpha": 0.28
+                        },
+                        "offsetX": {
+                          "value": 0,
+                          "unit": "px"
+                        },
+                        "offsetY": {
+                          "value": 1,
+                          "unit": "px"
+                        },
+                        "blur": {
+                          "value": 1,
+                          "unit": "px"
+                        },
+                        "spread": {
+                          "value": 0,
+                          "unit": "px"
+                        }
+                      },
+                      {
+                        "color": {
+                          "colorSpace": "srgb",
+                          "components": [0, 0, 0],
+                          "alpha": 0.2
+                        },
+                        "offsetX": {
+                          "value": 0,
+                          "unit": "px"
+                        },
+                        "offsetY": {
+                          "value": 2,
+                          "unit": "px"
+                        },
+                        "blur": {
+                          "value": 3,
+                          "unit": "px"
+                        },
+                        "spread": {
+                          "value": 0,
+                          "unit": "px"
+                        }
+                      }
+                    ],
+                    "$description": "A gel button rests on the page with a short soft drop.",
+                    "$extensions": {
+                      "io.atom63.derive": {
+                        "list": [
+                          {
+                            "shadow": {
+                              "x": 0,
+                              "y": {
+                                "dim": [1, "px"]
+                              },
+                              "blur": {
+                                "dim": [1, "px"]
+                              },
+                              "color": {
+                                "mix": {
+                                  "space": "oklch",
+                                  "stops": [
+                                    {
+                                      "color": {
+                                        "keyword": "black"
+                                      },
+                                      "weight": {
+                                        "dim": [28, "%"]
+                                      }
+                                    },
+                                    {
+                                      "color": {
+                                        "keyword": "transparent"
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "shadow": {
+                              "x": 0,
+                              "y": {
+                                "dim": [2, "px"]
+                              },
+                              "blur": {
+                                "dim": [3, "px"]
+                              },
+                              "color": {
+                                "mix": {
+                                  "space": "oklch",
+                                  "stops": [
+                                    {
+                                      "color": {
+                                        "keyword": "black"
+                                      },
+                                      "weight": {
+                                        "dim": [20, "%"]
+                                      }
+                                    },
+                                    {
+                                      "color": {
+                                        "keyword": "transparent"
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "active": {
+                    "$type": "shadow",
+                    "$value": [
+                      {
+                        "color": {
+                          "colorSpace": "srgb",
+                          "components": [0, 0, 0],
+                          "alpha": 0.18
+                        },
+                        "offsetX": {
+                          "value": 0,
+                          "unit": "px"
+                        },
+                        "offsetY": {
+                          "value": 0,
+                          "unit": "px"
+                        },
+                        "blur": {
+                          "value": 0,
+                          "unit": "px"
+                        },
+                        "spread": {
+                          "value": 64,
+                          "unit": "px"
+                        },
+                        "inset": true
+                      },
+                      {
+                        "color": {
+                          "colorSpace": "srgb",
+                          "components": [0, 0, 0],
+                          "alpha": 0.2
+                        },
+                        "offsetX": {
+                          "value": 0,
+                          "unit": "px"
+                        },
+                        "offsetY": {
+                          "value": 1,
+                          "unit": "px"
+                        },
+                        "blur": {
+                          "value": 1,
+                          "unit": "px"
+                        },
+                        "spread": {
+                          "value": 0,
+                          "unit": "px"
+                        }
+                      }
+                    ],
+                    "$description": "Pressed or on: the whole button goes a fifth darker and keeps its highlight, as Mac OS X drew the selected button of a pair.",
+                    "$extensions": {
+                      "io.atom63.derive": {
+                        "list": [
+                          {
+                            "shadow": {
+                              "inset": true,
+                              "x": 0,
+                              "y": 0,
+                              "blur": 0,
+                              "spread": {
+                                "dim": [64, "px"]
+                              },
+                              "color": {
+                                "mix": {
+                                  "space": "oklch",
+                                  "stops": [
+                                    {
+                                      "color": {
+                                        "keyword": "black"
+                                      },
+                                      "weight": {
+                                        "dim": [18, "%"]
+                                      }
+                                    },
+                                    {
+                                      "color": {
+                                        "keyword": "transparent"
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "shadow": {
+                              "x": 0,
+                              "y": {
+                                "dim": [1, "px"]
+                              },
+                              "blur": {
+                                "dim": [1, "px"]
+                              },
+                              "color": {
+                                "mix": {
+                                  "space": "oklch",
+                                  "stops": [
+                                    {
+                                      "color": {
+                                        "keyword": "black"
+                                      },
+                                      "weight": {
+                                        "dim": [20, "%"]
+                                      }
+                                    },
+                                    {
+                                      "color": {
+                                        "keyword": "transparent"
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "tint": {
+                    "$type": "number",
+                    "$value": 100,
+                    "$extensions": {
+                      "io.atom63.derive": {
+                        "dim": [100, "%"]
+                      }
+                    },
+                    "$description": "The full gel edge in the button's own colour."
+                  }
+                },
+                "text": {
+                  "shadow": {
+                    "$type": "shadow",
+                    "$value": [
+                      {
+                        "color": {
+                          "colorSpace": "srgb",
+                          "components": [0, 0, 0],
+                          "alpha": 0.2
+                        },
+                        "offsetX": {
+                          "value": 0,
+                          "unit": "px"
+                        },
+                        "offsetY": {
+                          "value": 1,
+                          "unit": "px"
+                        },
+                        "blur": {
+                          "value": 1.5,
+                          "unit": "px"
+                        },
+                        "spread": {
+                          "value": 0,
+                          "unit": "px"
+                        }
+                      }
+                    ],
+                    "$description": "The label casts a soft shadow into the gel.",
+                    "$extensions": {
+                      "io.atom63.derive": {
+                        "shadow": {
+                          "x": 0,
+                          "y": {
+                            "dim": [1, "px"]
+                          },
+                          "blur": {
+                            "dim": [1.5, "px"]
+                          },
+                          "color": {
+                            "mix": {
+                              "space": "oklch",
+                              "stops": [
+                                {
+                                  "color": {
+                                    "keyword": "black"
+                                  },
+                                  "weight": {
+                                    "dim": [20, "%"]
+                                  }
+                                },
+                                {
+                                  "color": {
+                                    "keyword": "transparent"
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "primary": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{a63.brand.400}",
+                  "$description": "Pale enough for a dark label in both modes; the depth comes from the edge.",
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "mix": {
+                        "space": "oklab",
+                        "stops": [
+                          {
+                            "color": {
+                              "ref": "a63.brand.400"
+                            },
+                            "weight": {
+                              "dim": [76, "%"]
+                            }
+                          },
+                          {
+                            "color": {
+                              "ref": "surface.light.8"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                "hover": {
+                  "background": {
+                    "$type": "color",
+                    "$value": "{a63.brand.400}",
+                    "$extensions": {
+                      "io.atom63.derive": {
+                        "mix": {
+                          "space": "oklab",
+                          "stops": [
+                            {
+                              "color": {
+                                "ref": "a63.brand.400"
+                              },
+                              "weight": {
+                                "dim": [88, "%"]
+                              }
+                            },
+                            {
+                              "color": {
+                                "ref": "surface.light.9"
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                },
+                "label": {
+                  "$type": "color",
+                  "$value": "{surface.light.12}",
+                  "$description": "Aqua labels are dark on light gel."
+                }
+              },
+              "destructive": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{color.danger.400}",
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "mix": {
+                        "space": "oklab",
+                        "stops": [
+                          {
+                            "color": {
+                              "ref": "color.danger.400"
+                            },
+                            "weight": {
+                              "dim": [76, "%"]
+                            }
+                          },
+                          {
+                            "color": {
+                              "ref": "surface.light.8"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                "hover": {
+                  "background": {
+                    "$type": "color",
+                    "$value": "{color.danger.400}",
+                    "$extensions": {
+                      "io.atom63.derive": {
+                        "mix": {
+                          "space": "oklab",
+                          "stops": [
+                            {
+                              "color": {
+                                "ref": "color.danger.400"
+                              },
+                              "weight": {
+                                "dim": [88, "%"]
+                              }
+                            },
+                            {
+                              "color": {
+                                "ref": "surface.light.9"
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                },
+                "label": {
+                  "$type": "color",
+                  "$value": "{surface.light.12}",
+                  "$description": "Aqua labels are dark on light gel."
+                }
+              }
             }
           }
         }
@@ -3543,6 +3901,443 @@
                   "$type": "color",
                   "$value": "{a63.surface.control.hover}",
                   "$description": "The menu recipe's fallback, so the highlight is a mode pair that follows a nested mode scope."
+                }
+              }
+            },
+            "action": {
+              "control": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{surface.light.7}",
+                  "$description": "The plain button is grey-white gel, not a dark solid."
+                },
+                "hover": {
+                  "background": {
+                    "$type": "color",
+                    "$value": "{surface.light.7}",
+                    "$extensions": {
+                      "io.atom63.derive": {
+                        "mix": {
+                          "space": "oklab",
+                          "stops": [
+                            {
+                              "color": {
+                                "ref": "surface.light.7"
+                              },
+                              "weight": {
+                                "dim": [94, "%"]
+                              }
+                            },
+                            {
+                              "color": {
+                                "keyword": "black"
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                },
+                "gloss": {
+                  "$type": "gradient",
+                  "$value": [
+                    {
+                      "color": {
+                        "colorSpace": "srgb",
+                        "components": [1, 1, 1],
+                        "alpha": 0
+                      },
+                      "position": 0.34
+                    },
+                    {
+                      "color": {
+                        "colorSpace": "srgb",
+                        "components": [1, 1, 1],
+                        "alpha": 0.5
+                      },
+                      "position": 0.88
+                    }
+                  ],
+                  "$description": "Light gathers at the bottom of the gel: a pool over a wash that starts under the highlight.",
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "list": [
+                        {
+                          "gradient": {
+                            "kind": "radial",
+                            "prelude": [
+                              {
+                                "dim": [52, "%"]
+                              },
+                              {
+                                "dim": [40, "%"]
+                              },
+                              {
+                                "keyword": "at"
+                              },
+                              {
+                                "dim": [50, "%"]
+                              },
+                              {
+                                "dim": [92, "%"]
+                              }
+                            ],
+                            "stops": [
+                              {
+                                "color": {
+                                  "mix": {
+                                    "space": "oklch",
+                                    "stops": [
+                                      {
+                                        "color": {
+                                          "keyword": "white"
+                                        },
+                                        "weight": {
+                                          "dim": [70, "%"]
+                                        }
+                                      },
+                                      {
+                                        "color": {
+                                          "keyword": "transparent"
+                                        }
+                                      }
+                                    ]
+                                  }
+                                },
+                                "position": {
+                                  "dim": [0, "%"]
+                                }
+                              },
+                              {
+                                "color": {
+                                  "mix": {
+                                    "space": "oklch",
+                                    "stops": [
+                                      {
+                                        "color": {
+                                          "keyword": "white"
+                                        },
+                                        "weight": {
+                                          "dim": [42, "%"]
+                                        }
+                                      },
+                                      {
+                                        "color": {
+                                          "keyword": "transparent"
+                                        }
+                                      }
+                                    ]
+                                  }
+                                },
+                                "position": {
+                                  "dim": [55, "%"]
+                                }
+                              },
+                              {
+                                "color": {
+                                  "keyword": "transparent"
+                                },
+                                "position": {
+                                  "dim": [100, "%"]
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "gradient": {
+                            "kind": "linear",
+                            "prelude": [
+                              {
+                                "keyword": "to"
+                              },
+                              {
+                                "keyword": "bottom"
+                              }
+                            ],
+                            "stops": [
+                              {
+                                "color": {
+                                  "keyword": "transparent"
+                                },
+                                "position": {
+                                  "dim": [34, "%"]
+                                }
+                              },
+                              {
+                                "color": {
+                                  "mix": {
+                                    "space": "oklch",
+                                    "stops": [
+                                      {
+                                        "color": {
+                                          "keyword": "white"
+                                        },
+                                        "weight": {
+                                          "dim": [50, "%"]
+                                        }
+                                      },
+                                      {
+                                        "color": {
+                                          "keyword": "transparent"
+                                        }
+                                      }
+                                    ]
+                                  }
+                                },
+                                "position": {
+                                  "dim": [88, "%"]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                "highlight": {
+                  "$type": "gradient",
+                  "$value": [
+                    {
+                      "color": {
+                        "colorSpace": "srgb",
+                        "components": [1, 1, 1],
+                        "alpha": 0.82
+                      },
+                      "position": 0
+                    },
+                    {
+                      "color": {
+                        "colorSpace": "srgb",
+                        "components": [1, 1, 1],
+                        "alpha": 0.3
+                      },
+                      "position": 0.55
+                    },
+                    {
+                      "color": {
+                        "colorSpace": "srgb",
+                        "components": [0, 0, 0],
+                        "alpha": 0
+                      },
+                      "position": 1
+                    }
+                  ],
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "gradient": {
+                        "kind": "linear",
+                        "prelude": [
+                          {
+                            "keyword": "to"
+                          },
+                          {
+                            "keyword": "bottom"
+                          }
+                        ],
+                        "stops": [
+                          {
+                            "color": {
+                              "mix": {
+                                "space": "oklch",
+                                "stops": [
+                                  {
+                                    "color": {
+                                      "keyword": "white"
+                                    },
+                                    "weight": {
+                                      "dim": [82, "%"]
+                                    }
+                                  },
+                                  {
+                                    "color": {
+                                      "keyword": "transparent"
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            "position": {
+                              "dim": [0, "%"]
+                            }
+                          },
+                          {
+                            "color": {
+                              "mix": {
+                                "space": "oklch",
+                                "stops": [
+                                  {
+                                    "color": {
+                                      "keyword": "white"
+                                    },
+                                    "weight": {
+                                      "dim": [30, "%"]
+                                    }
+                                  },
+                                  {
+                                    "color": {
+                                      "keyword": "transparent"
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            "position": {
+                              "dim": [55, "%"]
+                            }
+                          },
+                          {
+                            "color": {
+                              "keyword": "transparent"
+                            },
+                            "position": {
+                              "dim": [100, "%"]
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "$description": "Two layers, matching production: (1) a defined rounded reflection panel in the top of the button (the recipe highlight part), a bright white to transparent glass highlight with a crisp shape and edges; (2) a subtle near-white dome underneath (gloss) for the overall convex sheen."
+                },
+                "label": {
+                  "$type": "color",
+                  "$value": "{surface.light.12}",
+                  "$description": "Aqua labels are dark on light gel."
+                },
+                "group": {
+                  "gloss": {
+                    "$type": "gradient",
+                    "$value": [
+                      {
+                        "color": {
+                          "colorSpace": "srgb",
+                          "components": [1, 1, 1],
+                          "alpha": 0.78
+                        },
+                        "position": 0
+                      },
+                      {
+                        "color": {
+                          "colorSpace": "srgb",
+                          "components": [1, 1, 1],
+                          "alpha": 0
+                        },
+                        "position": 0.48
+                      },
+                      {
+                        "color": {
+                          "colorSpace": "srgb",
+                          "components": [1, 1, 1],
+                          "alpha": 0.5
+                        },
+                        "position": 1
+                      }
+                    ],
+                    "$description": "The gel light of a welded group: the highlight and the glow run across every cell as one bar.",
+                    "$extensions": {
+                      "io.atom63.derive": {
+                        "gradient": {
+                          "kind": "linear",
+                          "prelude": [
+                            {
+                              "keyword": "to"
+                            },
+                            {
+                              "keyword": "bottom"
+                            }
+                          ],
+                          "stops": [
+                            {
+                              "color": {
+                                "mix": {
+                                  "space": "oklch",
+                                  "stops": [
+                                    {
+                                      "color": {
+                                        "keyword": "white"
+                                      },
+                                      "weight": {
+                                        "dim": [78, "%"]
+                                      }
+                                    },
+                                    {
+                                      "color": {
+                                        "keyword": "transparent"
+                                      }
+                                    }
+                                  ]
+                                }
+                              },
+                              "position": {
+                                "dim": [0, "%"]
+                              }
+                            },
+                            {
+                              "color": {
+                                "mix": {
+                                  "space": "oklch",
+                                  "stops": [
+                                    {
+                                      "color": {
+                                        "keyword": "white"
+                                      },
+                                      "weight": {
+                                        "dim": [34, "%"]
+                                      }
+                                    },
+                                    {
+                                      "color": {
+                                        "keyword": "transparent"
+                                      }
+                                    }
+                                  ]
+                                }
+                              },
+                              "position": {
+                                "dim": [42, "%"]
+                              }
+                            },
+                            {
+                              "color": {
+                                "keyword": "transparent"
+                              },
+                              "position": {
+                                "dim": [48, "%"]
+                              }
+                            },
+                            {
+                              "color": {
+                                "mix": {
+                                  "space": "oklch",
+                                  "stops": [
+                                    {
+                                      "color": {
+                                        "keyword": "white"
+                                      },
+                                      "weight": {
+                                        "dim": [50, "%"]
+                                      }
+                                    },
+                                    {
+                                      "color": {
+                                        "keyword": "transparent"
+                                      }
+                                    }
+                                  ]
+                                }
+                              },
+                              "position": {
+                                "dim": [100, "%"]
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -4486,6 +5281,420 @@
                   }
                 }
               }
+            },
+            "action": {
+              "control": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{surface.dark.7}",
+                  "$description": "The plain button in dark is smoked gel."
+                },
+                "hover": {
+                  "background": {
+                    "$type": "color",
+                    "$value": "{surface.dark.8}"
+                  }
+                },
+                "gloss": {
+                  "$type": "gradient",
+                  "$value": [
+                    {
+                      "color": {
+                        "colorSpace": "srgb",
+                        "components": [1, 1, 1],
+                        "alpha": 0
+                      },
+                      "position": 0.4
+                    },
+                    {
+                      "color": {
+                        "colorSpace": "srgb",
+                        "components": [1, 1, 1],
+                        "alpha": 0.2
+                      },
+                      "position": 1
+                    }
+                  ],
+                  "$description": "The same light under a darker gel, weak enough for a white label.",
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "list": [
+                        {
+                          "gradient": {
+                            "kind": "radial",
+                            "prelude": [
+                              {
+                                "dim": [52, "%"]
+                              },
+                              {
+                                "dim": [40, "%"]
+                              },
+                              {
+                                "keyword": "at"
+                              },
+                              {
+                                "dim": [50, "%"]
+                              },
+                              {
+                                "dim": [96, "%"]
+                              }
+                            ],
+                            "stops": [
+                              {
+                                "color": {
+                                  "mix": {
+                                    "space": "oklch",
+                                    "stops": [
+                                      {
+                                        "color": {
+                                          "keyword": "white"
+                                        },
+                                        "weight": {
+                                          "dim": [34, "%"]
+                                        }
+                                      },
+                                      {
+                                        "color": {
+                                          "keyword": "transparent"
+                                        }
+                                      }
+                                    ]
+                                  }
+                                },
+                                "position": {
+                                  "dim": [0, "%"]
+                                }
+                              },
+                              {
+                                "color": {
+                                  "mix": {
+                                    "space": "oklch",
+                                    "stops": [
+                                      {
+                                        "color": {
+                                          "keyword": "white"
+                                        },
+                                        "weight": {
+                                          "dim": [18, "%"]
+                                        }
+                                      },
+                                      {
+                                        "color": {
+                                          "keyword": "transparent"
+                                        }
+                                      }
+                                    ]
+                                  }
+                                },
+                                "position": {
+                                  "dim": [55, "%"]
+                                }
+                              },
+                              {
+                                "color": {
+                                  "keyword": "transparent"
+                                },
+                                "position": {
+                                  "dim": [100, "%"]
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "gradient": {
+                            "kind": "linear",
+                            "prelude": [
+                              {
+                                "keyword": "to"
+                              },
+                              {
+                                "keyword": "bottom"
+                              }
+                            ],
+                            "stops": [
+                              {
+                                "color": {
+                                  "keyword": "transparent"
+                                },
+                                "position": {
+                                  "dim": [40, "%"]
+                                }
+                              },
+                              {
+                                "color": {
+                                  "mix": {
+                                    "space": "oklch",
+                                    "stops": [
+                                      {
+                                        "color": {
+                                          "keyword": "white"
+                                        },
+                                        "weight": {
+                                          "dim": [20, "%"]
+                                        }
+                                      },
+                                      {
+                                        "color": {
+                                          "keyword": "transparent"
+                                        }
+                                      }
+                                    ]
+                                  }
+                                },
+                                "position": {
+                                  "dim": [100, "%"]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                "highlight": {
+                  "$type": "gradient",
+                  "$value": [
+                    {
+                      "color": {
+                        "colorSpace": "srgb",
+                        "components": [1, 1, 1],
+                        "alpha": 0.56
+                      },
+                      "position": 0
+                    },
+                    {
+                      "color": {
+                        "colorSpace": "srgb",
+                        "components": [1, 1, 1],
+                        "alpha": 0.18
+                      },
+                      "position": 0.55
+                    },
+                    {
+                      "color": {
+                        "colorSpace": "srgb",
+                        "components": [0, 0, 0],
+                        "alpha": 0
+                      },
+                      "position": 1
+                    }
+                  ],
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "gradient": {
+                        "kind": "linear",
+                        "prelude": [
+                          {
+                            "keyword": "to"
+                          },
+                          {
+                            "keyword": "bottom"
+                          }
+                        ],
+                        "stops": [
+                          {
+                            "color": {
+                              "mix": {
+                                "space": "oklch",
+                                "stops": [
+                                  {
+                                    "color": {
+                                      "keyword": "white"
+                                    },
+                                    "weight": {
+                                      "dim": [56, "%"]
+                                    }
+                                  },
+                                  {
+                                    "color": {
+                                      "keyword": "transparent"
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            "position": {
+                              "dim": [0, "%"]
+                            }
+                          },
+                          {
+                            "color": {
+                              "mix": {
+                                "space": "oklch",
+                                "stops": [
+                                  {
+                                    "color": {
+                                      "keyword": "white"
+                                    },
+                                    "weight": {
+                                      "dim": [18, "%"]
+                                    }
+                                  },
+                                  {
+                                    "color": {
+                                      "keyword": "transparent"
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            "position": {
+                              "dim": [55, "%"]
+                            }
+                          },
+                          {
+                            "color": {
+                              "keyword": "transparent"
+                            },
+                            "position": {
+                              "dim": [100, "%"]
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "$description": "The same reflection, dimmer, so a white label on smoked gel stays readable."
+                },
+                "label": {
+                  "$type": "color",
+                  "$value": "{surface.dark.12}"
+                },
+                "group": {
+                  "gloss": {
+                    "$type": "gradient",
+                    "$value": [
+                      {
+                        "color": {
+                          "colorSpace": "srgb",
+                          "components": [1, 1, 1],
+                          "alpha": 0.36
+                        },
+                        "position": 0
+                      },
+                      {
+                        "color": {
+                          "colorSpace": "srgb",
+                          "components": [1, 1, 1],
+                          "alpha": 0
+                        },
+                        "position": 0.48
+                      },
+                      {
+                        "color": {
+                          "colorSpace": "srgb",
+                          "components": [1, 1, 1],
+                          "alpha": 0.18
+                        },
+                        "position": 1
+                      }
+                    ],
+                    "$description": "The same light under a darker gel.",
+                    "$extensions": {
+                      "io.atom63.derive": {
+                        "gradient": {
+                          "kind": "linear",
+                          "prelude": [
+                            {
+                              "keyword": "to"
+                            },
+                            {
+                              "keyword": "bottom"
+                            }
+                          ],
+                          "stops": [
+                            {
+                              "color": {
+                                "mix": {
+                                  "space": "oklch",
+                                  "stops": [
+                                    {
+                                      "color": {
+                                        "keyword": "white"
+                                      },
+                                      "weight": {
+                                        "dim": [36, "%"]
+                                      }
+                                    },
+                                    {
+                                      "color": {
+                                        "keyword": "transparent"
+                                      }
+                                    }
+                                  ]
+                                }
+                              },
+                              "position": {
+                                "dim": [0, "%"]
+                              }
+                            },
+                            {
+                              "color": {
+                                "mix": {
+                                  "space": "oklch",
+                                  "stops": [
+                                    {
+                                      "color": {
+                                        "keyword": "white"
+                                      },
+                                      "weight": {
+                                        "dim": [11, "%"]
+                                      }
+                                    },
+                                    {
+                                      "color": {
+                                        "keyword": "transparent"
+                                      }
+                                    }
+                                  ]
+                                }
+                              },
+                              "position": {
+                                "dim": [42, "%"]
+                              }
+                            },
+                            {
+                              "color": {
+                                "keyword": "transparent"
+                              },
+                              "position": {
+                                "dim": [48, "%"]
+                              }
+                            },
+                            {
+                              "color": {
+                                "mix": {
+                                  "space": "oklch",
+                                  "stops": [
+                                    {
+                                      "color": {
+                                        "keyword": "white"
+                                      },
+                                      "weight": {
+                                        "dim": [18, "%"]
+                                      }
+                                    },
+                                    {
+                                      "color": {
+                                        "keyword": "transparent"
+                                      }
+                                    }
+                                  ]
+                                }
+                              },
+                              "position": {
+                                "dim": [100, "%"]
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
             }
           }
         }
@@ -4505,6 +5714,30 @@
                 "$type": "dimension",
                 "$value": "{radius.md}",
                 "$description": "Again on a nested radius scope, which recomputes the control radius from the --radius-* ramp: without this it would fall back to the default control radius there."
+              }
+            },
+            "action": {
+              "control": {
+                "radius": {
+                  "$type": "dimension",
+                  "$value": "{radius.full}",
+                  "$description": "A pill by default. The radius axis counts twice, so its subtle step reads as a rounded rectangle and not as a slightly tighter pill.",
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [
+                          {
+                            "ref": "radius.full"
+                          },
+                          {
+                            "ref": "radius.multiplier"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
               }
             }
           }

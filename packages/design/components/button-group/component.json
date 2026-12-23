@@ -28,6 +28,10 @@
       "role": "A Button of any other variant (primary, destructive): it keeps its fill and welds.",
       "presence": "optional"
     },
+    "solid-member": {
+      "role": "A default, primary or destructive Button in the group: it keeps its fill and the theme's edge and light, drawn across the bar.",
+      "presence": "optional"
+    },
     "text": {
       "role": "A non-interactive cell, such as a label or unit, joined like a button.",
       "presence": "optional"

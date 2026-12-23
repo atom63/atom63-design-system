@@ -5,7 +5,7 @@
   "axes": [],
   "rules": [
     {
-      "description": "Off: a veil of the panel surface with a soft subtle edge, the primary text and the control shadow, no gloss or highlight; hover and press firm it to the panel surface and the subtle border. The tile is tall and roomy, its icon and label an item step apart.",
+      "description": "Off: a veil of the panel surface with a soft subtle edge, the primary text and the control shadow, no gloss or highlight; hover and press firm it to the panel surface and the subtle border. The tile is tall and roomy, its icon and label an item step apart. It keeps the shared control radius: a square tile is no pill, even where a theme draws its Buttons as one.",
       "when": {},
       "slots": {
         "background": {
@@ -50,6 +50,9 @@
         },
         "foreground": {
           "var": "--a63-text-primary"
+        },
+        "radius": {
+          "var": "--a63-control-radius"
         },
         "gloss": {
           "keyword": "none"

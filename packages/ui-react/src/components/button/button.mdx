@@ -27,7 +27,7 @@ The raised **action** archetype. Renders a `<button>` (or any element via `rende
 
 ## Tokens it reads
 
-`--a63-action-*` (fill/foreground per variant), `--a63-control-*` (height/padding/font/radius/shadow ramps), and theme capability tokens (`--a63-control-gloss`, `--a63-control-highlight`, `--a63-control-shadow-active`, `--a63-control-shadow-tint`). Themes recolor purely by overriding those tokens — the recipe holds no literals.
+`--a63-action-*` (fill/foreground per variant), `--a63-control-*` (height/padding/font/radius/shadow ramps), and theme capability tokens (`--a63-control-gloss`, `--a63-control-highlight`, `--a63-control-shadow-active`, `--a63-control-shadow-tint`), each of which a theme can set for buttons alone through its `--a63-action-control-*` hook. Themes recolor purely by overriding those tokens — the recipe holds no literals.
 
 <Primary />
 

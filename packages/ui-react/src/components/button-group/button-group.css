@@ -77,12 +77,47 @@
 .a63-ButtonGroup > :is([data-button], [data-slot='button']) {
   --button-shadow: 0 0 0 transparent;
   --button-shadow-active: 0 0 0 transparent;
-  --button-tint: transparent;
   --button-tint-drop: 0 0 0 transparent;
   --button-highlight: none;
   --button-highlight-opacity: 0;
   --button-motion-press: none;
   box-shadow: none;
+}
+
+/* A solid member keeps the gel edge without its two rounded ends, so the run reads as one bar with a hairline between cells, and one light runs across it (--a63-action-control-group-gloss) in place of a pool per button. Both are invisible until a theme sets them. */
+.a63-ButtonGroup
+  > [data-button]:is(
+    [data-variant='default'],
+    [data-variant='primary'],
+    [data-variant='destructive']
+  ):where(:not(:disabled, [data-disabled]), [data-loading]) {
+  --button-tint-drop:
+    inset 0 1px 1px
+      color-mix(
+        in oklab,
+        color-mix(in oklab, var(--button-tint) var(--a63-mix-edge-soft), var(--a63-shadow-color))
+          calc(var(--a63-action-control-shadow-tint, var(--a63-control-shadow-tint)) * 1),
+        transparent
+      ),
+    inset 0 2px 3px
+      color-mix(
+        in oklab,
+        color-mix(in oklab, var(--button-tint) var(--a63-mix-edge-soft), var(--a63-shadow-color))
+          calc(var(--a63-action-control-shadow-tint, var(--a63-control-shadow-tint)) * 0.42),
+        transparent
+      ),
+    inset 0 0 0 0.5px
+      color-mix(
+        in oklab,
+        color-mix(in oklab, var(--button-tint) var(--a63-mix-edge-soft), var(--a63-shadow-color))
+          calc(var(--a63-action-control-shadow-tint, var(--a63-control-shadow-tint)) * 0.5),
+        transparent
+      );
+  --button-gloss: var(
+    --a63-action-control-group-gloss,
+    var(--a63-action-control-gloss, var(--a63-control-gloss))
+  );
+  box-shadow: var(--button-tint-drop);
 }
 
 /* A quiet member takes ToggleGroup's resting cell: the segment fill, gloss, border and foreground, kept under the pointer, with the selected plate's fill on press. */
