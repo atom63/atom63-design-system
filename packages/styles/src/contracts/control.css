@@ -46,8 +46,14 @@
     --a63-control-padding-inline-lg: var(--a63-space-3_5);
     --a63-control-padding-inline-xl: var(--a63-space-4);
     /* Text ramp */
-    --a63-control-font-weight: var(--font-weight-medium, 500);
-    --a63-control-font-family: var(--font-family-sans);
+    --a63-control-font-weight: max(
+      var(--font-weight-medium, 500),
+      var(--a63-control-font-weight-min)
+    );
+    /* The lightest weight a control takes. iOS sets 600; a font with heavier steps (pixel) goes past it. */
+    --a63-control-font-weight-min: 1;
+    /* Controls and labels take the app font, so the font axis reaches them. A theme with a control face of its own (Terminal's mono) sets --a63-control-font-face. */
+    --a63-control-font-family: var(--a63-control-font-face, var(--a63-font-app));
     --a63-control-font-size-xs: var(--typography-xs-font-size);
     --a63-control-font-size-sm: var(--typography-xs-font-size);
     --a63-control-font-size-md: var(--typography-sm-font-size);

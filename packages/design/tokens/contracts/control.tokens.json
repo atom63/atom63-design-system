@@ -105,13 +105,31 @@
           "$type": "dimension",
           "$value": "{font.weight.medium}",
           "$extensions": {
-            "io.atom63.derive": { "var": "--font-weight-medium", "fallback": 500 }
+            "io.atom63.derive": {
+              "fn": "max",
+              "args": [
+                { "var": "--font-weight-medium", "fallback": 500 },
+                { "ref": "a63.control.font.weight-min" }
+              ]
+            }
           },
           "$description": "Text ramp"
         },
+        "weight-min": {
+          "$type": "fontWeight",
+          "$value": 1,
+          "$description": "The lightest weight a control takes. iOS sets 600; a font with heavier steps (pixel) goes past it."
+        },
         "family": {
-          "$type": "dimension",
-          "$value": "{font.family.sans}"
+          "$type": "fontFamily",
+          "$value": "{a63.font.app}",
+          "$extensions": {
+            "io.atom63.derive": {
+              "var": "--a63-control-font-face",
+              "fallback": { "ref": "a63.font.app" }
+            }
+          },
+          "$description": "Controls and labels take the app font, so the font axis reaches them. A theme with a control face of its own (Terminal's mono) sets --a63-control-font-face."
         },
         "size": {
           "xs": {

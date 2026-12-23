@@ -163,6 +163,8 @@ export function FontPreview({ font }: { font: FontFamily }) {
     <span
       aria-hidden="true"
       className="a63-AppearancePreview a63-AppearancePreview-font flex w-full items-center justify-center"
+      // Its own font scope, so each sample shows its face at that face's weight.
+      data-a63-font={font}
       data-font={font}
       data-slot="appearance-font-preview"
     >

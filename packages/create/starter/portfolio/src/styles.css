@@ -35,4 +35,5 @@
 /* The site frame stamps data-a63-font (portfolio.config.ts); this applies it. */
 .portfolio-root {
   font-family: var(--a63-font-app);
+  font-weight: var(--font-weight-normal);
 }

@@ -56,11 +56,11 @@
                 },
                 "font-weight": {
                   "$type": "fontWeight",
-                  "$value": 600
+                  "$value": "{font.weight.semibold}"
                 },
                 "font-weight-strong": {
                   "$type": "fontWeight",
-                  "$value": 700
+                  "$value": "{font.weight.bold}"
                 },
                 "font-weight-medium": { "$type": "fontWeight", "$value": "{font.weight.medium}" },
                 "letter-spacing": {
@@ -91,11 +91,11 @@
                 },
                 "font-weight": {
                   "$type": "fontWeight",
-                  "$value": 600
+                  "$value": "{font.weight.semibold}"
                 },
                 "font-weight-strong": {
                   "$type": "fontWeight",
-                  "$value": 700
+                  "$value": "{font.weight.bold}"
                 },
                 "font-weight-medium": { "$type": "fontWeight", "$value": "{font.weight.medium}" },
                 "letter-spacing": {
@@ -127,11 +127,11 @@
                 },
                 "font-weight": {
                   "$type": "fontWeight",
-                  "$value": 600
+                  "$value": "{font.weight.semibold}"
                 },
                 "font-weight-strong": {
                   "$type": "fontWeight",
-                  "$value": 700
+                  "$value": "{font.weight.bold}"
                 },
                 "font-weight-medium": { "$type": "fontWeight", "$value": "{font.weight.medium}" },
                 "letter-spacing": {
@@ -161,11 +161,11 @@
                 },
                 "font-weight": {
                   "$type": "fontWeight",
-                  "$value": 400
+                  "$value": "{font.weight.normal}"
                 },
                 "font-weight-strong": {
                   "$type": "fontWeight",
-                  "$value": 700
+                  "$value": "{font.weight.bold}"
                 },
                 "font-weight-medium": { "$type": "fontWeight", "$value": "{font.weight.medium}" },
                 "letter-spacing": {
@@ -192,11 +192,11 @@
                 },
                 "font-weight": {
                   "$type": "fontWeight",
-                  "$value": 400
+                  "$value": "{font.weight.normal}"
                 },
                 "font-weight-strong": {
                   "$type": "fontWeight",
-                  "$value": 700
+                  "$value": "{font.weight.bold}"
                 },
                 "font-weight-medium": { "$type": "fontWeight", "$value": "{font.weight.medium}" },
                 "letter-spacing": {
@@ -223,11 +223,11 @@
                 },
                 "font-weight": {
                   "$type": "fontWeight",
-                  "$value": 400
+                  "$value": "{font.weight.normal}"
                 },
                 "font-weight-strong": {
                   "$type": "fontWeight",
-                  "$value": 700
+                  "$value": "{font.weight.bold}"
                 },
                 "font-weight-medium": { "$type": "fontWeight", "$value": "{font.weight.medium}" },
                 "letter-spacing": {
@@ -254,11 +254,11 @@
                 },
                 "font-weight": {
                   "$type": "fontWeight",
-                  "$value": 400
+                  "$value": "{font.weight.normal}"
                 },
                 "font-weight-strong": {
                   "$type": "fontWeight",
-                  "$value": 600
+                  "$value": "{font.weight.semibold}"
                 },
                 "font-weight-medium": { "$type": "fontWeight", "$value": "{font.weight.medium}" },
                 "letter-spacing": {
@@ -285,11 +285,11 @@
                 },
                 "font-weight": {
                   "$type": "fontWeight",
-                  "$value": 600
+                  "$value": "{font.weight.semibold}"
                 },
                 "font-weight-strong": {
                   "$type": "fontWeight",
-                  "$value": 600
+                  "$value": "{font.weight.semibold}"
                 },
                 "font-weight-medium": { "$type": "fontWeight", "$value": "{font.weight.medium}" },
                 "letter-spacing": {
@@ -317,11 +317,11 @@
                 },
                 "font-weight": {
                   "$type": "fontWeight",
-                  "$value": 400
+                  "$value": "{font.weight.normal}"
                 },
                 "font-weight-strong": {
                   "$type": "fontWeight",
-                  "$value": 600
+                  "$value": "{font.weight.semibold}"
                 },
                 "font-weight-medium": {
                   "$description": "The medium weight (500) every role offers for interface labels: buttons, tabs, field labels, list titles. text-<role>-medium sets it; on iOS it is the text style at .medium weight.",
@@ -350,11 +350,11 @@
                 },
                 "font-weight": {
                   "$type": "fontWeight",
-                  "$value": 400
+                  "$value": "{font.weight.normal}"
                 },
                 "font-weight-strong": {
                   "$type": "fontWeight",
-                  "$value": 600
+                  "$value": "{font.weight.semibold}"
                 },
                 "font-weight-medium": { "$type": "fontWeight", "$value": "{font.weight.medium}" },
                 "letter-spacing": { "$type": "dimension", "$value": { "value": 0, "unit": "em" } }
@@ -379,11 +379,11 @@
                 },
                 "font-weight": {
                   "$type": "fontWeight",
-                  "$value": 400
+                  "$value": "{font.weight.normal}"
                 },
                 "font-weight-strong": {
                   "$type": "fontWeight",
-                  "$value": 600
+                  "$value": "{font.weight.semibold}"
                 },
                 "font-weight-medium": { "$type": "fontWeight", "$value": "{font.weight.medium}" },
                 "letter-spacing": { "$type": "dimension", "$value": { "value": 0, "unit": "em" } }
@@ -407,11 +407,11 @@
                 },
                 "font-weight": {
                   "$type": "fontWeight",
-                  "$value": 400
+                  "$value": "{font.weight.normal}"
                 },
                 "font-weight-strong": {
                   "$type": "fontWeight",
-                  "$value": 600
+                  "$value": "{font.weight.semibold}"
                 },
                 "font-weight-medium": { "$type": "fontWeight", "$value": "{font.weight.medium}" },
                 "letter-spacing": { "$type": "dimension", "$value": { "value": 0, "unit": "em" } }
@@ -435,11 +435,11 @@
                 },
                 "font-weight": {
                   "$type": "fontWeight",
-                  "$value": 400
+                  "$value": "{font.weight.normal}"
                 },
                 "font-weight-strong": {
                   "$type": "fontWeight",
-                  "$value": 600
+                  "$value": "{font.weight.semibold}"
                 },
                 "font-weight-medium": { "$type": "fontWeight", "$value": "{font.weight.medium}" },
                 "letter-spacing": { "$type": "dimension", "$value": { "value": 0, "unit": "em" } }
@@ -463,11 +463,11 @@
                 },
                 "font-weight": {
                   "$type": "fontWeight",
-                  "$value": 400
+                  "$value": "{font.weight.normal}"
                 },
                 "font-weight-strong": {
                   "$type": "fontWeight",
-                  "$value": 600
+                  "$value": "{font.weight.semibold}"
                 },
                 "font-weight-medium": { "$type": "fontWeight", "$value": "{font.weight.medium}" },
                 "letter-spacing": { "$type": "dimension", "$value": { "value": 0, "unit": "em" } }
@@ -491,11 +491,11 @@
                 },
                 "font-weight": {
                   "$type": "fontWeight",
-                  "$value": 400
+                  "$value": "{font.weight.normal}"
                 },
                 "font-weight-strong": {
                   "$type": "fontWeight",
-                  "$value": 600
+                  "$value": "{font.weight.semibold}"
                 },
                 "font-weight-medium": { "$type": "fontWeight", "$value": "{font.weight.medium}" },
                 "letter-spacing": { "$type": "dimension", "$value": { "value": 0, "unit": "em" } }
@@ -506,7 +506,7 @@
       ],
       "$extensions": {
         "io.atom63.css": {
-          "selector": ":root,\n[data-window-size],\n[data-a63-type-scale],\n[data-a63-form-factor]"
+          "selector": ":root,\n[data-window-size],\n[data-a63-type-scale],\n[data-a63-font],\n[data-a63-form-factor]"
         }
       }
     },
@@ -532,7 +532,7 @@
       ],
       "$extensions": {
         "io.atom63.css": {
-          "selector": "[data-a63-form-factor='phone'],\n[data-a63-form-factor='phone'] :where([data-window-size], [data-a63-type-scale])"
+          "selector": "[data-a63-form-factor='phone'],\n[data-a63-form-factor='phone'] :where([data-window-size], [data-a63-type-scale], [data-a63-font])"
         }
       }
     }
