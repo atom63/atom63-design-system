@@ -21,6 +21,8 @@ async function draw(id: string): Promise<Drawn> {
   const input = document.createElement('input')
   input.type = 'radio'
   input.className = 'a63-SwatchTokenControl-input'
+  // The component's `appearance-none` utility; a native radio ignores the recipe's corners.
+  input.style.appearance = 'none'
   const swatch = document.createElement('span')
   swatch.className = 'a63-SwatchTokenControl-swatch'
   option.append(input, swatch)

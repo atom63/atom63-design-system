@@ -11,3 +11,4 @@ Show the choice in the appearance panel with a raised plate instead of a black o
 - The panel's previews follow their card's text colour, secondary at rest and primary when chosen, so type scale and radius, whose names are hidden, have a second cue.
 - The surface swatches spread over the panel's width, and each whole cell takes the pointer. In forced colours the swatches keep their colours and the plate takes the system highlight.
 - New slots: `visual-choice-plate` and `swatch-plate`.
+- AppearanceMenu draws the overlay's inner edge with its shadow, as the popover and the dialog do.
