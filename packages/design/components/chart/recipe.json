@@ -299,7 +299,9 @@
         "color": {
           "var": "--a63-text-secondary"
         },
-        "font-weight": 500
+        "font-weight": {
+          "var": "--font-weight-medium"
+        }
       }
     },
     {
@@ -317,7 +319,9 @@
       "part": "tooltip-value",
       "when": {},
       "properties": {
-        "font-weight": 500
+        "font-weight": {
+          "var": "--font-weight-medium"
+        }
       }
     },
     {

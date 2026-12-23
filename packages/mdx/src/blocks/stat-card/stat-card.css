@@ -28,7 +28,7 @@
 .mdx-stat-card-value {
   font-size: var(--typography-2xl-font-size);
   line-height: 1.25;
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   font-variant-numeric: tabular-nums;
   color: var(--a63-text-primary);
 }

@@ -114,7 +114,7 @@
 .a63-FileDropzone .a63-FileDropzone-label {
   color: var(--a63-text-primary);
   font-size: var(--a63-control-font-size-md);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   line-height: var(--typography-sm-line-height);
 }
 

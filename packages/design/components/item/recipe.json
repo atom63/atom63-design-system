@@ -883,7 +883,9 @@
             "var": "--a63-type-subhead-font-size"
           }
         },
-        "font-weight": 400
+        "font-weight": {
+          "var": "--font-weight-normal"
+        }
       }
     },
     {
@@ -1023,7 +1025,9 @@
             "var": "--a63-control-font-size-xs"
           }
         },
-        "font-weight": 400,
+        "font-weight": {
+          "var": "--font-weight-normal"
+        },
         "line-height": {
           "var": "--a63-type-footnote-line-height",
           "fallback": 1.4

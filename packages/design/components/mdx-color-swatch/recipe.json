@@ -233,7 +233,9 @@
         "line-height": {
           "var": "--typography-sm-line-height"
         },
-        "font-weight": 600,
+        "font-weight": {
+          "var": "--font-weight-semibold"
+        },
         "color": {
           "var": "--a63-text-primary"
         }

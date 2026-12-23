@@ -213,7 +213,9 @@
       "part": "title",
       "when": {},
       "properties": {
-        "font-weight": 600,
+        "font-weight": {
+          "var": "--font-weight-semibold"
+        },
         "font-size": {
           "var": "--typography-lg-font-size",
           "fallback": {

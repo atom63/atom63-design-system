@@ -98,7 +98,7 @@
 /* The title is primary text at the medium weight and the small control size. */
 .a63-ConnectedPanel-title {
   color: var(--a63-text-primary);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
   font-size: var(--a63-control-font-size-sm);
 }
 

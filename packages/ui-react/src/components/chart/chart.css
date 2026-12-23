@@ -131,7 +131,7 @@
 /* The tooltip's title is secondary text at the medium weight. */
 .a63-Chart-tooltip-title {
   color: var(--a63-text-secondary);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
 }
 
 /* A tooltip row's label is secondary text. */
@@ -141,7 +141,7 @@
 
 /* A tooltip row's value is at the medium weight. */
 .a63-Chart-tooltip-value {
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
 }
 
 /* The category axis is tertiary text at the extra-small control size. */

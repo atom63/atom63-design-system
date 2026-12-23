@@ -24,7 +24,7 @@
 .a63-Autocomplete-status {
   color: var(--a63-menu-label-foreground, var(--a63-text-secondary));
   font-size: var(--a63-control-font-size-xs);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
 }
 
 /* The field is an InputGroup: input.css draws and lays it out (its box, the text field, the

@@ -129,7 +129,9 @@
             "var": "--a63-control-font-size-sm"
           }
         },
-        "font-weight": 400,
+        "font-weight": {
+          "var": "--font-weight-normal"
+        },
         "line-height": 1.5
       }
     },
@@ -176,7 +178,9 @@
         "font-size": {
           "var": "--a63-control-font-size-sm"
         },
-        "font-weight": 400
+        "font-weight": {
+          "var": "--font-weight-normal"
+        }
       }
     },
     {

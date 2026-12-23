@@ -194,7 +194,7 @@
   color: var(--a63-action-danger-foreground);
   font-size: 0.625rem;
   font-variant-numeric: tabular-nums;
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   line-height: 1;
 }
 

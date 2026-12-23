@@ -44,7 +44,9 @@
         "color": {
           "var": "--a63-text-primary"
         },
-        "font-weight": 400
+        "font-weight": {
+          "var": "--font-weight-normal"
+        }
       }
     },
     {

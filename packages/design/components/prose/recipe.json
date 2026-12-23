@@ -143,7 +143,9 @@
         "color": {
           "var": "--a63-text-primary"
         },
-        "font-weight": 600,
+        "font-weight": {
+          "var": "--font-weight-semibold"
+        },
         "line-height": 1.25
       }
     },
@@ -162,7 +164,9 @@
       "part": "strong",
       "when": {},
       "properties": {
-        "font-weight": 600
+        "font-weight": {
+          "var": "--font-weight-semibold"
+        }
       }
     },
     {
@@ -333,7 +337,9 @@
       "part": "term",
       "when": {},
       "properties": {
-        "font-weight": 600
+        "font-weight": {
+          "var": "--font-weight-semibold"
+        }
       }
     },
     {
@@ -392,7 +398,9 @@
       "part": "header-cell",
       "when": {},
       "properties": {
-        "font-weight": 600
+        "font-weight": {
+          "var": "--font-weight-semibold"
+        }
       }
     },
     {

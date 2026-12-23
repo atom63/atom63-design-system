@@ -376,7 +376,9 @@
       "part": "panel-title",
       "when": {},
       "properties": {
-        "font-weight": 600,
+        "font-weight": {
+          "var": "--font-weight-semibold"
+        },
         "font-size": {
           "var": "--a63-control-font-size-sm"
         },

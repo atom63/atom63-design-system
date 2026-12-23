@@ -77,7 +77,9 @@
         "line-height": {
           "var": "--typography-4xl-line-height"
         },
-        "font-weight": 700,
+        "font-weight": {
+          "var": "--font-weight-bold"
+        },
         "letter-spacing": {
           "dim": [-0.025, "em"]
         }

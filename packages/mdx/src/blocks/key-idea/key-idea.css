@@ -55,7 +55,7 @@
 
 /* Strong text: semibold, in the primary colour. */
 .mdx-key-idea-body strong {
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   color: var(--a63-text-primary);
 }
 

@@ -9,8 +9,10 @@ import {
   hasOwnRules,
   isGeneratedText,
   motionLiterals,
+  recipeWeightLiterals,
   stripJsComments,
   tokenDefinitions,
+  weightLiterals,
 } from './single-source.mjs'
 
 const matches = found => found.map(({ match }) => match)
@@ -220,4 +222,43 @@ test('an inline style is a look only where it gives a design property a literal'
     inlineLooks(source).map(f => f.match),
     ['padding: 8', 'color: red', 'borderRadius: 6px']
   )
+})
+
+test('a weight written as a number in a stylesheet stays thin in the pixel font', () => {
+  const css = `/* font-weight: 700 is only a comment */
+.a63-Label { font-weight: 500; color: var(--a63-text-primary); }
+@media (width > 40rem) { .a63-Label > b { color: inherit; font-weight: bold } }
+.a63-Value { font-weight: var(--font-weight-medium); --x-font-weight: 500; }
+@font-face { font-family: Doto; font-weight: 100 900; }`
+  const found = weightLiterals(css)
+  assert.deepEqual(matches(found), ['font-weight: 500', 'font-weight: bold'])
+  assert.deepEqual(
+    found.map(({ line }) => line),
+    [2, 3]
+  )
+})
+
+test('a rule with a typeface no preference changes may fix its weight', () => {
+  assert.deepEqual(
+    weightLiterals('.a { font-weight: 400; font-family: var(--font-family-mono); }'),
+    []
+  )
+  assert.deepEqual(
+    matches(weightLiterals('.a { font-family: var(--a63-font-app); font-weight: 400; }')),
+    ['font-weight: 400']
+  )
+})
+
+test('a recipe takes its weights from the tokens', () => {
+  const recipe = JSON.stringify({
+    rules: [
+      { part: 'title', properties: { 'font-weight': 500 } },
+      { part: 'value', properties: { 'font-weight': { var: '--font-weight-medium' } } },
+      {
+        part: 'code',
+        properties: { 'font-weight': 400, 'font-family': { var: '--font-family-mono' } },
+      },
+    ],
+  })
+  assert.deepEqual(matches(recipeWeightLiterals(recipe)), ['title font-weight: 500'])
 })

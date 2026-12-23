@@ -38,7 +38,9 @@
         "max-inline-size": {
           "var": "--container-3xl"
         },
-        "font-weight": 600,
+        "font-weight": {
+          "var": "--font-weight-semibold"
+        },
         "font-size": {
           "var": "--typography-5xl-font-size"
         },
@@ -120,7 +122,9 @@
         "max-inline-size": {
           "var": "--container-2xl"
         },
-        "font-weight": 600,
+        "font-weight": {
+          "var": "--font-weight-semibold"
+        },
         "font-size": {
           "var": "--typography-3xl-font-size"
         },
@@ -186,7 +190,9 @@
         "max-inline-size": {
           "var": "--container-2xl"
         },
-        "font-weight": 600,
+        "font-weight": {
+          "var": "--font-weight-semibold"
+        },
         "font-size": {
           "var": "--typography-2xl-font-size"
         },

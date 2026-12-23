@@ -16,6 +16,22 @@ function number(value, unit, where) {
   throw new Error(`${widgetRampsSource}: ${where} is not a ${unit ?? 'number'}`)
 }
 
+/** A role's weight: the token the styles read, and its value in the default typeface. */
+const WEIGHTS = {
+  '--font-weight-normal': 400,
+  '--font-weight-medium': 500,
+  '--font-weight-semibold': 600,
+  '--font-weight-bold': 700,
+}
+function weight(value, where) {
+  const weightVar = value?.var
+  if (!(weightVar in WEIGHTS))
+    throw new Error(
+      `${widgetRampsSource}: ${where} is not one of ${Object.keys(WEIGHTS).join(', ')}`
+    )
+  return { weight: WEIGHTS[weightVar], weightVar }
+}
+
 /** The type ramp by role and the body inset and gap by footprint, from the recipe's rules. */
 export function widgetRamps(recipe) {
   const type = {}
@@ -37,7 +53,7 @@ export function widgetRamps(recipe) {
         designPx: steps.every(step => step === steps[0])
           ? steps[0]
           : Object.fromEntries(SIZES.map((size, index) => [size, steps[index]])),
-        weight: number(props['font-weight'], undefined, `${at} font-weight`),
+        ...weight(props['font-weight'], `${at} font-weight`),
         ...(props['letter-spacing']
           ? { trackingEm: number(props['letter-spacing'], 'em', `${at} letter-spacing`) }
           : {}),
@@ -66,8 +82,8 @@ export function renderWidgetRamps(recipe, banner) {
   return `${banner}
 
 /**
- * The widget type ramp: each role's design-px (one value, or one per footprint), weight, tracking,
- * case, unitless leading and floor in CSS px. widget-units.css prints the same values as classes.
+ * The widget type ramp: each role's design-px (one value, or one per footprint), weight (its
+ * default value and the token that follows the app font), tracking, case, unitless leading and floor in CSS px. widget-units.css prints the same values as classes.
  */
 export const WIDGET_TYPE_RAMP_VALUES = ${literal(type)} as const
 

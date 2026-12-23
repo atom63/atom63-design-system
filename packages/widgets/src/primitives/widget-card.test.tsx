@@ -125,7 +125,7 @@ describe('WidgetCard', () => {
     expect(title).toHaveClass('a63-WidgetType', 'a63-WidgetType-chrome')
     expect(declarations(':where(.a63-WidgetType).a63-WidgetType-chrome')).toMatchObject({
       '--widget-type-floor': '10px',
-      'font-weight': '500',
+      'font-weight': 'var(--font-weight-medium)',
       'letter-spacing': '0.025em',
       'text-transform': 'uppercase',
     })

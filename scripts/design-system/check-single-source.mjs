@@ -1,7 +1,7 @@
 /**
  * The single-source gate: every design value comes from packages/design (ADR 0010). See
- * lib/single-source.mjs for the six rules (`token-definition`, `hand-written-stylesheet`,
- * `effect-literal`, `motion-literal`, and `utility-look` and `inline-look`: a look a component
+ * lib/single-source.mjs for the seven rules (`token-definition`, `hand-written-stylesheet`,
+ * `effect-literal`, `weight-literal`, `motion-literal`, and `utility-look` and `inline-look`: a look a component
  * module writes as Tailwind utilities or as a literal in an inline style, so no renderer but the
  * web can draw it).
  *
@@ -31,8 +31,10 @@ import {
   inlineLooks,
   isGeneratedText,
   motionLiterals,
+  recipeWeightLiterals,
   tokenDefinitions,
   utilityLooks,
+  weightLiterals,
 } from './lib/single-source.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
@@ -79,6 +81,10 @@ const under = (file, roots) => roots.some(prefix => file.startsWith(prefix))
 
 const violations = []
 for (const file of tracked) {
+  if (/^packages\/design\/components\/[^/]+\/recipe\.json$/.test(file)) {
+    for (const found of recipeWeightLiterals(read(file))) violations.push({ file, ...found })
+    continue
+  }
   if (isTest(file) || tokenCopies.has(file)) continue
   const css = file.endsWith('.css')
   const ts = /\.(ts|tsx)$/.test(file)
@@ -89,7 +95,9 @@ for (const file of tracked) {
   if (isGeneratedText(text)) continue
   if (css) {
     for (const found of tokenDefinitions(text)) violations.push({ file, ...found })
-    if (inComponents) for (const found of effectLiterals(text)) violations.push({ file, ...found })
+    if (inComponents)
+      for (const found of [...effectLiterals(text), ...weightLiterals(text)])
+        violations.push({ file, ...found })
     const recipeBacked = existsSync(path.join(root, file.replace(/\.css$/, '.binding.json')))
     if (inComponents && !file.endsWith('.native.css') && !recipeBacked && hasOwnRules(text))
       violations.push({ file, rule: 'hand-written-stylesheet', match: 'stylesheet', line: 1 })
@@ -133,6 +141,8 @@ const HINTS = {
     'write the look as packages/design/components/<name>/recipe.json with a <name>.binding.json and <name>.native.css (`pnpm ds:new` scaffolds them), then `pnpm generate:design`',
   'effect-literal':
     'read the filter from a token (--a63-scrim-backdrop, --a63-glass-backdrop, --a63-on-media-shadow, the --blur-* scale); a missing value goes into packages/design/tokens',
+  'weight-literal':
+    'read --font-weight-normal, -medium, -semibold or -bold, so the text keeps its weight in every app font; a rule that sets --font-family-mono or --font-family-serif itself may fix its weight',
   'utility-look':
     "draw the look from the component's recipe (a part rule in packages/design/components/<name>/recipe.json, or the class of a component that already draws it) instead of Tailwind utilities in the component; layout keywords (flex, w-full, inset-0) are fine",
   'inline-look':

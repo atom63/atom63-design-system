@@ -228,7 +228,7 @@
 /* The title: semibold at the xl type step on one line height, in primary text. */
 .a63-AlertDialog-popup .a63-AlertDialog-title {
   font-size: var(--typography-xl-font-size);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   line-height: 1;
   color: var(--a63-text-primary);
 }

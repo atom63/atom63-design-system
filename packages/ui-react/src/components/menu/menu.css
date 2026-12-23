@@ -269,7 +269,7 @@
   padding-inline: var(--a63-menu-item-padding-inline, 0.5rem);
   color: var(--a63-menu-label-foreground, var(--a63-text-secondary));
   font-size: var(--a63-control-font-size-xs);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   text-transform: uppercase;
   letter-spacing: 0;
   line-height: 1;

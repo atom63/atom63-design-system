@@ -46,7 +46,9 @@ yet wired — none today.
 **Font** sets the family and the weights. `UIProvider` applies both; an app without it sets
 `font-family: var(--a63-font-app)` and `font-weight: var(--font-weight-normal)` on its root. Controls
 follow through `--a63-control-font-family`, unless the theme sets `--a63-control-font-face` (Terminal's
-mono). `pixel` raises normal to 800 and the heavier steps to 900.
+mono). `pixel` raises normal to 800 and the heavier steps to 900. A component
+reads `--font-weight-*` and never writes a weight as a number, or its text stays thin in `pixel`;
+`check:single-source` holds that (`weight-literal`).
 
 **Surface tint** is a *scalar* (0–100%), not a discrete attribute: it bends the
 neutrals toward the brand hue. Rather than mixing all 24 raw ramp stops (as a

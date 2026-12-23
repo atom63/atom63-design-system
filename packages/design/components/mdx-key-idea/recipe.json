@@ -134,7 +134,9 @@
       "part": "body-strong",
       "when": {},
       "properties": {
-        "font-weight": 600,
+        "font-weight": {
+          "var": "--font-weight-semibold"
+        },
         "color": {
           "var": "--a63-text-primary"
         }

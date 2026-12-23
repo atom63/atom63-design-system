@@ -75,7 +75,9 @@
         "font-size": {
           "var": "--typography-2xs-font-size"
         },
-        "font-weight": 600
+        "font-weight": {
+          "var": "--font-weight-semibold"
+        }
       }
     },
     {

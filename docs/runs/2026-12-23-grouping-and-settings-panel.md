@@ -17,6 +17,9 @@ ours in atom63/atom63-vite#678 and asked whether the craft harness has a problem
   two are now in order, and `contrast.browser.test.ts` holds primary, secondary and tertiary to it in every theme.
 - Font axis: OS63's Retro uses the `pixel` font, and its help text was almost invisible. `pixel` now raises the weights
   (800, then 900), the text roles read the weight tokens, and controls and `UIProvider` follow the axis.
+- The font axis missed about 70 weights written as numbers in recipes (section titles, option labels, values, dialog
+  titles, table headers, prose headings, the widget type ramp), so they stayed at 500 or 600 in `pixel`. All read
+  `--font-weight-*` now, and `check:single-source` fails on a new one (`weight-literal`).
 - atom63-vite gets `@atom63/cli` and a rule to start UI from `atom63 build`.
 
 ## Gotchas worth keeping
@@ -29,6 +32,9 @@ ours in atom63/atom63-vite#678 and asked whether the craft harness has a problem
 - The `Panel` story shipped in #958 with 22px cards in a 14px panel, and nobody saw it: a screenshot reviewed for one
   fault hides the next. `nested-radius` would have failed it.
 - A contrast ratio says nothing about stroke width: Doto at 400 passed every contrast test and could not be read.
+- Look at a token change in an app's own screen, not only in the story it was made for: the settings story had no
+  literal weight, so the Preferences panel kept the fault for a release.
+- Doto's 800, 850 and 900 look nearly the same at 13px. In `pixel`, ink and size set the hierarchy, not weight.
 - A new value on `[data-a63-font]` must be recomputed in nested scopes. `scope.property.browser.test.ts` found three
   cases a hand check missed (a nested theme, a nested font, a font inside iOS).
 - `one-boundary` and `nested-outline` only see surfaces, so a panel drawn as a bordered `div` escapes them.

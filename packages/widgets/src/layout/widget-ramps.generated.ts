@@ -3,13 +3,14 @@
 // `pnpm check:generated` fails when this file differs from its source.
 
 /**
- * The widget type ramp: each role's design-px (one value, or one per footprint), weight, tracking,
- * case, unitless leading and floor in CSS px. widget-units.css prints the same values as classes.
+ * The widget type ramp: each role's design-px (one value, or one per footprint), weight (its
+ * default value and the token that follows the app font), tracking, case, unitless leading and floor in CSS px. widget-units.css prints the same values as classes.
  */
 export const WIDGET_TYPE_RAMP_VALUES = {
   chrome: {
     designPx: 14,
     weight: 500,
+    weightVar: '--font-weight-medium',
     trackingEm: 0.025,
     transform: 'uppercase',
     leading: 1,
@@ -18,12 +19,14 @@ export const WIDGET_TYPE_RAMP_VALUES = {
   label: {
     designPx: 15,
     weight: 500,
+    weightVar: '--font-weight-medium',
     leading: 1.5,
     floorPx: 11,
   },
   body: {
     designPx: 17,
     weight: 400,
+    weightVar: '--font-weight-normal',
     leading: 1.5,
     floorPx: 12,
   },
@@ -34,6 +37,7 @@ export const WIDGET_TYPE_RAMP_VALUES = {
       large: 22,
     },
     weight: 600,
+    weightVar: '--font-weight-semibold',
     leading: 1.5,
     floorPx: 12,
   },
@@ -44,6 +48,7 @@ export const WIDGET_TYPE_RAMP_VALUES = {
       large: 24,
     },
     weight: 600,
+    weightVar: '--font-weight-semibold',
     leading: 1.5,
     floorPx: 12,
   },
@@ -54,6 +59,7 @@ export const WIDGET_TYPE_RAMP_VALUES = {
       large: 32,
     },
     weight: 600,
+    weightVar: '--font-weight-semibold',
     leading: 1.18,
     floorPx: 12,
   },
@@ -64,6 +70,7 @@ export const WIDGET_TYPE_RAMP_VALUES = {
       large: 26,
     },
     weight: 600,
+    weightVar: '--font-weight-semibold',
     leading: 1.5,
     floorPx: 12,
   },
@@ -74,6 +81,7 @@ export const WIDGET_TYPE_RAMP_VALUES = {
       large: 64,
     },
     weight: 600,
+    weightVar: '--font-weight-semibold',
     leading: 1,
     floorPx: 0,
   },
@@ -84,6 +92,7 @@ export const WIDGET_TYPE_RAMP_VALUES = {
       large: 52,
     },
     weight: 600,
+    weightVar: '--font-weight-semibold',
     leading: 1,
     floorPx: 0,
   },
