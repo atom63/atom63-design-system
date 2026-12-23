@@ -88,15 +88,15 @@
           },
           "md": {
             "$type": "dimension",
-            "$value": "{a63.space.3}"
+            "$value": "{a63.space.2_5}"
           },
           "lg": {
             "$type": "dimension",
-            "$value": "{a63.space.3_5}"
+            "$value": "{a63.space.3}"
           },
           "xl": {
             "$type": "dimension",
-            "$value": "{a63.space.4}"
+            "$value": "{a63.space.3_5}"
           }
         }
       },
@@ -142,15 +142,15 @@
           },
           "md": {
             "$type": "dimension",
-            "$value": "{typography.sm.font.size}"
+            "$value": "{typography.md.font.size}"
           },
           "lg": {
             "$type": "dimension",
-            "$value": "{typography.base.font.size}"
+            "$value": "{typography.md.font.size}"
           },
           "xl": {
             "$type": "dimension",
-            "$value": "{typography.lg.font.size}"
+            "$value": "{typography.base.font.size}"
           }
         }
       },
@@ -242,7 +242,7 @@
       },
       "gap": {
         "$type": "dimension",
-        "$value": "{a63.space.2}"
+        "$value": "{a63.space.1_5}"
       },
       "radius": {
         "$type": "dimension",

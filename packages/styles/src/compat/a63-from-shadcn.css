@@ -40,6 +40,10 @@
   --a63-action-danger: var(--destructive);
   --a63-action-danger-foreground: var(--destructive-foreground, white);
   --a63-action-danger-hover: color-mix(in oklch, var(--destructive) 90%, transparent);
+  --a63-action-destructive: color-mix(in oklab, var(--destructive) 10%, transparent);
+  --a63-action-destructive-hover: color-mix(in oklab, var(--destructive) 20%, transparent);
+  --a63-action-destructive-foreground: var(--a63-action-danger-subtle-foreground);
+  --a63-action-destructive-border: transparent;
   --a63-action-neutral: var(--foreground);
   --a63-action-neutral-foreground: var(--background);
   --a63-status-info: var(--info, oklch(0.6 0.14 250));

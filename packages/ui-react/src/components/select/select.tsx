@@ -8,7 +8,7 @@ import {
   selectContract,
 } from '@atom63/ui-foundation'
 import { Select as SelectPrimitive } from '@base-ui/react/select'
-import { Check, ChevronDown, ChevronUp, ChevronsUpDown } from 'lucide-react'
+import { Check, ChevronDown, ChevronUp } from 'lucide-react'
 import type * as React from 'react'
 
 import { cn } from '../../lib/cn'
@@ -35,7 +35,7 @@ export type SelectTriggerProps = SelectPrimitive.Trigger.Props & {
   /** Draws the danger edge and sets `aria-invalid`, as `Input`'s `invalid` does.
    *  `aria-invalid` on its own draws the same state. */
   invalid?: boolean
-  /** Replaces the open indicator (lucide ChevronsUpDown by default). */
+  /** Replaces the open indicator (lucide ChevronDown by default). */
   icon?: React.ReactNode
   /**
    * `ghost` draws no box at rest and a ghost button's fill on hover, for a trigger that stands
@@ -109,7 +109,7 @@ export function SelectTrigger({
     >
       {children}
       <SelectPrimitive.Icon className="a63-Select-icon" data-slot="select-icon">
-        {icon ?? <ChevronsUpDown aria-hidden="true" />}
+        {icon ?? <ChevronDown aria-hidden="true" />}
       </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
   )

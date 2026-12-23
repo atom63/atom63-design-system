@@ -5,20 +5,20 @@
   "axes": ["size"],
   "rules": [
     {
-      "description": "The md cap: 22px tall and at least as wide, a small corner (the control radius reads too round on a small cap), the muted fill, the subtle edge, the marker bevel, secondary text at the xs control size, medium weight.",
+      "description": "The md cap: 20px tall and at least as wide, a small corner (the control radius reads too round on a small cap), one boundary (the muted fill), the marker bevel, secondary text at the xs control size, medium weight.",
       "when": {},
       "properties": {
         "gap": {
           "var": "--a63-space-1"
         },
         "height": {
-          "dim": [1.375, "rem"]
+          "dim": [1.25, "rem"]
         },
         "min-width": {
-          "dim": [1.375, "rem"]
+          "dim": [1.25, "rem"]
         },
         "padding-inline": {
-          "var": "--a63-space-1_5"
+          "var": "--a63-space-1"
         },
         "border-width": {
           "var": "--a63-control-border-width"
@@ -27,7 +27,7 @@
           "keyword": "solid"
         },
         "border-color": {
-          "var": "--a63-border-subtle"
+          "keyword": "transparent"
         },
         "border-radius": {
           "var": "--radius-sm"

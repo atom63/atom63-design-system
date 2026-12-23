@@ -444,7 +444,7 @@
 .a63-Button[data-variant='secondary'] {
   --button-background: var(--a63-control-well-background);
   --button-border-color: transparent;
-  --button-foreground: var(--a63-text-secondary);
+  --button-foreground: var(--a63-text-primary);
   --button-state-hover-background: color-mix(
     in oklch,
     var(--a63-control-well-background) var(--a63-mix-state-fade),
@@ -468,11 +468,11 @@
 }
 
 .a63-Button[data-variant='destructive'] {
-  --button-background: var(--a63-action-danger);
-  --button-border-color: var(--button-background);
-  --button-foreground: var(--a63-action-danger-foreground);
-  --button-state-hover-background: var(--a63-action-danger-hover);
-  --button-state-hover-border-color: var(--button-state-hover-background);
+  --button-background: var(--a63-action-destructive);
+  --button-border-color: var(--a63-action-destructive-border);
+  --button-foreground: var(--a63-action-destructive-foreground);
+  --button-state-hover-background: var(--a63-action-destructive-hover);
+  --button-state-hover-border-color: var(--a63-action-destructive-border);
 }
 
 .a63-Button[data-variant='destructive-outline'] {
@@ -649,6 +649,10 @@
   );
   --button-padding-inline: var(--a63-control-padding-inline-xs);
   --button-icon-size: var(--a63-control-icon-size-xs);
+  /* Tighter icon↔label than md: a small button keeps its icon and label as one mark. */
+  --button-gap: var(--a63-space-1);
+  /* Four fifths of the control radius, so a short button does not read as a pill. */
+  --button-radius: calc(var(--a63-control-radius) * 0.8);
   font-size: var(--a63-control-font-size-xs);
   line-height: var(--typography-xs-line-height);
 }
@@ -662,8 +666,10 @@
   );
   --button-padding-inline: var(--a63-control-padding-inline-sm);
   --button-icon-size: var(--a63-control-icon-size-sm);
-  /* Tighter icon↔label than md — sm toolbars read loose at space-2. */
-  --button-gap: var(--a63-space-1_5);
+  /* Tighter icon↔label than md: a small button keeps its icon and label as one mark. */
+  --button-gap: var(--a63-space-1);
+  /* Four fifths of the control radius, so a short button does not read as a pill. */
+  --button-radius: calc(var(--a63-control-radius) * 0.8);
   font-size: var(--a63-control-font-size-sm);
   line-height: var(--typography-xs-line-height);
 }

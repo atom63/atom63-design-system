@@ -1226,11 +1226,15 @@ export interface CardContract {
     // (undocumented)
     contentPaddings: readonly CardContentPadding[];
     // (undocumented)
+    defaultFooterVariant: CardFooterVariant;
+    // (undocumented)
     defaultLabelTone: CardLabelTone;
     // (undocumented)
     defaultTitleSize: CardTitleSize;
     // (undocumented)
     defaultVariant: CardVariant;
+    // (undocumented)
+    footerVariants: readonly CardFooterVariant[];
     // (undocumented)
     labelTones: readonly CardLabelTone[];
     // (undocumented)
@@ -1254,6 +1258,7 @@ export const cardContract: {
     defaultVariant: "default";
     defaultLabelTone: "neutral";
     defaultTitleSize: "md";
+    defaultFooterVariant: "default";
     variants: readonly ["default", "filled", "elevated", "ghost", "interactive", "overlay"];
     paddings: readonly ["none", "sm", "md", "lg"];
     contentPaddings: readonly ["none", "xs", "sm", "md", "lg"];
@@ -1263,7 +1268,14 @@ export const cardContract: {
     slots: readonly ["card", "card-header", "card-label", "card-media", "card-media-overlay", "card-media-overlay-image", "card-media-overlay-scrim", "card-media-overlay-top-end", "card-media-overlay-top-right", "card-media-overlay-bottom", "card-media-overlay-icon-button", "card-content", "card-title", "card-description", "card-tags", "card-footer", "card-action", "card-cursor-label"];
     states: readonly ["rest", "hover", "pressed", "focus-visible", "interactive", "cursor-active"];
     visualArchetypes: readonly ["surface"];
+    footerVariants: readonly ["default", "bare"];
 };
+
+// @public (undocumented)
+export type CardFooterVariant = (typeof cardFooterVariants)[number];
+
+// @public (undocumented)
+export const cardFooterVariants: readonly ["default", "bare"];
 
 // @public (undocumented)
 export type CardLabelTone = (typeof cardLabelTones)[number];
@@ -8678,26 +8690,26 @@ export const themeLevers: readonly [{
 export const themeRegistry: readonly [{
     readonly id: "modern";
     readonly name: "Modern";
-    readonly summary: "The default and identity theme: a light tactile highlight on filled controls.";
+    readonly summary: "The default theme, on shadcn/ui's default look: a white page, neutral greys, hairline edges and flat controls.";
     readonly default: true;
-    readonly modeSplit: false;
-    readonly defining: readonly ["depth"];
+    readonly modeSplit: true;
+    readonly defining: readonly ["paint", "edge"];
     readonly levers: readonly [{
-        readonly lever: "depth";
-        readonly note: "A hairline white top highlight and a faint drop tinted by each control's own fill; pressing flattens it.";
-        readonly tokens: 6;
-    }, {
         readonly lever: "paint";
-        readonly note: "Segmented controls sit on the muted surface, the selected segment on the overlay fill.";
-        readonly tokens: 6;
+        readonly note: "A white page and panels with near-black ink; dark mode sits panels one step above a near-black page.";
+        readonly tokens: 15;
+    }, {
+        readonly lever: "edge";
+        readonly note: "One light hairline draws each surface; the segmented track has none.";
+        readonly tokens: 8;
+    }, {
+        readonly lever: "depth";
+        readonly note: "Controls, fields and cards are flat; only floating surfaces cast a short, soft drop.";
+        readonly tokens: 11;
     }, {
         readonly lever: "material";
         readonly note: "Segments carry no gloss, and widget rims are drawn in the subtle border colour.";
         readonly tokens: 3;
-    }, {
-        readonly lever: "edge";
-        readonly note: "The segmented track keeps a subtle border.";
-        readonly tokens: 1;
     }];
 }, {
     readonly id: "aqua";

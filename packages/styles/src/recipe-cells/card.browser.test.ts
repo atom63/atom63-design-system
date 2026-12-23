@@ -30,6 +30,7 @@ async function draw(id: string): Promise<Drawn> {
     footerPadding,
     labelTone,
     titleSize,
+    footerVariant,
     stateText,
   ] = id.split('/')
   const states = stateText.split('+')
@@ -61,6 +62,7 @@ async function draw(id: string): Promise<Drawn> {
   content.append(title, description, tags)
   const footer = element('div', 'a63-Card-footer')
   footer.dataset.padding = footerPadding
+  footer.dataset.variant = footerVariant
   const cursorLabel = element('span', 'a63-Card-cursor-label')
   const cursorGlyph = glyph()
   cursorLabel.append(cursorGlyph, 'Open')

@@ -9,7 +9,7 @@
       "when": {},
       "slots": {
         "size": {
-          "dim": [1.125, "rem"]
+          "dim": [1, "rem"]
         },
         "dot-size": {
           "dim": [0.5, "rem"]

@@ -9,7 +9,7 @@
     "--a63-space-3": "12px",
     "--a63-space-4": "16px",
     "--a63-space-unit": "4px",
-    "--a63-surface-overlay": ["oklch(0.9911 0 none)","oklch(0.285 0 none)","oklch(0.9911 0 none)","oklch(0.285 0 none)","oklch(0.9911 0 none)","oklch(0.285 0 none)","oklch(0.9911 0 none)","oklch(0.285 0 none)","oklch(0.9911 0 none)","oklch(0.285 0 none)"],
+    "--a63-surface-overlay": ["oklch(0.9911 0 none)","oklch(0.285 0 none)","oklch(0.9911 0 none)","oklch(0.285 0 none)","oklch(1 0 none)","oklch(0.2045 0 none)","oklch(0.9911 0 none)","oklch(0.285 0 none)","oklch(0.9911 0 none)","oklch(0.285 0 none)"],
     "--radius-lg": "10px"
   },
   "base": "rest",
@@ -32,7 +32,7 @@
         "slot:config-radius": "10px"
       },
       "config-sheet": {
-        "property:background-color": ["oklch(0.9911 0 none)","oklch(0.285 0 none)","oklch(0.9911 0 none)","oklch(0.285 0 none)","oklch(0.9911 0 none)","oklch(0.285 0 none)","oklch(0.9911 0 none)","oklch(0.285 0 none)","oklch(0.9911 0 none)","oklch(0.285 0 none)"],
+        "property:background-color": ["oklch(0.9911 0 none)","oklch(0.285 0 none)","oklch(0.9911 0 none)","oklch(0.285 0 none)","oklch(1 0 none)","oklch(0.2045 0 none)","oklch(0.9911 0 none)","oklch(0.285 0 none)","oklch(0.9911 0 none)","oklch(0.285 0 none)"],
         "property:background-image": "none",
         "property:border-radius": "0",
         "property:box-shadow": "none",

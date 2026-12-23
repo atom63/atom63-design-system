@@ -46,6 +46,7 @@ export const cardStates = [
   'cursor-active',
 ] as const
 export const cardVisualArchetypes = ['surface'] as const satisfies readonly VisualArchetypeId[]
+export const cardFooterVariants = ['default', 'bare'] as const
 
 export type CardVariant = (typeof cardVariants)[number]
 export type CardPadding = (typeof cardPaddings)[number]
@@ -56,11 +57,13 @@ export type CardTitleSize = (typeof cardTitleSizes)[number]
 export type CardSlot = (typeof cardSlots)[number]
 export type CardState = (typeof cardStates)[number]
 export type CardVisualArchetype = (typeof cardVisualArchetypes)[number]
+export type CardFooterVariant = (typeof cardFooterVariants)[number]
 
 export interface CardContract {
   defaultVariant: CardVariant
   defaultLabelTone: CardLabelTone
   defaultTitleSize: CardTitleSize
+  defaultFooterVariant: CardFooterVariant
   variants: readonly CardVariant[]
   paddings: readonly CardPadding[]
   contentPaddings: readonly CardContentPadding[]
@@ -70,12 +73,14 @@ export interface CardContract {
   slots: readonly CardSlot[]
   states: readonly CardState[]
   visualArchetypes: readonly CardVisualArchetype[]
+  footerVariants: readonly CardFooterVariant[]
 }
 
 export const cardContract = {
   defaultVariant: 'default',
   defaultLabelTone: 'neutral',
   defaultTitleSize: 'md',
+  defaultFooterVariant: 'default',
   variants: cardVariants,
   paddings: cardPaddings,
   contentPaddings: cardContentPaddings,
@@ -85,4 +90,5 @@ export const cardContract = {
   slots: cardSlots,
   states: cardStates,
   visualArchetypes: cardVisualArchetypes,
+  footerVariants: cardFooterVariants,
 } satisfies CardContract

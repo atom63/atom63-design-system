@@ -39,6 +39,7 @@ import { ButtonSize } from '@atom63/ui-foundation';
 import { ButtonTone } from '@atom63/ui-foundation';
 import { ButtonVariant } from '@atom63/ui-foundation';
 import { CardContentPadding } from '@atom63/ui-foundation';
+import { CardFooterVariant } from '@atom63/ui-foundation';
 import { CardLabelTone } from '@atom63/ui-foundation';
 import { CardLineClamp } from '@atom63/ui-foundation';
 import { CardPadding } from '@atom63/ui-foundation';
@@ -684,6 +685,7 @@ export function CardFooter(input: CardFooterProps): React$1.ReactElement;
 // @public (undocumented)
 export type CardFooterProps = useRender.ComponentProps<'div'> & {
     padding?: CardResponsivePadding;
+    variant?: CardFooterVariant;
 };
 
 // @public

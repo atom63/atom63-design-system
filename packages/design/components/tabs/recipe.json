@@ -65,7 +65,7 @@
           ]
         },
         "inset": {
-          "var": "--a63-space-0_5"
+          "dim": [3, "px"]
         },
         "radius": {
           "var": "--a63-control-radius"
@@ -92,7 +92,7 @@
           ]
         },
         "item-padding": {
-          "var": "--a63-control-padding-inline-md"
+          "var": "--a63-control-padding-inline-xs"
         },
         "font-size": {
           "var": "--a63-control-font-size-md"
@@ -241,7 +241,7 @@
       }
     },
     {
-      "description": "variant=\"default\": the plate, the overlay surface with the control shadow, its corners inside the inset.",
+      "description": "variant=\"default\": the plate, the theme's plate fill and shadow (the overlay surface and the control shadow by default), its corners inside the inset.",
       "part": "indicator",
       "when": {
         "variant": "default"
@@ -251,10 +251,16 @@
           "ref": "tabs.active-radius"
         },
         "background-color": {
-          "var": "--a63-surface-overlay"
+          "var": "--a63-segment-plate-background",
+          "fallback": {
+            "var": "--a63-surface-overlay"
+          }
         },
         "box-shadow": {
-          "var": "--a63-control-shadow"
+          "var": "--a63-segment-plate-shadow",
+          "fallback": {
+            "var": "--a63-control-shadow"
+          }
         }
       }
     },
@@ -299,7 +305,7 @@
       }
     },
     {
-      "description": "variant=\"underline\": the bar, round-ended, in the primary action colour.",
+      "description": "variant=\"underline\": the bar, round-ended, in the neutral action's fill: a selection is neutral.",
       "part": "indicator",
       "when": {
         "variant": "underline"
@@ -309,7 +315,7 @@
           "var": "--radius-full"
         },
         "background-color": {
-          "var": "--a63-action-primary"
+          "var": "--a63-action-neutral"
         }
       }
     },
@@ -388,7 +394,7 @@
           "dim": [2, "px"]
         },
         "item-padding": {
-          "var": "--a63-control-padding-inline-sm"
+          "var": "--a63-control-padding-inline-xs"
         },
         "font-size": {
           "var": "--a63-control-font-size-xs"
@@ -433,7 +439,7 @@
           "dim": [2, "px"]
         },
         "item-padding": {
-          "var": "--a63-control-padding-inline-sm"
+          "var": "--a63-control-padding-inline-xs"
         },
         "font-size": {
           "var": "--a63-control-font-size-sm"
@@ -481,7 +487,7 @@
           "dim": [4, "px"]
         },
         "item-padding": {
-          "var": "--a63-control-padding-inline-lg"
+          "var": "--a63-control-padding-inline-xs"
         },
         "font-size": {
           "var": "--a63-control-font-size-lg"
@@ -539,7 +545,7 @@
           ]
         },
         "item-padding": {
-          "var": "--a63-control-padding-inline-sm"
+          "var": "--a63-control-padding-inline-xs"
         },
         "font-size": {
           "var": "--a63-control-font-size-xs"
@@ -582,7 +588,7 @@
           ]
         },
         "item-padding": {
-          "var": "--a63-control-padding-inline-sm"
+          "var": "--a63-control-padding-inline-xs"
         },
         "font-size": {
           "var": "--a63-control-font-size-sm"
@@ -628,7 +634,7 @@
           ]
         },
         "item-padding": {
-          "var": "--a63-control-padding-inline-lg"
+          "var": "--a63-control-padding-inline-xs"
         },
         "font-size": {
           "var": "--a63-control-font-size-lg"

@@ -350,8 +350,8 @@ const CAUSES: Cause[] = [
     worst: '0.00 at modern/dark brand=rose surface=sand tint=57%',
     pairs: {
       'state menu highlight on the menu popup: ΔL < 0.015': {
-        contexts: 862,
-        fingerprint: 'f57c6cc7',
+        contexts: 431,
+        fingerprint: 'f984b902',
         worst: 0,
       },
     },
@@ -367,8 +367,8 @@ const CAUSES: Cause[] = [
         worst: 2.95,
       },
       '--a63-border-danger on --a63-surface-control-hover over --a63-surface-panel < 3:1': {
-        contexts: 4,
-        fingerprint: 'a5c41acd',
+        contexts: 3,
+        fingerprint: '8b733f87',
         worst: 2.98,
       },
     },
@@ -378,18 +378,18 @@ const CAUSES: Cause[] = [
     worst: '4.47 at modern/light brand=rose surface=- tint=99%',
     pairs: {
       '--a63-text-danger on --a63-surface-muted < 4.5:1': {
-        contexts: 132,
-        fingerprint: 'e79c644d',
+        contexts: 127,
+        fingerprint: '8c672e8f',
         worst: 4.47,
       },
       '--a63-text-danger on --a63-surface-recessed < 4.5:1': {
-        contexts: 132,
-        fingerprint: 'e79c644d',
+        contexts: 127,
+        fingerprint: '8c672e8f',
         worst: 4.47,
       },
       '--a63-text-danger on --a63-surface-sidebar < 4.5:1': {
-        contexts: 132,
-        fingerprint: 'e79c644d',
+        contexts: 127,
+        fingerprint: '8c672e8f',
         worst: 4.47,
       },
     },
@@ -399,18 +399,18 @@ const CAUSES: Cause[] = [
     worst: '4.26 at modern/light brand=auto(h120 s0.9) surface=- tint=100%',
     pairs: {
       '--a63-text-accent on --a63-surface-muted < 4.5:1': {
-        contexts: 1016,
-        fingerprint: 'e3c23af5',
+        contexts: 950,
+        fingerprint: '47f07985',
         worst: 4.26,
       },
       '--a63-text-accent on --a63-surface-recessed < 4.5:1': {
-        contexts: 1016,
-        fingerprint: 'e3c23af5',
+        contexts: 950,
+        fingerprint: '47f07985',
         worst: 4.26,
       },
       '--a63-text-accent on --a63-surface-sidebar < 4.5:1': {
-        contexts: 1016,
-        fingerprint: 'e3c23af5',
+        contexts: 950,
+        fingerprint: '47f07985',
         worst: 4.26,
       },
     },
@@ -420,11 +420,11 @@ const CAUSES: Cause[] = [
     worst: '4.29 at modern/light brand=rose surface=- tint=98%',
     pairs: {
       '--a63-category-fuchsia-subtle-foreground on --a63-category-fuchsia-subtle over --a63-surface-page < 4.5:1':
-        { contexts: 766, fingerprint: '6b7f16f9', worst: 4.41 },
+        { contexts: 725, fingerprint: '29e74d6b', worst: 4.41 },
       '--a63-category-red-subtle-foreground on --a63-category-red-subtle over --a63-surface-page < 4.5:1':
-        { contexts: 516, fingerprint: '4a7a29ad', worst: 4.45 },
+        { contexts: 502, fingerprint: 'cbb92635', worst: 4.45 },
       '--a63-category-sky-subtle-foreground on --a63-category-sky-subtle over --a63-surface-page < 4.5:1':
-        { contexts: 2126, fingerprint: '96e3df59', worst: 4.29 },
+        { contexts: 1874, fingerprint: '19419a59', worst: 4.29 },
     },
   },
   {
@@ -432,13 +432,13 @@ const CAUSES: Cause[] = [
     worst: '4.08 at aqua/light brand=auto(h120 s0.9) surface=sage tint=0%',
     pairs: {
       '--a63-selected-accent-foreground on --a63-selected-accent-background over --a63-surface-page < 4.5:1':
-        { contexts: 3229, fingerprint: '9f2ac87d', worst: 4.08 },
+        { contexts: 2981, fingerprint: '1899bc8d', worst: 4.08 },
       '--a63-selected-accent-foreground on --a63-selected-accent-background over --a63-surface-panel < 4.5:1':
-        { contexts: 1471, fingerprint: 'efd84a59', worst: 4.24 },
+        { contexts: 1370, fingerprint: '7c5f69a3', worst: 4.24 },
       'var(--a63-selected-accent-foreground) on var(--a63-selected-accent-background) over --a63-surface-page < 4.5:1':
-        { contexts: 3229, fingerprint: '9f2ac87d', worst: 4.08 },
+        { contexts: 2981, fingerprint: '1899bc8d', worst: 4.08 },
       'var(--a63-selected-accent-foreground) on var(--a63-selected-accent-background) over --a63-surface-panel < 4.5:1':
-        { contexts: 1471, fingerprint: 'efd84a59', worst: 4.24 },
+        { contexts: 1370, fingerprint: '7c5f69a3', worst: 4.24 },
     },
   },
   {
@@ -446,8 +446,8 @@ const CAUSES: Cause[] = [
     worst: '4.49 at modern/light brand=violet surface=mauve tint=2%',
     pairs: {
       '--a63-text-tertiary on --a63-surface-muted < 4.5:1': {
-        contexts: 9,
-        fingerprint: '6308ed19',
+        contexts: 6,
+        fingerprint: 'e749f9c3',
         worst: 4.49,
       },
     },

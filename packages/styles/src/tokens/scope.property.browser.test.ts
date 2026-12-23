@@ -49,8 +49,8 @@ type Pinned = { root: Settings; levels: Settings[]; tokens: string[] }
 const PINNED = baseline as Pinned[]
 /** The baseline file, pinned: any change to it must change these in the same commit.
  * sha256 of the entries as `{root, levels, tokens (sorted)}` JSON lines, sorted. */
-const BASELINE_ENTRIES = 6
-const BASELINE_SHA256 = 'c74b47af4765e92adef7a858c3bcd111dd0e86985241d281923fe19acf6a53a8'
+const BASELINE_ENTRIES = 0
+const BASELINE_SHA256 = 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
 
 const TOKENS = [...new Set(manifest.entries.map(entry => entry.cssVar))].sort()
 
@@ -267,9 +267,8 @@ describe('nested scopes resolve every manifest token like the root', () => {
 
   it.todo(`${UNRESOLVED_EVERYWHERE.join(', ')} does not resolve outside @media (pointer: coarse)`)
 
-  describe('pinned counterexamples', () => {
-    for (const entry of PINNED) {
-      it.todo(`${describeCase(entry)} resolves ${entry.tokens.join(', ')} unlike the root`)
-    }
-  })
+  // One todo per pinned counterexample; the baseline is empty, so there is none now.
+  for (const entry of PINNED) {
+    it.todo(`${describeCase(entry)} resolves ${entry.tokens.join(', ')} unlike the root`)
+  }
 })

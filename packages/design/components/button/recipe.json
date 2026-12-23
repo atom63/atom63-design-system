@@ -447,7 +447,7 @@
           "keyword": "transparent"
         },
         "foreground": {
-          "ref": "a63.text.secondary"
+          "ref": "a63.text.primary"
         },
         "state-hover-background": {
           "mix": {
@@ -524,19 +524,19 @@
       },
       "slots": {
         "background": {
-          "ref": "a63.action.danger"
+          "ref": "a63.action.destructive"
         },
         "border-color": {
-          "ref": "button.background"
+          "ref": "a63.action.destructive.border"
         },
         "foreground": {
-          "ref": "a63.action.danger.foreground"
+          "ref": "a63.action.destructive.foreground"
         },
         "state-hover-background": {
-          "ref": "a63.action.danger.hover"
+          "ref": "a63.action.destructive.hover"
         },
         "state-hover-border-color": {
-          "ref": "button.state-hover-background"
+          "ref": "a63.action.destructive.border"
         }
       }
     },
@@ -1187,6 +1187,20 @@
         },
         "icon-size": {
           "ref": "a63.control.icon.size.xs"
+        },
+        "gap": {
+          "ref": "a63.space.1"
+        },
+        "radius": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "ref": "a63.control.radius"
+              },
+              0.8
+            ]
+          }
         }
       },
       "properties": {
@@ -1196,6 +1210,10 @@
         "line-height": {
           "ref": "typography.xs.line.height"
         }
+      },
+      "notes": {
+        "gap": "Tighter icon↔label than md: a small button keeps its icon and label as one mark.",
+        "radius": "Four fifths of the control radius, so a short button does not read as a pill."
       }
     },
     {
@@ -1238,7 +1256,18 @@
           "ref": "a63.control.icon.size.sm"
         },
         "gap": {
-          "ref": "a63.space.1_5"
+          "ref": "a63.space.1"
+        },
+        "radius": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "ref": "a63.control.radius"
+              },
+              0.8
+            ]
+          }
         }
       },
       "properties": {
@@ -1250,7 +1279,8 @@
         }
       },
       "notes": {
-        "gap": "Tighter icon↔label than md — sm toolbars read loose at space-2."
+        "gap": "Tighter icon↔label than md: a small button keeps its icon and label as one mark.",
+        "radius": "Four fifths of the control radius, so a short button does not read as a pill."
       }
     },
     {

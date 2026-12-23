@@ -113,6 +113,20 @@
     :is(.light, [data-a63-mode='light']):not(
       [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']),
       [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) *
+    ),
+  [data-a63-theme='terminal']
+    [data-a63-theme]:not([data-a63-theme='terminal'])
+    [data-a63-theme='terminal']
+    :is(.light, [data-a63-mode='light']):not(
+      [data-a63-theme='terminal']
+        [data-a63-theme]:not([data-a63-theme='terminal'])
+        [data-a63-theme='terminal']
+        [data-a63-theme]:not([data-a63-theme='terminal']),
+      [data-a63-theme='terminal']
+        [data-a63-theme]:not([data-a63-theme='terminal'])
+        [data-a63-theme='terminal']
+        [data-a63-theme]:not([data-a63-theme='terminal'])
+        *
     ) {
     /* Darker phosphor ink on paper — pure brand-500 fails AA on near-white page. */
     --a63-text-primary: color-mix(in oklch, var(--a63-action-primary) 52%, black);
@@ -179,6 +193,20 @@
     :is(.dark, [data-a63-mode='dark']):not(
       [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']),
       [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) *
+    ),
+  [data-a63-theme='terminal']
+    [data-a63-theme]:not([data-a63-theme='terminal'])
+    [data-a63-theme='terminal']
+    :is(.dark, [data-a63-mode='dark']):not(
+      [data-a63-theme='terminal']
+        [data-a63-theme]:not([data-a63-theme='terminal'])
+        [data-a63-theme='terminal']
+        [data-a63-theme]:not([data-a63-theme='terminal']),
+      [data-a63-theme='terminal']
+        [data-a63-theme]:not([data-a63-theme='terminal'])
+        [data-a63-theme='terminal']
+        [data-a63-theme]:not([data-a63-theme='terminal'])
+        *
     ) {
     /* Phosphor-tinted white, brighter than text-secondary for every brand, so a title reads before its help line. */
     --a63-text-primary: color-mix(in oklch, var(--a63-action-primary) 25%, white);
@@ -259,6 +287,20 @@
     :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not(
       [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']),
       [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) *
+    ),
+  [data-a63-theme='terminal']
+    [data-a63-theme]:not([data-a63-theme='terminal'])
+    [data-a63-theme='terminal']
+    :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not(
+      [data-a63-theme='terminal']
+        [data-a63-theme]:not([data-a63-theme='terminal'])
+        [data-a63-theme='terminal']
+        [data-a63-theme]:not([data-a63-theme='terminal']),
+      [data-a63-theme='terminal']
+        [data-a63-theme]:not([data-a63-theme='terminal'])
+        [data-a63-theme='terminal']
+        [data-a63-theme]:not([data-a63-theme='terminal'])
+        *
     ) {
     /* The theme again on its element and the brand, surface, panel and mode scopes below it, keyed to the nearest mode scope. */
     --a63-action-neutral: var(
@@ -520,6 +562,20 @@
     [data-a63-radius]:not(
       [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']),
       [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) *
+    ),
+  [data-a63-theme='terminal']
+    [data-a63-theme]:not([data-a63-theme='terminal'])
+    [data-a63-theme='terminal']
+    [data-a63-radius]:not(
+      [data-a63-theme='terminal']
+        [data-a63-theme]:not([data-a63-theme='terminal'])
+        [data-a63-theme='terminal']
+        [data-a63-theme]:not([data-a63-theme='terminal']),
+      [data-a63-theme='terminal']
+        [data-a63-theme]:not([data-a63-theme='terminal'])
+        [data-a63-theme='terminal']
+        [data-a63-theme]:not([data-a63-theme='terminal'])
+        *
     ) {
     /* Again on a nested radius scope, which recomputes the control radius from the --radius-* ramp: without this it would fall back to the default control radius there. */
     --a63-control-radius: var(--radius-sm);

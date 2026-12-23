@@ -108,14 +108,15 @@ describe('phone form factor', () => {
   })
 
   it('gives the switch the iOS 26 proportions: a wide pill knob on a 63 by 28 track', () => {
-    // The Switch recipe's track: thumb × (1 + aspect) + 6px wide, thumb + 6px tall.
-    const track = 'calc(var(--a63-switch-thumb-size) * (1 + var(--a63-switch-thumb-aspect)) + 6px)'
+    // The Switch recipe's track: thumb × (1 + aspect) wide, plus the 1px edge and the inset on each side.
+    const track =
+      'calc(var(--a63-switch-thumb-size) * (1 + var(--a63-switch-thumb-aspect)) + 2px + 2 * var(--a63-switch-thumb-inset))'
     const phone = scope({ 'data-a63-form-factor': 'phone' })
     expect(height(phone, '--a63-switch-thumb-size')).toBe('22px')
     expect(Number.parseFloat(width(phone, track))).toBeCloseTo(63.2, 1)
     const web = scope()
     expect(height(web, '--a63-switch-thumb-size')).toBe('16px')
-    expect(width(web, track)).toBe('38px')
+    expect(width(web, track)).toBe('34px')
   })
 
   it('gives a grouped list the iOS row height and a rounder card, on a phone only', () => {
@@ -137,7 +138,7 @@ describe('phone form factor', () => {
     const web = scope()
     expect(fontSize(web, '--typography-base-font-size')).toBe('15px')
     expect(fontSize(web, '--a63-type-body-font-size')).toBe('15px')
-    expect(fontSize(web, '--a63-control-font-size-md')).toBe('13px')
+    expect(fontSize(web, '--a63-control-font-size-md')).toBe('14px')
     expect(height(web, '--a63-control-height-md')).toBe('32px')
   })
 

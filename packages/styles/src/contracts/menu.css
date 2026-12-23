@@ -46,11 +46,11 @@
          item   -> popup radius - popup border - popup padding (concentric inset)
        A theme MAY set --a63-menu-*-radius under [data-a63-theme] to override.
        ── Item geometry ─────────────────────────────────────────────────────── */
-    --a63-menu-item-padding-block: var(--a63-space-1_5);
-    --a63-menu-item-padding-inline: var(--a63-space-2);
+    --a63-menu-item-padding-block: var(--a63-space-1);
+    --a63-menu-item-padding-inline: var(--a63-space-1_5);
     /* icon <-> label gap WITHIN an item */
-    --a63-menu-item-gap: var(--a63-space-2);
-    --a63-menu-item-font-size: var(--a63-control-font-size-sm);
+    --a63-menu-item-gap: var(--a63-space-1_5);
+    --a63-menu-item-font-size: var(--a63-control-font-size-md);
     /* checkbox / radio / inset indent */
     --a63-menu-item-inset: 2rem;
     /* vertical gap BETWEEN items/rows */

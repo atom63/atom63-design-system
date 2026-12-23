@@ -82,7 +82,7 @@ function FullCard({
           </Badge>
         </CardTags>
       </CardContent>
-      <CardFooter>
+      <CardFooter variant="bare">
         <span style={{ color: 'var(--a63-text-secondary)', fontSize: 13 }}>2026</span>
         <CardAction>
           <Kbd>↗</Kbd>
@@ -381,7 +381,7 @@ export const Compositions: Story = {
             </Badge>
           </CardTags>
         </CardContent>
-        <CardFooter>
+        <CardFooter variant="bare">
           <CardLabel>2026</CardLabel>
           <CardAction>
             <Kbd size="sm">↗</Kbd>

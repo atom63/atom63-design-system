@@ -95,14 +95,14 @@ so the rows below stay true.
 
 | # | Cause | Pairs | Contexts (largest pair) | Worst | Worst context |
 | --- | --- | --- | --- | --- | --- |
-| 12 | the neutral menu highlight on the popup in dark at a high surface tint: the popup reaches the plate's 0.32 cap, so the highlight cannot sit apart from it (a per-menu token leaks into nested themes) | 1 | 862 | ΔL 0.00 | modern/dark brand=rose surface=sand tint=57% |
+| 12 | the neutral menu highlight on the popup in dark at a high surface tint: the popup reaches the plate's 0.32 cap, so the highlight cannot sit apart from it (a per-menu token leaks into nested themes) | 1 | 431 | ΔL 0.00 | modern/dark brand=rose surface=sand tint=57% |
 | 13 | the danger border on the hover plate under a wallpaper plate (light): the plate's hover fill steps 0.03 below the plate's own page tone so it stays apart from it, and the danger border falls just under 3:1 | 2 | 8 | 2.95 | modern/light brand=auto surface=- tint=0% plate |
 | 4 | the primary text and the neutral selection on the muted, overlay and menu fills | 7 | 1086 | 3.90 | terminal/dark brand=green surface=- tint=98% |
-| 5 | --a63-text-danger on the muted fill | 3 | 132 | 4.47 | modern/light brand=rose surface=- tint=99% |
-| 6 | --a63-text-accent on the muted fill with a wallpaper ramp | 3 | 1016 | 4.26 | modern/light brand=auto(h120 s0.9) surface=- tint=100% |
-| 7 | the sky, fuchsia and red chips: -subtle-foreground on its own wash over the page | 3 | 2126 | 4.29 | modern/light brand=rose surface=- tint=98% |
-| 8 | the accent selection: its foreground on its wash, with a wallpaper ramp or the plate | 4 | 3229 | 4.08 | aqua/light brand=auto(h120 s0.9) surface=sage tint=0% |
-| 10 | --a63-text-tertiary on the muted fill, one of the surfaces its doc promises | 1 | 9 | 4.49 | modern/light brand=violet surface=mauve tint=2% |
+| 5 | --a63-text-danger on the muted fill | 3 | 127 | 4.47 | modern/light brand=rose surface=- tint=99% |
+| 6 | --a63-text-accent on the muted fill with a wallpaper ramp | 3 | 950 | 4.26 | modern/light brand=auto(h120 s0.9) surface=- tint=100% |
+| 7 | the sky, fuchsia and red chips: -subtle-foreground on its own wash over the page | 3 | 1874 | 4.29 | modern/light brand=rose surface=- tint=98% |
+| 8 | the accent selection: its foreground on its wash, with a wallpaper ramp or the plate | 4 | 2981 | 4.08 | aqua/light brand=auto(h120 s0.9) surface=sage tint=0% |
+| 10 | --a63-text-tertiary on the muted fill, one of the surfaces its doc promises | 1 | 6 | 4.49 | modern/light brand=violet surface=mauve tint=2% |
 
 The pairs in each cause:
 
@@ -227,14 +227,14 @@ font、input、form factor 不设置颜色角色。OS 轴会设置 Windows 标�
 
 | # | 成因 | 配对数 | 上下文数（最多的一对） | 最差值 | 最差的上下文 |
 | --- | --- | --- | --- | --- | --- |
-| 12 | 深色、高 tint 下中性菜单高亮放在弹层上：弹层本身到了底板的 0.32 上限，高亮分不开（单独的菜单 token 会泄漏进嵌套主题） | 1 | 862 | ΔL 0.00 | modern/dark brand=rose surface=sand tint=57% |
+| 12 | 深色、高 tint 下中性菜单高亮放在弹层上：弹层本身到了底板的 0.32 上限，高亮分不开（单独的菜单 token 会泄漏进嵌套主题） | 1 | 431 | ΔL 0.00 | modern/dark brand=rose surface=sand tint=57% |
 | 13 | 壁纸 plate 下 hover 底板上的 danger 边框（浅色）：plate 的 hover 底比它自己的 page 色调暗 0.03 才分得开，danger 边框因此略低于 3:1 | 2 | 8 | 2.95 | modern/light brand=auto surface=- tint=0% plate |
 | 4 | primary 文字和中性选中态，放在 muted、overlay 和菜单底色上 | 7 | 1086 | 3.90 | terminal/dark brand=green surface=- tint=98% |
-| 5 | `--a63-text-danger` 放在 muted 底色上 | 3 | 132 | 4.47 | modern/light brand=rose surface=- tint=99% |
-| 6 | `--a63-text-accent` 在壁纸色阶下放在 muted 底色上 | 3 | 1016 | 4.26 | modern/light brand=auto(h120 s0.9) surface=- tint=100% |
-| 7 | sky、fuchsia、red 标签：-subtle-foreground 放在自己叠在 page 上的 wash 上 | 3 | 2126 | 4.29 | modern/light brand=rose surface=- tint=98% |
-| 8 | 强调色选中态：前景放在自己的 wash 上，出现在壁纸色阶或 plate 下 | 4 | 3229 | 4.08 | aqua/light brand=auto(h120 s0.9) surface=sage tint=0% |
-| 10 | `--a63-text-tertiary` 放在 muted 上（文档承诺的底色之一） | 1 | 9 | 4.49 | modern/light brand=violet surface=mauve tint=2% |
+| 5 | `--a63-text-danger` 放在 muted 底色上 | 3 | 127 | 4.47 | modern/light brand=rose surface=- tint=99% |
+| 6 | `--a63-text-accent` 在壁纸色阶下放在 muted 底色上 | 3 | 950 | 4.26 | modern/light brand=auto(h120 s0.9) surface=- tint=100% |
+| 7 | sky、fuchsia、red 标签：-subtle-foreground 放在自己叠在 page 上的 wash 上 | 3 | 1874 | 4.29 | modern/light brand=rose surface=- tint=98% |
+| 8 | 强调色选中态：前景放在自己的 wash 上，出现在壁纸色阶或 plate 下 | 4 | 2981 | 4.08 | aqua/light brand=auto(h120 s0.9) surface=sage tint=0% |
+| 10 | `--a63-text-tertiary` 放在 muted 上（文档承诺的底色之一） | 1 | 6 | 4.49 | modern/light brand=violet surface=mauve tint=2% |
 
 各成因包含的配对见英文部分的列表。
 

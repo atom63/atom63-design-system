@@ -120,18 +120,18 @@
     --a63-control-height-xl: round(nearest, calc(var(--a63-space-unit) * 10), 1px);
     --a63-control-padding-inline-xs: var(--a63-space-2);
     --a63-control-padding-inline-sm: var(--a63-space-2_5);
-    --a63-control-padding-inline-md: var(--a63-space-3);
-    --a63-control-padding-inline-lg: var(--a63-space-3_5);
-    --a63-control-padding-inline-xl: var(--a63-space-4);
-    --a63-control-gap: var(--a63-space-2);
+    --a63-control-padding-inline-md: var(--a63-space-2_5);
+    --a63-control-padding-inline-lg: var(--a63-space-3);
+    --a63-control-padding-inline-xl: var(--a63-space-3_5);
+    --a63-control-gap: var(--a63-space-1_5);
     --a63-row-padding-block-xs: round(nearest, var(--a63-space-2), 1px);
     --a63-row-padding-block-sm: round(nearest, var(--a63-space-3), 1px);
     --a63-row-padding-block-md: round(nearest, var(--a63-space-4), 1px);
     --a63-page-gutter: var(--a63-space-6);
     --a63-menu-popup-padding: var(--a63-space-1);
-    --a63-menu-item-padding-block: var(--a63-space-1_5);
-    --a63-menu-item-padding-inline: var(--a63-space-2);
-    --a63-menu-item-gap: var(--a63-space-2);
+    --a63-menu-item-padding-block: var(--a63-space-1);
+    --a63-menu-item-padding-inline: var(--a63-space-1_5);
+    --a63-menu-item-gap: var(--a63-space-1_5);
     --a63-menu-gap: var(--a63-space-0_5);
     --a63-toggle-gap: var(--a63-control-gap);
     --a63-trigger-gap: var(--a63-control-gap);
@@ -172,9 +172,9 @@
   :where([data-window-size], [data-a63-type-scale]) {
     --a63-control-font-size-xs: var(--typography-xs-font-size);
     --a63-control-font-size-sm: var(--typography-xs-font-size);
-    --a63-control-font-size-md: var(--typography-sm-font-size);
-    --a63-control-font-size-lg: var(--typography-base-font-size);
-    --a63-control-font-size-xl: var(--typography-lg-font-size);
+    --a63-control-font-size-md: var(--typography-md-font-size);
+    --a63-control-font-size-lg: var(--typography-md-font-size);
+    --a63-control-font-size-xl: var(--typography-base-font-size);
   }
 
   /* source: packages/design/tokens/contracts/environment.resolver.json#/sets/09-is-data-a63-design-language-ios-data-design-lang */
@@ -219,6 +219,8 @@
     --a63-row-padding-block-md: round(nearest, var(--a63-space-2), 1px);
     /* Larger, iconic iOS pill switch (web default is 1rem in selection.css). */
     --a63-switch-thumb-size: 1.375rem;
+    /* The iOS switch keeps 2px of track around its knob. */
+    --a63-switch-thumb-inset: 2px;
   }
 
   /* source: packages/design/tokens/contracts/environment.resolver.json#/sets/09a-ios-control-font */
@@ -265,9 +267,9 @@
     --a63-control-height-xl: round(nearest, calc(var(--a63-space-unit) * 10), 1px);
     --a63-control-padding-inline-xs: var(--a63-space-2);
     --a63-control-padding-inline-sm: var(--a63-space-2_5);
-    --a63-control-padding-inline-md: var(--a63-space-3);
-    --a63-control-padding-inline-lg: var(--a63-space-3_5);
-    --a63-control-padding-inline-xl: var(--a63-space-4);
+    --a63-control-padding-inline-md: var(--a63-space-2_5);
+    --a63-control-padding-inline-lg: var(--a63-space-3);
+    --a63-control-padding-inline-xl: var(--a63-space-3_5);
     --a63-control-font-weight: max(
       var(--font-weight-medium, 500),
       var(--a63-control-font-weight-min)
@@ -275,9 +277,9 @@
     --a63-control-font-weight-min: 1;
     --a63-control-font-size-xs: var(--typography-xs-font-size);
     --a63-control-font-size-sm: var(--typography-xs-font-size);
-    --a63-control-font-size-md: var(--typography-sm-font-size);
-    --a63-control-font-size-lg: var(--typography-base-font-size);
-    --a63-control-font-size-xl: var(--typography-lg-font-size);
+    --a63-control-font-size-md: var(--typography-md-font-size);
+    --a63-control-font-size-lg: var(--typography-md-font-size);
+    --a63-control-font-size-xl: var(--typography-base-font-size);
     --a63-control-icon-size-xs: 0.75rem;
     --a63-control-icon-size-sm: 0.875rem;
     --a63-control-icon-size-md: 1rem;
@@ -293,6 +295,7 @@
     --a63-control-min-size-xl: var(--a63-control-min-size);
     --a63-row-min-size: var(--a63-control-min-size);
     --a63-switch-thumb-size: 1rem;
+    --a63-switch-thumb-inset: 0px;
   }
 
   /* source: packages/design/tokens/contracts/environment.resolver.json#/sets/10-data-a63-form-factor-phone-type */
@@ -370,6 +373,8 @@
     /* The switch of a phone (iOS 26): a 22px-tall pill knob 1.6 times as wide, on a track of about 63 by 28, as measured on a 3x iPhone screenshot. The height matches the iOS design language; the wide thumb is the phone's own. */
     --a63-switch-thumb-size: 1.375rem;
     --a63-switch-thumb-aspect: 1.6;
+    /* The iOS switch keeps 2px of track around its knob. */
+    --a63-switch-thumb-inset: 2px;
     /* The row of a phone's grouped list (ItemGroup variant="inset", default and sm rows): 52px tall, as iOS 26 Settings and a 3x reference capture both measure (51-52pt). Declared only here; the Item recipe falls back to its control-height floor elsewhere. */
     --a63-inset-row-min-size: round(nearest, calc(var(--a63-space-unit) * 13), 1px);
     /* The phone page gutter: 16px, the iOS layout margin of a compact-width screen. */
@@ -409,7 +414,7 @@
     [data-a63-density],
     [data-density]
   ) {
-    --a63-menu-item-font-size: var(--a63-control-font-size-sm);
+    --a63-menu-item-font-size: var(--a63-control-font-size-md);
   }
 
   /* source: packages/design/tokens/contracts/environment.resolver.json#/sets/12-design-language-readers */

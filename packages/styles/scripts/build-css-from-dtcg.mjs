@@ -603,8 +603,9 @@ function cascadeLayer(sourcePath) {
  * A theme rule on scopes below the theme's element (`[data-a63-theme='aqua'] :is(.dark, …)`,
  * `[data-a63-theme='retro'] [data-a63-radius]`) stops at a nested theme: each such branch
  * gets `:not(…)` for an element that is, or sits inside, another theme scope nested in this
- * theme. Only descendants change, so the theme's root element resolves as before; a
- * theme nested in itself through another (aqua > modern > aqua) is the one case it misses.
+ * theme. Only descendants change, so the theme's root element resolves as before. A second
+ * branch takes the rule up again where the theme is nested in itself through another
+ * (aqua > modern > aqua), and stops in turn at the next theme nested in that one.
  */
 function stopAtNestedTheme(selector) {
   return selector
@@ -614,7 +615,10 @@ function stopAtNestedTheme(selector) {
       if (!match) return branch
       const [, lead, scope, name, rest, trail] = match
       const other = `[data-a63-theme]:not([data-a63-theme='${name}'])`
-      return `${lead}${scope}${rest}:not(${scope} ${other}, ${scope} ${other} *)${trail}`
+      const again = `${scope} ${other} ${scope}`
+      return [scope, again]
+        .map(start => `${lead}${start}${rest}:not(${start} ${other}, ${start} ${other} *)${trail}`)
+        .join(',')
     })
     .join(',')
 }
@@ -969,6 +973,8 @@ function fillScopes(sources) {
     ) {
       return 'root'
     }
+    // A ground is a container inside a scope; a theme nested in one starts from the page's well again.
+    if (/^\[data-a63-ground=['"]?[\w-]+['"]?\]$/.test(normalized)) return 'element'
     return scoped.test(normalized) || normalized.includes(':root') ? 'other' : 'element'
   }
 
@@ -1008,7 +1014,8 @@ function fillScopes(sources) {
         if (rule.rescope) continue
         const theme = themeEntry(sourcePath, themeOf(rule.selector))
         theme.rules = rules
-        const part = partOf(rule.selector)
+        // A rule under a media query applies on top of the mode pair, so it is no part of it.
+        const part = rule.atRule ? 'other' : partOf(rule.selector)
         for (const [name, css] of expressionsOf(rule)) theme[part].set(name, css)
       }
       continue
@@ -1194,7 +1201,9 @@ function fillScopes(sources) {
     } else if (at >= 0) {
       theme.rules.splice(at, 1, rule)
     } else {
-      const dark = theme.rules.findLastIndex(candidate => partOf(candidate.selector) !== 'other')
+      const dark = theme.rules.findLastIndex(
+        candidate => !candidate.atRule && partOf(candidate.selector) !== 'other'
+      )
       theme.rules.splice(dark + 1, 0, rule)
     }
   }

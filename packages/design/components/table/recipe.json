@@ -60,12 +60,12 @@
       "when": {},
       "properties": {
         "font-size": {
-          "var": "--a63-control-font-size-sm"
+          "var": "--a63-control-font-size-md"
         }
       }
     },
     {
-      "description": "A head cell: 2.5rem tall and padded by 0.625rem inline, scaled by density, in medium secondary text on one tight line.",
+      "description": "A head cell: 2.5rem tall and padded by two units inline, scaled by density, in medium primary text on one tight line.",
       "part": "head",
       "when": {},
       "properties": {
@@ -88,7 +88,7 @@
             "op": "*",
             "args": [
               {
-                "dim": [0.625, "rem"]
+                "var": "--a63-space-2"
               },
               {
                 "var": "--a63-density-scale",
@@ -102,7 +102,7 @@
         },
         "line-height": 1,
         "color": {
-          "var": "--a63-text-secondary"
+          "var": "--a63-text-primary"
         }
       }
     },
@@ -119,7 +119,7 @@
       }
     },
     {
-      "description": "A body cell is padded by 0.625rem on every side, scaled by density, on one tight line.",
+      "description": "A body cell is padded by two units on every side, scaled by density, on the md type line.",
       "part": "cell",
       "when": {},
       "properties": {
@@ -128,7 +128,7 @@
             "op": "*",
             "args": [
               {
-                "dim": [0.625, "rem"]
+                "var": "--a63-space-2"
               },
               {
                 "var": "--a63-density-scale",
@@ -142,7 +142,7 @@
             "op": "*",
             "args": [
               {
-                "dim": [0.625, "rem"]
+                "var": "--a63-space-2"
               },
               {
                 "var": "--a63-density-scale",
@@ -151,7 +151,9 @@
             ]
           }
         },
-        "line-height": 1
+        "line-height": {
+          "var": "--typography-md-line-height"
+        }
       }
     },
     {
@@ -299,7 +301,7 @@
           "var": "--a63-space-4"
         },
         "font-size": {
-          "var": "--a63-control-font-size-sm"
+          "var": "--a63-control-font-size-md"
         },
         "color": {
           "var": "--a63-text-secondary"

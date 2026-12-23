@@ -4,7 +4,7 @@
   "tokens": {
     "--a63-control-height-md": "32px",
     "--a63-control-min-size": "24px",
-    "--a63-control-padding-inline-md": "12px",
+    "--a63-control-padding-inline-md": "10px",
     "--a63-density-scale": "1",
     "--a63-space-0_5": "2px",
     "--a63-space-1": "4px",
@@ -18,11 +18,11 @@
       },
       "previous": {
         "property:gap": "4px",
-        "property:padding-inline": "12px"
+        "property:padding-inline": "10px"
       },
       "next": {
         "property:gap": "4px",
-        "property:padding-inline": "12px"
+        "property:padding-inline": "10px"
       },
       "ellipsis": {
         "property:height": "32px",

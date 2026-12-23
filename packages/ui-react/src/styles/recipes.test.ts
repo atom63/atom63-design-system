@@ -383,7 +383,7 @@ describe('recipes.css cascade layering', () => {
       expect(calendar).toContain('--a63-control-height-lg')
       expect(calendar).toContain('--a63-control-min-size')
       expect(calendar).toContain('--a63-control-icon-size-md')
-      expect(slider).toContain('--slider-thumb: var(--a63-control-icon-size-md)')
+      expect(slider).toContain('--slider-thumb: calc(var(--a63-control-icon-size-md) * 0.75)')
       expect(calendar).not.toMatch(
         /@media[\s\S]{0,200}\.a63-Calendar\s*\{[\s\S]{0,100}--calendar-cell-size/
       )

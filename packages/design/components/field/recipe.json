@@ -105,7 +105,7 @@
           }
         },
         "font-size": {
-          "var": "--a63-control-font-size-sm"
+          "var": "--a63-control-font-size-md"
         },
         "font-weight": {
           "var": "--font-weight-medium"
@@ -126,7 +126,7 @@
         "font-size": {
           "var": "--a63-control-font-size-secondary",
           "fallback": {
-            "var": "--a63-control-font-size-sm"
+            "var": "--a63-control-font-size-md"
           }
         },
         "font-weight": {

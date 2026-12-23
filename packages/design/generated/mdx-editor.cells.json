@@ -11,7 +11,7 @@
     "--a63-space-3": "12px",
     "--a63-space-4": "16px",
     "--a63-space-unit": "4px",
-    "--a63-surface-panel": ["oklch(0.9911 0 none)","oklch(0.2134 0 none)","oklch(0.9762 0.0083 259.35)","oklch(0.2378 0.0124 259.35)","oklch(0.9911 0 none)","oklch(0.2134 0 none)","oklch(0.9911 0 none)","oklch(0.2134 0 none)","oklch(0.9893 0 none)","oklch(0.237 0.0156 259.18)"],
+    "--a63-surface-panel": ["oklch(0.9911 0 none)","oklch(0.2134 0 none)","oklch(0.9762 0.0083 259.35)","oklch(0.2378 0.0124 259.35)","oklch(1 0 none)","oklch(0.2045 0 none)","oklch(0.9911 0 none)","oklch(0.2134 0 none)","oklch(0.9893 0 none)","oklch(0.237 0.0156 259.18)"],
     "--a63-text-danger": ["oklch(0.5103 0.1911 26.25)","oklch(0.7662 0.1385 26.61)","oklch(0.5103 0.1911 26.25)","oklch(0.7662 0.1385 26.61)","oklch(0.5103 0.1911 26.25)","oklch(0.7662 0.1385 26.61)","oklch(0.5103 0.1911 26.25)","oklch(0.7662 0.1385 26.61)","oklch(0.5103 0.1911 26.25)","oklch(0.7662 0.1385 26.61)"],
     "--a63-text-secondary": ["oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.3557 0.1366 259.18)","oklch(0.7758 0.0564 246.45)"],
     "--font-family-mono": "\"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans Mono CJK SC\", \"WenQuanYi Zen Hei Mono\", monospace",
@@ -23,7 +23,7 @@
   "cells": {
     "rest": {
       "root": {
-        "property:background-color": ["oklch(0.9911 0 none / 0.5)","oklch(0.2134 0 none / 0.5)","oklch(0.9762 0.0083 259.35 / 0.5)","oklch(0.2378 0.0124 259.35 / 0.5)","oklch(0.9911 0 none / 0.5)","oklch(0.2134 0 none / 0.5)","oklch(0.9911 0 none / 0.5)","oklch(0.2134 0 none / 0.5)","oklch(0.9893 0 none / 0.5)","oklch(0.237 0.0156 259.18 / 0.5)"],
+        "property:background-color": ["oklch(0.9911 0 none / 0.5)","oklch(0.2134 0 none / 0.5)","oklch(0.9762 0.0083 259.35 / 0.5)","oklch(0.2378 0.0124 259.35 / 0.5)","oklch(1 0 none / 0.5)","oklch(0.2045 0 none / 0.5)","oklch(0.9911 0 none / 0.5)","oklch(0.2134 0 none / 0.5)","oklch(0.9893 0 none / 0.5)","oklch(0.237 0.0156 259.18 / 0.5)"],
         "property:font-family": "\"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans Mono CJK SC\", \"WenQuanYi Zen Hei Mono\", monospace",
         "property:font-size": "12px",
         "slot:pad": "12px"

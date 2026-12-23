@@ -148,7 +148,7 @@
 /* The default look: the high-emphasis neutral solid at md, with no hairline. */
 .a63-Badge {
   --badge-height: 1.25rem;
-  --badge-padding-inline: 0.4375rem;
+  --badge-padding-inline: 0.5rem;
   --badge-font-size: var(--a63-control-font-size-xs);
   --badge-bg: var(--a63-action-neutral);
   --badge-fg: var(--a63-action-neutral-foreground);
@@ -186,9 +186,9 @@
   --badge-fg: var(--a63-action-primary-foreground);
 }
 
-/* secondary: the control surface. */
+/* secondary: the control well, in full-contrast text. */
 .a63-Badge[data-variant='secondary'] {
-  --badge-bg: var(--a63-surface-control);
+  --badge-bg: var(--a63-control-well-background);
   --badge-fg: var(--a63-text-primary);
 }
 
@@ -220,8 +220,8 @@
 
 /* destructive: the danger action fill. */
 .a63-Badge[data-variant='destructive'] {
-  --badge-bg: var(--a63-action-danger);
-  --badge-fg: var(--a63-action-danger-foreground);
+  --badge-bg: var(--a63-action-destructive);
+  --badge-fg: var(--a63-action-destructive-foreground);
 }
 
 /* error: the subtle danger tint. */

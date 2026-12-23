@@ -190,7 +190,7 @@
           ]
         },
         "font-weight": {
-          "var": "--a63-control-font-weight"
+          "var": "--font-weight-normal"
         },
         "line-height": 1
       }
@@ -219,7 +219,7 @@
       }
     },
     {
-      "description": "An option: a row at least the sm control height (the row floor where that is taller, 44px on a coarse pointer), its check in a 16px column, the menu item gap between check and text, and 16px after the text.",
+      "description": "An option: a row at least the sm control height (the row floor where that is taller, 44px on a coarse pointer), its check in a 16px column, the menu item gap between check and text, at the end of the row.",
       "part": "item",
       "when": {},
       "slots": {
@@ -260,7 +260,10 @@
           }
         },
         "padding-inline-end": {
-          "var": "--a63-space-4"
+          "var": "--a63-menu-item-padding-inline",
+          "fallback": {
+            "var": "--a63-space-1_5"
+          }
         }
       }
     },

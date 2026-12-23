@@ -89,12 +89,17 @@ describe('theme-private material under data-a63-theme', () => {
     expect(cssVar('--a63-overlay-backdrop')).toContain('saturate(1.6)')
   })
 
-  it('modern sets tactile inset control/field shadows', () => {
+  it('modern draws flat controls and fields, with one light hairline for an edge', () => {
     root().setAttribute('data-a63-theme', 'modern')
-    expect(cssVar('--a63-control-shadow')).toContain('inset')
-    expect(cssVar('--a63-control-shadow-active')).toContain('inset')
-    expect(cssVar('--a63-field-shadow')).toContain('inset')
-    expect(cssVar('--a63-segment-selected-shadow')).toContain('inset')
+    for (const shadow of [
+      '--a63-control-shadow',
+      '--a63-control-shadow-active',
+      '--a63-field-shadow',
+    ]) {
+      expect(cssVar(shadow)).toBe('0 0 #0000')
+    }
+    expect(cssVar('--a63-field-border')).toBe(cssVar('--a63-border-control'))
+    expect(cssVar('--a63-segment-selected-shadow')).not.toContain('inset')
   })
 
   it('aqua sets gel control shadows and a wide focus ring', () => {

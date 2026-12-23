@@ -25,9 +25,12 @@
   display: inline-flex;
   flex: none;
   align-items: center;
-  width: calc(var(--switch-thumb) * (1 + var(--switch-thumb-aspect)) + 6px);
-  height: calc(var(--switch-thumb) + 6px);
-  padding: 2px;
+  width: calc(
+    var(--switch-thumb) * (1 + var(--switch-thumb-aspect)) + 2px + 2 *
+      var(--a63-switch-thumb-inset, 0px)
+  );
+  height: calc(var(--switch-thumb) + 2px + 2 * var(--a63-switch-thumb-inset, 0px));
+  padding: var(--a63-switch-thumb-inset, 0px);
   border: 1px solid;
   border-radius: var(--radius-pill);
   cursor: pointer;

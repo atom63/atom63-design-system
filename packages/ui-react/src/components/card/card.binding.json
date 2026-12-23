@@ -29,6 +29,7 @@
     "headerPadding": { "part": "header", "attribute": "data-padding" },
     "contentPadding": { "part": "content", "attribute": "data-padding" },
     "footerPadding": { "part": "footer", "attribute": "data-padding" },
+    "footerVariant": { "part": "footer", "attribute": "data-variant" },
     "labelTone": { "part": "label", "attribute": "data-tone" },
     "titleSize": { "part": "title", "attribute": "data-size" }
   },

@@ -139,7 +139,7 @@
    clipping list, so its own height is the target. */
 .a63-Select-item {
   display: grid;
-  grid-template-columns: var(--select-indicator-column) 1fr;
+  grid-template-columns: 1fr var(--select-indicator-column);
   /* Menu-item uses flex; Select needs the indicator column. */
   align-items: center;
   cursor: pointer;
@@ -147,14 +147,14 @@
 
 .a63-Select-item-indicator {
   display: inline-flex;
-  grid-column: 1;
+  grid-area: 1 / 2;
   align-items: center;
   justify-content: center;
   pointer-events: none;
 }
 
 .a63-Select-item-text {
-  grid-column: 2;
+  grid-area: 1 / 1;
   min-width: 0;
   /* Long or translated options wrap so they read in full; the trigger value
      still truncates to one line. */

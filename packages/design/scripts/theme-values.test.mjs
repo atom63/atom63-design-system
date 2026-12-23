@@ -35,8 +35,8 @@ test('every theme accounts for every public token in both modes', () => {
 
 test('the modern theme resolves the values a native app copies', () => {
   const modern = tables.find(t => t.theme === 'modern')
-  assert.equal(modern.modes.light['--a63-surface-page'].hex, '#f9f9f9')
-  assert.equal(modern.modes.dark['--a63-surface-page'].hex, '#111111')
+  assert.equal(modern.modes.light['--a63-surface-page'].hex, '#ffffff')
+  assert.equal(modern.modes.dark['--a63-surface-page'].hex, '#0a0a0a')
   assert.equal(modern.modes.light['--a63-spacing-item'], '8px')
   assert.match(modern.modes.light['--a63-motion-ease-standard'], /^cubic-bezier\(/)
   // Another brand lists only what it changes: the brand ramp, never the page.

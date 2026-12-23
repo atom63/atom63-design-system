@@ -4,85 +4,431 @@
  *
  * Modern theme — the default.
  *
- * Otherwise the identity theme (base --a63-* values ship in tokens/semantics.css),
- * modern adds one restrained tactile touch to filled controls: a hairline white
- * top highlight + a faint drop tinted by the button's own fill (via the recipe's
- * shadow-tint); on press the highlight flips to a subtle dark inset.
+ * Its visual baseline is shadcn/ui's default look (`shadcn init`: base-nova, neutral), by
+ * YZ's decision of 2026-12-23: a white page, neutral greys (steps of the surface ramp, so every neutral palette works), one hairline per surface, flat
+ * controls, and a soft drop only under floating surfaces. The greys keep the surface tint and
+ * brand axes, so a tinted look still bends toward the brand.
  *
- * Material stacks are theme-private under this selector (not foundation).
+ * MODE-SPLIT: the light and dark palettes are declared on the theme element and again on
+ * nested mode scopes.
  */
 @layer theme, base, components, utilities, a63.tokens, a63.themes;
 @layer a63.themes {
   /* source: packages/design/tokens/themes/modern/theme.resolver.json#/sets/01-data-a63-theme-modern */
   [data-a63-theme='modern'] {
-    --a63-control-shadow: inset 0 1px 0 color-mix(in oklch, white 16%, transparent);
-    --a63-control-shadow-active: inset 0 1px 0 color-mix(in oklch, black 8%, transparent);
-    --a63-control-shadow-tint: 24%;
-    /* Flat/bordered controls (outline, and field-like triggers built on it) drop the
-          bright top rim — it reads as a raised plate on something that should sit flush,
-          and outline already nulls the other two raised cues (gloss, highlight). The
-          recipe's tinted inset + drop still supply the gentle lift. */
+    /* Controls are flat: the fill or the border alone draws them. */
+    --a63-control-shadow: 0 0 #0000;
+    --a63-control-shadow-active: 0 0 #0000;
+    /* No drop or glow in the control's own colour. */
+    --a63-control-shadow-tint: 0%;
     --a63-control-shadow-flat: 0 0 #0000;
-    /* Recessed field — a restrained inset, the inverse of the raised highlight. */
-    --a63-field-shadow: inset 0 1px 2px color-mix(in oklch, black 8%, transparent);
-    --a63-segment-track-border: var(--a63-border-subtle);
+    /* A field is its border on the surface, with no recess. */
+    --a63-field-shadow: 0 0 #0000;
+    /* A field's edge is the light control hairline. --a63-border-input keeps 3:1 for hosts that need it, and comes back here when the viewer asks for more contrast (04-more-contrast). */
+    --a63-field-border: var(--a63-border-control);
+    /* The muted fill alone draws the track. */
+    --a63-segment-track-border: transparent;
     --a63-segment-foreground: var(--a63-text-secondary);
-    --a63-segment-selected-background: var(--a63-surface-overlay);
     --a63-segment-selected-foreground: var(--a63-text-primary);
-    /* Quiet raised plate on the muted track — inset-only control shadow vanishes
-          on a light fill, so the selected cell needs a soft drop. */
+    /* The selected cell is a small raised plate on the muted track. */
     --a63-segment-selected-shadow:
-      inset 0 1px 0 color-mix(in oklch, white 70%, transparent),
-      0 1px 2px color-mix(in oklch, black 12%, transparent),
-      0 1px 1px color-mix(in oklch, black 6%, transparent);
+      0 1px 3px 0 color-mix(in oklch, black 10%, transparent),
+      0 1px 2px -1px color-mix(in oklch, black 10%, transparent);
     --a63-segment-selected-gloss: none;
     --a63-segment-primary-background: var(--a63-action-primary);
     --a63-segment-primary-foreground: var(--a63-action-primary-foreground);
     --a63-segment-primary-shadow:
-      inset 0 1px 0 color-mix(in oklch, white 30%, transparent),
-      0 1px 2px color-mix(in oklch, black 16%, transparent);
+      0 1px 3px 0 color-mix(in oklch, black 10%, transparent),
+      0 1px 2px -1px color-mix(in oklch, black 10%, transparent);
     --a63-segment-gloss: none;
+    --a63-segment-plate-background: var(--a63-segment-selected-background);
+    /* The sliding plate of Tabs and SegmentedControl, whose other themes lift it with the control shadow. */
+    --a63-segment-plate-shadow:
+      0 1px 3px 0 color-mix(in oklch, black 10%, transparent),
+      0 1px 2px -1px color-mix(in oklch, black 10%, transparent);
     /* Rim: a soft directional frame, light top-left to firm bottom-right. */
     --a63-widget-rim-image: linear-gradient(
       135deg,
       color-mix(in oklch, var(--a63-border-subtle) 50%, transparent),
       color-mix(in oklch, var(--a63-border-subtle) 90%, transparent)
     );
+    --a63-track-shadow: 0 0 #0000;
+    /* A card is a hairline on the page, with no lift. */
+    --a63-surface-shadow: 0 0 #0000;
+    --a63-surface-raised-shadow:
+      0 1px 3px 0 color-mix(in oklch, black 10%, transparent),
+      0 1px 2px -1px color-mix(in oklch, black 10%, transparent);
+    /* The one lift in the theme: a short, soft drop under menus, popovers and dialogs. */
+    --a63-overlay-shadow:
+      0 4px 6px -1px color-mix(in oklch, black 10%, transparent),
+      0 2px 4px -2px color-mix(in oklch, black 10%, transparent);
+    /* A light veil: the page stays readable behind a dialog, set back by the blur of --a63-scrim-backdrop. */
+    --a63-scrim: color-mix(in oklch, black 10%, transparent);
+    --a63-selection-border: var(--a63-border-control);
+    /* A destructive button is a soft danger tint with danger text. */
+    --a63-action-destructive: var(--a63-action-danger-subtle);
+    --a63-action-destructive-hover: color-mix(in oklab, var(--a63-action-danger) 20%, transparent);
+    --a63-action-destructive-foreground: var(--a63-action-danger-subtle-foreground);
+    --a63-action-destructive-border: transparent;
   }
 
-  /* source: packages/design/tokens/themes/modern/theme.resolver.json#/sets/02-data-a63-theme-modern-is-dark-data-a63-mode-dark */
-  [data-a63-theme='modern']:is(.dark, [data-a63-mode='dark']) {
+  /* source: packages/design/tokens/themes/modern/theme.resolver.json#/sets/02-data-a63-theme-modern-is-root-light */
+  [data-a63-theme='modern']:is(:root, .light, [data-a63-mode='light']),
+  [data-a63-theme='modern']
+    :is(.light, [data-a63-mode='light']):not(
+      [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']),
+      [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']) *
+    ),
+  [data-a63-theme='modern']
+    [data-a63-theme]:not([data-a63-theme='modern'])
+    [data-a63-theme='modern']
+    :is(.light, [data-a63-mode='light']):not(
+      [data-a63-theme='modern']
+        [data-a63-theme]:not([data-a63-theme='modern'])
+        [data-a63-theme='modern']
+        [data-a63-theme]:not([data-a63-theme='modern']),
+      [data-a63-theme='modern']
+        [data-a63-theme]:not([data-a63-theme='modern'])
+        [data-a63-theme='modern']
+        [data-a63-theme]:not([data-a63-theme='modern'])
+        *
+    ) {
+    /* White page in every neutral palette; surfaces on it are told apart by a hairline, not by a grey ground. */
+    --a63-surface-page: color-mix(
+      in oklab,
+      #ffffff calc(100% - var(--a63-surface-tint)),
+      var(--a63-brand-100) var(--a63-surface-tint)
+    );
+    --a63-surface-panel: color-mix(
+      in oklab,
+      #ffffff calc(calc(100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
+      var(--a63-brand-50) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
+    );
+    --a63-surface-overlay: color-mix(
+      in oklab,
+      #ffffff calc(calc(100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
+      var(--a63-brand-50) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
+    );
+    --a63-surface-muted: color-mix(
+      in oklab,
+      color-mix(in oklab, var(--surface-light-2) 55%, var(--surface-light-3))
+        calc(100% - var(--a63-surface-tint)),
+      var(--a63-brand-200) var(--a63-surface-tint)
+    );
+    --a63-surface-control: color-mix(
+      in oklab,
+      #ffffff calc(100% - var(--a63-surface-tint)),
+      var(--a63-brand-50) var(--a63-surface-tint)
+    );
+    --a63-text-primary: color-mix(in oklab, var(--surface-light-12) 60%, black);
+    --a63-border-subtle: color-mix(
+      in oklab,
+      color-mix(in oklab, var(--surface-light-4) 63%, var(--surface-light-5))
+        calc(100% - var(--a63-surface-tint)),
+      var(--a63-brand-300) var(--a63-surface-tint)
+    );
+    --a63-border-control: color-mix(
+      in oklab,
+      color-mix(in oklab, var(--surface-light-4) 63%, var(--surface-light-5))
+        calc(100% - var(--a63-surface-tint)),
+      var(--a63-brand-300) var(--a63-surface-tint)
+    );
+    --a63-control-outline-background: var(--a63-surface-panel);
+    --a63-control-outline-hover-background: var(--a63-surface-muted);
+    --a63-action-neutral: color-mix(in oklab, var(--surface-light-12) 84%, black);
+    --a63-segment-selected-background: var(--a63-surface-page);
+    /* An off switch is a light grey track; its white thumb and its position carry the state. */
+    --a63-selection-track-off: var(--a63-border-control);
+  }
+
+  /* source: packages/design/tokens/themes/modern/theme.resolver.json#/sets/03-data-a63-theme-modern-is-dark */
+  [data-a63-theme='modern']:is(.dark, [data-a63-mode='dark']),
+  [data-a63-theme='modern']
+    :is(.dark, [data-a63-mode='dark']):not(
+      [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']),
+      [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']) *
+    ),
+  [data-a63-theme='modern']
+    [data-a63-theme]:not([data-a63-theme='modern'])
+    [data-a63-theme='modern']
+    :is(.dark, [data-a63-mode='dark']):not(
+      [data-a63-theme='modern']
+        [data-a63-theme]:not([data-a63-theme='modern'])
+        [data-a63-theme='modern']
+        [data-a63-theme]:not([data-a63-theme='modern']),
+      [data-a63-theme='modern']
+        [data-a63-theme]:not([data-a63-theme='modern'])
+        [data-a63-theme='modern']
+        [data-a63-theme]:not([data-a63-theme='modern'])
+        *
+    ) {
+    --a63-surface-page: color-mix(
+      in oklab,
+      color-mix(in oklab, var(--surface-dark-1) 81%, black) calc(100% - var(--a63-surface-tint)),
+      var(--a63-brand-950) var(--a63-surface-tint)
+    );
+    --a63-surface-panel: color-mix(
+      in oklab,
+      color-mix(in oklab, var(--surface-dark-1) 25%, var(--surface-dark-2))
+        calc(calc(100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
+      var(--a63-brand-900) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
+    );
+    /* The panel's fill: a menu or dialog is lifted by its edge and shadow, not by a lighter grey. */
+    --a63-surface-overlay: color-mix(
+      in oklab,
+      color-mix(in oklab, var(--surface-dark-1) 25%, var(--surface-dark-2))
+        calc(calc(100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
+      var(--a63-brand-900) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
+    );
+    /* Declared again: a token only one mode sets would carry over to the other on nested scopes. */
+    --a63-surface-muted: color-mix(
+      in oklab,
+      var(--surface-dark-3) calc(100% - var(--a63-surface-tint)),
+      var(--a63-brand-800) var(--a63-surface-tint)
+    );
+    /* A field fill flush with the panel and one step above the page. */
+    --a63-surface-control: color-mix(
+      in oklab,
+      color-mix(in oklab, var(--surface-dark-1) 25%, var(--surface-dark-2))
+        calc(100% - var(--a63-surface-tint)),
+      var(--a63-brand-900) var(--a63-surface-tint)
+    );
+    --a63-text-primary: color-mix(in oklab, var(--surface-dark-12) 30%, white);
+    /* A white hairline at 10%, so the edge keeps its step on the page, a panel and the muted fill. */
+    --a63-border-subtle: color-mix(
+      in oklab,
+      color-mix(in oklab, white 10%, transparent) calc(100% - var(--a63-surface-tint)),
+      color-mix(in oklab, var(--a63-brand-400) 30%, transparent) var(--a63-surface-tint)
+    );
+    --a63-border-control: color-mix(
+      in oklab,
+      color-mix(in oklab, white 15%, transparent) calc(100% - var(--a63-surface-tint)),
+      color-mix(in oklab, var(--a63-brand-400) 40%, transparent) var(--a63-surface-tint)
+    );
+    --a63-action-neutral: color-mix(in oklab, var(--surface-dark-12) 85%, var(--surface-dark-11));
+    /* Two steps above the muted track, where the light mode's plate is the page. */
+    --a63-segment-selected-background: color-mix(
+      in oklab,
+      var(--surface-dark-6) calc(100% - var(--a63-surface-tint)),
+      var(--a63-brand-700) var(--a63-surface-tint)
+    );
+    /* An outline button in dark mode is a faint veil of its own edge, and a stronger one on hover. */
+    --a63-control-outline-background: color-mix(
+      in oklab,
+      var(--a63-border-control) 30%,
+      transparent
+    );
+    --a63-control-outline-hover-background: color-mix(
+      in oklab,
+      var(--a63-border-control) 50%,
+      transparent
+    );
+    --a63-selection-track-off: color-mix(
+      in oklab,
+      var(--surface-dark-6) calc(100% - var(--a63-surface-tint)),
+      var(--a63-brand-700) var(--a63-surface-tint)
+    );
     /* Keep the expressive directional rim, but seat the face on the darker panel
           tier so modern widgets do not read as luminous slabs in dark mode. */
     --a63-widget-background-color: color-mix(in oklab, var(--a63-surface-panel) 90%, transparent);
   }
 
-  /* source: packages/design/tokens/themes/modern/theme.resolver.json#/sets */
+  /* source: packages/design/tokens/themes/modern/theme.resolver.json#/$extensions/io.atom63.css/rescope */
   [data-a63-theme='modern'],
   [data-a63-theme='modern']
     :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not(
       [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']),
       [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']) *
+    ),
+  [data-a63-theme='modern']
+    [data-a63-theme]:not([data-a63-theme='modern'])
+    [data-a63-theme='modern']
+    :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not(
+      [data-a63-theme='modern']
+        [data-a63-theme]:not([data-a63-theme='modern'])
+        [data-a63-theme='modern']
+        [data-a63-theme]:not([data-a63-theme='modern']),
+      [data-a63-theme='modern']
+        [data-a63-theme]:not([data-a63-theme='modern'])
+        [data-a63-theme='modern']
+        [data-a63-theme]:not([data-a63-theme='modern'])
+        *
     ) {
     /* The theme again on its element and the brand, surface, panel and mode scopes below it, keyed to the nearest mode scope. */
-    --a63-control-shadow: inset 0 1px 0 color-mix(in oklch, white 16%, transparent);
-    --a63-control-shadow-active: inset 0 1px 0 color-mix(in oklch, black 8%, transparent);
+    --a63-action-destructive: var(--a63-action-danger-subtle);
+    --a63-action-destructive-border: transparent;
+    --a63-action-destructive-foreground: var(--a63-action-danger-subtle-foreground);
+    --a63-action-destructive-hover: color-mix(in oklab, var(--a63-action-danger) 20%, transparent);
+    --a63-action-neutral: var(
+        --a63-if-light,
+        color-mix(in oklab, var(--surface-light-12) 84%, black)
+      )
+      var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-12) 85%, var(--surface-dark-11)));
+    --a63-border-control: var(
+        --a63-if-light,
+        color-mix(
+          in oklab,
+          color-mix(in oklab, var(--surface-light-4) 63%, var(--surface-light-5))
+            calc(100% - var(--a63-surface-tint)),
+          var(--a63-brand-300) var(--a63-surface-tint)
+        )
+      )
+      var(
+        --a63-if-dark,
+        color-mix(
+          in oklab,
+          color-mix(in oklab, white 15%, transparent) calc(100% - var(--a63-surface-tint)),
+          color-mix(in oklab, var(--a63-brand-400) 40%, transparent) var(--a63-surface-tint)
+        )
+      );
+    --a63-border-subtle: var(
+        --a63-if-light,
+        color-mix(
+          in oklab,
+          color-mix(in oklab, var(--surface-light-4) 63%, var(--surface-light-5))
+            calc(100% - var(--a63-surface-tint)),
+          var(--a63-brand-300) var(--a63-surface-tint)
+        )
+      )
+      var(
+        --a63-if-dark,
+        color-mix(
+          in oklab,
+          color-mix(in oklab, white 10%, transparent) calc(100% - var(--a63-surface-tint)),
+          color-mix(in oklab, var(--a63-brand-400) 30%, transparent) var(--a63-surface-tint)
+        )
+      );
+    --a63-control-outline-background: var(--a63-if-light, var(--a63-surface-panel))
+      var(--a63-if-dark, color-mix(in oklab, var(--a63-border-control) 30%, transparent));
+    --a63-control-outline-hover-background: var(--a63-if-light, var(--a63-surface-muted))
+      var(--a63-if-dark, color-mix(in oklab, var(--a63-border-control) 50%, transparent));
+    --a63-control-shadow: 0 0 #0000;
+    --a63-control-shadow-active: 0 0 #0000;
     --a63-control-shadow-flat: 0 0 #0000;
-    --a63-field-shadow: inset 0 1px 2px color-mix(in oklch, black 8%, transparent);
+    --a63-field-border: var(--a63-border-control);
+    --a63-field-shadow: 0 0 #0000;
+    --a63-overlay-shadow:
+      0 4px 6px -1px color-mix(in oklch, black 10%, transparent),
+      0 2px 4px -2px color-mix(in oklch, black 10%, transparent);
     --a63-segment-foreground: var(--a63-text-secondary);
     --a63-segment-gloss: none;
+    --a63-segment-plate-background: var(--a63-segment-selected-background);
     --a63-segment-primary-background: var(--a63-action-primary);
     --a63-segment-primary-foreground: var(--a63-action-primary-foreground);
     --a63-segment-primary-shadow:
-      inset 0 1px 0 color-mix(in oklch, white 30%, transparent),
-      0 1px 2px color-mix(in oklch, black 16%, transparent);
-    --a63-segment-selected-background: var(--a63-surface-overlay);
+      0 1px 3px 0 color-mix(in oklch, black 10%, transparent),
+      0 1px 2px -1px color-mix(in oklch, black 10%, transparent);
+    --a63-segment-selected-background: var(--a63-if-light, var(--a63-surface-page))
+      var(
+        --a63-if-dark,
+        color-mix(
+          in oklab,
+          var(--surface-dark-6) calc(100% - var(--a63-surface-tint)),
+          var(--a63-brand-700) var(--a63-surface-tint)
+        )
+      );
     --a63-segment-selected-foreground: var(--a63-text-primary);
     --a63-segment-selected-shadow:
-      inset 0 1px 0 color-mix(in oklch, white 70%, transparent),
-      0 1px 2px color-mix(in oklch, black 12%, transparent),
-      0 1px 1px color-mix(in oklch, black 6%, transparent);
-    --a63-segment-track-border: var(--a63-border-subtle);
+      0 1px 3px 0 color-mix(in oklch, black 10%, transparent),
+      0 1px 2px -1px color-mix(in oklch, black 10%, transparent);
+    --a63-segment-track-border: transparent;
+    --a63-selection-border: var(--a63-border-control);
+    --a63-selection-track-off: var(--a63-if-light, var(--a63-border-control))
+      var(
+        --a63-if-dark,
+        color-mix(
+          in oklab,
+          var(--surface-dark-6) calc(100% - var(--a63-surface-tint)),
+          var(--a63-brand-700) var(--a63-surface-tint)
+        )
+      );
+    --a63-surface-control: var(
+        --a63-if-light,
+        color-mix(
+          in oklab,
+          #ffffff calc(100% - var(--a63-surface-tint)),
+          var(--a63-brand-50) var(--a63-surface-tint)
+        )
+      )
+      var(
+        --a63-if-dark,
+        color-mix(
+          in oklab,
+          color-mix(in oklab, var(--surface-dark-1) 25%, var(--surface-dark-2))
+            calc(100% - var(--a63-surface-tint)),
+          var(--a63-brand-900) var(--a63-surface-tint)
+        )
+      );
+    --a63-surface-muted: var(
+        --a63-if-light,
+        color-mix(
+          in oklab,
+          color-mix(in oklab, var(--surface-light-2) 55%, var(--surface-light-3))
+            calc(100% - var(--a63-surface-tint)),
+          var(--a63-brand-200) var(--a63-surface-tint)
+        )
+      )
+      var(
+        --a63-if-dark,
+        color-mix(
+          in oklab,
+          var(--surface-dark-3) calc(100% - var(--a63-surface-tint)),
+          var(--a63-brand-800) var(--a63-surface-tint)
+        )
+      );
+    --a63-surface-overlay: var(
+        --a63-if-light,
+        color-mix(
+          in oklab,
+          #ffffff calc(calc(100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
+          var(--a63-brand-50) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
+        )
+      )
+      var(
+        --a63-if-dark,
+        color-mix(
+          in oklab,
+          color-mix(in oklab, var(--surface-dark-1) 25%, var(--surface-dark-2))
+            calc(calc(100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
+          var(--a63-brand-900) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
+        )
+      );
+    --a63-surface-page: var(
+        --a63-if-light,
+        color-mix(
+          in oklab,
+          #ffffff calc(100% - var(--a63-surface-tint)),
+          var(--a63-brand-100) var(--a63-surface-tint)
+        )
+      )
+      var(
+        --a63-if-dark,
+        color-mix(
+          in oklab,
+          color-mix(in oklab, var(--surface-dark-1) 81%, black) calc(100% - var(--a63-surface-tint)),
+          var(--a63-brand-950) var(--a63-surface-tint)
+        )
+      );
+    --a63-surface-panel: var(
+        --a63-if-light,
+        color-mix(
+          in oklab,
+          #ffffff calc(calc(100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
+          var(--a63-brand-50) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
+        )
+      )
+      var(
+        --a63-if-dark,
+        color-mix(
+          in oklab,
+          color-mix(in oklab, var(--surface-dark-1) 25%, var(--surface-dark-2))
+            calc(calc(100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
+          var(--a63-brand-900) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
+        )
+      );
+    --a63-text-primary: var(--a63-if-light, color-mix(in oklab, var(--surface-light-12) 60%, black))
+      var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-12) 30%, white));
+    --a63-track-shadow: 0 0 #0000;
     --a63-widget-background-color: var(
         --a63-if-light,
         color-mix(in oklab, var(--a63-surface-overlay) 82%, transparent)
@@ -93,5 +439,47 @@
       color-mix(in oklch, var(--a63-border-subtle) 50%, transparent),
       color-mix(in oklch, var(--a63-border-subtle) 90%, transparent)
     );
+  }
+
+  @media (prefers-contrast: more) {
+    /* source: packages/design/tokens/themes/modern/theme.resolver.json#/sets/04-more-contrast */
+    [data-a63-theme='modern'],
+    [data-a63-theme='modern']
+      :is(
+        [data-a63-brand],
+        [data-a63-surface],
+        [data-a63-panel],
+        .light,
+        .dark,
+        [data-a63-mode]
+      ):not(
+        [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']),
+        [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']) *
+      ),
+    [data-a63-theme='modern']
+      [data-a63-theme]:not([data-a63-theme='modern'])
+      [data-a63-theme='modern']
+      :is(
+        [data-a63-brand],
+        [data-a63-surface],
+        [data-a63-panel],
+        .light,
+        .dark,
+        [data-a63-mode]
+      ):not(
+        [data-a63-theme='modern']
+          [data-a63-theme]:not([data-a63-theme='modern'])
+          [data-a63-theme='modern']
+          [data-a63-theme]:not([data-a63-theme='modern']),
+        [data-a63-theme='modern']
+          [data-a63-theme]:not([data-a63-theme='modern'])
+          [data-a63-theme='modern']
+          [data-a63-theme]:not([data-a63-theme='modern'])
+          *
+      ) {
+      --a63-field-border: var(--a63-border-input);
+      --a63-selection-border: var(--a63-border-input);
+      --a63-selection-track-off: var(--a63-border-input);
+    }
   }
 }

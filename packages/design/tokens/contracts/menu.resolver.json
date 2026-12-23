@@ -18,23 +18,23 @@
                 "padding": {
                   "block": {
                     "$type": "dimension",
-                    "$value": "{a63.space.1_5}",
+                    "$value": "{a63.space.1}",
                     "$description": "NOTE: --a63-menu-popup-radius and --a63-menu-item-radius are NOT declared\nhere. Radius is a THEME-VARYING axis (themes set --a63-overlay-radius /\n--a63-control-radius), so declaring them at :root would freeze them to the\nroot (modern) value and inherit it into every theme — the same resolve-at-\ndeclaration trap as the colour hooks. They are read at the recipe use-site:\n  popup  -> var(--a63-menu-popup-radius, var(--a63-overlay-radius, --radius-lg))\n  item   -> popup radius - popup border - popup padding (concentric inset)\nA theme MAY set --a63-menu-*-radius under [data-a63-theme] to override.\n── Item geometry ───────────────────────────────────────────────────────"
                   },
                   "inline": {
                     "$type": "dimension",
-                    "$value": "{a63.space.2}"
+                    "$value": "{a63.space.1_5}"
                   }
                 },
                 "gap": {
                   "$type": "dimension",
-                  "$value": "{a63.space.2}",
+                  "$value": "{a63.space.1_5}",
                   "$description": "icon <-> label gap WITHIN an item"
                 },
                 "font": {
                   "size": {
                     "$type": "dimension",
-                    "$value": "{a63.control.font.size.sm}"
+                    "$value": "{a63.control.font.size.md}"
                   }
                 },
                 "inset": {

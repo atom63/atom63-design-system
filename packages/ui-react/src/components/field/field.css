@@ -274,7 +274,7 @@
 /* A title: the sm control type, medium weight. */
 .a63-FieldTitle {
   gap: var(--a63-space-2, 0.5rem);
-  font-size: var(--a63-control-font-size-sm);
+  font-size: var(--a63-control-font-size-md);
   font-weight: var(--font-weight-medium);
 }
 
@@ -282,7 +282,7 @@
 .a63-FieldDescription {
   color: var(--a63-text-secondary);
   font-family: var(--a63-control-font-family);
-  font-size: var(--a63-control-font-size-secondary, var(--a63-control-font-size-sm));
+  font-size: var(--a63-control-font-size-secondary, var(--a63-control-font-size-md));
   font-weight: var(--font-weight-normal);
   line-height: 1.5;
 }

@@ -73,16 +73,16 @@
 
 /* The table sets its text at the small control size. */
 .a63-Table {
-  font-size: var(--a63-control-font-size-sm);
+  font-size: var(--a63-control-font-size-md);
 }
 
-/* A head cell: 2.5rem tall and padded by 0.625rem inline, scaled by density, in medium secondary text on one tight line. */
+/* A head cell: 2.5rem tall and padded by two units inline, scaled by density, in medium primary text on one tight line. */
 .a63-Table-head {
   height: calc(2.5rem * var(--a63-density-scale, 1));
-  padding-inline: calc(0.625rem * var(--a63-density-scale, 1));
+  padding-inline: calc(var(--a63-space-2) * var(--a63-density-scale, 1));
   font-weight: var(--font-weight-medium);
   line-height: 1;
-  color: var(--a63-text-secondary);
+  color: var(--a63-text-primary);
 }
 
 /* At sm a head cell is 2rem tall. */
@@ -90,11 +90,11 @@
   height: 2rem;
 }
 
-/* A body cell is padded by 0.625rem on every side, scaled by density, on one tight line. */
+/* A body cell is padded by two units on every side, scaled by density, on the md type line. */
 .a63-Table-cell {
-  padding-block: calc(0.625rem * var(--a63-density-scale, 1));
-  padding-inline: calc(0.625rem * var(--a63-density-scale, 1));
-  line-height: 1;
+  padding-block: calc(var(--a63-space-2) * var(--a63-density-scale, 1));
+  padding-inline: calc(var(--a63-space-2) * var(--a63-density-scale, 1));
+  line-height: var(--typography-md-line-height);
 }
 
 /* At sm a body cell takes its block padding from the row contract, so density tightens it further. */
@@ -149,7 +149,7 @@
 /* The caption is secondary text at the small control size, a step below the table. */
 .a63-Table-caption {
   margin-block-start: var(--a63-space-4);
-  font-size: var(--a63-control-font-size-sm);
+  font-size: var(--a63-control-font-size-md);
   color: var(--a63-text-secondary);
 }
 

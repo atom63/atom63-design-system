@@ -256,6 +256,20 @@
     :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not(
       [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']),
       [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) *
+    ),
+  [data-a63-theme='aqua']
+    [data-a63-theme]:not([data-a63-theme='aqua'])
+    [data-a63-theme='aqua']
+    :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not(
+      [data-a63-theme='aqua']
+        [data-a63-theme]:not([data-a63-theme='aqua'])
+        [data-a63-theme='aqua']
+        [data-a63-theme]:not([data-a63-theme='aqua']),
+      [data-a63-theme='aqua']
+        [data-a63-theme]:not([data-a63-theme='aqua'])
+        [data-a63-theme='aqua']
+        [data-a63-theme]:not([data-a63-theme='aqua'])
+        *
     ) {
     /* The theme again on its element and the brand, surface, panel and mode scopes below it, keyed to the nearest mode scope. */
     --a63-choice-box-shadow:
@@ -444,6 +458,20 @@
     [data-a63-radius]:not(
       [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']),
       [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) *
+    ),
+  [data-a63-theme='aqua']
+    [data-a63-theme]:not([data-a63-theme='aqua'])
+    [data-a63-theme='aqua']
+    [data-a63-radius]:not(
+      [data-a63-theme='aqua']
+        [data-a63-theme]:not([data-a63-theme='aqua'])
+        [data-a63-theme='aqua']
+        [data-a63-theme]:not([data-a63-theme='aqua']),
+      [data-a63-theme='aqua']
+        [data-a63-theme]:not([data-a63-theme='aqua'])
+        [data-a63-theme='aqua']
+        [data-a63-theme]:not([data-a63-theme='aqua'])
+        *
     ) {
     /* Again on a nested radius scope, which recomputes the control radius from the --radius-* ramp: without this it would fall back to the default control radius there. */
     --a63-control-radius: var(--radius-md);

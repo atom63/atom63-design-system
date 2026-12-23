@@ -34,7 +34,7 @@
           "var": "--radius-lg"
         },
         "font-size": {
-          "var": "--a63-type-body-font-size"
+          "var": "--a63-control-font-size-md"
         }
       }
     },
@@ -235,13 +235,13 @@
       },
       "properties": {
         "gap": {
-          "var": "--a63-space-4"
+          "var": "--a63-space-2_5"
         },
         "padding-block": {
-          "var": "--a63-row-padding-block-md"
+          "var": "--a63-row-padding-block-sm"
         },
         "padding-inline": {
-          "var": "--a63-space-4"
+          "var": "--a63-space-3"
         }
       }
     },
@@ -255,10 +255,10 @@
           "dim": [0.625, "rem"]
         },
         "padding-block": {
-          "var": "--a63-row-padding-block-sm"
+          "var": "--a63-row-padding-block-xs"
         },
         "padding-inline": {
-          "var": "--a63-space-4"
+          "var": "--a63-space-3"
         }
       }
     },

@@ -21,10 +21,10 @@
           "var": "--a63-space-4"
         },
         "padding-block": {
-          "var": "--a63-space-3"
+          "var": "--a63-space-2"
         },
         "padding-inline": {
-          "dim": [0.875, "rem"]
+          "var": "--a63-space-2_5"
         },
         "accent": {
           "var": "--a63-text-secondary"
@@ -145,7 +145,7 @@
           }
         },
         "font-size": {
-          "var": "--typography-sm-font-size"
+          "var": "--typography-md-font-size"
         }
       }
     },
