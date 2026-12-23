@@ -22,6 +22,7 @@
     --container-7xl: 80rem;
     --text-xs: var(--typography-xs-font-size);
     --text-xs--line-height: var(--typography-xs-line-height);
+    --font-weight-normal: 400;
     --font-weight-medium: 500;
     --radius-xs: var(--radius-xs);
     --radius-sm: var(--radius-sm);

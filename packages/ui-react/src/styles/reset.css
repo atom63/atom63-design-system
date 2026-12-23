@@ -27,10 +27,11 @@
 
   /* ── Recipe: packages/design/components/ui-provider/recipe.json ── */
 
-  /* The provider: the primary text in the sans family at the body role. */
+  /* The provider: the primary text in the app font at the body role. */
   .a63-UIProvider {
     color: var(--a63-text-primary);
-    font-family: var(--font-family-sans);
+    font-family: var(--a63-font-app);
+    font-weight: var(--font-weight-normal);
     font-size: var(--a63-type-body-font-size);
     line-height: var(--a63-type-body-line-height);
   }

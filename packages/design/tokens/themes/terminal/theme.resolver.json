@@ -55,8 +55,8 @@
                 "$value": "{radius.sm}"
               },
               "font": {
-                "family": {
-                  "$type": "dimension",
+                "face": {
+                  "$type": "fontFamily",
                   "$value": "{font.family.mono}",
                   "$description": "Monospace label + a soft phosphor text-glow — the CRT terminal signature."
                 }
@@ -983,7 +983,7 @@
                             "ref": "a63.action.primary"
                           },
                           "weight": {
-                            "dim": [70, "%"]
+                            "dim": [52, "%"]
                           }
                         },
                         {
@@ -1010,7 +1010,7 @@
                             "ref": "a63.action.primary"
                           },
                           "weight": {
-                            "dim": [52, "%"]
+                            "dim": [70, "%"]
                           }
                         },
                         {
@@ -1619,7 +1619,7 @@
                             "ref": "a63.action.primary"
                           },
                           "weight": {
-                            "dim": [62, "%"]
+                            "dim": [25, "%"]
                           }
                         },
                         {
@@ -1631,7 +1631,7 @@
                     }
                   }
                 },
-                "$description": "Opaque phosphor text — translucent secondary failed AA against the page."
+                "$description": "Phosphor-tinted white, brighter than text-secondary for every brand, so a title reads before its help line."
               },
               "secondary": {
                 "$type": "color",
@@ -2407,7 +2407,7 @@
                       }
                     }
                   },
-                  "$description": "Selected segment label in dark: brighter than the resting label (text-secondary), which in dark terminal is lighter than text-primary."
+                  "$description": "Selected segment label in dark: brighter than the resting label (text-secondary)."
                 }
               }
             },

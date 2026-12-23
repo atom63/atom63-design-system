@@ -13,6 +13,10 @@ ours in atom63/atom63-vite#678 and asked whether the craft harness has a problem
 - Nested corners: YZ found the group cards on the redone Debug page too round ("这几个grouping的radius也很不对吧，太大了").
   Card drew 22px everywhere, while Dialog is 18px, a FramePanel 14px and Popover 10px. Card now steps down inside them,
   takes `nested` in a panel an app draws, and the runtime craft check `nested-radius` holds every story to it.
+- Theme text (#963): Terminal's primary text had less contrast than its secondary text on every brand, in both modes. The
+  two are now in order, and `contrast.browser.test.ts` holds primary, secondary and tertiary to it in every theme.
+- Font axis: OS63's Retro uses the `pixel` font, and its help text was almost invisible. `pixel` now raises the weights
+  (800, then 900), the text roles read the weight tokens, and controls and `UIProvider` follow the axis.
 - atom63-vite gets `@atom63/cli` and a rule to start UI from `atom63 build`.
 
 ## Gotchas worth keeping
@@ -24,6 +28,9 @@ ours in atom63/atom63-vite#678 and asked whether the craft harness has a problem
 - `settings-section` split into two columns at the `lg` viewport, so it broke in a 384px panel on a wide screen.
 - The `Panel` story shipped in #958 with 22px cards in a 14px panel, and nobody saw it: a screenshot reviewed for one
   fault hides the next. `nested-radius` would have failed it.
+- A contrast ratio says nothing about stroke width: Doto at 400 passed every contrast test and could not be read.
+- A new value on `[data-a63-font]` must be recomputed in nested scopes. `scope.property.browser.test.ts` found three
+  cases a hand check missed (a nested theme, a nested font, a font inside iOS).
 - `one-boundary` and `nested-outline` only see surfaces, so a panel drawn as a bordered `div` escapes them.
   `nested-radius` compares with any element that draws a rounded box.
 
@@ -31,5 +38,7 @@ ours in atom63/atom63-vite#678 and asked whether the craft harness has a problem
 
 - An image-only reviewer that scores UI shots with the rubric before YZ sees them. Lead runs have one, project
   threads do not. It belongs to the workflow kit, not this repository, and YZ has not decided on it.
+- OS63 sets its body font without `UIProvider`. After the next beta it needs `font-weight: var(--font-weight-normal)` on
+  its body, or text with no weight of its own stays thin in Retro.
 - Other blocks still switch by viewport: `page-header`, `filter-bar` and `data-table-section`.
 - Whether the model or the prompt also played a part was not tested.

@@ -182,6 +182,8 @@
   --color-category-stone-subtle: var(--a63-category-stone-subtle);
   --color-category-stone-subtle-foreground: var(--a63-category-stone-subtle-foreground);
   --color-on-category-foreground: var(--a63-on-category-foreground);
+  --color-paper: var(--a63-paper);
+  --color-paper-foreground: var(--a63-paper-foreground);
   --color-media-stage: var(--a63-media-stage);
   --color-media-surface: var(--a63-media-surface);
   --color-media-scrim: var(--a63-media-scrim);

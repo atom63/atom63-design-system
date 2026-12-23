@@ -1,5 +1,21 @@
 # @atom63/design
 
+## 0.1.0-beta.7
+
+### Minor Changes
+
+- [#962](https://github.com/atom63/atom63-design-system/pull/962) [`1fd68a3`](https://github.com/atom63/atom63-design-system/commit/1fd68a38e6d9d49f3939a558397fd56238c8f108) Thanks [@atom63](https://github.com/atom63)! - A Card inside a Dialog, Sheet, Drawer, Popover or FramePanel draws a tighter corner, so it is never rounder than the surface around it. In a rounded panel you draw yourself, pass the new `nested` prop. The compact `settings-section` does. Corners that nest are now an agent rule and part of the craft rubric's Alignment criterion.
+
+- [#954](https://github.com/atom63/atom63-design-system/pull/954) [`c57183b`](https://github.com/atom63/atom63-design-system/commit/c57183b0a4ec43065b05d5cc62aac193d1c8aaea) Thanks [@atom63](https://github.com/atom63)! - Controls no longer vanish on a muted container. Put `data-a63-ground="muted"` on a container painted with `--a63-surface-muted` and the tracks and quiet fills inside it (SegmentedControl, Slider, Progress, the Tabs track, ToggleGroup, ButtonGroup, a secondary Button, a muted Badge, the appearance panel's choice tracks) sit one step below it in light and dark; `data-a63-ground="base"` on a page or panel surface nested in it switches back. These recipes now read the new `--a63-control-well-background`, which is the muted surface by default, so nothing changes without the attribute. The modern and aqua themes no longer set `--a63-segment-background` and `--a63-segment-track-background`: they repeated the recipes' own default.
+
+- [#958](https://github.com/atom63/atom63-design-system/pull/958) [`1970d08`](https://github.com/atom63/atom63-design-system/commit/1970d08e862a1f4cc3edc447f8489c89818c84e0) Thanks [@atom63](https://github.com/atom63)! - The craft rubric has a Grouping criterion, and the `settings-section` template lays out by its own width, with a `compact` form for a settings panel.
+
+- [#964](https://github.com/atom63/atom63-design-system/pull/964) [`dbd1e32`](https://github.com/atom63/atom63-design-system/commit/dbd1e32e0f5a50dcead17cb78875e79dd45494de) Thanks [@atom63](https://github.com/atom63)! - Text in Terminal and in the pixel font reads in the right order and at a readable strength.
+  
+  - **Terminal:** primary text now has more contrast than secondary text, in light and dark mode and on every brand. It had less.
+  - **Font axis:** controls and labels follow `data-a63-font`, where they stayed in the sans font. Terminal keeps its mono controls through the new `--a63-control-font-face`.
+  - **Pixel font:** `data-a63-font="pixel"` raises normal weight to 800 and the heavier weights to 900, and the text roles follow. `UIProvider` applies the app font and its normal weight. An app that sets `font-family: var(--a63-font-app)` on its own root should add `font-weight: var(--font-weight-normal)` beside it.
+
 ## 0.1.0-beta.6
 
 ### Minor Changes

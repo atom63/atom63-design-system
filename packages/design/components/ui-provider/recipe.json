@@ -1,18 +1,21 @@
 {
   "$schema": "../../schema/recipe.schema.json",
   "component": "ui-provider",
-  "description": "How the UIProvider scope sets its text: the primary text colour, the sans family and the body type role, so text without a size class reads as it does on body. A nested Atom63Theme (a dark region on a light page) recolours and resizes the text that inherits into it the same way. The web renderer prints it as the rules of reset.css, inside @layer base so every component recipe and consumer utility overrides it; reset.native.css holds the border-box sizing, the provider's min-width and the form controls' inherited font.",
+  "description": "How the UIProvider scope sets its text: the primary text colour, the app font and its normal weight (the font axis sets both) and the body type role, so text without a size class reads as it does on body. A nested Atom63Theme (a dark region on a light page) recolours and resizes the text that inherits into it the same way. The web renderer prints it as the rules of reset.css, inside @layer base so every component recipe and consumer utility overrides it; reset.native.css holds the border-box sizing, the provider's min-width and the form controls' inherited font.",
   "axes": [],
   "rules": [
     {
-      "description": "The provider: the primary text in the sans family at the body role.",
+      "description": "The provider: the primary text in the app font at the body role.",
       "when": {},
       "properties": {
         "color": {
           "var": "--a63-text-primary"
         },
         "font-family": {
-          "var": "--font-family-sans"
+          "var": "--a63-font-app"
+        },
+        "font-weight": {
+          "var": "--font-weight-normal"
         },
         "font-size": {
           "var": "--a63-type-body-font-size"

@@ -97,6 +97,8 @@ export const SEMANTIC_COLORS = [
   { name: 'on-media-ring', variable: '--a63-on-media-ring' },
   { name: 'on-media-veil', variable: '--a63-on-media-veil' },
   { name: 'on-media-veil-strong', variable: '--a63-on-media-veil-strong' },
+  { name: 'paper', variable: '--a63-paper' },
+  { name: 'paper-fg', variable: '--a63-paper-foreground' },
 ] as const
 
 export const SURFACE_STEPS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const
