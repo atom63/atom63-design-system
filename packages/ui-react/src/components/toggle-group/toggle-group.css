@@ -106,7 +106,7 @@
 .a63-ToggleGroup[data-variant='segmented'] .a63-Toggle {
   border-radius: 0;
   border-color: var(--a63-segment-track-border, var(--a63-border-subtle));
-  background-color: var(--a63-segment-background, var(--a63-surface-muted));
+  background-color: var(--a63-segment-background, var(--a63-control-well-background));
   background-image: var(--a63-segment-gloss, none);
   color: var(--a63-segment-foreground, var(--a63-text-secondary));
   filter: none;
@@ -115,7 +115,7 @@
 /* Hover on a segmented cell that is not selected: the text goes to the segment hover foreground; the fill stays the segment background, with no hover plate. */
 .a63-ToggleGroup[data-variant='segmented']
   .a63-Toggle:where(:not([data-disabled])):hover:where(:not([data-pressed])) {
-  background-color: var(--a63-segment-background, var(--a63-surface-muted));
+  background-color: var(--a63-segment-background, var(--a63-control-well-background));
   color: var(--a63-segment-hover-foreground, var(--a63-text-primary));
 }
 
@@ -152,7 +152,7 @@
   border-width: var(--a63-control-border-width);
   border-radius: var(--radius-pill);
   border-color: transparent;
-  background-color: var(--a63-surface-muted);
+  background-color: var(--a63-control-well-background);
   background-image: none;
   color: var(--a63-text-primary);
 }

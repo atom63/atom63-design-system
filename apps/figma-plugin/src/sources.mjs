@@ -18,38 +18,39 @@ import s7 from '../../../packages/design/tokens/foundation/palette.tokens.json' 
 import s8 from '../../../packages/design/tokens/foundation/primitives.tokens.json' with { type: 'json' }
 import s9 from '../../../packages/design/tokens/foundation/radius.tokens.json' with { type: 'json' }
 import s10 from '../../../packages/design/tokens/foundation/typography.resolver.json' with { type: 'json' }
-import s11 from '../../../packages/design/tokens/layer.tokens.json' with { type: 'json' }
-import s12 from '../../../packages/design/tokens/motion.resolver.json' with { type: 'json' }
-import s13 from '../../../packages/design/tokens/os.resolver.json' with { type: 'json' }
-import s14 from '../../../packages/design/tokens/panel.resolver.json' with { type: 'json' }
-import s15 from '../../../packages/design/tokens/radius.resolver.json' with { type: 'json' }
-import s16 from '../../../packages/design/tokens/semantics.resolver.json' with { type: 'json' }
-import s17 from '../../../packages/design/tokens/space.tokens.json' with { type: 'json' }
-import s18 from '../../../packages/design/tokens/surface.resolver.json' with { type: 'json' }
-import s19 from '../../../packages/design/tokens/theme-scope.resolver.json' with { type: 'json' }
-import s20 from '../../../packages/design/tokens/type-roles.resolver.json' with { type: 'json' }
-import s21 from '../../../packages/design/tokens/type-scale.resolver.json' with { type: 'json' }
-import s22 from '../../../packages/design/tokens/contracts/action.tokens.json' with { type: 'json' }
-import s23 from '../../../packages/design/tokens/contracts/badge.resolver.json' with { type: 'json' }
-import s24 from '../../../packages/design/tokens/contracts/choice.tokens.json' with { type: 'json' }
-import s25 from '../../../packages/design/tokens/contracts/control.tokens.json' with { type: 'json' }
-import s26 from '../../../packages/design/tokens/contracts/environment.resolver.json' with { type: 'json' }
-import s27 from '../../../packages/design/tokens/contracts/field.tokens.json' with { type: 'json' }
-import s28 from '../../../packages/design/tokens/contracts/marker.tokens.json' with { type: 'json' }
-import s29 from '../../../packages/design/tokens/contracts/menu.resolver.json' with { type: 'json' }
-import s30 from '../../../packages/design/tokens/contracts/overlay.tokens.json' with { type: 'json' }
-import s31 from '../../../packages/design/tokens/contracts/segment.tokens.json' with { type: 'json' }
-import s32 from '../../../packages/design/tokens/contracts/selection.tokens.json' with { type: 'json' }
-import s33 from '../../../packages/design/tokens/contracts/skeleton.resolver.json' with { type: 'json' }
-import s34 from '../../../packages/design/tokens/contracts/surface.tokens.json' with { type: 'json' }
-import s35 from '../../../packages/design/tokens/contracts/toggle.resolver.json' with { type: 'json' }
-import s36 from '../../../packages/design/tokens/contracts/track.tokens.json' with { type: 'json' }
-import s37 from '../../../packages/design/tokens/contracts/trigger.tokens.json' with { type: 'json' }
-import s38 from '../../../packages/design/tokens/contracts/widget.resolver.json' with { type: 'json' }
-import s39 from '../../../packages/design/tokens/themes/aqua/theme.resolver.json' with { type: 'json' }
-import s40 from '../../../packages/design/tokens/themes/modern/theme.resolver.json' with { type: 'json' }
-import s41 from '../../../packages/design/tokens/themes/retro/theme.resolver.json' with { type: 'json' }
-import s42 from '../../../packages/design/tokens/themes/terminal/theme.resolver.json' with { type: 'json' }
+import s11 from '../../../packages/design/tokens/ground.resolver.json' with { type: 'json' }
+import s12 from '../../../packages/design/tokens/layer.tokens.json' with { type: 'json' }
+import s13 from '../../../packages/design/tokens/motion.resolver.json' with { type: 'json' }
+import s14 from '../../../packages/design/tokens/os.resolver.json' with { type: 'json' }
+import s15 from '../../../packages/design/tokens/panel.resolver.json' with { type: 'json' }
+import s16 from '../../../packages/design/tokens/radius.resolver.json' with { type: 'json' }
+import s17 from '../../../packages/design/tokens/semantics.resolver.json' with { type: 'json' }
+import s18 from '../../../packages/design/tokens/space.tokens.json' with { type: 'json' }
+import s19 from '../../../packages/design/tokens/surface.resolver.json' with { type: 'json' }
+import s20 from '../../../packages/design/tokens/theme-scope.resolver.json' with { type: 'json' }
+import s21 from '../../../packages/design/tokens/type-roles.resolver.json' with { type: 'json' }
+import s22 from '../../../packages/design/tokens/type-scale.resolver.json' with { type: 'json' }
+import s23 from '../../../packages/design/tokens/contracts/action.tokens.json' with { type: 'json' }
+import s24 from '../../../packages/design/tokens/contracts/badge.resolver.json' with { type: 'json' }
+import s25 from '../../../packages/design/tokens/contracts/choice.tokens.json' with { type: 'json' }
+import s26 from '../../../packages/design/tokens/contracts/control.tokens.json' with { type: 'json' }
+import s27 from '../../../packages/design/tokens/contracts/environment.resolver.json' with { type: 'json' }
+import s28 from '../../../packages/design/tokens/contracts/field.tokens.json' with { type: 'json' }
+import s29 from '../../../packages/design/tokens/contracts/marker.tokens.json' with { type: 'json' }
+import s30 from '../../../packages/design/tokens/contracts/menu.resolver.json' with { type: 'json' }
+import s31 from '../../../packages/design/tokens/contracts/overlay.tokens.json' with { type: 'json' }
+import s32 from '../../../packages/design/tokens/contracts/segment.tokens.json' with { type: 'json' }
+import s33 from '../../../packages/design/tokens/contracts/selection.tokens.json' with { type: 'json' }
+import s34 from '../../../packages/design/tokens/contracts/skeleton.resolver.json' with { type: 'json' }
+import s35 from '../../../packages/design/tokens/contracts/surface.tokens.json' with { type: 'json' }
+import s36 from '../../../packages/design/tokens/contracts/toggle.resolver.json' with { type: 'json' }
+import s37 from '../../../packages/design/tokens/contracts/track.tokens.json' with { type: 'json' }
+import s38 from '../../../packages/design/tokens/contracts/trigger.tokens.json' with { type: 'json' }
+import s39 from '../../../packages/design/tokens/contracts/widget.resolver.json' with { type: 'json' }
+import s40 from '../../../packages/design/tokens/themes/aqua/theme.resolver.json' with { type: 'json' }
+import s41 from '../../../packages/design/tokens/themes/modern/theme.resolver.json' with { type: 'json' }
+import s42 from '../../../packages/design/tokens/themes/retro/theme.resolver.json' with { type: 'json' }
+import s43 from '../../../packages/design/tokens/themes/terminal/theme.resolver.json' with { type: 'json' }
 
 export const sources = [
   ['tokens/brand-action.resolver.json', s0],
@@ -63,36 +64,37 @@ export const sources = [
   ['tokens/foundation/primitives.tokens.json', s8],
   ['tokens/foundation/radius.tokens.json', s9],
   ['tokens/foundation/typography.resolver.json', s10],
-  ['tokens/layer.tokens.json', s11],
-  ['tokens/motion.resolver.json', s12],
-  ['tokens/os.resolver.json', s13],
-  ['tokens/panel.resolver.json', s14],
-  ['tokens/radius.resolver.json', s15],
-  ['tokens/semantics.resolver.json', s16],
-  ['tokens/space.tokens.json', s17],
-  ['tokens/surface.resolver.json', s18],
-  ['tokens/theme-scope.resolver.json', s19],
-  ['tokens/type-roles.resolver.json', s20],
-  ['tokens/type-scale.resolver.json', s21],
-  ['contracts/action.tokens.json', s22],
-  ['contracts/badge.resolver.json', s23],
-  ['contracts/choice.tokens.json', s24],
-  ['contracts/control.tokens.json', s25],
-  ['contracts/environment.resolver.json', s26],
-  ['contracts/field.tokens.json', s27],
-  ['contracts/marker.tokens.json', s28],
-  ['contracts/menu.resolver.json', s29],
-  ['contracts/overlay.tokens.json', s30],
-  ['contracts/segment.tokens.json', s31],
-  ['contracts/selection.tokens.json', s32],
-  ['contracts/skeleton.resolver.json', s33],
-  ['contracts/surface.tokens.json', s34],
-  ['contracts/toggle.resolver.json', s35],
-  ['contracts/track.tokens.json', s36],
-  ['contracts/trigger.tokens.json', s37],
-  ['contracts/widget.resolver.json', s38],
-  ['themes/aqua.resolver.json', s39],
-  ['themes/modern.resolver.json', s40],
-  ['themes/retro.resolver.json', s41],
-  ['themes/terminal.resolver.json', s42],
+  ['tokens/ground.resolver.json', s11],
+  ['tokens/layer.tokens.json', s12],
+  ['tokens/motion.resolver.json', s13],
+  ['tokens/os.resolver.json', s14],
+  ['tokens/panel.resolver.json', s15],
+  ['tokens/radius.resolver.json', s16],
+  ['tokens/semantics.resolver.json', s17],
+  ['tokens/space.tokens.json', s18],
+  ['tokens/surface.resolver.json', s19],
+  ['tokens/theme-scope.resolver.json', s20],
+  ['tokens/type-roles.resolver.json', s21],
+  ['tokens/type-scale.resolver.json', s22],
+  ['contracts/action.tokens.json', s23],
+  ['contracts/badge.resolver.json', s24],
+  ['contracts/choice.tokens.json', s25],
+  ['contracts/control.tokens.json', s26],
+  ['contracts/environment.resolver.json', s27],
+  ['contracts/field.tokens.json', s28],
+  ['contracts/marker.tokens.json', s29],
+  ['contracts/menu.resolver.json', s30],
+  ['contracts/overlay.tokens.json', s31],
+  ['contracts/segment.tokens.json', s32],
+  ['contracts/selection.tokens.json', s33],
+  ['contracts/skeleton.resolver.json', s34],
+  ['contracts/surface.tokens.json', s35],
+  ['contracts/toggle.resolver.json', s36],
+  ['contracts/track.tokens.json', s37],
+  ['contracts/trigger.tokens.json', s38],
+  ['contracts/widget.resolver.json', s39],
+  ['themes/aqua.resolver.json', s40],
+  ['themes/modern.resolver.json', s41],
+  ['themes/retro.resolver.json', s42],
+  ['themes/terminal.resolver.json', s43],
 ]

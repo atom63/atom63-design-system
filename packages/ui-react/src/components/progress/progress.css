@@ -92,7 +92,7 @@
 /* tone="neutral": the primary text colour on a muted track. */
 .a63-Progress[data-tone='neutral'] {
   --progress-fill: var(--a63-text-primary);
-  --progress-track: var(--a63-surface-muted);
+  --progress-track: var(--a63-control-well-background);
 }
 
 /* valueTone="muted": a quiet count beside the bar, in the secondary text colour. */

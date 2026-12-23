@@ -10,7 +10,7 @@
  * (--segment-indicator-*, set by the component) and its slide, the press dip, the full-width
  * layout, the phone touch floor and the forced-colours and reduced-motion states.
  *
- * Light-mode contrast: the track falls back to --a63-surface-muted (recessed) and the plate to
+ * Light-mode contrast: the track falls back to --a63-control-well-background (recessed) and the plate to
  * --a63-surface-overlay (raised). Never --a63-surface-control for the track: in light mode
  * control, overlay and panel all resolve to the same surface and the plate would vanish.
  */

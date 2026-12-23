@@ -144,7 +144,7 @@
         "background-color": {
           "var": "--a63-segment-track-background",
           "fallback": {
-            "var": "--a63-surface-muted"
+            "var": "--a63-control-well-background"
           }
         },
         "background-image": {

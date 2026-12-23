@@ -1,6 +1,6 @@
 /*
  * Slider structure — a single-thumb value control. The rail is a recessed track
- * (track archetype: --a63-track-shadow inset well over --a63-surface-muted); the
+ * (track archetype: --a63-track-shadow inset well over --a63-control-well-background); the
  * filled portion is the brand accent (or the primary text colour with
  * tone="neutral"); the thumb is a raised control that reads the
  * CONTROL archetype shadow. Geometry via local --slider-* constants. The recipe (every
