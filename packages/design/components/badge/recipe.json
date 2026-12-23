@@ -203,7 +203,7 @@
       },
       "slots": {
         "bg": {
-          "var": "--a63-surface-muted"
+          "var": "--a63-control-well-background"
         },
         "fg": {
           "var": "--a63-text-secondary"

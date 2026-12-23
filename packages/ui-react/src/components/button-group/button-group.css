@@ -93,11 +93,14 @@
     [data-variant='secondary'],
     [data-variant='outline']
   ) {
-  --button-background: var(--a63-segment-background, var(--a63-surface-muted));
+  --button-background: var(--a63-segment-background, var(--a63-control-well-background));
   --button-foreground: var(--a63-segment-foreground, var(--a63-text-secondary));
   --button-border-color: var(--a63-segment-track-border, var(--a63-border-subtle));
   --button-gloss: var(--a63-segment-gloss, none);
-  --button-state-hover-background: var(--a63-segment-background, var(--a63-surface-muted));
+  --button-state-hover-background: var(
+    --a63-segment-background,
+    var(--a63-control-well-background)
+  );
   --button-state-hover-border-color: var(--a63-segment-track-border, var(--a63-border-subtle));
   --button-state-active-background: var(
     --a63-segment-selected-background,
@@ -163,7 +166,7 @@
   border-width: var(--a63-control-border-width);
   border-style: solid;
   border-color: var(--a63-segment-track-border, var(--a63-border-subtle));
-  background-color: var(--a63-segment-background, var(--a63-surface-muted));
+  background-color: var(--a63-segment-background, var(--a63-control-well-background));
   background-image: var(--a63-segment-gloss, none);
   color: var(--a63-segment-foreground, var(--a63-text-secondary));
   font-family: var(--a63-control-font-family);

@@ -122,16 +122,11 @@
       color-mix(in oklch, white 34%, transparent),
       transparent 58%
     );
-    /* ── Segment / ToggleGroup (Figma A63-System 432:1335) ─────────────────────
-          Welded gel CELLS own the chrome. Resting = soft card→muted wash + quiet
-          mid-line sheen. Selected = pressed-IN plate + restrained gel + inset. */
-    --a63-segment-track-background: var(--a63-surface-muted);
     --a63-segment-track-shadow: var(--a63-track-shadow);
     --a63-segment-track-border: var(--a63-border-subtle);
     --a63-segment-track-gloss: none;
     --a63-segment-foreground: var(--a63-text-secondary);
     --a63-segment-hover-foreground: var(--a63-text-primary);
-    --a63-segment-background: var(--a63-surface-muted);
     --a63-segment-gloss:
       linear-gradient(
         180deg,
@@ -298,7 +293,6 @@
       transparent 1px,
       transparent 2px
     );
-    --a63-segment-background: var(--a63-surface-muted);
     --a63-segment-foreground: var(--a63-text-secondary);
     --a63-segment-gloss: var(
         --a63-if-light,
@@ -369,7 +363,6 @@
         inset 0 1px 0 color-mix(in oklch, white 22%, transparent),
         inset 0 3px 8px color-mix(in oklch, black 28%, transparent)
       );
-    --a63-segment-track-background: var(--a63-surface-muted);
     --a63-segment-track-border: var(--a63-border-subtle);
     --a63-segment-track-shadow: var(--a63-track-shadow);
     --a63-surface-backdrop: saturate(1.4) blur(var(--blur-lg));

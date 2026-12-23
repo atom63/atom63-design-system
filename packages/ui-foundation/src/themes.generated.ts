@@ -67,7 +67,7 @@ export const themeRegistry = [
       {
         lever: 'paint',
         note: 'Segmented controls sit on the muted surface, the selected segment on the overlay fill.',
-        tokens: 8,
+        tokens: 6,
       },
       {
         lever: 'material',
@@ -103,7 +103,7 @@ export const themeRegistry = [
       {
         lever: 'paint',
         note: 'Its own page and panel greys in each mode, with menus and segments on lighter fills.',
-        tokens: 17,
+        tokens: 15,
       },
       {
         lever: 'edge',

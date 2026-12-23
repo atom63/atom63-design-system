@@ -67,7 +67,7 @@
   border-style: solid;
   border-color: var(--a63-segment-track-border, var(--a63-border-subtle));
   border-radius: var(--radius-xl);
-  background-color: var(--a63-segment-track-background, var(--a63-surface-muted));
+  background-color: var(--a63-segment-track-background, var(--a63-control-well-background));
   background-image: var(--a63-segment-track-gloss, none);
   box-shadow: var(--a63-segment-track-shadow, var(--a63-track-shadow));
 }

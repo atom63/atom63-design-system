@@ -208,7 +208,7 @@
 
 /* muted: the muted surface and secondary text. */
 .a63-Badge[data-variant='muted'] {
-  --badge-bg: var(--a63-surface-muted);
+  --badge-bg: var(--a63-control-well-background);
   --badge-fg: var(--a63-text-secondary);
 }
 
