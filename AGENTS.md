@@ -30,6 +30,9 @@ version for coding agents.
   panes see none of it, so DS facts live in these files, not in memory. A new decision of YZ's goes into
   `DECISIONS.md` in a small docs pull request of its own (it is a user-approved file), not inside a feature
   pull request.
+- **Two record-only docs changes merge on green CI without asking YZ again:** lines in `DECISIONS.md` that only
+  quote an answer YZ already gave, and lines in `roadmap-next.md` that only record a result or a status. A decision
+  that adds interpretation or extends the answer, and any change to goals, order or scope, still goes to YZ first.
 - **Every piece of work ends with a record in `docs/runs/`**, a lead run or not (a project thread, a single
   session): `docs/runs/<date>-<slug>.md` with the outcome (pull requests), YZ's decisions in his words, what broke
   and the gotchas worth keeping, and what is still open, in the shape of the existing records. It goes in with the
