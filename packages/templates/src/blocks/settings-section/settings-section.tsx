@@ -177,7 +177,13 @@ export function SettingsSwitchRow({
   const detail = disabledReason ?? (saving ? pendingLabel : (error ?? description))
   const describedBy = [detail && descriptionId, legend && legendId].filter(Boolean).join(' ')
   const row = (
-    <div className={`flex items-center justify-between gap-4 ${legend ? '' : 'p-4'}`}>
+    <div
+      className={
+        legend
+          ? 'flex items-center justify-between gap-4'
+          : 'flex items-center justify-between gap-4 p-4'
+      }
+    >
       <div className="flex min-w-0 flex-col gap-1">
         <div className="gap-item flex flex-wrap items-center">
           <Label htmlFor={switchId} id={labelId}>
