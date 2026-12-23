@@ -39,7 +39,7 @@ if [ -z "$main" ]; then problem "not in a git repository" "cd into the repo's ma
     else problem "$f isn't committed on $HARNESS_MAIN" "commit it to $HARNESS_MAIN (SETUP.md step 4)"; fi
   done
   # Installed skills are copies of the kit's: after an update they must be copied again.
-  for sk in lead no-prose; do
+  for sk in lead ui-review no-prose; do
     [ -d "$HARNESS_DIR/skill/$sk" ] || continue
     if [ ! -f "$main/.claude/skills/$sk/SKILL.md" ]; then
       [ $sk = lead ] && problem "no lead skill at .claude/skills/lead" "SETUP.md step 6" || note "$sk not installed (optional, SETUP.md step 6)"

@@ -164,6 +164,15 @@ mkdir -p "$repo/.claude/skills"
 cp -R "$repo/docs/harness/skill/lead" "$repo/.claude/skills/lead"
 ```
 
+For a repo with a user interface, also the screenshots-only reviewer (README, "UI review"). Its agent file goes in
+`.claude/agents/`, also in a repo that builds `.claude/skills/` from `skills/`:
+
+```sh
+mkdir -p "$repo/.claude/agents"
+cp -R "$repo/docs/harness/skill/ui-review" "$repo/.claude/skills/ui-review"
+cp "$repo/docs/harness/skill/ui-review/agent.md" "$repo/.claude/agents/ui-reviewer.md"
+```
+
 Optional, if the user wants it: `/no-prose`, a manual-only skill for keeping the repo's rule docs short (README,
 "Borrowed from pstack"):
 
