@@ -1,37 +1,156 @@
 {
   "$schema": "../../schema/recipe.schema.json",
   "component": "swatch-token-control",
-  "description": "How SwatchTokenControl looks: the swatches sit an item step apart, a tight step in from the row's edge so their rings have room. A swatch is a 24px dot, round, inside a hairline of the subtle border drawn on its inside edge; its colour is the option's own, set on it by the component. Under the pointer it grows 5%. The chosen swatch wears a 2px ring of the neutral action colour 2px outside it; focused from the keyboard, the focus ring takes that place. The radio over the swatch is round too, so the pointer area matches the dot. The web renderer prints it as the rules of swatch-token-control.css; swatch-token-control.native.css holds the transitions (control feedback, none under reduced motion).",
+  "description": "How SwatchTokenControl looks: the segment archetype, holding colours. A recessed tray (the --a63-segment-track-* treatment, the muted surface by default) spreads the swatches over its width in equal cells, a tight step in from its hairline edge, and a raised plate (the segment's selected treatment with the control shadow, as in SegmentedControl) slides behind the chosen one, so no ring competes with the colours. A swatch is a 24px dot, round, inside a hairline of the subtle border drawn on its inside edge, an item step in from its cell's top and bottom; its colour is the option's own, set on it by the component. Under the pointer it grows 5%. Focused from the keyboard, its cell draws the focus ring as a 2px outline. The tray takes the xl radius, and the cells and the plate the same radius inside the inset. The web renderer prints it as the rules of swatch-token-control.css; swatch-token-control.native.css holds the cell grid, the plate's measured position and slide, the transitions (control feedback, none under reduced motion) and the forced colours.",
   "axes": [],
   "rules": [
     {
-      "description": "The row: the swatches an item step apart, a tight step in.",
+      "description": "The tray: recessed, in the segment track treatment, with a hairline edge, a tight step around the cells.",
       "part": "root",
       "when": {},
       "properties": {
-        "gap": {
-          "var": "--a63-spacing-item"
-        },
         "padding-block": {
           "var": "--a63-spacing-tight"
         },
         "padding-inline": {
           "var": "--a63-spacing-tight"
+        },
+        "border-width": {
+          "var": "--a63-control-border-width"
+        },
+        "border-style": {
+          "keyword": "solid"
+        },
+        "border-color": {
+          "var": "--a63-segment-track-border",
+          "fallback": {
+            "var": "--a63-border-subtle"
+          }
+        },
+        "border-radius": {
+          "var": "--radius-xl"
+        },
+        "background-color": {
+          "var": "--a63-segment-track-background",
+          "fallback": {
+            "var": "--a63-surface-muted"
+          }
+        },
+        "background-image": {
+          "var": "--a63-segment-track-gloss",
+          "fallback": {
+            "keyword": "none"
+          }
+        },
+        "box-shadow": {
+          "var": "--a63-segment-track-shadow",
+          "fallback": {
+            "var": "--a63-track-shadow"
+          }
         }
       }
     },
     {
-      "description": "The radio: round, so the pointer area matches the dot.",
+      "description": "The plate behind the chosen swatch: raised, in the selected segment treatment, its corners inside the inset.",
+      "part": "plate",
+      "when": {},
+      "properties": {
+        "border-radius": {
+          "fn": "max",
+          "args": [
+            {
+              "dim": [0, "px"]
+            },
+            {
+              "calc": {
+                "op": "-",
+                "args": [
+                  {
+                    "var": "--radius-xl"
+                  },
+                  {
+                    "var": "--a63-spacing-tight"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "background-color": {
+          "var": "--a63-segment-selected-background",
+          "fallback": {
+            "var": "--a63-surface-overlay"
+          }
+        },
+        "background-image": {
+          "var": "--a63-segment-selected-gloss",
+          "fallback": {
+            "keyword": "none"
+          }
+        },
+        "box-shadow": {
+          "var": "--a63-control-shadow"
+        }
+      }
+    },
+    {
+      "description": "A cell: an item step above and below its swatch.",
+      "part": "option",
+      "when": {},
+      "properties": {
+        "padding-block": {
+          "var": "--a63-spacing-item"
+        }
+      }
+    },
+    {
+      "description": "The radio: it fills the cell, with the plate's corners, so the whole cell takes the pointer.",
       "part": "input",
       "when": {},
       "properties": {
         "border-radius": {
-          "dim": [50, "%"]
+          "fn": "max",
+          "args": [
+            {
+              "dim": [0, "px"]
+            },
+            {
+              "calc": {
+                "op": "-",
+                "args": [
+                  {
+                    "var": "--radius-xl"
+                  },
+                  {
+                    "var": "--a63-spacing-tight"
+                  }
+                ]
+              }
+            }
+          ]
         }
       }
     },
     {
-      "description": "A swatch: a 24px round dot inside a hairline of the subtle border, its ring set 2px out.",
+      "description": "Focused from the keyboard: the focus ring around the cell, as a 2px outline.",
+      "part": "input",
+      "when": {
+        "state": "focus-visible"
+      },
+      "properties": {
+        "outline-width": {
+          "dim": [2, "px"]
+        },
+        "outline-style": {
+          "keyword": "solid"
+        },
+        "outline-color": {
+          "var": "--a63-focus-ring"
+        }
+      }
+    },
+    {
+      "description": "A swatch: a 24px round dot inside a hairline of the subtle border.",
       "part": "swatch",
       "when": {},
       "properties": {
@@ -60,9 +179,6 @@
               "var": "--a63-border-subtle"
             }
           }
-        },
-        "outline-offset": {
-          "dim": [2, "px"]
         }
       }
     },
@@ -74,42 +190,6 @@
       },
       "properties": {
         "scale": 1.05
-      }
-    },
-    {
-      "description": "Chosen: a 2px ring of the neutral action colour.",
-      "part": "swatch",
-      "when": {
-        "state": "selected"
-      },
-      "properties": {
-        "outline-width": {
-          "dim": [2, "px"]
-        },
-        "outline-style": {
-          "keyword": "solid"
-        },
-        "outline-color": {
-          "var": "--a63-action-neutral"
-        }
-      }
-    },
-    {
-      "description": "Focused from the keyboard: the focus ring in its place.",
-      "part": "swatch",
-      "when": {
-        "state": "focus-visible"
-      },
-      "properties": {
-        "outline-width": {
-          "dim": [2, "px"]
-        },
-        "outline-style": {
-          "keyword": "solid"
-        },
-        "outline-color": {
-          "var": "--a63-focus-ring"
-        }
       }
     }
   ]

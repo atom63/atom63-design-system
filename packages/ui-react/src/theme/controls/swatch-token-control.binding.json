@@ -1,5 +1,5 @@
 {
-  "$comment": "How the web renderer draws SwatchTokenControl's recipe (packages/design/components/swatch-token-control/recipe.json): the radiogroup as the root, each option, its radio and its swatch. The swatch follows its radio, so its states are the radio's, read through the sibling combinator; hover only where a pointer can hover. `pnpm generate:design` reads it to write swatch-token-control.css.",
+  "$comment": "How the web renderer draws SwatchTokenControl's recipe (packages/design/components/swatch-token-control/recipe.json): the radiogroup as the root, the plate, each option, its radio and its swatch. The swatch follows its radio, so its hover is the radio's, read through the sibling combinator, and focus is the radio's own; hover only where a pointer can hover. `pnpm generate:design` reads it to write swatch-token-control.css.",
   "recipe": "packages/design/components/swatch-token-control/recipe.json",
   "native": "swatch-token-control.native.css",
   "output": "swatch-token-control.css",
@@ -8,14 +8,14 @@
   "source": "swatch-token-control.tsx",
   "parts": {
     "root": "",
+    "plate": { "at": ".a63-SwatchTokenControl-plate" },
     "option": { "at": ".a63-SwatchTokenControl-option" },
     "input": { "at": ".a63-SwatchTokenControl-input" },
     "swatch": { "at": ".a63-SwatchTokenControl-swatch" }
   },
   "axes": {},
   "states": {
-    "focus-visible": [{ "part": "swatch", "selectors": [":is(:focus-visible + *)"] }],
-    "selected": [{ "part": "swatch", "selectors": [":is(:checked + *)"] }],
+    "focus-visible": [{ "part": "input", "selectors": [":focus-visible"] }],
     "hover": [{ "part": "swatch", "selectors": [":is(:hover + *)"], "media": "(hover: hover)" }]
   }
 }
