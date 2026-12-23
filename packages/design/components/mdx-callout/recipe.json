@@ -144,7 +144,9 @@
         "line-height": {
           "dim": [1.5, "rem"]
         },
-        "font-weight": 600,
+        "font-weight": {
+          "var": "--font-weight-semibold"
+        },
         "color": {
           "var": "--a63-text-primary"
         }

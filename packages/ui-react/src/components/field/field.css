@@ -283,7 +283,7 @@
   color: var(--a63-text-secondary);
   font-family: var(--a63-control-font-family);
   font-size: var(--a63-control-font-size-secondary, var(--a63-control-font-size-sm));
-  font-weight: 400;
+  font-weight: var(--font-weight-normal);
   line-height: 1.5;
 }
 
@@ -304,7 +304,7 @@
   color: var(--a63-text-danger);
   font-family: var(--a63-control-font-family);
   font-size: var(--a63-control-font-size-sm);
-  font-weight: 400;
+  font-weight: var(--font-weight-normal);
 }
 
 /* legendVariant="legend": the md control type. */

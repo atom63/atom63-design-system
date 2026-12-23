@@ -80,7 +80,7 @@
 /* The current page: the primary text, regular weight. */
 .a63-Breadcrumb-page {
   color: var(--a63-text-primary);
-  font-weight: 400;
+  font-weight: var(--font-weight-normal);
 }
 
 /* The chevron between items: the sm control icon. */

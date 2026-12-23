@@ -171,7 +171,7 @@
   color: var(--a63-segment-foreground, var(--a63-text-secondary));
   font-family: var(--a63-control-font-family);
   font-size: var(--a63-control-font-size-sm);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
 }
 
 /* A separator is the seam colour. */

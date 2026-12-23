@@ -116,14 +116,14 @@ describe('WIDGET_TYPE_RAMP', () => {
 
     expect(String(label.fontSize)).toContain('max(11px')
     expect(String(display.fontSize)).toBe('calc(64 * var(--widget-u, 1px))')
-    expect(display.fontWeight).toBe(600)
+    expect(display.fontWeight).toBe('var(--font-weight-semibold, 600)')
   })
 
   it('applies chrome uppercase + tracking extras', () => {
     const chrome = widgetTypeStyle('chrome')
     expect(chrome.textTransform).toBe('uppercase')
     expect(chrome.letterSpacing).toBe('0.025em')
-    expect(chrome.fontWeight).toBe(500)
+    expect(chrome.fontWeight).toBe('var(--font-weight-medium, 500)')
   })
 
   it('sizes the chrome leading icon just above the label floor', () => {

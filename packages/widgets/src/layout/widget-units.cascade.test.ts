@@ -27,6 +27,8 @@ import { wuStyle } from './widget-unit-style'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const unitsCss = readFileSync(path.join(here, 'widget-units.css'), 'utf8')
+// The default font's weights, which the classes and the helpers both read.
+const fontCss = readFileSync(path.join(here, '../../../styles/src/tokens/font.css'), 'utf8')
 const tailwindCss = readFileSync(path.join(here, '../tailwind.css'), 'utf8')
 
 const ROLES = Object.keys(WIDGET_TYPE_RAMP) as WidgetTypeRampRole[]
@@ -176,6 +178,7 @@ function documentHtml(unit: string | null): string {
       .cell > div { display: flex; }
       ${unit ? `:root { --widget-u: ${unit}; }` : ''}
     </style>
+    <style>${fontCss}</style>
     <style>${unitsCss}</style>
     <style>${utilityRules}</style>
   </head>

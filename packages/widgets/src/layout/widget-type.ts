@@ -49,7 +49,10 @@ type SteppedDesignPx = Record<WidgetSize, number>
 
 interface WidgetTypeRecipe {
   designPx: number | SteppedDesignPx
+  /** The weight in the default app font. */
   weight: number
+  /** The token the role's weight follows, so it reads in every app font. */
+  weightVar?: `--font-weight-${string}`
   trackingEm?: number
   transform?: 'uppercase'
   leading?: number
@@ -223,7 +226,9 @@ export function typeStyle(
   const floorRole = WIDGET_TYPE_ROLE_FLOOR[role]
   const floorPx = recipe.floorPx ?? WIDGET_TYPE_FLOOR[floorRole]
   const designPx = options?.designPx ?? resolveDesignPx(recipe.designPx, size)
-  const weight = options?.weight ?? recipe.weight
+  const weight =
+    options?.weight ??
+    (recipe.weightVar ? `var(${recipe.weightVar}, ${recipe.weight})` : recipe.weight)
   const trackingEm = options?.trackingEm ?? recipe.trackingEm
   const leading = options?.leading ?? recipe.leading
 

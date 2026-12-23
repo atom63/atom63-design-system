@@ -12,6 +12,7 @@
     "--container-md": "448px",
     "--container-xl": "576px",
     "--font-weight-medium": "500",
+    "--font-weight-semibold": "600",
     "--typography-2xl-font-size": "19px",
     "--typography-3xl-font-size": "21px",
     "--typography-4xl-font-size": "23px",

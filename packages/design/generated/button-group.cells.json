@@ -36,6 +36,7 @@
     "--button-foreground": null,
     "--button-gloss": null,
     "--button-shadow": null,
+    "--font-weight-medium": "500",
     "--radius-md": "8px"
   },
   "base": "md/rest",

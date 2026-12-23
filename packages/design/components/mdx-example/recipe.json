@@ -48,7 +48,9 @@
         "line-height": {
           "var": "--typography-sm-line-height"
         },
-        "font-weight": 600,
+        "font-weight": {
+          "var": "--font-weight-semibold"
+        },
         "letter-spacing": {
           "dim": [-0.025, "em"]
         },

@@ -74,7 +74,7 @@
 .mdx-callout-title {
   font-size: var(--typography-base-font-size);
   line-height: 1.5rem;
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   color: var(--a63-text-primary);
 }
 

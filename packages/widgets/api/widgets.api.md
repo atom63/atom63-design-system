@@ -75,6 +75,7 @@ export const WIDGET_TYPE_RAMP: {
         readonly iconFloorPx: 11;
         readonly designPx: 14;
         readonly weight: 500;
+        readonly weightVar: "--font-weight-medium";
         readonly trackingEm: 0.025;
         readonly transform: "uppercase";
         readonly leading: 1;
@@ -83,12 +84,14 @@ export const WIDGET_TYPE_RAMP: {
     readonly label: {
         readonly designPx: 15;
         readonly weight: 500;
+        readonly weightVar: "--font-weight-medium";
         readonly leading: 1.5;
         readonly floorPx: 11;
     };
     readonly body: {
         readonly designPx: 17;
         readonly weight: 400;
+        readonly weightVar: "--font-weight-normal";
         readonly leading: 1.5;
         readonly floorPx: 12;
     };
@@ -99,6 +102,7 @@ export const WIDGET_TYPE_RAMP: {
             readonly large: 22;
         };
         readonly weight: 600;
+        readonly weightVar: "--font-weight-semibold";
         readonly leading: 1.5;
         readonly floorPx: 12;
     };
@@ -109,6 +113,7 @@ export const WIDGET_TYPE_RAMP: {
             readonly large: 24;
         };
         readonly weight: 600;
+        readonly weightVar: "--font-weight-semibold";
         readonly leading: 1.5;
         readonly floorPx: 12;
     };
@@ -119,6 +124,7 @@ export const WIDGET_TYPE_RAMP: {
             readonly large: 32;
         };
         readonly weight: 600;
+        readonly weightVar: "--font-weight-semibold";
         readonly leading: 1.18;
         readonly floorPx: 12;
     };
@@ -129,6 +135,7 @@ export const WIDGET_TYPE_RAMP: {
             readonly large: 26;
         };
         readonly weight: 600;
+        readonly weightVar: "--font-weight-semibold";
         readonly leading: 1.5;
         readonly floorPx: 12;
     };
@@ -139,6 +146,7 @@ export const WIDGET_TYPE_RAMP: {
             readonly large: 64;
         };
         readonly weight: 600;
+        readonly weightVar: "--font-weight-semibold";
         readonly leading: 1;
         readonly floorPx: 0;
     };
@@ -149,6 +157,7 @@ export const WIDGET_TYPE_RAMP: {
             readonly large: 52;
         };
         readonly weight: 600;
+        readonly weightVar: "--font-weight-semibold";
         readonly leading: 1;
         readonly floorPx: 0;
     };

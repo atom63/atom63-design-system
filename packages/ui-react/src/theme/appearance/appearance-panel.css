@@ -30,7 +30,7 @@
 .a63-AppearanceSection-title {
   font-size: var(--typography-sm-font-size);
   line-height: var(--typography-sm-line-height);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
   color: var(--a63-text-primary);
 }
 
@@ -38,7 +38,7 @@
 .a63-AppearanceSection-value {
   font-size: var(--typography-xs-font-size);
   line-height: var(--typography-xs-line-height);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
   color: var(--a63-text-secondary);
 }
 
@@ -97,7 +97,7 @@
 
 /* The type-scale 'Aa': semibold on a single line. */
 .a63-AppearancePreview-type-glyph {
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   line-height: 1;
 }
 

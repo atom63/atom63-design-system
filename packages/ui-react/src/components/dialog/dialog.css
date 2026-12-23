@@ -285,7 +285,7 @@
 /* The title: semibold at the xl type step, in primary text. */
 .a63-Dialog-popup .a63-Dialog-title {
   font-size: var(--typography-xl-font-size);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   line-height: var(--typography-xl-line-height);
   color: var(--a63-text-primary);
 }

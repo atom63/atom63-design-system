@@ -42,7 +42,7 @@
   --widget-type-medium: 14;
   --widget-type-large: 14;
   --widget-type-floor: 10px;
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
   line-height: 1;
   letter-spacing: 0.025em;
   text-transform: uppercase;
@@ -54,7 +54,7 @@
   --widget-type-medium: 15;
   --widget-type-large: 15;
   --widget-type-floor: 11px;
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
   line-height: 1.5;
 }
 
@@ -64,7 +64,7 @@
   --widget-type-medium: 17;
   --widget-type-large: 17;
   --widget-type-floor: 12px;
-  font-weight: 400;
+  font-weight: var(--font-weight-normal);
   line-height: 1.5;
 }
 
@@ -74,7 +74,7 @@
   --widget-type-medium: 19;
   --widget-type-large: 22;
   --widget-type-floor: 12px;
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   line-height: 1.5;
 }
 
@@ -84,7 +84,7 @@
   --widget-type-medium: 22;
   --widget-type-large: 24;
   --widget-type-floor: 12px;
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   line-height: 1.5;
 }
 
@@ -94,7 +94,7 @@
   --widget-type-medium: 28;
   --widget-type-large: 32;
   --widget-type-floor: 12px;
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   line-height: 1.18;
 }
 
@@ -104,7 +104,7 @@
   --widget-type-medium: 23;
   --widget-type-large: 26;
   --widget-type-floor: 12px;
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   line-height: 1.5;
 }
 
@@ -114,7 +114,7 @@
   --widget-type-medium: 44;
   --widget-type-large: 64;
   --widget-type-floor: 0px;
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   line-height: 1;
 }
 
@@ -124,7 +124,7 @@
   --widget-type-medium: 34;
   --widget-type-large: 52;
   --widget-type-floor: 0px;
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   line-height: 1;
 }
 

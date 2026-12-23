@@ -730,7 +730,7 @@
 .a63-Item .a63-ItemDescription {
   color: var(--a63-text-secondary);
   font-size: var(--a63-control-font-size-secondary, var(--a63-type-subhead-font-size));
-  font-weight: 400;
+  font-weight: var(--font-weight-normal);
 }
 
 /* In an xs row the description is at the xs control size. */
@@ -781,7 +781,7 @@
   padding-block-end: var(--a63-space-2);
   color: var(--a63-text-secondary);
   font-size: var(--a63-type-footnote-font-size, var(--a63-control-font-size-xs));
-  font-weight: 400;
+  font-weight: var(--font-weight-normal);
   line-height: var(--a63-type-footnote-line-height, 1.4);
   text-transform: uppercase;
 }
