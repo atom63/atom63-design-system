@@ -145,13 +145,13 @@
 
 /* ── Recipe: packages/design/components/badge/recipe.json ── */
 
-/* The default look: the high-emphasis neutral solid at md, with no hairline. */
+/* The default look: the high-emphasis neutral solid at md, with no hairline. A theme can give badges their own fill, label and depth (--a63-badge-background, -label, -shadow); unset, they follow the neutral action and the marker shadow. */
 .a63-Badge {
   --badge-height: 1.25rem;
   --badge-padding-inline: 0.5rem;
   --badge-font-size: var(--a63-control-font-size-xs);
-  --badge-bg: var(--a63-action-neutral);
-  --badge-fg: var(--a63-action-neutral-foreground);
+  --badge-bg: var(--a63-badge-background, var(--a63-action-neutral));
+  --badge-fg: var(--a63-badge-label, var(--a63-action-neutral-foreground));
   --badge-border: transparent;
   height: var(--badge-height);
   min-width: var(--badge-height);
@@ -159,7 +159,7 @@
   border-color: var(--badge-border);
   border-radius: var(--a63-control-radius);
   background-color: var(--badge-bg);
-  box-shadow: var(--a63-marker-shadow);
+  box-shadow: var(--a63-badge-shadow, var(--a63-marker-shadow));
   color: var(--badge-fg);
   font-family: var(--a63-control-font-family);
   font-size: var(--badge-font-size);
@@ -182,8 +182,8 @@
 
 /* primary: the brand action fill. */
 .a63-Badge[data-variant='primary'] {
-  --badge-bg: var(--a63-action-primary);
-  --badge-fg: var(--a63-action-primary-foreground);
+  --badge-bg: var(--a63-badge-primary-background, var(--a63-action-primary));
+  --badge-fg: var(--a63-badge-primary-label, var(--a63-action-primary-foreground));
 }
 
 /* secondary: the control well, in full-contrast text. */
@@ -220,8 +220,8 @@
 
 /* destructive: the danger action fill. */
 .a63-Badge[data-variant='destructive'] {
-  --badge-bg: var(--a63-action-destructive);
-  --badge-fg: var(--a63-action-destructive-foreground);
+  --badge-bg: var(--a63-badge-destructive-background, var(--a63-action-destructive));
+  --badge-fg: var(--a63-badge-destructive-label, var(--a63-action-destructive-foreground));
 }
 
 /* error: the subtle danger tint. */

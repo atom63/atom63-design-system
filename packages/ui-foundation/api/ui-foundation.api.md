@@ -8729,11 +8729,11 @@ export const themeRegistry: readonly [{
     }, {
         readonly lever: "depth";
         readonly note: "A gel edge in each Button’s own colour, and the deep gel drop shadow under surfaces and overlays, its signature edge.";
-        readonly tokens: 16;
+        readonly tokens: 17;
     }, {
         readonly lever: "paint";
         readonly note: "Its own page and panel greys in each mode, with menus and segments on lighter fills.";
-        readonly tokens: 24;
+        readonly tokens: 30;
     }, {
         readonly lever: "edge";
         readonly note: "Surfaces drop their border and keep the gel shadow alone.";

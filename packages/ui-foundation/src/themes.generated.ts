@@ -104,12 +104,12 @@ export const themeRegistry = [
       {
         lever: 'depth',
         note: 'A gel edge in each Button’s own colour, and the deep gel drop shadow under surfaces and overlays, its signature edge.',
-        tokens: 16,
+        tokens: 17,
       },
       {
         lever: 'paint',
         note: 'Its own page and panel greys in each mode, with menus and segments on lighter fills.',
-        tokens: 24,
+        tokens: 30,
       },
       {
         lever: 'edge',

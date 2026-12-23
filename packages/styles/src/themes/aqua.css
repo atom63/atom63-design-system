@@ -193,6 +193,8 @@
     );
     /* Aqua labels are dark on light gel. */
     --a63-action-destructive-label: var(--surface-light-12);
+    /* A badge is flat: Mac OS X kept its gel for what can be pressed and drew status as plain text. `0 0 #0000` rather than `none`, so it can sit in a shadow list. */
+    --a63-badge-shadow: 0 0 #0000;
   }
 
   /* source: packages/design/tokens/themes/aqua/theme.resolver.json#/sets/02-data-a63-theme-aqua-is-root-light-data-a63-mode- */
@@ -258,6 +260,21 @@
       transparent 48%,
       color-mix(in oklch, white 50%, transparent) 100%
     );
+    /* A pale fill with a dark label, so a badge never reads as a button. */
+    --a63-badge-background: var(--surface-light-5);
+    --a63-badge-label: var(--surface-light-12);
+    --a63-badge-primary-background: color-mix(
+      in oklab,
+      var(--a63-brand-500) 20%,
+      var(--surface-light-1)
+    );
+    --a63-badge-primary-label: var(--a63-brand-900);
+    --a63-badge-destructive-background: color-mix(
+      in oklab,
+      var(--color-danger-500) 20%,
+      var(--surface-light-1)
+    );
+    --a63-badge-destructive-label: var(--color-danger-900);
   }
 
   /* source: packages/design/tokens/themes/aqua/theme.resolver.json#/sets/03-data-a63-theme-aqua-is-dark-data-a63-mode-dark */
@@ -348,6 +365,20 @@
       transparent 48%,
       color-mix(in oklch, white 18%, transparent) 100%
     );
+    --a63-badge-background: var(--surface-dark-6);
+    --a63-badge-label: var(--surface-dark-12);
+    --a63-badge-primary-background: color-mix(
+      in oklab,
+      var(--a63-brand-500) 34%,
+      var(--surface-dark-3)
+    );
+    --a63-badge-primary-label: var(--a63-brand-100);
+    --a63-badge-destructive-background: color-mix(
+      in oklab,
+      var(--color-danger-500) 34%,
+      var(--surface-dark-3)
+    );
+    --a63-badge-destructive-label: var(--color-danger-100);
   }
 
   /* source: packages/design/tokens/themes/aqua/theme.resolver.json#/$extensions/io.atom63.css/rescope */
@@ -465,6 +496,24 @@
       var(--surface-light-9)
     );
     --a63-action-primary-label: var(--surface-light-12);
+    --a63-badge-background: var(--a63-if-light, var(--surface-light-5))
+      var(--a63-if-dark, var(--surface-dark-6));
+    --a63-badge-destructive-background: var(
+        --a63-if-light,
+        color-mix(in oklab, var(--color-danger-500) 20%, var(--surface-light-1))
+      )
+      var(--a63-if-dark, color-mix(in oklab, var(--color-danger-500) 34%, var(--surface-dark-3)));
+    --a63-badge-destructive-label: var(--a63-if-light, var(--color-danger-900))
+      var(--a63-if-dark, var(--color-danger-100));
+    --a63-badge-label: var(--a63-if-light, var(--surface-light-12))
+      var(--a63-if-dark, var(--surface-dark-12));
+    --a63-badge-primary-background: var(
+        --a63-if-light,
+        color-mix(in oklab, var(--a63-brand-500) 20%, var(--surface-light-1))
+      )
+      var(--a63-if-dark, color-mix(in oklab, var(--a63-brand-500) 34%, var(--surface-dark-3)));
+    --a63-badge-primary-label: var(--a63-if-light, var(--a63-brand-900))
+      var(--a63-if-dark, var(--a63-brand-100));
     --a63-choice-box-shadow:
       inset 0 1px 2px color-mix(in oklch, black 14%, transparent),
       inset 0 -1px 0 color-mix(in oklch, white 50%, transparent);

@@ -62,7 +62,14 @@
     --a63-action-primary-label: initial;
     --a63-alert-background: var(--a63-if-light, transparent)
       var(--a63-if-dark, color-mix(in oklab, var(--a63-surface-control) 32%, transparent));
+    --a63-badge-background: initial;
+    --a63-badge-destructive-background: initial;
+    --a63-badge-destructive-label: initial;
     --a63-badge-error-foreground: var(--a63-action-danger-subtle-foreground);
+    --a63-badge-label: initial;
+    --a63-badge-primary-background: initial;
+    --a63-badge-primary-label: initial;
+    --a63-badge-shadow: initial;
     --a63-border-control: var(
         --a63-if-light,
         color-mix(
