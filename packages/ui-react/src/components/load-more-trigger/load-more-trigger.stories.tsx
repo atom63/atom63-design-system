@@ -56,6 +56,8 @@ export const Failed: Story = {
 /* On a touch screen the Retry text keeps its size, and its hit area grows to the
    44px touch target (--a63-control-min-target) around it. */
 export const FailedTouch: Story = {
+  // Looks like Failed on purpose: only the hit area, which nothing paints, is larger.
+  tags: ['no-visual'],
   play: ({ canvasElement }) => {
     const retry = canvasElement.querySelector<HTMLElement>('[data-slot="load-more-trigger-action"]')
     if (!retry) throw new Error('Expected a Retry action')
