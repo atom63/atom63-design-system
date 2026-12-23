@@ -1,5 +1,17 @@
 # @atom63/styles
 
+## 0.1.0-beta.45
+
+### Minor Changes
+
+- [#966](https://github.com/atom63/atom63-design-system/pull/966) [`9bdf164`](https://github.com/atom63/atom63-design-system/commit/9bdf1641b2d20c62b346484008c73359b784af92) Thanks [@atom63](https://github.com/atom63)! - Controls stay visible on the system's own muted containers. Frame, a filled Card, a muted inset ItemGroup, the Dialog, AlertDialog, Sheet and Drawer footers, Sidebar and the side columns of a flush AppView now set `data-a63-ground` themselves, so a secondary Button, a Tabs or segment track, a Slider or a Badge inside them draws its fill one step deeper; a FramePanel or Card nested in one goes back to the normal fill. A filled Input and Textarea, Kbd and the Avatar fallback follow the ground too. New ground value `sidebar`, for `--a63-surface-sidebar`.
+
+- [#965](https://github.com/atom63/atom63-design-system/pull/965) [`ad0c0b3`](https://github.com/atom63/atom63-design-system/commit/ad0c0b3b0c2a7acc71582202311268a8bcdc2087) Thanks [@atom63](https://github.com/atom63)! - Add the public, read-only `--a63-paper` and `--a63-paper-foreground` (`bg-paper`, `text-paper-foreground`) for objects drawn as physical paper: a printed page, a resume preview, a sticky note. They are white and black in every theme and mode. For coloured paper, mix a category hue into each.
+
+### Patch Changes
+
+- [#967](https://github.com/atom63/atom63-design-system/pull/967) [`ca5ffea`](https://github.com/atom63/atom63-design-system/commit/ca5ffeafa22afe32ecf5e6f0b4223153c99072c3) Thanks [@atom63](https://github.com/atom63)! - A weather widget with no condition (an error or no data yet) keeps the plain widget face. It took the weather face's white text without the gradient behind it, which could not be read in light mode.
+
 ## 0.1.0-beta.44
 
 ### Minor Changes
