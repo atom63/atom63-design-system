@@ -17,7 +17,6 @@ version for coding agents.
 | `packages/agent` | `@atom63/agent`: the headless agent (chat) runtime and its React hooks, with no UI |
 | `packages/widgets` | `@atom63/widgets`: the widget foundation (units and scale, the widget card and surface, the loading, empty and error states, and the hosted shell) |
 | `packages/cli` | `@atom63/cli`: the `atom63` CLI and MCP server that answer questions about the system |
-| `packages/demo-recorder` | `@atom63/demo-recorder`: scripted UI demo videos for any web project (Playwright, fake cursor, one camera move, ffmpeg), its SOP and Claude skill |
 | `apps/docs`, `apps/storybook` | Docs site, Storybook with render/axe/visual tests |
 | `scripts/design-system` | Audits, guardrails and the `ds:new` scaffold |
 
@@ -103,7 +102,7 @@ version for coding agents.
   then build it from this system's tokens and components, and add new finds there, not here.
 - **Changesets:** a change to a published package (`@atom63/design`, `@atom63/styles`, `@atom63/ui-foundation`,
   `@atom63/ui-react`, `@atom63/mdx`, `@atom63/inform`, `@atom63/agent`, `@atom63/widgets`,
-  `@atom63/cli`, `@atom63/create`, `@atom63/eslint-plugin`, `@atom63/demo-recorder`; the list is `scripts/design-system/published-packages.mjs`) needs
+  `@atom63/cli`, `@atom63/create`, `@atom63/eslint-plugin`; the list is `scripts/design-system/published-packages.mjs`) needs
   `pnpm changeset`; tooling-only changes need `pnpm changeset --empty`.
 - **Releases need YZ's approval.** Merging the "Version Packages" pull request publishes to npm
   (beta tag). Do not merge it, run `pnpm release`, or dispatch the publish workflow without YZ's
