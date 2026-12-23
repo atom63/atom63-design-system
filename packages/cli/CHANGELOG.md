@@ -1,5 +1,18 @@
 # @atom63/cli
 
+## 0.1.0-beta.34
+
+### Patch Changes
+
+- [#938](https://github.com/atom63/atom63-design-system/pull/938) [`db6ef46`](https://github.com/atom63/atom63-design-system/commit/db6ef46a7458e10fdf99cf1e0039868d7714db8b) Thanks [@atom63](https://github.com/atom63)! - The generated `atom63:agents` AGENTS.md section is shorter. A rule that `check:craft` enforces now names its checks
+  instead of its reason, since the check reports what is wrong when it fires. Judgement rules keep their reasons, and
+  `atom63 rules` still prints every rule with its reason and how it is checked.
+
+- [#942](https://github.com/atom63/atom63-design-system/pull/942) [`cadd137`](https://github.com/atom63/atom63-design-system/commit/cadd1372dcf326d8871d931c9a0afb719643ff98) Thanks [@atom63](https://github.com/atom63)! - Agent rules can mark a check as `partial`, when it catches only part of the rule. The generated AGENTS.md section
+  keeps the reason for those rules (the category palette and the fluid layout rule) and for every rule in the docs
+  variant, which has no `atom63 rules` to look it up in. Checked rules now name "the craft rules" (in
+  `@atom63/eslint-plugin` for the docs variant) instead of `check:craft`, which only this repo runs.
+
 ## 0.1.0-beta.33
 
 ### Patch Changes

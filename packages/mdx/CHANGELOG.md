@@ -1,5 +1,17 @@
 # @atom63/mdx
 
+## 0.4.0-beta.47
+
+### Patch Changes
+
+- [#929](https://github.com/atom63/atom63-design-system/pull/929) [`dc4705e`](https://github.com/atom63/atom63-design-system/commit/dc4705e2345d305fbccf02d986b3bf28d73342e6) Thanks [@atom63](https://github.com/atom63)! - Draw the rest of the MDX article from recipes and remove `styles/base.css`. Tables, the article's rules for raw-JSX figures and body text, and the flow spacing of blocks (`mdxStyles.spacing`, now class hooks) join the `mdx-prose` recipe; captions, embedded media and raw-JSX figure media join `mdx-media`; a new `mdx-frame` spec draws the MDX frame's header and footer; an embedded code block in a frame item, a callout's flow and inner spacing and a key idea's paragraph spacing join their components' recipes. `mdxStyles.root` is now just the `mdx` hook and `mdxStyles.layout` is gone (the callout reads its spacing from its recipe). Table rows ease their hover veil with the Table's own control feedback instead of Tailwind's `transition-colors`.
+
+- [#934](https://github.com/atom63/atom63-design-system/pull/934) [`7ec54ae`](https://github.com/atom63/atom63-design-system/commit/7ec54aeebe3a6d58b4452c3466ad791dd2d28f46) Thanks [@atom63](https://github.com/atom63)! - Draw the narrow and docs article variants from the `mdx-prose` recipe's new `variant` axis (`article | narrow | docs`): `articleNarrowProse` is now the `mdx-narrow` class hook and `docMdxStyles.root` the `mdx-docs` hook. The narrow column now centres a hero, an unmarked `.not-mdx` block and a `data-mdx-width` column block on the text column (the opt-out reset had pinned them to the inline start); docs code blocks no longer draw a second bordered panel inside the CodeBlock frame; docs column blocks start where the docs prose starts.
+
+- [#935](https://github.com/atom63/atom63-design-system/pull/935) [`10c9592`](https://github.com/atom63/atom63-design-system/commit/10c959267488fa343b9368c228e1addaa2479100) Thanks [@atom63](https://github.com/atom63)! - Section's widths and Aside's margin hang now come from the `mdx-layout` recipe (`.mdx-section[data-section-width]`, `.mdx-aside[data-aside-side]`); Section gains the `mdx-section` class. `check:single-source` now reads class maps (`*Styles`, `*Prose`) as well as `className` and `*Class` constants.
+- Updated dependencies [[`68513fb`](https://github.com/atom63/atom63-design-system/commit/68513fbd4651536f3e9e04394608c34768b73257), [`b592601`](https://github.com/atom63/atom63-design-system/commit/b592601bde7cdb0f7bf113e3925f49266596d9a2), [`d56a290`](https://github.com/atom63/atom63-design-system/commit/d56a290c4a64bf0459567225bbad56128a4d3b3d), [`1598eec`](https://github.com/atom63/atom63-design-system/commit/1598eeca5989eea476e830530cd733e4940cef49), [`ecfb7c6`](https://github.com/atom63/atom63-design-system/commit/ecfb7c6d9b5c15d5a47a1fdc8f0af494b37ebf9e)]:
+  - @atom63/styles@0.1.0-beta.43
+
 ## 0.4.0-beta.46
 
 ### Patch Changes

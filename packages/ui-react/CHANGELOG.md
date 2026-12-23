@@ -1,5 +1,54 @@
 # @atom63/ui-react
 
+## 0.2.0-beta.59
+
+### Minor Changes
+
+- [#946](https://github.com/atom63/atom63-design-system/pull/946) [`dc3e971`](https://github.com/atom63/atom63-design-system/commit/dc3e971d74ffafaf756cf28298a231a30817826b) Thanks [@atom63](https://github.com/atom63)! - Draw the appearance panel, its controls and AppearanceMenu from recipes, and finish the single-source burn-down: no component look is left outside `packages/design`.
+  
+  - New specs and recipes: `appearance-panel` (sections, headers and the preview cards), `visual-choice-control`, `swatch-token-control` and `appearance-menu`; ProgressiveBlur gains a recipe (it sits on the raised layer) and Toaster draws its status glyph at 16px from its recipe.
+  - AppearanceMenu composes the Frame header, title, description and footer and the Kbd component, sits on the overlay surface and shadow (it drew a translucent page fill under two stacked backdrop blurs over an opaque tray), and enters from CSS on `data-state` in the overlay motion instead of an inline style.
+  - Spacing follows the hierarchy: sections a group step apart, each header an item step over its control (was 10px), cards a tight step between preview and name (was 6px), swatches an item step apart (was 10px); the flyout sits a group step from the screen edges on a phone (was 12px).
+  - VisualChoiceControl lays its cards in the three or four columns its `columns` prop asks for (both used to auto-fit, so the prop did nothing and a phone could wrap the four themes 3 + 1); hover on a card and a swatch is gated on `(hover: hover)`; the cards no longer lift and cast a shadow under the pointer (one boundary per element).
+  - The font and radius previews draw from recipe axes instead of inline styles; the mode preview drops its drop shadow beside its outline.
+
+- [#949](https://github.com/atom63/atom63-design-system/pull/949) [`3c5cb0f`](https://github.com/atom63/atom63-design-system/commit/3c5cb0f66c0452a7f897d5d51c0525a51cd5b6f0) Thanks [@atom63](https://github.com/atom63)! - Show the choice in the appearance panel with a raised plate instead of a black or white ring.
+  
+  - VisualChoiceControl and SwatchTokenControl are drawn as SegmentedControl is: a recessed tray in the theme's segment track treatment, and a raised plate that slides behind the chosen card or swatch. The cards drop their own edge and fill, and the choice takes each theme's material (Aqua's gel, Retro's bevel, Terminal's glow).
+  - Terminal shows which card and swatch are chosen: its neutral action colour is close to the panel, so the old edge and ring could not be seen.
+  - The panel's previews follow their card's text colour, secondary at rest and primary when chosen, so type scale and radius, whose names are hidden, have a second cue.
+  - The surface swatches spread over the panel's width, and each whole cell takes the pointer. In forced colours the swatches keep their colours and the plate takes the system highlight.
+  - New slots: `visual-choice-plate` and `swatch-plate`.
+  - AppearanceMenu draws the overlay's inner edge with its shadow, as the popover and the dialog do.
+
+- [#943](https://github.com/atom63/atom63-design-system/pull/943) [`68513fb`](https://github.com/atom63/atom63-design-system/commit/68513fbd4651536f3e9e04394608c34768b73257) Thanks [@atom63](https://github.com/atom63)! - GridChrome, GridRule, GridGuides, GridCrosshair and a grid Container draw their hairlines from a new `grid-chrome` recipe. The tone colours moved out of TypeScript into the design source: six mix weights (`--a63-mix-grid-line`, `-guide`, `-mark` and their `-quiet` versions for the subtle tone), mixed in oklab. The tone `default` is now `neutral` (`default` stays as an alias), and `gridChromeStyle()` is deprecated: it returns the `style` it is given, since the recipe draws the tone and line style from the chrome's `data-tone` and `data-line-style`. The `--a63-grid-*` variables still override a colour, the line style or the hairline width. Guides and crosshairs are placed by logical sides, so the frame mirrors in right-to-left text. A rule, guides or grid Container outside any GridChrome take the neutral tone, so a grid Container on its own draws its rails at the neutral line weight instead of the full subtle border. The rails sit one layer above the header layer (`--z-layer-header` + `--z-layer-raised`).
+
+- [#945](https://github.com/atom63/atom63-design-system/pull/945) [`e2c1b0d`](https://github.com/atom63/atom63-design-system/commit/e2c1b0d87e7251e1f214f97b9493a53045aab5fb) Thanks [@atom63](https://github.com/atom63)! - Draw MediaLightbox's chrome, dock, thumbnails and failed-photo notice from its recipe.
+  
+  - The viewer and its backdrop sit on the overlay layer (`--z-layer-overlay`), above the page's modals and drawers, where they sat at a literal z-index of 50; a photo opened from inside a dialog now comes up over it.
+  - Spacing follows the hierarchy: the dock keeps the same group inset as the control cluster (16px, was 12px), and the controls, the dock's rows, the caption and counter, and the thumbnails sit an item step apart (8px, were 6, 10 and 12px).
+  - The headless parts keep their defaults through the recipe at attribute weight: the backdrop's media stage, the track's gap (`--a63-media-lightbox-gap`, else the group step) and the thumbnail strip's gap. A caller's class still wins.
+  - In a right-to-left gallery the side chevrons sit on the logical edges and point that way.
+  - The contract gains the `selected`, `focus-visible` and `disabled` states and the backdrop, strip, thumbnails, error and retry slots.
+
+- [#941](https://github.com/atom63/atom63-design-system/pull/941) [`d56a290`](https://github.com/atom63/atom63-design-system/commit/d56a290c4a64bf0459567225bbad56128a4d3b3d) Thanks [@atom63](https://github.com/atom63)! - PageSkeleton is drawn from a recipe (`packages/design/components/page-skeleton`) and composes the design system's `Skeleton`, so its blocks take the skeleton fill and shimmer instead of a pulsing `bg-muted`. Its gaps come from the spacing hierarchy (`--a63-spacing-item`, `-group`, `-section`), no fixed-width block is wider than its column (the lede and the search field overflowed a phone), and the grid variant lays out by the width it is given with container queries instead of the viewport. It is now a polite, busy status named "Loading content". The shadcn bridge declares `--a63-spacing-group` and `--a63-spacing-section`.
+
+- [#944](https://github.com/atom63/atom63-design-system/pull/944) [`ecfb7c6`](https://github.com/atom63/atom63-design-system/commit/ecfb7c6d9b5c15d5a47a1fdc8f0af494b37ebf9e) Thanks [@atom63](https://github.com/atom63)! - Draw VideoDialog, VideoModal and Video from recipes, and Image's placeholder from its recipe.
+  
+  - VideoDialog's scrim takes the scrim backdrop blur (`--a63-scrim-backdrop`, 4px) like Dialog, Sheet and Command, where it blurred 8px; the player enters from 98% scale in the control-feedback motion, as a Dialog does.
+  - VideoModal's trigger shows on `:hover` and `:focus-visible` from CSS instead of a hover state in React; the preview, plate and ring ease in the normal-length motion.
+  - VideoThumbnail fades its first frame in with Image's reveal motion (`IMAGE_MOTION.reveal`), so a video tile and a photo tile arrive alike.
+  - New contracts: `video-dialog`, `video-modal`, `video`. Image gains the `placeholder`, `placeholder-text`, `skeleton` and `fill` parts.
+
+### Patch Changes
+
+- [#936](https://github.com/atom63/atom63-design-system/pull/936) [`b592601`](https://github.com/atom63/atom63-design-system/commit/b592601bde7cdb0f7bf113e3925f49266596d9a2) Thanks [@atom63](https://github.com/atom63)! - Page, Container, Section and ReaderLayout draw their padding, gaps and max-width frames from the new `page-layout` recipe. `containerMaxWidthStyles` now maps to `a63-MaxWidth-*` class hooks. Fixes: `maxWidth="widest"` caps at the new `--container-8xl` (1408px) (it generated no rule before, so it never capped), and a flush Section (the default) no longer gains top padding between the sm and md viewports.
+
+- [#940](https://github.com/atom63/atom63-design-system/pull/940) [`1598eec`](https://github.com/atom63/atom63-design-system/commit/1598eeca5989eea476e830530cd733e4940cef49) Thanks [@atom63](https://github.com/atom63)! - SectionHeader draws its six variants, its alignment and the index-page hero hooks from the new `section-header` recipe. `pageIndexHeroTitleClassName` and `pageIndexHeroDescriptionClassName` are now class hooks (`a63-PageIndexHero-title`, `a63-PageIndexHero-description`) that win over the variant they sit in; pass them as `titleClassName` and `descriptionClassName`. Titles set in `--a63-font-display` (the headline font role, the app font unless a page sets it): an app that drew the hero in its own serif through `font-secondary` sets `--a63-font-display` to that serif instead. The title and description carry `data-slot="section-header-title"` and `"section-header-description"`.
+- Updated dependencies [[`dc3e971`](https://github.com/atom63/atom63-design-system/commit/dc3e971d74ffafaf756cf28298a231a30817826b), [`3c5cb0f`](https://github.com/atom63/atom63-design-system/commit/3c5cb0f66c0452a7f897d5d51c0525a51cd5b6f0), [`68513fb`](https://github.com/atom63/atom63-design-system/commit/68513fbd4651536f3e9e04394608c34768b73257), [`dc4705e`](https://github.com/atom63/atom63-design-system/commit/dc4705e2345d305fbccf02d986b3bf28d73342e6), [`7ec54ae`](https://github.com/atom63/atom63-design-system/commit/7ec54aeebe3a6d58b4452c3466ad791dd2d28f46), [`e2c1b0d`](https://github.com/atom63/atom63-design-system/commit/e2c1b0d87e7251e1f214f97b9493a53045aab5fb), [`b592601`](https://github.com/atom63/atom63-design-system/commit/b592601bde7cdb0f7bf113e3925f49266596d9a2), [`d56a290`](https://github.com/atom63/atom63-design-system/commit/d56a290c4a64bf0459567225bbad56128a4d3b3d), [`1598eec`](https://github.com/atom63/atom63-design-system/commit/1598eeca5989eea476e830530cd733e4940cef49), [`ecfb7c6`](https://github.com/atom63/atom63-design-system/commit/ecfb7c6d9b5c15d5a47a1fdc8f0af494b37ebf9e)]:
+  - @atom63/ui-foundation@0.2.0-beta.39
+  - @atom63/styles@0.1.0-beta.43
+
 ## 0.2.0-beta.58
 
 ### Minor Changes
