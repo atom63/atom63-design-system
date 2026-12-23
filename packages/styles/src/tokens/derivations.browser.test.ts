@@ -39,6 +39,9 @@ function rgbaOf(text: string): Rgba {
   return toRgba(fromOklab(num(parts[0]), num(parts[1], 0.4), num(parts[2], 0.4), alpha))
 }
 
+/** A font stack (`"Geist Mono", monospace`): a list of names, so no function and no number. */
+const isFontStack = (text: string) => /^["A-Za-z][^()]*,/.test(text)
+
 const container = document.createElement('div')
 container.style.width = '1000px'
 const probe = document.createElement('div')
@@ -49,6 +52,10 @@ document.body.appendChild(container)
 function computed(name: string, expected: string): string {
   probe.removeAttribute('style')
   if (isLayered(expected)) return readLayered(probe, `var(--${name})`, expected) ?? ''
+  if (isFontStack(expected)) {
+    probe.style.fontFamily = `var(--${name})`
+    return getComputedStyle(probe).fontFamily
+  }
   // A layer that is not there (a gradient or transform of none) reads as an image of none.
   if (expected === 'none') {
     probe.style.backgroundImage = `var(--${name})`
@@ -76,6 +83,10 @@ function computed(name: string, expected: string): string {
 function drift(expected: string, actual: string): string | null {
   if (isLayered(expected)) return layeredDrift(expected, actual, drift)
   if (expected === 'none') return actual === 'none' ? null : `none ≠ ${actual}`
+  if (isFontStack(expected)) {
+    const names = (text: string) => text.replaceAll(/["']/g, '').replaceAll(/,\s*/g, ', ')
+    return names(expected) === names(actual) ? null : `${expected} ≠ ${actual}`
+  }
   if (expected.startsWith('oklch(')) {
     const [e, a] = [rgbaOf(expected), rgbaOf(actual)]
     if (Math.abs(e.a - a.a) > 0.005) return `alpha ${e.a} ≠ ${a.a}`

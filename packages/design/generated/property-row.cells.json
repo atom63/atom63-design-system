@@ -9,8 +9,8 @@
     "--a63-space-1": "4px",
     "--a63-space-1_5": "6px",
     "--a63-space-2": "8px",
-    "--a63-text-primary": ["oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.3557 0.1366 259.18)","oklch(0.695 0.121 259.18)"],
-    "--a63-text-secondary": ["oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.2642 0.1014 259.18)","oklch(0.7758 0.0564 246.45)"],
+    "--a63-text-primary": ["oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2642 0.1014 259.18)","oklch(0.877 0.0488 259.18)"],
+    "--a63-text-secondary": ["oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.3557 0.1366 259.18)","oklch(0.7758 0.0564 246.45)"],
     "--a63-text-tertiary": ["oklch(0.5353 0 none)","oklch(0.639 0 none)","oklch(0.5353 0 none)","oklch(0.639 0 none)","oklch(0.5353 0 none)","oklch(0.639 0 none)","oklch(0.5353 0 none)","oklch(0.639 0 none)","oklch(0.4573 0.1756 259.18)","oklch(0.6626 0.047 246.45)"],
     "--font-family-mono": "\"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans Mono CJK SC\", \"WenQuanYi Zen Hei Mono\", monospace",
     "--font-weight-medium": "500"
@@ -19,7 +19,7 @@
   "cells": {
     "md/rest": {
       "root": {
-        "property:color": ["oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.3557 0.1366 259.18)","oklch(0.695 0.121 259.18)"],
+        "property:color": ["oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2642 0.1014 259.18)","oklch(0.877 0.0488 259.18)"],
         "property:font-size": "13px",
         "property:gap": "8px",
         "slot:font-size": "13px",
@@ -30,15 +30,15 @@
         "property:min-height": "24px"
       },
       "label": {
-        "property:color": ["oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.3557 0.1366 259.18)","oklch(0.695 0.121 259.18)"],
+        "property:color": ["oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2642 0.1014 259.18)","oklch(0.877 0.0488 259.18)"],
         "property:font-weight": "500",
         "property:gap": "6px"
       },
       "icon": {
-        "property:color": ["oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.2642 0.1014 259.18)","oklch(0.7758 0.0564 246.45)"]
+        "property:color": ["oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.3557 0.1366 259.18)","oklch(0.7758 0.0564 246.45)"]
       },
       "value": {
-        "property:color": ["oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.2642 0.1014 259.18)","oklch(0.7758 0.0564 246.45)"],
+        "property:color": ["oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.3557 0.1366 259.18)","oklch(0.7758 0.0564 246.45)"],
         "property:font-family": "\"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans Mono CJK SC\", \"WenQuanYi Zen Hei Mono\", monospace"
       },
       "actions": {

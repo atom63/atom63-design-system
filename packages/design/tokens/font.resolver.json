@@ -1,6 +1,6 @@
 {
   "version": "2025.10",
-  "description": "Font personalization axis.\n\n--a63-font-app is the active application font stack; a consumer applies it on\nthe app root (e.g. `font-family: var(--a63-font-app)` on body). [data-a63-font]\nremaps it to one of the four foundation family stacks (foundation/fonts.css).\nDefaults to the sans stack.",
+  "description": "Font personalization axis.\n\n--a63-font-app is the active application font stack; a consumer applies it on\nthe app root (e.g. `font-family: var(--a63-font-app)` on body). [data-a63-font]\nremaps it to one of the four foundation family stacks (foundation/fonts.css).\nDefaults to the sans stack. Controls follow it through --a63-control-font-family,\nunless the theme has a control face of its own (--a63-control-font-face).\nPixel also raises the font weights, so set `font-weight: var(--font-weight-normal)`\non the app root beside the family.\n\nEvery token built on the family or the medium weight is declared again on\n[data-a63-font], so a nested scope recomputes it instead of inheriting what\n:root resolved.",
   "sets": {
     "base": {
       "sources": [
@@ -20,9 +20,21 @@
           },
           "font": {
             "weight": {
+              "normal": {
+                "$type": "fontWeight",
+                "$value": 400
+              },
               "medium": {
                 "$type": "fontWeight",
                 "$value": 500
+              },
+              "semibold": {
+                "$type": "fontWeight",
+                "$value": 600
+              },
+              "bold": {
+                "$type": "fontWeight",
+                "$value": 700
               }
             }
           }
@@ -31,6 +43,24 @@
       "$extensions": {
         "io.atom63.css": {
           "selector": ":root"
+        }
+      }
+    },
+    "font-scope": {
+      "sources": [],
+      "$extensions": {
+        "io.atom63.css": {
+          "selector": "[data-a63-font]",
+          "rederive": "{a63.font.app}"
+        }
+      }
+    },
+    "weight-scope": {
+      "sources": [],
+      "$extensions": {
+        "io.atom63.css": {
+          "selector": "[data-a63-font]",
+          "rederive": "{font.weight.medium}"
         }
       }
     }
@@ -46,10 +76,26 @@
                 "app": {
                   "$type": "fontFamily",
                   "$value": "{font.family.sans}"
+                }
+              }
+            },
+            "font": {
+              "weight": {
+                "normal": {
+                  "$type": "fontWeight",
+                  "$value": 400
                 },
-                "display": {
-                  "$type": "fontFamily",
-                  "$value": "{a63.font.app}"
+                "medium": {
+                  "$type": "fontWeight",
+                  "$value": 500
+                },
+                "semibold": {
+                  "$type": "fontWeight",
+                  "$value": 600
+                },
+                "bold": {
+                  "$type": "fontWeight",
+                  "$value": 700
                 }
               }
             }
@@ -62,10 +108,26 @@
                 "app": {
                   "$type": "fontFamily",
                   "$value": "{font.family.serif}"
+                }
+              }
+            },
+            "font": {
+              "weight": {
+                "normal": {
+                  "$type": "fontWeight",
+                  "$value": 400
                 },
-                "display": {
-                  "$type": "fontFamily",
-                  "$value": "{a63.font.app}"
+                "medium": {
+                  "$type": "fontWeight",
+                  "$value": 500
+                },
+                "semibold": {
+                  "$type": "fontWeight",
+                  "$value": 600
+                },
+                "bold": {
+                  "$type": "fontWeight",
+                  "$value": 700
                 }
               }
             }
@@ -78,10 +140,26 @@
                 "app": {
                   "$type": "fontFamily",
                   "$value": "{font.family.mono}"
+                }
+              }
+            },
+            "font": {
+              "weight": {
+                "normal": {
+                  "$type": "fontWeight",
+                  "$value": 400
                 },
-                "display": {
-                  "$type": "fontFamily",
-                  "$value": "{a63.font.app}"
+                "medium": {
+                  "$type": "fontWeight",
+                  "$value": 500
+                },
+                "semibold": {
+                  "$type": "fontWeight",
+                  "$value": 600
+                },
+                "bold": {
+                  "$type": "fontWeight",
+                  "$value": 700
                 }
               }
             }
@@ -94,10 +172,27 @@
                 "app": {
                   "$type": "fontFamily",
                   "$value": "{font.family.pixel}"
+                }
+              }
+            },
+            "font": {
+              "weight": {
+                "normal": {
+                  "$type": "fontWeight",
+                  "$value": 800,
+                  "$description": "Doto draws its strokes as thin dots: at 400 small text all but disappears on a surface. The axis starts at 800, and every heavier step is 900."
                 },
-                "display": {
-                  "$type": "fontFamily",
-                  "$value": "{a63.font.app}"
+                "medium": {
+                  "$type": "fontWeight",
+                  "$value": 900
+                },
+                "semibold": {
+                  "$type": "fontWeight",
+                  "$value": 900
+                },
+                "bold": {
+                  "$type": "fontWeight",
+                  "$value": 900
                 }
               }
             }
@@ -109,6 +204,12 @@
   "resolutionOrder": [
     {
       "$ref": "#/sets/base"
+    },
+    {
+      "$ref": "#/sets/font-scope"
+    },
+    {
+      "$ref": "#/sets/weight-scope"
     },
     {
       "$ref": "#/modifiers/font"

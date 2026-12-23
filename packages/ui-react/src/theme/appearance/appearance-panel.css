@@ -66,6 +66,7 @@
 /* The typeface 'Aa': the 2xl size on a single line. */
 .a63-AppearancePreview-font {
   font-size: var(--typography-2xl-font-size);
+  font-weight: var(--font-weight-normal);
   line-height: 1;
 }
 

@@ -17,7 +17,7 @@
       "id": "type",
       "name": "Type",
       "description": "The face of control text and any glow or shadow on text.",
-      "match": ["font-family$", "text-shadow$"]
+      "match": ["font-(family|face)$", "text-shadow$"]
     },
     {
       "id": "depth",

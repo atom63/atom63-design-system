@@ -49,7 +49,11 @@
   #storybook-root,
   .sb-show-main,
   .docs-story {
-    @apply bg-background text-foreground font-sans;
+    @apply bg-background text-foreground;
+
+    /* The font axis sets both, as on the root of a consumer app. */
+    font-family: var(--a63-font-app);
+    font-weight: var(--font-weight-normal);
   }
 }
 
