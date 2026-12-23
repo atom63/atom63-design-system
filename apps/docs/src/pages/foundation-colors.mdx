@@ -138,6 +138,14 @@ dark shadow or an opaque ink (aqua, retro, terminal) draw it with the normal ble
 colors both blends turn to `normal`: plus-lighter of the system text colour on a light Canvas
 would draw nothing.
 
+An object drawn as physical paper (a printed page, a resume preview, a sticky note) takes
+`--a63-paper` for the sheet and `--a63-paper-foreground` for the ink (`bg-paper` and
+`text-paper-foreground` in Tailwind). They stay white and black in every theme and mode, because the
+sheet does not change when the screen turns dark. For coloured paper, mix a category hue into each:
+`color-mix(in oklch, var(--a63-category-yellow) 50%, var(--a63-paper))` for the sheet and the same hue
+at 25% into `--a63-paper-foreground` for the ink. A page or panel of the product is a surface, not
+paper: use `--a63-surface-page` or `--a63-surface-panel` there.
+
 ## Compatibility
 
 The shadcn vocabulary (`background`, `primary`, `muted-foreground`, …) is an **opt-in adapter** (`@atom63/styles/compat/shadcn` + Tailwind theme keys). It re-references `--a63-*`; it does not own values (mirror rule).

@@ -221,6 +221,8 @@
     "--a63-category-zinc": "category",
     "--a63-category-zinc-subtle": "category",
     "--a63-category-zinc-subtle-foreground": "category",
+    "--a63-paper": "category",
+    "--a63-paper-foreground": "category",
     "--a63-on-category-foreground": "category"
   },
   "modes": {
@@ -427,6 +429,8 @@
       "--a63-category-zinc": {"hex":"#71717b","p3":"color(display-p3 0.443 0.4429 0.4803)","oklch":"oklch(0.552 0.016 285.94)"},
       "--a63-category-zinc-subtle": {"hex":"#71717b24","p3":"color(display-p3 0.443 0.4429 0.4803 / 0.14)","oklch":"oklch(0.552 0.016 285.94 / 0.14)"},
       "--a63-category-zinc-subtle-foreground": {"hex":"#3f3f46","p3":"color(display-p3 0.2465 0.2464 0.2739)","oklch":"oklch(0.37 0.013 285.81)"},
+      "--a63-paper": {"hex":"#ffffff","p3":"color(display-p3 1 1 1)","oklch":"oklch(1 0 none)"},
+      "--a63-paper-foreground": {"hex":"#000000","p3":"color(display-p3 0 0 0)","oklch":"oklch(0 0 none)"},
       "--a63-on-category-foreground": {"hex":"#ffffff","p3":"color(display-p3 1 1 1)","oklch":"oklch(1 0 none)"}
     },
     "dark": {
@@ -632,6 +636,8 @@
       "--a63-category-zinc": {"hex":"#71717b","p3":"color(display-p3 0.443 0.4429 0.4803)","oklch":"oklch(0.552 0.016 285.94)"},
       "--a63-category-zinc-subtle": {"hex":"#71717b24","p3":"color(display-p3 0.443 0.4429 0.4803 / 0.14)","oklch":"oklch(0.552 0.016 285.94 / 0.14)"},
       "--a63-category-zinc-subtle-foreground": {"hex":"#9f9fa9","p3":"color(display-p3 0.6226 0.6226 0.6598)","oklch":"oklch(0.705 0.015 286.07)"},
+      "--a63-paper": {"hex":"#ffffff","p3":"color(display-p3 1 1 1)","oklch":"oklch(1 0 none)"},
+      "--a63-paper-foreground": {"hex":"#000000","p3":"color(display-p3 0 0 0)","oklch":"oklch(0 0 none)"},
       "--a63-on-category-foreground": {"hex":"#ffffff","p3":"color(display-p3 1 1 1)","oklch":"oklch(1 0 none)"}
     }
   },

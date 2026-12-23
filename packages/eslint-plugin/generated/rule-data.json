@@ -390,6 +390,8 @@
     "--a63-overlay-texture-image",
     "--a63-page-gutter",
     "--a63-panel-backdrop",
+    "--a63-paper",
+    "--a63-paper-foreground",
     "--a63-radius-control",
     "--a63-row-min-size",
     "--a63-row-min-target",
@@ -1564,6 +1566,8 @@
     "category-stone-subtle": "--a63-category-stone-subtle",
     "category-stone-subtle-foreground": "--a63-category-stone-subtle-foreground",
     "on-category-foreground": "--a63-on-category-foreground",
+    "paper": "--a63-paper",
+    "paper-foreground": "--a63-paper-foreground",
     "media-stage": "--a63-media-stage",
     "media-surface": "--a63-media-surface",
     "media-scrim": "--a63-media-scrim",
@@ -2838,6 +2842,14 @@
     },
     "--a63-panel-backdrop": {
       "tier": "internal"
+    },
+    "--a63-paper": {
+      "tier": "public",
+      "readOnly": true
+    },
+    "--a63-paper-foreground": {
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-radius-control": {
       "tier": "internal"

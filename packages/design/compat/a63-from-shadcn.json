@@ -219,6 +219,12 @@
             "--a63-on-category-foreground": {
               "from": "foundation"
             },
+            "--a63-paper": {
+              "from": "foundation"
+            },
+            "--a63-paper-foreground": {
+              "from": "foundation"
+            },
             "--a63-focus-ring": "var(--ring)"
           }
         },

@@ -360,6 +360,18 @@
                 "$description": "On media — the wider, softer shadow for large type and big marks over a picture (a lock-screen clock, a hero title): it carries over the larger glyph edges the tight shadow leaves bare. One shadow, for text-shadow or filter: drop-shadow()."
               }
             },
+            "paper": {
+              "$root": {
+                "$type": "color",
+                "$value": "{color.white.100}",
+                "$description": "Paper — the sheet of an object drawn as physical paper: a printed page, a resume preview, a sticky note (mix a category hue into it). Paper does not change with the screen's theme or mode, unlike the surface roles, which turn dark."
+              },
+              "foreground": {
+                "$type": "color",
+                "$value": "{color.black.100}",
+                "$description": "Paper — the ink on a paper sheet, the same in every theme and mode. Never put it on a themed surface, where dark mode leaves it black on near-black."
+              }
+            },
             "on-category": {
               "foreground": {
                 "$type": "color",
