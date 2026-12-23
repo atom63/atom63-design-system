@@ -28096,12 +28096,16 @@
      "value": "var(--a63-action-neutral)"
     },
     {
-     "scope": "[data-a63-theme='aqua']",
-     "value": "var(--a63-segment-selected-background)"
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
+     "value": "var( --a63-if-light, color-mix(in oklab, var(--surface-light-7) 75%, black) ) var(--a63-if-dark, var(--surface-light-7))"
     },
     {
-     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
-     "value": "var(--a63-segment-selected-background)"
+     "scope": "[data-a63-theme='aqua']:is(:root, .light, [data-a63-mode='light'])",
+     "value": "color-mix(in oklab, var(--surface-light-7) 75%, black)"
+    },
+    {
+     "scope": "[data-a63-theme='aqua']:is(.dark, [data-a63-mode='dark'])",
+     "value": "var(--surface-light-7)"
     },
     {
      "scope": "[data-a63-theme='modern']",
@@ -28157,12 +28161,16 @@
      "value": "var(--a63-action-neutral-foreground)"
     },
     {
-     "scope": "[data-a63-theme='aqua']",
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
+     "value": "var(--a63-if-light, var(--a63-action-control-label)) var(--a63-if-dark, var(--surface-dark-1))"
+    },
+    {
+     "scope": "[data-a63-theme='aqua']:is(:root, .light, [data-a63-mode='light'])",
      "value": "var(--a63-action-control-label)"
     },
     {
-     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
-     "value": "var(--a63-action-control-label)"
+     "scope": "[data-a63-theme='aqua']:is(.dark, [data-a63-mode='dark'])",
+     "value": "var(--surface-dark-1)"
     },
     {
      "scope": "[data-a63-theme='modern']",
@@ -28202,8 +28210,16 @@
    "type": "string",
    "values": [
     {
-     "scope": "[data-a63-theme='aqua']",
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
+     "value": "var(--a63-if-light, var(--a63-action-control-group-gloss)) var(--a63-if-dark, var(--a63-segment-primary-gloss))"
+    },
+    {
+     "scope": "[data-a63-theme='aqua']:is(:root, .light, [data-a63-mode='light'])",
      "value": "var(--a63-action-control-group-gloss)"
+    },
+    {
+     "scope": "[data-a63-theme='aqua']:is(.dark, [data-a63-mode='dark'])",
+     "value": "var(--a63-segment-primary-gloss)"
     },
     {
      "scope": ":where([data-a63-theme])",

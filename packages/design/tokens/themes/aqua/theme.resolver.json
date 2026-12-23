@@ -4431,20 +4431,6 @@
               }
             },
             "toggle": {
-              "on": {
-                "background": {
-                  "$type": "color",
-                  "$value": "{a63.segment.selected.background}"
-                },
-                "foreground": {
-                  "$type": "color",
-                  "$value": "{a63.action.control.label}"
-                },
-                "gloss": {
-                  "$type": "gradient",
-                  "$value": "{a63.action.control.group.gloss}"
-                }
-              },
               "primary": {
                 "gloss": {
                   "$type": "gradient",
@@ -5621,6 +5607,45 @@
                   }
                 }
               }
+            },
+            "toggle": {
+              "on": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{surface.light.7}",
+                  "$description": "A pressed toggle stands alone on a pane, not in a bar, so it goes dark enough to read as on: 3:1 against the pane.",
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "mix": {
+                        "space": "oklab",
+                        "stops": [
+                          {
+                            "color": {
+                              "ref": "surface.light.7"
+                            },
+                            "weight": {
+                              "dim": [75, "%"]
+                            }
+                          },
+                          {
+                            "color": {
+                              "keyword": "black"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{a63.action.control.label}"
+                },
+                "gloss": {
+                  "$type": "gradient",
+                  "$value": "{a63.action.control.group.gloss}"
+                }
+              }
             }
           }
         }
@@ -6760,6 +6785,23 @@
                       }
                     }
                   }
+                }
+              }
+            },
+            "toggle": {
+              "on": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{surface.light.7}",
+                  "$description": "Pale gel: the darker cell of a bar would vanish into a dark pane."
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{surface.dark.1}"
+                },
+                "gloss": {
+                  "$type": "gradient",
+                  "$value": "{a63.segment.primary.gloss}"
                 }
               }
             }
