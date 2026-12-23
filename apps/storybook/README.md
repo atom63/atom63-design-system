@@ -49,13 +49,16 @@ disabled button with a hover style and a 16 px icon button that must fail.
   open a popup or submit) and checks that the click draws no ring on the button itself.
 - `horizontal-overflow`: the check resizes the viewport to phone width (390 × 844 CSS px), then to
   the 320 px of WCAG 1.4.10 (Reflow), and the story must not make the page scroll sideways at
-  either; then it restores the viewport. It runs last, so nothing waits for the story to lay out at its
-  own width again. It reports the outermost element
+  either; then it restores the viewport. It runs first, because the pointer and
+  keyboard checks close an open popup. It reports the outermost element
   that reaches past the viewport; content inside its own scroll container (a code block, a table
   in a scroller) passes, which is where WCAG's exception for two-dimensional content belongs, so no
   story opts out. Give a story's own frame `maxWidth: '100%'` beside its fixed `width`. A fixed-width row, or a grid with no column template around a large
   image, fails it. WebKit widens such a grid even when Chromium does not, so the `grid-columns`
   lint rule catches that case in source.
+  At the same widths, an open popup must not cut off its own text, controls or pictures. A popup is held
+  to the viewport and clips or scrolls what does not fit, so the page never scrolls while a DatePicker loses
+  a column of dates. Only a code block or a data table may scroll sideways inside one.
 - `one-boundary` and `nested-outline`: the composition policies of the same names
   (`packages/design/policies/composition.json`), over surfaces only: Card, Frame, FramePanel,
   ConnectedPanel, WidgetCard and the popups by `data-slot`, and any other element painted with
