@@ -7,7 +7,7 @@ export const template = {
   kind: 'block',
   title: 'Settings section',
   description:
-    'A titled group of settings: the heading and why the group matters on the start side, and labelled rows with their controls in a card beside it: switches, or any control such as a field, a select or a destructive action.',
+    'A titled group of settings: the heading and why the group matters on the start side, and labelled rows with their controls in a card beside it, or under it in a narrow column or panel: switches, or any control such as a field, a select or a destructive action.',
   category: 'forms',
   tags: [
     'settings',
@@ -15,6 +15,7 @@ export const template = {
     'account',
     'notifications',
     'toggles',
+    'panel',
     'form',
     'select',
     'danger zone',
@@ -24,21 +25,49 @@ export const template = {
 
 export interface SettingsSectionProps {
   children: ReactNode
-  description: string
+  /**
+   * For a settings panel, a popover or a side sheet: a small `h3` heading right
+   * above the card, so it does not outrank the panel's own title.
+   */
+  compact?: boolean
+  /** Why the group matters. Leave it out when the title says enough. */
+  description?: string
   title: string
 }
 
 /*
- * Stacked on a phone; from `lg` the heading takes a third of the width and
- * the rows the rest, so a page of sections reads down one edge.
+ * Laid out by its own width, not the viewport's: stacked in a phone, a panel or
+ * a narrow column; from 42rem the heading takes a third of the width and the
+ * rows the rest, so a page of sections reads down one edge.
  */
-export function SettingsSection({ children, description, title }: SettingsSectionProps) {
+export function SettingsSection({
+  children,
+  compact = false,
+  description,
+  title,
+}: SettingsSectionProps) {
+  const rows = (
+    <Card padding="none">
+      <div className="divide-border flex flex-col divide-y">{children}</div>
+    </Card>
+  )
+  if (compact) {
+    return (
+      <section className="gap-item flex min-w-0 flex-col">
+        <div className="gap-tight flex flex-col">
+          <h3 className="text-foreground text-sm font-medium">{title}</h3>
+          {description ? <p className="text-muted-foreground text-sm">{description}</p> : null}
+        </div>
+        {rows}
+      </section>
+    )
+  }
   return (
-    <section className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-8">
-      <SectionHeader description={description} level={2} title={title} variant="muted" />
-      <Card padding="none">
-        <div className="divide-border flex flex-col divide-y">{children}</div>
-      </Card>
+    <section className="@container min-w-0">
+      <div className="grid grid-cols-1 gap-4 @2xl:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] @2xl:gap-8">
+        <SectionHeader description={description} level={2} title={title} variant="muted" />
+        {rows}
+      </div>
     </section>
   )
 }
@@ -108,6 +137,8 @@ export interface SettingsSwitchRowProps {
   /** Why the last change did not save, shown in place of the description. */
   error?: string
   label: string
+  /** Shown beside the label and left out of the switch's name: a shortcut's keys, a badge. */
+  labelAside?: ReactNode
   onCheckedChange: (checked: boolean) => void
   /** The change is saving: the switch shows the new value and waits. */
   pending?: boolean
@@ -125,6 +156,7 @@ export function SettingsSwitchRow({
   disabledReason,
   error,
   label,
+  labelAside,
   onCheckedChange,
   pending = false,
   pendingLabel = 'Saving…',
@@ -136,11 +168,14 @@ export function SettingsSwitchRow({
   const failed = error !== undefined && !saving && disabledReason === undefined
   const detail = disabledReason ?? (saving ? pendingLabel : (error ?? description))
   return (
-    <div className="flex items-start justify-between gap-4 p-4">
+    <div className="flex items-center justify-between gap-4 p-4">
       <div className="flex min-w-0 flex-col gap-1">
-        <Label htmlFor={switchId} id={labelId}>
-          {label}
-        </Label>
+        <div className="gap-item flex flex-wrap items-center">
+          <Label htmlFor={switchId} id={labelId}>
+            {label}
+          </Label>
+          {labelAside}
+        </div>
         {detail ? (
           <span
             className={
