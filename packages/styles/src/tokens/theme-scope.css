@@ -410,6 +410,8 @@
     --a63-switch-thumb-border: initial;
     --a63-switch-thumb-gloss: initial;
     --a63-tabs-attached-border: initial;
+    --a63-tabs-attached-seam-border: initial;
+    --a63-tabs-attached-seam-width: initial;
     --a63-tabs-attached-selected-border: initial;
     --a63-tabs-attached-selected-shadow: initial;
     --a63-tabs-hover-label: initial;

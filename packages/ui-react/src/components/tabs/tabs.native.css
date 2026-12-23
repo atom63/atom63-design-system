@@ -222,7 +222,8 @@
   border: var(--a63-surface-border-width) var(--a63-surface-border-style) var(--a63-border-subtle);
   /* Accent seam bar: the panel's top edge is the brand-accent connector the tab
      strip sits on; the active primary tab flows into it. */
-  border-top: 2px solid var(--a63-tabs-attached-selected-border, var(--a63-action-primary));
+  border-top: var(--a63-tabs-attached-seam-width, 2px) solid
+    var(--a63-tabs-attached-seam-border, var(--a63-action-primary));
   border-radius: var(--a63-surface-radius, 0 0 var(--radius-md) var(--radius-md));
   border-start-start-radius: 0;
   border-start-end-radius: 0;
@@ -261,6 +262,12 @@
 }
 
 /* @recipe: the generated recipe rules go here. */
+
+/* A theme that draws the seam in its own colour opens the active tab into it: the tab's
+   lower edge takes the seam's colour instead of closing the tab off. */
+.a63-Tabs-list[data-variant='attached'] .a63-Tabs-tab[data-active] {
+  border-bottom-color: var(--a63-tabs-attached-seam-border, var(--a63-action-primary));
+}
 
 /* Forced colors drop the indicator's plate, bar and shadow and flatten both
    text colours, so the selected tab of every variant takes the system

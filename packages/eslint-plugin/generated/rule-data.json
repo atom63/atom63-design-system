@@ -554,6 +554,8 @@
     "--a63-switch-thumb-inset",
     "--a63-switch-thumb-size",
     "--a63-tabs-attached-border",
+    "--a63-tabs-attached-seam-border",
+    "--a63-tabs-attached-seam-width",
     "--a63-tabs-attached-selected-border",
     "--a63-tabs-attached-selected-shadow",
     "--a63-tabs-hover-label",
@@ -3427,6 +3429,12 @@
       "tier": "internal"
     },
     "--a63-tabs-attached-border": {
+      "tier": "internal"
+    },
+    "--a63-tabs-attached-seam-border": {
+      "tier": "internal"
+    },
+    "--a63-tabs-attached-seam-width": {
       "tier": "internal"
     },
     "--a63-tabs-attached-selected-border": {

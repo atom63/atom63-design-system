@@ -4238,6 +4238,42 @@
                       }
                     }
                   }
+                },
+                "seam": {
+                  "border": {
+                    "$type": "color",
+                    "$value": "{a63.action.primary.background}",
+                    "$description": "The front tab opens into a strip of its own gel along the top of the pane, as in Mac OS X 10.0.",
+                    "$extensions": {
+                      "io.atom63.derive": {
+                        "mix": {
+                          "space": "oklab",
+                          "stops": [
+                            {
+                              "color": {
+                                "ref": "a63.action.primary.background"
+                              },
+                              "weight": {
+                                "dim": [85, "%"]
+                              }
+                            },
+                            {
+                              "color": {
+                                "ref": "a63.brand.700"
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "width": {
+                    "$type": "dimension",
+                    "$value": {
+                      "value": 4,
+                      "unit": "px"
+                    }
+                  }
                 }
               }
             },

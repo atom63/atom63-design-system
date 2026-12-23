@@ -109,12 +109,12 @@ export const themeRegistry = [
       {
         lever: 'paint',
         note: 'Its own page and panel greys per mode, grey-white gel bars with the front tab in the brand’s gel, and pale flat badges.',
-        tokens: 49,
+        tokens: 50,
       },
       {
         lever: 'edge',
         note: 'Surfaces drop their border and keep the gel shadow alone.',
-        tokens: 13,
+        tokens: 14,
       },
       {
         lever: 'corner',

@@ -8733,11 +8733,11 @@ export const themeRegistry: readonly [{
     }, {
         readonly lever: "paint";
         readonly note: "Its own page and panel greys per mode, grey-white gel bars with the front tab in the brand’s gel, and pale flat badges.";
-        readonly tokens: 49;
+        readonly tokens: 50;
     }, {
         readonly lever: "edge";
         readonly note: "Surfaces drop their border and keep the gel shadow alone.";
-        readonly tokens: 13;
+        readonly tokens: 14;
     }, {
         readonly lever: "corner";
         readonly note: "Pill Buttons, controls at the medium radius, nearly square panes, and segments that fill their bar edge to edge.";
