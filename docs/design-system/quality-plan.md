@@ -149,6 +149,9 @@ Turn craft and taste into checks that fail CI, and apply them the same way on bo
 
   Each criterion has a 1–3 scale with a good example and a bad example (screenshots from Storybook).
   E4's judge and design reviews both use it.
+
+  Grouping became an eighth criterion on 2026-12-23, after a settings panel passed every check with
+  groups that were hard to read.
 - **Recommendation:** adopt it, and write it before E4.
 
 ## Steps
