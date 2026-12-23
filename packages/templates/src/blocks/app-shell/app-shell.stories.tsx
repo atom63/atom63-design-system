@@ -245,9 +245,11 @@ export const Wide: Story = { args: userArgs, globals: wideGlobals }
  * On a touchscreen (a touch tablet here) the navigation rows keep the web
  * height they have with a fine pointer: row height follows the design
  * language, not the input (decision 2026-12-14). The iOS language floors them
- * at 44px (--a63-row-min-size).
+ * at 44px (--a63-row-min-size). That makes it the same picture as Tablet, so
+ * it holds no baseline; the play checks the rows.
  */
 export const TouchTablet: Story = {
+  tags: ['no-visual'],
   args: userArgs,
   globals: tabletGlobals,
   render: props => (
