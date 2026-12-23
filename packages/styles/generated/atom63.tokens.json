@@ -67,9 +67,9 @@
   ],
   "summary": {
     "sourceFiles": 62,
-    "declarations": 2944,
-    "uniqueCssVariables": 1443,
-    "publicCssVariables": 219
+    "declarations": 2946,
+    "uniqueCssVariables": 1445,
+    "publicCssVariables": 221
   },
   "publicTier": {
     "--a63-action-danger": {
@@ -779,6 +779,16 @@
     "--a63-page-gutter": {
       "group": "environment",
       "description": "The inline padding between page content and the screen edge: 24px, 16px on a phone screen. Read it for a full-bleed band or a hand-built header that must line up with Container; do not override it per component."
+    },
+    "--a63-paper": {
+      "group": "category",
+      "description": "The sheet of an object drawn as physical paper: a printed page, a resume preview, a sticky note (`bg-paper`). White in every theme and mode. Tint it by mixing a category hue into it. A panel or page of the product is a surface, not paper.",
+      "readOnly": true
+    },
+    "--a63-paper-foreground": {
+      "group": "category",
+      "description": "The ink on a paper sheet (`text-paper-foreground`). Black in every theme and mode, so it belongs on --a63-paper only.",
+      "readOnly": true
     },
     "--a63-safe-area-bottom": {
       "group": "environment",
@@ -14896,6 +14906,32 @@
       "tier": "internal",
       "aliases": ["--blur-2xl"],
       "scope": "[data-a63-panel='translucent']"
+    },
+    {
+      "name": "a63-paper",
+      "cssVar": "--a63-paper",
+      "type": "color",
+      "value": "var(--color-white-100)",
+      "sourceFile": "packages/styles/src/tokens/semantics.css",
+      "source": "packages/design/tokens/semantics.resolver.json#/sets/base",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--color-white-100"],
+      "scope": ":root"
+    },
+    {
+      "name": "a63-paper-foreground",
+      "cssVar": "--a63-paper-foreground",
+      "type": "color",
+      "value": "var(--color-black-100)",
+      "sourceFile": "packages/styles/src/tokens/semantics.css",
+      "source": "packages/design/tokens/semantics.resolver.json#/sets/base",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--color-black-100"],
+      "scope": ":root"
     },
     {
       "name": "a63-radius-control",

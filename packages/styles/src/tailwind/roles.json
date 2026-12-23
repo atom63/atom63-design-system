@@ -161,6 +161,13 @@
       }
     },
     {
+      "label": "Paper",
+      "roles": {
+        "paper": "--a63-paper",
+        "paper-foreground": "--a63-paper-foreground"
+      }
+    },
+    {
       "label": "Media",
       "roles": {
         "media-stage": "--a63-media-stage",

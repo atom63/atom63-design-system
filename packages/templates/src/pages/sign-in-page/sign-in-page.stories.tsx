@@ -45,6 +45,7 @@ export const WrongPassword: Story = {
     await userEvent.type(canvas.getByLabelText('Email'), 'ada@example.com')
     await userEvent.type(canvas.getByLabelText('Password'), 'wrong')
     await userEvent.click(canvas.getByRole('button', { name: 'Sign in' }))
-    await canvas.findByText('That email and password do not match')
+    // The demo check answers after 600ms: the default 1000ms wait is too tight on a busy machine.
+    await canvas.findByText('That email and password do not match', {}, { timeout: 5000 })
   },
 }
