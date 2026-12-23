@@ -133,7 +133,8 @@ For the next `READY <sha>` in the queue:
    `evidence/<pane>/review.txt`. Read the summary
    file, not the transcript. Rerun the command of every
    P1 and P2 before sending it to the pane; drop what doesn't reproduce. Findings go back to the pane; re-review as `templates/review.md` says.
-6. A visual change that matters: an image-only critic subagent on the after shots.
+6. A visible change: the `ui-review` skill on the after shots (one round, a second only after a fix), its record in
+   `RUN.md` or the pull request. Its scores inform the card; they never replace the user's look.
 7. Who merges: you, only when the full check passes, no rendered output changed (or `merge` is in
    `HARNESS_ACT_THEN_REPORT`: below), and no file under `HARNESS_USER_FILES` changed (`git diff --name-only main...<sha>`; empty setting: ask the user once and offer to
    fill it in). Otherwise the user: put it under "For you" in `RUN.md` and an inbox card
