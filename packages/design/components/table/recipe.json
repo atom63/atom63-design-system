@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/recipe.schema.json",
   "component": "table",
-  "description": "How Table looks in each size, variant and tone, and how a row looks when hovered or selected: the value of each slot and, where a value is drawn straight onto a part, that property. Text is set at the small control size; a head cell is 2.5rem tall (2rem at sm) in medium secondary text, and a body cell is padded by 0.625rem (the row's extra-small block padding at sm), both scaled by density. Body rows are divided by a subtle hairline (none in the plain variant); a hovered row takes half the neutral selected fill, so a selected row stays the stronger of the two, and a selected row takes the selected fill and text (the accent wash when the tone is accent). A strong cell is set at the medium weight and a muted one in secondary text. The footer sits on a veil of the muted surface under a hairline, and the caption is secondary text below the table. The web renderer prints it as the custom properties and rules of table.css; table.native.css holds the scroller (its bleed, focus ring and thin themed scrollbar), the table layout and tabular figures, the end alignment, wrapping cells, checkbox columns, the head and foot rows (their hairline and hover), the last row's open edge, the dense row's controls, sticky cells, the framed look inside a Frame, the row's feedback transition, and the reduced-motion and forced-colours states.",
+  "description": "How Table looks in each size, variant and tone, and how a row looks when hovered or selected: the value of each slot and, where a value is drawn straight onto a part, that property. Text is set at the md control size; a head cell is 2.5rem tall (2rem at sm) in medium primary text, and a body cell is padded by two units (the row's extra-small block padding and a 1rem line at sm), both scaled by density. Body rows are divided by a subtle hairline (none in the plain variant); a hovered row takes half the neutral selected fill, so a selected row stays the stronger of the two, and a selected row takes the selected fill and text (the accent wash when the tone is accent). A strong cell is set at the medium weight and a muted one in secondary text. The footer sits on a veil of the muted surface under a hairline, and the caption is secondary text below the table. The web renderer prints it as the custom properties and rules of table.css; table.native.css holds the scroller (its bleed, focus ring and thin themed scrollbar), the table layout and tabular figures, the end alignment, wrapping cells, checkbox columns, the head and foot rows (their hairline and hover), the last row's open edge, the dense row's controls, sticky cells, the framed look inside a Frame, the row's feedback transition, and the reduced-motion and forced-colours states.",
   "axes": ["size", "variant", "tone", "emphasis"],
   "axisLists": {
     "emphasis": "emphasisLevels"
@@ -55,7 +55,7 @@
       }
     },
     {
-      "description": "The table sets its text at the small control size.",
+      "description": "The table sets its text at the md control size.",
       "part": "table",
       "when": {},
       "properties": {
@@ -165,6 +165,9 @@
       "properties": {
         "padding-block": {
           "var": "--a63-row-padding-block-xs"
+        },
+        "line-height": {
+          "dim": [1, "rem"]
         }
       }
     },

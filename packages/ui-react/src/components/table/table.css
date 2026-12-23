@@ -71,7 +71,7 @@
   --table-selected-foreground: var(--a63-selected-accent-foreground);
 }
 
-/* The table sets its text at the small control size. */
+/* The table sets its text at the md control size. */
 .a63-Table {
   font-size: var(--a63-control-font-size-md);
 }
@@ -100,6 +100,7 @@
 /* At sm a body cell takes its block padding from the row contract, so density tightens it further. */
 .a63-Table-container[data-size='sm'] .a63-Table-cell {
   padding-block: var(--a63-row-padding-block-xs);
+  line-height: 1rem;
 }
 
 /* A strong cell, a row's key column, is set at the medium weight. */

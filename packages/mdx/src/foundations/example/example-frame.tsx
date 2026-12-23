@@ -23,6 +23,7 @@ export function ExampleFrame({
         className
       )}
       data-placement={embedded ? 'embedded' : 'standalone'}
+      data-slot="mdx-example-frame"
     >
       <ExampleContext.Provider value={true}>
         <div

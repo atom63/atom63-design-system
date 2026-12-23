@@ -10,10 +10,10 @@ import {
   EmptyMedia,
   EmptyTitle,
   UIProvider,
+  Toaster,
 } from '@atom63/ui-react'
 import '@atom63/ui-react/styles.css'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Toaster } from 'sonner'
 
 const meta = {
   title: 'UI React/Empty',

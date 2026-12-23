@@ -120,7 +120,7 @@ export const NearRightEdge: Story = {
         }}
       >
         <Button id="spotlight-target-right" variant="outline">
-          Target at the right edge
+          Right edge target
         </Button>
         <Story />
       </div>
