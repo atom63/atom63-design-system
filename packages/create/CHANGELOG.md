@@ -1,5 +1,12 @@
 # @atom63/create
 
+## 0.1.0-beta.28
+
+### Patch Changes
+
+- Updated dependencies [[`ad0c0b3`](https://github.com/atom63/atom63-design-system/commit/ad0c0b3b0c2a7acc71582202311268a8bcdc2087), [`ca5ffea`](https://github.com/atom63/atom63-design-system/commit/ca5ffeafa22afe32ecf5e6f0b4223153c99072c3)]:
+  - @atom63/cli@0.1.0-beta.36
+
 ## 0.1.0-beta.27
 
 ### Patch Changes

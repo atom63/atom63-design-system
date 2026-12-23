@@ -1,5 +1,13 @@
 # @atom63/cli
 
+## 0.1.0-beta.36
+
+### Patch Changes
+
+- [#965](https://github.com/atom63/atom63-design-system/pull/965) [`ad0c0b3`](https://github.com/atom63/atom63-design-system/commit/ad0c0b3b0c2a7acc71582202311268a8bcdc2087) Thanks [@atom63](https://github.com/atom63)! - Add the public, read-only `--a63-paper` and `--a63-paper-foreground` (`bg-paper`, `text-paper-foreground`) for objects drawn as physical paper: a printed page, a resume preview, a sticky note. They are white and black in every theme and mode. For coloured paper, mix a category hue into each.
+
+- [#967](https://github.com/atom63/atom63-design-system/pull/967) [`ca5ffea`](https://github.com/atom63/atom63-design-system/commit/ca5ffeafa22afe32ecf5e6f0b4223153c99072c3) Thanks [@atom63](https://github.com/atom63)! - A weather widget with no condition (an error or no data yet) keeps the plain widget face. It took the weather face's white text without the gradient behind it, which could not be read in light mode.
+
 ## 0.1.0-beta.35
 
 ### Minor Changes
