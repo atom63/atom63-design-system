@@ -466,20 +466,22 @@ describe('recipes.css cascade layering', () => {
     )
   })
 
-  it('publishes every component recipe as a ./recipes/<name>.css subpath', () => {
+  it('publishes every recipe recipes.css imports as a ./recipes subpath', () => {
     const { exports } = JSON.parse(
       readFileSync(join(stylesDir, '..', '..', 'package.json'), 'utf8')
     ) as {
       exports: Record<string, unknown>
     }
     const targets = new Set(Object.values(exports).filter(target => typeof target === 'string'))
-    const recipeDirs = readdirSync(componentsDir, { withFileTypes: true })
-      .filter(entry => entry.isDirectory())
-      .map(entry => entry.name)
-      .filter(name => existsSync(join(componentsDir, name, `${name}.css`)))
+    // Layout, media and theme recipes live outside src/components, and an app
+    // that loads a subset of the recipes needs a path to those too.
+    const sources = [...recipesCss.matchAll(/@import\s+'\.\.\/([^']+)\.css'/g)].map(
+      match => match[1] ?? ''
+    )
+    expect(sources).toContain('layout/page-layout')
 
-    const missing = recipeDirs.filter(name => !targets.has(`./src/components/${name}/${name}.css`))
-    expect(missing, `component recipes without a package export: ${missing.join(', ')}`).toEqual([])
+    const missing = sources.filter(source => !targets.has(`./src/${source}.css`))
+    expect(missing, `recipes without a package export: ${missing.join(', ')}`).toEqual([])
   })
 
   it('keeps the scoped reset in @layer base (so recipes still override it)', () => {
