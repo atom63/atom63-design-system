@@ -744,6 +744,7 @@ export type CardMediaProps = useRender.ComponentProps<'div'> & {
 export type CardProps = useRender.ComponentProps<'div'> & {
     variant?: CardVariant;
     padding?: CardPadding;
+    nested?: boolean;
 };
 
 // @public

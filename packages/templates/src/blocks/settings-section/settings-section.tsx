@@ -27,7 +27,8 @@ export interface SettingsSectionProps {
   children: ReactNode
   /**
    * For a settings panel, a popover or a side sheet: a small `h3` heading right
-   * above the card, so it does not outrank the panel's own title.
+   * above the card, so it does not outrank the panel's own title, and a tighter
+   * corner on the card, so it is not rounder than the panel around it.
    */
   compact?: boolean
   /** Why the group matters. Leave it out when the title says enough. */
@@ -47,7 +48,7 @@ export function SettingsSection({
   title,
 }: SettingsSectionProps) {
   const rows = (
-    <Card padding="none">
+    <Card nested={compact} padding="none">
       <div className="divide-border flex flex-col divide-y">{children}</div>
     </Card>
   )

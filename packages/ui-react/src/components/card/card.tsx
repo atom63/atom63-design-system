@@ -38,6 +38,13 @@ function paddingAttrs(
 export type CardProps = useRender.ComponentProps<'div'> & {
   variant?: CardVariant
   padding?: CardPadding
+  /**
+   * The card sits in a rounded panel you draw yourself: a tighter corner, so it is
+   * never rounder than the panel. Inside a Dialog, Sheet, Drawer, Popover or
+   * FramePanel the card does this on its own.
+   * @default false
+   */
+  nested?: boolean
 }
 
 export function Card({
@@ -45,6 +52,7 @@ export function Card({
   render,
   variant = cardContract.defaultVariant,
   padding,
+  nested = false,
   ...props
 }: CardProps): React.ReactElement {
   const resolvedPadding = padding ?? (variant === 'overlay' ? 'none' : 'md')
@@ -53,6 +61,7 @@ export function Card({
     'data-slot': 'card',
     'data-variant': variant,
     'data-padding': resolvedPadding,
+    'data-nested': nested || undefined,
   }
   return useRender({ defaultTagName: 'div', props: mergeProps<'div'>(defaultProps, props), render })
 }
