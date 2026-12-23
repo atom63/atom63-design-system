@@ -32,3 +32,25 @@ A project thread, not a lead run. YZ is reviewing the system in Figma and chose 
 - atom63-learn reads some of the recipes through `node_modules` until it moves to a beta with the new exports.
 - atom63-vite's 35 `mode-branch` findings need a design choice from YZ.
 - Swipefile needs `review-kit/sync` before it moves to this release. atom63-rust still reads the previous tokens.
+
+# Follow-up, same day: two more betas
+
+## Outcome
+
+- #953 published styles 0.1.0-beta.44 and ui-react 0.2.0-beta.60. It was merged from the shared GitHub account at
+  07:59 UTC without a recorded approval; the publish was clean and nothing was reverted.
+- #968 published styles 0.1.0-beta.45, ui-react 0.2.0-beta.61, mdx 0.4.0-beta.49, design 0.1.0-beta.8, cli
+  0.1.0-beta.36, create 0.1.0-beta.28 and eslint-plugin 0.1.0-beta.21. YZ answered "现在发" to "再下一个 DS beta
+  现在发吗?". It carries #965, #966, #967 and #969.
+- Consumer pull requests on that set: atom63-vite#684, atom63-tools#137, atom63-creative#426 and harness#111.
+  atom63-learn is left out while YZ pauses it.
+
+## Gotchas worth keeping
+
+- **`AppView` side columns now set `data-a63-ground="sidebar"`.** An app that paints another surface over one sets
+  `data-a63-ground="base"` on it, or the controls inside take the wrong fill (the layout editor in atom63-tools).
+- **atom63.io, OS63 and the tools studio ignore the browser's emulated colour scheme.** A "light" screenshot needs
+  the app's own stored theme. The first comparison of atom63-vite#677 took dark twice.
+- OS63 opens on its lock screen, so press Enter before a desktop screenshot.
+- After a squash merge the shared consumer branch still holds the old commits. Restart it from `main` with a
+  lease-guarded push before the next pull request.
