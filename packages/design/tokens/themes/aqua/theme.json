@@ -6,11 +6,11 @@
   "defining": ["material", "depth"],
   "levers": {
     "material": "A glossy top-half sheen and specular highlight on controls, blurred translucent surfaces and a pinstripe overlay texture.",
-    "depth": "A soft drop tinted by each control's fill, and the deep gel drop shadow under surfaces and overlays, its signature edge.",
+    "depth": "A gel edge in each Button’s own colour, and the deep gel drop shadow under surfaces and overlays, its signature edge.",
     "paint": "Its own page and panel greys in each mode, with menus and segments on lighter fills.",
     "edge": "Surfaces drop their border and keep the gel shadow alone.",
-    "corner": "Rounder controls, at the medium radius.",
+    "corner": "Rounder controls, at the medium radius, and pill Buttons.",
     "focus": "A wide 4px focus halo.",
-    "type": "Weather text carries a soft dark shadow to hold its contrast over the gradient."
+    "type": "Button labels cast a soft shadow into the gel, and weather text carries a soft dark shadow to hold its contrast over the gradient."
   }
 }

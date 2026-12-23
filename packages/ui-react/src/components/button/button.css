@@ -51,16 +51,15 @@
 
 /* Gloss reflection panel — a defined rounded highlight in the top of the button
    (the aqua glass shape). Invisible unless a theme sets --button-highlight.
-   It follows the button's own shape: its side inset is the smaller of 9% and
-   three quarters of the button's radius, and its corners are that radius less
-   the 2px top inset, so on a wide rounded rectangle it spans the face like a
-   gel highlight instead of floating as a pill in the middle, while a pill
-   button keeps a pill highlight. */
+   It follows the button's own shape: its side inset is the smallest of 9%, three
+   quarters of the button's radius and 7px, and its corners are that radius less
+   the 2px top inset, so it spans the face like a gel highlight. The 7px keeps it
+   from shrinking to the middle of a long pill. */
 .a63-Button::after {
   content: '';
   position: absolute;
   top: 2px;
-  inset-inline: min(9%, calc(var(--button-radius) * 0.75));
+  inset-inline: min(9%, calc(var(--button-radius) * 0.75), 7px);
   z-index: 0;
   height: 42%;
   border-radius: max(calc(var(--button-radius) - 2px), 2px);
@@ -303,13 +302,13 @@
 
 /* The default look: every slot at rest, the default variant (the neutral solid) at the md size. */
 .a63-Button {
-  --button-background: var(--a63-action-neutral);
-  /* The fill colour, exposed so themes can tint shadows/glows per-button (a destructive button gets a red shadow, a neutral one a neutral shadow) rather than a fixed accent. Resolves to each variant's --button-background. */
+  --button-background: var(--a63-action-control-background, var(--a63-action-neutral));
+  /* The button's saturated colour, for shadows and edges tinted by it. The fill, unless a variant's theme fill may be paler than its action colour (primary, destructive). */
   --button-tint: var(--button-background);
   --button-border-color: var(--button-background);
-  --button-border-width: var(--a63-control-border-width);
+  --button-border-width: var(--a63-action-control-border-width, var(--a63-control-border-width));
   --button-focus-ring: var(--a63-control-focus-ring-color);
-  --button-foreground: var(--a63-action-neutral-foreground);
+  --button-foreground: var(--a63-action-control-label, var(--a63-action-neutral-foreground));
   --button-loading-foreground: var(--button-foreground);
   --button-gap: var(--a63-control-gap);
   /* * Content floor — a control must never be shorter than the text it contains. * Height comes from the control ramp, which the DENSITY axis owns (`--a63-control-height-*` is `--a63-space-unit × N`). Font size comes from the TYPE SCALE axis (`--typography-*` × `--typography-scale`). The two are orthogonal on purpose (docs/design-system/personalization-axes.md), so nothing stops them moving in opposite directions — and measured on this recipe they already do. At `type-scale: large` + `density: compact` the internal padding is 0.15px per side at `xl`, 0.37px at `lg`, and exactly 0 at `icon-sm`. A taller font (`--a63-font: serif | mono | pixel`) or a locale with taller glyphs tips those into visible clipping. * The fix is NOT to make the space unit follow `--typography-scale` — that would hand one axis a token group another axis owns, which the ownership rule forbids. Instead the control reads its own line box and refuses to go below it, the same content-driven-height-with-a-ramp-floor pattern `contracts/control.css` already documents for rows. * `--button-content-lh` is set per SIZE STEP (not read from `1lh`) so a text button and the icon button of the same step always resolve to the identical floor and stay aligned in a toolbar row — the sibling-alignment rule the icon-size block below depends on. It also avoids `1lh`, whose absence would make the whole `max()` invalid at computed-value time and drop the height. * 2 × `--a63-space-0_5` is a minimum, not a comfortable padding: it is chosen so the floor is INERT in every shipping combination of type-scale × density today, and only engages when a control would otherwise crowd its own text. It deliberately does not restore the ramp's proportions at large type scales; that is a ramp question, not a clipping question. */
@@ -323,23 +322,53 @@
   --button-icon-size: var(--a63-control-icon-size-md);
   --button-motion-press: var(--a63-control-press-transform);
   --button-padding-inline: var(--a63-control-padding-inline-md);
-  --button-radius: var(--a63-control-radius);
-  --button-shadow: var(--a63-control-shadow);
-  --button-shadow-active: var(--a63-control-shadow-active);
-  --button-text-shadow: var(--a63-control-text-shadow);
-  /* Depth tinted by the button's own fill (strength from the theme), composed here at the use-site so --button-tint resolves per variant: an inner bounce glowing up from the bottom (the "lit glass" look) + a soft outer glow halo. */
+  --button-radius: var(--a63-action-control-radius, var(--a63-control-radius));
+  --button-shadow: var(--a63-action-control-shadow, var(--a63-control-shadow));
+  --button-shadow-active: var(--a63-action-control-shadow-active, var(--a63-control-shadow-active));
+  --button-text-shadow: var(--a63-action-control-text-shadow, var(--a63-control-text-shadow));
+  /* The edge of a gel button: the button's own colour mixed into the shadow colour, deep along the top and both ends and light along the bottom, so it holds for every variant and brand. The theme sets its strength (--a63-action-control-shadow-tint, 0% by default). Composed here at the use-site so --button-tint resolves per variant. */
   --button-tint-drop:
-    inset 0 -6px 9px -3px
-      color-mix(in oklch, var(--button-tint) var(--a63-control-shadow-tint), transparent),
-    0 2px 12px -3px
-      color-mix(in oklch, var(--button-tint) var(--a63-control-shadow-tint), transparent);
-  --button-gloss: var(--a63-control-gloss);
-  --button-highlight: var(--a63-control-highlight);
+    inset 0 1px 1px
+      color-mix(
+        in oklab,
+        color-mix(in oklab, var(--button-tint) var(--a63-mix-edge-soft), var(--a63-shadow-color))
+          calc(var(--a63-action-control-shadow-tint, var(--a63-control-shadow-tint)) * 1),
+        transparent
+      ),
+    inset 0 2px 3px
+      color-mix(
+        in oklab,
+        color-mix(in oklab, var(--button-tint) var(--a63-mix-edge-soft), var(--a63-shadow-color))
+          calc(var(--a63-action-control-shadow-tint, var(--a63-control-shadow-tint)) * 0.42),
+        transparent
+      ),
+    inset 3px 0 7px -1px
+      color-mix(
+        in oklab,
+        color-mix(in oklab, var(--button-tint) var(--a63-mix-edge-soft), var(--a63-shadow-color))
+          calc(var(--a63-action-control-shadow-tint, var(--a63-control-shadow-tint)) * 0.75),
+        transparent
+      ),
+    inset -3px 0 7px -1px
+      color-mix(
+        in oklab,
+        color-mix(in oklab, var(--button-tint) var(--a63-mix-edge-soft), var(--a63-shadow-color))
+          calc(var(--a63-action-control-shadow-tint, var(--a63-control-shadow-tint)) * 0.75),
+        transparent
+      ),
+    inset 0 0 0 0.5px
+      color-mix(
+        in oklab,
+        color-mix(in oklab, var(--button-tint) var(--a63-mix-edge-soft), var(--a63-shadow-color))
+          calc(var(--a63-action-control-shadow-tint, var(--a63-control-shadow-tint)) * 0.5),
+        transparent
+      );
+  --button-gloss: var(--a63-action-control-gloss, var(--a63-control-gloss));
+  --button-highlight: var(--a63-action-control-highlight, var(--a63-control-highlight));
   --button-highlight-opacity: 1;
-  --button-state-hover-background: color-mix(
-    in oklch,
-    var(--a63-action-neutral) var(--a63-mix-state-fade),
-    transparent
+  --button-state-hover-background: var(
+    --a63-action-control-hover-background,
+    color-mix(in oklch, var(--a63-action-neutral) var(--a63-mix-state-fade), transparent)
   );
   --button-state-hover-border-color: var(--button-state-hover-background);
   --button-state-active-background: var(--button-state-hover-background);
@@ -366,7 +395,7 @@
 .a63-Button[data-pressed] {
   background-color: var(--button-state-active-background);
   border-color: var(--button-state-active-border-color);
-  box-shadow: var(--button-shadow-active);
+  box-shadow: var(--button-shadow-active), var(--button-tint-drop);
   transform: var(--button-motion-press);
 }
 
@@ -446,12 +475,19 @@
 
 /* ── Variants ────────────────────────────────────────────────────────── Base rule above is the `default` variant (neutral inverted). Each variant maps --button-* onto the canonical --a63-* semantic tokens; `primary`/ `destructive` are brand/status-aware via their hover tokens. No literals. */
 .a63-Button[data-variant='primary'] {
-  --button-background: var(--a63-action-primary);
+  --button-background: var(--a63-action-primary-background, var(--a63-action-primary));
   --button-border-color: var(--button-background);
-  --button-foreground: var(--a63-action-primary-foreground);
-  --button-text-shadow: var(--a63-action-primary-text-shadow, var(--a63-control-text-shadow));
-  --button-state-hover-background: var(--a63-action-primary-hover);
+  --button-foreground: var(--a63-action-primary-label, var(--a63-action-primary-foreground));
+  --button-text-shadow: var(
+    --a63-action-primary-text-shadow,
+    var(--a63-action-control-text-shadow, var(--a63-control-text-shadow))
+  );
+  --button-state-hover-background: var(
+    --a63-action-primary-hover-background,
+    var(--a63-action-primary-hover)
+  );
   --button-state-hover-border-color: var(--button-state-hover-background);
+  --button-tint: var(--a63-action-primary);
 }
 
 .a63-Button[data-variant='secondary'] {
@@ -481,11 +517,18 @@
 }
 
 .a63-Button[data-variant='destructive'] {
-  --button-background: var(--a63-action-destructive);
+  --button-background: var(--a63-action-destructive-background, var(--a63-action-destructive));
   --button-border-color: var(--a63-action-destructive-border);
-  --button-foreground: var(--a63-action-destructive-foreground);
-  --button-state-hover-background: var(--a63-action-destructive-hover);
+  --button-foreground: var(
+    --a63-action-destructive-label,
+    var(--a63-action-destructive-foreground)
+  );
+  --button-state-hover-background: var(
+    --a63-action-destructive-hover-background,
+    var(--a63-action-destructive-hover)
+  );
   --button-state-hover-border-color: var(--a63-action-destructive-border);
+  --button-tint: var(--a63-action-danger);
 }
 
 .a63-Button[data-variant='destructive-outline'] {
@@ -524,6 +567,10 @@
     var(--a63-action-danger) var(--a63-mix-tone-edge),
     transparent
   );
+  --button-tint-drop: 0 0 #0000;
+  --button-shadow-active: var(--a63-control-shadow-active);
+  --button-border-width: var(--a63-control-border-width);
+  --button-text-shadow: var(--a63-control-text-shadow);
 }
 
 .a63-Button[data-variant='outline'] {
@@ -537,6 +584,10 @@
   --button-state-hover-border-color: var(--a63-control-outline-hover-border);
   --button-state-active-background: var(--a63-control-outline-hover-background);
   --button-state-active-border-color: var(--a63-control-outline-hover-border);
+  --button-tint-drop: 0 0 #0000;
+  --button-shadow-active: var(--a63-control-shadow-active);
+  --button-border-width: var(--a63-control-border-width);
+  --button-text-shadow: var(--a63-control-text-shadow);
 }
 
 /* Round: a pill radius (--radius-pill), so icon sizes become circles and labelled sizes pills. Variants that set their own radius (dashed) already are round. */
@@ -557,6 +608,10 @@
   --button-state-hover-border-color: var(--a63-control-outline-hover-border);
   --button-state-active-background: var(--a63-control-outline-hover-background);
   --button-state-active-border-color: var(--a63-control-outline-hover-border);
+  --button-tint-drop: 0 0 #0000;
+  --button-shadow-active: var(--a63-control-shadow-active);
+  --button-border-width: var(--a63-control-border-width);
+  --button-text-shadow: var(--a63-control-text-shadow);
   border-style: dashed;
 }
 
@@ -569,6 +624,10 @@
   --button-shadow: 0 0 #0000;
   --button-state-hover-background: var(--a63-surface-control-hover);
   --button-state-hover-border-color: transparent;
+  --button-tint-drop: 0 0 #0000;
+  --button-shadow-active: var(--a63-control-shadow-active);
+  --button-border-width: var(--a63-control-border-width);
+  --button-text-shadow: var(--a63-control-text-shadow);
 }
 
 /* Muted tone: a quiet secondary action (toolbar, row and card-header actions). The glyph and label rest in the secondary text colour and go to full contrast under the pointer, on keyboard focus, while pressed and while its menu is open. Only ghost reads the tone. */
@@ -593,6 +652,10 @@
   --button-shadow: 0 0 #0000;
   --button-state-hover-background: transparent;
   --button-state-hover-border-color: transparent;
+  --button-tint-drop: 0 0 #0000;
+  --button-shadow-active: var(--a63-control-shadow-active);
+  --button-border-width: var(--a63-control-border-width);
+  --button-text-shadow: var(--a63-control-text-shadow);
   text-underline-offset: 4px;
 }
 
@@ -665,7 +728,7 @@
   /* Tighter icon↔label than md: a small button keeps its icon and label as one mark. */
   --button-gap: var(--a63-space-1);
   /* Four fifths of the control radius, so a short button does not read as a pill. */
-  --button-radius: calc(var(--a63-control-radius) * 0.8);
+  --button-radius: calc(var(--a63-action-control-radius, var(--a63-control-radius)) * 0.8);
   font-size: var(--a63-control-font-size-xs);
   line-height: var(--typography-xs-line-height);
 }
@@ -682,7 +745,7 @@
   /* Tighter icon↔label than md: a small button keeps its icon and label as one mark. */
   --button-gap: var(--a63-space-1);
   /* Four fifths of the control radius, so a short button does not read as a pill. */
-  --button-radius: calc(var(--a63-control-radius) * 0.8);
+  --button-radius: calc(var(--a63-action-control-radius, var(--a63-control-radius)) * 0.8);
   font-size: var(--a63-control-font-size-sm);
   line-height: var(--typography-xs-line-height);
 }
@@ -758,7 +821,7 @@
   /* Same step as `xs`, so the two resolve to an identical floor and stay aligned in a mixed toolbar row. Declared after `--button-height` only to keep the `--button-height: max(` guard in recipes.test.ts matching; custom property order within a rule does not affect resolution. */
   --button-content-lh: var(--typography-xs-line-height);
   --button-icon-size: var(--a63-control-icon-only-size-xs);
-  --button-radius: calc(var(--a63-control-radius) * 0.8);
+  --button-radius: calc(var(--a63-action-control-radius, var(--a63-control-radius)) * 0.8);
 }
 
 .a63-Button[data-size='icon-sm'] {
@@ -769,7 +832,7 @@
   );
   --button-content-lh: var(--typography-xs-line-height);
   --button-icon-size: var(--a63-control-icon-only-size-sm);
-  --button-radius: calc(var(--a63-control-radius) * 0.8);
+  --button-radius: calc(var(--a63-action-control-radius, var(--a63-control-radius)) * 0.8);
 }
 
 .a63-Button[data-size='icon'] {

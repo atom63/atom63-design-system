@@ -28,7 +28,6 @@
       0 2px 8px -3px color-mix(in oklch, black 16%, transparent);
     --a63-control-radius: var(--radius-md);
     --a63-control-focus-ring-width: 4px;
-    --a63-control-shadow-tint: 40%;
     --a63-control-shadow:
       inset 0 1px 0 color-mix(in oklch, white 85%, transparent),
       inset 0 -1px 1px color-mix(in oklch, black 10%, transparent),
@@ -41,13 +40,6 @@
       inset 0 1px 1px color-mix(in oklch, black 14%, transparent),
       inset 0 -1px 0 color-mix(in oklch, white 40%, transparent),
       0 0 0 color-mix(in oklch, black 0%, transparent);
-    /* Two layers, matching production: (1) a defined rounded reflection panel in the top of the button (the recipe highlight part), a bright white to transparent glass highlight with a crisp shape and edges; (2) a subtle near-white dome underneath (gloss) for the overall convex sheen. */
-    --a63-control-highlight: linear-gradient(
-      to bottom,
-      color-mix(in oklch, white 82%, transparent) 0%,
-      color-mix(in oklch, white 30%, transparent) 55%,
-      transparent 100%
-    );
     --a63-control-gloss: radial-gradient(
       76% 58% at 50% -2%,
       color-mix(in oklch, white 46%, transparent) 0%,
@@ -160,6 +152,47 @@
     --a63-weather-muted-foreground: color-mix(in oklch, white 76%, transparent);
     --a63-weather-divider-color: color-mix(in oklch, white 24%, transparent);
     --a63-weather-text-shadow: 0 1px 2px color-mix(in oklch, black 42%, transparent);
+    /* A pill by default. The radius axis counts twice, so its subtle step reads as a rounded rectangle and not as a slightly tighter pill. */
+    --a63-action-control-radius: calc(var(--radius-full) * var(--radius-multiplier));
+    /* The gel edge is drawn inside the fill; a border would leave a pale line around it. */
+    --a63-action-control-border-width: 0px;
+    /* A gel button rests on the page with a short soft drop. */
+    --a63-action-control-shadow:
+      0 1px 1px color-mix(in oklch, black 28%, transparent),
+      0 2px 3px color-mix(in oklch, black 20%, transparent);
+    /* Pressed or on: the whole button goes a fifth darker and keeps its highlight, as Mac OS X drew the selected button of a pair. */
+    --a63-action-control-shadow-active:
+      inset 0 0 0 64px color-mix(in oklch, black 18%, transparent),
+      0 1px 1px color-mix(in oklch, black 20%, transparent);
+    /* The full gel edge in the button's own colour. */
+    --a63-action-control-shadow-tint: 100%;
+    /* The label casts a soft shadow into the gel. */
+    --a63-action-control-text-shadow: 0 1px 1.5px color-mix(in oklch, black 20%, transparent);
+    /* Pale enough for a dark label in both modes; the depth comes from the edge. */
+    --a63-action-primary-background: color-mix(
+      in oklab,
+      var(--a63-brand-400) 76%,
+      var(--surface-light-8)
+    );
+    --a63-action-primary-hover-background: color-mix(
+      in oklab,
+      var(--a63-brand-400) 88%,
+      var(--surface-light-9)
+    );
+    /* Aqua labels are dark on light gel. */
+    --a63-action-primary-label: var(--surface-light-12);
+    --a63-action-destructive-background: color-mix(
+      in oklab,
+      var(--color-danger-400) 76%,
+      var(--surface-light-8)
+    );
+    --a63-action-destructive-hover-background: color-mix(
+      in oklab,
+      var(--color-danger-400) 88%,
+      var(--surface-light-9)
+    );
+    /* Aqua labels are dark on light gel. */
+    --a63-action-destructive-label: var(--surface-light-12);
   }
 
   /* source: packages/design/tokens/themes/aqua/theme.resolver.json#/sets/02-data-a63-theme-aqua-is-root-light-data-a63-mode- */
@@ -196,6 +229,35 @@
       );
     /* The menu recipe's fallback, so the highlight is a mode pair that follows a nested mode scope. */
     --a63-menu-highlight-background: var(--a63-surface-control-hover);
+    /* The plain button is grey-white gel, not a dark solid. */
+    --a63-action-control-background: var(--surface-light-7);
+    --a63-action-control-hover-background: color-mix(in oklab, var(--surface-light-7) 94%, black);
+    /* Light gathers at the bottom of the gel: a pool over a wash that starts under the highlight. */
+    --a63-action-control-gloss:
+      radial-gradient(
+        52% 40% at 50% 92%,
+        color-mix(in oklch, white 70%, transparent) 0%,
+        color-mix(in oklch, white 42%, transparent) 55%,
+        transparent 100%
+      ),
+      linear-gradient(to bottom, transparent 34%, color-mix(in oklch, white 50%, transparent) 88%);
+    /* Two layers, matching production: (1) a defined rounded reflection panel in the top of the button (the recipe highlight part), a bright white to transparent glass highlight with a crisp shape and edges; (2) a subtle near-white dome underneath (gloss) for the overall convex sheen. */
+    --a63-action-control-highlight: linear-gradient(
+      to bottom,
+      color-mix(in oklch, white 82%, transparent) 0%,
+      color-mix(in oklch, white 30%, transparent) 55%,
+      transparent 100%
+    );
+    /* Aqua labels are dark on light gel. */
+    --a63-action-control-label: var(--surface-light-12);
+    /* The gel light of a welded group: the highlight and the glow run across every cell as one bar. */
+    --a63-action-control-group-gloss: linear-gradient(
+      to bottom,
+      color-mix(in oklch, white 78%, transparent) 0%,
+      color-mix(in oklch, white 34%, transparent) 42%,
+      transparent 48%,
+      color-mix(in oklch, white 50%, transparent) 100%
+    );
   }
 
   /* source: packages/design/tokens/themes/aqua/theme.resolver.json#/sets/03-data-a63-theme-aqua-is-dark-data-a63-mode-dark */
@@ -258,6 +320,34 @@
     --a63-segment-primary-shadow:
       inset 0 1px 0 color-mix(in oklch, white 22%, transparent),
       inset 0 3px 10px color-mix(in oklch, black 42%, transparent);
+    /* The plain button in dark is smoked gel. */
+    --a63-action-control-background: var(--surface-dark-7);
+    --a63-action-control-hover-background: var(--surface-dark-8);
+    /* The same light under a darker gel, weak enough for a white label. */
+    --a63-action-control-gloss:
+      radial-gradient(
+        52% 40% at 50% 96%,
+        color-mix(in oklch, white 34%, transparent) 0%,
+        color-mix(in oklch, white 18%, transparent) 55%,
+        transparent 100%
+      ),
+      linear-gradient(to bottom, transparent 40%, color-mix(in oklch, white 20%, transparent) 100%);
+    /* The same reflection, dimmer, so a white label on smoked gel stays readable. */
+    --a63-action-control-highlight: linear-gradient(
+      to bottom,
+      color-mix(in oklch, white 56%, transparent) 0%,
+      color-mix(in oklch, white 18%, transparent) 55%,
+      transparent 100%
+    );
+    --a63-action-control-label: var(--surface-dark-12);
+    /* The same light under a darker gel. */
+    --a63-action-control-group-gloss: linear-gradient(
+      to bottom,
+      color-mix(in oklch, white 36%, transparent) 0%,
+      color-mix(in oklch, white 11%, transparent) 42%,
+      transparent 48%,
+      color-mix(in oklch, white 18%, transparent) 100%
+    );
   }
 
   /* source: packages/design/tokens/themes/aqua/theme.resolver.json#/$extensions/io.atom63.css/rescope */
@@ -282,6 +372,99 @@
         *
     ) {
     /* The theme again on its element and the brand, surface, panel and mode scopes below it, keyed to the nearest mode scope. */
+    --a63-action-control-background: var(--a63-if-light, var(--surface-light-7))
+      var(--a63-if-dark, var(--surface-dark-7));
+    --a63-action-control-gloss: var(
+        --a63-if-light,
+        radial-gradient(
+          52% 40% at 50% 92%,
+          color-mix(in oklch, white 70%, transparent) 0%,
+          color-mix(in oklch, white 42%, transparent) 55%,
+          transparent 100%
+        ),
+        linear-gradient(to bottom, transparent 34%, color-mix(in oklch, white 50%, transparent) 88%)
+      )
+      var(
+        --a63-if-dark,
+        radial-gradient(
+          52% 40% at 50% 96%,
+          color-mix(in oklch, white 34%, transparent) 0%,
+          color-mix(in oklch, white 18%, transparent) 55%,
+          transparent 100%
+        ),
+        linear-gradient(
+          to bottom,
+          transparent 40%,
+          color-mix(in oklch, white 20%, transparent) 100%
+        )
+      );
+    --a63-action-control-group-gloss: var(
+        --a63-if-light,
+        linear-gradient(
+          to bottom,
+          color-mix(in oklch, white 78%, transparent) 0%,
+          color-mix(in oklch, white 34%, transparent) 42%,
+          transparent 48%,
+          color-mix(in oklch, white 50%, transparent) 100%
+        )
+      )
+      var(
+        --a63-if-dark,
+        linear-gradient(
+          to bottom,
+          color-mix(in oklch, white 36%, transparent) 0%,
+          color-mix(in oklch, white 11%, transparent) 42%,
+          transparent 48%,
+          color-mix(in oklch, white 18%, transparent) 100%
+        )
+      );
+    --a63-action-control-highlight: var(
+        --a63-if-light,
+        linear-gradient(
+          to bottom,
+          color-mix(in oklch, white 82%, transparent) 0%,
+          color-mix(in oklch, white 30%, transparent) 55%,
+          transparent 100%
+        )
+      )
+      var(
+        --a63-if-dark,
+        linear-gradient(
+          to bottom,
+          color-mix(in oklch, white 56%, transparent) 0%,
+          color-mix(in oklch, white 18%, transparent) 55%,
+          transparent 100%
+        )
+      );
+    --a63-action-control-hover-background: var(
+        --a63-if-light,
+        color-mix(in oklab, var(--surface-light-7) 94%, black)
+      )
+      var(--a63-if-dark, var(--surface-dark-8));
+    --a63-action-control-label: var(--a63-if-light, var(--surface-light-12))
+      var(--a63-if-dark, var(--surface-dark-12));
+    --a63-action-destructive-background: color-mix(
+      in oklab,
+      var(--color-danger-400) 76%,
+      var(--surface-light-8)
+    );
+    --a63-action-destructive-hover-background: color-mix(
+      in oklab,
+      var(--color-danger-400) 88%,
+      var(--surface-light-9)
+    );
+    --a63-action-destructive-label: var(--surface-light-12);
+    --a63-action-primary-background: color-mix(
+      in oklab,
+      var(--a63-brand-400) 76%,
+      var(--surface-light-8)
+    );
+    --a63-action-primary-hover-background: color-mix(
+      in oklab,
+      var(--a63-brand-400) 88%,
+      var(--surface-light-9)
+    );
+    --a63-action-primary-label: var(--surface-light-12);
     --a63-choice-box-shadow:
       inset 0 1px 2px color-mix(in oklch, black 14%, transparent),
       inset 0 -1px 0 color-mix(in oklch, white 50%, transparent);
@@ -505,5 +688,7 @@
     ) {
     /* Again on a nested radius scope, which recomputes the control radius from the --radius-* ramp: without this it would fall back to the default control radius there. */
     --a63-control-radius: var(--radius-md);
+    /* A pill by default. The radius axis counts twice, so its subtle step reads as a rounded rectangle and not as a slightly tighter pill. */
+    --a63-action-control-radius: calc(var(--radius-full) * var(--radius-multiplier));
   }
 }

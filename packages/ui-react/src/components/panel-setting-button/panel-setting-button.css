@@ -38,7 +38,7 @@
 
 /* ── Recipe: packages/design/components/panel-setting-button/recipe.json ── */
 
-/* Off: a veil of the panel surface with a soft subtle edge, the primary text and the control shadow, no gloss or highlight; hover and press firm it to the panel surface and the subtle border. The tile is tall and roomy, its icon and label an item step apart. */
+/* Off: a veil of the panel surface with a soft subtle edge, the primary text and the control shadow, no gloss or highlight; hover and press firm it to the panel surface and the subtle border. The tile is tall and roomy, its icon and label an item step apart. It keeps the shared control radius: a square tile is no pill, even where a theme draws its Buttons as one. */
 .a63-Button.a63-PanelSettingButton {
   --button-background: color-mix(
     in oklch,
@@ -51,6 +51,7 @@
     transparent
   );
   --button-foreground: var(--a63-text-primary);
+  --button-radius: var(--a63-control-radius);
   --button-gloss: none;
   --button-highlight: none;
   --button-shadow: var(--a63-control-shadow);

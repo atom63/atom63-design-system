@@ -208,4 +208,6 @@ The indicator adds "New" or "`{n}` new" to the accessible name. In another langu
 
 ### Themes change material, not intent
 
-Aqua adds gloss and tint through `--a63-control-gloss`, `--a63-control-highlight`, and `--a63-control-shadow`. Terminal can flatten those values. The Button recipe does not branch on `theme`; it consumes the same variables in every theme.
+A theme changes a Button by setting values, and the Button recipe never branches on `theme`. The shared `--a63-control-*` tokens cover every control. For a look that belongs to buttons alone, a theme sets the `--a63-action-control-*` hooks (`-radius`, `-shadow`, `-gloss`, `-highlight`, `-background`, `-label`) and `--a63-action-primary-background`. A hook left unset follows its shared token.
+
+Aqua uses them for its gel buttons: a pill shape, a light fill with dark text, a glow along the bottom edge and a highlight at the top. The edge is mixed from the button's own colour, so it follows the brand and the variant.

@@ -1,16 +1,19 @@
 {
   "generatedBy": "packages/eslint-plugin/scripts/generate-data.mjs",
   "knownTokens": [
+    "--a63-action-control-background",
     "--a63-action-control-border-width",
     "--a63-action-control-focus-ring-width",
     "--a63-action-control-gap",
     "--a63-action-control-gloss",
+    "--a63-action-control-group-gloss",
     "--a63-action-control-highlight",
+    "--a63-action-control-hover-background",
+    "--a63-action-control-label",
     "--a63-action-control-press-transform",
     "--a63-action-control-radius",
     "--a63-action-control-shadow",
     "--a63-action-control-shadow-active",
-    "--a63-action-control-shadow-flat",
     "--a63-action-control-shadow-tint",
     "--a63-action-control-text-shadow",
     "--a63-action-danger",
@@ -19,9 +22,12 @@
     "--a63-action-danger-subtle",
     "--a63-action-danger-subtle-foreground",
     "--a63-action-destructive",
+    "--a63-action-destructive-background",
     "--a63-action-destructive-border",
     "--a63-action-destructive-foreground",
     "--a63-action-destructive-hover",
+    "--a63-action-destructive-hover-background",
+    "--a63-action-destructive-label",
     "--a63-action-disabled-background",
     "--a63-action-disabled-border",
     "--a63-action-disabled-foreground",
@@ -31,8 +37,11 @@
     "--a63-action-neutral",
     "--a63-action-neutral-foreground",
     "--a63-action-primary",
+    "--a63-action-primary-background",
     "--a63-action-primary-foreground",
     "--a63-action-primary-hover",
+    "--a63-action-primary-hover-background",
+    "--a63-action-primary-label",
     "--a63-action-primary-text-shadow",
     "--a63-alert-background",
     "--a63-app-view-bottom-size",
@@ -1614,6 +1623,9 @@
     "dark": "--surface-dark-1"
   },
   "tiers": {
+    "--a63-action-control-background": {
+      "tier": "internal"
+    },
     "--a63-action-control-border-width": {
       "tier": "internal"
     },
@@ -1626,7 +1638,16 @@
     "--a63-action-control-gloss": {
       "tier": "internal"
     },
+    "--a63-action-control-group-gloss": {
+      "tier": "internal"
+    },
     "--a63-action-control-highlight": {
+      "tier": "internal"
+    },
+    "--a63-action-control-hover-background": {
+      "tier": "internal"
+    },
+    "--a63-action-control-label": {
       "tier": "internal"
     },
     "--a63-action-control-press-transform": {
@@ -1639,9 +1660,6 @@
       "tier": "internal"
     },
     "--a63-action-control-shadow-active": {
-      "tier": "internal"
-    },
-    "--a63-action-control-shadow-flat": {
       "tier": "internal"
     },
     "--a63-action-control-shadow-tint": {
@@ -1668,6 +1686,9 @@
     "--a63-action-destructive": {
       "tier": "internal"
     },
+    "--a63-action-destructive-background": {
+      "tier": "internal"
+    },
     "--a63-action-destructive-border": {
       "tier": "internal"
     },
@@ -1675,6 +1696,12 @@
       "tier": "internal"
     },
     "--a63-action-destructive-hover": {
+      "tier": "internal"
+    },
+    "--a63-action-destructive-hover-background": {
+      "tier": "internal"
+    },
+    "--a63-action-destructive-label": {
       "tier": "internal"
     },
     "--a63-action-disabled-background": {
@@ -1704,10 +1731,19 @@
     "--a63-action-primary": {
       "tier": "public"
     },
+    "--a63-action-primary-background": {
+      "tier": "internal"
+    },
     "--a63-action-primary-foreground": {
       "tier": "public"
     },
     "--a63-action-primary-hover": {
+      "tier": "internal"
+    },
+    "--a63-action-primary-hover-background": {
+      "tier": "internal"
+    },
+    "--a63-action-primary-label": {
       "tier": "internal"
     },
     "--a63-action-primary-text-shadow": {
@@ -6167,8 +6203,6 @@
     }
   },
   "nearestPublic": {
-    "--a63-action-control-border-width": "--a63-control-border-width",
-    "--a63-action-control-radius": "--a63-control-radius",
     "--a63-action-disabled-background": "--a63-surface-muted",
     "--a63-action-disabled-border": "--a63-border-subtle",
     "--a63-badge-amber-accent": "--a63-category-amber",

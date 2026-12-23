@@ -13792,14 +13792,14 @@
   {
    "area": "components",
    "label": "Button",
-   "markdown": "# Button\n\nButton is the reference action primitive for the current system: typed variants from `@atom63/ui-foundation`, Base UI-compatible rendering in `@atom63/ui-react`, and material values from the `control` and `action` contracts.\n\n```tsx\nimport { Button } from '@atom63/ui-react'\n\n<Button variant=\"primary\">Save changes</Button>\n<Button>Cancel</Button>\n<Button variant=\"outline\">Duplicate</Button>\n<Button variant=\"ghost\">Dismiss</Button>\n<Button variant=\"destructive\">Delete</Button>\n```\n\n## When to use\n\nUse it for an in-place action such as submitting, saving, confirming or changing state; use a link when the outcome is navigation. Choose emphasis from the action hierarchy rather than making every action primary, and give icon-only buttons an accessible name. Draw secondary actions in toolbars, rows and card headers as variant=\"ghost\" with tone=\"muted\". shape=\"round\" makes icon buttons circles (a play button) and labelled buttons pills.\n\n## Why it exists\n\nRaw buttons are easy until they need to survive themes, density, loading, icon-only sizing, pressed states, and form safety. The shared Button exists so every product surface gets those decisions once.\n\n## Contract shape\n\nThe root always renders `data-slot=\"button\"` and carries `data-variant` and `data-size`. Trigger-specific composition can mirror a different slot through `data-trigger-slot`, while the anatomy stays a button.\n\n| Layer | Examples |\n|-------|----------|\n| Public API | `variant`, `size`, `tone`, `shape`, `loading`, `disabled`, `render`, `type`. |\n| Stable metadata | `data-slot=\"button\"`, `data-size`, `data-variant`, `data-tone`, `data-loading`, `data-disabled`. |\n| Local recipe vars | `--button-background`, `--button-foreground`, `--button-shadow`, `--button-radius`. |\n| System vars | `--a63-action-*`, `--a63-control-*`, `--a63-density-scale`, `--a63-focus-ring`. |\n\n## Variants, sizes and states\n\n| Axis | Value | Guidance |\n| --- | --- | --- |\n| Variant | `primary` | The one primary action per view, when the product's main action is in its brand colour. |\n| Variant | `default` | Neutral solid: high emphasis without the brand colour (a white play button on dark, a black Pay button). |\n| Variant | `secondary` | Muted neutral action for supporting tasks. |\n| Variant | `raised` | Light fill, soft shadow, no border; with shape=\"round\", the floating button over a map or a light photo. |\n| Variant | `outline` | Lower-emphasis alternative (Duplicate). |\n| Variant | `dashed` | Add or filter affordance drawn as a dashed pill (+ Status). |\n| Variant | `ghost` | Lowest emphasis; toolbars and dismissals, with tone=\"muted\" for quiet secondary actions. |\n| Variant | `link` | Inline action styled as text; navigation should use a real link. |\n| Variant | `destructive` | Only when the outcome destroys data. |\n| Variant | `destructive-outline` | Quieter destructive action, beside a safe default. |\n| Variant | `overlay` | Forced contrast over media and imagery; the floating button over dark media. |\n| Variant | `glass` | Compatibility alias of overlay; new work uses overlay. |\n| Size | `xs` | Dense UI. |\n| Size | `sm` | Compact rows and toolbars. |\n| Size | `md` | Default. |\n| Size | `lg` | Prominent calls to action. |\n| Size | `xl` | Hero and marketing surfaces. |\n| State | `rest` | Resting appearance. |\n| State | `hover` | Pointer over an enabled button. |\n| State | `pressed` | While pressed, or held with data-pressed. |\n| State | `focus-visible` | Keyboard focus only; drawn as an outline. |\n| State | `disabled` | A neutral grey fill and muted label; ghost, link, overlay and glass fade only the label. |\n| State | `loading` | Label keeps its width; the spinner overlays it. |\n\n## Sizes and icons\n\nEach size step sets height, inline padding, gap and icon size together. Height, padding and gap are built on `--a63-space-unit`, so density scales them once (compact `md` is 28px, rounded to whole pixels); icon sizes stay the same. Icon-only buttons use the `icon-*` steps so the control stays square, and draw their glyph from `--a63-control-icon-only-size-*`, about 0.56 of the box (24/14, 28/16, 32/18). An icon beside a label stays on the smaller `--a63-control-icon-size-*` ramp. Button owns the icon gap — never add `mr-`/`ml-` margins to an icon inside one.\n\nHide decorative icons from assistive technology when the visible label already names the action.\n\n```tsx\n<Button size=\"xs\">Extra small</Button>\n<Button size=\"sm\">Small</Button>\n<Button size=\"md\">Medium</Button>\n<Button size=\"lg\">Large</Button>\n\n<Button variant=\"primary\">\n  Continue\n  <ArrowRight />\n</Button>\n<Button aria-label=\"Delete\" size=\"icon\" variant=\"destructive\">\n  <Trash2 />\n</Button>\n```\n\n## Emphasis without the accent\n\n`default` is the neutral solid: high emphasis without the brand colour, such as a white play button on dark or a black Pay button. `primary` is the main action when the product's main action is in its brand colour. Use the accent for one or two cues per view; the main action may be neutral.\n\n## Quiet secondary actions\n\nSecondary actions in toolbars, list rows and card headers are ghost buttons with `tone=\"muted\"`. The glyph and label rest in the secondary text colour and go to full contrast on hover, keyboard focus and press, so the row reads calm and the action still answers the pointer. Only `ghost` reads the tone; keep the main action at full contrast.\n\n```tsx\n<Button aria-label=\"Notifications\" size=\"icon-sm\" tone=\"muted\" variant=\"ghost\">\n  <Bell />\n</Button>\n<Button aria-label=\"More\" size=\"icon-sm\" tone=\"muted\" variant=\"ghost\">\n  <Ellipsis />\n</Button>\n<Button size=\"sm\" tone=\"muted\" variant=\"ghost\">\n  <Share />\n  Share\n</Button>\n```\n\n## Floating buttons\n\n`raised` is a light button lifted off its ground: the panel fill, primary text and a soft shadow, with no border. With `shape=\"round\"` at an icon size it is the floating button maps and light heroes use for back, locate and layers. Over a dark photo or video use `overlay` instead.\n\n```tsx\n<Button aria-label=\"Back\" shape=\"round\" size=\"icon-lg\" variant=\"raised\">\n  <ChevronLeft />\n</Button>\n<Button aria-label=\"Show my location\" shape=\"round\" size=\"icon-lg\" variant=\"raised\">\n  <LocateFixed />\n</Button>\n<Button shape=\"round\" variant=\"raised\">Search this area</Button>\n```\n\n## Decisions worth knowing\n\n### Button sets `type=\"button\"`\n\nI make the safe form behavior explicit. A shared Button should not accidentally submit a form because it was mounted inside one.\n\nWhen `render` swaps the element (a router `Link`), the button is not native: it gets no `type` and no native `disabled`, and `disabled` sets `aria-disabled` and blocks the click. Pass `nativeButton` when `render` is itself a `<button>`.\n\n```tsx\n<Button render={<Link to=\"/blog\" />}>Read the blog</Button>\n<Button nativeButton render={<button type=\"submit\" />}>Send</Button>\n```\n\n### Loading preserves layout\n\nLoading hides the label visually and overlays a spinner rather than swapping content. That keeps button width stable and avoids a small but very noticeable layout jump.\n\n```tsx\n<Button loading variant=\"primary\">Save changes</Button>\n<Button loading>Save changes</Button>\n<Button disabled variant=\"primary\">Save changes</Button>\n```\n\nCompare the loading and resting buttons above: the label reserves its width, so the row never reflows when a request starts.\n\nA loading button stays focusable: it sets `aria-busy` and `aria-disabled` instead of the native `disabled` attribute, and blocks clicks and form submission while it works. A submit button that starts loading keeps keyboard focus, so a keyboard user is not dropped back to the top of the page. `disabled` still sets the native attribute.\n\n### Long labels truncate\n\nLabels never wrap. A button keeps its label's width: buttons beside it do not squeeze it, so in a row that may not fit, let the row wrap (`flex-wrap`, as CardFooter, ItemHeader, ItemFooter and ItemActions do) rather than clip the last button. A button is at most as wide as its container, and only a label longer than that truncates with an ellipsis; the full text stays the accessible name. Keep labels short, and test translated labels (German and Russian run long) in the narrowest container they appear in. Tile buttons are the exception: their caption wraps.\n\n### Indicator text in other languages\n\nThe indicator adds \"New\" or \"`{n}` new\" to the accessible name. In another language, pass `indicatorLabel` with the translated text (`indicatorLabel=\"4 جديدة\"`); include the drawn count in it.\n\n### Themes change material, not intent\n\nAqua adds gloss and tint through `--a63-control-gloss`, `--a63-control-highlight`, and `--a63-control-shadow`. Terminal can flatten those values. The Button recipe does not branch on `theme`; it consumes the same variables in every theme.\n\n## Design spec\n\nTrigger a user-initiated action with explicit hierarchy and feedback.\n\n### Anatomy\n\n| Part | Shown | Role |\n| --- | --- | --- |\n| `root` | Always | The pressable surface: it takes the whole hit area and carries the fill, border, shadow and focus ring. |\n| `label` | Always | The content the caller passes, text and icons in one row; its text truncates with an ellipsis when the button is narrower than it. |\n| `spinner` | In loading | Shows that the action is working, over the label, which keeps its place so the button does not change size. |\n| `indicator` | Optional | An unread dot or a count at the top-end corner, such as unread notifications; its meaning joins the accessible name. |\n\n### States\n\nListed by precedence: when two hold at once, the one higher in the list is drawn.\n\n| State | Drawn by | What it shows |\n| --- | --- | --- |\n| `loading` | Recipe | Its action is working: the spinner shows, activation is blocked and focus stays on it. |\n| `disabled` | Recipe | It cannot be activated; it is drawn quieter than at rest. |\n| `pressed` | Recipe | It is being activated: a pointer or key is down on it. |\n| `expanded` | Recipe | The menu or popover it opens is open; a muted ghost button stays at full contrast while it is. |\n| `focus-visible` | Recipe | It has keyboard focus, shown by the focus ring. |\n| `hover` | Recipe | A pointer is over it and it can be activated. |\n| `rest` | Resting look | No pointer, focus or press on it; the look of its variant, size, shape and tone. |\n\n### Behavior\n\n- **activate**: A click, a tap, Enter or Space runs its action once per activation.\n  - One activation runs the action exactly once.\n- **disable**: A disabled button does not run its action; a native one leaves the tab order.\n  - A disabled button does not run its action.\n- **work**: A loading button blocks activation but keeps focus, so a focused submit button keeps it while it works, and says it is busy.\n  - While loading, activating again does not run the action.\n  - Assistive technology hears that it is busy while it loads. (accessibility)\n  - Assistive technology hears that it is unavailable while it loads, though it keeps focus. (accessibility)\n- **name**: It always has an accessible name: its label, or for an icon-only size an aria-label, labelled-by or visually hidden text; the indicator's meaning joins it.\n  - Assistive technology reads its name, including an icon-only button's and the indicator's meaning. (accessibility)\n\n### Motion\n\n- **press-feedback**: Fill, border, shadow, colour and the press transform ease to their new values as the state changes, so feedback follows the pointer without a jump.\n  - Duration `var(--a63-motion-control-feedback-duration)`, easing `var(--a63-control-feedback-ease)`\n  - Reduced motion: Instant\n- **loading-spinner**: The spinner turns at a steady speed while the button loads.\n  - Duration `700ms`, easing `linear`\n  - Reduced motion: 1.6s\n\n## Usage\n\n```tsx\nimport { Button } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `Button`\n\n**Types:** `ButtonProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/button.json` (`buttonContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `edges` | `start`, `end`, `both` | — |\n| `shapes` | `default`, `round` | `default` |\n| `tones` | `neutral`, `muted` | `neutral` |\n| `variants` | `default`, `primary`, `secondary`, `raised`, `destructive`, `destructive-outline`, `outline`, `dashed`, `ghost`, `link`, `overlay`, `glass` | `default` |\n| `sizes` | `xs`, `sm`, `md`, `lg`, `xl`, `tile`, `icon-xs`, `icon-sm`, `icon`, `icon-lg`, `icon-xl` | `md` |\n\n**Deprecated aliases:** `focusVisible` → `focus-visible` (states)\n\n**Slots:** `button`, `button-label`, `button-spinner`, `button-indicator`\n\n**States:** `rest`, `hover`, `pressed`, `focus-visible`, `disabled`, `loading`\n\n**Token slots:** `button.background`, `button.foreground`, `button.border.color`, `button.border.width`, `button.radius`, `button.shadow`, `button.focusRing`, `button.height`, `button.paddingInline`, `button.gap`, `button.iconSize`, `button.motion.press`\n\n**Visual archetype:** Action controls — Momentary controls that perform an action now.\n\n### Behavior\n\nTrigger a user-initiated action with explicit hierarchy and feedback.\n\n**Required states:** `rest`, `pressed`, `disabled`, `loading`\n\n**Behavior outcomes:**\n\n- Action fires once\n- Loading blocks repeat activation\n- Disabled prevents activation\n\n**Accessibility outcomes:**\n\n- Exposes label\n- Announces loading\n- Disabled while loading\n\n**React:**\n\n- Uses HTML button semantics with pointer and focus-visible feedback.\n\n## Related components\n\n- [Button Group](/components/button-group)\n- [Toggle](/components/toggle)\n- [Copy Button](/components/copy-button)",
+   "markdown": "# Button\n\nButton is the reference action primitive for the current system: typed variants from `@atom63/ui-foundation`, Base UI-compatible rendering in `@atom63/ui-react`, and material values from the `control` and `action` contracts.\n\n```tsx\nimport { Button } from '@atom63/ui-react'\n\n<Button variant=\"primary\">Save changes</Button>\n<Button>Cancel</Button>\n<Button variant=\"outline\">Duplicate</Button>\n<Button variant=\"ghost\">Dismiss</Button>\n<Button variant=\"destructive\">Delete</Button>\n```\n\n## When to use\n\nUse it for an in-place action such as submitting, saving, confirming or changing state; use a link when the outcome is navigation. Choose emphasis from the action hierarchy rather than making every action primary, and give icon-only buttons an accessible name. Draw secondary actions in toolbars, rows and card headers as variant=\"ghost\" with tone=\"muted\". shape=\"round\" makes icon buttons circles (a play button) and labelled buttons pills.\n\n## Why it exists\n\nRaw buttons are easy until they need to survive themes, density, loading, icon-only sizing, pressed states, and form safety. The shared Button exists so every product surface gets those decisions once.\n\n## Contract shape\n\nThe root always renders `data-slot=\"button\"` and carries `data-variant` and `data-size`. Trigger-specific composition can mirror a different slot through `data-trigger-slot`, while the anatomy stays a button.\n\n| Layer | Examples |\n|-------|----------|\n| Public API | `variant`, `size`, `tone`, `shape`, `loading`, `disabled`, `render`, `type`. |\n| Stable metadata | `data-slot=\"button\"`, `data-size`, `data-variant`, `data-tone`, `data-loading`, `data-disabled`. |\n| Local recipe vars | `--button-background`, `--button-foreground`, `--button-shadow`, `--button-radius`. |\n| System vars | `--a63-action-*`, `--a63-control-*`, `--a63-density-scale`, `--a63-focus-ring`. |\n\n## Variants, sizes and states\n\n| Axis | Value | Guidance |\n| --- | --- | --- |\n| Variant | `primary` | The one primary action per view, when the product's main action is in its brand colour. |\n| Variant | `default` | Neutral solid: high emphasis without the brand colour (a white play button on dark, a black Pay button). |\n| Variant | `secondary` | Muted neutral action for supporting tasks. |\n| Variant | `raised` | Light fill, soft shadow, no border; with shape=\"round\", the floating button over a map or a light photo. |\n| Variant | `outline` | Lower-emphasis alternative (Duplicate). |\n| Variant | `dashed` | Add or filter affordance drawn as a dashed pill (+ Status). |\n| Variant | `ghost` | Lowest emphasis; toolbars and dismissals, with tone=\"muted\" for quiet secondary actions. |\n| Variant | `link` | Inline action styled as text; navigation should use a real link. |\n| Variant | `destructive` | Only when the outcome destroys data. |\n| Variant | `destructive-outline` | Quieter destructive action, beside a safe default. |\n| Variant | `overlay` | Forced contrast over media and imagery; the floating button over dark media. |\n| Variant | `glass` | Compatibility alias of overlay; new work uses overlay. |\n| Size | `xs` | Dense UI. |\n| Size | `sm` | Compact rows and toolbars. |\n| Size | `md` | Default. |\n| Size | `lg` | Prominent calls to action. |\n| Size | `xl` | Hero and marketing surfaces. |\n| State | `rest` | Resting appearance. |\n| State | `hover` | Pointer over an enabled button. |\n| State | `pressed` | While pressed, or held with data-pressed. |\n| State | `focus-visible` | Keyboard focus only; drawn as an outline. |\n| State | `disabled` | A neutral grey fill and muted label; ghost, link, overlay and glass fade only the label. |\n| State | `loading` | Label keeps its width; the spinner overlays it. |\n\n## Sizes and icons\n\nEach size step sets height, inline padding, gap and icon size together. Height, padding and gap are built on `--a63-space-unit`, so density scales them once (compact `md` is 28px, rounded to whole pixels); icon sizes stay the same. Icon-only buttons use the `icon-*` steps so the control stays square, and draw their glyph from `--a63-control-icon-only-size-*`, about 0.56 of the box (24/14, 28/16, 32/18). An icon beside a label stays on the smaller `--a63-control-icon-size-*` ramp. Button owns the icon gap — never add `mr-`/`ml-` margins to an icon inside one.\n\nHide decorative icons from assistive technology when the visible label already names the action.\n\n```tsx\n<Button size=\"xs\">Extra small</Button>\n<Button size=\"sm\">Small</Button>\n<Button size=\"md\">Medium</Button>\n<Button size=\"lg\">Large</Button>\n\n<Button variant=\"primary\">\n  Continue\n  <ArrowRight />\n</Button>\n<Button aria-label=\"Delete\" size=\"icon\" variant=\"destructive\">\n  <Trash2 />\n</Button>\n```\n\n## Emphasis without the accent\n\n`default` is the neutral solid: high emphasis without the brand colour, such as a white play button on dark or a black Pay button. `primary` is the main action when the product's main action is in its brand colour. Use the accent for one or two cues per view; the main action may be neutral.\n\n## Quiet secondary actions\n\nSecondary actions in toolbars, list rows and card headers are ghost buttons with `tone=\"muted\"`. The glyph and label rest in the secondary text colour and go to full contrast on hover, keyboard focus and press, so the row reads calm and the action still answers the pointer. Only `ghost` reads the tone; keep the main action at full contrast.\n\n```tsx\n<Button aria-label=\"Notifications\" size=\"icon-sm\" tone=\"muted\" variant=\"ghost\">\n  <Bell />\n</Button>\n<Button aria-label=\"More\" size=\"icon-sm\" tone=\"muted\" variant=\"ghost\">\n  <Ellipsis />\n</Button>\n<Button size=\"sm\" tone=\"muted\" variant=\"ghost\">\n  <Share />\n  Share\n</Button>\n```\n\n## Floating buttons\n\n`raised` is a light button lifted off its ground: the panel fill, primary text and a soft shadow, with no border. With `shape=\"round\"` at an icon size it is the floating button maps and light heroes use for back, locate and layers. Over a dark photo or video use `overlay` instead.\n\n```tsx\n<Button aria-label=\"Back\" shape=\"round\" size=\"icon-lg\" variant=\"raised\">\n  <ChevronLeft />\n</Button>\n<Button aria-label=\"Show my location\" shape=\"round\" size=\"icon-lg\" variant=\"raised\">\n  <LocateFixed />\n</Button>\n<Button shape=\"round\" variant=\"raised\">Search this area</Button>\n```\n\n## Decisions worth knowing\n\n### Button sets `type=\"button\"`\n\nI make the safe form behavior explicit. A shared Button should not accidentally submit a form because it was mounted inside one.\n\nWhen `render` swaps the element (a router `Link`), the button is not native: it gets no `type` and no native `disabled`, and `disabled` sets `aria-disabled` and blocks the click. Pass `nativeButton` when `render` is itself a `<button>`.\n\n```tsx\n<Button render={<Link to=\"/blog\" />}>Read the blog</Button>\n<Button nativeButton render={<button type=\"submit\" />}>Send</Button>\n```\n\n### Loading preserves layout\n\nLoading hides the label visually and overlays a spinner rather than swapping content. That keeps button width stable and avoids a small but very noticeable layout jump.\n\n```tsx\n<Button loading variant=\"primary\">Save changes</Button>\n<Button loading>Save changes</Button>\n<Button disabled variant=\"primary\">Save changes</Button>\n```\n\nCompare the loading and resting buttons above: the label reserves its width, so the row never reflows when a request starts.\n\nA loading button stays focusable: it sets `aria-busy` and `aria-disabled` instead of the native `disabled` attribute, and blocks clicks and form submission while it works. A submit button that starts loading keeps keyboard focus, so a keyboard user is not dropped back to the top of the page. `disabled` still sets the native attribute.\n\n### Long labels truncate\n\nLabels never wrap. A button keeps its label's width: buttons beside it do not squeeze it, so in a row that may not fit, let the row wrap (`flex-wrap`, as CardFooter, ItemHeader, ItemFooter and ItemActions do) rather than clip the last button. A button is at most as wide as its container, and only a label longer than that truncates with an ellipsis; the full text stays the accessible name. Keep labels short, and test translated labels (German and Russian run long) in the narrowest container they appear in. Tile buttons are the exception: their caption wraps.\n\n### Indicator text in other languages\n\nThe indicator adds \"New\" or \"`{n}` new\" to the accessible name. In another language, pass `indicatorLabel` with the translated text (`indicatorLabel=\"4 جديدة\"`); include the drawn count in it.\n\n### Themes change material, not intent\n\nA theme changes a Button by setting values, and the Button recipe never branches on `theme`. The shared `--a63-control-*` tokens cover every control. For a look that belongs to buttons alone, a theme sets the `--a63-action-control-*` hooks (`-radius`, `-shadow`, `-gloss`, `-highlight`, `-background`, `-label`) and `--a63-action-primary-background`. A hook left unset follows its shared token.\n\nAqua uses them for its gel buttons: a pill shape, a light fill with dark text, a glow along the bottom edge and a highlight at the top. The edge is mixed from the button's own colour, so it follows the brand and the variant.\n\n## Design spec\n\nTrigger a user-initiated action with explicit hierarchy and feedback.\n\n### Anatomy\n\n| Part | Shown | Role |\n| --- | --- | --- |\n| `root` | Always | The pressable surface: it takes the whole hit area and carries the fill, border, shadow and focus ring. |\n| `label` | Always | The content the caller passes, text and icons in one row; its text truncates with an ellipsis when the button is narrower than it. |\n| `spinner` | In loading | Shows that the action is working, over the label, which keeps its place so the button does not change size. |\n| `indicator` | Optional | An unread dot or a count at the top-end corner, such as unread notifications; its meaning joins the accessible name. |\n\n### States\n\nListed by precedence: when two hold at once, the one higher in the list is drawn.\n\n| State | Drawn by | What it shows |\n| --- | --- | --- |\n| `loading` | Recipe | Its action is working: the spinner shows, activation is blocked and focus stays on it. |\n| `disabled` | Recipe | It cannot be activated; it is drawn quieter than at rest. |\n| `pressed` | Recipe | It is being activated: a pointer or key is down on it. |\n| `expanded` | Recipe | The menu or popover it opens is open; a muted ghost button stays at full contrast while it is. |\n| `focus-visible` | Recipe | It has keyboard focus, shown by the focus ring. |\n| `hover` | Recipe | A pointer is over it and it can be activated. |\n| `rest` | Resting look | No pointer, focus or press on it; the look of its variant, size, shape and tone. |\n\n### Behavior\n\n- **activate**: A click, a tap, Enter or Space runs its action once per activation.\n  - One activation runs the action exactly once.\n- **disable**: A disabled button does not run its action; a native one leaves the tab order.\n  - A disabled button does not run its action.\n- **work**: A loading button blocks activation but keeps focus, so a focused submit button keeps it while it works, and says it is busy.\n  - While loading, activating again does not run the action.\n  - Assistive technology hears that it is busy while it loads. (accessibility)\n  - Assistive technology hears that it is unavailable while it loads, though it keeps focus. (accessibility)\n- **name**: It always has an accessible name: its label, or for an icon-only size an aria-label, labelled-by or visually hidden text; the indicator's meaning joins it.\n  - Assistive technology reads its name, including an icon-only button's and the indicator's meaning. (accessibility)\n\n### Motion\n\n- **press-feedback**: Fill, border, shadow, colour and the press transform ease to their new values as the state changes, so feedback follows the pointer without a jump.\n  - Duration `var(--a63-motion-control-feedback-duration)`, easing `var(--a63-control-feedback-ease)`\n  - Reduced motion: Instant\n- **loading-spinner**: The spinner turns at a steady speed while the button loads.\n  - Duration `700ms`, easing `linear`\n  - Reduced motion: 1.6s\n\n## Usage\n\n```tsx\nimport { Button } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `Button`\n\n**Types:** `ButtonProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/button.json` (`buttonContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `edges` | `start`, `end`, `both` | — |\n| `shapes` | `default`, `round` | `default` |\n| `tones` | `neutral`, `muted` | `neutral` |\n| `variants` | `default`, `primary`, `secondary`, `raised`, `destructive`, `destructive-outline`, `outline`, `dashed`, `ghost`, `link`, `overlay`, `glass` | `default` |\n| `sizes` | `xs`, `sm`, `md`, `lg`, `xl`, `tile`, `icon-xs`, `icon-sm`, `icon`, `icon-lg`, `icon-xl` | `md` |\n\n**Deprecated aliases:** `focusVisible` → `focus-visible` (states)\n\n**Slots:** `button`, `button-label`, `button-spinner`, `button-indicator`\n\n**States:** `rest`, `hover`, `pressed`, `focus-visible`, `disabled`, `loading`\n\n**Token slots:** `button.background`, `button.foreground`, `button.border.color`, `button.border.width`, `button.radius`, `button.shadow`, `button.focusRing`, `button.height`, `button.paddingInline`, `button.gap`, `button.iconSize`, `button.motion.press`\n\n**Visual archetype:** Action controls — Momentary controls that perform an action now.\n\n### Behavior\n\nTrigger a user-initiated action with explicit hierarchy and feedback.\n\n**Required states:** `rest`, `pressed`, `disabled`, `loading`\n\n**Behavior outcomes:**\n\n- Action fires once\n- Loading blocks repeat activation\n- Disabled prevents activation\n\n**Accessibility outcomes:**\n\n- Exposes label\n- Announces loading\n- Disabled while loading\n\n**React:**\n\n- Uses HTML button semantics with pointer and focus-visible feedback.\n\n## Related components\n\n- [Button Group](/components/button-group)\n- [Toggle](/components/toggle)\n- [Copy Button](/components/copy-button)",
    "route": "/components/button",
    "slug": "component-button"
   },
   {
    "area": "components",
    "label": "Button group",
-   "markdown": "# Button Group\n\nButton Group turns adjacent controls into one welded segment. It is not a row with smaller gaps; it is a composition contract for shared edges, seams, radius, and selected state.\n\n```tsx\nimport { Button, ButtonGroup, ButtonGroupSeparator, ButtonGroupText } from '@atom63/ui-react'\n\n<ButtonGroup aria-label=\"Time range\">\n  <Button variant=\"outline\">Day</Button>\n  <Button variant=\"outline\">Week</Button>\n  <Button variant=\"outline\">Month</Button>\n</ButtonGroup>\n\n<ButtonGroup aria-label=\"Text alignment\" size=\"icon\">\n  <Button aria-label=\"Align left\" variant=\"outline\"><AlignLeft /></Button>\n  <Button aria-label=\"Align center\" variant=\"outline\"><AlignCenter /></Button>\n  <Button aria-label=\"Align right\" variant=\"outline\"><AlignRight /></Button>\n</ButtonGroup>\n\n<ButtonGroup aria-label=\"Branch actions\">\n  <ButtonGroupText>Branch</ButtonGroupText>\n  <ButtonGroupSeparator />\n  <Button variant=\"outline\">main <ChevronDown /></Button>\n</ButtonGroup>\n```\n\n## When to use\n\nUse Button Group for related adjacent actions that should read as one visual run. Use Toggle Group or Segmented Control when the group represents persistent selection instead of independent commands.\n\nThe group supplies `role=\"group\"` but cannot infer its name. Add `aria-label` or `aria-labelledby` when the surrounding context does not already identify the grouped controls.\n\n## How it works\n\nThe group owns adjacency. Child Buttons keep their semantic API, but inside the group they flatten standalone elevation and read the `segment` contract.\n\n| Concern | Owner |\n|---------|-------|\n| Orientation, member sizing, edge radius, seams | Button Group recipe. |\n| Button label, loading, variant, disabled state | Button. |\n| Welded material | `--a63-segment-*`. |\n| Control height, font, padding | `--a63-control-*` plus density. |\n\n## Key tokens\n\n| Token | Purpose |\n|-------|---------|\n| `--a63-segment-track-border` | Shared outer and seam border. |\n| `--a63-segment-background` | Resting member fill. |\n| `--a63-segment-gloss` | Optional member material sheen. |\n| `--a63-segment-selected-background` | Pressed or selected member fill. |\n| `--a63-segment-selected-foreground` | Text/icon color on selected member. |\n| `--a63-segment-selected-shadow` | Pressed-in or raised selected treatment. |\n| `--a63-segment-primary-background` | Brand selected state for primary emphasis. |\n\n## Design decision\n\nGrouped buttons deliberately suppress the standalone Button shadow and highlight. If every child kept its own button chrome, the group would read as several objects colliding. The segment contract makes the group one object with internal choices.\n\n```tsx\n{/* One object: shared edges, no member elevation. */}\n<ButtonGroup aria-label=\"Time range\">\n  <Button variant=\"outline\">Day</Button>\n  <Button variant=\"outline\">Week</Button>\n</ButtonGroup>\n\n{/* Several objects: each keeps its own chrome. */}\n<div className=\"flex gap-2\">\n  <Button variant=\"outline\">Day</Button>\n  <Button variant=\"outline\">Week</Button>\n</div>\n```\n\nThat is why Button Group shares material vocabulary with Segmented Control and Toggle Group instead of inventing `--button-group-theme-*` variables.\n\n## Design spec\n\nJoin related buttons into one segmented row or column that reads as a single control, sharing its edges.\n\n### Anatomy\n\n| Part | Shown | Role |\n| --- | --- | --- |\n| `root` | Always | The group: joins its children's edges and rounds only the outer corners. |\n| `child` | Always | Any direct child, as it takes keyboard focus. |\n| `member` | Always | A Button in the group, whose Button slots the group sets so the run reads as one bar. |\n| `quiet-member` | Optional | A ghost, link, secondary or outline Button in the group: a segment cell, as in ToggleGroup. |\n| `loud-member` | Optional | A Button of any other variant (primary, destructive): it keeps its fill and welds. |\n| `text` | Optional | A non-interactive cell, such as a label or unit, joined like a button. |\n| `separator` | Optional | A rule between two joined buttons. |\n\n### States\n\nListed by precedence: when two hold at once, the one higher in the list is drawn.\n\n| State | Drawn by | What it shows |\n| --- | --- | --- |\n| `focus-within` | Recipe | A button in the group has keyboard focus; it rises above its neighbours so its whole ring shows. |\n| `pressed` | Recipe | A member is toggled on (data-pressed or aria-pressed): it is the selected cell. |\n| `active` | Recipe | A member is being pressed: it shows the selected cell's inset. |\n| `hover` | Recipe | A member is under the pointer: a quiet member takes the segment hover foreground (Button draws the rest of its hover from the slots the group sets). |\n| `rest` | Resting look | The joined buttons, each at rest. |\n\n### Behavior\n\n- **group**: The group lays its buttons out in the orientation and size asked for, and tells them they are grouped.\n  - The group carries its orientation and size, horizontal by default.\n  - Children know they are inside a group, which is how they drop their own outer edges.\n\n### Motion\n\nNothing on it animates.\n\n## Usage\n\n```tsx\nimport { ButtonGroup, ButtonGroupText, ButtonGroupSeparator } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `ButtonGroup`, `ButtonGroupProvider`, `ButtonGroupSeparator`, `ButtonGroupText`, `useButtonGroupContext`\n\n**Types:** `ButtonGroupProps`, `ButtonGroupSeparatorProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/button-group.json` (`buttonGroupContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `orientations` | `horizontal`, `vertical` | `horizontal` |\n| `sizes` | `xs`, `sm`, `md`, `lg`, `xl`, `icon-xs`, `icon-sm`, `icon`, `icon-lg`, `icon-xl` | `md` |\n\n**Deprecated aliases:** `default` → `md` (sizes)\n\n**Slots:** `button-group`, `button-group-text`, `button-group-separator`\n\n**States:** `rest`, `focus-within`\n\n**Visual archetype:** Action controls — Momentary controls that perform an action now.; Segmented selection — One-of-many peer selections presented as a shared track or grouped row.\n\n## Related components\n\n- [Button](/components/button)\n- [Toggle Group](/components/toggle-group)\n- [Segmented Control](/components/segmented-control)",
+   "markdown": "# Button Group\n\nButton Group turns adjacent controls into one welded segment. It is not a row with smaller gaps; it is a composition contract for shared edges, seams, radius, and selected state.\n\n```tsx\nimport { Button, ButtonGroup, ButtonGroupSeparator, ButtonGroupText } from '@atom63/ui-react'\n\n<ButtonGroup aria-label=\"Time range\">\n  <Button variant=\"outline\">Day</Button>\n  <Button variant=\"outline\">Week</Button>\n  <Button variant=\"outline\">Month</Button>\n</ButtonGroup>\n\n<ButtonGroup aria-label=\"Text alignment\" size=\"icon\">\n  <Button aria-label=\"Align left\" variant=\"outline\"><AlignLeft /></Button>\n  <Button aria-label=\"Align center\" variant=\"outline\"><AlignCenter /></Button>\n  <Button aria-label=\"Align right\" variant=\"outline\"><AlignRight /></Button>\n</ButtonGroup>\n\n<ButtonGroup aria-label=\"Branch actions\">\n  <ButtonGroupText>Branch</ButtonGroupText>\n  <ButtonGroupSeparator />\n  <Button variant=\"outline\">main <ChevronDown /></Button>\n</ButtonGroup>\n```\n\n## When to use\n\nUse Button Group for related adjacent actions that should read as one visual run. Use Toggle Group or Segmented Control when the group represents persistent selection instead of independent commands.\n\nThe group supplies `role=\"group\"` but cannot infer its name. Add `aria-label` or `aria-labelledby` when the surrounding context does not already identify the grouped controls.\n\n## How it works\n\nThe group owns adjacency. Child Buttons keep their semantic API, but inside the group they flatten standalone elevation and read the `segment` contract.\n\n| Concern | Owner |\n|---------|-------|\n| Orientation, member sizing, edge radius, seams | Button Group recipe. |\n| Button label, loading, variant, disabled state | Button. |\n| Welded material | `--a63-segment-*`. |\n| Control height, font, padding | `--a63-control-*` plus density. |\n\n## Key tokens\n\n| Token | Purpose |\n|-------|---------|\n| `--a63-segment-track-border` | Shared outer and seam border. |\n| `--a63-segment-background` | Resting member fill. |\n| `--a63-segment-gloss` | Optional member material sheen. |\n| `--a63-segment-selected-background` | Pressed or selected member fill. |\n| `--a63-segment-selected-foreground` | Text/icon color on selected member. |\n| `--a63-segment-selected-shadow` | Pressed-in or raised selected treatment. |\n| `--a63-segment-primary-background` | Brand selected state for primary emphasis. |\n\n## Design decision\n\nGrouped buttons deliberately suppress the standalone Button shadow and highlight. If every child kept its own button chrome, the group would read as several objects colliding. The segment contract makes the group one object with internal choices.\n\n```tsx\n{/* One object: shared edges, no member elevation. */}\n<ButtonGroup aria-label=\"Time range\">\n  <Button variant=\"outline\">Day</Button>\n  <Button variant=\"outline\">Week</Button>\n</ButtonGroup>\n\n{/* Several objects: each keeps its own chrome. */}\n<div className=\"flex gap-2\">\n  <Button variant=\"outline\">Day</Button>\n  <Button variant=\"outline\">Week</Button>\n</div>\n```\n\nThat is why Button Group shares material vocabulary with Segmented Control and Toggle Group instead of inventing `--button-group-theme-*` variables.\n\n## Design spec\n\nJoin related buttons into one segmented row or column that reads as a single control, sharing its edges.\n\n### Anatomy\n\n| Part | Shown | Role |\n| --- | --- | --- |\n| `root` | Always | The group: joins its children's edges and rounds only the outer corners. |\n| `child` | Always | Any direct child, as it takes keyboard focus. |\n| `member` | Always | A Button in the group, whose Button slots the group sets so the run reads as one bar. |\n| `quiet-member` | Optional | A ghost, link, secondary or outline Button in the group: a segment cell, as in ToggleGroup. |\n| `loud-member` | Optional | A Button of any other variant (primary, destructive): it keeps its fill and welds. |\n| `solid-member` | Optional | A default, primary or destructive Button in the group: it keeps its fill and the theme's edge and light, drawn across the bar. |\n| `text` | Optional | A non-interactive cell, such as a label or unit, joined like a button. |\n| `separator` | Optional | A rule between two joined buttons. |\n\n### States\n\nListed by precedence: when two hold at once, the one higher in the list is drawn.\n\n| State | Drawn by | What it shows |\n| --- | --- | --- |\n| `focus-within` | Recipe | A button in the group has keyboard focus; it rises above its neighbours so its whole ring shows. |\n| `pressed` | Recipe | A member is toggled on (data-pressed or aria-pressed): it is the selected cell. |\n| `active` | Recipe | A member is being pressed: it shows the selected cell's inset. |\n| `hover` | Recipe | A member is under the pointer: a quiet member takes the segment hover foreground (Button draws the rest of its hover from the slots the group sets). |\n| `rest` | Resting look | The joined buttons, each at rest. |\n\n### Behavior\n\n- **group**: The group lays its buttons out in the orientation and size asked for, and tells them they are grouped.\n  - The group carries its orientation and size, horizontal by default.\n  - Children know they are inside a group, which is how they drop their own outer edges.\n\n### Motion\n\nNothing on it animates.\n\n## Usage\n\n```tsx\nimport { ButtonGroup, ButtonGroupText, ButtonGroupSeparator } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `ButtonGroup`, `ButtonGroupProvider`, `ButtonGroupSeparator`, `ButtonGroupText`, `useButtonGroupContext`\n\n**Types:** `ButtonGroupProps`, `ButtonGroupSeparatorProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/button-group.json` (`buttonGroupContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `orientations` | `horizontal`, `vertical` | `horizontal` |\n| `sizes` | `xs`, `sm`, `md`, `lg`, `xl`, `icon-xs`, `icon-sm`, `icon`, `icon-lg`, `icon-xl` | `md` |\n\n**Deprecated aliases:** `default` → `md` (sizes)\n\n**Slots:** `button-group`, `button-group-text`, `button-group-separator`\n\n**States:** `rest`, `focus-within`\n\n**Visual archetype:** Action controls — Momentary controls that perform an action now.; Segmented selection — One-of-many peer selections presented as a shared track or grouped row.\n\n## Related components\n\n- [Button](/components/button)\n- [Toggle Group](/components/toggle-group)\n- [Segmented Control](/components/segmented-control)",
    "route": "/components/button-group",
    "slug": "component-button-group"
   },
@@ -14198,7 +14198,7 @@
   {
    "area": "docs",
    "label": "Theme axes",
-   "markdown": "# Themes\n\nAtom63 themes are CSS skins over one semantic system. They change material character without changing component anatomy, behavior, or product structure.\n\n## The ownership boundary\n\nI keep the layers separate so a skin can be expressive without becoming a second design system.\n\n| Layer | Owns | Does not own |\n|-------|------|--------------|\n| Foundation | Shared palette, space, radius, type, blur, shadow, and motion dictionaries. | Aqua gel, Retro bevels, or Terminal phosphor recipes. |\n| Semantics | Roles such as `--a63-surface-panel`, `--a63-text-secondary`, and `--a63-action-primary`. | Component anatomy or skin-specific stacks. |\n| Contracts | Reusable family seams such as `--a63-control-shadow`, `--a63-field-shadow`, and `--a63-overlay-gloss`. | A new value dictionary for each component. |\n| Themes | Contract assignments and skin-private material under `[data-a63-theme]`. Aqua and Terminal also make deliberate, mode-specific semantic paint overrides. | Slots, DOM, variants, accessibility, OS geometry, or app policy. |\n| Recipes | Component structure, states, variants, and local CSS-variable mapping. | Per-theme branches. |\n\nThe canonical ownership rules live in `docs/design-system/authoring-surfaces.md`. When a theme needs a stop that another theme, a contract default, or an adapter also needs, that stop graduates into foundation.\n\n## How the skin reaches UI\n\n```mermaid\nflowchart TD\n  foundation[\"Foundation dictionaries\"]\n  semantics[\"Semantic roles\"]\n  contracts[\"Family contracts\"]\n  themes[\"Theme assignments\"]\n  recipes[\"Component recipes\"]\n  output[\"Rendered UI\"]\n\n  foundation --> semantics\n  foundation --> contracts\n  semantics --> contracts\n  themes --> contracts\n  themes -. \"intentional paint overrides\" .-> semantics\n  contracts --> recipes\n  semantics --> recipes\n  recipes --> output\n```\n\nThe contracts are deliberately broader than a component name. A skin can make raised controls glossy through `--a63-control-*`, or floating surfaces textured through `--a63-overlay-*`, without selecting every Button, Menu, or Dialog recipe.\n\n## Shipped skins\n\nEach theme is a set of levers turned: its paint, edges, depth, material, corners, type and focus. Its signature is the one or two levers that make it recognisable. The list below comes from each theme's `theme.json` in `packages/design/tokens/themes`, and `pnpm generate:design` fails when a theme sets a token under a lever its signature does not describe.\n\n### Modern (`modern`)\n\nThe default theme, on shadcn/ui's default look: a white page, neutral greys, hairline edges and flat controls.\n\n- **Paint** (signature): White page and panels with near-black ink, one muted grey and a bright red; dark panels sit one step above the page. 27 tokens.\n- **Edges** (signature): One light hairline draws each surface; the segmented track has none. 10 tokens.\n- **Depth**: Controls, fields and cards are flat; only floating surfaces cast a short, soft drop. 12 tokens.\n- **Material**: Segments carry no gloss, and widget rims are drawn in the subtle border colour. 3 tokens.\n- **Focus**: A soft 3px halo in the brand colour at half strength; a highlighted menu row is its fill alone. Solid under prefers-contrast: more. 2 tokens.\n\n### Aqua (`aqua`)\n\nGlossy gel: a top-half sheen, a specular rim, a tinted drop and a pinstripe overlay texture.\n\n- **Material** (signature): A glossy top-half sheen and specular highlight on controls, blurred translucent surfaces and a pinstripe overlay texture. 19 tokens.\n- **Depth** (signature): A soft drop tinted by each control's fill, and the deep gel drop shadow under surfaces and overlays, its signature edge. 15 tokens.\n- **Paint**: Its own page and panel greys in each mode, with menus and segments on lighter fills. 15 tokens.\n- **Edges**: Surfaces drop their border and keep the gel shadow alone. 4 tokens.\n- **Corners**: Rounder controls, at the medium radius. 1 token.\n- **Focus**: A wide 4px focus halo. 1 token.\n- **Type**: Weather text carries a soft dark shadow to hold its contrast over the gradient. 1 token.\n\n### Retro (`retro`)\n\nEarly-web bevel: thick beveled edges, hard offset shadows and square corners.\n\n- **Edges** (signature): A 2px outset bevel on surfaces, overlays and widget rims, its signature edge, and 2px control borders. 10 tokens.\n- **Depth** (signature): Hard offset shadows under controls, fields and dragged windows. 16 tokens.\n- **Paint**: Segmented controls on the panel fill with a muted selected segment, and weather on the brand colour. 12 tokens.\n- **Material**: No gloss anywhere: every fill is flat. 7 tokens.\n- **Corners**: Boxy controls, at the small radius. 3 tokens.\n- **Focus**: A 2px focus ring. 1 token.\n- **Type**: Weather text carries a hard offset shadow. 1 token.\n\n### Terminal (`terminal`)\n\nPhosphor CRT: a brand-tinted glow, scanline texture and its own light and dark palette.\n\n- **Paint** (signature): Text and fills take the brand colour on its own dark or light page, like phosphor on a screen. 24 tokens.\n- **Depth** (signature): Shadows become a brand-coloured glow around controls, fields, overlays and widgets. 11 tokens.\n- **Edges**: Borders, outlines and the segmented track take the brand colour. 7 tokens.\n- **Material**: A scanline texture on surfaces and overlays, and no gloss. 11 tokens.\n- **Type**: Controls are set in the mono face, their text glowing in the brand colour. 3 tokens.\n- **Focus**: The focus ring takes the brand colour. 1 token.\n- **Corners**: Squarer controls, at the small radius. 3 tokens.\n\n`modern` is not the absence of a theme. Its material values live under `[data-a63-theme='modern']`, so runtimes stamp it explicitly.\n\n## Contract seams themes use\n\nThe current skins primarily assign:\n\n- control material: `--a63-control-shadow`, `--a63-control-shadow-active`, `--a63-control-gloss`, `--a63-control-highlight`\n- fields and tracks: `--a63-field-shadow`, `--a63-track-shadow`, with Terminal also assigning `--a63-field-background`\n- surfaces and overlays: `--a63-surface-*` and `--a63-overlay-*` material handles for shadow, gloss, backdrop, border, and texture\n- dense selection families: `--a63-segment-*`, `--a63-choice-*`, and `--a63-marker-*`\nThese are contract handles, not a promise that every handle is assigned by every skin. Recipe-local variables such as `--button-background` remain implementation details.\n\n## What themes are not\n\nMode, brand, neutral surface, surface tint, radius, type scale, font, density, design language, input, OS, and icon presentation remain independent axes. A product may group them in one Appearance panel, but that UI grouping does not transfer ownership to the theme.\n\nOld `[data-ui-theme]` and broad `--theme-*` component variables are archived migration residue. The live selector is `[data-a63-theme='<id>']`; slide themes use a separate `--theme-slide-*` contract.\n\nContinue to [Theme system](/docs/theme-system) for selector rules, load order, runtime stamping, and the authoring workflow.",
+   "markdown": "# Themes\n\nAtom63 themes are CSS skins over one semantic system. They change material character without changing component anatomy, behavior, or product structure.\n\n## The ownership boundary\n\nI keep the layers separate so a skin can be expressive without becoming a second design system.\n\n| Layer | Owns | Does not own |\n|-------|------|--------------|\n| Foundation | Shared palette, space, radius, type, blur, shadow, and motion dictionaries. | Aqua gel, Retro bevels, or Terminal phosphor recipes. |\n| Semantics | Roles such as `--a63-surface-panel`, `--a63-text-secondary`, and `--a63-action-primary`. | Component anatomy or skin-specific stacks. |\n| Contracts | Reusable family seams such as `--a63-control-shadow`, `--a63-field-shadow`, and `--a63-overlay-gloss`. | A new value dictionary for each component. |\n| Themes | Contract assignments and skin-private material under `[data-a63-theme]`. Aqua and Terminal also make deliberate, mode-specific semantic paint overrides. | Slots, DOM, variants, accessibility, OS geometry, or app policy. |\n| Recipes | Component structure, states, variants, and local CSS-variable mapping. | Per-theme branches. |\n\nThe canonical ownership rules live in `docs/design-system/authoring-surfaces.md`. When a theme needs a stop that another theme, a contract default, or an adapter also needs, that stop graduates into foundation.\n\n## How the skin reaches UI\n\n```mermaid\nflowchart TD\n  foundation[\"Foundation dictionaries\"]\n  semantics[\"Semantic roles\"]\n  contracts[\"Family contracts\"]\n  themes[\"Theme assignments\"]\n  recipes[\"Component recipes\"]\n  output[\"Rendered UI\"]\n\n  foundation --> semantics\n  foundation --> contracts\n  semantics --> contracts\n  themes --> contracts\n  themes -. \"intentional paint overrides\" .-> semantics\n  contracts --> recipes\n  semantics --> recipes\n  recipes --> output\n```\n\nThe contracts are deliberately broader than a component name. A skin can make raised controls glossy through `--a63-control-*`, or floating surfaces textured through `--a63-overlay-*`, without selecting every Button, Menu, or Dialog recipe.\n\n## Shipped skins\n\nEach theme is a set of levers turned: its paint, edges, depth, material, corners, type and focus. Its signature is the one or two levers that make it recognisable. The list below comes from each theme's `theme.json` in `packages/design/tokens/themes`, and `pnpm generate:design` fails when a theme sets a token under a lever its signature does not describe.\n\n### Modern (`modern`)\n\nThe default theme, on shadcn/ui's default look: a white page, neutral greys, hairline edges and flat controls.\n\n- **Paint** (signature): White page and panels with near-black ink, one muted grey and a bright red; dark panels sit one step above the page. 27 tokens.\n- **Edges** (signature): One light hairline draws each surface; the segmented track has none. 10 tokens.\n- **Depth**: Controls, fields and cards are flat; only floating surfaces cast a short, soft drop. 12 tokens.\n- **Material**: Segments carry no gloss, and widget rims are drawn in the subtle border colour. 3 tokens.\n- **Focus**: A soft 3px halo in the brand colour at half strength; a highlighted menu row is its fill alone. Solid under prefers-contrast: more. 2 tokens.\n\n### Aqua (`aqua`)\n\nGlossy gel: a top-half sheen, a specular rim, a tinted drop and a pinstripe overlay texture.\n\n- **Material** (signature): A glossy top-half sheen and specular highlight on controls, blurred translucent surfaces and a pinstripe overlay texture. 21 tokens.\n- **Depth** (signature): A gel edge in each Button’s own colour, and the deep gel drop shadow under surfaces and overlays, its signature edge. 16 tokens.\n- **Paint**: Its own page and panel greys in each mode, with menus and segments on lighter fills. 24 tokens.\n- **Edges**: Surfaces drop their border and keep the gel shadow alone. 5 tokens.\n- **Corners**: Rounder controls, at the medium radius, and pill Buttons. 2 tokens.\n- **Focus**: A wide 4px focus halo. 1 token.\n- **Type**: Button labels cast a soft shadow into the gel, and weather text carries a soft dark shadow to hold its contrast over the gradient. 2 tokens.\n\n### Retro (`retro`)\n\nEarly-web bevel: thick beveled edges, hard offset shadows and square corners.\n\n- **Edges** (signature): A 2px outset bevel on surfaces, overlays and widget rims, its signature edge, and 2px control borders. 10 tokens.\n- **Depth** (signature): Hard offset shadows under controls, fields and dragged windows. 16 tokens.\n- **Paint**: Segmented controls on the panel fill with a muted selected segment, and weather on the brand colour. 12 tokens.\n- **Material**: No gloss anywhere: every fill is flat. 7 tokens.\n- **Corners**: Boxy controls, at the small radius. 3 tokens.\n- **Focus**: A 2px focus ring. 1 token.\n- **Type**: Weather text carries a hard offset shadow. 1 token.\n\n### Terminal (`terminal`)\n\nPhosphor CRT: a brand-tinted glow, scanline texture and its own light and dark palette.\n\n- **Paint** (signature): Text and fills take the brand colour on its own dark or light page, like phosphor on a screen. 24 tokens.\n- **Depth** (signature): Shadows become a brand-coloured glow around controls, fields, overlays and widgets. 11 tokens.\n- **Edges**: Borders, outlines and the segmented track take the brand colour. 7 tokens.\n- **Material**: A scanline texture on surfaces and overlays, and no gloss. 11 tokens.\n- **Type**: Controls are set in the mono face, their text glowing in the brand colour. 3 tokens.\n- **Focus**: The focus ring takes the brand colour. 1 token.\n- **Corners**: Squarer controls, at the small radius. 3 tokens.\n\n`modern` is not the absence of a theme. Its material values live under `[data-a63-theme='modern']`, so runtimes stamp it explicitly.\n\n## Contract seams themes use\n\nThe current skins primarily assign:\n\n- control material: `--a63-control-shadow`, `--a63-control-shadow-active`, `--a63-control-gloss`, `--a63-control-highlight`\n- buttons alone: the `--a63-action-control-*` hooks, which follow the `--a63-control-*` tokens until a theme sets them\n- fields and tracks: `--a63-field-shadow`, `--a63-track-shadow`, with Terminal also assigning `--a63-field-background`\n- surfaces and overlays: `--a63-surface-*` and `--a63-overlay-*` material handles for shadow, gloss, backdrop, border, and texture\n- dense selection families: `--a63-segment-*`, `--a63-choice-*`, and `--a63-marker-*`\nThese are contract handles, not a promise that every handle is assigned by every skin. Recipe-local variables such as `--button-background` remain implementation details.\n\n## What themes are not\n\nMode, brand, neutral surface, surface tint, radius, type scale, font, density, design language, input, OS, and icon presentation remain independent axes. A product may group them in one Appearance panel, but that UI grouping does not transfer ownership to the theme.\n\nOld `[data-ui-theme]` and broad `--theme-*` component variables are archived migration residue. The live selector is `[data-a63-theme='<id>']`; slide themes use a separate `--theme-slide-*` contract.\n\nContinue to [Theme system](/docs/theme-system) for selector rules, load order, runtime stamping, and the authoring workflow.",
    "route": "/docs/theming",
    "slug": "theme-overview"
   },
@@ -15189,19 +15189,44 @@
  ],
  "tokens": [
   {
+   "cssVar": "--a63-action-control-background",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
+     "value": "var(--a63-if-light, var(--surface-light-7)) var(--a63-if-dark, var(--surface-dark-7))"
+    },
+    {
+     "scope": "[data-a63-theme='aqua']:is(:root, .light, [data-a63-mode='light'])",
+     "value": "var(--surface-light-7)"
+    },
+    {
+     "scope": "[data-a63-theme='aqua']:is(.dark, [data-a63-mode='dark'])",
+     "value": "var(--surface-dark-7)"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
    "cssVar": "--a63-action-control-border-width",
-   "layer": "contract",
+   "layer": "theme",
    "tier": "internal",
    "lifecycle": "preview",
    "type": "dimension",
    "values": [
     {
-     "scope": ":root",
-     "value": "var(--a63-control-border-width)"
+     "scope": "[data-a63-theme='aqua']",
+     "value": "0px"
     },
     {
      "scope": ":where([data-a63-theme])",
-     "value": "var(--a63-control-border-width)"
+     "value": "initial"
     }
    ]
   },
@@ -15241,35 +15266,126 @@
   },
   {
    "cssVar": "--a63-action-control-gloss",
-   "layer": "contract",
+   "layer": "theme",
    "tier": "internal",
    "lifecycle": "preview",
    "type": "string",
    "values": [
     {
-     "scope": ":root",
-     "value": "var(--a63-control-gloss)"
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
+     "value": "var( --a63-if-light, radial-gradient( 52% 40% at 50% 92%, color-mix(in oklch, white 70%, transparent) 0%, color-mix(in oklch, white 42%, transparent) 55%, transparent 100% ), linear-gradient(to bottom, transparent 34%, color-mix(in oklch, white 50%, transparent) 88%) ) var( --a63-if-dark, radial-gradient( 52% 40% at 50% 96%, color-mix(in oklch, white 34%, transparent) 0%, color-mix(in oklch, white 18%, transparent) 55%, transparent 100% ), linear-gradient( to bottom, transparent 40%, color-mix(in oklch, white 20%, transparent) 100% ) )"
+    },
+    {
+     "scope": "[data-a63-theme='aqua']:is(:root, .light, [data-a63-mode='light'])",
+     "value": "radial-gradient( 52% 40% at 50% 92%, color-mix(in oklch, white 70%, transparent) 0%, color-mix(in oklch, white 42%, transparent) 55%, transparent 100% ), linear-gradient(to bottom, transparent 34%, color-mix(in oklch, white 50%, transparent) 88%)"
+    },
+    {
+     "scope": "[data-a63-theme='aqua']:is(.dark, [data-a63-mode='dark'])",
+     "value": "radial-gradient( 52% 40% at 50% 96%, color-mix(in oklch, white 34%, transparent) 0%, color-mix(in oklch, white 18%, transparent) 55%, transparent 100% ), linear-gradient(to bottom, transparent 40%, color-mix(in oklch, white 20%, transparent) 100%)"
     },
     {
      "scope": ":where([data-a63-theme])",
-     "value": "var(--a63-control-gloss)"
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-action-control-group-gloss",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "string",
+   "values": [
+    {
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
+     "value": "var( --a63-if-light, linear-gradient( to bottom, color-mix(in oklch, white 78%, transparent) 0%, color-mix(in oklch, white 34%, transparent) 42%, transparent 48%, color-mix(in oklch, white 50%, transparent) 100% ) ) var( --a63-if-dark, linear-gradient( to bottom, color-mix(in oklch, white 36%, transparent) 0%, color-mix(in oklch, white 11%, transparent) 42%, transparent 48%, color-mix(in oklch, white 18%, transparent) 100% ) )"
+    },
+    {
+     "scope": "[data-a63-theme='aqua']:is(:root, .light, [data-a63-mode='light'])",
+     "value": "linear-gradient( to bottom, color-mix(in oklch, white 78%, transparent) 0%, color-mix(in oklch, white 34%, transparent) 42%, transparent 48%, color-mix(in oklch, white 50%, transparent) 100% )"
+    },
+    {
+     "scope": "[data-a63-theme='aqua']:is(.dark, [data-a63-mode='dark'])",
+     "value": "linear-gradient( to bottom, color-mix(in oklch, white 36%, transparent) 0%, color-mix(in oklch, white 11%, transparent) 42%, transparent 48%, color-mix(in oklch, white 18%, transparent) 100% )"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
     }
    ]
   },
   {
    "cssVar": "--a63-action-control-highlight",
-   "layer": "contract",
+   "layer": "theme",
    "tier": "internal",
    "lifecycle": "preview",
    "type": "string",
    "values": [
     {
-     "scope": ":root",
-     "value": "var(--a63-control-highlight)"
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
+     "value": "var( --a63-if-light, linear-gradient( to bottom, color-mix(in oklch, white 82%, transparent) 0%, color-mix(in oklch, white 30%, transparent) 55%, transparent 100% ) ) var( --a63-if-dark, linear-gradient( to bottom, color-mix(in oklch, white 56%, transparent) 0%, color-mix(in oklch, white 18%, transparent) 55%, transparent 100% ) )"
+    },
+    {
+     "scope": "[data-a63-theme='aqua']:is(:root, .light, [data-a63-mode='light'])",
+     "value": "linear-gradient( to bottom, color-mix(in oklch, white 82%, transparent) 0%, color-mix(in oklch, white 30%, transparent) 55%, transparent 100% )"
+    },
+    {
+     "scope": "[data-a63-theme='aqua']:is(.dark, [data-a63-mode='dark'])",
+     "value": "linear-gradient( to bottom, color-mix(in oklch, white 56%, transparent) 0%, color-mix(in oklch, white 18%, transparent) 55%, transparent 100% )"
     },
     {
      "scope": ":where([data-a63-theme])",
-     "value": "var(--a63-control-highlight)"
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-action-control-hover-background",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
+     "value": "var( --a63-if-light, color-mix(in oklab, var(--surface-light-7) 94%, black) ) var(--a63-if-dark, var(--surface-dark-8))"
+    },
+    {
+     "scope": "[data-a63-theme='aqua']:is(:root, .light, [data-a63-mode='light'])",
+     "value": "color-mix(in oklab, var(--surface-light-7) 94%, black)"
+    },
+    {
+     "scope": "[data-a63-theme='aqua']:is(.dark, [data-a63-mode='dark'])",
+     "value": "var(--surface-dark-8)"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-action-control-label",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
+     "value": "var(--a63-if-light, var(--surface-light-12)) var(--a63-if-dark, var(--surface-dark-12))"
+    },
+    {
+     "scope": "[data-a63-theme='aqua']:is(:root, .light, [data-a63-mode='light'])",
+     "value": "var(--surface-light-12)"
+    },
+    {
+     "scope": "[data-a63-theme='aqua']:is(.dark, [data-a63-mode='dark'])",
+     "value": "var(--surface-dark-12)"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
     }
    ]
   },
@@ -15292,123 +15408,90 @@
   },
   {
    "cssVar": "--a63-action-control-radius",
-   "layer": "contract",
+   "layer": "theme",
    "tier": "internal",
    "lifecycle": "preview",
    "type": "radius",
    "values": [
     {
-     "scope": ":root",
-     "value": "var(--a63-control-radius)"
+     "scope": "[data-a63-theme='aqua']",
+     "value": "calc(var(--radius-full) * var(--radius-multiplier))"
     },
     {
-     "scope": "[data-a63-radius]",
-     "value": "var(--a63-control-radius)"
+     "scope": "[data-a63-theme='aqua'] [data-a63-radius]:not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-radius]:not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
+     "value": "calc(var(--radius-full) * var(--radius-multiplier))"
     },
     {
      "scope": ":where([data-a63-theme])",
-     "value": "var(--a63-control-radius)"
+     "value": "initial"
     }
    ]
   },
   {
    "cssVar": "--a63-action-control-shadow",
-   "layer": "contract",
+   "layer": "theme",
    "tier": "internal",
    "lifecycle": "preview",
    "type": "shadow",
    "values": [
     {
-     "scope": ":root",
-     "value": "var(--a63-control-shadow)"
-    },
-    {
-     "scope": ":where([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode])",
-     "value": "var(--a63-control-shadow)"
+     "scope": "[data-a63-theme='aqua']",
+     "value": "0 1px 1px color-mix(in oklch, black 28%, transparent), 0 2px 3px color-mix(in oklch, black 20%, transparent)"
     },
     {
      "scope": ":where([data-a63-theme])",
-     "value": "var(--a63-control-shadow)"
+     "value": "initial"
     }
    ]
   },
   {
    "cssVar": "--a63-action-control-shadow-active",
-   "layer": "contract",
+   "layer": "theme",
    "tier": "internal",
    "lifecycle": "preview",
    "type": "shadow",
    "values": [
     {
-     "scope": ":root",
-     "value": "var(--a63-control-shadow-active)"
-    },
-    {
-     "scope": ":where([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode])",
-     "value": "var(--a63-control-shadow-active)"
+     "scope": "[data-a63-theme='aqua']",
+     "value": "inset 0 0 0 64px color-mix(in oklch, black 18%, transparent), 0 1px 1px color-mix(in oklch, black 20%, transparent)"
     },
     {
      "scope": ":where([data-a63-theme])",
-     "value": "var(--a63-control-shadow-active)"
-    }
-   ]
-  },
-  {
-   "cssVar": "--a63-action-control-shadow-flat",
-   "layer": "contract",
-   "tier": "internal",
-   "lifecycle": "preview",
-   "type": "shadow",
-   "values": [
-    {
-     "scope": ":root",
-     "value": "var(--a63-control-shadow-flat)"
-    },
-    {
-     "scope": ":where([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode])",
-     "value": "var(--a63-control-shadow-flat)"
-    },
-    {
-     "scope": ":where([data-a63-theme])",
-     "value": "var(--a63-control-shadow-flat)"
+     "value": "initial"
     }
    ]
   },
   {
    "cssVar": "--a63-action-control-shadow-tint",
-   "layer": "contract",
+   "layer": "theme",
    "tier": "internal",
    "lifecycle": "preview",
    "type": "shadow",
    "values": [
     {
-     "scope": ":root",
-     "value": "var(--a63-control-shadow-tint)"
+     "scope": "[data-a63-theme='aqua']",
+     "value": "100%"
     },
     {
      "scope": ":where([data-a63-theme])",
-     "value": "var(--a63-control-shadow-tint)"
+     "value": "initial"
     }
    ]
   },
   {
    "cssVar": "--a63-action-control-text-shadow",
-   "layer": "contract",
+   "layer": "theme",
    "tier": "internal",
    "lifecycle": "preview",
    "type": "shadow",
    "values": [
     {
-     "scope": ":root",
-     "value": "var(--a63-control-text-shadow)"
-    },
-    {
-     "scope": ":where([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode])",
-     "value": "var(--a63-control-text-shadow)"
+     "scope": "[data-a63-theme='aqua']",
+     "value": "0 1px 1.5px color-mix(in oklch, black 20%, transparent)"
     },
     {
      "scope": ":where([data-a63-theme])",
-     "value": "var(--a63-control-text-shadow)"
+     "value": "initial"
     }
    ]
   },
@@ -15617,6 +15700,27 @@
    ]
   },
   {
+   "cssVar": "--a63-action-destructive-background",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "color-mix( in oklab, var(--color-danger-400) 76%, var(--surface-light-8) )"
+    },
+    {
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
+     "value": "color-mix( in oklab, var(--color-danger-400) 76%, var(--surface-light-8) )"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
    "cssVar": "--a63-action-destructive-border",
    "layer": "theme",
    "tier": "internal",
@@ -15728,6 +15832,48 @@
     {
      "scope": ":where([data-a63-theme])",
      "value": "var(--a63-action-danger-hover)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-action-destructive-hover-background",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "color-mix( in oklab, var(--color-danger-400) 88%, var(--surface-light-9) )"
+    },
+    {
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
+     "value": "color-mix( in oklab, var(--color-danger-400) 88%, var(--surface-light-9) )"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-action-destructive-label",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "var(--surface-light-12)"
+    },
+    {
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
+     "value": "var(--surface-light-12)"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
     }
    ]
   },
@@ -15972,6 +16118,27 @@
    ]
   },
   {
+   "cssVar": "--a63-action-primary-background",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "color-mix( in oklab, var(--a63-brand-400) 76%, var(--surface-light-8) )"
+    },
+    {
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
+     "value": "color-mix( in oklab, var(--a63-brand-400) 76%, var(--surface-light-8) )"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
    "cssVar": "--a63-action-primary-foreground",
    "layer": "semantic",
    "tier": "public",
@@ -16001,6 +16168,48 @@
     {
      "scope": "[data-a63-brand='green']",
      "value": "var(--a63-brand-800)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-action-primary-hover-background",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "color-mix( in oklab, var(--a63-brand-400) 88%, var(--surface-light-9) )"
+    },
+    {
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
+     "value": "color-mix( in oklab, var(--a63-brand-400) 88%, var(--surface-light-9) )"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-action-primary-label",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "var(--surface-light-12)"
+    },
+    {
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
+     "value": "var(--surface-light-12)"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
     }
    ]
   },
@@ -19903,14 +20112,6 @@
     {
      "scope": ":root",
      "value": "none"
-    },
-    {
-     "scope": "[data-a63-theme='aqua']",
-     "value": "linear-gradient( to bottom, color-mix(in oklch, white 82%, transparent) 0%, color-mix(in oklch, white 30%, transparent) 55%, transparent 100% )"
-    },
-    {
-     "scope": ":where([data-a63-theme])",
-     "value": "none"
     }
    ]
   },
@@ -20730,10 +20931,6 @@
     {
      "scope": ":root",
      "value": "0%"
-    },
-    {
-     "scope": "[data-a63-theme='aqua']",
-     "value": "40%"
     },
     {
      "scope": "[data-a63-theme='modern']",

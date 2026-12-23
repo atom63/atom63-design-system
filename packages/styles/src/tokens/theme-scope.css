@@ -20,16 +20,19 @@
 @layer a63.tokens {
   /* source: packages/design/tokens/theme-scope.resolver.json#/sets/theme-scope */
   :where([data-a63-theme]) {
-    --a63-action-control-border-width: var(--a63-control-border-width);
+    --a63-action-control-background: initial;
+    --a63-action-control-border-width: initial;
     --a63-action-control-focus-ring-width: var(--a63-control-focus-ring-width);
-    --a63-action-control-gloss: var(--a63-control-gloss);
-    --a63-action-control-highlight: var(--a63-control-highlight);
-    --a63-action-control-radius: var(--a63-control-radius);
-    --a63-action-control-shadow: var(--a63-control-shadow);
-    --a63-action-control-shadow-active: var(--a63-control-shadow-active);
-    --a63-action-control-shadow-flat: var(--a63-control-shadow-flat);
-    --a63-action-control-shadow-tint: var(--a63-control-shadow-tint);
-    --a63-action-control-text-shadow: var(--a63-control-text-shadow);
+    --a63-action-control-gloss: initial;
+    --a63-action-control-group-gloss: initial;
+    --a63-action-control-highlight: initial;
+    --a63-action-control-hover-background: initial;
+    --a63-action-control-label: initial;
+    --a63-action-control-radius: initial;
+    --a63-action-control-shadow: initial;
+    --a63-action-control-shadow-active: initial;
+    --a63-action-control-shadow-tint: initial;
+    --a63-action-control-text-shadow: initial;
     --a63-action-danger: var(--color-danger-600);
     --a63-action-danger-hover: var(
         --a63-if-light,
@@ -40,9 +43,12 @@
     --a63-action-danger-subtle-foreground: var(--a63-if-light, var(--color-danger-700))
       var(--a63-if-dark, var(--color-danger-400));
     --a63-action-destructive: var(--a63-action-danger);
+    --a63-action-destructive-background: initial;
     --a63-action-destructive-border: var(--a63-action-destructive);
     --a63-action-destructive-foreground: var(--a63-action-danger-foreground);
     --a63-action-destructive-hover: var(--a63-action-danger-hover);
+    --a63-action-destructive-hover-background: initial;
+    --a63-action-destructive-label: initial;
     --a63-action-disabled-background: var(--a63-surface-muted);
     --a63-action-disabled-border: var(--a63-border-subtle);
     --a63-action-disabled-solid-opacity: 1;
@@ -51,6 +57,9 @@
       var(--a63-if-dark, var(--surface-dark-12));
     --a63-action-neutral-foreground: var(--a63-if-light, var(--surface-light-2))
       var(--a63-if-dark, var(--surface-dark-1));
+    --a63-action-primary-background: initial;
+    --a63-action-primary-hover-background: initial;
+    --a63-action-primary-label: initial;
     --a63-alert-background: var(--a63-if-light, transparent)
       var(--a63-if-dark, color-mix(in oklab, var(--a63-surface-control) 32%, transparent));
     --a63-badge-error-foreground: var(--a63-action-danger-subtle-foreground);
@@ -126,7 +135,6 @@
       var(--a63-control-font-face, var(--a63-font-app))
     );
     --a63-control-gloss: none;
-    --a63-control-highlight: none;
     --a63-control-outline-background: var(--a63-if-light, var(--a63-surface-panel))
       var(
         --a63-if-dark,
@@ -450,10 +458,6 @@
 
   /* source: packages/design/tokens/theme-scope.resolver.json#/sets/color-scope */
   :where([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]) {
-    --a63-action-control-shadow: var(--a63-control-shadow);
-    --a63-action-control-shadow-active: var(--a63-control-shadow-active);
-    --a63-action-control-shadow-flat: var(--a63-control-shadow-flat);
-    --a63-action-control-text-shadow: var(--a63-control-text-shadow);
     --a63-action-danger: var(--color-danger-600);
     --a63-action-danger-foreground: white;
     --a63-action-danger-subtle: color-mix(in oklab, var(--a63-action-danger) 14%, transparent);

@@ -168,12 +168,12 @@ run('internal-token', {
   ],
   invalid: [
     {
-      code: "export const c = 'border-(--a63-action-control-border-width)'",
+      code: "export const c = 'border-(--a63-segment-border-width)'",
       output: "export const c = 'border-(--a63-control-border-width)'",
       errors: [{ messageId: 'finding' }],
     },
     {
-      code: "export const c = 'shadow-(--a63-action-control-shadow-tint)'",
+      code: "export const c = 'shadow-(--a63-control-shadow-tint)'",
       errors: [{ messageId: 'finding' }],
     },
     {
