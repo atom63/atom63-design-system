@@ -325,7 +325,9 @@ describe('recipes.css cascade layering', () => {
         .filter(
           file => file.endsWith('.css') && file !== 'index.css' && !file.endsWith('.native.css')
         )
-        .filter(file => readWithNative(join(themeDir, file)).includes('--a63-control-highlight:'))
+        .filter(file =>
+          readWithNative(join(themeDir, file)).includes('--a63-action-control-highlight:')
+        )
         .map(file => file.replace('.css', ''))
       expect(glossThemes).toEqual(['aqua'])
 

@@ -7,7 +7,7 @@ import { checkCells, force, host, type Drawn } from './cells'
 
 /**
  * A ButtonGroup as the web binding draws a cell: the group in the cell's size, holding a quiet
- * (outline) Button, a loud (default) Button, a separator and a text cell. A focus-within cell
+ * (outline) Button, a loud (raised) Button, a solid (default) Button, a separator and a text cell. A focus-within cell
  * forces keyboard focus on the loud Button, which is also the group's focused child. The
  * members' slots are the Button's, read under the Button's prefix.
  */
@@ -34,8 +34,10 @@ async function draw(id: string): Promise<Drawn> {
   }
   const quiet = button('outline')
   probe(quiet, 'quiet-member')
-  const loud = button('default')
+  const loud = button('raised')
   probe(loud, 'member')
+  const solid = button('default')
+  probe(solid, 'solid-member')
   const separator = document.createElement('div')
   separator.className = 'a63-ButtonGroup-separator'
   separator.dataset.slot = 'button-group-separator'
@@ -43,7 +45,7 @@ async function draw(id: string): Promise<Drawn> {
   const text = document.createElement('div')
   text.className = 'a63-ButtonGroup-text'
   text.dataset.slot = 'button-group-text'
-  root.append(quiet, loud, separator, text)
+  root.append(quiet, loud, solid, separator, text)
   host.replaceChildren(root)
   if (state === 'focus-within') await force(loud, ['focus', 'focus-visible'])
   return {
@@ -53,6 +55,7 @@ async function draw(id: string): Promise<Drawn> {
       member: loud,
       'quiet-member': quiet,
       'loud-member': loud,
+      'solid-member': solid,
       text,
       separator,
     },

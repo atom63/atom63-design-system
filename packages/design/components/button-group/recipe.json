@@ -244,9 +244,6 @@
             }
           }
         },
-        "tint": {
-          "keyword": "transparent"
-        },
         "tint-drop": {
           "shadow": {
             "x": 0,
@@ -268,6 +265,210 @@
       "properties": {
         "box-shadow": {
           "keyword": "none"
+        }
+      }
+    },
+    {
+      "description": "A solid member keeps the gel edge without its two rounded ends, so the run reads as one bar with a hairline between cells, and one light runs across it (--a63-action-control-group-gloss) in place of a pool per button. Both are invisible until a theme sets them.",
+      "part": "solid-member",
+      "when": {},
+      "slots": {
+        "tint-drop": {
+          "list": [
+            {
+              "shadow": {
+                "inset": true,
+                "x": 0,
+                "y": {
+                  "dim": [1, "px"]
+                },
+                "blur": {
+                  "dim": [1, "px"]
+                },
+                "color": {
+                  "mix": {
+                    "space": "oklab",
+                    "stops": [
+                      {
+                        "color": {
+                          "mix": {
+                            "space": "oklab",
+                            "stops": [
+                              {
+                                "color": {
+                                  "var": "--button-tint"
+                                },
+                                "weight": {
+                                  "var": "--a63-mix-edge-soft"
+                                }
+                              },
+                              {
+                                "color": {
+                                  "var": "--a63-shadow-color"
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        "weight": {
+                          "calc": {
+                            "op": "*",
+                            "args": [
+                              {
+                                "var": "--a63-action-control-shadow-tint",
+                                "fallback": {
+                                  "var": "--a63-control-shadow-tint"
+                                }
+                              },
+                              1
+                            ]
+                          }
+                        }
+                      },
+                      {
+                        "color": {
+                          "keyword": "transparent"
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "shadow": {
+                "inset": true,
+                "x": 0,
+                "y": {
+                  "dim": [2, "px"]
+                },
+                "blur": {
+                  "dim": [3, "px"]
+                },
+                "color": {
+                  "mix": {
+                    "space": "oklab",
+                    "stops": [
+                      {
+                        "color": {
+                          "mix": {
+                            "space": "oklab",
+                            "stops": [
+                              {
+                                "color": {
+                                  "var": "--button-tint"
+                                },
+                                "weight": {
+                                  "var": "--a63-mix-edge-soft"
+                                }
+                              },
+                              {
+                                "color": {
+                                  "var": "--a63-shadow-color"
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        "weight": {
+                          "calc": {
+                            "op": "*",
+                            "args": [
+                              {
+                                "var": "--a63-action-control-shadow-tint",
+                                "fallback": {
+                                  "var": "--a63-control-shadow-tint"
+                                }
+                              },
+                              0.42
+                            ]
+                          }
+                        }
+                      },
+                      {
+                        "color": {
+                          "keyword": "transparent"
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "shadow": {
+                "inset": true,
+                "x": 0,
+                "y": 0,
+                "blur": 0,
+                "spread": {
+                  "dim": [0.5, "px"]
+                },
+                "color": {
+                  "mix": {
+                    "space": "oklab",
+                    "stops": [
+                      {
+                        "color": {
+                          "mix": {
+                            "space": "oklab",
+                            "stops": [
+                              {
+                                "color": {
+                                  "var": "--button-tint"
+                                },
+                                "weight": {
+                                  "var": "--a63-mix-edge-soft"
+                                }
+                              },
+                              {
+                                "color": {
+                                  "var": "--a63-shadow-color"
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        "weight": {
+                          "calc": {
+                            "op": "*",
+                            "args": [
+                              {
+                                "var": "--a63-action-control-shadow-tint",
+                                "fallback": {
+                                  "var": "--a63-control-shadow-tint"
+                                }
+                              },
+                              0.5
+                            ]
+                          }
+                        }
+                      },
+                      {
+                        "color": {
+                          "keyword": "transparent"
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "gloss": {
+          "var": "--a63-action-control-group-gloss",
+          "fallback": {
+            "var": "--a63-action-control-gloss",
+            "fallback": {
+              "var": "--a63-control-gloss"
+            }
+          }
+        }
+      },
+      "properties": {
+        "box-shadow": {
+          "var": "--button-tint-drop"
         }
       }
     },

@@ -1,14 +1,8 @@
 {
-  "$description": "Action contract — momentary controls that perform an action now.\n\nCovers Button, IconButton, SplitButton, and ButtonGroup. Action controls share\nthe physical CONTROL substrate (height, padding, focus ring, press feedback),\nbut get their own namespace so momentary \"pressed\" styling never has to stand\nin for persistent selected/on styling (Toggle/Segment).\n\nAxis-dependent colour hooks are intentionally not declared at :root. Recipes\nshould consume them at the use-site with live semantic fallbacks, e.g.\n  --a63-action-control-background -> var(--a63-action-neutral)\n  --a63-action-control-foreground -> var(--a63-action-neutral-foreground)\n  --a63-action-primary-background -> var(--a63-action-primary)\n  --a63-action-danger-background  -> var(--a63-action-danger)",
+  "$description": "Action contract — momentary controls that perform an action now.\n\nCovers Button, IconButton, SplitButton, and ButtonGroup. Action controls share\nthe physical CONTROL substrate (height, padding, focus ring, press feedback),\nbut get their own namespace so momentary \"pressed\" styling never has to stand\nin for persistent selected/on styling (Toggle/Segment).\n\nHooks a theme may set, and does not have to. They are not declared here: the Button\nrecipe reads each with a live fallback, so an unset one follows the shared token,\na nested --a63-control-radius included. Aqua sets them for its gel buttons.\n  --a63-action-control-radius, -border-width       -> --a63-control-radius, -border-width\n  --a63-action-control-shadow, -shadow-active, -shadow-tint, -text-shadow -> --a63-control-*\n  --a63-action-control-gloss, -highlight           -> --a63-control-gloss, -highlight\n  --a63-action-control-background, -hover-background, -label -> --a63-action-neutral*\n  --a63-action-primary-background, -hover-background, -label      -> --a63-action-primary*\n  --a63-action-destructive-background, -hover-background, -label  -> --a63-action-destructive*\n  --a63-action-control-group-gloss (one light across a welded ButtonGroup) -> the control gloss",
   "a63": {
     "action": {
       "control": {
-        "border": {
-          "width": {
-            "$type": "dimension",
-            "$value": "{a63.control.border.width}"
-          }
-        },
         "focus": {
           "ring": {
             "width": {
@@ -20,42 +14,6 @@
         "gap": {
           "$type": "dimension",
           "$value": "{a63.control.gap}"
-        },
-        "radius": {
-          "$type": "dimension",
-          "$value": "{a63.control.radius}"
-        },
-        "shadow": {
-          "$root": {
-            "$type": "shadow",
-            "$value": "{a63.control.shadow}"
-          },
-          "active": {
-            "$type": "shadow",
-            "$value": "{a63.control.shadow.active}"
-          },
-          "flat": {
-            "$type": "shadow",
-            "$value": "{a63.control.shadow.flat}"
-          },
-          "tint": {
-            "$type": "shadow",
-            "$value": "{a63.control.shadow.tint}"
-          }
-        },
-        "text": {
-          "shadow": {
-            "$type": "shadow",
-            "$value": "{a63.control.text.shadow}"
-          }
-        },
-        "gloss": {
-          "$type": "gradient",
-          "$value": "{a63.control.gloss}"
-        },
-        "highlight": {
-          "$type": "gradient",
-          "$value": "{a63.control.highlight}"
         },
         "press": {
           "transform": {
@@ -72,7 +30,11 @@
         "swap": {
           "$type": "number",
           "$value": 1,
-          "$extensions": { "io.atom63.derive": { "dim": [100, "%"] } },
+          "$extensions": {
+            "io.atom63.derive": {
+              "dim": [100, "%"]
+            }
+          },
           "$description": "How far a disabled Button with a fill or a border swaps to the neutral disabled colours: 100% takes them, 0% keeps the button's own. A theme that sets 0% fades the button with --a63-action-disabled-solid-opacity."
         },
         "solid-opacity": {

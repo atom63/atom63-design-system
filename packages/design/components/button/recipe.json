@@ -13,7 +13,10 @@
       "when": {},
       "slots": {
         "background": {
-          "ref": "a63.action.neutral"
+          "var": "--a63-action-control-background",
+          "fallback": {
+            "ref": "a63.action.neutral"
+          }
         },
         "tint": {
           "ref": "button.background"
@@ -22,13 +25,19 @@
           "ref": "button.background"
         },
         "border-width": {
-          "ref": "a63.control.border.width"
+          "var": "--a63-action-control-border-width",
+          "fallback": {
+            "ref": "a63.control.border.width"
+          }
         },
         "focus-ring": {
           "ref": "a63.control.focus.ring.color"
         },
         "foreground": {
-          "ref": "a63.action.neutral.foreground"
+          "var": "--a63-action-control-label",
+          "fallback": {
+            "ref": "a63.action.neutral.foreground"
+          }
         },
         "loading-foreground": {
           "ref": "button.foreground"
@@ -93,16 +102,28 @@
           "ref": "a63.control.padding.inline.md"
         },
         "radius": {
-          "ref": "a63.control.radius"
+          "var": "--a63-action-control-radius",
+          "fallback": {
+            "ref": "a63.control.radius"
+          }
         },
         "shadow": {
-          "ref": "a63.control.shadow"
+          "var": "--a63-action-control-shadow",
+          "fallback": {
+            "ref": "a63.control.shadow"
+          }
         },
         "shadow-active": {
-          "ref": "a63.control.shadow.active"
+          "var": "--a63-action-control-shadow-active",
+          "fallback": {
+            "ref": "a63.control.shadow.active"
+          }
         },
         "text-shadow": {
-          "ref": "a63.control.text.shadow"
+          "var": "--a63-action-control-text-shadow",
+          "fallback": {
+            "ref": "a63.control.text.shadow"
+          }
         },
         "tint-drop": {
           "list": [
@@ -111,24 +132,49 @@
                 "inset": true,
                 "x": 0,
                 "y": {
-                  "dim": [-6, "px"]
+                  "dim": [1, "px"]
                 },
                 "blur": {
-                  "dim": [9, "px"]
-                },
-                "spread": {
-                  "dim": [-3, "px"]
+                  "dim": [1, "px"]
                 },
                 "color": {
                   "mix": {
-                    "space": "oklch",
+                    "space": "oklab",
                     "stops": [
                       {
                         "color": {
-                          "ref": "button.tint"
+                          "mix": {
+                            "space": "oklab",
+                            "stops": [
+                              {
+                                "color": {
+                                  "ref": "button.tint"
+                                },
+                                "weight": {
+                                  "var": "--a63-mix-edge-soft"
+                                }
+                              },
+                              {
+                                "color": {
+                                  "var": "--a63-shadow-color"
+                                }
+                              }
+                            ]
+                          }
                         },
                         "weight": {
-                          "ref": "a63.control.shadow.tint"
+                          "calc": {
+                            "op": "*",
+                            "args": [
+                              {
+                                "var": "--a63-action-control-shadow-tint",
+                                "fallback": {
+                                  "ref": "a63.control.shadow.tint"
+                                }
+                              },
+                              1
+                            ]
+                          }
                         }
                       },
                       {
@@ -143,26 +189,237 @@
             },
             {
               "shadow": {
+                "inset": true,
                 "x": 0,
                 "y": {
                   "dim": [2, "px"]
                 },
                 "blur": {
-                  "dim": [12, "px"]
-                },
-                "spread": {
-                  "dim": [-3, "px"]
+                  "dim": [3, "px"]
                 },
                 "color": {
                   "mix": {
-                    "space": "oklch",
+                    "space": "oklab",
                     "stops": [
                       {
                         "color": {
-                          "ref": "button.tint"
+                          "mix": {
+                            "space": "oklab",
+                            "stops": [
+                              {
+                                "color": {
+                                  "ref": "button.tint"
+                                },
+                                "weight": {
+                                  "var": "--a63-mix-edge-soft"
+                                }
+                              },
+                              {
+                                "color": {
+                                  "var": "--a63-shadow-color"
+                                }
+                              }
+                            ]
+                          }
                         },
                         "weight": {
-                          "ref": "a63.control.shadow.tint"
+                          "calc": {
+                            "op": "*",
+                            "args": [
+                              {
+                                "var": "--a63-action-control-shadow-tint",
+                                "fallback": {
+                                  "ref": "a63.control.shadow.tint"
+                                }
+                              },
+                              0.42
+                            ]
+                          }
+                        }
+                      },
+                      {
+                        "color": {
+                          "keyword": "transparent"
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "shadow": {
+                "inset": true,
+                "x": {
+                  "dim": [3, "px"]
+                },
+                "y": 0,
+                "blur": {
+                  "dim": [7, "px"]
+                },
+                "spread": {
+                  "dim": [-1, "px"]
+                },
+                "color": {
+                  "mix": {
+                    "space": "oklab",
+                    "stops": [
+                      {
+                        "color": {
+                          "mix": {
+                            "space": "oklab",
+                            "stops": [
+                              {
+                                "color": {
+                                  "ref": "button.tint"
+                                },
+                                "weight": {
+                                  "var": "--a63-mix-edge-soft"
+                                }
+                              },
+                              {
+                                "color": {
+                                  "var": "--a63-shadow-color"
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        "weight": {
+                          "calc": {
+                            "op": "*",
+                            "args": [
+                              {
+                                "var": "--a63-action-control-shadow-tint",
+                                "fallback": {
+                                  "ref": "a63.control.shadow.tint"
+                                }
+                              },
+                              0.75
+                            ]
+                          }
+                        }
+                      },
+                      {
+                        "color": {
+                          "keyword": "transparent"
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "shadow": {
+                "inset": true,
+                "x": {
+                  "dim": [-3, "px"]
+                },
+                "y": 0,
+                "blur": {
+                  "dim": [7, "px"]
+                },
+                "spread": {
+                  "dim": [-1, "px"]
+                },
+                "color": {
+                  "mix": {
+                    "space": "oklab",
+                    "stops": [
+                      {
+                        "color": {
+                          "mix": {
+                            "space": "oklab",
+                            "stops": [
+                              {
+                                "color": {
+                                  "ref": "button.tint"
+                                },
+                                "weight": {
+                                  "var": "--a63-mix-edge-soft"
+                                }
+                              },
+                              {
+                                "color": {
+                                  "var": "--a63-shadow-color"
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        "weight": {
+                          "calc": {
+                            "op": "*",
+                            "args": [
+                              {
+                                "var": "--a63-action-control-shadow-tint",
+                                "fallback": {
+                                  "ref": "a63.control.shadow.tint"
+                                }
+                              },
+                              0.75
+                            ]
+                          }
+                        }
+                      },
+                      {
+                        "color": {
+                          "keyword": "transparent"
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "shadow": {
+                "inset": true,
+                "x": 0,
+                "y": 0,
+                "blur": 0,
+                "spread": {
+                  "dim": [0.5, "px"]
+                },
+                "color": {
+                  "mix": {
+                    "space": "oklab",
+                    "stops": [
+                      {
+                        "color": {
+                          "mix": {
+                            "space": "oklab",
+                            "stops": [
+                              {
+                                "color": {
+                                  "ref": "button.tint"
+                                },
+                                "weight": {
+                                  "var": "--a63-mix-edge-soft"
+                                }
+                              },
+                              {
+                                "color": {
+                                  "var": "--a63-shadow-color"
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        "weight": {
+                          "calc": {
+                            "op": "*",
+                            "args": [
+                              {
+                                "var": "--a63-action-control-shadow-tint",
+                                "fallback": {
+                                  "ref": "a63.control.shadow.tint"
+                                }
+                              },
+                              0.5
+                            ]
+                          }
                         }
                       },
                       {
@@ -178,30 +435,39 @@
           ]
         },
         "gloss": {
-          "var": "--a63-control-gloss"
+          "var": "--a63-action-control-gloss",
+          "fallback": {
+            "ref": "a63.control.gloss"
+          }
         },
         "highlight": {
-          "var": "--a63-control-highlight"
+          "var": "--a63-action-control-highlight",
+          "fallback": {
+            "ref": "a63.control.highlight"
+          }
         },
         "highlight-opacity": 1,
         "state-hover-background": {
-          "mix": {
-            "space": "oklch",
-            "stops": [
-              {
-                "color": {
-                  "ref": "a63.action.neutral"
+          "var": "--a63-action-control-hover-background",
+          "fallback": {
+            "mix": {
+              "space": "oklch",
+              "stops": [
+                {
+                  "color": {
+                    "ref": "a63.action.neutral"
+                  },
+                  "weight": {
+                    "var": "--a63-mix-state-fade"
+                  }
                 },
-                "weight": {
-                  "var": "--a63-mix-state-fade"
+                {
+                  "color": {
+                    "keyword": "transparent"
+                  }
                 }
-              },
-              {
-                "color": {
-                  "keyword": "transparent"
-                }
-              }
-            ]
+              ]
+            }
           }
         },
         "state-hover-border-color": {
@@ -222,9 +488,9 @@
         }
       },
       "notes": {
-        "tint": "The fill colour, exposed so themes can tint shadows/glows per-button (a destructive button gets a red shadow, a neutral one a neutral shadow) rather than a fixed accent. Resolves to each variant's --button-background.",
+        "tint": "The button's saturated colour, for shadows and edges tinted by it. The fill, unless a variant's theme fill may be paler than its action colour (primary, destructive).",
         "content-lh": "* Content floor — a control must never be shorter than the text it contains. * Height comes from the control ramp, which the DENSITY axis owns (`--a63-control-height-*` is `--a63-space-unit × N`). Font size comes from the TYPE SCALE axis (`--typography-*` × `--typography-scale`). The two are orthogonal on purpose (docs/design-system/personalization-axes.md), so nothing stops them moving in opposite directions — and measured on this recipe they already do. At `type-scale: large` + `density: compact` the internal padding is 0.15px per side at `xl`, 0.37px at `lg`, and exactly 0 at `icon-sm`. A taller font (`--a63-font: serif | mono | pixel`) or a locale with taller glyphs tips those into visible clipping. * The fix is NOT to make the space unit follow `--typography-scale` — that would hand one axis a token group another axis owns, which the ownership rule forbids. Instead the control reads its own line box and refuses to go below it, the same content-driven-height-with-a-ramp-floor pattern `contracts/control.css` already documents for rows. * `--button-content-lh` is set per SIZE STEP (not read from `1lh`) so a text button and the icon button of the same step always resolve to the identical floor and stay aligned in a toolbar row — the sibling-alignment rule the icon-size block below depends on. It also avoids `1lh`, whose absence would make the whole `max()` invalid at computed-value time and drop the height. * 2 × `--a63-space-0_5` is a minimum, not a comfortable padding: it is chosen so the floor is INERT in every shipping combination of type-scale × density today, and only engages when a control would otherwise crowd its own text. It deliberately does not restore the ramp's proportions at large type scales; that is a ramp question, not a clipping question.",
-        "tint-drop": "Depth tinted by the button's own fill (strength from the theme), composed here at the use-site so --button-tint resolves per variant: an inner bounce glowing up from the bottom (the \"lit glass\" look) + a soft outer glow halo."
+        "tint-drop": "The edge of a gel button: the button's own colour mixed into the shadow colour, deep along the top and both ends and light along the bottom, so it holds for every variant and brand. The theme sets its strength (--a63-action-control-shadow-tint, 0% by default). Composed here at the use-site so --button-tint resolves per variant."
       }
     },
     {
@@ -268,7 +534,14 @@
           "ref": "button.state-active-border-color"
         },
         "box-shadow": {
-          "ref": "button.shadow-active"
+          "list": [
+            {
+              "ref": "button.shadow-active"
+            },
+            {
+              "ref": "button.tint-drop"
+            }
+          ]
         },
         "transform": {
           "ref": "button.motion-press"
@@ -469,25 +742,40 @@
       },
       "slots": {
         "background": {
-          "ref": "a63.action.primary"
+          "var": "--a63-action-primary-background",
+          "fallback": {
+            "ref": "a63.action.primary"
+          }
         },
         "border-color": {
           "ref": "button.background"
         },
         "foreground": {
-          "ref": "a63.action.primary.foreground"
+          "var": "--a63-action-primary-label",
+          "fallback": {
+            "ref": "a63.action.primary.foreground"
+          }
         },
         "text-shadow": {
           "var": "--a63-action-primary-text-shadow",
           "fallback": {
-            "ref": "a63.control.text.shadow"
+            "var": "--a63-action-control-text-shadow",
+            "fallback": {
+              "ref": "a63.control.text.shadow"
+            }
           }
         },
         "state-hover-background": {
-          "ref": "a63.action.primary.hover"
+          "var": "--a63-action-primary-hover-background",
+          "fallback": {
+            "ref": "a63.action.primary.hover"
+          }
         },
         "state-hover-border-color": {
           "ref": "button.state-hover-background"
+        },
+        "tint": {
+          "ref": "a63.action.primary"
         }
       }
     },
@@ -580,19 +868,31 @@
       },
       "slots": {
         "background": {
-          "ref": "a63.action.destructive"
+          "var": "--a63-action-destructive-background",
+          "fallback": {
+            "ref": "a63.action.destructive"
+          }
         },
         "border-color": {
           "ref": "a63.action.destructive.border"
         },
         "foreground": {
-          "ref": "a63.action.destructive.foreground"
+          "var": "--a63-action-destructive-label",
+          "fallback": {
+            "ref": "a63.action.destructive.foreground"
+          }
         },
         "state-hover-background": {
-          "ref": "a63.action.destructive.hover"
+          "var": "--a63-action-destructive-hover-background",
+          "fallback": {
+            "ref": "a63.action.destructive.hover"
+          }
         },
         "state-hover-border-color": {
           "ref": "a63.action.destructive.border"
+        },
+        "tint": {
+          "ref": "a63.action.danger"
         }
       }
     },
@@ -732,6 +1032,24 @@
               }
             ]
           }
+        },
+        "tint-drop": {
+          "shadow": {
+            "x": 0,
+            "y": 0,
+            "color": {
+              "hex": "#0000"
+            }
+          }
+        },
+        "shadow-active": {
+          "ref": "a63.control.shadow.active"
+        },
+        "border-width": {
+          "ref": "a63.control.border.width"
+        },
+        "text-shadow": {
+          "ref": "a63.control.text.shadow"
         }
       },
       "notes": {
@@ -772,6 +1090,24 @@
         },
         "state-active-border-color": {
           "ref": "a63.control.outline.hover-border"
+        },
+        "tint-drop": {
+          "shadow": {
+            "x": 0,
+            "y": 0,
+            "color": {
+              "hex": "#0000"
+            }
+          }
+        },
+        "shadow-active": {
+          "ref": "a63.control.shadow.active"
+        },
+        "border-width": {
+          "ref": "a63.control.border.width"
+        },
+        "text-shadow": {
+          "ref": "a63.control.text.shadow"
         }
       }
     },
@@ -824,6 +1160,24 @@
         },
         "state-active-border-color": {
           "ref": "a63.control.outline.hover-border"
+        },
+        "tint-drop": {
+          "shadow": {
+            "x": 0,
+            "y": 0,
+            "color": {
+              "hex": "#0000"
+            }
+          }
+        },
+        "shadow-active": {
+          "ref": "a63.control.shadow.active"
+        },
+        "border-width": {
+          "ref": "a63.control.border.width"
+        },
+        "text-shadow": {
+          "ref": "a63.control.text.shadow"
         }
       },
       "properties": {
@@ -866,6 +1220,24 @@
         },
         "state-hover-border-color": {
           "keyword": "transparent"
+        },
+        "tint-drop": {
+          "shadow": {
+            "x": 0,
+            "y": 0,
+            "color": {
+              "hex": "#0000"
+            }
+          }
+        },
+        "shadow-active": {
+          "ref": "a63.control.shadow.active"
+        },
+        "border-width": {
+          "ref": "a63.control.border.width"
+        },
+        "text-shadow": {
+          "ref": "a63.control.text.shadow"
         }
       }
     },
@@ -927,6 +1299,24 @@
         },
         "state-hover-border-color": {
           "keyword": "transparent"
+        },
+        "tint-drop": {
+          "shadow": {
+            "x": 0,
+            "y": 0,
+            "color": {
+              "hex": "#0000"
+            }
+          }
+        },
+        "shadow-active": {
+          "ref": "a63.control.shadow.active"
+        },
+        "border-width": {
+          "ref": "a63.control.border.width"
+        },
+        "text-shadow": {
+          "ref": "a63.control.text.shadow"
         }
       },
       "properties": {
@@ -1252,7 +1642,10 @@
             "op": "*",
             "args": [
               {
-                "ref": "a63.control.radius"
+                "var": "--a63-action-control-radius",
+                "fallback": {
+                  "ref": "a63.control.radius"
+                }
               },
               0.8
             ]
@@ -1319,7 +1712,10 @@
             "op": "*",
             "args": [
               {
-                "ref": "a63.control.radius"
+                "var": "--a63-action-control-radius",
+                "fallback": {
+                  "ref": "a63.control.radius"
+                }
               },
               0.8
             ]
@@ -1602,7 +1998,10 @@
             "op": "*",
             "args": [
               {
-                "ref": "a63.control.radius"
+                "var": "--a63-action-control-radius",
+                "fallback": {
+                  "ref": "a63.control.radius"
+                }
               },
               0.8
             ]
@@ -1654,7 +2053,10 @@
             "op": "*",
             "args": [
               {
-                "ref": "a63.control.radius"
+                "var": "--a63-action-control-radius",
+                "fallback": {
+                  "ref": "a63.control.radius"
+                }
               },
               0.8
             ]

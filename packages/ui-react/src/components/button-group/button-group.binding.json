@@ -1,5 +1,5 @@
 {
-  "$comment": "How the web renderer draws ButtonGroup's recipe (packages/design/components/button-group/recipe.json): the group as the root; its members as direct children, a Button by either of its markers, the quiet ones by their Button variant and the loud ones by every other, each with the Button's slot prefix (the recipe sets the members' Button slots and Button's recipe draws from them; :is() keeps each selector at the weight of its longest form, so they meet the Button's variant rules as the hand-written sheet did); any focusable child; the text cell and the separator on their own classes; the size on the root; the selectors of each state (the members' hover, press and toggle, quiet hover leaving a disabled member alone; focus-within as the child's own keyboard focus); and the custom-property prefix of the root's slots. `pnpm generate:design` reads it to write button-group.css.",
+  "$comment": "How the web renderer draws ButtonGroup's recipe (packages/design/components/button-group/recipe.json): the group as the root; its members as direct children, a Button by either of its markers, the quiet ones by their Button variant and the loud ones by every other, the solid ones (default, primary, destructive) while they are not disabled, each with the Button's slot prefix (the recipe sets the members' Button slots and Button's recipe draws from them; :is() keeps each selector at the weight of its longest form, so they meet the Button's variant rules as the hand-written sheet did); any focusable child; the text cell and the separator on their own classes; the size on the root; the selectors of each state (the members' hover, press and toggle, quiet hover leaving a disabled member alone; focus-within as the child's own keyboard focus); and the custom-property prefix of the root's slots. `pnpm generate:design` reads it to write button-group.css.",
   "recipe": "packages/design/components/button-group/recipe.json",
   "native": "button-group.native.css",
   "output": "button-group.css",
@@ -22,8 +22,17 @@
       "in": "root",
       "selector": " > [data-button]:not([data-variant='ghost'], [data-variant='link'], [data-variant='secondary'], [data-variant='outline'])"
     },
-    "text": { "at": ".a63-ButtonGroup-text" },
-    "separator": { "at": ".a63-ButtonGroup-separator" }
+    "solid-member": {
+      "in": "root",
+      "selector": " > [data-button]:is([data-variant='default'], [data-variant='primary'], [data-variant='destructive']):where(:not(:disabled, [data-disabled]), [data-loading])",
+      "slotPrefix": "--button-"
+    },
+    "text": {
+      "at": ".a63-ButtonGroup-text"
+    },
+    "separator": {
+      "at": ".a63-ButtonGroup-separator"
+    }
   },
   "axes": {
     "size": "data-size"
@@ -33,11 +42,23 @@
       "part": "quiet-member",
       "selectors": [":hover:not(:disabled):not([data-disabled])"]
     },
-    "active": { "part": "member", "selectors": [":active:not(:disabled):not([data-disabled])"] },
-    "pressed": { "part": "member", "selectors": ["[data-pressed]", "[aria-pressed='true']"] },
+    "active": {
+      "part": "member",
+      "selectors": [":active:not(:disabled):not([data-disabled])"]
+    },
+    "pressed": {
+      "part": "member",
+      "selectors": ["[data-pressed]", "[aria-pressed='true']"]
+    },
     "focus-within": [
-      { "part": "child", "selectors": [":focus-visible"] },
-      { "part": "loud-member", "selectors": [":focus-visible"] }
+      {
+        "part": "child",
+        "selectors": [":focus-visible"]
+      },
+      {
+        "part": "loud-member",
+        "selectors": [":focus-visible"]
+      }
     ]
   }
 }

@@ -99,27 +99,27 @@ export const themeRegistry = [
       {
         lever: 'material',
         note: 'A glossy top-half sheen and specular highlight on controls, blurred translucent surfaces and a pinstripe overlay texture.',
-        tokens: 19,
+        tokens: 21,
       },
       {
         lever: 'depth',
         note: "A soft drop tinted by each control's fill, and the deep gel drop shadow under surfaces and overlays, its signature edge.",
-        tokens: 15,
+        tokens: 16,
       },
       {
         lever: 'paint',
         note: 'Its own page and panel greys in each mode, with menus and segments on lighter fills.',
-        tokens: 15,
+        tokens: 24,
       },
       {
         lever: 'edge',
         note: 'Surfaces drop their border and keep the gel shadow alone.',
-        tokens: 4,
+        tokens: 5,
       },
       {
         lever: 'corner',
         note: 'Rounder controls, at the medium radius.',
-        tokens: 1,
+        tokens: 2,
       },
       {
         lever: 'focus',
@@ -129,7 +129,7 @@ export const themeRegistry = [
       {
         lever: 'type',
         note: 'Weather text carries a soft dark shadow to hold its contrast over the gradient.',
-        tokens: 1,
+        tokens: 2,
       },
     ],
   },
