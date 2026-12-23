@@ -313,7 +313,7 @@
   padding: var(--tabs-inset);
   border-width: 0;
   border-radius: var(--tabs-radius);
-  background-color: var(--a63-surface-muted);
+  background-color: var(--a63-control-well-background);
   box-shadow: var(--a63-track-shadow);
 }
 

@@ -441,7 +441,7 @@
       },
       "slots": {
         "background": {
-          "ref": "a63.surface.muted"
+          "ref": "a63.control.well.background"
         },
         "border-color": {
           "keyword": "transparent"
@@ -455,7 +455,7 @@
             "stops": [
               {
                 "color": {
-                  "ref": "a63.surface.muted"
+                  "ref": "a63.control.well.background"
                 },
                 "weight": {
                   "var": "--a63-mix-state-fade"

@@ -30,6 +30,18 @@ A panel on the page needs an edge in light mode. There `--a63-surface-panel` sit
 
 The tokens matter because they let components share intent. A dialog and a dropdown both use `--a63-surface-overlay` because they are temporary layers. A static settings panel should use `--a63-surface-panel`, even if it visually resembles one.
 
+## Controls on a muted ground
+
+A segment or slider track, a secondary Button, a pill Toggle and a muted Badge fill with `--a63-control-well-background`. On the page that is the muted surface, so a control placed on a container that is itself muted would vanish into it. Mark that container, and everything inside draws its well one step below the muted surface, in light and dark:
+
+```tsx
+<div className="bg-muted rounded-2xl p-inset" data-a63-ground="muted">
+  <Slider defaultValue={40} />
+</div>
+```
+
+The attribute moves only the well, never the container's own fill. When a page or panel surface sits inside the block, put `data-a63-ground="base"` on it so its controls return to the normal well.
+
 ## Elevation rules
 
 | Surface | Border | Shadow | Reason |

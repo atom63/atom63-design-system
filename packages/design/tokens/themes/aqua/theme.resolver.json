@@ -2389,11 +2389,6 @@
             },
             "segment": {
               "track": {
-                "background": {
-                  "$type": "color",
-                  "$value": "{a63.surface.muted}",
-                  "$description": "── Segment / ToggleGroup (Figma A63-System 432:1335) ─────────────────────\n   Welded gel CELLS own the chrome. Resting = soft card→muted wash + quiet\n   mid-line sheen. Selected = pressed-IN plate + restrained gel + inset."
-                },
                 "shadow": {
                   "$type": "shadow",
                   "$value": "{a63.track.shadow}"
@@ -2416,10 +2411,6 @@
                   "$type": "color",
                   "$value": "{a63.text.primary}"
                 }
-              },
-              "background": {
-                "$type": "color",
-                "$value": "{a63.surface.muted}"
               },
               "gloss": {
                 "$type": "gradient",

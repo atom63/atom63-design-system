@@ -105,7 +105,7 @@
         "background-color": {
           "var": "--a63-segment-background",
           "fallback": {
-            "var": "--a63-surface-muted"
+            "var": "--a63-control-well-background"
           }
         },
         "background-image": {
@@ -139,7 +139,7 @@
         "background-color": {
           "var": "--a63-segment-background",
           "fallback": {
-            "var": "--a63-surface-muted"
+            "var": "--a63-control-well-background"
           }
         },
         "color": {
@@ -269,7 +269,7 @@
           "keyword": "transparent"
         },
         "background-color": {
-          "var": "--a63-surface-muted"
+          "var": "--a63-control-well-background"
         },
         "background-image": {
           "keyword": "none"

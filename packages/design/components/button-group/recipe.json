@@ -279,7 +279,7 @@
         "background": {
           "var": "--a63-segment-background",
           "fallback": {
-            "var": "--a63-surface-muted"
+            "var": "--a63-control-well-background"
           }
         },
         "foreground": {
@@ -303,7 +303,7 @@
         "state-hover-background": {
           "var": "--a63-segment-background",
           "fallback": {
-            "var": "--a63-surface-muted"
+            "var": "--a63-control-well-background"
           }
         },
         "state-hover-border-color": {
@@ -475,7 +475,7 @@
         "background-color": {
           "var": "--a63-segment-background",
           "fallback": {
-            "var": "--a63-surface-muted"
+            "var": "--a63-control-well-background"
           }
         },
         "background-image": {

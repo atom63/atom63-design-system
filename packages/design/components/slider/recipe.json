@@ -22,7 +22,7 @@
       "when": {},
       "properties": {
         "background-color": {
-          "var": "--a63-surface-muted"
+          "var": "--a63-control-well-background"
         },
         "box-shadow": {
           "var": "--a63-track-shadow"
