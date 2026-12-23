@@ -12,7 +12,7 @@ import { checkCells, host, type Drawn } from './cells'
  * type scale and radius come from the cell id (`font/typeScale/radius/state`).
  */
 function draw(id: string): Promise<Drawn> {
-  const [font = 'sans', typeScale = 'normal', radius = 'default'] = id.split('/')
+  const [font = 'theme', typeScale = 'normal', radius = 'default'] = id.split('/')
   const el = (className: string, tag = 'div') => {
     const made = document.createElement(tag)
     made.className = className

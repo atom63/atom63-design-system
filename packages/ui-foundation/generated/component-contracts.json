@@ -353,7 +353,11 @@
       "maturity": "stable",
       "description": "The personalization sections, each a title over its control, with a preview card for each choice.",
       "axes": [
-        { "name": "fonts", "values": ["sans", "serif", "mono", "pixel"], "default": "sans" },
+        {
+          "name": "fonts",
+          "values": ["theme", "sans", "serif", "mono", "pixel"],
+          "default": "theme"
+        },
         {
           "name": "typeScales",
           "values": ["compact", "normal", "comfortable", "large"],

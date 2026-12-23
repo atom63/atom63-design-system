@@ -125,11 +125,14 @@
           "$value": "{a63.font.app}",
           "$extensions": {
             "io.atom63.derive": {
-              "var": "--a63-control-font-face",
-              "fallback": { "ref": "a63.font.app" }
+              "var": "--a63-font-choice",
+              "fallback": {
+                "var": "--a63-control-font-face",
+                "fallback": { "ref": "a63.font.app" }
+              }
             }
           },
-          "$description": "Controls and labels take the app font, so the font axis reaches them. A theme with a control face of its own (Terminal's mono) sets --a63-control-font-face."
+          "$description": "Controls and labels take the family the user chose (--a63-font-choice), then the theme's control face (Terminal's mono sets --a63-control-font-face), then the app font."
         },
         "size": {
           "xs": {

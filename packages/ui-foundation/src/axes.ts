@@ -248,7 +248,7 @@ export const personalizationAxes = {
         group: 'semantic surface/border tint',
         tokens: '--a63-surface-*, --a63-border-* via color-mix toward --a63-brand-*',
         status: 'built',
-        note: '~12 mixes in tokens/semantics.css; aqua/terminal that fully re-skin surfaces skip brand tint',
+        note: '~12 mixes in tokens/semantics.css; aqua/terminal mix the tint into their own page and panel fills',
       },
     ],
   },
@@ -295,7 +295,7 @@ export const personalizationAxes = {
     id: 'panel',
     label: 'Panel',
     description:
-      'Panel material: solid or translucent fills for panels and overlays (cards, menus, popovers, dialogs). Translucent lowers the fill opacity and blurs what shows through. A theme with its own surface material (aqua, terminal) keeps it on either value.',
+      'Panel material: solid or translucent fills for panels and overlays (cards, menus, popovers, dialogs). Translucent lowers the fill opacity and blurs what shows through. A theme with its own surface material (aqua, terminal) keeps its color and lowers its opacity the same way.',
     category: 'appearance',
     mechanism: 'attribute',
     attribute: 'data-a63-panel',
@@ -320,12 +320,13 @@ export const personalizationAxes = {
   font: {
     id: 'font',
     label: 'Font',
-    description: 'Active type personality stack for UI chrome.',
+    description:
+      "Active type personality stack for UI chrome. `theme` follows the theme (Terminal sets its controls in mono); any other value is the user's choice and wins over the theme.",
     category: 'appearance',
     mechanism: 'attribute',
     attribute: 'data-a63-font',
-    values: ['sans', 'serif', 'mono', 'pixel'],
-    default: 'sans',
+    values: ['theme', 'sans', 'serif', 'mono', 'pixel'],
+    default: 'theme',
     runtime: true,
     owns: [
       {

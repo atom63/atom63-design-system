@@ -421,11 +421,11 @@ const CAUSES: Cause[] = [
     worst: '4.29 at modern/light brand=rose surface=- tint=98%',
     pairs: {
       '--a63-category-fuchsia-subtle-foreground on --a63-category-fuchsia-subtle over --a63-surface-page < 4.5:1':
-        { contexts: 725, fingerprint: '29e74d6b', worst: 4.41 },
+        { contexts: 879, fingerprint: 'ee8b3a63', worst: 4.41 },
       '--a63-category-red-subtle-foreground on --a63-category-red-subtle over --a63-surface-page < 4.5:1':
-        { contexts: 502, fingerprint: 'cbb92635', worst: 4.45 },
+        { contexts: 551, fingerprint: 'f107cbb9', worst: 4.45 },
       '--a63-category-sky-subtle-foreground on --a63-category-sky-subtle over --a63-surface-page < 4.5:1':
-        { contexts: 1874, fingerprint: '19419a59', worst: 4.29 },
+        { contexts: 2529, fingerprint: '32e57c15', worst: 4.29 },
     },
   },
   {
@@ -433,13 +433,13 @@ const CAUSES: Cause[] = [
     worst: '4.08 at aqua/light brand=auto(h120 s0.9) surface=sage tint=0%',
     pairs: {
       '--a63-selected-accent-foreground on --a63-selected-accent-background over --a63-surface-page < 4.5:1':
-        { contexts: 2981, fingerprint: '1899bc8d', worst: 4.08 },
+        { contexts: 2916, fingerprint: 'e333a665', worst: 4.08 },
       '--a63-selected-accent-foreground on --a63-selected-accent-background over --a63-surface-panel < 4.5:1':
-        { contexts: 1370, fingerprint: '7c5f69a3', worst: 4.24 },
+        { contexts: 1428, fingerprint: '352339ff', worst: 4.24 },
       'var(--a63-selected-accent-foreground) on var(--a63-selected-accent-background) over --a63-surface-page < 4.5:1':
-        { contexts: 2981, fingerprint: '1899bc8d', worst: 4.08 },
+        { contexts: 2916, fingerprint: 'e333a665', worst: 4.08 },
       'var(--a63-selected-accent-foreground) on var(--a63-selected-accent-background) over --a63-surface-panel < 4.5:1':
-        { contexts: 1370, fingerprint: '7c5f69a3', worst: 4.24 },
+        { contexts: 1428, fingerprint: '352339ff', worst: 4.24 },
     },
   },
   {

@@ -39,6 +39,7 @@
     "packages/styles/src/tokens/brand.css",
     "packages/styles/src/tokens/elevation.css",
     "packages/styles/src/tokens/font.css",
+    "packages/styles/src/tokens/font.native.css",
     "packages/styles/src/tokens/foundation.css",
     "packages/styles/src/tokens/foundation/effects.css",
     "packages/styles/src/tokens/foundation/fonts.css",
@@ -66,9 +67,9 @@
     "packages/styles/src/tokens/type-scale.css"
   ],
   "summary": {
-    "sourceFiles": 62,
-    "declarations": 3124,
-    "uniqueCssVariables": 1460,
+    "sourceFiles": 63,
+    "declarations": 3134,
+    "uniqueCssVariables": 1461,
     "publicCssVariables": 221
   },
   "publicTier": {
@@ -9021,39 +9022,39 @@
       "name": "a63-control-font-family",
       "cssVar": "--a63-control-font-family",
       "type": "typography",
-      "value": "var(--a63-control-font-face, var(--a63-font-app))",
+      "value": "var( --a63-font-choice, var(--a63-control-font-face, var(--a63-font-app)) )",
       "sourceFile": "packages/styles/src/contracts/control.css",
       "source": "packages/design/tokens/contracts/control.tokens.json#",
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
-      "aliases": ["--a63-control-font-face", "--a63-font-app"],
+      "aliases": ["--a63-control-font-face", "--a63-font-app", "--a63-font-choice"],
       "scope": ":root"
     },
     {
       "name": "a63-control-font-family",
       "cssVar": "--a63-control-font-family",
       "type": "typography",
-      "value": "var(--a63-control-font-face, var(--a63-font-app))",
+      "value": "var( --a63-font-choice, var(--a63-control-font-face, var(--a63-font-app)) )",
       "sourceFile": "packages/styles/src/tokens/font.css",
       "source": "packages/design/tokens/font.resolver.json#/sets/font-scope",
       "layer": "semantic",
       "lifecycle": "preview",
       "tier": "internal",
-      "aliases": ["--a63-control-font-face", "--a63-font-app"],
+      "aliases": ["--a63-control-font-face", "--a63-font-app", "--a63-font-choice"],
       "scope": "[data-a63-font]"
     },
     {
       "name": "a63-control-font-family",
       "cssVar": "--a63-control-font-family",
       "type": "typography",
-      "value": "var(--a63-control-font-face, var(--a63-font-app))",
+      "value": "var( --a63-font-choice, var(--a63-control-font-face, var(--a63-font-app)) )",
       "sourceFile": "packages/styles/src/tokens/theme-scope.css",
       "source": "packages/design/tokens/theme-scope.resolver.json#/sets/theme-scope",
       "layer": "semantic",
       "lifecycle": "preview",
       "tier": "internal",
-      "aliases": ["--a63-control-font-face", "--a63-font-app"],
+      "aliases": ["--a63-control-font-face", "--a63-font-app", "--a63-font-choice"],
       "scope": ":where([data-a63-theme])"
     },
     {
@@ -12717,6 +12718,83 @@
       "tier": "public",
       "aliases": ["--font-family-serif"],
       "scope": "[data-a63-font='serif']"
+    },
+    {
+      "name": "a63-font-app",
+      "cssVar": "--a63-font-app",
+      "type": "typography",
+      "value": "var(--font-family-sans)",
+      "sourceFile": "packages/styles/src/tokens/font.css",
+      "source": "packages/design/tokens/font.resolver.json#/modifiers/font/contexts/theme",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--font-family-sans"],
+      "scope": "[data-a63-font='theme']"
+    },
+    {
+      "name": "a63-font-choice",
+      "cssVar": "--a63-font-choice",
+      "type": "typography",
+      "value": "var(--font-family-mono)",
+      "sourceFile": "packages/styles/src/tokens/font.css",
+      "source": "packages/design/tokens/font.resolver.json#/modifiers/font/contexts/mono",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--font-family-mono"],
+      "scope": "[data-a63-font='mono']"
+    },
+    {
+      "name": "a63-font-choice",
+      "cssVar": "--a63-font-choice",
+      "type": "typography",
+      "value": "var(--font-family-pixel)",
+      "sourceFile": "packages/styles/src/tokens/font.css",
+      "source": "packages/design/tokens/font.resolver.json#/modifiers/font/contexts/pixel",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--font-family-pixel"],
+      "scope": "[data-a63-font='pixel']"
+    },
+    {
+      "name": "a63-font-choice",
+      "cssVar": "--a63-font-choice",
+      "type": "typography",
+      "value": "var(--font-family-sans)",
+      "sourceFile": "packages/styles/src/tokens/font.css",
+      "source": "packages/design/tokens/font.resolver.json#/modifiers/font/contexts/sans",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--font-family-sans"],
+      "scope": "[data-a63-font='sans']"
+    },
+    {
+      "name": "a63-font-choice",
+      "cssVar": "--a63-font-choice",
+      "type": "typography",
+      "value": "var(--font-family-serif)",
+      "sourceFile": "packages/styles/src/tokens/font.css",
+      "source": "packages/design/tokens/font.resolver.json#/modifiers/font/contexts/serif",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--font-family-serif"],
+      "scope": "[data-a63-font='serif']"
+    },
+    {
+      "name": "a63-font-choice",
+      "cssVar": "--a63-font-choice",
+      "type": "typography",
+      "value": "initial",
+      "sourceFile": "packages/styles/src/tokens/font.native.css",
+      "source": "packages/design/tokens/font.native.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-font='theme']"
     },
     {
       "name": "a63-font-display",
@@ -20909,15 +20987,18 @@
       "name": "a63-surface-page",
       "cssVar": "--a63-surface-page",
       "type": "color",
-      "value": "var( --a63-if-light, color-mix(in oklab, var(--surface-light-2) 95%, var(--color-brand-blue-500)) ) var( --a63-if-dark, color-mix(in oklab, var(--surface-dark-1) 94%, var(--color-brand-blue-500)) )",
+      "value": "var( --a63-if-light, color-mix( in oklab, color-mix(in oklab, var(--surface-light-2) 95%, var(--color-brand-blue-500)) calc(100% - var(--a63-surface-tint)), var(--a63-brand-50) var(--a63-surface-tint) ) ) var( --a63-if-dark, color-mix( in oklab, color-mix(in oklab, var(--surface-dark-1) 95%, var(--color-brand-blue-500)) calc(100% - var(--a63-surface-tint)), var(--a63-brand-950) var(--a63-surface-tint) ) )",
       "sourceFile": "packages/styles/src/themes/aqua.css",
       "source": "packages/design/tokens/themes/aqua/theme.resolver.json#/$extensions/io.atom63.css/rescope",
       "layer": "theme",
       "lifecycle": "stable",
       "tier": "public",
       "aliases": [
+        "--a63-brand-50",
+        "--a63-brand-950",
         "--a63-if-dark",
         "--a63-if-light",
+        "--a63-surface-tint",
         "--color-brand-blue-500",
         "--surface-dark-1",
         "--surface-light-2"
@@ -20928,26 +21009,36 @@
       "name": "a63-surface-page",
       "cssVar": "--a63-surface-page",
       "type": "color",
-      "value": "color-mix( in oklab, var(--surface-light-2) 95%, var(--color-brand-blue-500) )",
+      "value": "color-mix( in oklab, color-mix(in oklab, var(--surface-light-2) 95%, var(--color-brand-blue-500)) calc(100% - var(--a63-surface-tint)), var(--a63-brand-50) var(--a63-surface-tint) )",
       "sourceFile": "packages/styles/src/themes/aqua.css",
       "source": "packages/design/tokens/themes/aqua/theme.resolver.json#/sets/02-data-a63-theme-aqua-is-root-light-data-a63-mode-",
       "layer": "theme",
       "lifecycle": "stable",
       "tier": "public",
-      "aliases": ["--color-brand-blue-500", "--surface-light-2"],
+      "aliases": [
+        "--a63-brand-50",
+        "--a63-surface-tint",
+        "--color-brand-blue-500",
+        "--surface-light-2"
+      ],
       "scope": "[data-a63-theme='aqua']:is(:root, .light, [data-a63-mode='light'])"
     },
     {
       "name": "a63-surface-page",
       "cssVar": "--a63-surface-page",
       "type": "color",
-      "value": "color-mix(in oklab, var(--surface-dark-1) 94%, var(--color-brand-blue-500))",
+      "value": "color-mix( in oklab, color-mix(in oklab, var(--surface-dark-1) 95%, var(--color-brand-blue-500)) calc(100% - var(--a63-surface-tint)), var(--a63-brand-950) var(--a63-surface-tint) )",
       "sourceFile": "packages/styles/src/themes/aqua.css",
       "source": "packages/design/tokens/themes/aqua/theme.resolver.json#/sets/03-data-a63-theme-aqua-is-dark-data-a63-mode-dark",
       "layer": "theme",
       "lifecycle": "stable",
       "tier": "public",
-      "aliases": ["--color-brand-blue-500", "--surface-dark-1"],
+      "aliases": [
+        "--a63-brand-950",
+        "--a63-surface-tint",
+        "--color-brand-blue-500",
+        "--surface-dark-1"
+      ],
       "scope": "[data-a63-theme='aqua']:is(.dark, [data-a63-mode='dark'])"
     },
     {
@@ -21000,7 +21091,7 @@
       "name": "a63-surface-page",
       "cssVar": "--a63-surface-page",
       "type": "color",
-      "value": "var(--a63-if-light, color-mix(in oklab, var(--surface-light-1) 60%, white)) var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-1) 92%, var(--a63-action-primary)))",
+      "value": "var( --a63-if-light, color-mix( in oklab, color-mix(in oklab, var(--surface-light-1) 60%, white) calc(100% - var(--a63-surface-tint)), var(--a63-brand-100) var(--a63-surface-tint) ) ) var( --a63-if-dark, color-mix( in oklab, color-mix(in oklab, var(--surface-dark-1) 92%, var(--a63-action-primary)) calc(100% - var(--a63-surface-tint)), var(--a63-brand-950) var(--a63-surface-tint) ) )",
       "sourceFile": "packages/styles/src/themes/terminal.css",
       "source": "packages/design/tokens/themes/terminal/theme.resolver.json#/$extensions/io.atom63.css/rescope",
       "layer": "theme",
@@ -21008,8 +21099,11 @@
       "tier": "public",
       "aliases": [
         "--a63-action-primary",
+        "--a63-brand-100",
+        "--a63-brand-950",
         "--a63-if-dark",
         "--a63-if-light",
+        "--a63-surface-tint",
         "--surface-dark-1",
         "--surface-light-1"
       ],
@@ -21019,26 +21113,31 @@
       "name": "a63-surface-page",
       "cssVar": "--a63-surface-page",
       "type": "color",
-      "value": "color-mix(in oklab, var(--surface-light-1) 60%, white)",
+      "value": "color-mix( in oklab, color-mix(in oklab, var(--surface-light-1) 60%, white) calc(100% - var(--a63-surface-tint)), var(--a63-brand-100) var(--a63-surface-tint) )",
       "sourceFile": "packages/styles/src/themes/terminal.css",
       "source": "packages/design/tokens/themes/terminal/theme.resolver.json#/sets/02-data-a63-theme-terminal-is-root-light-data-a63-m",
       "layer": "theme",
       "lifecycle": "stable",
       "tier": "public",
-      "aliases": ["--surface-light-1"],
+      "aliases": ["--a63-brand-100", "--a63-surface-tint", "--surface-light-1"],
       "scope": "[data-a63-theme='terminal']:is(:root, .light, [data-a63-mode='light']), [data-a63-theme='terminal'] :is(.light, [data-a63-mode='light']):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * ), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) [data-a63-theme='terminal'] :is(.light, [data-a63-mode='light']):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * )"
     },
     {
       "name": "a63-surface-page",
       "cssVar": "--a63-surface-page",
       "type": "color",
-      "value": "color-mix(in oklab, var(--surface-dark-1) 92%, var(--a63-action-primary))",
+      "value": "color-mix( in oklab, color-mix(in oklab, var(--surface-dark-1) 92%, var(--a63-action-primary)) calc(100% - var(--a63-surface-tint)), var(--a63-brand-950) var(--a63-surface-tint) )",
       "sourceFile": "packages/styles/src/themes/terminal.css",
       "source": "packages/design/tokens/themes/terminal/theme.resolver.json#/sets/03-data-a63-theme-terminal-is-dark-data-a63-mode-da",
       "layer": "theme",
       "lifecycle": "stable",
       "tier": "public",
-      "aliases": ["--a63-action-primary", "--surface-dark-1"],
+      "aliases": [
+        "--a63-action-primary",
+        "--a63-brand-950",
+        "--a63-surface-tint",
+        "--surface-dark-1"
+      ],
       "scope": "[data-a63-theme='terminal']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='terminal'] :is(.dark, [data-a63-mode='dark']):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * ), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) [data-a63-theme='terminal'] :is(.dark, [data-a63-mode='dark']):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * )"
     },
     {
@@ -21113,15 +21212,19 @@
       "name": "a63-surface-panel",
       "cssVar": "--a63-surface-panel",
       "type": "color",
-      "value": "var( --a63-if-light, color-mix(in oklab, var(--surface-light-1) 96%, var(--color-brand-blue-500)) ) var( --a63-if-dark, color-mix(in oklab, var(--surface-dark-2) 94%, var(--color-brand-blue-500)) )",
+      "value": "var( --a63-if-light, color-mix( in oklab, color-mix(in oklab, var(--surface-light-1) 96%, var(--color-brand-blue-500)) calc(calc(100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)), var(--a63-brand-50) calc(var(--a63-surface-tint) * var(--a63-surface-opacity)) ) ) var( --a63-if-dark, color-mix( in oklab, color-mix(in oklab, var(--surface-dark-2) 94%, var(--color-brand-blue-500)) calc(calc(100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)), var(--a63-brand-900) calc(var(--a63-surface-tint) * var(--a63-surface-opacity)) ) )",
       "sourceFile": "packages/styles/src/themes/aqua.css",
       "source": "packages/design/tokens/themes/aqua/theme.resolver.json#/$extensions/io.atom63.css/rescope",
       "layer": "theme",
       "lifecycle": "stable",
       "tier": "public",
       "aliases": [
+        "--a63-brand-50",
+        "--a63-brand-900",
         "--a63-if-dark",
         "--a63-if-light",
+        "--a63-surface-opacity",
+        "--a63-surface-tint",
         "--color-brand-blue-500",
         "--surface-dark-2",
         "--surface-light-1"
@@ -21132,26 +21235,38 @@
       "name": "a63-surface-panel",
       "cssVar": "--a63-surface-panel",
       "type": "color",
-      "value": "color-mix( in oklab, var(--surface-light-1) 96%, var(--color-brand-blue-500) )",
+      "value": "color-mix( in oklab, color-mix(in oklab, var(--surface-light-1) 96%, var(--color-brand-blue-500)) calc(calc(100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)), var(--a63-brand-50) calc(var(--a63-surface-tint) * var(--a63-surface-opacity)) )",
       "sourceFile": "packages/styles/src/themes/aqua.css",
       "source": "packages/design/tokens/themes/aqua/theme.resolver.json#/sets/02-data-a63-theme-aqua-is-root-light-data-a63-mode-",
       "layer": "theme",
       "lifecycle": "stable",
       "tier": "public",
-      "aliases": ["--color-brand-blue-500", "--surface-light-1"],
+      "aliases": [
+        "--a63-brand-50",
+        "--a63-surface-opacity",
+        "--a63-surface-tint",
+        "--color-brand-blue-500",
+        "--surface-light-1"
+      ],
       "scope": "[data-a63-theme='aqua']:is(:root, .light, [data-a63-mode='light'])"
     },
     {
       "name": "a63-surface-panel",
       "cssVar": "--a63-surface-panel",
       "type": "color",
-      "value": "color-mix( in oklab, var(--surface-dark-2) 94%, var(--color-brand-blue-500) )",
+      "value": "color-mix( in oklab, color-mix(in oklab, var(--surface-dark-2) 94%, var(--color-brand-blue-500)) calc(calc(100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)), var(--a63-brand-900) calc(var(--a63-surface-tint) * var(--a63-surface-opacity)) )",
       "sourceFile": "packages/styles/src/themes/aqua.css",
       "source": "packages/design/tokens/themes/aqua/theme.resolver.json#/sets/03-data-a63-theme-aqua-is-dark-data-a63-mode-dark",
       "layer": "theme",
       "lifecycle": "stable",
       "tier": "public",
-      "aliases": ["--color-brand-blue-500", "--surface-dark-2"],
+      "aliases": [
+        "--a63-brand-900",
+        "--a63-surface-opacity",
+        "--a63-surface-tint",
+        "--color-brand-blue-500",
+        "--surface-dark-2"
+      ],
       "scope": "[data-a63-theme='aqua']:is(.dark, [data-a63-mode='dark'])"
     },
     {
@@ -21212,7 +21327,7 @@
       "name": "a63-surface-panel",
       "cssVar": "--a63-surface-panel",
       "type": "color",
-      "value": "var(--a63-if-light, color-mix(in oklab, var(--surface-light-2) 60%, white)) var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-2) 92%, var(--a63-action-primary)))",
+      "value": "var( --a63-if-light, color-mix( in oklab, color-mix(in oklab, var(--surface-light-2) 60%, white) calc(calc(100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)), var(--a63-brand-50) calc(var(--a63-surface-tint) * var(--a63-surface-opacity)) ) ) var( --a63-if-dark, color-mix( in oklab, color-mix(in oklab, var(--surface-dark-2) 92%, var(--a63-action-primary)) calc(calc(100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)), var(--a63-brand-900) calc(var(--a63-surface-tint) * var(--a63-surface-opacity)) ) )",
       "sourceFile": "packages/styles/src/themes/terminal.css",
       "source": "packages/design/tokens/themes/terminal/theme.resolver.json#/$extensions/io.atom63.css/rescope",
       "layer": "theme",
@@ -21220,8 +21335,12 @@
       "tier": "public",
       "aliases": [
         "--a63-action-primary",
+        "--a63-brand-50",
+        "--a63-brand-900",
         "--a63-if-dark",
         "--a63-if-light",
+        "--a63-surface-opacity",
+        "--a63-surface-tint",
         "--surface-dark-2",
         "--surface-light-2"
       ],
@@ -21231,26 +21350,37 @@
       "name": "a63-surface-panel",
       "cssVar": "--a63-surface-panel",
       "type": "color",
-      "value": "color-mix(in oklab, var(--surface-light-2) 60%, white)",
+      "value": "color-mix( in oklab, color-mix(in oklab, var(--surface-light-2) 60%, white) calc(calc(100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)), var(--a63-brand-50) calc(var(--a63-surface-tint) * var(--a63-surface-opacity)) )",
       "sourceFile": "packages/styles/src/themes/terminal.css",
       "source": "packages/design/tokens/themes/terminal/theme.resolver.json#/sets/02-data-a63-theme-terminal-is-root-light-data-a63-m",
       "layer": "theme",
       "lifecycle": "stable",
       "tier": "public",
-      "aliases": ["--surface-light-2"],
+      "aliases": [
+        "--a63-brand-50",
+        "--a63-surface-opacity",
+        "--a63-surface-tint",
+        "--surface-light-2"
+      ],
       "scope": "[data-a63-theme='terminal']:is(:root, .light, [data-a63-mode='light']), [data-a63-theme='terminal'] :is(.light, [data-a63-mode='light']):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * ), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) [data-a63-theme='terminal'] :is(.light, [data-a63-mode='light']):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * )"
     },
     {
       "name": "a63-surface-panel",
       "cssVar": "--a63-surface-panel",
       "type": "color",
-      "value": "color-mix(in oklab, var(--surface-dark-2) 92%, var(--a63-action-primary))",
+      "value": "color-mix( in oklab, color-mix(in oklab, var(--surface-dark-2) 92%, var(--a63-action-primary)) calc(calc(100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)), var(--a63-brand-900) calc(var(--a63-surface-tint) * var(--a63-surface-opacity)) )",
       "sourceFile": "packages/styles/src/themes/terminal.css",
       "source": "packages/design/tokens/themes/terminal/theme.resolver.json#/sets/03-data-a63-theme-terminal-is-dark-data-a63-mode-da",
       "layer": "theme",
       "lifecycle": "stable",
       "tier": "public",
-      "aliases": ["--a63-action-primary", "--surface-dark-2"],
+      "aliases": [
+        "--a63-action-primary",
+        "--a63-brand-900",
+        "--a63-surface-opacity",
+        "--a63-surface-tint",
+        "--surface-dark-2"
+      ],
       "scope": "[data-a63-theme='terminal']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='terminal'] :is(.dark, [data-a63-mode='dark']):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * ), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) [data-a63-theme='terminal'] :is(.dark, [data-a63-mode='dark']):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * )"
     },
     {
@@ -34560,6 +34690,18 @@
       "scope": "[data-a63-font='serif']"
     },
     {
+      "name": "font-weight-bold",
+      "cssVar": "--font-weight-bold",
+      "type": "typography",
+      "value": "700",
+      "sourceFile": "packages/styles/src/tokens/font.css",
+      "source": "packages/design/tokens/font.resolver.json#/modifiers/font/contexts/theme",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-font='theme']"
+    },
+    {
       "name": "font-weight-medium",
       "cssVar": "--font-weight-medium",
       "type": "typography",
@@ -34618,6 +34760,18 @@
       "lifecycle": "preview",
       "tier": "internal",
       "scope": "[data-a63-font='serif']"
+    },
+    {
+      "name": "font-weight-medium",
+      "cssVar": "--font-weight-medium",
+      "type": "typography",
+      "value": "500",
+      "sourceFile": "packages/styles/src/tokens/font.css",
+      "source": "packages/design/tokens/font.resolver.json#/modifiers/font/contexts/theme",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-font='theme']"
     },
     {
       "name": "font-weight-normal",
@@ -34680,6 +34834,18 @@
       "scope": "[data-a63-font='serif']"
     },
     {
+      "name": "font-weight-normal",
+      "cssVar": "--font-weight-normal",
+      "type": "typography",
+      "value": "400",
+      "sourceFile": "packages/styles/src/tokens/font.css",
+      "source": "packages/design/tokens/font.resolver.json#/modifiers/font/contexts/theme",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-font='theme']"
+    },
+    {
       "name": "font-weight-semibold",
       "cssVar": "--font-weight-semibold",
       "type": "typography",
@@ -34738,6 +34904,18 @@
       "lifecycle": "preview",
       "tier": "internal",
       "scope": "[data-a63-font='serif']"
+    },
+    {
+      "name": "font-weight-semibold",
+      "cssVar": "--font-weight-semibold",
+      "type": "typography",
+      "value": "600",
+      "sourceFile": "packages/styles/src/tokens/font.css",
+      "source": "packages/design/tokens/font.resolver.json#/modifiers/font/contexts/theme",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-font='theme']"
     },
     {
       "name": "radius",

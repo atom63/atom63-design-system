@@ -20,7 +20,7 @@ The live registry lives in `@atom63/ui-foundation` → `personalizationAxes`. Th
 | Surface tint | `0%`–`100%` | `--a63-surface-tint` | Continuous brand bend on semantic surfaces. |
 | Type scale | `compact` · `normal` · `comfortable` · `large` | `data-a63-type-scale` | Global typographic scale. |
 | Radius | `none` · `subtle` · `default` · `round` | `data-a63-radius` | Corner multiplier across the radius ramp. |
-| Font | `sans` · `serif` · `mono` · `pixel` | `data-a63-font` | Active type personality. Controls follow it, except in Terminal, which keeps its mono face. `pixel` also raises the font weights, so its thin dots stay readable. |
+| Font | `theme` · `sans` · `serif` · `mono` · `pixel` | `data-a63-font` | Active type personality. `theme`, the default, keeps the theme's own faces (Terminal sets its controls in mono); any other value is the user's choice and wins over the theme. `pixel` also raises the font weights, so its thin dots stay readable. |
 | Input | `touch` · `pointer` · `keyboard` | `data-a63-input` | Hit target ergonomics. |
 | Density | `compact` · `comfortable` | `data-a63-density` | Spacing rhythm and proportional control sizing. |
 | OS | `macos` · `windows` | `data-a63-os` | Shell chrome and platform framing. |
@@ -29,6 +29,8 @@ The live registry lives in `@atom63/ui-foundation` → `personalizationAxes`. Th
 Brand and surface took color names in place of `b1`–`b6` and `n1`–`n6` (b1 blue, b2 orange, b3 green, b4 pink, b5 violet, b6 rose; n1 gray, n2 mauve, n3 slate, n4 sage, n5 olive, n6 sand). The old values and the old primitives (`--color-b1-500`, `--color-n1-light-3`) are removed. A stored state with an old value still loads as the new name: `parsePersonalization` maps it, and `withColorNames` does the same for a state you read yourself.
 
 `UIProvider` stamps design language, mode, theme, brand, input, density, and surface when those props are supplied. `applyPersonalization` / `PersonalizationController` stamps mode, theme, brand, surface, tint, type scale, radius, font, OS, and icon theme. Together they cover every live axis; neither stamper resets dimensions it does not own. The contract is attributes (or one scalar) in, tokens out.
+
+The theme gives the default and the user's choice wins: every axis changes what is drawn in every theme, a theme's signature included. A test checks each axis in each theme and mode.
 
 To check a value from a URL, a cookie or a server before applying it, `PERSONALIZATION_AXES` lists every value each axis accepts, and `parsePersonalization(input, defaults)` keeps only the valid ones and takes the rest from `defaults` (a string is parsed as JSON first). The personalization controller reads its stored state through it, so a value an older or newer release saved never reaches the page.
 

@@ -472,10 +472,10 @@ export interface AppearancePanelContract {
 
 // @public (undocumented)
 export const appearancePanelContract: {
-    defaultFont: "sans";
+    defaultFont: "theme";
     defaultTypeScale: "normal";
     defaultRadius: "default";
-    fonts: readonly ["sans", "serif", "mono", "pixel"];
+    fonts: readonly ["theme", "sans", "serif", "mono", "pixel"];
     typeScales: readonly ["compact", "normal", "comfortable", "large"];
     radii: readonly ["none", "subtle", "default", "round"];
     slots: readonly ["appearance-panel", "appearance-section", "appearance-section-value", "appearance-mode-preview", "appearance-font-preview", "appearance-type-scale-preview", "appearance-radius-preview", "appearance-theme-preview"];
@@ -486,7 +486,7 @@ export const appearancePanelContract: {
 export type AppearancePanelFont = (typeof appearancePanelFonts)[number];
 
 // @public (undocumented)
-export const appearancePanelFonts: readonly ["sans", "serif", "mono", "pixel"];
+export const appearancePanelFonts: readonly ["theme", "sans", "serif", "mono", "pixel"];
 
 // @public (undocumented)
 export type AppearancePanelRadii = (typeof appearancePanelRadii)[number];
@@ -3505,7 +3505,7 @@ export const fileDropzoneVisualArchetypes: readonly ["field"];
 export type FontFamily = (typeof fonts)[number];
 
 // @public (undocumented)
-export const fonts: readonly ["sans", "serif", "mono", "pixel"];
+export const fonts: readonly ["theme", "sans", "serif", "mono", "pixel"];
 
 // @public (undocumented)
 export interface FormContract {
@@ -6476,7 +6476,7 @@ export const personalizationAxes: {
             readonly group: "semantic surface/border tint";
             readonly tokens: "--a63-surface-*, --a63-border-* via color-mix toward --a63-brand-*";
             readonly status: "built";
-            readonly note: "~12 mixes in tokens/semantics.css; aqua/terminal that fully re-skin surfaces skip brand tint";
+            readonly note: "~12 mixes in tokens/semantics.css; aqua/terminal mix the tint into their own page and panel fills";
         }];
     };
     readonly typeScale: {
@@ -6516,7 +6516,7 @@ export const personalizationAxes: {
     readonly panel: {
         readonly id: "panel";
         readonly label: "Panel";
-        readonly description: "Panel material: solid or translucent fills for panels and overlays (cards, menus, popovers, dialogs). Translucent lowers the fill opacity and blurs what shows through. A theme with its own surface material (aqua, terminal) keeps it on either value.";
+        readonly description: "Panel material: solid or translucent fills for panels and overlays (cards, menus, popovers, dialogs). Translucent lowers the fill opacity and blurs what shows through. A theme with its own surface material (aqua, terminal) keeps its color and lowers its opacity the same way.";
         readonly category: "appearance";
         readonly mechanism: "attribute";
         readonly attribute: "data-a63-panel";
@@ -6538,12 +6538,12 @@ export const personalizationAxes: {
     readonly font: {
         readonly id: "font";
         readonly label: "Font";
-        readonly description: "Active type personality stack for UI chrome.";
+        readonly description: "Active type personality stack for UI chrome. `theme` follows the theme (Terminal sets its controls in mono); any other value is the user's choice and wins over the theme.";
         readonly category: "appearance";
         readonly mechanism: "attribute";
         readonly attribute: "data-a63-font";
-        readonly values: readonly ["sans", "serif", "mono", "pixel"];
-        readonly default: "sans";
+        readonly values: readonly ["theme", "sans", "serif", "mono", "pixel"];
+        readonly default: "theme";
         readonly runtime: true;
         readonly owns: readonly [{
             readonly group: "font family";

@@ -16,7 +16,8 @@ export type SurfaceId = 'gray' | 'mauve' | 'slate' | 'sage' | 'olive' | 'sand'
 export type TypeScale = 'compact' | 'normal' | 'comfortable' | 'large'
 export type RadiusScale = 'none' | 'subtle' | 'default' | 'round'
 export type PanelMaterial = 'solid' | 'translucent'
-export type FontFamily = 'sans' | 'serif' | 'mono' | 'pixel'
+/** `theme` follows the theme's own faces; any other value wins over them. */
+export type FontFamily = 'theme' | 'sans' | 'serif' | 'mono' | 'pixel'
 export type OsSystem = 'macos' | 'windows'
 export type IconTheme = 'realistic' | 'color' | 'neutral' | 'primary'
 

@@ -435,7 +435,7 @@
       "--a63-on-category-foreground": {"hex":"#ffffff","p3":"color(display-p3 1 1 1)","oklch":"oklch(1 0 none)"}
     },
     "dark": {
-      "--a63-surface-page": {"hex":"#14171d","p3":"color(display-p3 0.0795 0.0904 0.1106)","oklch":"oklch(0.2041 0.0124 259.35)"},
+      "--a63-surface-page": {"hex":"#13161b","p3":"color(display-p3 0.0774 0.0864 0.1032)","oklch":"oklch(0.1997 0.0103 259.35)"},
       "--a63-text-primary": {"hex":"#eeeeee","p3":"color(display-p3 0.9333 0.9333 0.9333)","oklch":"oklch(0.9491 0 none)"},
       "--a63-surface-panel": {"hex":"#1b1f25","p3":"color(display-p3 0.1096 0.1209 0.1419)","oklch":"oklch(0.2378 0.0124 259.35)"},
       "--a63-surface-overlay": {"hex":"#2a2a2a","p3":"color(display-p3 0.1647 0.1647 0.1647)","oklch":"oklch(0.285 0 none)"},

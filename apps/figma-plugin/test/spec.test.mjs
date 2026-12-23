@@ -258,6 +258,8 @@ test('the tokens left out are the ones Figma cannot hold', () => {
         'caption-1',
         'caption-2',
       ].map(role => `a63-type-${role}-letter-spacing`),
+      // Unset while the font axis follows the theme, and a Figma variable needs a value in every mode.
+      'a63-font-choice',
     ]
   )
 })

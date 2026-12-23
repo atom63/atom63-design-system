@@ -251,6 +251,7 @@
     "--a63-field-shadow",
     "--a63-focus-ring",
     "--a63-font-app",
+    "--a63-font-choice",
     "--a63-font-display",
     "--a63-glass-backdrop",
     "--a63-gradient-brand",
@@ -2433,6 +2434,9 @@
     },
     "--a63-font-app": {
       "tier": "public"
+    },
+    "--a63-font-choice": {
+      "tier": "internal"
     },
     "--a63-font-display": {
       "tier": "internal"

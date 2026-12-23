@@ -6,7 +6,7 @@ import type { VisualArchetypeId } from '../../visual-archetypes'
 
 // The personalization sections, each a title over its control, with a preview card for each choice.
 
-export const appearancePanelFonts = ['sans', 'serif', 'mono', 'pixel'] as const
+export const appearancePanelFonts = ['theme', 'sans', 'serif', 'mono', 'pixel'] as const
 export const appearancePanelTypeScales = ['compact', 'normal', 'comfortable', 'large'] as const
 export const appearancePanelRadii = ['none', 'subtle', 'default', 'round'] as const
 export const appearancePanelSlots = [
@@ -39,7 +39,7 @@ export interface AppearancePanelContract {
 }
 
 export const appearancePanelContract = {
-  defaultFont: 'sans',
+  defaultFont: 'theme',
   defaultTypeScale: 'normal',
   defaultRadius: 'default',
   fonts: appearancePanelFonts,

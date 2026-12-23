@@ -70,6 +70,11 @@
   line-height: 1;
 }
 
+/* In the theme option, the face the theme gives its controls. */
+.a63-AppearancePreview-font[data-font='theme'] {
+  font-family: var(--a63-control-font-family);
+}
+
 /* In the sans option, the sans face. */
 .a63-AppearancePreview-font[data-font='sans'] {
   font-family: var(--font-family-sans);

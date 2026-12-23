@@ -229,6 +229,9 @@ export interface ExtractedColor {
 
 // @public (undocumented)
 export const FONT_OPTIONS: readonly [{
+    readonly id: "theme";
+    readonly name: "Theme";
+}, {
     readonly id: "sans";
     readonly name: "Sans";
 }, {
@@ -242,8 +245,8 @@ export const FONT_OPTIONS: readonly [{
     readonly name: "Pixel";
 }];
 
-// @public (undocumented)
-export type FontFamily = 'sans' | 'serif' | 'mono' | 'pixel';
+// @public
+export type FontFamily = 'theme' | 'sans' | 'serif' | 'mono' | 'pixel';
 
 // @public (undocumented)
 export const ICON_THEME_OPTIONS: readonly [{
@@ -314,7 +317,7 @@ export const PERSONALIZATION_AXES: Readonly<{
     typeScale: readonly ("comfortable" | "compact" | "large" | "normal")[];
     radius: readonly ("default" | "none" | "round" | "subtle")[];
     panel: readonly ("solid" | "translucent")[];
-    font: readonly ("mono" | "pixel" | "sans" | "serif")[];
+    font: readonly ("mono" | "pixel" | "sans" | "serif" | "theme")[];
     os: readonly ("macos" | "windows")[];
     iconTheme: readonly ("color" | "neutral" | "primary" | "realistic")[];
 }>;

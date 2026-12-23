@@ -57,7 +57,7 @@ export const portfolio = {
     /** Corner scale: 'none', 'subtle', 'default' or 'round'. */
     radius: 'default',
     /** Type personality: 'sans', 'serif', 'mono' or 'pixel'. */
-    font: 'sans',
+    font: 'theme',
   },
 
   /** The art at the top of the home page. Swap the file in public/plates. */

@@ -1177,15 +1177,45 @@
                       "stops": [
                         {
                           "color": {
-                            "ref": "surface.light.1"
+                            "mix": {
+                              "space": "oklab",
+                              "stops": [
+                                {
+                                  "color": {
+                                    "ref": "surface.light.1"
+                                  },
+                                  "weight": {
+                                    "dim": [60, "%"]
+                                  }
+                                },
+                                {
+                                  "color": {
+                                    "keyword": "white"
+                                  }
+                                }
+                              ]
+                            }
                           },
                           "weight": {
-                            "dim": [60, "%"]
+                            "calc": {
+                              "op": "-",
+                              "args": [
+                                {
+                                  "dim": [100, "%"]
+                                },
+                                {
+                                  "ref": "a63.surface.tint"
+                                }
+                              ]
+                            }
                           }
                         },
                         {
                           "color": {
-                            "keyword": "white"
+                            "ref": "a63.brand.100"
+                          },
+                          "weight": {
+                            "ref": "a63.surface.tint"
                           }
                         }
                       ]
@@ -1203,15 +1233,65 @@
                       "stops": [
                         {
                           "color": {
-                            "ref": "surface.light.2"
+                            "mix": {
+                              "space": "oklab",
+                              "stops": [
+                                {
+                                  "color": {
+                                    "ref": "surface.light.2"
+                                  },
+                                  "weight": {
+                                    "dim": [60, "%"]
+                                  }
+                                },
+                                {
+                                  "color": {
+                                    "keyword": "white"
+                                  }
+                                }
+                              ]
+                            }
                           },
                           "weight": {
-                            "dim": [60, "%"]
+                            "calc": {
+                              "op": "*",
+                              "args": [
+                                {
+                                  "calc": {
+                                    "op": "-",
+                                    "args": [
+                                      {
+                                        "dim": [100, "%"]
+                                      },
+                                      {
+                                        "ref": "a63.surface.tint"
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "ref": "a63.surface.opacity"
+                                }
+                              ]
+                            }
                           }
                         },
                         {
                           "color": {
-                            "keyword": "white"
+                            "ref": "a63.brand.50"
+                          },
+                          "weight": {
+                            "calc": {
+                              "op": "*",
+                              "args": [
+                                {
+                                  "ref": "a63.surface.tint"
+                                },
+                                {
+                                  "ref": "a63.surface.opacity"
+                                }
+                              ]
+                            }
                           }
                         }
                       ]
@@ -1884,15 +1964,45 @@
                       "stops": [
                         {
                           "color": {
-                            "ref": "surface.dark.1"
+                            "mix": {
+                              "space": "oklab",
+                              "stops": [
+                                {
+                                  "color": {
+                                    "ref": "surface.dark.1"
+                                  },
+                                  "weight": {
+                                    "dim": [92, "%"]
+                                  }
+                                },
+                                {
+                                  "color": {
+                                    "ref": "a63.action.primary"
+                                  }
+                                }
+                              ]
+                            }
                           },
                           "weight": {
-                            "dim": [92, "%"]
+                            "calc": {
+                              "op": "-",
+                              "args": [
+                                {
+                                  "dim": [100, "%"]
+                                },
+                                {
+                                  "ref": "a63.surface.tint"
+                                }
+                              ]
+                            }
                           }
                         },
                         {
                           "color": {
-                            "ref": "a63.action.primary"
+                            "ref": "a63.brand.950"
+                          },
+                          "weight": {
+                            "ref": "a63.surface.tint"
                           }
                         }
                       ]
@@ -1910,15 +2020,65 @@
                       "stops": [
                         {
                           "color": {
-                            "ref": "surface.dark.2"
+                            "mix": {
+                              "space": "oklab",
+                              "stops": [
+                                {
+                                  "color": {
+                                    "ref": "surface.dark.2"
+                                  },
+                                  "weight": {
+                                    "dim": [92, "%"]
+                                  }
+                                },
+                                {
+                                  "color": {
+                                    "ref": "a63.action.primary"
+                                  }
+                                }
+                              ]
+                            }
                           },
                           "weight": {
-                            "dim": [92, "%"]
+                            "calc": {
+                              "op": "*",
+                              "args": [
+                                {
+                                  "calc": {
+                                    "op": "-",
+                                    "args": [
+                                      {
+                                        "dim": [100, "%"]
+                                      },
+                                      {
+                                        "ref": "a63.surface.tint"
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "ref": "a63.surface.opacity"
+                                }
+                              ]
+                            }
                           }
                         },
                         {
                           "color": {
-                            "ref": "a63.action.primary"
+                            "ref": "a63.brand.900"
+                          },
+                          "weight": {
+                            "calc": {
+                              "op": "*",
+                              "args": [
+                                {
+                                  "ref": "a63.surface.tint"
+                                },
+                                {
+                                  "ref": "a63.surface.opacity"
+                                }
+                              ]
+                            }
                           }
                         }
                       ]

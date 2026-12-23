@@ -33,7 +33,7 @@ const AXES = {
   'data-a63-density': ['compact', 'comfortable'],
   'data-a63-design-language': ['web', 'ios'],
   'data-a63-input': ['touch', 'pointer', 'keyboard'],
-  'data-a63-font': ['sans', 'serif', 'mono', 'pixel'],
+  'data-a63-font': ['theme', 'sans', 'serif', 'mono', 'pixel'],
   'data-a63-os': ['macos', 'windows'],
   'data-a63-form-factor': ['phone'],
   'data-window-size': ['xs', 'sm', 'md', 'lg', 'xl'],
