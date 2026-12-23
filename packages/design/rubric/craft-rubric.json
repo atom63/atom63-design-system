@@ -50,15 +50,16 @@
     {
       "id": "alignment",
       "name": "Alignment",
-      "definition": "Elements share a small number of edges and baselines, and controls in one row share a height.",
+      "definition": "Elements share a small number of edges and baselines, controls in one row share a height, and nested corners follow the corners around them.",
       "levels": {
         "1": "Several unrelated start edges; centered and start-aligned text mixed in one block; controls of different heights in one row; content that shifts when its state changes.",
-        "2": "One or two stray edges (an indented icon, one centered label among start-aligned ones), or one control of a different size in a row.",
-        "3": "Text, icons and controls in a block start on one edge. Labels and values share a baseline. Controls side by side use the same `size`, so their heights match. Numbers in columns align to the end and use tabular figures."
+        "2": "One or two stray edges (an indented icon, one centered label among start-aligned ones), one control of a different size in a row, or a card with rounder corners than the panel it sits in.",
+        "3": "Text, icons and controls in a block start on one edge. Labels and values share a baseline. Controls side by side use the same `size`, so their heights match. Corners nest: a surface inside a rounded one takes a smaller radius step. Numbers in columns align to the end and use tabular figures."
       },
       "automated": [
         "`check:control-alignment` renders the recipes in Chromium and fails when controls of the same size step differ in height.",
-        "`check:craft` `physical-properties` keeps edges logical, so they mirror in right-to-left languages."
+        "`check:craft` `physical-properties` keeps edges logical, so they mirror in right-to-left languages.",
+        "The runtime craft check `nested-radius` fails a story where a surface is rounder than the container it sits close inside."
       ],
       "judged": "Which edges a layout uses, text alignment, baselines across components, and optical alignment of icons."
     },

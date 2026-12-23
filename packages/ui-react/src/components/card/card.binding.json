@@ -1,5 +1,5 @@
 {
-  "$comment": "How the web renderer draws Card's recipe (packages/design/components/card/recipe.json): the surface as the root, each part's selector (the ghost wash is the surface's ::before, the link wrapper stands outside the card), the attribute of each axis (the header, content, footer, label and title carry their own), the selectors of each state (hover holds only where a fine pointer can hover; focus shows on the card or on the link around it), and the custom-property prefix of the slots. `pnpm generate:design` reads it to write card.css.",
+  "$comment": "How the web renderer draws Card's recipe (packages/design/components/card/recipe.json): the surface as the root, each part's selector (the ghost wash is the surface's ::before, the link wrapper stands outside the card), the attribute of each axis (the header, content, footer, label and title carry their own), the selectors of each state (hover holds only where a fine pointer can hover; focus shows on the card or on the link around it; a nested card is marked by its own attribute or by the slot of the popup or frame panel it sits in), and the custom-property prefix of the slots. `pnpm generate:design` reads it to write card.css.",
   "recipe": "packages/design/components/card/recipe.json",
   "native": "card.native.css",
   "output": "card.css",
@@ -38,6 +38,13 @@
       { "part": "root", "selectors": [":focus-visible"] },
       { "part": "link", "selectors": [":focus-visible"] }
     ],
-    "cursor-active": ["[data-cursor-active]"]
+    "cursor-active": ["[data-cursor-active]"],
+    "nested": [
+      "[data-nested]",
+      ":is(:is([data-slot='dialog-popup'], [data-slot='alert-dialog-popup'], [data-slot='sheet-popup'], [data-slot='drawer-content'], [data-slot='frame-panel']) *)"
+    ],
+    "in-popover": [
+      ":is(:is([data-slot='popover-content'], [data-slot='hover-card-content'], [data-slot='preview-card-content']) *)"
+    ]
   }
 }

@@ -47,6 +47,18 @@ describe('CardLabel', () => {
 })
 
 describe('Card', () => {
+  it('marks a nested card, and only that one', () => {
+    const { container } = render(
+      <>
+        <Card nested>In a panel</Card>
+        <Card>On the page</Card>
+      </>
+    )
+    const [nested, plain] = container.querySelectorAll('[data-slot="card"]')
+    expect(nested).toHaveAttribute('data-nested')
+    expect(plain).not.toHaveAttribute('data-nested')
+  })
+
   it('renders a surface with variant + padding defaults', () => {
     const { container } = render(<Card>body</Card>)
     const el = container.querySelector('.a63-Card')

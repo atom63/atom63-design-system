@@ -22,7 +22,7 @@ export function ThemeMatrix({ children, frame = false }: { children: ReactNode; 
       {themes.map(theme =>
         (['light', 'dark'] as const).map(mode => (
           <UIProvider key={`${theme}-${mode}`} mode={mode} theme={theme}>
-            <div className="bg-background text-foreground rounded-lg p-6">
+            <div className="bg-background text-foreground p-6">
               <p className="text-muted-foreground mb-4 text-xs">
                 {theme} / {mode}
               </p>

@@ -18,6 +18,11 @@ import {
   CardMediaOverlayTopEnd,
   CardTags,
   CardTitle,
+  Dialog,
+  DialogHeader,
+  DialogPanel,
+  DialogPopup,
+  DialogTitle,
   Kbd,
   UIProvider,
   useCardCursor,
@@ -169,6 +174,29 @@ function OverlayCard({ title = 'Full-bleed media card' }: { title?: string }) {
 /** Full-bleed media with a scrim, a title and a save button pinned to the top inline end.
  *  The icon button is a real Button (overlay variant), so it has a name, the keyboard and a
  *  44px touch target. */
+/* Inside a dialog a card steps its corner down, so it is never rounder than the popup around it. */
+export const InsideDialog: Story = {
+  render: () => (
+    <Dialog defaultOpen>
+      <DialogPopup size="sm">
+        <DialogHeader>
+          <DialogTitle>Choose a plan</DialogTitle>
+        </DialogHeader>
+        <DialogPanel style={{ display: 'grid', gap: 16 }}>
+          {['Personal', 'Team'].map(plan => (
+            <Card key={plan} padding="none" variant="filled">
+              <CardContent>
+                <CardTitle>{plan}</CardTitle>
+                <CardDescription>Billed once a year. Cancel at any time.</CardDescription>
+              </CardContent>
+            </Card>
+          ))}
+        </DialogPanel>
+      </DialogPopup>
+    </Dialog>
+  ),
+}
+
 export const MediaOverlay: Story = {
   render: () => <OverlayCard />,
   play: ({ canvasElement }) => {

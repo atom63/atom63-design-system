@@ -61,6 +61,10 @@ disabled button with a hover style and a 16 px icon button that must fail.
   2 px blur) is part of the border, a fill in the surface material (panel, overlay) is the surface
   itself, and a popup's fill is not an edge. `nested-outline` reports a bordered surface whose
   nearest surface ancestor is bordered too.
+- `nested-radius`: the composition policy of the same name, over the same surfaces. A surface at most
+  32 px from both sides of a container that draws a rounded box is no rounder than that container.
+  Pills, circles and square containers don't count. Card steps its own corner down inside a dialog,
+  sheet, drawer, popover or frame panel; in a panel of your own, pass it `nested`.
 - `accent-cues`: the composition policy of the same name, on template stories only, since a
   component story is a specimen sheet and not a view. It allows at most two accent cues per view,
   and each theme of a theme matrix is its own view. These count as cues: a primary or link-styled
