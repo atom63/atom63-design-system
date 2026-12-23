@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/recipe.schema.json",
   "component": "appearance-menu",
-  "description": "How AppearanceMenu looks: the flyout sits a group step in from the bottom and inline edges of the screen on the popover layer; from the small viewport up it keeps to the inline end, 24rem wide. It is a Frame on the overlay shadow whose panel takes the overlay surface edge to edge, with no padding of its own: the Frame header (its title and description, the close button at the end, set a tight step into the corner so its glyph lines up with the text) sits over a hairline of the subtle border, and the AppearancePanel below it is padded as the header is, the Frame panel's 20px inline and 16px block. The footer is the Frame footer, with the shortcut as a Kbd. The web renderer prints it as the rules of appearance-menu.css; appearance-menu.native.css holds the heights the flyout and its scroll area keep to on short screens, and hides the trigger's shortcut on a phone.",
+  "description": "How AppearanceMenu looks: the flyout sits a group step in from the bottom and inline edges of the screen on the popover layer; from the small viewport up it keeps to the inline end, 24rem wide. It is a Frame on the overlay's inner edge and shadow whose panel takes the overlay surface edge to edge, with no padding of its own: the Frame header (its title and description, the close button at the end, set a tight step into the corner so its glyph lines up with the text) sits over a hairline of the subtle border, and the AppearancePanel below it is padded as the header is, the Frame panel's 20px inline and 16px block. The footer is the Frame footer, with the shortcut as a Kbd. The web renderer prints it as the rules of appearance-menu.css; appearance-menu.native.css holds the heights the flyout and its scroll area keep to on short screens, and hides the trigger's shortcut on a phone.",
   "axes": [],
   "rules": [
     {
@@ -40,12 +40,22 @@
       }
     },
     {
-      "description": "The Frame: the overlay shadow.",
+      "description": "The Frame: the overlay's inner edge and shadow, as every floating surface draws them.",
       "part": "frame",
       "when": {},
       "properties": {
         "box-shadow": {
-          "var": "--a63-overlay-shadow"
+          "list": [
+            {
+              "var": "--a63-overlay-inner-shadow",
+              "fallback": {
+                "keyword": "none"
+              }
+            },
+            {
+              "var": "--a63-overlay-shadow"
+            }
+          ]
         }
       }
     },

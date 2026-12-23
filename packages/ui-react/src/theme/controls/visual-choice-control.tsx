@@ -2,6 +2,7 @@
 
 import type * as React from 'react'
 import { cn } from '../../lib/cn'
+import { useSelectionPlate } from './use-selection-plate'
 
 export interface VisualChoiceOption<T extends string> {
   id: T
@@ -26,8 +27,9 @@ export interface VisualChoiceControlProps<T extends string> {
 }
 
 /*
- * VisualChoiceControl — a card grid where each option renders its own rich
- * preview (a window mockup, an "Aa" in a typeface, a radius box, …). Cards use
+ * VisualChoiceControl — a tray of cards where each option renders its own rich
+ * preview (a window mockup, an "Aa" in a typeface, a radius box, …), with the
+ * segmented control's raised plate sliding behind the chosen one. Cards use
  * `aria-pressed` toggle semantics rather than role="radio" on a button; the
  * label is each card's accessible name. The
  * `<fieldset>` group is named by an sr-only `<legend>` (the `label` prop).
@@ -41,14 +43,27 @@ export function VisualChoiceControl<T extends string>({
   options,
   value,
 }: VisualChoiceControlProps<T>): React.ReactElement {
+  const plate = useSelectionPlate<HTMLFieldSetElement>(
+    '[data-slot="visual-choice-option"]',
+    options.findIndex(option => option.id === value),
+    options.length
+  )
   return (
     <fieldset
       // craft-allow: grid-columns — the column template is in visual-choice-control.native.css.
       className={cn('a63-VisualChoiceControl grid min-w-0', className)}
       data-columns={columns}
       data-slot="visual-choice-control"
+      ref={plate.ref}
     >
       <legend className="sr-only">{label}</legend>
+      <span
+        aria-hidden="true"
+        className="a63-VisualChoiceControl-plate"
+        data-slot="visual-choice-plate"
+        hidden={!plate.style}
+        style={plate.style ?? undefined}
+      />
       {options.map(option => {
         const selected = option.id === value
         return (

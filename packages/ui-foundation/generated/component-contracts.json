@@ -4279,9 +4279,9 @@
       "source": "packages/ui-foundation/contracts/components/swatch-token-control.json",
       "exportName": "swatchTokenControlContract",
       "maturity": "stable",
-      "description": "A row of round colour swatches, each a native radio.",
+      "description": "A tray of round colour swatches, each a native radio, with a raised plate behind the chosen one.",
       "axes": [],
-      "slots": ["swatch-token-control", "swatch-option", "swatch"],
+      "slots": ["swatch-token-control", "swatch-option", "swatch", "swatch-plate"],
       "states": ["focus-visible", "selected", "hover", "rest"],
       "tokenSlots": [],
       "visualArchetypes": []
@@ -4901,9 +4901,9 @@
       "source": "packages/ui-foundation/contracts/components/visual-choice-control.json",
       "exportName": "visualChoiceControlContract",
       "maturity": "stable",
-      "description": "A grid of toggle cards that each preview their choice.",
+      "description": "A tray of toggle cards that each preview their choice, with a raised plate behind the chosen one.",
       "axes": [],
-      "slots": ["visual-choice-control", "visual-choice-option"],
+      "slots": ["visual-choice-control", "visual-choice-option", "visual-choice-plate"],
       "states": ["selected", "focus-visible", "pressed", "hover", "rest"],
       "tokenSlots": [],
       "visualArchetypes": []

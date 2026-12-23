@@ -4,6 +4,7 @@ import { useId } from 'react'
 import type * as React from 'react'
 import { cn } from '../../lib/cn'
 import type { PersonalizationOption } from '../core/types'
+import { useSelectionPlate } from './use-selection-plate'
 
 export interface SwatchTokenControlProps<T extends string> {
   className?: string
@@ -17,9 +18,10 @@ export interface SwatchTokenControlProps<T extends string> {
 }
 
 /*
- * SwatchTokenControl — a row of round color swatches. Each swatch is a native
+ * SwatchTokenControl — a tray of round color swatches. Each swatch is a native
  * radio (arrow keys move the choice, the option name is its accessible name);
- * the chosen one wears a neutral ring, and keyboard focus an outline ring.
+ * the segmented control's raised plate slides behind the chosen one, and
+ * keyboard focus draws an outline ring around its cell.
  */
 export function SwatchTokenControl<T extends string>({
   className,
@@ -30,16 +32,30 @@ export function SwatchTokenControl<T extends string>({
   value,
 }: SwatchTokenControlProps<T>): React.ReactElement {
   const name = useId()
+  const plate = useSelectionPlate<HTMLDivElement>(
+    '[data-slot="swatch-option"]',
+    options.findIndex(option => option.id === value),
+    options.length
+  )
   return (
     <div
       aria-label={label}
-      className={cn('a63-SwatchTokenControl flex flex-wrap items-center', className)}
+      // craft-allow: grid-columns — the column template is in swatch-token-control.native.css.
+      className={cn('a63-SwatchTokenControl grid min-w-0', className)}
       data-slot="swatch-token-control"
+      ref={plate.ref}
       role="radiogroup"
     >
+      <span
+        aria-hidden="true"
+        className="a63-SwatchTokenControl-plate"
+        data-slot="swatch-plate"
+        hidden={!plate.style}
+        style={plate.style ?? undefined}
+      />
       {options.map(option => (
         <label
-          className="a63-SwatchTokenControl-option relative flex"
+          className="a63-SwatchTokenControl-option relative flex justify-center"
           data-slot="swatch-option"
           key={option.id}
         >

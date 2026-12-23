@@ -1,5 +1,5 @@
 {
-  "$comment": "How the web renderer draws VisualChoiceControl's recipe (packages/design/components/visual-choice-control/recipe.json): the fieldset as the root, each card and its name. The card's states are its own pseudo-classes and data-state; hover only where a pointer can hover. `pnpm generate:design` reads it to write visual-choice-control.css.",
+  "$comment": "How the web renderer draws VisualChoiceControl's recipe (packages/design/components/visual-choice-control/recipe.json): the fieldset as the root, the plate, each card and its name. The card's states are its own pseudo-classes and data-state; hover only where a pointer can hover. `pnpm generate:design` reads it to write visual-choice-control.css.",
   "recipe": "packages/design/components/visual-choice-control/recipe.json",
   "native": "visual-choice-control.native.css",
   "output": "visual-choice-control.css",
@@ -8,6 +8,7 @@
   "source": "visual-choice-control.tsx",
   "parts": {
     "root": "",
+    "plate": { "at": ".a63-VisualChoiceControl-plate" },
     "option": { "at": ".a63-VisualChoiceControl-option" },
     "label": { "at": ".a63-VisualChoiceControl-label" }
   },

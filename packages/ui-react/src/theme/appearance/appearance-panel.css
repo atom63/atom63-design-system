@@ -48,10 +48,9 @@
   min-width: 2.5rem;
 }
 
-/* A choice card's preview: 48px tall, in primary text. */
+/* A choice card's preview: 48px tall, in its card's text colour. */
 .a63-AppearancePreview {
   height: 3rem;
-  color: var(--a63-text-primary);
 }
 
 /* The mode mockup: 44px tall. */
@@ -141,10 +140,9 @@
   opacity: 0.3;
 }
 
-/* The radius preview: 32px tall, in primary text. */
+/* The radius preview: 32px tall, in its card's text colour. */
 .a63-AppearancePreview-radius {
   height: 2rem;
-  color: var(--a63-text-primary);
 }
 
 /* The corner: a 20px square drawn by its top and inline-end edges, 2px of the current colour. */

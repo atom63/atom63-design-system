@@ -8195,7 +8195,7 @@ export interface SwatchTokenControlContract {
 
 // @public (undocumented)
 export const swatchTokenControlContract: {
-    slots: readonly ["swatch-token-control", "swatch-option", "swatch"];
+    slots: readonly ["swatch-token-control", "swatch-option", "swatch", "swatch-plate"];
     states: readonly ["focus-visible", "selected", "hover", "rest"];
     visualArchetypes: readonly [];
 };
@@ -8204,7 +8204,7 @@ export const swatchTokenControlContract: {
 export type SwatchTokenControlSlot = (typeof swatchTokenControlSlots)[number];
 
 // @public (undocumented)
-export const swatchTokenControlSlots: readonly ["swatch-token-control", "swatch-option", "swatch"];
+export const swatchTokenControlSlots: readonly ["swatch-token-control", "swatch-option", "swatch", "swatch-plate"];
 
 // @public (undocumented)
 export type SwatchTokenControlState = (typeof swatchTokenControlStates)[number];
@@ -9425,7 +9425,7 @@ export interface VisualChoiceControlContract {
 
 // @public (undocumented)
 export const visualChoiceControlContract: {
-    slots: readonly ["visual-choice-control", "visual-choice-option"];
+    slots: readonly ["visual-choice-control", "visual-choice-option", "visual-choice-plate"];
     states: readonly ["selected", "focus-visible", "pressed", "hover", "rest"];
     visualArchetypes: readonly [];
 };
@@ -9434,7 +9434,7 @@ export const visualChoiceControlContract: {
 export type VisualChoiceControlSlot = (typeof visualChoiceControlSlots)[number];
 
 // @public (undocumented)
-export const visualChoiceControlSlots: readonly ["visual-choice-control", "visual-choice-option"];
+export const visualChoiceControlSlots: readonly ["visual-choice-control", "visual-choice-option", "visual-choice-plate"];
 
 // @public (undocumented)
 export type VisualChoiceControlState = (typeof visualChoiceControlStates)[number];

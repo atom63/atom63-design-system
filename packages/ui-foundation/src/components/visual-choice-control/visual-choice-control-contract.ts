@@ -4,9 +4,13 @@
 
 import type { VisualArchetypeId } from '../../visual-archetypes'
 
-// A grid of toggle cards that each preview their choice.
+// A tray of toggle cards that each preview their choice, with a raised plate behind the chosen one.
 
-export const visualChoiceControlSlots = ['visual-choice-control', 'visual-choice-option'] as const
+export const visualChoiceControlSlots = [
+  'visual-choice-control',
+  'visual-choice-option',
+  'visual-choice-plate',
+] as const
 export const visualChoiceControlStates = [
   'selected',
   'focus-visible',

@@ -3,13 +3,17 @@
   "component": "visual-choice-control",
   "intent": "Offer a few choices that are easier to see than to name, each as a card that previews itself.",
   "usage": {
-    "summary": "VisualChoiceControl is a grid of toggle cards, each rendering its own preview (a window mockup, an \"Aa\" in a typeface, a radius corner) over its name.",
+    "summary": "VisualChoiceControl is a tray of toggle cards, each rendering its own preview (a window mockup, an \"Aa\" in a typeface, a radius corner) over its name, with a raised plate behind the chosen one.",
     "when": "Use it for a personalization axis whose options read best as pictures; for named options use SegmentedControl, and for colours SwatchTokenControl or ColorSlider.",
     "related": ["appearance-panel", "swatch-token-control", "segmented-control", "toggle-group"]
   },
   "anatomy": {
     "root": {
-      "role": "The group: a fieldset named by an sr-only legend, laying the cards out in a grid.",
+      "role": "The group: a fieldset named by an sr-only legend, drawn as a recessed tray with the cards in a grid.",
+      "presence": "always"
+    },
+    "plate": {
+      "role": "The raised plate behind the chosen card; it slides to the new one when the choice moves.",
       "presence": "always"
     },
     "option": {
@@ -25,7 +29,7 @@
     "precedence": ["selected", "focus-visible", "pressed", "hover", "rest"],
     "values": {
       "selected": {
-        "description": "The current choice: the card takes the neutral action edge and primary text.",
+        "description": "The current choice: the plate sits behind the card, and its preview and name are in primary text.",
         "drawn": "recipe"
       },
       "focus-visible": {
@@ -37,11 +41,11 @@
         "drawn": "recipe"
       },
       "hover": {
-        "description": "A pointer is over the card: the control edge and primary text.",
+        "description": "A pointer is over the card: primary text.",
         "drawn": "recipe"
       },
       "rest": {
-        "description": "A card on the panel fill with a subtle edge, its name in secondary text.",
+        "description": "A card in the tray with no edge or fill of its own, its preview and name in secondary text.",
         "drawn": "base",
         "required": true
       }
@@ -51,7 +55,7 @@
     "choose": {
       "description": "A named group of toggle cards; clicking one chooses it.",
       "states": ["rest", "selected"],
-      "outcomes": ["named-group", "click-chooses"]
+      "outcomes": ["named-group", "click-chooses", "plate-follows"]
     }
   },
   "outcomes": {
@@ -76,11 +80,34 @@
           "name": "calls onChange with the option id when a card is clicked"
         }
       ]
+    },
+    "plate-follows": {
+      "kind": "shared",
+      "description": "One plate sits behind the current card, and none when no card is current.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/theme/controls/visual-choice-control.test.tsx",
+          "name": "puts one plate behind the chosen card, and none when no card is chosen"
+        }
+      ]
     }
   },
   "motion": {
+    "plate-slide": {
+      "description": "The plate slides and resizes to the newly chosen card.",
+      "states": ["selected"],
+      "duration": {
+        "ref": "a63.control.feedback.duration"
+      },
+      "easing": {
+        "ref": "a63.control.feedback.ease"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
+    },
     "card-feedback": {
-      "description": "The edge and text colours ease to their hover, pressed and selected values, and a pressed card settles to 99% and back.",
+      "description": "The preview and name ease to primary text on hover and when chosen, and a pressed card settles to 99% and back.",
       "states": ["hover", "pressed", "selected"],
       "duration": {
         "ref": "a63.control.feedback.duration"
@@ -94,9 +121,9 @@
   },
   "contract": {
     "maturity": "stable",
-    "description": "A grid of toggle cards that each preview their choice.",
+    "description": "A tray of toggle cards that each preview their choice, with a raised plate behind the chosen one.",
     "lists": {
-      "slots": ["visual-choice-control", "visual-choice-option"],
+      "slots": ["visual-choice-control", "visual-choice-option", "visual-choice-plate"],
       "states": ["selected", "focus-visible", "pressed", "hover", "rest"],
       "visualArchetypes": []
     },

@@ -1,15 +1,16 @@
 /*
  * VisualChoiceControl: the recipe (packages/design/components/visual-choice-control/recipe.json,
- * printed below the marker) draws the gaps, the cards and their states. Here the fieldset's own
- * edge and padding are reset, the cards laid out in the columns the caller asks for, and eased
- * between their states in the control feedback motion.
+ * printed below the marker) draws the tray, the plate, the cards and their states. Here the
+ * fieldset's own margin is reset, the cards laid out in the columns the caller asks for and eased
+ * between their states in the control feedback motion, and the plate slides behind the chosen
+ * card, at the box the component measures (use-selection-plate.ts).
  */
 
 .a63-VisualChoiceControl {
   grid-template-columns: repeat(var(--visual-choice-control-columns, 4), minmax(0, 1fr));
-  border: 0;
+  position: relative;
+  isolation: isolate;
   margin: 0;
-  padding: 0;
 }
 
 /* The columns the caller asks for, each an equal share of the width. */
@@ -17,14 +18,35 @@
   --visual-choice-control-columns: 3;
 }
 
+/* The plate, at the offset and size the component measures; the cards sit over it. */
+.a63-VisualChoiceControl-plate {
+  position: absolute;
+  top: 0;
+  /* craft-allow: physical-properties — the component measures the plate's offset from the tray's physical left edge (offsetLeft), in either direction */
+  left: 0;
+  width: var(--selection-plate-width);
+  height: var(--selection-plate-height);
+  translate: var(--selection-plate-left) var(--selection-plate-top);
+  transition-property: translate, width, height;
+  transition-duration: var(--a63-control-feedback-duration);
+  transition-timing-function: var(--a63-control-feedback-ease);
+  pointer-events: none;
+}
+
+.a63-VisualChoiceControl-plate[hidden] {
+  display: none;
+}
+
 .a63-VisualChoiceControl-option {
+  z-index: 1;
   outline: none;
-  transition-property: background-color, border-color, color, scale;
+  transition-property: color, scale;
   transition-duration: var(--a63-control-feedback-duration);
   transition-timing-function: var(--a63-control-feedback-ease);
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .a63-VisualChoiceControl-plate,
   .a63-VisualChoiceControl-option {
     transition: none;
   }
@@ -36,5 +58,16 @@
 @media (prefers-reduced-motion: reduce) {
   .a63-VisualChoiceControl-option:active {
     scale: none;
+  }
+}
+
+/* Forced colors drop the plate's fill and shadow, so it takes the system selection colour. */
+@media (forced-colors: active) {
+  .a63-VisualChoiceControl-plate {
+    background-color: Highlight;
+  }
+  .a63-VisualChoiceControl-option[data-state='checked'] {
+    forced-color-adjust: none;
+    color: HighlightText;
   }
 }
