@@ -223,6 +223,14 @@
   margin-top: auto;
 }
 
+/* The band spans the card's inset, so what sits above it, in the card or in a form
+   inside it, adds the inset back: the space over the band matches the space at the
+   sides. A margin there, not on the band, whose auto margin holds it to the foot
+   of a stretched card. */
+.a63-Card :has(+ .a63-Card-footer[data-variant='default']) {
+  margin-block-end: var(--card-pad);
+}
+
 .a63-Card-action {
   display: flex;
   align-items: center;
