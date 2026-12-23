@@ -84,7 +84,8 @@
 .a63-Select-surface.a63-Menu-popup {
   position: relative;
   max-height: var(--available-height);
-  min-width: var(--anchor-width);
+  /* As wide as its trigger, unless the trigger runs closer to the viewport edge than a popup may. */
+  min-width: min(var(--anchor-width), var(--available-width));
   /* Grow past the trigger for longer options, up to 20rem and never past the
      viewport; beyond that an option wraps (.a63-Select-item-text). */
   max-width: min(var(--available-width), max(var(--anchor-width), 20rem));

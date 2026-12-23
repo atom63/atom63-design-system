@@ -8,6 +8,7 @@ import {
   checkDisabledHover,
   checkFocusVisible,
   checkHorizontalOverflow,
+  checkPopupOverflow,
   checkTargetSize,
   type CraftDriver,
   describeElement,
@@ -26,7 +27,6 @@ const driver: CraftDriver = {
   tab: () => userEvent.tab(),
   click: element => userEvent.click(element, POINTER),
   resize: (width, height) => page.viewport(width, height),
-  restore: (width, height) => page.viewport(width, height),
 }
 
 function mount(html: string, css = '') {
@@ -290,6 +290,41 @@ describe('horizontal-overflow', () => {
         '<div style="overflow-x: auto"><pre style="width: 1200px">long code</pre></div>'
     )
     expect(checkHorizontalOverflow(document)).toEqual([])
+  })
+
+  const popup = (content: string, style = 'width: 300px; overflow-y: auto') =>
+    mount(`<div style="position: fixed; top: 0; left: 5px; ${style}">${content}</div>`)
+  const row =
+    '<div style="display: flex">' +
+    ['One', 'Two', 'Three']
+      .map(day => `<button style="flex: none; width: 120px">${day}</button>`)
+      .join('') +
+    '</div>'
+
+  it('catches a control cut off by a popup, which the page itself does not show', async () => {
+    popup(row)
+    expect(checkHorizontalOverflow(document)).toEqual([])
+    expect(checkPopupOverflow(document)).toEqual([
+      expect.objectContaining({
+        rule: 'horizontal-overflow',
+        element: 'button "Three" (in a popup)',
+      }),
+    ])
+  })
+
+  it('catches text a popup carries past the viewport', async () => {
+    await page.viewport(320, 844)
+    popup('<p style="width: 400px">Wide text</p>', '')
+    expect(checkPopupOverflow(document).map(v => v.element)).toEqual(['p "Wide text" (in a popup)'])
+  })
+
+  it('passes a popup that fits, and a wide table or code block scrolling inside one', () => {
+    popup('<button>Save</button><p>Text that wraps in the popup it sits in, line after line.</p>')
+    popup(
+      '<div style="overflow-x: auto"><table><tr><td><div style="width: 900px">Cell</div></td></tr></table></div>' +
+        '<pre style="overflow-x: auto"><code style="display: block; width: 900px">code</code></pre>'
+    )
+    expect(checkPopupOverflow(document)).toEqual([])
   })
 
   const overflowing = async () => {

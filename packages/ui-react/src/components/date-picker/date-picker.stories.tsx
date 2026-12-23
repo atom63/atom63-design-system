@@ -6,10 +6,11 @@ import {
   datePickerSizes,
   themes,
 } from '@atom63/ui-foundation'
-import { Label, UIProvider } from '@atom63/ui-react'
+import { Label, PortalContainerProvider, UIProvider } from '@atom63/ui-react'
 import { DatePicker } from '@atom63/ui-react/calendar'
 import '@atom63/ui-react/styles.css'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { useState } from 'react'
 
 const meta = {
   title: 'UI React/Date Picker',
@@ -78,6 +79,32 @@ export const Open: Story = {
       locale="en-US"
     />
   ),
+}
+
+/** Touch cells are 48px, seven of them wider than a 320px phone: the columns narrow so every
+ *  weekday and both month buttons stay in the popover. */
+export const Touch: Story = {
+  render: function TouchStory() {
+    // The popover opens inside the provider, so it takes the touch cells too.
+    const [node, setNode] = useState<HTMLDivElement | null>(null)
+    return (
+      <UIProvider designLanguage="ios" input="touch">
+        <div ref={setNode}>
+          <PortalContainerProvider container={node}>
+            {node ? (
+              <DatePicker
+                aria-label="Due date"
+                calendarProps={fixedToday}
+                defaultOpen
+                defaultValue={dec15}
+                locale="en-US"
+              />
+            ) : null}
+          </PortalContainerProvider>
+        </div>
+      </UIProvider>
+    )
+  },
 }
 
 /** `mode="range"`: the first day starts the range, the second ends it and closes. */

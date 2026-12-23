@@ -28,7 +28,12 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { page } from 'vitest/browser'
 
 import { freezeMotion, pinRemoteImages } from '../.storybook/stable-media'
-import { checkHorizontalOverflow, OVERFLOW_VIEWPORTS, PHONE_VIEWPORT } from '../craft/rules'
+import {
+  checkHorizontalOverflow,
+  checkPopupOverflow,
+  OVERFLOW_VIEWPORTS,
+  PHONE_VIEWPORT,
+} from '../craft/rules'
 
 // Read every colour and box at its end state: a transition caught midway (a
 // selected fill fading in) is not what a reader sees.
@@ -260,7 +265,7 @@ describe('contract axes', () => {
               for (const { width, height } of OVERFLOW_VIEWPORTS) {
                 await page.viewport(width, height)
                 await new Promise(resolve => requestAnimationFrame(resolve))
-                overflow.push(...checkHorizontalOverflow(document))
+                overflow.push(...checkHorizontalOverflow(document), ...checkPopupOverflow(document))
               }
               verdict(
                 `${base}/overflow`,

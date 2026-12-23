@@ -187,6 +187,7 @@ function EndpointMenu({ label }: { label: string }) {
         background: 'var(--a63-surface-panel)',
         color: 'var(--a63-text-primary)',
         display: 'flex',
+        flexWrap: 'wrap',
         gap: 12,
         padding: 12,
       }}

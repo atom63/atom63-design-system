@@ -7,7 +7,8 @@
  * - `focus-visible`: an element reached with Tab shows a focus indicator, and a
  *   pointer press on a button does not.
  * - `horizontal-overflow`: resized to a phone's width and to the 320px of WCAG
- *   1.4.10 (Reflow), the story does not make the page scroll sideways.
+ *   1.4.10 (Reflow), the story does not make the page scroll sideways, and an
+ *   open popup does not cut its own content off.
  * - `one-boundary` and `nested-outline`: a surface draws one edge, and an
  *   outlined surface does not sit directly inside another (./boundaries.ts).
  * - `nested-radius`: a surface is no rounder than the rounded container it sits
@@ -52,8 +53,6 @@ export interface CraftDriver {
   click(element: Element): Promise<void>
   /** Resizes the viewport and waits for the story to lay out again. */
   resize(width: number, height: number): Promise<void>
-  /** Puts the viewport back for the next story. Nothing is measured after it, so it need not wait. */
-  restore(width: number, height: number): Promise<void>
 }
 
 /**
@@ -677,6 +676,85 @@ export function checkHorizontalOverflow(document: Document): CraftViolation[] {
   return violations
 }
 
+/** Text of its own, or a control or picture: what a reader loses when it is cut off. */
+function isContent(element: Element): boolean {
+  return (
+    element.matches('a[href], button, input, select, textarea, img, svg') ||
+    [...element.childNodes].some(
+      node => node.nodeType === Node.TEXT_NODE && Boolean(node.textContent?.trim())
+    )
+  )
+}
+
+/**
+ * The open popup surfaces: outermost `position: fixed` boxes, and popups a
+ * story portals into a box of its own (Base UI marks an open popup `data-open`).
+ */
+function popupSurfaces(document: Document): Element[] {
+  const found: Element[] = []
+  for (const element of document.body.querySelectorAll('*')) {
+    if (element.closest('[data-craft-pointer-rest]')) continue
+    if (found.some(outer => outer.contains(element))) continue
+    if (
+      getComputedStyle(element).position === 'fixed' ||
+      element.matches(
+        '[data-open][role="dialog"], [data-open][role="menu"], [data-open][role="listbox"]'
+      )
+    ) {
+      found.push(element)
+    }
+  }
+  return found
+}
+
+/**
+ * An open popup shows all of its content at phone width. A popup is held to the
+ * viewport and clips or scrolls what does not fit, so the page never scrolls
+ * and `checkHorizontalOverflow` stays quiet while a DatePicker loses a column
+ * of dates. Reports text, controls and pictures that reach past the popup or the
+ * viewport. A scroller counts as a clip: `overflow-y: auto` makes a popup scroll
+ * sideways too, and nothing tells the reader to. Only a code block or a data
+ * table may scroll sideways in one, WCAG's exception for two-dimensional
+ * content; a calendar grid may not.
+ */
+export function checkPopupOverflow(document: Document): CraftViolation[] {
+  const width = document.documentElement.clientWidth
+  const violations: CraftViolation[] = []
+  for (const popup of popupSurfaces(document)) {
+    for (const element of popup.querySelectorAll('*')) {
+      if (!isContent(element) || !isVisible(element)) continue
+      if (element.closest('[aria-hidden="true"], [inert]')) continue
+      const rect = element.getBoundingClientRect()
+      if (rect.width <= 1 || rect.height <= 1) continue
+      let [start, end] = [0, width]
+      const wide = Boolean(element.closest('pre, table:not([role="grid"])'))
+      let scrolled = false
+      for (let node = element.parentElement; node; node = node.parentElement) {
+        const style = getComputedStyle(node)
+        if (style.overflowX !== 'visible') {
+          if (wide && /auto|scroll/.test(style.overflowX)) {
+            scrolled = true
+            break
+          }
+          const box = node.getBoundingClientRect()
+          start = Math.max(start, box.left)
+          end = Math.min(end, box.right)
+        }
+        if (node === popup) break
+      }
+      if (scrolled || (rect.left >= start - 1 && rect.right <= end + 1)) continue
+      violations.push({
+        rule: 'horizontal-overflow',
+        element: `${describeElement(element)} (in a popup)`,
+        detail:
+          `spans ${Math.round(rect.left)}–${Math.round(rect.right)}px where the popup shows ` +
+          `${Math.round(start)}–${Math.round(end)}px, in a ${width}px viewport`,
+      })
+    }
+  }
+  return violations
+}
+
 // ---------------------------------------------------------------------------
 
 /** Runs every rule the story has not opted out of, in a fixed order. */
@@ -689,6 +767,21 @@ export async function runCraftChecks(
   const violations: CraftViolation[] = []
   // Start every story with the pointer off it, whatever the last one left.
   await driver.resetPointer()
+  // Before the pointer and the keyboard, which close an open popup.
+  if (enabled('horizontal-overflow')) {
+    const view = document.defaultView ?? window
+    const { innerWidth, innerHeight } = view
+    const seen = new Set<string>()
+    for (const { width, height } of OVERFLOW_VIEWPORTS) {
+      await driver.resize(width, height)
+      const found = [...checkHorizontalOverflow(document), ...checkPopupOverflow(document)].filter(
+        ({ element }) => !seen.has(element)
+      )
+      for (const { element } of found) seen.add(element)
+      violations.push(...found)
+    }
+    await driver.resize(innerWidth, innerHeight)
+  }
   if (enabled('disabled-hover')) {
     violations.push(...(await checkDisabledHover(document.body, driver)))
   }
@@ -699,18 +792,5 @@ export async function runCraftChecks(
   }
   if (enabled('nested-radius')) violations.push(...checkNestedRadius(document.body))
   if (options.view && enabled('accent-cues')) violations.push(...checkAccentCues(document.body))
-  // Last, so that no rule waits for the story to lay out at its own width again.
-  if (enabled('horizontal-overflow')) {
-    const view = document.defaultView ?? window
-    const { innerWidth, innerHeight } = view
-    const seen = new Set<string>()
-    for (const { width, height } of OVERFLOW_VIEWPORTS) {
-      await driver.resize(width, height)
-      const found = checkHorizontalOverflow(document).filter(({ element }) => !seen.has(element))
-      for (const { element } of found) seen.add(element)
-      violations.push(...found)
-    }
-    await driver.restore(innerWidth, innerHeight)
-  }
   return violations
 }
