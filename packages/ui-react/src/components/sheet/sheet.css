@@ -304,7 +304,7 @@
 
 /* The title: the lg type step at semibold, in the primary text. */
 .a63-Sheet-title {
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   font-size: var(--typography-lg-font-size, 1.25rem);
   line-height: var(--typography-lg-line-height);
   color: var(--a63-text-primary);

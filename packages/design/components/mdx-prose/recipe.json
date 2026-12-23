@@ -108,7 +108,9 @@
       "part": "heading",
       "when": {},
       "properties": {
-        "font-weight": 600,
+        "font-weight": {
+          "var": "--font-weight-semibold"
+        },
         "scroll-margin-block-start": {
           "calc": {
             "op": "*",
@@ -323,7 +325,9 @@
       "part": "link",
       "when": {},
       "properties": {
-        "font-weight": 400,
+        "font-weight": {
+          "var": "--font-weight-normal"
+        },
         "text-decoration-line": {
           "keyword": "underline"
         },
@@ -402,7 +406,9 @@
       "part": "strong",
       "when": {},
       "properties": {
-        "font-weight": 600,
+        "font-weight": {
+          "var": "--font-weight-semibold"
+        },
         "color": {
           "var": "--a63-text-primary"
         }
@@ -566,6 +572,9 @@
         },
         "border-width": 0,
         "padding": 0,
+        "font-family": {
+          "var": "--font-family-mono"
+        },
         "font-weight": 400,
         "font-size": {
           "var": "--typography-sm-font-size"
@@ -881,7 +890,9 @@
         "user-select": {
           "keyword": "none"
         },
-        "font-weight": 600,
+        "font-weight": {
+          "var": "--font-weight-semibold"
+        },
         "color": {
           "var": "--a63-text-primary"
         }
@@ -992,7 +1003,9 @@
       "part": "definition",
       "when": {},
       "properties": {
-        "font-weight": 600
+        "font-weight": {
+          "var": "--font-weight-semibold"
+        }
       }
     },
     {
@@ -1697,7 +1710,9 @@
         "vertical-align": {
           "keyword": "middle"
         },
-        "font-weight": 600,
+        "font-weight": {
+          "var": "--font-weight-semibold"
+        },
         "color": {
           "var": "--a63-text-primary"
         }
@@ -2245,7 +2260,9 @@
             ]
           }
         },
-        "font-weight": 600,
+        "font-weight": {
+          "var": "--font-weight-semibold"
+        },
         "font-size": {
           "var": "--typography-lg-font-size"
         },
@@ -2330,7 +2347,9 @@
         "margin-block-end": {
           "var": "--a63-space-2"
         },
-        "font-weight": 600,
+        "font-weight": {
+          "var": "--font-weight-semibold"
+        },
         "font-size": {
           "var": "--typography-base-font-size"
         },

@@ -113,7 +113,7 @@
   background-color: var(--steps-track);
   color: var(--a63-text-secondary);
   font-size: var(--text-xs);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
 }
 
 /* A label: xs secondary text. */
@@ -170,7 +170,7 @@
 /* The current label: primary text, strong. */
 .a63-Steps .a63-Steps-item[data-state='current'] .a63-Steps-label {
   color: var(--a63-text-primary);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
 }
 
 /* labelled: the line to a done or the current step takes the fill. */

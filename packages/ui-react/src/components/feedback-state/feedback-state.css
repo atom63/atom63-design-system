@@ -158,7 +158,7 @@
 .a63-FeedbackState .a63-FeedbackState-title {
   color: var(--a63-text-primary);
   font-size: var(--typography-base-font-size);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   letter-spacing: 0;
   line-height: var(--typography-base-line-height);
 }

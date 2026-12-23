@@ -63,7 +63,7 @@
 /* Headings are primary text at the semibold weight with a tight leading. */
 :where(.a63-Prose) :where(h1, h2, h3, h4, h5, h6) {
   color: var(--a63-text-primary);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   line-height: 1.25;
 }
 
@@ -74,7 +74,7 @@
 
 /* Strong text is semibold. */
 :where(.a63-Prose) :where(strong, b) {
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
 }
 
 /* Deleted text is secondary. */
@@ -143,7 +143,7 @@
 
 /* A term is semibold. */
 :where(.a63-Prose) :where(dt) {
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
 }
 
 /* A term's description is secondary text. */
@@ -174,7 +174,7 @@
 
 /* A table head is semibold. */
 :where(.a63-Prose) :where(th) {
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
 }
 
 /* Images and videos take the large radius. */

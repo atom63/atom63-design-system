@@ -202,7 +202,9 @@
         "font-size": {
           "var": "--typography-xs-font-size"
         },
-        "font-weight": 500,
+        "font-weight": {
+          "var": "--font-weight-medium"
+        },
         "line-height": 1
       }
     }

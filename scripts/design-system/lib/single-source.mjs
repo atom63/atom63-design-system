@@ -21,6 +21,12 @@
  *   `@atom63/styles` (packages/design/tokens/motion). A zero duration (reduced motion, an instant
  *   swap) is not a value.
  *
+ * - `weight-literal`: a font weight written as a number in a recipe or a component stylesheet, instead
+ *   of `--font-weight-*`. The person picks the app's typeface, and each face sets those four weights
+ *   to what it reads at (the pixel face draws dots, and 500 in it is too thin to read), so text with a
+ *   weight of its own stays thin while the text around it follows. A rule that also sets a typeface
+ *   the person does not pick (`--font-family-mono`, `--font-family-serif`) may fix its weight.
+ *
  * Findings are counted per `rule | file | match` against a baseline that may only shrink (ADR 0010
  * decision 6; YZ chose the ratchet for the gate on 2026-12-16). A new file has no baseline, so a new
  * component must start from a recipe and read its motion from the source.
@@ -158,6 +164,61 @@ export function effectLiterals(css) {
       line: lineAt(text, match.index),
     })
   }
+  return found
+}
+
+/** A typeface no preference changes, so a weight written for it stays right. */
+const FIXED_FAMILY = /--font-family-(mono|serif)\b/
+const NUMERIC_WEIGHT = /(?<![\w-])font-weight\s*:\s*(\d+|bold)\b/g
+
+/**
+ * Font weights a stylesheet writes as a number, except beside a fixed typeface in the same rule.
+ * @returns {{ rule: string, match: string, line: number }[]}
+ */
+export function weightLiterals(css) {
+  const text = stripCssComments(css)
+  const found = []
+  for (const match of text.matchAll(NUMERIC_WEIGHT)) {
+    const open = Math.max(text.lastIndexOf('{', match.index), text.lastIndexOf('}', match.index))
+    const rest = text.slice(match.index).search(/[{}]/)
+    const rule = text.slice(open + 1, rest === -1 ? undefined : match.index + rest)
+    // A descriptor of the font file, not a style.
+    if (/@font-face\s*$/.test(text.slice(0, Math.max(open, 0)))) continue
+    if (
+      /font-family\s*:[^;]*/.test(rule) &&
+      FIXED_FAMILY.test(/font-family\s*:[^;]*/.exec(rule)[0])
+    )
+      continue
+    found.push({
+      rule: 'weight-literal',
+      match: `font-weight: ${match[1]}`,
+      line: lineAt(text, match.index),
+    })
+  }
+  return found
+}
+
+/**
+ * Font weights a recipe writes as a number, by the part that takes them.
+ * @returns {{ rule: string, match: string, line: number }[]}
+ */
+export function recipeWeightLiterals(source) {
+  const found = []
+  const visit = (node, part) => {
+    if (Array.isArray(node)) return node.forEach(item => visit(item, part))
+    if (node === null || typeof node !== 'object') return
+    const owner = typeof node.part === 'string' ? node.part : part
+    const weight = node['font-weight']
+    const literal = typeof weight === 'number' || weight?.keyword === 'bold'
+    if (literal && !FIXED_FAMILY.test(JSON.stringify(node['font-family'] ?? '')))
+      found.push({
+        rule: 'weight-literal',
+        match: `${owner} font-weight: ${weight.keyword ?? weight}`,
+        line: 1,
+      })
+    for (const value of Object.values(node)) visit(value, owner)
+  }
+  visit(JSON.parse(source), 'recipe')
   return found
 }
 

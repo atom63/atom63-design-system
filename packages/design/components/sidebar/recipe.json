@@ -485,7 +485,9 @@
         "color": {
           "var": "--a63-text-secondary"
         },
-        "font-weight": 500,
+        "font-weight": {
+          "var": "--font-weight-medium"
+        },
         "font-size": {
           "var": "--a63-control-font-size-xs"
         }
@@ -1080,7 +1082,9 @@
         "color": {
           "var": "--sidebar-fg"
         },
-        "font-weight": 500,
+        "font-weight": {
+          "var": "--font-weight-medium"
+        },
         "font-size": {
           "var": "--a63-control-font-size-xs"
         }

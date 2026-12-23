@@ -17,7 +17,8 @@
     "--a63-trigger-focus-ring-width": ["3px","3px","4px","4px","3px","3px","2px","2px","3px","3px"],
     "--a63-trigger-hover-background": null,
     "--a63-trigger-open-background": null,
-    "--a63-trigger-open-shadow": "0px 0px 0px 0px oklch(0 0 none / 0)"
+    "--a63-trigger-open-shadow": "0px 0px 0px 0px oklch(0 0 none / 0)",
+    "--font-weight-semibold": "600"
   },
   "base": "rest",
   "cells": {

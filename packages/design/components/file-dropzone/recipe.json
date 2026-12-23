@@ -89,7 +89,9 @@
         "font-size": {
           "var": "--a63-control-font-size-md"
         },
-        "font-weight": 600,
+        "font-weight": {
+          "var": "--font-weight-semibold"
+        },
         "line-height": {
           "var": "--typography-sm-line-height"
         }

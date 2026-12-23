@@ -146,7 +146,7 @@
 
 /* The title: the body step at medium weight. */
 .a63-WidgetStateFeedback-title {
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
 }
 
 /* Compact: the title at a 1.25 line height. */

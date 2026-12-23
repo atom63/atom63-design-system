@@ -127,7 +127,7 @@
   box-shadow: 0 0 0 2px var(--a63-surface-page);
   color: var(--a63-action-primary-foreground);
   font-size: var(--typography-2xs-font-size);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
 }
 
 /* Hover: full contrast. */

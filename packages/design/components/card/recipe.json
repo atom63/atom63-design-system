@@ -701,7 +701,9 @@
         "font-size": {
           "var": "--typography-xl-font-size"
         },
-        "font-weight": 700,
+        "font-weight": {
+          "var": "--font-weight-bold"
+        },
         "line-height": 1.2
       }
     },

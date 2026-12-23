@@ -334,7 +334,7 @@
 
 /* The title: the xl type step at semibold, in the primary text. */
 .a63-Drawer-title {
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   font-size: var(--typography-xl-font-size);
   line-height: var(--typography-xl-line-height);
   color: var(--a63-text-primary);
