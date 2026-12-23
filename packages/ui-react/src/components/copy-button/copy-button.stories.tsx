@@ -21,7 +21,8 @@ const meta = {
     Story => (
       <>
         <Story />
-        <Toaster />
+        {/* Named apart from the docs site's own Toaster, which shares its page. */}
+        <Toaster containerAriaLabel="Example notifications" />
       </>
     ),
   ],
