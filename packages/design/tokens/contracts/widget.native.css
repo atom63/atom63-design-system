@@ -18,7 +18,8 @@
   --a63-weather-backdrop: none;
 }
 
-[data-widget-kind='weather'],
+/* The weather face needs a condition: without a tone (no data, an error) the tile keeps the plain widget face. */
+[data-widget-kind='weather'][data-weather-tone],
 [data-widget-kind='location'][data-weather-tone] {
   --a63-widget-backdrop: var(--a63-weather-backdrop);
 }

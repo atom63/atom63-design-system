@@ -148,7 +148,7 @@
   }
 
   /* source: packages/design/tokens/contracts/widget.resolver.json#/sets/04-data-widget-kind-weather-data-widget-kind-locati */
-  [data-widget-kind='weather'],
+  [data-widget-kind='weather'][data-weather-tone],
   [data-widget-kind='location'][data-weather-tone] {
     --a63-widget-background-color: var(--a63-weather-background-color);
     --a63-widget-background-image: var(
