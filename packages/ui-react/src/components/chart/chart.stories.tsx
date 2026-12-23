@@ -243,7 +243,7 @@ export const Phone: Story = {
   decorators: [
     Story => (
       <UIProvider input="touch">
-        <div style={{ width: 343 }}>
+        <div style={{ maxWidth: '100%', width: 343 }}>
           <Story />
         </div>
       </UIProvider>

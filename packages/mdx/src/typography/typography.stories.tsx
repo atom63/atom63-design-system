@@ -411,7 +411,15 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Headings: Story = { render: () => <HeadingsShowcase /> }
+/** The gutter holds a wrapped code chip: Chromium lets the padding it redraws on each line
+ *  (`box-decoration-break: clone`) hang up to 4px past the end of the line. */
+export const Headings: Story = {
+  render: () => (
+    <div style={{ paddingInline: 'var(--a63-space-1)' }}>
+      <HeadingsShowcase />
+    </div>
+  ),
+}
 export const Lists: Story = { render: () => <ListShowcase /> }
 export const Blockquotes: Story = { render: () => <BlockquoteShowcase /> }
 export const CodeBlocks: Story = {

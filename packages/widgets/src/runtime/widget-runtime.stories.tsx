@@ -49,7 +49,14 @@ function Listening({ size }: { size: WidgetSize }) {
 function HostedShellDemo() {
   const [size, setSize] = useState<WidgetSize>('medium')
   return (
-    <div style={{ display: 'grid', gap: 'var(--a63-space-4)', justifyItems: 'center' }}>
+    <div
+      style={{
+        display: 'grid',
+        gap: 'var(--a63-space-4)',
+        gridTemplateColumns: 'minmax(0, 1fr)',
+        justifyItems: 'center',
+      }}
+    >
       <div style={{ display: 'flex', gap: 'var(--a63-space-2)' }}>
         {(['small', 'medium', 'large'] as const).map(value => (
           <Button
@@ -64,7 +71,7 @@ function HostedShellDemo() {
           </Button>
         ))}
       </div>
-      <div style={{ blockSize: 384 }}>
+      <div style={{ blockSize: 384, maxInlineSize: '100%' }}>
         <WidgetFrame>
           <WidgetTile size={size}>
             <Listening size={size} />

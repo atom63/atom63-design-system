@@ -203,6 +203,7 @@ export const PersistentSheet: Story = {
         color: 'var(--a63-text-secondary)',
         height: 420,
         padding: 16,
+        maxWidth: '100%',
         width: 360,
       }}
     >

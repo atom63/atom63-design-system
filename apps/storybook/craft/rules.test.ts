@@ -26,6 +26,7 @@ const driver: CraftDriver = {
   tab: () => userEvent.tab(),
   click: element => userEvent.click(element, POINTER),
   resize: (width, height) => page.viewport(width, height),
+  restore: (width, height) => page.viewport(width, height),
 }
 
 function mount(html: string, css = '') {
@@ -289,5 +290,32 @@ describe('horizontal-overflow', () => {
         '<div style="overflow-x: auto"><pre style="width: 1200px">long code</pre></div>'
     )
     expect(checkHorizontalOverflow(document)).toEqual([])
+  })
+
+  const overflowing = async () => {
+    const { innerWidth } = window
+    const found = await runCraftChecks(document, driver)
+    expect(window.innerWidth).toBe(innerWidth)
+    return found.filter(v => v.rule === 'horizontal-overflow').map(v => [v.element, v.detail])
+  }
+
+  it('catches a box that fits a 390px phone but not the 320px of WCAG reflow', async () => {
+    mount('<div style="width: 360px">Fixed box</div>')
+    expect(await overflowing()).toEqual([['div "Fixed box"', 'spans 0–360px in a 320px viewport']])
+  })
+
+  it('catches a layout that overflows at 390px and has switched by 320px', async () => {
+    mount(
+      '<div class="probe">Switching box</div>',
+      '.probe { width: 420px } @media (width < 24rem) { .probe { width: auto } }'
+    )
+    expect(await overflowing()).toEqual([
+      ['div "Switching box"', 'spans 0–420px in a 390px viewport'],
+    ])
+  })
+
+  it('reports a box that overflows at both widths once', async () => {
+    mount('<div style="width: 900px">Wide box</div>')
+    expect(await overflowing()).toHaveLength(1)
   })
 })

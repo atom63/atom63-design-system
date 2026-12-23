@@ -6,8 +6,8 @@
  * - `target-size`: a pointer target is at least 24 × 24 CSS px (WCAG 2.5.8).
  * - `focus-visible`: an element reached with Tab shows a focus indicator, and a
  *   pointer press on a button does not.
- * - `horizontal-overflow`: resized to a phone-width viewport, the story does
- *   not make the page scroll sideways.
+ * - `horizontal-overflow`: resized to a phone's width and to the 320px of WCAG
+ *   1.4.10 (Reflow), the story does not make the page scroll sideways.
  * - `one-boundary` and `nested-outline`: a surface draws one edge, and an
  *   outlined surface does not sit directly inside another (./boundaries.ts).
  * - `nested-radius`: a surface is no rounder than the rounded container it sits
@@ -52,6 +52,8 @@ export interface CraftDriver {
   click(element: Element): Promise<void>
   /** Resizes the viewport and waits for the story to lay out again. */
   resize(width: number, height: number): Promise<void>
+  /** Puts the viewport back for the next story. Nothing is measured after it, so it need not wait. */
+  restore(width: number, height: number): Promise<void>
 }
 
 /**
@@ -85,8 +87,21 @@ export const LIMITS = {
   targets: 400,
 } as const
 
-/** The viewport `horizontal-overflow` checks at: an iPhone 13 to 16, in CSS px. */
+/** A phone's viewport: an iPhone 13 to 16, in CSS px. */
 export const PHONE_VIEWPORT = { width: 390, height: 844 } as const
+
+/**
+ * The narrowest width content must reflow to without scrolling sideways (WCAG
+ * 1.4.10): 320 CSS px, a 1280px window zoomed to 400%, or the smallest iPhone.
+ */
+export const REFLOW_VIEWPORT = { width: 320, height: 844 } as const
+
+/**
+ * The viewports `horizontal-overflow` checks at. Both, because a layout that
+ * switches between them (a container query at 24rem) can overflow at the wider
+ * one only.
+ */
+export const OVERFLOW_VIEWPORTS = [PHONE_VIEWPORT, REFLOW_VIEWPORT] as const
 
 /** The minimum target size of WCAG 2.5.8, in CSS px. */
 export const MIN_TARGET = 24
@@ -623,8 +638,8 @@ function clippedByAncestor(element: Element): boolean {
 }
 
 /**
- * The page must not scroll sideways at phone width (`PHONE_VIEWPORT`; the
- * caller resizes the viewport first). Content wider than its column, such
+ * The page must not scroll sideways at a phone's width (`OVERFLOW_VIEWPORTS`;
+ * the caller resizes the viewport first). Content wider than its column, such
  * as a grid with no column template around a large image, or a fixed-width
  * row, widens the page and lets the reader drag the layout sideways. Reports
  * the outermost element that reaches past the viewport, where the fix belongs;
@@ -679,17 +694,23 @@ export async function runCraftChecks(
   }
   if (enabled('target-size')) violations.push(...checkTargetSize(document.body))
   if (enabled('focus-visible')) violations.push(...(await checkFocusVisible(document, driver)))
-  if (enabled('horizontal-overflow')) {
-    const view = document.defaultView ?? window
-    const { innerWidth, innerHeight } = view
-    await driver.resize(PHONE_VIEWPORT.width, PHONE_VIEWPORT.height)
-    violations.push(...checkHorizontalOverflow(document))
-    await driver.resize(innerWidth, innerHeight)
-  }
   if (enabled('one-boundary') || enabled('nested-outline')) {
     violations.push(...checkBoundaries(document.body).filter(found => enabled(found.rule)))
   }
   if (enabled('nested-radius')) violations.push(...checkNestedRadius(document.body))
   if (options.view && enabled('accent-cues')) violations.push(...checkAccentCues(document.body))
+  // Last, so that no rule waits for the story to lay out at its own width again.
+  if (enabled('horizontal-overflow')) {
+    const view = document.defaultView ?? window
+    const { innerWidth, innerHeight } = view
+    const seen = new Set<string>()
+    for (const { width, height } of OVERFLOW_VIEWPORTS) {
+      await driver.resize(width, height)
+      const found = checkHorizontalOverflow(document).filter(({ element }) => !seen.has(element))
+      for (const { element } of found) seen.add(element)
+      violations.push(...found)
+    }
+    await driver.restore(innerWidth, innerHeight)
+  }
   return violations
 }

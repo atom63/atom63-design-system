@@ -71,7 +71,7 @@ export const Playground: StoryObj<Meta<ItemPlaygroundArgs>> = {
 
 export const Variants: Story = {
   render: () => (
-    <div style={{ display: 'grid', gap: 12, width: 360 }}>
+    <div style={{ display: 'grid', gap: 12, maxWidth: '100%', width: 360 }}>
       {(['default', 'outline', 'muted'] as const).map(variant => (
         <Item key={variant} variant={variant}>
           <ItemContent>
@@ -87,7 +87,7 @@ export const Variants: Story = {
 /* A grouped list with separators; sizes tighten the row density. */
 export const Group: Story = {
   render: () => (
-    <div style={{ width: 360 }}>
+    <div style={{ maxWidth: '100%', width: 360 }}>
       <ItemGroup>
         <Item size="sm" variant="outline">
           <ItemContent>
@@ -108,7 +108,7 @@ export const Group: Story = {
 /* A clickable row via the render prop (renders an <a>, gets a muted hover). */
 export const AsLink: Story = {
   render: () => (
-    <div style={{ width: 360 }}>
+    <div style={{ maxWidth: '100%', width: 360 }}>
       <Item
         render={
           <a href="#item-link">
@@ -128,7 +128,7 @@ export const AsLink: Story = {
    a picked row that is not a link. Both take the selected surface. */
 export const SelectedAndCurrent: Story = {
   render: () => (
-    <ItemGroup style={{ width: 360 }}>
+    <ItemGroup style={{ maxWidth: '100%', width: 360 }}>
       {['Inbox', 'My issues', 'Projects'].map(label => (
         <Item
           key={label}
@@ -246,7 +246,9 @@ export const UnreadAndMeta: Story = {
    in bold and a chevron (the web side of iOS AtomValueRow). */
 export const InsetGroup: Story = {
   render: () => (
-    <div style={{ background: 'var(--a63-surface-page)', padding: 16, width: 360 }}>
+    <div
+      style={{ background: 'var(--a63-surface-page)', padding: 16, maxWidth: '100%', width: 360 }}
+    >
       <ItemGroup variant="inset">
         {[
           ['Units of measure', 'Imperial'],
@@ -281,7 +283,7 @@ export const InsetGroupSection: Story = {
   render: () => (
     <section
       aria-labelledby="item-section-notifications"
-      style={{ background: 'var(--a63-surface-page)', padding: 16, width: 360 }}
+      style={{ background: 'var(--a63-surface-page)', padding: 16, maxWidth: '100%', width: 360 }}
     >
       {/* eslint-disable-next-line jsx-a11y/heading-has-content -- ItemGroupLabel passes its children into the h2 */}
       <ItemGroupLabel id="item-section-notifications" render={<h2 />}>
@@ -378,7 +380,7 @@ export const InsetGroupMuted: Story = {
 /* Every size tightens the row density (md · sm · xs). */
 export const Sizes: Story = {
   render: () => (
-    <div style={{ display: 'grid', gap: 12, width: 360 }}>
+    <div style={{ display: 'grid', gap: 12, maxWidth: '100%', width: 360 }}>
       {(['md', 'sm', 'xs'] as const).map(size => (
         <Item key={size} size={size} variant="outline">
           <ItemMedia variant="icon">
@@ -498,7 +500,7 @@ function EndpointItem({ label }: { label: string }) {
 
 function LinkRows({ disabled }: { disabled?: string }) {
   return (
-    <ItemGroup style={{ width: 360 }}>
+    <ItemGroup style={{ maxWidth: '100%', width: 360 }}>
       {['Profile', 'Billing', 'Security'].map(label => (
         <Item
           key={label}
@@ -571,7 +573,7 @@ export const Touch: Story = {
     <div style={{ display: 'grid', gap: 16 }}>
       {(['web', 'ios'] as const).map(designLanguage => (
         <UIProvider key={designLanguage} designLanguage={designLanguage} input="touch">
-          <ItemGroup style={{ width: 360 }}>
+          <ItemGroup style={{ maxWidth: '100%', width: 360 }}>
             {['Inbox', 'Drafts'].map(label => (
               <Item key={label} render={<a href={`#${label}`}>{label}</a>} size="xs" />
             ))}
@@ -648,7 +650,7 @@ export const LongContent: Story = {
 /** Under dir="rtl" media sits at the inline start (right) and actions at the end (left). */
 export const RightToLeft: Story = {
   render: () => (
-    <div dir="rtl" lang="ar" style={{ width: 360 }}>
+    <div dir="rtl" lang="ar" style={{ maxWidth: '100%', width: 360 }}>
       <ItemGroup>
         <Item variant="outline">
           <ItemMedia variant="icon">
@@ -670,7 +672,7 @@ export const RightToLeft: Story = {
 /** Forced colors drop the selected fill; selected and current rows draw a Highlight border. */
 export const ForcedColors: Story = {
   render: () => (
-    <ItemGroup style={{ width: 360 }}>
+    <ItemGroup style={{ maxWidth: '100%', width: 360 }}>
       <Item
         render={
           <a aria-current="page" href="#current">

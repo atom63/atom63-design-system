@@ -90,7 +90,7 @@ export const RightToLeft: Story = {
 export const Phone: Story = {
   render: () => (
     <UIProvider input="touch">
-      <div style={{ display: 'grid', gap: 16, width: 390 }}>
+      <div style={{ display: 'grid', gap: 16, maxWidth: '100%', width: 390 }}>
         {(['panel', 'page'] as const).map(size => (
           <div
             data-phone-size={size}

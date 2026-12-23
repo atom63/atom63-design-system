@@ -17,6 +17,8 @@
   display: flex;
   justify-content: center;
   width: 100%;
+  /* In a flex row the list scrolls instead of holding the row open. */
+  min-width: 0;
   margin-inline: auto;
 }
 
@@ -31,6 +33,9 @@
     calc((var(--a63-control-min-target) - var(--a63-control-min-size)) / 2)
   );
 
+  /* Holds the visually hidden labels: an absolute box with no positioned scroller around it
+     escapes the clip and lets the page scroll sideways. */
+  position: relative;
   display: flex;
   flex-direction: row;
   align-items: center;

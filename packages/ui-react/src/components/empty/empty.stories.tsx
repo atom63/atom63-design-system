@@ -269,7 +269,9 @@ export const LongContent: Story = {
 export const Phone: Story = {
   render: () => (
     <UIProvider input="touch">
-      <div style={{ background: 'var(--a63-surface-page)', padding: 16, width: 390 }}>
+      <div
+        style={{ background: 'var(--a63-surface-page)', padding: 16, maxWidth: '100%', width: 390 }}
+      >
         <Empty>
           <EmptyHeader>
             <EmptyMedia variant="icon">

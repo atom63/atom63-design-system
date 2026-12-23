@@ -42,6 +42,7 @@ const driver: CraftDriver = {
       .viewport(width, height)
       .then(nextFrame)
       .then(() => settle()),
+  restore: (width, height) => page.viewport(width, height),
 }
 
 /**

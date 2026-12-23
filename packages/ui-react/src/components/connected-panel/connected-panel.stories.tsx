@@ -138,9 +138,9 @@ export const ButtonGroupTrigger: Story = {
 
 export const Aligns: Story = {
   render: () => (
-    <div style={{ display: 'grid', gap: 24 }}>
+    <div style={{ display: 'grid', gap: 24, gridTemplateColumns: 'minmax(0, 1fr)' }}>
       {connectedPanelAligns.map(align => (
-        <div key={align} style={{ display: 'grid', gap: 8 }}>
+        <div key={align} style={{ display: 'grid', gap: 8, gridTemplateColumns: 'minmax(0, 1fr)' }}>
           <span style={{ fontSize: 12, color: 'var(--a63-text-secondary)' }}>align={align}</span>
           <Demo align={align} />
         </div>

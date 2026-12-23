@@ -400,7 +400,7 @@ export const Endpoints: Story = {
 
 export const ContractMetadata: Story = {
   render: () => (
-    <pre style={{ fontSize: 12, margin: 0, whiteSpace: 'pre-wrap' }}>
+    <pre style={{ fontSize: 12, margin: 0, overflowWrap: 'anywhere', whiteSpace: 'pre-wrap' }}>
       {JSON.stringify(selectContract, null, 2)}
     </pre>
   ),
