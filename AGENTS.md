@@ -17,7 +17,6 @@ version for coding agents.
 | `packages/agent` | `@atom63/agent`: the headless agent (chat) runtime and its React hooks, with no UI |
 | `packages/widgets` | `@atom63/widgets`: the widget foundation (units and scale, the widget card and surface, the loading, empty and error states, and the hosted shell) |
 | `packages/cli` | `@atom63/cli`: the `atom63` CLI and MCP server that answer questions about the system |
-| `packages/demo-recorder` | `@atom63/demo-recorder`: scripted UI demo videos for any web project (Playwright, fake cursor, one camera move, ffmpeg), its SOP and Claude skill |
 | `apps/docs`, `apps/storybook` | Docs site, Storybook with render/axe/visual tests |
 | `scripts/design-system` | Audits, guardrails and the `ds:new` scaffold |
 
@@ -31,6 +30,9 @@ version for coding agents.
   panes see none of it, so DS facts live in these files, not in memory. A new decision of YZ's goes into
   `DECISIONS.md` in a small docs pull request of its own (it is a user-approved file), not inside a feature
   pull request.
+- **Two record-only docs changes merge on green CI without asking YZ again:** lines in `DECISIONS.md` that only
+  quote an answer YZ already gave, and lines in `roadmap-next.md` that only record a result or a status. A decision
+  that adds interpretation or extends the answer, and any change to goals, order or scope, still goes to YZ first.
 - **Every piece of work ends with a record in `docs/runs/`**, a lead run or not (a project thread, a single
   session): `docs/runs/<date>-<slug>.md` with the outcome (pull requests), YZ's decisions in his words, what broke
   and the gotchas worth keeping, and what is still open, in the shape of the existing records. It goes in with the
@@ -103,7 +105,7 @@ version for coding agents.
   then build it from this system's tokens and components, and add new finds there, not here.
 - **Changesets:** a change to a published package (`@atom63/design`, `@atom63/styles`, `@atom63/ui-foundation`,
   `@atom63/ui-react`, `@atom63/mdx`, `@atom63/inform`, `@atom63/agent`, `@atom63/widgets`,
-  `@atom63/cli`, `@atom63/create`, `@atom63/eslint-plugin`, `@atom63/demo-recorder`; the list is `scripts/design-system/published-packages.mjs`) needs
+  `@atom63/cli`, `@atom63/create`, `@atom63/eslint-plugin`; the list is `scripts/design-system/published-packages.mjs`) needs
   `pnpm changeset`; tooling-only changes need `pnpm changeset --empty`.
 - **Releases need YZ's approval.** Merging the "Version Packages" pull request publishes to npm
   (beta tag). Do not merge it, run `pnpm release`, or dispatch the publish workflow without YZ's

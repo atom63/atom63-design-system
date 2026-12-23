@@ -4,6 +4,61 @@ The kit's source is its own repository. A repo that uses it keeps a copy in
 `docs/harness/` and updates it with `git subtree pull` (README, "Getting and updating the kit"). `VERSION` holds the
 number below.
 
+## 4.35 (2026-12-23)
+
+- `skill/ui-review/`, on trial: before the user sees a visible change, a fresh Sonnet subagent scores its screenshots
+  against the design system's craft rubric, blind to the code and the conversation. One round a pull request, a second
+  only after a fix. `bin/ui-review` writes the prompt, checks the answer and prints the record for the pull request's
+  body; `report` counts catches, false alarms, misses and tokens. Tests in `tests/ui-review.test.mjs`. The keep-or-remove rule is in README
+  §6, "UI review (on trial)". It replaces the lead's unspecified image-only critic (`skill/lead/` §4 step 6).
+- After updating, copy `skill/ui-review` like the lead skill, and its `agent.md` to `.claude/agents/ui-reviewer.md`
+  (SETUP step 6).
+
+## 4.33 (2026-12-23)
+
+- Who merges, in one place (`skill/lead/` §4 step 7). The lead's own records (a run record, a roadmap outcome line,
+  the user's answer copied to the decision log) merge without a card. An always-ask list holds whatever
+  `HARNESS_ACT_THEN_REPORT` says: production, publishing, spending, unrecoverable deletes, permissions, and a
+  product or design direction the brief didn't set.
+- `run-doctor` reports a `HARNESS_USER_FILES` that holds `docs/runs/`: it made every run record wait for the user.
+  Name `docs/runs/_common.md` (the pane rules) instead. Test in `tests/run-doctor-kit.test.sh`.
+- After updating, a repo with `docs/runs/` in `HARNESS_USER_FILES` must change that line, or `run-doctor` fails.
+
+## 4.32 (2026-12-22)
+
+- Kickoff: the lead picks the items from the user's request, says the split and starts, instead of waiting for it to be
+  agreed. Before a pane starts, only design direction, product scope and names users see go to the user; the lead
+  settles internal names, the approach and the order, and logs them. Merge and pick cards are unchanged.
+- `HARNESS_MODEL` defaults to `claude-opus-5-6`. A repo that sets its own value in `.harness.conf` keeps it.
+
+## 4.31 (2026-12-22)
+
+- `preview/serve.mjs`: `PREVIEW_HOME` (a URL) redirects the index page to a page of your own that shows the same list, for
+  a machine with several local sites in one design. Unset, nothing changes, and `/index` always shows the built-in page.
+
+## 4.30 (2026-12-22)
+
+- `preview/serve.mjs`: the index names each preview by branch, with the repo, the app and the time in the reader's own
+  time zone, and follows light or dark. `/hub.json` on the index port gives the same list as JSON
+  (`{"recent": [{title, note, port, time}]}`), for a page that gathers several local sites. Test in
+  `tests/preview.test.mjs`.
+
+## 4.29 (2026-12-22)
+
+- `preview/serve.mjs`: `PREVIEW_REDIRECTS` (`<prefix>=<url>`, space-separated) sends a file the build doesn't hold
+  under one of those prefixes to the bucket with a 302, as the hosting platform's rewrites do in production. Found on
+  atom63-vite's first preview, whose portfolio images live in R2 and showed as broken. Preview README "Media", plist
+  template, test in `tests/preview.test.mjs`.
+
+## 4.28 (2026-12-21)
+
+- `preview/` (optional, Node): branch previews on your own machine instead of the hosting platform. A self-hosted
+  runner builds each pushed branch, `publish.mjs` puts the build in a slot, `serve.mjs` serves each slot on its own
+  loopback port, and `tailscale serve` exposes the ports to the tailnet only. The pull request gets one comment with
+  the links; deleting the branch frees its slots. `workflow.yml` is the Actions template (push and delete events, so a
+  fork's code never runs on the machine), `README.md` the setup. Made after Vercel preview and per-merge builds of the
+  atom63 projects reached 12,100 build CPU minutes in 20 days. Tests: `tests/preview.test.mjs`.
+
 ## 4.27 (2026-12-20)
 
 - `bin/run-agreement` (Node): how often the user's answer to an inbox card was the lead's draft, by kind of card

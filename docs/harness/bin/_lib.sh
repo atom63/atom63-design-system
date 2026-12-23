@@ -17,7 +17,7 @@ if [ -n "$_main" ] && [ -f "$_main/.harness.conf" ]; then
   . "$HARNESS_REPO_CONF"
 fi
 : "${HARNESS_WORKTREES:=.claude/worktrees}" "${HARNESS_RUNS:=.runs}" "${HARNESS_MAIN:=main}"
-: "${HARNESS_MODEL:=claude-opus-5-5}" "${HARNESS_USER_FILES:=}" "${HARNESS_DECISIONS:=}" "${HARNESS_ROADMAP:=}"
+: "${HARNESS_MODEL:=claude-opus-5-6}" "${HARNESS_USER_FILES:=}" "${HARNESS_DECISIONS:=}" "${HARNESS_ROADMAP:=}"
 : "${HARNESS_CANVAS_DIR:=}"
 : "${HARNESS_ACT_THEN_REPORT:=}"
 

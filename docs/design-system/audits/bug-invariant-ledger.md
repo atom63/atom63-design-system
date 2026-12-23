@@ -103,5 +103,3 @@ Classes with no general check yet:
   Playground does not render (Card `labelTone`) and an axis the renderer does
   not stamp (Chart `type`) are rendered and checked by axe and for overflow,
   but whether the value arrives is not checked.
-- demo-recorder's ffmpeg and camera fixes (#710, #712, #734, #772) have no test; a rendered
-  video's length and zoom against its script would hold them.

@@ -1,6 +1,8 @@
 import {
   Button,
   Input,
+  Kbd,
+  KbdGroup,
   Select,
   SelectItem,
   SelectPopup,
@@ -164,6 +166,90 @@ export const AnyControl: Story = {
 }
 
 export const AnyControlPhone: Story = { render: () => <AnyControlDemo />, globals: phoneGlobals }
+
+const spacingKey = [
+  { className: 'size-2 rounded-full bg-category-orange', label: 'Margin' },
+  { className: 'size-2 rounded-full bg-category-amber', label: 'Border' },
+  { className: 'size-2 rounded-full bg-category-green', label: 'Padding' },
+  { className: 'size-2 rounded-full bg-category-blue', label: 'Content' },
+]
+
+const shortcut = (key: string) => (
+  <KbdGroup aria-hidden>
+    {['⌘', '⇧', key].map(cap => (
+      <Kbd key={cap} size="sm">
+        {cap}
+      </Kbd>
+    ))}
+  </KbdGroup>
+)
+
+/*
+ * A 384px settings panel on a wide screen. Each group holds one kind of thing, each
+ * row is one setting with one line of help, a divider marks where a row ends, and the
+ * color key gets a row of its own under the setting it explains.
+ */
+export const Panel: Story = {
+  render: () => (
+    <div className="border-border gap-section p-inset flex w-96 max-w-full flex-col rounded-xl border">
+      <h2 className="text-foreground text-base font-semibold">Debug</h2>
+      <SettingsSection compact title="Whole page">
+        <SettingsSwitchRow
+          checked
+          description="Boxes, actions, text and media"
+          label="Elements"
+          labelAside={shortcut('D')}
+          onCheckedChange={() => undefined}
+        />
+        <SettingsSwitchRow
+          checked={false}
+          description="Grid columns and flex containers"
+          label="Layout"
+          onCheckedChange={() => undefined}
+        />
+      </SettingsSection>
+      <SettingsSection compact title="On hover">
+        <SettingsSwitchRow
+          checked={false}
+          description="Margin, padding and gap in px"
+          label="Spacing"
+          labelAside={shortcut('X')}
+          onCheckedChange={() => undefined}
+        />
+        <ul className="gap-x-group gap-y-tight text-muted-foreground flex flex-wrap p-4 text-xs">
+          {spacingKey.map(({ className, label }) => (
+            <li className="gap-tight flex items-center" key={label}>
+              <span aria-hidden className={className} />
+              {label}
+            </li>
+          ))}
+        </ul>
+      </SettingsSection>
+    </div>
+  ),
+  play: ({ canvasElement }) => {
+    const toggle = canvasElement.querySelector('[role="switch"]')
+    const name = document.getElementById(toggle?.getAttribute('aria-labelledby') ?? '')
+    if (name?.textContent !== 'Elements')
+      throw new Error('The shortcut keys leaked into the switch name')
+  },
+}
+
+/* The page layout in a column as narrow as a phone stacks, however wide the screen is. */
+export const NarrowColumn: Story = {
+  render: () => (
+    <div className="w-96 max-w-full">
+      <Demo />
+    </div>
+  ),
+  play: ({ canvasElement }) => {
+    const heading = canvasElement.querySelector('h2')
+    const card = canvasElement.querySelector('[data-slot="card"]')
+    if (!heading || !card) throw new Error('Expected a heading and a card')
+    if (card.getBoundingClientRect().top < heading.getBoundingClientRect().bottom)
+      throw new Error('In a narrow column the rows should sit under the heading, not beside it')
+  },
+}
 
 /* Many rows, a long label and a long description, and the save states. */
 export const ManyRows: Story = {

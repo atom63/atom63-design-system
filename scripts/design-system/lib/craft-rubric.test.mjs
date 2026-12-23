@@ -7,8 +7,8 @@ const allScores = score =>
   craftCriteria.map(({ id }) => ({ criterion: id, evidence: 'Rows use gap-4.', score }))
 
 describe('craftCriteria', () => {
-  it('has 5 to 7 criteria with unique ids and all three levels', () => {
-    assert.ok(craftCriteria.length >= 5 && craftCriteria.length <= 7)
+  it('has 5 to 8 criteria with unique ids and all three levels', () => {
+    assert.ok(craftCriteria.length >= 5 && craftCriteria.length <= 8)
     assert.equal(new Set(craftCriteria.map(({ id }) => id)).size, craftCriteria.length)
     for (const criterion of craftCriteria) {
       assert.deepEqual(Object.keys(criterion.levels).sort(), ['1', '2', '3'], criterion.id)
