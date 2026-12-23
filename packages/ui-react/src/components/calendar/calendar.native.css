@@ -32,6 +32,12 @@
 
 .a63-Calendar-month {
   width: 100%;
+  /* A squeezed month takes a whole number of pixels per column: with a fraction, one
+     column's dates round to a different line than the rest. */
+  max-width: round(down, 100%, 7px);
+}
+.a63-Calendar[data-week-numbers] .a63-Calendar-month {
+  max-width: round(down, 100%, 8px);
 }
 
 .a63-Calendar-month-caption {
