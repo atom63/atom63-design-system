@@ -19,8 +19,7 @@
     "@atom63/widgets",
     "@atom63/cli",
     "@atom63/create",
-    "@atom63/eslint-plugin",
-    "@atom63/demo-recorder"
+    "@atom63/eslint-plugin"
   ],
   "packages": [
     {
@@ -143,13 +142,6 @@
       "dir": "packages/eslint-plugin",
       "peerDependencies": { "eslint": ">=9", "typescript": ">=5" },
       "dependencies": {}
-    },
-    {
-      "name": "@atom63/demo-recorder",
-      "version": "0.1.0-beta.8",
-      "dir": "packages/demo-recorder",
-      "peerDependencies": { "playwright": ">=1.45.0" },
-      "dependencies": { "tsx": "^4.21.0" }
     }
   ],
   "workspacePeerDependencies": {
