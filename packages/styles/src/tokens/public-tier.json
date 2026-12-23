@@ -940,6 +940,14 @@
           "description": "Text and icons on the zinc subtle fill; holds AA contrast on it.",
           "readOnly": true
         },
+        "--a63-paper": {
+          "description": "The sheet of an object drawn as physical paper: a printed page, a resume preview, a sticky note (`bg-paper`). White in every theme and mode. Tint it by mixing a category hue into it. A panel or page of the product is a surface, not paper.",
+          "readOnly": true
+        },
+        "--a63-paper-foreground": {
+          "description": "The ink on a paper sheet (`text-paper-foreground`). Black in every theme and mode, so it belongs on --a63-paper only.",
+          "readOnly": true
+        },
         "--a63-on-category-foreground": {
           "description": "The glyph or label on a solid category fill: an app-icon plate, a category badge in the full hue (`text-on-category-foreground`). White in every theme and mode. It holds 3:1 only where the fill is deep enough; mix a light hue toward --a63-media-stage (80% hue, 20% stage holds 3:1 for every hue) instead of switching to a dark glyph.",
           "readOnly": true
