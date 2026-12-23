@@ -5,7 +5,7 @@
   "axes": ["variant", "size"],
   "rules": [
     {
-      "description": "The default look: the high-emphasis neutral solid at md, with no hairline.",
+      "description": "The default look: the high-emphasis neutral solid at md, with no hairline. A theme can give badges their own fill, label and depth (--a63-badge-background, -label, -shadow); unset, they follow the neutral action and the marker shadow.",
       "when": {},
       "slots": {
         "height": {
@@ -18,10 +18,16 @@
           "var": "--a63-control-font-size-xs"
         },
         "bg": {
-          "var": "--a63-action-neutral"
+          "var": "--a63-badge-background",
+          "fallback": {
+            "var": "--a63-action-neutral"
+          }
         },
         "fg": {
-          "var": "--a63-action-neutral-foreground"
+          "var": "--a63-badge-label",
+          "fallback": {
+            "var": "--a63-action-neutral-foreground"
+          }
         },
         "border": {
           "keyword": "transparent"
@@ -47,7 +53,10 @@
           "ref": "badge.bg"
         },
         "box-shadow": {
-          "var": "--a63-marker-shadow"
+          "var": "--a63-badge-shadow",
+          "fallback": {
+            "var": "--a63-marker-shadow"
+          }
         },
         "color": {
           "ref": "badge.fg"
@@ -124,10 +133,16 @@
       },
       "slots": {
         "bg": {
-          "var": "--a63-action-primary"
+          "var": "--a63-badge-primary-background",
+          "fallback": {
+            "var": "--a63-action-primary"
+          }
         },
         "fg": {
-          "var": "--a63-action-primary-foreground"
+          "var": "--a63-badge-primary-label",
+          "fallback": {
+            "var": "--a63-action-primary-foreground"
+          }
         }
       }
     },
@@ -231,10 +246,16 @@
       },
       "slots": {
         "bg": {
-          "var": "--a63-action-destructive"
+          "var": "--a63-badge-destructive-background",
+          "fallback": {
+            "var": "--a63-action-destructive"
+          }
         },
         "fg": {
-          "var": "--a63-action-destructive-foreground"
+          "var": "--a63-badge-destructive-label",
+          "fallback": {
+            "var": "--a63-action-destructive-foreground"
+          }
         }
       }
     },

@@ -50,10 +50,13 @@
     "--a63-avatar-radius",
     "--a63-badge-amber-accent",
     "--a63-badge-amber-foreground",
+    "--a63-badge-background",
     "--a63-badge-blue-accent",
     "--a63-badge-blue-foreground",
     "--a63-badge-cyan-accent",
     "--a63-badge-cyan-foreground",
+    "--a63-badge-destructive-background",
+    "--a63-badge-destructive-label",
     "--a63-badge-emerald-accent",
     "--a63-badge-emerald-foreground",
     "--a63-badge-error-foreground",
@@ -64,6 +67,7 @@
     "--a63-badge-indigo-accent",
     "--a63-badge-indigo-foreground",
     "--a63-badge-info-foreground",
+    "--a63-badge-label",
     "--a63-badge-lime-accent",
     "--a63-badge-lime-foreground",
     "--a63-badge-neutral-accent",
@@ -72,12 +76,15 @@
     "--a63-badge-orange-foreground",
     "--a63-badge-pink-accent",
     "--a63-badge-pink-foreground",
+    "--a63-badge-primary-background",
+    "--a63-badge-primary-label",
     "--a63-badge-purple-accent",
     "--a63-badge-purple-foreground",
     "--a63-badge-red-accent",
     "--a63-badge-red-foreground",
     "--a63-badge-rose-accent",
     "--a63-badge-rose-foreground",
+    "--a63-badge-shadow",
     "--a63-badge-sky-accent",
     "--a63-badge-sky-foreground",
     "--a63-badge-success-foreground",
@@ -1761,6 +1768,9 @@
     "--a63-badge-amber-foreground": {
       "tier": "internal"
     },
+    "--a63-badge-background": {
+      "tier": "internal"
+    },
     "--a63-badge-blue-accent": {
       "tier": "internal"
     },
@@ -1771,6 +1781,12 @@
       "tier": "internal"
     },
     "--a63-badge-cyan-foreground": {
+      "tier": "internal"
+    },
+    "--a63-badge-destructive-background": {
+      "tier": "internal"
+    },
+    "--a63-badge-destructive-label": {
       "tier": "internal"
     },
     "--a63-badge-emerald-accent": {
@@ -1803,6 +1819,9 @@
     "--a63-badge-info-foreground": {
       "tier": "internal"
     },
+    "--a63-badge-label": {
+      "tier": "internal"
+    },
     "--a63-badge-lime-accent": {
       "tier": "internal"
     },
@@ -1827,6 +1846,12 @@
     "--a63-badge-pink-foreground": {
       "tier": "internal"
     },
+    "--a63-badge-primary-background": {
+      "tier": "internal"
+    },
+    "--a63-badge-primary-label": {
+      "tier": "internal"
+    },
     "--a63-badge-purple-accent": {
       "tier": "internal"
     },
@@ -1843,6 +1868,9 @@
       "tier": "internal"
     },
     "--a63-badge-rose-foreground": {
+      "tier": "internal"
+    },
+    "--a63-badge-shadow": {
       "tier": "internal"
     },
     "--a63-badge-sky-accent": {

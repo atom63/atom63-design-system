@@ -3518,6 +3518,24 @@
                   "$description": "Aqua labels are dark on light gel."
                 }
               }
+            },
+            "badge": {
+              "shadow": {
+                "$type": "shadow",
+                "$value": [],
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "shadow": {
+                      "x": 0,
+                      "y": 0,
+                      "color": {
+                        "hex": "#0000"
+                      }
+                    }
+                  }
+                },
+                "$description": "A badge is flat: Mac OS X kept its gel for what can be pressed and drew status as plain text. `0 0 #0000` rather than `none`, so it can sit in a shadow list."
+              }
             }
           }
         }
@@ -4338,6 +4356,81 @@
                       }
                     }
                   }
+                }
+              }
+            },
+            "badge": {
+              "background": {
+                "$type": "color",
+                "$value": "{surface.light.5}",
+                "$description": "A pale fill with a dark label, so a badge never reads as a button."
+              },
+              "label": {
+                "$type": "color",
+                "$value": "{surface.light.12}"
+              },
+              "primary": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{a63.brand.500}",
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "mix": {
+                        "space": "oklab",
+                        "stops": [
+                          {
+                            "color": {
+                              "ref": "a63.brand.500"
+                            },
+                            "weight": {
+                              "dim": [20, "%"]
+                            }
+                          },
+                          {
+                            "color": {
+                              "ref": "surface.light.1"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                "label": {
+                  "$type": "color",
+                  "$value": "{a63.brand.900}"
+                }
+              },
+              "destructive": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{color.danger.500}",
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "mix": {
+                        "space": "oklab",
+                        "stops": [
+                          {
+                            "color": {
+                              "ref": "color.danger.500"
+                            },
+                            "weight": {
+                              "dim": [20, "%"]
+                            }
+                          },
+                          {
+                            "color": {
+                              "ref": "surface.light.1"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                "label": {
+                  "$type": "color",
+                  "$value": "{color.danger.900}"
                 }
               }
             }
@@ -5693,6 +5786,80 @@
                       }
                     }
                   }
+                }
+              }
+            },
+            "badge": {
+              "background": {
+                "$type": "color",
+                "$value": "{surface.dark.6}"
+              },
+              "label": {
+                "$type": "color",
+                "$value": "{surface.dark.12}"
+              },
+              "primary": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{a63.brand.500}",
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "mix": {
+                        "space": "oklab",
+                        "stops": [
+                          {
+                            "color": {
+                              "ref": "a63.brand.500"
+                            },
+                            "weight": {
+                              "dim": [34, "%"]
+                            }
+                          },
+                          {
+                            "color": {
+                              "ref": "surface.dark.3"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                "label": {
+                  "$type": "color",
+                  "$value": "{a63.brand.100}"
+                }
+              },
+              "destructive": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{color.danger.500}",
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "mix": {
+                        "space": "oklab",
+                        "stops": [
+                          {
+                            "color": {
+                              "ref": "color.danger.500"
+                            },
+                            "weight": {
+                              "dim": [34, "%"]
+                            }
+                          },
+                          {
+                            "color": {
+                              "ref": "surface.dark.3"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                "label": {
+                  "$type": "color",
+                  "$value": "{color.danger.100}"
                 }
               }
             }

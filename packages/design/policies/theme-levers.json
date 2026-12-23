@@ -47,7 +47,7 @@
         "-color$",
         "-opacity$",
         "muted-blend$",
-        "^--a63-(surface|text|toggle|selection|action)-"
+        "^--a63-(surface|text|toggle|selection|action|badge)-"
       ]
     }
   ]
