@@ -18,7 +18,8 @@ decisions and outcomes go (`HARNESS_DECISIONS`, `HARNESS_ROADMAP`). Below, `main
 **The inbox.** Everything you need from the user is a card in `.runs/inbox.md` (format: `templates/inbox.md`;
 create it with `lead: $HC_TERMINAL_ID` at kickoff, and update that line when a new session takes over). Each card
 carries a **draft**: the answer you recommend, written as the user would send it, so the usual reply is one press
-of Send in the Herdr app's Inbox panel (`bin/run-herdr-ui`). Put what they need to judge in `detail:` (facts,
+of Send in the Herdr app's Inbox panel (`bin/run-herdr-ui`). Every card has a draft, a report too: a finding that
+needs nothing from the user is a line in chat, not a card (`run-doctor` flags a waiting card with no draft). Put what they need to judge in `detail:` (facts,
 paths to open) and the pictures in `images:` (the before / after shots, the options), not in chat; in chat say one line ("l4 in the inbox: land website-nav?"). A message
 `User: [<id>] …` is the user answering that card: log it in `RUN.md`, act on it, then set `status: done` with a
 `log:` line saying what you did. When acting takes a while (a land, a run), first set `status: sent` with
@@ -51,7 +52,8 @@ card a Copy reply button; the user pastes `[<id>] <reply>` into your terminal, w
    starting.
 2. Before recommending items, check `HARNESS_ROADMAP`'s In Progress against `git log --since=<its date>`: an item
    already merged is stale, so update the roadmap first, then recommend.
-3. Agree the items with the user: two or three, independent, each an hour or more. Fewer or smaller: don't use
+3. Pick two or three independent items, each an hour or more, from what the user asked for. Tell them the split in a
+   line or two and start; wait only when it changes the scope they gave. Fewer or smaller: don't use
    panes, unless the user asks for a small test run of the harness itself (a first run after setup).
 4. `.runs/<date>-<slug>/RUN.md` from `templates/RUN.md`. One section per pane.
 5. **Open the code for each item** and fix its owned paths from what you find, not from the plan. Name exact files
@@ -61,9 +63,10 @@ card a Copy reply button; the user pastes `[<id>] <reply>` into your terminal, w
    renames a token also reaches every generated list and baseline that names tokens (token catalogs, lint rule
    data, agent indexes, snapshot or nested-scope baselines): find them before the brief (`git grep -l` an existing
    token's name outside its source) and list them too, so the pane regenerates them instead of stopping.
-6. A decision a pane needs before it can start (taste, naming, scope): ask now, as an inbox card. Visual: render
-   the options and open them for the user (the card's `detail:` names the folder); never describe a look in words
-   only.
+6. A decision a pane needs before it can start (design direction, product scope, a name users see): ask now, as an
+   inbox card. Settle the rest yourself (internal names, the approach, the order) and log it in `RUN.md`. Visual:
+   render the options and open them for the user (the card's `detail:` names the folder); never describe a look in
+   words only.
 7. Record each decision at once in `HARNESS_DECISIONS` / `HARNESS_ROADMAP` (ask where, if they're empty), on a
    short docs branch, merged now.
 8. A shared contract several panes need: its own small branch, merged before they start.
@@ -131,13 +134,18 @@ For the next `READY <sha>` in the queue:
    file, not the transcript. Rerun the command of every
    P1 and P2 before sending it to the pane; drop what doesn't reproduce. Findings go back to the pane; re-review as `templates/review.md` says.
 6. A visual change that matters: an image-only critic subagent on the after shots.
-7. Who merges: you, only when the full check passes, no rendered output changed, and no file under
-   `HARNESS_USER_FILES` changed (`git diff --name-only main...<sha>`; empty setting: ask the user once and offer to
+7. Who merges: you, only when the full check passes, no rendered output changed (or `merge` is in
+   `HARNESS_ACT_THEN_REPORT`: below), and no file under `HARNESS_USER_FILES` changed (`git diff --name-only main...<sha>`; empty setting: ask the user once and offer to
    fill it in). Otherwise the user: put it under "For you" in `RUN.md` and an inbox card
    ("Land <pane>?", draft "Land <pane> at <sha>.") that asks them three
    questions, with the images opened where they look (a Finder folder): does it do what was asked; is each
    visible change one they like; are the new rules and names ones they agree with. Tell them correctness is
    covered, so they needn't read the diff. Report in the format of README §5 ("How to report to the user").
+   **Act, then report** (`merge` in `HARNESS_ACT_THEN_REPORT`): a rendered change with no `HARNESS_USER_FILES`
+   lands without the card first; then a card "Landed <pane>: keep or revert?", draft "Keep.", the before / after
+   images under `images:`. An answer other than keep: revert it on a branch of its own at once. The same for
+   `pick` in kickoff step 6: build your recommended option, render every option, card "Picked <x>: keep or switch?",
+   draft "Keep <x>.".
 8. Merge: check that the head is still the SHA and the pane is idle (any new commit or user steer clears `READY`). Then copy `TASK.md` to `evidence/<pane>/`,
    `hc kill <pane>`, and `docs/harness/bin/run-land <pane> <sha>` (it checks the SHA and runs the full check in the
    worktree first). Then commit the outcome (roadmap line, decisions, Open questions it found) on main, once for
@@ -167,13 +175,22 @@ For the next `READY <sha>` in the queue:
 
 When every pane is merged or parked, in this order:
 
-1. **Reflect.** For each correction the user gave during the run and each trap a pane hit (the lead log and the
+1. **Agreement.** `node docs/harness/bin/run-agreement` (this repo's inbox; a folder of repos for all of them):
+   the share of answers that were the draft, by kind of card. Put the table in the record. Read every card it lists
+   as added or different: each is a correction for step 2. A kind at 90% or more over at least 10 answered cards,
+   not yet in `HARNESS_ACT_THEN_REPORT`, that also holds up blind (the user saw the draft, so the share is
+   anchored: backtest the kind with atom63/harness `decision-shadow-run` on `HARNESS_DECISIONS`): propose moving it
+   there (an inbox card with both numbers; the user's answer goes to `HARNESS_DECISIONS` in their words, then into `.harness.conf`). A kind that is in it and fell under 90%
+   (keep cards answered "revert" or "switch"): propose taking it out.
+2. **Reflect.** For each correction the user gave during the run and each trap a pane hit (the lead log and the
    panes' Handoffs list them), propose the highest fix that works: a check or test, then a skill edit, then the
    repo's taste doc with the user's OK, prose last. Show them as Accept / Reject / Later (one inbox card each, the draft your
    pick); apply only what the user accepts. If what keeps growing is the rule docs themselves, suggest `/no-prose` instead (installed from
    `docs/harness/skill/no-prose`).
-2. **Record.** Write `docs/runs/<run>.md` (`RUN.md` minus live state, plus what broke, what it cost, what changed),
+3. **Record.** Write `docs/runs/<run>.md` (`RUN.md` minus live state, plus what broke, what it cost, what changed),
    record outcomes and decisions. Where the run proved the kit wrong, write the change as a patch for
    the kit's own repository (a local edit to `docs/harness/` conflicts with the next subtree pull) and say so.
-3. **Merge** the record and the accepted fixes on a short docs branch, then tell the user, in the README §5 format,
+   With `HARNESS_CANVAS_DIR` set, run `docs/harness/bin/run-canvas docs/runs/<run>.md "$HARNESS_CANVAS_DIR"`: a
+   board of the record for the user to switch back in by. It lives outside the repo; name its path in the close message.
+4. **Merge** the record and the accepted fixes on a short docs branch, then tell the user, in the README §5 format,
    what landed, what's parked, and what changed in the harness.

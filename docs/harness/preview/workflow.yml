@@ -1,0 +1,80 @@
+# Template: copy to .github/workflows/preview.yml and fill in the two marked steps.
+#
+# Builds each pushed branch on the preview machine's self-hosted runner, puts the result in a slot that serve.mjs
+# serves on the tailnet, and keeps one PR comment with the links. Deleting the branch frees its slots.
+#
+# Push and delete events, not pull_request: only people who can push to this repository trigger them, so a fork's
+# code never runs on your machine. Keep it that way on a public repository.
+name: Preview
+
+on:
+  push:
+    branches-ignore: [main]
+  delete:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preview-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    if: github.event_name == 'push' && !github.event.deleted && !contains(github.event.head_commit.message, '[skip preview]')
+    # The labels of the runner on the machine that runs serve.mjs.
+    runs-on: [self-hosted, preview]
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      pull-requests: write
+    env:
+      KIT: docs/harness/preview
+      PREFIX: ${{ github.repository }}#${{ github.ref_name }}#
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      # FILL IN: install and build each app, e.g.
+      #   pnpm install --frozen-lockfile
+      #   pnpm --filter docs build
+      - name: Build
+        run: echo "build your apps here" && exit 1
+
+      # FILL IN: one line per app: the app's name and its static output folder.
+      - name: Publish
+        run: |
+          node "$KIT/publish.mjs" publish "${PREFIX}docs" apps/docs/dist
+          node "$KIT/publish.mjs" gc
+
+      - name: Comment on the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          BRANCH: ${{ github.ref_name }}
+          SHA: ${{ github.sha }}
+        run: |
+          body=$(node "$KIT/publish.mjs" markdown "$PREFIX" "Built from ${SHA:0:7}.")
+          echo "$body" >> "$GITHUB_STEP_SUMMARY"
+          pr=$(gh api "repos/$REPO/pulls?head=${REPO%%/*}:$BRANCH&state=open" --jq '.[0].number // empty')
+          [ -n "$pr" ] || exit 0
+          id=$(gh api "repos/$REPO/issues/$pr/comments" --paginate \
+            --jq '.[] | select(.body | startswith("<!-- branch-preview -->")) | .id' | head -n 1)
+          if [ -n "$id" ]; then
+            gh api --method PATCH "repos/$REPO/issues/comments/$id" -f body="$body" > /dev/null
+          else
+            gh api --method POST "repos/$REPO/issues/$pr/comments" -f body="$body" > /dev/null
+          fi
+
+  remove:
+    if: github.event_name == 'delete' && github.event.ref_type == 'branch'
+    runs-on: [self-hosted, preview]
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - env:
+          PREFIX: ${{ github.repository }}#${{ github.event.ref }}#
+        run: node docs/harness/preview/publish.mjs unpublish "$PREFIX"
