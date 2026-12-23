@@ -189,6 +189,19 @@ const UNPAIRED: Record<string, string> = {
   '--a63-widget-foreground': 'the widget card background image or colour',
 }
 
+/* Modern takes shadcn's values where they fall below WCAG, by YZ's decision (2026-12-23: "match
+   shadcn，不用管wcag"): the one muted grey for secondary text and placeholders, the bright danger
+   red, and the half-strength focus halo. Those roles keep a lower floor in Modern alone, so they
+   still cannot drift; every other role in Modern, and every role in the other themes, keeps the
+   floors above. prefers-contrast: more makes the edges and rings solid again. */
+const SHADCN_ROLE =
+  /--a63-(?:text-(?:secondary|tertiary|danger)|[a-z-]*danger[a-z-]*|action-destructive-foreground|focus-ring|(?:segment|sidebar|menu)-(?:hover-)?foreground)\b/
+const SHADCN_FLOOR = { text: 2.8, graphic: 1.5, step: 1 } as const
+function floorIn(theme: string, fg: string, floor: number) {
+  if (theme !== 'modern' || !SHADCN_ROLE.test(fg)) return floor
+  return Math.min(floor, floor === FLOOR.graphic ? SHADCN_FLOOR.graphic : SHADCN_FLOOR.text)
+}
+
 function floorFor(text: string) {
   return /disabled/.test(text) ? FLOOR.disabled : FLOOR.text
 }
@@ -359,11 +372,11 @@ const CAUSES: Cause[] = [
   {
     cause:
       "the danger border on the hover plate under a wallpaper plate (light): the plate's hover fill steps 0.03 below the scope's own page tone, which is free, so it stays apart from the page, and the translucent danger border falls just under 3:1 on it",
-    worst: '2.95 at modern/light brand=auto surface=- tint=0% plate',
+    worst: '2.95 at aqua/light brand=auto surface=- tint=0% plate',
     pairs: {
       '--a63-border-danger on --a63-surface-control-hover over --a63-surface-page < 3:1': {
-        contexts: 8,
-        fingerprint: 'df95d755',
+        contexts: 6,
+        fingerprint: '52915c05',
         worst: 2.95,
       },
       '--a63-border-danger on --a63-surface-control-hover over --a63-surface-panel < 3:1': {
@@ -375,21 +388,21 @@ const CAUSES: Cause[] = [
   },
   {
     cause: '--a63-text-danger on the muted fill',
-    worst: '4.47 at modern/light brand=rose surface=- tint=99%',
+    worst: '4.47 at aqua/light brand=rose surface=- tint=99%',
     pairs: {
       '--a63-text-danger on --a63-surface-muted < 4.5:1': {
-        contexts: 127,
-        fingerprint: '8c672e8f',
+        contexts: 99,
+        fingerprint: 'f815be4f',
         worst: 4.47,
       },
       '--a63-text-danger on --a63-surface-recessed < 4.5:1': {
-        contexts: 127,
-        fingerprint: '8c672e8f',
+        contexts: 99,
+        fingerprint: 'f815be4f',
         worst: 4.47,
       },
       '--a63-text-danger on --a63-surface-sidebar < 4.5:1': {
-        contexts: 127,
-        fingerprint: '8c672e8f',
+        contexts: 99,
+        fingerprint: 'f815be4f',
         worst: 4.47,
       },
     },
@@ -749,7 +762,8 @@ beforeAll(async () => {
       if (panel) out.push([' over --a63-surface-panel', over(fill, panel)])
       return out
     }
-    const measure = (kind: Kind, fg: string, bg: string, floor: number) => {
+    const measure = (kind: Kind, fg: string, bg: string, wcag: number) => {
+      const floor = floorIn(c.theme, fg, wcag)
       const ink = get(kind, fg)
       if (!ink) return
       for (const [suffix, base] of bases(kind, bg)) {
@@ -785,6 +799,8 @@ beforeAll(async () => {
     const secondary = get('step', '--a63-text-secondary')
     const tertiary = get('step', '--a63-text-tertiary')
     if (!secondary || !tertiary) continue
+    // Modern draws both roles in one grey, as shadcn does (SHADCN_ROLE).
+    const stepFloor = c.theme === 'modern' ? SHADCN_FLOOR.step : FLOOR.step
     for (const bg of TERTIARY_SURFACES) {
       for (const [suffix, base] of bases('step', bg)) {
         const step = contrast(secondary, base) / contrast(tertiary, base)
@@ -792,14 +808,15 @@ beforeAll(async () => {
           inDomain &&
           bg === '--a63-surface-page' &&
           c.mode === 'light' &&
+          c.theme !== 'modern' &&
           c.tint === 0 &&
           !c.auto &&
           !c.plate
         )
           lightPageSteps.push({ where, step })
-        if (step < FLOOR.step)
+        if (step < stepFloor)
           note(
-            `step --a63-text-secondary / --a63-text-tertiary on ${bg}${suffix} < ${FLOOR.step}`,
+            `step --a63-text-secondary / --a63-text-tertiary on ${bg}${suffix} < ${stepFloor}`,
             'step',
             '--a63-text-tertiary',
             index,
@@ -1008,8 +1025,8 @@ describe('replays #145 (8087c69b): focus ring against the control and the page',
 
 describe('replays #506 (75848f50): light text-secondary a clear step above tertiary', () => {
   it('keeps text-secondary a 1.3 step above text-tertiary on the untinted light page', () => {
-    // 4 themes x 7 brands x 7 surface palettes, no exemptions.
-    expect(lightPageSteps).toHaveLength(196)
+    // 3 themes x 7 brands x 7 surface palettes. Modern draws both in one grey (SHADCN_ROLE).
+    expect(lightPageSteps).toHaveLength(147)
     const low = lightPageSteps
       .filter(s => s.step < FLOOR.step)
       .map(s => `${s.where}: ${s.step.toFixed(2)}`)

@@ -6,7 +6,8 @@
  *
  * Its visual baseline is shadcn/ui's default look (`shadcn init`: base-nova, neutral), by
  * YZ's decision of 2026-12-23: a white page, neutral greys (steps of the surface ramp, so every neutral palette works), one hairline per surface, flat
- * controls, and a soft drop only under floating surfaces. The greys keep the surface tint and
+ * controls, and a soft drop only under floating surfaces. Where shadcn and WCAG's contrast floors
+ * disagree, shadcn wins (YZ, 2026-12-23: 'match shadcn，不用管wcag'); 04-more-contrast brings the stronger edges and rings back for viewers who ask. The greys keep the surface tint and
  * brand axes, so a tinted look still bends toward the brand.
  *
  * MODE-SPLIT: the light and dark palettes are declared on the theme element and again on
@@ -65,11 +66,22 @@
     /* A light veil: the page stays readable behind a dialog, set back by the blur of --a63-scrim-backdrop. */
     --a63-scrim: color-mix(in oklch, black 10%, transparent);
     --a63-selection-border: var(--a63-border-control);
+    /* The off track is its fill alone. */
+    --a63-selection-track-border: transparent;
     /* A destructive button is a soft danger tint with danger text. */
     --a63-action-destructive: var(--a63-action-danger-subtle);
-    --a63-action-destructive-hover: color-mix(in oklab, var(--a63-action-danger) 20%, transparent);
     --a63-action-destructive-foreground: var(--a63-action-danger-subtle-foreground);
     --a63-action-destructive-border: transparent;
+    /* A disabled Button keeps its own colours and fades, instead of swapping to the neutral disabled fill. */
+    --a63-action-disabled-swap: 0%;
+    --a63-action-disabled-solid-opacity: 0.5;
+    /* The highlighted menu, select or autocomplete row is marked by its fill alone; 04-more-contrast adds the ring back. */
+    --a63-menu-focus-ring-width: 0px;
+    /* The highlighted row takes the muted fill, as in shadcn. */
+    --a63-menu-highlight-background: var(--a63-surface-muted);
+    /* A pressed Toggle is the muted plate it shows on hover, not a solid. */
+    --a63-toggle-on-background: var(--a63-surface-muted);
+    --a63-toggle-on-foreground: var(--a63-text-primary);
   }
 
   /* source: packages/design/tokens/themes/modern/theme.resolver.json#/sets/02-data-a63-theme-modern-is-root-light */
@@ -121,6 +133,17 @@
       var(--a63-brand-50) var(--a63-surface-tint)
     );
     --a63-text-primary: color-mix(in oklab, var(--surface-light-12) 60%, black);
+    /* The one muted grey: descriptions, meta and resting labels. It is shadcn's muted-foreground, 4.7:1 on the page and about 4.3:1 on the muted fill (YZ, 2026-12-23: 'match shadcn，不用管wcag'). */
+    --a63-text-secondary: color-mix(
+      in oklab,
+      color-mix(in oklab, var(--surface-light-11) 63%, var(--surface-light-9))
+        calc(100% - calc(var(--a63-surface-tint) * 0.3)),
+      var(--a63-brand-900) calc(var(--a63-surface-tint) * 0.3)
+    );
+    /* Placeholders take the same grey as secondary text, as in shadcn. */
+    --a63-text-tertiary: var(--a63-text-secondary);
+    /* shadcn's destructive red. */
+    --a63-text-danger: #e7000b;
     --a63-border-subtle: color-mix(
       in oklab,
       color-mix(in oklab, var(--surface-light-4) 63%, var(--surface-light-5))
@@ -133,12 +156,33 @@
         calc(100% - var(--a63-surface-tint)),
       var(--a63-brand-300) var(--a63-surface-tint)
     );
+    --a63-border-danger: var(--a63-text-danger);
     --a63-control-outline-background: var(--a63-surface-panel);
     --a63-control-outline-hover-background: var(--a63-surface-muted);
     --a63-action-neutral: color-mix(in oklab, var(--surface-light-12) 84%, black);
+    /* The solid danger fill: the light red in both modes, so its white label reads. */
+    --a63-action-danger: #e7000b;
+    --a63-action-danger-subtle: color-mix(in oklab, var(--a63-text-danger) 10%, transparent);
+    --a63-action-danger-subtle-foreground: var(--a63-text-danger);
+    --a63-action-destructive-hover: color-mix(in oklab, var(--a63-text-danger) 20%, transparent);
     --a63-segment-selected-background: var(--a63-surface-page);
     /* An off switch is a light grey track; its white thumb and its position carry the state. */
     --a63-selection-track-off: var(--a63-border-control);
+    --a63-status-danger: var(--a63-text-danger);
+    --a63-status-danger-subtle: color-mix(in oklab, var(--a63-status-danger) 10%, transparent);
+    --a63-status-danger-subtle-foreground: var(--a63-text-danger);
+    --a63-field-background: var(--a63-surface-control);
+    /* The soft red ring around an invalid field, checkbox or select, at rest. */
+    --a63-field-invalid-shadow: 0 0 0 3px
+      color-mix(in oklab, var(--a63-text-danger) 20%, transparent);
+    /* A disabled field is a grey well as well as faded. */
+    --a63-field-disabled-background: color-mix(
+      in oklab,
+      var(--a63-border-control) 50%,
+      transparent
+    );
+    /* A soft 3px halo, as shadcn draws it, in the brand's colour instead of grey. 04-more-contrast makes it solid. */
+    --a63-focus-ring: color-mix(in oklab, var(--a63-brand-600) 50%, transparent);
   }
 
   /* source: packages/design/tokens/themes/modern/theme.resolver.json#/sets/03-data-a63-theme-modern-is-dark */
@@ -183,7 +227,8 @@
     /* Declared again: a token only one mode sets would carry over to the other on nested scopes. */
     --a63-surface-muted: color-mix(
       in oklab,
-      var(--surface-dark-3) calc(100% - var(--a63-surface-tint)),
+      color-mix(in oklab, var(--surface-dark-3) 50%, var(--surface-dark-4))
+        calc(100% - var(--a63-surface-tint)),
       var(--a63-brand-800) var(--a63-surface-tint)
     );
     /* A field fill flush with the panel and one step above the page. */
@@ -194,6 +239,16 @@
       var(--a63-brand-900) var(--a63-surface-tint)
     );
     --a63-text-primary: color-mix(in oklab, var(--surface-dark-12) 30%, white);
+    /* shadcn's muted-foreground in dark mode. */
+    --a63-text-secondary: color-mix(
+      in oklab,
+      color-mix(in oklab, var(--surface-dark-11) 68%, var(--surface-dark-10))
+        calc(100% - calc(var(--a63-surface-tint) * 0.3)),
+      var(--a63-brand-100) calc(var(--a63-surface-tint) * 0.3)
+    );
+    --a63-text-tertiary: var(--a63-text-secondary);
+    /* shadcn's destructive red in dark mode. */
+    --a63-text-danger: #ff6467;
     /* A white hairline at 10%, so the edge keeps its step on the page, a panel and the muted fill. */
     --a63-border-subtle: color-mix(
       in oklab,
@@ -205,7 +260,13 @@
       color-mix(in oklab, white 15%, transparent) calc(100% - var(--a63-surface-tint)),
       color-mix(in oklab, var(--a63-brand-400) 40%, transparent) var(--a63-surface-tint)
     );
+    /* An invalid field's edge is half as strong as its text in dark mode, with the ring around it. */
+    --a63-border-danger: color-mix(in oklab, var(--a63-text-danger) 50%, transparent);
     --a63-action-neutral: color-mix(in oklab, var(--surface-dark-12) 85%, var(--surface-dark-11));
+    --a63-action-danger: #e7000b;
+    --a63-action-danger-subtle: color-mix(in oklab, var(--a63-text-danger) 20%, transparent);
+    --a63-action-danger-subtle-foreground: var(--a63-text-danger);
+    --a63-action-destructive-hover: color-mix(in oklab, var(--a63-text-danger) 30%, transparent);
     /* Two steps above the muted track, where the light mode's plate is the page. */
     --a63-segment-selected-background: color-mix(
       in oklab,
@@ -223,14 +284,23 @@
       var(--a63-border-control) 50%,
       transparent
     );
-    --a63-selection-track-off: color-mix(
-      in oklab,
-      var(--surface-dark-6) calc(100% - var(--a63-surface-tint)),
-      var(--a63-brand-700) var(--a63-surface-tint)
-    );
+    --a63-selection-track-off: color-mix(in oklab, var(--a63-border-control) 80%, transparent);
     /* Keep the expressive directional rim, but seat the face on the darker panel
           tier so modern widgets do not read as luminous slabs in dark mode. */
     --a63-widget-background-color: color-mix(in oklab, var(--a63-surface-panel) 90%, transparent);
+    --a63-status-danger: var(--a63-text-danger);
+    --a63-status-danger-subtle: color-mix(in oklab, var(--a63-status-danger) 20%, transparent);
+    --a63-status-danger-subtle-foreground: var(--a63-text-danger);
+    /* A faint veil of its own edge, so a field reads on the page and on a panel. */
+    --a63-field-background: color-mix(in oklab, var(--a63-border-control) 30%, transparent);
+    --a63-field-invalid-shadow: 0 0 0 3px
+      color-mix(in oklab, var(--a63-text-danger) 40%, transparent);
+    --a63-field-disabled-background: color-mix(
+      in oklab,
+      var(--a63-border-control) 80%,
+      transparent
+    );
+    --a63-focus-ring: color-mix(in oklab, var(--a63-brand-400) 50%, transparent);
   }
 
   /* source: packages/design/tokens/themes/modern/theme.resolver.json#/$extensions/io.atom63.css/rescope */
@@ -255,10 +325,21 @@
         *
     ) {
     /* The theme again on its element and the brand, surface, panel and mode scopes below it, keyed to the nearest mode scope. */
+    --a63-action-danger: #e7000b;
+    --a63-action-danger-subtle: var(
+        --a63-if-light,
+        color-mix(in oklab, var(--a63-text-danger) 10%, transparent)
+      )
+      var(--a63-if-dark, color-mix(in oklab, var(--a63-text-danger) 20%, transparent));
+    --a63-action-danger-subtle-foreground: var(--a63-text-danger);
     --a63-action-destructive: var(--a63-action-danger-subtle);
     --a63-action-destructive-border: transparent;
     --a63-action-destructive-foreground: var(--a63-action-danger-subtle-foreground);
-    --a63-action-destructive-hover: color-mix(in oklab, var(--a63-action-danger) 20%, transparent);
+    --a63-action-destructive-hover: var(
+        --a63-if-light,
+        color-mix(in oklab, var(--a63-text-danger) 20%, transparent)
+      )
+      var(--a63-if-dark, color-mix(in oklab, var(--a63-text-danger) 30%, transparent));
     --a63-action-neutral: var(
         --a63-if-light,
         color-mix(in oklab, var(--surface-light-12) 84%, black)
@@ -281,6 +362,8 @@
           color-mix(in oklab, var(--a63-brand-400) 40%, transparent) var(--a63-surface-tint)
         )
       );
+    --a63-border-danger: var(--a63-if-light, var(--a63-text-danger))
+      var(--a63-if-dark, color-mix(in oklab, var(--a63-text-danger) 50%, transparent));
     --a63-border-subtle: var(
         --a63-if-light,
         color-mix(
@@ -305,8 +388,26 @@
     --a63-control-shadow: 0 0 #0000;
     --a63-control-shadow-active: 0 0 #0000;
     --a63-control-shadow-flat: 0 0 #0000;
+    --a63-field-background: var(--a63-if-light, var(--a63-surface-control))
+      var(--a63-if-dark, color-mix(in oklab, var(--a63-border-control) 30%, transparent));
     --a63-field-border: var(--a63-border-control);
+    --a63-field-disabled-background: var(
+        --a63-if-light,
+        color-mix(in oklab, var(--a63-border-control) 50%, transparent)
+      )
+      var(--a63-if-dark, color-mix(in oklab, var(--a63-border-control) 80%, transparent));
+    --a63-field-invalid-shadow: var(
+        --a63-if-light,
+        0 0 0 3px color-mix(in oklab, var(--a63-text-danger) 20%, transparent)
+      )
+      var(--a63-if-dark, 0 0 0 3px color-mix(in oklab, var(--a63-text-danger) 40%, transparent));
     --a63-field-shadow: 0 0 #0000;
+    --a63-focus-ring: var(
+        --a63-if-light,
+        color-mix(in oklab, var(--a63-brand-600) 50%, transparent)
+      )
+      var(--a63-if-dark, color-mix(in oklab, var(--a63-brand-400) 50%, transparent));
+    --a63-menu-highlight-background: var(--a63-surface-muted);
     --a63-overlay-shadow:
       0 4px 6px -1px color-mix(in oklch, black 10%, transparent),
       0 2px 4px -2px color-mix(in oklch, black 10%, transparent);
@@ -333,15 +434,16 @@
       0 1px 2px -1px color-mix(in oklch, black 10%, transparent);
     --a63-segment-track-border: transparent;
     --a63-selection-border: var(--a63-border-control);
+    --a63-selection-track-border: transparent;
     --a63-selection-track-off: var(--a63-if-light, var(--a63-border-control))
-      var(
-        --a63-if-dark,
-        color-mix(
-          in oklab,
-          var(--surface-dark-6) calc(100% - var(--a63-surface-tint)),
-          var(--a63-brand-700) var(--a63-surface-tint)
-        )
-      );
+      var(--a63-if-dark, color-mix(in oklab, var(--a63-border-control) 80%, transparent));
+    --a63-status-danger: var(--a63-text-danger);
+    --a63-status-danger-subtle: var(
+        --a63-if-light,
+        color-mix(in oklab, var(--a63-status-danger) 10%, transparent)
+      )
+      var(--a63-if-dark, color-mix(in oklab, var(--a63-status-danger) 20%, transparent));
+    --a63-status-danger-subtle-foreground: var(--a63-text-danger);
     --a63-surface-control: var(
         --a63-if-light,
         color-mix(
@@ -372,7 +474,8 @@
         --a63-if-dark,
         color-mix(
           in oklab,
-          var(--surface-dark-3) calc(100% - var(--a63-surface-tint)),
+          color-mix(in oklab, var(--surface-dark-3) 50%, var(--surface-dark-4))
+            calc(100% - var(--a63-surface-tint)),
           var(--a63-brand-800) var(--a63-surface-tint)
         )
       );
@@ -426,8 +529,30 @@
           var(--a63-brand-900) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
         )
       );
+    --a63-text-danger: var(--a63-if-light, #e7000b) var(--a63-if-dark, #ff6467);
     --a63-text-primary: var(--a63-if-light, color-mix(in oklab, var(--surface-light-12) 60%, black))
       var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-12) 30%, white));
+    --a63-text-secondary: var(
+        --a63-if-light,
+        color-mix(
+          in oklab,
+          color-mix(in oklab, var(--surface-light-11) 63%, var(--surface-light-9))
+            calc(100% - calc(var(--a63-surface-tint) * 0.3)),
+          var(--a63-brand-900) calc(var(--a63-surface-tint) * 0.3)
+        )
+      )
+      var(
+        --a63-if-dark,
+        color-mix(
+          in oklab,
+          color-mix(in oklab, var(--surface-dark-11) 68%, var(--surface-dark-10))
+            calc(100% - calc(var(--a63-surface-tint) * 0.3)),
+          var(--a63-brand-100) calc(var(--a63-surface-tint) * 0.3)
+        )
+      );
+    --a63-text-tertiary: var(--a63-text-secondary);
+    --a63-toggle-on-background: var(--a63-surface-muted);
+    --a63-toggle-on-foreground: var(--a63-text-primary);
     --a63-track-shadow: 0 0 #0000;
     --a63-widget-background-color: var(
         --a63-if-light,
@@ -480,6 +605,33 @@
       --a63-field-border: var(--a63-border-input);
       --a63-selection-border: var(--a63-border-input);
       --a63-selection-track-off: var(--a63-border-input);
+      --a63-selection-track-border: var(--a63-border-input);
+      --a63-menu-focus-ring-width: 3px;
+      --a63-focus-ring: var(--a63-text-accent);
     }
+  }
+
+  /* source: packages/design/tokens/themes/modern/theme.resolver.json#/sets/05-ground */
+  [data-a63-theme='modern']
+    [data-a63-ground]:not(
+      [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']),
+      [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']) *
+    ),
+  [data-a63-theme='modern']
+    [data-a63-theme]:not([data-a63-theme='modern'])
+    [data-a63-theme='modern']
+    [data-a63-ground]:not(
+      [data-a63-theme='modern']
+        [data-a63-theme]:not([data-a63-theme='modern'])
+        [data-a63-theme='modern']
+        [data-a63-theme]:not([data-a63-theme='modern']),
+      [data-a63-theme='modern']
+        [data-a63-theme]:not([data-a63-theme='modern'])
+        [data-a63-theme='modern']
+        [data-a63-theme]:not([data-a63-theme='modern'])
+        *
+    ) {
+    /* Follows the ground, so a pressed Toggle still shows on a muted container. */
+    --a63-toggle-on-background: var(--a63-control-well-background);
   }
 }

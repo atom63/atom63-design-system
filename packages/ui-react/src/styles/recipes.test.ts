@@ -557,6 +557,11 @@ describe('state that survives forced colors', () => {
     )?.[0]
     expect(focus).toContain('outline: var(--a63-control-focus-ring-width) solid')
     expect(focus).toContain('outline-offset: calc(-1 * var(--a63-control-focus-ring-width))')
+    // A theme may set a highlighted row's ring to 0 and let the fill mark the row (Modern); forced colors
+    // drop the fill, so the ring keeps the control width there.
+    expect(readRecipe('menu')).toMatch(
+      /@media \(forced-colors: active\) \{\s*\.a63-Menu-item\[data-highlighted\]:focus-visible,\s*\.a63-Autocomplete-item\[data-highlighted\] \{\s*outline-width: var\(--a63-control-focus-ring-width\);/
+    )
   })
 
   it('fills the active Command result and preserves the search focus cue in forced colors', () => {

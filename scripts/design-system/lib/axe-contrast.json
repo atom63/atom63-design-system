@@ -1,0 +1,20 @@
+{
+  "$comment": "axe's color-contrast check with normal text held at 3:1 instead of WCAG's 4.5:1. Storybook and the docs site render in the Modern theme, whose greys and danger red are shadcn's (YZ, 2026-12-23: 'match shadcn，不用管wcag'). The other themes keep 4.5:1 in packages/styles/src/tokens/contrast-invariants.browser.test.ts. Every other option is axe-core's default.",
+  "checks": [
+    {
+      "id": "color-contrast",
+      "options": {
+        "ignoreUnicode": true,
+        "ignoreLength": false,
+        "ignorePseudo": false,
+        "boldValue": 700,
+        "boldTextPt": 14,
+        "largeTextPt": 18,
+        "contrastRatio": { "normal": { "expected": 3 }, "large": { "expected": 3 } },
+        "pseudoSizeThreshold": 0.25,
+        "shadowOutlineEmMax": 0.2,
+        "textStrokeEmMin": 0.03
+      }
+    }
+  ]
+}

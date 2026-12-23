@@ -381,7 +381,7 @@
   transform: none;
 }
 
-/* A disabled button with a fill or a border swaps to the neutral disabled tokens: a grey fill, a subtle border and muted text, so a disabled primary reads as unavailable rather than as a paler accent. Gloss, highlight and tinted depth go with the fill. Ghost and link have no fill to replace, and overlay and glass sit over media, where theme greys mean nothing, so those fade only the label, by --a63-action-disabled-opacity's 0.56. Loading also disables the button but keeps its own look. Each selector names its variant and state, so it outranks the variant rules below; :where() keeps loading out without adding specificity. */
+/* A disabled button with a fill or a border swaps to the neutral disabled tokens: a grey fill, a subtle border and muted text, so a disabled primary reads as unavailable rather than as a paler accent. A theme can keep the button's own colours and fade it instead: --a63-action-disabled-swap 0% and --a63-action-disabled-solid-opacity, as Modern does. Gloss, highlight and tinted depth go with the fill. Ghost and link have no fill to replace, and overlay and glass sit over media, where theme greys mean nothing, so those fade only the label, by --a63-action-disabled-opacity's 0.56. Loading also disables the button but keeps its own look. Each selector names its variant and state, so it outranks the variant rules below; :where() keeps loading out without adding specificity. */
 .a63-Button[data-variant='default']:disabled:where(:not([data-loading])),
 .a63-Button[data-variant='default'][data-disabled]:where(:not([data-loading])),
 .a63-Button[data-variant='primary']:disabled:where(:not([data-loading])),
@@ -398,9 +398,6 @@
 .a63-Button[data-variant='outline'][data-disabled]:where(:not([data-loading])),
 .a63-Button[data-variant='dashed']:disabled:where(:not([data-loading])),
 .a63-Button[data-variant='dashed'][data-disabled]:where(:not([data-loading])) {
-  --button-background: var(--a63-action-disabled-background);
-  --button-border-color: var(--a63-action-disabled-border);
-  --button-foreground: var(--a63-action-disabled-foreground);
   --button-state-active-background: var(--button-background);
   --button-state-active-border-color: var(--button-border-color);
   --button-gloss: none;
@@ -409,6 +406,22 @@
   --button-shadow-active: var(--button-shadow);
   --button-tint-drop: 0 0 #0000;
   --button-text-shadow: none;
+  background-color: color-mix(
+    in oklab,
+    var(--a63-action-disabled-background) var(--a63-action-disabled-swap),
+    var(--button-background)
+  );
+  border-color: color-mix(
+    in oklab,
+    var(--a63-action-disabled-border) var(--a63-action-disabled-swap),
+    var(--button-border-color)
+  );
+  color: color-mix(
+    in oklab,
+    var(--a63-action-disabled-foreground) var(--a63-action-disabled-swap),
+    var(--button-foreground)
+  );
+  opacity: var(--a63-action-disabled-solid-opacity);
 }
 
 .a63-Button[data-variant='ghost']:disabled:where(:not([data-loading])) .a63-Button-label,
@@ -745,6 +758,7 @@
   /* Same step as `xs`, so the two resolve to an identical floor and stay aligned in a mixed toolbar row. Declared after `--button-height` only to keep the `--button-height: max(` guard in recipes.test.ts matching; custom property order within a rule does not affect resolution. */
   --button-content-lh: var(--typography-xs-line-height);
   --button-icon-size: var(--a63-control-icon-only-size-xs);
+  --button-radius: calc(var(--a63-control-radius) * 0.8);
 }
 
 .a63-Button[data-size='icon-sm'] {
@@ -755,6 +769,7 @@
   );
   --button-content-lh: var(--typography-xs-line-height);
   --button-icon-size: var(--a63-control-icon-only-size-sm);
+  --button-radius: calc(var(--a63-control-radius) * 0.8);
 }
 
 .a63-Button[data-size='icon'] {

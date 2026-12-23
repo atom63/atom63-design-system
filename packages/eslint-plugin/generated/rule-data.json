@@ -26,6 +26,8 @@
     "--a63-action-disabled-border",
     "--a63-action-disabled-foreground",
     "--a63-action-disabled-opacity",
+    "--a63-action-disabled-solid-opacity",
+    "--a63-action-disabled-swap",
     "--a63-action-neutral",
     "--a63-action-neutral-foreground",
     "--a63-action-primary",
@@ -244,6 +246,8 @@
     "--a63-elevation-4",
     "--a63-field-background",
     "--a63-field-border",
+    "--a63-field-disabled-background",
+    "--a63-field-invalid-shadow",
     "--a63-field-shadow",
     "--a63-focus-ring",
     "--a63-font-app",
@@ -278,6 +282,7 @@
     "--a63-media-stage",
     "--a63-media-surface",
     "--a63-menu-disabled-opacity",
+    "--a63-menu-focus-ring-width",
     "--a63-menu-gap",
     "--a63-menu-highlight-background",
     "--a63-menu-highlight-gloss",
@@ -441,6 +446,7 @@
     "--a63-selection-border",
     "--a63-selection-thumb",
     "--a63-selection-thumb-fg",
+    "--a63-selection-track-border",
     "--a63-selection-track-off",
     "--a63-shadow-color",
     "--a63-skeleton-base",
@@ -1682,6 +1688,12 @@
     "--a63-action-disabled-opacity": {
       "tier": "internal"
     },
+    "--a63-action-disabled-solid-opacity": {
+      "tier": "internal"
+    },
+    "--a63-action-disabled-swap": {
+      "tier": "internal"
+    },
     "--a63-action-neutral": {
       "tier": "internal"
     },
@@ -2406,6 +2418,12 @@
     "--a63-field-border": {
       "tier": "internal"
     },
+    "--a63-field-disabled-background": {
+      "tier": "internal"
+    },
+    "--a63-field-invalid-shadow": {
+      "tier": "internal"
+    },
     "--a63-field-shadow": {
       "tier": "public",
       "readOnly": true
@@ -2502,6 +2520,9 @@
       "tier": "public"
     },
     "--a63-menu-disabled-opacity": {
+      "tier": "internal"
+    },
+    "--a63-menu-focus-ring-width": {
       "tier": "internal"
     },
     "--a63-menu-gap": {
@@ -3019,6 +3040,9 @@
       "tier": "internal"
     },
     "--a63-selection-thumb-fg": {
+      "tier": "internal"
+    },
+    "--a63-selection-track-border": {
       "tier": "internal"
     },
     "--a63-selection-track-off": {
@@ -6211,7 +6235,6 @@
     "--color-black-70": "--a63-media-scrim",
     "--color-blue-500": "--a63-category-blue",
     "--color-cyan-500": "--a63-category-cyan",
-    "--color-danger-600": "--a63-action-danger",
     "--color-emerald-500": "--a63-category-emerald",
     "--color-fuchsia-500": "--a63-category-fuchsia",
     "--color-gray-500": "--a63-category-gray",

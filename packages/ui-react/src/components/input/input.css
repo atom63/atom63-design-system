@@ -295,6 +295,15 @@
   --input-font-size: var(--a63-control-font-size-lg);
 }
 
+/* Disabled: a theme can give the box its own fill (--a63-field-disabled-background). Before the variants, so filled and plain keep theirs. */
+.a63-Input:not([data-unstyled])[data-disabled],
+.a63-InputGroup[data-disabled] {
+  --input-background: var(
+    --a63-field-disabled-background,
+    var(--a63-field-background, var(--a63-surface-control))
+  );
+}
+
 /* Filled: a muted well with no shadow; the border keeps its width, transparent, so the field does not move. */
 .a63-Input:not([data-unstyled])[data-variant='filled'],
 .a63-InputGroup[data-variant='filled'] {
@@ -381,7 +390,7 @@
   outline-offset: calc(-1 * var(--a63-control-focus-ring-width));
 }
 
-/* Invalid: the border, focus border and ring turn to danger. */
+/* Invalid: the border, focus border and ring turn to danger, and a theme can draw a ring around the box at rest (--a63-field-invalid-shadow). */
 .a63-Input:not([data-unstyled])[data-invalid],
 .a63-Input:not([data-unstyled]):has(> :where(.a63-Input-field)[aria-invalid='true']),
 .a63-InputGroup[data-invalid],
@@ -389,6 +398,7 @@
   --input-border: var(--a63-border-danger);
   --input-focus-border: var(--a63-status-danger);
   --input-focus-ring: var(--a63-status-danger);
+  --input-shadow: var(--a63-field-invalid-shadow, var(--a63-field-shadow));
 }
 
 /* An invalid filled field keeps its danger edge at rest and under a pointer; with focus it takes the danger focus border. */

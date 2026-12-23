@@ -387,6 +387,8 @@
             "--a63-action-disabled-opacity": {
               "from": "foundation"
             },
+            "--a63-action-disabled-swap": "0%",
+            "--a63-action-disabled-solid-opacity": "0.5",
             "--a63-action-danger-subtle": "color-mix(in oklab, var(--a63-action-danger) 14%, transparent)",
             "--a63-action-danger-subtle-foreground": "color-mix(in oklch, var(--a63-action-danger) 75%, var(--foreground))",
             "--a63-status-info-subtle": "color-mix(in oklab, var(--a63-status-info) 14%, transparent)",

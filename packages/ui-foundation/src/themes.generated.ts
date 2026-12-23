@@ -62,23 +62,28 @@ export const themeRegistry = [
     levers: [
       {
         lever: 'paint',
-        note: 'A white page and panels with near-black ink; dark mode sits panels one step above a near-black page.',
-        tokens: 15,
+        note: 'White page and panels with near-black ink, one muted grey and a bright red; dark panels sit one step above the page.',
+        tokens: 27,
       },
       {
         lever: 'edge',
         note: 'One light hairline draws each surface; the segmented track has none.',
-        tokens: 8,
+        tokens: 10,
       },
       {
         lever: 'depth',
         note: 'Controls, fields and cards are flat; only floating surfaces cast a short, soft drop.',
-        tokens: 11,
+        tokens: 12,
       },
       {
         lever: 'material',
         note: 'Segments carry no gloss, and widget rims are drawn in the subtle border colour.',
         tokens: 3,
+      },
+      {
+        lever: 'focus',
+        note: 'A soft 3px halo in the brand colour at half strength; a highlighted menu row is its fill alone. Solid under prefers-contrast: more.',
+        tokens: 2,
       },
     ],
   },

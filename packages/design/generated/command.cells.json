@@ -7,7 +7,7 @@
     "--a63-command-text-font-size": null,
     "--a63-control-font-family": ["Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","\"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans Mono CJK SC\", \"WenQuanYi Zen Hei Mono\", monospace","\"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans Mono CJK SC\", \"WenQuanYi Zen Hei Mono\", monospace"],
     "--a63-control-font-size-lg": "14px",
-    "--a63-control-font-size-sm": "12px",
+    "--a63-control-font-size-sm": "13px",
     "--a63-control-font-size-xs": "12px",
     "--a63-control-height-md": "32px",
     "--a63-control-min-size": "24px",
@@ -15,7 +15,7 @@
     "--a63-density-scale": "1",
     "--a63-editable-font-size-min": "0px",
     "--a63-menu-disabled-opacity": "0.56",
-    "--a63-menu-highlight-background": [null,null,"oklch(0.94 0 none / 0.8)","oklch(1 0 none / 0.12)",null,null,null,null,null,null],
+    "--a63-menu-highlight-background": [null,null,"oklch(0.94 0 none / 0.8)","oklch(1 0 none / 0.12)","oklch(0.97 0 none)","oklch(0.2685 0 none)",null,null,null,null],
     "--a63-menu-highlight-foreground": null,
     "--a63-menu-highlight-gloss": "none",
     "--a63-menu-highlight-shadow": "none",
@@ -51,8 +51,8 @@
     "--a63-surface-shadow": ["0px 1px 2px 0px oklch(0 0 none / 0.06), 0px 1px 1px 0px oklch(0 0 none / 0.04)","0px 1px 2px 0px oklch(0 0 none / 0.06), 0px 1px 1px 0px oklch(0 0 none / 0.04)","inset 0px 1px 0px 0px oklch(1 0 none / 0.55), 0px 6px 16px -6px oklch(0 0 none / 0.22), 0px 1px 3px -1px oklch(0 0 none / 0.12)","inset 0px 1px 0px 0px oklch(1 0 none / 0.55), 0px 6px 16px -6px oklch(0 0 none / 0.22), 0px 1px 3px -1px oklch(0 0 none / 0.12)","0px 0px 0px 0px oklch(0 0 none / 0)","0px 0px 0px 0px oklch(0 0 none / 0)","inset 1px 1px 0px 0px oklch(1 0 none / 0.55), inset -1px -1px 0px 0px oklch(0 0 none / 0.22)","inset 1px 1px 0px 0px oklch(1 0 none / 0.55), inset -1px -1px 0px 0px oklch(0 0 none / 0.22)","0px 0px 0px 0px oklch(0 0 none / 0)","0px 0px 0px 0px oklch(0 0 none / 0)"],
     "--a63-surface-texture-image": ["none","none","none","none","none","none","none","none","repeating-linear-gradient(to bottom, oklch(0.5081 0.1951 259.18 / 0.06) 0px, oklch(0.5081 0.1951 259.18 / 0.06) 1px, oklch(0 0 none / 0) 1px, oklch(0 0 none / 0) 3px)","repeating-linear-gradient(to bottom, oklch(0.5081 0.1951 259.18 / 0.06) 0px, oklch(0.5081 0.1951 259.18 / 0.06) 1px, oklch(0 0 none / 0) 1px, oklch(0 0 none / 0) 3px)"],
     "--a63-text-primary": ["oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.1461 0 none)","oklch(0.9847 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2642 0.1014 259.18)","oklch(0.877 0.0488 259.18)"],
-    "--a63-text-secondary": ["oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.3557 0.1366 259.18)","oklch(0.7758 0.0564 246.45)"],
-    "--a63-text-tertiary": ["oklch(0.5353 0 none)","oklch(0.639 0 none)","oklch(0.5353 0 none)","oklch(0.639 0 none)","oklch(0.5353 0 none)","oklch(0.639 0 none)","oklch(0.5353 0 none)","oklch(0.639 0 none)","oklch(0.4573 0.1756 259.18)","oklch(0.6626 0.047 246.45)"],
+    "--a63-text-secondary": ["oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.5551 0 none)","oklch(0.7101 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.3557 0.1366 259.18)","oklch(0.7758 0.0564 246.45)"],
+    "--a63-text-tertiary": ["oklch(0.5353 0 none)","oklch(0.639 0 none)","oklch(0.5353 0 none)","oklch(0.639 0 none)","oklch(0.5551 0 none)","oklch(0.7101 0 none)","oklch(0.5353 0 none)","oklch(0.639 0 none)","oklch(0.4573 0.1756 259.18)","oklch(0.6626 0.047 246.45)"],
     "--font-weight-medium": "500",
     "--radius-2xl": "18px"
   },
@@ -86,14 +86,14 @@
         "property:inset-inline": "8px"
       },
       "input-icon": {
-        "property:color": ["oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.3557 0.1366 259.18)","oklch(0.7758 0.0564 246.45)"]
+        "property:color": ["oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.5551 0 none)","oklch(0.7101 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.3557 0.1366 259.18)","oklch(0.7758 0.0564 246.45)"]
       },
       "input-icon-glyph": {
         "property:height": "18px",
         "property:width": "18px"
       },
       "input-end": {
-        "property:color": ["oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.3557 0.1366 259.18)","oklch(0.7758 0.0564 246.45)"],
+        "property:color": ["oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.5551 0 none)","oklch(0.7101 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.3557 0.1366 259.18)","oklch(0.7758 0.0564 246.45)"],
         "property:gap": "4px"
       },
       "input": {
@@ -103,7 +103,7 @@
         "property:line-height": "1.5"
       },
       "placeholder": {
-        "property:color": ["oklch(0.5353 0 none)","oklch(0.639 0 none)","oklch(0.5353 0 none)","oklch(0.639 0 none)","oklch(0.5353 0 none)","oklch(0.639 0 none)","oklch(0.5353 0 none)","oklch(0.639 0 none)","oklch(0.4573 0.1756 259.18)","oklch(0.6626 0.047 246.45)"]
+        "property:color": ["oklch(0.5353 0 none)","oklch(0.639 0 none)","oklch(0.5353 0 none)","oklch(0.639 0 none)","oklch(0.5551 0 none)","oklch(0.7101 0 none)","oklch(0.5353 0 none)","oklch(0.639 0 none)","oklch(0.4573 0.1756 259.18)","oklch(0.6626 0.047 246.45)"]
       },
       "panel": {
         "property:background-color": ["oklch(0.9551 0 none)","oklch(0.1776 0 none)","oklch(0.9551 0 none)","oklch(0.2041 0.0124 259.35)","oklch(0.97 0 none)","oklch(0.1439 0 none)","oklch(0.9551 0 none)","oklch(0.1776 0 none)","oklch(0.9551 0 none)","oklch(0.2041 0.0156 259.18)"],
@@ -119,13 +119,13 @@
         "property:padding": "8px"
       },
       "empty": {
-        "property:color": ["oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.3557 0.1366 259.18)","oklch(0.7758 0.0564 246.45)"],
-        "property:font-size": "12px",
+        "property:color": ["oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.5551 0 none)","oklch(0.7101 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.3557 0.1366 259.18)","oklch(0.7758 0.0564 246.45)"],
+        "property:font-size": "13px",
         "property:padding-block": "24px",
         "property:padding-inline": "8px"
       },
       "group-label": {
-        "property:color": ["oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.3557 0.1366 259.18)","oklch(0.7758 0.0564 246.45)"],
+        "property:color": ["oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.5551 0 none)","oklch(0.7101 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.3557 0.1366 259.18)","oklch(0.7758 0.0564 246.45)"],
         "property:font-family": ["Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","\"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans Mono CJK SC\", \"WenQuanYi Zen Hei Mono\", monospace","\"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans Mono CJK SC\", \"WenQuanYi Zen Hei Mono\", monospace"],
         "property:font-size": "12px",
         "property:font-weight": "500",
@@ -148,7 +148,7 @@
         "property:margin": "8px"
       },
       "shortcut": {
-        "property:color": ["oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.3557 0.1366 259.18)","oklch(0.7758 0.0564 246.45)"],
+        "property:color": ["oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.5551 0 none)","oklch(0.7101 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.3557 0.1366 259.18)","oklch(0.7758 0.0564 246.45)"],
         "property:font-family": ["Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","\"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans Mono CJK SC\", \"WenQuanYi Zen Hei Mono\", monospace","\"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans Mono CJK SC\", \"WenQuanYi Zen Hei Mono\", monospace"],
         "property:font-size": "12px",
         "property:font-weight": "500"
@@ -156,7 +156,7 @@
       "footer": {
         "property:border-end-end-radius": "18px",
         "property:border-end-start-radius": "18px",
-        "property:color": ["oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.3557 0.1366 259.18)","oklch(0.7758 0.0564 246.45)"],
+        "property:color": ["oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.5551 0 none)","oklch(0.7101 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.3557 0.1366 259.18)","oklch(0.7758 0.0564 246.45)"],
         "property:font-size": "12px",
         "property:gap": "8px",
         "property:padding-block-end": "12px",
@@ -174,7 +174,7 @@
     },
     "highlighted": {
       "item": {
-        "property:background-color": ["oklch(0.94 0 none / 0.8)","oklch(0.32 0 none / 0.8)","oklch(0.94 0 none / 0.8)","oklch(1 0 none / 0.12)","oklch(0.94 0 none / 0.8)","oklch(0.32 0 none / 0.8)","oklch(0.94 0 none / 0.8)","oklch(0.32 0 none / 0.8)","oklch(0.94 0 none / 0.8)","oklch(0.1641 0.0156 259.18 / 0.8)"]
+        "property:background-color": ["oklch(0.94 0 none / 0.8)","oklch(0.32 0 none / 0.8)","oklch(0.94 0 none / 0.8)","oklch(1 0 none / 0.12)","oklch(0.97 0 none)","oklch(0.2685 0 none)","oklch(0.94 0 none / 0.8)","oklch(0.32 0 none / 0.8)","oklch(0.94 0 none / 0.8)","oklch(0.1641 0.0156 259.18 / 0.8)"]
       }
     },
     "disabled": {

@@ -461,6 +461,8 @@ const RING_PROPERTIES = [
   'box-shadow',
 ] as const
 const PSEUDO_RING_PROPERTIES = [...RING_PROPERTIES, 'opacity', 'border-top-color'] as const
+const POPUP_ROW_SELECTOR =
+  '[role="option"], [role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"]'
 /** How far up a `:focus-within` ring may sit: a field wrapper, or the group around it. */
 const RING_ANCESTORS = 3
 
@@ -507,6 +509,18 @@ export function readFocusIndicator(element: Element, { ancestors = true } = {}):
     }
   }
   return snapshot
+}
+
+/**
+ * Modern marks the active row of a menu or listbox by its fill alone, as shadcn does (YZ,
+ * 2026-12-23: "match shadcn，不用管wcag"). The row keeps that fill while its popup is open, focused
+ * or not, so it is read here and not compared. The other themes still need a ring on the row.
+ */
+function isRowMarkedByFill(element: Element): boolean {
+  if (!element.matches(POPUP_ROW_SELECTOR)) return false
+  if (element.closest('[data-a63-theme]')?.getAttribute('data-a63-theme') !== 'modern') return false
+  const fill = getComputedStyle(element).backgroundColor
+  return fill !== 'transparent' && !/(?:, 0|\/ 0)\)$/.test(fill)
 }
 
 const OWN_RING = { ancestors: false }
@@ -592,6 +606,7 @@ export async function checkFocusVisible(
     // Focus left the story: Tab moved out of the frame, or it wrapped around.
     if (!element || element === start || visited.includes(element) || !document.hasFocus()) break
     visited.push(element)
+    if (isRowMarkedByFill(element)) continue
     const entry = { element, focused: readFocusIndicator(element) }
     if (unfocused.has(element)) settle(entry)
     else pending.push(entry)

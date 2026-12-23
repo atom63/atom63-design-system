@@ -7,7 +7,7 @@
     "--a63-space-1": "4px",
     "--a63-space-2": "8px",
     "--a63-space-3": "12px",
-    "--a63-text-secondary": ["oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.3557 0.1366 259.18)","oklch(0.7758 0.0564 246.45)"],
+    "--a63-text-secondary": ["oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.5551 0 none)","oklch(0.7101 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.3557 0.1366 259.18)","oklch(0.7758 0.0564 246.45)"],
     "--widget-u": null
   },
   "base": "medium/medium/rest",
@@ -31,10 +31,10 @@
         "property:gap": "2px"
       },
       "title-icon": {
-        "property:color": ["oklch(0.4513 0 none / 0.7)","oklch(0.7699 0 none / 0.7)","oklch(0.4513 0 none / 0.7)","oklch(0.7699 0 none / 0.7)","oklch(0.4513 0 none / 0.7)","oklch(0.7699 0 none / 0.7)","oklch(0.4513 0 none / 0.7)","oklch(0.7699 0 none / 0.7)","oklch(0.3557 0.1366 259.18 / 0.7)","oklch(0.7758 0.0564 246.45 / 0.7)"]
+        "property:color": ["oklch(0.4513 0 none / 0.7)","oklch(0.7699 0 none / 0.7)","oklch(0.4513 0 none / 0.7)","oklch(0.7699 0 none / 0.7)","oklch(0.5551 0 none / 0.7)","oklch(0.7101 0 none / 0.7)","oklch(0.4513 0 none / 0.7)","oklch(0.7699 0 none / 0.7)","oklch(0.3557 0.1366 259.18 / 0.7)","oklch(0.7758 0.0564 246.45 / 0.7)"]
       },
       "title-text": {
-        "property:color": ["oklch(0.4513 0 none / 0.7)","oklch(0.7699 0 none / 0.7)","oklch(0.4513 0 none / 0.7)","oklch(0.7699 0 none / 0.7)","oklch(0.4513 0 none / 0.7)","oklch(0.7699 0 none / 0.7)","oklch(0.4513 0 none / 0.7)","oklch(0.7699 0 none / 0.7)","oklch(0.3557 0.1366 259.18 / 0.7)","oklch(0.7758 0.0564 246.45 / 0.7)"]
+        "property:color": ["oklch(0.4513 0 none / 0.7)","oklch(0.7699 0 none / 0.7)","oklch(0.4513 0 none / 0.7)","oklch(0.7699 0 none / 0.7)","oklch(0.5551 0 none / 0.7)","oklch(0.7101 0 none / 0.7)","oklch(0.4513 0 none / 0.7)","oklch(0.7699 0 none / 0.7)","oklch(0.3557 0.1366 259.18 / 0.7)","oklch(0.7758 0.0564 246.45 / 0.7)"]
       },
       "text-group": {
         "property:gap": "4px"

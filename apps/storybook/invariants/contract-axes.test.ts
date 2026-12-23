@@ -28,6 +28,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { page } from 'vitest/browser'
 
 import { freezeMotion, pinRemoteImages } from '../.storybook/stable-media'
+import axeContrast from '../../../scripts/design-system/lib/axe-contrast.json'
 import {
   checkHorizontalOverflow,
   checkPopupOverflow,
@@ -48,12 +49,7 @@ const storyModules = import.meta.glob<StoryModule>(
 )
 
 /** `<component>/<axis>=<value>/<invariant>` → why the gap is accepted for now. */
-const KNOWN_GAPS: Record<string, string> = {
-  'button/variant=overlay/axe':
-    'drawn for photos and video (rule 8); the Playground sets it on the plain page, where its label is not meant to be read',
-  'button/variant=glass/axe':
-    'drawn for photos and video (rule 8); the Playground sets it on the plain page, where its label is not meant to be read',
-}
+const KNOWN_GAPS: Record<string, string> = {}
 
 interface Axis {
   /** The prop the value is passed as, and the `data-*` attribute it mirrors to. */
@@ -191,6 +187,9 @@ function verdict(key: string, broken: string | null) {
     expect(broken, `${key}: ${broken}`).toBeNull()
   }
 }
+
+// The default theme draws shadcn's greys, so text contrast is held at 3:1 (axe-contrast.json).
+axe.configure({ checks: axeContrast.checks })
 
 describe('contract axes', () => {
   afterEach(() => vi.restoreAllMocks())

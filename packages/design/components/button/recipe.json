@@ -310,7 +310,7 @@
       }
     },
     {
-      "description": "A disabled button with a fill or a border swaps to the neutral disabled tokens: a grey fill, a subtle border and muted text, so a disabled primary reads as unavailable rather than as a paler accent. Gloss, highlight and tinted depth go with the fill. Ghost and link have no fill to replace, and overlay and glass sit over media, where theme greys mean nothing, so those fade only the label, by --a63-action-disabled-opacity's 0.56. Loading also disables the button but keeps its own look. Each selector names its variant and state, so it outranks the variant rules below; :where() keeps loading out without adding specificity.",
+      "description": "A disabled button with a fill or a border swaps to the neutral disabled tokens: a grey fill, a subtle border and muted text, so a disabled primary reads as unavailable rather than as a paler accent. A theme can keep the button's own colours and fade it instead: --a63-action-disabled-swap 0% and --a63-action-disabled-solid-opacity, as Modern does. Gloss, highlight and tinted depth go with the fill. Ghost and link have no fill to replace, and overlay and glass sit over media, where theme greys mean nothing, so those fade only the label, by --a63-action-disabled-opacity's 0.56. Loading also disables the button but keeps its own look. Each selector names its variant and state, so it outranks the variant rules below; :where() keeps loading out without adding specificity.",
       "when": {
         "variant": [
           "default",
@@ -328,15 +328,6 @@
         }
       },
       "slots": {
-        "background": {
-          "ref": "a63.action.disabled.background"
-        },
-        "border-color": {
-          "ref": "a63.action.disabled.border"
-        },
-        "foreground": {
-          "ref": "a63.action.disabled.foreground"
-        },
         "state-active-background": {
           "ref": "button.background"
         },
@@ -366,6 +357,71 @@
         },
         "text-shadow": {
           "keyword": "none"
+        }
+      },
+      "properties": {
+        "background-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "ref": "a63.action.disabled.background"
+                },
+                "weight": {
+                  "var": "--a63-action-disabled-swap"
+                }
+              },
+              {
+                "color": {
+                  "ref": "button.background"
+                }
+              }
+            ]
+          }
+        },
+        "border-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "ref": "a63.action.disabled.border"
+                },
+                "weight": {
+                  "var": "--a63-action-disabled-swap"
+                }
+              },
+              {
+                "color": {
+                  "ref": "button.border-color"
+                }
+              }
+            ]
+          }
+        },
+        "color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "ref": "a63.action.disabled.foreground"
+                },
+                "weight": {
+                  "var": "--a63-action-disabled-swap"
+                }
+              },
+              {
+                "color": {
+                  "ref": "button.foreground"
+                }
+              }
+            ]
+          }
+        },
+        "opacity": {
+          "var": "--a63-action-disabled-solid-opacity"
         }
       }
     },
@@ -1540,6 +1596,17 @@
         },
         "icon-size": {
           "ref": "a63.control.icon.only.size.xs"
+        },
+        "radius": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "ref": "a63.control.radius"
+              },
+              0.8
+            ]
+          }
         }
       },
       "notes": {
@@ -1581,6 +1648,17 @@
         },
         "icon-size": {
           "ref": "a63.control.icon.only.size.sm"
+        },
+        "radius": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "ref": "a63.control.radius"
+              },
+              0.8
+            ]
+          }
         }
       }
     },

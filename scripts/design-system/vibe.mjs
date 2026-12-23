@@ -45,6 +45,7 @@ import { chromium } from 'playwright'
 
 import { planProject, resolveVersions, writeProject } from '../../packages/create/src/generate.mjs'
 import { syncAgentsBlock } from '../../packages/cli/src/agents-md.mjs'
+import axeContrast from './lib/axe-contrast.json' with { type: 'json' }
 import { execCommandSync, spawnServer, stopCommand } from './lib/command.mjs'
 import {
   changedFiles,
@@ -280,6 +281,7 @@ async function inspectPage(browser, url, outDir, states = []) {
       if (name === 'desktop' && (!states.length || state === 'complete'))
         result.textLength = (await page.evaluate(() => document.body.innerText)).trim().length
       await page.addScriptTag({ content: axe.source })
+      await page.evaluate(checks => window.axe.configure({ checks }), axeContrast.checks)
       const axeResult = await page.evaluate(() =>
         window.axe.run(document, { resultTypes: ['violations'] })
       )

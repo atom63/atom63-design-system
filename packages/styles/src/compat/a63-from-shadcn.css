@@ -230,6 +230,8 @@
   --a63-action-disabled-border: var(--a63-border-subtle);
   --a63-action-disabled-foreground: var(--muted-foreground);
   --a63-action-disabled-opacity: 0.56;
+  --a63-action-disabled-swap: 0%;
+  --a63-action-disabled-solid-opacity: 0.5;
   --a63-action-danger-subtle: color-mix(in oklab, var(--a63-action-danger) 14%, transparent);
   --a63-action-danger-subtle-foreground: color-mix(
     in oklch,

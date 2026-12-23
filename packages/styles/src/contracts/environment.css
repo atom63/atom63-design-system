@@ -121,11 +121,11 @@
     --a63-control-padding-inline-xs: var(--a63-space-2);
     --a63-control-padding-inline-sm: var(--a63-space-2_5);
     --a63-control-padding-inline-md: var(--a63-space-2_5);
-    --a63-control-padding-inline-lg: var(--a63-space-3);
+    --a63-control-padding-inline-lg: var(--a63-space-2_5);
     --a63-control-padding-inline-xl: var(--a63-space-3_5);
     --a63-control-gap: var(--a63-space-1_5);
     --a63-row-padding-block-xs: round(nearest, var(--a63-space-2), 1px);
-    --a63-row-padding-block-sm: round(nearest, var(--a63-space-3), 1px);
+    --a63-row-padding-block-sm: round(nearest, var(--a63-space-2_5), 1px);
     --a63-row-padding-block-md: round(nearest, var(--a63-space-4), 1px);
     --a63-page-gutter: var(--a63-space-6);
     --a63-menu-popup-padding: var(--a63-space-1);
@@ -171,7 +171,7 @@
   /* source: packages/design/tokens/contracts/environment.resolver.json#/sets/08a-type-scope-control-font */
   :where([data-window-size], [data-a63-type-scale]) {
     --a63-control-font-size-xs: var(--typography-xs-font-size);
-    --a63-control-font-size-sm: var(--typography-xs-font-size);
+    --a63-control-font-size-sm: var(--typography-sm-font-size);
     --a63-control-font-size-md: var(--typography-md-font-size);
     --a63-control-font-size-lg: var(--typography-md-font-size);
     --a63-control-font-size-xl: var(--typography-base-font-size);
@@ -268,7 +268,7 @@
     --a63-control-padding-inline-xs: var(--a63-space-2);
     --a63-control-padding-inline-sm: var(--a63-space-2_5);
     --a63-control-padding-inline-md: var(--a63-space-2_5);
-    --a63-control-padding-inline-lg: var(--a63-space-3);
+    --a63-control-padding-inline-lg: var(--a63-space-2_5);
     --a63-control-padding-inline-xl: var(--a63-space-3_5);
     --a63-control-font-weight: max(
       var(--font-weight-medium, 500),
@@ -276,7 +276,7 @@
     );
     --a63-control-font-weight-min: 1;
     --a63-control-font-size-xs: var(--typography-xs-font-size);
-    --a63-control-font-size-sm: var(--typography-xs-font-size);
+    --a63-control-font-size-sm: var(--typography-sm-font-size);
     --a63-control-font-size-md: var(--typography-md-font-size);
     --a63-control-font-size-lg: var(--typography-md-font-size);
     --a63-control-font-size-xl: var(--typography-base-font-size);
@@ -288,7 +288,7 @@
     --a63-control-feedback-ease: var(--a63-motion-ease-standard);
     --a63-control-press-transform: translateY(1px);
     --a63-row-padding-block-xs: round(nearest, var(--a63-space-2), 1px);
-    --a63-row-padding-block-sm: round(nearest, var(--a63-space-3), 1px);
+    --a63-row-padding-block-sm: round(nearest, var(--a63-space-2_5), 1px);
     --a63-row-padding-block-md: round(nearest, var(--a63-space-4), 1px);
     --a63-control-min-size: 1.5rem;
     --a63-control-min-size-lg: var(--a63-control-min-size);

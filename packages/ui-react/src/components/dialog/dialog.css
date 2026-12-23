@@ -282,11 +282,11 @@
   padding-bottom: var(--a63-space-4);
 }
 
-/* The title: semibold at the xl type step, in primary text. */
+/* The title: medium primary text, 16px at the default type scale (a fifteenth above the base step, which is 15px), a weight above the content rather than a size. */
 .a63-Dialog-popup .a63-Dialog-title {
-  font-size: var(--typography-base-font-size);
+  font-size: calc(var(--typography-base-font-size) * 1.0667);
   font-weight: var(--font-weight-medium);
-  line-height: var(--typography-base-line-height);
+  line-height: 1.375;
   color: var(--a63-text-primary);
 }
 

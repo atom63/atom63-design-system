@@ -128,6 +128,7 @@
 /* Invalid, the box takes the danger border. */
 .a63-Checkbox[aria-invalid='true'] {
   border-color: var(--a63-border-danger);
+  box-shadow: var(--a63-field-invalid-shadow, var(--checkbox-shadow));
 }
 
 /* The sm box is 1rem with a 0.75rem glyph. */

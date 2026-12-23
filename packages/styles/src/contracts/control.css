@@ -43,7 +43,7 @@
     --a63-control-padding-inline-xs: var(--a63-space-2);
     --a63-control-padding-inline-sm: var(--a63-space-2_5);
     --a63-control-padding-inline-md: var(--a63-space-2_5);
-    --a63-control-padding-inline-lg: var(--a63-space-3);
+    --a63-control-padding-inline-lg: var(--a63-space-2_5);
     --a63-control-padding-inline-xl: var(--a63-space-3_5);
     /* Text ramp */
     --a63-control-font-weight: max(
@@ -55,7 +55,7 @@
     /* Controls and labels take the app font, so the font axis reaches them. A theme with a control face of its own (Terminal's mono) sets --a63-control-font-face. */
     --a63-control-font-family: var(--a63-control-font-face, var(--a63-font-app));
     --a63-control-font-size-xs: var(--typography-xs-font-size);
-    --a63-control-font-size-sm: var(--typography-xs-font-size);
+    --a63-control-font-size-sm: var(--typography-sm-font-size);
     --a63-control-font-size-md: var(--typography-md-font-size);
     --a63-control-font-size-lg: var(--typography-md-font-size);
     --a63-control-font-size-xl: var(--typography-base-font-size);
@@ -108,7 +108,7 @@
           because the design-language axis has to retune it (contracts/environment.css)
           and axes own tokens; recipes only read them. */
     --a63-row-padding-block-xs: round(nearest, var(--a63-space-2), 1px);
-    --a63-row-padding-block-sm: round(nearest, var(--a63-space-3), 1px);
+    --a63-row-padding-block-sm: round(nearest, var(--a63-space-2_5), 1px);
     --a63-row-padding-block-md: round(nearest, var(--a63-space-4), 1px);
   }
 }

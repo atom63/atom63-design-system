@@ -158,6 +158,12 @@
       "properties": {
         "border-color": {
           "var": "--a63-border-danger"
+        },
+        "box-shadow": {
+          "var": "--a63-field-invalid-shadow",
+          "fallback": {
+            "ref": "checkbox.shadow"
+          }
         }
       }
     },

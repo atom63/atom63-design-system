@@ -437,7 +437,7 @@
       }
     },
     {
-      "description": "Invalid: the danger border, and the danger status colour for the focus border and ring.",
+      "description": "Invalid: the danger border, and the danger status colour for the focus border and ring, and a theme can draw a ring around the box at rest (--a63-field-invalid-shadow).",
       "when": {
         "state": "invalid"
       },
@@ -450,6 +450,12 @@
         },
         "focus-ring": {
           "var": "--a63-status-danger"
+        },
+        "shadow": {
+          "var": "--a63-field-invalid-shadow",
+          "fallback": {
+            "var": "--a63-field-shadow"
+          }
         }
       }
     },

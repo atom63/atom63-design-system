@@ -98,7 +98,10 @@
   --switch-thumb-aspect: var(--a63-switch-thumb-aspect, 1);
   /* The off track is a solid fill at the input border's contrast (3:1 on the surface, WCAG 1.4.11) with its border in the same colour, so off and on are the same filled pill and only the colour changes. */
   --switch-track: var(--a63-selection-track-off, var(--a63-border-input));
-  --switch-border: var(--a63-selection-border, var(--switch-track));
+  --switch-border: var(
+    --a63-selection-track-border,
+    var(--a63-selection-border, var(--switch-track))
+  );
   --switch-accent: var(--a63-selection-accent, var(--a63-action-primary));
   --switch-focus-ring: var(--a63-selection-focus-ring, var(--a63-focus-ring));
   --switch-thumb-bg: var(--a63-selection-thumb);

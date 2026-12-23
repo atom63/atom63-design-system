@@ -705,7 +705,7 @@
 /* The title: body size, weight 500. */
 .a63-Item .a63-ItemTitle {
   gap: var(--a63-space-2);
-  font-size: var(--a63-type-body-font-size);
+  font-size: var(--a63-control-font-size-md);
   font-weight: var(--font-weight-medium);
 }
 
@@ -729,7 +729,7 @@
 /* The description: secondary text at the secondary control size (the subheadline where a product sets none), regular weight. */
 .a63-Item .a63-ItemDescription {
   color: var(--a63-text-secondary);
-  font-size: var(--a63-control-font-size-secondary, var(--a63-type-subhead-font-size));
+  font-size: var(--a63-control-font-size-secondary, var(--a63-control-font-size-md));
   font-weight: var(--font-weight-normal);
 }
 

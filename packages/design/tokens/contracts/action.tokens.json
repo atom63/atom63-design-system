@@ -68,6 +68,17 @@
         "opacity": {
           "$type": "number",
           "$value": 0.56
+        },
+        "swap": {
+          "$type": "number",
+          "$value": 1,
+          "$extensions": { "io.atom63.derive": { "dim": [100, "%"] } },
+          "$description": "How far a disabled Button with a fill or a border swaps to the neutral disabled colours: 100% takes them, 0% keeps the button's own. A theme that sets 0% fades the button with --a63-action-disabled-solid-opacity."
+        },
+        "solid-opacity": {
+          "$type": "number",
+          "$value": 1,
+          "$description": "The opacity of a disabled Button with a fill or a border. 1 where the colours swap."
         }
       }
     }

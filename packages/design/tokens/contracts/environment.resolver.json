@@ -328,7 +328,7 @@
                   },
                   "sm": {
                     "$type": "dimension",
-                    "$value": "{typography.xs.font.size}"
+                    "$value": "{typography.sm.font.size}"
                   },
                   "md": {
                     "$type": "dimension",

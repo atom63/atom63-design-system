@@ -782,7 +782,7 @@
       }
     },
     {
-      "description": "The title: medium primary text at the base type step, a weight above the content rather than a size.",
+      "description": "The title: medium primary text, 16px at the default type scale (a fifteenth above the base step, which is 15px), a weight above the content rather than a size.",
       "part": "title",
       "when": {},
       "properties": {
@@ -790,7 +790,15 @@
           "var": "--a63-text-primary"
         },
         "font-size": {
-          "var": "--typography-base-font-size"
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--typography-base-font-size"
+              },
+              1.0667
+            ]
+          }
         },
         "font-weight": {
           "var": "--font-weight-medium"

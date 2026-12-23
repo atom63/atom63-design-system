@@ -194,10 +194,10 @@ const TEXT_STEP = 1.35
  * The theme fills the plate's text also sits on: only the page is the plate's, while the panel,
  * the field fill and the muted fill keep the theme's. These are the least favourable of them,
  * untinted, across every theme, brand and surface palette of @atom63/styles: the darkest light
- * fill and the lightest dark one (the mauve muted fill in both modes). contrast-invariants.browser.test.ts
+ * fill (mauve's muted one) and the lightest dark one (Modern's muted fill). contrast-invariants.browser.test.ts
  * fails if a theme fill goes past them.
  */
-export const THEME_SURFACES = { light: [242, 239, 243], dark: [35, 34, 37] }
+export const THEME_SURFACES = { light: [242, 239, 243], dark: [38, 38, 38] }
 
 /**
  * The ramp --a63-brand-* falls back to on a plate scope with no accent (brand-ramp.css maps an

@@ -79,10 +79,7 @@
                 "var": "--a63-control-height-md"
               },
               {
-                "var": "--a63-space-6",
-                "fallback": {
-                  "dim": [1.5, "rem"]
-                }
+                "var": "--a63-space-3_5"
               }
             ]
           }
@@ -217,6 +214,24 @@
                 }
               }
             ]
+          }
+        }
+      }
+    },
+    {
+      "description": "Disabled: a theme can give the box its own fill (--a63-field-disabled-background). Before the variants, so filled and plain keep theirs.",
+      "part": "control",
+      "when": {
+        "state": "disabled"
+      },
+      "slots": {
+        "background": {
+          "var": "--a63-field-disabled-background",
+          "fallback": {
+            "var": "--a63-field-background",
+            "fallback": {
+              "var": "--a63-surface-control"
+            }
           }
         }
       }
@@ -471,7 +486,7 @@
       }
     },
     {
-      "description": "Invalid: the border, focus border and ring turn to danger.",
+      "description": "Invalid: the border, focus border and ring turn to danger, and a theme can draw a ring around the box at rest (--a63-field-invalid-shadow).",
       "part": "control",
       "when": {
         "state": "invalid"
@@ -485,6 +500,12 @@
         },
         "focus-ring": {
           "var": "--a63-status-danger"
+        },
+        "shadow": {
+          "var": "--a63-field-invalid-shadow",
+          "fallback": {
+            "var": "--a63-field-shadow"
+          }
         }
       }
     },

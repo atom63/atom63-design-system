@@ -6,9 +6,10 @@
   "modeSplit": true,
   "defining": ["paint", "edge"],
   "levers": {
-    "paint": "A white page and panels with near-black ink; dark mode sits panels one step above a near-black page.",
+    "paint": "White page and panels with near-black ink, one muted grey and a bright red; dark panels sit one step above the page.",
     "edge": "One light hairline draws each surface; the segmented track has none.",
     "depth": "Controls, fields and cards are flat; only floating surfaces cast a short, soft drop.",
-    "material": "Segments carry no gloss, and widget rims are drawn in the subtle border colour."
+    "material": "Segments carry no gloss, and widget rims are drawn in the subtle border colour.",
+    "focus": "A soft 3px halo in the brand colour at half strength; a highlighted menu row is its fill alone. Solid under prefers-contrast: more."
   }
 }

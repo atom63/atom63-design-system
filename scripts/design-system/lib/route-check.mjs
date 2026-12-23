@@ -17,6 +17,7 @@ import process from 'node:process'
 import axe from 'axe-core'
 import { chromium } from 'playwright'
 
+import axeContrast from './axe-contrast.json' with { type: 'json' }
 import { spawnServer, stopCommand } from './command.mjs'
 
 const VIEWPORTS = {
@@ -168,6 +169,8 @@ async function checkPage({ page, errors, label, url, viewport, exclude, minMainW
   }
 
   await page.addScriptTag({ content: axe.source })
+  // The docs site renders in Modern, which draws shadcn's greys (axe-contrast.json).
+  await page.evaluate(checks => window.axe.configure({ checks }), axeContrast.checks)
   const violations = await page.evaluate(async excluded => {
     const result = await window.axe.run(excluded ? { exclude: [excluded] } : document, {
       resultTypes: ['violations'],

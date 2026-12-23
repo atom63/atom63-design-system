@@ -700,36 +700,59 @@ export const States: Story = {
           <PlusIcon />
           With icon
         </Button>
+        <UIProvider theme="aqua">
+          <Button disabled variant="primary">
+            Disabled in Aqua
+          </Button>
+        </UIProvider>
       </div>
     </EnvironmentShell>
   ),
   play: async ({ canvas, canvasElement }) => {
-    // A disabled primary is a neutral fill with muted text, not a paler accent,
-    // in every environment the shell renders.
-    for (const button of canvas.getAllByRole('button', { name: 'Disabled primary' })) {
-      // Paint a value next to the button, so it resolves in the button's environment.
-      const paint = (property: 'backgroundColor' | 'color', value: string) => {
-        const probe = canvasElement.ownerDocument.createElement('span')
-        probe.style[property] = value
-        button.after(probe)
-        const painted = getComputedStyle(probe)[property]
-        probe.remove()
-        return painted
-      }
-      const style = getComputedStyle(button)
-      // ui-react does not depend on storybook, so the checks throw plain errors.
-      const background = paint('backgroundColor', 'var(--a63-action-disabled-background)')
-      if (style.backgroundColor !== background) {
-        throw new Error(`Disabled background ${style.backgroundColor}, expected ${background}`)
-      }
-      const color = paint('color', 'var(--a63-action-disabled-foreground)')
-      if (style.color !== color) {
-        throw new Error(`Disabled foreground ${style.color}, expected ${color}`)
-      }
-      if (style.backgroundColor === paint('backgroundColor', 'var(--a63-action-primary)')) {
-        throw new Error('Disabled primary still uses the action-primary fill')
-      }
+    // Paint a value next to the button, so it resolves in the button's environment.
+    const paint = (
+      button: HTMLElement,
+      property: 'backgroundColor' | 'color',
+      value: string
+    ): string => {
+      const probe = canvasElement.ownerDocument.createElement('span')
+      probe.style[property] = value
+      button.after(probe)
+      const painted = getComputedStyle(probe)[property]
+      probe.remove()
+      return painted
     }
+    // ui-react does not depend on storybook, so the checks throw plain errors.
+    const expectLook = (
+      button: HTMLElement,
+      background: string,
+      color: string,
+      opacity: string
+    ) => {
+      const style = getComputedStyle(button)
+      for (const [property, token] of [
+        ['backgroundColor', background],
+        ['color', color],
+      ] as const) {
+        // Both sides pass through one colour space, so equal colours compare equal.
+        const mixed = `color-mix(in oklab, var(${token}) 0%, var(${token}))`
+        const expected = paint(button, property, mixed)
+        if (style[property] !== expected)
+          throw new Error(`Disabled ${property} ${style[property]}, expected ${expected}`)
+      }
+      if (style.opacity !== opacity) throw new Error(`Disabled opacity ${style.opacity}`)
+    }
+    // Modern fades a disabled button in its own colours, as shadcn does.
+    for (const button of canvas.getAllByRole('button', { name: 'Disabled primary' }))
+      expectLook(button, '--a63-action-primary', '--a63-action-primary-foreground', '0.5')
+    // The other themes swap it to a neutral fill with muted text.
+    for (const button of canvas.getAllByRole('button', { name: 'Disabled in Aqua' }))
+      expectLook(
+        button,
+        '--a63-action-disabled-background',
+        '--a63-action-disabled-foreground',
+        '1'
+      )
   },
 }
 

@@ -301,12 +301,13 @@
   color: var(--a63-text-tertiary);
 }
 
-/* Invalid: the danger border, and the danger status colour for the focus border and ring. */
+/* Invalid: the danger border, and the danger status colour for the focus border and ring, and a theme can draw a ring around the box at rest (--a63-field-invalid-shadow). */
 .a63-Select-trigger[data-invalid],
 .a63-Select-trigger[aria-invalid='true'] {
   --select-border: var(--a63-border-danger);
   --select-focus-border: var(--a63-status-danger);
   --select-focus-ring: var(--a63-status-danger);
+  --select-shadow: var(--a63-field-invalid-shadow, var(--a63-field-shadow));
 }
 
 /* Hover, where a fine pointer can hover: the hover border, which leans the border to the primary text by the ink-lean weight. */

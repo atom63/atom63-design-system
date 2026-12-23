@@ -139,9 +139,22 @@
     var(--a63-control-focus-ring-color, var(--a63-focus-ring));
   outline-offset: calc(-1 * var(--a63-control-focus-ring-width));
 }
+/* A theme can leave the mark on a highlighted row to its fill, with
+   --a63-menu-focus-ring-width: 0, as Modern does after shadcn. */
+.a63-Menu-item[data-highlighted]:focus-visible,
+.a63-Autocomplete-item[data-highlighted] {
+  outline-width: var(--a63-menu-focus-ring-width, var(--a63-control-focus-ring-width));
+}
 .a63-Menu-popup[data-tone='accent'] .a63-Menu-item:focus-visible,
 .a63-Menu-popup[data-tone='accent'] .a63-Autocomplete-item[data-highlighted] {
   outline-color: var(--a63-menu-highlight-primary-foreground, var(--a63-action-primary-foreground));
+}
+/* Forced colors drop the fill, so the ring is always drawn there, whatever the theme's width. */
+@media (forced-colors: active) {
+  .a63-Menu-item[data-highlighted]:focus-visible,
+  .a63-Autocomplete-item[data-highlighted] {
+    outline-width: var(--a63-control-focus-ring-width);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
