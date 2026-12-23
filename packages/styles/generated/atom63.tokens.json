@@ -22709,7 +22709,7 @@
         "--a63-weather-condition-mode-color",
         "--a63-weather-condition-start"
       ],
-      "scope": "[data-widget-kind='weather'], [data-widget-kind='location'][data-weather-tone]"
+      "scope": "[data-widget-kind='weather'][data-weather-tone], [data-widget-kind='location'][data-weather-tone]"
     },
     {
       "name": "a63-weather-condition-color-strength",
@@ -23591,7 +23591,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--a63-weather-backdrop"],
-      "scope": "[data-widget-kind='weather'], [data-widget-kind='location'][data-weather-tone]"
+      "scope": "[data-widget-kind='weather'][data-weather-tone], [data-widget-kind='location'][data-weather-tone]"
     },
     {
       "name": "a63-widget-backdrop",
@@ -23643,7 +23643,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--a63-weather-background-blend"],
-      "scope": "[data-widget-kind='weather'], [data-widget-kind='location'][data-weather-tone]"
+      "scope": "[data-widget-kind='weather'][data-weather-tone], [data-widget-kind='location'][data-weather-tone]"
     },
     {
       "name": "a63-widget-background-blend",
@@ -23682,7 +23682,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--a63-weather-background-color"],
-      "scope": "[data-widget-kind='weather'], [data-widget-kind='location'][data-weather-tone]"
+      "scope": "[data-widget-kind='weather'][data-weather-tone], [data-widget-kind='location'][data-weather-tone]"
     },
     {
       "name": "a63-widget-background-color",
@@ -23791,7 +23791,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--a63-weather-background-image", "--a63-weather-condition-background-image"],
-      "scope": "[data-widget-kind='weather'], [data-widget-kind='location'][data-weather-tone]"
+      "scope": "[data-widget-kind='weather'][data-weather-tone], [data-widget-kind='location'][data-weather-tone]"
     },
     {
       "name": "a63-widget-background-image",
@@ -23920,7 +23920,7 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--a63-weather-foreground"],
-      "scope": "[data-widget-kind='weather'], [data-widget-kind='location'][data-weather-tone]"
+      "scope": "[data-widget-kind='weather'][data-weather-tone], [data-widget-kind='location'][data-weather-tone]"
     },
     {
       "name": "a63-widget-foreground",
