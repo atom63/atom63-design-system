@@ -1436,7 +1436,7 @@
       ],
       "$extensions": {
         "io.atom63.css": {
-          "selector": "[data-widget-kind='weather'], [data-widget-kind='location'][data-weather-tone]"
+          "selector": "[data-widget-kind='weather'][data-weather-tone], [data-widget-kind='location'][data-weather-tone]"
         }
       }
     },
