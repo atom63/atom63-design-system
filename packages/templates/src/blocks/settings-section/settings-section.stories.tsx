@@ -187,7 +187,7 @@ const shortcut = (key: string) => (
 /*
  * A 384px settings panel on a wide screen. Each group holds one kind of thing, each
  * row is one setting with one line of help, a divider marks where a row ends, and the
- * color key gets a row of its own under the setting it explains.
+ * color key is small text inside the row it explains, under the setting's name.
  */
 export const Panel: Story = {
   render: () => (
@@ -214,16 +214,18 @@ export const Panel: Story = {
           description="Margin, padding and gap in px"
           label="Spacing"
           labelAside={shortcut('X')}
+          legend={
+            <ul className="gap-x-group gap-y-tight flex flex-wrap">
+              {spacingKey.map(({ className, label }) => (
+                <li className="gap-tight flex items-center" key={label}>
+                  <span aria-hidden className={className} />
+                  {label}
+                </li>
+              ))}
+            </ul>
+          }
           onCheckedChange={() => undefined}
         />
-        <ul className="gap-x-group gap-y-tight text-muted-foreground flex flex-wrap p-4 text-xs">
-          {spacingKey.map(({ className, label }) => (
-            <li className="gap-tight flex items-center" key={label}>
-              <span aria-hidden className={className} />
-              {label}
-            </li>
-          ))}
-        </ul>
       </SettingsSection>
     </div>
   ),
@@ -232,6 +234,13 @@ export const Panel: Story = {
     const name = document.getElementById(toggle?.getAttribute('aria-labelledby') ?? '')
     if (name?.textContent !== 'Elements')
       throw new Error('The shortcut keys leaked into the switch name')
+    const spacing = [...canvasElement.querySelectorAll('[role="switch"]')].at(-1)
+    const described = (spacing?.getAttribute('aria-describedby') ?? '')
+      .split(' ')
+      .map(id => document.getElementById(id)?.textContent)
+      .join(' ')
+    if (!described.includes('Padding'))
+      throw new Error('The color key does not describe the switch it explains')
   },
 }
 
