@@ -889,7 +889,7 @@
       "name": "settings-section",
       "type": "registry:block",
       "title": "Settings section",
-      "description": "A titled group of settings: the heading and why the group matters on the start side, and labelled rows with their controls in a card beside it: switches, or any control such as a field, a select or a destructive action.",
+      "description": "A titled group of settings: the heading and why the group matters on the start side, and labelled rows with their controls in a card beside it, or under it in a narrow column or panel: switches, or any control such as a field, a select or a destructive action.",
       "dependencies": [
         "@atom63/ui-react"
       ],
@@ -905,6 +905,7 @@
           "account",
           "notifications",
           "toggles",
+          "panel",
           "form",
           "select",
           "danger zone"

@@ -61,6 +61,69 @@ function SettingRow({
   )
 }
 
+const overlays = [
+  { description: 'Boxes around every element', keys: ['Text', 'Media'], label: 'Outlines' },
+  { description: 'Margin and padding in px', keys: ['Margin', 'Padding'], label: 'Spacing' },
+]
+const keyColors = ['bg-category-orange', 'bg-category-green']
+
+function ColorKey({ keys }: { keys: string[] }) {
+  return (
+    <ul className="flex flex-wrap gap-4 text-xs text-muted-foreground">
+      {keys.map((key, index) => (
+        <li className="flex items-center gap-1" key={key}>
+          <span aria-hidden className={clsx('size-2 rounded-full', keyColors[index])} />
+          {key}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+function GroupingGood() {
+  return (
+    <div className="flex flex-col gap-2">
+      <p className="text-sm font-medium">Overlays</p>
+      <div className={clsx(frame, 'divide-y divide-border')}>
+        {overlays.map(({ description, label }) => (
+          <SettingRow
+            className="px-4 py-3"
+            description={description}
+            descriptionClassName="mt-1"
+            key={label}
+            label={label}
+          />
+        ))}
+        <div className="px-4 py-3">
+          <ColorKey keys={['Margin', 'Padding']} />
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function GroupingBad() {
+  const id = useId()
+  return (
+    <div className="flex flex-col gap-2">
+      <p className="text-sm font-medium">Overlays</p>
+      <div className="flex flex-col gap-4 rounded-lg bg-muted p-4">
+        {overlays.map(({ keys, label }) => (
+          <div className="flex flex-col gap-1" key={label}>
+            <div className="flex items-center justify-between gap-4">
+              <p className="text-sm font-medium" id={`${id}-${label}`}>
+                {label}
+              </p>
+              <Switch aria-labelledby={`${id}-${label}`} size="sm" />
+            </div>
+            <ColorKey keys={keys} />
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 function SpacingGood() {
   return (
     <div className={clsx(frame, 'p-4')}>
@@ -295,6 +358,18 @@ function TokensBad() {
 }
 
 export const craftExamples: Record<string, { bad: CraftExample; good: CraftExample }> = {
+  grouping: {
+    good: {
+      caption:
+        'One setting per row, a divider between rows, and the color key in a row of its own.',
+      Example: GroupingGood,
+    },
+    bad: {
+      caption:
+        'Every gap is on the scale, but nothing marks where a row ends, and a color key inside each row competes with the setting names.',
+      Example: GroupingBad,
+    },
+  },
   'spacing-rhythm': {
     good: {
       caption: 'Three steps: `mt-1` inside a row, `py-3` per row, `mb-2` under the heading.',

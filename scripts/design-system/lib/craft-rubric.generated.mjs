@@ -7,6 +7,23 @@
 /** @type {CraftCriterion[]} */
 export const craftCriteria = [
   {
+    id: 'grouping',
+    name: 'Grouping',
+    definition:
+      'Each group holds one kind of thing under a title that says what it is, and one look shows where a group, and a row inside it, starts and ends.',
+    levels: {
+      1: 'The groups cannot be told apart or do not match their content: rows of several lines run together with only a gap between them, a row holds more than one thing (a setting and a color key), or related settings sit in different groups.',
+      2: 'The groups are right but take work to read: rows of the same kind have different parts, a key or a note sits inside one row though it explains another, or the title or description names something the group does not hold.',
+      3: 'Things that are used together sit together, under a title that fits all of them. Where rows have more than one line, a divider or a surface marks each row. Every row has the same parts in the same places (name, one line of help, control), and anything extra, such as a color key, has a row of its own beside the thing it explains.',
+    },
+    automated: [
+      'No check sees grouping: a screen can pass `atom63 check` with every gap and color legal and still fail here.',
+      '`atom63 build <idea>` lists the blocks whose grouping is already reviewed, such as `settings-section`.',
+    ],
+    judged:
+      'All of it, from a screenshot and before reading the code: name the groups you see, then compare them with what the content is.',
+  },
+  {
     id: 'spacing-rhythm',
     name: 'Spacing rhythm',
     definition:
