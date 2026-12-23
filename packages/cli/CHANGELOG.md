@@ -1,5 +1,13 @@
 # @atom63/cli
 
+## 0.1.0-beta.35
+
+### Minor Changes
+
+- [#962](https://github.com/atom63/atom63-design-system/pull/962) [`1fd68a3`](https://github.com/atom63/atom63-design-system/commit/1fd68a38e6d9d49f3939a558397fd56238c8f108) Thanks [@atom63](https://github.com/atom63)! - A Card inside a Dialog, Sheet, Drawer, Popover or FramePanel draws a tighter corner, so it is never rounder than the surface around it. In a rounded panel you draw yourself, pass the new `nested` prop. The compact `settings-section` does. Corners that nest are now an agent rule and part of the craft rubric's Alignment criterion.
+
+- [#958](https://github.com/atom63/atom63-design-system/pull/958) [`1970d08`](https://github.com/atom63/atom63-design-system/commit/1970d08e862a1f4cc3edc447f8489c89818c84e0) Thanks [@atom63](https://github.com/atom63)! - The craft rubric has a Grouping criterion, and the `settings-section` template lays out by its own width, with a `compact` form for a settings panel.
+
 ## 0.1.0-beta.34
 
 ### Patch Changes
