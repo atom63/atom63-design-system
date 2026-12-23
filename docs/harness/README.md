@@ -184,9 +184,10 @@ A pane's `READY <sha>` puts it in the queue. Take them one by one:
    lead will merge itself; for others when it's more than a few lines of code. After fixes, re-review as
    `templates/review.md` says (at most one re-review per item).
 5. **Visual critique** (an image-only subagent) when the change is visual and important.
-6. **The landing rule.** The lead merges without asking only when the full check passes, nothing a person sees
-   changes (step 3 found no difference), and the branch doesn't touch the repo's taste, token or agent-config
-   files. Everything else goes under "For you" in `RUN.md` with the SHA and the images.
+6. **The landing rule.** The lead merges without asking when the full check passes, nothing a person sees changes
+   (step 3 found no difference) or the user moved merges to "act, then report" (§5), and the branch touches no
+   `HARNESS_USER_FILES`. The lead's own records never need a card, and some merges always do: `skill/lead/` §4
+   step 7 has both lists. Everything else goes under "For you" in `RUN.md` with the SHA and the images.
 7. **Merge.** Head still the reviewed SHA and the pane idle (`hc get <pane>`); any new commit or user steer clears
    `READY`. Copy `TASK.md` into `evidence/<pane>/`, `hc kill <pane>`, then
    `docs/harness/bin/run-land <pane> <sha>` from main (it checks the SHA and runs the full check). Commit the
@@ -240,8 +241,9 @@ lead backtests the kind with atom63/harness `decision-shadow-run`, where an agen
 without seeing them (on the atom63 design system: drafts 42 of 42, blind 66–72%). Then the user says so (their words go in `HARNESS_DECISIONS`) and the kind goes in
 `HARNESS_ACT_THEN_REPORT`. Then the lead acts on its own pick and sends the card after, with the same images: "Landed
 <pane>: keep or revert?", "Picked B: keep or switch?". Those answers keep the count going, and a kind whose
-share falls under 90% goes back to "ask first". `HARNESS_USER_FILES`, spending and anything external stay ask-first
-whatever the count. The lead runs the count at every close (`skill/lead/` §6).
+share falls under 90% goes back to "ask first". `HARNESS_USER_FILES` and the always-ask list (`skill/lead/` §4 step 7:
+production, publishing, spending, unrecoverable deletes, permissions, a new product or design direction) stay
+ask-first whatever the count. The lead runs the count at every close (`skill/lead/` §6).
 
 ### 6. Critique round
 
@@ -261,7 +263,8 @@ findings to panes; P3s go on one Later line.
 
 Every pane merged or parked (a parked worktree stays, and the roadmap says so). Write `docs/runs/<slug>.md`:
 `RUN.md` minus live state, plus a retrospective (what broke, what it cost, what to change in this guide). Merge it
-(ask the user first if `docs/runs/` is under `HARNESS_USER_FILES`). Changes to this guide go to its own repository
+without asking: it is the lead's own record. Keep `docs/runs/` out of `HARNESS_USER_FILES`, and list
+`docs/runs/_common.md`, the pane rules, instead. Changes to this guide go to its own repository
 as a patch, not into the repo's copy (see "Getting and updating the kit").
 
 ## The Herdr app: Inbox and Message a session (optional)

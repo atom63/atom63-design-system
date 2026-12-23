@@ -4,6 +4,16 @@ The kit's source is its own repository. A repo that uses it keeps a copy in
 `docs/harness/` and updates it with `git subtree pull` (README, "Getting and updating the kit"). `VERSION` holds the
 number below.
 
+## 4.33 (2026-12-23)
+
+- Who merges, in one place (`skill/lead/` §4 step 7). The lead's own records (a run record, a roadmap outcome line,
+  the user's answer copied to the decision log) merge without a card. An always-ask list holds whatever
+  `HARNESS_ACT_THEN_REPORT` says: production, publishing, spending, unrecoverable deletes, permissions, and a
+  product or design direction the brief didn't set.
+- `run-doctor` reports a `HARNESS_USER_FILES` that holds `docs/runs/`: it made every run record wait for the user.
+  Name `docs/runs/_common.md` (the pane rules) instead. Test in `tests/run-doctor-kit.test.sh`.
+- After updating, a repo with `docs/runs/` in `HARNESS_USER_FILES` must change that line, or `run-doctor` fails.
+
 ## 4.32 (2026-12-22)
 
 - Kickoff: the lead picks the items from the user's request, says the split and starts, instead of waiting for it to be

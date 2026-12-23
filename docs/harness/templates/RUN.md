@@ -30,7 +30,7 @@ Ready to land: none yet.
 - Item: <what to build, with the facts found at kickoff: where the code really is>.
 - Owns: <exact files or folders, checked against the code>.
 - Done: <observable criteria>. Shots: <pages, widths, states; before on main, after on the branch>.
-- Expected land: by the lead if nothing visible changes / by the user.
+- Expected land: by the lead / by the user (`skill/lead/` §4 step 7).
 
 ## The user's words
 

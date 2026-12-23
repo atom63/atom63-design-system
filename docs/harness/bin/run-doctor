@@ -76,6 +76,11 @@ if [ -n "${HARNESS_KIT_URL:-}" ] && [ -n "$main" ]; then
 fi
 if [ -n "${HARNESS_SETUP:-}" ]; then ok "setup: $HARNESS_SETUP"; else note "HARNESS_SETUP is empty: fresh worktrees get no setup"; fi
 if [ -n "${HARNESS_USER_FILES:-}" ]; then ok "user-only files: $HARNESS_USER_FILES"; else note "HARNESS_USER_FILES is empty: the lead may merge any branch with no visible change"; fi
+# The lead writes a record in docs/runs/ for every run, so asking about that folder asks about every run.
+for f in ${HARNESS_USER_FILES:-}; do
+  case ${f%/} in docs/runs|docs) problem "HARNESS_USER_FILES holds $f, so every run record waits for the user" \
+    "in .harness.conf, name docs/runs/_common.md (the pane rules) instead of the folder" ;; esac
+done
 for kv in "DECISIONS:${HARNESS_DECISIONS:-}" "ROADMAP:${HARNESS_ROADMAP:-}"; do
   k=${kv%%:*} f=${kv#*:}
   if [ -z "$f" ]; then note "HARNESS_$k is empty: the lead asks where to record these"
