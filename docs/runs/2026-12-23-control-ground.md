@@ -10,7 +10,8 @@ those here and not work around them in learn ("等 DS 修").
 - Control fills read `--a63-control-well-background`, the muted surface by default, so nothing changes on its own.
 - `data-a63-ground="muted"` on a container moves the fills inside it one step deeper. `data-a63-ground="base"` on a
   page or panel surface nested in it moves them back. The container's own fill does not change.
-- The attribute, rather than a new default, was the coordinator's and the thread's choice. YZ has not reviewed it yet.
+- The attribute, rather than a new default, was the coordinator's and the thread's choice. YZ approved merging #954
+  on 2026-12-23, asked about its new public API ("可以merge").
 - With these packages packed into a copy of learn, `check:contrast` finds nothing on 362 pages in light and dark.
 
 ## Gotchas worth keeping
