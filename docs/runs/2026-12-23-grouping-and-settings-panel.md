@@ -20,7 +20,14 @@ ours in atom63/atom63-vite#678 and asked whether the craft harness has a problem
 - The font axis missed about 70 weights written as numbers in recipes (section titles, option labels, values, dialog
   titles, table headers, prose headings, the widget type ramp), so they stayed at 500 or 600 in `pixel`. All read
   `--font-weight-*` now, and `check:single-source` fails on a new one (`weight-literal`).
+- The rubric's grouping criterion asked for a color key in a row of its own, and `settings-section`'s Panel example drew
+  one. YZ rejected that on the Debug page: the key is small text stacked under the name, inside the row. The rubric and
+  the example say so now, and `SettingsSwitchRow` takes a `legend`.
 - atom63-vite gets `@atom63/cli` and a rule to start UI from `atom63 build`.
+
+## YZ's decisions
+
+- On a color key set off by a divider: "这个颜色label的grouping不应该多一个divider分开？应该作为small text label和上面 stack？"
 
 ## Gotchas worth keeping
 

@@ -140,6 +140,11 @@ export interface SettingsSwitchRowProps {
   label: string
   /** Shown beside the label and left out of the switch's name: a shortcut's keys, a badge. */
   labelAside?: ReactNode
+  /**
+   * What the setting's colors or marks mean, as small text under its name and description. It stays
+   * inside the row: a divider above it would make it read as another setting.
+   */
+  legend?: ReactNode
   onCheckedChange: (checked: boolean) => void
   /** The change is saving: the switch shows the new value and waits. */
   pending?: boolean
@@ -158,6 +163,7 @@ export function SettingsSwitchRow({
   error,
   label,
   labelAside,
+  legend,
   onCheckedChange,
   pending = false,
   pendingLabel = 'Saving…',
@@ -165,11 +171,19 @@ export function SettingsSwitchRow({
   const switchId = useId()
   const labelId = useId()
   const descriptionId = useId()
+  const legendId = useId()
   const saving = pending && disabledReason === undefined
   const failed = error !== undefined && !saving && disabledReason === undefined
   const detail = disabledReason ?? (saving ? pendingLabel : (error ?? description))
-  return (
-    <div className="flex items-center justify-between gap-4 p-4">
+  const describedBy = [detail && descriptionId, legend && legendId].filter(Boolean).join(' ')
+  const row = (
+    <div
+      className={
+        legend
+          ? 'flex items-center justify-between gap-4'
+          : 'flex items-center justify-between gap-4 p-4'
+      }
+    >
       <div className="flex min-w-0 flex-col gap-1">
         <div className="gap-item flex flex-wrap items-center">
           <Label htmlFor={switchId} id={labelId}>
@@ -197,7 +211,7 @@ export function SettingsSwitchRow({
       </div>
       <Switch
         aria-busy={pending || undefined}
-        aria-describedby={detail ? descriptionId : undefined}
+        aria-describedby={describedBy || undefined}
         aria-labelledby={labelId}
         checked={checked}
         disabled={disabledReason !== undefined}
@@ -205,6 +219,15 @@ export function SettingsSwitchRow({
         onCheckedChange={next => onCheckedChange(next)}
         readOnly={pending}
       />
+    </div>
+  )
+  if (!legend) return row
+  return (
+    <div className="gap-tight flex flex-col p-4">
+      {row}
+      <div className="text-muted-foreground text-xs" id={legendId}>
+        {legend}
+      </div>
     </div>
   )
 }
