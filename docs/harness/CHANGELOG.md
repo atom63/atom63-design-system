@@ -4,6 +4,16 @@ The kit's source is its own repository. A repo that uses it keeps a copy in
 `docs/harness/` and updates it with `git subtree pull` (README, "Getting and updating the kit"). `VERSION` holds the
 number below.
 
+## 4.35 (2026-12-23)
+
+- `skill/ui-review/`, on trial: before the user sees a visible change, a fresh Sonnet subagent scores its screenshots
+  against the design system's craft rubric, blind to the code and the conversation. One round a pull request, a second
+  only after a fix. `bin/ui-review` writes the prompt, checks the answer and prints the record for the pull request's
+  body; `report` counts catches, false alarms, misses and tokens. Tests in `tests/ui-review.test.mjs`. The keep-or-remove rule is in README
+  §6, "UI review (on trial)". It replaces the lead's unspecified image-only critic (`skill/lead/` §4 step 6).
+- After updating, copy `skill/ui-review` like the lead skill, and its `agent.md` to `.claude/agents/ui-reviewer.md`
+  (SETUP step 6).
+
 ## 4.33 (2026-12-23)
 
 - Who merges, in one place (`skill/lead/` §4 step 7). The lead's own records (a run record, a roadmap outcome line,

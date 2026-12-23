@@ -49,6 +49,7 @@ repo it came from. It holds:
 | `bin/run-smoke`   | end-to-end check of the mechanics in a throwaway repo (no Claude, no cost)                                                                  |
 | `skill/lead/`     | the lead's Claude Code skill, copied into `.claude/skills/lead`                                                                             |
 | `skill/no-prose/` | optional, manual `/no-prose`: moves enforceable rules into checks, prunes the rest; with `eval.md`, the blinded-eval guide                  |
+| `skill/ui-review/` | an independent reviewer that sees only the screenshots; `bin/ui-review` writes its prompt, checks its answer and counts the trial ([below](#ui-review-on-trial)); Node |
 | `templates/`      | `RUN.md`, `pane-task.md`, `pane-rules.md`, `review.md`, `inbox.md`                                                                                      |
 
 The scripts need only POSIX `sh`, `git` and Herdr Core (the optional guard hook and the Herdr app mods need Node).
@@ -183,7 +184,7 @@ A pane's `READY <sha>` puts it in the queue. Take them one by one:
    names; by default Codex if it's installed, else a fresh Claude subagent with the same prompt (a different model catches more; a fresh context still helps). Always for a branch the
    lead will merge itself; for others when it's more than a few lines of code. After fixes, re-review as
    `templates/review.md` says (at most one re-review per item).
-5. **Visual critique** (an image-only subagent) when the change is visual and important.
+5. **UI review** (`skill/ui-review/`, an image-only subagent) when the change is visible. On trial: see [UI review](#ui-review-on-trial).
 6. **The landing rule.** The lead merges without asking when the full check passes, nothing a person sees changes
    (step 3 found no difference) or the user moved merges to "act, then report" (§5), and the branch touches no
    `HARNESS_USER_FILES`. The lead's own records never need a card, and some merges always do: `skill/lead/` §4
@@ -249,6 +250,34 @@ ask-first whatever the count. The lead runs the count at every close (`skill/lea
 
 At most one per round of work: a fresh image-only critic, a scorecard, P1 / P2 / P3, a keep list. The lead maps
 findings to panes; P3s go on one Later line.
+
+#### UI review (on trial)
+
+`skill/ui-review/` works with or without a run: a single session or a cloud thread uses it the same way. One Sonnet
+subagent sees one to four screenshots and one line on what the screen is for, and scores the four criteria of the
+design system's craft rubric that a still image can show: grouping, hierarchy, spacing rhythm and alignment. The
+rubric is read from the design system at run time, never copied here.
+
+Each round leaves a line in the pull request's body, with its token count, and the user's verdict goes beside it.
+`node docs/harness/bin/ui-review report <owner/repo> ...` counts them. The rule for keeping it, set before the first
+real pull request: decide at 8 pull requests with a verdict, or on 2027-01-20, whichever comes first.
+
+- **Keep** when it caught at least 2 real problems and raised no more false alarms than it caught.
+- **Remove** otherwise. With fewer than 4 verdicts by that date there isn't enough to decide on: say so and ask.
+
+First test (2026-12-23), three versions of one debug panel (atom63-vite #678), reviewers blind to which was which:
+
+| Reviewer | First version, which the user rejected | Second version | Third version |
+| --- | --- | --- | --- |
+| Sonnet | grouping 1 (2 of 2 runs) | grouping 3 | grouping 3 (2 of 2 runs) |
+| Haiku | grouping 1 | not run | grouping 1, wrongly: the color key already had its own row |
+
+About 60,000 tokens and 15 to 21 seconds a round for the three Sonnet runs whose count was read, in a session with many connectors,
+as an `Explore` subagent. The `ui-reviewer` agent has only the Read tool, so it should cost less; not measured yet.
+The reviewer finds what the rubric describes and little more: with the rubric as it was before the grouping criterion
+(atom63-design-system #958), Sonnet passed the rejected version (one run). That criterion was written after this very
+panel, so the test doesn't show that the reviewer finds problems nobody has described. When the user rejects a
+screen it passed, the usual fix is a rubric criterion, not a longer prompt.
 
 ### 7. Handoffs
 
