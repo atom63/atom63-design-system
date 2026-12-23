@@ -1,0 +1,89 @@
+#!/usr/bin/env node
+// The screenshots-only UI reviewer: writes its prompt, checks its answer, and counts the trial. See skill/ui-review.
+// Usage:
+//   ui-review prep --for "<what the screen is for>" [--rubric <craft-rubric.json>] <shot> [... up to 4]
+//   ui-review check <answer.json> [--round 1|2] [--model <name>] [--tokens <n>]     prints the lines for the PR body
+//   ui-review verdict <accepted|changes> [--finding fixed|wrong|none] [--note "<text>"]
+//   ui-review report [--json] <owner/repo> ...      reads the records from pull request bodies (gh)
+import { copyFileSync, existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { tmpdir } from "node:os";
+import { extname, join } from "node:path";
+import { parseArgs } from "node:util";
+import { parseAnswer, prompt, records, recordLines, summary, verdictLines } from "./ui-review.mjs";
+
+const RUBRIC = "packages/design/rubric/craft-rubric.json";
+const RUBRIC_URL = `https://raw.githubusercontent.com/atom63/atom63-design-system/main/${RUBRIC}`;
+const die = (m) => { console.error(`error: ${m}`); process.exit(1); };
+
+function loadRubric(file) {
+  if (file) return JSON.parse(readFileSync(file, "utf8"));
+  if (existsSync(RUBRIC)) return JSON.parse(readFileSync(RUBRIC, "utf8"));
+  // curl, not fetch: it follows the proxy settings of a cloud session.
+  return JSON.parse(execFileSync("curl", ["-fsSL", "--max-time", "20", RUBRIC_URL], { encoding: "utf8" }));
+}
+
+const [command, ...rest] = process.argv.slice(2);
+try {
+  const { values: o, positionals: p } = parseArgs({
+    args: rest,
+    allowPositionals: true,
+    options: {
+      for: { type: "string" }, rubric: { type: "string" }, round: { type: "string", default: "1" },
+      model: { type: "string", default: "sonnet" }, tokens: { type: "string" },
+      finding: { type: "string", default: "none" }, note: { type: "string", default: "" }, json: { type: "boolean" },
+    },
+  });
+  if (command === "prep") {
+    if (!o.for) die('say what the screen is for: --for "<one line>"');
+    if (p.length < 1 || p.length > 4) die("give one to four screenshots");
+    const rubric = loadRubric(o.rubric);
+    // Without it the reviewer passed a screen the user had rejected for its grouping (README, "UI review").
+    if (!rubric.criteria.some((c) => c.id === "grouping")) console.error("note: this rubric has no grouping criterion, so a pass says nothing about grouping");
+    const dir = mkdtempSync(join(tmpdir(), "ui-review-"));
+    const shots = p.map((shot, i) => {
+      const to = join(dir, `${i + 1}${extname(shot)}`);
+      copyFileSync(shot, to);
+      return to;
+    });
+    const file = join(dir, "prompt.txt");
+    writeFileSync(file, prompt(rubric, o.for, shots));
+    console.log(file);
+  } else if (command === "check") {
+    if (p.length !== 1) die("give the reviewer's answer file");
+    if (!["1", "2"].includes(o.round)) die("--round is 1 or 2: there is no third round");
+    if (o.tokens !== undefined && !/^\d+$/.test(o.tokens)) die("--tokens is a whole number; leave it out if unknown");
+    const answer = parseAnswer(readFileSync(p[0], "utf8"));
+    console.log(recordLines(answer, {
+      round: Number(o.round), model: o.model, tokens: o.tokens === undefined ? null : Number(o.tokens),
+    }));
+  } else if (command === "verdict") {
+    console.log(verdictLines(p[0], o.finding, o.note));
+  } else if (command === "report") {
+    if (!p.length) die("name the repositories: owner/repo ...");
+    const rows = p.flatMap((repo) => {
+      const found = [];
+      for (let page = 1; page <= 3; page++) {
+        const out = execFileSync("gh", ["api", `repos/${repo}/pulls?state=all&sort=updated&direction=desc&per_page=100&page=${page}`],
+          { encoding: "utf8", maxBuffer: 1 << 28 });
+        const prs = JSON.parse(out);
+        found.push(...prs.map((pr) => ({ pr: `${repo}#${pr.number}`, ...records(pr.body ?? "") })).filter((r) => r.rounds.length));
+        if (prs.length < 100) break;
+      }
+      return found;
+    });
+    const s = summary(rows);
+    if (o.json) console.log(JSON.stringify({ summary: s, rows }, null, 2));
+    else {
+      for (const r of rows) {
+        const rounds = r.rounds.map((x) => `round ${x.round} ${x.failed.length ? `failed ${x.failed.join(", ")}` : "passed"} (${x.tokens ?? "?"} tokens)`);
+        console.log(`${r.pr}: ${rounds.join("; ")}; user: ${r.verdict ? `${r.verdict.verdict}, finding ${r.verdict.finding}${r.verdict.note ? `, "${r.verdict.note}"` : ""}` : "no verdict yet"}`);
+      }
+      console.log(`\n${s.prs} pull requests, ${s.withVerdict} with the user's verdict`);
+      console.log(`caught ${s.caught} (failed, and the finding was right), false alarms ${s.falseAlarms}, missed ${s.missed} (passed, and the user wanted changes)`);
+      console.log(`tokens: ${s.tokens} in all, median ${s.medianTokens ?? "?"} a pull request, ${s.unknownTokens} rounds without a count`);
+    }
+  } else die("usage: ui-review prep | check | verdict | report (see the top of this file)");
+} catch (e) {
+  die(e.message);
+}

@@ -1,5 +1,6 @@
 #!/bin/sh
 # run-doctor's kit version check: a repo that took the kit by subtree is told when the kit's main has moved on.
+# Also: HARNESS_USER_FILES must not hold the run records' folder.
 # Against a local kit repository (no network). Usage: sh tests/run-doctor-kit.test.sh
 set -eu
 kit=$(cd "$(dirname "$0")/.." && pwd)
@@ -31,4 +32,12 @@ echo "$out" | grep -q "^ok  *kit .* is the kit's latest" || fail "after the pull
 sed -i.bak "s#$src#$tmp/nowhere#" .harness.conf && rm .harness.conf.bak
 out=$(doctor)
 echo "$out" | grep -q "^note  *couldn't reach $tmp/nowhere" || fail "unreachable kit: $out"
+
+# A user-files list that covers the run records would make the lead ask about every run.
+printf 'HARNESS_USER_FILES="AGENTS.md docs/runs/"\n' >> .harness.conf
+out=$(doctor)
+echo "$out" | grep -q "^PROBLEM  HARNESS_USER_FILES holds docs/runs/" || fail "run records on the ask list not reported: $out"
+printf 'HARNESS_USER_FILES="AGENTS.md docs/runs/_common.md"\n' >> .harness.conf
+out=$(doctor)
+echo "$out" | grep -q "HARNESS_USER_FILES holds" && fail "the pane rules file reported: $out"
 echo "run-doctor kit check: ok"

@@ -133,7 +133,8 @@ For the next `READY <sha>` in the queue:
    `evidence/<pane>/review.txt`. Read the summary
    file, not the transcript. Rerun the command of every
    P1 and P2 before sending it to the pane; drop what doesn't reproduce. Findings go back to the pane; re-review as `templates/review.md` says.
-6. A visual change that matters: an image-only critic subagent on the after shots.
+6. A visible change: the `ui-review` skill on the after shots (one round, a second only after a fix), its record in
+   `RUN.md` or the pull request. Its scores inform the card; they never replace the user's look.
 7. Who merges: you, only when the full check passes, no rendered output changed (or `merge` is in
    `HARNESS_ACT_THEN_REPORT`: below), and no file under `HARNESS_USER_FILES` changed (`git diff --name-only main...<sha>`; empty setting: ask the user once and offer to
    fill it in). Otherwise the user: put it under "For you" in `RUN.md` and an inbox card
@@ -141,8 +142,16 @@ For the next `READY <sha>` in the queue:
    questions, with the images opened where they look (a Finder folder): does it do what was asked; is each
    visible change one they like; are the new rules and names ones they agree with. Tell them correctness is
    covered, so they needn't read the diff. Report in the format of README §5 ("How to report to the user").
-   **Act, then report** (`merge` in `HARNESS_ACT_THEN_REPORT`): a rendered change with no `HARNESS_USER_FILES`
-   lands without the card first; then a card "Landed <pane>: keep or revert?", draft "Keep.", the before / after
+   **Never a card for your own records:** a run's record (`docs/runs/<run>.md`), an outcome or status line in
+   `HARNESS_ROADMAP`, and an answer the user already gave, copied word for word to `HARNESS_DECISIONS`. They merge
+   on a green check, unless the repo's own instructions say otherwise. A new direction or priority is not a record.
+   **Always ask first, whatever `HARNESS_ACT_THEN_REPORT` says,** unless the user already asked for it in this task
+   or a line in `HARNESS_DECISIONS` allows it: a merge that releases to production or shows to the public;
+   anything sent or published in the user's name; spending; deleting what can't be recovered; permissions, keys,
+   accounts or security settings; and a product, scope, flow or design direction the brief didn't set. A visible
+   change that carries out the brief is not a new direction. The user's own ask-first list wins where it is longer.
+   **Act, then report** (`merge` in `HARNESS_ACT_THEN_REPORT`): a rendered change with no `HARNESS_USER_FILES`,
+   and nothing on the always-ask list, lands without the card first; then a card "Landed <pane>: keep or revert?", draft "Keep.", the before / after
    images under `images:`. An answer other than keep: revert it on a branch of its own at once. The same for
    `pick` in kickoff step 6: build your recommended option, render every option, card "Picked <x>: keep or switch?",
    draft "Keep <x>.".
