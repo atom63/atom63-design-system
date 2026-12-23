@@ -141,7 +141,7 @@ const focusGuardA11y = {
 const reviewGrid: CSSProperties = {
   display: 'grid',
   gap: 12,
-  gridTemplateColumns: 'repeat(auto-fit, minmax(20rem, 1fr))',
+  gridTemplateColumns: 'repeat(auto-fit, minmax(min(20rem, 100vw - 6rem), 1fr))',
   inlineSize: '100%',
 }
 

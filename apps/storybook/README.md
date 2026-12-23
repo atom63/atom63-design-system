@@ -47,10 +47,13 @@ disabled button with a hover style and a 16 px icon button that must fail.
   ancestors (a field or group ringed on `:focus-within`), or a `::before` or `::after`
   pseudo-element. Then it clicks the first plain button it tabbed to (one that does not toggle,
   open a popup or submit) and checks that the click draws no ring on the button itself.
-- `horizontal-overflow`: the check resizes the viewport to phone width (390 × 844 CSS px) and the
-  story must not make the page scroll sideways; then it restores the viewport. It reports the outermost element
+- `horizontal-overflow`: the check resizes the viewport to phone width (390 × 844 CSS px), then to
+  the 320 px of WCAG 1.4.10 (Reflow), and the story must not make the page scroll sideways at
+  either; then it restores the viewport. It runs last, so nothing waits for the story to lay out at its
+  own width again. It reports the outermost element
   that reaches past the viewport; content inside its own scroll container (a code block, a table
-  in a scroller) passes. A fixed-width row, or a grid with no column template around a large
+  in a scroller) passes, which is where WCAG's exception for two-dimensional content belongs, so no
+  story opts out. Give a story's own frame `maxWidth: '100%'` beside its fixed `width`. A fixed-width row, or a grid with no column template around a large
   image, fails it. WebKit widens such a grid even when Chromium does not, so the `grid-columns`
   lint rule catches that case in source.
 - `one-boundary` and `nested-outline`: the composition policies of the same names

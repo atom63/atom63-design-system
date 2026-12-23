@@ -255,7 +255,7 @@ export const Themes: Story = {
               <span style={{ fontSize: 12, color: 'var(--a63-text-secondary)', width: 96 }}>
                 {theme} / {mode}
               </span>
-              <div style={{ maxWidth: 320 }}>
+              <div style={{ maxWidth: 320, minWidth: 0 }}>
                 <Carousel opts={{ loop: true }}>
                   <CarouselContent>
                     {slides.map(label => (
@@ -316,7 +316,7 @@ export const Endpoints: Story = {
             <span style={{ fontSize: 12, color: 'var(--a63-text-secondary)', width: 112 }}>
               {endpoint.label}
             </span>
-            <div style={{ maxWidth: 320 }}>
+            <div style={{ maxWidth: 320, minWidth: 0 }}>
               <Carousel opts={{ loop: true }}>
                 <CarouselContent>
                   {slides.map(label => (

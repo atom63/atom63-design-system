@@ -145,7 +145,7 @@ export const Phone: Story = {
   decorators: [
     Story => (
       <UIProvider input="touch">
-        <div style={{ inlineSize: 343 }}>
+        <div style={{ inlineSize: 343, maxInlineSize: '100%' }}>
           <Story />
         </div>
       </UIProvider>

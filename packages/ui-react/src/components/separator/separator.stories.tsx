@@ -160,6 +160,7 @@ function EndpointSeparator({ label }: { label: string }) {
         display: 'grid',
         gap: 8,
         padding: 12,
+        maxWidth: '100%',
         width: 360,
       }}
     >

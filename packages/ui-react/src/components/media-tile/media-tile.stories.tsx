@@ -53,6 +53,7 @@ export const Presets: Story = {
           gap: 8,
           gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
           inlineSize: '22rem',
+          maxInlineSize: '100%',
         }}
       >
         {presets.map(preset => (
@@ -75,7 +76,7 @@ export const ActionTiles: Story = {
   render: () => {
     const [applied, setApplied] = useState('None yet')
     return (
-      <div style={{ display: 'grid', gap: 8, inlineSize: '22rem' }}>
+      <div style={{ display: 'grid', gap: 8, inlineSize: '22rem', maxInlineSize: '100%' }}>
         <div
           style={{
             display: 'grid',
@@ -112,6 +113,7 @@ export const ContactSheet: Story = {
           gap: 8,
           gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
           inlineSize: '24rem',
+          maxInlineSize: '100%',
         }}
       >
         {['28176', '28177', '28178'].map((seed, index) => (

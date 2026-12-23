@@ -18,6 +18,7 @@
 
 .a63-Calendar {
   width: fit-content;
+  max-width: 100%;
 }
 
 /* ── Month layout ─────────────────────────────────────────────────────────── */
@@ -147,15 +148,27 @@
 }
 
 /* ── Weekdays + grid ──────────────────────────────────────────────────────── */
+/* Equal columns, one cell wide each. Where the container is narrower than seven full
+   cells (iOS touch cells on a 320px screen) the columns narrow together instead of
+   overflowing it. The width sits on the table, not on the cells: a fixed table never
+   gets narrower than the widths of its cells. */
+.a63-Calendar-month-grid {
+  width: calc(7 * var(--calendar-cell-size));
+  max-width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+.a63-Calendar[data-week-numbers] .a63-Calendar-month-grid {
+  width: calc(8 * var(--calendar-cell-size));
+}
+
 .a63-Calendar-weekday,
 .a63-Calendar-week-number {
-  width: var(--calendar-cell-size);
   height: var(--calendar-cell-size);
   padding: 0;
 }
 
 .a63-Calendar-day {
-  width: var(--calendar-cell-size);
   height: var(--calendar-cell-size);
   padding: 1px 0;
   text-align: center;
@@ -167,8 +180,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: var(--calendar-cell-size);
-  height: var(--calendar-cell-size);
+  /* Square, and as wide as its column: the full cell unless the calendar is squeezed.
+     The row keeps the cell height, so the press area stays tall. */
+  width: 100%;
+  aspect-ratio: 1;
   border: 0;
   appearance: none;
   cursor: pointer;

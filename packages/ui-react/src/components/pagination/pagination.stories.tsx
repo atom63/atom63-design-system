@@ -258,12 +258,13 @@ function EndpointPagination({ label }: { label: string }) {
         background: 'var(--a63-surface-panel)',
         color: 'var(--a63-text-primary)',
         display: 'flex',
+        flexWrap: 'wrap',
         gap: 12,
         padding: 12,
       }}
     >
       <span style={{ fontSize: 12, color: 'var(--a63-text-secondary)', width: 112 }}>{label}</span>
-      <div style={{ flex: 1 }}>
+      <div style={{ flex: '1 1 14rem', minWidth: 0 }}>
         <Demo />
       </div>
     </div>

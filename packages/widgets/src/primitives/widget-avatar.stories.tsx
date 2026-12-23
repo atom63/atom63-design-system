@@ -14,7 +14,9 @@ export const Default: Story = {}
 
 export const Sizes: Story = {
   render: args => (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--a63-space-4)' }}>
+    <div
+      style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--a63-space-4)' }}
+    >
       <WidgetAvatar {...args} size="sm" />
       <WidgetAvatar {...args} size="md" />
       <WidgetAvatar {...args} size="lg" />

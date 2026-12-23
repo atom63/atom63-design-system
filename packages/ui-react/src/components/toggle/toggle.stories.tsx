@@ -49,7 +49,7 @@ export const IconSizes: Story = {
 
 export const Tones: Story = {
   render: () => (
-    <div style={{ display: 'flex', gap: 12 }}>
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
       <Toggle defaultPressed tone="neutral">
         Neutral
       </Toggle>
@@ -72,7 +72,7 @@ export const Tones: Story = {
 
 export const States: Story = {
   render: () => (
-    <div style={{ display: 'flex', gap: 12 }}>
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
       <Toggle>Rest</Toggle>
       <Toggle defaultPressed>Pressed</Toggle>
       <Toggle disabled>Disabled</Toggle>

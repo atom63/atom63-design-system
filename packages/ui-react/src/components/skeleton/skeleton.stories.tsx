@@ -34,7 +34,7 @@ export const CardPlaceholder: Story = {
    radius, and a circle for an avatar. */
 export const Shapes: Story = {
   render: () => (
-    <div style={{ alignItems: 'center', display: 'flex', gap: 16, width: 360 }}>
+    <div style={{ alignItems: 'center', display: 'flex', gap: 16, maxWidth: '100%', width: 360 }}>
       <Skeleton shape="circle" style={{ height: 40, width: 40 }} />
       <div style={{ display: 'grid', flex: 1, gap: 8 }}>
         <Skeleton shape="text" style={{ height: 14, width: '70%' }} />

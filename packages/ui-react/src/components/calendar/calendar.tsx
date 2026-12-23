@@ -101,6 +101,7 @@ export function Calendar({
     hidden: 'a63-Calendar-hidden',
     month: 'a63-Calendar-month',
     month_caption: 'a63-Calendar-month-caption',
+    month_grid: 'a63-Calendar-month-grid',
     months: 'a63-Calendar-months',
     nav: 'a63-Calendar-nav',
     outside: 'a63-Calendar-outside',

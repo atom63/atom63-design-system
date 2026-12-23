@@ -41,7 +41,7 @@ export const Playground: Story = {
 /* Stacked panels: siblings under one tray get a concentric inner radius + gap. */
 export const StackedPanels: Story = {
   render: args => (
-    <Frame {...args} style={{ width: 360 }} variant="muted-card">
+    <Frame {...args} style={{ maxWidth: '100%', width: 360 }} variant="muted-card">
       <FramePanel>First panel</FramePanel>
       <FramePanel>Second panel</FramePanel>
       <FramePanel surface="muted">Override surface</FramePanel>
@@ -55,7 +55,7 @@ export const Variants: Story = {
   render: args => (
     <div style={{ display: 'grid', gap: 16 }}>
       {frameVariants.map(variant => (
-        <Frame {...args} key={variant} style={{ width: 320 }} variant={variant}>
+        <Frame {...args} key={variant} style={{ maxWidth: '100%', width: 320 }} variant={variant}>
           <FrameHeader>
             <FrameTitle>{variant}</FrameTitle>
           </FrameHeader>
@@ -74,7 +74,7 @@ export const Themes: Story = {
       {themes.map(theme =>
         (['light', 'dark'] as const).map(mode => (
           <UIProvider key={`${theme}-${mode}`} mode={mode} theme={theme}>
-            <Frame border="subtle" style={{ width: 320 }} variant="muted-card">
+            <Frame border="subtle" style={{ maxWidth: '100%', width: 320 }} variant="muted-card">
               <FrameHeader>
                 <FrameTitle>
                   {theme} / {mode}
@@ -109,7 +109,7 @@ export const Endpoints: Story = {
       ].map(endpoint => (
         <UIProvider key={endpoint.label} {...endpoint.props}>
           <div style={{ background: 'var(--a63-surface-page)', padding: 12 }}>
-            <Frame border="subtle" style={{ width: 320 }} variant="muted-card">
+            <Frame border="subtle" style={{ maxWidth: '100%', width: 320 }} variant="muted-card">
               <FrameHeader>
                 <FrameTitle>{endpoint.label}</FrameTitle>
                 <FrameDescription>Endpoint-aware surface chrome.</FrameDescription>
