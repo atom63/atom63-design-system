@@ -306,6 +306,7 @@ export type {
 export {
   cardContentPaddings,
   cardContract,
+  cardFooterVariants,
   cardLabelTones,
   cardLineClamps,
   cardPaddings,
@@ -318,6 +319,7 @@ export {
 export type {
   CardContentPadding,
   CardContract,
+  CardFooterVariant,
   CardLabelTone,
   CardLineClamp,
   CardPadding,

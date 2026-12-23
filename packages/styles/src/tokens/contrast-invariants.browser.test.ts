@@ -1,6 +1,7 @@
 import { beforeAll, describe, expect, it } from 'vitest'
 import manifest from '../../generated/atom63.tokens.json'
 import { root } from '../test/apply-styles'
+import { floorIn, SHADCN_FLOOR } from '../test/shadcn-floor'
 import { themeIds } from '../test/themes'
 
 /*
@@ -350,8 +351,8 @@ const CAUSES: Cause[] = [
     worst: '0.00 at modern/dark brand=rose surface=sand tint=57%',
     pairs: {
       'state menu highlight on the menu popup: ΔL < 0.015': {
-        contexts: 862,
-        fingerprint: 'f57c6cc7',
+        contexts: 431,
+        fingerprint: 'f984b902',
         worst: 0,
       },
     },
@@ -359,37 +360,37 @@ const CAUSES: Cause[] = [
   {
     cause:
       "the danger border on the hover plate under a wallpaper plate (light): the plate's hover fill steps 0.03 below the scope's own page tone, which is free, so it stays apart from the page, and the translucent danger border falls just under 3:1 on it",
-    worst: '2.95 at modern/light brand=auto surface=- tint=0% plate',
+    worst: '2.95 at aqua/light brand=auto surface=- tint=0% plate',
     pairs: {
       '--a63-border-danger on --a63-surface-control-hover over --a63-surface-page < 3:1': {
-        contexts: 8,
-        fingerprint: 'df95d755',
+        contexts: 6,
+        fingerprint: '52915c05',
         worst: 2.95,
       },
       '--a63-border-danger on --a63-surface-control-hover over --a63-surface-panel < 3:1': {
-        contexts: 4,
-        fingerprint: 'a5c41acd',
+        contexts: 3,
+        fingerprint: '8b733f87',
         worst: 2.98,
       },
     },
   },
   {
     cause: '--a63-text-danger on the muted fill',
-    worst: '4.47 at modern/light brand=rose surface=- tint=99%',
+    worst: '4.47 at aqua/light brand=rose surface=- tint=99%',
     pairs: {
       '--a63-text-danger on --a63-surface-muted < 4.5:1': {
-        contexts: 132,
-        fingerprint: 'e79c644d',
+        contexts: 99,
+        fingerprint: 'f815be4f',
         worst: 4.47,
       },
       '--a63-text-danger on --a63-surface-recessed < 4.5:1': {
-        contexts: 132,
-        fingerprint: 'e79c644d',
+        contexts: 99,
+        fingerprint: 'f815be4f',
         worst: 4.47,
       },
       '--a63-text-danger on --a63-surface-sidebar < 4.5:1': {
-        contexts: 132,
-        fingerprint: 'e79c644d',
+        contexts: 99,
+        fingerprint: 'f815be4f',
         worst: 4.47,
       },
     },
@@ -399,18 +400,18 @@ const CAUSES: Cause[] = [
     worst: '4.26 at modern/light brand=auto(h120 s0.9) surface=- tint=100%',
     pairs: {
       '--a63-text-accent on --a63-surface-muted < 4.5:1': {
-        contexts: 1016,
-        fingerprint: 'e3c23af5',
+        contexts: 950,
+        fingerprint: '47f07985',
         worst: 4.26,
       },
       '--a63-text-accent on --a63-surface-recessed < 4.5:1': {
-        contexts: 1016,
-        fingerprint: 'e3c23af5',
+        contexts: 950,
+        fingerprint: '47f07985',
         worst: 4.26,
       },
       '--a63-text-accent on --a63-surface-sidebar < 4.5:1': {
-        contexts: 1016,
-        fingerprint: 'e3c23af5',
+        contexts: 950,
+        fingerprint: '47f07985',
         worst: 4.26,
       },
     },
@@ -420,11 +421,11 @@ const CAUSES: Cause[] = [
     worst: '4.29 at modern/light brand=rose surface=- tint=98%',
     pairs: {
       '--a63-category-fuchsia-subtle-foreground on --a63-category-fuchsia-subtle over --a63-surface-page < 4.5:1':
-        { contexts: 766, fingerprint: '6b7f16f9', worst: 4.41 },
+        { contexts: 725, fingerprint: '29e74d6b', worst: 4.41 },
       '--a63-category-red-subtle-foreground on --a63-category-red-subtle over --a63-surface-page < 4.5:1':
-        { contexts: 516, fingerprint: '4a7a29ad', worst: 4.45 },
+        { contexts: 502, fingerprint: 'cbb92635', worst: 4.45 },
       '--a63-category-sky-subtle-foreground on --a63-category-sky-subtle over --a63-surface-page < 4.5:1':
-        { contexts: 2126, fingerprint: '96e3df59', worst: 4.29 },
+        { contexts: 1874, fingerprint: '19419a59', worst: 4.29 },
     },
   },
   {
@@ -432,13 +433,13 @@ const CAUSES: Cause[] = [
     worst: '4.08 at aqua/light brand=auto(h120 s0.9) surface=sage tint=0%',
     pairs: {
       '--a63-selected-accent-foreground on --a63-selected-accent-background over --a63-surface-page < 4.5:1':
-        { contexts: 3229, fingerprint: '9f2ac87d', worst: 4.08 },
+        { contexts: 2981, fingerprint: '1899bc8d', worst: 4.08 },
       '--a63-selected-accent-foreground on --a63-selected-accent-background over --a63-surface-panel < 4.5:1':
-        { contexts: 1471, fingerprint: 'efd84a59', worst: 4.24 },
+        { contexts: 1370, fingerprint: '7c5f69a3', worst: 4.24 },
       'var(--a63-selected-accent-foreground) on var(--a63-selected-accent-background) over --a63-surface-page < 4.5:1':
-        { contexts: 3229, fingerprint: '9f2ac87d', worst: 4.08 },
+        { contexts: 2981, fingerprint: '1899bc8d', worst: 4.08 },
       'var(--a63-selected-accent-foreground) on var(--a63-selected-accent-background) over --a63-surface-panel < 4.5:1':
-        { contexts: 1471, fingerprint: 'efd84a59', worst: 4.24 },
+        { contexts: 1370, fingerprint: '7c5f69a3', worst: 4.24 },
     },
   },
   {
@@ -446,8 +447,8 @@ const CAUSES: Cause[] = [
     worst: '4.49 at modern/light brand=violet surface=mauve tint=2%',
     pairs: {
       '--a63-text-tertiary on --a63-surface-muted < 4.5:1': {
-        contexts: 9,
-        fingerprint: '6308ed19',
+        contexts: 6,
+        fingerprint: 'e749f9c3',
         worst: 4.49,
       },
     },
@@ -749,7 +750,8 @@ beforeAll(async () => {
       if (panel) out.push([' over --a63-surface-panel', over(fill, panel)])
       return out
     }
-    const measure = (kind: Kind, fg: string, bg: string, floor: number) => {
+    const measure = (kind: Kind, fg: string, bg: string, wcag: number) => {
+      const floor = floorIn(c.theme, fg, wcag)
       const ink = get(kind, fg)
       if (!ink) return
       for (const [suffix, base] of bases(kind, bg)) {
@@ -785,6 +787,8 @@ beforeAll(async () => {
     const secondary = get('step', '--a63-text-secondary')
     const tertiary = get('step', '--a63-text-tertiary')
     if (!secondary || !tertiary) continue
+    // Modern draws both roles in one grey, as shadcn does (shadcn-floor.ts).
+    const stepFloor = c.theme === 'modern' ? SHADCN_FLOOR.step : FLOOR.step
     for (const bg of TERTIARY_SURFACES) {
       for (const [suffix, base] of bases('step', bg)) {
         const step = contrast(secondary, base) / contrast(tertiary, base)
@@ -792,14 +796,15 @@ beforeAll(async () => {
           inDomain &&
           bg === '--a63-surface-page' &&
           c.mode === 'light' &&
+          c.theme !== 'modern' &&
           c.tint === 0 &&
           !c.auto &&
           !c.plate
         )
           lightPageSteps.push({ where, step })
-        if (step < FLOOR.step)
+        if (step < stepFloor)
           note(
-            `step --a63-text-secondary / --a63-text-tertiary on ${bg}${suffix} < ${FLOOR.step}`,
+            `step --a63-text-secondary / --a63-text-tertiary on ${bg}${suffix} < ${stepFloor}`,
             'step',
             '--a63-text-tertiary',
             index,
@@ -1008,8 +1013,8 @@ describe('replays #145 (8087c69b): focus ring against the control and the page',
 
 describe('replays #506 (75848f50): light text-secondary a clear step above tertiary', () => {
   it('keeps text-secondary a 1.3 step above text-tertiary on the untinted light page', () => {
-    // 4 themes x 7 brands x 7 surface palettes, no exemptions.
-    expect(lightPageSteps).toHaveLength(196)
+    // 3 themes x 7 brands x 7 surface palettes. Modern draws both in one grey (shadcn-floor.ts).
+    expect(lightPageSteps).toHaveLength(147)
     const low = lightPageSteps
       .filter(s => s.step < FLOOR.step)
       .map(s => `${s.where}: ${s.step.toFixed(2)}`)

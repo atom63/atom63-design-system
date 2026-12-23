@@ -9,7 +9,7 @@
       "when": {},
       "slots": {
         "size": {
-          "dim": [1.125, "rem"]
+          "dim": [1, "rem"]
         },
         "glyph-size": {
           "dim": [0.875, "rem"]
@@ -56,7 +56,7 @@
           "ref": "checkbox.border"
         },
         "border-radius": {
-          "var": "--radius-sm"
+          "var": "--radius-xs"
         },
         "background-color": {
           "var": "--a63-surface-control"
@@ -158,6 +158,12 @@
       "properties": {
         "border-color": {
           "var": "--a63-border-danger"
+        },
+        "box-shadow": {
+          "var": "--a63-field-invalid-shadow",
+          "fallback": {
+            "ref": "checkbox.shadow"
+          }
         }
       }
     },

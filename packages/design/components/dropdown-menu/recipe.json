@@ -446,15 +446,12 @@
       }
     },
     {
-      "description": "A group label: uppercase secondary text at xs, semibold, padded like a row.",
+      "description": "A group label: secondary text at xs, medium weight, in the case it is written in, padded like a row.",
       "part": "label",
       "when": {},
       "properties": {
         "padding-block": {
-          "var": "--a63-menu-item-padding-block",
-          "fallback": {
-            "dim": [0.375, "rem"]
-          }
+          "var": "--a63-space-1"
         },
         "padding-inline": {
           "var": "--a63-menu-item-padding-inline",
@@ -472,13 +469,12 @@
           "var": "--a63-control-font-size-xs"
         },
         "font-weight": {
-          "var": "--font-weight-semibold"
-        },
-        "text-transform": {
-          "keyword": "uppercase"
+          "var": "--font-weight-medium"
         },
         "letter-spacing": 0,
-        "line-height": 1
+        "line-height": {
+          "var": "--typography-xs-line-height"
+        }
       }
     },
     {

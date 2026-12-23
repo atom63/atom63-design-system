@@ -27,40 +27,40 @@
    "32px"
   ],
   "--a63-control-padding-inline-md": [
-   "12px",
-   "12px",
-   "12px",
-   "12px",
-   "12px",
-   "12px",
-   "12px",
-   "12px",
-   "12px",
-   "12px"
+   "10px",
+   "10px",
+   "10px",
+   "10px",
+   "10px",
+   "10px",
+   "10px",
+   "10px",
+   "10px",
+   "10px"
   ],
   "--a63-control-font-size-md": [
-   "13px",
-   "13px",
-   "13px",
-   "13px",
-   "13px",
-   "13px",
-   "13px",
-   "13px",
-   "13px",
-   "13px"
+   "14px",
+   "14px",
+   "14px",
+   "14px",
+   "14px",
+   "14px",
+   "14px",
+   "14px",
+   "14px",
+   "14px"
   ],
   "--a63-control-gap": [
-   "8px",
-   "8px",
-   "8px",
-   "8px",
-   "8px",
-   "8px",
-   "8px",
-   "8px",
-   "8px",
-   "8px"
+   "6px",
+   "6px",
+   "6px",
+   "6px",
+   "6px",
+   "6px",
+   "6px",
+   "6px",
+   "6px",
+   "6px"
   ]
  }
 }

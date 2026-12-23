@@ -48,18 +48,18 @@ function expectCompact(element: HTMLElement) {
   expect(height(element, controlHeight('lg'))).toBe('32px')
   // xs is 21px, so the 24px pointer floor holds it.
   expect(height(element, controlHeight('xs'))).toBe('24px')
-  expect(height(element, token('--a63-control-padding-inline-md'))).toBe('10.5px')
-  expect(height(element, token('--a63-control-gap'))).toBe('7px')
-  expect(height(element, token('--a63-trigger-gap'))).toBe('7px')
-  expect(height(element, token('--a63-row-padding-block-sm'))).toBe('11px')
-  expect(height(element, token('--a63-menu-item-padding-inline'))).toBe('7px')
+  expect(height(element, token('--a63-control-padding-inline-md'))).toBe('8.75px')
+  expect(height(element, token('--a63-control-gap'))).toBe('5.25px')
+  expect(height(element, token('--a63-trigger-gap'))).toBe('5.25px')
+  expect(height(element, token('--a63-row-padding-block-sm'))).toBe('9px')
+  expect(height(element, token('--a63-menu-item-padding-inline'))).toBe('5.25px')
 }
 
 function expectComfortable(element: HTMLElement) {
   expect(height(element, token('--a63-space-4'))).toBe('16px')
   expect(height(element, controlHeight('md'))).toBe('32px')
-  expect(height(element, token('--a63-control-padding-inline-md'))).toBe('12px')
-  expect(height(element, token('--a63-row-padding-block-sm'))).toBe('12px')
+  expect(height(element, token('--a63-control-padding-inline-md'))).toBe('10px')
+  expect(height(element, token('--a63-row-padding-block-sm'))).toBe('10px')
 }
 
 describe('density', () => {
@@ -143,7 +143,7 @@ describe('density', () => {
     const probe = document.createElement('span')
     probe.style.fontSize = 'var(--a63-control-font-size-md)'
     compact.appendChild(probe)
-    expect(getComputedStyle(probe).fontSize).toBe('13px')
+    expect(getComputedStyle(probe).fontSize).toBe('14px')
   })
 })
 

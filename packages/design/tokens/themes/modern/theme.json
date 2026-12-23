@@ -1,14 +1,15 @@
 {
   "$schema": "../../../schema/theme.schema.json",
   "name": "Modern",
-  "summary": "The default and identity theme: a light tactile highlight on filled controls.",
+  "summary": "The default theme, on shadcn/ui's default look: a white page, neutral greys, hairline edges and flat controls.",
   "default": true,
-  "modeSplit": false,
-  "defining": ["depth"],
+  "modeSplit": true,
+  "defining": ["paint", "edge"],
   "levers": {
-    "depth": "A hairline white top highlight and a faint drop tinted by each control's own fill; pressing flattens it.",
-    "paint": "Segmented controls sit on the muted surface, the selected segment on the overlay fill.",
+    "paint": "White page and panels with near-black ink, one muted grey and a bright red; dark panels sit one step above the page.",
+    "edge": "One light hairline draws each surface; the segmented track has none.",
+    "depth": "Controls, fields and cards are flat; only floating surfaces cast a short, soft drop.",
     "material": "Segments carry no gloss, and widget rims are drawn in the subtle border colour.",
-    "edge": "The segmented track keeps a subtle border."
+    "focus": "A soft 3px halo in the brand colour at half strength; a highlighted menu row is its fill alone. Solid under prefers-contrast: more."
   }
 }

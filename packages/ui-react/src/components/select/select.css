@@ -144,7 +144,7 @@
    clipping list, so its own height is the target. */
 .a63-Select-item {
   display: grid;
-  grid-template-columns: var(--select-indicator-column) 1fr;
+  grid-template-columns: 1fr var(--select-indicator-column);
   /* Menu-item uses flex; Select needs the indicator column. */
   align-items: center;
   cursor: pointer;
@@ -152,14 +152,14 @@
 
 .a63-Select-item-indicator {
   display: inline-flex;
-  grid-column: 1;
+  grid-area: 1 / 2;
   align-items: center;
   justify-content: center;
   pointer-events: none;
 }
 
 .a63-Select-item-text {
-  grid-column: 2;
+  grid-area: 1 / 1;
   min-width: 0;
   /* Long or translated options wrap so they read in full; the trigger value
      still truncates to one line. */
@@ -220,7 +220,7 @@
   color: var(--a63-text-primary);
   font-family: var(--a63-control-font-family);
   font-size: max(var(--select-font-size), var(--a63-editable-font-size-min, 0px));
-  font-weight: var(--a63-control-font-weight);
+  font-weight: var(--font-weight-normal);
   line-height: 1;
 }
 
@@ -235,7 +235,7 @@
   height: var(--select-icon-size);
 }
 
-/* An option: a row at least the sm control height (the row floor where that is taller, 44px on a coarse pointer), its check in a 16px column, the menu item gap between check and text, and 16px after the text. */
+/* An option: a row at least the sm control height (the row floor where that is taller, 44px on a coarse pointer), its check in a 16px column, the menu item gap between check and text, at the end of the row. */
 .a63-Select-item {
   --select-indicator-column: 1rem;
   min-height: max(
@@ -243,7 +243,7 @@
     var(--a63-row-min-size, var(--a63-control-min-size))
   );
   gap: var(--a63-menu-item-gap, var(--a63-space-2));
-  padding-inline-end: var(--a63-space-4);
+  padding-inline-end: var(--a63-menu-item-padding-inline, var(--a63-space-1_5));
 }
 
 /* An option’s check: 14px, in the menu’s selected-indicator colour (the primary action by default). */
@@ -301,12 +301,13 @@
   color: var(--a63-text-tertiary);
 }
 
-/* Invalid: the danger border, and the danger status colour for the focus border and ring. */
+/* Invalid: the danger border, and the danger status colour for the focus border and ring, and a theme can draw a ring around the box at rest (--a63-field-invalid-shadow). */
 .a63-Select-trigger[data-invalid],
 .a63-Select-trigger[aria-invalid='true'] {
   --select-border: var(--a63-border-danger);
   --select-focus-border: var(--a63-status-danger);
   --select-focus-ring: var(--a63-status-danger);
+  --select-shadow: var(--a63-field-invalid-shadow, var(--a63-field-shadow));
 }
 
 /* Hover, where a fine pointer can hover: the hover border, which leans the border to the primary text by the ink-lean weight. */

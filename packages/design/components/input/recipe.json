@@ -266,6 +266,24 @@
       }
     },
     {
+      "description": "Disabled: a theme can give the box its own fill (--a63-field-disabled-background). Before the variants, so filled and plain keep theirs.",
+      "part": "control",
+      "when": {
+        "state": "disabled"
+      },
+      "slots": {
+        "background": {
+          "var": "--a63-field-disabled-background",
+          "fallback": {
+            "var": "--a63-field-background",
+            "fallback": {
+              "var": "--a63-surface-control"
+            }
+          }
+        }
+      }
+    },
+    {
       "description": "Filled: a muted well with no shadow; the border keeps its width, transparent, so the field does not move.",
       "part": "control",
       "when": {
@@ -515,7 +533,7 @@
       }
     },
     {
-      "description": "Invalid: the border, focus border and ring turn to danger.",
+      "description": "Invalid: the border, focus border and ring turn to danger, and a theme can draw a ring around the box at rest (--a63-field-invalid-shadow).",
       "part": "control",
       "when": {
         "state": "invalid"
@@ -529,6 +547,12 @@
         },
         "focus-ring": {
           "var": "--a63-status-danger"
+        },
+        "shadow": {
+          "var": "--a63-field-invalid-shadow",
+          "fallback": {
+            "var": "--a63-field-shadow"
+          }
         }
       }
     },

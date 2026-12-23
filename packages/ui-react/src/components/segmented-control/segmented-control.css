@@ -233,7 +233,7 @@
   border-radius: var(--segmented-control-active-radius);
   background-color: var(--a63-segment-selected-background, var(--a63-surface-overlay));
   background-image: var(--a63-segment-selected-gloss, none);
-  box-shadow: var(--a63-control-shadow);
+  box-shadow: var(--a63-segment-plate-shadow, var(--a63-control-shadow));
 }
 
 /* variant="label": the size’s side padding. */

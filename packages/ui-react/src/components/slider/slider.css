@@ -99,7 +99,7 @@
 /* The default geometry: a 0.25rem rail and a thumb the size of a md control icon. */
 .a63-Slider {
   --slider-rail: 0.25rem;
-  --slider-thumb: var(--a63-control-icon-size-md);
+  --slider-thumb: calc(var(--a63-control-icon-size-md) * 0.75);
 }
 
 /* The rail: a recessed well over the muted surface, with the rail corner the theme gives it. */
@@ -118,7 +118,7 @@
 /* The thumb: a raised control on the overlay surface, edged in the input border, with the control shadow and a 1px contact shadow under it, in the knob corner the theme gives it. */
 .a63-Slider .a63-Slider-thumb {
   border-color: var(--a63-border-input);
-  background-color: var(--a63-surface-overlay);
+  background-color: var(--a63-selection-thumb);
   box-shadow:
     var(--a63-control-shadow),
     0 1px 2px color-mix(in oklch, var(--a63-shadow-color) var(--a63-mix-shadow), transparent);

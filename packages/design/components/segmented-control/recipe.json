@@ -213,7 +213,10 @@
           }
         },
         "box-shadow": {
-          "var": "--a63-control-shadow"
+          "var": "--a63-segment-plate-shadow",
+          "fallback": {
+            "var": "--a63-control-shadow"
+          }
         }
       }
     },

@@ -74,13 +74,18 @@ finding, not a crash.
 | Secondary over tertiary | 1.3 | the placeholder step in `contrast.browser.test.ts` |
 | State fill against its host | OKLab ΔL 0.015 | main sits at 0.017–0.021 at the default settings (sidebar, outline, menu), so 0.03 would fail the shipped look |
 
+**Modern, for the roles it takes from shadcn:** YZ (2026-12-23): "match shadcn，不用管wcag". Secondary and tertiary
+text, every danger role and the focus ring are held at 2.8:1 (text) and 1.5:1 (graphics) in Modern, and its secondary
+and tertiary text are one grey, so the step is not asked for (`SHADCN_ROLE`). Every other role in Modern, and every
+role in the other themes, keeps the floors above.
+
 ## Replayed fixes
 
 | Test | Fix | Fails on | What it asserts |
 | --- | --- | --- | --- |
 | `replays #332 (a5e997ec): secondary and tertiary text on tinted surfaces` | #332 | `a5e997ec^` | both greys measured in every context, and no failure beyond the pinned causes |
 | `replays #145 (8087c69b): focus ring against the control and the page` | #145 | `8087c69b^` | the focus ring measured in every context, and no failure beyond the pinned causes (none are pinned) |
-| `replays #506 (75848f50): light text-secondary a clear step above tertiary` | #506 | `75848f50^` | the step on the untinted light page is at least 1.3 in all 196 contexts, with no exemptions; and the step elsewhere |
+| `replays #506 (75848f50): light text-secondary a clear step above tertiary` | #506 | `75848f50^` | the step on the untinted light page is at least 1.3 in all 147 contexts outside Modern; and the step elsewhere |
 
 Each replay failed on its own assertion when the parent's token values were set inline on the
 root: the focus ring at 1.27:1, tertiary on the muted fill at 3.63:1, and the light page step at
@@ -95,14 +100,14 @@ so the rows below stay true.
 
 | # | Cause | Pairs | Contexts (largest pair) | Worst | Worst context |
 | --- | --- | --- | --- | --- | --- |
-| 12 | the neutral menu highlight on the popup in dark at a high surface tint: the popup reaches the plate's 0.32 cap, so the highlight cannot sit apart from it (a per-menu token leaks into nested themes) | 1 | 862 | ΔL 0.00 | modern/dark brand=rose surface=sand tint=57% |
+| 12 | the neutral menu highlight on the popup in dark at a high surface tint: the popup reaches the plate's 0.32 cap, so the highlight cannot sit apart from it (a per-menu token leaks into nested themes) | 1 | 431 | ΔL 0.00 | modern/dark brand=rose surface=sand tint=57% |
 | 13 | the danger border on the hover plate under a wallpaper plate (light): the plate's hover fill steps 0.03 below the plate's own page tone so it stays apart from it, and the danger border falls just under 3:1 | 2 | 8 | 2.95 | modern/light brand=auto surface=- tint=0% plate |
 | 4 | the primary text and the neutral selection on the muted, overlay and menu fills | 7 | 1086 | 3.90 | terminal/dark brand=green surface=- tint=98% |
-| 5 | --a63-text-danger on the muted fill | 3 | 132 | 4.47 | modern/light brand=rose surface=- tint=99% |
-| 6 | --a63-text-accent on the muted fill with a wallpaper ramp | 3 | 1016 | 4.26 | modern/light brand=auto(h120 s0.9) surface=- tint=100% |
-| 7 | the sky, fuchsia and red chips: -subtle-foreground on its own wash over the page | 3 | 2126 | 4.29 | modern/light brand=rose surface=- tint=98% |
-| 8 | the accent selection: its foreground on its wash, with a wallpaper ramp or the plate | 4 | 3229 | 4.08 | aqua/light brand=auto(h120 s0.9) surface=sage tint=0% |
-| 10 | --a63-text-tertiary on the muted fill, one of the surfaces its doc promises | 1 | 9 | 4.49 | modern/light brand=violet surface=mauve tint=2% |
+| 5 | --a63-text-danger on the muted fill | 3 | 99 | 4.47 | aqua/light brand=rose surface=- tint=99% |
+| 6 | --a63-text-accent on the muted fill with a wallpaper ramp | 3 | 950 | 4.26 | modern/light brand=auto(h120 s0.9) surface=- tint=100% |
+| 7 | the sky, fuchsia and red chips: -subtle-foreground on its own wash over the page | 3 | 1874 | 4.29 | modern/light brand=rose surface=- tint=98% |
+| 8 | the accent selection: its foreground on its wash, with a wallpaper ramp or the plate | 4 | 2981 | 4.08 | aqua/light brand=auto(h120 s0.9) surface=sage tint=0% |
+| 10 | --a63-text-tertiary on the muted fill, one of the surfaces its doc promises | 1 | 6 | 4.49 | modern/light brand=violet surface=mauve tint=2% |
 
 The pairs in each cause:
 
@@ -209,13 +214,17 @@ font、input、form factor 不设置颜色角色。OS 轴会设置 Windows 标�
 | secondary 相对 tertiary | 1.3 | `contrast.browser.test.ts` 里的 placeholder 级差 |
 | 状态填充相对宿主 | OKLab ΔL 0.015 | main 在默认设置下就只有 0.017–0.021（侧栏、outline、菜单），0.03 会让现有外观失败 |
 
+**Modern 里取自 shadcn 的角色**：YZ（2026-12-23）：「match shadcn，不用管wcag」。secondary、tertiary 文字、所有 danger 角色和 focus ring
+在 Modern 里只要求 2.8:1（文字）和 1.5:1（图形）；secondary 和 tertiary 是同一个灰，所以不要求级差（`SHADCN_ROLE`）。Modern 的其他角色，
+以及其他 theme 的所有角色，仍按上面的下限。
+
 ## 重放的修复
 
 | 测试 | 修复 | 应在其上失败 | 断言内容 |
 | --- | --- | --- | --- |
 | `replays #332 (a5e997ec): secondary and tertiary text on tinted surfaces` | #332 | `a5e997ec^` | 两级灰阶在每个上下文都被测到，且没有超出已钉住成因的失败 |
 | `replays #145 (8087c69b): focus ring against the control and the page` | #145 | `8087c69b^` | focus ring 在每个上下文都被测到，且没有超出已钉住成因的失败（它没有被钉住的成因） |
-| `replays #506 (75848f50): light text-secondary a clear step above tertiary` | #506 | `75848f50^` | 未加 tint 的浅色 page 上，196 个上下文的级差全部不低于 1.3，无豁免；其他底色上的级差另行检查 |
+| `replays #506 (75848f50): light text-secondary a clear step above tertiary` | #506 | `75848f50^` | 未加 tint 的浅色 page 上，Modern 以外 147 个上下文的级差全部不低于 1.3；其他底色上的级差另行检查 |
 
 把各父提交的 token 值以内联方式写到 root 上时，每个重放都在自己的断言上失败：focus ring 1.27:1，tertiary 在 muted 上
 3.63:1，浅色 page 的级差 1.14。父提交上缺失的 token 会被记录，不会抛错，所以重放在那里仍能跑完。
@@ -227,14 +236,14 @@ font、input、form factor 不设置颜色角色。OS 轴会设置 Windows 标�
 
 | # | 成因 | 配对数 | 上下文数（最多的一对） | 最差值 | 最差的上下文 |
 | --- | --- | --- | --- | --- | --- |
-| 12 | 深色、高 tint 下中性菜单高亮放在弹层上：弹层本身到了底板的 0.32 上限，高亮分不开（单独的菜单 token 会泄漏进嵌套主题） | 1 | 862 | ΔL 0.00 | modern/dark brand=rose surface=sand tint=57% |
+| 12 | 深色、高 tint 下中性菜单高亮放在弹层上：弹层本身到了底板的 0.32 上限，高亮分不开（单独的菜单 token 会泄漏进嵌套主题） | 1 | 431 | ΔL 0.00 | modern/dark brand=rose surface=sand tint=57% |
 | 13 | 壁纸 plate 下 hover 底板上的 danger 边框（浅色）：plate 的 hover 底比它自己的 page 色调暗 0.03 才分得开，danger 边框因此略低于 3:1 | 2 | 8 | 2.95 | modern/light brand=auto surface=- tint=0% plate |
 | 4 | primary 文字和中性选中态，放在 muted、overlay 和菜单底色上 | 7 | 1086 | 3.90 | terminal/dark brand=green surface=- tint=98% |
-| 5 | `--a63-text-danger` 放在 muted 底色上 | 3 | 132 | 4.47 | modern/light brand=rose surface=- tint=99% |
-| 6 | `--a63-text-accent` 在壁纸色阶下放在 muted 底色上 | 3 | 1016 | 4.26 | modern/light brand=auto(h120 s0.9) surface=- tint=100% |
-| 7 | sky、fuchsia、red 标签：-subtle-foreground 放在自己叠在 page 上的 wash 上 | 3 | 2126 | 4.29 | modern/light brand=rose surface=- tint=98% |
-| 8 | 强调色选中态：前景放在自己的 wash 上，出现在壁纸色阶或 plate 下 | 4 | 3229 | 4.08 | aqua/light brand=auto(h120 s0.9) surface=sage tint=0% |
-| 10 | `--a63-text-tertiary` 放在 muted 上（文档承诺的底色之一） | 1 | 9 | 4.49 | modern/light brand=violet surface=mauve tint=2% |
+| 5 | `--a63-text-danger` 放在 muted 底色上 | 3 | 99 | 4.47 | aqua/light brand=rose surface=- tint=99% |
+| 6 | `--a63-text-accent` 在壁纸色阶下放在 muted 底色上 | 3 | 950 | 4.26 | modern/light brand=auto(h120 s0.9) surface=- tint=100% |
+| 7 | sky、fuchsia、red 标签：-subtle-foreground 放在自己叠在 page 上的 wash 上 | 3 | 1874 | 4.29 | modern/light brand=rose surface=- tint=98% |
+| 8 | 强调色选中态：前景放在自己的 wash 上，出现在壁纸色阶或 plate 下 | 4 | 2981 | 4.08 | aqua/light brand=auto(h120 s0.9) surface=sage tint=0% |
+| 10 | `--a63-text-tertiary` 放在 muted 上（文档承诺的底色之一） | 1 | 6 | 4.49 | modern/light brand=violet surface=mauve tint=2% |
 
 各成因包含的配对见英文部分的列表。
 

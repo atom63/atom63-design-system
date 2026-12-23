@@ -9,13 +9,15 @@
     "contentPadding",
     "footerPadding",
     "labelTone",
-    "titleSize"
+    "titleSize",
+    "footerVariant"
   ],
   "axisDefaults": {
     "padding": "md",
     "headerPadding": "md",
     "contentPadding": "md",
-    "footerPadding": "md"
+    "footerPadding": "md",
+    "footerVariant": "default"
   },
   "axisLists": {
     "headerPadding": "paddings",
@@ -31,7 +33,7 @@
       "when": {},
       "slots": {
         "radius": {
-          "var": "--radius-3xl"
+          "var": "--radius-xl"
         },
         "pad": {
           "dim": [0.375, "rem"]
@@ -79,6 +81,9 @@
               }
             }
           ]
+        },
+        "inset-offset": {
+          "ref": "card.pad"
         }
       },
       "properties": {
@@ -142,6 +147,9 @@
         "color": {
           "var": "--a63-text-primary"
         }
+      },
+      "notes": {
+        "inset-offset": "What the header, content and footer take off their own padding, so their text sits the padding they name from the card's edge, not that plus the card's inset."
       }
     },
     {
@@ -185,6 +193,9 @@
       "slots": {
         "pad": {
           "dim": [0.75, "rem"]
+        },
+        "inset-offset": {
+          "dim": [0, "px"]
         }
       }
     },
@@ -407,7 +418,17 @@
           "var": "--a63-space-1"
         },
         "padding": {
-          "var": "--a63-space-4"
+          "calc": {
+            "op": "-",
+            "args": [
+              {
+                "var": "--a63-space-4"
+              },
+              {
+                "ref": "card.inset-offset"
+              }
+            ]
+          }
         }
       }
     },
@@ -429,7 +450,17 @@
       },
       "properties": {
         "padding": {
-          "var": "--a63-space-3"
+          "calc": {
+            "op": "-",
+            "args": [
+              {
+                "var": "--a63-space-3"
+              },
+              {
+                "ref": "card.inset-offset"
+              }
+            ]
+          }
         }
       }
     },
@@ -441,7 +472,17 @@
       },
       "properties": {
         "padding": {
-          "var": "--a63-space-4"
+          "calc": {
+            "op": "-",
+            "args": [
+              {
+                "var": "--a63-space-4"
+              },
+              {
+                "ref": "card.inset-offset"
+              }
+            ]
+          }
         }
       }
     },
@@ -453,7 +494,17 @@
       },
       "properties": {
         "padding": {
-          "var": "--a63-space-5"
+          "calc": {
+            "op": "-",
+            "args": [
+              {
+                "var": "--a63-space-5"
+              },
+              {
+                "ref": "card.inset-offset"
+              }
+            ]
+          }
         }
       }
     },
@@ -643,7 +694,17 @@
           "var": "--a63-space-1"
         },
         "padding": {
-          "var": "--a63-space-2"
+          "calc": {
+            "op": "-",
+            "args": [
+              {
+                "var": "--a63-space-2"
+              },
+              {
+                "ref": "card.inset-offset"
+              }
+            ]
+          }
         }
       }
     },
@@ -658,7 +719,17 @@
           "var": "--a63-space-1"
         },
         "padding": {
-          "var": "--a63-space-3"
+          "calc": {
+            "op": "-",
+            "args": [
+              {
+                "var": "--a63-space-3"
+              },
+              {
+                "ref": "card.inset-offset"
+              }
+            ]
+          }
         }
       }
     },
@@ -668,10 +739,20 @@
       "when": {},
       "properties": {
         "gap": {
-          "var": "--a63-space-2"
+          "var": "--a63-space-1"
         },
         "padding": {
-          "var": "--a63-space-4"
+          "calc": {
+            "op": "-",
+            "args": [
+              {
+                "var": "--a63-space-4"
+              },
+              {
+                "ref": "card.inset-offset"
+              }
+            ]
+          }
         }
       }
     },
@@ -686,12 +767,22 @@
           "dim": [0.875, "rem"]
         },
         "padding": {
-          "var": "--a63-space-5"
+          "calc": {
+            "op": "-",
+            "args": [
+              {
+                "var": "--a63-space-5"
+              },
+              {
+                "ref": "card.inset-offset"
+              }
+            ]
+          }
         }
       }
     },
     {
-      "description": "The title: bold primary text at the xl type step, set tight.",
+      "description": "The title: medium primary text, 16px at the default type scale (a fifteenth above the base step, which is 15px), a weight above the content rather than a size.",
       "part": "title",
       "when": {},
       "properties": {
@@ -699,12 +790,20 @@
           "var": "--a63-text-primary"
         },
         "font-size": {
-          "var": "--typography-xl-font-size"
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--typography-base-font-size"
+              },
+              1.0667
+            ]
+          }
         },
         "font-weight": {
-          "var": "--font-weight-bold"
+          "var": "--font-weight-medium"
         },
-        "line-height": 1.2
+        "line-height": 1.375
       }
     },
     {
@@ -721,15 +820,15 @@
           }
         },
         "font-size": {
-          "var": "--typography-2xl-font-size"
+          "var": "--typography-xl-font-size"
         },
         "line-height": {
-          "var": "--typography-2xl-line-height"
+          "var": "--typography-xl-line-height"
         }
       }
     },
     {
-      "description": "The description: secondary text at the sm type step.",
+      "description": "The description: secondary text at the md type step.",
       "part": "description",
       "when": {},
       "properties": {
@@ -737,9 +836,11 @@
           "var": "--a63-text-secondary"
         },
         "font-size": {
-          "var": "--typography-sm-font-size"
+          "var": "--typography-md-font-size"
         },
-        "line-height": 1.4
+        "line-height": {
+          "var": "--typography-md-line-height"
+        }
       }
     },
     {
@@ -762,10 +863,30 @@
         },
         "padding-block-start": 0,
         "padding-block-end": {
-          "var": "--a63-space-4"
+          "calc": {
+            "op": "-",
+            "args": [
+              {
+                "var": "--a63-space-4"
+              },
+              {
+                "ref": "card.inset-offset"
+              }
+            ]
+          }
         },
         "padding-inline": {
-          "var": "--a63-space-4"
+          "calc": {
+            "op": "-",
+            "args": [
+              {
+                "var": "--a63-space-4"
+              },
+              {
+                "ref": "card.inset-offset"
+              }
+            ]
+          }
         }
       }
     },
@@ -788,10 +909,30 @@
       },
       "properties": {
         "padding-block-end": {
-          "var": "--a63-space-2"
+          "calc": {
+            "op": "-",
+            "args": [
+              {
+                "var": "--a63-space-2"
+              },
+              {
+                "ref": "card.inset-offset"
+              }
+            ]
+          }
         },
         "padding-inline": {
-          "var": "--a63-space-2"
+          "calc": {
+            "op": "-",
+            "args": [
+              {
+                "var": "--a63-space-2"
+              },
+              {
+                "ref": "card.inset-offset"
+              }
+            ]
+          }
         }
       }
     },
@@ -803,10 +944,30 @@
       },
       "properties": {
         "padding-block-end": {
-          "var": "--a63-space-3"
+          "calc": {
+            "op": "-",
+            "args": [
+              {
+                "var": "--a63-space-3"
+              },
+              {
+                "ref": "card.inset-offset"
+              }
+            ]
+          }
         },
         "padding-inline": {
-          "var": "--a63-space-3"
+          "calc": {
+            "op": "-",
+            "args": [
+              {
+                "var": "--a63-space-3"
+              },
+              {
+                "ref": "card.inset-offset"
+              }
+            ]
+          }
         }
       }
     },
@@ -818,10 +979,30 @@
       },
       "properties": {
         "padding-block-end": {
-          "var": "--a63-space-4"
+          "calc": {
+            "op": "-",
+            "args": [
+              {
+                "var": "--a63-space-4"
+              },
+              {
+                "ref": "card.inset-offset"
+              }
+            ]
+          }
         },
         "padding-inline": {
-          "var": "--a63-space-4"
+          "calc": {
+            "op": "-",
+            "args": [
+              {
+                "var": "--a63-space-4"
+              },
+              {
+                "ref": "card.inset-offset"
+              }
+            ]
+          }
         }
       }
     },
@@ -832,6 +1013,175 @@
         "footerPadding": "lg"
       },
       "properties": {
+        "padding-block-end": {
+          "calc": {
+            "op": "-",
+            "args": [
+              {
+                "var": "--a63-space-5"
+              },
+              {
+                "ref": "card.inset-offset"
+              }
+            ]
+          }
+        },
+        "padding-inline": {
+          "calc": {
+            "op": "-",
+            "args": [
+              {
+                "var": "--a63-space-5"
+              },
+              {
+                "ref": "card.inset-offset"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "variant=\"default\": a band across the card's foot, out over the card's inset: a hairline above it and half the muted fill, like a dialog's footer.",
+      "part": "footer",
+      "when": {
+        "footerVariant": "default"
+      },
+      "properties": {
+        "margin-block-end": {
+          "calc": {
+            "op": "*",
+            "args": [
+              -1,
+              {
+                "ref": "card.pad"
+              }
+            ]
+          }
+        },
+        "margin-inline": {
+          "calc": {
+            "op": "*",
+            "args": [
+              -1,
+              {
+                "ref": "card.pad"
+              }
+            ]
+          }
+        },
+        "border-top-width": {
+          "var": "--a63-control-border-width"
+        },
+        "border-top-style": {
+          "keyword": "solid"
+        },
+        "border-top-color": {
+          "var": "--a63-border-subtle"
+        },
+        "background-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-surface-muted"
+                },
+                "weight": {
+                  "var": "--a63-mix-fill-quiet"
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "The footer band at padding none: the same space on every side.",
+      "part": "footer",
+      "when": {
+        "footerVariant": "default",
+        "footerPadding": "none"
+      },
+      "properties": {
+        "padding-block-start": 0,
+        "padding-block-end": 0,
+        "padding-inline": 0
+      }
+    },
+    {
+      "description": "The footer band at padding xs: the same space on every side.",
+      "part": "footer",
+      "when": {
+        "footerVariant": "default",
+        "footerPadding": "xs"
+      },
+      "properties": {
+        "padding-block-start": {
+          "var": "--a63-space-2"
+        },
+        "padding-block-end": {
+          "var": "--a63-space-2"
+        },
+        "padding-inline": {
+          "var": "--a63-space-2"
+        }
+      }
+    },
+    {
+      "description": "The footer band at padding sm: the same space on every side.",
+      "part": "footer",
+      "when": {
+        "footerVariant": "default",
+        "footerPadding": "sm"
+      },
+      "properties": {
+        "padding-block-start": {
+          "var": "--a63-space-3"
+        },
+        "padding-block-end": {
+          "var": "--a63-space-3"
+        },
+        "padding-inline": {
+          "var": "--a63-space-3"
+        }
+      }
+    },
+    {
+      "description": "The footer band at padding md: the same space on every side.",
+      "part": "footer",
+      "when": {
+        "footerVariant": "default",
+        "footerPadding": "md"
+      },
+      "properties": {
+        "padding-block-start": {
+          "var": "--a63-space-4"
+        },
+        "padding-block-end": {
+          "var": "--a63-space-4"
+        },
+        "padding-inline": {
+          "var": "--a63-space-4"
+        }
+      }
+    },
+    {
+      "description": "The footer band at padding lg: the same space on every side.",
+      "part": "footer",
+      "when": {
+        "footerVariant": "default",
+        "footerPadding": "lg"
+      },
+      "properties": {
+        "padding-block-start": {
+          "var": "--a63-space-5"
+        },
         "padding-block-end": {
           "var": "--a63-space-5"
         },
@@ -909,7 +1259,7 @@
       "when": {},
       "properties": {
         "border-radius": {
-          "var": "--radius-3xl"
+          "var": "--radius-xl"
         },
         "color": {
           "var": "--a63-text-primary"

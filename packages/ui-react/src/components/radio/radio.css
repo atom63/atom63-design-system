@@ -84,7 +84,7 @@
 
 /* The default look: the md size, unchecked. Selection tokens resolve here, at the use site, via var(--a63-selection-X, <semantic>). */
 .a63-Radio {
-  --radio-size: 1.125rem;
+  --radio-size: 1rem;
   --radio-dot-size: 0.5rem;
   --radio-accent: var(--a63-selection-accent, var(--a63-action-primary));
   --radio-border: var(--a63-selection-border, var(--a63-border-input));

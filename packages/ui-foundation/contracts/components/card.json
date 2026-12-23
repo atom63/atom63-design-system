@@ -30,12 +30,14 @@
       "card-cursor-label"
     ],
     "states": ["rest", "hover", "pressed", "focus-visible", "interactive", "cursor-active"],
-    "visualArchetypes": ["surface"]
+    "visualArchetypes": ["surface"],
+    "footerVariants": ["default", "bare"]
   },
   "contract": {
     "defaultVariant": "default",
     "defaultLabelTone": "neutral",
     "defaultTitleSize": "md",
+    "defaultFooterVariant": "default",
     "variants": {
       "$ref": "#/lists/variants"
     },
@@ -62,6 +64,9 @@
     },
     "visualArchetypes": {
       "$ref": "#/lists/visualArchetypes"
+    },
+    "footerVariants": {
+      "$ref": "#/lists/footerVariants"
     }
   },
   "intent": {

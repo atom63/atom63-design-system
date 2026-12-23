@@ -74,7 +74,7 @@
   --textarea-padding-inline: var(--a63-control-padding-inline-md);
   --textarea-padding-block: var(--a63-space-2, 0.5rem);
   --textarea-font-size: var(--a63-control-font-size-md);
-  --textarea-min-height: calc(var(--a63-control-height-md) + var(--a63-space-6, 1.5rem));
+  --textarea-min-height: calc(var(--a63-control-height-md) + var(--a63-space-3_5));
   padding-block: var(--textarea-padding-block);
   padding-inline: var(--textarea-padding-inline);
   border-width: var(--a63-control-border-width);
@@ -106,6 +106,14 @@
   --textarea-padding-block: var(--a63-space-2_5, 0.625rem);
   --textarea-font-size: var(--a63-control-font-size-lg);
   --textarea-min-height: calc(var(--a63-control-height-lg) + var(--a63-space-6, 1.5rem));
+}
+
+/* Disabled: a theme can give the box its own fill (--a63-field-disabled-background). Before the variants, so filled and plain keep theirs. */
+.a63-Textarea:not([data-unstyled])[data-disabled] {
+  --textarea-background: var(
+    --a63-field-disabled-background,
+    var(--a63-field-background, var(--a63-surface-control))
+  );
 }
 
 /* Filled: a muted well with no shadow; the border keeps its width, transparent, so the field does not move. */
@@ -186,12 +194,13 @@
   outline-offset: calc(-1 * var(--a63-control-focus-ring-width));
 }
 
-/* Invalid: the border, focus border and ring turn to danger. */
+/* Invalid: the border, focus border and ring turn to danger, and a theme can draw a ring around the box at rest (--a63-field-invalid-shadow). */
 .a63-Textarea:not([data-unstyled])[data-invalid],
 .a63-Textarea:not([data-unstyled]):has(> .a63-Textarea-field[aria-invalid='true']) {
   --textarea-border: var(--a63-border-danger);
   --textarea-focus-border: var(--a63-status-danger);
   --textarea-focus-ring: var(--a63-status-danger);
+  --textarea-shadow: var(--a63-field-invalid-shadow, var(--a63-field-shadow));
 }
 
 /* An invalid filled field keeps its danger edge at rest, under a pointer and with focus. */

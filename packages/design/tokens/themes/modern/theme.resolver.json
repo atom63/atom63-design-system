@@ -1,6 +1,6 @@
 {
   "version": "2025.10",
-  "description": "Modern theme — the default.\n\nOtherwise the identity theme (base --a63-* values ship in tokens/semantics.css),\nmodern adds one restrained tactile touch to filled controls: a hairline white\ntop highlight + a faint drop tinted by the button's own fill (via the recipe's\nshadow-tint); on press the highlight flips to a subtle dark inset.\n\nMaterial stacks are theme-private under this selector (not foundation).",
+  "description": "Modern theme — the default.\n\nIts visual baseline is shadcn/ui's default look (`shadcn init`: base-nova, neutral), by\nYZ's decision of 2026-12-23: a white page, neutral greys (steps of the surface ramp, so every neutral palette works), one hairline per surface, flat\ncontrols, and a soft drop only under floating surfaces. Where shadcn and WCAG's contrast floors\ndisagree, shadcn wins (YZ, 2026-12-23: 'match shadcn，不用管wcag'); 04-more-contrast brings the stronger edges and rings back for viewers who ask. The greys keep the surface tint and\nbrand axes, so a tinted look still bends toward the brand.\n\nMODE-SPLIT: the light and dark palettes are declared on the theme element and again on\nnested mode scopes.",
   "sets": {
     "01-data-a63-theme-modern": {
       "sources": [
@@ -10,311 +10,83 @@
               "shadow": {
                 "$root": {
                   "$type": "shadow",
-                  "$value": [
-                    {
-                      "color": {
-                        "colorSpace": "srgb",
-                        "components": [1, 1, 1],
-                        "alpha": 0.16
-                      },
-                      "offsetX": {
-                        "value": 0,
-                        "unit": "px"
-                      },
-                      "offsetY": {
-                        "value": 1,
-                        "unit": "px"
-                      },
-                      "blur": {
-                        "value": 0,
-                        "unit": "px"
-                      },
-                      "spread": {
-                        "value": 0,
-                        "unit": "px"
-                      },
-                      "inset": true
-                    }
-                  ],
+                  "$value": [],
                   "$extensions": {
                     "io.atom63.derive": {
-                      "shadow": {
-                        "inset": true,
-                        "x": 0,
-                        "y": {
-                          "dim": [1, "px"]
-                        },
-                        "blur": 0,
-                        "color": {
-                          "mix": {
-                            "space": "oklch",
-                            "stops": [
-                              {
-                                "color": {
-                                  "keyword": "white"
-                                },
-                                "weight": {
-                                  "dim": [16, "%"]
-                                }
-                              },
-                              {
-                                "color": {
-                                  "keyword": "transparent"
-                                }
-                              }
-                            ]
-                          }
-                        }
-                      }
+                      "shadow": { "x": 0, "y": 0, "color": { "hex": "#0000" } }
                     }
-                  }
+                  },
+                  "$description": "Controls are flat: the fill or the border alone draws them."
                 },
                 "active": {
                   "$type": "shadow",
-                  "$value": [
-                    {
-                      "color": {
-                        "colorSpace": "srgb",
-                        "components": [0, 0, 0],
-                        "alpha": 0.08
-                      },
-                      "offsetX": {
-                        "value": 0,
-                        "unit": "px"
-                      },
-                      "offsetY": {
-                        "value": 1,
-                        "unit": "px"
-                      },
-                      "blur": {
-                        "value": 0,
-                        "unit": "px"
-                      },
-                      "spread": {
-                        "value": 0,
-                        "unit": "px"
-                      },
-                      "inset": true
-                    }
-                  ],
+                  "$value": [],
                   "$extensions": {
                     "io.atom63.derive": {
-                      "shadow": {
-                        "inset": true,
-                        "x": 0,
-                        "y": {
-                          "dim": [1, "px"]
-                        },
-                        "blur": 0,
-                        "color": {
-                          "mix": {
-                            "space": "oklch",
-                            "stops": [
-                              {
-                                "color": {
-                                  "keyword": "black"
-                                },
-                                "weight": {
-                                  "dim": [8, "%"]
-                                }
-                              },
-                              {
-                                "color": {
-                                  "keyword": "transparent"
-                                }
-                              }
-                            ]
-                          }
-                        }
-                      }
+                      "shadow": { "x": 0, "y": 0, "color": { "hex": "#0000" } }
                     }
                   }
                 },
                 "tint": {
                   "$type": "number",
-                  "$value": 24,
-                  "$extensions": {
-                    "io.atom63.derive": {
-                      "dim": [24, "%"]
-                    }
-                  }
+                  "$value": 0,
+                  "$extensions": { "io.atom63.derive": { "dim": [0, "%"] } },
+                  "$description": "No drop or glow in the control's own colour."
                 },
                 "flat": {
                   "$type": "shadow",
                   "$value": [],
                   "$extensions": {
                     "io.atom63.derive": {
-                      "shadow": {
-                        "x": 0,
-                        "y": 0,
-                        "color": {
-                          "hex": "#0000"
-                        }
-                      }
+                      "shadow": { "x": 0, "y": 0, "color": { "hex": "#0000" } }
                     }
-                  },
-                  "$description": "Flat/bordered controls (outline, and field-like triggers built on it) drop the\n   bright top rim — it reads as a raised plate on something that should sit flush,\n   and outline already nulls the other two raised cues (gloss, highlight). The\n   recipe's tinted inset + drop still supply the gentle lift."
+                  }
                 }
               }
             },
             "field": {
               "shadow": {
                 "$type": "shadow",
-                "$value": [
-                  {
-                    "color": {
-                      "colorSpace": "srgb",
-                      "components": [0, 0, 0],
-                      "alpha": 0.08
-                    },
-                    "offsetX": {
-                      "value": 0,
-                      "unit": "px"
-                    },
-                    "offsetY": {
-                      "value": 1,
-                      "unit": "px"
-                    },
-                    "blur": {
-                      "value": 2,
-                      "unit": "px"
-                    },
-                    "spread": {
-                      "value": 0,
-                      "unit": "px"
-                    },
-                    "inset": true
-                  }
-                ],
+                "$value": [],
                 "$extensions": {
-                  "io.atom63.derive": {
-                    "shadow": {
-                      "inset": true,
-                      "x": 0,
-                      "y": {
-                        "dim": [1, "px"]
-                      },
-                      "blur": {
-                        "dim": [2, "px"]
-                      },
-                      "color": {
-                        "mix": {
-                          "space": "oklch",
-                          "stops": [
-                            {
-                              "color": {
-                                "keyword": "black"
-                              },
-                              "weight": {
-                                "dim": [8, "%"]
-                              }
-                            },
-                            {
-                              "color": {
-                                "keyword": "transparent"
-                              }
-                            }
-                          ]
-                        }
-                      }
-                    }
-                  }
+                  "io.atom63.derive": { "shadow": { "x": 0, "y": 0, "color": { "hex": "#0000" } } }
                 },
-                "$description": "Recessed field — a restrained inset, the inverse of the raised highlight."
+                "$description": "A field is its border on the surface, with no recess."
+              },
+              "border": {
+                "$type": "color",
+                "$value": "{a63.border.control}",
+                "$description": "A field's edge is the light control hairline. --a63-border-input keeps 3:1 for hosts that need it, and comes back here when the viewer asks for more contrast (04-more-contrast)."
               }
             },
             "segment": {
               "track": {
                 "border": {
-                  "$type": "dimension",
-                  "$value": "{a63.border.subtle}"
+                  "$type": "color",
+                  "$value": { "colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0 },
+                  "$extensions": { "io.atom63.derive": { "keyword": "transparent" } },
+                  "$description": "The muted fill alone draws the track."
                 }
               },
-              "foreground": {
-                "$type": "color",
-                "$value": "{a63.text.secondary}"
-              },
+              "foreground": { "$type": "color", "$value": "{a63.text.secondary}" },
               "selected": {
-                "background": {
-                  "$type": "color",
-                  "$value": "{a63.surface.overlay}"
-                },
-                "foreground": {
-                  "$type": "color",
-                  "$value": "{a63.text.primary}"
-                },
+                "foreground": { "$type": "color", "$value": "{a63.text.primary}" },
                 "shadow": {
                   "$type": "shadow",
                   "$value": [
                     {
-                      "color": {
-                        "colorSpace": "srgb",
-                        "components": [1, 1, 1],
-                        "alpha": 0.7
-                      },
-                      "offsetX": {
-                        "value": 0,
-                        "unit": "px"
-                      },
-                      "offsetY": {
-                        "value": 1,
-                        "unit": "px"
-                      },
-                      "blur": {
-                        "value": 0,
-                        "unit": "px"
-                      },
-                      "spread": {
-                        "value": 0,
-                        "unit": "px"
-                      },
-                      "inset": true
+                      "color": { "colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0.1 },
+                      "offsetX": { "value": 0, "unit": "px" },
+                      "offsetY": { "value": 1, "unit": "px" },
+                      "blur": { "value": 3, "unit": "px" },
+                      "spread": { "value": 0, "unit": "px" }
                     },
                     {
-                      "color": {
-                        "colorSpace": "srgb",
-                        "components": [0, 0, 0],
-                        "alpha": 0.12
-                      },
-                      "offsetX": {
-                        "value": 0,
-                        "unit": "px"
-                      },
-                      "offsetY": {
-                        "value": 1,
-                        "unit": "px"
-                      },
-                      "blur": {
-                        "value": 2,
-                        "unit": "px"
-                      },
-                      "spread": {
-                        "value": 0,
-                        "unit": "px"
-                      }
-                    },
-                    {
-                      "color": {
-                        "colorSpace": "srgb",
-                        "components": [0, 0, 0],
-                        "alpha": 0.06
-                      },
-                      "offsetX": {
-                        "value": 0,
-                        "unit": "px"
-                      },
-                      "offsetY": {
-                        "value": 1,
-                        "unit": "px"
-                      },
-                      "blur": {
-                        "value": 1,
-                        "unit": "px"
-                      },
-                      "spread": {
-                        "value": 0,
-                        "unit": "px"
-                      }
+                      "color": { "colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0.1 },
+                      "offsetX": { "value": 0, "unit": "px" },
+                      "offsetY": { "value": 1, "unit": "px" },
+                      "blur": { "value": 2, "unit": "px" },
+                      "spread": { "value": -1, "unit": "px" }
                     }
                   ],
                   "$extensions": {
@@ -322,29 +94,19 @@
                       "list": [
                         {
                           "shadow": {
-                            "inset": true,
                             "x": 0,
-                            "y": {
-                              "dim": [1, "px"]
-                            },
-                            "blur": 0,
+                            "y": { "dim": [1, "px"] },
+                            "blur": { "dim": [3, "px"] },
+                            "spread": 0,
                             "color": {
                               "mix": {
                                 "space": "oklch",
                                 "stops": [
                                   {
-                                    "color": {
-                                      "keyword": "white"
-                                    },
-                                    "weight": {
-                                      "dim": [70, "%"]
-                                    }
+                                    "color": { "keyword": "black" },
+                                    "weight": { "dim": [10, "%"] }
                                   },
-                                  {
-                                    "color": {
-                                      "keyword": "transparent"
-                                    }
-                                  }
+                                  { "color": { "keyword": "transparent" } }
                                 ]
                               }
                             }
@@ -353,60 +115,18 @@
                         {
                           "shadow": {
                             "x": 0,
-                            "y": {
-                              "dim": [1, "px"]
-                            },
-                            "blur": {
-                              "dim": [2, "px"]
-                            },
+                            "y": { "dim": [1, "px"] },
+                            "blur": { "dim": [2, "px"] },
+                            "spread": { "dim": [-1, "px"] },
                             "color": {
                               "mix": {
                                 "space": "oklch",
                                 "stops": [
                                   {
-                                    "color": {
-                                      "keyword": "black"
-                                    },
-                                    "weight": {
-                                      "dim": [12, "%"]
-                                    }
+                                    "color": { "keyword": "black" },
+                                    "weight": { "dim": [10, "%"] }
                                   },
-                                  {
-                                    "color": {
-                                      "keyword": "transparent"
-                                    }
-                                  }
-                                ]
-                              }
-                            }
-                          }
-                        },
-                        {
-                          "shadow": {
-                            "x": 0,
-                            "y": {
-                              "dim": [1, "px"]
-                            },
-                            "blur": {
-                              "dim": [1, "px"]
-                            },
-                            "color": {
-                              "mix": {
-                                "space": "oklch",
-                                "stops": [
-                                  {
-                                    "color": {
-                                      "keyword": "black"
-                                    },
-                                    "weight": {
-                                      "dim": [6, "%"]
-                                    }
-                                  },
-                                  {
-                                    "color": {
-                                      "keyword": "transparent"
-                                    }
-                                  }
+                                  { "color": { "keyword": "transparent" } }
                                 ]
                               }
                             }
@@ -415,71 +135,29 @@
                       ]
                     }
                   },
-                  "$description": "Quiet raised plate on the muted track — inset-only control shadow vanishes\n   on a light fill, so the selected cell needs a soft drop."
+                  "$description": "The selected cell is a small raised plate on the muted track."
                 },
-                "gloss": {
-                  "$type": "gradient",
-                  "$value": []
-                }
+                "gloss": { "$type": "gradient", "$value": [] }
               },
               "primary": {
-                "background": {
-                  "$type": "color",
-                  "$value": "{a63.action.primary}"
-                },
-                "foreground": {
-                  "$type": "color",
-                  "$value": "{a63.action.primary.foreground}"
-                },
+                "background": { "$type": "color", "$value": "{a63.action.primary}" },
+                "foreground": { "$type": "color", "$value": "{a63.action.primary.foreground}" },
                 "shadow": {
                   "$type": "shadow",
                   "$value": [
                     {
-                      "color": {
-                        "colorSpace": "srgb",
-                        "components": [1, 1, 1],
-                        "alpha": 0.3
-                      },
-                      "offsetX": {
-                        "value": 0,
-                        "unit": "px"
-                      },
-                      "offsetY": {
-                        "value": 1,
-                        "unit": "px"
-                      },
-                      "blur": {
-                        "value": 0,
-                        "unit": "px"
-                      },
-                      "spread": {
-                        "value": 0,
-                        "unit": "px"
-                      },
-                      "inset": true
+                      "color": { "colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0.1 },
+                      "offsetX": { "value": 0, "unit": "px" },
+                      "offsetY": { "value": 1, "unit": "px" },
+                      "blur": { "value": 3, "unit": "px" },
+                      "spread": { "value": 0, "unit": "px" }
                     },
                     {
-                      "color": {
-                        "colorSpace": "srgb",
-                        "components": [0, 0, 0],
-                        "alpha": 0.16
-                      },
-                      "offsetX": {
-                        "value": 0,
-                        "unit": "px"
-                      },
-                      "offsetY": {
-                        "value": 1,
-                        "unit": "px"
-                      },
-                      "blur": {
-                        "value": 2,
-                        "unit": "px"
-                      },
-                      "spread": {
-                        "value": 0,
-                        "unit": "px"
-                      }
+                      "color": { "colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0.1 },
+                      "offsetX": { "value": 0, "unit": "px" },
+                      "offsetY": { "value": 1, "unit": "px" },
+                      "blur": { "value": 2, "unit": "px" },
+                      "spread": { "value": -1, "unit": "px" }
                     }
                   ],
                   "$extensions": {
@@ -487,29 +165,19 @@
                       "list": [
                         {
                           "shadow": {
-                            "inset": true,
                             "x": 0,
-                            "y": {
-                              "dim": [1, "px"]
-                            },
-                            "blur": 0,
+                            "y": { "dim": [1, "px"] },
+                            "blur": { "dim": [3, "px"] },
+                            "spread": 0,
                             "color": {
                               "mix": {
                                 "space": "oklch",
                                 "stops": [
                                   {
-                                    "color": {
-                                      "keyword": "white"
-                                    },
-                                    "weight": {
-                                      "dim": [30, "%"]
-                                    }
+                                    "color": { "keyword": "black" },
+                                    "weight": { "dim": [10, "%"] }
                                   },
-                                  {
-                                    "color": {
-                                      "keyword": "transparent"
-                                    }
-                                  }
+                                  { "color": { "keyword": "transparent" } }
                                 ]
                               }
                             }
@@ -518,29 +186,18 @@
                         {
                           "shadow": {
                             "x": 0,
-                            "y": {
-                              "dim": [1, "px"]
-                            },
-                            "blur": {
-                              "dim": [2, "px"]
-                            },
+                            "y": { "dim": [1, "px"] },
+                            "blur": { "dim": [2, "px"] },
+                            "spread": { "dim": [-1, "px"] },
                             "color": {
                               "mix": {
                                 "space": "oklch",
                                 "stops": [
                                   {
-                                    "color": {
-                                      "keyword": "black"
-                                    },
-                                    "weight": {
-                                      "dim": [16, "%"]
-                                    }
+                                    "color": { "keyword": "black" },
+                                    "weight": { "dim": [10, "%"] }
                                   },
-                                  {
-                                    "color": {
-                                      "keyword": "transparent"
-                                    }
-                                  }
+                                  { "color": { "keyword": "transparent" } }
                                 ]
                               }
                             }
@@ -551,9 +208,75 @@
                   }
                 }
               },
-              "gloss": {
-                "$type": "gradient",
-                "$value": []
+              "gloss": { "$type": "gradient", "$value": [] },
+              "plate": {
+                "background": { "$type": "color", "$value": "{a63.segment.selected.background}" },
+                "shadow": {
+                  "$type": "shadow",
+                  "$value": [
+                    {
+                      "color": { "colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0.1 },
+                      "offsetX": { "value": 0, "unit": "px" },
+                      "offsetY": { "value": 1, "unit": "px" },
+                      "blur": { "value": 3, "unit": "px" },
+                      "spread": { "value": 0, "unit": "px" }
+                    },
+                    {
+                      "color": { "colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0.1 },
+                      "offsetX": { "value": 0, "unit": "px" },
+                      "offsetY": { "value": 1, "unit": "px" },
+                      "blur": { "value": 2, "unit": "px" },
+                      "spread": { "value": -1, "unit": "px" }
+                    }
+                  ],
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "list": [
+                        {
+                          "shadow": {
+                            "x": 0,
+                            "y": { "dim": [1, "px"] },
+                            "blur": { "dim": [3, "px"] },
+                            "spread": 0,
+                            "color": {
+                              "mix": {
+                                "space": "oklch",
+                                "stops": [
+                                  {
+                                    "color": { "keyword": "black" },
+                                    "weight": { "dim": [10, "%"] }
+                                  },
+                                  { "color": { "keyword": "transparent" } }
+                                ]
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "shadow": {
+                            "x": 0,
+                            "y": { "dim": [1, "px"] },
+                            "blur": { "dim": [2, "px"] },
+                            "spread": { "dim": [-1, "px"] },
+                            "color": {
+                              "mix": {
+                                "space": "oklch",
+                                "stops": [
+                                  {
+                                    "color": { "keyword": "black" },
+                                    "weight": { "dim": [10, "%"] }
+                                  },
+                                  { "color": { "keyword": "transparent" } }
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "$description": "The sliding plate of Tabs and SegmentedControl, whose other themes lift it with the control shadow."
+                }
               }
             },
             "widget": {
@@ -561,22 +284,14 @@
                 "image": {
                   "$type": "gradient",
                   "$value": [
-                    {
-                      "color": "{a63.border.subtle}"
-                    },
-                    {
-                      "color": "{a63.border.subtle}"
-                    }
+                    { "color": "{a63.border.subtle}" },
+                    { "color": "{a63.border.subtle}" }
                   ],
                   "$extensions": {
                     "io.atom63.derive": {
                       "gradient": {
                         "kind": "linear",
-                        "prelude": [
-                          {
-                            "dim": [135, "deg"]
-                          }
-                        ],
+                        "prelude": [{ "dim": [135, "deg"] }],
                         "stops": [
                           {
                             "color": {
@@ -584,18 +299,10 @@
                                 "space": "oklch",
                                 "stops": [
                                   {
-                                    "color": {
-                                      "ref": "a63.border.subtle"
-                                    },
-                                    "weight": {
-                                      "dim": [50, "%"]
-                                    }
+                                    "color": { "ref": "a63.border.subtle" },
+                                    "weight": { "dim": [50, "%"] }
                                   },
-                                  {
-                                    "color": {
-                                      "keyword": "transparent"
-                                    }
-                                  }
+                                  { "color": { "keyword": "transparent" } }
                                 ]
                               }
                             }
@@ -606,18 +313,10 @@
                                 "space": "oklch",
                                 "stops": [
                                   {
-                                    "color": {
-                                      "ref": "a63.border.subtle"
-                                    },
-                                    "weight": {
-                                      "dim": [90, "%"]
-                                    }
+                                    "color": { "ref": "a63.border.subtle" },
+                                    "weight": { "dim": [90, "%"] }
                                   },
-                                  {
-                                    "color": {
-                                      "keyword": "transparent"
-                                    }
-                                  }
+                                  { "color": { "keyword": "transparent" } }
                                 ]
                               }
                             }
@@ -629,20 +328,1395 @@
                   "$description": "Rim: a soft directional frame, light top-left to firm bottom-right."
                 }
               }
+            },
+            "track": {
+              "shadow": {
+                "$type": "shadow",
+                "$value": [],
+                "$extensions": {
+                  "io.atom63.derive": { "shadow": { "x": 0, "y": 0, "color": { "hex": "#0000" } } }
+                }
+              }
+            },
+            "surface": {
+              "shadow": {
+                "$type": "shadow",
+                "$value": [],
+                "$extensions": {
+                  "io.atom63.derive": { "shadow": { "x": 0, "y": 0, "color": { "hex": "#0000" } } }
+                },
+                "$description": "A card is a hairline on the page, with no lift."
+              },
+              "raised": {
+                "shadow": {
+                  "$type": "shadow",
+                  "$value": [
+                    {
+                      "color": { "colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0.1 },
+                      "offsetX": { "value": 0, "unit": "px" },
+                      "offsetY": { "value": 1, "unit": "px" },
+                      "blur": { "value": 3, "unit": "px" },
+                      "spread": { "value": 0, "unit": "px" }
+                    },
+                    {
+                      "color": { "colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0.1 },
+                      "offsetX": { "value": 0, "unit": "px" },
+                      "offsetY": { "value": 1, "unit": "px" },
+                      "blur": { "value": 2, "unit": "px" },
+                      "spread": { "value": -1, "unit": "px" }
+                    }
+                  ],
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "list": [
+                        {
+                          "shadow": {
+                            "x": 0,
+                            "y": { "dim": [1, "px"] },
+                            "blur": { "dim": [3, "px"] },
+                            "spread": 0,
+                            "color": {
+                              "mix": {
+                                "space": "oklch",
+                                "stops": [
+                                  {
+                                    "color": { "keyword": "black" },
+                                    "weight": { "dim": [10, "%"] }
+                                  },
+                                  { "color": { "keyword": "transparent" } }
+                                ]
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "shadow": {
+                            "x": 0,
+                            "y": { "dim": [1, "px"] },
+                            "blur": { "dim": [2, "px"] },
+                            "spread": { "dim": [-1, "px"] },
+                            "color": {
+                              "mix": {
+                                "space": "oklch",
+                                "stops": [
+                                  {
+                                    "color": { "keyword": "black" },
+                                    "weight": { "dim": [10, "%"] }
+                                  },
+                                  { "color": { "keyword": "transparent" } }
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "overlay": {
+              "shadow": {
+                "$type": "shadow",
+                "$value": [
+                  {
+                    "color": { "colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0.1 },
+                    "offsetX": { "value": 0, "unit": "px" },
+                    "offsetY": { "value": 4, "unit": "px" },
+                    "blur": { "value": 6, "unit": "px" },
+                    "spread": { "value": -1, "unit": "px" }
+                  },
+                  {
+                    "color": { "colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0.1 },
+                    "offsetX": { "value": 0, "unit": "px" },
+                    "offsetY": { "value": 2, "unit": "px" },
+                    "blur": { "value": 4, "unit": "px" },
+                    "spread": { "value": -2, "unit": "px" }
+                  }
+                ],
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "list": [
+                      {
+                        "shadow": {
+                          "x": 0,
+                          "y": { "dim": [4, "px"] },
+                          "blur": { "dim": [6, "px"] },
+                          "spread": { "dim": [-1, "px"] },
+                          "color": {
+                            "mix": {
+                              "space": "oklch",
+                              "stops": [
+                                {
+                                  "color": { "keyword": "black" },
+                                  "weight": { "dim": [10, "%"] }
+                                },
+                                { "color": { "keyword": "transparent" } }
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "shadow": {
+                          "x": 0,
+                          "y": { "dim": [2, "px"] },
+                          "blur": { "dim": [4, "px"] },
+                          "spread": { "dim": [-2, "px"] },
+                          "color": {
+                            "mix": {
+                              "space": "oklch",
+                              "stops": [
+                                {
+                                  "color": { "keyword": "black" },
+                                  "weight": { "dim": [10, "%"] }
+                                },
+                                { "color": { "keyword": "transparent" } }
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "$description": "The one lift in the theme: a short, soft drop under menus, popovers and dialogs."
+              }
+            },
+            "scrim": {
+              "$root": {
+                "$type": "color",
+                "$value": { "colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0.1 },
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "mix": {
+                      "space": "oklch",
+                      "stops": [
+                        { "color": { "keyword": "black" }, "weight": { "dim": [10, "%"] } },
+                        { "color": { "keyword": "transparent" } }
+                      ]
+                    }
+                  }
+                },
+                "$description": "A light veil: the page stays readable behind a dialog, set back by the blur of --a63-scrim-backdrop."
+              }
+            },
+            "selection": {
+              "border": { "$type": "color", "$value": "{a63.border.control}" },
+              "track-border": {
+                "$type": "color",
+                "$value": { "colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0 },
+                "$extensions": { "io.atom63.derive": { "keyword": "transparent" } },
+                "$description": "The off track is its fill alone."
+              }
+            },
+            "action": {
+              "destructive": {
+                "$root": {
+                  "$type": "color",
+                  "$value": "{a63.action.danger.subtle}",
+                  "$description": "A destructive button is a soft danger tint with danger text."
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{a63.action.danger.subtle.foreground}"
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": { "colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0 },
+                  "$extensions": { "io.atom63.derive": { "keyword": "transparent" } }
+                }
+              },
+              "disabled": {
+                "swap": {
+                  "$type": "number",
+                  "$value": 0,
+                  "$extensions": { "io.atom63.derive": { "dim": [0, "%"] } },
+                  "$description": "A disabled Button keeps its own colours and fades, instead of swapping to the neutral disabled fill."
+                },
+                "solid-opacity": { "$type": "number", "$value": 0.5 }
+              }
+            },
+            "menu": {
+              "focus-ring-width": {
+                "$type": "dimension",
+                "$value": { "value": 0, "unit": "px" },
+                "$description": "The highlighted menu, select or autocomplete row is marked by its fill alone; 04-more-contrast adds the ring back."
+              },
+              "highlight-background": {
+                "$type": "color",
+                "$value": "{a63.surface.muted}",
+                "$description": "The highlighted row takes the muted fill, as in shadcn."
+              }
+            },
+            "toggle": {
+              "on-background": {
+                "$type": "color",
+                "$value": "{a63.surface.muted}",
+                "$description": "A pressed Toggle is the muted plate it shows on hover, not a solid."
+              },
+              "on-foreground": { "$type": "color", "$value": "{a63.text.primary}" }
+            }
+          }
+        }
+      ],
+      "$extensions": { "io.atom63.css": { "selector": "[data-a63-theme='modern']" } }
+    },
+    "02-data-a63-theme-modern-is-root-light": {
+      "sources": [
+        {
+          "a63": {
+            "surface": {
+              "page": {
+                "$type": "color",
+                "$value": { "colorSpace": "srgb", "components": [1, 1, 1] },
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "mix": {
+                      "space": "oklab",
+                      "stops": [
+                        {
+                          "color": { "hex": "#ffffff" },
+                          "weight": {
+                            "calc": {
+                              "op": "-",
+                              "args": [{ "dim": [100, "%"] }, { "ref": "a63.surface.tint" }]
+                            }
+                          }
+                        },
+                        {
+                          "color": { "ref": "a63.brand.100" },
+                          "weight": { "ref": "a63.surface.tint" }
+                        }
+                      ]
+                    }
+                  }
+                },
+                "$description": "White page in every neutral palette; surfaces on it are told apart by a hairline, not by a grey ground."
+              },
+              "panel": {
+                "$type": "color",
+                "$value": { "colorSpace": "srgb", "components": [1, 1, 1] },
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "mix": {
+                      "space": "oklab",
+                      "stops": [
+                        {
+                          "color": { "hex": "#ffffff" },
+                          "weight": {
+                            "calc": {
+                              "op": "*",
+                              "args": [
+                                {
+                                  "calc": {
+                                    "op": "-",
+                                    "args": [{ "dim": [100, "%"] }, { "ref": "a63.surface.tint" }]
+                                  }
+                                },
+                                { "ref": "a63.surface.opacity" }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "color": { "ref": "a63.brand.50" },
+                          "weight": {
+                            "calc": {
+                              "op": "*",
+                              "args": [
+                                { "ref": "a63.surface.tint" },
+                                { "ref": "a63.surface.opacity" }
+                              ]
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "overlay": {
+                "$type": "color",
+                "$value": { "colorSpace": "srgb", "components": [1, 1, 1] },
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "mix": {
+                      "space": "oklab",
+                      "stops": [
+                        {
+                          "color": { "hex": "#ffffff" },
+                          "weight": {
+                            "calc": {
+                              "op": "*",
+                              "args": [
+                                {
+                                  "calc": {
+                                    "op": "-",
+                                    "args": [{ "dim": [100, "%"] }, { "ref": "a63.surface.tint" }]
+                                  }
+                                },
+                                { "ref": "a63.surface.opacity" }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "color": { "ref": "a63.brand.50" },
+                          "weight": {
+                            "calc": {
+                              "op": "*",
+                              "args": [
+                                { "ref": "a63.surface.tint" },
+                                { "ref": "a63.surface.opacity" }
+                              ]
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "muted": {
+                "$type": "color",
+                "$value": { "colorSpace": "srgb", "components": [0.9608, 0.9608, 0.9608] },
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "mix": {
+                      "space": "oklab",
+                      "stops": [
+                        {
+                          "color": {
+                            "mix": {
+                              "space": "oklab",
+                              "stops": [
+                                {
+                                  "color": { "ref": "surface.light.2" },
+                                  "weight": { "dim": [55, "%"] }
+                                },
+                                { "color": { "ref": "surface.light.3" } }
+                              ]
+                            }
+                          },
+                          "weight": {
+                            "calc": {
+                              "op": "-",
+                              "args": [{ "dim": [100, "%"] }, { "ref": "a63.surface.tint" }]
+                            }
+                          }
+                        },
+                        {
+                          "color": { "ref": "a63.brand.200" },
+                          "weight": { "ref": "a63.surface.tint" }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "control": {
+                "$root": {
+                  "$type": "color",
+                  "$value": { "colorSpace": "srgb", "components": [1, 1, 1] },
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "mix": {
+                        "space": "oklab",
+                        "stops": [
+                          {
+                            "color": { "hex": "#ffffff" },
+                            "weight": {
+                              "calc": {
+                                "op": "-",
+                                "args": [{ "dim": [100, "%"] }, { "ref": "a63.surface.tint" }]
+                              }
+                            }
+                          },
+                          {
+                            "color": { "ref": "a63.brand.50" },
+                            "weight": { "ref": "a63.surface.tint" }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "text": {
+              "primary": {
+                "$type": "color",
+                "$value": { "colorSpace": "srgb", "components": [0.0392, 0.0392, 0.0392] },
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "mix": {
+                      "space": "oklab",
+                      "stops": [
+                        {
+                          "color": { "ref": "surface.light.12" },
+                          "weight": { "dim": [60, "%"] }
+                        },
+                        { "color": { "keyword": "black" } }
+                      ]
+                    }
+                  }
+                }
+              },
+              "secondary": {
+                "$type": "color",
+                "$value": { "colorSpace": "srgb", "components": [0.451, 0.451, 0.451] },
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "mix": {
+                      "space": "oklab",
+                      "stops": [
+                        {
+                          "color": {
+                            "mix": {
+                              "space": "oklab",
+                              "stops": [
+                                {
+                                  "color": { "ref": "surface.light.11" },
+                                  "weight": { "dim": [63, "%"] }
+                                },
+                                { "color": { "ref": "surface.light.9" } }
+                              ]
+                            }
+                          },
+                          "weight": {
+                            "calc": {
+                              "op": "-",
+                              "args": [
+                                { "dim": [100, "%"] },
+                                {
+                                  "calc": {
+                                    "op": "*",
+                                    "args": [{ "ref": "a63.surface.tint" }, 0.3]
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "color": { "ref": "a63.brand.900" },
+                          "weight": {
+                            "calc": { "op": "*", "args": [{ "ref": "a63.surface.tint" }, 0.3] }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                "$description": "The one muted grey: descriptions, meta and resting labels. It is shadcn's muted-foreground, 4.7:1 on the page and about 4.3:1 on the muted fill (YZ, 2026-12-23: 'match shadcn，不用管wcag')."
+              },
+              "tertiary": {
+                "$type": "color",
+                "$value": "{a63.text.secondary}",
+                "$description": "Placeholders take the same grey as secondary text, as in shadcn."
+              },
+              "danger": {
+                "$type": "color",
+                "$value": { "colorSpace": "srgb", "components": [0.9059, 0, 0.0431] },
+                "$extensions": { "io.atom63.derive": { "hex": "#e7000b" } },
+                "$description": "shadcn's destructive red."
+              }
+            },
+            "border": {
+              "subtle": {
+                "$type": "color",
+                "$value": { "colorSpace": "srgb", "components": [0.898, 0.898, 0.898] },
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "mix": {
+                      "space": "oklab",
+                      "stops": [
+                        {
+                          "color": {
+                            "mix": {
+                              "space": "oklab",
+                              "stops": [
+                                {
+                                  "color": { "ref": "surface.light.4" },
+                                  "weight": { "dim": [63, "%"] }
+                                },
+                                { "color": { "ref": "surface.light.5" } }
+                              ]
+                            }
+                          },
+                          "weight": {
+                            "calc": {
+                              "op": "-",
+                              "args": [{ "dim": [100, "%"] }, { "ref": "a63.surface.tint" }]
+                            }
+                          }
+                        },
+                        {
+                          "color": { "ref": "a63.brand.300" },
+                          "weight": { "ref": "a63.surface.tint" }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "control": {
+                "$type": "color",
+                "$value": { "colorSpace": "srgb", "components": [0.898, 0.898, 0.898] },
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "mix": {
+                      "space": "oklab",
+                      "stops": [
+                        {
+                          "color": {
+                            "mix": {
+                              "space": "oklab",
+                              "stops": [
+                                {
+                                  "color": { "ref": "surface.light.4" },
+                                  "weight": { "dim": [63, "%"] }
+                                },
+                                { "color": { "ref": "surface.light.5" } }
+                              ]
+                            }
+                          },
+                          "weight": {
+                            "calc": {
+                              "op": "-",
+                              "args": [{ "dim": [100, "%"] }, { "ref": "a63.surface.tint" }]
+                            }
+                          }
+                        },
+                        {
+                          "color": { "ref": "a63.brand.300" },
+                          "weight": { "ref": "a63.surface.tint" }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "danger": { "$type": "color", "$value": "{a63.text.danger}" }
+            },
+            "control": {
+              "outline": {
+                "background": { "$type": "color", "$value": "{a63.surface.panel}" },
+                "hover-background": { "$type": "color", "$value": "{a63.surface.muted}" }
+              }
+            },
+            "action": {
+              "neutral": {
+                "$root": {
+                  "$type": "color",
+                  "$value": { "colorSpace": "srgb", "components": [0.0902, 0.0902, 0.0902] },
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "mix": {
+                        "space": "oklab",
+                        "stops": [
+                          {
+                            "color": { "ref": "surface.light.12" },
+                            "weight": { "dim": [84, "%"] }
+                          },
+                          { "color": { "keyword": "black" } }
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "danger": {
+                "$root": {
+                  "$type": "color",
+                  "$value": { "colorSpace": "srgb", "components": [0.9059, 0, 0.0431] },
+                  "$extensions": { "io.atom63.derive": { "hex": "#e7000b" } },
+                  "$description": "The solid danger fill: the light red in both modes, so its white label reads."
+                },
+                "subtle": {
+                  "$root": {
+                    "$type": "color",
+                    "$value": {
+                      "colorSpace": "srgb",
+                      "components": [0.9059, 0, 0.0431],
+                      "alpha": 0.1
+                    },
+                    "$extensions": {
+                      "io.atom63.derive": {
+                        "mix": {
+                          "space": "oklab",
+                          "stops": [
+                            {
+                              "color": { "ref": "a63.text.danger" },
+                              "weight": { "dim": [10, "%"] }
+                            },
+                            { "color": { "keyword": "transparent" } }
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "foreground": { "$type": "color", "$value": "{a63.text.danger}" }
+                }
+              },
+              "destructive": {
+                "hover": {
+                  "$type": "color",
+                  "$value": {
+                    "colorSpace": "srgb",
+                    "components": [0.9059, 0, 0.0431],
+                    "alpha": 0.2
+                  },
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "mix": {
+                        "space": "oklab",
+                        "stops": [
+                          {
+                            "color": { "ref": "a63.text.danger" },
+                            "weight": { "dim": [20, "%"] }
+                          },
+                          { "color": { "keyword": "transparent" } }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "segment": {
+              "selected": { "background": { "$type": "color", "$value": "{a63.surface.page}" } }
+            },
+            "selection": {
+              "track-off": {
+                "$type": "color",
+                "$value": "{a63.border.control}",
+                "$description": "An off switch is a light grey track; its white thumb and its position carry the state."
+              }
+            },
+            "status": {
+              "danger": {
+                "$root": { "$type": "color", "$value": "{a63.text.danger}" },
+                "subtle": {
+                  "$root": {
+                    "$type": "color",
+                    "$value": {
+                      "colorSpace": "srgb",
+                      "components": [0.9059, 0, 0.0431],
+                      "alpha": 0.1
+                    },
+                    "$extensions": {
+                      "io.atom63.derive": {
+                        "mix": {
+                          "space": "oklab",
+                          "stops": [
+                            {
+                              "color": { "ref": "a63.status.danger" },
+                              "weight": { "dim": [10, "%"] }
+                            },
+                            { "color": { "keyword": "transparent" } }
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "foreground": { "$type": "color", "$value": "{a63.text.danger}" }
+                }
+              }
+            },
+            "field": {
+              "background": { "$type": "color", "$value": "{a63.surface.control}" },
+              "invalid-shadow": {
+                "$type": "shadow",
+                "$value": [
+                  {
+                    "color": {
+                      "colorSpace": "srgb",
+                      "components": [0.9059, 0, 0.0431],
+                      "alpha": 0.2
+                    },
+                    "offsetX": { "value": 0, "unit": "px" },
+                    "offsetY": { "value": 0, "unit": "px" },
+                    "blur": { "value": 0, "unit": "px" },
+                    "spread": { "value": 3, "unit": "px" }
+                  }
+                ],
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "shadow": {
+                      "x": 0,
+                      "y": 0,
+                      "blur": 0,
+                      "spread": { "dim": [3, "px"] },
+                      "color": {
+                        "mix": {
+                          "space": "oklab",
+                          "stops": [
+                            {
+                              "color": { "ref": "a63.text.danger" },
+                              "weight": { "dim": [20, "%"] }
+                            },
+                            { "color": { "keyword": "transparent" } }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                },
+                "$description": "The soft red ring around an invalid field, checkbox or select, at rest."
+              },
+              "disabled-background": {
+                "$type": "color",
+                "$value": {
+                  "colorSpace": "srgb",
+                  "components": [0.898, 0.898, 0.898],
+                  "alpha": 0.5
+                },
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "mix": {
+                      "space": "oklab",
+                      "stops": [
+                        {
+                          "color": { "ref": "a63.border.control" },
+                          "weight": { "dim": [50, "%"] }
+                        },
+                        { "color": { "keyword": "transparent" } }
+                      ]
+                    }
+                  }
+                },
+                "$description": "A disabled field is a grey well as well as faded."
+              }
+            },
+            "focus-ring": {
+              "$type": "color",
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [0.0196, 0.3647, 0.8235],
+                "alpha": 0.5
+              },
+              "$extensions": {
+                "io.atom63.derive": {
+                  "mix": {
+                    "space": "oklab",
+                    "stops": [
+                      {
+                        "color": { "ref": "a63.brand.600" },
+                        "weight": { "dim": [50, "%"] }
+                      },
+                      { "color": { "keyword": "transparent" } }
+                    ]
+                  }
+                }
+              },
+              "$description": "A soft 3px halo, as shadcn draws it, in the brand's colour instead of grey. 04-more-contrast makes it solid."
             }
           }
         }
       ],
       "$extensions": {
         "io.atom63.css": {
-          "selector": "[data-a63-theme='modern']"
+          "selector": "[data-a63-theme='modern']:is(:root, .light, [data-a63-mode='light']), [data-a63-theme='modern'] :is(.light, [data-a63-mode='light'])"
         }
       }
     },
-    "02-data-a63-theme-modern-is-dark-data-a63-mode-dark": {
+    "03-data-a63-theme-modern-is-dark": {
       "sources": [
         {
           "a63": {
+            "surface": {
+              "page": {
+                "$type": "color",
+                "$value": { "colorSpace": "srgb", "components": [0.0392, 0.0392, 0.0392] },
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "mix": {
+                      "space": "oklab",
+                      "stops": [
+                        {
+                          "color": {
+                            "mix": {
+                              "space": "oklab",
+                              "stops": [
+                                {
+                                  "color": { "ref": "surface.dark.1" },
+                                  "weight": { "dim": [81, "%"] }
+                                },
+                                { "color": { "keyword": "black" } }
+                              ]
+                            }
+                          },
+                          "weight": {
+                            "calc": {
+                              "op": "-",
+                              "args": [{ "dim": [100, "%"] }, { "ref": "a63.surface.tint" }]
+                            }
+                          }
+                        },
+                        {
+                          "color": { "ref": "a63.brand.950" },
+                          "weight": { "ref": "a63.surface.tint" }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "panel": {
+                "$type": "color",
+                "$value": { "colorSpace": "srgb", "components": [0.0902, 0.0902, 0.0902] },
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "mix": {
+                      "space": "oklab",
+                      "stops": [
+                        {
+                          "color": {
+                            "mix": {
+                              "space": "oklab",
+                              "stops": [
+                                {
+                                  "color": { "ref": "surface.dark.1" },
+                                  "weight": { "dim": [25, "%"] }
+                                },
+                                { "color": { "ref": "surface.dark.2" } }
+                              ]
+                            }
+                          },
+                          "weight": {
+                            "calc": {
+                              "op": "*",
+                              "args": [
+                                {
+                                  "calc": {
+                                    "op": "-",
+                                    "args": [{ "dim": [100, "%"] }, { "ref": "a63.surface.tint" }]
+                                  }
+                                },
+                                { "ref": "a63.surface.opacity" }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "color": { "ref": "a63.brand.900" },
+                          "weight": {
+                            "calc": {
+                              "op": "*",
+                              "args": [
+                                { "ref": "a63.surface.tint" },
+                                { "ref": "a63.surface.opacity" }
+                              ]
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "overlay": {
+                "$type": "color",
+                "$value": { "colorSpace": "srgb", "components": [0.0902, 0.0902, 0.0902] },
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "mix": {
+                      "space": "oklab",
+                      "stops": [
+                        {
+                          "color": {
+                            "mix": {
+                              "space": "oklab",
+                              "stops": [
+                                {
+                                  "color": { "ref": "surface.dark.1" },
+                                  "weight": { "dim": [25, "%"] }
+                                },
+                                { "color": { "ref": "surface.dark.2" } }
+                              ]
+                            }
+                          },
+                          "weight": {
+                            "calc": {
+                              "op": "*",
+                              "args": [
+                                {
+                                  "calc": {
+                                    "op": "-",
+                                    "args": [{ "dim": [100, "%"] }, { "ref": "a63.surface.tint" }]
+                                  }
+                                },
+                                { "ref": "a63.surface.opacity" }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "color": { "ref": "a63.brand.900" },
+                          "weight": {
+                            "calc": {
+                              "op": "*",
+                              "args": [
+                                { "ref": "a63.surface.tint" },
+                                { "ref": "a63.surface.opacity" }
+                              ]
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                "$description": "The panel's fill: a menu or dialog is lifted by its edge and shadow, not by a lighter grey."
+              },
+              "muted": {
+                "$type": "color",
+                "$value": { "colorSpace": "srgb", "components": [0.149, 0.149, 0.149] },
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "mix": {
+                      "space": "oklab",
+                      "stops": [
+                        {
+                          "color": {
+                            "mix": {
+                              "space": "oklab",
+                              "stops": [
+                                {
+                                  "color": { "ref": "surface.dark.3" },
+                                  "weight": { "dim": [50, "%"] }
+                                },
+                                { "color": { "ref": "surface.dark.4" } }
+                              ]
+                            }
+                          },
+                          "weight": {
+                            "calc": {
+                              "op": "-",
+                              "args": [{ "dim": [100, "%"] }, { "ref": "a63.surface.tint" }]
+                            }
+                          }
+                        },
+                        {
+                          "color": { "ref": "a63.brand.800" },
+                          "weight": { "ref": "a63.surface.tint" }
+                        }
+                      ]
+                    }
+                  }
+                },
+                "$description": "Declared again: a token only one mode sets would carry over to the other on nested scopes."
+              },
+              "control": {
+                "$root": {
+                  "$type": "color",
+                  "$value": { "colorSpace": "srgb", "components": [0.0902, 0.0902, 0.0902] },
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "mix": {
+                        "space": "oklab",
+                        "stops": [
+                          {
+                            "color": {
+                              "mix": {
+                                "space": "oklab",
+                                "stops": [
+                                  {
+                                    "color": { "ref": "surface.dark.1" },
+                                    "weight": { "dim": [25, "%"] }
+                                  },
+                                  { "color": { "ref": "surface.dark.2" } }
+                                ]
+                              }
+                            },
+                            "weight": {
+                              "calc": {
+                                "op": "-",
+                                "args": [{ "dim": [100, "%"] }, { "ref": "a63.surface.tint" }]
+                              }
+                            }
+                          },
+                          {
+                            "color": { "ref": "a63.brand.900" },
+                            "weight": { "ref": "a63.surface.tint" }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "$description": "A field fill flush with the panel and one step above the page."
+                }
+              }
+            },
+            "text": {
+              "primary": {
+                "$type": "color",
+                "$value": { "colorSpace": "srgb", "components": [0.9804, 0.9804, 0.9804] },
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "mix": {
+                      "space": "oklab",
+                      "stops": [
+                        {
+                          "color": { "ref": "surface.dark.12" },
+                          "weight": { "dim": [30, "%"] }
+                        },
+                        { "color": { "keyword": "white" } }
+                      ]
+                    }
+                  }
+                }
+              },
+              "secondary": {
+                "$type": "color",
+                "$value": { "colorSpace": "srgb", "components": [0.6314, 0.6314, 0.6314] },
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "mix": {
+                      "space": "oklab",
+                      "stops": [
+                        {
+                          "color": {
+                            "mix": {
+                              "space": "oklab",
+                              "stops": [
+                                {
+                                  "color": { "ref": "surface.dark.11" },
+                                  "weight": { "dim": [68, "%"] }
+                                },
+                                { "color": { "ref": "surface.dark.10" } }
+                              ]
+                            }
+                          },
+                          "weight": {
+                            "calc": {
+                              "op": "-",
+                              "args": [
+                                { "dim": [100, "%"] },
+                                {
+                                  "calc": {
+                                    "op": "*",
+                                    "args": [{ "ref": "a63.surface.tint" }, 0.3]
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "color": { "ref": "a63.brand.100" },
+                          "weight": {
+                            "calc": { "op": "*", "args": [{ "ref": "a63.surface.tint" }, 0.3] }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                "$description": "shadcn's muted-foreground in dark mode."
+              },
+              "tertiary": { "$type": "color", "$value": "{a63.text.secondary}" },
+              "danger": {
+                "$type": "color",
+                "$value": { "colorSpace": "srgb", "components": [1, 0.3922, 0.4039] },
+                "$extensions": { "io.atom63.derive": { "hex": "#ff6467" } },
+                "$description": "shadcn's destructive red in dark mode."
+              }
+            },
+            "border": {
+              "subtle": {
+                "$type": "color",
+                "$value": { "colorSpace": "srgb", "components": [1, 1, 1], "alpha": 0.1 },
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "mix": {
+                      "space": "oklab",
+                      "stops": [
+                        {
+                          "color": {
+                            "mix": {
+                              "space": "oklab",
+                              "stops": [
+                                {
+                                  "color": { "keyword": "white" },
+                                  "weight": { "dim": [10, "%"] }
+                                },
+                                { "color": { "keyword": "transparent" } }
+                              ]
+                            }
+                          },
+                          "weight": {
+                            "calc": {
+                              "op": "-",
+                              "args": [{ "dim": [100, "%"] }, { "ref": "a63.surface.tint" }]
+                            }
+                          }
+                        },
+                        {
+                          "color": {
+                            "mix": {
+                              "space": "oklab",
+                              "stops": [
+                                {
+                                  "color": { "ref": "a63.brand.400" },
+                                  "weight": { "dim": [30, "%"] }
+                                },
+                                { "color": { "keyword": "transparent" } }
+                              ]
+                            }
+                          },
+                          "weight": { "ref": "a63.surface.tint" }
+                        }
+                      ]
+                    }
+                  }
+                },
+                "$description": "A white hairline at 10%, so the edge keeps its step on the page, a panel and the muted fill."
+              },
+              "control": {
+                "$type": "color",
+                "$value": { "colorSpace": "srgb", "components": [1, 1, 1], "alpha": 0.15 },
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "mix": {
+                      "space": "oklab",
+                      "stops": [
+                        {
+                          "color": {
+                            "mix": {
+                              "space": "oklab",
+                              "stops": [
+                                {
+                                  "color": { "keyword": "white" },
+                                  "weight": { "dim": [15, "%"] }
+                                },
+                                { "color": { "keyword": "transparent" } }
+                              ]
+                            }
+                          },
+                          "weight": {
+                            "calc": {
+                              "op": "-",
+                              "args": [{ "dim": [100, "%"] }, { "ref": "a63.surface.tint" }]
+                            }
+                          }
+                        },
+                        {
+                          "color": {
+                            "mix": {
+                              "space": "oklab",
+                              "stops": [
+                                {
+                                  "color": { "ref": "a63.brand.400" },
+                                  "weight": { "dim": [40, "%"] }
+                                },
+                                { "color": { "keyword": "transparent" } }
+                              ]
+                            }
+                          },
+                          "weight": { "ref": "a63.surface.tint" }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "danger": {
+                "$type": "color",
+                "$value": {
+                  "colorSpace": "srgb",
+                  "components": [1, 0.3922, 0.4039],
+                  "alpha": 0.5
+                },
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "mix": {
+                      "space": "oklab",
+                      "stops": [
+                        {
+                          "color": { "ref": "a63.text.danger" },
+                          "weight": { "dim": [50, "%"] }
+                        },
+                        { "color": { "keyword": "transparent" } }
+                      ]
+                    }
+                  }
+                },
+                "$description": "An invalid field's edge is half as strong as its text in dark mode, with the ring around it."
+              }
+            },
+            "action": {
+              "neutral": {
+                "$root": {
+                  "$type": "color",
+                  "$value": { "colorSpace": "srgb", "components": [0.898, 0.898, 0.898] },
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "mix": {
+                        "space": "oklab",
+                        "stops": [
+                          {
+                            "color": { "ref": "surface.dark.12" },
+                            "weight": { "dim": [85, "%"] }
+                          },
+                          { "color": { "ref": "surface.dark.11" } }
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "danger": {
+                "$root": {
+                  "$type": "color",
+                  "$value": { "colorSpace": "srgb", "components": [0.9059, 0, 0.0431] },
+                  "$extensions": { "io.atom63.derive": { "hex": "#e7000b" } }
+                },
+                "subtle": {
+                  "$root": {
+                    "$type": "color",
+                    "$value": {
+                      "colorSpace": "srgb",
+                      "components": [1, 0.3922, 0.4039],
+                      "alpha": 0.2
+                    },
+                    "$extensions": {
+                      "io.atom63.derive": {
+                        "mix": {
+                          "space": "oklab",
+                          "stops": [
+                            {
+                              "color": { "ref": "a63.text.danger" },
+                              "weight": { "dim": [20, "%"] }
+                            },
+                            { "color": { "keyword": "transparent" } }
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "foreground": { "$type": "color", "$value": "{a63.text.danger}" }
+                }
+              },
+              "destructive": {
+                "hover": {
+                  "$type": "color",
+                  "$value": {
+                    "colorSpace": "srgb",
+                    "components": [1, 0.3922, 0.4039],
+                    "alpha": 0.3
+                  },
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "mix": {
+                        "space": "oklab",
+                        "stops": [
+                          {
+                            "color": { "ref": "a63.text.danger" },
+                            "weight": { "dim": [30, "%"] }
+                          },
+                          { "color": { "keyword": "transparent" } }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "segment": {
+              "selected": {
+                "background": {
+                  "$type": "color",
+                  "$value": { "colorSpace": "srgb", "components": [0.2275, 0.2275, 0.2275] },
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "mix": {
+                        "space": "oklab",
+                        "stops": [
+                          {
+                            "color": { "ref": "surface.dark.6" },
+                            "weight": {
+                              "calc": {
+                                "op": "-",
+                                "args": [{ "dim": [100, "%"] }, { "ref": "a63.surface.tint" }]
+                              }
+                            }
+                          },
+                          {
+                            "color": { "ref": "a63.brand.700" },
+                            "weight": { "ref": "a63.surface.tint" }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "$description": "Two steps above the muted track, where the light mode's plate is the page."
+                }
+              }
+            },
+            "control": {
+              "outline": {
+                "background": {
+                  "$type": "color",
+                  "$value": { "colorSpace": "srgb", "components": [1, 1, 1], "alpha": 0.045 },
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "mix": {
+                        "space": "oklab",
+                        "stops": [
+                          {
+                            "color": { "ref": "a63.border.control" },
+                            "weight": { "dim": [30, "%"] }
+                          },
+                          { "color": { "keyword": "transparent" } }
+                        ]
+                      }
+                    }
+                  },
+                  "$description": "An outline button in dark mode is a faint veil of its own edge, and a stronger one on hover."
+                },
+                "hover-background": {
+                  "$type": "color",
+                  "$value": { "colorSpace": "srgb", "components": [1, 1, 1], "alpha": 0.075 },
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "mix": {
+                        "space": "oklab",
+                        "stops": [
+                          {
+                            "color": { "ref": "a63.border.control" },
+                            "weight": { "dim": [50, "%"] }
+                          },
+                          { "color": { "keyword": "transparent" } }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "selection": {
+              "track-off": {
+                "$type": "color",
+                "$value": { "colorSpace": "srgb", "components": [1, 1, 1], "alpha": 0.12 },
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "mix": {
+                      "space": "oklab",
+                      "stops": [
+                        {
+                          "color": { "ref": "a63.border.control" },
+                          "weight": { "dim": [80, "%"] }
+                        },
+                        { "color": { "keyword": "transparent" } }
+                      ]
+                    }
+                  }
+                }
+              }
+            },
             "widget": {
               "background": {
                 "color": {
@@ -654,23 +1728,140 @@
                         "space": "oklab",
                         "stops": [
                           {
-                            "color": {
-                              "ref": "a63.surface.panel"
-                            },
-                            "weight": {
-                              "dim": [90, "%"]
-                            }
+                            "color": { "ref": "a63.surface.panel" },
+                            "weight": { "dim": [90, "%"] }
                           },
-                          {
-                            "color": {
-                              "keyword": "transparent"
-                            }
-                          }
+                          { "color": { "keyword": "transparent" } }
                         ]
                       }
                     }
                   },
                   "$description": "Keep the expressive directional rim, but seat the face on the darker panel\n   tier so modern widgets do not read as luminous slabs in dark mode."
+                }
+              }
+            },
+            "status": {
+              "danger": {
+                "$root": { "$type": "color", "$value": "{a63.text.danger}" },
+                "subtle": {
+                  "$root": {
+                    "$type": "color",
+                    "$value": {
+                      "colorSpace": "srgb",
+                      "components": [1, 0.3922, 0.4039],
+                      "alpha": 0.2
+                    },
+                    "$extensions": {
+                      "io.atom63.derive": {
+                        "mix": {
+                          "space": "oklab",
+                          "stops": [
+                            {
+                              "color": { "ref": "a63.status.danger" },
+                              "weight": { "dim": [20, "%"] }
+                            },
+                            { "color": { "keyword": "transparent" } }
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "foreground": { "$type": "color", "$value": "{a63.text.danger}" }
+                }
+              }
+            },
+            "field": {
+              "background": {
+                "$type": "color",
+                "$value": { "colorSpace": "srgb", "components": [1, 1, 1], "alpha": 0.045 },
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "mix": {
+                      "space": "oklab",
+                      "stops": [
+                        {
+                          "color": { "ref": "a63.border.control" },
+                          "weight": { "dim": [30, "%"] }
+                        },
+                        { "color": { "keyword": "transparent" } }
+                      ]
+                    }
+                  }
+                },
+                "$description": "A faint veil of its own edge, so a field reads on the page and on a panel."
+              },
+              "invalid-shadow": {
+                "$type": "shadow",
+                "$value": [
+                  {
+                    "color": {
+                      "colorSpace": "srgb",
+                      "components": [1, 0.3922, 0.4039],
+                      "alpha": 0.4
+                    },
+                    "offsetX": { "value": 0, "unit": "px" },
+                    "offsetY": { "value": 0, "unit": "px" },
+                    "blur": { "value": 0, "unit": "px" },
+                    "spread": { "value": 3, "unit": "px" }
+                  }
+                ],
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "shadow": {
+                      "x": 0,
+                      "y": 0,
+                      "blur": 0,
+                      "spread": { "dim": [3, "px"] },
+                      "color": {
+                        "mix": {
+                          "space": "oklab",
+                          "stops": [
+                            {
+                              "color": { "ref": "a63.text.danger" },
+                              "weight": { "dim": [40, "%"] }
+                            },
+                            { "color": { "keyword": "transparent" } }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "disabled-background": {
+                "$type": "color",
+                "$value": { "colorSpace": "srgb", "components": [1, 1, 1], "alpha": 0.12 },
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "mix": {
+                      "space": "oklab",
+                      "stops": [
+                        {
+                          "color": { "ref": "a63.border.control" },
+                          "weight": { "dim": [80, "%"] }
+                        },
+                        { "color": { "keyword": "transparent" } }
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "focus-ring": {
+              "$type": "color",
+              "$value": { "colorSpace": "srgb", "components": [0.3529, 0.6353, 1], "alpha": 0.5 },
+              "$extensions": {
+                "io.atom63.derive": {
+                  "mix": {
+                    "space": "oklab",
+                    "stops": [
+                      {
+                        "color": { "ref": "a63.brand.400" },
+                        "weight": { "dim": [50, "%"] }
+                      },
+                      { "color": { "keyword": "transparent" } }
+                    ]
+                  }
                 }
               }
             }
@@ -679,20 +1870,68 @@
       ],
       "$extensions": {
         "io.atom63.css": {
-          "selector": "[data-a63-theme='modern']:is(.dark, [data-a63-mode='dark'])"
+          "selector": "[data-a63-theme='modern']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='modern'] :is(.dark, [data-a63-mode='dark'])"
         }
+      }
+    },
+    "04-more-contrast": {
+      "sources": [
+        {
+          "a63": {
+            "field": { "border": { "$type": "color", "$value": "{a63.border.input}" } },
+            "selection": {
+              "border": { "$type": "color", "$value": "{a63.border.input}" },
+              "track-off": { "$type": "color", "$value": "{a63.border.input}" },
+              "track-border": { "$type": "color", "$value": "{a63.border.input}" }
+            },
+            "menu": {
+              "focus-ring-width": { "$type": "dimension", "$value": { "value": 3, "unit": "px" } }
+            },
+            "focus-ring": { "$type": "color", "$value": "{a63.text.accent}" }
+          }
+        }
+      ],
+      "$extensions": {
+        "io.atom63.css": {
+          "selector": "[data-a63-theme='modern'],\n[data-a63-theme='modern'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode])",
+          "atRule": "@media (prefers-contrast: more)"
+        }
+      }
+    },
+    "05-ground": {
+      "sources": [
+        {
+          "a63": {
+            "toggle": {
+              "on-background": {
+                "$type": "color",
+                "$value": "{a63.control.well.background}",
+                "$description": "Follows the ground, so a pressed Toggle still shows on a muted container."
+              }
+            }
+          }
+        }
+      ],
+      "$extensions": {
+        "io.atom63.css": { "selector": "[data-a63-theme='modern'] [data-a63-ground]" }
       }
     }
   },
   "resolutionOrder": [
-    {
-      "$ref": "#/sets/01-data-a63-theme-modern"
-    },
-    {
-      "$ref": "#/sets/02-data-a63-theme-modern-is-dark-data-a63-mode-dark"
-    }
+    { "$ref": "#/sets/01-data-a63-theme-modern" },
+    { "$ref": "#/sets/02-data-a63-theme-modern-is-root-light" },
+    { "$ref": "#/sets/03-data-a63-theme-modern-is-dark" },
+    { "$ref": "#/sets/04-more-contrast" },
+    { "$ref": "#/sets/05-ground" }
   ],
   "$extensions": {
-    "io.atom63.css": {}
+    "io.atom63.css": {
+      "rescope": {
+        "selector": "[data-a63-theme='modern'],\n[data-a63-theme='modern'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode])",
+        "light": "02-data-a63-theme-modern-is-root-light",
+        "dark": "03-data-a63-theme-modern-is-dark",
+        "base": "01-data-a63-theme-modern"
+      }
+    }
   }
 }

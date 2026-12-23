@@ -113,8 +113,8 @@
   --alert-gap-x: var(--a63-space-2);
   --alert-gap-y: var(--a63-space-0_5);
   --alert-icon-size: var(--a63-space-4);
-  --alert-padding-block: var(--a63-space-3);
-  --alert-padding-inline: 0.875rem;
+  --alert-padding-block: var(--a63-space-2);
+  --alert-padding-inline: var(--a63-space-2_5);
   --alert-accent: var(--a63-text-secondary);
   --alert-action-foreground: var(--a63-text-primary);
   --alert-action-hover-background: color-mix(
@@ -133,7 +133,7 @@
   box-shadow: var(--a63-surface-inner-shadow, none), var(--a63-surface-shadow, none);
   color: var(--a63-text-primary);
   font-family: var(--a63-font-app, var(--font-family-sans));
-  font-size: var(--typography-sm-font-size);
+  font-size: var(--typography-md-font-size);
 }
 
 /* The icon, in the accent. */

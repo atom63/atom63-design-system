@@ -1626,6 +1626,20 @@
                     "$value": "{surface.light.2}"
                   }
                 },
+                "destructive": {
+                  "$root": {
+                    "$type": "color",
+                    "$value": "{a63.action.danger}",
+                    "$description": "A destructive Button and Badge. The danger fill by default; a theme may draw them as a soft tint instead, with its own label colour."
+                  },
+                  "hover": { "$type": "color", "$value": "{a63.action.danger.hover}" },
+                  "foreground": { "$type": "color", "$value": "{a63.action.danger.foreground}" },
+                  "border": {
+                    "$type": "color",
+                    "$value": "{a63.action.destructive}",
+                    "$description": "The edge of a destructive Button: its own fill, so a solid one shows no line."
+                  }
+                },
                 "danger": {
                   "$root": {
                     "$type": "color",
@@ -2987,6 +3001,20 @@
                   "foreground": {
                     "$type": "color",
                     "$value": "{surface.dark.1}"
+                  }
+                },
+                "destructive": {
+                  "$root": {
+                    "$type": "color",
+                    "$value": "{a63.action.danger}",
+                    "$description": "A destructive Button and Badge. The danger fill by default; a theme may draw them as a soft tint instead, with its own label colour."
+                  },
+                  "hover": { "$type": "color", "$value": "{a63.action.danger.hover}" },
+                  "foreground": { "$type": "color", "$value": "{a63.action.danger.foreground}" },
+                  "border": {
+                    "$type": "color",
+                    "$value": "{a63.action.destructive}",
+                    "$description": "The edge of a destructive Button: its own fill, so a solid one shows no line."
                   }
                 },
                 "danger": {

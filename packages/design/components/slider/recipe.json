@@ -12,7 +12,15 @@
           "dim": [0.25, "rem"]
         },
         "thumb": {
-          "var": "--a63-control-icon-size-md"
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-control-icon-size-md"
+              },
+              0.75
+            ]
+          }
         }
       }
     },
@@ -54,7 +62,7 @@
           "var": "--a63-border-input"
         },
         "background-color": {
-          "var": "--a63-surface-overlay"
+          "var": "--a63-selection-thumb"
         },
         "box-shadow": {
           "list": [

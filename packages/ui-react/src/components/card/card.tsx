@@ -2,6 +2,7 @@
 
 import type {
   CardContentPadding,
+  CardFooterVariant,
   CardLabelTone,
   CardLineClamp,
   CardPadding,
@@ -318,17 +319,29 @@ export function CardTags({
   return useRender({ defaultTagName: 'div', props: mergeProps<'div'>(defaultProps, props), render })
 }
 
-export type CardFooterProps = useRender.ComponentProps<'div'> & { padding?: CardResponsivePadding }
+export type CardFooterProps = useRender.ComponentProps<'div'> & {
+  padding?: CardResponsivePadding
+  /**
+   * `default` is a muted band across the card's foot with a hairline above it, for the card's
+   * actions. `bare` keeps the footer on the card's own fill, for a meta line or a link.
+   * @default 'default'
+   */
+  variant?: CardFooterVariant
+}
 
 export function CardFooter({
   className,
   render,
   padding = 'md',
+  variant = cardContract.defaultFooterVariant,
   ...props
 }: CardFooterProps): React.ReactElement {
   const defaultProps = {
     className: cn('a63-Card-footer', className),
     'data-slot': 'card-footer',
+    'data-variant': variant,
+    // The band is muted, so a secondary button on it takes the deeper control well.
+    'data-a63-ground': variant === 'bare' ? undefined : 'muted',
     ...paddingAttrs(padding, 'md'),
   }
   return useRender({ defaultTagName: 'div', props: mergeProps<'div'>(defaultProps, props), render })

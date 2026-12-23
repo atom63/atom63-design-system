@@ -103,6 +103,19 @@ describe('Card', () => {
     expect(screen.getByText('Title')).toBeInTheDocument()
   })
 
+  it('draws the footer as a band by default and on the card fill when bare', () => {
+    const { container } = render(
+      <Card>
+        <CardFooter>actions</CardFooter>
+        <CardFooter variant="bare">meta</CardFooter>
+      </Card>
+    )
+    const variants = [...container.querySelectorAll('[data-slot="card-footer"]')].map(el =>
+      el.getAttribute('data-variant')
+    )
+    expect(variants).toEqual(['default', 'bare'])
+  })
+
   it('resolves responsive { base, sm } content padding to data attributes', () => {
     const { container } = render(<CardContent padding={{ base: 'sm', sm: 'lg' }}>c</CardContent>)
     const el = container.querySelector('[data-slot="card-content"]')

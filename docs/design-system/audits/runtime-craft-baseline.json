@@ -23,16 +23,6 @@
       "li \"SO-2202CustomerLumen StudioStatusPendin…\"": 1
     }
   },
-  "tokens-aliases--surfaces": {
-    "one-boundary": {
-      "div (empty)": 1
-    }
-  },
-  "tokens-color-primitives--neutrals": {
-    "one-boundary": {
-      "div (empty)": 1
-    }
-  },
   "tokens-semantics--colors": {
     "one-boundary": {
       "div (empty)": 2

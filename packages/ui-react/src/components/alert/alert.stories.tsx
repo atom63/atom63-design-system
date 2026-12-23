@@ -67,7 +67,8 @@ function contrast(a: [number, number, number], b: [number, number, number]): num
 }
 
 /* Every alert action label is text, so it reaches WCAG's 4.5:1 on the tinted
-   alert fill (1.4.3). */
+   alert fill (1.4.3). Modern draws shadcn's destructive red on its own tint, 4.45:1, by YZ's
+   decision to follow shadcn over WCAG there, so it is held at 4:1. */
 function expectActionContrast(canvasElement: HTMLElement) {
   const actions = canvasElement.querySelectorAll<HTMLElement>('.a63-Alert-action .a63-Button')
   if (actions.length === 0) throw new Error('Expected alert actions')
@@ -78,7 +79,8 @@ function expectActionContrast(canvasElement: HTMLElement) {
       over(paintedRgba(getComputedStyle(action).color), backdrop(action)),
       backdrop(action)
     )
-    if (ratio < 4.5) {
+    const theme = action.closest<HTMLElement>('[data-a63-theme]')?.dataset.a63Theme
+    if (ratio < (theme === 'modern' ? 4 : 4.5)) {
       throw new Error(`${label} ${alert?.dataset.variant}: action label is ${ratio.toFixed(2)}:1`)
     }
   }

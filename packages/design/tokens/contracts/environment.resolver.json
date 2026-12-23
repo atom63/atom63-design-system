@@ -328,19 +328,19 @@
                   },
                   "sm": {
                     "$type": "dimension",
-                    "$value": "{typography.xs.font.size}"
+                    "$value": "{typography.sm.font.size}"
                   },
                   "md": {
                     "$type": "dimension",
-                    "$value": "{typography.sm.font.size}"
+                    "$value": "{typography.md.font.size}"
                   },
                   "lg": {
                     "$type": "dimension",
-                    "$value": "{typography.base.font.size}"
+                    "$value": "{typography.md.font.size}"
                   },
                   "xl": {
                     "$type": "dimension",
-                    "$value": "{typography.lg.font.size}"
+                    "$value": "{typography.base.font.size}"
                   }
                 }
               }
@@ -579,6 +579,11 @@
                     "unit": "rem"
                   },
                   "$description": "Larger, iconic iOS pill switch (web default is 1rem in selection.css)."
+                },
+                "inset": {
+                  "$type": "dimension",
+                  "$value": { "value": 2, "unit": "px" },
+                  "$description": "The iOS switch keeps 2px of track around its knob."
                 }
               }
             }
@@ -1495,6 +1500,11 @@
                 "aspect": {
                   "$type": "number",
                   "$value": 1.6
+                },
+                "inset": {
+                  "$type": "dimension",
+                  "$value": { "value": 2, "unit": "px" },
+                  "$description": "The iOS switch keeps 2px of track around its knob."
                 }
               }
             },
@@ -1606,7 +1616,7 @@
       "$extensions": {
         "io.atom63.css": {
           "selector": ":where(\n  [data-window-size],\n  [data-a63-type-scale],\n  [data-a63-design-language], [data-design-language],\n  [data-a63-form-factor],\n  [data-a63-density],\n  [data-density]\n)",
-          "rederive": "{a63.control.font.size.sm}"
+          "rederive": "{a63.control.font.size.md}"
         }
       }
     },

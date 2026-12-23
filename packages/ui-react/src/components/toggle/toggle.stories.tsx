@@ -155,7 +155,8 @@ function contrast(a: string, b: string): number {
 
 export const Themes: Story = {
   /* A pressed neutral toggle must stand apart from the surface it sits on (WCAG
-     1.4.11 non-text contrast, 3:1) in every theme and mode. */
+     1.4.11 non-text contrast, 3:1) in every theme and mode. Modern's is shadcn's soft muted
+     plate by YZ's decision, so there it only has to be visible. */
   play: ({ canvasElement }) => {
     for (const row of canvasElement.querySelectorAll<HTMLElement>('[data-toggle-row]')) {
       const pressed = row.querySelector<HTMLElement>(
@@ -166,7 +167,8 @@ export const Themes: Story = {
         getComputedStyle(pressed).backgroundColor,
         getComputedStyle(row).backgroundColor
       )
-      if (ratio < 3) {
+      const floor = row.dataset.toggleRow?.startsWith('modern') ? 1.05 : 3
+      if (ratio < floor) {
         throw new Error(`${row.dataset.toggleRow}: pressed fill is ${ratio.toFixed(2)}:1`)
       }
     }

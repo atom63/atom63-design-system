@@ -4,10 +4,9 @@ import {
   copyButtonSizes,
   themes,
 } from '@atom63/ui-foundation'
-import { CopyButton, UIProvider } from '@atom63/ui-react'
+import { CopyButton, UIProvider, Toaster } from '@atom63/ui-react'
 import '@atom63/ui-react/styles.css'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Toaster } from 'sonner'
 
 const meta = {
   title: 'UI React/CopyButton',
@@ -17,12 +16,13 @@ const meta = {
     size: { control: 'select', options: copyButtonSizes },
   },
   args: { value: 'npm i @atom63/ui-react', label: 'Command' },
-  // sonner's Toaster so the success/error toast is visible in the canvas.
+  // the system's Toaster so the success/error toast is visible in the canvas.
   decorators: [
     Story => (
       <>
         <Story />
-        <Toaster />
+        {/* Named apart from the docs site's own Toaster, which shares its page. */}
+        <Toaster containerAriaLabel="Example notifications" />
       </>
     ),
   ],

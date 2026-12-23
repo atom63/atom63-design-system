@@ -383,7 +383,7 @@ describe('recipes.css cascade layering', () => {
       expect(calendar).toContain('--a63-control-height-lg')
       expect(calendar).toContain('--a63-control-min-size')
       expect(calendar).toContain('--a63-control-icon-size-md')
-      expect(slider).toContain('--slider-thumb: var(--a63-control-icon-size-md)')
+      expect(slider).toContain('--slider-thumb: calc(var(--a63-control-icon-size-md) * 0.75)')
       expect(calendar).not.toMatch(
         /@media[\s\S]{0,200}\.a63-Calendar\s*\{[\s\S]{0,100}--calendar-cell-size/
       )
@@ -557,6 +557,11 @@ describe('state that survives forced colors', () => {
     )?.[0]
     expect(focus).toContain('outline: var(--a63-control-focus-ring-width) solid')
     expect(focus).toContain('outline-offset: calc(-1 * var(--a63-control-focus-ring-width))')
+    // A theme may set a highlighted row's ring to 0 and let the fill mark the row (Modern); forced colors
+    // drop the fill, so the ring keeps the control width there.
+    expect(readRecipe('menu')).toMatch(
+      /@media \(forced-colors: active\) \{\s*\.a63-Menu-item\[data-highlighted\]:focus-visible,\s*\.a63-Autocomplete-item\[data-highlighted\] \{\s*outline-width: var\(--a63-control-focus-ring-width\);/
+    )
   })
 
   it('fills the active Command result and preserves the search focus cue in forced colors', () => {

@@ -54,20 +54,26 @@ export const themeRegistry = [
   {
     id: 'modern',
     name: 'Modern',
-    summary: 'The default and identity theme: a light tactile highlight on filled controls.',
+    summary:
+      "The default theme, on shadcn/ui's default look: a white page, neutral greys, hairline edges and flat controls.",
     default: true,
-    modeSplit: false,
-    defining: ['depth'],
+    modeSplit: true,
+    defining: ['paint', 'edge'],
     levers: [
       {
-        lever: 'depth',
-        note: "A hairline white top highlight and a faint drop tinted by each control's own fill; pressing flattens it.",
-        tokens: 6,
+        lever: 'paint',
+        note: 'White page and panels with near-black ink, one muted grey and a bright red; dark panels sit one step above the page.',
+        tokens: 27,
       },
       {
-        lever: 'paint',
-        note: 'Segmented controls sit on the muted surface, the selected segment on the overlay fill.',
-        tokens: 6,
+        lever: 'edge',
+        note: 'One light hairline draws each surface; the segmented track has none.',
+        tokens: 10,
+      },
+      {
+        lever: 'depth',
+        note: 'Controls, fields and cards are flat; only floating surfaces cast a short, soft drop.',
+        tokens: 12,
       },
       {
         lever: 'material',
@@ -75,9 +81,9 @@ export const themeRegistry = [
         tokens: 3,
       },
       {
-        lever: 'edge',
-        note: 'The segmented track keeps a subtle border.',
-        tokens: 1,
+        lever: 'focus',
+        note: 'A soft 3px halo in the brand colour at half strength; a highlighted menu row is its fill alone. Solid under prefers-contrast: more.',
+        tokens: 2,
       },
     ],
   },

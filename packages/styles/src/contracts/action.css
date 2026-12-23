@@ -33,5 +33,9 @@
     --a63-action-control-highlight: var(--a63-control-highlight);
     --a63-action-control-press-transform: var(--a63-control-press-transform);
     --a63-action-disabled-opacity: 0.56;
+    /* How far a disabled Button with a fill or a border swaps to the neutral disabled colours: 100% takes them, 0% keeps the button's own. A theme that sets 0% fades the button with --a63-action-disabled-solid-opacity. */
+    --a63-action-disabled-swap: 100%;
+    /* The opacity of a disabled Button with a fill or a border. 1 where the colours swap. */
+    --a63-action-disabled-solid-opacity: 1;
   }
 }

@@ -58,7 +58,7 @@
   box-shadow: var(--a63-overlay-inner-shadow, none), var(--a63-overlay-shadow);
   color: var(--a63-text-primary);
   font-family: var(--a63-control-font-family);
-  font-size: var(--a63-control-font-size-sm);
+  font-size: var(--a63-control-font-size-md);
 }
 
 /* Entering and leaving, the content is transparent. */

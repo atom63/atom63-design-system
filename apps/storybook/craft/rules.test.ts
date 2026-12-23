@@ -236,6 +236,16 @@ describe('focus-visible', () => {
     ])
   })
 
+  it('accepts that fill in Modern, and still catches a row there with no fill', async () => {
+    mount(
+      '<div data-a63-theme="modern"><div role="menu" aria-label="File"><div role="menuitem" tabindex="0" class="item">Open</div><div role="menuitem" tabindex="0" class="bare">Save</div></div></div>',
+      '.item, .bare { outline: none; } .item:focus { background: rgb(235, 235, 235); }'
+    )
+    expect((await checkFocusVisible(document, driver)).map(v => v.element)).toEqual([
+      'div[role=menuitem] "Save"',
+    ])
+  })
+
   it('passes the default :focus-visible outline', async () => {
     mount('<button>One</button><a href="#two">Two</a>')
     expect(await checkFocusVisible(document, driver)).toEqual([])

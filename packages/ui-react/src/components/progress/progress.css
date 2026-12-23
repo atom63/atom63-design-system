@@ -68,8 +68,8 @@
 
 /* The track: a 0.375rem recessed rail with a subtle hairline. */
 .a63-Progress .a63-Progress-track {
-  height: 0.375rem;
-  border-width: var(--a63-control-border-width);
+  height: 0.25rem;
+  border-width: 0;
   border-color: var(--a63-border-subtle);
   border-radius: var(--radius-lg);
   background-color: var(--progress-track);

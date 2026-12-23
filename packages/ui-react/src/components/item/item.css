@@ -375,7 +375,7 @@
   border-style: solid;
   border-color: transparent;
   border-radius: var(--radius-lg);
-  font-size: var(--a63-type-body-font-size);
+  font-size: var(--a63-control-font-size-md);
 }
 
 /* Hover on a row that acts: half the neutral selected fill, so a selected row stays visibly stronger than a hovered one. */
@@ -452,16 +452,16 @@
 
 /* md: four units between the parts; the block padding comes from the row contract, so the design language can retune row density. */
 .a63-Item[data-size='md'] {
-  gap: var(--a63-space-4);
-  padding-block: var(--a63-row-padding-block-md);
-  padding-inline: var(--a63-space-4);
+  gap: var(--a63-space-2_5);
+  padding-block: var(--a63-row-padding-block-sm);
+  padding-inline: var(--a63-space-3);
 }
 
 /* sm: a tighter gap, the sm row padding. */
 .a63-Item[data-size='sm'] {
   gap: 0.625rem;
-  padding-block: var(--a63-row-padding-block-sm);
-  padding-inline: var(--a63-space-4);
+  padding-block: var(--a63-row-padding-block-xs);
+  padding-inline: var(--a63-space-3);
 }
 
 /* xs: two units between the parts, a narrow inline padding, and the text on the sm control size for dense menus. */
@@ -705,7 +705,7 @@
 /* The title: body size, weight 500. */
 .a63-Item .a63-ItemTitle {
   gap: var(--a63-space-2);
-  font-size: var(--a63-type-body-font-size);
+  font-size: var(--a63-control-font-size-md);
   font-weight: var(--font-weight-medium);
 }
 
@@ -729,7 +729,7 @@
 /* The description: secondary text at the secondary control size (the subheadline where a product sets none), regular weight. */
 .a63-Item .a63-ItemDescription {
   color: var(--a63-text-secondary);
-  font-size: var(--a63-control-font-size-secondary, var(--a63-type-subhead-font-size));
+  font-size: var(--a63-control-font-size-secondary, var(--a63-control-font-size-md));
   font-weight: var(--font-weight-normal);
 }
 

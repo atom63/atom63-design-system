@@ -38,6 +38,8 @@ export const Playground: Story = {
  * inline end pauses it until pressed again. This story presses it.
  */
 export const PauseToggle: Story = {
+  // The visual run asks for reduced motion, where there is no toggle to show.
+  tags: ['no-visual'],
   render: () => (
     <div style={{ width: 'min(420px, 100%)' }}>
       <Marquee aria-label="Design disciplines">

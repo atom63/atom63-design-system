@@ -18,10 +18,16 @@
     "--a63-action-danger-hover",
     "--a63-action-danger-subtle",
     "--a63-action-danger-subtle-foreground",
+    "--a63-action-destructive",
+    "--a63-action-destructive-border",
+    "--a63-action-destructive-foreground",
+    "--a63-action-destructive-hover",
     "--a63-action-disabled-background",
     "--a63-action-disabled-border",
     "--a63-action-disabled-foreground",
     "--a63-action-disabled-opacity",
+    "--a63-action-disabled-solid-opacity",
+    "--a63-action-disabled-swap",
     "--a63-action-neutral",
     "--a63-action-neutral-foreground",
     "--a63-action-primary",
@@ -239,6 +245,9 @@
     "--a63-elevation-3",
     "--a63-elevation-4",
     "--a63-field-background",
+    "--a63-field-border",
+    "--a63-field-disabled-background",
+    "--a63-field-invalid-shadow",
     "--a63-field-shadow",
     "--a63-focus-ring",
     "--a63-font-app",
@@ -273,6 +282,7 @@
     "--a63-media-stage",
     "--a63-media-surface",
     "--a63-menu-disabled-opacity",
+    "--a63-menu-focus-ring-width",
     "--a63-menu-gap",
     "--a63-menu-highlight-background",
     "--a63-menu-highlight-gloss",
@@ -416,6 +426,8 @@
     "--a63-segment-gap",
     "--a63-segment-gloss",
     "--a63-segment-hover-foreground",
+    "--a63-segment-plate-background",
+    "--a63-segment-plate-shadow",
     "--a63-segment-primary-background",
     "--a63-segment-primary-foreground",
     "--a63-segment-primary-shadow",
@@ -431,8 +443,10 @@
     "--a63-selected-accent-foreground",
     "--a63-selected-background",
     "--a63-selected-foreground",
+    "--a63-selection-border",
     "--a63-selection-thumb",
     "--a63-selection-thumb-fg",
+    "--a63-selection-track-border",
     "--a63-selection-track-off",
     "--a63-shadow-color",
     "--a63-skeleton-base",
@@ -495,6 +509,7 @@
     "--a63-surface-texture-image",
     "--a63-surface-tint",
     "--a63-switch-thumb-aspect",
+    "--a63-switch-thumb-inset",
     "--a63-switch-thumb-size",
     "--a63-text-accent",
     "--a63-text-danger",
@@ -1649,6 +1664,18 @@
     "--a63-action-danger-subtle-foreground": {
       "tier": "internal"
     },
+    "--a63-action-destructive": {
+      "tier": "internal"
+    },
+    "--a63-action-destructive-border": {
+      "tier": "internal"
+    },
+    "--a63-action-destructive-foreground": {
+      "tier": "internal"
+    },
+    "--a63-action-destructive-hover": {
+      "tier": "internal"
+    },
     "--a63-action-disabled-background": {
       "tier": "internal"
     },
@@ -1659,6 +1686,12 @@
       "tier": "internal"
     },
     "--a63-action-disabled-opacity": {
+      "tier": "internal"
+    },
+    "--a63-action-disabled-solid-opacity": {
+      "tier": "internal"
+    },
+    "--a63-action-disabled-swap": {
       "tier": "internal"
     },
     "--a63-action-neutral": {
@@ -2382,6 +2415,15 @@
     "--a63-field-background": {
       "tier": "internal"
     },
+    "--a63-field-border": {
+      "tier": "internal"
+    },
+    "--a63-field-disabled-background": {
+      "tier": "internal"
+    },
+    "--a63-field-invalid-shadow": {
+      "tier": "internal"
+    },
     "--a63-field-shadow": {
       "tier": "public",
       "readOnly": true
@@ -2478,6 +2520,9 @@
       "tier": "public"
     },
     "--a63-menu-disabled-opacity": {
+      "tier": "internal"
+    },
+    "--a63-menu-focus-ring-width": {
       "tier": "internal"
     },
     "--a63-menu-gap": {
@@ -2937,6 +2982,12 @@
     "--a63-segment-hover-foreground": {
       "tier": "internal"
     },
+    "--a63-segment-plate-background": {
+      "tier": "internal"
+    },
+    "--a63-segment-plate-shadow": {
+      "tier": "internal"
+    },
     "--a63-segment-primary-background": {
       "tier": "internal"
     },
@@ -2982,10 +3033,16 @@
     "--a63-selected-foreground": {
       "tier": "public"
     },
+    "--a63-selection-border": {
+      "tier": "internal"
+    },
     "--a63-selection-thumb": {
       "tier": "internal"
     },
     "--a63-selection-thumb-fg": {
+      "tier": "internal"
+    },
+    "--a63-selection-track-border": {
       "tier": "internal"
     },
     "--a63-selection-track-off": {
@@ -3179,6 +3236,9 @@
       "tier": "internal"
     },
     "--a63-switch-thumb-aspect": {
+      "tier": "internal"
+    },
+    "--a63-switch-thumb-inset": {
       "tier": "internal"
     },
     "--a63-switch-thumb-size": {
@@ -6104,7 +6164,6 @@
   },
   "nearestPublic": {
     "--a63-action-control-border-width": "--a63-control-border-width",
-    "--a63-action-control-gap": "--a63-spacing-item",
     "--a63-action-control-radius": "--a63-control-radius",
     "--a63-action-disabled-background": "--a63-surface-muted",
     "--a63-action-disabled-border": "--a63-border-subtle",
@@ -6147,11 +6206,9 @@
     "--a63-choice-border-width": "--a63-control-border-width",
     "--a63-choice-feedback-duration": "--a63-control-feedback-duration",
     "--a63-choice-feedback-ease": "--a63-control-feedback-ease",
-    "--a63-control-gap": "--a63-spacing-item",
     "--a63-font-display": "--a63-font-app",
     "--a63-inset-group-radius": "--radius-2xl",
-    "--a63-menu-item-gap": "--a63-spacing-item",
-    "--a63-menu-item-padding-inline": "--a63-spacing-item",
+    "--a63-menu-item-padding-block": "--a63-spacing-tight",
     "--a63-motion-control-feedback-duration": "--a63-control-feedback-duration",
     "--a63-overlay-drag-shadow": "--a63-elevation-4",
     "--a63-overlay-shadow": "--a63-elevation-3",
@@ -6166,12 +6223,10 @@
     "--a63-surface-raised-shadow": "--a63-elevation-2",
     "--a63-surface-shadow": "--a63-elevation-1",
     "--a63-toggle-border-width": "--a63-control-border-width",
-    "--a63-toggle-gap": "--a63-spacing-item",
     "--a63-toggle-radius": "--a63-control-radius",
     "--a63-trigger-border-width": "--a63-control-border-width",
     "--a63-trigger-feedback-duration": "--a63-control-feedback-duration",
     "--a63-trigger-feedback-ease": "--a63-control-feedback-ease",
-    "--a63-trigger-gap": "--a63-spacing-item",
     "--a63-trigger-radius": "--a63-control-radius",
     "--color-black-10": "--a63-on-media-veil",
     "--color-black-100": "--a63-media-stage",
@@ -6180,7 +6235,6 @@
     "--color-black-70": "--a63-media-scrim",
     "--color-blue-500": "--a63-category-blue",
     "--color-cyan-500": "--a63-category-cyan",
-    "--color-danger-600": "--a63-action-danger",
     "--color-emerald-500": "--a63-category-emerald",
     "--color-fuchsia-500": "--a63-category-fuchsia",
     "--color-gray-500": "--a63-category-gray",

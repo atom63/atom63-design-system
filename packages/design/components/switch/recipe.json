@@ -22,9 +22,12 @@
           }
         },
         "border": {
-          "var": "--a63-selection-border",
+          "var": "--a63-selection-track-border",
           "fallback": {
-            "ref": "switch.track"
+            "var": "--a63-selection-border",
+            "fallback": {
+              "ref": "switch.track"
+            }
           }
         },
         "accent": {

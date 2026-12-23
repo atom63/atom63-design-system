@@ -44,11 +44,9 @@
       "when": {},
       "properties": {
         "height": {
-          "dim": [0.375, "rem"]
+          "dim": [0.25, "rem"]
         },
-        "border-width": {
-          "var": "--a63-control-border-width"
-        },
+        "border-width": 0,
         "border-color": {
           "var": "--a63-border-subtle"
         },

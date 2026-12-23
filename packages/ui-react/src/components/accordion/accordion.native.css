@@ -37,6 +37,17 @@
     color var(--a63-trigger-feedback-duration) var(--a63-trigger-feedback-ease);
 }
 
+/* The hit area: the trigger's target reaches the control target (44px on touch)
+   without growing the row the eye sees. */
+.a63-Accordion-trigger::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 50%;
+  block-size: max(100%, var(--a63-control-min-target));
+  translate: 0 -50%;
+}
+
 .a63-Accordion-trigger[data-disabled] {
   pointer-events: none;
 }

@@ -369,6 +369,12 @@
        so a theme can recolor text without turning the default button into a fill. */
     --a63-action-neutral: var(--surface-light-12);
     --a63-action-neutral-foreground: var(--surface-light-2);
+    /* A destructive Button and Badge. The danger fill by default; a theme may draw them as a soft tint instead, with its own label colour. */
+    --a63-action-destructive: var(--a63-action-danger);
+    --a63-action-destructive-hover: var(--a63-action-danger-hover);
+    --a63-action-destructive-foreground: var(--a63-action-danger-foreground);
+    /* The edge of a destructive Button: its own fill, so a solid one shows no line. */
+    --a63-action-destructive-border: var(--a63-action-destructive);
     /* The fill of a danger action (a destructive Button), under a white label. It keeps step 600 in both modes, which is about 2.8:1 on dark surfaces, so it is never text, an icon or an edge: those use --a63-text-danger, --a63-status-danger and --a63-border-danger. */
     --a63-action-danger: var(--color-danger-600);
     --a63-action-danger-hover: color-mix(in oklch, var(--a63-action-danger) 90%, transparent);
@@ -626,6 +632,12 @@
     --a63-focus-ring: var(--a63-brand-400);
     --a63-action-neutral: var(--surface-dark-12);
     --a63-action-neutral-foreground: var(--surface-dark-1);
+    /* A destructive Button and Badge. The danger fill by default; a theme may draw them as a soft tint instead, with its own label colour. */
+    --a63-action-destructive: var(--a63-action-danger);
+    --a63-action-destructive-hover: var(--a63-action-danger-hover);
+    --a63-action-destructive-foreground: var(--a63-action-danger-foreground);
+    /* The edge of a destructive Button: its own fill, so a solid one shows no line. */
+    --a63-action-destructive-border: var(--a63-action-destructive);
     --a63-action-danger-hover: color-mix(in oklch, var(--a63-action-danger) 82%, white 8%);
     --a63-action-danger-subtle: color-mix(in oklab, var(--a63-action-danger) 14%, transparent);
     --a63-action-danger-subtle-foreground: var(--color-danger-400);
@@ -978,6 +990,10 @@
       var(--a63-if-dark, var(--surface-dark-12));
     --a63-action-neutral-foreground: var(--a63-if-light, var(--surface-light-2))
       var(--a63-if-dark, var(--surface-dark-1));
+    --a63-action-destructive: var(--a63-action-danger);
+    --a63-action-destructive-hover: var(--a63-action-danger-hover);
+    --a63-action-destructive-foreground: var(--a63-action-danger-foreground);
+    --a63-action-destructive-border: var(--a63-action-destructive);
     --a63-action-danger: var(--color-danger-600);
     --a63-action-danger-hover: var(
         --a63-if-light,

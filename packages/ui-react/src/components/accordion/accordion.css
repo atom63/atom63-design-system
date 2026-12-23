@@ -42,6 +42,17 @@
     color var(--a63-trigger-feedback-duration) var(--a63-trigger-feedback-ease);
 }
 
+/* The hit area: the trigger's target reaches the control target (44px on touch)
+   without growing the row the eye sees. */
+.a63-Accordion-trigger::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 50%;
+  block-size: max(100%, var(--a63-control-min-target));
+  translate: 0 -50%;
+}
+
 .a63-Accordion-trigger[data-disabled] {
   pointer-events: none;
 }
@@ -157,22 +168,18 @@
 .a63-Accordion .a63-Accordion-item {
   border-bottom-width: 1px;
   border-bottom-style: solid;
-  border-bottom-color: color-mix(
-    in oklab,
-    var(--a63-border-subtle) var(--a63-mix-edge-soft),
-    transparent
-  );
+  border-bottom-color: var(--a63-border-subtle);
 }
 
-/* A trigger: a square, unfilled, borderless header row, a group step between the label and the indicator, a group step above and below and an item step at the sides; the md control size, semibold. */
+/* A trigger: a square, unfilled, borderless header row, a group step between the label and the indicator and 0.625rem above and below; the md control size, medium. */
 .a63-Accordion .a63-Accordion-trigger {
   gap: var(--a63-space-4);
-  padding-block: var(--a63-space-4);
-  padding-inline: var(--a63-space-2);
+  padding-block: var(--a63-space-2_5);
+  padding-inline: 0;
   border-radius: 0;
   background-color: transparent;
   font-size: var(--a63-control-font-size-md);
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--font-weight-medium);
   line-height: 1.4;
 }
 
@@ -186,30 +193,25 @@
 /* The content: the md control size in secondary text. */
 .a63-Accordion .a63-Accordion-panel {
   font-size: var(--a63-control-font-size-md);
-  color: var(--a63-text-secondary);
+  color: var(--a63-text-primary);
 }
 
 /* The content’s inset: an item step above and at the sides, a group step below. */
 .a63-Accordion .a63-Accordion-panel .a63-Accordion-content-inner {
-  padding-top: var(--a63-space-2);
-  padding-inline: var(--a63-space-2);
-  padding-bottom: var(--a63-space-4);
+  padding-top: 0;
+  padding-inline: 0;
+  padding-bottom: var(--a63-space-2_5);
 }
 
-/* Hover: the trigger hover fill (by default the control hover surface at half strength, mixed in oklab). */
+/* Hover: the heading is underlined, since a fill would hug a label that starts at the item's edge. A theme can still give the trigger a hover fill. */
 .a63-Accordion .a63-Accordion-trigger:hover {
-  background-color: var(
-    --a63-trigger-hover-background,
-    color-mix(in oklab, var(--a63-surface-control-hover) var(--a63-mix-state-hover), transparent)
-  );
+  background-color: var(--a63-trigger-hover-background, transparent);
+  text-decoration: underline;
 }
 
-/* Open: the trigger open fill (by default the control hover surface at the state-hover weight, mixed in oklab) and the trigger open shadow. */
+/* Open: only the indicator turns; a theme can give the open heading a fill and a shadow. */
 .a63-Accordion .a63-Accordion-trigger[data-panel-open] {
-  background-color: var(
-    --a63-trigger-open-background,
-    color-mix(in oklab, var(--a63-surface-control-hover) var(--a63-mix-state-hover), transparent)
-  );
+  background-color: var(--a63-trigger-open-background, transparent);
   box-shadow: var(--a63-trigger-open-shadow);
 }
 

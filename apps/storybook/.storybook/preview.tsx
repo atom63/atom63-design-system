@@ -13,6 +13,7 @@ import type { Decorator, Preview } from '@storybook/react-vite'
 import { useEffect, type ReactNode } from 'react'
 import { MINIMAL_VIEWPORTS } from 'storybook/viewport'
 
+import axeContrast from '../../../scripts/design-system/lib/axe-contrast.json'
 import './storybook.css'
 
 type Option<T extends string> = { readonly id: T; readonly name: string }
@@ -153,7 +154,11 @@ const preview: Preview = {
     viewport: { options: a63Viewports },
     // Every story's render test also runs axe; a violation fails the test. The
     // cross-browser project renders only and turns it off (render-only.setup.ts).
-    a11y: { test: (globalThis as { __A63_A11Y_TEST__?: 'off' }).__A63_A11Y_TEST__ ?? 'error' },
+    // Text contrast is held at 3:1: the default theme draws shadcn's greys (axe-contrast.json).
+    a11y: {
+      test: (globalThis as { __A63_A11Y_TEST__?: 'off' }).__A63_A11Y_TEST__ ?? 'error',
+      config: { checks: axeContrast.checks },
+    },
     options: { storySort: { method: 'alphabetical' } },
   },
   decorators: [withPersonalization],
