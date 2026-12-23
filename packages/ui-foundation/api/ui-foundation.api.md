@@ -8689,7 +8689,7 @@ export const themeRegistry: readonly [{
     }, {
         readonly lever: "paint";
         readonly note: "Segmented controls sit on the muted surface, the selected segment on the overlay fill.";
-        readonly tokens: 8;
+        readonly tokens: 6;
     }, {
         readonly lever: "material";
         readonly note: "Segments carry no gloss, and widget rims are drawn in the subtle border colour.";
@@ -8717,7 +8717,7 @@ export const themeRegistry: readonly [{
     }, {
         readonly lever: "paint";
         readonly note: "Its own page and panel greys in each mode, with menus and segments on lighter fills.";
-        readonly tokens: 17;
+        readonly tokens: 15;
     }, {
         readonly lever: "edge";
         readonly note: "Surfaces drop their border and keep the gel shadow alone.";

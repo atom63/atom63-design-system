@@ -204,13 +204,21 @@ function fillOf(foreground: string): string | undefined {
   const base = foreground.slice(0, -'-foreground'.length)
   return [base, `${base}-background`].find(has)
 }
+/* A fill only some themes set: the recipes read it with this fallback, so it is measured as they do. */
+const FILL_WITH_FALLBACK: Record<string, string> = {
+  '--a63-segment-background': 'var(--a63-segment-background, var(--a63-control-well-background))',
+}
 const FILLS = colorVars
   .filter(v => v.endsWith('-foreground'))
   .flatMap(fg => {
     const bg = fillOf(fg)
     if (!bg) return []
     const states = ['-hover', '-active', '-pressed'].map(s => `${bg}${s}`).filter(has)
-    return [bg, ...states].map(fill => ({ fg, bg: fill, floor: floorFor(fg) }))
+    return [bg, ...states].map(fill => ({
+      fg,
+      bg: FILL_WITH_FALLBACK[fill] ?? fill,
+      floor: floorFor(fg),
+    }))
   })
 
 /* Recipe pairs: a rule that sets a foreground and a background from tokens. */
@@ -392,6 +400,11 @@ const CAUSES: Cause[] = [
       },
       'var(--a63-text-primary) on var(--a63-menu-popup-background, var(--a63-surface-overlay)) < 4.5:1':
         { contexts: 1086, fingerprint: '4217feaf', worst: 3.9 },
+      'var(--a63-text-primary) on var(--a63-control-well-background) < 4.5:1': {
+        contexts: 403,
+        fingerprint: '5cc1b66c',
+        worst: 3.91,
+      },
       'var(--a63-text-primary) on var(--a63-surface-muted) < 4.5:1': {
         contexts: 403,
         fingerprint: '5cc1b66c',
@@ -901,6 +914,9 @@ describe('contrast invariants: the domain', () => {
       // their opacity. The walk is solid; a translucent fill shows whatever is behind it, so
       // the panel axis test measures text on it over the page (personalization-axes).
       panel: [],
+      // Moves only the control well, and only on a marked container. The walk is on base;
+      // ground.browser.test.ts measures the labels on the muted value.
+      ground: ['base', 'muted'],
       // The OS chrome paints (caption buttons, taskbar) are declared under Windows only; every
       // context is walked with it set, which changes no other colour.
       os: ['windows'],
@@ -951,7 +967,7 @@ describe('contrast invariants: the domain', () => {
     const hover = RECIPES.find(
       p =>
         p.fg === 'var(--a63-segment-hover-foreground, var(--a63-text-primary))' &&
-        p.bg === 'var(--a63-segment-background, var(--a63-surface-muted))'
+        p.bg === 'var(--a63-segment-background, var(--a63-control-well-background))'
     )
     // The generated hover rule leaves out a disabled and a pressed item, in whichever order.
     expect(hover?.source).toMatch(/toggle-group\.css .*:hover/)

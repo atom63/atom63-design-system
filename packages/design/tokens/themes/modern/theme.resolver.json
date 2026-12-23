@@ -225,19 +225,10 @@
             },
             "segment": {
               "track": {
-                "background": {
-                  "$type": "color",
-                  "$value": "{a63.surface.muted}",
-                  "$description": "SegmentedControl track + ToggleGroup outline cells."
-                },
                 "border": {
                   "$type": "dimension",
                   "$value": "{a63.border.subtle}"
                 }
-              },
-              "background": {
-                "$type": "color",
-                "$value": "{a63.surface.muted}"
               },
               "foreground": {
                 "$type": "color",

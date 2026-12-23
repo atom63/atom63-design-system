@@ -1496,6 +1496,32 @@
                 }
               },
               "control": {
+                "well": {
+                  "background": {
+                    "$type": "color",
+                    "$value": "{a63.surface.muted}",
+                    "$description": "The resting fill of a control: a segment or slider track, a secondary Button, a pill Toggle, a muted Badge. The muted surface on the page; inside [data-a63-ground='muted'] it is --a63-control-well-background-deep, so the control still reads on a muted container (ground.resolver.json)."
+                  },
+                  "background-deep": {
+                    "$type": "color",
+                    "$value": "{a63.surface.muted}",
+                    "$extensions": {
+                      "io.atom63.derive": {
+                        "mix": {
+                          "space": "oklab",
+                          "stops": [
+                            {
+                              "color": { "ref": "a63.text.primary" },
+                              "weight": { "dim": [6, "%"] }
+                            },
+                            { "color": { "ref": "a63.surface.muted" } }
+                          ]
+                        }
+                      }
+                    },
+                    "$description": "The control fill on a muted container: one step below the muted surface in both modes."
+                  }
+                },
                 "outline": {
                   "background": {
                     "$type": "color",
@@ -2810,6 +2836,32 @@
                 }
               },
               "control": {
+                "well": {
+                  "background": {
+                    "$type": "color",
+                    "$value": "{a63.surface.muted}",
+                    "$description": "The resting fill of a control: a segment or slider track, a secondary Button, a pill Toggle, a muted Badge. The muted surface on the page; inside [data-a63-ground='muted'] it is --a63-control-well-background-deep, so the control still reads on a muted container (ground.resolver.json)."
+                  },
+                  "background-deep": {
+                    "$type": "color",
+                    "$value": "{a63.surface.page}",
+                    "$extensions": {
+                      "io.atom63.derive": {
+                        "mix": {
+                          "space": "oklab",
+                          "stops": [
+                            {
+                              "color": { "ref": "a63.surface.page" },
+                              "weight": { "dim": [75, "%"] }
+                            },
+                            { "color": { "ref": "a63.surface.muted" } }
+                          ]
+                        }
+                      }
+                    },
+                    "$description": "The control fill on a muted container: one step below the muted surface in both modes."
+                  }
+                },
                 "outline": {
                   "background": {
                     "$type": "color",

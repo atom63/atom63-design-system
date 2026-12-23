@@ -226,6 +226,8 @@
     "--a63-control-shadow-flat",
     "--a63-control-shadow-tint",
     "--a63-control-text-shadow",
+    "--a63-control-well-background",
+    "--a63-control-well-background-deep",
     "--a63-density-scale",
     "--a63-drawer-gutter",
     "--a63-editable-font-size-min",
@@ -2329,6 +2331,12 @@
       "tier": "internal"
     },
     "--a63-control-text-shadow": {
+      "tier": "internal"
+    },
+    "--a63-control-well-background": {
+      "tier": "internal"
+    },
+    "--a63-control-well-background-deep": {
       "tier": "internal"
     },
     "--a63-density-scale": {

@@ -326,6 +326,14 @@
       var(--color-danger-600) calc(64% + var(--a63-surface-tint) * 0.36),
       transparent
     );
+    /* The resting fill of a control: a segment or slider track, a secondary Button, a pill Toggle, a muted Badge. The muted surface on the page; inside [data-a63-ground='muted'] it is --a63-control-well-background-deep, so the control still reads on a muted container (ground.resolver.json). */
+    --a63-control-well-background: var(--a63-surface-muted);
+    /* The control fill on a muted container: one step below the muted surface in both modes. */
+    --a63-control-well-background-deep: color-mix(
+      in oklab,
+      var(--a63-text-primary) 6%,
+      var(--a63-surface-muted)
+    );
     /* Outline controls (the outline Button and the button-group ConnectedPanel): the fill at rest. Dark mode tints it from the control border instead of the panel. */
     --a63-control-outline-background: var(--a63-surface-panel);
     /* Outline controls: the fill on hover and press. Light: three quarters of the hover plate. Dark: the control border at 64%, its lightness capped at 0.38. */
@@ -584,6 +592,14 @@
     );
     /* Step 500, opaque, on dark surfaces: about 4.2:1 on the panel (step 600 at 62% was about 1.7:1). */
     --a63-border-danger: var(--color-danger-500);
+    /* The resting fill of a control: a segment or slider track, a secondary Button, a pill Toggle, a muted Badge. The muted surface on the page; inside [data-a63-ground='muted'] it is --a63-control-well-background-deep, so the control still reads on a muted container (ground.resolver.json). */
+    --a63-control-well-background: var(--a63-surface-muted);
+    /* The control fill on a muted container: one step below the muted surface in both modes. */
+    --a63-control-well-background-deep: color-mix(
+      in oklab,
+      var(--a63-surface-page) 75%,
+      var(--a63-surface-muted)
+    );
     --a63-control-outline-background: oklch(
       from var(--a63-border-control) min(l, 0.38) c h / calc(alpha * 0.32)
     );
@@ -914,6 +930,12 @@
         )
       )
       var(--a63-if-dark, var(--color-danger-500));
+    --a63-control-well-background: var(--a63-surface-muted);
+    --a63-control-well-background-deep: var(
+        --a63-if-light,
+        color-mix(in oklab, var(--a63-text-primary) 6%, var(--a63-surface-muted))
+      )
+      var(--a63-if-dark, color-mix(in oklab, var(--a63-surface-page) 75%, var(--a63-surface-muted)));
     --a63-control-outline-background: var(--a63-if-light, var(--a63-surface-panel))
       var(
         --a63-if-dark,

@@ -105,7 +105,7 @@
           "var": "--a63-text-primary"
         },
         "track": {
-          "var": "--a63-surface-muted"
+          "var": "--a63-control-well-background"
         }
       }
     },
