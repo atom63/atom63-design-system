@@ -173,7 +173,6 @@ const UNPAIRED: Record<string, string> = {
   '--a63-message-incoming-foreground': 'the incoming bubble, --a63-surface-muted (a recipe pair)',
   '--a63-on-category-foreground':
     'a solid category fill deepened toward the media stage (on-category.browser.test.ts checks 80%)',
-  '--a63-paper-foreground': 'a paper sheet, --a63-paper (paper.browser.test.ts)',
   '--a63-os-caption-foreground':
     'the window title bar, whatever surface the window draws (a caption glyph at rest, no fill)',
   '--a63-os-caption-close-foreground':
