@@ -179,6 +179,7 @@
     "--a63-control-feedback-ease",
     "--a63-control-focus-ring-color",
     "--a63-control-focus-ring-width",
+    "--a63-control-font-face",
     "--a63-control-font-family",
     "--a63-control-font-size-lg",
     "--a63-control-font-size-md",
@@ -187,6 +188,7 @@
     "--a63-control-font-size-xl",
     "--a63-control-font-size-xs",
     "--a63-control-font-weight",
+    "--a63-control-font-weight-min",
     "--a63-control-gap",
     "--a63-control-gloss",
     "--a63-control-height-lg",
@@ -1270,7 +1272,10 @@
     "--font-family-pixel",
     "--font-family-sans",
     "--font-family-serif",
+    "--font-weight-bold",
     "--font-weight-medium",
+    "--font-weight-normal",
+    "--font-weight-semibold",
     "--radius",
     "--radius-2xl",
     "--radius-2xs",
@@ -2185,6 +2190,9 @@
     "--a63-control-focus-ring-width": {
       "tier": "internal"
     },
+    "--a63-control-font-face": {
+      "tier": "internal"
+    },
     "--a63-control-font-family": {
       "tier": "internal"
     },
@@ -2207,6 +2215,9 @@
       "tier": "internal"
     },
     "--a63-control-font-weight": {
+      "tier": "internal"
+    },
+    "--a63-control-font-weight-min": {
       "tier": "internal"
     },
     "--a63-control-gap": {
@@ -5511,7 +5522,16 @@
     "--font-family-serif": {
       "tier": "internal"
     },
+    "--font-weight-bold": {
+      "tier": "internal"
+    },
     "--font-weight-medium": {
+      "tier": "internal"
+    },
+    "--font-weight-normal": {
+      "tier": "internal"
+    },
+    "--font-weight-semibold": {
       "tier": "internal"
     },
     "--radius": {
