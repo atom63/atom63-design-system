@@ -466,3 +466,17 @@ export function changesetFile({ pascal }, summary) {
 Add ${pascal}. ${summary}
 `
 }
+
+/**
+ * The `pnpm` commands `ds:new` runs once its files are written, so the scaffold passes CI as it
+ * stands. The lint rule data and the agent index come first: they read the sources, not a build.
+ */
+export const generateSteps = [
+  ['--filter', '@atom63/eslint-plugin', 'generate:data'],
+  ['--filter', '@atom63/cli', 'generate:index'],
+  ['--filter', '@atom63/ui-foundation', 'build'],
+  ['--filter', '@atom63/ui-react', 'build'],
+  ['check:package-surface'],
+  ['api:report'],
+  ['--filter', '@atom63/ui-react', 'generate:utilities'],
+]

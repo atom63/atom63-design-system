@@ -47,8 +47,14 @@ function project(fixture) {
   return dir
 }
 
+/** Runs without NODE_PATH, so the machine's global packages (an ESLint, say) are not found. */
 const cli = (args, cwd) => {
-  const result = spawnSync(process.execPath, [bin, 'check', ...args], { cwd, encoding: 'utf8' })
+  const { NODE_PATH: _, ...env } = process.env
+  const result = spawnSync(process.execPath, [bin, 'check', ...args], {
+    cwd,
+    env,
+    encoding: 'utf8',
+  })
   return { status: result.status, stdout: result.stdout, stderr: result.stderr }
 }
 
@@ -262,6 +268,24 @@ describe('atom63 check', () => {
     assert.match(run.stderr, /pnpm add -D eslint/)
     // Nothing to lint or scan needs neither.
     assert.equal(cli(['AGENTS.md', '--json'], dir).stdout.includes('check.report'), true)
+  })
+
+  it('finds a scanner missing even when NODE_PATH holds one', () => {
+    const dir = project('bad')
+    rmSync(path.join(dir, 'node_modules/eslint'))
+    const globals = temporary('atom63-global-')
+    mkdirSync(path.join(globals, 'eslint'))
+    writeFileSync(path.join(globals, 'eslint/index.js'), 'exports.ESLint = class {}\n')
+    const before = process.env.NODE_PATH
+    process.env.NODE_PATH = globals
+    try {
+      const run = cli(['src/bad.js', '--json'], dir)
+      assert.equal(run.status, 1)
+      assert.equal(JSON.parse(run.stdout).data.code, 'check.missing_dependency')
+    } finally {
+      if (before === undefined) delete process.env.NODE_PATH
+      else process.env.NODE_PATH = before
+    }
   })
 
   it('fails with check.no_git outside a repository', async () => {

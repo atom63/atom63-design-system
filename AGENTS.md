@@ -98,8 +98,9 @@ version for coding agents.
 - **Known traps:** a `ui-react` module that ends up in a `'use client'` chunk must be listed as server-safe in
   `scripts/design-system/lib/use-client.mjs`; `examples/portfolio` is generated from
   `packages/create/starter` (`pnpm generate:example:portfolio`); spring values come from
-  `packages/design/tokens/motion/springs.json`; run `pnpm --filter @atom63/cli generate:index` before
-  `pnpm build:registry`.
+  `packages/design/tokens/motion/springs.json`; `pnpm ds:new` writes the lint rule data and the agent
+  index once, so after a later contract, component or story change rerun `pnpm --filter @atom63/eslint-plugin generate:data` and
+  `pnpm --filter @atom63/cli generate:index`, the second always before `pnpm build:registry`.
 - **Independent review:** a fresh Claude subagent by default. Ask Codex only when YZ asks for it or a second
   opinion is needed, not on every round.
 - **Score UI with the craft rubric** (`packages/design/rubric/craft-rubric.json`, docs page "Craft rubric"). For a
