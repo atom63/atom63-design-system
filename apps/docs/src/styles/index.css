@@ -437,6 +437,12 @@ body {
   .docs-page-actions-tablet {
     display: none;
   }
+
+  /* A wide page's content runs under the button's corner, so there it scrolls away with the title. */
+  .docs-reader-layout-wide .docs-page-actions {
+    position: relative;
+    top: 0;
+  }
 }
 
 @media (max-width: 767px) {

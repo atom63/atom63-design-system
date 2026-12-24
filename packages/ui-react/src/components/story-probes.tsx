@@ -102,7 +102,7 @@ export function EnvironmentShell({ children }: { children: ReactNode }) {
  */
 type RadiusScale = 'none' | 'subtle' | 'default' | 'round'
 
-const THEME_RADIUS_SCALE: Record<string, RadiusScale> = {
+export const THEME_RADIUS_SCALE: Record<string, RadiusScale> = {
   modern: 'default',
   aqua: 'default',
   retro: 'none', // bevel — square by default

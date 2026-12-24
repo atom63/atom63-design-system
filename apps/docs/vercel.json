@@ -539,6 +539,16 @@
       "statusCode": 301
     },
     {
+      "source": "/themes/theme-review",
+      "destination": "/themes/review",
+      "statusCode": 301
+    },
+    {
+      "source": "/themes/theme-review.md",
+      "destination": "/themes/review.md",
+      "statusCode": 301
+    },
+    {
       "source": "/themes/theme-system",
       "destination": "/docs/theme-system",
       "statusCode": 301
