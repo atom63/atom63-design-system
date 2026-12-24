@@ -82,9 +82,12 @@
   }
 }
 
+/* The footer's lower corners sit inside the popup's border at every width. */
 .a63-AlertDialog-footer {
   display: flex;
   flex-direction: column-reverse;
+  border-end-start-radius: calc(var(--alert-dialog-radius) - var(--a63-overlay-border-width));
+  border-end-end-radius: calc(var(--alert-dialog-radius) - var(--a63-overlay-border-width));
 }
 @media (max-width: 639px) {
   .a63-AlertDialog-footer > [data-slot] {
@@ -95,8 +98,6 @@
   .a63-AlertDialog-footer {
     flex-direction: row;
     justify-content: flex-end;
-    border-end-start-radius: calc(var(--radius-2xl) - 1px);
-    border-end-end-radius: calc(var(--radius-2xl) - 1px);
   }
 }
 
@@ -136,11 +137,12 @@
     padding: max(3rem, var(--a63-safe-area-top, 0px)) 0 0;
   }
   .a63-AlertDialog-popup[data-stick-bottom] {
+    --alert-dialog-radius: 0px;
+
     max-width: none;
     transform-origin: bottom;
     border-inline-width: 0;
     border-block-end-width: 0;
-    border-radius: 0;
     padding-bottom: max(var(--a63-safe-area-bottom, 0px), var(--a63-overlay-inset-bottom, 0px));
   }
   .a63-AlertDialog-popup[data-stick-bottom][data-starting-style],
