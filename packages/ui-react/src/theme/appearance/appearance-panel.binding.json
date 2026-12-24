@@ -25,7 +25,11 @@
     "type-line-short": { "at": ".a63-AppearancePreview-type-line-short" },
     "radius-preview": { "at": ".a63-AppearancePreview-radius" },
     "corner": { "at": ".a63-AppearancePreview-corner" },
-    "theme-preview": { "at": ".a63-AppearancePreview-theme" }
+    "theme-preview": { "at": ".a63-AppearancePreview-theme" },
+    "theme-sample": {
+      "at": ".a63-AppearancePreview-theme > .a63-Button",
+      "slotPrefix": "--button-"
+    }
   },
   "axes": {
     "font": { "part": "font-preview", "attribute": "data-font" },

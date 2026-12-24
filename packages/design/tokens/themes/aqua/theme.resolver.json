@@ -3383,6 +3383,198 @@
                     "$value": "{a63.tabs.attached.selected.border}"
                   }
                 }
+              },
+              "card": {
+                "track": {
+                  "background": {
+                    "$type": "color",
+                    "$value": "{a63.control.well.background}",
+                    "$description": "A tray of cards (the appearance panel’s choices) is a quiet well with a raised plate. Gel is for a bar one line tall: stretched over a card it draws a hard line through the middle."
+                  },
+                  "border": {
+                    "$type": "color",
+                    "$value": "{a63.border.subtle}"
+                  },
+                  "gloss": {
+                    "$type": "gradient",
+                    "$value": []
+                  },
+                  "shadow": {
+                    "$type": "shadow",
+                    "$value": "{a63.track.shadow}"
+                  }
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{a63.text.secondary}"
+                },
+                "hover": {
+                  "foreground": {
+                    "$type": "color",
+                    "$value": "{a63.text.primary}"
+                  }
+                },
+                "selected": {
+                  "background": {
+                    "$type": "color",
+                    "$value": "{a63.surface.panel}"
+                  },
+                  "foreground": {
+                    "$type": "color",
+                    "$value": "{a63.text.primary}"
+                  },
+                  "gloss": {
+                    "$type": "gradient",
+                    "$value": [
+                      {
+                        "color": {
+                          "colorSpace": "srgb",
+                          "components": [1, 1, 1],
+                          "alpha": 0.28
+                        },
+                        "position": 0
+                      },
+                      {
+                        "color": {
+                          "colorSpace": "srgb",
+                          "components": [1, 1, 1],
+                          "alpha": 0.1
+                        },
+                        "position": 0.42
+                      },
+                      {
+                        "color": {
+                          "colorSpace": "srgb",
+                          "components": [0, 0, 0],
+                          "alpha": 0.1
+                        },
+                        "position": 0.58
+                      },
+                      {
+                        "color": {
+                          "colorSpace": "srgb",
+                          "components": [1, 1, 1],
+                          "alpha": 0.04
+                        },
+                        "position": 1
+                      }
+                    ],
+                    "$extensions": {
+                      "io.atom63.derive": {
+                        "gradient": {
+                          "kind": "linear",
+                          "prelude": [
+                            {
+                              "dim": [180, "deg"]
+                            }
+                          ],
+                          "stops": [
+                            {
+                              "color": {
+                                "mix": {
+                                  "space": "oklch",
+                                  "stops": [
+                                    {
+                                      "color": {
+                                        "keyword": "white"
+                                      },
+                                      "weight": {
+                                        "dim": [28, "%"]
+                                      }
+                                    },
+                                    {
+                                      "color": {
+                                        "keyword": "transparent"
+                                      }
+                                    }
+                                  ]
+                                }
+                              },
+                              "position": {
+                                "dim": [0, "%"]
+                              }
+                            },
+                            {
+                              "color": {
+                                "mix": {
+                                  "space": "oklch",
+                                  "stops": [
+                                    {
+                                      "color": {
+                                        "keyword": "white"
+                                      },
+                                      "weight": {
+                                        "dim": [10, "%"]
+                                      }
+                                    },
+                                    {
+                                      "color": {
+                                        "keyword": "transparent"
+                                      }
+                                    }
+                                  ]
+                                }
+                              },
+                              "position": {
+                                "dim": [42, "%"]
+                              }
+                            },
+                            {
+                              "color": {
+                                "mix": {
+                                  "space": "oklch",
+                                  "stops": [
+                                    {
+                                      "color": {
+                                        "keyword": "black"
+                                      },
+                                      "weight": {
+                                        "dim": [10, "%"]
+                                      }
+                                    },
+                                    {
+                                      "color": {
+                                        "keyword": "transparent"
+                                      }
+                                    }
+                                  ]
+                                }
+                              },
+                              "position": {
+                                "dim": [58, "%"]
+                              }
+                            },
+                            {
+                              "color": {
+                                "mix": {
+                                  "space": "oklch",
+                                  "stops": [
+                                    {
+                                      "color": {
+                                        "keyword": "white"
+                                      },
+                                      "weight": {
+                                        "dim": [4, "%"]
+                                      }
+                                    },
+                                    {
+                                      "color": {
+                                        "keyword": "transparent"
+                                      }
+                                    }
+                                  ]
+                                }
+                              },
+                              "position": {
+                                "dim": [100, "%"]
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
               }
             },
             "weather": {
@@ -4000,6 +4192,241 @@
                   "$type": "color",
                   "$value": "{surface.light.12}",
                   "$description": "Aqua labels are dark on light gel."
+                }
+              },
+              "sample": {
+                "highlight": {
+                  "$type": "gradient",
+                  "$value": [
+                    {
+                      "color": {
+                        "colorSpace": "srgb",
+                        "components": [1, 1, 1],
+                        "alpha": 0.82
+                      },
+                      "position": 0
+                    },
+                    {
+                      "color": {
+                        "colorSpace": "srgb",
+                        "components": [1, 1, 1],
+                        "alpha": 0.3
+                      },
+                      "position": 0.55
+                    },
+                    {
+                      "color": {
+                        "colorSpace": "srgb",
+                        "components": [0, 0, 0],
+                        "alpha": 0
+                      },
+                      "position": 1
+                    }
+                  ],
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "gradient": {
+                        "kind": "linear",
+                        "prelude": [
+                          {
+                            "keyword": "to"
+                          },
+                          {
+                            "keyword": "bottom"
+                          }
+                        ],
+                        "stops": [
+                          {
+                            "color": {
+                              "mix": {
+                                "space": "oklch",
+                                "stops": [
+                                  {
+                                    "color": {
+                                      "keyword": "white"
+                                    },
+                                    "weight": {
+                                      "dim": [82, "%"]
+                                    }
+                                  },
+                                  {
+                                    "color": {
+                                      "keyword": "transparent"
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            "position": {
+                              "dim": [0, "%"]
+                            }
+                          },
+                          {
+                            "color": {
+                              "mix": {
+                                "space": "oklch",
+                                "stops": [
+                                  {
+                                    "color": {
+                                      "keyword": "white"
+                                    },
+                                    "weight": {
+                                      "dim": [30, "%"]
+                                    }
+                                  },
+                                  {
+                                    "color": {
+                                      "keyword": "transparent"
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            "position": {
+                              "dim": [55, "%"]
+                            }
+                          },
+                          {
+                            "color": {
+                              "keyword": "transparent"
+                            },
+                            "position": {
+                              "dim": [100, "%"]
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "$description": "The highlight of a small swatch of the theme on a solid fill, the same in both modes."
+                },
+                "shadow": {
+                  "$type": "shadow",
+                  "$value": [
+                    {
+                      "color": {
+                        "colorSpace": "srgb",
+                        "components": [0, 0, 0],
+                        "alpha": 0.4
+                      },
+                      "offsetX": {
+                        "value": 0,
+                        "unit": "px"
+                      },
+                      "offsetY": {
+                        "value": -6,
+                        "unit": "px"
+                      },
+                      "blur": {
+                        "value": 9,
+                        "unit": "px"
+                      },
+                      "spread": {
+                        "value": -3,
+                        "unit": "px"
+                      },
+                      "inset": true
+                    },
+                    {
+                      "color": {
+                        "colorSpace": "srgb",
+                        "components": [0, 0, 0],
+                        "alpha": 0.4
+                      },
+                      "offsetX": {
+                        "value": 0,
+                        "unit": "px"
+                      },
+                      "offsetY": {
+                        "value": 2,
+                        "unit": "px"
+                      },
+                      "blur": {
+                        "value": 12,
+                        "unit": "px"
+                      },
+                      "spread": {
+                        "value": -3,
+                        "unit": "px"
+                      }
+                    }
+                  ],
+                  "$description": "Its glow, in the action colour.",
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "list": [
+                        {
+                          "shadow": {
+                            "inset": true,
+                            "x": 0,
+                            "y": {
+                              "dim": [-6, "px"]
+                            },
+                            "blur": {
+                              "dim": [9, "px"]
+                            },
+                            "spread": {
+                              "dim": [-3, "px"]
+                            },
+                            "color": {
+                              "mix": {
+                                "space": "oklch",
+                                "stops": [
+                                  {
+                                    "color": {
+                                      "var": "--a63-action-primary"
+                                    },
+                                    "weight": {
+                                      "dim": [40, "%"]
+                                    }
+                                  },
+                                  {
+                                    "color": {
+                                      "keyword": "transparent"
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "shadow": {
+                            "x": 0,
+                            "y": {
+                              "dim": [2, "px"]
+                            },
+                            "blur": {
+                              "dim": [12, "px"]
+                            },
+                            "spread": {
+                              "dim": [-3, "px"]
+                            },
+                            "color": {
+                              "mix": {
+                                "space": "oklch",
+                                "stops": [
+                                  {
+                                    "color": {
+                                      "var": "--a63-action-primary"
+                                    },
+                                    "weight": {
+                                      "dim": [40, "%"]
+                                    }
+                                  },
+                                  {
+                                    "color": {
+                                      "keyword": "transparent"
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
                 }
               }
             },
@@ -8400,6 +8827,128 @@
                             }
                           }
                         ]
+                      }
+                    }
+                  }
+                }
+              },
+              "card": {
+                "selected": {
+                  "gloss": {
+                    "$type": "gradient",
+                    "$value": [
+                      {
+                        "color": {
+                          "colorSpace": "srgb",
+                          "components": [1, 1, 1],
+                          "alpha": 0.18
+                        },
+                        "position": 0
+                      },
+                      {
+                        "color": {
+                          "colorSpace": "srgb",
+                          "components": [1, 1, 1],
+                          "alpha": 0.04
+                        },
+                        "position": 0.4
+                      },
+                      {
+                        "color": {
+                          "colorSpace": "srgb",
+                          "components": [0, 0, 0],
+                          "alpha": 0.18
+                        },
+                        "position": 1
+                      }
+                    ],
+                    "$extensions": {
+                      "io.atom63.derive": {
+                        "gradient": {
+                          "kind": "linear",
+                          "prelude": [
+                            {
+                              "dim": [180, "deg"]
+                            }
+                          ],
+                          "stops": [
+                            {
+                              "color": {
+                                "mix": {
+                                  "space": "oklch",
+                                  "stops": [
+                                    {
+                                      "color": {
+                                        "keyword": "white"
+                                      },
+                                      "weight": {
+                                        "dim": [18, "%"]
+                                      }
+                                    },
+                                    {
+                                      "color": {
+                                        "keyword": "transparent"
+                                      }
+                                    }
+                                  ]
+                                }
+                              },
+                              "position": {
+                                "dim": [0, "%"]
+                              }
+                            },
+                            {
+                              "color": {
+                                "mix": {
+                                  "space": "oklch",
+                                  "stops": [
+                                    {
+                                      "color": {
+                                        "keyword": "white"
+                                      },
+                                      "weight": {
+                                        "dim": [4, "%"]
+                                      }
+                                    },
+                                    {
+                                      "color": {
+                                        "keyword": "transparent"
+                                      }
+                                    }
+                                  ]
+                                }
+                              },
+                              "position": {
+                                "dim": [40, "%"]
+                              }
+                            },
+                            {
+                              "color": {
+                                "mix": {
+                                  "space": "oklch",
+                                  "stops": [
+                                    {
+                                      "color": {
+                                        "keyword": "black"
+                                      },
+                                      "weight": {
+                                        "dim": [18, "%"]
+                                      }
+                                    },
+                                    {
+                                      "color": {
+                                        "keyword": "transparent"
+                                      }
+                                    }
+                                  ]
+                                }
+                              },
+                              "position": {
+                                "dim": [100, "%"]
+                              }
+                            }
+                          ]
+                        }
                       }
                     }
                   }

@@ -60,6 +60,8 @@
     --a63-action-primary-background: initial;
     --a63-action-primary-hover-background: initial;
     --a63-action-primary-label: initial;
+    --a63-action-sample-highlight: initial;
+    --a63-action-sample-shadow: initial;
     --a63-alert-background: var(--a63-if-light, transparent)
       var(--a63-if-dark, color-mix(in oklab, var(--a63-surface-control) 32%, transparent));
     --a63-badge-background: initial;
@@ -264,6 +266,15 @@
     --a63-scrollbar-track-shadow: initial;
     --a63-segment-background: initial;
     --a63-segment-border-width: var(--a63-control-border-width);
+    --a63-segment-card-foreground: initial;
+    --a63-segment-card-hover-foreground: initial;
+    --a63-segment-card-selected-background: initial;
+    --a63-segment-card-selected-foreground: initial;
+    --a63-segment-card-selected-gloss: initial;
+    --a63-segment-card-track-background: initial;
+    --a63-segment-card-track-border: initial;
+    --a63-segment-card-track-gloss: initial;
+    --a63-segment-card-track-shadow: initial;
     --a63-segment-disabled-opacity: initial;
     --a63-segment-foreground: initial;
     --a63-segment-gloss: initial;

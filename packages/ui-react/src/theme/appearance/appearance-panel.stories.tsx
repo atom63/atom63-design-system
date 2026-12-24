@@ -45,7 +45,6 @@ function ThemePanelCard() {
           width: 'min(24rem, 100%)',
           overflow: 'hidden',
           borderRadius: 'var(--radius-2xl)',
-          border: '1px solid var(--a63-border-subtle)',
           background: 'var(--a63-surface-panel)',
           boxShadow: 'var(--a63-overlay-shadow)',
         }}
@@ -115,3 +114,8 @@ export const Playground: Story = {
 /* Playground in dark mode, so visual regression covers dark for this component,
    which has no Themes matrix. The global applies to <html>, so portals are dark too. */
 export const Dark: Story = { ...Playground, globals: { mode: 'dark' } }
+
+/* Aqua gives its controls the most material, so it shows first when a control's gel lands on
+   the panel's cards. */
+export const Aqua: Story = { ...Playground, globals: { theme: 'aqua' } }
+export const AquaDark: Story = { ...Playground, globals: { theme: 'aqua', mode: 'dark' } }

@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/recipe.schema.json",
   "component": "appearance-panel",
-  "description": "How AppearancePanel looks: its sections stack a group step apart, and each sets its header an item step over its control. The header puts the axis title at the start in primary text, small and medium weight, and the current value at the end in secondary text, extra small and medium weight, an item step at least from the title; a range control's value keeps its figures' width. A choice card's preview fills its card at 48px tall in its card's text colour: a colour mode as a window mockup 44px tall outlined in the subtle border, a typeface as an 'Aa' at the 2xl size, a type scale as a semibold 'Aa' at its size beside two lines of the current colour (20px at half strength, 12px at three tenths, 2px thick and 2px apart, a tight step from the glyph), a radius as a 20px corner of two 2px edges in the current colour rounded by its option, and a theme as its small primary Button in the theme's app face. The web renderer prints it as the rules of appearance-panel.css; the layout (flex, grid, centring) is utilities in the components.",
+  "description": "How AppearancePanel looks: its sections stack a group step apart, and each sets its header an item step over its control. The header puts the axis title at the start in primary text, small and medium weight, and the current value at the end in secondary text, extra small and medium weight, an item step at least from the title; a range control's value keeps its figures' width. A choice card's preview fills its card at 48px tall in its card's text colour: a colour mode as a window mockup 44px tall outlined in the subtle border, a typeface as an 'Aa' at the 2xl size, a type scale as a semibold 'Aa' at its size beside two lines of the current colour (20px at half strength, 12px at three tenths, 2px thick and 2px apart, a tight step from the glyph), a radius as a 20px corner of two 2px edges in the current colour rounded by its option, and a theme as its small primary Button in the theme's app face, always on the solid action colour with the theme's control corners, so the four read as one set and differ by material alone. The web renderer prints it as the rules of appearance-panel.css; the layout (flex, grid, centring) is utilities in the components.",
   "axes": ["font", "typeScale", "radius"],
   "axisDefaults": {
     "font": "theme",
@@ -407,6 +407,63 @@
       "properties": {
         "font-family": {
           "var": "--a63-font-app"
+        }
+      }
+    },
+    {
+      "description": "The theme preview's Button: the solid action colour, its label and the theme's control corners, whatever fill and shape the theme gives its own buttons, with the theme's own shadow, gloss and highlight.",
+      "part": "theme-sample",
+      "when": {},
+      "slots": {
+        "background": {
+          "var": "--a63-action-primary"
+        },
+        "border-width": {
+          "var": "--a63-control-border-width"
+        },
+        "foreground": {
+          "var": "--a63-action-primary-foreground"
+        },
+        "text-shadow": {
+          "var": "--a63-control-text-shadow"
+        },
+        "radius": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-control-radius"
+              },
+              0.8
+            ]
+          }
+        },
+        "shadow": {
+          "var": "--a63-control-shadow"
+        },
+        "tint-drop": {
+          "var": "--a63-action-sample-shadow",
+          "fallback": {
+            "shadow": {
+              "x": 0,
+              "y": 0,
+              "color": {
+                "keyword": "transparent"
+              }
+            }
+          }
+        },
+        "gloss": {
+          "var": "--a63-control-gloss"
+        },
+        "highlight": {
+          "var": "--a63-action-sample-highlight",
+          "fallback": {
+            "var": "--a63-control-highlight"
+          }
+        },
+        "state-hover-background": {
+          "var": "--a63-action-primary-hover"
         }
       }
     }

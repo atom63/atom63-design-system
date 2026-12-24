@@ -65,18 +65,30 @@
   padding-inline: var(--a63-spacing-tight);
   border-width: var(--a63-control-border-width);
   border-style: solid;
-  border-color: var(--a63-segment-track-border, var(--a63-border-subtle));
+  border-color: var(
+    --a63-segment-card-track-border,
+    var(--a63-segment-track-border, var(--a63-border-subtle))
+  );
   border-radius: var(--radius-xl);
-  background-color: var(--a63-segment-track-background, var(--a63-control-well-background));
-  background-image: var(--a63-segment-track-gloss, none);
-  box-shadow: var(--a63-segment-track-shadow, var(--a63-track-shadow));
+  background-color: var(
+    --a63-segment-card-track-background,
+    var(--a63-segment-track-background, var(--a63-control-well-background))
+  );
+  background-image: var(--a63-segment-card-track-gloss, var(--a63-segment-track-gloss, none));
+  box-shadow: var(
+    --a63-segment-card-track-shadow,
+    var(--a63-segment-track-shadow, var(--a63-track-shadow))
+  );
 }
 
 /* The plate behind the chosen card: raised, in the selected segment treatment, its corners inside the inset. */
 .a63-VisualChoiceControl-plate {
   border-radius: max(0px, calc(var(--radius-xl) - var(--a63-spacing-tight)));
-  background-color: var(--a63-segment-selected-background, var(--a63-surface-overlay));
-  background-image: var(--a63-segment-selected-gloss, none);
+  background-color: var(
+    --a63-segment-card-selected-background,
+    var(--a63-segment-selected-background, var(--a63-surface-overlay))
+  );
+  background-image: var(--a63-segment-card-selected-gloss, var(--a63-segment-selected-gloss, none));
   box-shadow: var(--a63-control-shadow);
 }
 
@@ -86,13 +98,19 @@
   padding-block: var(--a63-spacing-item);
   padding-inline: var(--a63-spacing-item);
   border-radius: max(0px, calc(var(--radius-xl) - var(--a63-spacing-tight)));
-  color: var(--a63-segment-foreground, var(--a63-text-secondary));
+  color: var(
+    --a63-segment-card-foreground,
+    var(--a63-segment-foreground, var(--a63-text-secondary))
+  );
 }
 
 /* Under the pointer: primary text. */
 @media (hover: hover) {
   .a63-VisualChoiceControl-option:hover {
-    color: var(--a63-segment-hover-foreground, var(--a63-text-primary));
+    color: var(
+      --a63-segment-card-hover-foreground,
+      var(--a63-segment-hover-foreground, var(--a63-text-primary))
+    );
   }
 }
 
@@ -110,7 +128,10 @@
 
 /* Chosen: primary text over the plate, under the pointer too. */
 .a63-VisualChoiceControl-option[data-state='checked'] {
-  color: var(--a63-segment-selected-foreground, var(--a63-text-primary));
+  color: var(
+    --a63-segment-card-selected-foreground,
+    var(--a63-segment-selected-foreground, var(--a63-text-primary))
+  );
 }
 
 /* The name: extra small, medium weight, on a single line. */

@@ -182,6 +182,10 @@ const UNPAIRED: Record<string, string> = {
     'photos and video (media tokens; contrast.browser.test.ts checks the brand fade)',
   '--a63-on-media-muted-foreground':
     'a scrim, veil or on-media surface over a picture, drawn with plus-lighter (muted-blend.browser.test.ts)',
+  '--a63-segment-card-foreground':
+    'a card on the appearance panel tray, set by Aqua only to text-secondary on the control well',
+  '--a63-segment-card-hover-foreground':
+    'a hovered card on the same tray, set by Aqua only to text-primary',
   '--a63-segment-hover-foreground': 'a hovered segment on the segment track (a recipe pair)',
   '--a63-segment-subtle-foreground':
     'a selected subtle ToggleGroup item on its own fill, set by Aqua only (a recipe pair)',
@@ -211,11 +215,15 @@ const FILL_WITH_FALLBACK: Record<string, string> = {
   '--a63-segment-background': 'var(--a63-segment-background, var(--a63-control-well-background))',
   '--a63-menu-highlight-background':
     'var(--a63-menu-highlight-background, var(--a63-surface-control-hover))',
+  '--a63-segment-card-selected-background':
+    'var(--a63-segment-card-selected-background, var(--a63-surface-overlay))',
 }
 /* A foreground only some themes set, likewise. */
 const FOREGROUND_WITH_FALLBACK: Record<string, string> = {
   '--a63-menu-highlight-foreground':
     'var(--a63-menu-highlight-foreground, var(--a63-text-primary))',
+  '--a63-segment-card-selected-foreground':
+    'var(--a63-segment-card-selected-foreground, var(--a63-text-primary))',
 }
 const FILLS = colorVars
   .filter(v => v.endsWith('-foreground'))

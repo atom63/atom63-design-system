@@ -22,30 +22,42 @@
           "keyword": "solid"
         },
         "border-color": {
-          "var": "--a63-segment-track-border",
+          "var": "--a63-segment-card-track-border",
           "fallback": {
-            "var": "--a63-border-subtle"
+            "var": "--a63-segment-track-border",
+            "fallback": {
+              "var": "--a63-border-subtle"
+            }
           }
         },
         "border-radius": {
           "var": "--radius-xl"
         },
         "background-color": {
-          "var": "--a63-segment-track-background",
+          "var": "--a63-segment-card-track-background",
           "fallback": {
-            "var": "--a63-control-well-background"
+            "var": "--a63-segment-track-background",
+            "fallback": {
+              "var": "--a63-control-well-background"
+            }
           }
         },
         "background-image": {
-          "var": "--a63-segment-track-gloss",
+          "var": "--a63-segment-card-track-gloss",
           "fallback": {
-            "keyword": "none"
+            "var": "--a63-segment-track-gloss",
+            "fallback": {
+              "keyword": "none"
+            }
           }
         },
         "box-shadow": {
-          "var": "--a63-segment-track-shadow",
+          "var": "--a63-segment-card-track-shadow",
           "fallback": {
-            "var": "--a63-track-shadow"
+            "var": "--a63-segment-track-shadow",
+            "fallback": {
+              "var": "--a63-track-shadow"
+            }
           }
         }
       }
@@ -77,15 +89,21 @@
           ]
         },
         "background-color": {
-          "var": "--a63-segment-selected-background",
+          "var": "--a63-segment-card-selected-background",
           "fallback": {
-            "var": "--a63-surface-overlay"
+            "var": "--a63-segment-selected-background",
+            "fallback": {
+              "var": "--a63-surface-overlay"
+            }
           }
         },
         "background-image": {
-          "var": "--a63-segment-selected-gloss",
+          "var": "--a63-segment-card-selected-gloss",
           "fallback": {
-            "keyword": "none"
+            "var": "--a63-segment-selected-gloss",
+            "fallback": {
+              "keyword": "none"
+            }
           }
         },
         "box-shadow": {
@@ -129,9 +147,12 @@
           ]
         },
         "color": {
-          "var": "--a63-segment-foreground",
+          "var": "--a63-segment-card-foreground",
           "fallback": {
-            "var": "--a63-text-secondary"
+            "var": "--a63-segment-foreground",
+            "fallback": {
+              "var": "--a63-text-secondary"
+            }
           }
         }
       }
@@ -144,9 +165,12 @@
       },
       "properties": {
         "color": {
-          "var": "--a63-segment-hover-foreground",
+          "var": "--a63-segment-card-hover-foreground",
           "fallback": {
-            "var": "--a63-text-primary"
+            "var": "--a63-segment-hover-foreground",
+            "fallback": {
+              "var": "--a63-text-primary"
+            }
           }
         }
       }
@@ -187,9 +211,12 @@
       },
       "properties": {
         "color": {
-          "var": "--a63-segment-selected-foreground",
+          "var": "--a63-segment-card-selected-foreground",
           "fallback": {
-            "var": "--a63-text-primary"
+            "var": "--a63-segment-selected-foreground",
+            "fallback": {
+              "var": "--a63-text-primary"
+            }
           }
         }
       }
