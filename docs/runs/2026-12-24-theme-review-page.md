@@ -4,7 +4,7 @@ A project thread. YZ asked: "下一步，我没有没有方案更全面的one pa
 
 ## Outcome
 
-The docs site has a Theme review page, `/themes/review`. It draws the real components in Modern, Aqua, Retro and
+Pull request #997. The docs site has a Theme review page, `/themes/review`. It draws the real components in Modern, Aqua, Retro and
 Terminal side by side, in nine groups from buttons to whole views, light, dark or both. On a phone each group is a
 strip that swipes from theme to theme.
 
