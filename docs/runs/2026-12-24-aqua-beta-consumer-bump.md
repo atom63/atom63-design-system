@@ -52,7 +52,6 @@ atom63-creative#434 and harness#133.
 
 ## Open
 
-- #993 and the outline fix after it reach the apps with the next beta.
-- PanelSettingButton, the visual choice and the swatch controls ask for the full control shadow and draw a border too, so
-  in Retro they still show both edges.
+- #993, the outline fix after it (#995) and the settings panel fix (SegmentedControl, the panel's trays, PanelSettingButton
+  and the Retro preview, one edge each) reach the apps with the next beta.
 - Lucida Grande in Aqua has not been checked on a real Mac.

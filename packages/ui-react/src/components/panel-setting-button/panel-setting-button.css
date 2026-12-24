@@ -54,7 +54,7 @@
   --button-radius: var(--a63-control-radius);
   --button-gloss: none;
   --button-highlight: none;
-  --button-shadow: var(--a63-control-shadow);
+  --button-shadow: var(--a63-control-shadow-tile, var(--a63-control-shadow));
   --button-shadow-active: var(--a63-control-shadow-active);
   --button-tint-drop: 0 0 0 transparent;
   --button-state-hover-background: var(--a63-surface-panel);

@@ -299,6 +299,11 @@
                     }
                   }
                 },
+                "tile": {
+                  "$type": "shadow",
+                  "$value": "{retro.bevel.drop}",
+                  "$description": "Under a settings tile (PanelSettingButton), which keeps its border in every state: the hard drop alone, as under an outline button."
+                },
                 "flat": {
                   "$type": "shadow",
                   "$value": "{retro.bevel.drop}",
@@ -435,6 +440,16 @@
               }
             },
             "action": {
+              "sample": {
+                "border-width": {
+                  "$type": "dimension",
+                  "$value": {
+                    "value": 0,
+                    "unit": "px"
+                  },
+                  "$description": "The appearance panel's preview Button shows the filled button, so its bevel is its edge too."
+                }
+              },
               "control": {
                 "border-width": {
                   "$type": "dimension",
@@ -1588,6 +1603,16 @@
                 "border": {
                   "$type": "dimension",
                   "$value": "{a63.border.control}"
+                },
+                "shadow": {
+                  "$type": "shadow",
+                  "$value": [],
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "shadow": { "x": 0, "y": 0, "color": { "hex": "#0000" } }
+                    }
+                  },
+                  "$description": "The track and the trays of cards draw a border, so no recess inside it: with both they show two edges. Tracks with no border (tabs, progress, slider) keep --a63-track-shadow."
                 }
               },
               "background": {

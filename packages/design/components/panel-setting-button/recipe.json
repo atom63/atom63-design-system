@@ -61,7 +61,10 @@
           "keyword": "none"
         },
         "shadow": {
-          "var": "--a63-control-shadow"
+          "var": "--a63-control-shadow-tile",
+          "fallback": {
+            "var": "--a63-control-shadow"
+          }
         },
         "shadow-active": {
           "var": "--a63-control-shadow-active"
