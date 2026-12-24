@@ -23,8 +23,8 @@ InformDialog's title unreadable on the Retro and Terminal caption bar, and banne
 - Chromium drops the hue of a low-chroma colour in `color-mix(in oklch, …)`, even against `transparent`, so a
   blue-grey tint turns pink. Mix in oklab; `recipes.test.mjs` fails on oklch in a recipe.
 - `.dark .x` also matches inside a light scope on a dark page. Use `light-dark()`, which follows `color-scheme`.
-- A component that composes `Frame` can't set its border from one class: Frame's rules weigh more. Set
-  `--a63-frame-border-style` and `--a63-frame-border-width`.
+- A component that composes `Frame` can't set its border from one class: Frame's rules weigh as much or more and may load
+  later. Name the panel's class in the binding's root (`.mdx-media-placeholder.mdx-frame-panel`).
 - A component that takes the whole window (a dialog, a lightbox) hides its neighbours from assistive technology and
   traps focus, so each is drawn in an iframe at `/preview/screen/<id>`.
 - What made the shots differ between runs: the lightbox's auto-hiding controls, the browser's video clock, a focus

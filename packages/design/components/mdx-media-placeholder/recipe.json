@@ -9,8 +9,14 @@
       "part": "root",
       "when": {},
       "properties": {
+        "border-width": {
+          "dim": [1, "px"]
+        },
         "border-style": {
           "keyword": "dashed"
+        },
+        "box-shadow": {
+          "keyword": "none"
         },
         "border-color": {
           "var": "--a63-border-subtle"

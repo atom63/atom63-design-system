@@ -3,12 +3,4 @@
  * layout and the aspect ratio the author gives stay in the component.
  */
 
-/* The frame panel draws its border from these two hooks, at a weight above the recipe's own class,
-   and a theme may set its width to 0 (Retro bevels instead). A placeholder is always outlined. */
-.mdx-media-placeholder {
-  --a63-frame-border-style: dashed;
-  --a63-frame-border-width: 1px;
-  --a63-frame-panel-shadow: none;
-}
-
 /* @recipe: the generated recipe rules go here. */
