@@ -15,7 +15,7 @@
                       "color": {
                         "colorSpace": "srgb",
                         "components": [0, 0, 0],
-                        "alpha": 0.3
+                        "alpha": 0.16
                       },
                       "offsetX": {
                         "value": 2,
@@ -54,7 +54,7 @@
                                   "keyword": "black"
                                 },
                                 "weight": {
-                                  "dim": [30, "%"]
+                                  "dim": [16, "%"]
                                 }
                               },
                               {
@@ -68,7 +68,7 @@
                       }
                     }
                   },
-                  "$description": "Theme-private helpers reused across contract knobs."
+                  "$description": "Theme-private helpers reused across contract knobs. The control drop is lighter than the bevel's own shade (28%), so the two read as an edge and its shadow and not as one thick band."
                 },
                 "md": {
                   "$type": "shadow",
@@ -178,67 +178,6 @@
                                 },
                                 "weight": {
                                   "dim": [34, "%"]
-                                }
-                              },
-                              {
-                                "color": {
-                                  "keyword": "transparent"
-                                }
-                              }
-                            ]
-                          }
-                        }
-                      }
-                    }
-                  }
-                },
-                "soft": {
-                  "$type": "shadow",
-                  "$value": [
-                    {
-                      "color": {
-                        "colorSpace": "srgb",
-                        "components": [0, 0, 0],
-                        "alpha": 0.16
-                      },
-                      "offsetX": {
-                        "value": 2,
-                        "unit": "px"
-                      },
-                      "offsetY": {
-                        "value": 2,
-                        "unit": "px"
-                      },
-                      "blur": {
-                        "value": 0,
-                        "unit": "px"
-                      },
-                      "spread": {
-                        "value": 0,
-                        "unit": "px"
-                      }
-                    }
-                  ],
-                  "$extensions": {
-                    "io.atom63.derive": {
-                      "shadow": {
-                        "x": {
-                          "dim": [2, "px"]
-                        },
-                        "y": {
-                          "dim": [2, "px"]
-                        },
-                        "blur": 0,
-                        "color": {
-                          "mix": {
-                            "space": "oklch",
-                            "stops": [
-                              {
-                                "color": {
-                                  "keyword": "black"
-                                },
-                                "weight": {
-                                  "dim": [16, "%"]
                                 }
                               },
                               {
@@ -488,6 +427,18 @@
               "gloss": {
                 "$type": "gradient",
                 "$value": []
+              }
+            },
+            "action": {
+              "control": {
+                "border-width": {
+                  "$type": "dimension",
+                  "$value": {
+                    "value": 0,
+                    "unit": "px"
+                  },
+                  "$description": "The bevel is the filled button's edge. An inset shadow starts inside the border, so a border in the fill colour would push the bevel 2px in and draw a second ring, which a round button shows as crescents."
+                }
               }
             },
             "field": {

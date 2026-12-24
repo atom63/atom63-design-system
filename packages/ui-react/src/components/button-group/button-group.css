@@ -120,7 +120,7 @@
   box-shadow: var(--button-tint-drop);
 }
 
-/* A quiet member takes ToggleGroup's resting cell: the segment fill, gloss, border and foreground, kept under the pointer, with the selected plate's fill on press. */
+/* A quiet member takes ToggleGroup's resting cell: the segment fill, gloss, border and foreground, kept under the pointer, with the selected plate's fill on press. Its border is the control width even where a theme draws its filled Buttons without one (--a63-action-control-border-width), or the run would lose its outline and seams. */
 .a63-ButtonGroup
   > :is([data-slot='button'], [data-button]):is(
     [data-variant='ghost'],
@@ -131,6 +131,7 @@
   --button-background: var(--a63-segment-background, var(--a63-control-well-background));
   --button-foreground: var(--a63-segment-foreground, var(--a63-text-secondary));
   --button-border-color: var(--a63-segment-track-border, var(--a63-border-subtle));
+  --button-border-width: var(--a63-control-border-width);
   --button-gloss: var(--a63-segment-gloss, none);
   --button-state-hover-background: var(
     --a63-segment-background,

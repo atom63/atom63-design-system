@@ -130,6 +130,13 @@ describe('theme-private material under data-a63-theme', () => {
     expect(cssVar('--a63-surface-border-style')).toBe('outset')
   })
 
+  // An inset shadow is drawn inside the border, so a border in the fill colour leaves a ring
+  // of fill around the bevel: crescents floating inside a round button.
+  it('retro draws the filled button bevel at its edge, with no border outside it', () => {
+    root().setAttribute('data-a63-theme', 'retro')
+    expect(cssVar('--a63-action-control-border-width')).toBe('0px')
+  })
+
   it('terminal CRT glows track brand on the theme scope', () => {
     root().setAttribute('data-a63-theme', 'terminal')
     root().setAttribute('data-a63-brand', 'blue')
