@@ -1,5 +1,5 @@
 // Carousel's golden cells (packages/design/generated/carousel.cells.json) against Chromium; see ./cells.ts.
-import { describe } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
 
 import table from '../../../design/generated/carousel.cells.json'
 import binding from '../../../ui-react/src/components/carousel/carousel.binding.json'
@@ -63,4 +63,17 @@ async function draw(id: string): Promise<Drawn> {
 
 describe('Carousel golden cells match Chromium', () => {
   checkCells(table, binding.slotPrefix, draw, { atLeast: 20 })
+
+  // A theme that squares its overlays (Aqua) once squared these controls too (#984).
+  describe('stay round in every theme', () => {
+    afterEach(() => document.documentElement.removeAttribute('data-a63-theme'))
+    it.each(['modern', 'aqua', 'retro', 'terminal'])('%s', async theme => {
+      document.documentElement.setAttribute('data-a63-theme', theme)
+      const { elements } = await draw('round/neutral/horizontal/rest')
+      for (const name of ['previous', 'next', 'cursor']) {
+        const { width, borderTopLeftRadius } = getComputedStyle(elements[name])
+        expect(parseFloat(borderTopLeftRadius), name).toBeGreaterThanOrEqual(parseFloat(width) / 2)
+      }
+    })
+  })
 })

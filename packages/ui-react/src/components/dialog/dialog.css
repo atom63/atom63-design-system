@@ -186,6 +186,13 @@
   padding-bottom: var(--a63-space-1);
 }
 
+/* The main action may beat in a theme that asks for it; it stops under the pointer. */
+@media (prefers-reduced-motion: no-preference) {
+  .a63-Dialog-footer .a63-Button[data-variant='primary']:not(:hover, :active, :disabled) {
+    animation: var(--a63-dialog-action-animation, none);
+  }
+}
+
 /* ── Recipe: packages/design/components/dialog/recipe.json ── */
 
 /* The popup: the raised overlay surface in primary text, with the close button’s size for the layout to read. */

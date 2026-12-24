@@ -122,6 +122,13 @@
   text-wrap: balance;
 }
 
+/* The main action may beat in a theme that asks for it; it stops under the pointer. */
+@media (prefers-reduced-motion: no-preference) {
+  .a63-AlertDialog-footer .a63-Button[data-variant='primary']:not(:hover, :active, :disabled) {
+    animation: var(--a63-dialog-action-animation, none);
+  }
+}
+
 /* ── Recipe: packages/design/components/alert-dialog/recipe.json ── */
 
 /* The popup: the raised overlay surface in primary text. */

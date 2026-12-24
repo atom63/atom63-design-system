@@ -1,6 +1,6 @@
 // Command's golden cells (packages/design/generated/command.cells.json) against Chromium; see
 // ./cells.ts.
-import { beforeAll, describe } from 'vitest'
+import { beforeAll, describe, expect, it } from 'vitest'
 import { page, userEvent } from 'vitest/browser'
 
 import table from '../../../design/generated/command.cells.json'
@@ -88,4 +88,17 @@ describe('Command golden cells match Chromium', () => {
   // Wide enough that the editable floor (16px under 40rem) leaves the field at the palette's size.
   beforeAll(() => page.viewport(1024, 768))
   checkCells(table, binding.slotPrefix, draw, { atLeast: 20 })
+
+  // The recipe once scoped the shortcut to a row, and the footer's lost its type (#984).
+  it('draws a shortcut in the footer as in a row', async () => {
+    const { elements } = await draw('rest')
+    const inRow = elements.shortcut as HTMLElement
+    const inFooter = inRow.cloneNode(true) as HTMLElement
+    ;(elements.footer as HTMLElement).append(inFooter)
+    const type = (element: HTMLElement) => {
+      const { color, fontFamily, fontSize, fontWeight, letterSpacing } = getComputedStyle(element)
+      return { color, fontFamily, fontSize, fontWeight, letterSpacing }
+    }
+    expect(type(inFooter)).toEqual(type(inRow))
+  })
 })

@@ -38,60 +38,69 @@
       "when": {},
       "slots": {
         "background": {
-          "mix": {
-            "space": "oklch",
-            "stops": [
-              {
-                "color": {
-                  "var": "--a63-surface-overlay"
+          "var": "--a63-overlay-control-background",
+          "fallback": {
+            "mix": {
+              "space": "oklch",
+              "stops": [
+                {
+                  "color": {
+                    "var": "--a63-surface-overlay"
+                  },
+                  "weight": {
+                    "var": "--a63-mix-veil"
+                  }
                 },
-                "weight": {
-                  "var": "--a63-mix-veil"
+                {
+                  "color": {
+                    "keyword": "transparent"
+                  }
                 }
-              },
-              {
-                "color": {
-                  "keyword": "transparent"
-                }
-              }
-            ]
+              ]
+            }
           }
         },
         "border-color": {
-          "var": "--a63-border-subtle"
+          "var": "--a63-overlay-control-border",
+          "fallback": {
+            "var": "--a63-border-subtle"
+          }
         },
         "state-hover-background": {
-          "mix": {
-            "space": "oklch",
-            "stops": [
-              {
-                "color": {
-                  "var": "--a63-surface-overlay"
+          "var": "--a63-overlay-control-hover-background",
+          "fallback": {
+            "mix": {
+              "space": "oklch",
+              "stops": [
+                {
+                  "color": {
+                    "var": "--a63-surface-overlay"
+                  },
+                  "weight": {
+                    "var": "--a63-mix-veil-strong"
+                  }
                 },
-                "weight": {
-                  "var": "--a63-mix-veil-strong"
+                {
+                  "color": {
+                    "keyword": "transparent"
+                  }
                 }
-              },
-              {
-                "color": {
-                  "keyword": "transparent"
-                }
-              }
-            ]
+              ]
+            }
           }
         },
         "state-hover-border-color": {
-          "var": "--a63-border-subtle"
+          "var": "--a63-overlay-control-border",
+          "fallback": {
+            "var": "--a63-border-subtle"
+          }
         }
       },
       "properties": {
         "border-radius": {
-          "var": "--a63-overlay-radius",
+          "var": "--radius-pill",
           "fallback": {
-            "var": "--radius-pill",
-            "fallback": {
-              "dim": [9999, "px"]
-            }
+            "dim": [9999, "px"]
           }
         },
         "box-shadow": {
@@ -103,7 +112,10 @@
               }
             },
             {
-              "var": "--a63-overlay-shadow"
+              "var": "--a63-overlay-control-shadow",
+              "fallback": {
+                "var": "--a63-overlay-shadow"
+              }
             }
           ]
         }

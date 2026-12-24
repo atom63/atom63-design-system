@@ -107,7 +107,7 @@ describe('theme-private material under data-a63-theme', () => {
     expect(cssVar('--a63-control-focus-ring-width')).toBe('4px')
     expect(cssVar('--a63-control-shadow')).toContain('inset')
     expect(cssVar('--a63-field-shadow')).toContain('inset')
-    expect(cssVar('--a63-overlay-shadow')).toContain('12px')
+    expect(cssVar('--a63-overlay-shadow')).toContain('18px')
     expect(cssVar('--a63-segment-selected-shadow')).toContain('inset')
   })
 

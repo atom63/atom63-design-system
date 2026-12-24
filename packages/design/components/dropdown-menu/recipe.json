@@ -160,9 +160,28 @@
           }
         },
         "padding-inline": {
-          "var": "--a63-menu-item-padding-inline",
+          "calc": {
+            "op": "+",
+            "args": [
+              {
+                "var": "--a63-menu-item-padding-inline",
+                "fallback": {
+                  "dim": [0.5, "rem"]
+                }
+              },
+              {
+                "var": "--a63-menu-item-edge-inset",
+                "fallback": {
+                  "dim": [0, "px"]
+                }
+              }
+            ]
+          }
+        },
+        "margin-inline": {
+          "var": "--a63-menu-item-margin-inline",
           "fallback": {
-            "dim": [0.5, "rem"]
+            "dim": [0, "px"]
           }
         },
         "border-radius": {
@@ -347,6 +366,27 @@
       }
     },
     {
+      "description": "In the highlight, the icons keep their colour unless a theme’s highlight needs another.",
+      "part": "glyph",
+      "when": {
+        "state": ["highlighted", "submenu-open"],
+        "except": {
+          "state": "destructive"
+        }
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-menu-highlight-accessory-color",
+          "fallback": {
+            "var": "--a63-menu-item-icon",
+            "fallback": {
+              "var": "--a63-text-secondary"
+            }
+          }
+        }
+      }
+    },
+    {
       "description": "In the accent highlight, the icons take the primary action’s foreground.",
       "part": "glyph",
       "when": {
@@ -393,6 +433,27 @@
           "var": "--a63-menu-destructive-foreground",
           "fallback": {
             "var": "--a63-text-danger"
+          }
+        }
+      }
+    },
+    {
+      "description": "In the highlight, the shortcut keeps its colour unless a theme’s highlight needs another.",
+      "part": "shortcut",
+      "when": {
+        "state": "highlighted",
+        "except": {
+          "state": "destructive"
+        }
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-menu-highlight-accessory-color",
+          "fallback": {
+            "var": "--a63-menu-shortcut-foreground",
+            "fallback": {
+              "var": "--a63-text-secondary"
+            }
           }
         }
       }
@@ -454,9 +515,22 @@
           "var": "--a63-space-1"
         },
         "padding-inline": {
-          "var": "--a63-menu-item-padding-inline",
-          "fallback": {
-            "dim": [0.5, "rem"]
+          "calc": {
+            "op": "+",
+            "args": [
+              {
+                "var": "--a63-menu-item-padding-inline",
+                "fallback": {
+                  "dim": [0.5, "rem"]
+                }
+              },
+              {
+                "var": "--a63-menu-item-edge-inset",
+                "fallback": {
+                  "dim": [0, "px"]
+                }
+              }
+            ]
           }
         },
         "color": {
@@ -483,7 +557,10 @@
       "when": {},
       "properties": {
         "height": {
-          "dim": [1, "px"]
+          "var": "--a63-menu-separator-height",
+          "fallback": {
+            "dim": [1, "px"]
+          }
         },
         "margin-inline": {
           "calc": {

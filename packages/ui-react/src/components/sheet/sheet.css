@@ -280,7 +280,7 @@
 @media (min-width: 40rem) {
   .a63-Sheet-popup[data-variant='inset'] {
     border-width: var(--a63-control-border-width);
-    border-radius: var(--radius-2xl);
+    border-radius: var(--a63-overlay-radius, var(--radius-2xl));
   }
 }
 
@@ -340,8 +340,12 @@
 /* From the small viewport up the default footer of an inset sheet rounds its lower corners inside the card's edge. */
 @media (min-width: 40rem) {
   .a63-Sheet-popup[data-variant='inset'] .a63-Sheet-footer[data-variant='default'] {
-    border-end-start-radius: calc(var(--radius-2xl) - var(--a63-control-border-width));
-    border-end-end-radius: calc(var(--radius-2xl) - var(--a63-control-border-width));
+    border-end-start-radius: calc(
+      var(--a63-overlay-radius, var(--radius-2xl)) - var(--a63-control-border-width)
+    );
+    border-end-end-radius: calc(
+      var(--a63-overlay-radius, var(--radius-2xl)) - var(--a63-control-border-width)
+    );
   }
 }
 

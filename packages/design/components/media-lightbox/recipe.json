@@ -204,24 +204,30 @@
           "var": "--a63-border-subtle"
         },
         "border-radius": {
-          "var": "--a63-overlay-radius",
+          "var": "--radius-pill",
           "fallback": {
-            "var": "--radius-pill",
-            "fallback": {
-              "dim": [9999, "px"]
-            }
+            "dim": [9999, "px"]
           }
         },
         "background-color": {
-          "var": "--a63-surface-overlay"
+          "var": "--a63-overlay-control-background",
+          "fallback": {
+            "var": "--a63-surface-overlay"
+          }
         },
         "background-image": {
           "list": [
             {
-              "var": "--a63-overlay-gloss"
+              "var": "--a63-overlay-control-gloss",
+              "fallback": {
+                "var": "--a63-overlay-gloss"
+              }
             },
             {
-              "var": "--a63-overlay-texture-image"
+              "var": "--a63-overlay-control-texture-image",
+              "fallback": {
+                "var": "--a63-overlay-texture-image"
+              }
             }
           ]
         },
@@ -247,7 +253,10 @@
               }
             },
             {
-              "var": "--a63-overlay-shadow"
+              "var": "--a63-overlay-control-shadow",
+              "fallback": {
+                "var": "--a63-overlay-shadow"
+              }
             }
           ]
         },

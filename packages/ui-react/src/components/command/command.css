@@ -355,6 +355,14 @@
   letter-spacing: 0.1em;
 }
 
+/* In the highlight, the shortcut keeps its colour unless a theme’s highlight needs another. */
+.a63-Command-shortcut:is(.a63-Command-item[data-highlighted] *) {
+  color: var(
+    --a63-menu-highlight-accessory-color,
+    var(--a63-menu-shortcut-foreground, var(--a63-text-secondary))
+  );
+}
+
 /* The footer under the tray: an item step between, 8px above, 20px at the sides and 12px below, the palette’s bottom corners, secondary text at the xs control size. */
 .a63-Command-footer {
   gap: var(--a63-space-2);

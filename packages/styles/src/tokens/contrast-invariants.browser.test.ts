@@ -209,6 +209,13 @@ function fillOf(foreground: string): string | undefined {
 /* A fill only some themes set: the recipes read it with this fallback, so it is measured as they do. */
 const FILL_WITH_FALLBACK: Record<string, string> = {
   '--a63-segment-background': 'var(--a63-segment-background, var(--a63-control-well-background))',
+  '--a63-menu-highlight-background':
+    'var(--a63-menu-highlight-background, var(--a63-surface-control-hover))',
+}
+/* A foreground only some themes set, likewise. */
+const FOREGROUND_WITH_FALLBACK: Record<string, string> = {
+  '--a63-menu-highlight-foreground':
+    'var(--a63-menu-highlight-foreground, var(--a63-text-primary))',
 }
 const FILLS = colorVars
   .filter(v => v.endsWith('-foreground'))
@@ -217,7 +224,7 @@ const FILLS = colorVars
     if (!bg) return []
     const states = ['-hover', '-active', '-pressed'].map(s => `${bg}${s}`).filter(has)
     return [bg, ...states].map(fill => ({
-      fg,
+      fg: FOREGROUND_WITH_FALLBACK[fg] ?? fg,
       bg: FILL_WITH_FALLBACK[fill] ?? fill,
       floor: floorFor(fg),
     }))

@@ -262,6 +262,8 @@
     "--a63-control-well-background-deep",
     "--a63-control-well-background-sidebar",
     "--a63-density-scale",
+    "--a63-dialog-action-animation",
+    "--a63-dialog-action-pulse-background",
     "--a63-drawer-gutter",
     "--a63-editable-font-size-min",
     "--a63-elevation-1",
@@ -310,18 +312,26 @@
     "--a63-menu-disabled-opacity",
     "--a63-menu-focus-ring-width",
     "--a63-menu-gap",
+    "--a63-menu-highlight-accessory-color",
     "--a63-menu-highlight-background",
+    "--a63-menu-highlight-foreground",
     "--a63-menu-highlight-gloss",
     "--a63-menu-highlight-shadow",
+    "--a63-menu-item-edge-inset",
     "--a63-menu-item-font-size",
     "--a63-menu-item-gap",
     "--a63-menu-item-inset",
+    "--a63-menu-item-margin-inline",
     "--a63-menu-item-padding-block",
     "--a63-menu-item-padding-inline",
     "--a63-menu-item-radius",
     "--a63-menu-popup-background",
     "--a63-menu-popup-gloss",
     "--a63-menu-popup-padding",
+    "--a63-menu-popup-radius",
+    "--a63-menu-selected-indicator",
+    "--a63-menu-separator",
+    "--a63-menu-separator-height",
     "--a63-message-incoming-foreground",
     "--a63-mix-edge-faint",
     "--a63-mix-edge-soft",
@@ -420,12 +430,19 @@
     "--a63-overlay-backdrop",
     "--a63-overlay-border-style",
     "--a63-overlay-border-width",
+    "--a63-overlay-control-background",
+    "--a63-overlay-control-border",
+    "--a63-overlay-control-gloss",
+    "--a63-overlay-control-hover-background",
+    "--a63-overlay-control-shadow",
+    "--a63-overlay-control-texture-image",
     "--a63-overlay-drag-shadow",
     "--a63-overlay-gloss",
     "--a63-overlay-highlight",
     "--a63-overlay-highlight-opacity",
     "--a63-overlay-inner-shadow",
     "--a63-overlay-inset-bottom",
+    "--a63-overlay-radius",
     "--a63-overlay-shadow",
     "--a63-overlay-texture-blend",
     "--a63-overlay-texture-image",
@@ -636,6 +653,9 @@
     "--a63-toggle-shadow",
     "--a63-toggle-shadow-active",
     "--a63-toggle-text-shadow",
+    "--a63-tooltip-background",
+    "--a63-tooltip-label",
+    "--a63-tooltip-texture-image",
     "--a63-track-knob-radius",
     "--a63-track-rail-radius",
     "--a63-track-shadow",
@@ -2569,6 +2589,12 @@
     "--a63-density-scale": {
       "tier": "public"
     },
+    "--a63-dialog-action-animation": {
+      "tier": "internal"
+    },
+    "--a63-dialog-action-pulse-background": {
+      "tier": "internal"
+    },
     "--a63-drawer-gutter": {
       "tier": "public"
     },
@@ -2713,13 +2739,22 @@
     "--a63-menu-gap": {
       "tier": "internal"
     },
+    "--a63-menu-highlight-accessory-color": {
+      "tier": "internal"
+    },
     "--a63-menu-highlight-background": {
+      "tier": "internal"
+    },
+    "--a63-menu-highlight-foreground": {
       "tier": "internal"
     },
     "--a63-menu-highlight-gloss": {
       "tier": "internal"
     },
     "--a63-menu-highlight-shadow": {
+      "tier": "internal"
+    },
+    "--a63-menu-item-edge-inset": {
       "tier": "internal"
     },
     "--a63-menu-item-font-size": {
@@ -2729,6 +2764,9 @@
       "tier": "internal"
     },
     "--a63-menu-item-inset": {
+      "tier": "internal"
+    },
+    "--a63-menu-item-margin-inline": {
       "tier": "internal"
     },
     "--a63-menu-item-padding-block": {
@@ -2747,6 +2785,18 @@
       "tier": "internal"
     },
     "--a63-menu-popup-padding": {
+      "tier": "internal"
+    },
+    "--a63-menu-popup-radius": {
+      "tier": "internal"
+    },
+    "--a63-menu-selected-indicator": {
+      "tier": "internal"
+    },
+    "--a63-menu-separator": {
+      "tier": "internal"
+    },
+    "--a63-menu-separator-height": {
       "tier": "internal"
     },
     "--a63-message-incoming-foreground": {
@@ -3058,6 +3108,24 @@
       "tier": "public",
       "readOnly": true
     },
+    "--a63-overlay-control-background": {
+      "tier": "internal"
+    },
+    "--a63-overlay-control-border": {
+      "tier": "internal"
+    },
+    "--a63-overlay-control-gloss": {
+      "tier": "internal"
+    },
+    "--a63-overlay-control-hover-background": {
+      "tier": "internal"
+    },
+    "--a63-overlay-control-shadow": {
+      "tier": "internal"
+    },
+    "--a63-overlay-control-texture-image": {
+      "tier": "internal"
+    },
     "--a63-overlay-drag-shadow": {
       "tier": "internal"
     },
@@ -3078,6 +3146,9 @@
     },
     "--a63-overlay-inset-bottom": {
       "tier": "public"
+    },
+    "--a63-overlay-radius": {
+      "tier": "internal"
     },
     "--a63-overlay-shadow": {
       "tier": "internal"
@@ -3724,6 +3795,15 @@
       "tier": "internal"
     },
     "--a63-toggle-text-shadow": {
+      "tier": "internal"
+    },
+    "--a63-tooltip-background": {
+      "tier": "internal"
+    },
+    "--a63-tooltip-label": {
+      "tier": "internal"
+    },
+    "--a63-tooltip-texture-image": {
       "tier": "internal"
     },
     "--a63-track-knob-radius": {

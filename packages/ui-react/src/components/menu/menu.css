@@ -87,7 +87,7 @@
 
 .a63-Menu-item-indicator {
   position: absolute;
-  inset-inline-start: 0.5rem;
+  inset-inline-start: calc(0.5rem - var(--a63-menu-item-margin-inline, 0px));
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -162,7 +162,10 @@
     var(--a63-row-min-size, var(--a63-control-min-size))
   );
   padding-block: var(--a63-menu-item-padding-block, 0.375rem);
-  padding-inline: var(--a63-menu-item-padding-inline, 0.5rem);
+  padding-inline: calc(
+    var(--a63-menu-item-padding-inline, 0.5rem) + var(--a63-menu-item-edge-inset, 0px)
+  );
+  margin-inline: var(--a63-menu-item-margin-inline, 0px);
   border-radius: var(
     --a63-menu-item-radius,
     max(
@@ -226,6 +229,18 @@
   color: var(--a63-menu-destructive-foreground, var(--a63-text-danger));
 }
 
+/* In the highlight, the icons keep their colour unless a theme’s highlight needs another. */
+.a63-Menu-item[data-highlighted]:where(:not([data-variant='destructive'])) svg,
+.a63-Menu-item:where(.a63-Menu-sub-trigger)[data-popup-open]:where(
+    :not([data-variant='destructive'])
+  )
+  svg {
+  color: var(
+    --a63-menu-highlight-accessory-color,
+    var(--a63-menu-item-icon, var(--a63-text-secondary))
+  );
+}
+
 /* In the accent highlight, the icons take the primary action’s foreground. */
 .a63-Menu-popup[data-tone='accent'] .a63-Menu-item[data-highlighted] svg,
 .a63-Menu-popup[data-tone='accent']
@@ -247,6 +262,14 @@
   color: var(--a63-menu-destructive-foreground, var(--a63-text-danger));
 }
 
+/* In the highlight, the shortcut keeps its colour unless a theme’s highlight needs another. */
+.a63-Menu-item[data-highlighted]:where(:not([data-variant='destructive'])) .a63-Menu-shortcut {
+  color: var(
+    --a63-menu-highlight-accessory-color,
+    var(--a63-menu-shortcut-foreground, var(--a63-text-secondary))
+  );
+}
+
 /* In the accent highlight, the shortcut takes the primary action’s foreground. */
 .a63-Menu-popup[data-tone='accent'] .a63-Menu-item[data-highlighted] .a63-Menu-shortcut {
   color: var(--a63-menu-highlight-primary-foreground, var(--a63-action-primary-foreground));
@@ -266,7 +289,9 @@
 /* A group label: secondary text at xs, medium weight, in the case it is written in, padded like a row. */
 .a63-Menu-label {
   padding-block: var(--a63-space-1);
-  padding-inline: var(--a63-menu-item-padding-inline, 0.5rem);
+  padding-inline: calc(
+    var(--a63-menu-item-padding-inline, 0.5rem) + var(--a63-menu-item-edge-inset, 0px)
+  );
   color: var(--a63-menu-label-foreground, var(--a63-text-secondary));
   font-size: var(--a63-control-font-size-xs);
   font-weight: var(--font-weight-medium);
@@ -276,7 +301,7 @@
 
 /* A separator: a subtle hairline across the panel, out over its padding. */
 .a63-Menu-separator {
-  height: 1px;
+  height: var(--a63-menu-separator-height, 1px);
   margin-inline: calc(-1 * var(--a63-menu-popup-padding, 0.25rem));
   background-color: var(--a63-menu-separator, var(--a63-border-subtle));
 }

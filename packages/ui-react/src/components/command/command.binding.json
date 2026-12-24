@@ -38,7 +38,10 @@
       "part": "input-wrapper",
       "selectors": [":where(:has(> .a63-Command-input:focus-visible)):focus-within"]
     },
-    "highlighted": { "part": "item", "selectors": ["[data-highlighted]"] },
+    "highlighted": [
+      { "part": "item", "selectors": ["[data-highlighted]"] },
+      { "part": "shortcut", "selectors": [":is(.a63-Command-item[data-highlighted] *)"] }
+    ],
     "disabled": { "part": "item", "selectors": ["[data-disabled]"] }
   }
 }

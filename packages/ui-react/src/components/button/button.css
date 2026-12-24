@@ -298,6 +298,14 @@
   }
 }
 
+/* A slow beat between the resting fill and a deeper one, for a theme that marks a dialog's
+   main action with it (--a63-dialog-action-animation). */
+@keyframes a63-button-pulse {
+  50% {
+    background-color: var(--a63-dialog-action-pulse-background, var(--button-background));
+  }
+}
+
 /* ── Recipe: packages/design/components/button/recipe.json ── */
 
 /* The default look: every slot at rest, the default variant (the neutral solid) at the md size. */

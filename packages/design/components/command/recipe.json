@@ -579,6 +579,24 @@
       }
     },
     {
+      "description": "In the highlight, the shortcut keeps its colour unless a theme’s highlight needs another.",
+      "part": "shortcut",
+      "when": {
+        "state": "highlighted"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-menu-highlight-accessory-color",
+          "fallback": {
+            "var": "--a63-menu-shortcut-foreground",
+            "fallback": {
+              "var": "--a63-text-secondary"
+            }
+          }
+        }
+      }
+    },
+    {
       "description": "The footer under the tray: an item step between, 8px above, 20px at the sides and 12px below, the palette’s bottom corners, secondary text at the xs control size.",
       "part": "footer",
       "when": {},

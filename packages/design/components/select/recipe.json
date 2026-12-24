@@ -288,9 +288,22 @@
           }
         },
         "padding-inline-end": {
-          "var": "--a63-menu-item-padding-inline",
-          "fallback": {
-            "var": "--a63-space-1_5"
+          "calc": {
+            "op": "+",
+            "args": [
+              {
+                "var": "--a63-menu-item-padding-inline",
+                "fallback": {
+                  "var": "--a63-space-1_5"
+                }
+              },
+              {
+                "var": "--a63-menu-item-edge-inset",
+                "fallback": {
+                  "dim": [0, "px"]
+                }
+              }
+            ]
           }
         }
       }

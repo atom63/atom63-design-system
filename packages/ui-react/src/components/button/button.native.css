@@ -293,6 +293,14 @@
   }
 }
 
+/* A slow beat between the resting fill and a deeper one, for a theme that marks a dialog's
+   main action with it (--a63-dialog-action-animation). */
+@keyframes a63-button-pulse {
+  50% {
+    background-color: var(--a63-dialog-action-pulse-background, var(--button-background));
+  }
+}
+
 /* @recipe: the generated recipe rules go here. */
 
 /* Forced colors replace the pressed fill with the button colour, so a held
