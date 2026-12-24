@@ -30,7 +30,7 @@ export type AppearancePanelVisualArchetype = (typeof appearancePanelVisualArchet
 export interface AppearancePanelContract {
   defaultFont: AppearancePanelFont
   defaultTypeScale: AppearancePanelTypeScale
-  defaultRadius: string
+  defaultRadius: AppearancePanelRadii
   fonts: readonly AppearancePanelFont[]
   typeScales: readonly AppearancePanelTypeScale[]
   radii: readonly AppearancePanelRadii[]

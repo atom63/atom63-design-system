@@ -109,9 +109,11 @@ A product theme of your own goes on its own `[data-a63-theme]` value, so it comp
 ```css
 [data-a63-theme='acme'] {
   --a63-surface-panel: oklch(0.97 0.01 80);
-  --radius-multiplier: 1.25;
+  --a63-radius-default: 1.25;
 }
 ```
+
+`--a63-radius-default` is the corner scale the theme starts from (0 is square). A radius the user picks still wins, which it would not over a `--radius-multiplier` of your own.
 
 Atom63 declares its tokens in two cascade layers, `a63.tokens` and `a63.themes`, ordered after Tailwind's own layers:
 
@@ -121,7 +123,7 @@ Atom63 declares its tokens in two cascade layers, `a63.tokens` and `a63.themes`,
 
 CSS outside any layer beats every layer, so an override written in your own unlayered CSS wins whatever its selector and whichever stylesheet loads first. An override written inside a layer of your own (`@layer base { … }`) loses to Atom63's values; move it out of the layer.
 
-An override wins on the element it is declared on: `:root`, or a scope element. A `:root` override does not reach into a nested theme or colour scope, an element (such as a `UIProvider`) that sets `data-a63-theme`, `data-a63-brand`, `data-a63-surface` or `data-a63-mode`, or carries `.light` or `.dark`. Such a scope declares the colour tokens again from its own settings, so that a theme nested in another starts from its defaults instead of the outer theme's values. To change a token inside those scopes too, name them in the override, as the mode example above does for mode scopes:
+An override wins on the element it is declared on: `:root`, or a scope element. A `:root` override does not reach into a nested theme or colour scope, an element (such as a `UIProvider`) that sets `data-a63-theme`, `data-a63-brand`, `data-a63-surface` or `data-a63-mode`, or carries `.light` or `.dark`. Such a scope declares the colour tokens again from its own settings, and a `data-a63-theme` scope the corner scale too, so that a theme nested in another starts from its defaults instead of the outer theme's values. To change a token inside those scopes too, name them in the override, as the mode example above does for mode scopes:
 
 ```css
 :root,

@@ -42,16 +42,22 @@ export interface CreatePersonalizationControllerOptions {
 }
 
 /**
- * Written beside the stored state. A state without it was saved when `default`
- * was the first radius, so its `default` says nothing about what the user wants:
- * it follows the theme, which draws the same corners in Modern and Aqua. A later
- * `default` is the user's choice and stays.
+ * Written beside the stored state once the app's own default radius is `theme`.
+ * Without it, a stored `default` was only the first radius nobody picked, so it
+ * follows the theme; a `default` stored with it is the user's choice and stays.
+ * An app that still defaults to another radius reads and writes as before, so it
+ * can move to `theme` in any later release.
  */
 const STORED_VERSION = 1
 
-function followThemeRadius(stored: string): unknown {
+const followsTheme = (defaultState: PersonalizationState) => defaultState.radius === 'theme'
+
+function followThemeRadius(stored: string, defaultState: PersonalizationState): unknown {
   const saved = JSON.parse(stored) as (Partial<PersonalizationState> & { version?: number }) | null
-  return saved && saved.version === undefined && saved.radius === 'default'
+  return followsTheme(defaultState) &&
+    saved &&
+    saved.version === undefined &&
+    saved.radius === 'default'
     ? { ...saved, radius: 'theme' }
     : saved
 }
@@ -68,7 +74,7 @@ function readStoredState(
     if (!stored) {
       return defaultState
     }
-    return parsePersonalization(followThemeRadius(stored), defaultState)
+    return parsePersonalization(followThemeRadius(stored, defaultState), defaultState)
   } catch {
     return defaultState
   }
@@ -90,7 +96,7 @@ export function createPersonalizationController({
       try {
         window.localStorage.setItem(
           storageKey,
-          JSON.stringify({ ...state, version: STORED_VERSION })
+          JSON.stringify(followsTheme(defaultState) ? { ...state, version: STORED_VERSION } : state)
         )
       } catch {
         // ignore persistence failures

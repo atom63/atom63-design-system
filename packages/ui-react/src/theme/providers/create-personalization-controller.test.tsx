@@ -135,6 +135,22 @@ describe('createPersonalizationController', () => {
     await waitFor(() => expect(radius()).toBe(expected))
   })
 
+  it('follows the theme for a new visitor once an app moves its default from default to theme', async () => {
+    const visit = (radius: PersonalizationState['radius']) => {
+      const { PersonalizationProvider } = createPersonalizationController({
+        storageKey: STORAGE_KEY,
+        defaultState: { ...DEFAULT_STATE, radius },
+      })
+      return render(<PersonalizationProvider>hi</PersonalizationProvider>)
+    }
+    const radius = () => document.documentElement.getAttribute('data-a63-radius')
+    const before = visit('default')
+    await waitFor(() => expect(radius()).toBe('default'))
+    before.unmount()
+    visit('theme')
+    await waitFor(() => expect(radius()).toBe('theme'))
+  })
+
   it('setters update state, attributes, and storage', async () => {
     let controller: ReturnType<typeof usePersonalization> | undefined
     const { PersonalizationProvider, usePersonalization } = createPersonalizationController({

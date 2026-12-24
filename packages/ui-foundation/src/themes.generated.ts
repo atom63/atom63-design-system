@@ -175,7 +175,7 @@ export const themeRegistry = [
       },
       {
         lever: 'corner',
-        note: 'Follows the radius axis, pills and round buttons included: square at none.',
+        note: 'Square by default, pills and round buttons included; a corner the user picks on the radius axis wins.',
         tokens: 12,
       },
       {
@@ -231,7 +231,7 @@ export const themeRegistry = [
       },
       {
         lever: 'corner',
-        note: 'Follows the radius axis, pills and round buttons included: square at none.',
+        note: 'Square by default, pills and round buttons included; a corner the user picks on the radius axis wins.',
         tokens: 12,
       },
     ],

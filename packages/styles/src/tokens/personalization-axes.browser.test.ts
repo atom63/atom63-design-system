@@ -129,6 +129,30 @@ describe('radius axis over the theme', () => {
     }
   })
 
+  it.each(Object.keys(SQUARE))(
+    'keeps the menu rows of %s inside the popup at every radius',
+    theme => {
+      for (const radius of ['theme', 'none', 'subtle', 'default', 'round']) {
+        const own = scope({ 'data-a63-theme': theme, 'data-a63-radius': radius })
+        const outer = scope({ 'data-a63-theme': theme })
+        const nested = scope({ 'data-a63-radius': radius }, outer)
+        for (const el of [own, nested]) {
+          // A row's margin reaches into the popup's padding, never past it.
+          const room =
+            'calc(var(--a63-menu-popup-padding) + var(--a63-menu-item-margin-inline, 0px))'
+          const probe = scope({}, el)
+          probe.style.marginInlineStart = room
+          expect(
+            parseFloat(getComputedStyle(probe).marginInlineStart),
+            radius
+          ).toBeGreaterThanOrEqual(0)
+        }
+        own.remove()
+        outer.remove()
+      }
+    }
+  )
+
   it('starts a nested theme from its own corners, and lets a nested scope follow the theme again', () => {
     const retro = scope({ 'data-a63-theme': 'retro' })
     const modern = scope({ 'data-a63-theme': 'modern' }, retro)

@@ -68,9 +68,9 @@
   ],
   "summary": {
     "sourceFiles": 63,
-    "declarations": 4365,
+    "declarations": 4368,
     "uniqueCssVariables": 1673,
-    "publicCssVariables": 221
+    "publicCssVariables": 222
   },
   "publicTier": {
     "--a63-action-danger": {
@@ -791,6 +791,10 @@
       "description": "The ink on a paper sheet (`text-paper-foreground`). Black in every theme and mode, so it belongs on --a63-paper only.",
       "readOnly": true
     },
+    "--a63-radius-default": {
+      "group": "scale",
+      "description": "The corner scale a theme starts from: 0 squares it, 1 is normal. A radius the user picks on the axis wins over it."
+    },
     "--a63-safe-area-bottom": {
       "group": "environment",
       "description": "The device safe-area inset at the bottom edge.",
@@ -1130,7 +1134,7 @@
     },
     "--radius-multiplier": {
       "group": "scale",
-      "description": "Scales every radius token. 0 squares the corners; set it through the radius axis or override it."
+      "description": "Scales every radius token. The radius axis and each theme scope set it: read it, and change it with the axis or --a63-radius-default."
     },
     "--radius-pill": {
       "group": "radius",
@@ -20488,38 +20492,80 @@
     {
       "name": "a63-menu-item-margin-inline",
       "cssVar": "--a63-menu-item-margin-inline",
-      "type": "dimension",
-      "value": "-0.25rem",
+      "type": "string",
+      "value": "calc(-1 * min(0.25rem, var(--a63-menu-popup-padding)))",
       "sourceFile": "packages/styles/src/themes/aqua.css",
       "source": "packages/design/tokens/themes/aqua/theme.resolver.json#/sets/01-data-a63-theme-aqua",
       "layer": "theme",
       "lifecycle": "preview",
       "tier": "internal",
+      "aliases": ["--a63-menu-popup-padding"],
       "scope": "[data-a63-theme='aqua']"
     },
     {
       "name": "a63-menu-item-margin-inline",
       "cssVar": "--a63-menu-item-margin-inline",
-      "type": "dimension",
-      "value": "-0.125rem",
+      "type": "string",
+      "value": "calc(-1 * min(0.25rem, var(--a63-menu-popup-padding)))",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "source": "packages/design/tokens/themes/aqua/theme.resolver.json#/sets/04-data-a63-theme-aqua-radius-scope",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-menu-popup-padding"],
+      "scope": "[data-a63-theme='aqua'] [data-a63-radius]:not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-radius]:not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )"
+    },
+    {
+      "name": "a63-menu-item-margin-inline",
+      "cssVar": "--a63-menu-item-margin-inline",
+      "type": "string",
+      "value": "calc(-1 * min(0.125rem, var(--a63-menu-popup-padding)))",
       "sourceFile": "packages/styles/src/themes/retro.css",
       "source": "packages/design/tokens/themes/retro/theme.resolver.json#/sets/01-data-a63-theme-retro",
       "layer": "theme",
       "lifecycle": "preview",
       "tier": "internal",
+      "aliases": ["--a63-menu-popup-padding"],
       "scope": "[data-a63-theme='retro']"
     },
     {
       "name": "a63-menu-item-margin-inline",
       "cssVar": "--a63-menu-item-margin-inline",
-      "type": "dimension",
-      "value": "-0.25rem",
+      "type": "string",
+      "value": "calc(-1 * min(0.125rem, var(--a63-menu-popup-padding)))",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "source": "packages/design/tokens/themes/retro/theme.resolver.json#/sets/04-data-a63-theme-retro-radius-scope",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-menu-popup-padding"],
+      "scope": "[data-a63-theme='retro'] [data-a63-radius]:not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * ), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) [data-a63-theme='retro'] [data-a63-radius]:not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * )"
+    },
+    {
+      "name": "a63-menu-item-margin-inline",
+      "cssVar": "--a63-menu-item-margin-inline",
+      "type": "string",
+      "value": "calc(-1 * min(0.25rem, var(--a63-menu-popup-padding)))",
       "sourceFile": "packages/styles/src/themes/terminal.css",
       "source": "packages/design/tokens/themes/terminal/theme.resolver.json#/sets/01-data-a63-theme-terminal",
       "layer": "theme",
       "lifecycle": "preview",
       "tier": "internal",
+      "aliases": ["--a63-menu-popup-padding"],
       "scope": "[data-a63-theme='terminal']"
+    },
+    {
+      "name": "a63-menu-item-margin-inline",
+      "cssVar": "--a63-menu-item-margin-inline",
+      "type": "string",
+      "value": "calc(-1 * min(0.25rem, var(--a63-menu-popup-padding)))",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "source": "packages/design/tokens/themes/terminal/theme.resolver.json#/sets/04-data-a63-theme-terminal-radius-scope",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-menu-popup-padding"],
+      "scope": "[data-a63-theme='terminal'] [data-a63-radius]:not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * ), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) [data-a63-theme='terminal'] [data-a63-radius]:not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * )"
     },
     {
       "name": "a63-menu-item-margin-inline",
@@ -24463,8 +24509,8 @@
       "sourceFile": "packages/styles/src/themes/retro.css",
       "source": "packages/design/tokens/themes/retro/theme.resolver.json#/sets/01-data-a63-theme-retro",
       "layer": "theme",
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "scope": "[data-a63-theme='retro']"
     },
     {
@@ -24475,8 +24521,8 @@
       "sourceFile": "packages/styles/src/themes/terminal.css",
       "source": "packages/design/tokens/themes/terminal/theme.resolver.json#/sets/01-data-a63-theme-terminal",
       "layer": "theme",
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "scope": "[data-a63-theme='terminal']"
     },
     {
@@ -24487,8 +24533,8 @@
       "sourceFile": "packages/styles/src/tokens/theme-scope.css",
       "source": "packages/design/tokens/theme-scope.resolver.json#/sets/theme-scope",
       "layer": "semantic",
-      "lifecycle": "preview",
-      "tier": "internal",
+      "lifecycle": "stable",
+      "tier": "public",
       "scope": ":where([data-a63-theme])"
     },
     {

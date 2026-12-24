@@ -3445,7 +3445,7 @@
       "tier": "internal"
     },
     "--a63-radius-default": {
-      "tier": "internal"
+      "tier": "public"
     },
     "--a63-rating-on-background": {
       "tier": "internal"

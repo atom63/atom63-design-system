@@ -37,10 +37,35 @@ and Terminal had not. YZ asked for a self-check of those two before reviewing th
 - A theme that fixes a fill a state used to change (the command field on focus) must move that state to another
   property, and a theme with no border needs its own danger line wherever a part shares edges (InputOTP).
 
+- `calc(var(--radius) - 2px)` goes negative once a theme is square. CSS clamps it; the golden cells and Figma do not,
+  so `recipe-values.mjs` clamps a negative corner itself.
+- A migration must not read a stored value as a choice while the app still ships the old default. The controller
+  writes its version only once the app's `defaultState.radius` is `theme`.
+- A generated contract types a default by the plural of its axis; irregular plurals (radius, radii) need the generator
+  to know them, or the type widens to `string`.
+
+## Follow-up: square by default
+
+- The radius axis got `theme`, the new default, like the font axis: Retro and Terminal set `--a63-radius-default: 0`,
+  and a radius the reader picks wins. The project coordinator took this reversible choice on the thread's
+  recommendation; YZ has not answered it.
+- Retro: yellow stars with a black outline; the outlined Item, chat attachment and approval card are etched like a
+  Windows group box. In the reference those are frames around content, not raised blocks, so they get no bevel.
+
+### For the apps, with the next beta
+
+- `atom63-vite`, `apps/atom63.io/src/stores/personalization-store.ts`: default `radiusScale: 'theme'`, persist version
+  4 to 5, a stored `'default'` becomes `'theme'`, as the font migration does.
+- `atom63-vite`, `apps/os63/src/stores/personalization-store.ts`: add `theme` to `RADIUS_SCALES`, make it the default,
+  version 6 to 7 with the same migration, and drop the `none` that its Retro and Terminal defaults force.
+- `atom63-vite` Storybook: `THEME_RADIUS_SCALE` in `widget-story-helpers.tsx` can go; the preview's radius default
+  becomes `theme`.
+- `atom63-tools`, `src/hooks/usePersonalization.ts`: `radius: 'theme'`. The controller then migrates stored settings.
+- `atom63-learn` is paused; its store (`learn-appearance-menu.tsx`) needs the same when it resumes.
+- An app that skips this keeps today's corners. Nothing breaks.
+
 ## Open
 
-- Both themes are square only at radius `none`. At the default radius an app gets rounded controls. Whether these
-  two themes should default to square is YZ's call.
 - YZ's review of both looks, and the beta that carries them.
-- Not checked: Tahoma as Windows draws it. Weakest points: rating stars turn brown in Retro light, and Item, the
-  chat attachment and the approval card keep one flat line in Retro where Windows would bevel them.
+- Not checked: Tahoma as Windows draws it. Weakest point: in Retro dark the dark half of the etched line nearly
+  disappears into the ground.

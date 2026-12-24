@@ -238,7 +238,8 @@
       var(--retro-bevel-outer-dark) var(--retro-bevel-outer-light);
     --a63-widget-background-color: var(--a63-surface-overlay);
     --a63-frame-border-width: 0px;
-    --a63-menu-item-margin-inline: -0.125rem;
+    /* Never past the popup’s padding, so a square menu, which has none, keeps its rows inside. */
+    --a63-menu-item-margin-inline: calc(-1 * min(0.125rem, var(--a63-menu-popup-padding)));
     --a63-menu-item-edge-inset: 0.125rem;
     /* The solid row is mark enough for the keyboard too. */
     --a63-menu-focus-ring-width: 0px;
@@ -1362,5 +1363,7 @@
     --a63-action-control-round-radius: var(--a63-control-radius);
     /* Again on a nested radius scope, so it follows the radius chosen there. */
     --a63-segment-pill-radius: var(--a63-control-radius);
+    /* Again on a nested radius scope, whose menus may be square. */
+    --a63-menu-item-margin-inline: calc(-1 * min(0.125rem, var(--a63-menu-popup-padding)));
   }
 }

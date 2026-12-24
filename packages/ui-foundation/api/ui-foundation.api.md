@@ -455,7 +455,7 @@ export interface AppearancePanelContract {
     // (undocumented)
     defaultFont: AppearancePanelFont;
     // (undocumented)
-    defaultRadius: string;
+    defaultRadius: AppearancePanelRadii;
     // (undocumented)
     defaultTypeScale: AppearancePanelTypeScale;
     // (undocumented)
@@ -474,7 +474,7 @@ export interface AppearancePanelContract {
 export const appearancePanelContract: {
     defaultFont: "theme";
     defaultTypeScale: "normal";
-    defaultRadius: string;
+    defaultRadius: "theme";
     fonts: readonly ["theme", "sans", "serif", "mono", "pixel"];
     typeScales: readonly ["compact", "normal", "comfortable", "large"];
     radii: readonly ["theme", "none", "subtle", "default", "round"];
@@ -8784,7 +8784,7 @@ export const themeRegistry: readonly [{
         readonly tokens: 10;
     }, {
         readonly lever: "corner";
-        readonly note: "Follows the radius axis, pills and round buttons included: square at none.";
+        readonly note: "Square by default, pills and round buttons included; a corner the user picks on the radius axis wins.";
         readonly tokens: 12;
     }, {
         readonly lever: "focus";
@@ -8828,7 +8828,7 @@ export const themeRegistry: readonly [{
         readonly tokens: 3;
     }, {
         readonly lever: "corner";
-        readonly note: "Follows the radius axis, pills and round buttons included: square at none.";
+        readonly note: "Square by default, pills and round buttons included; a corner the user picks on the radius axis wins.";
         readonly tokens: 12;
     }];
 }];

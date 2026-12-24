@@ -1735,11 +1735,25 @@
                 "margin": {
                   "inline": {
                     "$type": "dimension",
-                    "$value": {
-                      "value": -0.25,
-                      "unit": "rem"
-                    },
-                    "$description": "The highlight runs edge to edge."
+                    "$value": { "value": -0.25, "unit": "rem" },
+                    "$description": "The highlight runs edge to edge. Never past the popup’s padding, so a square menu, which has none, keeps its rows inside.",
+                    "$extensions": {
+                      "io.atom63.derive": {
+                        "calc": {
+                          "op": "*",
+                          "args": [
+                            -1,
+                            {
+                              "fn": "min",
+                              "args": [
+                                { "dim": [0.25, "rem"] },
+                                { "ref": "a63.menu.popup.padding" }
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    }
                   }
                 },
                 "edge-inset": {
@@ -10889,6 +10903,32 @@
               }
             },
             "menu": {
+              "item": {
+                "margin": {
+                  "inline": {
+                    "$type": "dimension",
+                    "$value": { "value": -0.25, "unit": "rem" },
+                    "$description": "Again on a nested radius scope, whose menus may be square.",
+                    "$extensions": {
+                      "io.atom63.derive": {
+                        "calc": {
+                          "op": "*",
+                          "args": [
+                            -1,
+                            {
+                              "fn": "min",
+                              "args": [
+                                { "dim": [0.25, "rem"] },
+                                { "ref": "a63.menu.popup.padding" }
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              },
               "popup": {
                 "radius": {
                   "$type": "dimension",
