@@ -15,9 +15,13 @@
           "dim": [0.625, "rem"]
         },
         "scrollbar-size": {
-          "dim": [0.5, "rem"]
+          "var": "--a63-scrollbar-size",
+          "fallback": {
+            "dim": [0.5, "rem"]
+          }
         }
-      }
+      },
+      "properties": {}
     },
     {
       "description": "A scrollbar: 2px in from the edge, on a clear track, hidden at rest.",
@@ -25,13 +29,32 @@
       "when": {},
       "properties": {
         "margin": {
-          "dim": [0.125, "rem"]
+          "var": "--a63-scrollbar-margin",
+          "fallback": {
+            "dim": [0.125, "rem"]
+          }
         },
         "background-color": {
-          "keyword": "transparent"
+          "var": "--a63-scrollbar-track-background",
+          "fallback": {
+            "keyword": "transparent"
+          }
         },
-        "opacity": 0
-      }
+        "opacity": 0,
+        "box-shadow": {
+          "var": "--a63-scrollbar-track-shadow",
+          "fallback": {
+            "shadow": {
+              "x": 0,
+              "y": 0,
+              "color": {
+                "hex": "#0000"
+              }
+            }
+          }
+        }
+      },
+      "slots": {}
     },
     {
       "description": "The thumb: a pill in the control border colour.",
@@ -45,9 +68,25 @@
           }
         },
         "background-color": {
-          "var": "--a63-border-control"
+          "var": "--a63-scrollbar-thumb-background",
+          "fallback": {
+            "var": "--a63-border-control"
+          }
+        },
+        "box-shadow": {
+          "var": "--a63-scrollbar-thumb-shadow",
+          "fallback": {
+            "shadow": {
+              "x": 0,
+              "y": 0,
+              "color": {
+                "hex": "#0000"
+              }
+            }
+          }
         }
-      }
+      },
+      "slots": {}
     },
     {
       "description": "The corner where two scrollbars meet: clear.",

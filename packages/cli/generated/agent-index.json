@@ -14198,7 +14198,7 @@
   {
    "area": "docs",
    "label": "Theme axes",
-   "markdown": "# Themes\n\nAtom63 themes are CSS skins over one semantic system. They change material character without changing component anatomy, behavior, or product structure.\n\n## The ownership boundary\n\nI keep the layers separate so a skin can be expressive without becoming a second design system.\n\n| Layer | Owns | Does not own |\n|-------|------|--------------|\n| Foundation | Shared palette, space, radius, type, blur, shadow, and motion dictionaries. | Aqua gel, Retro bevels, or Terminal phosphor recipes. |\n| Semantics | Roles such as `--a63-surface-panel`, `--a63-text-secondary`, and `--a63-action-primary`. | Component anatomy or skin-specific stacks. |\n| Contracts | Reusable family seams such as `--a63-control-shadow`, `--a63-field-shadow`, and `--a63-overlay-gloss`. | A new value dictionary for each component. |\n| Themes | Contract assignments and skin-private material under `[data-a63-theme]`. Aqua and Terminal also make deliberate, mode-specific semantic paint overrides. | Slots, DOM, variants, accessibility, OS geometry, or app policy. |\n| Recipes | Component structure, states, variants, and local CSS-variable mapping. | Per-theme branches. |\n\nThe canonical ownership rules live in `docs/design-system/authoring-surfaces.md`. When a theme needs a stop that another theme, a contract default, or an adapter also needs, that stop graduates into foundation.\n\n## How the skin reaches UI\n\n```mermaid\nflowchart TD\n  foundation[\"Foundation dictionaries\"]\n  semantics[\"Semantic roles\"]\n  contracts[\"Family contracts\"]\n  themes[\"Theme assignments\"]\n  recipes[\"Component recipes\"]\n  output[\"Rendered UI\"]\n\n  foundation --> semantics\n  foundation --> contracts\n  semantics --> contracts\n  themes --> contracts\n  themes -. \"intentional paint overrides\" .-> semantics\n  contracts --> recipes\n  semantics --> recipes\n  recipes --> output\n```\n\nThe contracts are deliberately broader than a component name. A skin can make raised controls glossy through `--a63-control-*`, or floating surfaces textured through `--a63-overlay-*`, without selecting every Button, Menu, or Dialog recipe.\n\n## Shipped skins\n\nEach theme is a set of levers turned: its paint, edges, depth, material, corners, type and focus. Its signature is the one or two levers that make it recognisable. The list below comes from each theme's `theme.json` in `packages/design/tokens/themes`, and `pnpm generate:design` fails when a theme sets a token under a lever its signature does not describe.\n\n### Modern (`modern`)\n\nThe default theme, on shadcn/ui's default look: a white page, neutral greys, hairline edges and flat controls.\n\n- **Paint** (signature): White page and panels with near-black ink, one muted grey and a bright red; dark panels sit one step above the page. 27 tokens.\n- **Edges** (signature): One light hairline draws each surface; the segmented track has none. 10 tokens.\n- **Depth**: Controls, fields and cards are flat; only floating surfaces cast a short, soft drop. 12 tokens.\n- **Material**: Segments carry no gloss, and widget rims are drawn in the subtle border colour. 3 tokens.\n- **Focus**: A soft 3px halo in the brand colour at half strength; a highlighted menu row is its fill alone. Solid under prefers-contrast: more. 2 tokens.\n\n### Aqua (`aqua`)\n\nEarly Mac OS X gel: glossy pale controls, blue for what is chosen, and flat pinstriped panes.\n\n- **Material** (signature): Pressable controls are gel: light at the top, pooled along the bottom, over a pale fill. Panes are flat and pinstriped; overlays keep a striped glass. 31 tokens.\n- **Depth** (signature): A gel edge in each control’s own colour over a short soft drop; a pane has a hairline and the same drop, and overlays keep the deep one. 24 tokens.\n- **Paint**: Its own page and panel greys per mode, grey-white gel bars with the front tab in the brand’s gel, and pale flat badges. 50 tokens.\n- **Edges**: Surfaces drop their border and keep the gel shadow alone. 14 tokens.\n- **Corners**: Pill Buttons, controls at the medium radius, nearly square panes, and segments that fill their bar edge to edge. 4 tokens.\n- **Focus**: A wide 4px focus halo. 1 token.\n- **Type**: Button labels cast a soft shadow into the gel, and weather text carries a soft dark shadow to hold its contrast over the gradient. 2 tokens.\n\n### Retro (`retro`)\n\nEarly-web bevel: thick beveled edges, hard offset shadows and square corners.\n\n- **Edges** (signature): A 2px outset bevel on surfaces, overlays and widget rims, its signature edge, and 2px control borders. 10 tokens.\n- **Depth** (signature): Hard offset shadows under controls, fields and dragged windows. 16 tokens.\n- **Paint**: Segmented controls on the panel fill with a muted selected segment, and weather on the brand colour. 12 tokens.\n- **Material**: No gloss anywhere: every fill is flat. 7 tokens.\n- **Corners**: Boxy controls, at the small radius. 3 tokens.\n- **Focus**: A 2px focus ring. 1 token.\n- **Type**: Weather text carries a hard offset shadow. 1 token.\n\n### Terminal (`terminal`)\n\nPhosphor CRT: a brand-tinted glow, scanline texture and its own light and dark palette.\n\n- **Paint** (signature): Text and fills take the brand colour on its own dark or light page, like phosphor on a screen. 24 tokens.\n- **Depth** (signature): Shadows become a brand-coloured glow around controls, fields, overlays and widgets. 11 tokens.\n- **Edges**: Borders, outlines and the segmented track take the brand colour. 7 tokens.\n- **Material**: A scanline texture on surfaces and overlays, and no gloss. 11 tokens.\n- **Type**: Controls are set in the mono face, their text glowing in the brand colour. 3 tokens.\n- **Focus**: The focus ring takes the brand colour. 1 token.\n- **Corners**: Squarer controls, at the small radius. 3 tokens.\n\n`modern` is not the absence of a theme. Its material values live under `[data-a63-theme='modern']`, so runtimes stamp it explicitly.\n\n## Contract seams themes use\n\nThe current skins primarily assign:\n\n- control material: `--a63-control-shadow`, `--a63-control-shadow-active`, `--a63-control-gloss`, `--a63-control-highlight`\n- buttons alone: the `--a63-action-control-*` hooks, which follow the `--a63-control-*` tokens until a theme sets them\n- badges alone: the `--a63-badge-*` hooks (fill, label and shadow), which follow the neutral, primary and destructive actions and the marker shadow until a theme sets them\n- Tabs, ToggleGroup pills and Switch alone: the `--a63-tabs-*`, `--a63-segment-pill-*` and `--a63-switch-{on,off,thumb}-*` hooks, and `--a63-segment-inset`, the gap between a segment track and its selected cell\n- fields and tracks: `--a63-field-shadow`, `--a63-track-shadow`, with Terminal also assigning `--a63-field-background`\n- surfaces and overlays: `--a63-surface-*` and `--a63-overlay-*` material handles for shadow, gloss, backdrop, border, and texture\n- dense selection families: `--a63-segment-*`, `--a63-choice-*`, and `--a63-marker-*`\nThese are contract handles, not a promise that every handle is assigned by every skin. Recipe-local variables such as `--button-background` remain implementation details.\n\n## What themes are not\n\nMode, brand, neutral surface, surface tint, radius, type scale, font, density, design language, input, OS, and icon presentation remain independent axes. A product may group them in one Appearance panel, but that UI grouping does not transfer ownership to the theme.\n\nOld `[data-ui-theme]` and broad `--theme-*` component variables are archived migration residue. The live selector is `[data-a63-theme='<id>']`; slide themes use a separate `--theme-slide-*` contract.\n\nContinue to [Theme system](/docs/theme-system) for selector rules, load order, runtime stamping, and the authoring workflow.",
+   "markdown": "# Themes\n\nAtom63 themes are CSS skins over one semantic system. They change material character without changing component anatomy, behavior, or product structure.\n\n## The ownership boundary\n\nI keep the layers separate so a skin can be expressive without becoming a second design system.\n\n| Layer | Owns | Does not own |\n|-------|------|--------------|\n| Foundation | Shared palette, space, radius, type, blur, shadow, and motion dictionaries. | Aqua gel, Retro bevels, or Terminal phosphor recipes. |\n| Semantics | Roles such as `--a63-surface-panel`, `--a63-text-secondary`, and `--a63-action-primary`. | Component anatomy or skin-specific stacks. |\n| Contracts | Reusable family seams such as `--a63-control-shadow`, `--a63-field-shadow`, and `--a63-overlay-gloss`. | A new value dictionary for each component. |\n| Themes | Contract assignments and skin-private material under `[data-a63-theme]`. Aqua and Terminal also make deliberate, mode-specific semantic paint overrides. | Slots, DOM, variants, accessibility, OS geometry, or app policy. |\n| Recipes | Component structure, states, variants, and local CSS-variable mapping. | Per-theme branches. |\n\nThe canonical ownership rules live in `docs/design-system/authoring-surfaces.md`. When a theme needs a stop that another theme, a contract default, or an adapter also needs, that stop graduates into foundation.\n\n## How the skin reaches UI\n\n```mermaid\nflowchart TD\n  foundation[\"Foundation dictionaries\"]\n  semantics[\"Semantic roles\"]\n  contracts[\"Family contracts\"]\n  themes[\"Theme assignments\"]\n  recipes[\"Component recipes\"]\n  output[\"Rendered UI\"]\n\n  foundation --> semantics\n  foundation --> contracts\n  semantics --> contracts\n  themes --> contracts\n  themes -. \"intentional paint overrides\" .-> semantics\n  contracts --> recipes\n  semantics --> recipes\n  recipes --> output\n```\n\nThe contracts are deliberately broader than a component name. A skin can make raised controls glossy through `--a63-control-*`, or floating surfaces textured through `--a63-overlay-*`, without selecting every Button, Menu, or Dialog recipe.\n\n## Shipped skins\n\nEach theme is a set of levers turned: its paint, edges, depth, material, corners, type and focus. Its signature is the one or two levers that make it recognisable. The list below comes from each theme's `theme.json` in `packages/design/tokens/themes`, and `pnpm generate:design` fails when a theme sets a token under a lever its signature does not describe.\n\n### Modern (`modern`)\n\nThe default theme, on shadcn/ui's default look: a white page, neutral greys, hairline edges and flat controls.\n\n- **Paint** (signature): White page and panels with near-black ink, one muted grey and a bright red; dark panels sit one step above the page. 27 tokens.\n- **Edges** (signature): One light hairline draws each surface; the segmented track has none. 10 tokens.\n- **Depth**: Controls, fields and cards are flat; only floating surfaces cast a short, soft drop. 12 tokens.\n- **Material**: Segments carry no gloss, and widget rims are drawn in the subtle border colour. 3 tokens.\n- **Focus**: A soft 3px halo in the brand colour at half strength; a highlighted menu row is its fill alone. Solid under prefers-contrast: more. 2 tokens.\n\n### Aqua (`aqua`)\n\nEarly Mac OS X gel: glossy pale controls, blue for what is chosen, and flat pinstriped panes.\n\n- **Material** (signature): Pressable controls are gel: light at the top, pooled along the bottom, over a pale fill. Panes are flat and pinstriped; overlays keep a striped glass. 41 tokens.\n- **Depth** (signature): A gel edge in each control’s own colour over a short soft drop; a pane has a hairline and the same drop, and overlays keep the deep one. 34 tokens.\n- **Paint**: Its own page and panel greys per mode, grey-white gel bars with the front tab in the brand’s gel, and pale flat badges. 72 tokens.\n- **Edges**: Surfaces drop their border and keep the gel shadow alone. 18 tokens.\n- **Corners**: Pill Buttons, controls at the medium radius, nearly square panes, and segments that fill their bar edge to edge. 7 tokens.\n- **Focus**: A wide 4px focus halo. 1 token.\n- **Type**: Button labels cast a soft shadow into the gel, and weather text carries a soft dark shadow to hold its contrast over the gradient. 2 tokens.\n\n### Retro (`retro`)\n\nEarly-web bevel: thick beveled edges, hard offset shadows and square corners.\n\n- **Edges** (signature): A 2px outset bevel on surfaces, overlays and widget rims, its signature edge, and 2px control borders. 10 tokens.\n- **Depth** (signature): Hard offset shadows under controls, fields and dragged windows. 16 tokens.\n- **Paint**: Segmented controls on the panel fill with a muted selected segment, and weather on the brand colour. 12 tokens.\n- **Material**: No gloss anywhere: every fill is flat. 7 tokens.\n- **Corners**: Boxy controls, at the small radius. 3 tokens.\n- **Focus**: A 2px focus ring. 1 token.\n- **Type**: Weather text carries a hard offset shadow. 1 token.\n\n### Terminal (`terminal`)\n\nPhosphor CRT: a brand-tinted glow, scanline texture and its own light and dark palette.\n\n- **Paint** (signature): Text and fills take the brand colour on its own dark or light page, like phosphor on a screen. 24 tokens.\n- **Depth** (signature): Shadows become a brand-coloured glow around controls, fields, overlays and widgets. 11 tokens.\n- **Edges**: Borders, outlines and the segmented track take the brand colour. 7 tokens.\n- **Material**: A scanline texture on surfaces and overlays, and no gloss. 11 tokens.\n- **Type**: Controls are set in the mono face, their text glowing in the brand colour. 3 tokens.\n- **Focus**: The focus ring takes the brand colour. 1 token.\n- **Corners**: Squarer controls, at the small radius. 3 tokens.\n\n`modern` is not the absence of a theme. Its material values live under `[data-a63-theme='modern']`, so runtimes stamp it explicitly.\n\n## Contract seams themes use\n\nThe current skins primarily assign:\n\n- control material: `--a63-control-shadow`, `--a63-control-shadow-active`, `--a63-control-gloss`, `--a63-control-highlight`\n- buttons alone: the `--a63-action-control-*` hooks, which follow the `--a63-control-*` tokens until a theme sets them\n- badges alone: the `--a63-badge-*` hooks (fill, label and shadow), which follow the neutral, primary and destructive actions and the marker shadow until a theme sets them\n- Tabs, ToggleGroup pills and Switch alone: the `--a63-tabs-*`, `--a63-segment-pill-*` and `--a63-switch-{on,off,thumb}-*` hooks, and `--a63-segment-inset`, the gap between a segment track and its selected cell\n- form controls alone: the `--a63-choice-*` (Checkbox and Radio), `--a63-select-*`, `--a63-slider-*` and `--a63-progress-*` hooks, and `--a63-scrollbar-*` for the bars ScrollArea draws\n- fields and tracks: `--a63-field-shadow`, `--a63-track-shadow`, with Terminal also assigning `--a63-field-background`\n- surfaces and overlays: `--a63-surface-*` and `--a63-overlay-*` material handles for shadow, gloss, backdrop, border, and texture\n- dense selection families: `--a63-segment-*`, `--a63-choice-*`, and `--a63-marker-*`\nThese are contract handles, not a promise that every handle is assigned by every skin. Recipe-local variables such as `--button-background` remain implementation details.\n\n## What themes are not\n\nMode, brand, neutral surface, surface tint, radius, type scale, font, density, design language, input, OS, and icon presentation remain independent axes. A product may group them in one Appearance panel, but that UI grouping does not transfer ownership to the theme.\n\nOld `[data-ui-theme]` and broad `--theme-*` component variables are archived migration residue. The live selector is `[data-a63-theme='<id>']`; slide themes use a separate `--theme-slide-*` contract.\n\nContinue to [Theme system](/docs/theme-system) for selector rules, load order, runtime stamping, and the authoring workflow.",
    "route": "/docs/theming",
    "slug": "theme-overview"
   },
@@ -19600,6 +19600,23 @@
    ]
   },
   {
+   "cssVar": "--a63-choice-dot-size",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "0.375rem"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
    "cssVar": "--a63-choice-feedback-duration",
    "layer": "contract",
    "tier": "internal",
@@ -19659,7 +19676,7 @@
     },
     {
      "scope": "[data-a63-theme='aqua']",
-     "value": "linear-gradient( to bottom, color-mix(in oklch, white 34%, transparent), transparent 58% )"
+     "value": "var(--a63-segment-primary-gloss)"
     },
     {
      "scope": "[data-a63-theme='retro']",
@@ -19672,6 +19689,161 @@
     {
      "scope": ":where([data-a63-theme])",
      "value": "none"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-choice-off-background",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
+     "value": "var(--a63-if-light, var(--surface-light-3)) var(--a63-if-dark, var(--surface-dark-7))"
+    },
+    {
+     "scope": "[data-a63-theme='aqua']:is(:root, .light, [data-a63-mode='light'])",
+     "value": "var(--surface-light-3)"
+    },
+    {
+     "scope": "[data-a63-theme='aqua']:is(.dark, [data-a63-mode='dark'])",
+     "value": "var(--surface-dark-7)"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-choice-off-border",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
+     "value": "var(--a63-if-light, var(--a63-segment-track-border)) var(--a63-if-dark, var(--a63-border-input))"
+    },
+    {
+     "scope": "[data-a63-theme='aqua']:is(:root, .light, [data-a63-mode='light'])",
+     "value": "var(--a63-segment-track-border)"
+    },
+    {
+     "scope": "[data-a63-theme='aqua']:is(.dark, [data-a63-mode='dark'])",
+     "value": "var(--a63-border-input)"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-choice-off-gloss",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "string",
+   "values": [
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "var(--a63-action-control-group-gloss)"
+    },
+    {
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
+     "value": "var(--a63-action-control-group-gloss)"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-choice-on-background",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "var(--a63-action-primary-background)"
+    },
+    {
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
+     "value": "var(--a63-action-primary-background)"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-choice-on-border",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "var(--a63-tabs-attached-selected-border)"
+    },
+    {
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
+     "value": "var(--a63-tabs-attached-selected-border)"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-choice-on-label",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "string",
+   "values": [
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "var(--a63-action-primary-label)"
+    },
+    {
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
+     "value": "var(--a63-action-primary-label)"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-choice-on-shadow",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "shadow",
+   "values": [
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "inset 0 0 0 1px var(--a63-tabs-attached-selected-border), inset 0 2px 2px color-mix(in oklab, var(--a63-brand-700) 60%, transparent)"
+    },
+    {
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
+     "value": "inset 0 0 0 1px var(--a63-tabs-attached-selected-border), inset 0 2px 2px color-mix(in oklab, var(--a63-brand-700) 60%, transparent)"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
     }
    ]
   },
@@ -21469,6 +21641,27 @@
     {
      "scope": "[data-a63-theme='modern']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='modern'] :is(.dark, [data-a63-mode='dark']):not( [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']), [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']) * ), [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']) [data-a63-theme='modern'] :is(.dark, [data-a63-mode='dark']):not( [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']) [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']), [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']) [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']) * )",
      "value": "0 0 0 3px color-mix(in oklab, var(--a63-text-danger) 40%, transparent)"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-field-radius",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "radius",
+   "values": [
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "var(--radius-xs)"
+    },
+    {
+     "scope": "[data-a63-theme='aqua'] [data-a63-radius]:not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-radius]:not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
+     "value": "var(--radius-xs)"
     },
     {
      "scope": ":where([data-a63-theme])",
@@ -24246,6 +24439,280 @@
    ]
   },
   {
+   "cssVar": "--a63-progress-band-from",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "-6rem"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-progress-band-gloss",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "string",
+   "values": [
+    {
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
+     "value": "var( --a63-if-light, linear-gradient( to bottom, color-mix(in oklch, white 60%, transparent), color-mix(in oklch, white 28%, transparent) 42%, transparent 48%, color-mix(in oklch, white 40%, transparent) ), repeating-linear-gradient( 45deg, transparent 0rem, transparent 0.7071rem, color-mix(in oklch, white 92%, transparent) 0.7071rem, color-mix(in oklch, white 92%, transparent) 1.4142rem ) ) var( --a63-if-dark, linear-gradient( to bottom, color-mix(in oklch, white 60%, transparent), color-mix(in oklch, white 28%, transparent) 42%, transparent 48%, color-mix(in oklch, white 40%, transparent) ), repeating-linear-gradient( 45deg, transparent 0rem, transparent 0.7071rem, color-mix(in oklch, black 55%, transparent) 0.7071rem, color-mix(in oklch, black 55%, transparent) 1.4142rem ) )"
+    },
+    {
+     "scope": "[data-a63-theme='aqua']:is(:root, .light, [data-a63-mode='light'])",
+     "value": "linear-gradient( to bottom, color-mix(in oklch, white 60%, transparent), color-mix(in oklch, white 28%, transparent) 42%, transparent 48%, color-mix(in oklch, white 40%, transparent) ), repeating-linear-gradient( 45deg, transparent 0rem, transparent 0.7071rem, color-mix(in oklch, white 92%, transparent) 0.7071rem, color-mix(in oklch, white 92%, transparent) 1.4142rem )"
+    },
+    {
+     "scope": "[data-a63-theme='aqua']:is(.dark, [data-a63-mode='dark'])",
+     "value": "linear-gradient( to bottom, color-mix(in oklch, white 60%, transparent), color-mix(in oklch, white 28%, transparent) 42%, transparent 48%, color-mix(in oklch, white 40%, transparent) ), repeating-linear-gradient( 45deg, transparent 0rem, transparent 0.7071rem, color-mix(in oklch, black 55%, transparent) 0.7071rem, color-mix(in oklch, black 55%, transparent) 1.4142rem )"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-progress-band-to",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "0px"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-progress-band-width",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "calc(100% + 6rem)"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-progress-fill-background",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "color-mix( in oklab, var(--a63-action-primary-background) 82%, var(--a63-brand-700) )"
+    },
+    {
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
+     "value": "color-mix( in oklab, var(--a63-action-primary-background) 82%, var(--a63-brand-700) )"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-progress-fill-gloss",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "string",
+   "values": [
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "var(--a63-segment-primary-gloss)"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-progress-fill-shadow",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "shadow",
+   "values": [
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "inset 0 1px 1px var(--a63-tabs-attached-selected-border), 1px 0 0 var(--a63-tabs-attached-selected-border)"
+    },
+    {
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
+     "value": "inset 0 1px 1px var(--a63-tabs-attached-selected-border), 1px 0 0 var(--a63-tabs-attached-selected-border)"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-progress-neutral-fill-background",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
+     "value": "var( --a63-if-light, color-mix(in oklab, var(--surface-light-7) 66%, black) ) var(--a63-if-dark, var(--surface-light-8))"
+    },
+    {
+     "scope": "[data-a63-theme='aqua']:is(:root, .light, [data-a63-mode='light'])",
+     "value": "color-mix(in oklab, var(--surface-light-7) 66%, black)"
+    },
+    {
+     "scope": "[data-a63-theme='aqua']:is(.dark, [data-a63-mode='dark'])",
+     "value": "var(--surface-light-8)"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-progress-neutral-fill-shadow",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "shadow",
+   "values": [
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "inset 0 1px 1px color-mix(in oklch, black 40%, transparent), 1px 0 0 color-mix(in oklch, black 60%, transparent)"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-progress-track-background",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
+     "value": "var(--a63-if-light, var(--surface-light-6)) var(--a63-if-dark, var(--surface-dark-5))"
+    },
+    {
+     "scope": "[data-a63-theme='aqua']:is(:root, .light, [data-a63-mode='light'])",
+     "value": "var(--surface-light-6)"
+    },
+    {
+     "scope": "[data-a63-theme='aqua']:is(.dark, [data-a63-mode='dark'])",
+     "value": "var(--surface-dark-5)"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-progress-track-gloss",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "string",
+   "values": [
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "linear-gradient( to bottom, color-mix(in oklch, black 18%, transparent), transparent 50% )"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-progress-track-height",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "0.75rem"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-progress-track-radius",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "radius",
+   "values": [
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "0px"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-progress-track-shadow",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "shadow",
+   "values": [
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "0 0 0 1px var(--a63-segment-track-border), 0 1px 2px 1px color-mix(in oklch, black 18%, transparent)"
+    },
+    {
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
+     "value": "0 0 0 1px var(--a63-segment-track-border), 0 1px 2px 1px color-mix(in oklch, black 18%, transparent)"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
    "cssVar": "--a63-radius-control",
    "layer": "semantic",
    "tier": "internal",
@@ -24504,6 +24971,158 @@
     {
      "scope": ":where([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode])",
      "value": "blur(var(--blur-xs))"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-scrollbar-margin",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "0px"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-scrollbar-size",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "0.8125rem"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-scrollbar-thumb-background",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "color-mix( in oklab, var(--a63-action-primary-background) 35%, var(--a63-brand-500) )"
+    },
+    {
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
+     "value": "color-mix( in oklab, var(--a63-action-primary-background) 35%, var(--a63-brand-500) )"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-scrollbar-thumb-horizontal-gloss",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "string",
+   "values": [
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "linear-gradient( to bottom, color-mix(in oklch, white 66%, transparent), color-mix(in oklch, white 46%, transparent) 38%, transparent 46%, color-mix(in oklch, white 62%, transparent) 88%, color-mix(in oklch, white 30%, transparent) )"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-scrollbar-thumb-shadow",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "shadow",
+   "values": [
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "inset 0 0 0 1px color-mix(in oklab, var(--a63-tabs-attached-selected-border) 55%, transparent), inset 0 0 2px 1px color-mix(in oklab, var(--a63-brand-700) 55%, transparent)"
+    },
+    {
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
+     "value": "inset 0 0 0 1px color-mix(in oklab, var(--a63-tabs-attached-selected-border) 55%, transparent), inset 0 0 2px 1px color-mix(in oklab, var(--a63-brand-700) 55%, transparent)"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-scrollbar-thumb-vertical-gloss",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "string",
+   "values": [
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "linear-gradient( to right, color-mix(in oklch, white 66%, transparent), color-mix(in oklch, white 46%, transparent) 38%, transparent 46%, color-mix(in oklch, white 62%, transparent) 88%, color-mix(in oklch, white 30%, transparent) )"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-scrollbar-track-background",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
+     "value": "var(--a63-if-light, var(--surface-light-2)) var(--a63-if-dark, var(--surface-dark-5))"
+    },
+    {
+     "scope": "[data-a63-theme='aqua']:is(:root, .light, [data-a63-mode='light'])",
+     "value": "var(--surface-light-2)"
+    },
+    {
+     "scope": "[data-a63-theme='aqua']:is(.dark, [data-a63-mode='dark'])",
+     "value": "var(--surface-dark-5)"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-scrollbar-track-shadow",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "shadow",
+   "values": [
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "inset 0 0 3px color-mix(in oklch, black 38%, transparent)"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
     }
    ]
   },
@@ -25495,6 +26114,191 @@
    ]
   },
   {
+   "cssVar": "--a63-select-background",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "var(--a63-segment-track-background)"
+    },
+    {
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
+     "value": "var(--a63-segment-track-background)"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-select-border",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
+     "value": "var(--a63-if-light, var(--a63-segment-track-border)) var(--a63-if-dark, var(--a63-border-input))"
+    },
+    {
+     "scope": "[data-a63-theme='aqua']:is(:root, .light, [data-a63-mode='light'])",
+     "value": "var(--a63-segment-track-border)"
+    },
+    {
+     "scope": "[data-a63-theme='aqua']:is(.dark, [data-a63-mode='dark'])",
+     "value": "var(--a63-border-input)"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-select-cap-background",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "var(--a63-action-primary-background)"
+    },
+    {
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
+     "value": "var(--a63-action-primary-background)"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-select-cap-gloss",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "string",
+   "values": [
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "var(--a63-segment-primary-gloss)"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-select-cap-label",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "string",
+   "values": [
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "var(--a63-action-primary-label)"
+    },
+    {
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
+     "value": "var(--a63-action-primary-label)"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-select-cap-shadow",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "shadow",
+   "values": [
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "inset 1px 0 0 var(--a63-tabs-attached-selected-border)"
+    },
+    {
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
+     "value": "inset 1px 0 0 var(--a63-tabs-attached-selected-border)"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-select-gloss",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "string",
+   "values": [
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "var(--a63-segment-track-gloss)"
+    },
+    {
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
+     "value": "var(--a63-segment-track-gloss)"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-select-radius",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "radius",
+   "values": [
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "var(--a63-control-radius)"
+    },
+    {
+     "scope": "[data-a63-theme='aqua'] [data-a63-radius]:not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-radius]:not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
+     "value": "var(--a63-control-radius)"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-select-shadow",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "shadow",
+   "values": [
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "0 1px 2px color-mix(in oklch, black 22%, transparent)"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
    "cssVar": "--a63-selected-accent-background",
    "layer": "semantic",
    "tier": "internal",
@@ -25788,6 +26592,195 @@
     {
      "scope": "[data-a63-brand], [data-a63-surface]",
      "value": "var(--a63-if-light, var(--color-white-60)) var(--a63-if-dark, var(--color-white-10))"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-slider-fill-background",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
+     "value": "var( --a63-if-light, color-mix(in oklab, var(--a63-action-primary-background) 35%, var(--a63-brand-700)) ) var( --a63-if-dark, color-mix(in oklab, var(--a63-action-primary-background) 78%, var(--a63-brand-700)) )"
+    },
+    {
+     "scope": "[data-a63-theme='aqua']:is(:root, .light, [data-a63-mode='light'])",
+     "value": "color-mix( in oklab, var(--a63-action-primary-background) 35%, var(--a63-brand-700) )"
+    },
+    {
+     "scope": "[data-a63-theme='aqua']:is(.dark, [data-a63-mode='dark'])",
+     "value": "color-mix( in oklab, var(--a63-action-primary-background) 78%, var(--a63-brand-700) )"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-slider-fill-gloss",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "string",
+   "values": [
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "linear-gradient( to bottom, color-mix(in oklch, black 24%, transparent), transparent 60% )"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-slider-neutral-fill-background",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
+     "value": "var( --a63-if-light, color-mix(in oklab, var(--surface-light-7) 38%, black) ) var(--a63-if-dark, var(--surface-light-7))"
+    },
+    {
+     "scope": "[data-a63-theme='aqua']:is(:root, .light, [data-a63-mode='light'])",
+     "value": "color-mix(in oklab, var(--surface-light-7) 38%, black)"
+    },
+    {
+     "scope": "[data-a63-theme='aqua']:is(.dark, [data-a63-mode='dark'])",
+     "value": "var(--surface-light-7)"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-slider-thumb-background",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "var(--a63-action-primary-background)"
+    },
+    {
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
+     "value": "var(--a63-action-primary-background)"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-slider-thumb-border",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "var(--a63-tabs-attached-selected-border)"
+    },
+    {
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
+     "value": "var(--a63-tabs-attached-selected-border)"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-slider-thumb-gloss",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "string",
+   "values": [
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "radial-gradient( 34% 20% at 50% 22%, color-mix(in oklch, white 95%, transparent), color-mix(in oklch, white 35%, transparent) 80%, transparent ), radial-gradient(60% 40% at 50% 92%, color-mix(in oklch, white 92%, transparent), transparent)"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-slider-thumb-shadow",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "shadow",
+   "values": [
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "inset 0 1px 2px color-mix(in oklab, var(--a63-brand-700) 80%, transparent), 0 1px 2px color-mix(in oklch, black 35%, transparent)"
+    },
+    {
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
+     "value": "inset 0 1px 2px color-mix(in oklab, var(--a63-brand-700) 80%, transparent), 0 1px 2px color-mix(in oklch, black 35%, transparent)"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-slider-track-background",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
+     "value": "var(--a63-if-light, var(--surface-light-7)) var(--a63-if-dark, var(--surface-dark-7))"
+    },
+    {
+     "scope": "[data-a63-theme='aqua']:is(:root, .light, [data-a63-mode='light'])",
+     "value": "var(--surface-light-7)"
+    },
+    {
+     "scope": "[data-a63-theme='aqua']:is(.dark, [data-a63-mode='dark'])",
+     "value": "var(--surface-dark-7)"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-slider-track-shadow",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "shadow",
+   "values": [
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "inset 0 1px 1px color-mix(in oklch, black 40%, transparent)"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
     }
    ]
   },
