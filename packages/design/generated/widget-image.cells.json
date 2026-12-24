@@ -3,7 +3,7 @@
   "looks": ["default/blue/light","default/blue/dark","aqua/blue/light","aqua/blue/dark","modern/blue/light","modern/blue/dark","retro/blue/light","retro/blue/dark","terminal/blue/light","terminal/blue/dark"],
   "tokens": {
     "--a63-space-4": "16px",
-    "--a63-surface-muted": ["oklch(0.9551 0 none)","oklch(0.252 0 none)","oklch(0.9567 0.0145 259.35)","oklch(0.254 0.0207 259.35)","oklch(0.97 0 none)","oklch(0.2685 0 none)","oklch(0.9067 0 none)","oklch(0.3485 0 none)","oklch(0.959 0.0251 218.18)","oklch(0.2326 0.0392 257.28)"],
+    "--a63-surface-muted": ["oklch(0.9551 0 none)","oklch(0.252 0 none)","oklch(0.9567 0.0145 259.35)","oklch(0.254 0.0207 259.35)","oklch(0.97 0 none)","oklch(0.2685 0 none)","oklch(0.9067 0 none)","oklch(0.4017 0 none)","oklch(0.959 0.0251 218.18)","oklch(0.2326 0.0392 257.28)"],
     "--a63-text-secondary": ["oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.5551 0 none)","oklch(0.7101 0 none)","oklch(0.3007 0 none)","oklch(0.8989 0 none)","oklch(0.3023 0.1344 261.44)","oklch(0.8225 0.0974 242.54)"],
     "--typography-sm-font-size": "13px",
     "--typography-sm-line-height": "20px"
@@ -12,7 +12,7 @@
   "cells": {
     "rest": {
       "empty": {
-        "property:background-color": ["oklch(0.9551 0 none)","oklch(0.252 0 none)","oklch(0.9567 0.0145 259.35)","oklch(0.254 0.0207 259.35)","oklch(0.97 0 none)","oklch(0.2685 0 none)","oklch(0.9067 0 none)","oklch(0.3485 0 none)","oklch(0.959 0.0251 218.18)","oklch(0.2326 0.0392 257.28)"],
+        "property:background-color": ["oklch(0.9551 0 none)","oklch(0.252 0 none)","oklch(0.9567 0.0145 259.35)","oklch(0.254 0.0207 259.35)","oklch(0.97 0 none)","oklch(0.2685 0 none)","oklch(0.9067 0 none)","oklch(0.4017 0 none)","oklch(0.959 0.0251 218.18)","oklch(0.2326 0.0392 257.28)"],
         "property:color": ["oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.5551 0 none)","oklch(0.7101 0 none)","oklch(0.3007 0 none)","oklch(0.8989 0 none)","oklch(0.3023 0.1344 261.44)","oklch(0.8225 0.0974 242.54)"],
         "property:font-size": "13px",
         "property:line-height": "20px",

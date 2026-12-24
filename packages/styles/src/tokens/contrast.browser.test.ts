@@ -651,3 +651,28 @@ describe('placeholder sits below the value', () => {
     expect(failures, failures.join('\n')).toEqual([])
   })
 })
+
+/* Retro draws a box that groups as a groove: a dark line and a lit one beside it. A charcoal
+   face near black hides the dark line whatever its colour, so both are held against the face. */
+const GROOVE_LINE = 1.7
+
+describe('retro groove', () => {
+  afterEach(() => root().removeAttribute('data-a63-surface'))
+
+  it('shows its dark and its lit line on the face, in both modes and on every surface', () => {
+    const failures: string[] = []
+    for (const surface of ['gray', 'mauve', 'slate', 'sage', 'olive', 'sand']) {
+      root().setAttribute('data-a63-surface', surface)
+      for (const mode of modes) {
+        applyThemeMode('retro', mode)
+        const face = parseCssColor(resolvePaintedColor('--a63-surface-panel', 'background'))
+        for (const line of ['--a63-border-subtle', '--retro-bevel-outer-light']) {
+          const ratio = contrastRatio(parseCssColor(resolvePaintedColor(line, 'color')), face)
+          if (ratio < GROOVE_LINE)
+            failures.push(`${surface}/${mode} ${line}: ${ratio.toFixed(2)}:1 < ${GROOVE_LINE}:1`)
+        }
+      }
+    }
+    expect(failures, failures.join('\n')).toEqual([])
+  })
+})

@@ -127,6 +127,7 @@
     "--a63-brand-fill-foreground",
     "--a63-brand-fill-hover",
     "--a63-brand-text",
+    "--a63-calendar-today-mark",
     "--a63-card-cursor-x",
     "--a63-card-cursor-y",
     "--a63-category-amber",
@@ -2204,6 +2205,9 @@
       "tier": "internal"
     },
     "--a63-brand-text": {
+      "tier": "internal"
+    },
+    "--a63-calendar-today-mark": {
       "tier": "internal"
     },
     "--a63-category-amber": {

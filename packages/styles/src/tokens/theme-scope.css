@@ -177,6 +177,7 @@
           var(--a63-brand-600) var(--a63-surface-tint)
         )
       );
+    --a63-calendar-today-mark: initial;
     --a63-category-amber-subtle-foreground: var(--a63-if-light, var(--color-warning-800))
       var(--a63-if-dark, var(--color-warning-400));
     --a63-category-blue-subtle-foreground: var(

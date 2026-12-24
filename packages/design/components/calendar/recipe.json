@@ -405,14 +405,15 @@
       }
     },
     {
-      "description": "Today’s dot: the primary action colour, a pill.",
+      "description": "Today’s dot: the primary action colour unless the theme names another, a pill.",
       "part": "today-dot",
       "when": {
         "state": "today"
       },
       "properties": {
         "background-color": {
-          "var": "--a63-action-primary"
+          "var": "--a63-calendar-today-mark",
+          "fallback": { "var": "--a63-action-primary" }
         }
       }
     },

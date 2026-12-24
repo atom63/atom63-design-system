@@ -206,7 +206,7 @@ export const THEME_SURFACES = { light: [242, 239, 243], dark: [38, 38, 38] }
  * blocks are the phosphor a step down, not a grey.
  */
 export const THEME_SURFACES_APART = {
-  retro: { light: [190, 190, 190], dark: [59, 59, 59] },
+  retro: { light: [190, 190, 190], dark: [73, 73, 73] },
   terminal: { light: [225, 225, 225], dark: [38, 38, 38] },
 }
 

@@ -64,8 +64,15 @@ and Terminal had not. YZ asked for a self-check of those two before reviewing th
 - `atom63-learn` is paused; its store (`learn-appearance-menu.tsx`) needs the same when it resumes.
 - An app that skips this keeps today's corners. Nothing breaks.
 
+## Follow-up: Retro's groove in dark
+
+- The dark half of the etched line vanished because the face was too dark, not because the line was too light: on
+  L 0.285 even black reads 1.46 to 1. The face moved to `surface.dark.6` and the line to near black, about 1.8 to 1.
+  A blacker line on the old face was tried and looks the same as before.
+- A lighter dark face pulls everything drawn on it: accent, danger, info and tertiary text, the field edge, the
+  muted and hover fills and the today dot moved with it. `contrast.browser.test.ts` holds both lines at 1.7 to 1.
+
 ## Open
 
 - YZ's review of both looks, and the beta that carries them.
-- Not checked: Tahoma as Windows draws it. Weakest point: in Retro dark the dark half of the etched line nearly
-  disappears into the ground.
+- Not checked: Tahoma as Windows draws it.
