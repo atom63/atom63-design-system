@@ -138,6 +138,9 @@
 
 .a63-SegmentedControl-label {
   min-width: 0;
+  /* The clip box reaches past the one-em line, so the tail of a g or a p is not cut; the margin takes the room back. */
+  margin-block: calc(var(--a63-space-1) * -1);
+  padding-block: var(--a63-space-1);
   overflow: hidden;
   text-overflow: ellipsis;
 }

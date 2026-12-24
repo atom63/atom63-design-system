@@ -5,7 +5,7 @@
   "axes": ["direction", "position"],
   "rules": [
     {
-      "description": "The message: the bubble’s radius, the joined radius and the tail’s size; an item step to the avatar; the body type step.",
+      "description": "The message: the bubble’s radius, the joined radius and the tail’s size, which is never more than the radius, so a square bubble has no tail; an item step to the avatar; the body type step.",
       "part": "root",
       "when": {},
       "slots": {
@@ -16,7 +16,15 @@
           "var": "--radius-sm"
         },
         "tail-size": {
-          "var": "--a63-space-1_5"
+          "fn": "min",
+          "args": [
+            {
+              "var": "--a63-space-1_5"
+            },
+            {
+              "ref": "message.radius"
+            }
+          ]
         }
       },
       "properties": {

@@ -97,9 +97,12 @@
   padding-bottom: var(--a63-space-3);
 }
 
+/* The footer's lower corners sit inside the popup's border at every width. */
 .a63-Dialog-footer {
   display: flex;
   flex-direction: column-reverse;
+  border-end-start-radius: calc(var(--dialog-radius) - var(--a63-overlay-border-width));
+  border-end-end-radius: calc(var(--dialog-radius) - var(--a63-overlay-border-width));
 }
 /* A bare footer sitting under a scrolling panel tightens its top padding
    (prod bare-footer in-[…:has([data-slot=dialog-panel])]:pt-3). */
@@ -110,8 +113,6 @@
   .a63-Dialog-footer {
     flex-direction: row;
     justify-content: flex-end;
-    border-end-start-radius: calc(var(--a63-overlay-radius, var(--radius-2xl)) - 1px);
-    border-end-end-radius: calc(var(--a63-overlay-radius, var(--radius-2xl)) - 1px);
   }
 }
 
@@ -195,16 +196,17 @@
 
 /* ── Recipe: packages/design/components/dialog/recipe.json ── */
 
-/* The popup: the raised overlay surface in primary text, with the close button’s size for the layout to read. */
+/* The popup: the raised overlay surface in primary text, with the close button’s size and its radius for the layout to read. */
 .a63-Dialog-popup {
   --dialog-close-size: max(
     calc(var(--a63-control-height-sm) * var(--a63-density-scale, 1)),
     var(--a63-control-min-size)
   );
+  --dialog-radius: var(--a63-overlay-radius, var(--radius-xl));
   border-width: var(--a63-overlay-border-width);
   border-style: var(--a63-overlay-border-style);
   border-color: var(--a63-border-subtle);
-  border-radius: var(--a63-overlay-radius, var(--radius-xl));
+  border-radius: var(--dialog-radius);
   background-color: var(--a63-surface-overlay);
   background-image: var(--a63-overlay-gloss), var(--a63-overlay-texture-image);
   background-blend-mode: normal, var(--a63-overlay-texture-blend);
@@ -340,11 +342,12 @@
     padding: max(3rem, var(--a63-safe-area-top, 0px)) 0 0;
   }
   .a63-Dialog-popup[data-stick-bottom] {
+    --dialog-radius: 0px;
+
     max-width: none;
     transform-origin: bottom;
     border-inline-width: 0;
     border-block-end-width: 0;
-    border-radius: 0;
     padding-bottom: max(var(--a63-safe-area-bottom, 0px), var(--a63-overlay-inset-bottom, 0px));
   }
   .a63-Dialog-popup[data-stick-bottom][data-starting-style],

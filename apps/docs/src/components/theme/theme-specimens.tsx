@@ -538,7 +538,7 @@ function WayfindingSpecimen() {
 function MenuSpecimen() {
   return (
     <OverlayStage height={244}>
-      <DropdownMenu defaultOpen modal={false}>
+      <DropdownMenu modal={false} open>
         <DropdownMenuTrigger render={<Button variant="outline">Options</Button>} />
         <DropdownMenuContent align="start" collisionAvoidance={{ side: 'none' }}>
           <DropdownMenuLabel>Project</DropdownMenuLabel>
@@ -560,7 +560,7 @@ function MenuSpecimen() {
 function DialogSpecimen() {
   return (
     <OverlayStage height={300}>
-      <Dialog defaultOpen modal={false}>
+      <Dialog modal={false} open>
         <DialogPopup initialFocus={false} mobilePlacement="center">
           <DialogHeader>
             <DialogTitle>Rename project</DialogTitle>
@@ -579,7 +579,7 @@ function DialogSpecimen() {
 function AlertDialogSpecimen() {
   return (
     <OverlayStage height={300}>
-      <Dialog defaultOpen modal={false}>
+      <Dialog modal={false} open>
         <AlertDialogPopup initialFocus={false} variant="error">
           <AlertDialogHeader>
             <AlertDialogTitle>Delete this project?</AlertDialogTitle>
@@ -598,7 +598,7 @@ function AlertDialogSpecimen() {
 function PopoverSpecimen() {
   return (
     <OverlayStage height={160}>
-      <Popover defaultOpen modal={false}>
+      <Popover modal={false} open>
         <PopoverTrigger render={<Button variant="outline">Share</Button>} />
         <PopoverContent
           align="start"
@@ -799,9 +799,11 @@ function TableSpecimen() {
 
 function ChartSpecimen() {
   return (
+    // The docs prose gives every figure a margin; the caption above already spaces this one.
     <Chart
       categories={['Mon', 'Tue', 'Wed', 'Thu', 'Fri']}
       categoryLabel="Day"
+      className="m-0!"
       label="Screens built per day"
       series={[
         { label: 'Agent runs', values: [42, 58, 51, 67, 74] },
@@ -1013,7 +1015,7 @@ function StatSpecimen() {
   )
 }
 
-function SignInSpecimen() {
+function ResetPasswordSpecimen() {
   const id = useId()
   return (
     <AuthCard description="We’ll email you a link." title="Reset password">
@@ -1178,7 +1180,7 @@ export const themeSpecimenGroups: readonly ThemeSpecimenGroup[] = [
     specimens: [
       { covers: [], label: 'Settings', Specimen: SettingsSpecimen },
       { covers: ['stat'], label: 'Stats', Specimen: StatSpecimen },
-      { covers: [], label: 'Sign in', Specimen: SignInSpecimen },
+      { covers: [], label: 'Reset password', Specimen: ResetPasswordSpecimen },
     ],
   },
 ]

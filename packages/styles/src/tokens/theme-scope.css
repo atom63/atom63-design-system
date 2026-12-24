@@ -202,6 +202,7 @@
       var(--a63-if-dark, var(--a63-brand-400));
     --a63-font-display: var(--a63-font-app);
     --a63-font-face: initial;
+    --a63-frame-panel-shadow: initial;
     --a63-gradient-brand-fade: linear-gradient(
       to bottom,
       var(--a63-brand-800),

@@ -1606,7 +1606,69 @@
               "raised": {
                 "shadow": {
                   "$type": "shadow",
-                  "$value": "{a63.surface.shadow}"
+                  "$value": [
+                    {
+                      "color": { "colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0.14 },
+                      "offsetX": { "value": 0, "unit": "px" },
+                      "offsetY": { "value": 0, "unit": "px" },
+                      "blur": { "value": 0, "unit": "px" },
+                      "spread": { "value": 1, "unit": "px" }
+                    },
+                    {
+                      "color": { "colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0.26 },
+                      "offsetX": { "value": 0, "unit": "px" },
+                      "offsetY": { "value": 4, "unit": "px" },
+                      "blur": { "value": 10, "unit": "px" },
+                      "spread": { "value": -2, "unit": "px" }
+                    }
+                  ],
+                  "$description": "The same hairline with a longer drop, so an elevated card lifts off a resting one.",
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "list": [
+                        {
+                          "shadow": {
+                            "x": 0,
+                            "y": 0,
+                            "blur": 0,
+                            "spread": { "dim": [1, "px"] },
+                            "color": {
+                              "mix": {
+                                "space": "oklch",
+                                "stops": [
+                                  {
+                                    "color": { "keyword": "black" },
+                                    "weight": { "dim": [14, "%"] }
+                                  },
+                                  { "color": { "keyword": "transparent" } }
+                                ]
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "shadow": {
+                            "x": 0,
+                            "y": { "dim": [4, "px"] },
+                            "blur": { "dim": [10, "px"] },
+                            "spread": { "dim": [-2, "px"] },
+                            "color": {
+                              "mix": {
+                                "space": "oklch",
+                                "stops": [
+                                  {
+                                    "color": { "keyword": "black" },
+                                    "weight": { "dim": [26, "%"] }
+                                  },
+                                  { "color": { "keyword": "transparent" } }
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
                 }
               },
               "gloss": {
@@ -6784,6 +6846,44 @@
                 ],
                 "$description": "The Mac OS X system face. Macs still have it; elsewhere an app loads Go, by the same designers. The font axis wins over it."
               }
+            },
+            "frame": {
+              "panel": {
+                "shadow": {
+                  "$type": "shadow",
+                  "$value": [
+                    {
+                      "color": { "colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0.14 },
+                      "offsetX": { "value": 0, "unit": "px" },
+                      "offsetY": { "value": 0, "unit": "px" },
+                      "blur": { "value": 0, "unit": "px" },
+                      "spread": { "value": 1, "unit": "px" },
+                      "inset": true
+                    }
+                  ],
+                  "$description": "A panel in a tray is a pane of its own, so it takes the hairline of one.",
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "shadow": {
+                        "inset": true,
+                        "x": 0,
+                        "y": 0,
+                        "blur": 0,
+                        "spread": { "dim": [1, "px"] },
+                        "color": {
+                          "mix": {
+                            "space": "oklch",
+                            "stops": [
+                              { "color": { "keyword": "black" }, "weight": { "dim": [14, "%"] } },
+                              { "color": { "keyword": "transparent" } }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
             }
           }
         }
@@ -6813,42 +6913,23 @@
                               "space": "oklab",
                               "stops": [
                                 {
-                                  "color": {
-                                    "ref": "surface.light.2"
-                                  },
-                                  "weight": {
-                                    "dim": [95, "%"]
-                                  }
+                                  "color": { "ref": "surface.light.2" },
+                                  "weight": { "dim": [97, "%"] }
                                 },
-                                {
-                                  "color": {
-                                    "ref": "color.brand.blue.500"
-                                  }
-                                }
+                                { "color": { "ref": "color.brand.blue.500" } }
                               ]
                             }
                           },
                           "weight": {
                             "calc": {
                               "op": "-",
-                              "args": [
-                                {
-                                  "dim": [100, "%"]
-                                },
-                                {
-                                  "ref": "a63.surface.tint"
-                                }
-                              ]
+                              "args": [{ "dim": [100, "%"] }, { "ref": "a63.surface.tint" }]
                             }
                           }
                         },
                         {
-                          "color": {
-                            "ref": "a63.brand.50"
-                          },
-                          "weight": {
-                            "ref": "a63.surface.tint"
-                          }
+                          "color": { "ref": "a63.brand.50" },
+                          "weight": { "ref": "a63.surface.tint" }
                         }
                       ]
                     }
@@ -7018,6 +7099,44 @@
                           }
                         ]
                       }
+                    }
+                  }
+                }
+              },
+              "muted": {
+                "$type": "color",
+                "$value": "{surface.light.2}",
+                "$description": "A cool grey that keeps the page's blue, as light as the text on it needs.",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "mix": {
+                      "space": "oklab",
+                      "stops": [
+                        {
+                          "color": {
+                            "mix": {
+                              "space": "oklab",
+                              "stops": [
+                                {
+                                  "color": { "ref": "surface.light.2" },
+                                  "weight": { "dim": [93, "%"] }
+                                },
+                                { "color": { "ref": "color.brand.blue.500" } }
+                              ]
+                            }
+                          },
+                          "weight": {
+                            "calc": {
+                              "op": "-",
+                              "args": [{ "dim": [100, "%"] }, { "ref": "a63.surface.tint" }]
+                            }
+                          }
+                        },
+                        {
+                          "color": { "ref": "a63.brand.200" },
+                          "weight": { "ref": "a63.surface.tint" }
+                        }
+                      ]
                     }
                   }
                 }
@@ -8293,6 +8412,46 @@
                   "$value": "{surface.light.2}"
                 }
               }
+            },
+            "border": {
+              "subtle": {
+                "$type": "color",
+                "$value": "{surface.light.6}",
+                "$description": "A cool hairline, dark enough to see on Aqua's page, which starts darker than the default one.",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "mix": {
+                      "space": "oklab",
+                      "stops": [
+                        {
+                          "color": {
+                            "mix": {
+                              "space": "oklab",
+                              "stops": [
+                                {
+                                  "color": { "ref": "surface.light.6" },
+                                  "weight": { "dim": [94, "%"] }
+                                },
+                                { "color": { "ref": "color.brand.blue.500" } }
+                              ]
+                            }
+                          },
+                          "weight": {
+                            "calc": {
+                              "op": "-",
+                              "args": [{ "dim": [100, "%"] }, { "ref": "a63.surface.tint" }]
+                            }
+                          }
+                        },
+                        {
+                          "color": { "ref": "a63.brand.300" },
+                          "weight": { "ref": "a63.surface.tint" }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
             }
           }
         }
@@ -8527,6 +8686,225 @@
                           }
                         ]
                       }
+                    }
+                  }
+                }
+              },
+              "muted": {
+                "$type": "color",
+                "$value": "{surface.dark.2}",
+                "$description": "The cool grey of the page, a step above the panel.",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "mix": {
+                      "space": "oklab",
+                      "stops": [
+                        {
+                          "color": {
+                            "mix": {
+                              "space": "oklab",
+                              "stops": [
+                                {
+                                  "color": { "ref": "surface.dark.2" },
+                                  "weight": { "dim": [90, "%"] }
+                                },
+                                { "color": { "ref": "color.brand.blue.500" } }
+                              ]
+                            }
+                          },
+                          "weight": {
+                            "calc": {
+                              "op": "-",
+                              "args": [{ "dim": [100, "%"] }, { "ref": "a63.surface.tint" }]
+                            }
+                          }
+                        },
+                        {
+                          "color": { "ref": "a63.brand.800" },
+                          "weight": { "ref": "a63.surface.tint" }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "shadow": {
+                "$type": "shadow",
+                "$value": [
+                  {
+                    "color": { "colorSpace": "srgb", "components": [1, 1, 1], "alpha": 0.14 },
+                    "offsetX": { "value": 0, "unit": "px" },
+                    "offsetY": { "value": 0, "unit": "px" },
+                    "blur": { "value": 0, "unit": "px" },
+                    "spread": { "value": 1, "unit": "px" }
+                  },
+                  {
+                    "color": { "colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0.5 },
+                    "offsetX": { "value": 0, "unit": "px" },
+                    "offsetY": { "value": 2, "unit": "px" },
+                    "blur": { "value": 5, "unit": "px" },
+                    "spread": { "value": 0, "unit": "px" }
+                  }
+                ],
+                "$description": "The hairline is light in dark mode: a black one is lost on a dark page.",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "list": [
+                      {
+                        "shadow": {
+                          "x": 0,
+                          "y": 0,
+                          "blur": 0,
+                          "spread": { "dim": [1, "px"] },
+                          "color": {
+                            "mix": {
+                              "space": "oklch",
+                              "stops": [
+                                { "color": { "keyword": "white" }, "weight": { "dim": [14, "%"] } },
+                                { "color": { "keyword": "transparent" } }
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "shadow": {
+                          "x": 0,
+                          "y": { "dim": [2, "px"] },
+                          "blur": { "dim": [5, "px"] },
+                          "color": {
+                            "mix": {
+                              "space": "oklch",
+                              "stops": [
+                                { "color": { "keyword": "black" }, "weight": { "dim": [50, "%"] } },
+                                { "color": { "keyword": "transparent" } }
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              "raised": {
+                "shadow": {
+                  "$type": "shadow",
+                  "$value": [
+                    {
+                      "color": { "colorSpace": "srgb", "components": [1, 1, 1], "alpha": 0.14 },
+                      "offsetX": { "value": 0, "unit": "px" },
+                      "offsetY": { "value": 0, "unit": "px" },
+                      "blur": { "value": 0, "unit": "px" },
+                      "spread": { "value": 1, "unit": "px" }
+                    },
+                    {
+                      "color": { "colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0.8 },
+                      "offsetX": { "value": 0, "unit": "px" },
+                      "offsetY": { "value": 4, "unit": "px" },
+                      "blur": { "value": 10, "unit": "px" },
+                      "spread": { "value": -2, "unit": "px" }
+                    }
+                  ],
+                  "$description": "The light hairline with a longer drop.",
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "list": [
+                        {
+                          "shadow": {
+                            "x": 0,
+                            "y": 0,
+                            "blur": 0,
+                            "spread": { "dim": [1, "px"] },
+                            "color": {
+                              "mix": {
+                                "space": "oklch",
+                                "stops": [
+                                  {
+                                    "color": { "keyword": "white" },
+                                    "weight": { "dim": [14, "%"] }
+                                  },
+                                  { "color": { "keyword": "transparent" } }
+                                ]
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "shadow": {
+                            "x": 0,
+                            "y": { "dim": [4, "px"] },
+                            "blur": { "dim": [10, "px"] },
+                            "spread": { "dim": [-2, "px"] },
+                            "color": {
+                              "mix": {
+                                "space": "oklch",
+                                "stops": [
+                                  {
+                                    "color": { "keyword": "black" },
+                                    "weight": { "dim": [80, "%"] }
+                                  },
+                                  { "color": { "keyword": "transparent" } }
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "overlay": {
+                "$type": "color",
+                "$value": "{surface.dark.3}",
+                "$description": "Menus and sheets take the page's cool grey, so a dialog and its footer band agree.",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "mix": {
+                      "space": "oklab",
+                      "stops": [
+                        {
+                          "color": {
+                            "mix": {
+                              "space": "oklab",
+                              "stops": [
+                                {
+                                  "color": { "ref": "surface.dark.3" },
+                                  "weight": { "dim": [92, "%"] }
+                                },
+                                { "color": { "ref": "color.brand.blue.500" } }
+                              ]
+                            }
+                          },
+                          "weight": {
+                            "calc": {
+                              "op": "*",
+                              "args": [
+                                {
+                                  "calc": {
+                                    "op": "-",
+                                    "args": [{ "dim": [100, "%"] }, { "ref": "a63.surface.tint" }]
+                                  }
+                                },
+                                { "ref": "a63.surface.opacity" }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "color": { "ref": "a63.brand.800" },
+                          "weight": {
+                            "calc": {
+                              "op": "*",
+                              "args": [
+                                { "ref": "a63.surface.tint" },
+                                { "ref": "a63.surface.opacity" }
+                              ]
+                            }
+                          }
+                        }
+                      ]
                     }
                   }
                 }
@@ -9366,6 +9744,79 @@
                       }
                     }
                   }
+                },
+                "shadow": {
+                  "$root": {
+                    "$type": "shadow",
+                    "$value": [
+                      {
+                        "color": { "colorSpace": "srgb", "components": [1, 1, 1], "alpha": 0.16 },
+                        "offsetX": { "value": 0, "unit": "px" },
+                        "offsetY": { "value": 0, "unit": "px" },
+                        "blur": { "value": 0, "unit": "px" },
+                        "spread": { "value": 1, "unit": "px" }
+                      },
+                      {
+                        "color": { "colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0.4 },
+                        "offsetX": { "value": 0, "unit": "px" },
+                        "offsetY": { "value": 2, "unit": "px" },
+                        "blur": { "value": 3, "unit": "px" },
+                        "spread": { "value": 0, "unit": "px" }
+                      }
+                    ],
+                    "$description": "A light hairline traces the gel in dark mode, where its own dark edge would melt into the page and leave a black ring.",
+                    "$extensions": {
+                      "io.atom63.derive": {
+                        "list": [
+                          {
+                            "shadow": {
+                              "x": 0,
+                              "y": 0,
+                              "blur": 0,
+                              "spread": { "dim": [1, "px"] },
+                              "color": {
+                                "mix": {
+                                  "space": "oklch",
+                                  "stops": [
+                                    {
+                                      "color": { "keyword": "white" },
+                                      "weight": { "dim": [16, "%"] }
+                                    },
+                                    { "color": { "keyword": "transparent" } }
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "shadow": {
+                              "x": 0,
+                              "y": { "dim": [2, "px"] },
+                              "blur": { "dim": [3, "px"] },
+                              "color": {
+                                "mix": {
+                                  "space": "oklch",
+                                  "stops": [
+                                    {
+                                      "color": { "keyword": "black" },
+                                      "weight": { "dim": [40, "%"] }
+                                    },
+                                    { "color": { "keyword": "transparent" } }
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "tint": {
+                    "$type": "number",
+                    "$value": 70,
+                    "$extensions": { "io.atom63.derive": { "dim": [70, "%"] } },
+                    "$description": "A lighter gel edge in dark mode, where the hairline draws the outline."
+                  }
                 }
               }
             },
@@ -9809,6 +10260,559 @@
                 "background": {
                   "$type": "color",
                   "$value": "{surface.dark.5}"
+                }
+              }
+            },
+            "border": {
+              "subtle": {
+                "$type": "color",
+                "$value": "{surface.dark.6}",
+                "$description": "A cool hairline over the dark page.",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "mix": {
+                      "space": "oklab",
+                      "stops": [
+                        {
+                          "color": {
+                            "mix": {
+                              "space": "oklab",
+                              "stops": [
+                                {
+                                  "color": { "ref": "surface.dark.6" },
+                                  "weight": { "dim": [94, "%"] }
+                                },
+                                { "color": { "ref": "color.brand.blue.500" } }
+                              ]
+                            }
+                          },
+                          "weight": {
+                            "calc": {
+                              "op": "-",
+                              "args": [{ "dim": [100, "%"] }, { "ref": "a63.surface.tint" }]
+                            }
+                          }
+                        },
+                        {
+                          "color": { "ref": "a63.brand.600" },
+                          "weight": { "ref": "a63.surface.tint" }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "overlay": {
+              "shadow": {
+                "$type": "shadow",
+                "$value": [
+                  {
+                    "color": { "colorSpace": "srgb", "components": [1, 1, 1], "alpha": 0.18 },
+                    "offsetX": { "value": 0, "unit": "px" },
+                    "offsetY": { "value": 0, "unit": "px" },
+                    "blur": { "value": 0, "unit": "px" },
+                    "spread": { "value": 1, "unit": "px" }
+                  },
+                  {
+                    "color": { "colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0.7 },
+                    "offsetX": { "value": 0, "unit": "px" },
+                    "offsetY": { "value": 8, "unit": "px" },
+                    "blur": { "value": 18, "unit": "px" },
+                    "spread": { "value": -2, "unit": "px" }
+                  }
+                ],
+                "$description": "The light hairline again, over the deep drop of menus and sheets.",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "list": [
+                      {
+                        "shadow": {
+                          "x": 0,
+                          "y": 0,
+                          "blur": 0,
+                          "spread": { "dim": [1, "px"] },
+                          "color": {
+                            "mix": {
+                              "space": "oklch",
+                              "stops": [
+                                { "color": { "keyword": "white" }, "weight": { "dim": [18, "%"] } },
+                                { "color": { "keyword": "transparent" } }
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "shadow": {
+                          "x": 0,
+                          "y": { "dim": [8, "px"] },
+                          "blur": { "dim": [18, "px"] },
+                          "spread": { "dim": [-2, "px"] },
+                          "color": {
+                            "mix": {
+                              "space": "oklch",
+                              "stops": [
+                                { "color": { "keyword": "black" }, "weight": { "dim": [70, "%"] } },
+                                { "color": { "keyword": "transparent" } }
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            "control": {
+              "shadow": {
+                "$root": {
+                  "$type": "shadow",
+                  "$value": [
+                    {
+                      "color": { "colorSpace": "srgb", "components": [1, 1, 1], "alpha": 0.18 },
+                      "offsetX": { "value": 0, "unit": "px" },
+                      "offsetY": { "value": 1, "unit": "px" },
+                      "blur": { "value": 0, "unit": "px" },
+                      "spread": { "value": 0, "unit": "px" },
+                      "inset": true
+                    },
+                    {
+                      "color": { "colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0.2 },
+                      "offsetX": { "value": 0, "unit": "px" },
+                      "offsetY": { "value": -1, "unit": "px" },
+                      "blur": { "value": 1, "unit": "px" },
+                      "spread": { "value": 0, "unit": "px" },
+                      "inset": true
+                    },
+                    {
+                      "color": { "colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0.4 },
+                      "offsetX": { "value": 0, "unit": "px" },
+                      "offsetY": { "value": 1, "unit": "px" },
+                      "blur": { "value": 2, "unit": "px" },
+                      "spread": { "value": 0, "unit": "px" }
+                    }
+                  ],
+                  "$description": "The top light is dim in dark mode; the light mode one draws a bright arc.",
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "list": [
+                        {
+                          "shadow": {
+                            "inset": true,
+                            "x": 0,
+                            "y": { "dim": [1, "px"] },
+                            "blur": 0,
+                            "color": {
+                              "mix": {
+                                "space": "oklch",
+                                "stops": [
+                                  {
+                                    "color": { "keyword": "white" },
+                                    "weight": { "dim": [18, "%"] }
+                                  },
+                                  { "color": { "keyword": "transparent" } }
+                                ]
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "shadow": {
+                            "inset": true,
+                            "x": 0,
+                            "y": { "dim": [-1, "px"] },
+                            "blur": { "dim": [1, "px"] },
+                            "color": {
+                              "mix": {
+                                "space": "oklch",
+                                "stops": [
+                                  {
+                                    "color": { "keyword": "black" },
+                                    "weight": { "dim": [20, "%"] }
+                                  },
+                                  { "color": { "keyword": "transparent" } }
+                                ]
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "shadow": {
+                            "x": 0,
+                            "y": { "dim": [1, "px"] },
+                            "blur": { "dim": [2, "px"] },
+                            "color": {
+                              "mix": {
+                                "space": "oklch",
+                                "stops": [
+                                  {
+                                    "color": { "keyword": "black" },
+                                    "weight": { "dim": [40, "%"] }
+                                  },
+                                  { "color": { "keyword": "transparent" } }
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                "flat": {
+                  "$type": "shadow",
+                  "$value": [
+                    {
+                      "color": { "colorSpace": "srgb", "components": [1, 1, 1], "alpha": 0.1 },
+                      "offsetX": { "value": 0, "unit": "px" },
+                      "offsetY": { "value": 1, "unit": "px" },
+                      "blur": { "value": 0, "unit": "px" },
+                      "spread": { "value": 0, "unit": "px" },
+                      "inset": true
+                    },
+                    {
+                      "color": { "colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0.4 },
+                      "offsetX": { "value": 0, "unit": "px" },
+                      "offsetY": { "value": 1, "unit": "px" },
+                      "blur": { "value": 2, "unit": "px" },
+                      "spread": { "value": 0, "unit": "px" }
+                    }
+                  ],
+                  "$description": "A faint top light, for controls with no gel.",
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "list": [
+                        {
+                          "shadow": {
+                            "inset": true,
+                            "x": 0,
+                            "y": { "dim": [1, "px"] },
+                            "blur": 0,
+                            "color": {
+                              "mix": {
+                                "space": "oklch",
+                                "stops": [
+                                  {
+                                    "color": { "keyword": "white" },
+                                    "weight": { "dim": [10, "%"] }
+                                  },
+                                  { "color": { "keyword": "transparent" } }
+                                ]
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "shadow": {
+                            "x": 0,
+                            "y": { "dim": [1, "px"] },
+                            "blur": { "dim": [2, "px"] },
+                            "color": {
+                              "mix": {
+                                "space": "oklch",
+                                "stops": [
+                                  {
+                                    "color": { "keyword": "black" },
+                                    "weight": { "dim": [40, "%"] }
+                                  },
+                                  { "color": { "keyword": "transparent" } }
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                "active": {
+                  "$type": "shadow",
+                  "$value": [
+                    {
+                      "color": { "colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0.4 },
+                      "offsetX": { "value": 0, "unit": "px" },
+                      "offsetY": { "value": 1, "unit": "px" },
+                      "blur": { "value": 2, "unit": "px" },
+                      "spread": { "value": 0, "unit": "px" },
+                      "inset": true
+                    }
+                  ],
+                  "$description": "Pressed in, with no bright line along the bottom.",
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "shadow": {
+                        "inset": true,
+                        "x": 0,
+                        "y": { "dim": [1, "px"] },
+                        "blur": { "dim": [2, "px"] },
+                        "color": {
+                          "mix": {
+                            "space": "oklch",
+                            "stops": [
+                              { "color": { "keyword": "black" }, "weight": { "dim": [40, "%"] } },
+                              { "color": { "keyword": "transparent" } }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "marker": {
+              "shadow": {
+                "$type": "shadow",
+                "$value": [
+                  {
+                    "color": { "colorSpace": "srgb", "components": [1, 1, 1], "alpha": 0.12 },
+                    "offsetX": { "value": 0, "unit": "px" },
+                    "offsetY": { "value": 1, "unit": "px" },
+                    "blur": { "value": 0, "unit": "px" },
+                    "spread": { "value": 0, "unit": "px" },
+                    "inset": true
+                  },
+                  {
+                    "color": { "colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0.4 },
+                    "offsetX": { "value": 0, "unit": "px" },
+                    "offsetY": { "value": 1, "unit": "px" },
+                    "blur": { "value": 2, "unit": "px" },
+                    "spread": { "value": -1, "unit": "px" }
+                  }
+                ],
+                "$description": "A faint top light on a small plate, such as a key cap.",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "list": [
+                      {
+                        "shadow": {
+                          "inset": true,
+                          "x": 0,
+                          "y": { "dim": [1, "px"] },
+                          "blur": 0,
+                          "color": {
+                            "mix": {
+                              "space": "oklch",
+                              "stops": [
+                                { "color": { "keyword": "white" }, "weight": { "dim": [12, "%"] } },
+                                { "color": { "keyword": "transparent" } }
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "shadow": {
+                          "x": 0,
+                          "y": { "dim": [1, "px"] },
+                          "blur": { "dim": [2, "px"] },
+                          "spread": { "dim": [-1, "px"] },
+                          "color": {
+                            "mix": {
+                              "space": "oklch",
+                              "stops": [
+                                { "color": { "keyword": "black" }, "weight": { "dim": [40, "%"] } },
+                                { "color": { "keyword": "transparent" } }
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            "field": {
+              "shadow": {
+                "$type": "shadow",
+                "$value": [
+                  {
+                    "color": { "colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0.4 },
+                    "offsetX": { "value": 0, "unit": "px" },
+                    "offsetY": { "value": 2, "unit": "px" },
+                    "blur": { "value": 3, "unit": "px" },
+                    "spread": { "value": 0, "unit": "px" },
+                    "inset": true
+                  },
+                  {
+                    "color": { "colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0.3 },
+                    "offsetX": { "value": 0, "unit": "px" },
+                    "offsetY": { "value": 1, "unit": "px" },
+                    "blur": { "value": 0, "unit": "px" },
+                    "spread": { "value": 0, "unit": "px" },
+                    "inset": true
+                  },
+                  {
+                    "color": { "colorSpace": "srgb", "components": [1, 1, 1], "alpha": 0.1 },
+                    "offsetX": { "value": 0, "unit": "px" },
+                    "offsetY": { "value": -1, "unit": "px" },
+                    "blur": { "value": 0, "unit": "px" },
+                    "spread": { "value": 0, "unit": "px" },
+                    "inset": true
+                  }
+                ],
+                "$description": "The well is shaded along its top, with a faint light along the bottom.",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "list": [
+                      {
+                        "shadow": {
+                          "inset": true,
+                          "x": 0,
+                          "y": { "dim": [2, "px"] },
+                          "blur": { "dim": [3, "px"] },
+                          "color": {
+                            "mix": {
+                              "space": "oklch",
+                              "stops": [
+                                { "color": { "keyword": "black" }, "weight": { "dim": [40, "%"] } },
+                                { "color": { "keyword": "transparent" } }
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "shadow": {
+                          "inset": true,
+                          "x": 0,
+                          "y": { "dim": [1, "px"] },
+                          "blur": 0,
+                          "color": {
+                            "mix": {
+                              "space": "oklch",
+                              "stops": [
+                                { "color": { "keyword": "black" }, "weight": { "dim": [30, "%"] } },
+                                { "color": { "keyword": "transparent" } }
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "shadow": {
+                          "inset": true,
+                          "x": 0,
+                          "y": { "dim": [-1, "px"] },
+                          "blur": 0,
+                          "color": {
+                            "mix": {
+                              "space": "oklch",
+                              "stops": [
+                                { "color": { "keyword": "white" }, "weight": { "dim": [10, "%"] } },
+                                { "color": { "keyword": "transparent" } }
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            "track": {
+              "shadow": {
+                "$type": "shadow",
+                "$value": [
+                  {
+                    "color": { "colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0.36 },
+                    "offsetX": { "value": 0, "unit": "px" },
+                    "offsetY": { "value": 2, "unit": "px" },
+                    "blur": { "value": 3, "unit": "px" },
+                    "spread": { "value": 0, "unit": "px" },
+                    "inset": true
+                  },
+                  {
+                    "color": { "colorSpace": "srgb", "components": [1, 1, 1], "alpha": 0.1 },
+                    "offsetX": { "value": 0, "unit": "px" },
+                    "offsetY": { "value": -1, "unit": "px" },
+                    "blur": { "value": 0, "unit": "px" },
+                    "spread": { "value": 0, "unit": "px" },
+                    "inset": true
+                  }
+                ],
+                "$description": "The groove, with a faint light along the bottom.",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "list": [
+                      {
+                        "shadow": {
+                          "inset": true,
+                          "x": 0,
+                          "y": { "dim": [2, "px"] },
+                          "blur": { "dim": [3, "px"] },
+                          "color": {
+                            "mix": {
+                              "space": "oklch",
+                              "stops": [
+                                { "color": { "keyword": "black" }, "weight": { "dim": [36, "%"] } },
+                                { "color": { "keyword": "transparent" } }
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "shadow": {
+                          "inset": true,
+                          "x": 0,
+                          "y": { "dim": [-1, "px"] },
+                          "blur": 0,
+                          "color": {
+                            "mix": {
+                              "space": "oklch",
+                              "stops": [
+                                { "color": { "keyword": "white" }, "weight": { "dim": [10, "%"] } },
+                                { "color": { "keyword": "transparent" } }
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            "frame": {
+              "panel": {
+                "shadow": {
+                  "$type": "shadow",
+                  "$value": [
+                    {
+                      "color": { "colorSpace": "srgb", "components": [1, 1, 1], "alpha": 0.14 },
+                      "offsetX": { "value": 0, "unit": "px" },
+                      "offsetY": { "value": 0, "unit": "px" },
+                      "blur": { "value": 0, "unit": "px" },
+                      "spread": { "value": 1, "unit": "px" },
+                      "inset": true
+                    }
+                  ],
+                  "$description": "The hairline is light in dark mode.",
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "shadow": {
+                        "inset": true,
+                        "x": 0,
+                        "y": 0,
+                        "blur": 0,
+                        "spread": { "dim": [1, "px"] },
+                        "color": {
+                          "mix": {
+                            "space": "oklch",
+                            "stops": [
+                              { "color": { "keyword": "white" }, "weight": { "dim": [14, "%"] } },
+                              { "color": { "keyword": "transparent" } }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
                 }
               }
             }
