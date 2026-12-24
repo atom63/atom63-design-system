@@ -5,6 +5,7 @@
 @import '@atom63/styles';
 @import '@atom63/styles/tailwind';
 @import '@atom63/styles/compat/shadcn';
+@import '@atom63/styles/fonts/go';
 @import '@atom63/ui-react/recipes.css';
 @import '@atom63/mdx/styles/a63.css';
 @import '@atom63/inform/styles.css';

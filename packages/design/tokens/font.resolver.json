@@ -1,6 +1,6 @@
 {
   "version": "2025.10",
-  "description": "Font personalization axis.\n\n--a63-font-app is the active application font stack; a consumer applies it on\nthe app root (e.g. `font-family: var(--a63-font-app)` on body). [data-a63-font]\nremaps it to one of the four foundation family stacks (foundation/fonts.css).\nDefaults to the sans stack. A theme may set a control face of its own (--a63-control-font-face, Terminal's mono).\n`theme` (also no attribute) follows it; sans, serif, mono and pixel are the user's\nchoice (--a63-font-choice) and win over it, on controls and text alike.\nPixel also raises the font weights, so set `font-weight: var(--font-weight-normal)`\non the app root beside the family.\n\nEvery token built on the family or the medium weight is declared again on\n[data-a63-font], so a nested scope recomputes it instead of inheriting what\n:root resolved.",
+  "description": "Font personalization axis.\n\n--a63-font-app is the active application font stack; a consumer applies it on\nthe app root (e.g. `font-family: var(--a63-font-app)` on body). [data-a63-font]\nremaps it to one of the four foundation family stacks (foundation/fonts.css).\nDefaults to the sans stack. A theme may set a face of its own, for all text (--a63-font-face, Aqua's Lucida Grande)\nor for controls alone (--a63-control-font-face, Terminal's mono).\n`theme` (also no attribute) follows them; sans, serif, mono and pixel are the user's\nchoice (--a63-font-choice) and win over it, on controls and text alike.\nPixel also raises the font weights, so set `font-weight: var(--font-weight-normal)`\non the app root beside the family.\n\nEvery token built on the family or the medium weight is declared again on\n[data-a63-font], so a nested scope recomputes it instead of inheriting what\n:root resolved.",
   "sets": {
     "base": {
       "sources": [
@@ -9,7 +9,18 @@
             "font": {
               "app": {
                 "$type": "fontFamily",
-                "$value": "{font.family.sans}"
+                "$value": "{font.family.sans}",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "var": "--a63-font-choice",
+                    "fallback": {
+                      "var": "--a63-font-face",
+                      "fallback": {
+                        "ref": "font.family.sans"
+                      }
+                    }
+                  }
+                }
               },
               "display": {
                 "$type": "fontFamily",
@@ -46,6 +57,37 @@
         }
       }
     },
+    "app-face": {
+      "sources": [
+        {
+          "a63": {
+            "font": {
+              "app": {
+                "$type": "fontFamily",
+                "$value": "{font.family.sans}",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "var": "--a63-font-choice",
+                    "fallback": {
+                      "var": "--a63-font-face",
+                      "fallback": {
+                        "ref": "font.family.sans"
+                      }
+                    }
+                  }
+                },
+                "$description": "The family chosen on the font axis, else the theme’s face, else sans. Again on theme scopes, so a nested theme shows its own face."
+              }
+            }
+          }
+        }
+      ],
+      "$extensions": {
+        "io.atom63.css": {
+          "selector": "[data-a63-theme]"
+        }
+      }
+    },
     "font-scope": {
       "sources": [],
       "$extensions": {
@@ -75,7 +117,18 @@
               "font": {
                 "app": {
                   "$type": "fontFamily",
-                  "$value": "{font.family.sans}"
+                  "$value": "{font.family.sans}",
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "var": "--a63-font-choice",
+                      "fallback": {
+                        "var": "--a63-font-face",
+                        "fallback": {
+                          "ref": "font.family.sans"
+                        }
+                      }
+                    }
+                  }
                 }
               }
             },
@@ -253,6 +306,9 @@
   "resolutionOrder": [
     {
       "$ref": "#/sets/base"
+    },
+    {
+      "$ref": "#/sets/app-face"
     },
     {
       "$ref": "#/sets/font-scope"

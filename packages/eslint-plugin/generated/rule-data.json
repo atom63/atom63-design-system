@@ -280,6 +280,7 @@
     "--a63-font-app",
     "--a63-font-choice",
     "--a63-font-display",
+    "--a63-font-face",
     "--a63-glass-backdrop",
     "--a63-gradient-brand",
     "--a63-gradient-brand-fade",
@@ -2646,6 +2647,9 @@
       "tier": "internal"
     },
     "--a63-font-display": {
+      "tier": "internal"
+    },
+    "--a63-font-face": {
       "tier": "internal"
     },
     "--a63-glass-backdrop": {

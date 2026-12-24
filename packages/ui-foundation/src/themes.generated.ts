@@ -135,8 +135,8 @@ export const themeRegistry = [
       },
       {
         lever: 'type',
-        note: 'Button labels cast a soft shadow into the gel, and weather text carries a soft dark shadow to hold its contrast over the gradient.',
-        tokens: 2,
+        note: 'Lucida Grande where the system has it, Go elsewhere. Button labels shade the gel, and weather text casts a soft shadow for contrast.',
+        tokens: 3,
       },
       {
         lever: 'motion',

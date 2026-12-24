@@ -11,7 +11,7 @@
     "edge": "Surfaces drop their border and keep the gel shadow alone.",
     "corner": "Pill Buttons, medium controls, nearly square panes and menus, and segments and menu rows that run edge to edge.",
     "focus": "A wide 4px focus halo.",
-    "type": "Button labels cast a soft shadow into the gel, and weather text carries a soft dark shadow to hold its contrast over the gradient.",
+    "type": "Lucida Grande where the system has it, Go elsewhere. Button labels shade the gel, and weather text casts a soft shadow for contrast.",
     "motion": "The main button of a dialog pulses three times when it opens, then rests."
   }
 }

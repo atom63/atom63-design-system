@@ -196,6 +196,8 @@
     --a63-field-shadow: inset 0 1px 2px color-mix(in oklch, black 6%, transparent);
     --a63-focus-ring: var(--a63-if-light, var(--a63-brand-600))
       var(--a63-if-dark, var(--a63-brand-400));
+    --a63-font-display: var(--a63-font-app);
+    --a63-font-face: initial;
     --a63-gradient-brand-fade: linear-gradient(
       to bottom,
       var(--a63-brand-800),

@@ -211,6 +211,24 @@ describe('font family axis', () => {
     expect(cssVar('--a63-control-font-family')).not.toContain('Geist Mono')
   })
 
+  it("gives all text the theme's face, in a nested theme too, until a font is chosen", () => {
+    const el = root()
+    const theme = document.createElement('div')
+    theme.setAttribute('data-a63-theme', 'aqua')
+    document.body.append(theme)
+    const app = () => getComputedStyle(theme).getPropertyValue('--a63-font-app')
+    const control = () => getComputedStyle(theme).getPropertyValue('--a63-control-font-family')
+    expect(cssVar('--a63-font-app')).toContain('Geist')
+    expect(app()).toContain('Lucida Grande')
+    expect(control()).toContain('Lucida Grande')
+
+    el.setAttribute('data-a63-font', 'serif')
+    expect(app()).toContain('Brawler')
+    expect(control()).toContain('Brawler')
+    theme.setAttribute('data-a63-font', 'theme')
+    expect(app()).toContain('Lucida Grande')
+  })
+
   it('carries a chosen font into a nested theme, and lets a nested scope follow the theme again', () => {
     root().setAttribute('data-a63-font', 'pixel')
     const theme = document.createElement('div')

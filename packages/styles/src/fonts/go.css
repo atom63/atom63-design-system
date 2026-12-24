@@ -1,0 +1,29 @@
+/*
+ * Go, a sans by Bigelow & Holmes, who also drew Lucida Grande. Aqua names it after Lucida Grande, so
+ * systems without that face keep the early Mac OS X look. The files load only where text uses the
+ * family. Licence: LICENSE-go.txt.
+ */
+@font-face {
+  font-family: 'Go';
+  src: url('./go-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Go';
+  src: url('./go-medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Go's bold is a 600, the DS's semibold; it also stands in for bold. */
+@font-face {
+  font-family: 'Go';
+  src: url('./go-bold.woff2') format('woff2');
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
+}
