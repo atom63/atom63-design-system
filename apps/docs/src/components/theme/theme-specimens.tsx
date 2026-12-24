@@ -799,9 +799,11 @@ function TableSpecimen() {
 
 function ChartSpecimen() {
   return (
+    // The docs prose gives every figure a margin; the caption above already spaces this one.
     <Chart
       categories={['Mon', 'Tue', 'Wed', 'Thu', 'Fri']}
       categoryLabel="Day"
+      className="m-0!"
       label="Screens built per day"
       series={[
         { label: 'Agent runs', values: [42, 58, 51, 67, 74] },
@@ -1013,7 +1015,7 @@ function StatSpecimen() {
   )
 }
 
-function SignInSpecimen() {
+function ResetPasswordSpecimen() {
   const id = useId()
   return (
     <AuthCard description="We’ll email you a link." title="Reset password">
@@ -1178,7 +1180,7 @@ export const themeSpecimenGroups: readonly ThemeSpecimenGroup[] = [
     specimens: [
       { covers: [], label: 'Settings', Specimen: SettingsSpecimen },
       { covers: ['stat'], label: 'Stats', Specimen: StatSpecimen },
-      { covers: [], label: 'Sign in', Specimen: SignInSpecimen },
+      { covers: [], label: 'Reset password', Specimen: ResetPasswordSpecimen },
     ],
   },
 ]
