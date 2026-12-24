@@ -1451,7 +1451,6 @@
     "--retro-bevel-drop",
     "--retro-bevel-drop-lg",
     "--retro-bevel-drop-md",
-    "--retro-bevel-drop-soft",
     "--rounded-2xl",
     "--rounded-2xs",
     "--rounded-3xl",
@@ -6232,9 +6231,6 @@
       "tier": "internal"
     },
     "--retro-bevel-drop-md": {
-      "tier": "internal"
-    },
-    "--retro-bevel-drop-soft": {
       "tier": "internal"
     },
     "--rounded-2xl": {
