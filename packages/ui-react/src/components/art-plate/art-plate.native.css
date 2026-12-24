@@ -10,6 +10,8 @@
  */
 
 .a63-ArtPlate {
+  /* The content lays out by the plate's own width: a card sits in a column of any page. */
+  container: a63-art-plate / inline-size;
   position: relative;
   isolation: isolate;
   box-sizing: border-box;
@@ -22,9 +24,9 @@
   min-block-size: 75svh;
 }
 
-/* A card takes its height from its shape. */
+/* A card takes its height from its shape, and grows for content that needs more. */
 .a63-ArtPlate[data-size='card'] {
-  min-block-size: 0;
+  min-block-size: auto;
   aspect-ratio: 4 / 5;
 }
 
@@ -106,7 +108,7 @@
   text-align: center;
 }
 
-@media (min-width: 768px) {
+@container a63-art-plate (min-width: 30rem) {
   .a63-ArtPlate[data-safe-area='start'] .a63-ArtPlate-content,
   .a63-ArtPlate[data-safe-area='end'] .a63-ArtPlate-content {
     align-content: center;

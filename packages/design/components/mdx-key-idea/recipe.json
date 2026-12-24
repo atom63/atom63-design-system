@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/recipe.schema.json",
   "component": "mdx-key-idea",
-  "description": "How MdxKeyIdea looks on the MDX frame it composes: the frame fills with a gradient from a wash of the primary action colour down to a faint veil of the muted surface; the label is mono extra-small uppercase tracked 0.05em in the accent text colour; the title sits space-2 under it, xl, tight and tracked -0.025em in the primary colour; the body is base and relaxed in the secondary colour, held to a 65ch measure and its strong text semibold in the primary colour, its paragraphs space-3 apart with no gap where the body opens or closes. The web renderer prints it as the rules of key-idea.css.",
+  "description": "How MdxKeyIdea looks on the MDX frame it composes: the frame fills with a gradient from a wash of the primary action colour down to a faint veil of the muted surface; the label is mono extra-small uppercase tracked 0.05em in the accent text colour; the title sits space-2 under it, xl, tight and tracked -0.025em in the primary colour; the body starts straight under the header's own padding, base and relaxed in the secondary colour, held to a 65ch measure and its strong text semibold in the primary colour, its paragraphs space-3 apart with no gap where the body opens or closes. The web renderer prints it as the rules of key-idea.css.",
   "axes": [],
   "rules": [
     {
@@ -110,6 +110,18 @@
         "color": {
           "var": "--a63-text-primary"
         }
+      }
+    },
+    {
+      "description": "The panel under the header: no padding above, because the header’s own padding is the gap, and the header’s inline padding with no border, so the body starts on the title’s edge.",
+      "part": "panel",
+      "when": {},
+      "properties": {
+        "padding-block-start": 0,
+        "padding-inline": {
+          "var": "--a63-space-3"
+        },
+        "border-width": 0
       }
     },
     {

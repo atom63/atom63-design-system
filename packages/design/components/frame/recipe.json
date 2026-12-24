@@ -241,7 +241,7 @@
       }
     },
     {
-      "description": "A flat panel: no fill and no shadow, so the tray's fill and edge are the block's one boundary (a tray that holds a single panel).",
+      "description": "A flat panel: no fill, gloss, texture or shadow, so the tray's fill and edge are the block's one boundary (a tray that holds a single panel).",
       "part": "panel",
       "when": {
         "panelSurface": "none"
@@ -249,6 +249,12 @@
       "properties": {
         "background-color": {
           "keyword": "transparent"
+        },
+        "background-image": {
+          "keyword": "none"
+        },
+        "backdrop-filter": {
+          "keyword": "none"
         },
         "box-shadow": {
           "keyword": "none"

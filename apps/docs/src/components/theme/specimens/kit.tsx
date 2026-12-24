@@ -16,6 +16,11 @@ export type ThemeSpecimen = {
    * page, so a wrong entry fails too.
    */
   covers: readonly string[]
+  /**
+   * Why the row's content runs past its box on purpose: it scrolls, or shows an ellipsis. The
+   * browser check fails any other row that cuts its text in one of the themes.
+   */
+  cuts?: string
   label: string
   Specimen: () => ReactNode
 }
@@ -66,4 +71,9 @@ export const PICTURE_MUTED = `data:image/svg+xml;utf8,${encodeURIComponent(
     .replaceAll('#fff4d6', '#f2f2f2')
     .replaceAll('#6d7f9c', '#808080')
     .replaceAll('#35506b', '#505050')
+)}`
+
+/** The front hill alone on a clear ground, for a layer that stands before the content. */
+export const PICTURE_FRONT = `data:image/svg+xml;utf8,${encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540"><path d="M0 500 260 450 520 505 760 460 960 510V540H0Z" fill="#35506b"/></svg>'
 )}`

@@ -9,6 +9,11 @@
  * grid and centring) is utilities in the components.
  */
 
+/* A section's controls lay out by its width. */
+.a63-AppearanceSection {
+  container: appearance-section / inline-size;
+}
+
 /* ── Recipe: packages/design/components/appearance-panel/recipe.json ── */
 
 /* The sections: a group step apart. */

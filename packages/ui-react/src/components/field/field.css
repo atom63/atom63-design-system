@@ -87,6 +87,20 @@
 .a63-Field[data-orientation='horizontal'] > [data-slot='field-label'] {
   flex: 1 1 auto;
 }
+/* A control that fills the row gives way to its label, down to 6rem, so a short label is not
+   broken inside a word and a very long one still wraps. The factor is that large so the label loses
+   nothing at all: a hundredth of a pixel is enough to wrap it. */
+.a63-Field[data-orientation='horizontal']
+  > [data-slot='field-label']
+  ~ :is(
+    [data-slot='input-control'],
+    [data-slot='textarea-control'],
+    [data-slot='input-group'],
+    [data-slot='search-field']
+  ) {
+  flex-shrink: 1000000;
+  min-inline-size: min(50%, 6rem);
+}
 /* prod: nudge checkbox/radio to the first text line when content stacks beside them */
 .a63-Field[data-orientation='horizontal']:has(> [data-slot='field-content']) > [role='checkbox'],
 .a63-Field[data-orientation='horizontal']:has(> [data-slot='field-content']) > [role='radio'] {
@@ -116,6 +130,17 @@
   }
   .a63-Field[data-orientation='responsive'] > [data-slot='field-label'] {
     flex: 1 1 auto;
+  }
+  .a63-Field[data-orientation='responsive']
+    > [data-slot='field-label']
+    ~ :is(
+      [data-slot='input-control'],
+      [data-slot='textarea-control'],
+      [data-slot='input-group'],
+      [data-slot='search-field']
+    ) {
+    flex-shrink: 1000000;
+    min-inline-size: min(50%, 6rem);
   }
   .a63-Field[data-orientation='responsive']:has(> [data-slot='field-content']) > [role='checkbox'],
   .a63-Field[data-orientation='responsive']:has(> [data-slot='field-content']) > [role='radio'] {

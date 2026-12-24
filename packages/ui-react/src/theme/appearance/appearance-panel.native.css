@@ -4,4 +4,9 @@
  * grid and centring) is utilities in the components.
  */
 
+/* A section's controls lay out by its width. */
+.a63-AppearanceSection {
+  container: appearance-section / inline-size;
+}
+
 /* @recipe: the generated recipe rules go here. */

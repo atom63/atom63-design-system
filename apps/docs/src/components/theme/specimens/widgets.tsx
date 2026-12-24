@@ -1,10 +1,19 @@
 import { WidgetGrid, WidgetImage, type WidgetSize, WidgetViewport } from '@atom63/widgets'
 import {
   WidgetAvatar,
+  WidgetBlock,
+  WidgetBlockContent,
+  WidgetBlockFooter,
+  WidgetBlockHeader,
   WidgetCard,
   WidgetCardContent,
   WidgetCardHeader,
+  WidgetCardHeaderLeft,
+  WidgetCardHeaderRight,
+  WidgetCardRow,
+  WidgetCardTextGroup,
   WidgetCardTitle,
+  WidgetShell,
   WidgetSurface,
   WidgetText,
 } from '@atom63/widgets/primitives'
@@ -12,6 +21,8 @@ import {
   WidgetHostedShell,
   WidgetHostErrorFallback,
   WidgetHostLoadingShell,
+  WidgetHostOptionalHeader,
+  WidgetHostTitleTransition,
 } from '@atom63/widgets/runtime'
 import { WidgetStateFeedback, widgetStateCopy } from '@atom63/widgets/state'
 import { Activity, Music } from 'lucide-react'
@@ -131,6 +142,63 @@ function HostedSpecimen() {
   )
 }
 
+function PartsSpecimen() {
+  return (
+    <Tiles>
+      <WidgetViewport size="medium">
+        <WidgetCard size="medium" style={FILL}>
+          <WidgetHostOptionalHeader visible>
+            <WidgetCardHeader>
+              <WidgetCardHeaderLeft>
+                <WidgetHostTitleTransition contentKey="listening">
+                  <WidgetCardTitle icon={<Music aria-hidden />}>Listening</WidgetCardTitle>
+                </WidgetHostTitleTransition>
+              </WidgetCardHeaderLeft>
+              <WidgetCardHeaderRight>
+                <WidgetText tone="muted" variant="label">
+                  Live
+                </WidgetText>
+              </WidgetCardHeaderRight>
+            </WidgetCardHeader>
+          </WidgetHostOptionalHeader>
+          <WidgetCardContent>
+            <WidgetCardTextGroup>
+              <WidgetText variant="headline">Quiet hours</WidgetText>
+              <WidgetCardRow>
+                <WidgetText tone="muted" variant="label">
+                  Late drive, 4 min
+                </WidgetText>
+              </WidgetCardRow>
+            </WidgetCardTextGroup>
+          </WidgetCardContent>
+        </WidgetCard>
+      </WidgetViewport>
+      <WidgetViewport size="small">
+        <WidgetShell icon={<Activity aria-hidden />} size="small" style={FILL} title="Shell">
+          <WidgetText variant="body">Header and body in one.</WidgetText>
+        </WidgetShell>
+      </WidgetViewport>
+      <WidgetViewport size="small">
+        <WidgetCard size="small" style={FILL}>
+          <WidgetBlock>
+            <WidgetBlockHeader>
+              <WidgetText variant="label">Block</WidgetText>
+            </WidgetBlockHeader>
+            <WidgetBlockContent>
+              <WidgetText variant="body">Its middle fills.</WidgetText>
+            </WidgetBlockContent>
+            <WidgetBlockFooter>
+              <WidgetText tone="muted" variant="label">
+                Footer
+              </WidgetText>
+            </WidgetBlockFooter>
+          </WidgetBlock>
+        </WidgetCard>
+      </WidgetViewport>
+    </Tiles>
+  )
+}
+
 const groups: readonly ThemeSpecimenGroup[] = [
   {
     id: 'widgets',
@@ -152,6 +220,7 @@ const groups: readonly ThemeSpecimenGroup[] = [
         Specimen: StateSpecimen,
       },
       { covers: ['widget-hosted-shell'], label: 'Hosted shell', Specimen: HostedSpecimen },
+      { covers: ['widget-card'], label: 'Card parts, shell, block', Specimen: PartsSpecimen },
       {
         covers: ['widget-avatar'],
         label: 'Avatar',

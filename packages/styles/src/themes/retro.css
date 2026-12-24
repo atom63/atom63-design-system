@@ -134,6 +134,8 @@
     --a63-dialog-close-background: var(--a63-surface-panel);
     --a63-dialog-close-hover-background: var(--a63-surface-muted);
     --a63-dialog-close-label: var(--a63-text-primary);
+    /* A title bar is the top of its window, so it goes over an alert dialog's media. */
+    --a63-dialog-caption-order: -1;
     /* The title is the caption bar of a window. */
     --a63-dialog-caption-inset: 3px;
     --a63-dialog-caption-padding: 4px;

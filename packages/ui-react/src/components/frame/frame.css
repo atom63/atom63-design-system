@@ -90,9 +90,11 @@
   background-color: var(--a63-surface-muted);
 }
 
-/* A flat panel: no fill and no shadow, so the tray's fill and edge are the block's one boundary (a tray that holds a single panel). */
+/* A flat panel: no fill, gloss, texture or shadow, so the tray's fill and edge are the block's one boundary (a tray that holds a single panel). */
 .a63-Frame-panel[data-frame-surface='none'] {
   background-color: transparent;
+  background-image: none;
+  backdrop-filter: none;
   box-shadow: none;
 }
 

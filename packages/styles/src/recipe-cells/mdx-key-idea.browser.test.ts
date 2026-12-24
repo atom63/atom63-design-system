@@ -7,7 +7,7 @@ import table from '../../../design/generated/mdx-key-idea.cells.json'
 import binding from '../../../mdx/src/blocks/key-idea/key-idea.binding.json'
 import { checkCells, host, type Drawn } from './cells'
 
-/** A key idea as the web binding draws a cell: the frame, the label, the title and the body. */
+/** A key idea as the web binding draws a cell: the frame, the label, the title, and the body on its panel. */
 function draw(): Promise<Drawn> {
   const root = document.createElement('aside')
   root.className = 'mdx-key-idea'
@@ -19,6 +19,8 @@ function draw(): Promise<Drawn> {
   const title = document.createElement('div')
   title.className = 'mdx-key-idea-title'
   title.textContent = 'Design systems are product generation rules'
+  const panel = document.createElement('div')
+  panel.className = 'mdx-key-idea-panel'
   const body = document.createElement('div')
   body.className = 'mdx-key-idea-body'
   const strong = document.createElement('strong')
@@ -30,7 +32,8 @@ function draw(): Promise<Drawn> {
   const last = document.createElement('p')
   last.textContent = 'And says why.'
   body.append(first, paragraph, last)
-  frame.append(label, title, body)
+  panel.append(body)
+  frame.append(label, title, panel)
   root.append(frame)
   host.replaceChildren(root)
   return Promise.resolve({
@@ -39,6 +42,7 @@ function draw(): Promise<Drawn> {
       frame,
       label,
       title,
+      panel,
       body,
       'body-strong': strong,
       'body-paragraph': paragraph,

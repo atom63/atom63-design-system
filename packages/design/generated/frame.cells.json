@@ -146,7 +146,9 @@
     },
     "muted/none/rest": {
       "panel": {
+        "property:backdrop-filter": "none",
         "property:background-color": "oklch(0 0 none / 0)",
+        "property:background-image": "none",
         "property:box-shadow": "none"
       }
     }

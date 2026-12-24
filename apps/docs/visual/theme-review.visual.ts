@@ -13,6 +13,7 @@ const MODES = ['Light', 'Dark'] as const
 /** A set of the page. Every component of `Components` has a `Themes` story with its own baseline. */
 const SETS = [
   { compare: false, title: 'Components' },
+  { compare: true, title: 'Parts' },
   { compare: true, title: 'Panels' },
   { compare: true, title: 'Media' },
   { compare: true, title: 'MDX' },
@@ -72,6 +73,39 @@ const FIND_MISSING = `(selectors => {
   return missing
 })(${JSON.stringify(Object.fromEntries(SELECTORS))})`
 
+/*
+ * Text a box cuts off: a line that starts or ends past the edge of an ancestor that clips. The
+ * widest face of the four themes is the one that runs out of room, and nobody looks at every row
+ * in every theme. A row that scrolls or shows an ellipsis on purpose says so (`cuts`); a full screen is a small phone in a frame, where a list scrolls.
+ */
+const FIND_CUT_TEXT = `(() => {
+  const cut = new Set()
+  for (const row of document.querySelectorAll('[data-covers]:not([data-cuts])')) {
+    const walker = document.createTreeWalker(row, NodeFilter.SHOW_TEXT)
+    for (let text = walker.nextNode(); text; text = walker.nextNode()) {
+      if (!text.data.trim() || !text.parentElement.checkVisibility({ opacityProperty: true })) continue
+      const range = document.createRange()
+      range.selectNodeContents(text)
+      const line = range.getBoundingClientRect()
+      for (let box = text.parentElement; box && box !== row; box = box.parentElement) {
+        const style = getComputedStyle(box)
+        if (style.overflowX === 'visible' && style.overflowY === 'visible') continue
+        const edge = box.getBoundingClientRect()
+        // Text for screen readers only.
+        if (edge.width <= 1 || edge.height <= 1) break
+        // A line box is taller than its letters, so a trimmed one can reach a little past the edge.
+        const down = Math.max(edge.top - line.top, line.bottom - edge.bottom)
+        const across = Math.max(edge.left - line.left, line.right - edge.right)
+        if (down > 4 || across > 1) {
+          cut.add(row.parentElement.getAttribute('aria-label') + ': ' + text.data.trim().slice(0, 40))
+          break
+        }
+      }
+    }
+  }
+  return [...cut]
+})()`
+
 async function openSet(page: Page, set: string, mode: string) {
   // The rows need no network: a favicon that loads one day and not the next is not a change.
   await page.route(
@@ -103,6 +137,14 @@ for (const { compare, title } of SETS) {
         .poll(() => page.evaluate(FIND_MISSING), {
           message: 'components a row names but does not draw',
           timeout: 30_000,
+        })
+        .toEqual([])
+
+      // Polled: a popup follows its trigger a moment after the window is resized.
+      await expect.soft
+        .poll(() => page.evaluate(FIND_CUT_TEXT), {
+          message: 'text cut off by its box (or give the row `cuts`)',
+          timeout: 10_000,
         })
         .toEqual([])
 

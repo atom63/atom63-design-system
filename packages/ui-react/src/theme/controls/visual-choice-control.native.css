@@ -21,6 +21,17 @@
   --visual-choice-control-columns: 5;
 }
 
+/* In a narrow section a row of four or five names runs out of room in the widest face, so the cards
+   take a second row. Cards that show no name keep their one row. */
+@container appearance-section (max-width: 18.5rem) {
+  .a63-VisualChoiceControl[data-columns='4']:not(:has([data-labels='hidden'])) {
+    --visual-choice-control-columns: 2;
+  }
+  .a63-VisualChoiceControl[data-columns='5']:not(:has([data-labels='hidden'])) {
+    --visual-choice-control-columns: 3;
+  }
+}
+
 /* The plate, at the offset and size the component measures; the cards sit over it. */
 .a63-VisualChoiceControl-plate {
   position: absolute;

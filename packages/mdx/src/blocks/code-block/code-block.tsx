@@ -128,7 +128,7 @@ function CodeBlockSurface({
       panelClassName="mdx-code-block-panel code-block-body min-w-0 overflow-hidden p-0"
       width="wide"
     >
-      <ScrollArea className={maxHeight} showScrollbarOnHover>
+      <ScrollArea className={maxHeight} scrollFade="vertical" showScrollbarOnHover>
         <div className="mdx-code-block-body">{children}</div>
       </ScrollArea>
     </TechnicalFrame>

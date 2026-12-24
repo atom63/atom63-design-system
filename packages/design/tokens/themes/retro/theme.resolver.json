@@ -916,6 +916,11 @@
                 }
               },
               "caption": {
+                "order": {
+                  "$type": "number",
+                  "$value": -1,
+                  "$description": "A title bar is the top of its window, so it goes over an alert dialog's media."
+                },
                 "inset": {
                   "$type": "dimension",
                   "$value": {

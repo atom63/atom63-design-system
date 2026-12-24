@@ -56,13 +56,14 @@ function ThemePane({
     >
       <PaneContext value={{ mode, theme }}>
         <p className="m-0 text-sm font-semibold">{label}</p>
-        {group.specimens.map(({ covers, label: name, Specimen }) => (
+        {group.specimens.map(({ covers, cuts, label: name, Specimen }) => (
           <div
             className="grid min-w-0 grid-cols-1 content-start gap-item"
             data-covers={covers.join(' ')}
+            data-cuts={cuts}
             key={name}
           >
-            <p className="m-0 text-xs font-medium text-muted-foreground">{name}</p>
+            <p className="m-0 text-xs font-semibold">{name}</p>
             <Specimen />
           </div>
         ))}
