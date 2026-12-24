@@ -134,12 +134,13 @@
   outline-color: var(--input-otp-ring);
 }
 
-/* A refused code: every box takes the danger edge, and the current one the danger status edge and ring. */
+/* A refused code: every box takes the danger edge, and the current one the danger status edge and ring, and a theme whose boxes have no border can draw the danger line inside each. */
 .a63-InputOTP-slot[aria-invalid='true'],
 .a63-InputOTP-slot:is(.a63-InputOTP:has(.a63-InputOTP-input[aria-invalid='true']) *) {
   --input-otp-border: var(--a63-border-danger);
   --input-otp-accent: var(--a63-status-danger);
   --input-otp-ring: var(--a63-status-danger);
+  box-shadow: var(--a63-field-slot-invalid-shadow, var(--a63-field-shadow));
 }
 
 /* A disabled code is quieter. */

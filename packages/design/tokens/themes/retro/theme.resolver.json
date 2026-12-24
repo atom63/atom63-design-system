@@ -106,6 +106,33 @@
                 "background-sidebar": {
                   "$type": "color",
                   "$value": "{a63.surface.muted}"
+                },
+                "background-deep": {
+                  "$type": "color",
+                  "$description": "The held grey is lighter than the face here, so a fill on it steps below the face instead.",
+                  "$value": "{a63.surface.panel}",
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "mix": {
+                        "space": "oklab",
+                        "stops": [
+                          {
+                            "color": {
+                              "ref": "a63.surface.panel"
+                            },
+                            "weight": {
+                              "dim": [75, "%"]
+                            }
+                          },
+                          {
+                            "color": {
+                              "ref": "retro.bevel.shade"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
                 }
               }
             },
@@ -580,7 +607,7 @@
                         },
                         "blur": 0,
                         "color": {
-                          "ref": "retro.bevel.light"
+                          "ref": "retro.bevel.emboss"
                         }
                       }
                     }
@@ -661,6 +688,59 @@
                 "$value": {
                   "value": 0,
                   "unit": "px"
+                }
+              },
+              "slot-invalid-shadow": {
+                "$type": "shadow",
+                "$value": [
+                  {
+                    "color": {
+                      "colorSpace": "srgb",
+                      "components": [0, 0, 0],
+                      "alpha": 0.3
+                    },
+                    "offsetX": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "offsetY": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "blur": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "spread": {
+                      "value": 1,
+                      "unit": "px"
+                    },
+                    "inset": true
+                  }
+                ],
+                "$description": "A code box shares its edges, so its danger line sits inside.",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "list": [
+                      {
+                        "ref": "retro.bevel.sunken"
+                      },
+                      {
+                        "shadow": {
+                          "inset": true,
+                          "x": 0,
+                          "y": 0,
+                          "blur": 0,
+                          "spread": {
+                            "dim": [1, "px"]
+                          },
+                          "color": {
+                            "ref": "a63.status.danger"
+                          }
+                        }
+                      }
+                    ]
+                  }
                 }
               }
             },
@@ -1413,16 +1493,16 @@
                   "unit": "px"
                 }
               },
-              "thumb-inset": {
+              "off-background": {
+                "$type": "color",
+                "$value": "{a63.surface.muted}"
+              },
+              "thumb-gap": {
                 "$type": "dimension",
                 "$value": {
                   "value": 2,
                   "unit": "px"
                 }
-              },
-              "off-background": {
-                "$type": "color",
-                "$value": "{a63.surface.muted}"
               }
             },
             "slider": {
@@ -2024,6 +2104,57 @@
               "field-background": {
                 "$type": "color",
                 "$value": "{a63.field.background}"
+              },
+              "field-focus-shadow": {
+                "$type": "shadow",
+                "$value": [
+                  {
+                    "color": {
+                      "colorSpace": "srgb",
+                      "components": [0, 0, 0],
+                      "alpha": 0.3
+                    },
+                    "offsetX": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "offsetY": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "blur": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "spread": {
+                      "value": 1,
+                      "unit": "px"
+                    }
+                  }
+                ],
+                "$description": "The field keeps its fill, so focus shows in its line.",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "list": [
+                      {
+                        "ref": "retro.bevel.sunken"
+                      },
+                      {
+                        "shadow": {
+                          "x": 0,
+                          "y": 0,
+                          "blur": 0,
+                          "spread": {
+                            "dim": [1, "px"]
+                          },
+                          "color": {
+                            "ref": "a63.focus-ring"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
               }
             },
             "toast": {
@@ -4552,6 +4683,11 @@
               "outer-dark": {
                 "$type": "color",
                 "$value": "{surface.light.12}"
+              },
+              "emboss": {
+                "$type": "color",
+                "$value": "{retro.bevel.light}",
+                "$description": "The lit (light) or shaded (dark) edge under a greyed-out label."
               }
             }
           }
@@ -6130,6 +6266,11 @@
                     "keyword": "black"
                   }
                 }
+              },
+              "emboss": {
+                "$type": "color",
+                "$value": "{retro.bevel.outer-dark}",
+                "$description": "The lit (light) or shaded (dark) edge under a greyed-out label."
               }
             }
           }

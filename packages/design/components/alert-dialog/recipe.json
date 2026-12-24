@@ -5,8 +5,16 @@
   "axes": ["variant", "size", "footerVariant"],
   "rules": [
     {
-      "description": "The popup: the raised overlay surface in primary text.",
+      "description": "The popup: the raised overlay surface in primary text, with its radius for the footer to follow.",
       "when": {},
+      "slots": {
+        "radius": {
+          "var": "--a63-overlay-radius",
+          "fallback": {
+            "var": "--radius-2xl"
+          }
+        }
+      },
       "properties": {
         "border-width": {
           "var": "--a63-overlay-border-width"
@@ -18,10 +26,7 @@
           "var": "--a63-border-subtle"
         },
         "border-radius": {
-          "var": "--a63-overlay-radius",
-          "fallback": {
-            "var": "--radius-2xl"
-          }
+          "ref": "alert-dialog.radius"
         },
         "background-color": {
           "var": "--a63-surface-overlay"

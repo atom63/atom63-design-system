@@ -5,7 +5,7 @@
   "axes": ["size", "footerVariant"],
   "rules": [
     {
-      "description": "The popup: the raised overlay surface in primary text, with the close button’s size for the layout to read.",
+      "description": "The popup: the raised overlay surface in primary text, with the close button’s size and its radius for the layout to read.",
       "when": {},
       "slots": {
         "close-size": {
@@ -32,6 +32,12 @@
               }
             ]
           }
+        },
+        "radius": {
+          "var": "--a63-overlay-radius",
+          "fallback": {
+            "var": "--radius-xl"
+          }
         }
       },
       "properties": {
@@ -45,10 +51,7 @@
           "var": "--a63-border-subtle"
         },
         "border-radius": {
-          "var": "--a63-overlay-radius",
-          "fallback": {
-            "var": "--radius-xl"
-          }
+          "ref": "dialog.radius"
         },
         "background-color": {
           "var": "--a63-surface-overlay"

@@ -111,17 +111,17 @@ export const themeRegistry = [
       {
         lever: 'depth',
         note: 'A gel edge in each control’s own colour over a short soft drop; a pane has a hairline and the same drop, and overlays keep the deep one.',
-        tokens: 37,
+        tokens: 38,
       },
       {
         lever: 'paint',
         note: 'Its own page and panel greys per mode, grey-white gel bars with the front tab in the brand’s gel, flat badges, solid brand menu rows and yellow tooltips.',
-        tokens: 85,
+        tokens: 87,
       },
       {
         lever: 'edge',
         note: 'Surfaces drop their border and keep the gel shadow alone.',
-        tokens: 22,
+        tokens: 23,
       },
       {
         lever: 'corner',
@@ -156,17 +156,17 @@ export const themeRegistry = [
       {
         lever: 'edge',
         note: 'Every edge is a bevel of one-pixel lines, light on the top and left. It is the one boundary, so controls and surfaces have no border.',
-        tokens: 43,
+        tokens: 44,
       },
       {
         lever: 'depth',
         note: 'Raised can be pressed, sunken can be filled in, windows are raised from the outside. Nothing casts a soft or offset shadow.',
-        tokens: 42,
+        tokens: 44,
       },
       {
         lever: 'paint',
         note: 'One grey face per mode for the page, panes and controls, white fields, black checks, solid brand menu rows and yellow tooltips.',
-        tokens: 119,
+        tokens: 120,
       },
       {
         lever: 'material',
@@ -175,7 +175,7 @@ export const themeRegistry = [
       },
       {
         lever: 'corner',
-        note: 'Square at the default radius, pills and round buttons included.',
+        note: 'Follows the radius axis, pills and round buttons included: square at none.',
         tokens: 10,
       },
       {
@@ -207,7 +207,7 @@ export const themeRegistry = [
       {
         lever: 'depth',
         note: 'In dark mode a lit block blooms, tight to its edge. In light mode nothing does, and a window has a solid block shadow.',
-        tokens: 29,
+        tokens: 30,
       },
       {
         lever: 'edge',
@@ -231,7 +231,7 @@ export const themeRegistry = [
       },
       {
         lever: 'corner',
-        note: 'Square at the default radius, pills and round buttons included.',
+        note: 'Follows the radius axis, pills and round buttons included: square at none.',
         tokens: 10,
       },
     ],

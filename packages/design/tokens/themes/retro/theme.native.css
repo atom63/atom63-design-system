@@ -13,9 +13,10 @@
   --a63-weather-muted-blend: normal;
 }
 
-/* Every edge here is a bevel, and forced colors drop shadows: each control takes its line back. */
+/* Every edge here is a bevel, and forced colors drop shadows: each control takes its line back.
+   The attribute twice outranks the generated rule, which comes later in the same layer. */
 @media (forced-colors: active) {
-  [data-a63-theme='retro'] {
+  [data-a63-theme='retro'][data-a63-theme] {
     --a63-action-control-border-width: 1px;
     --a63-choice-border-width: 1px;
     --a63-control-outline-border-width: 1px;

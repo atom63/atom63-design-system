@@ -6,7 +6,7 @@
     "--a63-media-stage": "oklch(0 0 none)",
     "--a63-on-media-foreground": "oklch(1 0 none)",
     "--a63-space-6": "24px",
-    "--a63-surface-page": ["oklch(0.9821 0 none)","oklch(0.1776 0 none)","oklch(0.964 0.0103 259.35)","oklch(0.1997 0.0103 259.35)","oklch(1 0 none)","oklch(0.1439 0 none)","oklch(0.8051 0 none)","oklch(0.285 0 none)","oklch(0.9823 0.0114 213.1)","oklch(0.1505 0.028 264.05)"],
+    "--a63-surface-page": ["oklch(0.9821 0 none)","oklch(0.1776 0 none)","oklch(0.9712 0.0062 259.35)","oklch(0.1997 0.0103 259.35)","oklch(1 0 none)","oklch(0.1439 0 none)","oklch(0.8051 0 none)","oklch(0.285 0 none)","oklch(0.9823 0.0114 213.1)","oklch(0.1505 0.028 264.05)"],
     "--a63-text-primary": ["oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.1461 0 none)","oklch(0.9847 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2016 0.0896 261.44)","oklch(0.9308 0.0424 229.08)"],
     "--radius-3xl": "22px",
     "--spacing-10": "40px",
@@ -17,10 +17,10 @@
   "cells": {
     "viewport/page/none/rest": {
       "root": {
-        "property:background-color": ["oklch(0.9821 0 none)","oklch(0.1776 0 none)","oklch(0.964 0.0103 259.35)","oklch(0.1997 0.0103 259.35)","oklch(1 0 none)","oklch(0.1439 0 none)","oklch(0.8051 0 none)","oklch(0.285 0 none)","oklch(0.9823 0.0114 213.1)","oklch(0.1505 0.028 264.05)"],
+        "property:background-color": ["oklch(0.9821 0 none)","oklch(0.1776 0 none)","oklch(0.9712 0.0062 259.35)","oklch(0.1997 0.0103 259.35)","oklch(1 0 none)","oklch(0.1439 0 none)","oklch(0.8051 0 none)","oklch(0.285 0 none)","oklch(0.9823 0.0114 213.1)","oklch(0.1505 0.028 264.05)"],
         "property:color": ["oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.1461 0 none)","oklch(0.9847 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2016 0.0896 261.44)","oklch(0.9308 0.0424 229.08)"],
         "slot:veil": "oklch(0 0 none / 0)",
-        "slot:veil-color": ["oklch(0.9821 0 none)","oklch(0.1776 0 none)","oklch(0.964 0.0103 259.35)","oklch(0.1997 0.0103 259.35)","oklch(1 0 none)","oklch(0.1439 0 none)","oklch(0.8051 0 none)","oklch(0.285 0 none)","oklch(0.9823 0.0114 213.1)","oklch(0.1505 0.028 264.05)"],
+        "slot:veil-color": ["oklch(0.9821 0 none)","oklch(0.1776 0 none)","oklch(0.9712 0.0062 259.35)","oklch(0.1997 0.0103 259.35)","oklch(1 0 none)","oklch(0.1439 0 none)","oklch(0.8051 0 none)","oklch(0.285 0 none)","oklch(0.9823 0.0114 213.1)","oklch(0.1505 0.028 264.05)"],
         "slot:veil-strength": "0%"
       },
       "content": {
@@ -46,13 +46,13 @@
     },
     "viewport/page/soft/rest": {
       "root": {
-        "slot:veil": ["oklch(0.9821 0 none / 0.55)","oklch(0.1776 0 none / 0.55)","oklch(0.964 0.0103 0 / 0.55)","oklch(0.1997 0.0103 0 / 0.55)","oklch(1 0 none / 0.55)","oklch(0.1439 0 none / 0.55)","oklch(0.8051 0 none / 0.55)","oklch(0.285 0 none / 0.55)","oklch(0.9823 0.0114 0 / 0.55)","oklch(0.1505 0.028 264.05 / 0.55)"],
+        "slot:veil": ["oklch(0.9821 0 none / 0.55)","oklch(0.1776 0 none / 0.55)","oklch(0.9712 0.0062 0 / 0.55)","oklch(0.1997 0.0103 0 / 0.55)","oklch(1 0 none / 0.55)","oklch(0.1439 0 none / 0.55)","oklch(0.8051 0 none / 0.55)","oklch(0.285 0 none / 0.55)","oklch(0.9823 0.0114 0 / 0.55)","oklch(0.1505 0.028 264.05 / 0.55)"],
         "slot:veil-strength": "55%"
       }
     },
     "viewport/page/strong/rest": {
       "root": {
-        "slot:veil": ["oklch(0.9821 0 none / 0.85)","oklch(0.1776 0 none / 0.85)","oklch(0.964 0.0103 0 / 0.85)","oklch(0.1997 0.0103 0 / 0.85)","oklch(1 0 none / 0.85)","oklch(0.1439 0 none / 0.85)","oklch(0.8051 0 none / 0.85)","oklch(0.285 0 none / 0.85)","oklch(0.9823 0.0114 0 / 0.85)","oklch(0.1505 0.028 264.05 / 0.85)"],
+        "slot:veil": ["oklch(0.9821 0 none / 0.85)","oklch(0.1776 0 none / 0.85)","oklch(0.9712 0.0062 0 / 0.85)","oklch(0.1997 0.0103 0 / 0.85)","oklch(1 0 none / 0.85)","oklch(0.1439 0 none / 0.85)","oklch(0.8051 0 none / 0.85)","oklch(0.285 0 none / 0.85)","oklch(0.9823 0.0114 0 / 0.85)","oklch(0.1505 0.028 264.05 / 0.85)"],
         "slot:veil-strength": "85%"
       }
     }

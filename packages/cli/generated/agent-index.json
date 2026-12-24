@@ -5665,7 +5665,7 @@
      "Endpoints",
      "ContractMetadata"
     ],
-    "source": "import { themes, toggleContract, toggleSizes, toggleTones } from '@atom63/ui-foundation'\nimport { Toggle, UIProvider } from '@atom63/ui-react'\nimport '@atom63/ui-react/styles.css'\nimport type { Meta, StoryObj } from '@storybook/react-vite'\nimport { Star } from 'lucide-react'\nimport type { ReactNode } from 'react'\n\nconst meta = {\n  title: 'UI React/Toggle',\n  component: Toggle,\n  argTypes: {\n    size: { control: 'inline-radio', options: toggleSizes },\n    tone: { control: 'inline-radio', options: toggleTones },\n    defaultPressed: { control: 'boolean' },\n    disabled: { control: 'boolean' },\n  },\n  args: { children: 'Grid', size: 'md', tone: 'neutral' },\n} satisfies Meta<typeof Toggle>\n\nexport default meta\ntype Story = StoryObj<typeof meta>\n\nexport const Playground: Story = {}\n\nexport const Sizes: Story = {\n  render: () => (\n    <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>\n      {toggleSizes.map(size => (\n        <Toggle key={size} defaultPressed size={size}>\n          {size}\n        </Toggle>\n      ))}\n    </div>\n  ),\n}\n\nexport const IconSizes: Story = {\n  render: () => (\n    <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>\n      {toggleSizes.map(size => (\n        <Toggle key={size} defaultPressed size={size}>\n          <Star aria-hidden fill=\"currentColor\" />\n          {size}\n        </Toggle>\n      ))}\n    </div>\n  ),\n}\n\nexport const Tones: Story = {\n  render: () => (\n    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>\n      <Toggle defaultPressed tone=\"neutral\">\n        Neutral\n      </Toggle>\n      <Toggle defaultPressed tone=\"accent\">\n        Accent\n      </Toggle>\n      <Toggle defaultPressed tone=\"subtle\">\n        Subtle\n      </Toggle>\n      {/* Subtle suits icon toggles in a toolbar: the pressed one only changes color. */}\n      <Toggle aria-label=\"Favorite\" defaultPressed tone=\"subtle\">\n        <Star aria-hidden />\n      </Toggle>\n      <Toggle aria-label=\"Favorite (off)\" tone=\"subtle\">\n        <Star aria-hidden />\n      </Toggle>\n    </div>\n  ),\n}\n\nexport const States: Story = {\n  render: () => (\n    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>\n      <Toggle>Rest</Toggle>\n      <Toggle defaultPressed>Pressed</Toggle>\n      <Toggle disabled>Disabled</Toggle>\n      <Toggle defaultPressed disabled>\n        Disabled on\n      </Toggle>\n    </div>\n  ),\n}\n\n/* Captured with forced colors on (Windows High Contrast): a pressed toggle of\n   every tone takes the system selection colours. */\nexport const ForcedColors: Story = {\n  render: () => (\n    <div style={{ display: 'flex', gap: 12 }}>\n      <Toggle>Rest</Toggle>\n      <Toggle defaultPressed>Neutral</Toggle>\n      <Toggle defaultPressed tone=\"accent\">\n        Accent\n      </Toggle>\n      <Toggle defaultPressed tone=\"subtle\">\n        Subtle\n      </Toggle>\n    </div>\n  ),\n}\n\n/* Gapped independent toggles — compose standalone Toggles, not ToggleGroup. */\nexport const GappedRow: Story = {\n  render: () => (\n    <div style={{ display: 'flex', gap: 'var(--a63-control-gap)', alignItems: 'center' }}>\n      <Toggle defaultPressed>Bold</Toggle>\n      <Toggle>Italic</Toggle>\n      <Toggle>Underline</Toggle>\n    </div>\n  ),\n}\n\nfunction PreviewCard({ children, label }: { children: ReactNode; label: string }) {\n  return (\n    <div\n      style={{\n        background: 'var(--a63-surface-panel)',\n        border: '1px solid var(--a63-border-subtle)',\n        borderRadius: 'var(--radius-lg)',\n        color: 'var(--a63-text-primary)',\n        display: 'grid',\n        gap: '0.75rem',\n        padding: '1rem',\n      }}\n    >\n      <span style={{ color: 'var(--a63-text-secondary)', fontSize: 12 }}>{label}</span>\n      {children}\n    </div>\n  )\n}\n\n/* The sRGB channels of a computed CSS colour, read back through a canvas so any\n   colour syntax (oklch, color-mix) resolves the way the browser paints it. */\nfunction paintedRgb(color: string): [number, number, number] {\n  const context = document.createElement('canvas').getContext('2d')\n  if (!context) throw new Error('Expected a 2D canvas context')\n  context.fillStyle = color\n  context.fillRect(0, 0, 1, 1)\n  const [r, g, b] = context.getImageData(0, 0, 1, 1).data\n  return [r, g, b]\n}\n\nfunction contrast(a: string, b: string): number {\n  const luminance = (color: string) => {\n    const [r, g, b] = paintedRgb(color).map(channel => {\n      const c = channel / 255\n      return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4\n    })\n    return 0.2126 * r + 0.7152 * g + 0.0722 * b\n  }\n  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x)\n  return (hi + 0.05) / (lo + 0.05)\n}\n\nexport const Themes: Story = {\n  /* A pressed neutral toggle must stand apart from the surface it sits on (WCAG\n     1.4.11 non-text contrast, 3:1) in every theme and mode. Modern's is shadcn's soft muted\n     plate by YZ's decision, so there it only has to be visible. */\n  play: ({ canvasElement }) => {\n    for (const row of canvasElement.querySelectorAll<HTMLElement>('[data-toggle-row]')) {\n      const pressed = row.querySelector<HTMLElement>(\n        '.a63-Toggle[data-tone=\"neutral\"][data-pressed]'\n      )\n      if (!pressed) throw new Error('Expected a pressed neutral toggle')\n      const ratio = contrast(\n        getComputedStyle(pressed).backgroundColor,\n        getComputedStyle(row).backgroundColor\n      )\n      const floor = row.dataset.toggleRow?.startsWith('modern') ? 1.05 : 3\n      if (ratio < floor) {\n        throw new Error(`${row.dataset.toggleRow}: pressed fill is ${ratio.toFixed(2)}:1`)\n      }\n    }\n  },\n  render: () => (\n    <div style={{ display: 'grid', gap: 12 }}>\n      {themes.map(theme =>\n        (['light', 'dark'] as const).map(mode => (\n          <UIProvider key={`${theme}-${mode}`} mode={mode} theme={theme}>\n            <div\n              style={{\n                alignItems: 'center',\n                background: 'var(--a63-surface-panel)',\n                borderRadius: 'var(--radius-lg)',\n                color: 'var(--a63-text-primary)',\n                display: 'flex',\n                gap: 12,\n                padding: '0.75rem',\n              }}\n              data-toggle-row={`${theme} / ${mode}`}\n            >\n              <span style={{ fontSize: 12, color: 'var(--a63-text-secondary)', width: 96 }}>\n                {theme} / {mode}\n              </span>\n              <Toggle defaultPressed>On</Toggle>\n              <Toggle defaultPressed tone=\"accent\">\n                Accent\n              </Toggle>\n              <Toggle>Off</Toggle>\n            </div>\n          </UIProvider>\n        ))\n      )}\n    </div>\n  ),\n}\n\nexport const Endpoints: Story = {\n  render: () => (\n    <div\n      style={{\n        display: 'grid',\n        gap: '1rem',\n        gridTemplateColumns: 'repeat(auto-fit, minmax(14rem, 1fr))',\n      }}\n    >\n      <UIProvider designLanguage=\"web\" input=\"pointer\">\n        <PreviewCard label=\"web / pointer\">\n          <Toggle defaultPressed>Toggle</Toggle>\n        </PreviewCard>\n      </UIProvider>\n      <UIProvider designLanguage=\"ios\" input=\"touch\">\n        <PreviewCard label=\"ios / touch\">\n          <Toggle defaultPressed>Toggle</Toggle>\n        </PreviewCard>\n      </UIProvider>\n    </div>\n  ),\n}\n\nexport const ContractMetadata: Story = {\n  render: () => (\n    <pre style={{ fontSize: 12, margin: 0, whiteSpace: 'pre-wrap' }}>\n      {JSON.stringify(toggleContract, null, 2)}\n    </pre>\n  ),\n}\n"
+    "source": "import { themes, toggleContract, toggleSizes, toggleTones } from '@atom63/ui-foundation'\nimport { Toggle, UIProvider } from '@atom63/ui-react'\nimport '@atom63/ui-react/styles.css'\nimport type { Meta, StoryObj } from '@storybook/react-vite'\nimport { Star } from 'lucide-react'\nimport type { ReactNode } from 'react'\n\nconst meta = {\n  title: 'UI React/Toggle',\n  component: Toggle,\n  argTypes: {\n    size: { control: 'inline-radio', options: toggleSizes },\n    tone: { control: 'inline-radio', options: toggleTones },\n    defaultPressed: { control: 'boolean' },\n    disabled: { control: 'boolean' },\n  },\n  args: { children: 'Grid', size: 'md', tone: 'neutral' },\n} satisfies Meta<typeof Toggle>\n\nexport default meta\ntype Story = StoryObj<typeof meta>\n\nexport const Playground: Story = {}\n\nexport const Sizes: Story = {\n  render: () => (\n    <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>\n      {toggleSizes.map(size => (\n        <Toggle key={size} defaultPressed size={size}>\n          {size}\n        </Toggle>\n      ))}\n    </div>\n  ),\n}\n\nexport const IconSizes: Story = {\n  render: () => (\n    <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>\n      {toggleSizes.map(size => (\n        <Toggle key={size} defaultPressed size={size}>\n          <Star aria-hidden fill=\"currentColor\" />\n          {size}\n        </Toggle>\n      ))}\n    </div>\n  ),\n}\n\nexport const Tones: Story = {\n  render: () => (\n    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>\n      <Toggle defaultPressed tone=\"neutral\">\n        Neutral\n      </Toggle>\n      <Toggle defaultPressed tone=\"accent\">\n        Accent\n      </Toggle>\n      <Toggle defaultPressed tone=\"subtle\">\n        Subtle\n      </Toggle>\n      {/* Subtle suits icon toggles in a toolbar: the pressed one only changes color. */}\n      <Toggle aria-label=\"Favorite\" defaultPressed tone=\"subtle\">\n        <Star aria-hidden />\n      </Toggle>\n      <Toggle aria-label=\"Favorite (off)\" tone=\"subtle\">\n        <Star aria-hidden />\n      </Toggle>\n    </div>\n  ),\n}\n\nexport const States: Story = {\n  render: () => (\n    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>\n      <Toggle>Rest</Toggle>\n      <Toggle defaultPressed>Pressed</Toggle>\n      <Toggle disabled>Disabled</Toggle>\n      <Toggle defaultPressed disabled>\n        Disabled on\n      </Toggle>\n    </div>\n  ),\n}\n\n/* Captured with forced colors on (Windows High Contrast): a pressed toggle of\n   every tone takes the system selection colours. */\nexport const ForcedColors: Story = {\n  render: () => (\n    <div style={{ display: 'flex', gap: 12 }}>\n      <Toggle>Rest</Toggle>\n      <Toggle defaultPressed>Neutral</Toggle>\n      <Toggle defaultPressed tone=\"accent\">\n        Accent\n      </Toggle>\n      <Toggle defaultPressed tone=\"subtle\">\n        Subtle\n      </Toggle>\n    </div>\n  ),\n}\n\n/* Gapped independent toggles — compose standalone Toggles, not ToggleGroup. */\nexport const GappedRow: Story = {\n  render: () => (\n    <div style={{ display: 'flex', gap: 'var(--a63-control-gap)', alignItems: 'center' }}>\n      <Toggle defaultPressed>Bold</Toggle>\n      <Toggle>Italic</Toggle>\n      <Toggle>Underline</Toggle>\n    </div>\n  ),\n}\n\nfunction PreviewCard({ children, label }: { children: ReactNode; label: string }) {\n  return (\n    <div\n      style={{\n        background: 'var(--a63-surface-panel)',\n        border: '1px solid var(--a63-border-subtle)',\n        borderRadius: 'var(--radius-lg)',\n        color: 'var(--a63-text-primary)',\n        display: 'grid',\n        gap: '0.75rem',\n        padding: '1rem',\n      }}\n    >\n      <span style={{ color: 'var(--a63-text-secondary)', fontSize: 12 }}>{label}</span>\n      {children}\n    </div>\n  )\n}\n\n/* The sRGB channels of a computed CSS colour, read back through a canvas so any\n   colour syntax (oklch, color-mix) resolves the way the browser paints it. */\nfunction paintedRgb(color: string): [number, number, number] {\n  const context = document.createElement('canvas').getContext('2d')\n  if (!context) throw new Error('Expected a 2D canvas context')\n  context.fillStyle = color\n  context.fillRect(0, 0, 1, 1)\n  const [r, g, b] = context.getImageData(0, 0, 1, 1).data\n  return [r, g, b]\n}\n\nfunction contrast(a: string, b: string): number {\n  const luminance = (color: string) => {\n    const [r, g, b] = paintedRgb(color).map(channel => {\n      const c = channel / 255\n      return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4\n    })\n    return 0.2126 * r + 0.7152 * g + 0.0722 * b\n  }\n  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x)\n  return (hi + 0.05) / (lo + 0.05)\n}\n\n/** The colours of the hard lines a box shadow draws: Retro's bevels. */\nfunction shadowLines(shadow: string): string[] {\n  return shadow.split(/,(?![^(]*\\))/).flatMap(layer => {\n    const [x, y, blur, spread] = [...layer.matchAll(/(-?[\\d.]+)px/g)].map(match => Number(match[1]))\n    const color = layer.replace(/-?[\\d.]+px|inset/g, '').trim()\n    return color && blur === 0 && (x || y || spread) ? [color] : []\n  })\n}\n\nexport const Themes: Story = {\n  /* A pressed neutral toggle must stand apart from the surface it sits on (WCAG\n     1.4.11 non-text contrast, 3:1) in every theme and mode, by its fill or by the hard line\n     that only the pressed state draws (Retro's sunken bevel). Modern's is shadcn's soft muted\n     plate by YZ's decision, so there it only has to be visible. */\n  play: ({ canvasElement }) => {\n    for (const row of canvasElement.querySelectorAll<HTMLElement>('[data-toggle-row]')) {\n      const pressed = row.querySelector<HTMLElement>(\n        '.a63-Toggle[data-tone=\"neutral\"][data-pressed]'\n      )\n      if (!pressed) throw new Error('Expected a pressed neutral toggle')\n      const { backgroundColor, boxShadow } = getComputedStyle(pressed)\n      const ground = getComputedStyle(row).backgroundColor\n      const ratio = Math.max(\n        ...[backgroundColor, ...shadowLines(boxShadow)].map(mark => contrast(mark, ground))\n      )\n      const floor = row.dataset.toggleRow?.startsWith('modern') ? 1.05 : 3\n      if (ratio < floor) {\n        throw new Error(`${row.dataset.toggleRow}: pressed mark is ${ratio.toFixed(2)}:1`)\n      }\n    }\n  },\n  render: () => (\n    <div style={{ display: 'grid', gap: 12 }}>\n      {themes.map(theme =>\n        (['light', 'dark'] as const).map(mode => (\n          <UIProvider key={`${theme}-${mode}`} mode={mode} theme={theme}>\n            <div\n              style={{\n                alignItems: 'center',\n                background: 'var(--a63-surface-panel)',\n                borderRadius: 'var(--radius-lg)',\n                color: 'var(--a63-text-primary)',\n                display: 'flex',\n                gap: 12,\n                padding: '0.75rem',\n              }}\n              data-toggle-row={`${theme} / ${mode}`}\n            >\n              <span style={{ fontSize: 12, color: 'var(--a63-text-secondary)', width: 96 }}>\n                {theme} / {mode}\n              </span>\n              <Toggle defaultPressed>On</Toggle>\n              <Toggle defaultPressed tone=\"accent\">\n                Accent\n              </Toggle>\n              <Toggle>Off</Toggle>\n            </div>\n          </UIProvider>\n        ))\n      )}\n    </div>\n  ),\n}\n\nexport const Endpoints: Story = {\n  render: () => (\n    <div\n      style={{\n        display: 'grid',\n        gap: '1rem',\n        gridTemplateColumns: 'repeat(auto-fit, minmax(14rem, 1fr))',\n      }}\n    >\n      <UIProvider designLanguage=\"web\" input=\"pointer\">\n        <PreviewCard label=\"web / pointer\">\n          <Toggle defaultPressed>Toggle</Toggle>\n        </PreviewCard>\n      </UIProvider>\n      <UIProvider designLanguage=\"ios\" input=\"touch\">\n        <PreviewCard label=\"ios / touch\">\n          <Toggle defaultPressed>Toggle</Toggle>\n        </PreviewCard>\n      </UIProvider>\n    </div>\n  ),\n}\n\nexport const ContractMetadata: Story = {\n  render: () => (\n    <pre style={{ fontSize: 12, margin: 0, whiteSpace: 'pre-wrap' }}>\n      {JSON.stringify(toggleContract, null, 2)}\n    </pre>\n  ),\n}\n"
    },
    "summary": "Toggle is a pressed control for one independently persistent option.",
    "usage": "Expose pressed state with a clear label; use Button for one-shot actions.",
@@ -14198,7 +14198,7 @@
   {
    "area": "docs",
    "label": "Theme axes",
-   "markdown": "# Themes\n\nAtom63 themes are CSS skins over one semantic system. They change material character without changing component anatomy, behavior, or product structure.\n\n## The ownership boundary\n\nI keep the layers separate so a skin can be expressive without becoming a second design system.\n\n| Layer | Owns | Does not own |\n|-------|------|--------------|\n| Foundation | Shared palette, space, radius, type, blur, shadow, and motion dictionaries. | Aqua gel, Retro bevels, or Terminal phosphor recipes. |\n| Semantics | Roles such as `--a63-surface-panel`, `--a63-text-secondary`, and `--a63-action-primary`. | Component anatomy or skin-specific stacks. |\n| Contracts | Reusable family seams such as `--a63-control-shadow`, `--a63-field-shadow`, and `--a63-overlay-gloss`. | A new value dictionary for each component. |\n| Themes | Contract assignments and skin-private material under `[data-a63-theme]`. Aqua and Terminal also make deliberate, mode-specific semantic paint overrides. | Slots, DOM, variants, accessibility, OS geometry, or app policy. |\n| Recipes | Component structure, states, variants, and local CSS-variable mapping. | Per-theme branches. |\n\nThe canonical ownership rules live in `docs/design-system/authoring-surfaces.md`. When a theme needs a stop that another theme, a contract default, or an adapter also needs, that stop graduates into foundation.\n\n## How the skin reaches UI\n\n```mermaid\nflowchart TD\n  foundation[\"Foundation dictionaries\"]\n  semantics[\"Semantic roles\"]\n  contracts[\"Family contracts\"]\n  themes[\"Theme assignments\"]\n  recipes[\"Component recipes\"]\n  output[\"Rendered UI\"]\n\n  foundation --> semantics\n  foundation --> contracts\n  semantics --> contracts\n  themes --> contracts\n  themes -. \"intentional paint overrides\" .-> semantics\n  contracts --> recipes\n  semantics --> recipes\n  recipes --> output\n```\n\nThe contracts are deliberately broader than a component name. A skin can make raised controls glossy through `--a63-control-*`, or floating surfaces textured through `--a63-overlay-*`, without selecting every Button, Menu, or Dialog recipe.\n\n## Shipped skins\n\nEach theme is a set of levers turned: its paint, edges, depth, material, corners, type and focus. Its signature is the one or two levers that make it recognisable. The list below comes from each theme's `theme.json` in `packages/design/tokens/themes`, and `pnpm generate:design` fails when a theme sets a token under a lever its signature does not describe.\n\n### Modern (`modern`)\n\nThe default theme, on shadcn/ui's default look: a white page, neutral greys, hairline edges and flat controls.\n\n- **Paint** (signature): White page and panels with near-black ink, one muted grey and a bright red; dark panels sit one step above the page. 27 tokens.\n- **Edges** (signature): One light hairline draws each surface; the segmented track has none. 10 tokens.\n- **Depth**: Controls, fields and cards are flat; only floating surfaces cast a short, soft drop. 12 tokens.\n- **Material**: Segments carry no gloss, and widget rims are drawn in the subtle border colour. 3 tokens.\n- **Focus**: A soft 3px halo in the brand colour at half strength; a highlighted menu row is its fill alone. Solid under prefers-contrast: more. 2 tokens.\n\n### Aqua (`aqua`)\n\nEarly Mac OS X gel: glossy pale controls, blue for what is chosen, and flat pinstriped panes.\n\n- **Material** (signature): Pressable controls are gel: light at the top, pooled along the bottom, over a pale fill. Panes, menus and dialogs are flat and pinstriped. 47 tokens.\n- **Depth** (signature): A gel edge in each control’s own colour over a short soft drop; a pane has a hairline and the same drop, and overlays keep the deep one. 37 tokens.\n- **Paint**: Its own page and panel greys per mode, grey-white gel bars with the front tab in the brand’s gel, flat badges, solid brand menu rows and yellow tooltips. 85 tokens.\n- **Edges**: Surfaces drop their border and keep the gel shadow alone. 22 tokens.\n- **Corners**: Pill Buttons, medium controls, nearly square panes and menus, and segments and menu rows that run edge to edge. 12 tokens.\n- **Focus**: A wide 4px focus halo. 2 tokens.\n- **Type**: Lucida Grande where the system has it, Go elsewhere. Button labels shade the gel, and weather text casts a soft shadow for contrast. 3 tokens.\n- **Motion**: The main button of a dialog pulses three times when it opens, then rests. 1 token.\n\n### Retro (`retro`)\n\nWindows 95 and 98: one grey face, two-line bevels, sunken fields and square corners.\n\n- **Edges** (signature): Every edge is a bevel of one-pixel lines, light on the top and left. It is the one boundary, so controls and surfaces have no border. 43 tokens.\n- **Depth** (signature): Raised can be pressed, sunken can be filled in, windows are raised from the outside. Nothing casts a soft or offset shadow. 42 tokens.\n- **Paint**: One grey face per mode for the page, panes and controls, white fields, black checks, solid brand menu rows and yellow tooltips. 119 tokens.\n- **Material**: No gloss anywhere: every fill is flat. 10 tokens.\n- **Corners**: Square at the default radius, pills and round buttons included. 10 tokens.\n- **Focus**: A 2px focus ring. 3 tokens.\n- **Type**: Tahoma, disabled labels embossed, and weather text with a hard offset shadow. 3 tokens.\n\n### Terminal (`terminal`)\n\nA one-colour CRT terminal: one mono face, the brand as phosphor, and reverse video for what is chosen.\n\n- **Paint** (signature): The brand in three intensities on a dark tube, or as dark ink on a lit page. Chosen cells, menu rows, titles and tooltips are reverse video. 71 tokens.\n- **Depth** (signature): In dark mode a lit block blooms, tight to its edge. In light mode nothing does, and a window has a solid block shadow. 29 tokens.\n- **Edges**: Single lines in the brand colour, close to the text in strength. 17 tokens.\n- **Material**: A faint scanline texture on surfaces and overlays, and no gloss. 12 tokens.\n- **Type**: One mono face for everything, its control labels glowing in dark mode. 5 tokens.\n- **Focus**: The focus ring takes the brand colour. 3 tokens.\n- **Corners**: Square at the default radius, pills and round buttons included. 10 tokens.\n\nTo see every component in every theme at once, open the [theme review](/themes/review).\n\n`modern` is not the absence of a theme. Its material values live under `[data-a63-theme='modern']`, so runtimes stamp it explicitly.\n\n## Contract seams themes use\n\nThe current skins primarily assign:\n\n- control material: `--a63-control-shadow`, `--a63-control-shadow-active`, `--a63-control-gloss`, `--a63-control-highlight`\n- buttons alone: the `--a63-action-control-*` hooks, which follow the `--a63-control-*` tokens until a theme sets them\n- badges alone: the `--a63-badge-*` hooks (fill, label and shadow), which follow the neutral, primary and destructive actions and the marker shadow until a theme sets them\n- Tabs, ToggleGroup pills and Switch alone: the `--a63-tabs-*`, `--a63-segment-pill-*` and `--a63-switch-{on,off,thumb}-*` hooks, and `--a63-segment-inset`, the gap between a segment track and its selected cell\n- form controls alone: the `--a63-choice-*` (Checkbox and Radio), `--a63-select-*`, `--a63-slider-*` and `--a63-progress-*` hooks, and `--a63-scrollbar-*` for the bars ScrollArea draws\n- overlays alone: `--a63-menu-item-margin-inline` and `--a63-menu-item-edge-inset` (how far a row reaches towards the popup’s edge, and the space it gives back to the label), `--a63-menu-separator-height` and `--a63-menu-highlight-accessory-color` (icons and shortcuts in the highlighted row) for menus, the `--a63-tooltip-*` hooks, and `--a63-dialog-action-animation`, an animation for a dialog’s main button that `prefers-reduced-motion` turns off\n- fields and tracks: `--a63-field-shadow`, `--a63-track-shadow`, with Terminal also assigning `--a63-field-background`\n- surfaces and overlays: `--a63-surface-*` and `--a63-overlay-*` material handles for shadow, gloss, backdrop, border, and texture\n- dense selection families: `--a63-segment-*`, `--a63-choice-*`, and `--a63-marker-*`\nThese are contract handles, not a promise that every handle is assigned by every skin. Recipe-local variables such as `--button-background` remain implementation details.\n\n## What themes are not\n\nMode, brand, neutral surface, surface tint, radius, type scale, font, density, design language, input, OS, and icon presentation remain independent axes. A product may group them in one Appearance panel, but that UI grouping does not transfer ownership to the theme.\n\nOld `[data-ui-theme]` and broad `--theme-*` component variables are archived migration residue. The live selector is `[data-a63-theme='<id>']`; slide themes use a separate `--theme-slide-*` contract.\n\nContinue to [Theme system](/docs/theme-system) for selector rules, load order, runtime stamping, and the authoring workflow.",
+   "markdown": "# Themes\n\nAtom63 themes are CSS skins over one semantic system. They change material character without changing component anatomy, behavior, or product structure.\n\n## The ownership boundary\n\nI keep the layers separate so a skin can be expressive without becoming a second design system.\n\n| Layer | Owns | Does not own |\n|-------|------|--------------|\n| Foundation | Shared palette, space, radius, type, blur, shadow, and motion dictionaries. | Aqua gel, Retro bevels, or Terminal phosphor recipes. |\n| Semantics | Roles such as `--a63-surface-panel`, `--a63-text-secondary`, and `--a63-action-primary`. | Component anatomy or skin-specific stacks. |\n| Contracts | Reusable family seams such as `--a63-control-shadow`, `--a63-field-shadow`, and `--a63-overlay-gloss`. | A new value dictionary for each component. |\n| Themes | Contract assignments and skin-private material under `[data-a63-theme]`. Aqua and Terminal also make deliberate, mode-specific semantic paint overrides. | Slots, DOM, variants, accessibility, OS geometry, or app policy. |\n| Recipes | Component structure, states, variants, and local CSS-variable mapping. | Per-theme branches. |\n\nThe canonical ownership rules live in `docs/design-system/authoring-surfaces.md`. When a theme needs a stop that another theme, a contract default, or an adapter also needs, that stop graduates into foundation.\n\n## How the skin reaches UI\n\n```mermaid\nflowchart TD\n  foundation[\"Foundation dictionaries\"]\n  semantics[\"Semantic roles\"]\n  contracts[\"Family contracts\"]\n  themes[\"Theme assignments\"]\n  recipes[\"Component recipes\"]\n  output[\"Rendered UI\"]\n\n  foundation --> semantics\n  foundation --> contracts\n  semantics --> contracts\n  themes --> contracts\n  themes -. \"intentional paint overrides\" .-> semantics\n  contracts --> recipes\n  semantics --> recipes\n  recipes --> output\n```\n\nThe contracts are deliberately broader than a component name. A skin can make raised controls glossy through `--a63-control-*`, or floating surfaces textured through `--a63-overlay-*`, without selecting every Button, Menu, or Dialog recipe.\n\n## Shipped skins\n\nEach theme is a set of levers turned: its paint, edges, depth, material, corners, type and focus. Its signature is the one or two levers that make it recognisable. The list below comes from each theme's `theme.json` in `packages/design/tokens/themes`, and `pnpm generate:design` fails when a theme sets a token under a lever its signature does not describe.\n\n### Modern (`modern`)\n\nThe default theme, on shadcn/ui's default look: a white page, neutral greys, hairline edges and flat controls.\n\n- **Paint** (signature): White page and panels with near-black ink, one muted grey and a bright red; dark panels sit one step above the page. 27 tokens.\n- **Edges** (signature): One light hairline draws each surface; the segmented track has none. 10 tokens.\n- **Depth**: Controls, fields and cards are flat; only floating surfaces cast a short, soft drop. 12 tokens.\n- **Material**: Segments carry no gloss, and widget rims are drawn in the subtle border colour. 3 tokens.\n- **Focus**: A soft 3px halo in the brand colour at half strength; a highlighted menu row is its fill alone. Solid under prefers-contrast: more. 2 tokens.\n\n### Aqua (`aqua`)\n\nEarly Mac OS X gel: glossy pale controls, blue for what is chosen, and flat pinstriped panes.\n\n- **Material** (signature): Pressable controls are gel: light at the top, pooled along the bottom, over a pale fill. Panes, menus and dialogs are flat and pinstriped. 47 tokens.\n- **Depth** (signature): A gel edge in each control’s own colour over a short soft drop; a pane has a hairline and the same drop, and overlays keep the deep one. 38 tokens.\n- **Paint**: Its own page and panel greys per mode, grey-white gel bars with the front tab in the brand’s gel, flat badges, solid brand menu rows and yellow tooltips. 87 tokens.\n- **Edges**: Surfaces drop their border and keep the gel shadow alone. 23 tokens.\n- **Corners**: Pill Buttons, medium controls, nearly square panes and menus, and segments and menu rows that run edge to edge. 12 tokens.\n- **Focus**: A wide 4px focus halo. 2 tokens.\n- **Type**: Lucida Grande where the system has it, Go elsewhere. Button labels shade the gel, and weather text casts a soft shadow for contrast. 3 tokens.\n- **Motion**: The main button of a dialog pulses three times when it opens, then rests. 1 token.\n\n### Retro (`retro`)\n\nWindows 95 and 98: one grey face, two-line bevels, sunken fields and square corners.\n\n- **Edges** (signature): Every edge is a bevel of one-pixel lines, light on the top and left. It is the one boundary, so controls and surfaces have no border. 44 tokens.\n- **Depth** (signature): Raised can be pressed, sunken can be filled in, windows are raised from the outside. Nothing casts a soft or offset shadow. 44 tokens.\n- **Paint**: One grey face per mode for the page, panes and controls, white fields, black checks, solid brand menu rows and yellow tooltips. 120 tokens.\n- **Material**: No gloss anywhere: every fill is flat. 10 tokens.\n- **Corners**: Follows the radius axis, pills and round buttons included: square at none. 10 tokens.\n- **Focus**: A 2px focus ring. 3 tokens.\n- **Type**: Tahoma, disabled labels embossed, and weather text with a hard offset shadow. 3 tokens.\n\n### Terminal (`terminal`)\n\nA one-colour CRT terminal: one mono face, the brand as phosphor, and reverse video for what is chosen.\n\n- **Paint** (signature): The brand in three intensities on a dark tube, or as dark ink on a lit page. Chosen cells, menu rows, titles and tooltips are reverse video. 71 tokens.\n- **Depth** (signature): In dark mode a lit block blooms, tight to its edge. In light mode nothing does, and a window has a solid block shadow. 30 tokens.\n- **Edges**: Single lines in the brand colour, close to the text in strength. 17 tokens.\n- **Material**: A faint scanline texture on surfaces and overlays, and no gloss. 12 tokens.\n- **Type**: One mono face for everything, its control labels glowing in dark mode. 5 tokens.\n- **Focus**: The focus ring takes the brand colour. 3 tokens.\n- **Corners**: Follows the radius axis, pills and round buttons included: square at none. 10 tokens.\n\nTo see every component in every theme at once, open the [theme review](/themes/review).\n\n`modern` is not the absence of a theme. Its material values live under `[data-a63-theme='modern']`, so runtimes stamp it explicitly.\n\n## Contract seams themes use\n\nThe current skins primarily assign:\n\n- control material: `--a63-control-shadow`, `--a63-control-shadow-active`, `--a63-control-gloss`, `--a63-control-highlight`\n- buttons alone: the `--a63-action-control-*` hooks, which follow the `--a63-control-*` tokens until a theme sets them\n- badges alone: the `--a63-badge-*` hooks (fill, label and shadow), which follow the neutral, primary and destructive actions and the marker shadow until a theme sets them\n- Tabs, ToggleGroup pills and Switch alone: the `--a63-tabs-*`, `--a63-segment-pill-*` and `--a63-switch-{on,off,thumb}-*` hooks, and `--a63-segment-inset`, the gap between a segment track and its selected cell\n- form controls alone: the `--a63-choice-*` (Checkbox and Radio), `--a63-select-*`, `--a63-slider-*` and `--a63-progress-*` hooks, and `--a63-scrollbar-*` for the bars ScrollArea draws\n- overlays alone: `--a63-menu-item-margin-inline` and `--a63-menu-item-edge-inset` (how far a row reaches towards the popup’s edge, and the space it gives back to the label), `--a63-menu-separator-height` and `--a63-menu-highlight-accessory-color` (icons and shortcuts in the highlighted row) for menus, the `--a63-tooltip-*` hooks, and `--a63-dialog-action-animation`, an animation for a dialog’s main button that `prefers-reduced-motion` turns off\n- fields and tracks: `--a63-field-shadow`, `--a63-track-shadow`, with Terminal also assigning `--a63-field-background`\n- surfaces and overlays: `--a63-surface-*` and `--a63-overlay-*` material handles for shadow, gloss, backdrop, border, and texture\n- dense selection families: `--a63-segment-*`, `--a63-choice-*`, and `--a63-marker-*`\nThese are contract handles, not a promise that every handle is assigned by every skin. Recipe-local variables such as `--button-background` remain implementation details.\n\n## What themes are not\n\nMode, brand, neutral surface, surface tint, radius, type scale, font, density, design language, input, OS, and icon presentation remain independent axes. A product may group them in one Appearance panel, but that UI grouping does not transfer ownership to the theme.\n\nOld `[data-ui-theme]` and broad `--theme-*` component variables are archived migration residue. The live selector is `[data-a63-theme='<id>']`; slide themes use a separate `--theme-slide-*` contract.\n\nContinue to [Theme system](/docs/theme-system) for selector rules, load order, runtime stamping, and the authoring workflow.",
    "route": "/docs/theming",
    "slug": "theme-overview"
   },
@@ -15256,7 +15256,7 @@
      "value": "0px"
     },
     {
-     "scope": "[data-a63-theme='retro']",
+     "scope": "[data-a63-theme='retro'][data-a63-theme]",
      "value": "1px"
     },
     {
@@ -15540,7 +15540,11 @@
     },
     {
      "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
-     "value": "0 1px 1px color-mix(in oklch, black 28%, transparent), 0 2px 3px color-mix(in oklch, black 20%, transparent)"
+     "value": "var( --a63-if-light, 0 1px 1px color-mix(in oklch, black 28%, transparent), 0 2px 3px color-mix(in oklch, black 20%, transparent) ) var( --a63-if-dark, 0 0 0 1px color-mix(in oklch, white 16%, transparent), 0 2px 3px color-mix(in oklch, black 40%, transparent) )"
+    },
+    {
+     "scope": "[data-a63-theme='aqua']:is(.dark, [data-a63-mode='dark'])",
+     "value": "0 0 0 1px color-mix(in oklch, white 16%, transparent), 0 2px 3px color-mix(in oklch, black 40%, transparent)"
     },
     {
      "scope": "[data-a63-theme='retro']",
@@ -15591,6 +15595,14 @@
     {
      "scope": "[data-a63-theme='aqua']",
      "value": "100%"
+    },
+    {
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
+     "value": "var(--a63-if-light, 100%) var(--a63-if-dark, 70%)"
+    },
+    {
+     "scope": "[data-a63-theme='aqua']:is(.dark, [data-a63-mode='dark'])",
+     "value": "70%"
     },
     {
      "scope": ":where([data-a63-theme])",
@@ -16224,11 +16236,11 @@
    "values": [
     {
      "scope": "[data-a63-theme='retro']",
-     "value": "1px 1px 0 var(--retro-bevel-light)"
+     "value": "1px 1px 0 var(--retro-bevel-emboss)"
     },
     {
      "scope": "[data-a63-theme='retro'], [data-a63-theme='retro'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * ), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) [data-a63-theme='retro'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * )",
-     "value": "1px 1px 0 var(--retro-bevel-light)"
+     "value": "1px 1px 0 var(--retro-bevel-emboss)"
     },
     {
      "scope": ":where([data-a63-theme])",
@@ -18213,6 +18225,18 @@
    "description": "Hairlines between and around surfaces.",
    "type": "color",
    "values": [
+    {
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
+     "value": "var( --a63-if-light, color-mix( in oklab, color-mix(in oklab, var(--surface-light-6) 94%, var(--color-brand-blue-500)) calc(100% - var(--a63-surface-tint)), var(--a63-brand-300) var(--a63-surface-tint) ) ) var( --a63-if-dark, color-mix( in oklab, color-mix(in oklab, var(--surface-dark-6) 94%, var(--color-brand-blue-500)) calc(100% - var(--a63-surface-tint)), var(--a63-brand-600) var(--a63-surface-tint) ) )"
+    },
+    {
+     "scope": "[data-a63-theme='aqua']:is(:root, .light, [data-a63-mode='light'])",
+     "value": "color-mix( in oklab, color-mix(in oklab, var(--surface-light-6) 94%, var(--color-brand-blue-500)) calc(100% - var(--a63-surface-tint)), var(--a63-brand-300) var(--a63-surface-tint) )"
+    },
+    {
+     "scope": "[data-a63-theme='aqua']:is(.dark, [data-a63-mode='dark'])",
+     "value": "color-mix( in oklab, color-mix(in oklab, var(--surface-dark-6) 94%, var(--color-brand-blue-500)) calc(100% - var(--a63-surface-tint)), var(--a63-brand-600) var(--a63-surface-tint) )"
+    },
     {
      "scope": "[data-a63-theme='modern'], [data-a63-theme='modern'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']), [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']) * ), [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']) [data-a63-theme='modern'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']) [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']), [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']) [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']) * )",
      "value": "var( --a63-if-light, color-mix( in oklab, color-mix(in oklab, var(--surface-light-4) 63%, var(--surface-light-5)) calc(100% - var(--a63-surface-tint)), var(--a63-brand-300) var(--a63-surface-tint) ) ) var( --a63-if-dark, color-mix( in oklab, color-mix(in oklab, white 10%, transparent) calc(100% - var(--a63-surface-tint)), color-mix(in oklab, var(--a63-brand-400) 30%, transparent) var(--a63-surface-tint) ) )"
@@ -20583,7 +20607,7 @@
      "value": "0px"
     },
     {
-     "scope": "[data-a63-theme='retro']",
+     "scope": "[data-a63-theme='retro'][data-a63-theme]",
      "value": "1px"
     },
     {
@@ -21097,6 +21121,35 @@
     {
      "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * ), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * )",
      "value": "var(--a63-surface-page)"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-command-field-focus-shadow",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "shadow",
+   "values": [
+    {
+     "scope": "[data-a63-theme='retro']",
+     "value": "var(--retro-bevel-sunken), 0 0 0 1px var(--a63-focus-ring)"
+    },
+    {
+     "scope": "[data-a63-theme='retro'], [data-a63-theme='retro'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * ), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) [data-a63-theme='retro'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * )",
+     "value": "var(--retro-bevel-sunken), 0 0 0 1px var(--a63-focus-ring)"
+    },
+    {
+     "scope": "[data-a63-theme='terminal']",
+     "value": "inset 0 0 0 1px var(--a63-focus-ring)"
+    },
+    {
+     "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * ), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * )",
+     "value": "inset 0 0 0 1px var(--a63-focus-ring)"
     },
     {
      "scope": ":where([data-a63-theme])",
@@ -22135,7 +22188,7 @@
      "value": "0px"
     },
     {
-     "scope": "[data-a63-theme='retro']",
+     "scope": "[data-a63-theme='retro'][data-a63-theme]",
      "value": "1px"
     },
     {
@@ -22452,7 +22505,11 @@
     },
     {
      "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
-     "value": "inset 0 1px 0 color-mix(in oklch, white 85%, transparent), inset 0 -1px 1px color-mix(in oklch, black 10%, transparent), 0 1px 2px color-mix(in oklch, black 18%, transparent)"
+     "value": "var( --a63-if-light, inset 0 1px 0 color-mix(in oklch, white 85%, transparent), inset 0 -1px 1px color-mix(in oklch, black 10%, transparent), 0 1px 2px color-mix(in oklch, black 18%, transparent) ) var( --a63-if-dark, inset 0 1px 0 color-mix(in oklch, white 18%, transparent), inset 0 -1px 1px color-mix(in oklch, black 20%, transparent), 0 1px 2px color-mix(in oklch, black 40%, transparent) )"
+    },
+    {
+     "scope": "[data-a63-theme='aqua']:is(.dark, [data-a63-mode='dark'])",
+     "value": "inset 0 1px 0 color-mix(in oklch, white 18%, transparent), inset 0 -1px 1px color-mix(in oklch, black 20%, transparent), 0 1px 2px color-mix(in oklch, black 40%, transparent)"
     },
     {
      "scope": "[data-a63-theme='modern']",
@@ -22509,7 +22566,11 @@
     },
     {
      "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
-     "value": "inset 0 1px 1px color-mix(in oklch, black 14%, transparent), inset 0 -1px 0 color-mix(in oklch, white 40%, transparent), 0 0 0 color-mix(in oklch, black 0%, transparent)"
+     "value": "var( --a63-if-light, inset 0 1px 1px color-mix(in oklch, black 14%, transparent), inset 0 -1px 0 color-mix(in oklch, white 40%, transparent), 0 0 0 color-mix(in oklch, black 0%, transparent) ) var(--a63-if-dark, inset 0 1px 2px color-mix(in oklch, black 40%, transparent))"
+    },
+    {
+     "scope": "[data-a63-theme='aqua']:is(.dark, [data-a63-mode='dark'])",
+     "value": "inset 0 1px 2px color-mix(in oklch, black 40%, transparent)"
     },
     {
      "scope": "[data-a63-theme='modern']",
@@ -22562,7 +22623,11 @@
     },
     {
      "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
-     "value": "inset 0 1px 0 color-mix(in oklch, white 52%, transparent), inset 0 -1px 1px color-mix(in oklch, black 7%, transparent), 0 1px 2px color-mix(in oklch, black 14%, transparent)"
+     "value": "var( --a63-if-light, inset 0 1px 0 color-mix(in oklch, white 52%, transparent), inset 0 -1px 1px color-mix(in oklch, black 7%, transparent), 0 1px 2px color-mix(in oklch, black 14%, transparent) ) var( --a63-if-dark, inset 0 1px 0 color-mix(in oklch, white 10%, transparent), 0 1px 2px color-mix(in oklch, black 40%, transparent) )"
+    },
+    {
+     "scope": "[data-a63-theme='aqua']:is(.dark, [data-a63-mode='dark'])",
+     "value": "inset 0 1px 0 color-mix(in oklch, white 10%, transparent), 0 1px 2px color-mix(in oklch, black 40%, transparent)"
     },
     {
      "scope": "[data-a63-theme='modern']",
@@ -22724,11 +22789,19 @@
   },
   {
    "cssVar": "--a63-control-well-background-deep",
-   "layer": "semantic",
+   "layer": "theme",
    "tier": "internal",
    "lifecycle": "preview",
    "type": "color",
    "values": [
+    {
+     "scope": "[data-a63-theme='retro']",
+     "value": "color-mix( in oklab, var(--a63-surface-panel) 75%, var(--retro-bevel-shade) )"
+    },
+    {
+     "scope": "[data-a63-theme='retro'], [data-a63-theme='retro'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * ), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) [data-a63-theme='retro'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * )",
+     "value": "color-mix( in oklab, var(--a63-surface-panel) 75%, var(--retro-bevel-shade) )"
+    },
     {
      "scope": ":is(.dark, [data-a63-mode='dark'])",
      "value": "color-mix( in oklab, var(--a63-surface-page) 75%, var(--a63-surface-muted) )"
@@ -23411,7 +23484,7 @@
      "value": "0px"
     },
     {
-     "scope": "[data-a63-theme='retro']",
+     "scope": "[data-a63-theme='retro'][data-a63-theme]",
      "value": "1px"
     },
     {
@@ -23519,7 +23592,11 @@
     },
     {
      "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
-     "value": "inset 0 2px 3px color-mix(in oklch, black 16%, transparent), inset 0 1px 0 color-mix(in oklch, black 10%, transparent), inset 0 -1px 0 color-mix(in oklch, white 60%, transparent)"
+     "value": "var( --a63-if-light, inset 0 2px 3px color-mix(in oklch, black 16%, transparent), inset 0 1px 0 color-mix(in oklch, black 10%, transparent), inset 0 -1px 0 color-mix(in oklch, white 60%, transparent) ) var( --a63-if-dark, inset 0 2px 3px color-mix(in oklch, black 40%, transparent), inset 0 1px 0 color-mix(in oklch, black 30%, transparent), inset 0 -1px 0 color-mix(in oklch, white 10%, transparent) )"
+    },
+    {
+     "scope": "[data-a63-theme='aqua']:is(.dark, [data-a63-mode='dark'])",
+     "value": "inset 0 2px 3px color-mix(in oklch, black 40%, transparent), inset 0 1px 0 color-mix(in oklch, black 30%, transparent), inset 0 -1px 0 color-mix(in oklch, white 10%, transparent)"
     },
     {
      "scope": "[data-a63-theme='modern']",
@@ -23552,6 +23629,27 @@
     {
      "scope": ":where([data-a63-theme])",
      "value": "inset 0 1px 2px color-mix(in oklch, black 6%, transparent)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-field-slot-invalid-shadow",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "shadow",
+   "values": [
+    {
+     "scope": "[data-a63-theme='retro']",
+     "value": "var(--retro-bevel-sunken), inset 0 0 0 1px var(--a63-status-danger)"
+    },
+    {
+     "scope": "[data-a63-theme='retro'], [data-a63-theme='retro'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * ), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) [data-a63-theme='retro'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * )",
+     "value": "var(--retro-bevel-sunken), inset 0 0 0 1px var(--a63-status-danger)"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
     }
    ]
   },
@@ -23743,6 +23841,31 @@
     {
      "scope": "[data-a63-theme='retro']",
      "value": "0px"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-frame-panel-shadow",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "shadow",
+   "values": [
+    {
+     "scope": "[data-a63-theme='aqua']",
+     "value": "inset 0 0 0 1px color-mix(in oklch, black 14%, transparent)"
+    },
+    {
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
+     "value": "var( --a63-if-light, inset 0 0 0 1px color-mix(in oklch, black 14%, transparent) ) var(--a63-if-dark, inset 0 0 0 1px color-mix(in oklch, white 14%, transparent))"
+    },
+    {
+     "scope": "[data-a63-theme='aqua']:is(.dark, [data-a63-mode='dark'])",
+     "value": "inset 0 0 0 1px color-mix(in oklch, white 14%, transparent)"
     },
     {
      "scope": ":where([data-a63-theme])",
@@ -24086,6 +24209,14 @@
     {
      "scope": "[data-a63-theme='aqua']",
      "value": "inset 0 1px 0 color-mix(in oklch, white 50%, transparent), 0 1px 2px -1px color-mix(in oklch, black 15%, transparent)"
+    },
+    {
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
+     "value": "var( --a63-if-light, inset 0 1px 0 color-mix(in oklch, white 50%, transparent), 0 1px 2px -1px color-mix(in oklch, black 15%, transparent) ) var( --a63-if-dark, inset 0 1px 0 color-mix(in oklch, white 12%, transparent), 0 1px 2px -1px color-mix(in oklch, black 40%, transparent) )"
+    },
+    {
+     "scope": "[data-a63-theme='aqua']:is(.dark, [data-a63-mode='dark'])",
+     "value": "inset 0 1px 0 color-mix(in oklch, white 12%, transparent), 0 1px 2px -1px color-mix(in oklch, black 40%, transparent)"
     },
     {
      "scope": "[data-a63-theme='retro']",
@@ -26283,12 +26414,16 @@
      "value": "0px"
     },
     {
-     "scope": "[data-a63-theme='retro']",
+     "scope": "[data-a63-theme='retro'][data-a63-theme]",
      "value": "1px"
     },
     {
      "scope": "[data-a63-theme='terminal']",
      "value": "0px"
+    },
+    {
+     "scope": "[data-a63-theme='terminal'][data-a63-theme]",
+     "value": "1px"
     },
     {
      "scope": ":where([data-a63-theme])",
@@ -26577,7 +26712,11 @@
     },
     {
      "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
-     "value": "0 0 0 1px color-mix(in oklch, black 16%, transparent), 0 8px 18px -2px color-mix(in oklch, black 42%, transparent)"
+     "value": "var( --a63-if-light, 0 0 0 1px color-mix(in oklch, black 16%, transparent), 0 8px 18px -2px color-mix(in oklch, black 42%, transparent) ) var( --a63-if-dark, 0 0 0 1px color-mix(in oklch, white 18%, transparent), 0 8px 18px -2px color-mix(in oklch, black 70%, transparent) )"
+    },
+    {
+     "scope": "[data-a63-theme='aqua']:is(.dark, [data-a63-mode='dark'])",
+     "value": "0 0 0 1px color-mix(in oklch, white 18%, transparent), 0 8px 18px -2px color-mix(in oklch, black 70%, transparent)"
     },
     {
      "scope": "[data-a63-theme='modern']",
@@ -26971,11 +27110,11 @@
     },
     {
      "scope": "[data-a63-theme='terminal']",
-     "value": "var(--a63-surface-muted)"
+     "value": "var(--a63-border-control)"
     },
     {
      "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * ), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * )",
-     "value": "var(--a63-surface-muted)"
+     "value": "var(--a63-border-control)"
     },
     {
      "scope": ":where([data-a63-theme])",
@@ -27590,7 +27729,7 @@
      "value": "0px"
     },
     {
-     "scope": "[data-a63-theme='retro']",
+     "scope": "[data-a63-theme='retro'][data-a63-theme]",
      "value": "1px"
     },
     {
@@ -27776,6 +27915,10 @@
    "values": [
     {
      "scope": "[data-a63-theme='aqua']",
+     "value": "var(--a63-track-shadow)"
+    },
+    {
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
      "value": "var(--a63-track-shadow)"
     },
     {
@@ -29569,7 +29712,7 @@
      "value": "0px"
     },
     {
-     "scope": "[data-a63-theme='retro']",
+     "scope": "[data-a63-theme='retro'][data-a63-theme]",
      "value": "1px"
     },
     {
@@ -30715,7 +30858,7 @@
      "value": "0px"
     },
     {
-     "scope": "[data-a63-theme='retro']",
+     "scope": "[data-a63-theme='retro'][data-a63-theme]",
      "value": "1px"
     },
     {
@@ -30894,6 +31037,18 @@
    "type": "color",
    "values": [
     {
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
+     "value": "var( --a63-if-light, color-mix( in oklab, color-mix(in oklab, var(--surface-light-2) 93%, var(--color-brand-blue-500)) calc(100% - var(--a63-surface-tint)), var(--a63-brand-200) var(--a63-surface-tint) ) ) var( --a63-if-dark, color-mix( in oklab, color-mix(in oklab, var(--surface-dark-2) 90%, var(--color-brand-blue-500)) calc(100% - var(--a63-surface-tint)), var(--a63-brand-800) var(--a63-surface-tint) ) )"
+    },
+    {
+     "scope": "[data-a63-theme='aqua']:is(:root, .light, [data-a63-mode='light'])",
+     "value": "color-mix( in oklab, color-mix(in oklab, var(--surface-light-2) 93%, var(--color-brand-blue-500)) calc(100% - var(--a63-surface-tint)), var(--a63-brand-200) var(--a63-surface-tint) )"
+    },
+    {
+     "scope": "[data-a63-theme='aqua']:is(.dark, [data-a63-mode='dark'])",
+     "value": "color-mix( in oklab, color-mix(in oklab, var(--surface-dark-2) 90%, var(--color-brand-blue-500)) calc(100% - var(--a63-surface-tint)), var(--a63-brand-800) var(--a63-surface-tint) )"
+    },
+    {
      "scope": "[data-a63-theme='modern'], [data-a63-theme='modern'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']), [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']) * ), [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']) [data-a63-theme='modern'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']) [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']), [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']) [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']) * )",
      "value": "var( --a63-if-light, color-mix( in oklab, color-mix(in oklab, var(--surface-light-2) 55%, var(--surface-light-3)) calc(100% - var(--a63-surface-tint)), var(--a63-brand-200) var(--a63-surface-tint) ) ) var( --a63-if-dark, color-mix( in oklab, color-mix(in oklab, var(--surface-dark-3) 50%, var(--surface-dark-4)) calc(100% - var(--a63-surface-tint)), var(--a63-brand-800) var(--a63-surface-tint) ) )"
     },
@@ -30979,6 +31134,14 @@
    "type": "color",
    "values": [
     {
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
+     "value": "var( --a63-if-light, var( --a63-if-light, color-mix( in oklab, var(--surface-light-1) calc((100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)), var(--a63-brand-50) calc(var(--a63-surface-tint) * var(--a63-surface-opacity)) ) ) var( --a63-if-dark, color-mix( in oklab, var(--surface-dark-4) calc((100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)), var(--a63-brand-800) calc(var(--a63-surface-tint) * var(--a63-surface-opacity)) ) ) ) var( --a63-if-dark, color-mix( in oklab, color-mix(in oklab, var(--surface-dark-3) 92%, var(--color-brand-blue-500)) calc(calc(100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)), var(--a63-brand-800) calc(var(--a63-surface-tint) * var(--a63-surface-opacity)) ) )"
+    },
+    {
+     "scope": "[data-a63-theme='aqua']:is(.dark, [data-a63-mode='dark'])",
+     "value": "color-mix( in oklab, color-mix(in oklab, var(--surface-dark-3) 92%, var(--color-brand-blue-500)) calc(calc(100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)), var(--a63-brand-800) calc(var(--a63-surface-tint) * var(--a63-surface-opacity)) )"
+    },
+    {
      "scope": "[data-a63-theme='modern'], [data-a63-theme='modern'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']), [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']) * ), [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']) [data-a63-theme='modern'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']) [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']), [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']) [data-a63-theme='modern'] [data-a63-theme]:not([data-a63-theme='modern']) * )",
      "value": "var( --a63-if-light, color-mix( in oklab, #ffffff calc(calc(100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)), var(--a63-brand-50) calc(var(--a63-surface-tint) * var(--a63-surface-opacity)) ) ) var( --a63-if-dark, color-mix( in oklab, color-mix(in oklab, var(--surface-dark-1) 25%, var(--surface-dark-2)) calc(calc(100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)), var(--a63-brand-900) calc(var(--a63-surface-tint) * var(--a63-surface-opacity)) ) )"
     },
@@ -31044,11 +31207,11 @@
    "values": [
     {
      "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
-     "value": "var( --a63-if-light, color-mix( in oklab, color-mix(in oklab, var(--surface-light-2) 95%, var(--color-brand-blue-500)) calc(100% - var(--a63-surface-tint)), var(--a63-brand-50) var(--a63-surface-tint) ) ) var( --a63-if-dark, color-mix( in oklab, color-mix(in oklab, var(--surface-dark-1) 95%, var(--color-brand-blue-500)) calc(100% - var(--a63-surface-tint)), var(--a63-brand-950) var(--a63-surface-tint) ) )"
+     "value": "var( --a63-if-light, color-mix( in oklab, color-mix(in oklab, var(--surface-light-2) 97%, var(--color-brand-blue-500)) calc(100% - var(--a63-surface-tint)), var(--a63-brand-50) var(--a63-surface-tint) ) ) var( --a63-if-dark, color-mix( in oklab, color-mix(in oklab, var(--surface-dark-1) 95%, var(--color-brand-blue-500)) calc(100% - var(--a63-surface-tint)), var(--a63-brand-950) var(--a63-surface-tint) ) )"
     },
     {
      "scope": "[data-a63-theme='aqua']:is(:root, .light, [data-a63-mode='light'])",
-     "value": "color-mix( in oklab, color-mix(in oklab, var(--surface-light-2) 95%, var(--color-brand-blue-500)) calc(100% - var(--a63-surface-tint)), var(--a63-brand-50) var(--a63-surface-tint) )"
+     "value": "color-mix( in oklab, color-mix(in oklab, var(--surface-light-2) 97%, var(--color-brand-blue-500)) calc(100% - var(--a63-surface-tint)), var(--a63-brand-50) var(--a63-surface-tint) )"
     },
     {
      "scope": "[data-a63-theme='aqua']:is(.dark, [data-a63-mode='dark'])",
@@ -31218,11 +31381,15 @@
     },
     {
      "scope": "[data-a63-theme='aqua']",
-     "value": "var(--a63-surface-shadow)"
+     "value": "0 0 0 1px color-mix(in oklch, black 14%, transparent), 0 4px 10px -2px color-mix(in oklch, black 26%, transparent)"
     },
     {
      "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
-     "value": "var(--a63-surface-shadow)"
+     "value": "var( --a63-if-light, 0 0 0 1px color-mix(in oklch, black 14%, transparent), 0 4px 10px -2px color-mix(in oklch, black 26%, transparent) ) var( --a63-if-dark, 0 0 0 1px color-mix(in oklch, white 14%, transparent), 0 4px 10px -2px color-mix(in oklch, black 80%, transparent) )"
+    },
+    {
+     "scope": "[data-a63-theme='aqua']:is(.dark, [data-a63-mode='dark'])",
+     "value": "0 0 0 1px color-mix(in oklch, white 14%, transparent), 0 4px 10px -2px color-mix(in oklch, black 80%, transparent)"
     },
     {
      "scope": "[data-a63-theme='modern']",
@@ -31320,7 +31487,11 @@
     },
     {
      "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
-     "value": "0 0 0 1px color-mix(in oklch, black 14%, transparent), 0 2px 5px color-mix(in oklch, black 22%, transparent)"
+     "value": "var( --a63-if-light, 0 0 0 1px color-mix(in oklch, black 14%, transparent), 0 2px 5px color-mix(in oklch, black 22%, transparent) ) var( --a63-if-dark, 0 0 0 1px color-mix(in oklch, white 14%, transparent), 0 2px 5px color-mix(in oklch, black 50%, transparent) )"
+    },
+    {
+     "scope": "[data-a63-theme='aqua']:is(.dark, [data-a63-mode='dark'])",
+     "value": "0 0 0 1px color-mix(in oklch, white 14%, transparent), 0 2px 5px color-mix(in oklch, black 50%, transparent)"
     },
     {
      "scope": "[data-a63-theme='modern']",
@@ -31529,7 +31700,7 @@
      "value": "0px"
     },
     {
-     "scope": "[data-a63-theme='retro']",
+     "scope": "[data-a63-theme='retro'][data-a63-theme]",
      "value": "1px"
     },
     {
@@ -31796,8 +31967,29 @@
      "value": "0px"
     },
     {
-     "scope": "[data-a63-theme='retro']",
+     "scope": "[data-a63-theme='retro'][data-a63-theme]",
      "value": "1px"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-switch-thumb-gap",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": "[data-a63-theme='retro']",
+     "value": "2px"
+    },
+    {
+     "scope": "[data-a63-theme='terminal']",
+     "value": "2px"
     },
     {
      "scope": ":where([data-a63-theme])",
@@ -31848,14 +32040,6 @@
     {
      "scope": ":root",
      "value": "0px"
-    },
-    {
-     "scope": "[data-a63-theme='retro']",
-     "value": "2px"
-    },
-    {
-     "scope": "[data-a63-theme='terminal']",
-     "value": "2px"
     }
    ]
   },
@@ -32827,7 +33011,7 @@
      "value": "0px"
     },
     {
-     "scope": "[data-a63-theme='retro']",
+     "scope": "[data-a63-theme='retro'][data-a63-theme]",
      "value": "1px"
     },
     {
@@ -33347,6 +33531,14 @@
     {
      "scope": "[data-a63-theme='aqua']",
      "value": "inset 0 2px 3px color-mix(in oklch, black 14%, transparent), inset 0 -1px 0 color-mix(in oklch, white 45%, transparent)"
+    },
+    {
+     "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )",
+     "value": "var( --a63-if-light, inset 0 2px 3px color-mix(in oklch, black 14%, transparent), inset 0 -1px 0 color-mix(in oklch, white 45%, transparent) ) var( --a63-if-dark, inset 0 2px 3px color-mix(in oklch, black 36%, transparent), inset 0 -1px 0 color-mix(in oklch, white 10%, transparent) )"
+    },
+    {
+     "scope": "[data-a63-theme='aqua']:is(.dark, [data-a63-mode='dark'])",
+     "value": "inset 0 2px 3px color-mix(in oklch, black 36%, transparent), inset 0 -1px 0 color-mix(in oklch, white 10%, transparent)"
     },
     {
      "scope": "[data-a63-theme='modern']",
@@ -44340,6 +44532,31 @@
     {
      "scope": "[data-a63-theme='retro']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='retro'] :is(.dark, [data-a63-mode='dark']):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * ), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) [data-a63-theme='retro'] :is(.dark, [data-a63-mode='dark']):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * )",
      "value": "black"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--retro-bevel-emboss",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "string",
+   "values": [
+    {
+     "scope": "[data-a63-theme='retro'], [data-a63-theme='retro'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * ), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) [data-a63-theme='retro'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * )",
+     "value": "var(--a63-if-light, var(--retro-bevel-light)) var(--a63-if-dark, var(--retro-bevel-outer-dark))"
+    },
+    {
+     "scope": "[data-a63-theme='retro']:is(:root, .light, [data-a63-mode='light']), [data-a63-theme='retro'] :is(.light, [data-a63-mode='light']):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * ), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) [data-a63-theme='retro'] :is(.light, [data-a63-mode='light']):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * )",
+     "value": "var(--retro-bevel-light)"
+    },
+    {
+     "scope": "[data-a63-theme='retro']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='retro'] :is(.dark, [data-a63-mode='dark']):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * ), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) [data-a63-theme='retro'] :is(.dark, [data-a63-mode='dark']):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * )",
+     "value": "var(--retro-bevel-outer-dark)"
     },
     {
      "scope": ":where([data-a63-theme])",

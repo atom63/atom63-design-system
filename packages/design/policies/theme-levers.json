@@ -11,7 +11,11 @@
       "id": "corner",
       "name": "Corners",
       "description": "How round controls and surfaces are, and how far a selected cell or row sits from the edge around it.",
-      "match": ["-radius$", "(segment|thumb)-inset$", "menu-item-(margin-inline|edge-inset|inset)$"]
+      "match": [
+        "-radius$",
+        "(segment|thumb)-(inset|gap)$",
+        "menu-item-(margin-inline|edge-inset|inset)$"
+      ]
     },
     {
       "id": "type",

@@ -9,7 +9,7 @@
     "depth": "Raised can be pressed, sunken can be filled in, windows are raised from the outside. Nothing casts a soft or offset shadow.",
     "paint": "One grey face per mode for the page, panes and controls, white fields, black checks, solid brand menu rows and yellow tooltips.",
     "material": "No gloss anywhere: every fill is flat.",
-    "corner": "Square at the default radius, pills and round buttons included.",
+    "corner": "Follows the radius axis, pills and round buttons included: square at none.",
     "focus": "A 2px focus ring.",
     "type": "Tahoma, disabled labels embossed, and weather text with a hard offset shadow."
   }

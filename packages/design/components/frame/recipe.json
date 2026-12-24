@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/recipe.schema.json",
   "component": "frame",
-  "description": "How Frame looks: a tray padded a hair around its panels, at the surface radius (the 2xl radius unless a theme sets one), with the surface's gloss, texture, backdrop and shadow, filled in the tray surface; panels nest concentrically, roomy inside, filled in their own surface, with the inner shadow only. The ring's style and width are a skin lever (--a63-frame-border-style, --a63-frame-border-width); its colour follows the border weight on the tray or a panel. Header, title, description and footer pad and type a panel's text. The web renderer prints it as the rules of frame.css; frame.native.css holds the layout (a column of panels, the header's column).",
+  "description": "How Frame looks: a tray padded a hair around its panels, at the surface radius (the 2xl radius unless a theme sets one), with the surface's gloss, texture, backdrop and shadow, filled in the tray surface; panels nest concentrically, roomy inside, filled in their own surface, with the inner shadow only, or the theme's panel shadow (--a63-frame-panel-shadow). The ring's style and width are a skin lever (--a63-frame-border-style, --a63-frame-border-width); its colour follows the border weight on the tray or a panel. Header, title, description and footer pad and type a panel's text. The web renderer prints it as the rules of frame.css; frame.native.css holds the layout (a column of panels, the header's column).",
   "axes": ["tray", "panelSurface"],
   "axisDefaults": {
     "tray": "muted",
@@ -119,7 +119,7 @@
       }
     },
     {
-      "description": "A panel: roomy, the skin ring, concentric with the tray (its radius less the tray padding), the skin and only the inner shadow: the tray draws the edge, and a panel separates from it by fill.",
+      "description": "A panel: roomy, the skin ring, concentric with the tray (its radius less the tray padding), the skin and only the inner shadow: the tray draws the edge, and a panel separates from it by fill, or by the hairline a theme sets (--a63-frame-panel-shadow).",
       "part": "panel",
       "when": {},
       "properties": {
@@ -194,9 +194,12 @@
           "var": "--a63-text-primary"
         },
         "box-shadow": {
-          "var": "--a63-surface-inner-shadow",
+          "var": "--a63-frame-panel-shadow",
           "fallback": {
-            "keyword": "none"
+            "var": "--a63-surface-inner-shadow",
+            "fallback": {
+              "keyword": "none"
+            }
           }
         }
       }

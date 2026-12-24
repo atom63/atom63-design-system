@@ -11,3 +11,11 @@
   /* Normal blend: its muted ink is an opaque phosphor colour with its own glow, not a white to add. */
   --a63-weather-muted-blend: normal;
 }
+
+/* A window's line is part of its shadow, which forced colors drop. The attribute twice outranks the
+   generated rule, which comes later in the same layer. */
+@media (forced-colors: active) {
+  [data-a63-theme='terminal'][data-a63-theme] {
+    --a63-overlay-border-width: 1px;
+  }
+}

@@ -318,6 +318,7 @@
     --a63-choice-on-shadow: initial;
     --a63-choice-thumb: var(--a63-selection-thumb);
     --a63-command-field-background: initial;
+    --a63-command-field-focus-shadow: initial;
     --a63-command-field-shadow: initial;
     --a63-command-panel-border: initial;
     --a63-control-border-width: 1px;
@@ -393,11 +394,13 @@
     --a63-field-invalid-shadow: initial;
     --a63-field-radius: initial;
     --a63-field-shadow: inset 0 1px 2px color-mix(in oklch, black 6%, transparent);
+    --a63-field-slot-invalid-shadow: initial;
     --a63-focus-ring: var(--a63-if-light, var(--a63-brand-600))
       var(--a63-if-dark, var(--a63-brand-400));
     --a63-font-display: var(--a63-font-app);
     --a63-font-face: initial;
     --a63-frame-border-width: initial;
+    --a63-frame-panel-shadow: initial;
     --a63-gradient-brand-fade: linear-gradient(
       to bottom,
       var(--a63-brand-800),
@@ -743,6 +746,7 @@
     --a63-switch-on-thumb-background: initial;
     --a63-switch-thumb-border: initial;
     --a63-switch-thumb-border-width: initial;
+    --a63-switch-thumb-gap: initial;
     --a63-switch-thumb-gloss: initial;
     --a63-switch-thumb-shadow: initial;
     --a63-tabs-attached-border: initial;
@@ -850,6 +854,7 @@
     --a63-widget-shadow: none;
     --aqua-overlay-drop: initial;
     --retro-bevel-dark: initial;
+    --retro-bevel-emboss: initial;
     --retro-bevel-framed: initial;
     --retro-bevel-light: initial;
     --retro-bevel-outer-dark: initial;

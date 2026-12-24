@@ -48,8 +48,8 @@ freezeMotion()
 
 /** The least lightness step (OKLab L for greys) at which a fill still reads on its ground. */
 const STEP = 0.02
-/** The least step for a border to mark a control on its own (Retro and Terminal draw one on tracks). */
-const BORDER_STEP = 0.05
+/** The least step for an edge to mark a control on its own (Retro and Terminal draw one on tracks). */
+const EDGE_STEP = 0.05
 const MODES = ['light', 'dark'] as const
 
 const controls = h(
@@ -140,6 +140,15 @@ function lightness(layers: string[]): number {
   return Math.cbrt(0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b))
 }
 
+/** The colours of the hard lines a box shadow draws: Retro's bevels and Terminal's outlines. */
+function shadowLines(shadow: string): string[] {
+  return shadow.split(/,(?![^(]*\))/).flatMap(layer => {
+    const [x, y, blur, spread] = [...layer.matchAll(/(-?[\d.]+)px/g)].map(match => Number(match[1]))
+    const color = layer.replace(/-?[\d.]+px|inset/g, '').trim()
+    return color && blur === 0 && (x || y || spread) ? [color] : []
+  })
+}
+
 /** Every fill under the element, the canvas first. */
 function layersUnder(element: Element): string[] {
   const layers: string[] = []
@@ -192,9 +201,11 @@ describe('a control fill stays off the muted container it sits on', () => {
           const style = getComputedStyle(control)
           const off = (paint: string) => Math.abs(lightness([...under, paint]) - lightness(under))
           const bordered =
-            parseFloat(style.borderTopWidth) > 0 && off(style.borderTopColor) >= BORDER_STEP
+            parseFloat(style.borderTopWidth) > 0 && off(style.borderTopColor) >= EDGE_STEP
+          const lined = shadowLines(style.boxShadow).some(line => off(line) >= EDGE_STEP)
           const step = off(style.backgroundColor)
-          if (step < STEP && !bordered) flat.push(`${look} ${selector}: ${step.toFixed(3)}`)
+          if (step < STEP && !bordered && !lined)
+            flat.push(`${look} ${selector}: ${step.toFixed(3)}`)
         }
       })
       expect(flat, name).toEqual([])

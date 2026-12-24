@@ -153,9 +153,19 @@ function contrast(a: string, b: string): number {
   return (hi + 0.05) / (lo + 0.05)
 }
 
+/** The colours of the hard lines a box shadow draws: Retro's bevels. */
+function shadowLines(shadow: string): string[] {
+  return shadow.split(/,(?![^(]*\))/).flatMap(layer => {
+    const [x, y, blur, spread] = [...layer.matchAll(/(-?[\d.]+)px/g)].map(match => Number(match[1]))
+    const color = layer.replace(/-?[\d.]+px|inset/g, '').trim()
+    return color && blur === 0 && (x || y || spread) ? [color] : []
+  })
+}
+
 export const Themes: Story = {
   /* A pressed neutral toggle must stand apart from the surface it sits on (WCAG
-     1.4.11 non-text contrast, 3:1) in every theme and mode. Modern's is shadcn's soft muted
+     1.4.11 non-text contrast, 3:1) in every theme and mode, by its fill or by the hard line
+     that only the pressed state draws (Retro's sunken bevel). Modern's is shadcn's soft muted
      plate by YZ's decision, so there it only has to be visible. */
   play: ({ canvasElement }) => {
     for (const row of canvasElement.querySelectorAll<HTMLElement>('[data-toggle-row]')) {
@@ -163,13 +173,14 @@ export const Themes: Story = {
         '.a63-Toggle[data-tone="neutral"][data-pressed]'
       )
       if (!pressed) throw new Error('Expected a pressed neutral toggle')
-      const ratio = contrast(
-        getComputedStyle(pressed).backgroundColor,
-        getComputedStyle(row).backgroundColor
+      const { backgroundColor, boxShadow } = getComputedStyle(pressed)
+      const ground = getComputedStyle(row).backgroundColor
+      const ratio = Math.max(
+        ...[backgroundColor, ...shadowLines(boxShadow)].map(mark => contrast(mark, ground))
       )
       const floor = row.dataset.toggleRow?.startsWith('modern') ? 1.05 : 3
       if (ratio < floor) {
-        throw new Error(`${row.dataset.toggleRow}: pressed fill is ${ratio.toFixed(2)}:1`)
+        throw new Error(`${row.dataset.toggleRow}: pressed mark is ${ratio.toFixed(2)}:1`)
       }
     }
   },

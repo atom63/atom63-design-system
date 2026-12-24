@@ -32,9 +32,15 @@ and Terminal had not. YZ asked for a self-check of those two before reviewing th
   needs its own row in `THEME_SURFACES_APART`.
 - A primary that depends on the mode cannot live in Figma's `brand` collection. The three primary variables moved to
   `semantics`; the old ones show as extra on the next sync.
+- A theme's `*.native.css` comes before its generated rules in the same layer. An override there needs the theme
+  attribute twice (`[data-a63-theme='retro'][data-a63-theme]`), or it silently loses, as the forced-colors block did.
+- A theme that fixes a fill a state used to change (the command field on focus) must move that state to another
+  property, and a theme with no border needs its own danger line wherever a part shares edges (InputOTP).
 
 ## Open
 
+- Both themes are square only at radius `none`. At the default radius an app gets rounded controls. Whether these
+  two themes should default to square is YZ's call.
 - YZ's review of both looks, and the beta that carries them.
 - Not checked: Tahoma as Windows draws it. Weakest points: rating stars turn brown in Retro light, and Item, the
   chat attachment and the approval card keep one flat line in Retro where Windows would bevel them.

@@ -219,6 +219,7 @@
     "--a63-choice-thumb",
     "--a63-choice-thumb-fg",
     "--a63-command-field-background",
+    "--a63-command-field-focus-shadow",
     "--a63-command-field-shadow",
     "--a63-command-panel-border",
     "--a63-control-border-width",
@@ -313,12 +314,14 @@
     "--a63-field-invalid-shadow",
     "--a63-field-radius",
     "--a63-field-shadow",
+    "--a63-field-slot-invalid-shadow",
     "--a63-focus-ring",
     "--a63-font-app",
     "--a63-font-choice",
     "--a63-font-display",
     "--a63-font-face",
     "--a63-frame-border-width",
+    "--a63-frame-panel-shadow",
     "--a63-glass-backdrop",
     "--a63-gradient-brand",
     "--a63-gradient-brand-fade",
@@ -676,6 +679,7 @@
     "--a63-switch-thumb-aspect",
     "--a63-switch-thumb-border",
     "--a63-switch-thumb-border-width",
+    "--a63-switch-thumb-gap",
     "--a63-switch-thumb-gloss",
     "--a63-switch-thumb-inset",
     "--a63-switch-thumb-shadow",
@@ -1502,6 +1506,7 @@
     "--radius-xl",
     "--radius-xs",
     "--retro-bevel-dark",
+    "--retro-bevel-emboss",
     "--retro-bevel-framed",
     "--retro-bevel-light",
     "--retro-bevel-outer-dark",
@@ -2530,6 +2535,9 @@
     "--a63-command-field-background": {
       "tier": "internal"
     },
+    "--a63-command-field-focus-shadow": {
+      "tier": "internal"
+    },
     "--a63-command-field-shadow": {
       "tier": "internal"
     },
@@ -2821,6 +2829,9 @@
       "tier": "public",
       "readOnly": true
     },
+    "--a63-field-slot-invalid-shadow": {
+      "tier": "internal"
+    },
     "--a63-focus-ring": {
       "tier": "public"
     },
@@ -2837,6 +2848,9 @@
       "tier": "internal"
     },
     "--a63-frame-border-width": {
+      "tier": "internal"
+    },
+    "--a63-frame-panel-shadow": {
       "tier": "internal"
     },
     "--a63-glass-backdrop": {
@@ -3938,6 +3952,9 @@
       "tier": "internal"
     },
     "--a63-switch-thumb-border-width": {
+      "tier": "internal"
+    },
+    "--a63-switch-thumb-gap": {
       "tier": "internal"
     },
     "--a63-switch-thumb-gloss": {
@@ -6447,6 +6464,9 @@
       "readOnly": true
     },
     "--retro-bevel-dark": {
+      "tier": "internal"
+    },
+    "--retro-bevel-emboss": {
       "tier": "internal"
     },
     "--retro-bevel-framed": {

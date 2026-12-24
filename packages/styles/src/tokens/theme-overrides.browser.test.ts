@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest'
+import { cdp } from 'vitest/browser'
 import { cssVar, root } from '../test/apply-styles'
 
 afterEach(() => {
@@ -215,6 +216,29 @@ describe('theme-private material under data-a63-theme', () => {
       }
     }
     probe.remove()
+  })
+
+  it('retro and terminal get a border back where forced colors drop the shadow that drew the edge', async () => {
+    const session = cdp() as { send: (method: string, params: object) => Promise<unknown> }
+    const width = (token: string) => getComputedStyle(root()).getPropertyValue(token).trim()
+    await session.send('Emulation.setEmulatedMedia', {
+      features: [{ name: 'forced-colors', value: 'active' }],
+    })
+    try {
+      root().setAttribute('data-a63-theme', 'terminal')
+      expect(width('--a63-overlay-border-width')).toBe('1px')
+      root().setAttribute('data-a63-theme', 'retro')
+      for (const token of [
+        '--a63-overlay-border-width',
+        '--a63-field-border-width',
+        '--a63-choice-border-width',
+        '--a63-control-outline-border-width',
+        '--a63-surface-border-width',
+      ])
+        expect(width(token), token).toBe('1px')
+    } finally {
+      await session.send('Emulation.setEmulatedMedia', { features: [] })
+    }
   })
 
   it('terminal sets every word in the mono face', () => {

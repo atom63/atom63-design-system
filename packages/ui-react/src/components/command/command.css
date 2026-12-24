@@ -229,12 +229,13 @@
   box-shadow: var(--a63-command-field-shadow, none);
 }
 
-/* Focus in the field: the fill deepens to the state-active weight of the control hover fill. */
+/* Focus in the field: the fill deepens to the state-active weight of the control hover fill; a theme that keeps one fill can change the line instead. */
 .a63-Command-input-wrapper:where(:has(> .a63-Command-input:focus-visible)):focus-within::before {
   background-color: var(
     --a63-command-field-background,
     color-mix(in oklab, var(--a63-surface-control-hover) var(--a63-mix-state-active), transparent)
   );
+  box-shadow: var(--a63-command-field-focus-shadow, var(--a63-command-field-shadow, none));
 }
 
 /* The search icon, in secondary text. */

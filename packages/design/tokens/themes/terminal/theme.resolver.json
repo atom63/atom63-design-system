@@ -685,6 +685,52 @@
                     }
                   }
                 }
+              },
+              "field-focus-shadow": {
+                "$type": "shadow",
+                "$value": [
+                  {
+                    "color": {
+                      "colorSpace": "srgb",
+                      "components": [0, 0, 0],
+                      "alpha": 0.3
+                    },
+                    "offsetX": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "offsetY": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "blur": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "spread": {
+                      "value": 1,
+                      "unit": "px"
+                    },
+                    "inset": true
+                  }
+                ],
+                "$description": "The field keeps its fill, so focus shows in its line.",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "shadow": {
+                      "inset": true,
+                      "x": 0,
+                      "y": 0,
+                      "blur": 0,
+                      "spread": {
+                        "dim": [1, "px"]
+                      },
+                      "color": {
+                        "ref": "a63.focus-ring"
+                      }
+                    }
+                  }
+                }
               }
             },
             "segment": {
@@ -1284,7 +1330,7 @@
                   }
                 }
               },
-              "thumb-inset": {
+              "thumb-gap": {
                 "$type": "dimension",
                 "$value": {
                   "value": 2,
@@ -1334,7 +1380,7 @@
             "progress": {
               "track-background": {
                 "$type": "color",
-                "$value": "{a63.surface.muted}"
+                "$value": "{a63.border.control}"
               },
               "track-height": {
                 "$type": "dimension",

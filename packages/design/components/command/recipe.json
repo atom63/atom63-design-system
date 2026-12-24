@@ -182,7 +182,7 @@
       }
     },
     {
-      "description": "Focus in the field: the fill deepens to the state-active weight of the control hover fill.",
+      "description": "Focus in the field: the fill deepens to the state-active weight of the control hover fill; a theme that keeps one fill can change the line instead.",
       "part": "input-fill",
       "when": {
         "state": "focus-visible"
@@ -208,6 +208,15 @@
                   }
                 }
               ]
+            }
+          }
+        },
+        "box-shadow": {
+          "var": "--a63-command-field-focus-shadow",
+          "fallback": {
+            "var": "--a63-command-field-shadow",
+            "fallback": {
+              "keyword": "none"
             }
           }
         }

@@ -136,11 +136,11 @@
 
 /* ── Recipe: packages/design/components/message/recipe.json ── */
 
-/* The message: the bubble’s radius, the joined radius and the tail’s size; an item step to the avatar; the body type step. */
+/* The message: the bubble’s radius, the joined radius and the tail’s size, which is never more than the radius, so a square bubble has no tail; an item step to the avatar; the body type step. */
 .a63-Message {
   --message-radius: var(--radius-2xl);
   --message-joined-radius: var(--radius-sm);
-  --message-tail-size: var(--a63-space-1_5);
+  --message-tail-size: min(var(--a63-space-1_5), var(--message-radius));
   gap: var(--a63-space-2);
   font-size: var(--typography-base-font-size);
   line-height: var(--typography-base-line-height);

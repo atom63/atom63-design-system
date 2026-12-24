@@ -36,6 +36,12 @@
     );
     --a63-control-gloss: none;
     --a63-control-well-background-sidebar: var(--a63-surface-muted);
+    /* The held grey is lighter than the face here, so a fill on it steps below the face instead. */
+    --a63-control-well-background-deep: color-mix(
+      in oklab,
+      var(--a63-surface-panel) 75%,
+      var(--retro-bevel-shade)
+    );
     --a63-track-rail-radius: var(--a63-control-radius);
     --a63-track-knob-radius: var(--a63-control-radius);
     --a63-track-shadow: var(--retro-bevel-well);
@@ -83,12 +89,15 @@
     --a63-action-raised-shadow: var(--retro-bevel-raised);
     --a63-action-raised-shadow-active: var(--retro-bevel-sunken);
     /* Greyed-out text looks pressed into the face. */
-    --a63-action-disabled-text-shadow: 1px 1px 0 var(--retro-bevel-light);
+    --a63-action-disabled-text-shadow: 1px 1px 0 var(--retro-bevel-emboss);
     --a63-action-disabled-background: var(--a63-surface-panel);
     --a63-action-sample-border-width: 0px;
     --a63-field-shadow: var(--retro-bevel-sunken);
     --a63-field-invalid-shadow: var(--retro-bevel-sunken), 0 0 0 1px var(--a63-status-danger);
     --a63-field-border-width: 0px;
+    /* A code box shares its edges, so its danger line sits inside. */
+    --a63-field-slot-invalid-shadow:
+      var(--retro-bevel-sunken), inset 0 0 0 1px var(--a63-status-danger);
     --a63-surface-shadow: var(--retro-bevel-window);
     --a63-surface-raised-shadow: var(--a63-surface-shadow);
     --a63-surface-border-width: 0px;
@@ -182,8 +191,8 @@
     --a63-switch-thumb-shadow: var(--retro-bevel-raised);
     --a63-switch-border-width: 0px;
     --a63-switch-thumb-border-width: 0px;
-    --a63-switch-thumb-inset: 2px;
     --a63-switch-off-background: var(--a63-surface-muted);
+    --a63-switch-thumb-gap: 2px;
     --a63-slider-track-shadow: var(--retro-bevel-well);
     --a63-slider-thumb-shadow: var(--retro-bevel-raised);
     --a63-slider-thumb-border-width: 0px;
@@ -245,6 +254,8 @@
     /* The field of a palette is a field like any other. */
     --a63-command-field-shadow: var(--a63-field-shadow);
     --a63-command-field-background: var(--a63-field-background);
+    /* The field keeps its fill, so focus shows in its line. */
+    --a63-command-field-focus-shadow: var(--retro-bevel-sunken), 0 0 0 1px var(--a63-focus-ring);
     --a63-toast-action-shadow: var(--retro-bevel-raised);
     --a63-toast-action-background: var(--a63-surface-panel);
     --a63-toast-action-label: var(--a63-text-primary);
@@ -495,6 +506,8 @@
     --retro-bevel-outer-soft: color-mix(in oklab, var(--a63-surface-panel) 50%, white);
     --retro-bevel-outer-shade: color-mix(in oklab, var(--a63-surface-panel) 67%, black);
     --retro-bevel-outer-dark: var(--surface-light-12);
+    /* The lit (light) or shaded (dark) edge under a greyed-out label. */
+    --retro-bevel-emboss: var(--retro-bevel-light);
   }
 
   /* source: packages/design/tokens/themes/retro/theme.resolver.json#/sets/03-data-a63-theme-retro-is-dark-data-a63-mode-dark */
@@ -708,6 +721,8 @@
     --retro-bevel-outer-soft: color-mix(in oklab, var(--a63-surface-panel) 88%, white);
     --retro-bevel-outer-shade: color-mix(in oklab, var(--a63-surface-panel) 64%, black);
     --retro-bevel-outer-dark: black;
+    /* The lit (light) or shaded (dark) edge under a greyed-out label. */
+    --retro-bevel-emboss: var(--retro-bevel-outer-dark);
   }
 
   /* source: packages/design/tokens/themes/retro/theme.resolver.json#/$extensions/io.atom63.css/rescope */
@@ -748,7 +763,7 @@
         color-mix(in oklab, var(--surface-light-10) 35%, var(--surface-light-11))
       )
       var(--a63-if-dark, var(--surface-dark-10));
-    --a63-action-disabled-text-shadow: 1px 1px 0 var(--retro-bevel-light);
+    --a63-action-disabled-text-shadow: 1px 1px 0 var(--retro-bevel-emboss);
     --a63-action-raised-shadow: var(--retro-bevel-raised);
     --a63-action-raised-shadow-active: var(--retro-bevel-sunken);
     --a63-action-secondary-background: var(--a63-surface-panel);
@@ -963,6 +978,7 @@
     --a63-choice-on-background: var(--a63-field-background);
     --a63-choice-on-label: var(--a63-text-primary);
     --a63-command-field-background: var(--a63-field-background);
+    --a63-command-field-focus-shadow: var(--retro-bevel-sunken), 0 0 0 1px var(--a63-focus-ring);
     --a63-command-field-shadow: var(--a63-field-shadow);
     --a63-control-ghost-hover-shadow: var(--retro-bevel-thin);
     --a63-control-outline-background: var(--a63-surface-panel);
@@ -975,6 +991,11 @@
     --a63-control-shadow-active: var(--retro-bevel-sunken);
     --a63-control-shadow-flat: var(--retro-bevel-thin);
     --a63-control-shadow-tile: var(--retro-bevel-thin);
+    --a63-control-well-background-deep: color-mix(
+      in oklab,
+      var(--a63-surface-panel) 75%,
+      var(--retro-bevel-shade)
+    );
     --a63-control-well-background-sidebar: var(--a63-surface-muted);
     --a63-dialog-caption-background: var(--a63-brand-800);
     --a63-dialog-caption-gloss: linear-gradient(
@@ -1006,6 +1027,8 @@
       );
     --a63-field-invalid-shadow: var(--retro-bevel-sunken), 0 0 0 1px var(--a63-status-danger);
     --a63-field-shadow: var(--retro-bevel-sunken);
+    --a63-field-slot-invalid-shadow:
+      var(--retro-bevel-sunken), inset 0 0 0 1px var(--a63-status-danger);
     --a63-focus-ring: var(--a63-if-light, var(--a63-brand-700))
       var(--a63-if-dark, var(--a63-brand-400));
     --a63-marker-shadow: var(--retro-bevel-thin);
@@ -1255,6 +1278,8 @@
     --a63-widget-shadow:
       inset 1px 1px 0 var(--retro-bevel-soft), inset -1px -1px 0 var(--retro-bevel-shade);
     --retro-bevel-dark: var(--a63-if-light, var(--surface-light-12)) var(--a63-if-dark, black);
+    --retro-bevel-emboss: var(--a63-if-light, var(--retro-bevel-light))
+      var(--a63-if-dark, var(--retro-bevel-outer-dark));
     --retro-bevel-framed:
       inset 0 0 0 1px var(--retro-bevel-dark), inset 2px 2px 0 var(--retro-bevel-light),
       inset -2px -2px 0 var(--retro-bevel-dark), inset 3px 3px 0 var(--retro-bevel-soft),

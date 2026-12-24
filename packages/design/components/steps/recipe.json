@@ -21,7 +21,7 @@
           "var": "--a63-steps-track",
           "fallback": {
             "mix": {
-              "space": "oklch",
+              "space": "oklab",
               "stops": [
                 {
                   "color": {

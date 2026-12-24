@@ -60,7 +60,7 @@
   background-color: var(--a63-surface-page);
 }
 
-/* A panel: roomy, the skin ring, concentric with the tray (its radius less the tray padding), the skin and only the inner shadow: the tray draws the edge, and a panel separates from it by fill. */
+/* A panel: roomy, the skin ring, concentric with the tray (its radius less the tray padding), the skin and only the inner shadow: the tray draws the edge, and a panel separates from it by fill, or by the hairline a theme sets (--a63-frame-panel-shadow). */
 .a63-Frame-panel {
   padding: var(--a63-space-5);
   border-width: var(--a63-frame-border-width, var(--a63-control-border-width));
@@ -72,7 +72,7 @@
   background-blend-mode: normal, var(--a63-surface-texture-blend);
   backdrop-filter: var(--a63-surface-backdrop);
   color: var(--a63-text-primary);
-  box-shadow: var(--a63-surface-inner-shadow, none);
+  box-shadow: var(--a63-frame-panel-shadow, var(--a63-surface-inner-shadow, none));
 }
 
 /* A page panel. */

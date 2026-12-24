@@ -8733,15 +8733,15 @@ export const themeRegistry: readonly [{
     }, {
         readonly lever: "depth";
         readonly note: "A gel edge in each control’s own colour over a short soft drop; a pane has a hairline and the same drop, and overlays keep the deep one.";
-        readonly tokens: 37;
+        readonly tokens: 38;
     }, {
         readonly lever: "paint";
         readonly note: "Its own page and panel greys per mode, grey-white gel bars with the front tab in the brand’s gel, flat badges, solid brand menu rows and yellow tooltips.";
-        readonly tokens: 85;
+        readonly tokens: 87;
     }, {
         readonly lever: "edge";
         readonly note: "Surfaces drop their border and keep the gel shadow alone.";
-        readonly tokens: 22;
+        readonly tokens: 23;
     }, {
         readonly lever: "corner";
         readonly note: "Pill Buttons, medium controls, nearly square panes and menus, and segments and menu rows that run edge to edge.";
@@ -8769,11 +8769,11 @@ export const themeRegistry: readonly [{
     readonly levers: readonly [{
         readonly lever: "edge";
         readonly note: "Every edge is a bevel of one-pixel lines, light on the top and left. It is the one boundary, so controls and surfaces have no border.";
-        readonly tokens: 43;
+        readonly tokens: 44;
     }, {
         readonly lever: "depth";
         readonly note: "Raised can be pressed, sunken can be filled in, windows are raised from the outside. Nothing casts a soft or offset shadow.";
-        readonly tokens: 42;
+        readonly tokens: 44;
     }, {
         readonly lever: "paint";
         readonly note: "One grey face per mode for the page, panes and controls, white fields, black checks, solid brand menu rows and yellow tooltips.";
@@ -8784,7 +8784,7 @@ export const themeRegistry: readonly [{
         readonly tokens: 10;
     }, {
         readonly lever: "corner";
-        readonly note: "Square at the default radius, pills and round buttons included.";
+        readonly note: "Follows the radius axis, pills and round buttons included: square at none.";
         readonly tokens: 10;
     }, {
         readonly lever: "focus";
@@ -8809,7 +8809,7 @@ export const themeRegistry: readonly [{
     }, {
         readonly lever: "depth";
         readonly note: "In dark mode a lit block blooms, tight to its edge. In light mode nothing does, and a window has a solid block shadow.";
-        readonly tokens: 29;
+        readonly tokens: 30;
     }, {
         readonly lever: "edge";
         readonly note: "Single lines in the brand colour, close to the text in strength.";
@@ -8828,7 +8828,7 @@ export const themeRegistry: readonly [{
         readonly tokens: 3;
     }, {
         readonly lever: "corner";
-        readonly note: "Square at the default radius, pills and round buttons included.";
+        readonly note: "Follows the radius axis, pills and round buttons included: square at none.";
         readonly tokens: 10;
     }];
 }];
