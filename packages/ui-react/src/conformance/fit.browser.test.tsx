@@ -127,14 +127,14 @@ describe.each(themes)('in %s', theme => {
       <UIProvider theme={theme}>
         <div style={{ width: 266 }}>
           <Field orientation="horizontal">
-            <FieldLabel>Email</FieldLabel>
-            <Input aria-label="Email" />
+            <FieldLabel>Display name</FieldLabel>
+            <Input aria-label="Display name" />
           </Field>
         </div>
       </UIProvider>
     )
     const range = document.createRange()
-    range.selectNodeContents(getByText('Email'))
+    range.selectNodeContents(getByText('Display name'))
     expect(range.getClientRects()).toHaveLength(1)
   })
 })
