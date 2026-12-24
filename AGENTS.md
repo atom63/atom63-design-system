@@ -27,15 +27,14 @@ version for coding agents.
   the "Current state" and "Outcomes" sections of
   [`docs/design-system/roadmap-next.md`](docs/design-system/roadmap-next.md) (goals, plans in flight, open
   questions) and the latest record in [`docs/runs/`](docs/runs/). Agent memory is kept per start folder and
-  panes see none of it, so DS facts live in these files, not in memory. A new decision of YZ's goes into
+  other sessions may see none of it, so DS facts live in these files, not in memory. A new decision of YZ's goes into
   `DECISIONS.md` in a small docs pull request of its own (it is a user-approved file), not inside a feature
   pull request.
 - **Two record-only docs changes merge on green CI without asking YZ again:** lines in `DECISIONS.md` that only
   quote an answer YZ already gave, and lines in `roadmap-next.md` that only record a result or a status. A decision
   that adds interpretation or extends the answer, and any change to goals, order or scope, still goes to YZ first.
-- **Every piece of work ends with a record in `docs/runs/`**, a lead run or not (a project thread, a single
-  session): `docs/runs/<date>-<slug>.md` with the outcome (pull requests), YZ's decisions in his words, what broke
-  and the gotchas worth keeping, and what is still open, in the shape of the existing records. It goes in with the
+- **Every piece of work ends with a record in `docs/runs/`** (a project thread, a single session):
+  `docs/runs/<date>-<slug>.md` with the outcome (pull requests), YZ's decisions in his words, what broke and the gotchas worth keeping, and what is still open, in the shape of the existing records. It goes in with the
   work's last pull request or a small docs pull request of its own. Agent memory keeps a one-line pointer to it,
   never the progress itself. A weekly retro on the Mac mini (atom63/harness `checks/`) reads the week's records
   and `DECISIONS.md` and proposes changes to the rules, skills and checks as inbox cards.
@@ -72,18 +71,23 @@ version for coding agents.
   (`pnpm --filter @atom63/cli generate:index`) and the block below
   (`pnpm --filter @atom63/cli sync:agents-md`).
 - **Verify the way CI does.** CI builds only some packages per job, so delete a workspace
-  package's `dist` before checking code that newly imports it.
+  package's `dist` before checking code that newly imports it. `pnpm check:local` runs most of CI's
+  non-browser checks in one go.
 - **Deploys:** Vercel builds no previews. It deploys the docs site and Storybook to production only for a
   "chore: version packages" merge or a `main` commit whose message carries `[deploy]` (the `ignoreCommand` in
   `apps/docs/vercel.json` and `apps/storybook/vercel.json`), because a build on every merge cost the most Vercel
   build minutes. When the site must update before the next release, put `[deploy]` in the merge commit's message
   (the squash subject, for example `commit_title` on the merge API); a pull request title alone can be dropped.
-- **Previews** run on YZ's Mac mini behind `tailscale serve`, not Vercel (ADR 0011, lead-harness `preview/`). A cloud
-  session can't open them: review a visible change through the `visual` and `docs-visual` CI screenshots.
+- **Previews** run on YZ's Mac mini behind `tailscale serve`, not Vercel (ADR 0011, atom63/harness `preview/`). A
+  cloud session can't open them: review a visible change through the `visual` and `docs-visual` CI screenshots.
 - **Merge one pull request at a time.** CI tests a pull request merged into the current `main`, so each merge
-  can stale the generated files of every other open pull request. Before merging, merge `main` in, regenerate
-  (the commands are in [`docs/runs/_common.md`](docs/runs/_common.md)), wait for green, and check that `main`
-  has not moved. In a conflict on a generated file, take either side and regenerate.
+  can stale the generated files of every other open pull request. Before merging, merge `main` in, regenerate,
+  wait for green, and check that `main` has not moved. In a conflict on a generated file, take either side and
+  regenerate. Run what applies: `pnpm generate:design`, `pnpm --filter @atom63/styles generate:tokens`,
+  `pnpm --filter @atom63/ui-foundation generate:contracts`, `pnpm --filter @atom63/ui-react generate:utilities`,
+  `pnpm --filter @atom63/cli generate:index`, `pnpm --filter @atom63/cli sync:agents-md`, `pnpm api:report`,
+  `pnpm build:registry` (after `generate:index`), and `pnpm check:<audit> --write` for each baseline a check
+  reports as stale.
 - **Visual baselines come only from the `visual.yml` workflow** (a bot commit to the branch). Never record them
   by hand, and don't push to the branch while it runs. A `ready` template needs its baselines that way too.
   A change to a token or color re-records the baselines of the stories it shows in, even when `visual` passes:
@@ -97,8 +101,9 @@ version for coding agents.
   `packages/design/tokens/motion/springs.json`; run `pnpm --filter @atom63/cli generate:index` before
   `pnpm build:registry`.
 - **Independent review:** a fresh Claude subagent by default. Ask Codex only when YZ asks for it or a second
-  opinion is needed, not on every round (this overrides the Codex default in the lead skill's review step).
-- **Score UI with the craft rubric** (`packages/design/rubric/craft-rubric.json`, docs page "Craft rubric").
+  opinion is needed, not on every round.
+- **Score UI with the craft rubric** (`packages/design/rubric/craft-rubric.json`, docs page "Craft rubric"). For a
+  review from screenshots only, use the `ui-screenshot-review` skill in atom63/harness.
 - **Outside references:** YZ keeps a list of component libraries, other design systems and product examples in
   vault63, `30 Resources/Design/2026-12-14 Design System & Product References.md`
   ([atom63/vault63](https://github.com/atom63/vault63)). Read it when looking for prior art; borrow the idea,
