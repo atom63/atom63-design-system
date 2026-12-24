@@ -56,6 +56,8 @@ Gotchas:
   colour, title size and gradient there. MDX goes last. atom63-learn has the old order (it is paused).
 - A dialog in a browser test is portalled to the body, outside the themed provider. Set `data-a63-theme` on the root
   element, or the test measures Modern under every theme's name.
+- `min-inline-size: min-content` on a field label keeps short words whole and lets a very long word leave the screen;
+  the craft story test caught it. The control gives way instead, down to a floor.
 - `Input` goes beside `FieldLabel`, not inside it: the label is a flex row, and a full-width input breaks its text.
 
 ## Still open

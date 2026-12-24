@@ -63,7 +63,7 @@ function ThemePane({
             data-cuts={cuts}
             key={name}
           >
-            <p className="m-0 text-xs font-medium text-muted-foreground">{name}</p>
+            <p className="m-0 text-xs font-semibold">{name}</p>
             <Specimen />
           </div>
         ))}

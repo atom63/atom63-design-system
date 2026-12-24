@@ -139,6 +139,22 @@ describe.each(themes)('in %s', theme => {
   })
 })
 
+it('a very long word in a label beside a control wraps instead of leaving the row', () => {
+  const { getByTestId } = render(
+    <UIProvider>
+      <div data-testid="row" style={{ width: 266 }}>
+        <Field orientation="horizontal">
+          <FieldLabel>{'Donaudampfschifffahrtsgesellschaft'.repeat(2)}</FieldLabel>
+          <Input aria-label="Name" />
+        </Field>
+      </div>
+    </UIProvider>
+  )
+  const row = getByTestId('row')
+  expect(row.scrollWidth).toBeLessThanOrEqual(row.clientWidth)
+  expect(part(row, '[data-slot="input-control"]').getBoundingClientRect().width).toBeGreaterThan(90)
+})
+
 it('a SidebarGroupAction is level with its label', () => {
   const { getByText, getByRole } = render(
     <UIProvider>
