@@ -1195,6 +1195,28 @@
                     "$value": {
                       "value": -0.25,
                       "unit": "rem"
+                    },
+                    "$description": "Never past the popup’s padding, so a square menu, which has none, keeps its rows inside.",
+                    "$extensions": {
+                      "io.atom63.derive": {
+                        "calc": {
+                          "op": "*",
+                          "args": [
+                            -1,
+                            {
+                              "fn": "min",
+                              "args": [
+                                {
+                                  "dim": [0.25, "rem"]
+                                },
+                                {
+                                  "ref": "a63.menu.popup.padding"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      }
                     }
                   }
                 },
@@ -1725,6 +1747,19 @@
                   },
                   "$description": "The line in the shadow draws the edge."
                 }
+              }
+            },
+            "radius": {
+              "default": {
+                "$type": "number",
+                "$value": 0,
+                "$description": "A character grid has no round corners. The scale the theme starts from; the radius axis wins over it."
+              }
+            },
+            "avatar": {
+              "radius-default": {
+                "$type": "number",
+                "$value": 0
               }
             }
           }
@@ -4206,6 +4241,41 @@
                 "$value": "{a63.control.radius}",
                 "$description": "Again on a nested radius scope, so it follows the radius chosen there."
               }
+            },
+            "menu": {
+              "item": {
+                "margin": {
+                  "inline": {
+                    "$type": "dimension",
+                    "$value": {
+                      "value": -0.25,
+                      "unit": "rem"
+                    },
+                    "$description": "Again on a nested radius scope, whose menus may be square.",
+                    "$extensions": {
+                      "io.atom63.derive": {
+                        "calc": {
+                          "op": "*",
+                          "args": [
+                            -1,
+                            {
+                              "fn": "min",
+                              "args": [
+                                {
+                                  "dim": [0.25, "rem"]
+                                },
+                                {
+                                  "ref": "a63.menu.popup.padding"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
             }
           }
         }
@@ -4213,6 +4283,47 @@
       "$extensions": {
         "io.atom63.css": {
           "selector": "[data-a63-theme='terminal'] [data-a63-radius]"
+        }
+      }
+    },
+    "05-data-a63-theme-terminal-density-scope": {
+      "sources": [
+        {
+          "a63": {
+            "menu": {
+              "item": {
+                "margin": {
+                  "inline": {
+                    "$type": "dimension",
+                    "$value": { "value": -0.25, "unit": "rem" },
+                    "$description": "Again on a nested density scope, which changes the popup’s padding.",
+                    "$extensions": {
+                      "io.atom63.derive": {
+                        "calc": {
+                          "op": "*",
+                          "args": [
+                            -1,
+                            {
+                              "fn": "min",
+                              "args": [
+                                { "dim": [0.25, "rem"] },
+                                { "ref": "a63.menu.popup.padding" }
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "$extensions": {
+        "io.atom63.css": {
+          "selector": "[data-a63-theme='terminal'] [data-a63-density],\n[data-a63-theme='terminal'] [data-density]"
         }
       }
     }
@@ -4229,7 +4340,8 @@
     },
     {
       "$ref": "#/sets/04-data-a63-theme-terminal-radius-scope"
-    }
+    },
+    { "$ref": "#/sets/05-data-a63-theme-terminal-density-scope" }
   ],
   "$extensions": {
     "io.atom63.css": {

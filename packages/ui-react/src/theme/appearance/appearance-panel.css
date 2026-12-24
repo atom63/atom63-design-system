@@ -163,6 +163,11 @@
   border-inline-end-color: currentColor;
 }
 
+/* Under the theme option, the corner rounds as the theme starts: 9px, or square in a square theme. */
+.a63-AppearancePreview-corner[data-radius='theme'] {
+  border-start-end-radius: calc(0.5625rem * var(--a63-radius-default, 1));
+}
+
 /* Under the none option, the corner is square. */
 .a63-AppearancePreview-corner[data-radius='none'] {
   border-start-end-radius: 0;

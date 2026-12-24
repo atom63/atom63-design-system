@@ -85,6 +85,86 @@ describe('radius scale axis', () => {
   })
 })
 
+describe('radius axis over the theme', () => {
+  const SQUARE = { modern: false, aqua: false, retro: true, terminal: true }
+  const scope = (attributes: Record<string, string>, parent: Element = document.body) => {
+    const el = document.createElement('div')
+    for (const [name, value] of Object.entries(attributes)) el.setAttribute(name, value)
+    parent.append(el)
+    return el
+  }
+  const draw = (parent: Element, property: 'borderRadius' | 'padding', value: string) => {
+    const probe = scope({}, parent)
+    probe.style[property] = value
+    return getComputedStyle(probe)[property]
+  }
+
+  it.each(Object.entries(SQUARE))(
+    '%s starts from its own corners (square: %s)',
+    (theme, square) => {
+      for (const attributes of [
+        { 'data-a63-theme': theme },
+        { 'data-a63-theme': theme, 'data-a63-radius': 'theme' },
+      ]) {
+        const el = scope(attributes)
+        expect(draw(el, 'borderRadius', 'var(--radius-lg)')).toBe(square ? '0px' : '10px')
+        expect(draw(el, 'borderRadius', 'var(--a63-avatar-radius)')).toBe(square ? '0px' : '50%')
+        expect(draw(el, 'padding', 'var(--a63-menu-popup-padding)')).toBe(square ? '0px' : '4px')
+        expect(draw(el, 'padding', 'var(--a63-menu-gap)')).toBe(square ? '0px' : '2px')
+        el.remove()
+      }
+    }
+  )
+
+  it.each(Object.keys(SQUARE))('lets every chosen radius win over %s, nested or not', theme => {
+    const cases = { none: '0px', subtle: '5px', default: '10px', round: '15px' }
+    for (const [radius, expected] of Object.entries(cases)) {
+      const own = scope({ 'data-a63-theme': theme, 'data-a63-radius': radius })
+      const outer = scope({ 'data-a63-radius': radius })
+      const nested = scope({ 'data-a63-theme': theme }, outer)
+      for (const el of [own, nested])
+        expect(draw(el, 'borderRadius', 'var(--radius-lg)')).toBe(expected)
+      own.remove()
+      outer.remove()
+    }
+  })
+
+  it.each(Object.keys(SQUARE))(
+    'keeps the menu rows of %s inside the popup at every radius',
+    theme => {
+      for (const radius of ['theme', 'none', 'subtle', 'default', 'round']) {
+        const own = scope({ 'data-a63-theme': theme, 'data-a63-radius': radius })
+        const outer = scope({ 'data-a63-theme': theme })
+        const nested = scope({ 'data-a63-radius': radius }, outer)
+        for (const el of [own, nested]) {
+          // A row's margin reaches into the popup's padding, never past it.
+          const room =
+            'calc(var(--a63-menu-popup-padding) + var(--a63-menu-item-margin-inline, 0px))'
+          const probe = scope({}, el)
+          probe.style.marginInlineStart = room
+          expect(
+            parseFloat(getComputedStyle(probe).marginInlineStart),
+            radius
+          ).toBeGreaterThanOrEqual(0)
+        }
+        own.remove()
+        outer.remove()
+      }
+    }
+  )
+
+  it('starts a nested theme from its own corners, and lets a nested scope follow the theme again', () => {
+    const retro = scope({ 'data-a63-theme': 'retro' })
+    const modern = scope({ 'data-a63-theme': 'modern' }, retro)
+    expect(draw(modern, 'borderRadius', 'var(--radius-lg)')).toBe('10px')
+    const chosen = scope({ 'data-a63-radius': 'round' }, retro)
+    const follow = scope({ 'data-a63-radius': 'theme' }, chosen)
+    expect(draw(chosen, 'borderRadius', 'var(--radius-lg)')).toBe('15px')
+    expect(draw(follow, 'borderRadius', 'var(--radius-lg)')).toBe('0px')
+    retro.remove()
+  })
+})
+
 describe('nested personalization scopes', () => {
   function nested(attributes: Record<string, string>, style: Partial<CSSStyleDeclaration>) {
     const scope = document.createElement('div')

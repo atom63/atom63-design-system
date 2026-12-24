@@ -5,7 +5,7 @@
     "--a63-action-neutral": ["oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2046 0 none)","oklch(0.9222 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2016 0.0896 261.44)","oklch(0.9308 0.0424 229.08)"],
     "--a63-action-neutral-foreground": ["oklch(0.9821 0 none)","oklch(0.1776 0 none)","oklch(0.9821 0 none)","oklch(0.1776 0 none)","oklch(0.9821 0 none)","oklch(0.1776 0 none)","oklch(0.9821 0 none)","oklch(0.1776 0 none)","oklch(0.9823 0.0114 213.1)","oklch(0.1505 0.028 264.05)"],
     "--a63-border-subtle": ["oklch(0.931 0 none)","oklch(0.3485 0 none)","oklch(0.8693 0.0124 259.35)","oklch(0.3647 0.0124 259.35)","oklch(0.922 0 none)","oklch(1 0 none / 0.1)","oklch(0.5797 0 none)","oklch(0.171 0 none)","oklch(0.7801 0.0638 256.38)","oklch(0.3526 0.0561 252.34)"],
-    "--a63-control-radius": ["10px","10px","8px","8px","10px","10px","6px","6px","6px","6px"],
+    "--a63-control-radius": ["10px","10px","8px","8px","10px","10px","0px","0px","0px","0px"],
     "--a63-font-app": ["Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","\"Lucida Grande\", Go, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","\"Lucida Grande\", Go, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Tahoma, Verdana, Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Tahoma, Verdana, Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","\"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans Mono CJK SC\", \"WenQuanYi Zen Hei Mono\", monospace","\"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans Mono CJK SC\", \"WenQuanYi Zen Hei Mono\", monospace"],
     "--a63-overlay-border-style": "solid",
     "--a63-overlay-border-width": ["1px","1px","0px","0px","1px","1px","0px","0px","0px","0px"],
@@ -30,7 +30,7 @@
     "--a63-type-subhead-font-size": "13px",
     "--font-family-sans": "Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"",
     "--font-weight-medium": "500",
-    "--radius-lg": "10px",
+    "--radius-lg": ["10px","10px","10px","10px","10px","10px","0px","0px","0px","0px"],
     "--radius-pill": "9999px"
   },
   "base": "default/neutral/none/rest",
@@ -48,7 +48,7 @@
         "slot:background": ["oklch(0.9911 0 none)","oklch(0.285 0 none)","oklch(0.9911 0 none)","oklch(0.2813 0.0165 259.35)","oklch(1 0 none)","oklch(0.2045 0 none)","oklch(0.8051 0 none)","oklch(0.285 0 none)","oklch(0.9871 0.0064 213.1)","oklch(0.201 0.0348 259.37)"],
         "slot:border": ["oklch(0.931 0 none)","oklch(0.3485 0 none)","oklch(0.8693 0.0124 259.35)","oklch(0.3647 0.0124 259.35)","oklch(0.922 0 none)","oklch(1 0 none / 0.1)","oklch(0.5797 0 none)","oklch(0.171 0 none)","oklch(0.7801 0.0638 256.38)","oklch(0.3526 0.0561 252.34)"],
         "slot:foreground": ["oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.1461 0 none)","oklch(0.9847 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2016 0.0896 261.44)","oklch(0.9308 0.0424 229.08)"],
-        "slot:radius": ["10px","10px","6px","6px","10px","10px","10px","10px","10px","10px"]
+        "slot:radius": ["10px","10px","6px","6px","10px","10px","0px","0px","0px","0px"]
       },
       "close-button": {
         "property:background-color": ["oklch(0.9911 0 none)","oklch(0.285 0 none)","oklch(0.9911 0 none)","oklch(0.2813 0.0165 259.35)","oklch(1 0 none)","oklch(0.2045 0 none)","oklch(0.8051 0 none)","oklch(0.285 0 none)","oklch(0.9871 0.0064 213.1)","oklch(0.201 0.0348 259.37)"],
@@ -67,7 +67,7 @@
         "property:color": ["oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.1461 0 none)","oklch(0.9847 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2016 0.0896 261.44)","oklch(0.9308 0.0424 229.08)"]
       },
       "action": {
-        "property:border-radius": ["10px","10px","8px","8px","10px","10px","6px","6px","6px","6px"]
+        "property:border-radius": ["10px","10px","8px","8px","10px","10px","0px","0px","0px","0px"]
       },
       "glyph": {
         "property:height": "16px",

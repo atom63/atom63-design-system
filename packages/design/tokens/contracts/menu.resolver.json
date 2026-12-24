@@ -11,7 +11,30 @@
                 "padding": {
                   "$type": "dimension",
                   "$value": "{a63.space.1}",
-                  "$description": "── Popup box metrics (surface treatment = OVERLAY contract) ────────────"
+                  "$description": "── Popup box metrics (surface treatment = OVERLAY contract) ────────────\nSquare menus (radius none, or a square theme) sit flush: the cap is 0 at a scale of 0 and past the padding on every other step.",
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "fn": "min",
+                      "args": [
+                        {
+                          "ref": "a63.space.1"
+                        },
+                        {
+                          "calc": {
+                            "op": "*",
+                            "args": [
+                              {
+                                "dim": [1, "rem"]
+                              },
+                              {
+                                "ref": "radius.multiplier"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
                 }
               },
               "item": {
@@ -49,7 +72,30 @@
               "gap": {
                 "$type": "dimension",
                 "$value": "{a63.space.0_5}",
-                "$description": "vertical gap BETWEEN items/rows"
+                "$description": "vertical gap BETWEEN items/rows; none in a square menu",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "fn": "min",
+                    "args": [
+                      {
+                        "ref": "a63.space.0_5"
+                      },
+                      {
+                        "calc": {
+                          "op": "*",
+                          "args": [
+                            {
+                              "dim": [1, "rem"]
+                            },
+                            {
+                              "ref": "radius.multiplier"
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
               },
               "highlight": {
                 "shadow": {
@@ -78,78 +124,11 @@
           "selector": ":root"
         }
       }
-    },
-    "01a-radius-scope": {
-      "sources": [
-        {
-          "a63": {
-            "menu": {
-              "gap": {
-                "$type": "dimension",
-                "$value": "{a63.space.0_5}"
-              },
-              "popup": {
-                "padding": {
-                  "$type": "dimension",
-                  "$value": "{a63.space.1}"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "$extensions": {
-        "io.atom63.css": {
-          "selector": "[data-a63-radius]:not([data-a63-radius='none'])"
-        }
-      }
-    },
-    "02-data-a63-radius-none": {
-      "sources": [
-        {
-          "a63": {
-            "menu": {
-              "gap": {
-                "$type": "number",
-                "$value": 0
-              },
-              "item": {
-                "radius": {
-                  "$type": "number",
-                  "$value": 0
-                }
-              },
-              "popup": {
-                "padding": {
-                  "$type": "number",
-                  "$value": 0
-                }
-              }
-            }
-          }
-        }
-      ],
-      "$extensions": {
-        "io.atom63.css": {
-          "selector": "[data-a63-radius='none'],\n[data-a63-radius='none'] :is([data-a63-density], [data-density]):not([data-a63-radius='none'] [data-a63-radius]:not([data-a63-radius='none']), [data-a63-radius='none'] [data-a63-radius]:not([data-a63-radius='none']) *)"
-        }
-      }
     }
   },
   "resolutionOrder": [
     {
       "$ref": "#/sets/01-root"
-    },
-    {
-      "$ref": "#/sets/01a-radius-scope"
-    },
-    {
-      "$ref": "#/sets/02-data-a63-radius-none"
     }
-  ],
-  "$extensions": {
-    "io.atom63.css": {
-      "imports": ["./menu.native.css"]
-    }
-  }
+  ]
 }

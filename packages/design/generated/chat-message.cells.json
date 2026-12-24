@@ -14,7 +14,7 @@
     "--a63-text-danger": ["oklch(0.5103 0.1911 26.25)","oklch(0.7662 0.1385 26.61)","oklch(0.5103 0.1911 26.25)","oklch(0.7662 0.1385 26.61)","oklch(0.583 0.2387 28.48)","oklch(0.7022 0.1892 22.23)","oklch(0.3004 0.1233 29.23)","oklch(0.7662 0.1385 26.61)","oklch(0.5103 0.1911 26.25)","oklch(0.7662 0.1385 26.61)"],
     "--a63-text-primary": ["oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.1461 0 none)","oklch(0.9847 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2016 0.0896 261.44)","oklch(0.9308 0.0424 229.08)"],
     "--a63-text-secondary": ["oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.5551 0 none)","oklch(0.7101 0 none)","oklch(0.3007 0 none)","oklch(0.8989 0 none)","oklch(0.3023 0.1344 261.44)","oklch(0.8225 0.0974 242.54)"],
-    "--radius-2xl": "18px",
+    "--radius-2xl": ["18px","18px","18px","18px","18px","18px","0px","0px","0px","0px"],
     "--typography-base-font-size": "15px",
     "--typography-base-line-height": "23px",
     "--typography-sm-font-size": "13px",
@@ -30,7 +30,7 @@
         "property:line-height": "23px",
         "slot:bubble-padding-block": "8px",
         "slot:bubble-padding-inline": "16px",
-        "slot:bubble-radius": "18px"
+        "slot:bubble-radius": ["18px","18px","18px","18px","18px","18px","0px","0px","0px","0px"]
       },
       "body": {
         "property:gap": "4px"
@@ -65,7 +65,7 @@
       },
       "content": {
         "property:background-color": ["oklch(0.9911 0 none)","oklch(0.2134 0 none)","oklch(0.9762 0.0083 259.35)","oklch(0.2378 0.0124 259.35)","oklch(1 0 none)","oklch(0.2045 0 none)","oklch(0.8051 0 none)","oklch(0.285 0 none)","oklch(0.9871 0.0064 213.1)","oklch(0.1821 0.0322 260.89)"],
-        "property:border-radius": "18px",
+        "property:border-radius": ["18px","18px","18px","18px","18px","18px","0px","0px","0px","0px"],
         "property:padding-block": "8px",
         "property:padding-inline": "16px"
       }

@@ -89,6 +89,7 @@
     --a63-action-secondary-shadow: initial;
     --a63-alert-background: var(--a63-if-light, transparent)
       var(--a63-if-dark, color-mix(in oklab, var(--a63-surface-control) 32%, transparent));
+    --a63-avatar-radius-default: initial;
     --a63-badge-amber-foreground: var(--a63-category-amber-subtle-foreground);
     --a63-badge-background: initial;
     --a63-badge-blue-foreground: var(--a63-category-blue-subtle-foreground);
@@ -410,6 +411,7 @@
     );
     --a63-marker-shadow: 0 0 #0000;
     --a63-menu-focus-ring-width: initial;
+    --a63-menu-gap: min(var(--a63-space-0_5), calc(1rem * var(--radius-multiplier)));
     --a63-menu-highlight-accessory-color: initial;
     --a63-menu-highlight-background: initial;
     --a63-menu-highlight-foreground: initial;
@@ -419,11 +421,13 @@
     --a63-menu-item-margin-inline: initial;
     --a63-menu-popup-background: initial;
     --a63-menu-popup-gloss: initial;
+    --a63-menu-popup-padding: min(var(--a63-space-1), calc(1rem * var(--radius-multiplier)));
     --a63-menu-popup-radius: initial;
     --a63-menu-selected-indicator: initial;
     --a63-menu-separator: initial;
     --a63-menu-separator-height: initial;
     --a63-menu-separator-shadow: initial;
+    --a63-outline-shadow: initial;
     --a63-overlay-backdrop: var(--a63-panel-backdrop);
     --a63-overlay-border-width: 1px;
     --a63-overlay-control-background: initial;
@@ -456,6 +460,10 @@
     --a63-progress-track-height: initial;
     --a63-progress-track-radius: initial;
     --a63-progress-track-shadow: initial;
+    --a63-radius-control: var(--radius-lg);
+    --a63-radius-default: initial;
+    --a63-rating-on-background: initial;
+    --a63-rating-on-color: initial;
     --a63-scrim: color-mix(in oklch, black 40%, transparent);
     --a63-scrollbar-margin: initial;
     --a63-scrollbar-size: initial;
@@ -854,6 +862,17 @@
     --a63-widget-rim-width: 4px;
     --a63-widget-shadow: none;
     --aqua-overlay-drop: initial;
+    --radius: calc(var(--corner-radius) * 0.8 * var(--radius-multiplier));
+    --radius-2xl: calc(var(--corner-radius) * 1.8 * var(--radius-multiplier));
+    --radius-2xs: calc(var(--corner-radius) * 0.2 * var(--radius-multiplier));
+    --radius-3xl: calc(var(--corner-radius) * 2.2 * var(--radius-multiplier));
+    --radius-4xl: calc(var(--corner-radius) * 2.6 * var(--radius-multiplier));
+    --radius-full: calc(var(--radius-xl) * 2);
+    --radius-lg: calc(var(--corner-radius) * var(--radius-multiplier));
+    --radius-md: calc(var(--corner-radius) * 0.8 * var(--radius-multiplier));
+    --radius-sm: calc(var(--corner-radius) * 0.6 * var(--radius-multiplier));
+    --radius-xl: calc(var(--corner-radius) * 1.4 * var(--radius-multiplier));
+    --radius-xs: calc(var(--corner-radius) * 0.4 * var(--radius-multiplier));
     --retro-bevel-dark: initial;
     --retro-bevel-emboss: initial;
     --retro-bevel-framed: initial;

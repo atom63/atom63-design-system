@@ -109,8 +109,8 @@
     --a63-menu-popup-gloss: none;
     /* A menu is squarer still. */
     --a63-menu-popup-radius: var(--radius-xs);
-    /* The highlight runs edge to edge. */
-    --a63-menu-item-margin-inline: -0.25rem;
+    /* The highlight runs edge to edge. Never past the popup’s padding, so a square menu, which has none, keeps its rows inside. */
+    --a63-menu-item-margin-inline: calc(-1 * min(0.25rem, var(--a63-menu-popup-padding)));
     /* So the label keeps its distance from the edge the highlight now reaches. */
     --a63-menu-item-edge-inset: 0.5rem;
     --a63-menu-item-inset: 2.25rem;
@@ -1497,7 +1497,52 @@
     --a63-select-radius: var(--a63-control-radius);
     /* Again on a nested radius scope, so it follows the radius chosen there. */
     --a63-overlay-radius: var(--radius-sm);
+    /* Again on a nested radius scope, whose menus may be square. */
+    --a63-menu-item-margin-inline: calc(-1 * min(0.25rem, var(--a63-menu-popup-padding)));
     /* Again on a nested radius scope, so it follows the radius chosen there. */
     --a63-menu-popup-radius: var(--radius-xs);
+  }
+
+  /* source: packages/design/tokens/themes/aqua/theme.resolver.json#/sets/05-data-a63-theme-aqua-density-scope */
+  [data-a63-theme='aqua']
+    [data-a63-density]:not(
+      [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']),
+      [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) *
+    ),
+  [data-a63-theme='aqua']
+    [data-a63-theme]:not([data-a63-theme='aqua'])
+    [data-a63-theme='aqua']
+    [data-a63-density]:not(
+      [data-a63-theme='aqua']
+        [data-a63-theme]:not([data-a63-theme='aqua'])
+        [data-a63-theme='aqua']
+        [data-a63-theme]:not([data-a63-theme='aqua']),
+      [data-a63-theme='aqua']
+        [data-a63-theme]:not([data-a63-theme='aqua'])
+        [data-a63-theme='aqua']
+        [data-a63-theme]:not([data-a63-theme='aqua'])
+        *
+    ),
+  [data-a63-theme='aqua']
+    [data-density]:not(
+      [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']),
+      [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) *
+    ),
+  [data-a63-theme='aqua']
+    [data-a63-theme]:not([data-a63-theme='aqua'])
+    [data-a63-theme='aqua']
+    [data-density]:not(
+      [data-a63-theme='aqua']
+        [data-a63-theme]:not([data-a63-theme='aqua'])
+        [data-a63-theme='aqua']
+        [data-a63-theme]:not([data-a63-theme='aqua']),
+      [data-a63-theme='aqua']
+        [data-a63-theme]:not([data-a63-theme='aqua'])
+        [data-a63-theme='aqua']
+        [data-a63-theme]:not([data-a63-theme='aqua'])
+        *
+    ) {
+    /* Again on a nested density scope, which changes the popup’s padding. */
+    --a63-menu-item-margin-inline: calc(-1 * min(0.25rem, var(--a63-menu-popup-padding)));
   }
 }

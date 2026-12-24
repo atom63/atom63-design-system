@@ -6,7 +6,7 @@
     "--a63-action-primary-foreground": ["oklch(0.985 0.0117 259.18)","oklch(0.985 0.0117 259.18)","oklch(0.985 0.0117 259.18)","oklch(0.985 0.0117 259.18)","oklch(0.985 0.0117 259.18)","oklch(0.985 0.0117 259.18)","oklch(0.985 0.0117 259.18)","oklch(0.985 0.0117 259.18)","oklch(0.9823 0.0143 213.1)","oklch(0.1062 0.0736 264.05)"],
     "--a63-avatar-badge-ring": null,
     "--a63-avatar-group-ring": null,
-    "--a63-avatar-radius": "50%",
+    "--a63-avatar-radius": ["50%","50%","50%","50%","50%","50%","0","0","0","0"],
     "--a63-border-control": ["oklch(0.9067 0 none)","oklch(0.4017 0 none)","oklch(0.9067 0 none)","oklch(0.4017 0 none)","oklch(0.922 0 none)","oklch(1 0 none / 0.15)","oklch(0.4831 0 none)","oklch(0.4423 0 none)","oklch(0.6136 0.1098 259.75)","oklch(0.4663 0.0723 249.81)"],
     "--a63-border-subtle": ["oklch(0.931 0 none)","oklch(0.3485 0 none)","oklch(0.8693 0.0124 259.35)","oklch(0.3647 0.0124 259.35)","oklch(0.922 0 none)","oklch(1 0 none / 0.1)","oklch(0.5797 0 none)","oklch(0.171 0 none)","oklch(0.7801 0.0638 256.38)","oklch(0.3526 0.0561 252.34)"],
     "--a63-category-amber-subtle": "oklch(0.7678 0.1646 71.75 / 0.14)",
@@ -60,31 +60,31 @@
     "--a63-space-unit": "4px",
     "--a63-surface-page": ["oklch(0.9821 0 none)","oklch(0.1776 0 none)","oklch(0.9712 0.0062 259.35)","oklch(0.1997 0.0103 259.35)","oklch(1 0 none)","oklch(0.1439 0 none)","oklch(0.8051 0 none)","oklch(0.285 0 none)","oklch(0.9823 0.0114 213.1)","oklch(0.1505 0.028 264.05)"],
     "--a63-text-secondary": ["oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.5551 0 none)","oklch(0.7101 0 none)","oklch(0.3007 0 none)","oklch(0.8989 0 none)","oklch(0.3023 0.1344 261.44)","oklch(0.8225 0.0974 242.54)"],
-    "--radius-md": "8px",
+    "--radius-md": ["8px","8px","8px","8px","8px","8px","0px","0px","0px","0px"],
     "--radius-pill": "9999px"
   },
   "base": "md/circle/-/-/rest",
   "cells": {
     "md/circle/-/-/rest": {
       "root": {
-        "property:border-radius": "50%",
+        "property:border-radius": ["50%","50%","50%","50%","50%","50%","0","0","0","0"],
         "property:height": "32px",
         "property:width": "32px",
-        "slot:radius": "50%",
+        "slot:radius": ["50%","50%","50%","50%","50%","50%","0","0","0","0"],
         "slot:size": "32px"
       },
       "edge": {
         "property:border-color": ["oklch(0.931 0 none)","oklch(0.3485 0 none)","oklch(0.8693 0.0124 259.35)","oklch(0.3647 0.0124 259.35)","oklch(0.922 0 none)","oklch(1 0 none / 0.1)","oklch(0.5797 0 none)","oklch(0.171 0 none)","oklch(0.7801 0.0638 256.38)","oklch(0.3526 0.0561 252.34)"],
-        "property:border-radius": "50%",
+        "property:border-radius": ["50%","50%","50%","50%","50%","50%","0","0","0","0"],
         "property:border-style": "solid",
         "property:border-width": "1px"
       },
       "image": {
-        "property:border-radius": "50%"
+        "property:border-radius": ["50%","50%","50%","50%","50%","50%","0","0","0","0"]
       },
       "fallback": {
         "property:background-color": ["oklch(0.9551 0 none)","oklch(0.252 0 none)","oklch(0.9567 0.0145 259.35)","oklch(0.254 0.0207 259.35)","oklch(0.97 0 none)","oklch(0.2685 0 none)","oklch(0.9067 0 none)","oklch(0.3485 0 none)","oklch(0.959 0.0251 218.18)","oklch(0.2326 0.0392 257.28)"],
-        "property:border-radius": "50%",
+        "property:border-radius": ["50%","50%","50%","50%","50%","50%","0","0","0","0"],
         "property:color": ["oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.5551 0 none)","oklch(0.7101 0 none)","oklch(0.3007 0 none)","oklch(0.8989 0 none)","oklch(0.3023 0.1344 261.44)","oklch(0.8225 0.0974 242.54)"],
         "property:font-size": "12.8px"
       },
@@ -94,7 +94,7 @@
       },
       "badge": {
         "property:background-color": ["oklch(0.5081 0.1951 259.18)","oklch(0.5081 0.1951 259.18)","oklch(0.5081 0.1951 259.18)","oklch(0.5081 0.1951 259.18)","oklch(0.5081 0.1951 259.18)","oklch(0.5081 0.1951 259.18)","oklch(0.5081 0.1951 259.18)","oklch(0.5081 0.1951 259.18)","oklch(0.3876 0.1723 261.44)","oklch(0.7821 0.1176 246.45)"],
-        "property:border-radius": "50%",
+        "property:border-radius": ["50%","50%","50%","50%","50%","50%","0","0","0","0"],
         "property:color": ["oklch(0.985 0.0117 259.18)","oklch(0.985 0.0117 259.18)","oklch(0.985 0.0117 259.18)","oklch(0.985 0.0117 259.18)","oklch(0.985 0.0117 259.18)","oklch(0.985 0.0117 259.18)","oklch(0.985 0.0117 259.18)","oklch(0.985 0.0117 259.18)","oklch(0.9823 0.0143 213.1)","oklch(0.1062 0.0736 264.05)"],
         "property:height": "10px",
         "property:width": "10px"
@@ -105,7 +105,7 @@
       },
       "group-count": {
         "property:background-color": ["oklch(0.9551 0 none)","oklch(0.252 0 none)","oklch(0.9567 0.0145 259.35)","oklch(0.254 0.0207 259.35)","oklch(0.97 0 none)","oklch(0.2685 0 none)","oklch(0.9067 0 none)","oklch(0.3485 0 none)","oklch(0.959 0.0251 218.18)","oklch(0.2326 0.0392 257.28)"],
-        "property:border-radius": "50%",
+        "property:border-radius": ["50%","50%","50%","50%","50%","50%","0","0","0","0"],
         "property:color": ["oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.5551 0 none)","oklch(0.7101 0 none)","oklch(0.3007 0 none)","oklch(0.8989 0 none)","oklch(0.3023 0.1344 261.44)","oklch(0.8225 0.0974 242.54)"],
         "property:font-size": "13px",
         "property:height": "32px",
@@ -194,20 +194,20 @@
     "lg/circle/-/-/fallback": {},
     "md/square/-/-/rest": {
       "root": {
-        "property:border-radius": "8px",
-        "slot:radius": "8px"
+        "property:border-radius": ["8px","8px","8px","8px","8px","8px","0px","0px","0px","0px"],
+        "slot:radius": ["8px","8px","8px","8px","8px","8px","0px","0px","0px","0px"]
       },
       "edge": {
-        "property:border-radius": "8px"
+        "property:border-radius": ["8px","8px","8px","8px","8px","8px","0px","0px","0px","0px"]
       },
       "image": {
-        "property:border-radius": "8px"
+        "property:border-radius": ["8px","8px","8px","8px","8px","8px","0px","0px","0px","0px"]
       },
       "fallback": {
-        "property:border-radius": "8px"
+        "property:border-radius": ["8px","8px","8px","8px","8px","8px","0px","0px","0px","0px"]
       },
       "badge": {
-        "property:border-radius": "8px"
+        "property:border-radius": ["8px","8px","8px","8px","8px","8px","0px","0px","0px","0px"]
       }
     },
     "md/circle/unseen/-/rest": {

@@ -315,7 +315,7 @@ export const PERSONALIZATION_AXES: Readonly<{
     brand: readonly ("auto" | "blue" | "green" | "orange" | "pink" | "rose" | "violet")[];
     surface: readonly ("gray" | "mauve" | "olive" | "sage" | "sand" | "slate")[];
     typeScale: readonly ("comfortable" | "compact" | "large" | "normal")[];
-    radius: readonly ("default" | "none" | "round" | "subtle")[];
+    radius: readonly ("default" | "none" | "round" | "subtle" | "theme")[];
     panel: readonly ("solid" | "translucent")[];
     font: readonly ("mono" | "pixel" | "sans" | "serif" | "theme")[];
     os: readonly ("macos" | "windows")[];
@@ -394,6 +394,9 @@ export interface PersonalizationState {
 
 // @public (undocumented)
 export const RADIUS_OPTIONS: readonly [{
+    readonly id: "theme";
+    readonly name: "Theme";
+}, {
     readonly id: "none";
     readonly name: "None";
 }, {
@@ -401,14 +404,14 @@ export const RADIUS_OPTIONS: readonly [{
     readonly name: "Subtle";
 }, {
     readonly id: "default";
-    readonly name: "Default";
+    readonly name: "Normal";
 }, {
     readonly id: "round";
     readonly name: "Round";
 }];
 
-// @public (undocumented)
-export type RadiusScale = 'none' | 'subtle' | 'default' | 'round';
+// @public
+export type RadiusScale = 'theme' | 'none' | 'subtle' | 'default' | 'round';
 
 // @public (undocumented)
 export function RangeTokenControl(input: RangeTokenControlProps): React_2.ReactElement;
@@ -535,7 +538,7 @@ export interface VisualChoiceControlProps<T extends string> {
     // (undocumented)
     className?: string;
     // (undocumented)
-    columns?: 3 | 4;
+    columns?: 3 | 4 | 5;
     hideLabels?: boolean;
     label: string;
     // (undocumented)

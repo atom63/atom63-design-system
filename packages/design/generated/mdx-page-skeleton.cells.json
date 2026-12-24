@@ -9,7 +9,7 @@
     "--a63-space-5": "20px",
     "--a63-space-6": "24px",
     "--a63-space-unit": "4px",
-    "--radius-lg": "10px"
+    "--radius-lg": ["10px","10px","10px","10px","10px","10px","0px","0px","0px","0px"]
   },
   "base": "rest",
   "cells": {
@@ -70,7 +70,7 @@
       },
       "figure": {
         "property:aspect-ratio": "1.7778",
-        "property:border-radius": "10px"
+        "property:border-radius": ["10px","10px","10px","10px","10px","10px","0px","0px","0px","0px"]
       },
       "heading": {
         "property:block-size": "28px",

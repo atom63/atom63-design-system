@@ -13,21 +13,6 @@
   "terminal/blue/dark"
  ],
  "tokens": {
-  "--a63-menu-item-radius": {
-   "source": "native-css",
-   "trees": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
-   ]
-  },
   "--a63-overlay-backdrop": {
    "source": "native-css",
    "trees": [

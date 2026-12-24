@@ -115,13 +115,19 @@
       }
     },
     {
-      "description": "outline: the subtle border.",
+      "description": "outline: the subtle border, with the line a theme draws beside it.",
       "when": {
         "variant": "outline"
       },
       "properties": {
         "border-color": {
           "var": "--a63-border-subtle"
+        },
+        "box-shadow": {
+          "var": "--a63-outline-shadow",
+          "fallback": {
+            "keyword": "none"
+          }
         }
       }
     },

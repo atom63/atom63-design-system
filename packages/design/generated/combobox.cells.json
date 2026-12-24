@@ -12,7 +12,7 @@
     "--a63-spacing-tight": "4px",
     "--a63-surface-control": ["oklch(0.9911 0 none)","oklch(0.1776 0 none)","oklch(0.9911 0 none)","oklch(0.1776 0 none)","oklch(1 0 none)","oklch(0.2045 0 none)","oklch(0.9911 0 none)","oklch(0.1776 0 none)","oklch(0.9911 0 none)","oklch(0.1776 0 none)"],
     "--input-height": null,
-    "--radius-sm": "6px",
+    "--radius-sm": ["6px","6px","6px","6px","6px","6px","0px","0px","0px","0px"],
     "--typography-base-line-height": "23px",
     "--typography-sm-line-height": "20px",
     "--typography-xs-line-height": "18px"
@@ -36,7 +36,7 @@
       },
       "chip-remove": {
         "property:background-color": "oklch(0 0 none / 0)",
-        "property:border-radius": "6px",
+        "property:border-radius": ["6px","6px","6px","6px","6px","6px","0px","0px","0px","0px"],
         "property:opacity": "0.64"
       }
     },

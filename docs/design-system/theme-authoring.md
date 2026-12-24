@@ -64,7 +64,9 @@ not exactly one default.
 3. Theme files assign values under `[data-a63-theme='…']` — including theme-private material.
 4. Recipes in `ui-react` consume contracts — no per-theme component branches.
 
-Radius, type scale, and font are **separate personalization axes**, not theme CSS hardcodes (retro/terminal stay user-configurable via radius).
+Radius, type scale, and font are **separate personalization axes**, not theme CSS hardcodes. A theme sets only where
+radius and font start: `--a63-radius-default` (0 in Retro and Terminal) and `--a63-font-face`. The user's choice wins
+over both.
 
 ## Value ownership
 

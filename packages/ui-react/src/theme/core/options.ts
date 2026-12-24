@@ -52,9 +52,10 @@ export const TYPE_SCALE_OPTIONS = [
 ] as const satisfies readonly PersonalizationOption<TypeScale>[]
 
 export const RADIUS_OPTIONS = [
+  { id: 'theme', name: 'Theme' },
   { id: 'none', name: 'None' },
   { id: 'subtle', name: 'Subtle' },
-  { id: 'default', name: 'Default' },
+  { id: 'default', name: 'Normal' },
   { id: 'round', name: 'Round' },
 ] as const satisfies readonly PersonalizationOption<RadiusScale>[]
 

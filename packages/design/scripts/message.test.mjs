@@ -36,9 +36,9 @@ test('direction sets the side and the fill of the bubble', () => {
     )
     // The far side of the bubble keeps its full rounding; only the sender's side joins or tails.
     for (const corner of ['start-end', 'end-end'])
-      assert.equal(incoming[`property:border-${corner}-radius`], radius, `incoming ${position}`)
+      assert.deepEqual(incoming[`property:border-${corner}-radius`], radius, `incoming ${position}`)
     for (const corner of ['start-start', 'end-start'])
-      assert.equal(outgoing[`property:border-${corner}-radius`], radius, `outgoing ${position}`)
+      assert.deepEqual(outgoing[`property:border-${corner}-radius`], radius, `outgoing ${position}`)
   }
 })
 
@@ -53,7 +53,7 @@ test('a run joins at the corners its messages share, and the last one carries th
       const bottom = bubble[`property:border-end-${side}-radius`]
       const above = position === 'middle' || position === 'last'
       const below = position === 'first' || position === 'middle'
-      assert.equal(top, above ? joined : radius, `${direction} ${position}, top corner`)
-      assert.equal(bottom, below ? joined : '0', `${direction} ${position}, bottom corner`)
+      assert.deepEqual(top, above ? joined : radius, `${direction} ${position}, top corner`)
+      assert.deepEqual(bottom, below ? joined : '0', `${direction} ${position}, bottom corner`)
     }
 })

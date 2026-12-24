@@ -1607,7 +1607,7 @@
       ],
       "$extensions": {
         "io.atom63.css": {
-          "selector": "[data-a63-form-factor='phone'],\n[data-a63-form-factor='phone'] [data-a63-radius]"
+          "selector": "[data-a63-form-factor='phone'],\n[data-a63-form-factor='phone'] :is([data-a63-radius], [data-a63-theme])"
         }
       }
     },

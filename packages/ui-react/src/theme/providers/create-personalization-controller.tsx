@@ -41,6 +41,27 @@ export interface CreatePersonalizationControllerOptions {
   resolveWallpaperSrc?: (wallpaper: string | null, isDark: boolean) => string | null | undefined
 }
 
+/**
+ * Written beside the stored state once the app's own default radius is `theme`.
+ * Without it, a stored `default` was only the first radius nobody picked, so it
+ * follows the theme; a `default` stored with it is the user's choice and stays.
+ * An app that still defaults to another radius reads and writes as before, so it
+ * can move to `theme` in any later release.
+ */
+const STORED_VERSION = 1
+
+const followsTheme = (defaultState: PersonalizationState) => defaultState.radius === 'theme'
+
+function followThemeRadius(stored: string, defaultState: PersonalizationState): unknown {
+  const saved = JSON.parse(stored) as (Partial<PersonalizationState> & { version?: number }) | null
+  return followsTheme(defaultState) &&
+    saved &&
+    saved.version === undefined &&
+    saved.radius === 'default'
+    ? { ...saved, radius: 'theme' }
+    : saved
+}
+
 function readStoredState(
   storageKey: string,
   defaultState: PersonalizationState
@@ -53,7 +74,7 @@ function readStoredState(
     if (!stored) {
       return defaultState
     }
-    return parsePersonalization(stored, defaultState)
+    return parsePersonalization(followThemeRadius(stored, defaultState), defaultState)
   } catch {
     return defaultState
   }
@@ -73,7 +94,10 @@ export function createPersonalizationController({
     // Persist + apply attributes on every change.
     useEffect(() => {
       try {
-        window.localStorage.setItem(storageKey, JSON.stringify(state))
+        window.localStorage.setItem(
+          storageKey,
+          JSON.stringify(followsTheme(defaultState) ? { ...state, version: STORED_VERSION } : state)
+        )
       } catch {
         // ignore persistence failures
       }

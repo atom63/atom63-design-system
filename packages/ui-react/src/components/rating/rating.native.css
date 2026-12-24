@@ -48,7 +48,7 @@
   inset-inline-start: 0;
   overflow: hidden;
   color: var(--rating-on);
-  --rating-glyph-fill: currentColor;
+  --rating-glyph-fill: var(--rating-on-fill);
 }
 .a63-Rating-icon--filled > :where(svg) {
   width: var(--rating-size);
@@ -90,6 +90,7 @@
 @media (forced-colors: active) {
   .a63-Rating {
     --rating-on: Highlight;
+    --rating-on-fill: currentColor;
     --rating-off: CanvasText;
   }
 }

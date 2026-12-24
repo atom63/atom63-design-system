@@ -238,7 +238,8 @@
       var(--retro-bevel-outer-dark) var(--retro-bevel-outer-light);
     --a63-widget-background-color: var(--a63-surface-overlay);
     --a63-frame-border-width: 0px;
-    --a63-menu-item-margin-inline: -0.125rem;
+    /* Never past the popup’s padding, so a square menu, which has none, keeps its rows inside. */
+    --a63-menu-item-margin-inline: calc(-1 * min(0.125rem, var(--a63-menu-popup-padding)));
     --a63-menu-item-edge-inset: 0.125rem;
     /* The solid row is mark enough for the keyboard too. */
     --a63-menu-focus-ring-width: 0px;
@@ -268,6 +269,15 @@
       'Segoe UI Emoji';
     /* The dashed outline of a blank area is a line, not a bevel, so it stays. */
     --a63-empty-border-width: 1px;
+    /* Windows 95 had no round corners. The scale the theme starts from; the radius axis wins over it. */
+    --a63-radius-default: 0;
+    /* A box that groups is etched, as a group box was: a grey line and the white one inside and beside it. */
+    --a63-outline-shadow:
+      1px 1px 0 0 var(--retro-bevel-outer-light), inset 1px 1px 0 0 var(--retro-bevel-outer-light);
+    /* A yellow star with a black outline, as Windows drew its icons. */
+    --a63-rating-on-color: var(--retro-bevel-dark);
+    --a63-rating-on-background: oklch(0.905 0.182 98.111) /* --color-yellow-300 */;
+    --a63-avatar-radius-default: 0;
     /* A push button: white and black outside, pale grey and mid grey inside, a pixel each. */
     --retro-bevel-raised:
       inset 1px 1px 0 var(--retro-bevel-light), inset -1px -1px 0 var(--retro-bevel-dark),
@@ -1040,6 +1050,8 @@
     --a63-menu-selected-indicator: var(--a63-text-primary);
     --a63-menu-separator: var(--retro-bevel-shade);
     --a63-menu-separator-shadow: 0 1px 0 0 var(--retro-bevel-outer-light);
+    --a63-outline-shadow:
+      1px 1px 0 0 var(--retro-bevel-outer-light), inset 1px 1px 0 0 var(--retro-bevel-outer-light);
     --a63-overlay-drag-shadow: var(--a63-overlay-shadow);
     --a63-overlay-shadow: var(--retro-bevel-window);
     --a63-progress-fill-gloss: repeating-linear-gradient(
@@ -1052,6 +1064,7 @@
     --a63-progress-track-background: var(--a63-surface-panel);
     --a63-progress-track-shadow:
       -1px -1px 0 0 var(--retro-bevel-outer-shade), 0 0 0 1px var(--retro-bevel-outer-light);
+    --a63-rating-on-color: var(--retro-bevel-dark);
     --a63-scrollbar-thumb-background: var(--a63-surface-panel);
     --a63-scrollbar-thumb-shadow: var(--retro-bevel-raised);
     --a63-scrollbar-track-background: var(--a63-surface-muted);
@@ -1350,5 +1363,50 @@
     --a63-action-control-round-radius: var(--a63-control-radius);
     /* Again on a nested radius scope, so it follows the radius chosen there. */
     --a63-segment-pill-radius: var(--a63-control-radius);
+    /* Again on a nested radius scope, whose menus may be square. */
+    --a63-menu-item-margin-inline: calc(-1 * min(0.125rem, var(--a63-menu-popup-padding)));
+  }
+
+  /* source: packages/design/tokens/themes/retro/theme.resolver.json#/sets/05-data-a63-theme-retro-density-scope */
+  [data-a63-theme='retro']
+    [data-a63-density]:not(
+      [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']),
+      [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) *
+    ),
+  [data-a63-theme='retro']
+    [data-a63-theme]:not([data-a63-theme='retro'])
+    [data-a63-theme='retro']
+    [data-a63-density]:not(
+      [data-a63-theme='retro']
+        [data-a63-theme]:not([data-a63-theme='retro'])
+        [data-a63-theme='retro']
+        [data-a63-theme]:not([data-a63-theme='retro']),
+      [data-a63-theme='retro']
+        [data-a63-theme]:not([data-a63-theme='retro'])
+        [data-a63-theme='retro']
+        [data-a63-theme]:not([data-a63-theme='retro'])
+        *
+    ),
+  [data-a63-theme='retro']
+    [data-density]:not(
+      [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']),
+      [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) *
+    ),
+  [data-a63-theme='retro']
+    [data-a63-theme]:not([data-a63-theme='retro'])
+    [data-a63-theme='retro']
+    [data-density]:not(
+      [data-a63-theme='retro']
+        [data-a63-theme]:not([data-a63-theme='retro'])
+        [data-a63-theme='retro']
+        [data-a63-theme]:not([data-a63-theme='retro']),
+      [data-a63-theme='retro']
+        [data-a63-theme]:not([data-a63-theme='retro'])
+        [data-a63-theme='retro']
+        [data-a63-theme]:not([data-a63-theme='retro'])
+        *
+    ) {
+    /* Again on a nested density scope, which changes the popup’s padding. */
+    --a63-menu-item-margin-inline: calc(-1 * min(0.125rem, var(--a63-menu-popup-padding)));
   }
 }

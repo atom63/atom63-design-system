@@ -13,7 +13,7 @@
     "--a63-surface-panel": ["oklch(0.9911 0 none)","oklch(0.2134 0 none)","oklch(0.9762 0.0083 259.35)","oklch(0.2378 0.0124 259.35)","oklch(1 0 none)","oklch(0.2045 0 none)","oklch(0.8051 0 none)","oklch(0.285 0 none)","oklch(0.9871 0.0064 213.1)","oklch(0.1821 0.0322 260.89)"],
     "--a63-surface-sidebar": ["oklch(0.9551 0 none)","oklch(0.1776 0 none)","oklch(0.9567 0.0145 259.35)","oklch(0.1997 0.0103 259.35)","oklch(0.97 0 none)","oklch(0.1439 0 none)","oklch(0.8051 0 none)","oklch(0.285 0 none)","oklch(0.9823 0.0114 213.1)","oklch(0.1505 0.028 264.05)"],
     "--a63-text-primary": ["oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.1461 0 none)","oklch(0.9847 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2016 0.0896 261.44)","oklch(0.9308 0.0424 229.08)"],
-    "--radius-xl": "14px",
+    "--radius-xl": ["14px","14px","14px","14px","14px","14px","0px","0px","0px","0px"],
     "--typography-base-font-size": "15px",
     "--typography-base-line-height": "23px"
   },
@@ -31,19 +31,19 @@
       },
       "rail": {
         "property:background-color": ["oklch(0.9911 0 none)","oklch(0.2134 0 none)","oklch(0.9762 0.0083 259.35)","oklch(0.2378 0.0124 259.35)","oklch(1 0 none)","oklch(0.2045 0 none)","oklch(0.8051 0 none)","oklch(0.285 0 none)","oklch(0.9871 0.0064 213.1)","oklch(0.1821 0.0322 260.89)"],
-        "property:border-radius": "14px",
+        "property:border-radius": ["14px","14px","14px","14px","14px","14px","0px","0px","0px","0px"],
         "property:inline-size": "64px",
         "property:padding": "8px"
       },
       "panel": {
         "property:background-color": ["oklch(0.9911 0 none)","oklch(0.2134 0 none)","oklch(0.9762 0.0083 259.35)","oklch(0.2378 0.0124 259.35)","oklch(1 0 none)","oklch(0.2045 0 none)","oklch(0.8051 0 none)","oklch(0.285 0 none)","oklch(0.9871 0.0064 213.1)","oklch(0.1821 0.0322 260.89)"],
-        "property:border-radius": "14px",
+        "property:border-radius": ["14px","14px","14px","14px","14px","14px","0px","0px","0px","0px"],
         "property:inline-size": "288px",
         "property:padding": "8px"
       },
       "aside": {
         "property:background-color": ["oklch(0.9911 0 none)","oklch(0.2134 0 none)","oklch(0.9762 0.0083 259.35)","oklch(0.2378 0.0124 259.35)","oklch(1 0 none)","oklch(0.2045 0 none)","oklch(0.8051 0 none)","oklch(0.285 0 none)","oklch(0.9871 0.0064 213.1)","oklch(0.1821 0.0322 260.89)"],
-        "property:border-radius": "14px",
+        "property:border-radius": ["14px","14px","14px","14px","14px","14px","0px","0px","0px","0px"],
         "property:inline-size": "352px",
         "property:padding": "8px"
       },
@@ -64,7 +64,7 @@
       },
       "main": {
         "property:background-color": ["oklch(0.9911 0 none)","oklch(0.2134 0 none)","oklch(0.9762 0.0083 259.35)","oklch(0.2378 0.0124 259.35)","oklch(1 0 none)","oklch(0.2045 0 none)","oklch(0.8051 0 none)","oklch(0.285 0 none)","oklch(0.9871 0.0064 213.1)","oklch(0.1821 0.0322 260.89)"],
-        "property:border-radius": "14px"
+        "property:border-radius": ["14px","14px","14px","14px","14px","14px","0px","0px","0px","0px"]
       }
     },
     "window/inset/visible/hover": {},

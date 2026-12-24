@@ -98,6 +98,7 @@
   color: var(--a63-text-primary);
   font-size: var(--typography-base-font-size);
   line-height: var(--typography-base-line-height);
+  box-shadow: var(--a63-outline-shadow, none);
 }
 
 /* The icon and the title sit an item step apart. */

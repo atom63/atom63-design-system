@@ -47,7 +47,7 @@ describe('personalization option catalogs', () => {
       'sand',
     ])
     expect(TYPE_SCALE_OPTIONS.map(o => o.id)).toEqual(['compact', 'normal', 'comfortable', 'large'])
-    expect(RADIUS_OPTIONS.map(o => o.id)).toEqual(['none', 'subtle', 'default', 'round'])
+    expect(RADIUS_OPTIONS.map(o => o.id)).toEqual(['theme', 'none', 'subtle', 'default', 'round'])
     expect(FONT_OPTIONS.map(o => o.id)).toEqual(['theme', 'sans', 'serif', 'mono', 'pixel'])
     expect(OS_OPTIONS.map(o => o.id)).toEqual(['macos', 'windows'])
     expect(ICON_THEME_OPTIONS.map(o => o.id)).toEqual(['realistic', 'color', 'neutral', 'primary'])

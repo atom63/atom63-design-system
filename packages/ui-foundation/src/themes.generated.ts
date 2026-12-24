@@ -161,12 +161,12 @@ export const themeRegistry = [
       {
         lever: 'depth',
         note: 'Raised can be pressed, sunken can be filled in, windows are raised from the outside. Nothing casts a soft or offset shadow.',
-        tokens: 44,
+        tokens: 45,
       },
       {
         lever: 'paint',
         note: 'One grey face per mode for the page, panes and controls, white fields, black checks, solid brand menu rows and yellow tooltips.',
-        tokens: 120,
+        tokens: 122,
       },
       {
         lever: 'material',
@@ -175,8 +175,8 @@ export const themeRegistry = [
       },
       {
         lever: 'corner',
-        note: 'Follows the radius axis, pills and round buttons included: square at none.',
-        tokens: 10,
+        note: 'Square by default, pills and round buttons included; a corner the user picks on the radius axis wins.',
+        tokens: 12,
       },
       {
         lever: 'focus',
@@ -231,8 +231,8 @@ export const themeRegistry = [
       },
       {
         lever: 'corner',
-        note: 'Follows the radius axis, pills and round buttons included: square at none.',
-        tokens: 10,
+        note: 'Square by default, pills and round buttons included; a corner the user picks on the radius axis wins.',
+        tokens: 12,
       },
     ],
   },

@@ -14,7 +14,7 @@
     "--a63-text-secondary": ["oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.5551 0 none)","oklch(0.7101 0 none)","oklch(0.3007 0 none)","oklch(0.8989 0 none)","oklch(0.3023 0.1344 261.44)","oklch(0.8225 0.0974 242.54)"],
     "--font-family-serif": "Brawler, ui-serif, Georgia, Cambria, \"Times New Roman\", Times, serif",
     "--font-weight-medium": "500",
-    "--radius-sm": "6px",
+    "--radius-sm": ["6px","6px","6px","6px","6px","6px","0px","0px","0px","0px"],
     "--typography-sm-font-size": "13px",
     "--typography-sm-line-height": "20px",
     "--typography-xs-font-size": "12px",
@@ -31,7 +31,7 @@
       },
       "plate": {
         "property:background-color": ["oklch(0.94 0 none / 0.4)","oklch(0.32 0 none / 0.4)","oklch(0.94 0 none / 0.4)","oklch(0.32 0 none / 0.4)","oklch(0.94 0 none / 0.4)","oklch(0.32 0 none / 0.4)","oklch(0.9067 0 none / 0.5)","oklch(0.32 0 none / 0.4)","oklch(0.94 0 none / 0.4)","oklch(0.32 0 none / 0.4)"],
-        "property:border-radius": "6px",
+        "property:border-radius": ["6px","6px","6px","6px","6px","6px","0px","0px","0px","0px"],
         "property:inset-inline": "-12px",
         "property:opacity": "0",
         "property:scale": "0.7"

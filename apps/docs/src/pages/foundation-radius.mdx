@@ -47,7 +47,7 @@ The Tailwind utility `rounded-full` is a true circle: it draws `--radius-pill` (
 
 ### Proportional over fixed
 
-Most systems define radius as a flat list: `4px, 6px, 8px, 12px, 16px`. That works until a user wants sharper or rounder corners. The `data-a63-radius` axis changes one multiplier: `none` → `0`, `subtle` → `0.5`, `default` → `1`, and `round` → `1.5`. Buttons, cards, inputs, and dialogs then adjust together. Themes do not own this axis.
+Most systems define radius as a flat list: `4px, 6px, 8px, 12px, 16px`. That works until a user wants sharper or rounder corners. The `data-a63-radius` axis changes one multiplier: `none` → `0`, `subtle` → `0.5`, `default` → `1`, and `round` → `1.5`. Buttons, cards, inputs, and dialogs then adjust together. `theme`, the default, takes the scale the theme starts from: Retro and Terminal set `--a63-radius-default` to `0` and are square, Modern and Aqua leave it at `1`. A scale the user picks wins over the theme.
 
 The tradeoff is that you can't make one radius level larger without affecting the ratio. But in practice, I haven't needed that — if everything scales together, it stays visually coherent.
 

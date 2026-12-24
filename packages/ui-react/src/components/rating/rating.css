@@ -53,7 +53,7 @@
   inset-inline-start: 0;
   overflow: hidden;
   color: var(--rating-on);
-  --rating-glyph-fill: currentColor;
+  --rating-glyph-fill: var(--rating-on-fill);
 }
 .a63-Rating-icon--filled > :where(svg) {
   width: var(--rating-size);
@@ -76,11 +76,12 @@
 
 /* ── Recipe: packages/design/components/rating/recipe.json ── */
 
-/* The row: stars a hair apart, quiet in the input border colour; an on star is the warning status colour, at the medium size. */
+/* The row: stars a hair apart, quiet in the input border colour; an on star is the warning status colour, or the outline and fill a theme sets, at the medium size. */
 .a63-Rating {
   --rating-size: 1.25rem;
-  --rating-on: var(--a63-status-warning);
+  --rating-on: var(--a63-rating-on-color, var(--a63-status-warning));
   --rating-off: var(--a63-border-input);
+  --rating-on-fill: var(--a63-rating-on-background, currentColor);
   gap: var(--a63-space-0_5);
   color: var(--rating-off);
 }
@@ -112,14 +113,14 @@
 
 /* A star up to the score is on: filled, in the on colour. */
 .a63-Rating .a63-Rating-item[data-on] {
-  --rating-glyph-fill: currentColor;
+  --rating-glyph-fill: var(--rating-on-fill);
   color: var(--rating-on);
 }
 
 /* Hovering previews a score: every star turns on (the ones after the hovered star go quiet again in the structure). */
 @media (hover: hover) {
   .a63-Rating:not([data-read-only], [data-disabled]):has(.a63-Rating-item:hover) .a63-Rating-item {
-    --rating-glyph-fill: currentColor;
+    --rating-glyph-fill: var(--rating-on-fill);
     color: var(--rating-on);
   }
 }
@@ -156,6 +157,7 @@
 @media (forced-colors: active) {
   .a63-Rating {
     --rating-on: Highlight;
+    --rating-on-fill: currentColor;
     --rating-off: CanvasText;
   }
 }

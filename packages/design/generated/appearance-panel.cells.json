@@ -13,10 +13,11 @@
     "--a63-control-font-family": ["Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","\"Lucida Grande\", Go, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","\"Lucida Grande\", Go, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Tahoma, Verdana, Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Tahoma, Verdana, Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","\"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans Mono CJK SC\", \"WenQuanYi Zen Hei Mono\", monospace","\"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans Mono CJK SC\", \"WenQuanYi Zen Hei Mono\", monospace"],
     "--a63-control-gloss": ["none","none","radial-gradient(76% 58% at 50% -2%, oklch(1 0 none / 0.46) 0%, oklch(1 0 none / 0.12) 46%, oklch(0 0 none / 0) 72%)","radial-gradient(76% 58% at 50% -2%, oklch(1 0 none / 0.46) 0%, oklch(1 0 none / 0.12) 46%, oklch(0 0 none / 0) 72%)","none","none","none","none","none","none"],
     "--a63-control-highlight": "none",
-    "--a63-control-radius": ["10px","10px","8px","8px","10px","10px","6px","6px","6px","6px"],
+    "--a63-control-radius": ["10px","10px","8px","8px","10px","10px","0px","0px","0px","0px"],
     "--a63-control-shadow": ["0px 0px 0px 0px oklch(0 0 none / 0)","0px 0px 0px 0px oklch(0 0 none / 0)","inset 0px 1px 0px 0px oklch(1 0 none / 0.85), inset 0px -1px 1px 0px oklch(0 0 none / 0.1), 0px 1px 2px 0px oklch(0 0 none / 0.18)","inset 0px 1px 0px 0px oklch(1 0 none / 0.18), inset 0px -1px 1px 0px oklch(0 0 none / 0.2), 0px 1px 2px 0px oklch(0 0 none / 0.4)","0px 0px 0px 0px oklch(0 0 none / 0)","0px 0px 0px 0px oklch(0 0 none / 0)","inset 1px 1px 0px 0px oklch(1 0 none), inset -1px -1px 0px 0px oklch(0.2435 0 none), inset 2px 2px 0px 0px oklch(1 0 none / 0.5), inset -2px -2px 0px 0px oklch(0 0 none / 0.33)","inset 1px 1px 0px 0px oklch(1 0 none / 0.38), inset -1px -1px 0px 0px oklch(0 0 none), inset 2px 2px 0px 0px oklch(1 0 none / 0.12), inset -2px -2px 0px 0px oklch(0 0 none / 0.36)","0px 0px 0px 0px oklch(0 0 none / 0)","0px 0px 8px 0px oklch(0.7821 0.1176 246.45 / 0.45)"],
     "--a63-control-text-shadow": ["none","none","none","none","none","none","none","none","0px 0px 0px 0px oklch(0 0 none / 0)","0px 0px 4px 0px oklch(0.7821 0.1176 246.45 / 0.45)"],
     "--a63-font-app": ["Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","\"Lucida Grande\", Go, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","\"Lucida Grande\", Go, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Tahoma, Verdana, Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Tahoma, Verdana, Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","\"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans Mono CJK SC\", \"WenQuanYi Zen Hei Mono\", monospace","\"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans Mono CJK SC\", \"WenQuanYi Zen Hei Mono\", monospace"],
+    "--a63-radius-default": [null,null,null,null,null,null,"0","0","0","0"],
     "--a63-space-0_5": "2px",
     "--a63-spacing-group": "16px",
     "--a63-spacing-item": "8px",
@@ -40,9 +41,9 @@
     "--typography-xs-font-size": "12px",
     "--typography-xs-line-height": "18px"
   },
-  "base": "theme/normal/default/rest",
+  "base": "theme/normal/theme/rest",
   "cells": {
-    "theme/normal/default/rest": {
+    "theme/normal/theme/rest": {
       "sections": {
         "property:gap": "16px"
       },
@@ -115,7 +116,7 @@
         "property:border-inline-end-color": "currentColor",
         "property:border-inline-end-style": "solid",
         "property:border-inline-end-width": "2px",
-        "property:border-start-end-radius": "9px",
+        "property:border-start-end-radius": ["9px","9px","9px","9px","9px","9px","0px","0px","0px","0px"],
         "property:height": "20px",
         "property:width": "20px"
       },
@@ -128,44 +129,44 @@
         "slot:foreground": "oklch(0.985 0.0117 259.18)",
         "slot:gloss": ["none","none","radial-gradient(76% 58% at 50% -2%, oklch(1 0 none / 0.46) 0%, oklch(1 0 none / 0.12) 46%, oklch(0 0 none / 0) 72%)","radial-gradient(76% 58% at 50% -2%, oklch(1 0 none / 0.46) 0%, oklch(1 0 none / 0.12) 46%, oklch(0 0 none / 0) 72%)","none","none","none","none","none","none"],
         "slot:highlight": ["none","none","linear-gradient(to bottom, oklch(1 0 none / 0.82) 0%, oklch(1 0 none / 0.3) 55%, oklch(0 0 none / 0) 100%)","linear-gradient(to bottom, oklch(1 0 none / 0.82) 0%, oklch(1 0 none / 0.3) 55%, oklch(0 0 none / 0) 100%)","none","none","none","none","none","none"],
-        "slot:radius": ["8px","8px","6.4px","6.4px","8px","8px","4.8px","4.8px","4.8px","4.8px"],
+        "slot:radius": ["8px","8px","6.4px","6.4px","8px","8px","0px","0px","0px","0px"],
         "slot:shadow": ["0px 0px 0px 0px oklch(0 0 none / 0)","0px 0px 0px 0px oklch(0 0 none / 0)","inset 0px 1px 0px 0px oklch(1 0 none / 0.85), inset 0px -1px 1px 0px oklch(0 0 none / 0.1), 0px 1px 2px 0px oklch(0 0 none / 0.18)","inset 0px 1px 0px 0px oklch(1 0 none / 0.18), inset 0px -1px 1px 0px oklch(0 0 none / 0.2), 0px 1px 2px 0px oklch(0 0 none / 0.4)","0px 0px 0px 0px oklch(0 0 none / 0)","0px 0px 0px 0px oklch(0 0 none / 0)","inset 1px 1px 0px 0px oklch(1 0 none), inset -1px -1px 0px 0px oklch(0.2435 0 none), inset 2px 2px 0px 0px oklch(1 0 none / 0.5), inset -2px -2px 0px 0px oklch(0 0 none / 0.33)","inset 1px 1px 0px 0px oklch(1 0 none / 0.38), inset -1px -1px 0px 0px oklch(0 0 none), inset 2px 2px 0px 0px oklch(1 0 none / 0.12), inset -2px -2px 0px 0px oklch(0 0 none / 0.36)","0px 0px 0px 0px oklch(0 0 none / 0)","0px 0px 8px 0px oklch(0.7821 0.1176 246.45 / 0.45)"],
         "slot:state-hover-background": "oklch(0.3876 0.1723 261.44)",
         "slot:text-shadow": ["none","none","none","none","none","none","none","none","0px 0px 0px 0px oklch(0 0 none / 0)","0px 0px 4px 0px oklch(0.7821 0.1176 246.45 / 0.45)"],
         "slot:tint-drop": ["0px 0px 0px 0px oklch(0 0 none / 0)","0px 0px 0px 0px oklch(0 0 none / 0)","inset 0px -6px 9px -3px oklch(0.5081 0.1951 259.18 / 0.4), 0px 2px 12px -3px oklch(0.5081 0.1951 259.18 / 0.4)","inset 0px -6px 9px -3px oklch(0.5081 0.1951 259.18 / 0.4), 0px 2px 12px -3px oklch(0.5081 0.1951 259.18 / 0.4)","0px 0px 0px 0px oklch(0 0 none / 0)","0px 0px 0px 0px oklch(0 0 none / 0)","0px 0px 0px 0px oklch(0 0 none / 0)","0px 0px 0px 0px oklch(0 0 none / 0)","0px 0px 0px 0px oklch(0 0 none / 0)","0px 0px 0px 0px oklch(0 0 none / 0)"]
       }
     },
-    "sans/normal/default/rest": {
+    "sans/normal/theme/rest": {
       "font-preview": {
         "property:font-family": "Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\""
       }
     },
-    "serif/normal/default/rest": {
+    "serif/normal/theme/rest": {
       "font-preview": {
         "property:font-family": "Brawler, ui-serif, Georgia, Cambria, \"Times New Roman\", Times, serif"
       }
     },
-    "mono/normal/default/rest": {
+    "mono/normal/theme/rest": {
       "font-preview": {
         "property:font-family": "\"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans Mono CJK SC\", \"WenQuanYi Zen Hei Mono\", monospace"
       }
     },
-    "pixel/normal/default/rest": {
+    "pixel/normal/theme/rest": {
       "font-preview": {
         "property:font-family": "Doto, \"Geist Mono\", ui-monospace, monospace"
       }
     },
-    "theme/compact/default/rest": {
+    "theme/compact/theme/rest": {
       "type-glyph": {
         "property:font-size": "13px"
       }
     },
-    "theme/comfortable/default/rest": {
+    "theme/comfortable/theme/rest": {
       "type-glyph": {
         "property:font-size": "16px"
       }
     },
-    "theme/large/default/rest": {
+    "theme/large/theme/rest": {
       "type-glyph": {
         "property:font-size": "18px"
       }
@@ -178,6 +179,11 @@
     "theme/normal/subtle/rest": {
       "corner": {
         "property:border-start-end-radius": "4px"
+      }
+    },
+    "theme/normal/default/rest": {
+      "corner": {
+        "property:border-start-end-radius": "9px"
       }
     },
     "theme/normal/round/rest": {

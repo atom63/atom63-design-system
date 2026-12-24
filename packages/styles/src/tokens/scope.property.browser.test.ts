@@ -28,7 +28,7 @@ const AXES = {
   'data-a63-mode': ['light', 'dark'],
   'data-a63-brand': ['auto', 'blue', 'orange', 'green', 'pink', 'violet', 'rose'],
   'data-a63-surface': ['gray', 'mauve', 'slate', 'sage', 'olive', 'sand'],
-  'data-a63-radius': ['none', 'subtle', 'default', 'round'],
+  'data-a63-radius': ['theme', 'none', 'subtle', 'default', 'round'],
   'data-a63-type-scale': ['compact', 'normal', 'comfortable', 'large'],
   'data-a63-density': ['compact', 'comfortable'],
   'data-a63-design-language': ['web', 'ios'],

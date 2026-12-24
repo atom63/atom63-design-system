@@ -17,7 +17,7 @@
     "--a63-control-height-sm": "28px",
     "--a63-control-padding-inline-lg": "10px",
     "--a63-control-padding-inline-sm": "10px",
-    "--a63-control-radius": ["10px","10px","8px","8px","10px","10px","6px","6px","6px","6px"],
+    "--a63-control-radius": ["10px","10px","8px","8px","10px","10px","0px","0px","0px","0px"],
     "--a63-control-well-background": ["oklch(0.9551 0 none)","oklch(0.252 0 none)","oklch(0.9567 0.0145 259.35)","oklch(0.254 0.0207 259.35)","oklch(0.97 0 none)","oklch(0.2685 0 none)","oklch(0.9067 0 none)","oklch(0.3485 0 none)","oklch(0.959 0.0251 218.18)","oklch(0.2326 0.0392 257.28)"],
     "--a63-editable-font-size-min": "0px",
     "--a63-field-background": [null,null,null,null,"oklch(1 0 none)","oklch(1 0 none / 0.045)","oklch(0.9911 0 none)","oklch(0.2134 0 none)","oklch(0.9871 0.0064 213.1)","oklch(0.1505 0.028 264.05)"],
@@ -49,7 +49,7 @@
         "property:border-block-start-color": ["oklch(0.61 0 none)","oklch(0.5561 0 none)","oklch(0.61 0 none)","oklch(0.5561 0 none)","oklch(0.922 0 none)","oklch(1 0 none / 0.15)","oklch(0.5032 0 none)","oklch(0.6764 0 none)","oklch(0.3178 0.1413 261.44)","oklch(0.6052 0.0922 247.92)"],
         "property:border-inline-end-color": ["oklch(0.61 0 none)","oklch(0.5561 0 none)","oklch(0.61 0 none)","oklch(0.5561 0 none)","oklch(0.922 0 none)","oklch(1 0 none / 0.15)","oklch(0.5032 0 none)","oklch(0.6764 0 none)","oklch(0.3178 0.1413 261.44)","oklch(0.6052 0.0922 247.92)"],
         "property:border-inline-start-color": ["oklch(0.61 0 none)","oklch(0.5561 0 none)","oklch(0.61 0 none)","oklch(0.5561 0 none)","oklch(0.922 0 none)","oklch(1 0 none / 0.15)","oklch(0.5032 0 none)","oklch(0.6764 0 none)","oklch(0.3178 0.1413 261.44)","oklch(0.6052 0.0922 247.92)"],
-        "property:border-radius": ["10px","10px","4px","4px","10px","10px","6px","6px","6px","6px"],
+        "property:border-radius": ["10px","10px","4px","4px","10px","10px","0px","0px","0px","0px"],
         "property:border-style": "solid",
         "property:box-shadow": ["inset 0px 1px 2px 0px oklch(0 0 none / 0.06)","inset 0px 1px 2px 0px oklch(0 0 none / 0.06)","inset 0px 2px 3px 0px oklch(0 0 none / 0.16), inset 0px 1px 0px 0px oklch(0 0 none / 0.1), inset 0px -1px 0px 0px oklch(1 0 none / 0.6)","inset 0px 2px 3px 0px oklch(0 0 none / 0.4), inset 0px 1px 0px 0px oklch(0 0 none / 0.3), inset 0px -1px 0px 0px oklch(1 0 none / 0.1)","0px 0px 0px 0px oklch(0 0 none / 0)","0px 0px 0px 0px oklch(0 0 none / 0)","inset 1px 1px 0px 0px oklch(0.5394 0 none), inset -1px -1px 0px 0px oklch(1 0 none), inset 2px 2px 0px 0px oklch(0.2435 0 none), inset -2px -2px 0px 0px oklch(1 0 none / 0.5)","inset 1px 1px 0px 0px oklch(0.1824 0 none), inset -1px -1px 0px 0px oklch(1 0 none / 0.38), inset 2px 2px 0px 0px oklch(0 0 none), inset -2px -2px 0px 0px oklch(1 0 none / 0.12)","0px 0px 0px 0px oklch(0 0 none / 0)","0px 0px 0px 0px oklch(0 0 none / 0)"],
         "property:color": ["oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.1461 0 none)","oklch(0.9847 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2016 0.0896 261.44)","oklch(0.9308 0.0424 229.08)"],
@@ -66,7 +66,7 @@
         "slot:min-height": "46px",
         "slot:padding-block": "8px",
         "slot:padding-inline": "10px",
-        "slot:radius": ["10px","10px","4px","4px","10px","10px","6px","6px","6px","6px"],
+        "slot:radius": ["10px","10px","4px","4px","10px","10px","0px","0px","0px","0px"],
         "slot:shadow": ["inset 0px 1px 2px 0px oklch(0 0 none / 0.06)","inset 0px 1px 2px 0px oklch(0 0 none / 0.06)","inset 0px 2px 3px 0px oklch(0 0 none / 0.16), inset 0px 1px 0px 0px oklch(0 0 none / 0.1), inset 0px -1px 0px 0px oklch(1 0 none / 0.6)","inset 0px 2px 3px 0px oklch(0 0 none / 0.4), inset 0px 1px 0px 0px oklch(0 0 none / 0.3), inset 0px -1px 0px 0px oklch(1 0 none / 0.1)","0px 0px 0px 0px oklch(0 0 none / 0)","0px 0px 0px 0px oklch(0 0 none / 0)","inset 1px 1px 0px 0px oklch(0.5394 0 none), inset -1px -1px 0px 0px oklch(1 0 none), inset 2px 2px 0px 0px oklch(0.2435 0 none), inset -2px -2px 0px 0px oklch(1 0 none / 0.5)","inset 1px 1px 0px 0px oklch(0.1824 0 none), inset -1px -1px 0px 0px oklch(1 0 none / 0.38), inset 2px 2px 0px 0px oklch(0 0 none), inset -2px -2px 0px 0px oklch(1 0 none / 0.12)","0px 0px 0px 0px oklch(0 0 none / 0)","0px 0px 0px 0px oklch(0 0 none / 0)"]
       }
     },

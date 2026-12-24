@@ -166,6 +166,12 @@ export function resolveRef(sources, section, ref) {
 
 const isRef = value => value !== null && typeof value === 'object' && typeof value.$ref === 'string'
 
+/** The list names a default's axis can have: `Size` → sizes, `Density` → densities, `Radius` → radii. */
+const pluralsOf = axis =>
+  [`${axis}s`, axis.replace(/y$/, 'ies'), axis.replace(/us$/, 'i')].map(name =>
+    name.replace(/^./, l => l.toLowerCase())
+  )
+
 /** The contract fields of a section, each with the list it refers to or its type. */
 export function contractFields(sources, section) {
   const refs = Object.entries(section.contract ?? {})
@@ -177,10 +183,7 @@ export function contractFields(sources, section) {
     if (field === 'accessibility') return { field, value, accessibility: true }
     const axis = /^default([A-Z]\w*)$/.exec(field)?.[1]
     if (axis) {
-      const plural = [`${axis}s`, axis.replace(/y$/, 'ies')].map(name =>
-        name.replace(/^./, l => l.toLowerCase())
-      )
-      const named = plural
+      const named = pluralsOf(axis)
         .map(name => byField.get(name) ?? (section.lists[name] && listInfo(section, name)))
         .find(Boolean)
       const holding = refs.filter(([, info]) => listValues(info)?.includes(value))
@@ -228,8 +231,9 @@ export function resolvedComponent(sources, source) {
   for (const item of fields) {
     const axis = /^default([A-Z]\w*)$/.exec(item.field)?.[1]
     if (!axis || item.accessibility) continue
-    const name = `${axis.replace(/^./, letter => letter.toLowerCase())}s`
-    const existing = axes.find(candidate => candidate.name === name)
+    const names = pluralsOf(axis)
+    const [name] = names
+    const existing = axes.find(candidate => names.includes(candidate.name))
     if (existing) existing.default = describeValue(item.value)
     else {
       axes.push({

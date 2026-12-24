@@ -59,6 +59,8 @@
     "--a63-app-view-tab-bar-size",
     "--a63-app-view-top-bar-size",
     "--a63-avatar-radius",
+    "--a63-avatar-radius-choice",
+    "--a63-avatar-radius-default",
     "--a63-badge-amber-accent",
     "--a63-badge-amber-foreground",
     "--a63-badge-background",
@@ -367,7 +369,6 @@
     "--a63-menu-item-margin-inline",
     "--a63-menu-item-padding-block",
     "--a63-menu-item-padding-inline",
-    "--a63-menu-item-radius",
     "--a63-menu-popup-background",
     "--a63-menu-popup-gloss",
     "--a63-menu-popup-padding",
@@ -470,6 +471,7 @@
     "--a63-os-window-action-width",
     "--a63-os-window-control-style",
     "--a63-os-window-titlebar-height",
+    "--a63-outline-shadow",
     "--a63-overlay-backdrop",
     "--a63-overlay-border-style",
     "--a63-overlay-border-width",
@@ -507,7 +509,11 @@
     "--a63-progress-track-height",
     "--a63-progress-track-radius",
     "--a63-progress-track-shadow",
+    "--a63-radius-choice",
     "--a63-radius-control",
+    "--a63-radius-default",
+    "--a63-rating-on-background",
+    "--a63-rating-on-color",
     "--a63-row-min-size",
     "--a63-row-min-target",
     "--a63-row-padding-block-md",
@@ -1985,6 +1991,12 @@
     "--a63-avatar-radius": {
       "tier": "internal"
     },
+    "--a63-avatar-radius-choice": {
+      "tier": "internal"
+    },
+    "--a63-avatar-radius-default": {
+      "tier": "internal"
+    },
     "--a63-badge-amber-accent": {
       "tier": "internal"
     },
@@ -2984,9 +2996,6 @@
     "--a63-menu-item-padding-inline": {
       "tier": "internal"
     },
-    "--a63-menu-item-radius": {
-      "tier": "internal"
-    },
     "--a63-menu-popup-background": {
       "tier": "internal"
     },
@@ -3305,6 +3314,9 @@
     "--a63-os-window-titlebar-height": {
       "tier": "internal"
     },
+    "--a63-outline-shadow": {
+      "tier": "internal"
+    },
     "--a63-overlay-backdrop": {
       "tier": "public",
       "readOnly": true
@@ -3426,7 +3438,19 @@
     "--a63-progress-track-shadow": {
       "tier": "internal"
     },
+    "--a63-radius-choice": {
+      "tier": "internal"
+    },
     "--a63-radius-control": {
+      "tier": "internal"
+    },
+    "--a63-radius-default": {
+      "tier": "public"
+    },
+    "--a63-rating-on-background": {
+      "tier": "internal"
+    },
+    "--a63-rating-on-color": {
       "tier": "internal"
     },
     "--a63-row-min-size": {

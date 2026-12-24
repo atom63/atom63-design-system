@@ -6,7 +6,7 @@
   "axisDefaults": {
     "font": "theme",
     "typeScale": "normal",
-    "radius": "default"
+    "radius": "theme"
   },
   "axisLists": {
     "radius": "radii"
@@ -348,6 +348,29 @@
         },
         "border-inline-end-color": {
           "keyword": "currentColor"
+        }
+      }
+    },
+    {
+      "description": "Under the theme option, the corner rounds as the theme starts: 9px, or square in a square theme.",
+      "part": "corner",
+      "when": {
+        "radius": "theme"
+      },
+      "properties": {
+        "border-start-end-radius": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "dim": [0.5625, "rem"]
+              },
+              {
+                "var": "--a63-radius-default",
+                "fallback": 1
+              }
+            ]
+          }
         }
       }
     },

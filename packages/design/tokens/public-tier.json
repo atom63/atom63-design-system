@@ -198,7 +198,10 @@
       "description": "Single multipliers and stacks the personalization axes set.",
       "tokens": {
         "--radius-multiplier": {
-          "description": "Scales every radius token. 0 squares the corners; set it through the radius axis or override it."
+          "description": "Scales every radius token. The radius axis and each theme scope set it: read it, and change it with the axis or --a63-radius-default."
+        },
+        "--a63-radius-default": {
+          "description": "The corner scale a theme starts from: 0 squares it, 1 is normal. A radius the user picks on the axis wins over it."
         },
         "--a63-density-scale": {
           "description": "Scales control heights and padding. Set it through the density axis."

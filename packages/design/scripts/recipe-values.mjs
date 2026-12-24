@@ -269,7 +269,12 @@ export function cellTable(name, all = cellLooks()) {
           unevaluable[`${part} ${key}`] ??= failed.message
           continue
         }
-        const formatted = results.map(result => (result === undefined ? null : format(result)))
+        // CSS draws a corner below zero (a square surface less its inset) as square.
+        const drawn = value =>
+          key.endsWith('-radius') && kind === 'property' && value.startsWith('-') ? '0px' : value
+        const formatted = results.map(result =>
+          result === undefined ? null : drawn(format(result))
+        )
         partEntry[key] = formatted.every(v => v === formatted[0]) ? formatted[0] : formatted
       }
       if (Object.keys(partEntry).length) entry[part] = partEntry

@@ -1959,6 +1959,28 @@
                     "$value": {
                       "value": -0.125,
                       "unit": "rem"
+                    },
+                    "$description": "Never past the popup’s padding, so a square menu, which has none, keeps its rows inside.",
+                    "$extensions": {
+                      "io.atom63.derive": {
+                        "calc": {
+                          "op": "*",
+                          "args": [
+                            -1,
+                            {
+                              "fn": "min",
+                              "args": [
+                                {
+                                  "dim": [0.125, "rem"]
+                                },
+                                {
+                                  "ref": "a63.menu.popup.padding"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      }
                     }
                   }
                 },
@@ -2230,6 +2252,122 @@
                   "unit": "px"
                 },
                 "$description": "The dashed outline of a blank area is a line, not a bevel, so it stays."
+              }
+            },
+            "radius": {
+              "default": {
+                "$type": "number",
+                "$value": 0,
+                "$description": "Windows 95 had no round corners. The scale the theme starts from; the radius axis wins over it."
+              }
+            },
+            "outline": {
+              "shadow": {
+                "$type": "shadow",
+                "$value": [
+                  {
+                    "color": {
+                      "colorSpace": "srgb",
+                      "components": [0, 0, 0],
+                      "alpha": 0.3
+                    },
+                    "offsetX": {
+                      "value": 1,
+                      "unit": "px"
+                    },
+                    "offsetY": {
+                      "value": 1,
+                      "unit": "px"
+                    },
+                    "blur": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "spread": {
+                      "value": 0,
+                      "unit": "px"
+                    }
+                  },
+                  {
+                    "color": {
+                      "colorSpace": "srgb",
+                      "components": [0, 0, 0],
+                      "alpha": 0.3
+                    },
+                    "offsetX": {
+                      "value": 1,
+                      "unit": "px"
+                    },
+                    "offsetY": {
+                      "value": 1,
+                      "unit": "px"
+                    },
+                    "blur": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "spread": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "inset": true
+                  }
+                ],
+                "$description": "A box that groups is etched, as a group box was: a grey line and the white one inside and beside it.",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "list": [
+                      {
+                        "shadow": {
+                          "x": {
+                            "dim": [1, "px"]
+                          },
+                          "y": {
+                            "dim": [1, "px"]
+                          },
+                          "blur": 0,
+                          "spread": 0,
+                          "color": {
+                            "ref": "retro.bevel.outer-light"
+                          }
+                        }
+                      },
+                      {
+                        "shadow": {
+                          "inset": true,
+                          "x": {
+                            "dim": [1, "px"]
+                          },
+                          "y": {
+                            "dim": [1, "px"]
+                          },
+                          "blur": 0,
+                          "spread": 0,
+                          "color": {
+                            "ref": "retro.bevel.outer-light"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            "rating": {
+              "on-color": {
+                "$type": "color",
+                "$value": "{retro.bevel.dark}",
+                "$description": "A yellow star with a black outline, as Windows drew its icons."
+              },
+              "on-background": {
+                "$type": "color",
+                "$value": "{color.yellow.300}"
+              }
+            },
+            "avatar": {
+              "radius-default": {
+                "$type": "number",
+                "$value": 0
               }
             }
           },
@@ -6329,6 +6467,41 @@
                 "$value": "{a63.control.radius}",
                 "$description": "Again on a nested radius scope, so it follows the radius chosen there."
               }
+            },
+            "menu": {
+              "item": {
+                "margin": {
+                  "inline": {
+                    "$type": "dimension",
+                    "$value": {
+                      "value": -0.125,
+                      "unit": "rem"
+                    },
+                    "$description": "Again on a nested radius scope, whose menus may be square.",
+                    "$extensions": {
+                      "io.atom63.derive": {
+                        "calc": {
+                          "op": "*",
+                          "args": [
+                            -1,
+                            {
+                              "fn": "min",
+                              "args": [
+                                {
+                                  "dim": [0.125, "rem"]
+                                },
+                                {
+                                  "ref": "a63.menu.popup.padding"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
             }
           }
         }
@@ -6336,6 +6509,47 @@
       "$extensions": {
         "io.atom63.css": {
           "selector": "[data-a63-theme='retro'] [data-a63-radius]"
+        }
+      }
+    },
+    "05-data-a63-theme-retro-density-scope": {
+      "sources": [
+        {
+          "a63": {
+            "menu": {
+              "item": {
+                "margin": {
+                  "inline": {
+                    "$type": "dimension",
+                    "$value": { "value": -0.125, "unit": "rem" },
+                    "$description": "Again on a nested density scope, which changes the popup’s padding.",
+                    "$extensions": {
+                      "io.atom63.derive": {
+                        "calc": {
+                          "op": "*",
+                          "args": [
+                            -1,
+                            {
+                              "fn": "min",
+                              "args": [
+                                { "dim": [0.125, "rem"] },
+                                { "ref": "a63.menu.popup.padding" }
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "$extensions": {
+        "io.atom63.css": {
+          "selector": "[data-a63-theme='retro'] [data-a63-density],\n[data-a63-theme='retro'] [data-density]"
         }
       }
     }
@@ -6352,7 +6566,8 @@
     },
     {
       "$ref": "#/sets/04-data-a63-theme-retro-radius-scope"
-    }
+    },
+    { "$ref": "#/sets/05-data-a63-theme-retro-density-scope" }
   ],
   "$extensions": {
     "io.atom63.css": {

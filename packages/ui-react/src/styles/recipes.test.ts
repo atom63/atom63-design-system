@@ -540,7 +540,9 @@ describe('rating stars', () => {
   const base = css.replace(/@media[^{]*\{(?:[^{}]*\{[^}]*\})*\s*\}/g, '')
 
   it('draws on stars in the warning accent and off stars in the input border colour', () => {
-    expect(base).toMatch(/--rating-on:\s*var\(--a63-status-warning\);/)
+    expect(base).toMatch(
+      /--rating-on:\s*var\(--a63-rating-on-color, var\(--a63-status-warning\)\);/
+    )
     expect(base).toMatch(/--rating-off:\s*var\(--a63-border-input\);/)
   })
 
@@ -550,9 +552,12 @@ describe('rating stars', () => {
       /\.a63-Rating-icon > :where\(svg\) \{[^}]*fill:\s*var\(--rating-glyph-fill\);/
     )
     expect(base).toMatch(
-      /\.a63-Rating \.a63-Rating-item\[data-on\] \{[^}]*--rating-glyph-fill:\s*currentColor;/
+      /\.a63-Rating \.a63-Rating-item\[data-on\] \{[^}]*--rating-glyph-fill:\s*var\(--rating-on-fill\);/
     )
-    expect(base).toMatch(/\.a63-Rating-icon--filled \{[^}]*--rating-glyph-fill:\s*currentColor;/)
+    expect(base).toMatch(
+      /\.a63-Rating-icon--filled \{[^}]*--rating-glyph-fill:\s*var\(--rating-on-fill\);/
+    )
+    expect(base).toMatch(/--rating-on-fill:\s*var\(--a63-rating-on-background, currentColor\);/)
   })
 })
 

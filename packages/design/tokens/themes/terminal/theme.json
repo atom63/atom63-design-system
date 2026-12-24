@@ -11,6 +11,6 @@
     "material": "A faint scanline texture on surfaces and overlays, and no gloss.",
     "type": "One mono face for everything, its control labels glowing in dark mode.",
     "focus": "The focus ring takes the brand colour.",
-    "corner": "Follows the radius axis, pills and round buttons included: square at none."
+    "corner": "Square by default, pills and round buttons included; a corner the user picks on the radius axis wins."
   }
 }

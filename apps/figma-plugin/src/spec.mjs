@@ -134,7 +134,8 @@ export const COLLECTIONS = [
   {
     name: 'radius',
     hidden: false,
-    modes: ['default', 'none', 'subtle', 'round'].map(r => [
+    // `theme`, the default, follows the theme's own corners; the others are a choice over it.
+    modes: ['theme', 'none', 'subtle', 'default', 'round'].map(r => [
       r,
       { attrs: { 'data-a63-radius': r } },
     ]),

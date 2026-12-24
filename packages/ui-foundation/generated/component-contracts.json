@@ -314,9 +314,8 @@
         { "name": "layouts", "values": ["window", "phone"], "default": "window" },
         { "name": "chromes", "values": ["inset", "flush"], "default": "inset" },
         { "name": "topBarSpans", "values": ["window", "main"], "default": "window" },
-        { "name": "barDividers", "values": ["visible", "hidden"] },
-        { "name": "scrolls", "values": ["region", "document"], "default": "region" },
-        { "name": "barDividerss", "values": ["visible", "hidden"], "default": "visible" }
+        { "name": "barDividers", "values": ["visible", "hidden"], "default": "visible" },
+        { "name": "scrolls", "values": ["region", "document"], "default": "region" }
       ],
       "slots": [
         "app-view",
@@ -363,11 +362,10 @@
           "values": ["compact", "normal", "comfortable", "large"],
           "default": "normal"
         },
-        { "name": "radii", "values": ["none", "subtle", "default", "round"] },
         {
-          "name": "radiuss",
-          "values": ["none", "subtle", "default", "round"],
-          "default": "default"
+          "name": "radii",
+          "values": ["theme", "none", "subtle", "default", "round"],
+          "default": "theme"
         }
       ],
       "slots": [
@@ -2225,9 +2223,8 @@
       "maturity": "stable",
       "description": "The in-flow surface of @atom63/inform: a bordered row whose edge takes the severity's colour, info staying neutral.",
       "axes": [
-        { "name": "severities", "values": ["info", "success", "warning", "error"] },
         {
-          "name": "severitys",
+          "name": "severities",
           "values": ["info", "success", "warning", "error"],
           "default": "info"
         }
@@ -2243,9 +2240,8 @@
       "maturity": "stable",
       "description": "The persistent corner surface of @atom63/inform: a card on the overlay surface, stacked in one corner.",
       "axes": [
-        { "name": "severities", "values": ["info", "success", "warning", "error"] },
         {
-          "name": "severitys",
+          "name": "severities",
           "values": ["info", "success", "warning", "error"],
           "default": "info"
         }
@@ -2261,9 +2257,8 @@
       "maturity": "stable",
       "description": "The blocking surface of @atom63/inform: a Dialog that carries the message beside its glyph.",
       "axes": [
-        { "name": "severities", "values": ["info", "success", "warning", "error"] },
         {
-          "name": "severitys",
+          "name": "severities",
           "values": ["info", "success", "warning", "error"],
           "default": "info"
         }
@@ -2279,9 +2274,8 @@
       "maturity": "stable",
       "description": "The guiding surface of @atom63/inform: a cutout in the scrim over an anchor and a bubble beside it.",
       "axes": [
-        { "name": "severities", "values": ["info", "success", "warning", "error"] },
         {
-          "name": "severitys",
+          "name": "severities",
           "values": ["info", "success", "warning", "error"],
           "default": "info"
         }
@@ -2297,9 +2291,8 @@
       "maturity": "stable",
       "description": "The parts every @atom63/inform surface shares, and the tone its title takes from the surface's severity.",
       "axes": [
-        { "name": "severities", "values": ["info", "success", "warning", "error"] },
         {
-          "name": "severitys",
+          "name": "severities",
           "values": ["info", "success", "warning", "error"],
           "default": "info"
         }
@@ -4974,9 +4967,8 @@
       "maturity": "stable",
       "description": "A widget's loading, empty and error state, compact or large.",
       "axes": [
-        { "name": "densities", "values": ["compact", "large"] },
-        { "name": "kinds", "values": ["loading", "empty", "error"], "default": "loading" },
-        { "name": "densitys", "values": ["compact", "large"], "default": "compact" }
+        { "name": "densities", "values": ["compact", "large"], "default": "compact" },
+        { "name": "kinds", "values": ["loading", "empty", "error"], "default": "loading" }
       ],
       "slots": ["widget-state-feedback", "widget-state-actions"],
       "states": [],
