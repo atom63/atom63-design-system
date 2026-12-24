@@ -1,9 +1,11 @@
 /**
  * The packages the release workflow publishes to npm, in dependency order.
  * Scripts import this list; .github/workflows/release-beta.yml repeats it in
- * PUBLISHED_PACKAGES, and lib/published-packages.test.mjs keeps the two equal.
+ * PUBLISHED_PACKAGES, and the trusted-publisher table in
+ * docs/design-system/release-automation.md and the changeset list in AGENTS.md
+ * name the same packages. lib/published-packages.test.mjs keeps all four equal.
  * Adding a package also needs its first publish by hand and a trusted
- * publisher on npm (docs/design-system/release-automation.md).
+ * publisher on npm (release-automation.md, "Adding a new package").
  */
 export const publishedPackageDirs = [
   'packages/design',

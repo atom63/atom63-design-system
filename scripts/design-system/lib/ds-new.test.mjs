@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { describe, it } from 'node:test'
 
 import {
@@ -9,6 +10,7 @@ import {
   catalogSlugs,
   componentNames,
   foundationFamily,
+  generateSteps,
   insertCatalogDefinition,
   insertCatalogGroupSlug,
   insertExportBlock,
@@ -198,5 +200,32 @@ describe('contract', () => {
       when: 'Use it for this.',
       related: ['badge', 'kbd'],
     })
+  })
+})
+
+describe('generateSteps', () => {
+  const line = step => step.join(' ')
+  const lines = generateSteps.map(line)
+
+  it('regenerates the lint rule data and the agent index before anything that needs a build', () => {
+    const firstBuild = lines.findIndex(step => step.endsWith(' build'))
+    for (const step of [
+      '--filter @atom63/eslint-plugin generate:data',
+      '--filter @atom63/cli generate:index',
+    ]) {
+      const at = lines.indexOf(step)
+      assert.ok(at !== -1 && at < firstBuild, `${step} is missing or runs after a build`)
+    }
+  })
+
+  it('names only scripts that exist', () => {
+    for (const step of generateSteps) {
+      const script = step.at(-1)
+      const dir = step[0] === '--filter' ? `packages/${step[1].replace('@atom63/', '')}/` : ''
+      const manifest = JSON.parse(
+        readFileSync(new URL(`../../../${dir}package.json`, import.meta.url), 'utf8')
+      )
+      assert.ok(manifest.scripts[script], `${line(step)}: no such script`)
+    }
   })
 })
