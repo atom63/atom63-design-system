@@ -1,5 +1,16 @@
 # @atom63/ui-react
 
+## 0.2.0-beta.63
+
+### Patch Changes
+
+- [#989](https://github.com/atom63/atom63-design-system/pull/989) [`91aa85a`](https://github.com/atom63/atom63-design-system/commit/91aa85a11c5d846442b1748dc01d8c2485ce1f07) Thanks [@atom63](https://github.com/atom63)! - The appearance panel looks right in Aqua again. Its trays of cards (`VisualChoiceControl`, `SwatchTokenControl`) are a quiet well with a raised plate instead of SegmentedControl's gel stretched over a card, through the new `--a63-segment-card-*` hooks. The Aqua theme preview is the solid action colour with the theme's gloss, so it reads as one set with the other three. The other themes do not change.
+
+- [#986](https://github.com/atom63/atom63-design-system/pull/986) [`629d7a7`](https://github.com/atom63/atom63-design-system/commit/629d7a74b0350acb7677349c3a10f2501681f8ec) Thanks [@atom63](https://github.com/atom63)! - A small Button keeps its round shape: `shape="round"` and `variant="dashed"` are a circle or a pill at `xs`, `sm`, `icon-xs` and `icon-sm` again. The small sizes' own radius had overridden it since beta.62, so ChatComposer's send button was a rounded square and ChatSuggestions were not pills.
+- Updated dependencies [[`91aa85a`](https://github.com/atom63/atom63-design-system/commit/91aa85a11c5d846442b1748dc01d8c2485ce1f07)]:
+  - @atom63/styles@0.1.0-beta.47
+  - @atom63/ui-foundation@0.2.0-beta.42
+
 ## 0.2.0-beta.62
 
 ### Minor Changes
