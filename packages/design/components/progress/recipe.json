@@ -9,15 +9,34 @@
       "when": {},
       "slots": {
         "fill": {
-          "var": "--a63-action-primary"
+          "var": "--a63-progress-fill-background",
+          "fallback": {
+            "var": "--a63-action-primary"
+          }
         },
         "track": {
-          "var": "--a63-field-background",
+          "var": "--a63-progress-track-background",
           "fallback": {
-            "var": "--a63-border-control"
+            "var": "--a63-field-background",
+            "fallback": {
+              "var": "--a63-border-control"
+            }
+          }
+        },
+        "fill-shadow": {
+          "var": "--a63-progress-fill-shadow",
+          "fallback": {
+            "shadow": {
+              "x": 0,
+              "y": 0,
+              "color": {
+                "hex": "#0000"
+              }
+            }
           }
         }
-      }
+      },
+      "properties": {}
     },
     {
       "description": "The label: medium control text in the primary text colour.",
@@ -44,22 +63,38 @@
       "when": {},
       "properties": {
         "height": {
-          "dim": [0.25, "rem"]
+          "var": "--a63-progress-track-height",
+          "fallback": {
+            "dim": [0.25, "rem"]
+          }
         },
         "border-width": 0,
         "border-color": {
           "var": "--a63-border-subtle"
         },
         "border-radius": {
-          "var": "--radius-lg"
+          "var": "--a63-progress-track-radius",
+          "fallback": {
+            "var": "--radius-lg"
+          }
         },
         "background-color": {
           "ref": "progress.track"
         },
         "box-shadow": {
-          "var": "--a63-track-shadow"
+          "var": "--a63-progress-track-shadow",
+          "fallback": {
+            "var": "--a63-track-shadow"
+          }
+        },
+        "background-image": {
+          "var": "--a63-progress-track-gloss",
+          "fallback": {
+            "keyword": "none"
+          }
         }
-      }
+      },
+      "slots": {}
     },
     {
       "description": "The indicator: the fill, with the control sheen where the theme has one.",
@@ -70,12 +105,19 @@
           "ref": "progress.fill"
         },
         "background-image": {
-          "var": "--a63-control-gloss",
+          "var": "--a63-progress-fill-gloss",
           "fallback": {
-            "keyword": "none"
+            "var": "--a63-control-gloss",
+            "fallback": {
+              "keyword": "none"
+            }
           }
+        },
+        "box-shadow": {
+          "ref": "progress.fill-shadow"
         }
-      }
+      },
+      "slots": {}
     },
     {
       "description": "The value: control text with tabular figures, in the primary text colour.",
@@ -100,12 +142,31 @@
       },
       "slots": {
         "fill": {
-          "var": "--a63-text-primary"
+          "var": "--a63-progress-neutral-fill-background",
+          "fallback": {
+            "var": "--a63-text-primary"
+          }
         },
         "track": {
-          "var": "--a63-control-well-background"
+          "var": "--a63-progress-track-background",
+          "fallback": {
+            "var": "--a63-control-well-background"
+          }
+        },
+        "fill-shadow": {
+          "var": "--a63-progress-neutral-fill-shadow",
+          "fallback": {
+            "shadow": {
+              "x": 0,
+              "y": 0,
+              "color": {
+                "hex": "#0000"
+              }
+            }
+          }
         }
-      }
+      },
+      "properties": {}
     },
     {
       "description": "valueTone=\"muted\": a quiet count beside the bar, in the secondary text colour.",
@@ -127,9 +188,22 @@
       },
       "properties": {
         "width": {
-          "dim": [40, "%"]
+          "var": "--a63-progress-band-width",
+          "fallback": {
+            "dim": [40, "%"]
+          }
+        },
+        "background-image": {
+          "var": "--a63-progress-band-gloss",
+          "fallback": {
+            "var": "--a63-control-gloss",
+            "fallback": {
+              "keyword": "none"
+            }
+          }
         }
-      }
+      },
+      "slots": {}
     }
   ]
 }

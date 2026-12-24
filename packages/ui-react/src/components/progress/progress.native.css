@@ -38,10 +38,10 @@
 
 @keyframes a63-progress-indeterminate {
   from {
-    transform: translateX(-100%);
+    transform: translateX(var(--a63-progress-band-from, -100%));
   }
   to {
-    transform: translateX(250%);
+    transform: translateX(var(--a63-progress-band-to, 250%));
   }
 }
 
@@ -57,11 +57,10 @@
      amount fills the whole track with stripes instead. */
   .a63-Progress .a63-Progress-indicator[data-indeterminate] {
     width: 100%;
-    background-color: transparent;
-    background-image: repeating-linear-gradient(
-      -45deg,
-      var(--progress-fill) 0 0.25rem,
-      transparent 0.25rem 0.5rem
+    background-color: var(--a63-progress-band-background, transparent);
+    background-image: var(
+      --a63-progress-band-gloss,
+      repeating-linear-gradient(-45deg, var(--progress-fill) 0 0.25rem, transparent 0.25rem 0.5rem)
     );
   }
 }

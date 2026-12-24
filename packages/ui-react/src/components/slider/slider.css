@@ -104,30 +104,33 @@
 
 /* The rail: a recessed well over the muted surface, with the rail corner the theme gives it. */
 .a63-Slider .a63-Slider-track {
-  background-color: var(--a63-control-well-background);
-  box-shadow: var(--a63-track-shadow);
+  background-color: var(--a63-slider-track-background, var(--a63-control-well-background));
+  box-shadow: var(--a63-slider-track-shadow, var(--a63-track-shadow));
   border-radius: var(--a63-track-rail-radius);
 }
 
 /* The filled portion: the brand accent, with the rail corner the theme gives it. */
 .a63-Slider .a63-Slider-indicator {
-  background-color: var(--a63-action-primary);
+  background-color: var(--a63-slider-fill-background, var(--a63-action-primary));
   border-radius: var(--a63-track-rail-radius);
+  background-image: var(--a63-slider-fill-gloss, none);
 }
 
 /* The thumb: a raised control on the overlay surface, edged in the input border, with the control shadow and a 1px contact shadow under it, in the knob corner the theme gives it. */
 .a63-Slider .a63-Slider-thumb {
-  border-color: var(--a63-border-input);
-  background-color: var(--a63-selection-thumb);
-  box-shadow:
+  --slider-thumb-shadow:
     var(--a63-control-shadow),
     0 1px 2px color-mix(in oklch, var(--a63-shadow-color) var(--a63-mix-shadow), transparent);
+  border-color: var(--a63-slider-thumb-border, var(--a63-border-input));
+  background-color: var(--a63-slider-thumb-background, var(--a63-selection-thumb));
+  box-shadow: var(--a63-slider-thumb-shadow, var(--slider-thumb-shadow));
   border-radius: var(--a63-track-knob-radius);
+  background-image: var(--a63-slider-thumb-gloss, none);
 }
 
 /* tone="neutral": the primary text colour on the muted track. */
 .a63-Slider[data-tone='neutral'] .a63-Slider-indicator {
-  background-color: var(--a63-text-primary);
+  background-color: var(--a63-slider-neutral-fill-background, var(--a63-text-primary));
 }
 
 /* Focus and drag: the thumb rings. Keyboard focus lands on the thumb's visually hidden range input, so the thumb rings while that input has it. */

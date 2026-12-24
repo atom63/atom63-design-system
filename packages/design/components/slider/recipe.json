@@ -30,15 +30,22 @@
       "when": {},
       "properties": {
         "background-color": {
-          "var": "--a63-control-well-background"
+          "var": "--a63-slider-track-background",
+          "fallback": {
+            "var": "--a63-control-well-background"
+          }
         },
         "box-shadow": {
-          "var": "--a63-track-shadow"
+          "var": "--a63-slider-track-shadow",
+          "fallback": {
+            "var": "--a63-track-shadow"
+          }
         },
         "border-radius": {
           "var": "--a63-track-rail-radius"
         }
-      }
+      },
+      "slots": {}
     },
     {
       "description": "The filled portion: the brand accent, with the rail corner the theme gives it.",
@@ -46,12 +53,22 @@
       "when": {},
       "properties": {
         "background-color": {
-          "var": "--a63-action-primary"
+          "var": "--a63-slider-fill-background",
+          "fallback": {
+            "var": "--a63-action-primary"
+          }
         },
         "border-radius": {
           "var": "--a63-track-rail-radius"
+        },
+        "background-image": {
+          "var": "--a63-slider-fill-gloss",
+          "fallback": {
+            "keyword": "none"
+          }
         }
-      }
+      },
+      "slots": {}
     },
     {
       "description": "The thumb: a raised control on the overlay surface, edged in the input border, with the control shadow and a 1px contact shadow under it, in the knob corner the theme gives it.",
@@ -59,12 +76,35 @@
       "when": {},
       "properties": {
         "border-color": {
-          "var": "--a63-border-input"
+          "var": "--a63-slider-thumb-border",
+          "fallback": {
+            "var": "--a63-border-input"
+          }
         },
         "background-color": {
-          "var": "--a63-selection-thumb"
+          "var": "--a63-slider-thumb-background",
+          "fallback": {
+            "var": "--a63-selection-thumb"
+          }
         },
         "box-shadow": {
+          "var": "--a63-slider-thumb-shadow",
+          "fallback": {
+            "ref": "slider.thumb-shadow"
+          }
+        },
+        "border-radius": {
+          "var": "--a63-track-knob-radius"
+        },
+        "background-image": {
+          "var": "--a63-slider-thumb-gloss",
+          "fallback": {
+            "keyword": "none"
+          }
+        }
+      },
+      "slots": {
+        "thumb-shadow": {
           "list": [
             {
               "var": "--a63-control-shadow"
@@ -101,9 +141,6 @@
               }
             }
           ]
-        },
-        "border-radius": {
-          "var": "--a63-track-knob-radius"
         }
       }
     },
@@ -115,9 +152,13 @@
       },
       "properties": {
         "background-color": {
-          "var": "--a63-text-primary"
+          "var": "--a63-slider-neutral-fill-background",
+          "fallback": {
+            "var": "--a63-text-primary"
+          }
         }
-      }
+      },
+      "slots": {}
     },
     {
       "description": "Focus and drag: the thumb rings. Keyboard focus lands on the thumb's visually hidden range input, so the thumb rings while that input has it.",

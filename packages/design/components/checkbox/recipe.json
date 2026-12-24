@@ -21,9 +21,12 @@
           }
         },
         "border": {
-          "var": "--a63-selection-border",
+          "var": "--a63-choice-off-border",
           "fallback": {
-            "var": "--a63-border-input"
+            "var": "--a63-selection-border",
+            "fallback": {
+              "var": "--a63-border-input"
+            }
           }
         },
         "focus-ring": {
@@ -59,10 +62,19 @@
           "var": "--radius-xs"
         },
         "background-color": {
-          "var": "--a63-surface-control"
+          "var": "--a63-choice-off-background",
+          "fallback": {
+            "var": "--a63-surface-control"
+          }
         },
         "box-shadow": {
           "ref": "checkbox.shadow"
+        },
+        "background-image": {
+          "var": "--a63-choice-off-gloss",
+          "fallback": {
+            "keyword": "none"
+          }
         }
       }
     },
@@ -83,12 +95,16 @@
       },
       "properties": {
         "border-color": {
-          "ref": "checkbox.accent"
+          "var": "--a63-choice-on-border",
+          "fallback": {
+            "ref": "checkbox.accent"
+          }
         },
         "box-shadow": {
           "ref": "checkbox.shadow-checked"
         }
-      }
+      },
+      "slots": {}
     },
     {
       "description": "Checked, the indicator fills with the accent under the choice gloss.",
@@ -98,12 +114,34 @@
       },
       "properties": {
         "background-color": {
-          "ref": "checkbox.accent"
+          "var": "--a63-choice-on-background",
+          "fallback": {
+            "ref": "checkbox.accent"
+          }
         },
         "background-image": {
           "ref": "checkbox.indicator-gloss"
+        },
+        "box-shadow": {
+          "var": "--a63-choice-on-shadow",
+          "fallback": {
+            "shadow": {
+              "x": 0,
+              "y": 0,
+              "color": {
+                "hex": "#0000"
+              }
+            }
+          }
+        },
+        "color": {
+          "var": "--a63-choice-on-label",
+          "fallback": {
+            "var": "--a63-action-primary-foreground"
+          }
         }
-      }
+      },
+      "slots": {}
     },
     {
       "description": "Indeterminate, the box stays outlined and neutral and the dash is primary text.",
