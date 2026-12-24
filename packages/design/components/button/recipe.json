@@ -1112,17 +1112,6 @@
       }
     },
     {
-      "description": "Round: a pill radius (--radius-pill), so icon sizes become circles and labelled sizes pills. Variants that set their own radius (dashed) already are round.",
-      "when": {
-        "shape": "round"
-      },
-      "slots": {
-        "radius": {
-          "ref": "radius.pill"
-        }
-      }
-    },
-    {
       "description": "Dashed: an outline pill with a dashed border, for add and filter affordances (\"+ Status\"). It shares the outline colors.",
       "when": {
         "variant": "dashed"
@@ -1136,9 +1125,6 @@
         },
         "shadow": {
           "keyword": "none"
-        },
-        "radius": {
-          "ref": "radius.pill"
         },
         "background": {
           "keyword": "transparent"
@@ -2178,6 +2164,28 @@
         },
         "icon-size": {
           "ref": "a63.control.icon.only.size.xl"
+        }
+      }
+    },
+    {
+      "description": "Round: a pill radius (--radius-pill), so icon sizes become circles and labelled sizes pills. It follows the sizes, because the small ones set a radius of their own. The dashed variant is always round.",
+      "when": {
+        "shape": "round"
+      },
+      "slots": {
+        "radius": {
+          "ref": "radius.pill"
+        }
+      }
+    },
+    {
+      "description": "Dashed is a pill at every size, so its radius follows the sizes too.",
+      "when": {
+        "variant": "dashed"
+      },
+      "slots": {
+        "radius": {
+          "ref": "radius.pill"
         }
       }
     },
