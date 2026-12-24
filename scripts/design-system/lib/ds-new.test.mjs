@@ -218,6 +218,20 @@ describe('generateSteps', () => {
     }
   })
 
+  it('builds every package the API report reads before running it', () => {
+    const source = readFileSync(new URL('../api-report.mjs', import.meta.url), 'utf8')
+    const table = /const packages = \{([\s\S]*?)\n\}/.exec(source)?.[1] ?? ''
+    const reported = [...table.matchAll(/'packages\/([\w-]+)': \{([^}]*)\}/g)]
+      .filter(([, , entries]) => entries.includes("'dist/"))
+      .map(match => match[1])
+    assert.ok(reported.includes('widgets'), 'found no package table in api-report.mjs')
+    const report = lines.indexOf('api:report')
+    for (const name of reported) {
+      const at = lines.indexOf(`--filter @atom63/${name} build`)
+      assert.ok(at !== -1 && at < report, `${name} is not built before api:report`)
+    }
+  })
+
   it('names only scripts that exist', () => {
     for (const step of generateSteps) {
       const script = step.at(-1)
