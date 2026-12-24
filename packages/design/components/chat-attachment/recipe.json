@@ -18,24 +18,40 @@
       }
     },
     {
-      "description": "The chip: the subtle border on the panel surface, an inset all round and a group step more at the trailing end, at the control radius one inset up; its preview is as tall as its two lines of type.",
+      "description": "The chip: the subtle border on the panel surface, an inset all round and a group step more at the trailing end, at the control radius one inset up (square where the control is); its preview is as tall as its two lines of type.",
       "when": {},
       "slots": {
         "inset": {
           "var": "--a63-space-1"
         },
         "radius": {
-          "calc": {
-            "op": "+",
-            "args": [
-              {
-                "var": "--a63-control-radius"
-              },
-              {
-                "ref": "chat-attachment.inset"
+          "fn": "min",
+          "args": [
+            {
+              "calc": {
+                "op": "+",
+                "args": [
+                  {
+                    "var": "--a63-control-radius"
+                  },
+                  {
+                    "ref": "chat-attachment.inset"
+                  }
+                ]
               }
-            ]
-          }
+            },
+            {
+              "calc": {
+                "op": "*",
+                "args": [
+                  {
+                    "var": "--a63-control-radius"
+                  },
+                  8
+                ]
+              }
+            }
+          ]
         },
         "preview-size": {
           "calc": {

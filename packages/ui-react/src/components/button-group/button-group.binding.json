@@ -42,10 +42,16 @@
       "part": "quiet-member",
       "selectors": [":hover:not(:disabled):not([data-disabled])"]
     },
-    "active": {
-      "part": "member",
-      "selectors": [":active:not(:disabled):not([data-disabled])"]
-    },
+    "active": [
+      {
+        "part": "member",
+        "selectors": [":active:not(:disabled):not([data-disabled])"]
+      },
+      {
+        "part": "quiet-member",
+        "selectors": [":active:not(:disabled):not([data-disabled])"]
+      }
+    ],
     "pressed": {
       "part": "member",
       "selectors": ["[data-pressed]", "[aria-pressed='true']"]

@@ -131,23 +131,20 @@
   --button-background: var(--a63-segment-background, var(--a63-control-well-background));
   --button-foreground: var(--a63-segment-foreground, var(--a63-text-secondary));
   --button-border-color: var(--a63-segment-track-border, var(--a63-border-subtle));
-  --button-border-width: var(--a63-control-border-width);
+  --button-border-width: var(--a63-segment-border-width, var(--a63-control-border-width));
   --button-gloss: var(--a63-segment-gloss, none);
   --button-state-hover-background: var(
     --a63-segment-background,
     var(--a63-control-well-background)
   );
   --button-state-hover-border-color: var(--a63-segment-track-border, var(--a63-border-subtle));
-  --button-state-active-background: var(
-    --a63-segment-selected-background,
-    var(--a63-surface-overlay)
-  );
   --button-state-active-border-color: var(--a63-segment-track-border, var(--a63-border-subtle));
   background-color: var(--button-background);
   background-image: var(--button-gloss);
   border-color: var(--button-border-color);
   color: var(--button-foreground);
   text-decoration: none;
+  box-shadow: var(--a63-segment-cell-shadow, none);
 }
 
 /* Under the pointer a quiet member takes the segment hover foreground and keeps its gloss. */
@@ -160,6 +157,21 @@
   ):hover:not(:disabled):not([data-disabled]) {
   color: var(--a63-segment-hover-foreground, var(--a63-text-primary));
   background-image: var(--button-gloss);
+}
+
+/* A momentary press of a quiet member shows the selected cell: its fill and its foreground. */
+.a63-ButtonGroup
+  > :is([data-slot='button'], [data-button]):is(
+    [data-variant='ghost'],
+    [data-variant='link'],
+    [data-variant='secondary'],
+    [data-variant='outline']
+  ):active:not(:disabled):not([data-disabled]) {
+  --button-state-active-background: var(
+    --a63-segment-selected-background,
+    var(--a63-surface-overlay)
+  );
+  color: var(--a63-segment-selected-foreground, var(--a63-text-primary));
 }
 
 /* A momentary press shows the selected cell's inset. */
@@ -199,7 +211,7 @@
 
 /* A text cell is the segment cell: its border, fill, gloss and foreground, in the small control type at the medium weight. */
 .a63-ButtonGroup-text {
-  border-width: var(--a63-control-border-width);
+  border-width: var(--a63-segment-border-width, var(--a63-control-border-width));
   border-style: solid;
   border-color: var(--a63-segment-track-border, var(--a63-border-subtle));
   background-color: var(--a63-segment-background, var(--a63-control-well-background));
@@ -208,6 +220,7 @@
   font-family: var(--a63-control-font-family);
   font-size: var(--a63-control-font-size-sm);
   font-weight: var(--font-weight-medium);
+  box-shadow: var(--a63-segment-cell-shadow, none);
 }
 
 /* A separator is the seam colour. */

@@ -10,6 +10,12 @@
       "properties": {
         "background-color": {
           "var": "--a63-border-subtle"
+        },
+        "box-shadow": {
+          "var": "--a63-separator-shadow",
+          "fallback": {
+            "keyword": "none"
+          }
         }
       }
     },
@@ -43,6 +49,9 @@
       "properties": {
         "background-color": {
           "keyword": "transparent"
+        },
+        "box-shadow": {
+          "keyword": "none"
         }
       }
     },

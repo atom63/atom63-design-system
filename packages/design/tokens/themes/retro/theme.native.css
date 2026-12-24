@@ -12,3 +12,20 @@
   /* Normal blend: its hard dark text-shadow lifts the muted line, and plus-lighter would drop that shadow. */
   --a63-weather-muted-blend: normal;
 }
+
+/* Every edge here is a bevel, and forced colors drop shadows: each control takes its line back. */
+@media (forced-colors: active) {
+  [data-a63-theme='retro'] {
+    --a63-action-control-border-width: 1px;
+    --a63-choice-border-width: 1px;
+    --a63-control-outline-border-width: 1px;
+    --a63-field-border-width: 1px;
+    --a63-overlay-border-width: 1px;
+    --a63-segment-border-width: 1px;
+    --a63-slider-thumb-border-width: 1px;
+    --a63-surface-border-width: 1px;
+    --a63-switch-border-width: 1px;
+    --a63-switch-thumb-border-width: 1px;
+    --a63-toggle-border-width: 1px;
+  }
+}

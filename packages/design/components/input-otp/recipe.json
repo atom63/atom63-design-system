@@ -89,7 +89,10 @@
           "ref": "input-otp.slot-size"
         },
         "border-width": {
-          "var": "--a63-control-border-width"
+          "var": "--a63-field-border-width",
+          "fallback": {
+            "var": "--a63-control-border-width"
+          }
         },
         "border-style": {
           "keyword": "solid"

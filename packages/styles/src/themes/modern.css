@@ -413,6 +413,9 @@
       0 2px 4px -2px color-mix(in oklch, black 10%, transparent);
     --a63-segment-foreground: var(--a63-text-secondary);
     --a63-segment-plate-background: var(--a63-segment-selected-background);
+    --a63-segment-plate-shadow:
+      0 1px 3px 0 color-mix(in oklch, black 10%, transparent),
+      0 1px 2px -1px color-mix(in oklch, black 10%, transparent);
     --a63-segment-primary-background: var(--a63-action-primary);
     --a63-segment-primary-foreground: var(--a63-action-primary-foreground);
     --a63-segment-primary-shadow:
@@ -528,6 +531,10 @@
           var(--a63-brand-900) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
         )
       );
+    --a63-surface-raised-shadow:
+      0 1px 3px 0 color-mix(in oklch, black 10%, transparent),
+      0 1px 2px -1px color-mix(in oklch, black 10%, transparent);
+    --a63-surface-shadow: 0 0 #0000;
     --a63-text-danger: var(--a63-if-light, #e7000b) var(--a63-if-dark, #ff6467);
     --a63-text-primary: var(--a63-if-light, color-mix(in oklab, var(--surface-light-12) 60%, black))
       var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-12) 30%, white));
@@ -552,7 +559,6 @@
     --a63-text-tertiary: var(--a63-text-secondary);
     --a63-toggle-on-background: var(--a63-surface-muted);
     --a63-toggle-on-foreground: var(--a63-text-primary);
-    --a63-track-shadow: 0 0 #0000;
     --a63-widget-background-color: var(
         --a63-if-light,
         color-mix(in oklab, var(--a63-surface-overlay) 82%, transparent)

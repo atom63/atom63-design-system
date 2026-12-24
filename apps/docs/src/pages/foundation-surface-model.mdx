@@ -95,7 +95,7 @@ Widgets and window frames are compositions over the overlay archetype. Widgets a
 Treatment resolves the same way the control contract does:
 
 1. **`:root` default** — surface and overlay shadows establish low and floating elevation. Gloss, highlight, backdrop, and texture default inert; borders default to `solid 1px`. Radius is deliberately *not* defaulted here.
-2. **Theme override** — a theme sets handles under `[data-a63-theme='…']`: Aqua adds gloss, backdrop blur, and highlights; Retro uses outset 2px borders and bevel shadows; Terminal adds a scanline texture and phosphor edges. Corner shape stays on the independent radius axis.
+2. **Theme override** — a theme sets handles under `[data-a63-theme='…']`: Aqua adds gloss, backdrop blur, and highlights; Retro draws every edge as a Windows 95 bevel, one pixel lit and one shaded; Terminal draws one line in the brand's phosphor and lets lit blocks glow in dark. Corner shape stays on the independent radius axis.
 3. **Recipe consumes** — a component reads the handles at its use-site, opting into as much or as little as it wants:
 
 ```css

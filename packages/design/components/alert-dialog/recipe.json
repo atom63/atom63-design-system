@@ -279,14 +279,54 @@
       "when": {},
       "properties": {
         "font-size": {
-          "var": "--typography-xl-font-size"
+          "fn": "min",
+          "args": [
+            {
+              "var": "--typography-xl-font-size"
+            },
+            {
+              "calc": {
+                "op": "*",
+                "args": [
+                  {
+                    "var": "--typography-sm-font-size"
+                  },
+                  {
+                    "var": "--a63-dialog-caption-size",
+                    "fallback": 9
+                  }
+                ]
+              }
+            }
+          ]
         },
         "font-weight": {
-          "var": "--font-weight-semibold"
+          "var": "--a63-dialog-caption-font-weight",
+          "fallback": {
+            "var": "--font-weight-semibold"
+          }
         },
-        "line-height": 1,
+        "line-height": {
+          "var": "--a63-dialog-caption-line-height",
+          "fallback": 1
+        },
         "color": {
-          "var": "--a63-text-primary"
+          "var": "--a63-dialog-caption-label",
+          "fallback": {
+            "var": "--a63-text-primary"
+          }
+        },
+        "background-color": {
+          "var": "--a63-dialog-caption-background",
+          "fallback": {
+            "keyword": "transparent"
+          }
+        },
+        "background-image": {
+          "var": "--a63-dialog-caption-gloss",
+          "fallback": {
+            "keyword": "none"
+          }
         }
       }
     },
@@ -339,23 +379,26 @@
           "var": "--a63-border-subtle"
         },
         "background-color": {
-          "mix": {
-            "space": "oklab",
-            "stops": [
-              {
-                "color": {
-                  "var": "--a63-surface-muted"
+          "var": "--a63-dialog-footer-background",
+          "fallback": {
+            "mix": {
+              "space": "oklab",
+              "stops": [
+                {
+                  "color": {
+                    "var": "--a63-surface-muted"
+                  },
+                  "weight": {
+                    "var": "--a63-mix-veil"
+                  }
                 },
-                "weight": {
-                  "var": "--a63-mix-veil"
+                {
+                  "color": {
+                    "keyword": "transparent"
+                  }
                 }
-              },
-              {
-                "color": {
-                  "keyword": "transparent"
-                }
-              }
-            ]
+              ]
+            }
           }
         }
       }

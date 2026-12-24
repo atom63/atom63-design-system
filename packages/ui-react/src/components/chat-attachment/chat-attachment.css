@@ -77,10 +77,13 @@
   gap: var(--a63-space-2);
 }
 
-/* The chip: the subtle border on the panel surface, an inset all round and a group step more at the trailing end, at the control radius one inset up; its preview is as tall as its two lines of type. */
+/* The chip: the subtle border on the panel surface, an inset all round and a group step more at the trailing end, at the control radius one inset up (square where the control is); its preview is as tall as its two lines of type. */
 .a63-ChatAttachment {
   --chat-attachment-inset: var(--a63-space-1);
-  --chat-attachment-radius: calc(var(--a63-control-radius) + var(--chat-attachment-inset));
+  --chat-attachment-radius: min(
+    calc(var(--a63-control-radius) + var(--chat-attachment-inset)),
+    calc(var(--a63-control-radius) * 8)
+  );
   --chat-attachment-preview-size: calc(
     var(--typography-sm-line-height) + var(--typography-xs-line-height)
   );

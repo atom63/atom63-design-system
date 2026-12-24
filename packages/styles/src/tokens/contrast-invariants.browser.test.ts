@@ -171,7 +171,6 @@ const UNPAIRED: Record<string, string> = {
         'an alias of a category, status or action -subtle-foreground, paired on its wash',
       ])
   ),
-  '--a63-message-incoming-foreground': 'the incoming bubble, --a63-surface-muted (a recipe pair)',
   '--a63-on-category-foreground':
     'a solid category fill deepened toward the media stage (on-category.browser.test.ts checks 80%)',
   '--a63-os-caption-foreground':
@@ -364,29 +363,17 @@ interface Cause {
 const CAUSES: Cause[] = [
   {
     cause:
-      'the neutral menu highlight on the popup in dark at a high surface tint: the popup itself reaches the 0.32 cap of the hover plate, so the highlight (the plate) cannot sit apart from it; a per-menu token would leak into nested themes',
-    worst: '0.00 at modern/dark brand=rose surface=sand tint=57%',
-    pairs: {
-      'state menu highlight on the menu popup: ΔL < 0.015': {
-        contexts: 431,
-        fingerprint: 'f984b902',
-        worst: 0,
-      },
-    },
-  },
-  {
-    cause:
       "the danger border on the hover plate under a wallpaper plate (light): the plate's hover fill steps 0.03 below the scope's own page tone, which is free, so it stays apart from the page, and the translucent danger border falls just under 3:1 on it",
     worst: '2.95 at aqua/light brand=auto surface=- tint=0% plate',
     pairs: {
       '--a63-border-danger on --a63-surface-control-hover over --a63-surface-page < 3:1': {
-        contexts: 6,
-        fingerprint: '52915c05',
+        contexts: 2,
+        fingerprint: '92eb55fd',
         worst: 2.95,
       },
       '--a63-border-danger on --a63-surface-control-hover over --a63-surface-panel < 3:1': {
-        contexts: 3,
-        fingerprint: '8b733f87',
+        contexts: 1,
+        fingerprint: '3e809d6d',
         worst: 2.98,
       },
     },
@@ -396,18 +383,18 @@ const CAUSES: Cause[] = [
     worst: '4.47 at aqua/light brand=rose surface=- tint=99%',
     pairs: {
       '--a63-text-danger on --a63-surface-muted < 4.5:1': {
-        contexts: 99,
-        fingerprint: 'f815be4f',
+        contexts: 33,
+        fingerprint: '2e259b85',
         worst: 4.47,
       },
       '--a63-text-danger on --a63-surface-recessed < 4.5:1': {
-        contexts: 99,
-        fingerprint: 'f815be4f',
+        contexts: 33,
+        fingerprint: '2e259b85',
         worst: 4.47,
       },
       '--a63-text-danger on --a63-surface-sidebar < 4.5:1': {
-        contexts: 99,
-        fingerprint: 'f815be4f',
+        contexts: 33,
+        fingerprint: '2e259b85',
         worst: 4.47,
       },
     },
@@ -417,18 +404,18 @@ const CAUSES: Cause[] = [
     worst: '4.26 at modern/light brand=auto(h120 s0.9) surface=- tint=100%',
     pairs: {
       '--a63-text-accent on --a63-surface-muted < 4.5:1': {
-        contexts: 950,
-        fingerprint: '47f07985',
+        contexts: 442,
+        fingerprint: 'ea890375',
         worst: 4.26,
       },
       '--a63-text-accent on --a63-surface-recessed < 4.5:1': {
-        contexts: 950,
-        fingerprint: '47f07985',
+        contexts: 442,
+        fingerprint: 'ea890375',
         worst: 4.26,
       },
       '--a63-text-accent on --a63-surface-sidebar < 4.5:1': {
-        contexts: 950,
-        fingerprint: '47f07985',
+        contexts: 442,
+        fingerprint: 'ea890375',
         worst: 4.26,
       },
     },
@@ -438,11 +425,11 @@ const CAUSES: Cause[] = [
     worst: '4.29 at modern/light brand=rose surface=- tint=98%',
     pairs: {
       '--a63-category-fuchsia-subtle-foreground on --a63-category-fuchsia-subtle over --a63-surface-page < 4.5:1':
-        { contexts: 879, fingerprint: 'ee8b3a63', worst: 4.41 },
+        { contexts: 443, fingerprint: '71eb7c6b', worst: 4.41 },
       '--a63-category-red-subtle-foreground on --a63-category-red-subtle over --a63-surface-page < 4.5:1':
-        { contexts: 551, fingerprint: 'f107cbb9', worst: 4.45 },
+        { contexts: 345, fingerprint: 'c19e128b', worst: 4.45 },
       '--a63-category-sky-subtle-foreground on --a63-category-sky-subtle over --a63-surface-page < 4.5:1':
-        { contexts: 2529, fingerprint: '32e57c15', worst: 4.29 },
+        { contexts: 912, fingerprint: 'fd61c1a1', worst: 4.29 },
     },
   },
   {
@@ -450,13 +437,13 @@ const CAUSES: Cause[] = [
     worst: '4.08 at aqua/light brand=auto(h120 s0.9) surface=sage tint=0%',
     pairs: {
       '--a63-selected-accent-foreground on --a63-selected-accent-background over --a63-surface-page < 4.5:1':
-        { contexts: 2916, fingerprint: 'e333a665', worst: 4.08 },
+        { contexts: 2038, fingerprint: 'd737765d', worst: 4.08 },
       '--a63-selected-accent-foreground on --a63-selected-accent-background over --a63-surface-panel < 4.5:1':
-        { contexts: 1428, fingerprint: '352339ff', worst: 4.24 },
+        { contexts: 1184, fingerprint: 'd26cb007', worst: 4.24 },
       'var(--a63-selected-accent-foreground) on var(--a63-selected-accent-background) over --a63-surface-page < 4.5:1':
-        { contexts: 2916, fingerprint: 'e333a665', worst: 4.08 },
+        { contexts: 2038, fingerprint: 'd737765d', worst: 4.08 },
       'var(--a63-selected-accent-foreground) on var(--a63-selected-accent-background) over --a63-surface-panel < 4.5:1':
-        { contexts: 1428, fingerprint: '352339ff', worst: 4.24 },
+        { contexts: 1184, fingerprint: 'd26cb007', worst: 4.24 },
     },
   },
   {
@@ -464,8 +451,8 @@ const CAUSES: Cause[] = [
     worst: '4.49 at modern/light brand=violet surface=mauve tint=2%',
     pairs: {
       '--a63-text-tertiary on --a63-surface-muted < 4.5:1': {
-        contexts: 6,
-        fingerprint: 'e749f9c3',
+        contexts: 3,
+        fingerprint: '7250834d',
         worst: 4.49,
       },
     },
@@ -547,6 +534,8 @@ interface Loaded {
   plate: boolean
   /* The plate palette's least favourable theme fills (THEME_SURFACES), where it has them. */
   themeSurfaces?: { light: number[]; dark: number[] }
+  /* The same bound for each theme held apart from the shared one (THEME_SURFACES_APART). */
+  themeSurfacesApart: Record<string, { light: number[]; dark: number[] }>
   /* The ramp the plate palette assumes when a plate has no accent (FALLBACK_RAMP). */
   fallbackRamp?: Array<{ step: number; rgb: number[] }>
   autoRamp?: AutoRamp
@@ -616,7 +605,7 @@ function reset(loaded: Loaded) {
 
 /* Loaded at run time, so the file still runs on commits that predate them. */
 async function load(): Promise<Loaded> {
-  const loaded: Loaded = { plate: false }
+  const loaded: Loaded = { plate: false, themeSurfacesApart: {} }
   try {
     const url = new URL('../../../../scripts/design-system/lib/plate-palette.mjs', import.meta.url)
     const lib = await import(/* @vite-ignore */ url.href)
@@ -634,6 +623,7 @@ async function load(): Promise<Loaded> {
     document.head.append(style)
     loaded.plate = true
     loaded.themeSurfaces = lib.THEME_SURFACES
+    loaded.themeSurfacesApart = lib.THEME_SURFACES_APART
     loaded.fallbackRamp = lib.FALLBACK_RAMP
   } catch {
     // no plate palette on this commit
@@ -661,7 +651,7 @@ interface Finding {
   worst: string
 }
 
-let loaded: Loaded = { plate: false }
+let loaded: Loaded = { plate: false, themeSurfacesApart: {} }
 let walked = 0
 const findings = new Map<string, Finding>()
 /* Contexts each foreground was measured in, by kind. */
@@ -672,10 +662,11 @@ const lightPageSteps: Array<{ where: string; step: number }> = []
 /* Findings at the fractional tints, kept apart: their contexts are not in the domain. */
 const fractionalFindings = new Map<string, Finding>()
 let sink = findings
-/* The least favourable theme fills, untinted: the darkest light one and the lightest dark one. */
-const themeFills: Record<'light' | 'dark', { lum: number; where: string } | undefined> = {
-  light: undefined,
-  dark: undefined,
+/* The least favourable theme fills, untinted: the darkest light one and the lightest dark one, over
+   the themes that share a bound (key '') and in each theme with a bound of its own. */
+const themeFills: Record<'light' | 'dark', Map<string, { lum: number; where: string }>> = {
+  light: new Map(),
+  dark: new Map(),
 }
 
 function note(key: string, kind: Kind, fg: string, index: number, ratio: number, where: string) {
@@ -750,9 +741,10 @@ beforeAll(async () => {
         if (!rgb) continue
         const lum = luminance(rgb)
         const m = c.mode as 'light' | 'dark'
-        const now = themeFills[m]
+        const group = c.theme in loaded.themeSurfacesApart ? c.theme : ''
+        const now = themeFills[m].get(group)
         if (!now || (m === 'light' ? lum < now.lum : lum > now.lum))
-          themeFills[m] = { lum, where: `${where} ${s}` }
+          themeFills[m].set(group, { lum, where: `${where} ${s}` })
       }
     const page = value.get('--a63-surface-page')
     const panel = value.get('--a63-surface-panel')
@@ -985,10 +977,15 @@ describe('contrast invariants: every role meets its floor', () => {
     // past them (a darker light fill, a lighter dark one) would undercut that text.
     expect(loaded.themeSurfaces).toBeDefined()
     const rgb = ([r = 0, g = 0, b = 0]: number[]) => ({ r, g, b, a: 1 })
-    const light = luminance(rgb(loaded.themeSurfaces!.light))
-    const dark = luminance(rgb(loaded.themeSurfaces!.dark))
-    expect(themeFills.light!.lum, themeFills.light!.where).toBeGreaterThanOrEqual(light - 1e-4)
-    expect(themeFills.dark!.lum, themeFills.dark!.where).toBeLessThanOrEqual(dark + 1e-4)
+    for (const [group, bound] of [
+      ['', loaded.themeSurfaces!] as const,
+      ...Object.entries(loaded.themeSurfacesApart),
+    ]) {
+      const light = themeFills.light.get(group)!
+      const dark = themeFills.dark.get(group)!
+      expect(light.lum, light.where).toBeGreaterThanOrEqual(luminance(rgb(bound.light)) - 1e-4)
+      expect(dark.lum, dark.where).toBeLessThanOrEqual(luminance(rgb(bound.dark)) + 1e-4)
+    }
   })
 
   it("matches the plate palette's fallback ramp to the blue ramp the brand falls back to", () => {

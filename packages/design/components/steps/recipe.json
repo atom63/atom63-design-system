@@ -18,23 +18,26 @@
           "var": "--a63-action-neutral-foreground"
         },
         "track": {
-          "mix": {
-            "space": "oklch",
-            "stops": [
-              {
-                "color": {
-                  "ref": "steps.fill"
+          "var": "--a63-steps-track",
+          "fallback": {
+            "mix": {
+              "space": "oklch",
+              "stops": [
+                {
+                  "color": {
+                    "ref": "steps.fill"
+                  },
+                  "weight": {
+                    "var": "--a63-mix-tone-fill"
+                  }
                 },
-                "weight": {
-                  "var": "--a63-mix-tone-fill"
+                {
+                  "color": {
+                    "var": "--a63-surface-muted"
+                  }
                 }
-              },
-              {
-                "color": {
-                  "var": "--a63-surface-muted"
-                }
-              }
-            ]
+              ]
+            }
           }
         }
       }

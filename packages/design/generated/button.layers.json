@@ -13,6 +13,56 @@
   "terminal/blue/dark"
  ],
  "tokens": {
+  "--a63-action-control-border-width": {
+   "source": "native-css",
+   "trees": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    {
+     "dim": [
+      1,
+      "px"
+     ]
+    },
+    {
+     "dim": [
+      1,
+      "px"
+     ]
+    },
+    null,
+    null
+   ]
+  },
+  "--a63-control-outline-border-width": {
+   "source": "native-css",
+   "trees": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    {
+     "dim": [
+      1,
+      "px"
+     ]
+    },
+    {
+     "dim": [
+      1,
+      "px"
+     ]
+    },
+    null,
+    null
+   ]
+  },
   "--a63-glass-backdrop": {
    "source": "native-css",
    "trees": [

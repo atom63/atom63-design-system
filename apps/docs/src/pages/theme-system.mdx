@@ -10,8 +10,8 @@ Theme authoring is a cascade problem: establish stable semantic and family contr
 |----|----------|--------|---------------|
 | `modern` | `[data-a63-theme='modern']` | `themes/modern.css` | Inherits semantic light/dark paint; adds identity material. |
 | `aqua` | `[data-a63-theme='aqua']` | `themes/aqua.css` | Adds material plus explicit light/dark surface paint. |
-| `retro` | `[data-a63-theme='retro']` | `themes/retro.css` | Inherits semantic light/dark paint; adds bevel material. |
-| `terminal` | `[data-a63-theme='terminal']` | `themes/terminal.css` | Reasserts explicit light/dark phosphor surfaces and text, including nested mode scopes. |
+| `retro` | `[data-a63-theme='retro']` | `themes/retro.css` | Windows 95 and 98: one grey face for page, panel and button, pixel bevels, caption bars, and white (or black) wells. |
+| `terminal` | `[data-a63-theme='terminal']` | `themes/terminal.css` | A one-colour CRT: one mono face, the brand in a few intensities, reverse video for what is chosen. Light is the terminal's own reverse screen. |
 
 The old persisted ID `y2k` migrates to `retro`; it is not a selector or option. `[data-ui-theme]` is dead. OS63's `data-os63-ui-theme` is a temporary app-local bridge with the same IDs, not a second theme system.
 
@@ -25,7 +25,7 @@ The axes are coordinates, not presets. Their ownership is intentionally uneven w
 | Brand | Primary ramp and focus color. | Actions remain brand-driven. Terminal glow references `--a63-action-primary`; Aqua keeps its blue surface cast independent of the selected brand. |
 | Surface + tint | Neutral family and its brand bend. | Modern and Retro receive the semantic result. Aqua and Terminal intentionally replace page/panel paint, so those surfaces do not receive the generic tint mix. |
 | Radius | Multiplier across the shared radius ramp. | Themes may choose contract radius steps such as `var(--radius-sm)`; they do not replace the global radius axis with a hardcoded scale. |
-| Font + type scale | Global type personality and scale. | Terminal adds mono styling to control contracts as skin character; the global font and scale still remain independently selectable. |
+| Font + type scale | Global type personality and scale. | Terminal sets all text in mono and Retro in Tahoma where it is installed; the global font and scale still remain independently selectable. |
 | Design language, input, density | Proportions, feedback, target size, and rhythm. | Themes do not own them. |
 | OS | Caption controls, launcher geometry, and platform-conventional chrome paint. | It is a peer coordinate: `theme=aqua × os=windows` needs no new theme file. |
 | Icon theme | React-rendered app-icon presentation. | It is not CSS theme material. |
@@ -81,7 +81,7 @@ The preview's recipes read semantic and family contracts. They do not branch on 
 
 ## Private material
 
-Theme files may keep scoped helpers and literal stacks that make sense only inside one skin. Current examples include `--aqua-overlay-drop`, `--retro-bevel-drop*`, and `--terminal-overlay-glow`, plus inline gel, bevel, and scanline recipes.
+Theme files may keep scoped helpers and literal stacks that make sense only inside one skin. Current examples include `--aqua-overlay-drop` and `--retro-bevel-*`, plus inline gel, bevel, and scanline recipes.
 
 The boundary is reuse:
 

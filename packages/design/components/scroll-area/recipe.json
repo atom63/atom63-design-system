@@ -62,9 +62,12 @@
       "when": {},
       "properties": {
         "border-radius": {
-          "var": "--radius-pill",
+          "var": "--a63-track-knob-radius",
           "fallback": {
-            "dim": [9999, "px"]
+            "var": "--radius-pill",
+            "fallback": {
+              "dim": [9999, "px"]
+            }
           }
         },
         "background-color": {

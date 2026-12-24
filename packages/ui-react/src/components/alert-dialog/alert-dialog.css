@@ -117,7 +117,23 @@
   }
 }
 
+/* A theme can draw the title as the caption bar of a window: --a63-dialog-caption-inset is how
+   far the bar stays from the popup's edge, and the bar runs out from the header's padding to
+   there. Unset, the title has no bar and no offset. */
 .a63-AlertDialog-title {
+  --caption-outset: calc(var(--a63-space-5) - var(--a63-dialog-caption-inset, var(--a63-space-5)));
+  margin-block-start: calc(-1 * var(--caption-outset));
+  margin-inline-start: calc(-1 * var(--caption-outset));
+  margin-inline-end: calc(-1 * var(--caption-outset));
+  padding-block: var(--a63-dialog-caption-padding, 0px);
+  /* The words stay where the body text starts. */
+  padding-inline: var(--caption-outset);
+  border-start-start-radius: calc(
+    var(--a63-overlay-radius, var(--radius-xl)) - var(--a63-dialog-caption-inset, 0px)
+  );
+  border-start-end-radius: calc(
+    var(--a63-overlay-radius, var(--radius-xl)) - var(--a63-dialog-caption-inset, 0px)
+  );
   /* Even lines when a title wraps, not a last word on its own. */
   text-wrap: balance;
 }
@@ -234,10 +250,15 @@
 
 /* The title: semibold at the xl type step on one line height, in primary text. */
 .a63-AlertDialog-popup .a63-AlertDialog-title {
-  font-size: var(--typography-xl-font-size);
-  font-weight: var(--font-weight-semibold);
-  line-height: 1;
-  color: var(--a63-text-primary);
+  font-size: min(
+    var(--typography-xl-font-size),
+    calc(var(--typography-sm-font-size) * var(--a63-dialog-caption-size, 9))
+  );
+  font-weight: var(--a63-dialog-caption-font-weight, var(--font-weight-semibold));
+  line-height: var(--a63-dialog-caption-line-height, 1);
+  color: var(--a63-dialog-caption-label, var(--a63-text-primary));
+  background-color: var(--a63-dialog-caption-background, transparent);
+  background-image: var(--a63-dialog-caption-gloss, none);
 }
 
 /* The description: the sm type step in secondary text. */
@@ -259,7 +280,10 @@
   border-top-width: var(--a63-control-border-width);
   border-top-style: solid;
   border-top-color: var(--a63-border-subtle);
-  background-color: color-mix(in oklab, var(--a63-surface-muted) var(--a63-mix-veil), transparent);
+  background-color: var(
+    --a63-dialog-footer-background,
+    color-mix(in oklab, var(--a63-surface-muted) var(--a63-mix-veil), transparent)
+  );
 }
 
 /* The bare footer: no band, a section step below. */

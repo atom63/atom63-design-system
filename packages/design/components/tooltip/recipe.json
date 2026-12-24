@@ -90,7 +90,10 @@
               }
             },
             {
-              "var": "--a63-overlay-shadow"
+              "var": "--a63-tooltip-shadow",
+              "fallback": {
+                "var": "--a63-overlay-shadow"
+              }
             }
           ]
         },

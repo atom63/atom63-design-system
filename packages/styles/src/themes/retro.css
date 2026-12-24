@@ -2,11 +2,12 @@
  * Generated from packages/design/tokens/themes/retro/theme.resolver.json by scripts/build-css-from-dtcg.mjs. Do not edit;
  * change the DTCG source and run `pnpm --filter @atom63/styles generate:tokens`.
  *
- * Retro theme — early-web / Windows-98 chrome: thick beveled edges and hard
- * offset shadows.
+ * Retro theme — the Windows 95 and 98 look, measured on native-size screenshots.
  *
- * Value-overrides only. Bevel stacks are theme-private under this selector.
- * Boxier radius and chunky borders complete the physical look.
+ * One grey face everywhere, and every edge drawn as two one-pixel lines: light on
+ * the top and left, shade on the bottom and right. Raised is what can be pressed,
+ * sunken is what can be filled in, and nothing casts a shadow. The edge colours
+ * are theme-private and set per mode; dark keeps the drawing on a charcoal face.
  */
 @layer theme, base, components, utilities, a63.tokens, a63.themes;
 @import './retro.native.css' layer(a63.themes);
@@ -14,95 +15,30 @@
 @layer a63.themes {
   /* source: packages/design/tokens/themes/retro/theme.resolver.json#/sets/01-data-a63-theme-retro */
   [data-a63-theme='retro'] {
-    /* Theme-private helpers reused across contract knobs. The control drop is lighter than the bevel's own shade (28%), so the two read as an edge and its shadow and not as one thick band. */
-    --retro-bevel-drop: 2px 2px 0 color-mix(in oklch, black 16%, transparent);
-    --retro-bevel-drop-md: 3px 3px 0 color-mix(in oklch, black 30%, transparent);
-    --retro-bevel-drop-lg: 4px 4px 0 color-mix(in oklch, black 34%, transparent);
     --a63-control-radius: var(--radius-sm);
-    --a63-control-border-width: 2px;
     --a63-control-focus-ring-width: 2px;
-    --a63-control-shadow:
-      inset 2px 2px 0 color-mix(in oklch, white 55%, transparent),
-      inset -2px -2px 0 color-mix(in oklch, black 28%, transparent), var(--retro-bevel-drop);
-    /* Under a settings tile (PanelSettingButton), which keeps its border in every state: the hard drop alone, as under an outline button. */
-    --a63-control-shadow-tile: var(--retro-bevel-drop);
-    /* Under a control that draws its own border (an outline or disabled button): the hard drop alone. The bevel starts inside the border, so with both the control shows two edges. */
-    --a63-control-shadow-flat: var(--retro-bevel-drop);
-    /* Pressed: the bevel inverts (recessed) and the hard drop collapses — the
-          button physically pushes in. Pairs with the default translateY(1px) press. */
-    --a63-control-shadow-active:
-      inset 2px 2px 0 color-mix(in oklch, black 30%, transparent),
-      inset -1px -1px 0 color-mix(in oklch, white 22%, transparent);
+    --a63-control-shadow: var(--retro-bevel-raised);
+    /* A quiet control (an outline or disabled button) takes the toolbar edge. */
+    --a63-control-shadow-flat: var(--retro-bevel-thin);
+    --a63-control-shadow-tile: var(--retro-bevel-thin);
+    /* Held down: the same lines, the light and the shade swapped. */
+    --a63-control-shadow-active: var(--retro-bevel-sunken);
+    /* A flat toolbar button lifts under the pointer. */
+    --a63-control-ghost-hover-shadow: var(--retro-bevel-thin);
+    /* Dividers and dashed lines. Controls draw their edge as a bevel and set no border of their own. */
+    --a63-control-border-width: 1px;
+    --a63-control-outline-border-width: 0px;
+    --a63-control-outline-background: var(--a63-surface-panel);
+    --a63-control-outline-hover-background: color-mix(
+      in oklab,
+      var(--a63-surface-panel) 45%,
+      var(--a63-surface-muted)
+    );
     --a63-control-gloss: none;
-    /* The appearance panel's preview Button shows the filled button, so its bevel is its edge too. */
-    --a63-action-sample-border-width: 0px;
-    /* The bevel is the filled button's edge. An inset shadow starts inside the border, so a border in the fill colour would push the bevel 2px in and draw a second ring, which a round button shows as crescents. */
-    --a63-action-control-border-width: 0px;
-    --a63-field-shadow:
-      inset 2px 2px 0 color-mix(in oklch, black 22%, transparent),
-      inset -1px -1px 0 color-mix(in oklch, white 40%, transparent);
-    --a63-overlay-shadow:
-      inset 1px 1px 0 color-mix(in oklch, white 50%, transparent),
-      inset -1px -1px 0 color-mix(in oklch, black 22%, transparent), var(--retro-bevel-drop-md);
-    --a63-overlay-border-style: outset;
-    --a63-overlay-border-width: 2px;
-    --a63-overlay-drag-shadow:
-      inset 1px 1px 0 color-mix(in oklch, white 50%, transparent),
-      inset -1px -1px 0 color-mix(in oklch, black 22%, transparent), var(--retro-bevel-drop-lg);
-    /* Win98 bevel as real geometry: light on top + left, dark on bottom + right.
-          Per-side BORDER colors, so the bevel mitres around the corner arc and holds
-          at any radius — radius is a personalization axis, not a per-theme constant.
-          Order: top right bottom left. */
-    --a63-widget-rim-width: 2px;
-    --a63-widget-rim-border-color: color-mix(in oklch, white 50%, transparent)
-      color-mix(in oklch, black 22%, transparent) color-mix(in oklch, black 22%, transparent)
-      color-mix(in oklch, white 50%, transparent);
-    /* Bevel moved to the rim; keep only the hard drop. */
-    --a63-widget-shadow: var(--retro-bevel-drop-md);
-    /* Opaque face. The contract's 82% default lets the rim gradient bleed through,
-          which turns the bevel's hard diagonal stop into a seam across the whole card.
-          Win98 plastic is not glass — the face should be solid regardless. */
-    --a63-widget-background-color: var(--a63-surface-overlay);
-    /* The bevel's inner light and shade. The 2px outset border is the surface's one edge (one-boundary), so no outer drop shadow. */
-    --a63-surface-shadow:
-      inset 1px 1px 0 color-mix(in oklch, white 55%, transparent),
-      inset -1px -1px 0 color-mix(in oklch, black 22%, transparent);
-    /* Retro surfaces/overlays are chunky beveled frames: 2px outset border, hard
-          square corners via the radius personalization axis (not hardcoded here). */
-    --a63-surface-border-style: outset;
-    --a63-surface-border-width: 2px;
-    --a63-surface-raised-shadow: var(--a63-surface-shadow);
+    --a63-control-well-background-sidebar: var(--a63-surface-muted);
     --a63-track-rail-radius: var(--a63-control-radius);
     --a63-track-knob-radius: var(--a63-control-radius);
-    --a63-track-shadow:
-      inset 1px 1px 0 color-mix(in oklch, black 22%, transparent),
-      inset -1px -1px 0 color-mix(in oklch, white 40%, transparent);
-    --a63-marker-shadow:
-      inset 1px 1px 0 color-mix(in oklch, white 50%, transparent),
-      inset -1px -1px 0 color-mix(in oklch, black 20%, transparent),
-      1px 1px 0 color-mix(in oklch, black 15%, transparent);
-    --a63-choice-box-shadow:
-      inset 1px 1px 0 color-mix(in oklch, black 24%, transparent),
-      inset -1px -1px 0 color-mix(in oklch, white 42%, transparent);
-    --a63-choice-box-shadow-checked:
-      inset 1px 1px 0 color-mix(in oklch, white 38%, transparent),
-      inset -1px -1px 0 color-mix(in oklch, black 24%, transparent);
-    --a63-choice-indicator-gloss: none;
-    /* Segmented controls — welded Win98 cells; selected = pressed-in bevel. */
-    --a63-segment-track-background: var(--a63-surface-panel);
-    --a63-segment-track-border: var(--a63-border-control);
-    /* The track and the trays of cards draw a border, so no recess inside it: with both they show two edges. Tracks with no border (tabs, progress, slider) keep --a63-track-shadow. */
-    --a63-segment-track-shadow: 0 0 #0000;
-    --a63-segment-background: var(--a63-surface-panel);
-    --a63-segment-foreground: var(--a63-text-secondary);
-    --a63-segment-selected-background: var(--a63-surface-muted);
-    --a63-segment-selected-foreground: var(--a63-text-primary);
-    --a63-segment-selected-shadow: var(--a63-control-shadow-active);
-    --a63-segment-selected-gloss: none;
-    --a63-segment-primary-background: var(--a63-action-primary);
-    --a63-segment-primary-foreground: var(--a63-action-primary-foreground);
-    --a63-segment-primary-shadow: var(--a63-control-shadow-active);
-    --a63-segment-gloss: none;
+    --a63-track-shadow: var(--retro-bevel-well);
     --a63-weather-foreground: white;
     --a63-weather-muted-foreground: color-mix(in oklch, white 76%, transparent);
     --a63-weather-divider-color: color-mix(in oklch, white 32%, transparent);
@@ -124,9 +60,657 @@
         color-mix(in oklab, var(--a63-action-primary) 58%, var(--a63-surface-panel)),
         color-mix(in oklab, var(--a63-action-primary) 68%, var(--a63-text-primary))
       );
+    /* The two loud buttons carry the frame Windows gave the default button. */
+    --a63-action-control-shadow: var(--retro-bevel-framed);
+    --a63-action-control-border-width: 0px;
+    /* Windows had no round push button, so a pill follows the control radius. */
+    --a63-action-control-round-radius: var(--a63-control-radius);
+    /* Every button is the grey of its window; the frame, not a fill, marks the main one. */
+    --a63-action-control-background: var(--a63-surface-panel);
+    --a63-action-control-hover-background: color-mix(
+      in oklab,
+      var(--a63-surface-panel) 45%,
+      var(--a63-surface-muted)
+    );
+    --a63-action-control-label: var(--a63-text-primary);
+    --a63-action-secondary-shadow: var(--retro-bevel-raised);
+    --a63-action-secondary-background: var(--a63-surface-panel);
+    --a63-action-secondary-hover-background: color-mix(
+      in oklab,
+      var(--a63-surface-panel) 45%,
+      var(--a63-surface-muted)
+    );
+    --a63-action-raised-shadow: var(--retro-bevel-raised);
+    --a63-action-raised-shadow-active: var(--retro-bevel-sunken);
+    /* Greyed-out text looks pressed into the face. */
+    --a63-action-disabled-text-shadow: 1px 1px 0 var(--retro-bevel-light);
+    --a63-action-disabled-background: var(--a63-surface-panel);
+    --a63-action-sample-border-width: 0px;
+    --a63-field-shadow: var(--retro-bevel-sunken);
+    --a63-field-invalid-shadow: var(--retro-bevel-sunken), 0 0 0 1px var(--a63-status-danger);
+    --a63-field-border-width: 0px;
+    --a63-surface-shadow: var(--retro-bevel-window);
+    --a63-surface-raised-shadow: var(--a63-surface-shadow);
+    --a63-surface-border-width: 0px;
+    --a63-surface-sidebar: var(--a63-surface-panel);
+    --a63-surface-sidebar-selected: var(--a63-surface-muted);
+    /* Each cell of a toolbar is its own button. */
+    --a63-segment-cell-shadow: var(--retro-bevel-thin);
+    --a63-segment-track-shadow: var(--retro-bevel-thin);
+    /* The chosen cell of a toolbar is held down. */
+    --a63-segment-plate-shadow: var(--retro-bevel-sunken);
+    --a63-segment-selected-shadow: var(--retro-bevel-sunken);
+    --a63-segment-selected-gloss: none;
+    /* The held cell lightens, as the dither of white and grey did. */
+    --a63-segment-selected-background: var(--a63-surface-muted);
+    --a63-segment-selected-foreground: var(--a63-text-primary);
+    --a63-segment-primary-shadow: var(--retro-bevel-sunken);
+    --a63-segment-primary-plate-shadow: var(--retro-bevel-sunken);
+    --a63-segment-primary-background: var(--a63-action-primary);
+    --a63-segment-primary-foreground: var(--a63-action-primary-foreground);
+    --a63-segment-border-width: 0px;
+    --a63-segment-pill-radius: var(--a63-control-radius);
+    --a63-segment-inset: 0px;
+    --a63-segment-gloss: none;
+    --a63-segment-track-background: var(--a63-surface-panel);
+    --a63-segment-track-border: var(--a63-border-control);
+    --a63-segment-seam: var(--retro-bevel-shade);
+    --a63-segment-background: var(--a63-surface-panel);
+    --a63-segment-foreground: var(--a63-text-primary);
+    --a63-segment-pill-background: var(--a63-surface-panel);
+    --a63-dialog-close-shadow: var(--retro-bevel-raised);
+    --a63-dialog-close-shadow-active: var(--retro-bevel-sunken);
+    --a63-dialog-close-size: 1.125rem;
+    --a63-dialog-close-inset: 7px;
+    --a63-dialog-close-background: var(--a63-surface-panel);
+    --a63-dialog-close-hover-background: var(--a63-surface-muted);
+    --a63-dialog-close-label: var(--a63-text-primary);
+    /* The title is the caption bar of a window. */
+    --a63-dialog-caption-inset: 3px;
+    --a63-dialog-caption-padding: 4px;
+    /* Windows 98 faded the bar from navy. */
+    --a63-dialog-caption-gloss: linear-gradient(
+      to right,
+      var(--a63-brand-900),
+      var(--a63-brand-600)
+    );
+    --a63-dialog-caption-font-weight: 700;
+    /* Caps the title at the sm type step, on every type scale. */
+    --a63-dialog-caption-size: 1;
+    --a63-dialog-caption-line-height: 1.375;
+    --a63-dialog-caption-background: var(--a63-brand-800);
+    --a63-dialog-caption-label: white;
+    /* A dialog is one face down to its buttons. */
+    --a63-dialog-footer-background: transparent;
+    --a63-overlay-shadow: var(--retro-bevel-window);
+    --a63-overlay-drag-shadow: var(--a63-overlay-shadow);
+    --a63-overlay-border-width: 0px;
+    --a63-marker-shadow: var(--retro-bevel-thin);
+    /* A badge cannot be pressed, so it has no raised edge. */
+    --a63-badge-shadow: 0 0 #0000;
+    --a63-badge-background: var(--a63-text-secondary);
+    --a63-badge-label: var(--a63-surface-panel);
+    --a63-choice-box-shadow: var(--retro-bevel-sunken);
+    --a63-choice-box-shadow-checked: var(--retro-bevel-sunken);
+    --a63-choice-border-width: 0px;
+    --a63-choice-dot-size: 0.375rem;
+    --a63-choice-indicator-gloss: none;
+    /* A black mark on the same white: Windows did not fill a checked box. */
+    --a63-choice-on-background: var(--a63-field-background);
+    --a63-choice-off-background: var(--a63-field-background);
+    --a63-choice-on-label: var(--a63-text-primary);
+    --a63-toggle-shadow: var(--retro-bevel-sunken);
+    --a63-toggle-border-width: 0px;
+    --a63-toggle-on-background: var(--a63-surface-muted);
+    --a63-toggle-on-foreground: var(--a63-text-primary);
+    /* The top edge of the page the tabs belong to. */
+    --a63-tabs-track-shadow: inset 0 -1px 0 var(--retro-bevel-light);
+    /* The front tab: raised on three sides and open to its page. */
+    --a63-tabs-plate-shadow:
+      inset 1px 1px 0 var(--retro-bevel-light), inset -1px 0 0 var(--retro-bevel-dark),
+      inset 2px 2px 0 var(--retro-bevel-soft), inset -2px 0 0 var(--retro-bevel-shade);
+    --a63-tabs-attached-selected-shadow:
+      inset 1px 1px 0 var(--retro-bevel-light), inset -1px 0 0 var(--retro-bevel-shade);
+    --a63-tabs-attached-border: var(--retro-bevel-shade);
+    --a63-tabs-attached-selected-border: var(--retro-bevel-shade);
+    --a63-tabs-attached-seam-border: var(--a63-surface-panel);
+    --a63-tabs-track-background: var(--a63-surface-panel);
+    --a63-tabs-plate-background: var(--a63-surface-panel);
+    --a63-tabs-label: var(--a63-text-primary);
+    --a63-tabs-selected-label: var(--a63-text-primary);
+    --a63-switch-on-shadow: var(--retro-bevel-sunken);
+    --a63-switch-thumb-shadow: var(--retro-bevel-raised);
+    --a63-switch-border-width: 0px;
+    --a63-switch-thumb-border-width: 0px;
+    --a63-switch-thumb-inset: 2px;
+    --a63-switch-off-background: var(--a63-surface-muted);
+    --a63-slider-track-shadow: var(--retro-bevel-well);
+    --a63-slider-thumb-shadow: var(--retro-bevel-raised);
+    --a63-slider-thumb-border-width: 0px;
+    /* The upright thumb of a Windows trackbar. */
+    --a63-slider-thumb-thickness: 0.6875rem;
+    --a63-slider-thumb-length: 1.3125rem;
+    --a63-slider-thumb-background: var(--a63-surface-panel);
+    --a63-slider-track-background: var(--a63-surface-muted);
+    --a63-select-cap-shadow: var(--retro-bevel-raised);
+    /* The arrow button sits inside the sunken edge. */
+    --a63-select-cap-inset: 2px;
+    --a63-select-cap-background: var(--a63-surface-panel);
+    --a63-select-cap-label: var(--a63-text-primary);
+    --a63-progress-track-shadow:
+      -1px -1px 0 0 var(--retro-bevel-outer-shade), 0 0 0 1px var(--retro-bevel-outer-light);
+    --a63-progress-track-height: 0.875rem;
+    --a63-progress-track-radius: 0px;
+    /* Progress counted in blocks. */
+    --a63-progress-fill-gloss: repeating-linear-gradient(
+      to right,
+      transparent 0px,
+      transparent 10px,
+      var(--a63-progress-track-background) 10px,
+      var(--a63-progress-track-background) 12px
+    );
+    --a63-progress-track-background: var(--a63-surface-panel);
+    --a63-scrollbar-thumb-shadow: var(--retro-bevel-raised);
+    --a63-scrollbar-size: 1rem;
+    --a63-scrollbar-margin: 0px;
+    --a63-scrollbar-track-background: var(--a63-surface-muted);
+    --a63-scrollbar-thumb-background: var(--a63-surface-panel);
+    /* A black line and no bevel. */
+    --a63-tooltip-shadow: 0 0 0 1px var(--retro-bevel-dark);
+    --a63-tooltip-texture-image: none;
+    /* The pale yellow help tag, in both modes. */
+    --a63-tooltip-background: oklch(0.987 0.026 102.212) /* --color-yellow-50 */;
+    --a63-tooltip-label: var(--surface-light-12);
+    --a63-widget-shadow:
+      inset 1px 1px 0 var(--retro-bevel-soft), inset -1px -1px 0 var(--retro-bevel-shade);
+    --a63-widget-rim-width: 2px;
+    /* A tile keeps its bevel as a real border, light on the top and left, so it mitres around a rounded corner. */
+    --a63-widget-rim-border-color: var(--retro-bevel-outer-light) var(--retro-bevel-outer-dark)
+      var(--retro-bevel-outer-dark) var(--retro-bevel-outer-light);
+    --a63-widget-background-color: var(--a63-surface-overlay);
+    --a63-frame-border-width: 0px;
+    --a63-menu-item-margin-inline: -0.125rem;
+    --a63-menu-item-edge-inset: 0.125rem;
+    /* The solid row is mark enough for the keyboard too. */
+    --a63-menu-focus-ring-width: 0px;
+    --a63-menu-separator-shadow: 0 1px 0 0 var(--retro-bevel-outer-light);
+    /* The solid row with white text. */
+    --a63-menu-highlight-background: var(--a63-action-primary);
+    --a63-menu-highlight-foreground: var(--a63-action-primary-foreground);
+    --a63-menu-highlight-accessory-color: var(--a63-action-primary-foreground);
+    --a63-menu-separator: var(--retro-bevel-shade);
+    --a63-menu-selected-indicator: var(--a63-text-primary);
+    /* Etched: a grey line and the white one beside it. */
+    --a63-separator-shadow: 1px 1px 0 0 var(--retro-bevel-outer-light);
+    /* The field of a palette is a field like any other. */
+    --a63-command-field-shadow: var(--a63-field-shadow);
+    --a63-command-field-background: var(--a63-field-background);
+    --a63-toast-action-shadow: var(--retro-bevel-raised);
+    --a63-toast-action-background: var(--a63-surface-panel);
+    --a63-toast-action-label: var(--a63-text-primary);
+    /* Darker than the face, where the muted surface it starts from is lighter. */
+    --a63-steps-track: color-mix(in oklab, var(--a63-surface-panel) 84%, var(--a63-text-primary));
+    --a63-selection-thumb: var(--a63-surface-panel);
+    /* The face Microsoft set Windows in from Windows 2000 on, and a close relative of the MS Sans Serif before it. Windows and macOS have it, iOS has Verdana. The font axis wins over it. */
+    --a63-font-face:
+      'Tahoma', 'Verdana', 'Geist', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+      'Segoe UI Emoji';
+    /* A push button: white and black outside, pale grey and mid grey inside, a pixel each. */
+    --retro-bevel-raised:
+      inset 1px 1px 0 var(--retro-bevel-light), inset -1px -1px 0 var(--retro-bevel-dark),
+      inset 2px 2px 0 var(--retro-bevel-soft), inset -2px -2px 0 var(--retro-bevel-shade);
+    /* A text field, and a button held down. */
+    --retro-bevel-sunken:
+      inset 1px 1px 0 var(--retro-bevel-outer-shade), inset -1px -1px 0 var(--retro-bevel-light),
+      inset 2px 2px 0 var(--retro-bevel-dark), inset -2px -2px 0 var(--retro-bevel-soft);
+    /* The default button of a dialog: a black line around the raised edge. */
+    --retro-bevel-framed:
+      inset 0 0 0 1px var(--retro-bevel-dark), inset 2px 2px 0 var(--retro-bevel-light),
+      inset -2px -2px 0 var(--retro-bevel-dark), inset 3px 3px 0 var(--retro-bevel-soft),
+      inset -3px -3px 0 var(--retro-bevel-shade);
+    /* A flat toolbar button: one line instead of two. */
+    --retro-bevel-thin:
+      inset 1px 1px 0 var(--retro-bevel-light), inset -1px -1px 0 var(--retro-bevel-shade);
+    /* A status-bar cell or a progress trough: one sunken line. */
+    --retro-bevel-well:
+      inset 1px 1px 0 var(--retro-bevel-shade), inset -1px -1px 0 var(--retro-bevel-light);
+    /* The edge of a window, drawn outside the box so nothing in it covers the lines. */
+    --retro-bevel-window:
+      -1px -1px 0 0 var(--retro-bevel-outer-light), 0 0 0 1px var(--retro-bevel-outer-shade),
+      -1px -1px 0 1px var(--retro-bevel-outer-soft), 0 0 0 2px var(--retro-bevel-outer-dark);
   }
 
-  /* source: packages/design/tokens/themes/retro/theme.resolver.json#/sets */
+  /* source: packages/design/tokens/themes/retro/theme.resolver.json#/sets/02-data-a63-theme-retro-is-root-light-data-a63-mode- */
+  [data-a63-theme='retro']:is(:root, .light, [data-a63-mode='light']),
+  [data-a63-theme='retro']
+    :is(.light, [data-a63-mode='light']):not(
+      [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']),
+      [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) *
+    ),
+  [data-a63-theme='retro']
+    [data-a63-theme]:not([data-a63-theme='retro'])
+    [data-a63-theme='retro']
+    :is(.light, [data-a63-mode='light']):not(
+      [data-a63-theme='retro']
+        [data-a63-theme]:not([data-a63-theme='retro'])
+        [data-a63-theme='retro']
+        [data-a63-theme]:not([data-a63-theme='retro']),
+      [data-a63-theme='retro']
+        [data-a63-theme]:not([data-a63-theme='retro'])
+        [data-a63-theme='retro']
+        [data-a63-theme]:not([data-a63-theme='retro'])
+        *
+    ) {
+    /* The series sit on a mid grey, so each is a step deeper than in the other themes. */
+    --a63-chart-1: color-mix(in oklch, var(--a63-action-primary) 82%, black);
+    --a63-chart-2: oklch(from var(--a63-chart-1) 0.48 0.13 calc(h + 144));
+    --a63-chart-3: oklch(from var(--a63-chart-1) 0.45 0.12 calc(h + 288));
+    --a63-chart-4: oklch(from var(--a63-chart-1) 0.48 0.13 calc(h + 216));
+    --a63-chart-5: oklch(from var(--a63-chart-1) 0.41 0.15 calc(h + 72));
+    /* The #c0c0c0 of Windows 95: page, panes and controls are one face, so only edges part them. */
+    --a63-surface-page: color-mix(
+      in oklab,
+      color-mix(in oklab, var(--surface-light-8) 78%, var(--surface-light-7))
+        calc(100% - var(--a63-surface-tint)),
+      var(--a63-brand-200) var(--a63-surface-tint)
+    );
+    --a63-surface-panel: color-mix(
+      in oklab,
+      color-mix(in oklab, var(--surface-light-8) 78%, var(--surface-light-7))
+        calc((100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
+      var(--a63-brand-200) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
+    );
+    --a63-surface-overlay: color-mix(
+      in oklab,
+      color-mix(in oklab, var(--surface-light-8) 78%, var(--surface-light-7))
+        calc((100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
+      var(--a63-brand-200) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
+    );
+    /* Lighter than the face: the average of the white and grey dither in a held button and a scroll trough. */
+    --a63-surface-muted: color-mix(
+      in oklab,
+      var(--surface-light-5) calc(100% - var(--a63-surface-tint)),
+      var(--a63-brand-100) var(--a63-surface-tint)
+    );
+    --a63-surface-recessed: var(--a63-surface-panel);
+    --a63-surface-control-hover: var(--a63-surface-muted);
+    --a63-field-background: color-mix(
+      in oklab,
+      var(--surface-light-1) calc(100% - var(--a63-surface-tint)),
+      var(--a63-brand-50) var(--a63-surface-tint)
+    );
+    /* Darker than in the other themes: the face is a mid grey. */
+    --a63-text-secondary: color-mix(
+      in oklab,
+      color-mix(in oklab, var(--surface-light-11) 22%, var(--surface-light-12))
+        calc(100% - var(--a63-surface-tint) * 0.3),
+      var(--a63-brand-900) calc(var(--a63-surface-tint) * 0.3)
+    );
+    --a63-text-tertiary: color-mix(
+      in oklab,
+      color-mix(in oklab, var(--surface-light-11) 60%, var(--surface-light-12))
+        calc(100% - var(--a63-surface-tint) * 0.3),
+      var(--a63-brand-800) calc(var(--a63-surface-tint) * 0.3)
+    );
+    --a63-text-accent: var(--a63-brand-800);
+    --a63-text-danger: var(--color-danger-800);
+    --a63-text-info: var(--color-info-800);
+    --a63-text-success: var(--color-success-900);
+    --a63-text-warning: var(--color-warning-900);
+    --a63-border-subtle: color-mix(in oklab, var(--a63-surface-panel) 72%, black);
+    --a63-border-control: color-mix(in oklab, var(--a63-surface-panel) 60%, black);
+    --a63-border-input: var(--surface-light-11);
+    --a63-border-danger: var(--color-danger-700);
+    --a63-status-danger: var(--color-danger-700);
+    --a63-status-danger-subtle-foreground: var(--color-danger-900);
+    --a63-status-info: var(--color-info-700);
+    --a63-status-info-subtle-foreground: var(--color-info-900);
+    --a63-status-success: var(--color-success-800);
+    --a63-status-success-subtle-foreground: var(--color-success-900);
+    --a63-status-warning: var(--color-warning-700);
+    --a63-status-warning-subtle-foreground: var(--color-warning-900);
+    --a63-action-danger-subtle-foreground: var(--color-danger-900);
+    --a63-action-disabled-foreground: color-mix(
+      in oklab,
+      var(--surface-light-10) 35%,
+      var(--surface-light-11)
+    );
+    --a63-focus-ring: var(--a63-brand-700);
+    --a63-category-red-subtle-foreground: color-mix(
+      in oklch,
+      oklch(0.505 0.213 27.518) /* --color-red-700 */ 72%,
+      black
+    );
+    --a63-category-orange-subtle-foreground: color-mix(
+      in oklch,
+      oklch(0.47 0.157 37.304) /* --color-orange-800 */ 72%,
+      black
+    );
+    --a63-category-amber-subtle-foreground: color-mix(
+      in oklch,
+      oklch(0.473 0.137 46.201) /* --color-amber-800 */ 72%,
+      black
+    );
+    --a63-category-yellow-subtle-foreground: color-mix(
+      in oklch,
+      oklch(0.476 0.114 61.907) /* --color-yellow-800 */ 72%,
+      black
+    );
+    --a63-category-lime-subtle-foreground: color-mix(
+      in oklch,
+      oklch(0.453 0.124 130.933) /* --color-lime-800 */ 72%,
+      black
+    );
+    --a63-category-green-subtle-foreground: color-mix(
+      in oklch,
+      oklch(0.448 0.119 151.328) /* --color-green-800 */ 72%,
+      black
+    );
+    --a63-category-emerald-subtle-foreground: color-mix(
+      in oklch,
+      oklch(0.432 0.095 166.913) /* --color-emerald-800 */ 72%,
+      black
+    );
+    --a63-category-teal-subtle-foreground: color-mix(
+      in oklch,
+      oklch(0.437 0.078 188.216) /* --color-teal-800 */ 72%,
+      black
+    );
+    --a63-category-cyan-subtle-foreground: color-mix(
+      in oklch,
+      oklch(0.45 0.085 224.283) /* --color-cyan-800 */ 72%,
+      black
+    );
+    --a63-category-sky-subtle-foreground: color-mix(
+      in oklch,
+      oklch(0.5 0.134 242.749) /* --color-sky-700 */ 72%,
+      black
+    );
+    --a63-category-blue-subtle-foreground: color-mix(
+      in oklch,
+      oklch(0.488 0.243 264.376) /* --color-blue-700 */ 72%,
+      black
+    );
+    --a63-category-indigo-subtle-foreground: color-mix(
+      in oklch,
+      oklch(0.457 0.24 277.023) /* --color-indigo-700 */ 72%,
+      black
+    );
+    --a63-category-violet-subtle-foreground: color-mix(
+      in oklch,
+      oklch(0.491 0.27 292.581) /* --color-violet-700 */ 72%,
+      black
+    );
+    --a63-category-purple-subtle-foreground: color-mix(
+      in oklch,
+      oklch(0.496 0.265 301.924) /* --color-purple-700 */ 72%,
+      black
+    );
+    --a63-category-fuchsia-subtle-foreground: color-mix(
+      in oklch,
+      oklch(0.518 0.253 323.949) /* --color-fuchsia-700 */ 72%,
+      black
+    );
+    --a63-category-pink-subtle-foreground: color-mix(
+      in oklch,
+      oklch(0.459 0.187 3.815) /* --color-pink-800 */ 72%,
+      black
+    );
+    --a63-category-rose-subtle-foreground: color-mix(
+      in oklch,
+      oklch(0.455 0.188 13.697) /* --color-rose-800 */ 72%,
+      black
+    );
+    --a63-category-slate-subtle-foreground: color-mix(
+      in oklch,
+      oklch(0.372 0.044 257.287) /* --color-slate-700 */ 72%,
+      black
+    );
+    --a63-category-gray-subtle-foreground: color-mix(
+      in oklch,
+      oklch(0.373 0.034 259.733) /* --color-gray-700 */ 72%,
+      black
+    );
+    --a63-category-zinc-subtle-foreground: color-mix(
+      in oklch,
+      oklch(0.37 0.013 285.805) /* --color-zinc-700 */ 72%,
+      black
+    );
+    --a63-category-neutral-subtle-foreground: color-mix(
+      in oklch,
+      oklch(0.371 0 0) /* --color-neutral-700 */ 72%,
+      black
+    );
+    --a63-category-stone-subtle-foreground: color-mix(
+      in oklch,
+      oklch(0.374 0.01 67.558) /* --color-stone-700 */ 72%,
+      black
+    );
+    --retro-bevel-light: white;
+    --retro-bevel-outer-light: white;
+    --retro-bevel-soft: color-mix(in oklch, white 50%, transparent);
+    /* Translucent, so the bevel of a coloured button takes its colour. */
+    --retro-bevel-shade: color-mix(in oklch, black 33%, transparent);
+    --retro-bevel-dark: var(--surface-light-12);
+    --retro-bevel-outer-soft: color-mix(in oklab, var(--a63-surface-panel) 50%, white);
+    --retro-bevel-outer-shade: color-mix(in oklab, var(--a63-surface-panel) 67%, black);
+    --retro-bevel-outer-dark: var(--surface-light-12);
+  }
+
+  /* source: packages/design/tokens/themes/retro/theme.resolver.json#/sets/03-data-a63-theme-retro-is-dark-data-a63-mode-dark */
+  [data-a63-theme='retro']:is(.dark, [data-a63-mode='dark']),
+  [data-a63-theme='retro']
+    :is(.dark, [data-a63-mode='dark']):not(
+      [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']),
+      [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) *
+    ),
+  [data-a63-theme='retro']
+    [data-a63-theme]:not([data-a63-theme='retro'])
+    [data-a63-theme='retro']
+    :is(.dark, [data-a63-mode='dark']):not(
+      [data-a63-theme='retro']
+        [data-a63-theme]:not([data-a63-theme='retro'])
+        [data-a63-theme='retro']
+        [data-a63-theme]:not([data-a63-theme='retro']),
+      [data-a63-theme='retro']
+        [data-a63-theme]:not([data-a63-theme='retro'])
+        [data-a63-theme='retro']
+        [data-a63-theme]:not([data-a63-theme='retro'])
+        *
+    ) {
+    /* The same face in charcoal, light enough for both the light and the dark line to show. */
+    --a63-surface-page: color-mix(
+      in oklab,
+      var(--surface-dark-4) calc(100% - var(--a63-surface-tint)),
+      var(--a63-brand-900) var(--a63-surface-tint)
+    );
+    --a63-surface-panel: color-mix(
+      in oklab,
+      var(--surface-dark-4) calc((100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
+      var(--a63-brand-900) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
+    );
+    --a63-surface-overlay: color-mix(
+      in oklab,
+      var(--surface-dark-4) calc((100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
+      var(--a63-brand-900) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
+    );
+    --a63-surface-muted: color-mix(
+      in oklab,
+      var(--surface-dark-6) calc(100% - var(--a63-surface-tint)),
+      var(--a63-brand-800) var(--a63-surface-tint)
+    );
+    --a63-surface-recessed: var(--a63-surface-panel);
+    --a63-surface-control-hover: oklch(
+      from
+        color-mix(
+          in oklab,
+          var(--surface-dark-6) calc(100% - var(--a63-surface-tint)),
+          var(--a63-brand-600) var(--a63-surface-tint)
+        )
+        min(l, 0.32) c h / 0.8
+    );
+    --a63-field-background: color-mix(
+      in oklab,
+      var(--surface-dark-2) calc(100% - var(--a63-surface-tint)),
+      var(--a63-brand-950) var(--a63-surface-tint)
+    );
+    --a63-text-secondary: color-mix(
+      in oklab,
+      color-mix(in oklab, var(--surface-dark-12) 72%, var(--surface-dark-11))
+        calc(100% - var(--a63-surface-tint) * 0.3),
+      var(--a63-brand-50) calc(var(--a63-surface-tint) * 0.3)
+    );
+    --a63-text-tertiary: color-mix(
+      in oklab,
+      var(--surface-dark-11) calc(100% - var(--a63-surface-tint) * 0.3),
+      var(--a63-brand-100) calc(var(--a63-surface-tint) * 0.3)
+    );
+    --a63-text-accent: var(--a63-brand-400);
+    --a63-text-danger: var(--color-danger-400);
+    --a63-text-info: var(--color-info-400);
+    --a63-text-success: var(--color-success-400);
+    --a63-text-warning: var(--color-warning-400);
+    --a63-status-danger: var(--color-danger-400);
+    --a63-status-danger-subtle-foreground: var(--color-danger-400);
+    --a63-status-info: var(--color-info-500);
+    --a63-status-info-subtle-foreground: var(--color-info-400);
+    --a63-status-success: var(--color-success-500);
+    --a63-status-success-subtle-foreground: var(--color-success-400);
+    --a63-status-warning: var(--color-warning-500);
+    --a63-status-warning-subtle-foreground: var(--color-warning-400);
+    --a63-border-danger: var(--color-danger-400);
+    --a63-border-subtle: color-mix(in oklab, var(--a63-surface-panel) 60%, black);
+    --a63-border-control: color-mix(in oklab, var(--a63-surface-panel) 78%, white);
+    --a63-border-input: color-mix(in oklab, var(--surface-dark-10) 50%, var(--surface-dark-11));
+    --a63-category-red-subtle-foreground: color-mix(
+      in oklch,
+      oklch(0.704 0.191 22.216) /* --color-red-400 */ 78%,
+      white
+    );
+    --a63-category-orange-subtle-foreground: color-mix(
+      in oklch,
+      oklch(0.75 0.183 55.934) /* --color-orange-400 */ 78%,
+      white
+    );
+    --a63-category-amber-subtle-foreground: color-mix(
+      in oklch,
+      oklch(0.828 0.189 84.429) /* --color-amber-400 */ 78%,
+      white
+    );
+    --a63-category-yellow-subtle-foreground: color-mix(
+      in oklch,
+      oklch(0.852 0.199 91.936) /* --color-yellow-400 */ 78%,
+      white
+    );
+    --a63-category-lime-subtle-foreground: color-mix(
+      in oklch,
+      oklch(0.841 0.238 128.85) /* --color-lime-400 */ 78%,
+      white
+    );
+    --a63-category-green-subtle-foreground: color-mix(
+      in oklch,
+      oklch(0.792 0.209 151.711) /* --color-green-400 */ 78%,
+      white
+    );
+    --a63-category-emerald-subtle-foreground: color-mix(
+      in oklch,
+      oklch(0.765 0.177 163.223) /* --color-emerald-400 */ 78%,
+      white
+    );
+    --a63-category-teal-subtle-foreground: color-mix(
+      in oklch,
+      oklch(0.777 0.152 181.912) /* --color-teal-400 */ 78%,
+      white
+    );
+    --a63-category-cyan-subtle-foreground: color-mix(
+      in oklch,
+      oklch(0.789 0.154 211.53) /* --color-cyan-400 */ 78%,
+      white
+    );
+    --a63-category-sky-subtle-foreground: color-mix(
+      in oklch,
+      oklch(0.746 0.16 232.661) /* --color-sky-400 */ 78%,
+      white
+    );
+    --a63-category-blue-subtle-foreground: color-mix(
+      in oklch,
+      oklch(0.707 0.165 254.624) /* --color-blue-400 */ 78%,
+      white
+    );
+    --a63-category-indigo-subtle-foreground: color-mix(
+      in oklch,
+      oklch(0.673 0.182 276.935) /* --color-indigo-400 */ 78%,
+      white
+    );
+    --a63-category-violet-subtle-foreground: color-mix(
+      in oklch,
+      oklch(0.702 0.183 293.541) /* --color-violet-400 */ 78%,
+      white
+    );
+    --a63-category-purple-subtle-foreground: color-mix(
+      in oklch,
+      oklch(0.714 0.203 305.504) /* --color-purple-400 */ 78%,
+      white
+    );
+    --a63-category-fuchsia-subtle-foreground: color-mix(
+      in oklch,
+      oklch(0.74 0.238 322.16) /* --color-fuchsia-400 */ 78%,
+      white
+    );
+    --a63-category-pink-subtle-foreground: color-mix(
+      in oklch,
+      oklch(0.718 0.202 349.761) /* --color-pink-400 */ 78%,
+      white
+    );
+    --a63-category-rose-subtle-foreground: color-mix(
+      in oklch,
+      oklch(0.712 0.194 13.428) /* --color-rose-400 */ 78%,
+      white
+    );
+    --a63-category-slate-subtle-foreground: color-mix(
+      in oklch,
+      oklch(0.704 0.04 256.788) /* --color-slate-400 */ 78%,
+      white
+    );
+    --a63-category-gray-subtle-foreground: color-mix(
+      in oklch,
+      oklch(0.707 0.022 261.325) /* --color-gray-400 */ 78%,
+      white
+    );
+    --a63-category-zinc-subtle-foreground: color-mix(
+      in oklch,
+      oklch(0.705 0.015 286.067) /* --color-zinc-400 */ 78%,
+      white
+    );
+    --a63-category-neutral-subtle-foreground: color-mix(
+      in oklch,
+      oklch(0.708 0 0) /* --color-neutral-400 */ 78%,
+      white
+    );
+    --a63-category-stone-subtle-foreground: color-mix(
+      in oklch,
+      oklch(0.709 0.01 56.259) /* --color-stone-400 */ 78%,
+      white
+    );
+    --a63-action-disabled-foreground: var(--surface-dark-10);
+    --a63-action-danger-subtle-foreground: var(--color-danger-400);
+    --a63-chart-1: var(--a63-brand-400);
+    --a63-chart-2: oklch(from var(--a63-chart-1) 0.76 0.14 calc(h + 144));
+    --a63-chart-3: oklch(from var(--a63-chart-1) 0.7 0.13 calc(h + 288));
+    --a63-chart-4: oklch(from var(--a63-chart-1) 0.82 0.13 calc(h + 216));
+    --a63-chart-5: oklch(from var(--a63-chart-1) 0.68 0.15 calc(h + 72));
+    --a63-focus-ring: var(--a63-brand-400);
+    --retro-bevel-light: color-mix(in oklch, white 38%, transparent);
+    --retro-bevel-soft: color-mix(in oklch, white 12%, transparent);
+    --retro-bevel-shade: color-mix(in oklch, black 36%, transparent);
+    --retro-bevel-dark: black;
+    --retro-bevel-outer-light: color-mix(in oklab, var(--a63-surface-panel) 62%, white);
+    --retro-bevel-outer-soft: color-mix(in oklab, var(--a63-surface-panel) 88%, white);
+    --retro-bevel-outer-shade: color-mix(in oklab, var(--a63-surface-panel) 64%, black);
+    --retro-bevel-outer-dark: black;
+  }
+
+  /* source: packages/design/tokens/themes/retro/theme.resolver.json#/$extensions/io.atom63.css/rescope */
   [data-a63-theme='retro'],
   [data-a63-theme='retro']
     :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not(
@@ -148,41 +732,502 @@
         *
     ) {
     /* The theme again on its element and the brand, surface, panel and mode scopes below it, keyed to the nearest mode scope. */
-    --a63-choice-box-shadow:
-      inset 1px 1px 0 color-mix(in oklch, black 24%, transparent),
-      inset -1px -1px 0 color-mix(in oklch, white 42%, transparent);
-    --a63-choice-box-shadow-checked:
-      inset 1px 1px 0 color-mix(in oklch, white 38%, transparent),
-      inset -1px -1px 0 color-mix(in oklch, black 24%, transparent);
-    --a63-control-shadow:
-      inset 2px 2px 0 color-mix(in oklch, white 55%, transparent),
-      inset -2px -2px 0 color-mix(in oklch, black 28%, transparent), var(--retro-bevel-drop);
-    --a63-control-shadow-active:
-      inset 2px 2px 0 color-mix(in oklch, black 30%, transparent),
-      inset -1px -1px 0 color-mix(in oklch, white 22%, transparent);
-    --a63-control-shadow-flat: var(--retro-bevel-drop);
-    --a63-field-shadow:
-      inset 2px 2px 0 color-mix(in oklch, black 22%, transparent),
-      inset -1px -1px 0 color-mix(in oklch, white 40%, transparent);
-    --a63-overlay-drag-shadow:
-      inset 1px 1px 0 color-mix(in oklch, white 50%, transparent),
-      inset -1px -1px 0 color-mix(in oklch, black 22%, transparent), var(--retro-bevel-drop-lg);
-    --a63-overlay-shadow:
-      inset 1px 1px 0 color-mix(in oklch, white 50%, transparent),
-      inset -1px -1px 0 color-mix(in oklch, black 22%, transparent), var(--retro-bevel-drop-md);
+    --a63-action-control-background: var(--a63-surface-panel);
+    --a63-action-control-hover-background: color-mix(
+      in oklab,
+      var(--a63-surface-panel) 45%,
+      var(--a63-surface-muted)
+    );
+    --a63-action-control-label: var(--a63-text-primary);
+    --a63-action-control-shadow: var(--retro-bevel-framed);
+    --a63-action-danger-subtle-foreground: var(--a63-if-light, var(--color-danger-900))
+      var(--a63-if-dark, var(--color-danger-400));
+    --a63-action-disabled-background: var(--a63-surface-panel);
+    --a63-action-disabled-foreground: var(
+        --a63-if-light,
+        color-mix(in oklab, var(--surface-light-10) 35%, var(--surface-light-11))
+      )
+      var(--a63-if-dark, var(--surface-dark-10));
+    --a63-action-disabled-text-shadow: 1px 1px 0 var(--retro-bevel-light);
+    --a63-action-raised-shadow: var(--retro-bevel-raised);
+    --a63-action-raised-shadow-active: var(--retro-bevel-sunken);
+    --a63-action-secondary-background: var(--a63-surface-panel);
+    --a63-action-secondary-hover-background: color-mix(
+      in oklab,
+      var(--a63-surface-panel) 45%,
+      var(--a63-surface-muted)
+    );
+    --a63-action-secondary-shadow: var(--retro-bevel-raised);
+    --a63-badge-background: var(--a63-text-secondary);
+    --a63-badge-label: var(--a63-surface-panel);
+    --a63-border-control: var(
+        --a63-if-light,
+        color-mix(in oklab, var(--a63-surface-panel) 60%, black)
+      )
+      var(--a63-if-dark, color-mix(in oklab, var(--a63-surface-panel) 78%, white));
+    --a63-border-danger: var(--a63-if-light, var(--color-danger-700))
+      var(--a63-if-dark, var(--color-danger-400));
+    --a63-border-input: var(--a63-if-light, var(--surface-light-11))
+      var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-10) 50%, var(--surface-dark-11)));
+    --a63-border-subtle: var(
+        --a63-if-light,
+        color-mix(in oklab, var(--a63-surface-panel) 72%, black)
+      )
+      var(--a63-if-dark, color-mix(in oklab, var(--a63-surface-panel) 60%, black));
+    --a63-category-amber-subtle-foreground: var(
+        --a63-if-light,
+        color-mix(in oklch, oklch(0.473 0.137 46.201) /* --color-amber-800 */ 72%, black)
+      )
+      var(
+        --a63-if-dark,
+        color-mix(in oklch, oklch(0.828 0.189 84.429) /* --color-amber-400 */ 78%, white)
+      );
+    --a63-category-blue-subtle-foreground: var(
+        --a63-if-light,
+        color-mix(in oklch, oklch(0.488 0.243 264.376) /* --color-blue-700 */ 72%, black)
+      )
+      var(
+        --a63-if-dark,
+        color-mix(in oklch, oklch(0.707 0.165 254.624) /* --color-blue-400 */ 78%, white)
+      );
+    --a63-category-cyan-subtle-foreground: var(
+        --a63-if-light,
+        color-mix(in oklch, oklch(0.45 0.085 224.283) /* --color-cyan-800 */ 72%, black)
+      )
+      var(
+        --a63-if-dark,
+        color-mix(in oklch, oklch(0.789 0.154 211.53) /* --color-cyan-400 */ 78%, white)
+      );
+    --a63-category-emerald-subtle-foreground: var(
+        --a63-if-light,
+        color-mix(in oklch, oklch(0.432 0.095 166.913) /* --color-emerald-800 */ 72%, black)
+      )
+      var(
+        --a63-if-dark,
+        color-mix(in oklch, oklch(0.765 0.177 163.223) /* --color-emerald-400 */ 78%, white)
+      );
+    --a63-category-fuchsia-subtle-foreground: var(
+        --a63-if-light,
+        color-mix(in oklch, oklch(0.518 0.253 323.949) /* --color-fuchsia-700 */ 72%, black)
+      )
+      var(
+        --a63-if-dark,
+        color-mix(in oklch, oklch(0.74 0.238 322.16) /* --color-fuchsia-400 */ 78%, white)
+      );
+    --a63-category-gray-subtle-foreground: var(
+        --a63-if-light,
+        color-mix(in oklch, oklch(0.373 0.034 259.733) /* --color-gray-700 */ 72%, black)
+      )
+      var(
+        --a63-if-dark,
+        color-mix(in oklch, oklch(0.707 0.022 261.325) /* --color-gray-400 */ 78%, white)
+      );
+    --a63-category-green-subtle-foreground: var(
+        --a63-if-light,
+        color-mix(in oklch, oklch(0.448 0.119 151.328) /* --color-green-800 */ 72%, black)
+      )
+      var(
+        --a63-if-dark,
+        color-mix(in oklch, oklch(0.792 0.209 151.711) /* --color-green-400 */ 78%, white)
+      );
+    --a63-category-indigo-subtle-foreground: var(
+        --a63-if-light,
+        color-mix(in oklch, oklch(0.457 0.24 277.023) /* --color-indigo-700 */ 72%, black)
+      )
+      var(
+        --a63-if-dark,
+        color-mix(in oklch, oklch(0.673 0.182 276.935) /* --color-indigo-400 */ 78%, white)
+      );
+    --a63-category-lime-subtle-foreground: var(
+        --a63-if-light,
+        color-mix(in oklch, oklch(0.453 0.124 130.933) /* --color-lime-800 */ 72%, black)
+      )
+      var(
+        --a63-if-dark,
+        color-mix(in oklch, oklch(0.841 0.238 128.85) /* --color-lime-400 */ 78%, white)
+      );
+    --a63-category-neutral-subtle-foreground: var(
+        --a63-if-light,
+        color-mix(in oklch, oklch(0.371 0 0) /* --color-neutral-700 */ 72%, black)
+      )
+      var(--a63-if-dark, color-mix(in oklch, oklch(0.708 0 0) /* --color-neutral-400 */ 78%, white));
+    --a63-category-orange-subtle-foreground: var(
+        --a63-if-light,
+        color-mix(in oklch, oklch(0.47 0.157 37.304) /* --color-orange-800 */ 72%, black)
+      )
+      var(
+        --a63-if-dark,
+        color-mix(in oklch, oklch(0.75 0.183 55.934) /* --color-orange-400 */ 78%, white)
+      );
+    --a63-category-pink-subtle-foreground: var(
+        --a63-if-light,
+        color-mix(in oklch, oklch(0.459 0.187 3.815) /* --color-pink-800 */ 72%, black)
+      )
+      var(
+        --a63-if-dark,
+        color-mix(in oklch, oklch(0.718 0.202 349.761) /* --color-pink-400 */ 78%, white)
+      );
+    --a63-category-purple-subtle-foreground: var(
+        --a63-if-light,
+        color-mix(in oklch, oklch(0.496 0.265 301.924) /* --color-purple-700 */ 72%, black)
+      )
+      var(
+        --a63-if-dark,
+        color-mix(in oklch, oklch(0.714 0.203 305.504) /* --color-purple-400 */ 78%, white)
+      );
+    --a63-category-red-subtle-foreground: var(
+        --a63-if-light,
+        color-mix(in oklch, oklch(0.505 0.213 27.518) /* --color-red-700 */ 72%, black)
+      )
+      var(
+        --a63-if-dark,
+        color-mix(in oklch, oklch(0.704 0.191 22.216) /* --color-red-400 */ 78%, white)
+      );
+    --a63-category-rose-subtle-foreground: var(
+        --a63-if-light,
+        color-mix(in oklch, oklch(0.455 0.188 13.697) /* --color-rose-800 */ 72%, black)
+      )
+      var(
+        --a63-if-dark,
+        color-mix(in oklch, oklch(0.712 0.194 13.428) /* --color-rose-400 */ 78%, white)
+      );
+    --a63-category-sky-subtle-foreground: var(
+        --a63-if-light,
+        color-mix(in oklch, oklch(0.5 0.134 242.749) /* --color-sky-700 */ 72%, black)
+      )
+      var(
+        --a63-if-dark,
+        color-mix(in oklch, oklch(0.746 0.16 232.661) /* --color-sky-400 */ 78%, white)
+      );
+    --a63-category-slate-subtle-foreground: var(
+        --a63-if-light,
+        color-mix(in oklch, oklch(0.372 0.044 257.287) /* --color-slate-700 */ 72%, black)
+      )
+      var(
+        --a63-if-dark,
+        color-mix(in oklch, oklch(0.704 0.04 256.788) /* --color-slate-400 */ 78%, white)
+      );
+    --a63-category-stone-subtle-foreground: var(
+        --a63-if-light,
+        color-mix(in oklch, oklch(0.374 0.01 67.558) /* --color-stone-700 */ 72%, black)
+      )
+      var(
+        --a63-if-dark,
+        color-mix(in oklch, oklch(0.709 0.01 56.259) /* --color-stone-400 */ 78%, white)
+      );
+    --a63-category-teal-subtle-foreground: var(
+        --a63-if-light,
+        color-mix(in oklch, oklch(0.437 0.078 188.216) /* --color-teal-800 */ 72%, black)
+      )
+      var(
+        --a63-if-dark,
+        color-mix(in oklch, oklch(0.777 0.152 181.912) /* --color-teal-400 */ 78%, white)
+      );
+    --a63-category-violet-subtle-foreground: var(
+        --a63-if-light,
+        color-mix(in oklch, oklch(0.491 0.27 292.581) /* --color-violet-700 */ 72%, black)
+      )
+      var(
+        --a63-if-dark,
+        color-mix(in oklch, oklch(0.702 0.183 293.541) /* --color-violet-400 */ 78%, white)
+      );
+    --a63-category-yellow-subtle-foreground: var(
+        --a63-if-light,
+        color-mix(in oklch, oklch(0.476 0.114 61.907) /* --color-yellow-800 */ 72%, black)
+      )
+      var(
+        --a63-if-dark,
+        color-mix(in oklch, oklch(0.852 0.199 91.936) /* --color-yellow-400 */ 78%, white)
+      );
+    --a63-category-zinc-subtle-foreground: var(
+        --a63-if-light,
+        color-mix(in oklch, oklch(0.37 0.013 285.805) /* --color-zinc-700 */ 72%, black)
+      )
+      var(
+        --a63-if-dark,
+        color-mix(in oklch, oklch(0.705 0.015 286.067) /* --color-zinc-400 */ 78%, white)
+      );
+    --a63-chart-1: var(--a63-if-light, color-mix(in oklch, var(--a63-action-primary) 82%, black))
+      var(--a63-if-dark, var(--a63-brand-400));
+    --a63-chart-2: var(--a63-if-light, oklch(from var(--a63-chart-1) 0.48 0.13 calc(h + 144)))
+      var(--a63-if-dark, oklch(from var(--a63-chart-1) 0.76 0.14 calc(h + 144)));
+    --a63-chart-3: var(--a63-if-light, oklch(from var(--a63-chart-1) 0.45 0.12 calc(h + 288)))
+      var(--a63-if-dark, oklch(from var(--a63-chart-1) 0.7 0.13 calc(h + 288)));
+    --a63-chart-4: var(--a63-if-light, oklch(from var(--a63-chart-1) 0.48 0.13 calc(h + 216)))
+      var(--a63-if-dark, oklch(from var(--a63-chart-1) 0.82 0.13 calc(h + 216)));
+    --a63-chart-5: var(--a63-if-light, oklch(from var(--a63-chart-1) 0.41 0.15 calc(h + 72)))
+      var(--a63-if-dark, oklch(from var(--a63-chart-1) 0.68 0.15 calc(h + 72)));
+    --a63-choice-box-shadow: var(--retro-bevel-sunken);
+    --a63-choice-box-shadow-checked: var(--retro-bevel-sunken);
+    --a63-choice-off-background: var(--a63-field-background);
+    --a63-choice-on-background: var(--a63-field-background);
+    --a63-choice-on-label: var(--a63-text-primary);
+    --a63-command-field-background: var(--a63-field-background);
+    --a63-command-field-shadow: var(--a63-field-shadow);
+    --a63-control-ghost-hover-shadow: var(--retro-bevel-thin);
+    --a63-control-outline-background: var(--a63-surface-panel);
+    --a63-control-outline-hover-background: color-mix(
+      in oklab,
+      var(--a63-surface-panel) 45%,
+      var(--a63-surface-muted)
+    );
+    --a63-control-shadow: var(--retro-bevel-raised);
+    --a63-control-shadow-active: var(--retro-bevel-sunken);
+    --a63-control-shadow-flat: var(--retro-bevel-thin);
+    --a63-control-shadow-tile: var(--retro-bevel-thin);
+    --a63-control-well-background-sidebar: var(--a63-surface-muted);
+    --a63-dialog-caption-background: var(--a63-brand-800);
+    --a63-dialog-caption-gloss: linear-gradient(
+      to right,
+      var(--a63-brand-900),
+      var(--a63-brand-600)
+    );
+    --a63-dialog-caption-label: white;
+    --a63-dialog-close-background: var(--a63-surface-panel);
+    --a63-dialog-close-hover-background: var(--a63-surface-muted);
+    --a63-dialog-close-label: var(--a63-text-primary);
+    --a63-dialog-close-shadow: var(--retro-bevel-raised);
+    --a63-dialog-close-shadow-active: var(--retro-bevel-sunken);
+    --a63-field-background: var(
+        --a63-if-light,
+        color-mix(
+          in oklab,
+          var(--surface-light-1) calc(100% - var(--a63-surface-tint)),
+          var(--a63-brand-50) var(--a63-surface-tint)
+        )
+      )
+      var(
+        --a63-if-dark,
+        color-mix(
+          in oklab,
+          var(--surface-dark-2) calc(100% - var(--a63-surface-tint)),
+          var(--a63-brand-950) var(--a63-surface-tint)
+        )
+      );
+    --a63-field-invalid-shadow: var(--retro-bevel-sunken), 0 0 0 1px var(--a63-status-danger);
+    --a63-field-shadow: var(--retro-bevel-sunken);
+    --a63-focus-ring: var(--a63-if-light, var(--a63-brand-700))
+      var(--a63-if-dark, var(--a63-brand-400));
+    --a63-marker-shadow: var(--retro-bevel-thin);
+    --a63-menu-highlight-accessory-color: var(--a63-action-primary-foreground);
+    --a63-menu-highlight-background: var(--a63-action-primary);
+    --a63-menu-highlight-foreground: var(--a63-action-primary-foreground);
+    --a63-menu-selected-indicator: var(--a63-text-primary);
+    --a63-menu-separator: var(--retro-bevel-shade);
+    --a63-menu-separator-shadow: 0 1px 0 0 var(--retro-bevel-outer-light);
+    --a63-overlay-drag-shadow: var(--a63-overlay-shadow);
+    --a63-overlay-shadow: var(--retro-bevel-window);
+    --a63-progress-fill-gloss: repeating-linear-gradient(
+      to right,
+      transparent 0px,
+      transparent 10px,
+      var(--a63-progress-track-background) 10px,
+      var(--a63-progress-track-background) 12px
+    );
+    --a63-progress-track-background: var(--a63-surface-panel);
+    --a63-progress-track-shadow:
+      -1px -1px 0 0 var(--retro-bevel-outer-shade), 0 0 0 1px var(--retro-bevel-outer-light);
+    --a63-scrollbar-thumb-background: var(--a63-surface-panel);
+    --a63-scrollbar-thumb-shadow: var(--retro-bevel-raised);
+    --a63-scrollbar-track-background: var(--a63-surface-muted);
     --a63-segment-background: var(--a63-surface-panel);
-    --a63-segment-foreground: var(--a63-text-secondary);
+    --a63-segment-cell-shadow: var(--retro-bevel-thin);
+    --a63-segment-foreground: var(--a63-text-primary);
+    --a63-segment-pill-background: var(--a63-surface-panel);
+    --a63-segment-plate-shadow: var(--retro-bevel-sunken);
     --a63-segment-primary-background: var(--a63-action-primary);
     --a63-segment-primary-foreground: var(--a63-action-primary-foreground);
-    --a63-segment-primary-shadow: var(--a63-control-shadow-active);
+    --a63-segment-primary-plate-shadow: var(--retro-bevel-sunken);
+    --a63-segment-primary-shadow: var(--retro-bevel-sunken);
+    --a63-segment-seam: var(--retro-bevel-shade);
     --a63-segment-selected-background: var(--a63-surface-muted);
     --a63-segment-selected-foreground: var(--a63-text-primary);
-    --a63-segment-selected-shadow: var(--a63-control-shadow-active);
+    --a63-segment-selected-shadow: var(--retro-bevel-sunken);
     --a63-segment-track-background: var(--a63-surface-panel);
     --a63-segment-track-border: var(--a63-border-control);
-    --a63-track-shadow:
-      inset 1px 1px 0 color-mix(in oklch, black 22%, transparent),
-      inset -1px -1px 0 color-mix(in oklch, white 40%, transparent);
+    --a63-segment-track-shadow: var(--retro-bevel-thin);
+    --a63-select-cap-background: var(--a63-surface-panel);
+    --a63-select-cap-label: var(--a63-text-primary);
+    --a63-select-cap-shadow: var(--retro-bevel-raised);
+    --a63-selection-thumb: var(--a63-surface-panel);
+    --a63-separator-shadow: 1px 1px 0 0 var(--retro-bevel-outer-light);
+    --a63-slider-thumb-background: var(--a63-surface-panel);
+    --a63-slider-thumb-shadow: var(--retro-bevel-raised);
+    --a63-slider-track-background: var(--a63-surface-muted);
+    --a63-slider-track-shadow: var(--retro-bevel-well);
+    --a63-status-danger: var(--a63-if-light, var(--color-danger-700))
+      var(--a63-if-dark, var(--color-danger-400));
+    --a63-status-danger-subtle-foreground: var(--a63-if-light, var(--color-danger-900))
+      var(--a63-if-dark, var(--color-danger-400));
+    --a63-status-info: var(--a63-if-light, var(--color-info-700))
+      var(--a63-if-dark, var(--color-info-500));
+    --a63-status-info-subtle-foreground: var(--a63-if-light, var(--color-info-900))
+      var(--a63-if-dark, var(--color-info-400));
+    --a63-status-success: var(--a63-if-light, var(--color-success-800))
+      var(--a63-if-dark, var(--color-success-500));
+    --a63-status-success-subtle-foreground: var(--a63-if-light, var(--color-success-900))
+      var(--a63-if-dark, var(--color-success-400));
+    --a63-status-warning: var(--a63-if-light, var(--color-warning-700))
+      var(--a63-if-dark, var(--color-warning-500));
+    --a63-status-warning-subtle-foreground: var(--a63-if-light, var(--color-warning-900))
+      var(--a63-if-dark, var(--color-warning-400));
+    --a63-steps-track: color-mix(in oklab, var(--a63-surface-panel) 84%, var(--a63-text-primary));
+    --a63-surface-control-hover: var(--a63-if-light, var(--a63-surface-muted))
+      var(
+        --a63-if-dark,
+        oklch(
+          from
+            color-mix(
+              in oklab,
+              var(--surface-dark-6) calc(100% - var(--a63-surface-tint)),
+              var(--a63-brand-600) var(--a63-surface-tint)
+            )
+            min(l, 0.32) c h / 0.8
+        )
+      );
+    --a63-surface-muted: var(
+        --a63-if-light,
+        color-mix(
+          in oklab,
+          var(--surface-light-5) calc(100% - var(--a63-surface-tint)),
+          var(--a63-brand-100) var(--a63-surface-tint)
+        )
+      )
+      var(
+        --a63-if-dark,
+        color-mix(
+          in oklab,
+          var(--surface-dark-6) calc(100% - var(--a63-surface-tint)),
+          var(--a63-brand-800) var(--a63-surface-tint)
+        )
+      );
+    --a63-surface-overlay: var(
+        --a63-if-light,
+        color-mix(
+          in oklab,
+          color-mix(in oklab, var(--surface-light-8) 78%, var(--surface-light-7))
+            calc((100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
+          var(--a63-brand-200) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
+        )
+      )
+      var(
+        --a63-if-dark,
+        color-mix(
+          in oklab,
+          var(--surface-dark-4) calc((100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
+          var(--a63-brand-900) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
+        )
+      );
+    --a63-surface-page: var(
+        --a63-if-light,
+        color-mix(
+          in oklab,
+          color-mix(in oklab, var(--surface-light-8) 78%, var(--surface-light-7))
+            calc(100% - var(--a63-surface-tint)),
+          var(--a63-brand-200) var(--a63-surface-tint)
+        )
+      )
+      var(
+        --a63-if-dark,
+        color-mix(
+          in oklab,
+          var(--surface-dark-4) calc(100% - var(--a63-surface-tint)),
+          var(--a63-brand-900) var(--a63-surface-tint)
+        )
+      );
+    --a63-surface-panel: var(
+        --a63-if-light,
+        color-mix(
+          in oklab,
+          color-mix(in oklab, var(--surface-light-8) 78%, var(--surface-light-7))
+            calc((100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
+          var(--a63-brand-200) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
+        )
+      )
+      var(
+        --a63-if-dark,
+        color-mix(
+          in oklab,
+          var(--surface-dark-4) calc((100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
+          var(--a63-brand-900) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
+        )
+      );
+    --a63-surface-raised-shadow: var(--a63-surface-shadow);
+    --a63-surface-recessed: var(--a63-surface-panel);
+    --a63-surface-shadow: var(--retro-bevel-window);
+    --a63-surface-sidebar: var(--a63-surface-panel);
+    --a63-surface-sidebar-selected: var(--a63-surface-muted);
+    --a63-switch-off-background: var(--a63-surface-muted);
+    --a63-switch-on-shadow: var(--retro-bevel-sunken);
+    --a63-switch-thumb-shadow: var(--retro-bevel-raised);
+    --a63-tabs-attached-border: var(--retro-bevel-shade);
+    --a63-tabs-attached-seam-border: var(--a63-surface-panel);
+    --a63-tabs-attached-selected-border: var(--retro-bevel-shade);
+    --a63-tabs-attached-selected-shadow:
+      inset 1px 1px 0 var(--retro-bevel-light), inset -1px 0 0 var(--retro-bevel-shade);
+    --a63-tabs-label: var(--a63-text-primary);
+    --a63-tabs-plate-background: var(--a63-surface-panel);
+    --a63-tabs-plate-shadow:
+      inset 1px 1px 0 var(--retro-bevel-light), inset -1px 0 0 var(--retro-bevel-dark),
+      inset 2px 2px 0 var(--retro-bevel-soft), inset -2px 0 0 var(--retro-bevel-shade);
+    --a63-tabs-selected-label: var(--a63-text-primary);
+    --a63-tabs-track-background: var(--a63-surface-panel);
+    --a63-tabs-track-shadow: inset 0 -1px 0 var(--retro-bevel-light);
+    --a63-text-accent: var(--a63-if-light, var(--a63-brand-800))
+      var(--a63-if-dark, var(--a63-brand-400));
+    --a63-text-danger: var(--a63-if-light, var(--color-danger-800))
+      var(--a63-if-dark, var(--color-danger-400));
+    --a63-text-info: var(--a63-if-light, var(--color-info-800))
+      var(--a63-if-dark, var(--color-info-400));
+    --a63-text-secondary: var(
+        --a63-if-light,
+        color-mix(
+          in oklab,
+          color-mix(in oklab, var(--surface-light-11) 22%, var(--surface-light-12))
+            calc(100% - var(--a63-surface-tint) * 0.3),
+          var(--a63-brand-900) calc(var(--a63-surface-tint) * 0.3)
+        )
+      )
+      var(
+        --a63-if-dark,
+        color-mix(
+          in oklab,
+          color-mix(in oklab, var(--surface-dark-12) 72%, var(--surface-dark-11))
+            calc(100% - var(--a63-surface-tint) * 0.3),
+          var(--a63-brand-50) calc(var(--a63-surface-tint) * 0.3)
+        )
+      );
+    --a63-text-success: var(--a63-if-light, var(--color-success-900))
+      var(--a63-if-dark, var(--color-success-400));
+    --a63-text-tertiary: var(
+        --a63-if-light,
+        color-mix(
+          in oklab,
+          color-mix(in oklab, var(--surface-light-11) 60%, var(--surface-light-12))
+            calc(100% - var(--a63-surface-tint) * 0.3),
+          var(--a63-brand-800) calc(var(--a63-surface-tint) * 0.3)
+        )
+      )
+      var(
+        --a63-if-dark,
+        color-mix(
+          in oklab,
+          var(--surface-dark-11) calc(100% - var(--a63-surface-tint) * 0.3),
+          var(--a63-brand-100) calc(var(--a63-surface-tint) * 0.3)
+        )
+      );
+    --a63-text-warning: var(--a63-if-light, var(--color-warning-900))
+      var(--a63-if-dark, var(--color-warning-400));
+    --a63-toast-action-background: var(--a63-surface-panel);
+    --a63-toast-action-label: var(--a63-text-primary);
+    --a63-toast-action-shadow: var(--retro-bevel-raised);
+    --a63-toggle-on-background: var(--a63-surface-muted);
+    --a63-toggle-on-foreground: var(--a63-text-primary);
+    --a63-toggle-shadow: var(--retro-bevel-sunken);
+    --a63-tooltip-background: oklch(0.987 0.026 102.212) /* --color-yellow-50 */;
+    --a63-tooltip-label: var(--surface-light-12);
+    --a63-tooltip-shadow: 0 0 0 1px var(--retro-bevel-dark);
+    --a63-track-shadow: var(--retro-bevel-well);
     --a63-weather-background-color: color-mix(
       in oklab,
       var(--a63-action-primary) 48%,
@@ -205,7 +1250,47 @@
     --a63-weather-muted-foreground: color-mix(in oklch, white 76%, transparent);
     --a63-weather-text-shadow: 1px 1px 0 color-mix(in oklch, black 34%, transparent);
     --a63-widget-background-color: var(--a63-surface-overlay);
-    --a63-widget-shadow: var(--retro-bevel-drop-md);
+    --a63-widget-rim-border-color: var(--retro-bevel-outer-light) var(--retro-bevel-outer-dark)
+      var(--retro-bevel-outer-dark) var(--retro-bevel-outer-light);
+    --a63-widget-shadow:
+      inset 1px 1px 0 var(--retro-bevel-soft), inset -1px -1px 0 var(--retro-bevel-shade);
+    --retro-bevel-dark: var(--a63-if-light, var(--surface-light-12)) var(--a63-if-dark, black);
+    --retro-bevel-framed:
+      inset 0 0 0 1px var(--retro-bevel-dark), inset 2px 2px 0 var(--retro-bevel-light),
+      inset -2px -2px 0 var(--retro-bevel-dark), inset 3px 3px 0 var(--retro-bevel-soft),
+      inset -3px -3px 0 var(--retro-bevel-shade);
+    --retro-bevel-light: var(--a63-if-light, white)
+      var(--a63-if-dark, color-mix(in oklch, white 38%, transparent));
+    --retro-bevel-outer-dark: var(--a63-if-light, var(--surface-light-12)) var(--a63-if-dark, black);
+    --retro-bevel-outer-light: var(--a63-if-light, white)
+      var(--a63-if-dark, color-mix(in oklab, var(--a63-surface-panel) 62%, white));
+    --retro-bevel-outer-shade: var(
+        --a63-if-light,
+        color-mix(in oklab, var(--a63-surface-panel) 67%, black)
+      )
+      var(--a63-if-dark, color-mix(in oklab, var(--a63-surface-panel) 64%, black));
+    --retro-bevel-outer-soft: var(
+        --a63-if-light,
+        color-mix(in oklab, var(--a63-surface-panel) 50%, white)
+      )
+      var(--a63-if-dark, color-mix(in oklab, var(--a63-surface-panel) 88%, white));
+    --retro-bevel-raised:
+      inset 1px 1px 0 var(--retro-bevel-light), inset -1px -1px 0 var(--retro-bevel-dark),
+      inset 2px 2px 0 var(--retro-bevel-soft), inset -2px -2px 0 var(--retro-bevel-shade);
+    --retro-bevel-shade: var(--a63-if-light, color-mix(in oklch, black 33%, transparent))
+      var(--a63-if-dark, color-mix(in oklch, black 36%, transparent));
+    --retro-bevel-soft: var(--a63-if-light, color-mix(in oklch, white 50%, transparent))
+      var(--a63-if-dark, color-mix(in oklch, white 12%, transparent));
+    --retro-bevel-sunken:
+      inset 1px 1px 0 var(--retro-bevel-outer-shade), inset -1px -1px 0 var(--retro-bevel-light),
+      inset 2px 2px 0 var(--retro-bevel-dark), inset -2px -2px 0 var(--retro-bevel-soft);
+    --retro-bevel-thin:
+      inset 1px 1px 0 var(--retro-bevel-light), inset -1px -1px 0 var(--retro-bevel-shade);
+    --retro-bevel-well:
+      inset 1px 1px 0 var(--retro-bevel-shade), inset -1px -1px 0 var(--retro-bevel-light);
+    --retro-bevel-window:
+      -1px -1px 0 0 var(--retro-bevel-outer-light), 0 0 0 1px var(--retro-bevel-outer-shade),
+      -1px -1px 0 1px var(--retro-bevel-outer-soft), 0 0 0 2px var(--retro-bevel-outer-dark);
   }
 
   /* source: packages/design/tokens/themes/retro/theme.resolver.json#/sets/04-data-a63-theme-retro-radius-scope */
@@ -234,5 +1319,9 @@
     --a63-track-rail-radius: var(--a63-control-radius);
     /* Again on a nested radius scope, so the knob follows the control radius the scope recomputes. */
     --a63-track-knob-radius: var(--a63-control-radius);
+    /* Again on a nested radius scope, so it follows the radius chosen there. */
+    --a63-action-control-round-radius: var(--a63-control-radius);
+    /* Again on a nested radius scope, so it follows the radius chosen there. */
+    --a63-segment-pill-radius: var(--a63-control-radius);
   }
 }

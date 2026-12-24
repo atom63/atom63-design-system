@@ -84,7 +84,7 @@ Status: ✅ built · 🟡 partial · 🔲 planned
 
 **Brand** — *primary/accent color ramp; only primary switches, status colors stay semantic.*
 - ✅ brand ramp — `--a63-brand-50 … --a63-brand-950` (`auto` falls back to blue until wallpaper-derived `--color-auto-*` fills in)
-- ✅ primary action — `--a63-action-primary`, `-hover`, `-foreground`, `--a63-brand-text` (in `tokens/brand-action.css`, on `:root` and `[data-a63-brand]`)
+- ✅ primary action — `--a63-action-primary`, `-hover`, `-foreground`, `--a63-brand-text` (in `tokens/brand-action.css`, on `:root` and `[data-a63-brand]`). The per-brand step is `--a63-brand-fill`; the primary action reads it and is declared again on `[data-a63-theme]`, so a theme may set its own primary (Terminal does) without it reaching a theme nested inside
 - ✅ brand-derived roles — `--a63-focus-ring`, `--a63-text-accent`, `--a63-selected-accent-*`, `--a63-choice-card-checked-*` and the tinted surfaces and borders (in `tokens/semantics.css`, per mode). A nested `[data-a63-brand]` or `[data-a63-surface]` scope without a mode re-declares them, keyed to the nearest mode scope through the `--a63-if-light` / `--a63-if-dark` switch, so a brand-only or surface-only `UIProvider` recolors them too. The `:root` tokens that read them (widget fills, elevation, control shadows) are declared again on every brand, surface and mode scope (`tokens/theme-scope.css`), and each theme's own values are declared again on those scopes inside it.
 
 **Input** — *pointer ergonomics.*
@@ -116,7 +116,7 @@ Status: ✅ built · 🟡 partial · 🔲 planned
 
 **Font** — *UI type personality.*
 - ✅ font family mapping via `tokens/font.css`
-- ✅ `theme` (the default) follows the theme: the app takes the theme's face (`--a63-font-face`, Aqua's Lucida Grande) or sans, and controls take a face of their own where the theme sets one (`--a63-control-font-face`, Terminal's mono). `sans`, `serif`, `mono` and `pixel` are the user's choice (`--a63-font-choice`) and win over the theme on controls too
+- ✅ `theme` (the default) follows the theme: the app takes the theme's face (`--a63-font-face`: Aqua's Lucida Grande, Retro's Tahoma, Terminal's mono) or sans, and controls take a face of their own where the theme sets one (`--a63-control-font-face`). `sans`, `serif`, `mono` and `pixel` are the user's choice (`--a63-font-choice`) and win over the theme on controls too
 
 **OS** — *chrome frame structure (window controls, launcher geometry); peer of Theme.*
 - ✅ window + launcher structure — `os/macos.css` + `os/windows.css` under `[data-a63-os]`

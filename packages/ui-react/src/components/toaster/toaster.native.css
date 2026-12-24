@@ -86,6 +86,19 @@
   position: relative;
 }
 
+/* The action button is Sonner's solid: --normal-text for its fill, --normal-bg for its label. A
+   theme can draw it as its own button. */
+.a63-Toaster [data-sonner-toast]:not(.a63-Toast--inverse) [data-button]:not([data-cancel]) {
+  --normal-text: var(--a63-toast-action-background, var(--toaster-foreground));
+  --normal-bg: var(--a63-toast-action-label, var(--toaster-background));
+}
+
+.a63-Toaster
+  [data-sonner-toast]:not(.a63-Toast--inverse)
+  [data-button]:not([data-cancel], :focus-visible) {
+  box-shadow: var(--a63-toast-action-shadow, none);
+}
+
 .a63-Toaster [data-sonner-toast] :is([data-button], [data-close-button])::before {
   content: '';
   position: absolute;

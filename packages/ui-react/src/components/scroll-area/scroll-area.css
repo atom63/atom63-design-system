@@ -179,7 +179,7 @@
 
 /* The thumb: a pill in the control border colour. */
 .a63-ScrollArea .a63-ScrollArea-thumb {
-  border-radius: var(--radius-pill, 9999px);
+  border-radius: var(--a63-track-knob-radius, var(--radius-pill, 9999px));
   background-color: var(--a63-scrollbar-thumb-background, var(--a63-border-control));
   box-shadow: var(--a63-scrollbar-thumb-shadow, 0 0 #0000);
 }

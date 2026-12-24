@@ -24,7 +24,7 @@
   width: var(--radio-size);
   height: var(--radio-size);
   margin: max(0px, calc((var(--a63-control-min-size) - var(--radio-size)) / 2));
-  border: var(--a63-control-border-width) solid;
+  border: var(--a63-choice-border-width, var(--a63-control-border-width)) solid;
   border-radius: var(--radius-pill);
   cursor: pointer;
   outline: none;

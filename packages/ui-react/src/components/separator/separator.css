@@ -34,6 +34,7 @@
 /* The default look: a solid rule in the subtle border colour. */
 .a63-Separator {
   background-color: var(--a63-border-subtle);
+  box-shadow: var(--a63-separator-shadow, none);
 }
 
 /* A horizontal rule is one pixel tall. */
@@ -49,6 +50,7 @@
 /* The gradient variant drops the solid fill and fades the rule in from both ends, at the soft edge strength. */
 .a63-Separator[data-variant='gradient'] {
   background-color: transparent;
+  box-shadow: none;
 }
 
 /* A horizontal gradient fades from the inline start to the inline end. */

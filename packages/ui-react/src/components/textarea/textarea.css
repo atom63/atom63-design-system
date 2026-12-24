@@ -77,7 +77,7 @@
   --textarea-min-height: calc(var(--a63-control-height-md) + var(--a63-space-3_5));
   padding-block: var(--textarea-padding-block);
   padding-inline: var(--textarea-padding-inline);
-  border-width: var(--a63-control-border-width);
+  border-width: var(--a63-field-border-width, var(--a63-control-border-width));
   border-style: solid;
   border-block-start-color: var(--textarea-border);
   border-inline-end-color: var(--textarea-border);
@@ -131,6 +131,7 @@
   --textarea-background: transparent;
   --textarea-radius: 0;
   --textarea-shadow: 0 0 #0000;
+  border-width: var(--a63-control-border-width);
   border-block-start-color: transparent;
   border-inline-end-color: transparent;
   border-block-end-color: var(--a63-border-subtle);

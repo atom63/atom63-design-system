@@ -12,7 +12,12 @@ export const SHADCN_FLOOR = { text: 2.8, graphic: 1.5, step: 1, pressed: 1.05 } 
 /** WCAG's floor for graphics and control edges; a higher floor is for text. */
 const WCAG_GRAPHIC = 3
 
+/** Retro holds a pressed Toggle down as Windows did: the sunken edge carries the state (its dark line is
+    held to 3:1 in theme-overrides.browser.test.ts) and the fill only lightens. */
+const RETRO_PRESSED = 1.15
+
 export function floorIn(theme: string, fg: string, floor: number): number {
+  if (theme === 'retro' && fg === '--a63-toggle-on-background') return RETRO_PRESSED
   if (theme !== 'modern') return floor
   // The pressed fill is the muted plate.
   if (fg === '--a63-toggle-on-background') return SHADCN_FLOOR.pressed

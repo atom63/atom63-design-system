@@ -200,6 +200,17 @@ const TEXT_STEP = 1.35
 export const THEME_SURFACES = { light: [242, 239, 243], dark: [38, 38, 38] }
 
 /**
+ * Themes whose own fills lie far past that bound, so holding every theme's text to them would
+ * darken it for no reason. The scope picks text for each apart, inside that theme only. Retro is
+ * the mid grey of Windows 95, and its charcoal lightens where a button is held. Terminal's dim
+ * blocks are the phosphor a step down, not a grey.
+ */
+export const THEME_SURFACES_APART = {
+  retro: { light: [190, 190, 190], dark: [59, 59, 59] },
+  terminal: { light: [225, 225, 225], dark: [38, 38, 38] },
+}
+
+/**
  * The ramp --a63-brand-* falls back to on a plate scope with no accent (brand-ramp.css maps an
  * unset --color-auto-* to blue). contrast-invariants.browser.test.ts fails if blue moves.
  */
@@ -363,6 +374,21 @@ export function platePalette({ plate, safeArea, surfaces = THEME_SURFACES }) {
     ramp: textRamp,
     side: 'dark',
   })
+  const apart = Object.fromEntries(
+    Object.entries(THEME_SURFACES_APART).map(([theme, fills]) => [
+      theme,
+      {
+        light: pickText({
+          tone: light,
+          ink: dark,
+          fill: fills.light,
+          ramp: textRamp,
+          side: 'light',
+        }),
+        dark: pickText({ tone: dark, ink: light, fill: fills.dark, ramp: textRamp, side: 'dark' }),
+      },
+    ])
+  )
   const { secondary: secondaryOnLight, tertiary: tertiaryOnLight } = onLight
   const { secondary: secondaryOnDark, tertiary: tertiaryOnDark } = onDark
   if (onLight.share !== 0.3 || onDark.share !== 0.3)
@@ -394,6 +420,12 @@ export function platePalette({ plate, safeArea, surfaces = THEME_SURFACES }) {
   } else {
     notes.push('no chromatic cluster reaches chroma 0.06: the scope keeps the theme brand')
   }
+  for (const [theme, picks] of Object.entries(apart))
+    for (const [side, pick] of Object.entries(picks))
+      pairs.push(
+        { pair: `secondary text on ${side} ${theme}`, ratio: pick.secondaryWorst, minimum: 4.5 },
+        { pair: `tertiary text on ${side} ${theme}`, ratio: pick.tertiaryWorst, minimum: 4.5 }
+      )
   const problems = pairs
     .filter(({ ratio, minimum }) => ratio < minimum)
     .map(({ pair, ratio, minimum }) => `${pair}: ${ratio.toFixed(2)}:1, needs ${minimum}:1`)
@@ -410,6 +442,7 @@ export function platePalette({ plate, safeArea, surfaces = THEME_SURFACES }) {
         .map(c => c.rgb),
     },
     surfaces: { light, dark, secondaryOnLight, secondaryOnDark, tertiaryOnLight, tertiaryOnDark },
+    apart,
     textTint: { light: onLight.share, dark: onDark.share },
     ramp,
     pairs,
@@ -467,5 +500,22 @@ export function plateScopeCss(id, palette, source) {
     '}',
     ''
   )
+  for (const [theme, { light: l, dark: d }] of Object.entries(palette.apart)) {
+    const inTheme = `[data-a63-theme='${theme}']`
+    const shares = { light: l.share, dark: d.share }
+    lines.push(
+      `${inTheme}${scope}[data-a63-brand],`,
+      `${inTheme} ${scope}[data-a63-brand],`,
+      `${inTheme}${scope} [data-a63-mode],`,
+      `${inTheme} ${scope} [data-a63-mode] {`,
+      `  --a63-text-secondary: ${switchedText(l.secondary, d.secondary, [900, 50], shares)};`,
+      `  --a63-text-tertiary: ${switchedText(l.tertiary, d.tertiary, [800, 100], shares)};`,
+      // These themes' faces sit a full step off the page tone, so the hover plate is a wash of the
+      // ink, which stands apart from both.
+      '  --a63-surface-control-hover: color-mix(in oklab, var(--a63-text-primary) 5%, transparent);',
+      '}',
+      ''
+    )
+  }
   return lines.join('\n')
 }
