@@ -6342,6 +6342,21 @@
                   }
                 }
               }
+            },
+            "font": {
+              "face": {
+                "$type": "fontFamily",
+                "$value": [
+                  "Lucida Grande",
+                  "Go",
+                  "ui-sans-serif",
+                  "system-ui",
+                  "sans-serif",
+                  "Apple Color Emoji",
+                  "Segoe UI Emoji"
+                ],
+                "$description": "The Mac OS X system face. Macs still have it; elsewhere an app loads Go, by the same designers. The font axis wins over it."
+              }
             }
           }
         }

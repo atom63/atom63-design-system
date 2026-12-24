@@ -68,8 +68,8 @@
   ],
   "summary": {
     "sourceFiles": 63,
-    "declarations": 3518,
-    "uniqueCssVariables": 1587,
+    "declarations": 3522,
+    "uniqueCssVariables": 1588,
     "publicCssVariables": 221
   },
   "publicTier": {
@@ -13839,14 +13839,27 @@
       "name": "a63-font-app",
       "cssVar": "--a63-font-app",
       "type": "typography",
-      "value": "var(--font-family-sans)",
+      "value": "var(--a63-font-choice, var(--a63-font-face, var(--font-family-sans)))",
       "sourceFile": "packages/styles/src/tokens/font.css",
       "source": "packages/design/tokens/font.resolver.json#/modifiers/font/contexts/theme",
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
-      "aliases": ["--font-family-sans"],
+      "aliases": ["--a63-font-choice", "--a63-font-face", "--font-family-sans"],
       "scope": "[data-a63-font='theme']"
+    },
+    {
+      "name": "a63-font-app",
+      "cssVar": "--a63-font-app",
+      "type": "typography",
+      "value": "var(--a63-font-choice, var(--a63-font-face, var(--font-family-sans)))",
+      "sourceFile": "packages/styles/src/tokens/font.css",
+      "source": "packages/design/tokens/font.resolver.json#/sets/app-face",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--a63-font-choice", "--a63-font-face", "--font-family-sans"],
+      "scope": "[data-a63-theme]"
     },
     {
       "name": "a63-font-choice",
@@ -13937,6 +13950,43 @@
       "tier": "internal",
       "aliases": ["--a63-font-app"],
       "scope": "[data-a63-font]"
+    },
+    {
+      "name": "a63-font-display",
+      "cssVar": "--a63-font-display",
+      "type": "typography",
+      "value": "var(--a63-font-app)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "source": "packages/design/tokens/theme-scope.resolver.json#/sets/theme-scope",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-font-app"],
+      "scope": ":where([data-a63-theme])"
+    },
+    {
+      "name": "a63-font-face",
+      "cssVar": "--a63-font-face",
+      "type": "typography",
+      "value": "'Lucida Grande', 'Go', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji'",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "source": "packages/design/tokens/themes/aqua/theme.resolver.json#/sets/01-data-a63-theme-aqua",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='aqua']"
+    },
+    {
+      "name": "a63-font-face",
+      "cssVar": "--a63-font-face",
+      "type": "typography",
+      "value": "initial",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "source": "packages/design/tokens/theme-scope.resolver.json#/sets/theme-scope",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":where([data-a63-theme])"
     },
     {
       "name": "a63-glass-backdrop",

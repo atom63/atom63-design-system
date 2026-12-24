@@ -18,7 +18,9 @@ The shipped scale is deliberately not fluid. It uses viewport breakpoints for pa
 | `--font-family-serif` | `font-serif` | Brawler, Georgia |
 | `--font-family-mono` | `font-mono` | Geist Mono, monospace |
 
-I chose Geist because it's optimized for interfaces — generous x-height, clear at small sizes, and a mono companion that shares the same metrics. Brawler is reserved for rare editorial moments in the portfolio; the system defaults to sans everywhere.
+I chose Geist because it's optimized for interfaces — generous x-height, clear at small sizes, and a mono companion that shares the same metrics. Brawler is reserved for rare editorial moments in the portfolio; the system defaults to sans, unless the theme names a face of its own.
+
+Aqua does: it asks for Lucida Grande, which macOS includes, then Go, by the same designers. Import `@atom63/styles/fonts/go` in an app that offers Aqua, or other systems fall back to their own UI font. The files load only while Aqua is on. A font the user picks still wins.
 
 ## How the scale works
 

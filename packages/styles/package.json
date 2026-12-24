@@ -35,6 +35,7 @@
     "./animations": "./src/animations/index.css",
     "./compat/mdx": "./src/compat/mdx.css",
     "./compat/shadcn": "./src/compat/shadcn.css",
+    "./fonts/go": "./src/fonts/go.css",
     "./contracts": "./src/contracts/index.css",
     "./contracts/action": "./src/contracts/action.css",
     "./contracts/choice": "./src/contracts/choice.css",

@@ -394,6 +394,10 @@
       var(--a63-action-primary-background) 50%,
       var(--a63-brand-500)
     );
+    /* The Mac OS X system face. Macs still have it; elsewhere an app loads Go, by the same designers. The font axis wins over it. */
+    --a63-font-face:
+      'Lucida Grande', 'Go', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+      'Segoe UI Emoji';
   }
 
   /* source: packages/design/tokens/themes/aqua/theme.resolver.json#/sets/02-data-a63-theme-aqua-is-root-light-data-a63-mode- */

@@ -7,8 +7,9 @@
  * --a63-font-app is the active application font stack; a consumer applies it on
  * the app root (e.g. `font-family: var(--a63-font-app)` on body). [data-a63-font]
  * remaps it to one of the four foundation family stacks (foundation/fonts.css).
- * Defaults to the sans stack. A theme may set a control face of its own (--a63-control-font-face, Terminal's mono).
- * `theme` (also no attribute) follows it; sans, serif, mono and pixel are the user's
+ * Defaults to the sans stack. A theme may set a face of its own, for all text (--a63-font-face, Aqua's Lucida Grande)
+ * or for controls alone (--a63-control-font-face, Terminal's mono).
+ * `theme` (also no attribute) follows them; sans, serif, mono and pixel are the user's
  * choice (--a63-font-choice) and win over it, on controls and text alike.
  * Pixel also raises the font weights, so set `font-weight: var(--font-weight-normal)`
  * on the app root beside the family.
@@ -32,6 +33,12 @@
     --font-weight-bold: 700;
   }
 
+  /* source: packages/design/tokens/font.resolver.json#/sets/app-face */
+  [data-a63-theme] {
+    /* The family chosen on the font axis, else the theme’s face, else sans. Again on theme scopes, so a nested theme shows its own face. */
+    --a63-font-app: var(--a63-font-choice, var(--a63-font-face, var(--font-family-sans)));
+  }
+
   /* source: packages/design/tokens/font.resolver.json#/sets/font-scope */
   [data-a63-font] {
     --a63-font-display: var(--a63-font-app);
@@ -51,7 +58,7 @@
 
   /* source: packages/design/tokens/font.resolver.json#/modifiers/font/contexts/theme */
   [data-a63-font='theme'] {
-    --a63-font-app: var(--font-family-sans);
+    --a63-font-app: var(--a63-font-choice, var(--a63-font-face, var(--font-family-sans)));
     --font-weight-normal: 400;
     --font-weight-medium: 500;
     --font-weight-semibold: 600;

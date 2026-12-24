@@ -8752,8 +8752,8 @@ export const themeRegistry: readonly [{
         readonly tokens: 2;
     }, {
         readonly lever: "type";
-        readonly note: "Button labels cast a soft shadow into the gel, and weather text carries a soft dark shadow to hold its contrast over the gradient.";
-        readonly tokens: 2;
+        readonly note: "Lucida Grande where the system has it, Go elsewhere. Button labels shade the gel, and weather text casts a soft shadow for contrast.";
+        readonly tokens: 3;
     }, {
         readonly lever: "motion";
         readonly note: "The main button of a dialog pulses three times when it opens, then rests.";
