@@ -59,6 +59,18 @@ describe('button.css radius', () => {
   })
 })
 
+describe('button-group.css quiet members', () => {
+  // Aqua and Retro draw filled Buttons with no border (--a63-action-control-border-width: 0px).
+  // A quiet member paints the segment's border, so it takes the control width instead.
+  it('keep the control border width where a theme gives filled buttons none', () => {
+    const rule = [...readRecipe('button-group').matchAll(/([^{}]+)\{([^{}]*)\}/g)].find(
+      ([, selector, body]) =>
+        selector?.includes("[data-variant='secondary']") && body?.includes('--button-border-color:')
+    )
+    expect(rule?.[2]).toContain('--button-border-width: var(--a63-control-border-width);')
+  })
+})
+
 describe('recipes.css cascade layering', () => {
   it('imports every component recipe into @layer components', () => {
     const unlayered = componentImportLines.filter(line => !line.includes('layer(components)'))
