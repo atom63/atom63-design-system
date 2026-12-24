@@ -1,5 +1,17 @@
 # @atom63/mdx
 
+## 0.4.0-beta.50
+
+### Patch Changes
+
+- [#972](https://github.com/atom63/atom63-design-system/pull/972) [`1676815`](https://github.com/atom63/atom63-design-system/commit/1676815b5c3cc2d989c59841dfca806ccce036f0) Thanks [@atom63](https://github.com/atom63)! - Text keeps its weight in every app font. Section titles, option labels, values, dialog titles, table
+  headers, prose headings and the widget type ramp wrote their weight as a number, so with the pixel
+  font (Retro) they stayed at 500 or 600, too thin to read beside text at 800. They now read
+  `--font-weight-*`. Nothing changes in the sans, serif and mono fonts. `widgetTypeStyle` returns the
+  weight as a `var()`, and each `WIDGET_TYPE_RAMP` role names its token in `weightVar`.
+- Updated dependencies [[`7d963d6`](https://github.com/atom63/atom63-design-system/commit/7d963d673d91415310c23a158831755f1c0257de), [`f6b5303`](https://github.com/atom63/atom63-design-system/commit/f6b530325952f66eea625bae719c0549099b6970), [`b128927`](https://github.com/atom63/atom63-design-system/commit/b1289279b616afd2f5d893bf0551eefd644b750c), [`94abf1f`](https://github.com/atom63/atom63-design-system/commit/94abf1fe532c0924fba9f90e32993eacb5f987d4), [`445f1df`](https://github.com/atom63/atom63-design-system/commit/445f1df0563b05acb896cd3acfbe5c682360e26a), [`84f6c96`](https://github.com/atom63/atom63-design-system/commit/84f6c96b631f8f9da322b73c15f2d6a217e5e65c), [`a44be09`](https://github.com/atom63/atom63-design-system/commit/a44be092a45e41e15f86e6ea347fa416b1728485), [`a0fe5ca`](https://github.com/atom63/atom63-design-system/commit/a0fe5ca61ac003574e20aea514b00abaeeaf04c4)]:
+  - @atom63/styles@0.1.0-beta.46
+
 ## 0.4.0-beta.49
 
 ### Patch Changes

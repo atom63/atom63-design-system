@@ -1,5 +1,15 @@
 # @atom63/widgets
 
+## 0.1.0-beta.25
+
+### Patch Changes
+
+- [#972](https://github.com/atom63/atom63-design-system/pull/972) [`1676815`](https://github.com/atom63/atom63-design-system/commit/1676815b5c3cc2d989c59841dfca806ccce036f0) Thanks [@atom63](https://github.com/atom63)! - Text keeps its weight in every app font. Section titles, option labels, values, dialog titles, table
+  headers, prose headings and the widget type ramp wrote their weight as a number, so with the pixel
+  font (Retro) they stayed at 500 or 600, too thin to read beside text at 800. They now read
+  `--font-weight-*`. Nothing changes in the sans, serif and mono fonts. `widgetTypeStyle` returns the
+  weight as a `var()`, and each `WIDGET_TYPE_RAMP` role names its token in `weightVar`.
+
 ## 0.1.0-beta.24
 
 ### Minor Changes
