@@ -415,7 +415,7 @@
     /* One ink: a hovered or selected row is a dimmer block of the terminal's own colour, not a neutral grey. */
     --a63-surface-control-hover: color-mix(
       in oklab,
-      var(--a63-surface-page) 72%,
+      var(--a63-surface-page) 80%,
       var(--a63-brand-400)
     );
     --a63-field-background: var(--a63-surface-page);
@@ -607,7 +607,7 @@
         --a63-if-light,
         color-mix(in oklab, var(--a63-brand-200) 68%, var(--a63-surface-page))
       )
-      var(--a63-if-dark, color-mix(in oklab, var(--a63-surface-page) 72%, var(--a63-brand-400)));
+      var(--a63-if-dark, color-mix(in oklab, var(--a63-surface-page) 80%, var(--a63-brand-400)));
     --a63-surface-muted: var(
         --a63-if-light,
         color-mix(
