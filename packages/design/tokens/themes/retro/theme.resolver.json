@@ -299,6 +299,11 @@
                     }
                   }
                 },
+                "flat": {
+                  "$type": "shadow",
+                  "$value": "{retro.bevel.drop}",
+                  "$description": "Under a control that draws its own border (an outline or disabled button): the hard drop alone. The bevel starts inside the border, so with both the control shows two edges."
+                },
                 "active": {
                   "$type": "shadow",
                   "$value": [

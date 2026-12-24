@@ -8773,7 +8773,7 @@ export const themeRegistry: readonly [{
     }, {
         readonly lever: "depth";
         readonly note: "Hard offset shadows under controls, fields and dragged windows.";
-        readonly tokens: 15;
+        readonly tokens: 16;
     }, {
         readonly lever: "paint";
         readonly note: "Segmented controls on the panel fill with a muted selected segment, and weather on the brand colour.";
