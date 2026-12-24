@@ -1,11 +1,10 @@
 /**
- * The local stand-in for CI's checks, packages, units and styles jobs, for a lead-harness pane before it
- * lands (HARNESS_CHECK). Runs their steps one after another and stops at the first failure. Left to
- * CI: the project starter, the pack and registry smoke tests, the Version Packages checks and the
+ * The local stand-in for CI's checks, packages, units and styles jobs, to run before pushing. Runs
+ * their steps one after another and stops at the first failure. Left to CI: the project starter, the pack and registry smoke tests, the Version Packages checks and the
  * browser jobs (stories, cross-browser, visual, docs). Keep the list in step with
  * .github/workflows/ci.yml.
  *
- * Usage: pnpm check:pane
+ * Usage: pnpm check:local
  */
 import { execSync } from 'node:child_process'
 import path from 'node:path'
@@ -120,10 +119,10 @@ for (const [name, commands] of steps) {
     try {
       execSync(command, { cwd: root, stdio: 'inherit' })
     } catch {
-      process.stderr.write(`\ncheck:pane failed at "${name}": ${command}\n`)
+      process.stderr.write(`\ncheck:local failed at "${name}": ${command}\n`)
       process.exit(1)
     }
   }
-  process.stdout.write(`check:pane ✓ ${name} (${Math.round((Date.now() - t) / 1000)}s)\n`)
+  process.stdout.write(`check:local ✓ ${name} (${Math.round((Date.now() - t) / 1000)}s)\n`)
 }
-process.stdout.write(`check:pane: all passed in ${Math.round((Date.now() - start) / 1000)}s\n`)
+process.stdout.write(`check:local: all passed in ${Math.round((Date.now() - start) / 1000)}s\n`)
