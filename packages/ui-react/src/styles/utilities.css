@@ -462,6 +462,9 @@
     line-height: 0;
     vertical-align: baseline;
   }
+  .whitespace-nowrap {
+    white-space: nowrap;
+  }
   .text-secondary {
     color: var(--a63-surface-muted);
   }

@@ -36,6 +36,7 @@ export function MediaPlaceholder({
 
   return (
     <MdxFrameSurface
+      border="strong"
       className={clsx(
         'media-placeholder mdx-media-placeholder mx-auto flex w-full flex-col items-center justify-center text-center',
         className

@@ -93,7 +93,7 @@
     },
     "segments/neutral/current/rest": {
       "segment": {
-        "property:background-color": ["oklch(0.5566 0 none)","oklch(0.6424 0 none)","oklch(0.5573 0.0064 0)","oklch(0.6433 0.0091 0)","oklch(0.5413 0 none)","oklch(0.6346 0 none)","oklch(0.4794 0 none)","oklch(0.6968 0 none)","oklch(0.5348 0.0602 246.72)","oklch(0.6236 0.0407 241.41)"]
+        "property:background-color": ["oklch(0.5566 0 none)","oklch(0.6424 0 none)","oklch(0.5573 0.0064 259.35)","oklch(0.6433 0.0091 259.35)","oklch(0.5413 0 none)","oklch(0.6346 0 none)","oklch(0.4794 0 none)","oklch(0.6968 0 none)","oklch(0.5348 0.0587 254.02)","oklch(0.6236 0.0398 240.9)"]
       },
       "marker": {
         "property:background-color": ["oklch(0.9821 0 none)","oklch(0.1776 0 none)","oklch(0.9712 0.0062 259.35)","oklch(0.1997 0.0103 259.35)","oklch(1 0 none)","oklch(0.1439 0 none)","oklch(0.8051 0 none)","oklch(0.3485 0 none)","oklch(0.9823 0.0114 213.1)","oklch(0.1505 0.028 264.05)"],
@@ -110,7 +110,7 @@
         "property:gap": null
       },
       "segment": {
-        "property:background-color": ["oklch(0.5566 0 none)","oklch(0.6424 0 none)","oklch(0.5573 0.0064 0)","oklch(0.6433 0.0091 0)","oklch(0.5413 0 none)","oklch(0.6346 0 none)","oklch(0.4794 0 none)","oklch(0.6968 0 none)","oklch(0.5348 0.0602 246.72)","oklch(0.6236 0.0407 241.41)"]
+        "property:background-color": ["oklch(0.5566 0 none)","oklch(0.6424 0 none)","oklch(0.5573 0.0064 259.35)","oklch(0.6433 0.0091 259.35)","oklch(0.5413 0 none)","oklch(0.6346 0 none)","oklch(0.4794 0 none)","oklch(0.6968 0 none)","oklch(0.5348 0.0587 254.02)","oklch(0.6236 0.0398 240.9)"]
       },
       "marker": {
         "property:background-color": ["oklch(0.9821 0 none)","oklch(0.1776 0 none)","oklch(0.9712 0.0062 259.35)","oklch(0.1997 0.0103 259.35)","oklch(1 0 none)","oklch(0.1439 0 none)","oklch(0.8051 0 none)","oklch(0.3485 0 none)","oklch(0.9823 0.0114 213.1)","oklch(0.1505 0.028 264.05)"],

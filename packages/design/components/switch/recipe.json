@@ -58,7 +58,7 @@
           "var": "--a63-selection-thumb-fg",
           "fallback": {
             "mix": {
-              "space": "oklch",
+              "space": "oklab",
               "stops": [
                 {
                   "color": {
@@ -140,7 +140,7 @@
           "var": "--a63-switch-thumb-border",
           "fallback": {
             "mix": {
-              "space": "oklch",
+              "space": "oklab",
               "stops": [
                 {
                   "color": {
@@ -172,7 +172,7 @@
               },
               "color": {
                 "mix": {
-                  "space": "oklch",
+                  "space": "oklab",
                   "stops": [
                     {
                       "color": {
@@ -267,7 +267,7 @@
       "properties": {
         "border-color": {
           "mix": {
-            "space": "oklch",
+            "space": "oklab",
             "stops": [
               {
                 "color": {
@@ -287,7 +287,7 @@
         },
         "background-color": {
           "mix": {
-            "space": "oklch",
+            "space": "oklab",
             "stops": [
               {
                 "color": {

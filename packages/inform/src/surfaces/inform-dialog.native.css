@@ -17,4 +17,26 @@
   min-inline-size: 0;
 }
 
+/*
+ * Where a theme draws the title as a caption bar, the bar runs under the icon to the popup's
+ * edge and the icon rides on it in the label's colour, as a window's caption carries one. With
+ * no bar the title's extra outset and padding cancel out, and the icon does not move.
+ */
+.a63-InformDialog-row > .a63-InformIconSlot {
+  position: relative;
+  z-index: var(--z-layer-default);
+  margin-block-start: calc(
+    var(--a63-dialog-caption-inset, var(--a63-space-4)) - var(--a63-space-4) +
+      var(--a63-dialog-caption-padding, 0px)
+  );
+  color: var(--a63-dialog-caption-label, currentColor);
+}
+
+.a63-InformDialog-row > .a63-InformIconSlot + .a63-InformDialog-text > .a63-Dialog-title {
+  /* The icon's box is one line of the small type, and the row's gap follows it. */
+  --caption-lead: calc(var(--typography-sm-font-size) * 1.375 + var(--a63-space-3));
+  margin-inline-start: calc(-1 * var(--caption-outset) - var(--caption-lead));
+  padding-inline-start: calc(var(--caption-outset) + var(--caption-lead));
+}
+
 /* @recipe: the generated recipe rules go here. */

@@ -277,13 +277,13 @@
   transition-duration: 0ms;
 }
 
-/* The grab handle: a short bar, rounded in full, in the control hover fill, space-2 below the edge. */
+/* The grab handle: a short bar, rounded in full, in the control border colour, space-2 below the edge. */
 .a63-Drawer-handle {
   width: 2.5rem;
   height: 0.25rem;
   margin-top: var(--a63-space-2);
   border-radius: var(--radius-full);
-  background-color: var(--a63-surface-control-hover);
+  background-color: var(--a63-border-control);
 }
 
 /* The header: padded by space-5, its lines space-2 apart. */
@@ -323,7 +323,7 @@
   border-top-width: var(--a63-control-border-width);
   border-top-style: solid;
   border-top-color: var(--a63-border-subtle);
-  background-color: color-mix(in oklch, var(--a63-surface-muted) var(--a63-mix-veil), transparent);
+  background-color: color-mix(in oklab, var(--a63-surface-muted) var(--a63-mix-veil), transparent);
 }
 
 /* A bare footer has no hairline and more room below. */

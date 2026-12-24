@@ -344,7 +344,7 @@
 .a63-Calendar .a63-Calendar-day .a63-Calendar-day-button:focus-visible {
   outline-width: var(--a63-control-focus-ring-width);
   outline-style: solid;
-  outline-color: color-mix(in oklch, var(--a63-focus-ring) var(--a63-mix-focus-soft), transparent);
+  outline-color: color-mix(in oklab, var(--a63-focus-ring) var(--a63-mix-focus-soft), transparent);
 }
 
 /* A selected date: the primary action colour. */
@@ -377,7 +377,7 @@
 
 /* A disabled date is fainter than an outside one (inactive controls have no contrast floor) and struck through. */
 .a63-Calendar .a63-Calendar-day[data-disabled] .a63-Calendar-day-button {
-  color: color-mix(in oklch, var(--a63-text-secondary) var(--a63-mix-ink-soft), transparent);
+  color: color-mix(in oklab, var(--a63-text-secondary) var(--a63-mix-ink-soft), transparent);
   text-decoration-line: line-through;
 }
 
@@ -400,7 +400,7 @@
   .a63-Calendar-day[data-disabled]:where(.a63-Calendar-today)
   > .a63-Calendar-day-button::after {
   background-color: color-mix(
-    in oklch,
+    in oklab,
     var(--a63-text-primary) var(--a63-mix-ink-faint),
     transparent
   );

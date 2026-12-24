@@ -185,7 +185,7 @@
   --dropdown-menu-foreground: var(--a63-menu-destructive-foreground, var(--a63-text-danger));
   --dropdown-menu-highlight-background: var(
     --a63-menu-destructive-highlight-background,
-    color-mix(in oklch, var(--a63-action-danger) var(--a63-mix-tone-fill), transparent)
+    color-mix(in oklab, var(--a63-action-danger) var(--a63-mix-tone-fill), transparent)
   );
   --dropdown-menu-highlight-foreground: var(
     --a63-menu-destructive-foreground,

@@ -256,7 +256,7 @@
           "var": "--a63-menu-destructive-highlight-background",
           "fallback": {
             "mix": {
-              "space": "oklch",
+              "space": "oklab",
               "stops": [
                 {
                   "color": {

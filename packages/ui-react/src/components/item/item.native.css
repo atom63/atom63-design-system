@@ -40,7 +40,7 @@
   > .a63-ItemGroup-entry
   > :where(a, button, [role='button'], [role='link']).a63-Item:hover {
   background-color: color-mix(
-    in oklch,
+    in oklab,
     var(--a63-surface-muted),
     var(--a63-text-primary) var(--a63-mix-ink-wash)
   );

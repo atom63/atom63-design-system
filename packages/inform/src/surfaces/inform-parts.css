@@ -200,9 +200,9 @@
   color: var(--inform-tone);
 }
 
-/* A dialog's title takes the severity tone over the dialog title's own colour. */
+/* A dialog's title takes the severity tone over the dialog title's own colour, except where the theme draws the title as a caption bar: there it keeps the bar's label colour. */
 .a63-InformDialog .a63-Dialog-title {
-  color: var(--inform-tone);
+  color: var(--a63-dialog-caption-label, var(--inform-tone));
 }
 
 /* The body: the secondary text. */

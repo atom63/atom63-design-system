@@ -288,7 +288,7 @@
   --card-lift-border: var(--a63-border-control);
   --card-lift-shadow:
     var(--a63-surface-shadow),
-    0 12px 24px -8px color-mix(in oklch, var(--a63-shadow-color) var(--a63-mix-shadow), transparent);
+    0 12px 24px -8px color-mix(in oklab, var(--a63-shadow-color) var(--a63-mix-shadow), transparent);
   /* What the header, content and footer take off their own padding, so their text sits the padding they name from the card's edge, not that plus the card's inset. */
   --card-inset-offset: var(--card-pad);
   padding: var(--card-pad);
@@ -410,7 +410,7 @@
 .a63-Card[data-variant='ghost']::before {
   border-radius: var(--radius-2xl);
   background-color: color-mix(
-    in oklch,
+    in oklab,
     var(--a63-surface-muted) var(--a63-mix-fill-quiet),
     transparent
   );
@@ -470,7 +470,7 @@
 .a63-Card .a63-Card-media {
   border-radius: calc(var(--card-radius) - var(--card-pad));
   background-color: color-mix(
-    in oklch,
+    in oklab,
     var(--a63-surface-muted) var(--a63-mix-fill-quiet),
     transparent
   );
@@ -485,8 +485,8 @@
 .a63-Card .a63-Card-media-overlay-scrim {
   background-image: linear-gradient(
     to top,
-    color-mix(in oklch, var(--a63-media-stage) var(--a63-mix-veil), transparent),
-    color-mix(in oklch, var(--a63-media-stage) var(--a63-mix-veil-faint), transparent) 50%,
+    color-mix(in oklab, var(--a63-media-stage) var(--a63-mix-veil), transparent),
+    color-mix(in oklab, var(--a63-media-stage) var(--a63-mix-veil-faint), transparent) 50%,
     transparent
   );
 }

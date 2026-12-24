@@ -1,5 +1,5 @@
 // MdxResourceList's golden cells (packages/design/generated/mdx-resource-list.cells.json) against
-// Chromium; see ./cells.ts. The hairline is the second item's ::before.
+// Chromium; see ./cells.ts. A `…@cq-xl` cell sits in a query container at the xl step. The hairline is the second item's ::before.
 import { describe } from 'vitest'
 
 import '../../../mdx/src/blocks/resource-list/resource-list.css'
@@ -44,6 +44,8 @@ async function draw(id: string): Promise<Drawn> {
   frame.className = 'mdx-resource-list-frame'
   const panel = document.createElement('div')
   panel.className = 'mdx-resource-list-panel'
+  // The panel is the list's query container; here the harness gives each cell its container width.
+  panel.style.containerType = 'normal'
   const list = document.createElement('ul')
   list.className = 'mdx-resource-list-grid'
   const one = row(true)

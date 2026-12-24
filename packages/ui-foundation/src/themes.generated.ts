@@ -202,7 +202,7 @@ export const themeRegistry = [
       {
         lever: 'paint',
         note: 'The brand in three intensities on a dark tube, or as dark ink on a lit page. Chosen cells, menu rows, titles and tooltips are reverse video.',
-        tokens: 71,
+        tokens: 72,
       },
       {
         lever: 'depth',

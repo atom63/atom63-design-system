@@ -137,7 +137,7 @@ body {
   background-color: var(--docs-chrome-surface);
 }
 
-.docs-shell .a63-Sidebar-wrapper {
+.docs-shell > .a63-Sidebar-wrapper {
   --sidebar-bg: var(--docs-chrome-surface);
   --sidebar-border: var(--docs-grid-line);
   background-color: var(--docs-chrome-surface);

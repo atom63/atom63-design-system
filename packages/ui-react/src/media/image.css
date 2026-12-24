@@ -43,7 +43,7 @@
 .a63-Image::after {
   outline-width: 1px;
   outline-style: solid;
-  outline-color: color-mix(in oklch, var(--a63-text-primary) var(--a63-mix-ink-wash), transparent);
+  outline-color: color-mix(in oklab, var(--a63-text-primary) var(--a63-mix-ink-wash), transparent);
   outline-offset: -1px;
 }
 

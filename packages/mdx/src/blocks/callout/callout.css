@@ -32,9 +32,9 @@
   border-radius: var(--radius-lg);
   border-width: 1px;
   border-style: solid;
-  border-color: color-mix(in oklch, var(--mdx-callout-tone) var(--a63-mix-tone-edge), transparent);
+  border-color: color-mix(in oklab, var(--mdx-callout-tone) var(--a63-mix-tone-edge), transparent);
   background-color: color-mix(
-    in oklch,
+    in oklab,
     var(--mdx-callout-tone) var(--a63-mix-tone-wash),
     transparent
   );

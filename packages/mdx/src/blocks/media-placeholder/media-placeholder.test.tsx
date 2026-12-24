@@ -23,6 +23,15 @@ describe('MediaPlaceholder', () => {
     expect(frame.style.aspectRatio).toBe('1 / 1')
   })
 
+  it('shows its dashed edge: the frame border is on', () => {
+    const { container } = render(<MediaPlaceholder />)
+
+    expect(container.querySelector('.mdx-media-placeholder')).toHaveAttribute(
+      'data-frame-border',
+      'strong'
+    )
+  })
+
   it('keeps its icon out of the accessibility tree', () => {
     const { container } = render(<MediaPlaceholder kind="diagram" />)
 

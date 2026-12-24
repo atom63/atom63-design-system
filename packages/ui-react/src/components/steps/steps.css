@@ -147,7 +147,7 @@
 /* The current segment: the fill mixed half into the track. */
 .a63-Steps .a63-Steps-item[data-state='current'] .a63-Steps-segment {
   background-color: color-mix(
-    in oklch,
+    in oklab,
     var(--steps-fill) var(--a63-mix-tone-mid),
     var(--steps-track)
   );

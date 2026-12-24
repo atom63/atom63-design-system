@@ -49,7 +49,7 @@
     "--a63-space-6": "24px",
     "--a63-surface-border-style": "solid",
     "--a63-surface-border-width": ["1px","1px","0px","0px","1px","1px","0px","0px","1px","1px"],
-    "--a63-surface-control-hover": ["oklch(0.94 0 none / 0.8)","oklch(0.32 0 none / 0.8)","oklch(0.94 0 none / 0.8)","oklch(0.32 0 none / 0.8)","oklch(0.94 0 none / 0.8)","oklch(0.32 0 none / 0.8)","oklch(0.9067 0 none)","oklch(0.4 0 none / 0.8)","oklch(0.94 0 none / 0.8)","oklch(0.32 0 none / 0.8)"],
+    "--a63-surface-control-hover": ["oklch(0.94 0 none / 0.8)","oklch(0.32 0 none / 0.8)","oklch(0.94 0 none / 0.8)","oklch(0.32 0 none / 0.8)","oklch(0.94 0 none / 0.8)","oklch(0.32 0 none / 0.8)","oklch(0.9067 0 none)","oklch(0.4 0 none / 0.8)","oklch(0.9355 0.0396 227.62)","oklch(0.3273 0.0525 253.11)"],
     "--a63-surface-gloss": "none",
     "--a63-surface-inner-shadow": "0px 0px 0px 0px oklch(0 0 none / 0)",
     "--a63-surface-overlay": ["oklch(0.9911 0 none)","oklch(0.285 0 none)","oklch(0.9911 0 none)","oklch(0.2813 0.0165 259.35)","oklch(1 0 none)","oklch(0.2045 0 none)","oklch(0.8051 0 none)","oklch(0.3485 0 none)","oklch(0.9871 0.0064 213.1)","oklch(0.201 0.0348 259.37)"],
@@ -115,7 +115,7 @@
       },
       "panel": {
         "property:background-color": ["oklch(0.9551 0 none)","oklch(0.1776 0 none)","oklch(0.9567 0.0145 259.35)","oklch(0.1997 0.0103 259.35)","oklch(0.97 0 none)","oklch(0.1439 0 none)","oklch(0.8051 0 none)","oklch(0.3485 0 none)","oklch(0.9823 0.0114 213.1)","oklch(0.1505 0.028 264.05)"],
-        "property:border-color": ["oklch(0.931 0 none / 0.2)","oklch(0.3485 0 none / 0.2)","oklch(0.8693 0.0124 0 / 0.2)","oklch(0.3647 0.0124 0 / 0.2)","oklch(0.922 0 none / 0.2)","oklch(1 0 none / 0.02)","oklch(0.5797 0 none / 0.2)","oklch(0.0871 0 none / 0.2)","oklch(0.6136 0.1098 259.75)","oklch(0.4663 0.0723 249.81)"],
+        "property:border-color": ["oklch(0.931 0 none / 0.2)","oklch(0.3485 0 none / 0.2)","oklch(0.8693 0.0124 259.35 / 0.2)","oklch(0.3647 0.0124 259.35 / 0.2)","oklch(0.922 0 none / 0.2)","oklch(1 0 none / 0.02)","oklch(0.5797 0 none / 0.2)","oklch(0.0871 0 none / 0.2)","oklch(0.6136 0.1098 259.75)","oklch(0.4663 0.0723 249.81)"],
         "property:border-radius": ["10px","10px","8px","8px","10px","10px","0px","0px","0px","0px"],
         "property:border-style": "solid",
         "property:border-width": ["1px","1px","0px","0px","1px","1px","0px","0px","1px","1px"],

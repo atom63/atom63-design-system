@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 
+import { declarations } from '../test/css'
 import { InformDialog } from './inform-dialog'
 
 describe('InformDialog', () => {
@@ -103,5 +104,11 @@ describe('InformDialog', () => {
 
     await screen.findByRole('dialog')
     expect(await axe(document.body)).toHaveNoViolations()
+  })
+
+  it('keeps the label colour of a theme that draws the title as a caption bar', () => {
+    // The severity tone alone is dark text on Retro's and Terminal's dark bar.
+    const label = declarations('.a63-InformDialog .a63-Dialog-title').color
+    expect(label).toBe('var(--a63-dialog-caption-label, var(--inform-tone))')
   })
 })

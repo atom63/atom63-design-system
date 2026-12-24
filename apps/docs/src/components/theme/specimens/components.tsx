@@ -125,7 +125,6 @@ import {
   PopoverHeader,
   PopoverTitle,
   PopoverTrigger,
-  PortalContainerProvider,
   Progress,
   Prose,
   Radio,
@@ -142,6 +141,7 @@ import {
   Skeleton,
   Slider,
   Spinner,
+  Stat,
   Steps,
   Switch,
   TabBar,
@@ -183,49 +183,8 @@ import {
   Trash2,
   User,
 } from 'lucide-react'
-import { type CSSProperties, Fragment, type ReactNode, useEffect, useId, useState } from 'react'
-
-/** One labelled row of a theme pane: a component, or a few that belong together. */
-export type ThemeSpecimen = {
-  /** The catalog slugs the row shows, read by the coverage test. */
-  covers: readonly string[]
-  label: string
-  Specimen: () => ReactNode
-}
-
-export type ThemeSpecimenGroup = {
-  id: string
-  specimens: readonly ThemeSpecimen[]
-  title: string
-}
-
-function Wrap({ children }: { children: ReactNode }) {
-  return <div className="flex flex-wrap items-center gap-item">{children}</div>
-}
-
-function Stack({ children }: { children: ReactNode }) {
-  return <div className="grid grid-cols-1 gap-group">{children}</div>
-}
-
-/*
- * A box that holds one open overlay. The transform makes it the containing block of the popup's
- * fixed backdrop and viewport, so the overlay lays out inside the pane, in the pane's theme. The
- * clip margin leaves room for the popup's shadow (a length: Chrome drops a calc() there).
- */
-function OverlayStage({ children, height }: { children: ReactNode; height: number }) {
-  const [container, setContainer] = useState<HTMLDivElement | null>(null)
-  return (
-    <div
-      className="relative [transform:translateZ(0)] overflow-clip [overflow-clip-margin:1rem]"
-      ref={setContainer}
-      style={{ '--a63-viewport-height': `${height}px`, blockSize: height } as CSSProperties}
-    >
-      {container ? (
-        <PortalContainerProvider container={container}>{children}</PortalContainerProvider>
-      ) : null}
-    </div>
-  )
-}
+import { type CSSProperties, Fragment, useEffect, useId, useState } from 'react'
+import { OverlayStage, Stack, type ThemeSpecimenGroup, Wrap } from './kit'
 
 /* ------------------------------------------------------------------ Actions */
 
@@ -1032,8 +991,7 @@ function ResetPasswordSpecimen() {
   )
 }
 
-/** What each theme pane of the review page draws, in reading order. */
-export const themeSpecimenGroups: readonly ThemeSpecimenGroup[] = [
+const groups: readonly ThemeSpecimenGroup[] = [
   {
     id: 'actions',
     title: 'Actions',
@@ -1062,7 +1020,7 @@ export const themeSpecimenGroups: readonly ThemeSpecimenGroup[] = [
         Specimen: FieldSpecimen,
       },
       {
-        covers: ['search-field', 'select', 'combobox', 'date-picker', 'number-field'],
+        covers: ['search-field', 'select', 'date-picker', 'number-field'],
         label: 'Search, select, combobox, date, number',
         Specimen: PickerSpecimen,
       },
@@ -1108,7 +1066,7 @@ export const themeSpecimenGroups: readonly ThemeSpecimenGroup[] = [
     id: 'overlays',
     title: 'Menus and overlays',
     specimens: [
-      { covers: ['dropdown-menu'], label: 'Menu', Specimen: MenuSpecimen },
+      { covers: ['dropdown-menu', 'menu'], label: 'Menu', Specimen: MenuSpecimen },
       { covers: ['command'], label: 'Command', Specimen: CommandSpecimen },
       { covers: ['dialog'], label: 'Dialog', Specimen: DialogSpecimen },
       { covers: ['alert-dialog'], label: 'Alert dialog', Specimen: AlertDialogSpecimen },
@@ -1148,6 +1106,18 @@ export const themeSpecimenGroups: readonly ThemeSpecimenGroup[] = [
         label: 'Progress, meter, steps, spinner, skeleton',
         Specimen: ProgressSpecimen,
       },
+      {
+        covers: ['stat'],
+        label: 'Stat',
+        Specimen: () => (
+          <Stat
+            change={{ direction: 'up', text: '+12.4%', tone: 'positive' }}
+            comparison="vs. August"
+            label="Revenue"
+            value="$48,200"
+          />
+        ),
+      },
       { covers: ['empty'], label: 'Empty', Specimen: EmptySpecimen },
     ],
   },
@@ -1179,48 +1149,10 @@ export const themeSpecimenGroups: readonly ThemeSpecimenGroup[] = [
     title: 'In a view',
     specimens: [
       { covers: [], label: 'Settings', Specimen: SettingsSpecimen },
-      { covers: ['stat'], label: 'Stats', Specimen: StatSpecimen },
+      { covers: [], label: 'Stats', Specimen: StatSpecimen },
       { covers: [], label: 'Reset password', Specimen: ResetPasswordSpecimen },
     ],
   },
 ]
 
-/**
- * Catalog components the page leaves out, each with its reason. A component in neither list fails
- * `theme-specimens.test.ts`, so a new one is placed or left out on purpose.
- */
-export const themeSpecimenOmissions: Readonly<Record<string, string>> = {
-  amount: 'Type only, in the text colour.',
-  'animated-check': 'A motion, drawn in the text colour.',
-  'app-view': 'A page shell with no material of its own.',
-  'art-plate': 'Draws the artwork’s colours, not the theme’s.',
-  autocomplete: 'Looks like Combobox.',
-  carousel: 'A layout; its buttons are Button.',
-  'chat-conversation': 'A scroll container.',
-  collapsible: 'Draws nothing; the caller styles it.',
-  'connected-panel': 'Shown by Attached tabs.',
-  'context-menu': 'Looks like Menu.',
-  drawer: 'Same surface as Dialog, on the bottom edge.',
-  'feedback-state': 'Looks like Empty.',
-  form: 'Wires Field to a form library.',
-  'hover-card': 'Looks like Popover.',
-  'layered-scene': 'Draws the artwork’s colours, not the theme’s.',
-  'load-more-trigger': 'A spinner and a Button.',
-  marquee: 'A motion.',
-  'media-tile': 'Shows the picture, not the theme.',
-  'navigation-menu': 'Its panel looks like Popover.',
-  'page-title': 'Text and a Button.',
-  'panel-setting-button': 'Only the appearance panel uses it.',
-  'portal-container': 'Draws nothing.',
-  'preview-card': 'Looks like Popover.',
-  'progressive-blur': 'An effect over a picture.',
-  'property-row': 'A label beside a Slider.',
-  resizable: 'A layout with a drag handle.',
-  'scroll-area': 'Its bar shows only while scrolling.',
-  'scrollable-list': 'A layout.',
-  sheet: 'Same surface as Dialog, on a side edge.',
-  sidebar: 'Fills the viewport; see the app shell template.',
-  'sidebar-nav-tree': 'Belongs in Sidebar; see the app shell template.',
-  spot: 'Draws the artwork’s colours, not the theme’s.',
-  'text-ticker': 'A motion.',
-}
+export default groups

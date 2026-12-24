@@ -40,7 +40,7 @@
           "var": "--a63-field-focus-border",
           "fallback": {
             "mix": {
-              "space": "oklch",
+              "space": "oklab",
               "stops": [
                 {
                   "color": {
@@ -322,7 +322,7 @@
       "slots": {
         "hover-border": {
           "mix": {
-            "space": "oklch",
+            "space": "oklab",
             "stops": [
               {
                 "color": {

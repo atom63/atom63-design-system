@@ -194,15 +194,22 @@
         "font-weight": {
           "var": "--font-weight-medium"
         },
-        "color": { "ref": "inform.tone" }
+        "color": {
+          "ref": "inform.tone"
+        }
       }
     },
     {
-      "description": "A dialog's title takes the severity tone over the dialog title's own colour.",
+      "description": "A dialog's title takes the severity tone over the dialog title's own colour, except where the theme draws the title as a caption bar: there it keeps the bar's label colour.",
       "part": "dialog-title",
       "when": {},
       "properties": {
-        "color": { "ref": "inform.tone" }
+        "color": {
+          "var": "--a63-dialog-caption-label",
+          "fallback": {
+            "ref": "inform.tone"
+          }
+        }
       }
     },
     {

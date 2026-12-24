@@ -136,7 +136,7 @@
 }
 
 /* Reveal on hovering the whole area when opted-in via showScrollbarOnHover */
-.a63-ScrollArea[data-show-on-hover]:hover .a63-ScrollArea-scrollbar {
+.a63-ScrollArea[data-show-on-hover]:hover > .a63-ScrollArea-scrollbar {
   opacity: 1;
   transition-delay: 0ms;
   transition-duration: var(--duration-fast);

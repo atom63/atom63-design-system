@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { globSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
@@ -415,4 +415,26 @@ test('a rule that names a container step prints inside that container query', ()
       p.includes('not a step of policies/containers.json')
     )
   )
+})
+
+/*
+ * Chromium drops the hue of a colour this close to grey when it mixes in oklch, even with
+ * transparent, so a tinted neutral at 50% turns pink (Aqua's Sheet footer, 2026-12-24). oklab has
+ * no hue to lose. The token mixes are checked by color-mix-space.browser.test.ts in @atom63/styles.
+ */
+test('component colours mix in oklab', () => {
+  const sources = globSync(
+    ['packages/design/components/*/recipe.json', 'packages/*/src/**/*.{native.css,tsx}'],
+    { cwd: root }
+  ).filter(file => !/\.(stories|test)\.tsx$|^packages\/styles\//.test(file))
+  assert.ok(sources.length > 100)
+  const mixesInOklch = file =>
+    /"space":\s*"oklch"|color-mix\(\s*in oklch/.test(
+      readFileSync(path.join(root, file), 'utf8').replace(
+        // A slider's track is an oklch ramp on purpose, and its thumb is a point on that ramp.
+        /'--color-slider-thumb'.*/g,
+        ''
+      )
+    )
+  assert.deepEqual(sources.filter(mixesInOklch), [])
 })

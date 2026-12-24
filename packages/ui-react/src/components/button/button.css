@@ -376,7 +376,7 @@
   --button-highlight-opacity: 1;
   --button-state-hover-background: var(
     --a63-action-control-hover-background,
-    color-mix(in oklch, var(--a63-action-neutral) var(--a63-mix-state-fade), transparent)
+    color-mix(in oklab, var(--a63-action-neutral) var(--a63-mix-state-fade), transparent)
   );
   --button-state-hover-border-color: var(--button-state-hover-background);
   --button-state-active-background: var(--button-state-hover-background);
@@ -508,7 +508,7 @@
   --button-foreground: var(--a63-text-primary);
   --button-state-hover-background: var(
     --a63-action-secondary-hover-background,
-    color-mix(in oklch, var(--a63-control-well-background) var(--a63-mix-state-fade), transparent)
+    color-mix(in oklab, var(--a63-control-well-background) var(--a63-mix-state-fade), transparent)
   );
   --button-state-hover-border-color: transparent;
   --button-shadow: var(
@@ -551,34 +551,34 @@
   --button-highlight: none;
   --button-shadow: var(--a63-control-shadow-flat);
   --button-background: color-mix(
-    in oklch,
+    in oklab,
     var(--a63-action-danger) var(--a63-mix-tone-fill),
     transparent
   );
   --button-border-color: color-mix(
-    in oklch,
+    in oklab,
     var(--a63-action-danger) var(--a63-mix-tone-edge),
     transparent
   );
   /* The text colour made for the danger tint: AA on it in both modes, where --a63-action-danger falls to 2.65:1 on the dark tint. */
   --button-foreground: var(--a63-action-danger-subtle-foreground);
   --button-state-hover-background: color-mix(
-    in oklch,
+    in oklab,
     var(--a63-action-danger) var(--a63-mix-tone-fill-hover),
     transparent
   );
   --button-state-hover-border-color: color-mix(
-    in oklch,
+    in oklab,
     var(--a63-action-danger) var(--a63-mix-tone-edge),
     transparent
   );
   --button-state-active-background: color-mix(
-    in oklch,
+    in oklab,
     var(--a63-action-danger) var(--a63-mix-tone-fill-hover),
     transparent
   );
   --button-state-active-border-color: color-mix(
-    in oklch,
+    in oklab,
     var(--a63-action-danger) var(--a63-mix-tone-edge),
     transparent
   );
@@ -686,34 +686,34 @@
   --button-highlight: none;
   --button-tint-drop: 0 0 #0000;
   --button-background: color-mix(
-    in oklch,
+    in oklab,
     var(--surface-dark-1) var(--a63-mix-media-plate),
     transparent
   );
   --button-border-color: color-mix(
-    in oklch,
+    in oklab,
     var(--surface-light-1) var(--a63-mix-media-edge),
     transparent
   );
   --button-foreground: var(--surface-light-1);
   --button-shadow: 0 1px 3px
-    color-mix(in oklch, var(--surface-dark-1) var(--a63-mix-shadow), transparent);
+    color-mix(in oklab, var(--surface-dark-1) var(--a63-mix-shadow), transparent);
   --button-state-hover-background: color-mix(
-    in oklch,
+    in oklab,
     var(--surface-dark-1) var(--a63-mix-media-plate),
     transparent
   );
   --button-state-hover-border-color: color-mix(
-    in oklch,
+    in oklab,
     var(--surface-light-1) var(--a63-mix-media-edge),
     transparent
   );
   --button-icon-filter: drop-shadow(
-    0 1px 1px color-mix(in oklch, var(--surface-dark-1) var(--a63-mix-media-shadow), transparent)
+    0 1px 1px color-mix(in oklab, var(--surface-dark-1) var(--a63-mix-media-shadow), transparent)
   );
   backdrop-filter: var(--a63-glass-backdrop);
   text-shadow: 0 1px 1px
-    color-mix(in oklch, var(--surface-dark-1) var(--a63-mix-media-shadow), transparent);
+    color-mix(in oklab, var(--surface-dark-1) var(--a63-mix-media-shadow), transparent);
 }
 
 /* Pressed: matches prod's overlay active fill + brighter hairline. */
@@ -722,11 +722,11 @@
 .a63-Button[data-variant='glass']:active,
 .a63-Button[data-variant='glass'][data-pressed] {
   background-color: color-mix(
-    in oklch,
+    in oklab,
     var(--surface-dark-1) var(--a63-mix-media-plate),
     transparent
   );
-  border-color: color-mix(in oklch, var(--surface-light-1) var(--a63-mix-media-edge), transparent);
+  border-color: color-mix(in oklab, var(--surface-light-1) var(--a63-mix-media-edge), transparent);
 }
 
 /* ── Sizes ───────────────────────────────────────────────────────────── Base rule is `md`. Heights/padding/font come from the control ramp, so design language (web/iOS) reshapes every size through the tokens. */

@@ -183,7 +183,7 @@
   border-width: var(--a63-overlay-border-width);
   border-style: var(--a63-overlay-border-style);
   border-color: var(--a63-border-subtle);
-  border-radius: var(--radius-pill, 9999px);
+  border-radius: var(--a63-action-control-round-radius, var(--radius-pill, 9999px));
   background-color: var(--a63-overlay-control-background, var(--a63-surface-overlay));
   background-image:
     var(--a63-overlay-control-gloss, var(--a63-overlay-gloss)),
@@ -204,7 +204,7 @@
   border-width: var(--a63-overlay-border-width);
   border-style: var(--a63-overlay-border-style);
   border-color: var(--a63-border-subtle);
-  border-radius: var(--radius-pill, 9999px);
+  border-radius: var(--a63-action-control-round-radius, var(--radius-pill, 9999px));
   background-color: var(--a63-overlay-control-background, var(--a63-surface-overlay));
   background-image:
     var(--a63-overlay-control-gloss, var(--a63-overlay-gloss)),
@@ -263,7 +263,7 @@
   border-width: var(--a63-overlay-border-width);
   border-style: var(--a63-overlay-border-style);
   border-color: var(--a63-border-subtle);
-  border-radius: var(--radius-pill, 9999px);
+  border-radius: var(--a63-action-control-round-radius, var(--radius-pill, 9999px));
   background-color: var(--a63-overlay-control-background, var(--a63-surface-overlay));
   background-image:
     var(--a63-overlay-control-gloss, var(--a63-overlay-gloss)),
@@ -312,7 +312,7 @@
   height: 0.5rem;
   border-radius: var(--radius-pill);
   background-color: color-mix(
-    in oklch,
+    in oklab,
     var(--a63-text-secondary) var(--a63-mix-ink-faint),
     transparent
   );
@@ -321,7 +321,7 @@
 /* Over pictures, every mark rests in a half-transparent white. */
 .a63-Carousel-dots[data-tone='on-media'] .a63-Carousel-dot::before {
   background-color: color-mix(
-    in oklch,
+    in oklab,
     var(--a63-on-media-foreground) var(--a63-mix-ink-faint),
     transparent
   );

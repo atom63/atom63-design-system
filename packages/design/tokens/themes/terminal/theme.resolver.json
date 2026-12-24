@@ -2462,6 +2462,35 @@
                     }
                   }
                 }
+              },
+              "control": {
+                "hover": {
+                  "$type": "color",
+                  "$value": "{a63.brand.200}",
+                  "$description": "One ink: a hovered or selected row is a dimmer block of the terminal's own colour, not a neutral grey.",
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "mix": {
+                        "space": "oklab",
+                        "stops": [
+                          {
+                            "color": {
+                              "ref": "a63.brand.200"
+                            },
+                            "weight": {
+                              "dim": [68, "%"]
+                            }
+                          },
+                          {
+                            "color": {
+                              "ref": "a63.surface.page"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
               }
             },
             "field": {
@@ -3720,6 +3749,35 @@
                     }
                   }
                 }
+              },
+              "control": {
+                "hover": {
+                  "$type": "color",
+                  "$value": "{a63.brand.900}",
+                  "$description": "One ink: a hovered or selected row is a dimmer block of the terminal's own colour, not a neutral grey.",
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "mix": {
+                        "space": "oklab",
+                        "stops": [
+                          {
+                            "color": {
+                              "ref": "a63.surface.page"
+                            },
+                            "weight": {
+                              "dim": [72, "%"]
+                            }
+                          },
+                          {
+                            "color": {
+                              "ref": "a63.brand.400"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
               }
             },
             "field": {
@@ -4295,7 +4353,10 @@
                 "margin": {
                   "inline": {
                     "$type": "dimension",
-                    "$value": { "value": -0.25, "unit": "rem" },
+                    "$value": {
+                      "value": -0.25,
+                      "unit": "rem"
+                    },
                     "$description": "Again on a nested density scope, which changes the popup’s padding.",
                     "$extensions": {
                       "io.atom63.derive": {
@@ -4306,8 +4367,12 @@
                             {
                               "fn": "min",
                               "args": [
-                                { "dim": [0.25, "rem"] },
-                                { "ref": "a63.menu.popup.padding" }
+                                {
+                                  "dim": [0.25, "rem"]
+                                },
+                                {
+                                  "ref": "a63.menu.popup.padding"
+                                }
                               ]
                             }
                           ]
@@ -4341,7 +4406,9 @@
     {
       "$ref": "#/sets/04-data-a63-theme-terminal-radius-scope"
     },
-    { "$ref": "#/sets/05-data-a63-theme-terminal-density-scope" }
+    {
+      "$ref": "#/sets/05-data-a63-theme-terminal-density-scope"
+    }
   ],
   "$extensions": {
     "io.atom63.css": {

@@ -33,7 +33,7 @@
                 "blur": 0,
                 "color": {
                   "mix": {
-                    "space": "oklch",
+                    "space": "oklab",
                     "stops": [
                       {
                         "color": {

@@ -2,8 +2,14 @@
 
 // packages/mdx/src/mdx-source-editor.tsx
 import { useEffect, useState } from 'react'
-import Editor from 'react-simple-code-editor'
+import ImportedEditor from 'react-simple-code-editor'
 import { highlightWithLoadedHighlighter, loadHighlighter } from './lib/use-shiki-highlight'
+
+// The editor is CommonJS. A bundler that follows Node's rules for a default import from an ES
+// module (Rolldown, so Vite 8) hands over the whole `exports` object, with the component one level
+// down; others hand over the component.
+const Editor: typeof ImportedEditor =
+  'default' in ImportedEditor ? (ImportedEditor.default as typeof ImportedEditor) : ImportedEditor
 
 export interface MdxSourceEditorProps {
   value: string

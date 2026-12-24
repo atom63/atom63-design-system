@@ -141,13 +141,13 @@
   border-width: var(--a63-control-border-width);
   border-style: solid;
   border-color: color-mix(
-    in oklch,
+    in oklab,
     var(--feedback-state-accent) var(--a63-mix-tone-edge),
     transparent
   );
   border-radius: var(--a63-radius-control);
   background-color: color-mix(
-    in oklch,
+    in oklab,
     var(--feedback-state-accent) var(--a63-mix-tone-wash),
     transparent
   );

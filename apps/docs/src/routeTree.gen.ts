@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AreaRouteImport } from './routes/$area'
 import { Route as AreaSlugRouteImport } from './routes/$area/$slug'
 import { Route as PreviewTemplateIdRouteImport } from './routes/preview.$templateId'
+import { Route as PreviewScreenScreenIdRouteImport } from './routes/preview.screen.$screenId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,18 +35,25 @@ const PreviewTemplateIdRoute = PreviewTemplateIdRouteImport.update({
   path: '/preview/$templateId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PreviewScreenScreenIdRoute = PreviewScreenScreenIdRouteImport.update({
+  id: '/preview/screen/$screenId',
+  path: '/preview/screen/$screenId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$area': typeof AreaRouteWithChildren
   '/$area/$slug': typeof AreaSlugRoute
   '/preview/$templateId': typeof PreviewTemplateIdRoute
+  '/preview/screen/$screenId': typeof PreviewScreenScreenIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$area': typeof AreaRouteWithChildren
   '/$area/$slug': typeof AreaSlugRoute
   '/preview/$templateId': typeof PreviewTemplateIdRoute
+  '/preview/screen/$screenId': typeof PreviewScreenScreenIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -53,19 +61,37 @@ export interface FileRoutesById {
   '/$area': typeof AreaRouteWithChildren
   '/$area/$slug': typeof AreaSlugRoute
   '/preview/$templateId': typeof PreviewTemplateIdRoute
+  '/preview/screen/$screenId': typeof PreviewScreenScreenIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/$area' | '/$area/$slug' | '/preview/$templateId'
+  fullPaths:
+    | '/'
+    | '/$area'
+    | '/$area/$slug'
+    | '/preview/$templateId'
+    | '/preview/screen/$screenId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/$area' | '/$area/$slug' | '/preview/$templateId'
-  id: '__root__' | '/' | '/$area' | '/$area/$slug' | '/preview/$templateId'
+  to:
+    | '/'
+    | '/$area'
+    | '/$area/$slug'
+    | '/preview/$templateId'
+    | '/preview/screen/$screenId'
+  id:
+    | '__root__'
+    | '/'
+    | '/$area'
+    | '/$area/$slug'
+    | '/preview/$templateId'
+    | '/preview/screen/$screenId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AreaRoute: typeof AreaRouteWithChildren
   PreviewTemplateIdRoute: typeof PreviewTemplateIdRoute
+  PreviewScreenScreenIdRoute: typeof PreviewScreenScreenIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -98,6 +124,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PreviewTemplateIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/preview/screen/$screenId': {
+      id: '/preview/screen/$screenId'
+      path: '/preview/screen/$screenId'
+      fullPath: '/preview/screen/$screenId'
+      preLoaderRoute: typeof PreviewScreenScreenIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -115,6 +148,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AreaRoute: AreaRouteWithChildren,
   PreviewTemplateIdRoute: PreviewTemplateIdRoute,
+  PreviewScreenScreenIdRoute: PreviewScreenScreenIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

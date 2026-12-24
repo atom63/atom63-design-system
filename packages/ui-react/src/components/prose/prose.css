@@ -86,7 +86,7 @@
 :where(.a63-Prose) :where(a) {
   border-radius: var(--radius-sm);
   color: currentColor;
-  text-decoration-color: color-mix(in oklch, currentColor var(--a63-mix-ink-faint), transparent);
+  text-decoration-color: color-mix(in oklab, currentColor var(--a63-mix-ink-faint), transparent);
 }
 
 /* Under a pointer a link's underline goes to full ink. */

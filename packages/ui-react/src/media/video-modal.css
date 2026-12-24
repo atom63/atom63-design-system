@@ -87,7 +87,7 @@
 .a63-VideoModal .a63-VideoModal-ring {
   background-image: linear-gradient(
     to bottom,
-    color-mix(in oklch, var(--a63-on-media-foreground) var(--a63-mix-ink-wash), transparent),
+    color-mix(in oklab, var(--a63-on-media-foreground) var(--a63-mix-ink-wash), transparent),
     transparent
   );
   border-radius: var(--radius-pill);

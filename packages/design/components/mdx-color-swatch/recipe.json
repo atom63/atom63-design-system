@@ -51,6 +51,9 @@
         "background-color": {
           "ref": "mdx-color-swatch.checker-ground"
         },
+        "background-clip": {
+          "keyword": "padding-box"
+        },
         "background-image": {
           "list": [
             {

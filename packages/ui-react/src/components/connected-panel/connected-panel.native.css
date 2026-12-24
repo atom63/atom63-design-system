@@ -82,7 +82,7 @@
   width: auto;
   border-inline-end: var(--a63-control-border-width) solid
     color-mix(
-      in oklch,
+      in oklab,
       var(--a63-segment-seam, var(--a63-border-subtle)) var(--a63-mix-edge-soft),
       transparent
     );
@@ -114,7 +114,7 @@
   > .a63-ButtonGroup
   > .a63-ConnectedPanel-trigger {
   border-inline-end-color: color-mix(
-    in oklch,
+    in oklab,
     var(--a63-border-control) var(--a63-mix-edge-soft),
     transparent
   );
@@ -224,7 +224,7 @@
 
 .a63-ConnectedPanel[data-variant='button-group'][data-open] > .a63-ButtonGroup > [data-button] {
   --button-state-hover-background: color-mix(
-    in oklch,
+    in oklab,
     var(--a63-surface-control-hover) var(--a63-mix-state-hover),
     transparent
   );
@@ -239,7 +239,7 @@
   > .a63-ButtonGroup
   > [data-button]:hover:not(:disabled):not([data-disabled]) {
   background-color: color-mix(
-    in oklch,
+    in oklab,
     var(--a63-surface-control-hover) var(--a63-mix-state-hover),
     transparent
   );

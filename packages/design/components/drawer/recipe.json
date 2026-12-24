@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/recipe.schema.json",
   "component": "drawer",
-  "description": "How Drawer looks: the panel on the overlay surface, its edge, gloss, texture, frost and shadow, in the primary text, rounded on the corners away from its edge for a top or bottom drawer, and as wide as 24rem (3rem short of the screen on a phone) from the left or right; the page behind under the modal scrim and its frost. A bottom drawer shows a grab handle, a short rounded bar in the control hover fill. The header is padded by space-5 with its lines space-2 apart, centred on a top or bottom drawer on a phone and set at the start from the medium viewport up; the title is the xl type step at semibold in the primary text, the description the small control size in secondary text. The body is padded at the sides and below, and the footer stacks its actions, under a hairline on a veil of the muted surface (bare: no hairline, more room below). While the panel is dragged it follows the finger with no transition. The web renderer prints it as the rules of drawer.css; drawer.native.css holds the layout (the fixed overlay and viewport, the gutter the panel must leave, each edge's placement, height, safe-area padding and closed transform, the swipe variables and the scrim's fade with the distance), the open and close motion and the reduced-motion state.",
+  "description": "How Drawer looks: the panel on the overlay surface, its edge, gloss, texture, frost and shadow, in the primary text, rounded on the corners away from its edge for a top or bottom drawer, and as wide as 24rem (3rem short of the screen on a phone) from the left or right; the page behind under the modal scrim and its frost. A bottom drawer shows a grab handle, a short rounded bar in the control border colour. The header is padded by space-5 with its lines space-2 apart, centred on a top or bottom drawer on a phone and set at the start from the medium viewport up; the title is the xl type step at semibold in the primary text, the description the small control size in secondary text. The body is padded at the sides and below, and the footer stacks its actions, under a hairline on a veil of the muted surface (bare: no hairline, more room below). While the panel is dragged it follows the finger with no transition. The web renderer prints it as the rules of drawer.css; drawer.native.css holds the layout (the fixed overlay and viewport, the gutter the panel must leave, each edge's placement, height, safe-area padding and closed transform, the swipe variables and the scrim's fade with the distance), the open and close motion and the reduced-motion state.",
   "axes": ["direction", "footerVariant"],
   "rules": [
     {
@@ -179,7 +179,7 @@
       }
     },
     {
-      "description": "The grab handle: a short bar, rounded in full, in the control hover fill, space-2 below the edge.",
+      "description": "The grab handle: a short bar, rounded in full, in the control border colour, space-2 below the edge.",
       "part": "handle",
       "when": {},
       "properties": {
@@ -196,7 +196,7 @@
           "var": "--radius-full"
         },
         "background-color": {
-          "var": "--a63-surface-control-hover"
+          "var": "--a63-border-control"
         }
       }
     },
@@ -290,7 +290,7 @@
         },
         "background-color": {
           "mix": {
-            "space": "oklch",
+            "space": "oklab",
             "stops": [
               {
                 "color": {

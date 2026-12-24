@@ -139,7 +139,7 @@
 @media (hover: hover) {
   .a63-FileDropzone:not([data-disabled], [data-busy]):hover {
     --file-dropzone-border: color-mix(
-      in oklch,
+      in oklab,
       var(--a63-border-input),
       var(--a63-text-primary) var(--a63-mix-ink-lean)
     );

@@ -46,10 +46,10 @@
 }
 .a63-Table-container::-webkit-scrollbar-thumb {
   border-radius: 9999px;
-  background: color-mix(in oklch, var(--a63-text-secondary) var(--a63-mix-ink-faint), transparent);
+  background: color-mix(in oklab, var(--a63-text-secondary) var(--a63-mix-ink-faint), transparent);
 }
 .a63-Table-container:hover::-webkit-scrollbar-thumb {
-  background: color-mix(in oklch, var(--a63-text-secondary) var(--a63-mix-ink-soft), transparent);
+  background: color-mix(in oklab, var(--a63-text-secondary) var(--a63-mix-ink-soft), transparent);
 }
 
 /* ── Recipe: packages/design/components/table/recipe.json ── */
@@ -59,7 +59,7 @@
   --table-selected-background: var(--a63-selected-background);
   --table-selected-foreground: var(--a63-selected-foreground);
   --table-row-hover: color-mix(
-    in oklch,
+    in oklab,
     var(--a63-selected-background) var(--a63-mix-state-hover),
     transparent
   );
@@ -143,7 +143,7 @@
   border-top-width: 1px;
   border-top-style: solid;
   border-top-color: var(--a63-border-subtle);
-  background-color: color-mix(in oklch, var(--a63-surface-muted) var(--a63-mix-veil), transparent);
+  background-color: color-mix(in oklab, var(--a63-surface-muted) var(--a63-mix-veil), transparent);
   font-weight: var(--font-weight-medium);
 }
 
