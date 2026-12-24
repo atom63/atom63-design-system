@@ -160,32 +160,35 @@
           }
         },
         "box-shadow": {
-          "shadow": {
-            "x": 0,
-            "y": {
-              "dim": [1, "px"]
-            },
-            "blur": {
-              "dim": [2, "px"]
-            },
-            "color": {
-              "mix": {
-                "space": "oklch",
-                "stops": [
-                  {
-                    "color": {
-                      "var": "--a63-shadow-color"
+          "var": "--a63-switch-thumb-shadow",
+          "fallback": {
+            "shadow": {
+              "x": 0,
+              "y": {
+                "dim": [1, "px"]
+              },
+              "blur": {
+                "dim": [2, "px"]
+              },
+              "color": {
+                "mix": {
+                  "space": "oklch",
+                  "stops": [
+                    {
+                      "color": {
+                        "var": "--a63-shadow-color"
+                      },
+                      "weight": {
+                        "var": "--a63-mix-shadow"
+                      }
                     },
-                    "weight": {
-                      "var": "--a63-mix-shadow"
+                    {
+                      "color": {
+                        "keyword": "transparent"
+                      }
                     }
-                  },
-                  {
-                    "color": {
-                      "keyword": "transparent"
-                    }
-                  }
-                ]
+                  ]
+                }
               }
             }
           }
@@ -206,6 +209,12 @@
       "slots": {
         "current-shadow": {
           "ref": "switch.shadow-checked"
+        },
+        "thumb-bg": {
+          "var": "--a63-switch-on-thumb-background",
+          "fallback": {
+            "var": "--a63-selection-thumb"
+          }
         }
       },
       "properties": {

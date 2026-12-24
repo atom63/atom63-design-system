@@ -100,7 +100,7 @@
   border-inline-start-width: 0;
 }
 .a63-InputOTP-slot:first-child {
-  border-inline-start-width: var(--a63-control-border-width);
+  border-inline-start-width: var(--a63-field-border-width, var(--a63-control-border-width));
   border-start-start-radius: var(--a63-control-radius);
   border-end-start-radius: var(--a63-control-radius);
 }

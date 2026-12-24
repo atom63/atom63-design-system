@@ -73,6 +73,12 @@ function mergeState(a = {}, b = {}) {
 }
 
 /**
+ * The primary action reads the brand's step, and a theme may give it one per light and dark
+ * (Terminal does), so it switches with the semantics, not with the brand alone.
+ */
+const isPrimary = name => /^a63-action-primary(-hover|-foreground)?$/.test(name)
+
+/**
  * The collections: their modes (name → the root-element state that mode is in CSS), which
  * sources feed them, and whether they are published. The first mode is the default.
  */
@@ -91,7 +97,10 @@ export const COLLECTIONS = [
     name: 'brand',
     hidden: false,
     modes: brands.map(b => [b, { attrs: { 'data-a63-brand': b } }]),
-    from: [['tokens/brand-ramp.resolver.json'], ['tokens/brand-action.resolver.json']],
+    from: [
+      ['tokens/brand-ramp.resolver.json'],
+      ['tokens/brand-action.resolver.json', name => !isPrimary(name)],
+    ],
   },
   {
     // No tokens of its own: the theme steps of variables whose value depends on the theme
@@ -108,7 +117,10 @@ export const COLLECTIONS = [
       ['Light', {}],
       ['Dark', { classes: ['dark'], attrs: { 'data-a63-mode': 'dark' } }],
     ],
-    from: [['tokens/semantics.resolver.json', (name, type) => type === 'color']],
+    from: [
+      ['tokens/semantics.resolver.json', (name, type) => type === 'color'],
+      ['tokens/brand-action.resolver.json', isPrimary],
+    ],
   },
   {
     name: 'density',

@@ -113,7 +113,23 @@
   }
 }
 
+/* A theme can draw the title as the caption bar of a window: --a63-dialog-caption-inset is how
+   far the bar stays from the popup's edge, and the bar runs out from the header's padding to
+   there. Unset, the title has no bar and no offset. */
 .a63-AlertDialog-title {
+  --caption-outset: calc(var(--a63-space-5) - var(--a63-dialog-caption-inset, var(--a63-space-5)));
+  margin-block-start: calc(-1 * var(--caption-outset));
+  margin-inline-start: calc(-1 * var(--caption-outset));
+  margin-inline-end: calc(-1 * var(--caption-outset));
+  padding-block: var(--a63-dialog-caption-padding, 0px);
+  /* The words stay where the body text starts. */
+  padding-inline: var(--caption-outset);
+  border-start-start-radius: calc(
+    var(--a63-overlay-radius, var(--radius-xl)) - var(--a63-dialog-caption-inset, 0px)
+  );
+  border-start-end-radius: calc(
+    var(--a63-overlay-radius, var(--radius-xl)) - var(--a63-dialog-caption-inset, 0px)
+  );
   /* Even lines when a title wraps, not a last word on its own. */
   text-wrap: balance;
 }

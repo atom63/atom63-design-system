@@ -8762,74 +8762,74 @@ export const themeRegistry: readonly [{
 }, {
     readonly id: "retro";
     readonly name: "Retro";
-    readonly summary: "Early-web bevel: thick beveled edges, hard offset shadows and square corners.";
+    readonly summary: "Windows 95 and 98: one grey face, two-line bevels, sunken fields and square corners.";
     readonly default: false;
-    readonly modeSplit: false;
+    readonly modeSplit: true;
     readonly defining: readonly ["edge", "depth"];
     readonly levers: readonly [{
         readonly lever: "edge";
-        readonly note: "A 2px outset bevel on surfaces, overlays and widget rims, its signature edge, and 2px control borders (none on filled buttons).";
-        readonly tokens: 12;
+        readonly note: "Every edge is a bevel of one-pixel lines, light on the top and left. It is the one boundary, so controls and surfaces have no border.";
+        readonly tokens: 45;
     }, {
         readonly lever: "depth";
-        readonly note: "Hard offset shadows under controls, fields and dragged windows.";
-        readonly tokens: 18;
+        readonly note: "Raised can be pressed, sunken can be filled in, windows are raised from the outside. Nothing casts a soft or offset shadow.";
+        readonly tokens: 44;
     }, {
         readonly lever: "paint";
-        readonly note: "Segmented controls on the panel fill with a muted selected segment, and weather on the brand colour.";
-        readonly tokens: 12;
+        readonly note: "One grey face per mode for the page, panes and controls, white fields, black checks, solid brand menu rows and yellow tooltips.";
+        readonly tokens: 120;
     }, {
         readonly lever: "material";
         readonly note: "No gloss anywhere: every fill is flat.";
-        readonly tokens: 7;
+        readonly tokens: 10;
     }, {
         readonly lever: "corner";
-        readonly note: "Boxy controls, at the small radius.";
-        readonly tokens: 3;
+        readonly note: "Follows the radius axis, pills and round buttons included: square at none.";
+        readonly tokens: 10;
     }, {
         readonly lever: "focus";
         readonly note: "A 2px focus ring.";
-        readonly tokens: 1;
+        readonly tokens: 3;
     }, {
         readonly lever: "type";
-        readonly note: "Weather text carries a hard offset shadow.";
-        readonly tokens: 1;
+        readonly note: "Tahoma, disabled labels embossed, and weather text with a hard offset shadow.";
+        readonly tokens: 3;
     }];
 }, {
     readonly id: "terminal";
     readonly name: "Terminal";
-    readonly summary: "Phosphor CRT: a brand-tinted glow, scanline texture and its own light and dark palette.";
+    readonly summary: "A one-colour CRT terminal: one mono face, the brand as phosphor, and reverse video for what is chosen.";
     readonly default: false;
     readonly modeSplit: true;
     readonly defining: readonly ["paint", "depth"];
     readonly levers: readonly [{
         readonly lever: "paint";
-        readonly note: "Text and fills take the brand colour on its own dark or light page, like phosphor on a screen.";
-        readonly tokens: 24;
+        readonly note: "The brand in three intensities on a dark tube, or as dark ink on a lit page. Chosen cells, menu rows, titles and tooltips are reverse video.";
+        readonly tokens: 71;
     }, {
         readonly lever: "depth";
-        readonly note: "Shadows become a brand-coloured glow around controls, fields, overlays and widgets.";
-        readonly tokens: 11;
+        readonly note: "In dark mode a lit block blooms, tight to its edge. In light mode nothing does, and a window has a solid block shadow.";
+        readonly tokens: 30;
     }, {
         readonly lever: "edge";
-        readonly note: "Borders, outlines and the segmented track take the brand colour.";
-        readonly tokens: 7;
+        readonly note: "Single lines in the brand colour, close to the text in strength.";
+        readonly tokens: 17;
     }, {
         readonly lever: "material";
-        readonly note: "A scanline texture on surfaces and overlays, and no gloss.";
-        readonly tokens: 11;
+        readonly note: "A faint scanline texture on surfaces and overlays, and no gloss.";
+        readonly tokens: 12;
     }, {
         readonly lever: "type";
-        readonly note: "Controls are set in the mono face, their text glowing in the brand colour.";
-        readonly tokens: 3;
+        readonly note: "One mono face for everything, its control labels glowing in dark mode.";
+        readonly tokens: 5;
     }, {
         readonly lever: "focus";
         readonly note: "The focus ring takes the brand colour.";
-        readonly tokens: 1;
+        readonly tokens: 3;
     }, {
         readonly lever: "corner";
-        readonly note: "Squarer controls, at the small radius.";
-        readonly tokens: 3;
+        readonly note: "Follows the radius axis, pills and round buttons included: square at none.";
+        readonly tokens: 10;
     }];
 }];
 

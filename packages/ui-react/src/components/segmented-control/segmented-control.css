@@ -212,7 +212,7 @@
 .a63-SegmentedControl .a63-SegmentedControl-track {
   height: var(--segmented-control-height);
   padding: var(--segmented-control-inset);
-  border-width: var(--a63-control-border-width);
+  border-width: var(--a63-segment-border-width, var(--a63-control-border-width));
   border-color: var(--a63-segment-track-border, var(--a63-border-subtle));
   border-radius: var(--segmented-control-radius);
   background-color: var(--a63-segment-track-background, var(--a63-control-well-background));

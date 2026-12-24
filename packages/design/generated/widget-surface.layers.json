@@ -353,192 +353,32 @@
     {
      "seq": [
       {
-       "mix": {
-        "space": "oklch",
-        "stops": [
-         {
-          "color": {
-           "keyword": "white"
-          },
-          "weight": {
-           "dim": [
-            50,
-            "%"
-           ]
-          }
-         },
-         {
-          "color": {
-           "keyword": "transparent"
-          }
-         }
-        ]
-       }
+       "ref": "retro.bevel.outer-light"
       },
       {
-       "mix": {
-        "space": "oklch",
-        "stops": [
-         {
-          "color": {
-           "keyword": "black"
-          },
-          "weight": {
-           "dim": [
-            22,
-            "%"
-           ]
-          }
-         },
-         {
-          "color": {
-           "keyword": "transparent"
-          }
-         }
-        ]
-       }
+       "ref": "retro.bevel.outer-dark"
       },
       {
-       "mix": {
-        "space": "oklch",
-        "stops": [
-         {
-          "color": {
-           "keyword": "black"
-          },
-          "weight": {
-           "dim": [
-            22,
-            "%"
-           ]
-          }
-         },
-         {
-          "color": {
-           "keyword": "transparent"
-          }
-         }
-        ]
-       }
+       "ref": "retro.bevel.outer-dark"
       },
       {
-       "mix": {
-        "space": "oklch",
-        "stops": [
-         {
-          "color": {
-           "keyword": "white"
-          },
-          "weight": {
-           "dim": [
-            50,
-            "%"
-           ]
-          }
-         },
-         {
-          "color": {
-           "keyword": "transparent"
-          }
-         }
-        ]
-       }
+       "ref": "retro.bevel.outer-light"
       }
      ]
     },
     {
      "seq": [
       {
-       "mix": {
-        "space": "oklch",
-        "stops": [
-         {
-          "color": {
-           "keyword": "white"
-          },
-          "weight": {
-           "dim": [
-            50,
-            "%"
-           ]
-          }
-         },
-         {
-          "color": {
-           "keyword": "transparent"
-          }
-         }
-        ]
-       }
+       "ref": "retro.bevel.outer-light"
       },
       {
-       "mix": {
-        "space": "oklch",
-        "stops": [
-         {
-          "color": {
-           "keyword": "black"
-          },
-          "weight": {
-           "dim": [
-            22,
-            "%"
-           ]
-          }
-         },
-         {
-          "color": {
-           "keyword": "transparent"
-          }
-         }
-        ]
-       }
+       "ref": "retro.bevel.outer-dark"
       },
       {
-       "mix": {
-        "space": "oklch",
-        "stops": [
-         {
-          "color": {
-           "keyword": "black"
-          },
-          "weight": {
-           "dim": [
-            22,
-            "%"
-           ]
-          }
-         },
-         {
-          "color": {
-           "keyword": "transparent"
-          }
-         }
-        ]
-       }
+       "ref": "retro.bevel.outer-dark"
       },
       {
-       "mix": {
-        "space": "oklch",
-        "stops": [
-         {
-          "color": {
-           "keyword": "white"
-          },
-          "weight": {
-           "dim": [
-            50,
-            "%"
-           ]
-          }
-         },
-         {
-          "color": {
-           "keyword": "transparent"
-          }
-         }
-        ]
-       }
+       "ref": "retro.bevel.outer-light"
       }
      ]
     },
@@ -714,8 +554,32 @@
    "none",
    "none",
    "none",
-   "repeating-linear-gradient(to bottom, oklch(0.5081 0.1951 259.18 / 0.06) 0px, oklch(0.5081 0.1951 259.18 / 0.06) 1px, oklch(0 0 none / 0) 1px, oklch(0 0 none / 0) 3px)",
-   "repeating-linear-gradient(to bottom, oklch(0.5081 0.1951 259.18 / 0.06) 0px, oklch(0.5081 0.1951 259.18 / 0.06) 1px, oklch(0 0 none / 0) 1px, oklch(0 0 none / 0) 3px)"
+   "repeating-linear-gradient(to bottom, oklch(0.3876 0.1723 261.44 / 0.03) 0px, oklch(0.3876 0.1723 261.44 / 0.03) 1px, oklch(0 0 none / 0) 1px, oklch(0 0 none / 0) 3px)",
+   "repeating-linear-gradient(to bottom, oklch(0.7821 0.1176 246.45 / 0.05) 0px, oklch(0.7821 0.1176 246.45 / 0.05) 1px, oklch(0 0 none / 0) 1px, oklch(0 0 none / 0) 3px)"
+  ],
+  "--retro-bevel-outer-light": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   "oklch(1 0 none)",
+   "oklch(0.5567 0 none)",
+   null,
+   null
+  ],
+  "--retro-bevel-outer-dark": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   "oklch(0.2435 0 none)",
+   "oklch(0 0 none)",
+   null,
+   null
   ]
  }
 }

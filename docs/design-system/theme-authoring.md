@@ -123,7 +123,7 @@ disagrees with the resolver.
 3. **Contrast exceptions.** The base set in `brand-action.resolver.json` fills the primary
    action with step 600 and draws brand text in 600. If white on the new 600 is below 4.5:1,
    or 600 as text on the selected wash is, add a `teal` context there that moves the fill
-   and the text to 700, as `green` does (or only the text, as `orange`, `pink` and `rose` do).
+   (`a63.brand.fill`) and the text to 700, as `green` does (or only the text, as `orange`, `pink` and `rose` do).
 4. **Hand-written lists.** Add `teal` to each:
    - `packages/ui-foundation/src/axes.ts` (the brand axis `values`)
    - `packages/styles/src/tokens/contrast.browser.test.ts` (`brands`)

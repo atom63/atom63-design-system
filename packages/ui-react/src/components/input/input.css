@@ -254,7 +254,7 @@
   height: var(--input-height);
   padding-block: 0;
   padding-inline: var(--input-padding-inline);
-  border-width: var(--a63-control-border-width);
+  border-width: var(--a63-field-border-width, var(--a63-control-border-width));
   border-style: solid;
   border-block-start-color: var(--input-border);
   border-inline-end-color: var(--input-border);
@@ -321,6 +321,7 @@
   --input-background: transparent;
   --input-radius: 0;
   --input-shadow: 0 0 #0000;
+  border-width: var(--a63-control-border-width);
   border-block-start-color: transparent;
   border-inline-end-color: transparent;
   border-block-end-color: var(--a63-border-subtle);

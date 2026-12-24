@@ -110,6 +110,7 @@
   background-image: var(--a63-segment-gloss, none);
   color: var(--a63-segment-foreground, var(--a63-text-secondary));
   filter: none;
+  box-shadow: var(--a63-segment-cell-shadow, none);
 }
 
 /* Hover on a segmented cell that is not selected: the text goes to the segment hover foreground; the fill stays the segment background, with no hover plate. */
@@ -149,12 +150,13 @@
 
 /* A pill is drawn by its fill alone: the muted surface in primary text, with a transparent control border that keeps every pill the same size. */
 .a63-ToggleGroup[data-variant='pills'] .a63-Toggle {
-  border-width: var(--a63-control-border-width);
-  border-radius: var(--radius-pill);
+  border-width: var(--a63-segment-border-width, var(--a63-control-border-width));
+  border-radius: var(--a63-segment-pill-radius, var(--radius-pill));
   border-color: var(--a63-segment-pill-border, transparent);
   background-color: var(--a63-segment-pill-background, var(--a63-control-well-background));
   background-image: var(--a63-segment-pill-gloss, none);
   color: var(--a63-segment-pill-label, var(--a63-text-primary));
+  box-shadow: var(--a63-segment-cell-shadow, none);
 }
 
 /* Hover on a pill that is not selected: the control hover surface. */

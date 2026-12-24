@@ -1,53 +1,10 @@
 {
   "version": "2025.10",
-  "description": "Terminal theme — flat monochrome phosphor CRT.\n\nValue-overrides only. CRT glow recipes are theme-private under this selector\nso color-mix(... var(--a63-action-primary) ...) re-resolves when brand changes\n(prefer theme scope over foundation :root-only recipes).\n\nMODE-SPLIT (matches production): terminal supports BOTH modes — dark = bright\nphosphor on near-black, light = dark-green phosphor on a light \"paper\" surface.\nThe surfaces + monochrome text + neutral action are mode-split semantics, so\neach mode is declared twice: on the theme element itself (theme + mode class/\nattr co-located) AND as a descendant re-assertion so a nested [data-a63-mode]\ncan't clobber the phosphor palette.\n\n── Light terminal — dark-green phosphor on a light paper surface ────────\n\nNo --a63-weather-shadow: the phosphor ring is the rim's job now, and the\n   tile keeps the shared --terminal-overlay-glow like every other widget.\n\n── Dark terminal — bright phosphor on near-black ───────────────────────",
+  "description": "Terminal theme — a one-colour CRT terminal of the VT220 years.\n\nOne mono face, one phosphor (the brand) in three intensities and no grey of its\nown. What is chosen is reverse video: a lit block with dark text. Lines are\nsingle, square and close to the text in strength.\n\nDark is the lit phosphor on a dark tube, and only what is lit blooms. Light is\nthe reverse screen those terminals could switch to: dark characters on a lit\npage, with no bloom at all.",
   "sets": {
     "01-data-a63-theme-terminal": {
       "sources": [
         {
-          "terminal": {
-            "overlay": {
-              "glow": {
-                "$type": "dimension",
-                "$value": "{a63.action.primary}",
-                "$extensions": {
-                  "io.atom63.derive": {
-                    "shadow": {
-                      "x": 0,
-                      "y": 0,
-                      "blur": {
-                        "dim": [20, "px"]
-                      },
-                      "spread": {
-                        "dim": [-4, "px"]
-                      },
-                      "color": {
-                        "mix": {
-                          "space": "oklch",
-                          "stops": [
-                            {
-                              "color": {
-                                "ref": "a63.action.primary"
-                              },
-                              "weight": {
-                                "dim": [40, "%"]
-                              }
-                            },
-                            {
-                              "color": {
-                                "keyword": "transparent"
-                              }
-                            }
-                          ]
-                        }
-                      }
-                    }
-                  }
-                },
-                "$description": "Theme-private helper reused by overlay + widget."
-              }
-            }
-          },
           "a63": {
             "control": {
               "radius": {
@@ -98,360 +55,141 @@
                   }
                 }
               },
-              "shadow": {
-                "$root": {
-                  "$type": "shadow",
-                  "$value": "{a63.action.primary}",
-                  "$extensions": {
-                    "io.atom63.derive": {
-                      "list": [
-                        {
-                          "shadow": {
-                            "inset": true,
-                            "x": 0,
-                            "y": 0,
-                            "blur": 0,
-                            "spread": {
-                              "dim": [1, "px"]
-                            },
-                            "color": {
-                              "mix": {
-                                "space": "oklch",
-                                "stops": [
-                                  {
-                                    "color": {
-                                      "ref": "a63.action.primary"
-                                    },
-                                    "weight": {
-                                      "dim": [32, "%"]
-                                    }
-                                  },
-                                  {
-                                    "color": {
-                                      "keyword": "transparent"
-                                    }
-                                  }
-                                ]
-                              }
-                            }
-                          }
-                        },
-                        {
-                          "shadow": {
-                            "x": 0,
-                            "y": 0,
-                            "blur": {
-                              "dim": [14, "px"]
-                            },
-                            "spread": {
-                              "dim": [-2, "px"]
-                            },
-                            "color": {
-                              "mix": {
-                                "space": "oklch",
-                                "stops": [
-                                  {
-                                    "color": {
-                                      "ref": "a63.action.primary"
-                                    },
-                                    "weight": {
-                                      "dim": [45, "%"]
-                                    }
-                                  },
-                                  {
-                                    "color": {
-                                      "keyword": "transparent"
-                                    }
-                                  }
-                                ]
-                              }
-                            }
-                          }
-                        }
-                      ]
-                    }
-                  },
-                  "$description": "Monochrome phosphor glow (accent) — terminal is intentionally single-colour.\n   Uses --a63-action-primary (resolvable on the theme scope), not the per-button\n   tint, which a theme-declared shadow can't see."
-                },
-                "active": {
-                  "$type": "shadow",
-                  "$value": "{a63.action.primary}",
-                  "$extensions": {
-                    "io.atom63.derive": {
-                      "list": [
-                        {
-                          "shadow": {
-                            "inset": true,
-                            "x": 0,
-                            "y": 0,
-                            "blur": 0,
-                            "spread": {
-                              "dim": [1, "px"]
-                            },
-                            "color": {
-                              "mix": {
-                                "space": "oklch",
-                                "stops": [
-                                  {
-                                    "color": {
-                                      "ref": "a63.action.primary"
-                                    },
-                                    "weight": {
-                                      "dim": [48, "%"]
-                                    }
-                                  },
-                                  {
-                                    "color": {
-                                      "keyword": "transparent"
-                                    }
-                                  }
-                                ]
-                              }
-                            }
-                          }
-                        },
-                        {
-                          "shadow": {
-                            "x": 0,
-                            "y": 0,
-                            "blur": {
-                              "dim": [8, "px"]
-                            },
-                            "spread": {
-                              "dim": [-2, "px"]
-                            },
-                            "color": {
-                              "mix": {
-                                "space": "oklch",
-                                "stops": [
-                                  {
-                                    "color": {
-                                      "ref": "a63.action.primary"
-                                    },
-                                    "weight": {
-                                      "dim": [55, "%"]
-                                    }
-                                  },
-                                  {
-                                    "color": {
-                                      "keyword": "transparent"
-                                    }
-                                  }
-                                ]
-                              }
-                            }
-                          }
-                        }
-                      ]
-                    }
-                  },
-                  "$description": "Pressed: tighten the glow and deepen the phosphor edge (no bevel — terminal is flat)."
-                }
+              "gloss": {
+                "$type": "gradient",
+                "$value": []
               },
               "focus": {
                 "ring": {
                   "color": {
                     "$type": "color",
-                    "$value": "{a63.action.primary}",
-                    "$extensions": {
-                      "io.atom63.derive": {
-                        "mix": {
-                          "space": "oklch",
-                          "stops": [
-                            {
-                              "color": {
-                                "ref": "a63.action.primary"
-                              },
-                              "weight": {
-                                "dim": [55, "%"]
-                              }
-                            },
-                            {
-                              "color": {
-                                "keyword": "transparent"
-                              }
-                            }
-                          ]
-                        }
-                      }
-                    }
+                    "$value": "{a63.focus-ring}"
                   }
                 }
               },
-              "gloss": {
-                "$type": "gradient",
-                "$value": []
-              }
-            },
-            "field": {
-              "shadow": {
-                "$type": "shadow",
-                "$value": "{a63.action.primary}",
-                "$extensions": {
-                  "io.atom63.derive": {
-                    "shadow": {
-                      "inset": true,
-                      "x": 0,
-                      "y": 0,
-                      "blur": {
-                        "dim": [6, "px"]
-                      },
-                      "spread": {
-                        "dim": [-2, "px"]
-                      },
-                      "color": {
-                        "mix": {
-                          "space": "oklch",
-                          "stops": [
-                            {
-                              "color": {
-                                "ref": "a63.action.primary"
-                              },
-                              "weight": {
-                                "dim": [30, "%"]
-                              }
-                            },
-                            {
-                              "color": {
-                                "keyword": "transparent"
-                              }
-                            }
-                          ]
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            },
-            "overlay": {
-              "shadow": {
-                "$type": "shadow",
-                "$value": "{a63.action.primary}",
-                "$extensions": {
-                  "io.atom63.derive": {
-                    "list": [
-                      {
-                        "shadow": {
-                          "inset": true,
-                          "x": 0,
-                          "y": 0,
-                          "blur": 0,
-                          "spread": {
-                            "dim": [1, "px"]
-                          },
-                          "color": {
-                            "mix": {
-                              "space": "oklch",
-                              "stops": [
-                                {
-                                  "color": {
-                                    "ref": "a63.action.primary"
-                                  },
-                                  "weight": {
-                                    "dim": [30, "%"]
-                                  }
-                                },
-                                {
-                                  "color": {
-                                    "keyword": "transparent"
-                                  }
-                                }
-                              ]
-                            }
-                          }
-                        }
-                      },
-                      {
-                        "ref": "terminal.overlay.glow"
-                      }
-                    ]
-                  }
+              "outline": {
+                "hover-border": {
+                  "$type": "color",
+                  "$value": "{a63.border.input}"
                 }
               },
-              "texture": {
-                "image": {
-                  "$type": "gradient",
-                  "$value": "{a63.surface.texture.image}"
-                }
-              }
-            },
-            "widget": {
               "shadow": {
-                "$type": "shadow",
-                "$value": "{terminal.overlay.glow}",
-                "$description": "Phosphor edge moved to the rim; keep only the outer glow."
-              },
-              "rim": {
-                "image": {
-                  "$type": "gradient",
+                "active": {
+                  "$type": "shadow",
                   "$value": [
                     {
-                      "color": "{a63.action.primary}"
-                    },
-                    {
-                      "color": "{a63.action.primary}"
+                      "color": {
+                        "colorSpace": "srgb",
+                        "components": [0, 0, 0],
+                        "alpha": 0.3
+                      },
+                      "offsetX": {
+                        "value": 0,
+                        "unit": "px"
+                      },
+                      "offsetY": {
+                        "value": 0,
+                        "unit": "px"
+                      },
+                      "blur": {
+                        "value": 0,
+                        "unit": "px"
+                      },
+                      "spread": {
+                        "value": 0,
+                        "unit": "px"
+                      }
                     }
                   ],
                   "$extensions": {
                     "io.atom63.derive": {
-                      "gradient": {
-                        "kind": "linear",
-                        "prelude": [
-                          {
-                            "dim": [180, "deg"]
-                          }
-                        ],
-                        "stops": [
-                          {
-                            "color": {
-                              "mix": {
-                                "space": "oklch",
-                                "stops": [
-                                  {
-                                    "color": {
-                                      "ref": "a63.action.primary"
-                                    },
-                                    "weight": {
-                                      "dim": [30, "%"]
-                                    }
-                                  },
-                                  {
-                                    "color": {
-                                      "keyword": "transparent"
-                                    }
-                                  }
-                                ]
-                              }
-                            }
-                          },
-                          {
-                            "color": {
-                              "mix": {
-                                "space": "oklch",
-                                "stops": [
-                                  {
-                                    "color": {
-                                      "ref": "a63.action.primary"
-                                    },
-                                    "weight": {
-                                      "dim": [10, "%"]
-                                    }
-                                  },
-                                  {
-                                    "color": {
-                                      "keyword": "transparent"
-                                    }
-                                  }
-                                ]
-                              }
-                            }
-                          }
-                        ]
+                      "shadow": {
+                        "x": 0,
+                        "y": 0,
+                        "color": {
+                          "hex": "#0000"
+                        }
                       }
                     }
-                  },
-                  "$description": "Phosphor edge as a real rim; the outer neon glow stays a shadow."
+                  }
+                },
+                "flat": {
+                  "$type": "shadow",
+                  "$value": [
+                    {
+                      "color": {
+                        "colorSpace": "srgb",
+                        "components": [0, 0, 0],
+                        "alpha": 0.3
+                      },
+                      "offsetX": {
+                        "value": 0,
+                        "unit": "px"
+                      },
+                      "offsetY": {
+                        "value": 0,
+                        "unit": "px"
+                      },
+                      "blur": {
+                        "value": 0,
+                        "unit": "px"
+                      },
+                      "spread": {
+                        "value": 0,
+                        "unit": "px"
+                      }
+                    }
+                  ],
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "shadow": {
+                        "x": 0,
+                        "y": 0,
+                        "color": {
+                          "hex": "#0000"
+                        }
+                      }
+                    }
+                  }
+                },
+                "tile": {
+                  "$type": "shadow",
+                  "$value": [
+                    {
+                      "color": {
+                        "colorSpace": "srgb",
+                        "components": [0, 0, 0],
+                        "alpha": 0.3
+                      },
+                      "offsetX": {
+                        "value": 0,
+                        "unit": "px"
+                      },
+                      "offsetY": {
+                        "value": 0,
+                        "unit": "px"
+                      },
+                      "blur": {
+                        "value": 0,
+                        "unit": "px"
+                      },
+                      "spread": {
+                        "value": 0,
+                        "unit": "px"
+                      }
+                    }
+                  ],
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "shadow": {
+                        "x": 0,
+                        "y": 0,
+                        "color": {
+                          "hex": "#0000"
+                        }
+                      }
+                    }
+                  }
                 }
               }
             },
@@ -472,121 +210,64 @@
                 },
                 "$description": "Terminal surfaces draw one line, their border (one-boundary): no inner accent ring on top of it. A transparent shadow, not none, so a recipe's shadow list stays valid."
               },
-              "texture": {
-                "image": {
-                  "$type": "gradient",
-                  "$value": [
-                    {
-                      "color": "{a63.action.primary}"
-                    },
-                    {
-                      "color": "{a63.action.primary}"
-                    },
-                    {
-                      "color": {
-                        "colorSpace": "srgb",
-                        "components": [0, 0, 0],
-                        "alpha": 0
-                      }
-                    },
-                    {
-                      "color": {
-                        "colorSpace": "srgb",
-                        "components": [0, 0, 0],
-                        "alpha": 0
-                      }
-                    }
-                  ],
-                  "$extensions": {
-                    "io.atom63.derive": {
-                      "gradient": {
-                        "kind": "repeating-linear",
-                        "prelude": [
-                          {
-                            "keyword": "to"
-                          },
-                          {
-                            "keyword": "bottom"
-                          }
-                        ],
-                        "stops": [
-                          {
-                            "color": {
-                              "mix": {
-                                "space": "oklch",
-                                "stops": [
-                                  {
-                                    "color": {
-                                      "ref": "a63.action.primary"
-                                    },
-                                    "weight": {
-                                      "dim": [6, "%"]
-                                    }
-                                  },
-                                  {
-                                    "color": {
-                                      "keyword": "transparent"
-                                    }
-                                  }
-                                ]
-                              }
-                            },
-                            "position": {
-                              "dim": [0, "px"]
-                            }
-                          },
-                          {
-                            "color": {
-                              "mix": {
-                                "space": "oklch",
-                                "stops": [
-                                  {
-                                    "color": {
-                                      "ref": "a63.action.primary"
-                                    },
-                                    "weight": {
-                                      "dim": [6, "%"]
-                                    }
-                                  },
-                                  {
-                                    "color": {
-                                      "keyword": "transparent"
-                                    }
-                                  }
-                                ]
-                              }
-                            },
-                            "position": {
-                              "dim": [1, "px"]
-                            }
-                          },
-                          {
-                            "color": {
-                              "keyword": "transparent"
-                            },
-                            "position": {
-                              "dim": [1, "px"]
-                            }
-                          },
-                          {
-                            "color": {
-                              "keyword": "transparent"
-                            },
-                            "position": {
-                              "dim": [3, "px"]
-                            }
-                          }
-                        ]
-                      }
-                    }
-                  },
-                  "$description": "Terminal surfaces/overlays get a faint CRT scanline texture. Square look\n   comes from the radius personalization axis, not hardcoded radii here."
-                }
-              },
               "raised": {
                 "shadow": {
                   "$type": "shadow",
-                  "$value": "{a63.surface.shadow}"
+                  "$value": [
+                    {
+                      "color": {
+                        "colorSpace": "srgb",
+                        "components": [0, 0, 0],
+                        "alpha": 0.3
+                      },
+                      "offsetX": {
+                        "value": 0,
+                        "unit": "px"
+                      },
+                      "offsetY": {
+                        "value": 0,
+                        "unit": "px"
+                      },
+                      "blur": {
+                        "value": 0,
+                        "unit": "px"
+                      },
+                      "spread": {
+                        "value": 1,
+                        "unit": "px"
+                      }
+                    }
+                  ],
+                  "$description": "Nothing floats on a character screen, so a raised surface has a line.",
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "shadow": {
+                        "x": 0,
+                        "y": 0,
+                        "blur": 0,
+                        "spread": {
+                          "dim": [1, "px"]
+                        },
+                        "color": {
+                          "ref": "a63.border.control"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "recessed": {
+                "$type": "color",
+                "$value": "{a63.surface.page}"
+              },
+              "sidebar": {
+                "$root": {
+                  "$type": "color",
+                  "$value": "{a63.surface.page}"
+                },
+                "selected": {
+                  "$type": "color",
+                  "$value": "{a63.surface.control.hover}"
                 }
               }
             },
@@ -605,325 +286,42 @@
               },
               "shadow": {
                 "$type": "shadow",
-                "$value": "{a63.action.primary}",
+                "$value": [
+                  {
+                    "color": {
+                      "colorSpace": "srgb",
+                      "components": [0, 0, 0],
+                      "alpha": 0.3
+                    },
+                    "offsetX": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "offsetY": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "blur": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "spread": {
+                      "value": 0,
+                      "unit": "px"
+                    }
+                  }
+                ],
                 "$extensions": {
                   "io.atom63.derive": {
                     "shadow": {
-                      "inset": true,
                       "x": 0,
                       "y": 0,
-                      "blur": {
-                        "dim": [4, "px"]
-                      },
-                      "spread": {
-                        "dim": [-1, "px"]
-                      },
                       "color": {
-                        "mix": {
-                          "space": "oklch",
-                          "stops": [
-                            {
-                              "color": {
-                                "ref": "a63.action.primary"
-                              },
-                              "weight": {
-                                "dim": [22, "%"]
-                              }
-                            },
-                            {
-                              "color": {
-                                "keyword": "transparent"
-                              }
-                            }
-                          ]
-                        }
+                        "hex": "#0000"
                       }
                     }
                   }
                 }
-              }
-            },
-            "choice": {
-              "box": {
-                "shadow": {
-                  "$root": {
-                    "$type": "shadow",
-                    "$value": "{a63.action.primary}",
-                    "$extensions": {
-                      "io.atom63.derive": {
-                        "shadow": {
-                          "inset": true,
-                          "x": 0,
-                          "y": 0,
-                          "blur": {
-                            "dim": [5, "px"]
-                          },
-                          "spread": {
-                            "dim": [-2, "px"]
-                          },
-                          "color": {
-                            "mix": {
-                              "space": "oklch",
-                              "stops": [
-                                {
-                                  "color": {
-                                    "ref": "a63.action.primary"
-                                  },
-                                  "weight": {
-                                    "dim": [32, "%"]
-                                  }
-                                },
-                                {
-                                  "color": {
-                                    "keyword": "transparent"
-                                  }
-                                }
-                              ]
-                            }
-                          }
-                        }
-                      }
-                    }
-                  },
-                  "checked": {
-                    "$type": "shadow",
-                    "$value": "{a63.action.primary}",
-                    "$extensions": {
-                      "io.atom63.derive": {
-                        "list": [
-                          {
-                            "shadow": {
-                              "inset": true,
-                              "x": 0,
-                              "y": 0,
-                              "blur": 0,
-                              "spread": {
-                                "dim": [1, "px"]
-                              },
-                              "color": {
-                                "mix": {
-                                  "space": "oklch",
-                                  "stops": [
-                                    {
-                                      "color": {
-                                        "ref": "a63.action.primary"
-                                      },
-                                      "weight": {
-                                        "dim": [44, "%"]
-                                      }
-                                    },
-                                    {
-                                      "color": {
-                                        "keyword": "transparent"
-                                      }
-                                    }
-                                  ]
-                                }
-                              }
-                            }
-                          },
-                          {
-                            "shadow": {
-                              "x": 0,
-                              "y": 0,
-                              "blur": {
-                                "dim": [10, "px"]
-                              },
-                              "spread": {
-                                "dim": [-4, "px"]
-                              },
-                              "color": {
-                                "mix": {
-                                  "space": "oklch",
-                                  "stops": [
-                                    {
-                                      "color": {
-                                        "ref": "a63.action.primary"
-                                      },
-                                      "weight": {
-                                        "dim": [55, "%"]
-                                      }
-                                    },
-                                    {
-                                      "color": {
-                                        "keyword": "transparent"
-                                      }
-                                    }
-                                  ]
-                                }
-                              }
-                            }
-                          }
-                        ]
-                      }
-                    }
-                  }
-                }
-              },
-              "indicator": {
-                "gloss": {
-                  "$type": "gradient",
-                  "$value": []
-                }
-              }
-            },
-            "segment": {
-              "track": {
-                "background": {
-                  "$type": "color",
-                  "$value": "{a63.field.background}",
-                  "$description": "Segmented controls — flat phosphor cells; selected = edged glow, no gel."
-                },
-                "border": {
-                  "$type": "dimension",
-                  "$value": "{a63.border.subtle}"
-                }
-              },
-              "background": {
-                "$type": "color",
-                "$value": "{a63.surface.panel}"
-              },
-              "foreground": {
-                "$type": "color",
-                "$value": "{a63.text.secondary}"
-              },
-              "selected": {
-                "background": {
-                  "$type": "color",
-                  "$value": "{a63.surface.muted}"
-                },
-                "foreground": {
-                  "$type": "color",
-                  "$value": "{a63.text.primary}"
-                },
-                "shadow": {
-                  "$type": "shadow",
-                  "$value": "{a63.action.primary}",
-                  "$extensions": {
-                    "io.atom63.derive": {
-                      "shadow": {
-                        "inset": true,
-                        "x": 0,
-                        "y": 0,
-                        "blur": 0,
-                        "spread": {
-                          "dim": [1, "px"]
-                        },
-                        "color": {
-                          "mix": {
-                            "space": "oklch",
-                            "stops": [
-                              {
-                                "color": {
-                                  "ref": "a63.action.primary"
-                                },
-                                "weight": {
-                                  "dim": [36, "%"]
-                                }
-                              },
-                              {
-                                "color": {
-                                  "keyword": "transparent"
-                                }
-                              }
-                            ]
-                          }
-                        }
-                      }
-                    }
-                  }
-                },
-                "gloss": {
-                  "$type": "gradient",
-                  "$value": []
-                }
-              },
-              "primary": {
-                "background": {
-                  "$type": "color",
-                  "$value": "{a63.action.primary}"
-                },
-                "foreground": {
-                  "$type": "color",
-                  "$value": "{a63.action.primary.foreground}"
-                },
-                "shadow": {
-                  "$type": "shadow",
-                  "$value": "{a63.action.primary}",
-                  "$extensions": {
-                    "io.atom63.derive": {
-                      "list": [
-                        {
-                          "shadow": {
-                            "inset": true,
-                            "x": 0,
-                            "y": 0,
-                            "blur": 0,
-                            "spread": {
-                              "dim": [1, "px"]
-                            },
-                            "color": {
-                              "mix": {
-                                "space": "oklch",
-                                "stops": [
-                                  {
-                                    "color": {
-                                      "ref": "a63.action.primary"
-                                    },
-                                    "weight": {
-                                      "dim": [50, "%"]
-                                    }
-                                  },
-                                  {
-                                    "color": {
-                                      "keyword": "transparent"
-                                    }
-                                  }
-                                ]
-                              }
-                            }
-                          }
-                        },
-                        {
-                          "shadow": {
-                            "x": 0,
-                            "y": 0,
-                            "blur": {
-                              "dim": [10, "px"]
-                            },
-                            "spread": {
-                              "dim": [-3, "px"]
-                            },
-                            "color": {
-                              "mix": {
-                                "space": "oklch",
-                                "stops": [
-                                  {
-                                    "color": {
-                                      "ref": "a63.action.primary"
-                                    },
-                                    "weight": {
-                                      "dim": [40, "%"]
-                                    }
-                                  },
-                                  {
-                                    "color": {
-                                      "keyword": "transparent"
-                                    }
-                                  }
-                                ]
-                              }
-                            }
-                          }
-                        }
-                      ]
-                    }
-                  }
-                }
-              },
-              "gloss": {
-                "$type": "gradient",
-                "$value": []
               }
             },
             "weather": {
@@ -955,6 +353,1379 @@
                   }
                 }
               }
+            },
+            "font": {
+              "face": {
+                "$type": "fontFamily",
+                "$value": "{font.family.mono}",
+                "$description": "A terminal has one face, so titles, body and controls all take it. The font axis wins over it."
+              }
+            },
+            "action": {
+              "neutral": {
+                "$root": {
+                  "$type": "color",
+                  "$value": "{a63.text.primary}",
+                  "$description": "Neutral emphasis is reverse video too."
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{a63.surface.page}"
+                }
+              },
+              "disabled": {
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{a63.text.tertiary}",
+                  "$description": "Dim, and still in the phosphor.",
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "mix": {
+                        "space": "oklab",
+                        "stops": [
+                          {
+                            "color": {
+                              "ref": "a63.text.tertiary"
+                            },
+                            "weight": {
+                              "dim": [72, "%"]
+                            }
+                          },
+                          {
+                            "color": {
+                              "ref": "a63.surface.page"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "control": {
+                "label": {
+                  "$type": "color",
+                  "$value": "{a63.text.primary}"
+                },
+                "shadow": {
+                  "$type": "shadow",
+                  "$value": [
+                    {
+                      "color": {
+                        "colorSpace": "srgb",
+                        "components": [0, 0, 0],
+                        "alpha": 0.3
+                      },
+                      "offsetX": {
+                        "value": 0,
+                        "unit": "px"
+                      },
+                      "offsetY": {
+                        "value": 0,
+                        "unit": "px"
+                      },
+                      "blur": {
+                        "value": 0,
+                        "unit": "px"
+                      },
+                      "spread": {
+                        "value": 0,
+                        "unit": "px"
+                      }
+                    }
+                  ],
+                  "$description": "Only a lit block blooms, so the dim buttons stay flat.",
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "shadow": {
+                        "x": 0,
+                        "y": 0,
+                        "color": {
+                          "hex": "#0000"
+                        }
+                      }
+                    }
+                  }
+                },
+                "text-shadow": {
+                  "$type": "shadow",
+                  "$value": [
+                    {
+                      "color": {
+                        "colorSpace": "srgb",
+                        "components": [0, 0, 0],
+                        "alpha": 0.3
+                      },
+                      "offsetX": {
+                        "value": 0,
+                        "unit": "px"
+                      },
+                      "offsetY": {
+                        "value": 0,
+                        "unit": "px"
+                      },
+                      "blur": {
+                        "value": 0,
+                        "unit": "px"
+                      },
+                      "spread": {
+                        "value": 0,
+                        "unit": "px"
+                      }
+                    }
+                  ],
+                  "$description": "A label in a filled block does not bloom.",
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "shadow": {
+                        "x": 0,
+                        "y": 0,
+                        "blur": 0,
+                        "color": {
+                          "keyword": "transparent"
+                        }
+                      }
+                    }
+                  }
+                },
+                "round-radius": {
+                  "$type": "dimension",
+                  "$value": "{a63.control.radius}",
+                  "$description": "A character grid has no round corners, so a pill follows the control radius."
+                }
+              },
+              "primary": {
+                "shadow": {
+                  "$type": "shadow",
+                  "$value": "{a63.control.shadow}"
+                }
+              },
+              "secondary": {
+                "shadow": {
+                  "$type": "shadow",
+                  "$value": [
+                    {
+                      "color": {
+                        "colorSpace": "srgb",
+                        "components": [0, 0, 0],
+                        "alpha": 0.3
+                      },
+                      "offsetX": {
+                        "value": 0,
+                        "unit": "px"
+                      },
+                      "offsetY": {
+                        "value": 0,
+                        "unit": "px"
+                      },
+                      "blur": {
+                        "value": 0,
+                        "unit": "px"
+                      },
+                      "spread": {
+                        "value": 0,
+                        "unit": "px"
+                      }
+                    }
+                  ],
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "shadow": {
+                        "x": 0,
+                        "y": 0,
+                        "color": {
+                          "hex": "#0000"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "raised-shadow": {
+                "$type": "shadow",
+                "$value": [
+                  {
+                    "color": {
+                      "colorSpace": "srgb",
+                      "components": [0, 0, 0],
+                      "alpha": 0.3
+                    },
+                    "offsetX": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "offsetY": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "blur": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "spread": {
+                      "value": 1,
+                      "unit": "px"
+                    },
+                    "inset": true
+                  }
+                ],
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "shadow": {
+                      "inset": true,
+                      "x": 0,
+                      "y": 0,
+                      "blur": 0,
+                      "spread": {
+                        "dim": [1, "px"]
+                      },
+                      "color": {
+                        "ref": "a63.border.control"
+                      }
+                    }
+                  }
+                }
+              },
+              "raised-shadow-active": {
+                "$type": "shadow",
+                "$value": [
+                  {
+                    "color": {
+                      "colorSpace": "srgb",
+                      "components": [0, 0, 0],
+                      "alpha": 0.3
+                    },
+                    "offsetX": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "offsetY": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "blur": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "spread": {
+                      "value": 1,
+                      "unit": "px"
+                    },
+                    "inset": true
+                  }
+                ],
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "shadow": {
+                      "inset": true,
+                      "x": 0,
+                      "y": 0,
+                      "blur": 0,
+                      "spread": {
+                        "dim": [1, "px"]
+                      },
+                      "color": {
+                        "ref": "a63.border.control"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "command": {
+              "panel-border": {
+                "$type": "color",
+                "$value": "{a63.border.control}"
+              },
+              "field-background": {
+                "$type": "color",
+                "$value": "{a63.surface.page}"
+              },
+              "field-shadow": {
+                "$type": "shadow",
+                "$value": [
+                  {
+                    "color": {
+                      "colorSpace": "srgb",
+                      "components": [0, 0, 0],
+                      "alpha": 0.3
+                    },
+                    "offsetX": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "offsetY": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "blur": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "spread": {
+                      "value": 1,
+                      "unit": "px"
+                    },
+                    "inset": true
+                  }
+                ],
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "shadow": {
+                      "inset": true,
+                      "x": 0,
+                      "y": 0,
+                      "blur": 0,
+                      "spread": {
+                        "dim": [1, "px"]
+                      },
+                      "color": {
+                        "ref": "a63.border.input"
+                      }
+                    }
+                  }
+                }
+              },
+              "field-focus-shadow": {
+                "$type": "shadow",
+                "$value": [
+                  {
+                    "color": {
+                      "colorSpace": "srgb",
+                      "components": [0, 0, 0],
+                      "alpha": 0.3
+                    },
+                    "offsetX": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "offsetY": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "blur": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "spread": {
+                      "value": 1,
+                      "unit": "px"
+                    },
+                    "inset": true
+                  }
+                ],
+                "$description": "The field keeps its fill, so focus shows in its line.",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "shadow": {
+                      "inset": true,
+                      "x": 0,
+                      "y": 0,
+                      "blur": 0,
+                      "spread": {
+                        "dim": [1, "px"]
+                      },
+                      "color": {
+                        "ref": "a63.focus-ring"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "segment": {
+              "track-background": {
+                "$type": "color",
+                "$value": "{a63.surface.page}"
+              },
+              "track-border": {
+                "$type": "color",
+                "$value": "{a63.border.control}"
+              },
+              "seam": {
+                "$type": "color",
+                "$value": "{a63.border.control}"
+              },
+              "background": {
+                "$type": "color",
+                "$value": "{a63.surface.page}"
+              },
+              "foreground": {
+                "$type": "color",
+                "$value": "{a63.text.secondary}"
+              },
+              "selected": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{a63.text.primary}",
+                  "$description": "Reverse video: the chosen cell is a lit block with the screen’s own colour as text."
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{a63.surface.page}"
+                },
+                "shadow": {
+                  "$type": "shadow",
+                  "$value": [
+                    {
+                      "color": {
+                        "colorSpace": "srgb",
+                        "components": [0, 0, 0],
+                        "alpha": 0.3
+                      },
+                      "offsetX": {
+                        "value": 0,
+                        "unit": "px"
+                      },
+                      "offsetY": {
+                        "value": 0,
+                        "unit": "px"
+                      },
+                      "blur": {
+                        "value": 0,
+                        "unit": "px"
+                      },
+                      "spread": {
+                        "value": 0,
+                        "unit": "px"
+                      }
+                    }
+                  ],
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "shadow": {
+                        "x": 0,
+                        "y": 0,
+                        "color": {
+                          "hex": "#0000"
+                        }
+                      }
+                    }
+                  }
+                },
+                "gloss": {
+                  "$type": "gradient",
+                  "$value": []
+                }
+              },
+              "primary": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{a63.action.primary}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{a63.action.primary.foreground}"
+                },
+                "shadow": {
+                  "$type": "shadow",
+                  "$value": [
+                    {
+                      "color": {
+                        "colorSpace": "srgb",
+                        "components": [0, 0, 0],
+                        "alpha": 0.3
+                      },
+                      "offsetX": {
+                        "value": 0,
+                        "unit": "px"
+                      },
+                      "offsetY": {
+                        "value": 0,
+                        "unit": "px"
+                      },
+                      "blur": {
+                        "value": 0,
+                        "unit": "px"
+                      },
+                      "spread": {
+                        "value": 0,
+                        "unit": "px"
+                      }
+                    }
+                  ],
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "shadow": {
+                        "x": 0,
+                        "y": 0,
+                        "color": {
+                          "hex": "#0000"
+                        }
+                      }
+                    }
+                  }
+                },
+                "plate-shadow": {
+                  "$type": "shadow",
+                  "$value": [
+                    {
+                      "color": {
+                        "colorSpace": "srgb",
+                        "components": [0, 0, 0],
+                        "alpha": 0.3
+                      },
+                      "offsetX": {
+                        "value": 0,
+                        "unit": "px"
+                      },
+                      "offsetY": {
+                        "value": 0,
+                        "unit": "px"
+                      },
+                      "blur": {
+                        "value": 0,
+                        "unit": "px"
+                      },
+                      "spread": {
+                        "value": 0,
+                        "unit": "px"
+                      }
+                    }
+                  ],
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "shadow": {
+                        "x": 0,
+                        "y": 0,
+                        "color": {
+                          "hex": "#0000"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "track": {
+                "shadow": {
+                  "$type": "shadow",
+                  "$value": [
+                    {
+                      "color": {
+                        "colorSpace": "srgb",
+                        "components": [0, 0, 0],
+                        "alpha": 0.3
+                      },
+                      "offsetX": {
+                        "value": 0,
+                        "unit": "px"
+                      },
+                      "offsetY": {
+                        "value": 0,
+                        "unit": "px"
+                      },
+                      "blur": {
+                        "value": 0,
+                        "unit": "px"
+                      },
+                      "spread": {
+                        "value": 0,
+                        "unit": "px"
+                      }
+                    }
+                  ],
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "shadow": {
+                        "x": 0,
+                        "y": 0,
+                        "color": {
+                          "hex": "#0000"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "plate-shadow": {
+                "$type": "shadow",
+                "$value": [
+                  {
+                    "color": {
+                      "colorSpace": "srgb",
+                      "components": [0, 0, 0],
+                      "alpha": 0.3
+                    },
+                    "offsetX": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "offsetY": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "blur": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "spread": {
+                      "value": 0,
+                      "unit": "px"
+                    }
+                  }
+                ],
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "shadow": {
+                      "x": 0,
+                      "y": 0,
+                      "color": {
+                        "hex": "#0000"
+                      }
+                    }
+                  }
+                }
+              },
+              "gloss": {
+                "$type": "gradient",
+                "$value": []
+              },
+              "pill-radius": {
+                "$type": "dimension",
+                "$value": "{a63.control.radius}"
+              },
+              "inset": {
+                "$type": "dimension",
+                "$value": {
+                  "value": 0,
+                  "unit": "px"
+                }
+              }
+            },
+            "toggle": {
+              "on-background": {
+                "$type": "color",
+                "$value": "{a63.text.primary}",
+                "$description": "Reverse video, like a chosen segment."
+              },
+              "on-foreground": {
+                "$type": "color",
+                "$value": "{a63.surface.page}"
+              }
+            },
+            "tabs": {
+              "track-background": {
+                "$type": "color",
+                "$value": "{a63.surface.page}"
+              },
+              "plate-background": {
+                "$type": "color",
+                "$value": "{a63.text.primary}"
+              },
+              "label": {
+                "$type": "color",
+                "$value": "{a63.text.secondary}"
+              },
+              "selected-label": {
+                "$type": "color",
+                "$value": "{a63.surface.page}"
+              },
+              "attached": {
+                "border": {
+                  "$type": "color",
+                  "$value": "{a63.border.control}"
+                },
+                "selected-border": {
+                  "$type": "color",
+                  "$value": "{a63.text.primary}"
+                },
+                "seam-border": {
+                  "$type": "color",
+                  "$value": "{a63.text.primary}"
+                },
+                "selected-shadow": {
+                  "$type": "shadow",
+                  "$value": [
+                    {
+                      "color": {
+                        "colorSpace": "srgb",
+                        "components": [0, 0, 0],
+                        "alpha": 0.3
+                      },
+                      "offsetX": {
+                        "value": 0,
+                        "unit": "px"
+                      },
+                      "offsetY": {
+                        "value": 0,
+                        "unit": "px"
+                      },
+                      "blur": {
+                        "value": 0,
+                        "unit": "px"
+                      },
+                      "spread": {
+                        "value": 0,
+                        "unit": "px"
+                      }
+                    }
+                  ],
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "shadow": {
+                        "x": 0,
+                        "y": 0,
+                        "color": {
+                          "hex": "#0000"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "track": {
+                "shadow": {
+                  "$type": "shadow",
+                  "$value": [
+                    {
+                      "color": {
+                        "colorSpace": "srgb",
+                        "components": [0, 0, 0],
+                        "alpha": 0.3
+                      },
+                      "offsetX": {
+                        "value": 0,
+                        "unit": "px"
+                      },
+                      "offsetY": {
+                        "value": 0,
+                        "unit": "px"
+                      },
+                      "blur": {
+                        "value": 0,
+                        "unit": "px"
+                      },
+                      "spread": {
+                        "value": 1,
+                        "unit": "px"
+                      },
+                      "inset": true
+                    }
+                  ],
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "shadow": {
+                        "inset": true,
+                        "x": 0,
+                        "y": 0,
+                        "blur": 0,
+                        "spread": {
+                          "dim": [1, "px"]
+                        },
+                        "color": {
+                          "ref": "a63.border.control"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "plate-shadow": {
+                "$type": "shadow",
+                "$value": [
+                  {
+                    "color": {
+                      "colorSpace": "srgb",
+                      "components": [0, 0, 0],
+                      "alpha": 0.3
+                    },
+                    "offsetX": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "offsetY": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "blur": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "spread": {
+                      "value": 0,
+                      "unit": "px"
+                    }
+                  }
+                ],
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "shadow": {
+                      "x": 0,
+                      "y": 0,
+                      "color": {
+                        "hex": "#0000"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "menu": {
+              "highlight": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{a63.text.primary}",
+                  "$description": "The highlighted row is reverse video."
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{a63.surface.page}"
+                },
+                "accessory": {
+                  "color": {
+                    "$type": "color",
+                    "$value": "{a63.surface.page}"
+                  }
+                }
+              },
+              "selected-indicator": {
+                "$type": "color",
+                "$value": "{a63.text.primary}"
+              },
+              "popup": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{a63.surface.overlay}"
+                }
+              },
+              "item": {
+                "margin": {
+                  "inline": {
+                    "$type": "dimension",
+                    "$value": {
+                      "value": -0.25,
+                      "unit": "rem"
+                    }
+                  }
+                },
+                "edge-inset": {
+                  "$type": "dimension",
+                  "$value": {
+                    "value": 0.25,
+                    "unit": "rem"
+                  }
+                }
+              },
+              "focus-ring-width": {
+                "$type": "dimension",
+                "$value": {
+                  "value": 0,
+                  "unit": "px"
+                },
+                "$description": "The lit row is mark enough for the keyboard too."
+              }
+            },
+            "tooltip": {
+              "background": {
+                "$type": "color",
+                "$value": "{a63.text.primary}"
+              },
+              "label": {
+                "$type": "color",
+                "$value": "{a63.surface.page}"
+              },
+              "shadow": {
+                "$type": "shadow",
+                "$value": [
+                  {
+                    "color": {
+                      "colorSpace": "srgb",
+                      "components": [0, 0, 0],
+                      "alpha": 0.3
+                    },
+                    "offsetX": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "offsetY": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "blur": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "spread": {
+                      "value": 0,
+                      "unit": "px"
+                    }
+                  }
+                ],
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "shadow": {
+                      "x": 0,
+                      "y": 0,
+                      "color": {
+                        "hex": "#0000"
+                      }
+                    }
+                  }
+                }
+              },
+              "texture-image": {
+                "$type": "gradient",
+                "$value": []
+              }
+            },
+            "switch": {
+              "off-background": {
+                "$type": "color",
+                "$value": "{a63.surface.page}",
+                "$description": "Off is an empty box and on a lit one, so the two never read alike."
+              },
+              "off-border": {
+                "$type": "color",
+                "$value": "{a63.border.input}"
+              },
+              "on-thumb-background": {
+                "$type": "color",
+                "$value": "{a63.action.primary.foreground}"
+              },
+              "thumb-border": {
+                "$type": "color",
+                "$value": "{color.white.100}",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "keyword": "transparent"
+                  }
+                }
+              },
+              "thumb-shadow": {
+                "$type": "shadow",
+                "$value": [
+                  {
+                    "color": {
+                      "colorSpace": "srgb",
+                      "components": [0, 0, 0],
+                      "alpha": 0.3
+                    },
+                    "offsetX": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "offsetY": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "blur": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "spread": {
+                      "value": 0,
+                      "unit": "px"
+                    }
+                  }
+                ],
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "shadow": {
+                      "x": 0,
+                      "y": 0,
+                      "color": {
+                        "hex": "#0000"
+                      }
+                    }
+                  }
+                }
+              },
+              "thumb-gap": {
+                "$type": "dimension",
+                "$value": {
+                  "value": 2,
+                  "unit": "px"
+                }
+              }
+            },
+            "selection": {
+              "thumb": {
+                "$type": "color",
+                "$value": "{a63.text.secondary}"
+              }
+            },
+            "slider": {
+              "thumb-background": {
+                "$type": "color",
+                "$value": "{a63.text.primary}",
+                "$description": "A block cursor."
+              },
+              "thumb-border": {
+                "$type": "color",
+                "$value": "{a63.text.primary}"
+              },
+              "track-background": {
+                "$type": "color",
+                "$value": "{a63.border.control}"
+              },
+              "thumb-shadow": {
+                "$type": "shadow",
+                "$value": "{a63.control.shadow}"
+              },
+              "thumb-thickness": {
+                "$type": "dimension",
+                "$value": {
+                  "value": 0.5,
+                  "unit": "rem"
+                }
+              },
+              "thumb-length": {
+                "$type": "dimension",
+                "$value": {
+                  "value": 1.125,
+                  "unit": "rem"
+                }
+              }
+            },
+            "progress": {
+              "track-background": {
+                "$type": "color",
+                "$value": "{a63.border.control}"
+              },
+              "track-height": {
+                "$type": "dimension",
+                "$value": {
+                  "value": 0.5,
+                  "unit": "rem"
+                }
+              },
+              "track-radius": {
+                "$type": "dimension",
+                "$value": {
+                  "value": 0,
+                  "unit": "px"
+                }
+              }
+            },
+            "scrollbar": {
+              "thumb-background": {
+                "$type": "color",
+                "$value": "{a63.border.input}"
+              }
+            },
+            "dialog": {
+              "caption": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{a63.text.primary}",
+                  "$description": "The title line of a full-screen program: a bar in reverse video."
+                },
+                "label": {
+                  "$type": "color",
+                  "$value": "{a63.surface.page}"
+                },
+                "size": {
+                  "$type": "number",
+                  "$value": 1,
+                  "$description": "Caps the title at the sm type step, on every type scale."
+                },
+                "line-height": {
+                  "$type": "number",
+                  "$value": 1.375
+                },
+                "inset": {
+                  "$type": "dimension",
+                  "$value": {
+                    "value": 0,
+                    "unit": "px"
+                  }
+                },
+                "padding": {
+                  "$type": "dimension",
+                  "$value": {
+                    "value": 6,
+                    "unit": "px"
+                  }
+                }
+              },
+              "close": {
+                "label": {
+                  "$type": "color",
+                  "$value": "{a63.surface.page}"
+                },
+                "hover-background": {
+                  "$type": "color",
+                  "$value": "{a63.surface.page}",
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "mix": {
+                        "space": "oklab",
+                        "stops": [
+                          {
+                            "color": {
+                              "ref": "a63.surface.page"
+                            },
+                            "weight": {
+                              "dim": [80, "%"]
+                            }
+                          },
+                          {
+                            "color": {
+                              "ref": "a63.text.primary"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                "size": {
+                  "$type": "dimension",
+                  "$value": {
+                    "value": 1.25,
+                    "unit": "rem"
+                  }
+                },
+                "inset": {
+                  "$type": "dimension",
+                  "$value": {
+                    "value": 6,
+                    "unit": "px"
+                  }
+                }
+              },
+              "footer-background": {
+                "$type": "color",
+                "$value": "{color.white.100}",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "keyword": "transparent"
+                  }
+                }
+              }
+            },
+            "selected": {
+              "accent": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{a63.action.primary}",
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "mix": {
+                        "space": "oklch",
+                        "stops": [
+                          {
+                            "color": {
+                              "ref": "a63.action.primary"
+                            },
+                            "weight": {
+                              "dim": [10, "%"]
+                            }
+                          },
+                          {
+                            "color": {
+                              "keyword": "transparent"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "choice": {
+              "card-checked-border": {
+                "$type": "color",
+                "$value": "{a63.action.primary}",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "mix": {
+                      "space": "oklch",
+                      "stops": [
+                        {
+                          "color": {
+                            "ref": "a63.action.primary"
+                          },
+                          "weight": {
+                            "dim": [30, "%"]
+                          }
+                        },
+                        {
+                          "color": {
+                            "keyword": "transparent"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "card-checked-background": {
+                "$type": "color",
+                "$value": "{a63.action.primary}",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "mix": {
+                      "space": "oklch",
+                      "stops": [
+                        {
+                          "color": {
+                            "ref": "a63.action.primary"
+                          },
+                          "weight": {
+                            "dim": [8, "%"]
+                          }
+                        },
+                        {
+                          "color": {
+                            "keyword": "transparent"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "box-shadow": {
+                "$root": {
+                  "$type": "shadow",
+                  "$value": [
+                    {
+                      "color": {
+                        "colorSpace": "srgb",
+                        "components": [0, 0, 0],
+                        "alpha": 0.3
+                      },
+                      "offsetX": {
+                        "value": 0,
+                        "unit": "px"
+                      },
+                      "offsetY": {
+                        "value": 0,
+                        "unit": "px"
+                      },
+                      "blur": {
+                        "value": 0,
+                        "unit": "px"
+                      },
+                      "spread": {
+                        "value": 0,
+                        "unit": "px"
+                      }
+                    }
+                  ],
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "shadow": {
+                        "x": 0,
+                        "y": 0,
+                        "color": {
+                          "hex": "#0000"
+                        }
+                      }
+                    }
+                  }
+                },
+                "checked": {
+                  "$type": "shadow",
+                  "$value": "{a63.control.shadow}"
+                }
+              },
+              "indicator-gloss": {
+                "$type": "gradient",
+                "$value": []
+              }
+            },
+            "field": {
+              "shadow": {
+                "$type": "shadow",
+                "$value": [
+                  {
+                    "color": {
+                      "colorSpace": "srgb",
+                      "components": [0, 0, 0],
+                      "alpha": 0.3
+                    },
+                    "offsetX": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "offsetY": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "blur": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "spread": {
+                      "value": 0,
+                      "unit": "px"
+                    }
+                  }
+                ],
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "shadow": {
+                      "x": 0,
+                      "y": 0,
+                      "color": {
+                        "hex": "#0000"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "marker": {
+              "shadow": {
+                "$type": "shadow",
+                "$value": [
+                  {
+                    "color": {
+                      "colorSpace": "srgb",
+                      "components": [0, 0, 0],
+                      "alpha": 0.3
+                    },
+                    "offsetX": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "offsetY": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "blur": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "spread": {
+                      "value": 0,
+                      "unit": "px"
+                    }
+                  }
+                ],
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "shadow": {
+                      "x": 0,
+                      "y": 0,
+                      "color": {
+                        "hex": "#0000"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "overlay": {
+              "texture": {
+                "image": {
+                  "$type": "gradient",
+                  "$value": "{a63.surface.texture.image}"
+                }
+              },
+              "border": {
+                "width": {
+                  "$type": "dimension",
+                  "$value": {
+                    "value": 0,
+                    "unit": "px"
+                  },
+                  "$description": "The line in the shadow draws the edge."
+                }
+              }
             }
           }
         }
@@ -969,400 +1740,6 @@
       "sources": [
         {
           "a63": {
-            "text": {
-              "primary": {
-                "$type": "color",
-                "$value": "{a63.action.primary}",
-                "$extensions": {
-                  "io.atom63.derive": {
-                    "mix": {
-                      "space": "oklch",
-                      "stops": [
-                        {
-                          "color": {
-                            "ref": "a63.action.primary"
-                          },
-                          "weight": {
-                            "dim": [52, "%"]
-                          }
-                        },
-                        {
-                          "color": {
-                            "keyword": "black"
-                          }
-                        }
-                      ]
-                    }
-                  }
-                },
-                "$description": "Darker phosphor ink on paper — pure brand-500 fails AA on near-white page."
-              },
-              "secondary": {
-                "$type": "color",
-                "$value": "{a63.action.primary}",
-                "$extensions": {
-                  "io.atom63.derive": {
-                    "mix": {
-                      "space": "oklch",
-                      "stops": [
-                        {
-                          "color": {
-                            "ref": "a63.action.primary"
-                          },
-                          "weight": {
-                            "dim": [70, "%"]
-                          }
-                        },
-                        {
-                          "color": {
-                            "keyword": "black"
-                          }
-                        }
-                      ]
-                    }
-                  }
-                }
-              },
-              "tertiary": {
-                "$type": "color",
-                "$value": "{a63.action.primary}",
-                "$extensions": {
-                  "io.atom63.derive": {
-                    "mix": {
-                      "space": "oklch",
-                      "stops": [
-                        {
-                          "color": {
-                            "ref": "a63.action.primary"
-                          },
-                          "weight": {
-                            "dim": [90, "%"]
-                          }
-                        },
-                        {
-                          "color": {
-                            "keyword": "black"
-                          }
-                        }
-                      ]
-                    }
-                  }
-                },
-                "$description": "Placeholders and meta: a lighter phosphor ink on paper, clearly below the primary ink and still AA 4.5:1."
-              }
-            },
-            "border": {
-              "control": {
-                "$type": "color",
-                "$value": "{a63.action.primary}",
-                "$extensions": {
-                  "io.atom63.derive": {
-                    "mix": {
-                      "space": "oklab",
-                      "stops": [
-                        {
-                          "color": {
-                            "ref": "a63.action.primary"
-                          },
-                          "weight": {
-                            "dim": [26, "%"]
-                          }
-                        },
-                        {
-                          "color": {
-                            "mix": {
-                              "space": "oklab",
-                              "stops": [
-                                {
-                                  "color": {
-                                    "ref": "surface.light.5"
-                                  },
-                                  "weight": {
-                                    "dim": [60, "%"]
-                                  }
-                                },
-                                {
-                                  "color": {
-                                    "keyword": "white"
-                                  }
-                                }
-                              ]
-                            }
-                          }
-                        }
-                      ]
-                    }
-                  }
-                }
-              },
-              "input": {
-                "$type": "color",
-                "$value": "{a63.action.primary}",
-                "$extensions": {
-                  "io.atom63.derive": {
-                    "mix": {
-                      "space": "oklab",
-                      "stops": [
-                        {
-                          "color": {
-                            "ref": "a63.action.primary"
-                          },
-                          "weight": {
-                            "dim": [70, "%"]
-                          }
-                        },
-                        {
-                          "color": {
-                            "ref": "surface.light.10"
-                          }
-                        }
-                      ]
-                    }
-                  }
-                },
-                "$description": "Phosphor form-control border: 3:1 against the tinted page, panel and field fill."
-              },
-              "subtle": {
-                "$type": "color",
-                "$value": "{a63.action.primary}",
-                "$extensions": {
-                  "io.atom63.derive": {
-                    "mix": {
-                      "space": "oklab",
-                      "stops": [
-                        {
-                          "color": {
-                            "ref": "a63.action.primary"
-                          },
-                          "weight": {
-                            "dim": [16, "%"]
-                          }
-                        },
-                        {
-                          "color": {
-                            "mix": {
-                              "space": "oklab",
-                              "stops": [
-                                {
-                                  "color": {
-                                    "ref": "surface.light.6"
-                                  },
-                                  "weight": {
-                                    "dim": [50, "%"]
-                                  }
-                                },
-                                {
-                                  "color": {
-                                    "keyword": "white"
-                                  }
-                                }
-                              ]
-                            }
-                          }
-                        }
-                      ]
-                    }
-                  }
-                }
-              }
-            },
-            "surface": {
-              "page": {
-                "$type": "color",
-                "$value": "{surface.light.1}",
-                "$extensions": {
-                  "io.atom63.derive": {
-                    "mix": {
-                      "space": "oklab",
-                      "stops": [
-                        {
-                          "color": {
-                            "mix": {
-                              "space": "oklab",
-                              "stops": [
-                                {
-                                  "color": {
-                                    "ref": "surface.light.1"
-                                  },
-                                  "weight": {
-                                    "dim": [60, "%"]
-                                  }
-                                },
-                                {
-                                  "color": {
-                                    "keyword": "white"
-                                  }
-                                }
-                              ]
-                            }
-                          },
-                          "weight": {
-                            "calc": {
-                              "op": "-",
-                              "args": [
-                                {
-                                  "dim": [100, "%"]
-                                },
-                                {
-                                  "ref": "a63.surface.tint"
-                                }
-                              ]
-                            }
-                          }
-                        },
-                        {
-                          "color": {
-                            "ref": "a63.brand.100"
-                          },
-                          "weight": {
-                            "ref": "a63.surface.tint"
-                          }
-                        }
-                      ]
-                    }
-                  }
-                }
-              },
-              "panel": {
-                "$type": "color",
-                "$value": "{surface.light.2}",
-                "$extensions": {
-                  "io.atom63.derive": {
-                    "mix": {
-                      "space": "oklab",
-                      "stops": [
-                        {
-                          "color": {
-                            "mix": {
-                              "space": "oklab",
-                              "stops": [
-                                {
-                                  "color": {
-                                    "ref": "surface.light.2"
-                                  },
-                                  "weight": {
-                                    "dim": [60, "%"]
-                                  }
-                                },
-                                {
-                                  "color": {
-                                    "keyword": "white"
-                                  }
-                                }
-                              ]
-                            }
-                          },
-                          "weight": {
-                            "calc": {
-                              "op": "*",
-                              "args": [
-                                {
-                                  "calc": {
-                                    "op": "-",
-                                    "args": [
-                                      {
-                                        "dim": [100, "%"]
-                                      },
-                                      {
-                                        "ref": "a63.surface.tint"
-                                      }
-                                    ]
-                                  }
-                                },
-                                {
-                                  "ref": "a63.surface.opacity"
-                                }
-                              ]
-                            }
-                          }
-                        },
-                        {
-                          "color": {
-                            "ref": "a63.brand.50"
-                          },
-                          "weight": {
-                            "calc": {
-                              "op": "*",
-                              "args": [
-                                {
-                                  "ref": "a63.surface.tint"
-                                },
-                                {
-                                  "ref": "a63.surface.opacity"
-                                }
-                              ]
-                            }
-                          }
-                        }
-                      ]
-                    }
-                  }
-                }
-              }
-            },
-            "field": {
-              "background": {
-                "$type": "color",
-                "$value": "{surface.light.2}",
-                "$description": "A neutral field fill: the phosphor border marks the field, so a blue-tinted fill would read as a field stuck in focus."
-              }
-            },
-            "action": {
-              "neutral": {
-                "$root": {
-                  "$type": "color",
-                  "$value": "{surface.light.3}",
-                  "$extensions": {
-                    "io.atom63.derive": {
-                      "mix": {
-                        "space": "oklab",
-                        "stops": [
-                          {
-                            "color": {
-                              "ref": "surface.light.3"
-                            },
-                            "weight": {
-                              "dim": [60, "%"]
-                            }
-                          },
-                          {
-                            "color": {
-                              "keyword": "white"
-                            }
-                          }
-                        ]
-                      }
-                    }
-                  }
-                },
-                "foreground": {
-                  "$type": "color",
-                  "$value": "{a63.action.primary}",
-                  "$extensions": {
-                    "io.atom63.derive": {
-                      "mix": {
-                        "space": "oklab",
-                        "stops": [
-                          {
-                            "color": {
-                              "ref": "a63.action.primary"
-                            },
-                            "weight": {
-                              "dim": [80, "%"]
-                            }
-                          },
-                          {
-                            "color": {
-                              "ref": "surface.light.12"
-                            }
-                          }
-                        ]
-                      }
-                    }
-                  }
-                }
-              }
-            },
             "weather": {
               "background": {
                 "color": {
@@ -1632,90 +2009,75 @@
                 }
               }
             },
-            "toggle": {
-              "on": {
-                "background": {
+            "action": {
+              "primary": {
+                "$root": {
                   "$type": "color",
-                  "$value": "{a63.text.primary}",
-                  "$description": "A pressed toggle is reverse video: phosphor ink fill with page-coloured text. The neutral solid sits too close to the page in both modes."
+                  "$value": "{a63.brand.700}",
+                  "$description": "Ink, not light: a step deeper than the brand’s own fill."
+                },
+                "hover": {
+                  "$type": "color",
+                  "$value": "{a63.brand.800}"
                 },
                 "foreground": {
                   "$type": "color",
-                  "$value": "{a63.surface.page}"
+                  "$value": "{a63.brand.50}"
                 }
-              }
-            },
-            "message": {
-              "incoming": {
-                "foreground": {
-                  "$type": "color",
-                  "$value": "{surface.light.12}",
-                  "$description": "Incoming Message bubble text: neutral, not the phosphor ink. A conversation is long body text, and in the phosphor colour every line read like a link."
-                }
-              }
-            },
-            "selection": {
-              "track": {
-                "off": {
-                  "$type": "color",
-                  "$value": "{surface.light.10}",
-                  "$description": "The off Switch track: a neutral grey at the input border's 3:1, not the phosphor ink, so an off switch does not read as on."
-                }
-              }
-            },
-            "control": {
-              "outline": {
+              },
+              "destructive": {
                 "background": {
                   "$type": "color",
-                  "$value": "{a63.surface.panel}",
-                  "$description": "The outline button's rest fill in light Terminal: the panel, as in the other themes; declared here so the dark 16% share does not carry into a nested light scope."
+                  "$value": "{a63.action.destructive}"
+                },
+                "hover-background": {
+                  "$type": "color",
+                  "$value": "{a63.action.destructive.hover}"
+                },
+                "label": {
+                  "$type": "color",
+                  "$value": "{a63.action.destructive.foreground}"
                 }
-              }
-            }
-          }
-        }
-      ],
-      "$extensions": {
-        "io.atom63.css": {
-          "selector": "[data-a63-theme='terminal']:is(:root, .light, [data-a63-mode='light']), [data-a63-theme='terminal'] :is(.light, [data-a63-mode='light'])"
-        }
-      }
-    },
-    "03-data-a63-theme-terminal-is-dark-data-a63-mode-da": {
-      "sources": [
-        {
-          "a63": {
-            "text": {
-              "primary": {
-                "$type": "color",
-                "$value": "{a63.action.primary}",
-                "$extensions": {
-                  "io.atom63.derive": {
-                    "mix": {
-                      "space": "oklch",
-                      "stops": [
-                        {
-                          "color": {
-                            "ref": "a63.action.primary"
+              },
+              "control": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{a63.brand.200}",
+                  "$description": "A dim block: the lit ones are the main action and what is chosen."
+                },
+                "hover-background": {
+                  "$type": "color",
+                  "$value": "{a63.brand.200}",
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "mix": {
+                        "space": "oklab",
+                        "stops": [
+                          {
+                            "color": {
+                              "ref": "a63.brand.200"
+                            }
                           },
-                          "weight": {
-                            "dim": [25, "%"]
+                          {
+                            "color": {
+                              "ref": "a63.brand.300"
+                            },
+                            "weight": {
+                              "dim": [45, "%"]
+                            }
                           }
-                        },
-                        {
-                          "color": {
-                            "keyword": "white"
-                          }
-                        }
-                      ]
+                        ]
+                      }
                     }
                   }
-                },
-                "$description": "Phosphor-tinted white, brighter than text-secondary for every brand, so a title reads before its help line."
-              },
-              "secondary": {
+                }
+              }
+            },
+            "surface": {
+              "page": {
                 "$type": "color",
-                "$value": "{a63.text.accent}",
+                "$value": "{a63.brand.50}",
+                "$description": "The lit page of a terminal set to reverse screen: the phosphor itself, near its brightest.",
                 "$extensions": {
                   "io.atom63.derive": {
                     "mix": {
@@ -1728,15 +2090,15 @@
                               "stops": [
                                 {
                                   "color": {
-                                    "ref": "a63.text.accent"
+                                    "ref": "a63.brand.50"
                                   },
                                   "weight": {
-                                    "dim": [48, "%"]
+                                    "dim": [80, "%"]
                                   }
                                 },
                                 {
                                   "color": {
-                                    "ref": "surface.dark.11"
+                                    "ref": "surface.light.2"
                                   }
                                 }
                               ]
@@ -1750,13 +2112,7 @@
                                   "dim": [100, "%"]
                                 },
                                 {
-                                  "op": "*",
-                                  "args": [
-                                    {
-                                      "ref": "a63.surface.tint"
-                                    },
-                                    0.3
-                                  ]
+                                  "ref": "a63.surface.tint"
                                 }
                               ]
                             }
@@ -1773,236 +2129,9 @@
                                 {
                                   "ref": "a63.surface.tint"
                                 },
-                                0.3
+                                1
                               ]
                             }
-                          }
-                        }
-                      ]
-                    }
-                  }
-                },
-                "$description": "Text mixes read the brand-as-text token; the primary fill is too dark here. It lightens toward brand 50 by three tenths of --a63-surface-tint, so it stays a 1.3 step above tertiary, which lightens toward brand 100."
-              },
-              "tertiary": {
-                "$type": "color",
-                "$value": "{a63.text.accent}",
-                "$extensions": {
-                  "io.atom63.derive": {
-                    "mix": {
-                      "space": "oklab",
-                      "stops": [
-                        {
-                          "color": {
-                            "mix": {
-                              "space": "oklab",
-                              "stops": [
-                                {
-                                  "color": {
-                                    "ref": "a63.text.accent"
-                                  },
-                                  "weight": {
-                                    "dim": [40, "%"]
-                                  }
-                                },
-                                {
-                                  "color": {
-                                    "ref": "surface.dark.10"
-                                  }
-                                }
-                              ]
-                            }
-                          },
-                          "weight": {
-                            "calc": {
-                              "op": "-",
-                              "args": [
-                                {
-                                  "dim": [100, "%"]
-                                },
-                                {
-                                  "op": "*",
-                                  "args": [
-                                    {
-                                      "ref": "a63.surface.tint"
-                                    },
-                                    0.3
-                                  ]
-                                }
-                              ]
-                            }
-                          }
-                        },
-                        {
-                          "color": {
-                            "ref": "a63.brand.100"
-                          },
-                          "weight": {
-                            "calc": {
-                              "op": "*",
-                              "args": [
-                                {
-                                  "ref": "a63.surface.tint"
-                                },
-                                0.3
-                              ]
-                            }
-                          }
-                        }
-                      ]
-                    }
-                  }
-                },
-                "$description": "Placeholders and meta: a dimmer phosphor than secondary, still AA 4.5:1. It lightens toward brand 100 with the surface tint, as the muted surface does."
-              }
-            },
-            "border": {
-              "control": {
-                "$type": "color",
-                "$value": "{a63.action.primary}",
-                "$extensions": {
-                  "io.atom63.derive": {
-                    "mix": {
-                      "space": "oklch",
-                      "stops": [
-                        {
-                          "color": {
-                            "ref": "a63.action.primary"
-                          },
-                          "weight": {
-                            "dim": [42, "%"]
-                          }
-                        },
-                        {
-                          "color": {
-                            "keyword": "transparent"
-                          }
-                        }
-                      ]
-                    }
-                  }
-                }
-              },
-              "input": {
-                "$type": "color",
-                "$value": "{a63.text.accent}",
-                "$extensions": {
-                  "io.atom63.derive": {
-                    "mix": {
-                      "space": "oklch",
-                      "stops": [
-                        {
-                          "color": {
-                            "ref": "a63.text.accent"
-                          },
-                          "weight": {
-                            "calc": {
-                              "op": "+",
-                              "args": [
-                                {
-                                  "dim": [60, "%"]
-                                },
-                                {
-                                  "op": "*",
-                                  "args": [
-                                    {
-                                      "ref": "a63.surface.tint"
-                                    },
-                                    0.2
-                                  ]
-                                }
-                              ]
-                            }
-                          }
-                        },
-                        {
-                          "color": {
-                            "keyword": "transparent"
-                          }
-                        }
-                      ]
-                    }
-                  }
-                },
-                "$description": "The phosphor at 60%, more opaque as --a63-surface-tint rises, so it keeps 3:1 on the tinted overlay and muted fill."
-              },
-              "subtle": {
-                "$type": "color",
-                "$value": "{a63.action.primary}",
-                "$extensions": {
-                  "io.atom63.derive": {
-                    "mix": {
-                      "space": "oklch",
-                      "stops": [
-                        {
-                          "color": {
-                            "ref": "a63.action.primary"
-                          },
-                          "weight": {
-                            "dim": [22, "%"]
-                          }
-                        },
-                        {
-                          "color": {
-                            "keyword": "transparent"
-                          }
-                        }
-                      ]
-                    }
-                  }
-                }
-              }
-            },
-            "surface": {
-              "page": {
-                "$type": "color",
-                "$value": "{surface.dark.1}",
-                "$extensions": {
-                  "io.atom63.derive": {
-                    "mix": {
-                      "space": "oklab",
-                      "stops": [
-                        {
-                          "color": {
-                            "mix": {
-                              "space": "oklab",
-                              "stops": [
-                                {
-                                  "color": {
-                                    "ref": "surface.dark.1"
-                                  },
-                                  "weight": {
-                                    "dim": [92, "%"]
-                                  }
-                                },
-                                {
-                                  "color": {
-                                    "ref": "a63.action.primary"
-                                  }
-                                }
-                              ]
-                            }
-                          },
-                          "weight": {
-                            "calc": {
-                              "op": "-",
-                              "args": [
-                                {
-                                  "dim": [100, "%"]
-                                },
-                                {
-                                  "ref": "a63.surface.tint"
-                                }
-                              ]
-                            }
-                          }
-                        },
-                        {
-                          "color": {
-                            "ref": "a63.brand.950"
-                          },
-                          "weight": {
-                            "ref": "a63.surface.tint"
                           }
                         }
                       ]
@@ -2012,7 +2141,7 @@
               },
               "panel": {
                 "$type": "color",
-                "$value": "{surface.dark.2}",
+                "$value": "{a63.brand.50}",
                 "$extensions": {
                   "io.atom63.derive": {
                     "mix": {
@@ -2025,15 +2154,15 @@
                               "stops": [
                                 {
                                   "color": {
-                                    "ref": "surface.dark.2"
+                                    "ref": "a63.brand.50"
                                   },
                                   "weight": {
-                                    "dim": [92, "%"]
+                                    "dim": [45, "%"]
                                   }
                                 },
                                 {
                                   "color": {
-                                    "ref": "a63.action.primary"
+                                    "ref": "surface.light.1"
                                   }
                                 }
                               ]
@@ -2044,17 +2173,15 @@
                               "op": "*",
                               "args": [
                                 {
-                                  "calc": {
-                                    "op": "-",
-                                    "args": [
-                                      {
-                                        "dim": [100, "%"]
-                                      },
-                                      {
-                                        "ref": "a63.surface.tint"
-                                      }
-                                    ]
-                                  }
+                                  "op": "-",
+                                  "args": [
+                                    {
+                                      "dim": [100, "%"]
+                                    },
+                                    {
+                                      "ref": "a63.surface.tint"
+                                    }
+                                  ]
                                 },
                                 {
                                   "ref": "a63.surface.opacity"
@@ -2065,7 +2192,7 @@
                         },
                         {
                           "color": {
-                            "ref": "a63.brand.900"
+                            "ref": "a63.brand.50"
                           },
                           "weight": {
                             "calc": {
@@ -2086,73 +2213,217 @@
                   }
                 }
               },
-              "control": {
-                "hover": {
-                  "$type": "color",
-                  "$value": "{a63.surface.page}",
-                  "$extensions": {
-                    "io.atom63.derive": {
-                      "relative": {
-                        "space": "oklab",
-                        "from": {
-                          "ref": "a63.surface.page"
-                        },
-                        "channels": [
-                          {
-                            "calc": {
-                              "op": "-",
-                              "args": [
+              "overlay": {
+                "$type": "color",
+                "$value": "{a63.brand.50}",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "mix": {
+                      "space": "oklab",
+                      "stops": [
+                        {
+                          "color": {
+                            "mix": {
+                              "space": "oklab",
+                              "stops": [
                                 {
-                                  "channel": "l"
+                                  "color": {
+                                    "ref": "a63.brand.50"
+                                  },
+                                  "weight": {
+                                    "dim": [45, "%"]
+                                  }
                                 },
-                                0.04
+                                {
+                                  "color": {
+                                    "ref": "surface.light.1"
+                                  }
+                                }
                               ]
                             }
                           },
-                          {
-                            "channel": "a"
-                          },
-                          {
-                            "channel": "b"
+                          "weight": {
+                            "calc": {
+                              "op": "*",
+                              "args": [
+                                {
+                                  "op": "-",
+                                  "args": [
+                                    {
+                                      "dim": [100, "%"]
+                                    },
+                                    {
+                                      "ref": "a63.surface.tint"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "ref": "a63.surface.opacity"
+                                }
+                              ]
+                            }
                           }
-                        ],
-                        "alpha": 0.8
-                      }
+                        },
+                        {
+                          "color": {
+                            "ref": "a63.brand.50"
+                          },
+                          "weight": {
+                            "calc": {
+                              "op": "*",
+                              "args": [
+                                {
+                                  "ref": "a63.surface.tint"
+                                },
+                                {
+                                  "ref": "a63.surface.opacity"
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      ]
                     }
-                  },
-                  "$description": "The hover and selection plate in dark: the page 0.04 darker in OKLab lightness, at 80%, so it sits below the page, the panel and the overlay alike. The phosphor text follows the brand, and a lighter plate (one at the panel's lightness) left it under 4.5:1 with a dark brand and the hover out of sight on the panel."
+                  }
                 }
               },
-              "sidebar-selected": {
+              "muted": {
                 "$type": "color",
-                "$value": "{a63.surface.page}",
+                "$value": "{a63.brand.100}",
+                "$description": "A dim block on the lit page, so a chip or a bubble shows without a line.",
                 "$extensions": {
                   "io.atom63.derive": {
-                    "relative": {
+                    "mix": {
                       "space": "oklab",
-                      "from": {
-                        "ref": "a63.surface.page"
-                      },
-                      "channels": [
+                      "stops": [
                         {
-                          "calc": {
-                            "op": "-",
-                            "args": [
-                              {
-                                "channel": "l"
-                              },
-                              0.04
-                            ]
+                          "color": {
+                            "mix": {
+                              "space": "oklab",
+                              "stops": [
+                                {
+                                  "color": {
+                                    "ref": "a63.brand.100"
+                                  },
+                                  "weight": {
+                                    "dim": [86, "%"]
+                                  }
+                                },
+                                {
+                                  "color": {
+                                    "ref": "surface.light.3"
+                                  }
+                                }
+                              ]
+                            }
                           }
                         },
                         {
-                          "channel": "a"
-                        },
-                        {
-                          "channel": "b"
+                          "color": {
+                            "ref": "a63.brand.200"
+                          },
+                          "weight": {
+                            "calc": {
+                              "op": "*",
+                              "args": [
+                                {
+                                  "ref": "a63.surface.tint"
+                                },
+                                0.25
+                              ]
+                            }
+                          }
                         }
-                      ],
-                      "alpha": 0.8
+                      ]
+                    }
+                  }
+                }
+              },
+              "texture": {
+                "image": {
+                  "$type": "gradient",
+                  "$value": [],
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "gradient": {
+                        "kind": "repeating-linear",
+                        "prelude": [
+                          {
+                            "keyword": "to"
+                          },
+                          {
+                            "keyword": "bottom"
+                          }
+                        ],
+                        "stops": [
+                          {
+                            "color": {
+                              "mix": {
+                                "space": "oklch",
+                                "stops": [
+                                  {
+                                    "color": {
+                                      "ref": "a63.action.primary"
+                                    },
+                                    "weight": {
+                                      "dim": [3, "%"]
+                                    }
+                                  },
+                                  {
+                                    "color": {
+                                      "keyword": "transparent"
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            "position": {
+                              "dim": [0, "px"]
+                            }
+                          },
+                          {
+                            "color": {
+                              "mix": {
+                                "space": "oklch",
+                                "stops": [
+                                  {
+                                    "color": {
+                                      "ref": "a63.action.primary"
+                                    },
+                                    "weight": {
+                                      "dim": [3, "%"]
+                                    }
+                                  },
+                                  {
+                                    "color": {
+                                      "keyword": "transparent"
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            "position": {
+                              "dim": [1, "px"]
+                            }
+                          },
+                          {
+                            "color": {
+                              "keyword": "transparent"
+                            },
+                            "position": {
+                              "dim": [1, "px"]
+                            }
+                          },
+                          {
+                            "color": {
+                              "keyword": "transparent"
+                            },
+                            "position": {
+                              "dim": [3, "px"]
+                            }
+                          }
+                        ]
+                      }
                     }
                   }
                 }
@@ -2161,7 +2432,78 @@
             "field": {
               "background": {
                 "$type": "color",
-                "$value": "{surface.dark.1}",
+                "$value": "{a63.surface.panel}"
+              }
+            },
+            "badge": {
+              "destructive": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{a63.action.danger}"
+                },
+                "label": {
+                  "$type": "color",
+                  "$value": "{a63.action.danger.foreground}"
+                }
+              }
+            },
+            "text": {
+              "primary": {
+                "$type": "color",
+                "$value": "{a63.action.primary}",
+                "$description": "The unlit ink.",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "mix": {
+                      "space": "oklch",
+                      "stops": [
+                        {
+                          "color": {
+                            "ref": "a63.action.primary"
+                          },
+                          "weight": {
+                            "dim": [52, "%"]
+                          }
+                        },
+                        {
+                          "color": {
+                            "keyword": "black"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "secondary": {
+                "$type": "color",
+                "$value": "{a63.action.primary}",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "mix": {
+                      "space": "oklch",
+                      "stops": [
+                        {
+                          "color": {
+                            "ref": "a63.action.primary"
+                          },
+                          "weight": {
+                            "dim": [78, "%"]
+                          }
+                        },
+                        {
+                          "color": {
+                            "keyword": "black"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "tertiary": {
+                "$type": "color",
+                "$value": "{a63.action.primary}",
                 "$extensions": {
                   "io.atom63.derive": {
                     "mix": {
@@ -2169,15 +2511,15 @@
                       "stops": [
                         {
                           "color": {
-                            "ref": "surface.dark.1"
+                            "ref": "a63.action.primary"
                           },
                           "weight": {
-                            "dim": [90, "%"]
+                            "dim": [94, "%"]
                           }
                         },
                         {
                           "color": {
-                            "ref": "a63.action.primary"
+                            "ref": "a63.surface.page"
                           }
                         }
                       ]
@@ -2186,43 +2528,361 @@
                 }
               }
             },
-            "action": {
-              "neutral": {
-                "$root": {
-                  "$type": "color",
-                  "$value": "{surface.dark.3}",
+            "border": {
+              "subtle": {
+                "$type": "color",
+                "$value": "{a63.action.primary}",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "mix": {
+                      "space": "oklab",
+                      "stops": [
+                        {
+                          "color": {
+                            "ref": "a63.action.primary"
+                          },
+                          "weight": {
+                            "dim": [34, "%"]
+                          }
+                        },
+                        {
+                          "color": {
+                            "ref": "a63.surface.page"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "control": {
+                "$type": "color",
+                "$value": "{a63.action.primary}",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "mix": {
+                      "space": "oklab",
+                      "stops": [
+                        {
+                          "color": {
+                            "ref": "a63.action.primary"
+                          },
+                          "weight": {
+                            "dim": [62, "%"]
+                          }
+                        },
+                        {
+                          "color": {
+                            "ref": "a63.surface.page"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "input": {
+                "$type": "color",
+                "$value": "{a63.action.primary}",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "mix": {
+                      "space": "oklch",
+                      "stops": [
+                        {
+                          "color": {
+                            "ref": "a63.action.primary"
+                          },
+                          "weight": {
+                            "dim": [82, "%"]
+                          }
+                        },
+                        {
+                          "color": {
+                            "keyword": "black"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "danger": {
+                "$type": "color",
+                "$value": "{color.danger.700}"
+              }
+            },
+            "control": {
+              "shadow": {
+                "$type": "shadow",
+                "$value": [
+                  {
+                    "color": {
+                      "colorSpace": "srgb",
+                      "components": [0, 0, 0],
+                      "alpha": 0.3
+                    },
+                    "offsetX": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "offsetY": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "blur": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "spread": {
+                      "value": 0,
+                      "unit": "px"
+                    }
+                  }
+                ],
+                "$description": "A lit page has nothing to bloom.",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "shadow": {
+                      "x": 0,
+                      "y": 0,
+                      "color": {
+                        "hex": "#0000"
+                      }
+                    }
+                  }
+                }
+              },
+              "text-shadow": {
+                "$type": "shadow",
+                "$value": [
+                  {
+                    "color": {
+                      "colorSpace": "srgb",
+                      "components": [0, 0, 0],
+                      "alpha": 0.3
+                    },
+                    "offsetX": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "offsetY": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "blur": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "spread": {
+                      "value": 0,
+                      "unit": "px"
+                    }
+                  }
+                ],
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "shadow": {
+                      "x": 0,
+                      "y": 0,
+                      "blur": 0,
+                      "color": {
+                        "keyword": "transparent"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "overlay": {
+              "shadow": {
+                "$type": "shadow",
+                "$value": [
+                  {
+                    "color": {
+                      "colorSpace": "srgb",
+                      "components": [0, 0, 0],
+                      "alpha": 0.3
+                    },
+                    "offsetX": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "offsetY": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "blur": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "spread": {
+                      "value": 1,
+                      "unit": "px"
+                    }
+                  },
+                  {
+                    "color": {
+                      "colorSpace": "srgb",
+                      "components": [0, 0, 0],
+                      "alpha": 0.3
+                    },
+                    "offsetX": {
+                      "value": 6,
+                      "unit": "px"
+                    },
+                    "offsetY": {
+                      "value": 6,
+                      "unit": "px"
+                    },
+                    "blur": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "spread": {
+                      "value": 0,
+                      "unit": "px"
+                    }
+                  }
+                ],
+                "$description": "A line, and the solid block shadow of a text-mode window.",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "list": [
+                      {
+                        "shadow": {
+                          "x": 0,
+                          "y": 0,
+                          "blur": 0,
+                          "spread": {
+                            "dim": [1, "px"]
+                          },
+                          "color": {
+                            "ref": "a63.border.input"
+                          }
+                        }
+                      },
+                      {
+                        "shadow": {
+                          "x": {
+                            "dim": [6, "px"]
+                          },
+                          "y": {
+                            "dim": [6, "px"]
+                          },
+                          "blur": 0,
+                          "spread": 0,
+                          "color": {
+                            "mix": {
+                              "space": "oklch",
+                              "stops": [
+                                {
+                                  "color": {
+                                    "ref": "a63.action.primary"
+                                  },
+                                  "weight": {
+                                    "dim": [22, "%"]
+                                  }
+                                },
+                                {
+                                  "color": {
+                                    "keyword": "transparent"
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            "widget": {
+              "shadow": {
+                "$type": "shadow",
+                "$value": [
+                  {
+                    "color": {
+                      "colorSpace": "srgb",
+                      "components": [0, 0, 0],
+                      "alpha": 0.3
+                    },
+                    "offsetX": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "offsetY": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "blur": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "spread": {
+                      "value": 0,
+                      "unit": "px"
+                    }
+                  }
+                ],
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "shadow": {
+                      "x": 0,
+                      "y": 0,
+                      "color": {
+                        "hex": "#0000"
+                      }
+                    }
+                  }
+                }
+              },
+              "rim": {
+                "image": {
+                  "$type": "gradient",
+                  "$value": [],
                   "$extensions": {
                     "io.atom63.derive": {
-                      "mix": {
-                        "space": "oklab",
+                      "gradient": {
+                        "kind": "linear",
+                        "prelude": [
+                          {
+                            "dim": [180, "deg"]
+                          }
+                        ],
                         "stops": [
                           {
                             "color": {
-                              "ref": "surface.dark.3"
-                            },
-                            "weight": {
-                              "dim": [86, "%"]
+                              "ref": "a63.border.control"
                             }
                           },
                           {
                             "color": {
-                              "ref": "a63.action.primary"
-                            },
-                            "weight": {
-                              "dim": [14, "%"]
+                              "ref": "a63.border.control"
                             }
                           }
                         ]
                       }
                     }
                   }
-                },
-                "foreground": {
-                  "$type": "color",
-                  "$value": "{a63.text.accent}"
                 }
               }
-            },
+            }
+          }
+        }
+      ],
+      "$extensions": {
+        "io.atom63.css": {
+          "selector": "[data-a63-theme='terminal']:is(:root, .light, [data-a63-mode='light']), [data-a63-theme='terminal'] :is(.light, [data-a63-mode='light'])"
+        }
+      }
+    },
+    "03-data-a63-theme-terminal-is-dark-data-a63-mode-da": {
+      "sources": [
+        {
+          "a63": {
             "weather": {
               "background": {
                 "color": {
@@ -2498,23 +3158,41 @@
                 }
               }
             },
-            "toggle": {
-              "on": {
-                "background": {
+            "action": {
+              "primary": {
+                "$root": {
                   "$type": "color",
-                  "$value": "{a63.text.primary}"
+                  "$value": "{a63.brand.400}",
+                  "$description": "The lit phosphor. The brand’s own fill is a mid tone, which on a dark tube reads as half lit."
+                },
+                "hover": {
+                  "$type": "color",
+                  "$value": "{a63.brand.300}"
                 },
                 "foreground": {
                   "$type": "color",
-                  "$value": "{a63.surface.page}"
+                  "$value": "{a63.brand.950}"
                 }
-              }
-            },
-            "segment": {
-              "selected": {
+              },
+              "destructive": {
                 "background": {
                   "$type": "color",
-                  "$value": "{surface.dark.3}",
+                  "$value": "{color.danger.400}"
+                },
+                "hover-background": {
+                  "$type": "color",
+                  "$value": "{color.danger.300}"
+                },
+                "label": {
+                  "$type": "color",
+                  "$value": "{color.danger.950}"
+                }
+              },
+              "control": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{a63.brand.400}",
+                  "$description": "A dim block: the lit ones are the main action and what is chosen.",
                   "$extensions": {
                     "io.atom63.derive": {
                       "mix": {
@@ -2522,117 +3200,958 @@
                         "stops": [
                           {
                             "color": {
-                              "ref": "surface.dark.3"
+                              "ref": "a63.brand.400"
                             },
                             "weight": {
-                              "dim": [82, "%"]
+                              "dim": [28, "%"]
                             }
                           },
                           {
                             "color": {
-                              "ref": "a63.action.primary"
-                            },
-                            "weight": {
-                              "dim": [18, "%"]
+                              "ref": "a63.surface.page"
                             }
                           }
                         ]
                       }
                     }
-                  },
-                  "$description": "Selected segment plate in dark: a phosphor-tinted step above the field-coloured track, so the selection reads without the gel other themes draw."
+                  }
                 },
-                "foreground": {
+                "hover-background": {
                   "$type": "color",
-                  "$value": "{a63.text.accent}",
+                  "$value": "{a63.brand.400}",
                   "$extensions": {
                     "io.atom63.derive": {
                       "mix": {
-                        "space": "oklch",
+                        "space": "oklab",
                         "stops": [
                           {
                             "color": {
-                              "ref": "a63.text.accent"
+                              "ref": "a63.brand.400"
                             },
                             "weight": {
-                              "dim": [72, "%"]
+                              "dim": [38, "%"]
                             }
                           },
                           {
                             "color": {
-                              "keyword": "white"
+                              "ref": "a63.surface.page"
                             }
                           }
                         ]
                       }
                     }
-                  },
-                  "$description": "Selected segment label in dark: brighter than the resting label (text-secondary)."
+                  }
                 }
               }
             },
-            "message": {
-              "incoming": {
-                "foreground": {
+            "badge": {
+              "destructive": {
+                "background": {
                   "$type": "color",
-                  "$value": "{surface.dark.12}",
-                  "$description": "Incoming Message bubble text: neutral, not the phosphor ink. A conversation is long body text, and in the phosphor colour every line read like a link."
+                  "$value": "{color.danger.400}"
+                },
+                "label": {
+                  "$type": "color",
+                  "$value": "{color.danger.950}"
                 }
               }
             },
-            "selection": {
-              "track": {
-                "off": {
-                  "$type": "color",
-                  "$value": "{surface.dark.9}",
-                  "$description": "The off Switch track: a neutral grey at the input border's 3:1, not the phosphor ink, so an off switch does not read as on."
+            "focus-ring": {
+              "$type": "color",
+              "$value": "{a63.brand.300}"
+            },
+            "surface": {
+              "page": {
+                "$type": "color",
+                "$value": "{surface.dark.1}",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "mix": {
+                      "space": "oklab",
+                      "stops": [
+                        {
+                          "color": {
+                            "mix": {
+                              "space": "oklab",
+                              "stops": [
+                                {
+                                  "color": {
+                                    "ref": "surface.dark.1"
+                                  },
+                                  "weight": {
+                                    "dim": [62, "%"]
+                                  }
+                                },
+                                {
+                                  "color": {
+                                    "ref": "a63.brand.950"
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          "weight": {
+                            "calc": {
+                              "op": "-",
+                              "args": [
+                                {
+                                  "dim": [100, "%"]
+                                },
+                                {
+                                  "ref": "a63.surface.tint"
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "color": {
+                            "ref": "a63.brand.900"
+                          },
+                          "weight": {
+                            "calc": {
+                              "op": "*",
+                              "args": [
+                                {
+                                  "ref": "a63.surface.tint"
+                                },
+                                1
+                              ]
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
                 }
+              },
+              "panel": {
+                "$type": "color",
+                "$value": "{surface.dark.1}",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "mix": {
+                      "space": "oklab",
+                      "stops": [
+                        {
+                          "color": {
+                            "mix": {
+                              "space": "oklab",
+                              "stops": [
+                                {
+                                  "color": {
+                                    "mix": {
+                                      "space": "oklab",
+                                      "stops": [
+                                        {
+                                          "color": {
+                                            "ref": "surface.dark.1"
+                                          },
+                                          "weight": {
+                                            "dim": [62, "%"]
+                                          }
+                                        },
+                                        {
+                                          "color": {
+                                            "ref": "a63.brand.950"
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "weight": {
+                                    "dim": [95, "%"]
+                                  }
+                                },
+                                {
+                                  "color": {
+                                    "ref": "a63.brand.400"
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          "weight": {
+                            "calc": {
+                              "op": "*",
+                              "args": [
+                                {
+                                  "op": "-",
+                                  "args": [
+                                    {
+                                      "dim": [100, "%"]
+                                    },
+                                    {
+                                      "ref": "a63.surface.tint"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "ref": "a63.surface.opacity"
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "color": {
+                            "ref": "a63.brand.900"
+                          },
+                          "weight": {
+                            "calc": {
+                              "op": "*",
+                              "args": [
+                                {
+                                  "ref": "a63.surface.tint"
+                                },
+                                {
+                                  "ref": "a63.surface.opacity"
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "overlay": {
+                "$type": "color",
+                "$value": "{surface.dark.1}",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "mix": {
+                      "space": "oklab",
+                      "stops": [
+                        {
+                          "color": {
+                            "mix": {
+                              "space": "oklab",
+                              "stops": [
+                                {
+                                  "color": {
+                                    "mix": {
+                                      "space": "oklab",
+                                      "stops": [
+                                        {
+                                          "color": {
+                                            "ref": "surface.dark.1"
+                                          },
+                                          "weight": {
+                                            "dim": [62, "%"]
+                                          }
+                                        },
+                                        {
+                                          "color": {
+                                            "ref": "a63.brand.950"
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "weight": {
+                                    "dim": [92, "%"]
+                                  }
+                                },
+                                {
+                                  "color": {
+                                    "ref": "a63.brand.400"
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          "weight": {
+                            "calc": {
+                              "op": "*",
+                              "args": [
+                                {
+                                  "op": "-",
+                                  "args": [
+                                    {
+                                      "dim": [100, "%"]
+                                    },
+                                    {
+                                      "ref": "a63.surface.tint"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "ref": "a63.surface.opacity"
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "color": {
+                            "ref": "a63.brand.900"
+                          },
+                          "weight": {
+                            "calc": {
+                              "op": "*",
+                              "args": [
+                                {
+                                  "ref": "a63.surface.tint"
+                                },
+                                {
+                                  "ref": "a63.surface.opacity"
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "muted": {
+                "$type": "color",
+                "$value": "{surface.dark.1}",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "mix": {
+                      "space": "oklab",
+                      "stops": [
+                        {
+                          "color": {
+                            "mix": {
+                              "space": "oklab",
+                              "stops": [
+                                {
+                                  "color": {
+                                    "mix": {
+                                      "space": "oklab",
+                                      "stops": [
+                                        {
+                                          "color": {
+                                            "ref": "surface.dark.1"
+                                          },
+                                          "weight": {
+                                            "dim": [62, "%"]
+                                          }
+                                        },
+                                        {
+                                          "color": {
+                                            "ref": "a63.brand.950"
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "weight": {
+                                    "dim": [87, "%"]
+                                  }
+                                },
+                                {
+                                  "color": {
+                                    "ref": "a63.brand.400"
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          "weight": {
+                            "calc": {
+                              "op": "-",
+                              "args": [
+                                {
+                                  "dim": [100, "%"]
+                                },
+                                {
+                                  "ref": "a63.surface.tint"
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "color": {
+                            "mix": {
+                              "space": "oklab",
+                              "stops": [
+                                {
+                                  "color": {
+                                    "ref": "a63.brand.900"
+                                  },
+                                  "weight": {
+                                    "dim": [90, "%"]
+                                  }
+                                },
+                                {
+                                  "color": {
+                                    "ref": "a63.brand.400"
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          "weight": {
+                            "ref": "a63.surface.tint"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "texture": {
+                "image": {
+                  "$type": "gradient",
+                  "$value": [],
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "gradient": {
+                        "kind": "repeating-linear",
+                        "prelude": [
+                          {
+                            "keyword": "to"
+                          },
+                          {
+                            "keyword": "bottom"
+                          }
+                        ],
+                        "stops": [
+                          {
+                            "color": {
+                              "mix": {
+                                "space": "oklch",
+                                "stops": [
+                                  {
+                                    "color": {
+                                      "ref": "a63.action.primary"
+                                    },
+                                    "weight": {
+                                      "dim": [5, "%"]
+                                    }
+                                  },
+                                  {
+                                    "color": {
+                                      "keyword": "transparent"
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            "position": {
+                              "dim": [0, "px"]
+                            }
+                          },
+                          {
+                            "color": {
+                              "mix": {
+                                "space": "oklch",
+                                "stops": [
+                                  {
+                                    "color": {
+                                      "ref": "a63.action.primary"
+                                    },
+                                    "weight": {
+                                      "dim": [5, "%"]
+                                    }
+                                  },
+                                  {
+                                    "color": {
+                                      "keyword": "transparent"
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            "position": {
+                              "dim": [1, "px"]
+                            }
+                          },
+                          {
+                            "color": {
+                              "keyword": "transparent"
+                            },
+                            "position": {
+                              "dim": [1, "px"]
+                            }
+                          },
+                          {
+                            "color": {
+                              "keyword": "transparent"
+                            },
+                            "position": {
+                              "dim": [3, "px"]
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "field": {
+              "background": {
+                "$type": "color",
+                "$value": "{a63.surface.page}"
+              }
+            },
+            "text": {
+              "primary": {
+                "$type": "color",
+                "$value": "{a63.brand.200}",
+                "$description": "Bold intensity.",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "mix": {
+                      "space": "oklab",
+                      "stops": [
+                        {
+                          "color": {
+                            "ref": "a63.brand.200"
+                          },
+                          "weight": {
+                            "dim": [80, "%"]
+                          }
+                        },
+                        {
+                          "color": {
+                            "keyword": "white"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "secondary": {
+                "$type": "color",
+                "$value": "{a63.brand.400}",
+                "$description": "Normal intensity.",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "mix": {
+                      "space": "oklab",
+                      "stops": [
+                        {
+                          "color": {
+                            "ref": "a63.brand.400"
+                          },
+                          "weight": {
+                            "dim": [45, "%"]
+                          }
+                        },
+                        {
+                          "color": {
+                            "ref": "a63.brand.300"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "tertiary": {
+                "$type": "color",
+                "$value": "{a63.brand.400}",
+                "$description": "Half intensity.",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "mix": {
+                      "space": "oklab",
+                      "stops": [
+                        {
+                          "color": {
+                            "ref": "a63.brand.400"
+                          },
+                          "weight": {
+                            "dim": [90, "%"]
+                          }
+                        },
+                        {
+                          "color": {
+                            "ref": "a63.surface.page"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "border": {
+              "subtle": {
+                "$type": "color",
+                "$value": "{a63.brand.400}",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "mix": {
+                      "space": "oklab",
+                      "stops": [
+                        {
+                          "color": {
+                            "ref": "a63.brand.400"
+                          },
+                          "weight": {
+                            "dim": [32, "%"]
+                          }
+                        },
+                        {
+                          "color": {
+                            "ref": "a63.surface.page"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "control": {
+                "$type": "color",
+                "$value": "{a63.brand.400}",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "mix": {
+                      "space": "oklab",
+                      "stops": [
+                        {
+                          "color": {
+                            "ref": "a63.brand.400"
+                          },
+                          "weight": {
+                            "dim": [50, "%"]
+                          }
+                        },
+                        {
+                          "color": {
+                            "ref": "a63.surface.page"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "input": {
+                "$type": "color",
+                "$value": "{a63.brand.400}",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "mix": {
+                      "space": "oklab",
+                      "stops": [
+                        {
+                          "color": {
+                            "ref": "a63.brand.400"
+                          },
+                          "weight": {
+                            "dim": [72, "%"]
+                          }
+                        },
+                        {
+                          "color": {
+                            "ref": "a63.surface.page"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "danger": {
+                "$type": "color",
+                "$value": "{color.danger.400}"
               }
             },
             "control": {
-              "outline": {
-                "background": {
-                  "$type": "color",
-                  "$value": "{a63.border.control}",
-                  "$extensions": {
-                    "io.atom63.derive": {
-                      "relative": {
-                        "space": "oklch",
-                        "from": {
-                          "ref": "a63.border.control"
-                        },
-                        "channels": [
-                          {
-                            "fn": "min",
-                            "args": [
-                              {
-                                "channel": "l"
+              "shadow": {
+                "$type": "shadow",
+                "$value": [
+                  {
+                    "color": {
+                      "colorSpace": "srgb",
+                      "components": [0, 0, 0],
+                      "alpha": 0.3
+                    },
+                    "offsetX": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "offsetY": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "blur": {
+                      "value": 8,
+                      "unit": "px"
+                    },
+                    "spread": {
+                      "value": 0,
+                      "unit": "px"
+                    }
+                  }
+                ],
+                "$description": "The bloom of a lit block, tight to its edge.",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "shadow": {
+                      "x": 0,
+                      "y": 0,
+                      "blur": {
+                        "dim": [8, "px"]
+                      },
+                      "spread": 0,
+                      "color": {
+                        "mix": {
+                          "space": "oklch",
+                          "stops": [
+                            {
+                              "color": {
+                                "ref": "a63.action.primary"
                               },
-                              0.38
-                            ]
-                          },
-                          {
-                            "channel": "c"
-                          },
-                          {
-                            "channel": "h"
-                          }
-                        ],
-                        "alpha": {
-                          "calc": {
-                            "op": "*",
-                            "args": [
-                              {
-                                "channel": "alpha"
-                              },
-                              0.16
-                            ]
-                          }
+                              "weight": {
+                                "dim": [45, "%"]
+                              }
+                            },
+                            {
+                              "color": {
+                                "keyword": "transparent"
+                              }
+                            }
+                          ]
                         }
                       }
                     }
+                  }
+                }
+              },
+              "text-shadow": {
+                "$type": "shadow",
+                "$value": [
+                  {
+                    "color": {
+                      "colorSpace": "srgb",
+                      "components": [0, 0, 0],
+                      "alpha": 0.3
+                    },
+                    "offsetX": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "offsetY": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "blur": {
+                      "value": 4,
+                      "unit": "px"
+                    },
+                    "spread": {
+                      "value": 0,
+                      "unit": "px"
+                    }
+                  }
+                ],
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "shadow": {
+                      "x": 0,
+                      "y": 0,
+                      "blur": {
+                        "dim": [4, "px"]
+                      },
+                      "color": {
+                        "mix": {
+                          "space": "oklch",
+                          "stops": [
+                            {
+                              "color": {
+                                "ref": "a63.action.primary"
+                              },
+                              "weight": {
+                                "dim": [45, "%"]
+                              }
+                            },
+                            {
+                              "color": {
+                                "keyword": "transparent"
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "overlay": {
+              "shadow": {
+                "$type": "shadow",
+                "$value": [
+                  {
+                    "color": {
+                      "colorSpace": "srgb",
+                      "components": [0, 0, 0],
+                      "alpha": 0.3
+                    },
+                    "offsetX": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "offsetY": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "blur": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "spread": {
+                      "value": 1,
+                      "unit": "px"
+                    }
                   },
-                  "$description": "The outline button's rest fill in terminal dark: half the other themes' share of the control border, so the hover fill (64%) stands clearly above it."
+                  {
+                    "color": {
+                      "colorSpace": "srgb",
+                      "components": [0, 0, 0],
+                      "alpha": 0.3
+                    },
+                    "offsetX": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "offsetY": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "blur": {
+                      "value": 16,
+                      "unit": "px"
+                    },
+                    "spread": {
+                      "value": 0,
+                      "unit": "px"
+                    }
+                  }
+                ],
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "list": [
+                      {
+                        "shadow": {
+                          "x": 0,
+                          "y": 0,
+                          "blur": 0,
+                          "spread": {
+                            "dim": [1, "px"]
+                          },
+                          "color": {
+                            "ref": "a63.border.input"
+                          }
+                        }
+                      },
+                      {
+                        "shadow": {
+                          "x": 0,
+                          "y": 0,
+                          "blur": {
+                            "dim": [16, "px"]
+                          },
+                          "spread": 0,
+                          "color": {
+                            "mix": {
+                              "space": "oklch",
+                              "stops": [
+                                {
+                                  "color": {
+                                    "ref": "a63.action.primary"
+                                  },
+                                  "weight": {
+                                    "dim": [22, "%"]
+                                  }
+                                },
+                                {
+                                  "color": {
+                                    "keyword": "transparent"
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            "widget": {
+              "shadow": {
+                "$type": "shadow",
+                "$value": [
+                  {
+                    "color": {
+                      "colorSpace": "srgb",
+                      "components": [0, 0, 0],
+                      "alpha": 0.3
+                    },
+                    "offsetX": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "offsetY": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "blur": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "spread": {
+                      "value": 0,
+                      "unit": "px"
+                    }
+                  }
+                ],
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "shadow": {
+                      "x": 0,
+                      "y": 0,
+                      "color": {
+                        "hex": "#0000"
+                      }
+                    }
+                  }
+                }
+              },
+              "rim": {
+                "image": {
+                  "$type": "gradient",
+                  "$value": [],
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "gradient": {
+                        "kind": "linear",
+                        "prelude": [
+                          {
+                            "dim": [180, "deg"]
+                          }
+                        ],
+                        "stops": [
+                          {
+                            "color": {
+                              "ref": "a63.border.control"
+                            }
+                          },
+                          {
+                            "color": {
+                              "ref": "a63.border.control"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -2670,6 +4189,22 @@
                   "$value": "{a63.control.radius}",
                   "$description": "Again on a nested radius scope, so the knob follows the control radius the scope recomputes."
                 }
+              }
+            },
+            "action": {
+              "control": {
+                "round-radius": {
+                  "$type": "dimension",
+                  "$value": "{a63.control.radius}",
+                  "$description": "Again on a nested radius scope, so it follows the radius chosen there."
+                }
+              }
+            },
+            "segment": {
+              "pill-radius": {
+                "$type": "dimension",
+                "$value": "{a63.control.radius}",
+                "$description": "Again on a nested radius scope, so it follows the radius chosen there."
               }
             }
           }

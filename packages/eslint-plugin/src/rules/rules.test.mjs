@@ -168,7 +168,7 @@ run('internal-token', {
   ],
   invalid: [
     {
-      code: "export const c = 'border-(--a63-segment-border-width)'",
+      code: "export const c = 'border-(--a63-trigger-border-width)'",
       output: "export const c = 'border-(--a63-control-border-width)'",
       errors: [{ messageId: 'finding' }],
     },

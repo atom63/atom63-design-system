@@ -1,12 +1,38 @@
 import { afterEach, describe, expect, it } from 'vitest'
+import { cdp } from 'vitest/browser'
 import { cssVar, root } from '../test/apply-styles'
 
 afterEach(() => {
   document.documentElement.removeAttribute('data-a63-theme')
   document.documentElement.removeAttribute('data-a63-mode')
   document.documentElement.removeAttribute('data-a63-brand')
+  document.documentElement.removeAttribute('data-a63-radius')
   document.documentElement.classList.remove('dark', 'light')
 })
+
+/** WCAG contrast of two tokens as painted, the first over the second. */
+function contrastOf(top: string, under: string): number {
+  const canvas = document.createElement('canvas')
+  canvas.width = canvas.height = 1
+  const ctx = canvas.getContext('2d', { willReadFrequently: true })
+  if (!ctx) throw new Error('2d canvas unavailable')
+  const probe = document.createElement('i')
+  document.body.append(probe)
+  const luminance = (token: string) => {
+    probe.style.color = `var(${token})`
+    ctx.fillStyle = getComputedStyle(probe).color
+    ctx.fillRect(0, 0, 1, 1)
+    const [r = 0, g = 0, b = 0] = [...ctx.getImageData(0, 0, 1, 1).data].map(c => {
+      const s = c / 255
+      return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4
+    })
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+  }
+  const ground = luminance(under)
+  const mark = luminance(top)
+  probe.remove()
+  return (Math.max(ground, mark) + 0.05) / (Math.min(ground, mark) + 0.05)
+}
 
 describe('weather widget contract', () => {
   it('defaults to the live semantic condition material', () => {
@@ -121,46 +147,130 @@ describe('theme-private material under data-a63-theme', () => {
     expect(cssVar('--a63-segment-selected-background')).not.toBe(lightFill)
   })
 
-  it('retro sets chunky bevel chrome', () => {
+  // Measured on Windows 95 and 98 screenshots: an edge is two one-pixel lines, light on the top and
+  // left, shade on the bottom and right; a field and a held button swap them; nothing is lifted by a
+  // blurred shadow.
+  it('retro draws every edge as one-pixel lines, raised to press and sunken to fill in', () => {
     root().setAttribute('data-a63-theme', 'retro')
-    expect(cssVar('--a63-control-border-width')).toBe('2px')
-    expect(cssVar('--a63-control-focus-ring-width')).toBe('2px')
-    expect(cssVar('--a63-control-shadow')).toContain('inset')
-    expect(cssVar('--a63-widget-shadow')).toContain('3px')
-    expect(cssVar('--a63-surface-border-style')).toBe('outset')
+    for (const mode of ['light', 'dark']) {
+      root().setAttribute('data-a63-mode', mode)
+      const raised = cssVar('--a63-action-secondary-shadow')
+      const sunken = cssVar('--a63-field-shadow')
+      for (const shadow of [raised, sunken]) {
+        expect(shadow, mode).toMatch(/^inset 1px 1px 0 /)
+        expect(shadow, mode).toContain('inset -1px -1px 0 ')
+      }
+      expect(raised, mode).not.toBe(sunken)
+      expect(cssVar('--a63-control-shadow-active'), mode).toBe(sunken)
+      expect(cssVar('--a63-segment-selected-shadow'), mode).toBe(sunken)
+    }
   })
 
-  // An inset shadow is drawn inside the border, so a border in the fill colour leaves a ring
-  // of fill around the bevel: crescents floating inside a round button.
-  it('retro draws the filled button bevel at its edge, with no border outside it', () => {
+  // An inset shadow is drawn inside the border, so a border would leave a ring of fill around the
+  // bevel: crescents floating inside a round button, and a second edge around a field.
+  it('retro gives a control one edge: the bevel, with no border outside it', () => {
     root().setAttribute('data-a63-theme', 'retro')
-    expect(cssVar('--a63-action-control-border-width')).toBe('0px')
+    for (const width of [
+      '--a63-action-control-border-width',
+      '--a63-action-sample-border-width',
+      '--a63-control-outline-border-width',
+      '--a63-field-border-width',
+      '--a63-choice-border-width',
+      '--a63-segment-border-width',
+      '--a63-switch-border-width',
+      '--a63-surface-border-width',
+      '--a63-overlay-border-width',
+    ])
+      expect(cssVar(width), width).toBe('0px')
   })
 
-  it('retro draws no bevel inside a control that has its own border', () => {
+  it('retro shows a held control by its edge: the sunken line is 3:1 on the face', () => {
     root().setAttribute('data-a63-theme', 'retro')
-    expect(cssVar('--a63-control-shadow-flat')).toContain('2px 2px')
-    expect(cssVar('--a63-control-shadow-flat')).not.toContain('inset')
+    root().setAttribute('data-a63-mode', 'light')
+    expect(contrastOf('--retro-bevel-dark', '--a63-surface-panel')).toBeGreaterThanOrEqual(3)
+    // On charcoal the light line carries it.
+    root().setAttribute('data-a63-mode', 'dark')
+    expect(contrastOf('--retro-bevel-light', '--a63-surface-panel')).toBeGreaterThanOrEqual(3)
   })
 
-  it('retro gives the settings panel controls one edge', () => {
-    root().setAttribute('data-a63-theme', 'retro')
-    expect(cssVar('--a63-control-shadow-tile')).not.toContain('inset')
-    expect(cssVar('--a63-segment-track-shadow')).not.toContain('inset')
-    expect(cssVar('--a63-action-sample-border-width')).toBe('0px')
+  it('retro and terminal have no round control: pills and knobs follow the radius axis', () => {
+    const probe = document.createElement('div')
+    document.body.append(probe)
+    const radiusOf = (token: string) => {
+      probe.style.borderRadius = `var(${token})`
+      return getComputedStyle(probe).borderRadius
+    }
+    for (const theme of ['retro', 'terminal']) {
+      root().setAttribute('data-a63-theme', theme)
+      for (const scale of ['none', 'round']) {
+        root().setAttribute('data-a63-radius', scale)
+        const control = radiusOf('--a63-control-radius')
+        if (scale === 'none') expect(control).toBe('0px')
+        for (const token of [
+          '--a63-action-control-round-radius',
+          '--a63-segment-pill-radius',
+          '--a63-track-rail-radius',
+          '--a63-track-knob-radius',
+        ])
+          expect(radiusOf(token), `${theme} ${scale} ${token}`).toBe(control)
+      }
+    }
+    probe.remove()
   })
 
-  it('terminal CRT glows track brand on the theme scope', () => {
+  it('retro and terminal get a border back where forced colors drop the shadow that drew the edge', async () => {
+    const session = cdp() as { send: (method: string, params: object) => Promise<unknown> }
+    const width = (token: string) => getComputedStyle(root()).getPropertyValue(token).trim()
+    await session.send('Emulation.setEmulatedMedia', {
+      features: [{ name: 'forced-colors', value: 'active' }],
+    })
+    try {
+      root().setAttribute('data-a63-theme', 'terminal')
+      expect(width('--a63-overlay-border-width')).toBe('1px')
+      root().setAttribute('data-a63-theme', 'retro')
+      for (const token of [
+        '--a63-overlay-border-width',
+        '--a63-field-border-width',
+        '--a63-choice-border-width',
+        '--a63-control-outline-border-width',
+        '--a63-surface-border-width',
+      ])
+        expect(width(token), token).toBe('1px')
+    } finally {
+      await session.send('Emulation.setEmulatedMedia', { features: [] })
+    }
+  })
+
+  it('terminal sets every word in the mono face', () => {
     root().setAttribute('data-a63-theme', 'terminal')
-    root().setAttribute('data-a63-brand', 'blue')
-    const b1Control = cssVar('--a63-control-shadow')
-    expect(b1Control).toContain('inset')
-    expect(cssVar('--a63-field-shadow')).toContain('inset')
-    expect(cssVar('--a63-widget-shadow')).toContain('20px')
+    expect(cssVar('--a63-font-app')).toBe(cssVar('--font-family-mono'))
+  })
 
+  it('terminal blooms only what is lit: the main action in dark mode, nothing in light', () => {
+    root().setAttribute('data-a63-theme', 'terminal')
+    root().setAttribute('data-a63-mode', 'dark')
+    root().setAttribute('data-a63-brand', 'blue')
+    const blue = cssVar('--a63-action-primary-shadow')
+    expect(blue).toContain('8px')
+    expect(cssVar('--a63-action-control-shadow')).toBe('0 0 #0000')
     root().setAttribute('data-a63-brand', 'green')
-    const b3Control = cssVar('--a63-control-shadow')
-    expect(b3Control).not.toBe(b1Control)
+    expect(cssVar('--a63-action-primary-shadow'), 'the bloom takes the brand').not.toBe(blue)
+
+    root().setAttribute('data-a63-mode', 'light')
+    expect(cssVar('--a63-action-primary-shadow')).toBe('0 0 #0000')
+  })
+
+  it('terminal marks what is chosen in reverse video', () => {
+    root().setAttribute('data-a63-theme', 'terminal')
+    for (const mode of ['light', 'dark']) {
+      root().setAttribute('data-a63-mode', mode)
+      const ink = cssVar('--a63-text-primary')
+      const screen = cssVar('--a63-surface-page')
+      for (const part of ['segment-selected', 'toggle-on', 'menu-highlight']) {
+        expect(cssVar(`--a63-${part}-background`), `${mode} ${part}`).toBe(ink)
+        expect(cssVar(`--a63-${part}-foreground`), `${mode} ${part}`).toBe(screen)
+      }
+    }
   })
 })
 

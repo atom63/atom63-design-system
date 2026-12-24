@@ -12,7 +12,33 @@
   "terminal/blue/light",
   "terminal/blue/dark"
  ],
- "tokens": {},
+ "tokens": {
+  "--a63-field-border-width": {
+   "source": "native-css",
+   "trees": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    {
+     "dim": [
+      1,
+      "px"
+     ]
+    },
+    {
+     "dim": [
+      1,
+      "px"
+     ]
+    },
+    null,
+    null
+   ]
+  }
+ },
  "values": {
   "--a63-control-height-md": [
    "32px",

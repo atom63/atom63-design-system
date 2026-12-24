@@ -504,7 +504,7 @@ export function readFocusIndicator(element: Element, { ancestors = true } = {}):
     if (fill.content !== 'none' && fill.display !== 'none' && Number(fill.opacity) > 0) {
       add(
         'combobox field ',
-        readStyle(field, ['background-color', 'border-bottom-width'], '::before')
+        readStyle(field, ['background-color', 'border-bottom-width', 'box-shadow'], '::before')
       )
     }
   }

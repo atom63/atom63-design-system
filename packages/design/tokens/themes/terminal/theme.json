@@ -1,16 +1,16 @@
 {
   "$schema": "../../../schema/theme.schema.json",
   "name": "Terminal",
-  "summary": "Phosphor CRT: a brand-tinted glow, scanline texture and its own light and dark palette.",
+  "summary": "A one-colour CRT terminal: one mono face, the brand as phosphor, and reverse video for what is chosen.",
   "modeSplit": true,
   "defining": ["paint", "depth"],
   "levers": {
-    "paint": "Text and fills take the brand colour on its own dark or light page, like phosphor on a screen.",
-    "depth": "Shadows become a brand-coloured glow around controls, fields, overlays and widgets.",
-    "edge": "Borders, outlines and the segmented track take the brand colour.",
-    "material": "A scanline texture on surfaces and overlays, and no gloss.",
-    "type": "Controls are set in the mono face, their text glowing in the brand colour.",
+    "paint": "The brand in three intensities on a dark tube, or as dark ink on a lit page. Chosen cells, menu rows, titles and tooltips are reverse video.",
+    "depth": "In dark mode a lit block blooms, tight to its edge. In light mode nothing does, and a window has a solid block shadow.",
+    "edge": "Single lines in the brand colour, close to the text in strength.",
+    "material": "A faint scanline texture on surfaces and overlays, and no gloss.",
+    "type": "One mono face for everything, its control labels glowing in dark mode.",
     "focus": "The focus ring takes the brand colour.",
-    "corner": "Squarer controls, at the small radius."
+    "corner": "Follows the radius axis, pills and round buttons included: square at none."
   }
 }

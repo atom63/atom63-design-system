@@ -581,6 +581,12 @@
           "fallback": {
             "var": "--a63-border-subtle"
           }
+        },
+        "box-shadow": {
+          "var": "--a63-menu-separator-shadow",
+          "fallback": {
+            "keyword": "none"
+          }
         }
       }
     }

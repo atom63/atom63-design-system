@@ -629,7 +629,10 @@
           }
         },
         "text-shadow": {
-          "keyword": "none"
+          "var": "--a63-action-disabled-text-shadow",
+          "fallback": {
+            "keyword": "none"
+          }
         }
       },
       "properties": {
@@ -776,6 +779,15 @@
         },
         "tint": {
           "ref": "a63.action.primary"
+        },
+        "shadow": {
+          "var": "--a63-action-primary-shadow",
+          "fallback": {
+            "var": "--a63-action-control-shadow",
+            "fallback": {
+              "ref": "a63.control.shadow"
+            }
+          }
         }
       }
     },
@@ -785,7 +797,10 @@
       },
       "slots": {
         "background": {
-          "ref": "a63.control.well.background"
+          "var": "--a63-action-secondary-background",
+          "fallback": {
+            "ref": "a63.control.well.background"
+          }
         },
         "border-color": {
           "keyword": "transparent"
@@ -794,27 +809,39 @@
           "ref": "a63.text.primary"
         },
         "state-hover-background": {
-          "mix": {
-            "space": "oklch",
-            "stops": [
-              {
-                "color": {
-                  "ref": "a63.control.well.background"
+          "var": "--a63-action-secondary-hover-background",
+          "fallback": {
+            "mix": {
+              "space": "oklch",
+              "stops": [
+                {
+                  "color": {
+                    "ref": "a63.control.well.background"
+                  },
+                  "weight": {
+                    "var": "--a63-mix-state-fade"
+                  }
                 },
-                "weight": {
-                  "var": "--a63-mix-state-fade"
+                {
+                  "color": {
+                    "keyword": "transparent"
+                  }
                 }
-              },
-              {
-                "color": {
-                  "keyword": "transparent"
-                }
-              }
-            ]
+              ]
+            }
           }
         },
         "state-hover-border-color": {
           "keyword": "transparent"
+        },
+        "shadow": {
+          "var": "--a63-action-secondary-shadow",
+          "fallback": {
+            "var": "--a63-action-control-shadow",
+            "fallback": {
+              "ref": "a63.control.shadow"
+            }
+          }
         }
       }
     },
@@ -849,10 +876,16 @@
           "ref": "a63.text.primary"
         },
         "shadow": {
-          "ref": "a63.surface.raised.shadow"
+          "var": "--a63-action-raised-shadow",
+          "fallback": {
+            "ref": "a63.surface.raised.shadow"
+          }
         },
         "shadow-active": {
-          "ref": "a63.surface.raised.shadow"
+          "var": "--a63-action-raised-shadow-active",
+          "fallback": {
+            "ref": "a63.surface.raised.shadow"
+          }
         },
         "state-hover-background": {
           "ref": "a63.surface.muted"
@@ -1046,7 +1079,10 @@
           "ref": "a63.control.shadow.active"
         },
         "border-width": {
-          "ref": "a63.control.border.width"
+          "var": "--a63-control-outline-border-width",
+          "fallback": {
+            "ref": "a63.control.border.width"
+          }
         },
         "text-shadow": {
           "ref": "a63.control.text.shadow"
@@ -1104,7 +1140,10 @@
           "ref": "a63.control.shadow.active"
         },
         "border-width": {
-          "ref": "a63.control.border.width"
+          "var": "--a63-control-outline-border-width",
+          "fallback": {
+            "ref": "a63.control.border.width"
+          }
         },
         "text-shadow": {
           "ref": "a63.control.text.shadow"
@@ -1220,10 +1259,34 @@
           "ref": "a63.control.shadow.active"
         },
         "border-width": {
-          "ref": "a63.control.border.width"
+          "var": "--a63-control-outline-border-width",
+          "fallback": {
+            "ref": "a63.control.border.width"
+          }
         },
         "text-shadow": {
           "ref": "a63.control.text.shadow"
+        }
+      }
+    },
+    {
+      "description": "A theme may give a ghost button an edge under the pointer, as a flat toolbar button has.",
+      "when": {
+        "variant": "ghost",
+        "state": "hover"
+      },
+      "slots": {
+        "shadow": {
+          "var": "--a63-control-ghost-hover-shadow",
+          "fallback": {
+            "shadow": {
+              "x": 0,
+              "y": 0,
+              "color": {
+                "hex": "#0000"
+              }
+            }
+          }
         }
       }
     },
@@ -2174,7 +2237,10 @@
       },
       "slots": {
         "radius": {
-          "ref": "radius.pill"
+          "var": "--a63-action-control-round-radius",
+          "fallback": {
+            "ref": "radius.pill"
+          }
         }
       }
     },
@@ -2185,7 +2251,10 @@
       },
       "slots": {
         "radius": {
-          "ref": "radius.pill"
+          "var": "--a63-action-control-round-radius",
+          "fallback": {
+            "ref": "radius.pill"
+          }
         }
       }
     },

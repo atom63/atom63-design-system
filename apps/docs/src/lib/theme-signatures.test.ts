@@ -21,6 +21,6 @@ describe('theme signatures', () => {
   it('spells them out for the Markdown twin', () => {
     const markdown = themeSignaturesMarkdown()
     expect(markdown).toContain('### Aqua (`aqua`)')
-    expect(markdown).toMatch(/- \*\*Edges\*\* \(signature\): A 2px outset bevel/)
+    expect(markdown).toMatch(/- \*\*Edges\*\* \(signature\): Every edge is a bevel/)
   })
 })

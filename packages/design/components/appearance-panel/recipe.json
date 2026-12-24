@@ -416,7 +416,7 @@
       "when": {},
       "slots": {
         "background": {
-          "var": "--a63-action-primary"
+          "var": "--a63-brand-fill"
         },
         "border-width": {
           "var": "--a63-action-sample-border-width",
@@ -425,7 +425,7 @@
           }
         },
         "foreground": {
-          "var": "--a63-action-primary-foreground"
+          "var": "--a63-brand-fill-foreground"
         },
         "text-shadow": {
           "var": "--a63-control-text-shadow"
@@ -466,7 +466,7 @@
           }
         },
         "state-hover-background": {
-          "var": "--a63-action-primary-hover"
+          "var": "--a63-brand-fill-hover"
         }
       }
     }

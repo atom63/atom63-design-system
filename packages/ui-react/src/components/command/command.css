@@ -222,20 +222,20 @@
   inset-block: var(--a63-space-1);
   inset-inline: var(--a63-space-2);
   border-radius: var(--a63-control-radius);
-  background-color: color-mix(
-    in oklab,
-    var(--a63-surface-control-hover) var(--a63-mix-state-hover),
-    transparent
+  background-color: var(
+    --a63-command-field-background,
+    color-mix(in oklab, var(--a63-surface-control-hover) var(--a63-mix-state-hover), transparent)
   );
+  box-shadow: var(--a63-command-field-shadow, none);
 }
 
-/* Focus in the field: the fill deepens to the state-active weight of the control hover fill. */
+/* Focus in the field: the fill deepens to the state-active weight of the control hover fill; a theme that keeps one fill can change the line instead. */
 .a63-Command-input-wrapper:where(:has(> .a63-Command-input:focus-visible)):focus-within::before {
-  background-color: color-mix(
-    in oklab,
-    var(--a63-surface-control-hover) var(--a63-mix-state-active),
-    transparent
+  background-color: var(
+    --a63-command-field-background,
+    color-mix(in oklab, var(--a63-surface-control-hover) var(--a63-mix-state-active), transparent)
   );
+  box-shadow: var(--a63-command-field-focus-shadow, var(--a63-command-field-shadow, none));
 }
 
 /* The search icon, in secondary text. */
@@ -274,10 +274,9 @@
   margin-block-end: var(--a63-space-2);
   border-width: var(--a63-surface-border-width);
   border-style: var(--a63-surface-border-style);
-  border-color: color-mix(
-    in oklch,
-    var(--a63-border-subtle) var(--a63-mix-edge-faint),
-    transparent
+  border-color: var(
+    --a63-command-panel-border,
+    color-mix(in oklch, var(--a63-border-subtle) var(--a63-mix-edge-faint), transparent)
   );
   border-radius: var(--a63-surface-radius, calc(var(--radius-2xl) - 0.5rem));
   background-color: var(--command-panel-background);
@@ -344,6 +343,7 @@
   height: 1px;
   margin: var(--a63-space-2);
   background-color: var(--a63-menu-separator, var(--a63-border-subtle));
+  box-shadow: var(--a63-menu-separator-shadow, none);
 }
 
 /* A row’s shortcut: the menu shortcut colour, the control face at the xs size, medium weight, tracked out 0.1em. */

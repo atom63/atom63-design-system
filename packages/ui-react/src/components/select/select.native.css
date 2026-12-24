@@ -46,8 +46,8 @@
   content: '';
   position: absolute;
   z-index: -1;
-  inset-block: 0;
-  inset-inline-end: 0;
+  inset-block: var(--a63-select-cap-inset, 0px);
+  inset-inline-end: var(--a63-select-cap-inset, 0px);
   width: calc(var(--select-padding-inline) * 2 + var(--select-icon-size));
   border-start-end-radius: calc(var(--select-radius) - var(--a63-control-border-width));
   border-end-end-radius: calc(var(--select-radius) - var(--a63-control-border-width));

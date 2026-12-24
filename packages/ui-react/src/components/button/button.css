@@ -442,7 +442,7 @@
   --button-shadow: var(--a63-control-shadow-flat);
   --button-shadow-active: var(--button-shadow);
   --button-tint-drop: 0 0 #0000;
-  --button-text-shadow: none;
+  --button-text-shadow: var(--a63-action-disabled-text-shadow, none);
   background-color: color-mix(
     in oklab,
     var(--a63-action-disabled-background) var(--a63-action-disabled-swap),
@@ -496,18 +496,25 @@
   );
   --button-state-hover-border-color: var(--button-state-hover-background);
   --button-tint: var(--a63-action-primary);
+  --button-shadow: var(
+    --a63-action-primary-shadow,
+    var(--a63-action-control-shadow, var(--a63-control-shadow))
+  );
 }
 
 .a63-Button[data-variant='secondary'] {
-  --button-background: var(--a63-control-well-background);
+  --button-background: var(--a63-action-secondary-background, var(--a63-control-well-background));
   --button-border-color: transparent;
   --button-foreground: var(--a63-text-primary);
-  --button-state-hover-background: color-mix(
-    in oklch,
-    var(--a63-control-well-background) var(--a63-mix-state-fade),
-    transparent
+  --button-state-hover-background: var(
+    --a63-action-secondary-hover-background,
+    color-mix(in oklch, var(--a63-control-well-background) var(--a63-mix-state-fade), transparent)
   );
   --button-state-hover-border-color: transparent;
+  --button-shadow: var(
+    --a63-action-secondary-shadow,
+    var(--a63-action-control-shadow, var(--a63-control-shadow))
+  );
 }
 
 /* Raised: a light button lifted off its ground. The panel fill, primary text and a soft shadow, no border. With shape="round" at an icon size it is the floating button over a map or a light photo; over dark media use overlay. The fill stays opaque on hover so the map does not show through. */
@@ -518,8 +525,8 @@
   --button-background: var(--a63-surface-panel);
   --button-border-color: transparent;
   --button-foreground: var(--a63-text-primary);
-  --button-shadow: var(--a63-surface-raised-shadow);
-  --button-shadow-active: var(--a63-surface-raised-shadow);
+  --button-shadow: var(--a63-action-raised-shadow, var(--a63-surface-raised-shadow));
+  --button-shadow-active: var(--a63-action-raised-shadow-active, var(--a63-surface-raised-shadow));
   --button-state-hover-background: var(--a63-surface-muted);
   --button-state-hover-border-color: transparent;
 }
@@ -577,7 +584,7 @@
   );
   --button-tint-drop: 0 0 #0000;
   --button-shadow-active: var(--a63-control-shadow-active);
-  --button-border-width: var(--a63-control-border-width);
+  --button-border-width: var(--a63-control-outline-border-width, var(--a63-control-border-width));
   --button-text-shadow: var(--a63-control-text-shadow);
 }
 
@@ -594,7 +601,7 @@
   --button-state-active-border-color: var(--a63-control-outline-hover-border);
   --button-tint-drop: 0 0 #0000;
   --button-shadow-active: var(--a63-control-shadow-active);
-  --button-border-width: var(--a63-control-border-width);
+  --button-border-width: var(--a63-control-outline-border-width, var(--a63-control-border-width));
   --button-text-shadow: var(--a63-control-text-shadow);
 }
 
@@ -628,8 +635,13 @@
   --button-state-hover-border-color: transparent;
   --button-tint-drop: 0 0 #0000;
   --button-shadow-active: var(--a63-control-shadow-active);
-  --button-border-width: var(--a63-control-border-width);
+  --button-border-width: var(--a63-control-outline-border-width, var(--a63-control-border-width));
   --button-text-shadow: var(--a63-control-text-shadow);
+}
+
+/* A theme may give a ghost button an edge under the pointer, as a flat toolbar button has. */
+.a63-Button[data-variant='ghost']:where(:not(:disabled, [data-disabled])):hover {
+  --button-shadow: var(--a63-control-ghost-hover-shadow, 0 0 #0000);
 }
 
 /* Muted tone: a quiet secondary action (toolbar, row and card-header actions). The glyph and label rest in the secondary text colour and go to full contrast under the pointer, on keyboard focus, while pressed and while its menu is open. Only ghost reads the tone. */
@@ -868,12 +880,12 @@
 
 /* Round: a pill radius (--radius-pill), so icon sizes become circles and labelled sizes pills. It follows the sizes, because the small ones set a radius of their own. The dashed variant is always round. */
 .a63-Button[data-shape='round'] {
-  --button-radius: var(--radius-pill);
+  --button-radius: var(--a63-action-control-round-radius, var(--radius-pill));
 }
 
 /* Dashed is a pill at every size, so its radius follows the sizes too. */
 .a63-Button[data-variant='dashed'] {
-  --button-radius: var(--radius-pill);
+  --button-radius: var(--a63-action-control-round-radius, var(--radius-pill));
 }
 
 /* edge="start": the button is pulled out by its own outdent at the start edge (its inline padding, or for an icon size the space around the icon), so its ink, not its box, meets the container's inset. Its box shows only on hover, as a ghost button's does; edges are for ghost and link buttons at a container's edge. */

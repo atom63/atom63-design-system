@@ -122,7 +122,8 @@
 .a63-Empty {
   gap: var(--a63-space-4);
   padding: var(--a63-space-6);
-  border: var(--a63-surface-border-width) dashed var(--a63-border-subtle);
+  border: var(--a63-empty-border-width, var(--a63-surface-border-width)) dashed
+    var(--a63-border-subtle);
   border-radius: var(--a63-surface-radius, var(--radius-xl));
   background-color: color-mix(
     in oklab,

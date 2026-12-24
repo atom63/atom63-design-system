@@ -87,7 +87,8 @@
   background-clip: padding-box, padding-box;
   background-blend-mode: normal, var(--a63-overlay-texture-blend);
   backdrop-filter: var(--a63-overlay-backdrop);
-  box-shadow: var(--a63-overlay-inner-shadow, none), var(--a63-overlay-shadow);
+  box-shadow:
+    var(--a63-overlay-inner-shadow, none), var(--a63-tooltip-shadow, var(--a63-overlay-shadow));
   color: var(--a63-tooltip-label, var(--a63-text-primary));
   font-family: var(--a63-control-font-family);
   font-size: var(--a63-control-font-size-sm);

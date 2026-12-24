@@ -29,6 +29,7 @@
     --a63-action-control-hover-background: initial;
     --a63-action-control-label: initial;
     --a63-action-control-radius: initial;
+    --a63-action-control-round-radius: initial;
     --a63-action-control-shadow: initial;
     --a63-action-control-shadow-active: initial;
     --a63-action-control-shadow-tint: initial;
@@ -51,8 +52,25 @@
     --a63-action-destructive-label: initial;
     --a63-action-disabled-background: var(--a63-surface-muted);
     --a63-action-disabled-border: var(--a63-border-subtle);
+    --a63-action-disabled-foreground: var(
+        --a63-if-light,
+        color-mix(
+          in oklab,
+          var(--surface-light-9) calc(100% - var(--a63-surface-tint) * 0.3),
+          var(--a63-brand-800) calc(var(--a63-surface-tint) * 0.3)
+        )
+      )
+      var(
+        --a63-if-dark,
+        color-mix(
+          in oklab,
+          var(--surface-dark-9) calc(100% - var(--a63-surface-tint) * 0.3),
+          var(--a63-brand-100) calc(var(--a63-surface-tint) * 0.3)
+        )
+      );
     --a63-action-disabled-solid-opacity: 1;
     --a63-action-disabled-swap: 100%;
+    --a63-action-disabled-text-shadow: initial;
     --a63-action-neutral: var(--a63-if-light, var(--surface-light-12))
       var(--a63-if-dark, var(--surface-dark-12));
     --a63-action-neutral-foreground: var(--a63-if-light, var(--surface-light-2))
@@ -60,19 +78,46 @@
     --a63-action-primary-background: initial;
     --a63-action-primary-hover-background: initial;
     --a63-action-primary-label: initial;
+    --a63-action-primary-shadow: initial;
+    --a63-action-raised-shadow: initial;
+    --a63-action-raised-shadow-active: initial;
     --a63-action-sample-border-width: initial;
     --a63-action-sample-highlight: initial;
     --a63-action-sample-shadow: initial;
+    --a63-action-secondary-background: initial;
+    --a63-action-secondary-hover-background: initial;
+    --a63-action-secondary-shadow: initial;
     --a63-alert-background: var(--a63-if-light, transparent)
       var(--a63-if-dark, color-mix(in oklab, var(--a63-surface-control) 32%, transparent));
+    --a63-badge-amber-foreground: var(--a63-category-amber-subtle-foreground);
     --a63-badge-background: initial;
+    --a63-badge-blue-foreground: var(--a63-category-blue-subtle-foreground);
+    --a63-badge-cyan-foreground: var(--a63-category-cyan-subtle-foreground);
     --a63-badge-destructive-background: initial;
     --a63-badge-destructive-label: initial;
+    --a63-badge-emerald-foreground: var(--a63-category-emerald-subtle-foreground);
     --a63-badge-error-foreground: var(--a63-action-danger-subtle-foreground);
+    --a63-badge-fuchsia-foreground: var(--a63-category-fuchsia-subtle-foreground);
+    --a63-badge-green-foreground: var(--a63-category-green-subtle-foreground);
+    --a63-badge-indigo-foreground: var(--a63-category-indigo-subtle-foreground);
+    --a63-badge-info-foreground: var(--a63-status-info-subtle-foreground);
     --a63-badge-label: initial;
+    --a63-badge-lime-foreground: var(--a63-category-lime-subtle-foreground);
+    --a63-badge-neutral-foreground: var(--a63-category-neutral-subtle-foreground);
+    --a63-badge-orange-foreground: var(--a63-category-orange-subtle-foreground);
+    --a63-badge-pink-foreground: var(--a63-category-pink-subtle-foreground);
     --a63-badge-primary-background: initial;
     --a63-badge-primary-label: initial;
+    --a63-badge-purple-foreground: var(--a63-category-purple-subtle-foreground);
+    --a63-badge-red-foreground: var(--a63-category-red-subtle-foreground);
+    --a63-badge-rose-foreground: var(--a63-category-rose-subtle-foreground);
     --a63-badge-shadow: initial;
+    --a63-badge-sky-foreground: var(--a63-category-sky-subtle-foreground);
+    --a63-badge-success-foreground: var(--a63-status-success-subtle-foreground);
+    --a63-badge-teal-foreground: var(--a63-category-teal-subtle-foreground);
+    --a63-badge-violet-foreground: var(--a63-category-violet-subtle-foreground);
+    --a63-badge-warning-foreground: var(--a63-status-warning-subtle-foreground);
+    --a63-badge-yellow-foreground: var(--a63-category-yellow-subtle-foreground);
     --a63-border-control: var(
         --a63-if-light,
         color-mix(
@@ -131,9 +176,136 @@
           var(--a63-brand-600) var(--a63-surface-tint)
         )
       );
+    --a63-category-amber-subtle-foreground: var(--a63-if-light, var(--color-warning-800))
+      var(--a63-if-dark, var(--color-warning-400));
+    --a63-category-blue-subtle-foreground: var(
+        --a63-if-light,
+        oklch(0.488 0.243 264.376) /* --color-blue-700 */
+      )
+      var(--a63-if-dark, oklch(0.707 0.165 254.624) /* --color-blue-400 */);
+    --a63-category-cyan-subtle-foreground: var(
+        --a63-if-light,
+        oklch(0.45 0.085 224.283) /* --color-cyan-800 */
+      )
+      var(--a63-if-dark, oklch(0.789 0.154 211.53) /* --color-cyan-400 */);
+    --a63-category-emerald-subtle-foreground: var(
+        --a63-if-light,
+        oklch(0.432 0.095 166.913) /* --color-emerald-800 */
+      )
+      var(--a63-if-dark, oklch(0.765 0.177 163.223) /* --color-emerald-400 */);
+    --a63-category-fuchsia-subtle-foreground: var(
+        --a63-if-light,
+        oklch(0.518 0.253 323.949) /* --color-fuchsia-700 */
+      )
+      var(--a63-if-dark, oklch(0.74 0.238 322.16) /* --color-fuchsia-400 */);
+    --a63-category-gray-subtle-foreground: var(
+        --a63-if-light,
+        oklch(0.373 0.034 259.733) /* --color-gray-700 */
+      )
+      var(--a63-if-dark, oklch(0.707 0.022 261.325) /* --color-gray-400 */);
+    --a63-category-green-subtle-foreground: var(
+        --a63-if-light,
+        oklch(0.448 0.119 151.328) /* --color-green-800 */
+      )
+      var(--a63-if-dark, oklch(0.792 0.209 151.711) /* --color-green-400 */);
+    --a63-category-indigo-subtle-foreground: var(
+        --a63-if-light,
+        oklch(0.457 0.24 277.023) /* --color-indigo-700 */
+      )
+      var(--a63-if-dark, oklch(0.673 0.182 276.935) /* --color-indigo-400 */);
+    --a63-category-lime-subtle-foreground: var(
+        --a63-if-light,
+        oklch(0.453 0.124 130.933) /* --color-lime-800 */
+      )
+      var(--a63-if-dark, oklch(0.841 0.238 128.85) /* --color-lime-400 */);
+    --a63-category-neutral-subtle-foreground: var(
+        --a63-if-light,
+        oklch(0.371 0 0) /* --color-neutral-700 */
+      )
+      var(--a63-if-dark, oklch(0.708 0 0) /* --color-neutral-400 */);
+    --a63-category-orange-subtle-foreground: var(
+        --a63-if-light,
+        oklch(0.47 0.157 37.304) /* --color-orange-800 */
+      )
+      var(--a63-if-dark, oklch(0.75 0.183 55.934) /* --color-orange-400 */);
+    --a63-category-pink-subtle-foreground: var(
+        --a63-if-light,
+        oklch(0.459 0.187 3.815) /* --color-pink-800 */
+      )
+      var(--a63-if-dark, oklch(0.718 0.202 349.761) /* --color-pink-400 */);
+    --a63-category-purple-subtle-foreground: var(
+        --a63-if-light,
+        oklch(0.496 0.265 301.924) /* --color-purple-700 */
+      )
+      var(--a63-if-dark, oklch(0.714 0.203 305.504) /* --color-purple-400 */);
+    --a63-category-red-subtle-foreground: var(
+        --a63-if-light,
+        oklch(0.505 0.213 27.518) /* --color-red-700 */
+      )
+      var(--a63-if-dark, oklch(0.704 0.191 22.216) /* --color-red-400 */);
+    --a63-category-rose-subtle-foreground: var(
+        --a63-if-light,
+        oklch(0.455 0.188 13.697) /* --color-rose-800 */
+      )
+      var(--a63-if-dark, oklch(0.712 0.194 13.428) /* --color-rose-400 */);
+    --a63-category-sky-subtle-foreground: var(
+        --a63-if-light,
+        oklch(0.5 0.134 242.749) /* --color-sky-700 */
+      )
+      var(--a63-if-dark, oklch(0.746 0.16 232.661) /* --color-sky-400 */);
+    --a63-category-slate-subtle-foreground: var(
+        --a63-if-light,
+        oklch(0.372 0.044 257.287) /* --color-slate-700 */
+      )
+      var(--a63-if-dark, oklch(0.704 0.04 256.788) /* --color-slate-400 */);
+    --a63-category-stone-subtle-foreground: var(
+        --a63-if-light,
+        oklch(0.374 0.01 67.558) /* --color-stone-700 */
+      )
+      var(--a63-if-dark, oklch(0.709 0.01 56.259) /* --color-stone-400 */);
+    --a63-category-teal-subtle-foreground: var(
+        --a63-if-light,
+        oklch(0.437 0.078 188.216) /* --color-teal-800 */
+      )
+      var(--a63-if-dark, oklch(0.777 0.152 181.912) /* --color-teal-400 */);
+    --a63-category-violet-subtle-foreground: var(
+        --a63-if-light,
+        oklch(0.491 0.27 292.581) /* --color-violet-700 */
+      )
+      var(--a63-if-dark, oklch(0.702 0.183 293.541) /* --color-violet-400 */);
+    --a63-category-yellow-subtle-foreground: var(
+        --a63-if-light,
+        oklch(0.476 0.114 61.907) /* --color-yellow-800 */
+      )
+      var(--a63-if-dark, oklch(0.852 0.199 91.936) /* --color-yellow-400 */);
+    --a63-category-zinc-subtle-foreground: var(
+        --a63-if-light,
+        oklch(0.37 0.013 285.805) /* --color-zinc-700 */
+      )
+      var(--a63-if-dark, oklch(0.705 0.015 286.067) /* --color-zinc-400 */);
+    --a63-chart-1: var(--a63-if-light, var(--a63-action-primary))
+      var(--a63-if-dark, var(--a63-brand-400));
+    --a63-chart-2: var(--a63-if-light, oklch(from var(--a63-chart-1) 0.6 0.15 calc(h + 144)))
+      var(--a63-if-dark, oklch(from var(--a63-chart-1) 0.76 0.14 calc(h + 144)));
+    --a63-chart-3: var(--a63-if-light, oklch(from var(--a63-chart-1) 0.54 0.13 calc(h + 288)))
+      var(--a63-if-dark, oklch(from var(--a63-chart-1) 0.7 0.13 calc(h + 288)));
+    --a63-chart-4: var(--a63-if-light, oklch(from var(--a63-chart-1) 0.58 0.14 calc(h + 216)))
+      var(--a63-if-dark, oklch(from var(--a63-chart-1) 0.82 0.13 calc(h + 216)));
+    --a63-chart-5: var(--a63-if-light, oklch(from var(--a63-chart-1) 0.5 0.16 calc(h + 72)))
+      var(--a63-if-dark, oklch(from var(--a63-chart-1) 0.68 0.15 calc(h + 72)));
     --a63-choice-border-width: var(--a63-control-border-width);
     --a63-choice-box-shadow: none;
     --a63-choice-box-shadow-checked: none;
+    --a63-choice-card-checked-background: var(
+        --a63-if-light,
+        color-mix(in oklch, var(--a63-action-primary) 5%, transparent)
+      )
+      var(--a63-if-dark, color-mix(in oklch, var(--a63-action-primary) 10%, transparent));
+    --a63-choice-card-checked-border: var(
+        --a63-if-light,
+        color-mix(in oklch, var(--a63-action-primary) 30%, transparent)
+      )
+      var(--a63-if-dark, color-mix(in oklch, var(--a63-action-primary) 20%, transparent));
     --a63-choice-dot-size: initial;
     --a63-choice-focus-ring-width: var(--a63-control-focus-ring-width);
     --a63-choice-indicator-gloss: none;
@@ -144,6 +316,11 @@
     --a63-choice-on-border: initial;
     --a63-choice-on-label: initial;
     --a63-choice-on-shadow: initial;
+    --a63-choice-thumb: var(--a63-selection-thumb);
+    --a63-command-field-background: initial;
+    --a63-command-field-focus-shadow: initial;
+    --a63-command-field-shadow: initial;
+    --a63-command-panel-border: initial;
     --a63-control-border-width: 1px;
     --a63-control-focus-ring-color: var(--a63-focus-ring);
     --a63-control-focus-ring-width: 3px;
@@ -152,12 +329,14 @@
       --a63-font-choice,
       var(--a63-control-font-face, var(--a63-font-app))
     );
+    --a63-control-ghost-hover-shadow: initial;
     --a63-control-gloss: none;
     --a63-control-outline-background: var(--a63-if-light, var(--a63-surface-panel))
       var(
         --a63-if-dark,
         oklch(from var(--a63-border-control) min(l, 0.38) c h / calc(alpha * 0.32))
       );
+    --a63-control-outline-border-width: initial;
     --a63-control-outline-hover-background: var(
         --a63-if-light,
         color-mix(in oklab, var(--a63-surface-control-hover) 75%, transparent)
@@ -188,20 +367,40 @@
       var(--a63-if-dark, var(--a63-surface-muted));
     --a63-dialog-action-animation: initial;
     --a63-dialog-action-pulse-background: initial;
+    --a63-dialog-caption-background: initial;
+    --a63-dialog-caption-font-weight: initial;
+    --a63-dialog-caption-gloss: initial;
+    --a63-dialog-caption-inset: initial;
+    --a63-dialog-caption-label: initial;
+    --a63-dialog-caption-line-height: initial;
+    --a63-dialog-caption-padding: initial;
+    --a63-dialog-caption-size: initial;
+    --a63-dialog-close-background: initial;
+    --a63-dialog-close-hover-background: initial;
+    --a63-dialog-close-inset: initial;
+    --a63-dialog-close-label: initial;
+    --a63-dialog-close-shadow: initial;
+    --a63-dialog-close-shadow-active: initial;
+    --a63-dialog-close-size: initial;
+    --a63-dialog-footer-background: initial;
     --a63-elevation-1: var(--a63-surface-shadow);
     --a63-elevation-2: var(--a63-surface-raised-shadow);
     --a63-elevation-3: var(--a63-overlay-shadow);
     --a63-elevation-4: var(--a63-overlay-drag-shadow);
+    --a63-empty-border-width: initial;
     --a63-field-background: initial;
     --a63-field-border: initial;
+    --a63-field-border-width: initial;
     --a63-field-disabled-background: initial;
     --a63-field-invalid-shadow: initial;
     --a63-field-radius: initial;
     --a63-field-shadow: inset 0 1px 2px color-mix(in oklch, black 6%, transparent);
+    --a63-field-slot-invalid-shadow: initial;
     --a63-focus-ring: var(--a63-if-light, var(--a63-brand-600))
       var(--a63-if-dark, var(--a63-brand-400));
     --a63-font-display: var(--a63-font-app);
     --a63-font-face: initial;
+    --a63-frame-border-width: initial;
     --a63-frame-panel-shadow: initial;
     --a63-gradient-brand-fade: linear-gradient(
       to bottom,
@@ -224,9 +423,8 @@
     --a63-menu-selected-indicator: initial;
     --a63-menu-separator: initial;
     --a63-menu-separator-height: initial;
-    --a63-message-incoming-foreground: initial;
+    --a63-menu-separator-shadow: initial;
     --a63-overlay-backdrop: var(--a63-panel-backdrop);
-    --a63-overlay-border-style: solid;
     --a63-overlay-border-width: 1px;
     --a63-overlay-control-background: initial;
     --a63-overlay-control-border: initial;
@@ -278,6 +476,7 @@
     --a63-segment-card-track-border: initial;
     --a63-segment-card-track-gloss: initial;
     --a63-segment-card-track-shadow: initial;
+    --a63-segment-cell-shadow: initial;
     --a63-segment-disabled-opacity: initial;
     --a63-segment-foreground: initial;
     --a63-segment-gloss: initial;
@@ -291,6 +490,7 @@
     --a63-segment-pill-primary-background: initial;
     --a63-segment-pill-primary-border: initial;
     --a63-segment-pill-primary-label: initial;
+    --a63-segment-pill-radius: initial;
     --a63-segment-pill-selected-background: initial;
     --a63-segment-pill-selected-border: initial;
     --a63-segment-pill-selected-label: initial;
@@ -301,6 +501,7 @@
     --a63-segment-primary-gloss: initial;
     --a63-segment-primary-plate-shadow: initial;
     --a63-segment-primary-shadow: initial;
+    --a63-segment-seam: initial;
     --a63-segment-selected-background: initial;
     --a63-segment-selected-foreground: initial;
     --a63-segment-selected-gloss: initial;
@@ -314,24 +515,36 @@
     --a63-select-border: initial;
     --a63-select-cap-background: initial;
     --a63-select-cap-gloss: initial;
+    --a63-select-cap-inset: initial;
     --a63-select-cap-label: initial;
     --a63-select-cap-shadow: initial;
     --a63-select-gloss: initial;
     --a63-select-radius: initial;
     --a63-select-shadow: initial;
+    --a63-selected-accent-background: color-mix(
+      in oklch,
+      var(--a63-action-primary) 12%,
+      transparent
+    );
+    --a63-selected-accent-foreground: var(--a63-text-accent);
     --a63-selected-background: var(--a63-surface-muted);
     --a63-selected-foreground: var(--a63-text-primary);
     --a63-selection-border: initial;
+    --a63-selection-thumb: white;
     --a63-selection-track-border: initial;
     --a63-selection-track-off: initial;
+    --a63-separator-shadow: initial;
     --a63-skeleton-base: var(--a63-surface-muted);
     --a63-slider-fill-background: initial;
     --a63-slider-fill-gloss: initial;
     --a63-slider-neutral-fill-background: initial;
     --a63-slider-thumb-background: initial;
     --a63-slider-thumb-border: initial;
+    --a63-slider-thumb-border-width: initial;
     --a63-slider-thumb-gloss: initial;
+    --a63-slider-thumb-length: initial;
     --a63-slider-thumb-shadow: initial;
+    --a63-slider-thumb-thickness: initial;
     --a63-slider-track-background: initial;
     --a63-slider-track-shadow: initial;
     --a63-status-danger: var(--a63-if-light, var(--color-danger-600))
@@ -342,8 +555,47 @@
     --a63-status-danger-subtle: color-mix(in oklab, var(--a63-status-danger) 14%, transparent);
     --a63-status-danger-subtle-foreground: var(--a63-if-light, var(--color-danger-700))
       var(--a63-if-dark, var(--color-danger-400));
+    --a63-status-info: var(--a63-if-light, var(--color-info-600))
+      var(--a63-if-dark, var(--color-info-500));
+    --a63-status-info-foreground: oklch(
+      from var(--a63-status-info) clamp(0.15, (0.57 - l) * 1000, 0.985) calc(c * 0.06) h
+    );
+    --a63-status-info-subtle: color-mix(in oklab, var(--a63-status-info) 14%, transparent);
+    --a63-status-info-subtle-foreground: var(--a63-if-light, var(--color-info-700))
+      var(--a63-if-dark, var(--color-info-400));
+    --a63-status-success: var(
+        --a63-if-light,
+        color-mix(
+          in oklab,
+          var(--color-success-600)
+            calc(100% - clamp(0%, round(up, var(--a63-surface-tint) - 60%, 100%), 100%)),
+          var(--color-success-700) clamp(0%, round(up, var(--a63-surface-tint) - 60%, 100%), 100%)
+        )
+      )
+      var(--a63-if-dark, var(--color-success-500));
+    --a63-status-success-foreground: oklch(
+      from var(--a63-status-success) clamp(0.15, (0.57 - l) * 1000, 0.985) calc(c * 0.06) h
+    );
+    --a63-status-success-subtle: color-mix(in oklab, var(--a63-status-success) 14%, transparent);
+    --a63-status-success-subtle-foreground: var(--a63-if-light, var(--color-success-700))
+      var(--a63-if-dark, var(--color-success-400));
+    --a63-status-warning: var(
+        --a63-if-light,
+        color-mix(
+          in oklab,
+          var(--color-warning-600) calc(100% - var(--a63-surface-tint) * 0.3),
+          var(--color-warning-700) calc(var(--a63-surface-tint) * 0.3)
+        )
+      )
+      var(--a63-if-dark, var(--color-warning-500));
+    --a63-status-warning-foreground: oklch(
+      from var(--a63-status-warning) clamp(0.15, (0.57 - l) * 1000, 0.985) calc(c * 0.06) h
+    );
+    --a63-status-warning-subtle: color-mix(in oklab, var(--a63-status-warning) 14%, transparent);
+    --a63-status-warning-subtle-foreground: var(--a63-if-light, var(--color-warning-800))
+      var(--a63-if-dark, var(--color-warning-400));
+    --a63-steps-track: initial;
     --a63-surface-backdrop: var(--a63-panel-backdrop);
-    --a63-surface-border-style: solid;
     --a63-surface-border-width: 1px;
     --a63-surface-control: var(
         --a63-if-light,
@@ -484,6 +736,7 @@
       );
     --a63-surface-texture-blend: normal;
     --a63-surface-texture-image: none;
+    --a63-switch-border-width: initial;
     --a63-switch-off-background: initial;
     --a63-switch-off-border: initial;
     --a63-switch-off-gloss: initial;
@@ -491,8 +744,12 @@
     --a63-switch-on-border: initial;
     --a63-switch-on-gloss: initial;
     --a63-switch-on-shadow: initial;
+    --a63-switch-on-thumb-background: initial;
     --a63-switch-thumb-border: initial;
+    --a63-switch-thumb-border-width: initial;
+    --a63-switch-thumb-gap: initial;
     --a63-switch-thumb-gloss: initial;
+    --a63-switch-thumb-shadow: initial;
     --a63-tabs-attached-border: initial;
     --a63-tabs-attached-seam-border: initial;
     --a63-tabs-attached-seam-width: initial;
@@ -507,8 +764,12 @@
     --a63-tabs-track-background: initial;
     --a63-tabs-track-gloss: initial;
     --a63-tabs-track-shadow: initial;
+    --a63-text-accent: var(--a63-if-light, var(--a63-brand-text))
+      var(--a63-if-dark, var(--a63-brand-400));
     --a63-text-danger: var(--a63-if-light, var(--color-danger-600))
       var(--a63-if-dark, var(--color-danger-400));
+    --a63-text-info: var(--a63-if-light, var(--color-info-700))
+      var(--a63-if-dark, var(--color-info-400));
     --a63-text-primary: var(--a63-if-light, var(--surface-light-12))
       var(--a63-if-dark, var(--surface-dark-12));
     --a63-text-secondary: var(
@@ -528,6 +789,8 @@
           var(--a63-brand-100) calc(var(--a63-surface-tint) * 0.3)
         )
       );
+    --a63-text-success: var(--a63-if-light, var(--color-success-700))
+      var(--a63-if-dark, var(--color-success-400));
     --a63-text-tertiary: var(
         --a63-if-light,
         color-mix(
@@ -546,6 +809,11 @@
           var(--a63-brand-100) calc(var(--a63-surface-tint) * 0.3)
         )
       );
+    --a63-text-warning: var(--a63-if-light, var(--color-warning-800))
+      var(--a63-if-dark, var(--color-warning-400));
+    --a63-toast-action-background: initial;
+    --a63-toast-action-label: initial;
+    --a63-toast-action-shadow: initial;
     --a63-toggle-border-width: var(--a63-segment-border-width);
     --a63-toggle-on-background: var(--a63-action-neutral);
     --a63-toggle-on-foreground: var(--a63-action-neutral-foreground);
@@ -555,6 +823,7 @@
     --a63-toggle-shadow: none;
     --a63-tooltip-background: initial;
     --a63-tooltip-label: initial;
+    --a63-tooltip-shadow: initial;
     --a63-tooltip-texture-image: initial;
     --a63-track-knob-radius: var(--radius-pill);
     --a63-track-rail-radius: var(--radius-pill);
@@ -576,7 +845,6 @@
     --a63-widget-background-color: color-mix(in oklab, var(--a63-surface-overlay) 82%, transparent);
     --a63-widget-background-image: var(--a63-overlay-gloss), var(--a63-overlay-texture-image);
     --a63-widget-border-color: var(--a63-border-subtle);
-    --a63-widget-border-style: var(--a63-overlay-border-style);
     --a63-widget-foreground: var(--a63-text-primary);
     --a63-widget-radius: var(--a63-overlay-radius, var(--radius-xl));
     --a63-widget-rim-backdrop: none;
@@ -586,10 +854,21 @@
     --a63-widget-rim-width: 4px;
     --a63-widget-shadow: none;
     --aqua-overlay-drop: initial;
-    --retro-bevel-drop: initial;
-    --retro-bevel-drop-lg: initial;
-    --retro-bevel-drop-md: initial;
-    --terminal-overlay-glow: initial;
+    --retro-bevel-dark: initial;
+    --retro-bevel-emboss: initial;
+    --retro-bevel-framed: initial;
+    --retro-bevel-light: initial;
+    --retro-bevel-outer-dark: initial;
+    --retro-bevel-outer-light: initial;
+    --retro-bevel-outer-shade: initial;
+    --retro-bevel-outer-soft: initial;
+    --retro-bevel-raised: initial;
+    --retro-bevel-shade: initial;
+    --retro-bevel-soft: initial;
+    --retro-bevel-sunken: initial;
+    --retro-bevel-thin: initial;
+    --retro-bevel-well: initial;
+    --retro-bevel-window: initial;
   }
 
   /* source: packages/design/tokens/theme-scope.resolver.json#/sets/color-scope */
@@ -645,12 +924,15 @@
     --a63-badge-yellow-foreground: var(--a63-category-yellow-subtle-foreground);
     --a63-choice-box-shadow: none;
     --a63-choice-box-shadow-checked: none;
+    --a63-choice-thumb: var(--a63-selection-thumb);
     --a63-control-focus-ring-color: var(--a63-focus-ring);
     --a63-control-shadow: 0 0 #0000;
     --a63-control-shadow-active: var(--a63-control-shadow);
     --a63-control-shadow-flat: var(--a63-control-shadow);
     --a63-control-text-shadow: none;
     --a63-control-well-background: var(--a63-surface-muted);
+    --a63-elevation-1: var(--a63-surface-shadow);
+    --a63-elevation-2: var(--a63-surface-raised-shadow);
     --a63-elevation-3: var(--a63-overlay-shadow);
     --a63-elevation-4: var(--a63-overlay-drag-shadow);
     --a63-field-shadow: inset 0 1px 2px color-mix(in oklch, black 6%, transparent);
@@ -676,6 +958,7 @@
     --a63-selected-accent-foreground: var(--a63-text-accent);
     --a63-selected-background: var(--a63-surface-muted);
     --a63-selected-foreground: var(--a63-text-primary);
+    --a63-selection-thumb: white;
     --a63-skeleton-base: var(--a63-surface-muted);
     --a63-status-danger-foreground: oklch(
       from var(--a63-status-danger) clamp(0.15, (0.57 - l) * 1000, 0.985) calc(c * 0.06) h
@@ -694,11 +977,16 @@
     );
     --a63-status-warning-subtle: color-mix(in oklab, var(--a63-status-warning) 14%, transparent);
     --a63-surface-backdrop: var(--a63-panel-backdrop);
+    --a63-surface-raised-shadow:
+      0 1px 3px color-mix(in oklch, black 8%, transparent),
+      0 4px 12px -2px color-mix(in oklch, black 10%, transparent);
+    --a63-surface-shadow:
+      0 1px 2px color-mix(in oklch, black 6%, transparent),
+      0 1px 1px color-mix(in oklch, black 4%, transparent);
     --a63-surface-texture-image: none;
     --a63-toggle-on-background: var(--a63-action-neutral);
     --a63-toggle-on-foreground: var(--a63-action-neutral-foreground);
     --a63-toggle-shadow: none;
-    --a63-track-shadow: inset 0 1px 1px color-mix(in oklch, black 6%, transparent);
     --a63-weather-background-color: transparent;
     --a63-weather-border-color: transparent;
     --a63-weather-divider-color: rgb(255 255 255 / 0.2);
@@ -710,6 +998,7 @@
     --a63-widget-background-image: var(--a63-overlay-gloss), var(--a63-overlay-texture-image);
     --a63-widget-border-color: var(--a63-border-subtle);
     --a63-widget-foreground: var(--a63-text-primary);
+    --a63-widget-rim-border-color: transparent;
     --a63-widget-rim-color: var(--a63-border-subtle);
     --a63-widget-rim-image: none;
     --a63-widget-shadow: none;

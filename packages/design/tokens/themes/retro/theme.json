@@ -1,16 +1,16 @@
 {
   "$schema": "../../../schema/theme.schema.json",
   "name": "Retro",
-  "summary": "Early-web bevel: thick beveled edges, hard offset shadows and square corners.",
-  "modeSplit": false,
+  "summary": "Windows 95 and 98: one grey face, two-line bevels, sunken fields and square corners.",
+  "modeSplit": true,
   "defining": ["edge", "depth"],
   "levers": {
-    "edge": "A 2px outset bevel on surfaces, overlays and widget rims, its signature edge, and 2px control borders (none on filled buttons).",
-    "depth": "Hard offset shadows under controls, fields and dragged windows.",
-    "paint": "Segmented controls on the panel fill with a muted selected segment, and weather on the brand colour.",
+    "edge": "Every edge is a bevel of one-pixel lines, light on the top and left. It is the one boundary, so controls and surfaces have no border.",
+    "depth": "Raised can be pressed, sunken can be filled in, windows are raised from the outside. Nothing casts a soft or offset shadow.",
+    "paint": "One grey face per mode for the page, panes and controls, white fields, black checks, solid brand menu rows and yellow tooltips.",
     "material": "No gloss anywhere: every fill is flat.",
-    "corner": "Boxy controls, at the small radius.",
+    "corner": "Follows the radius axis, pills and round buttons included: square at none.",
     "focus": "A 2px focus ring.",
-    "type": "Weather text carries a hard offset shadow."
+    "type": "Tahoma, disabled labels embossed, and weather text with a hard offset shadow."
   }
 }

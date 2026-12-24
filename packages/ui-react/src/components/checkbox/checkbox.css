@@ -27,7 +27,7 @@
   width: var(--checkbox-size);
   height: var(--checkbox-size);
   margin: max(0px, calc((var(--a63-control-min-size) - var(--checkbox-size)) / 2));
-  border: var(--a63-control-border-width) solid;
+  border: var(--a63-choice-border-width, var(--a63-control-border-width)) solid;
   cursor: pointer;
   outline: none;
   transition:

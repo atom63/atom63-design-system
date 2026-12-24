@@ -22,12 +22,15 @@
   align-items: center;
   width: calc(
     var(--switch-thumb) * (1 + var(--switch-thumb-aspect)) + 2px + 2 *
-      var(--a63-switch-thumb-inset, 0px)
+      var(--a63-switch-thumb-gap, var(--a63-switch-thumb-inset, 0px))
   );
-  height: calc(var(--switch-thumb) + 2px + 2 * var(--a63-switch-thumb-inset, 0px));
-  padding: var(--a63-switch-thumb-inset, 0px);
-  border: 1px solid;
-  border-radius: var(--radius-pill);
+  height: calc(
+    var(--switch-thumb) + 2 * var(--a63-switch-border-width, 1px) + 2 *
+      var(--a63-switch-thumb-gap, var(--a63-switch-thumb-inset, 0px))
+  );
+  padding: var(--a63-switch-thumb-gap, var(--a63-switch-thumb-inset, 0px));
+  border: var(--a63-switch-border-width, 1px) solid;
+  border-radius: var(--a63-track-rail-radius);
   cursor: pointer;
   outline: none;
   transition:
@@ -61,9 +64,9 @@
   place-items: center;
   height: 100%;
   aspect-ratio: var(--switch-thumb-aspect);
-  border-width: 1px;
+  border-width: var(--a63-switch-thumb-border-width, 1px);
   border-style: solid;
-  border-radius: var(--radius-pill);
+  border-radius: var(--a63-track-knob-radius);
   background: var(--switch-thumb-bg);
   color: var(--switch-thumb-fg);
   transform: translateX(calc(var(--switch-thumb-x) * var(--thumb-dir)))

@@ -16,10 +16,34 @@
   /* source: packages/design/tokens/brand-action.resolver.json#/sets/base */
   :root,
   [data-a63-brand] {
+    /* Subtle depth shadow under text on the primary (theme lever; Aqua sets a gel
+       tint). Default none so flat themes stay crisp. */
+    --a63-action-primary-text-shadow: none;
     /* Step 600, not 500: white text on every brand's 500 falls below WCAG AA's
        4.5:1 for normal text (the default blue is about 3.5:1); 600 reaches it. */
-    --a63-action-primary: var(--a63-brand-600);
-    --a63-action-primary-hover: var(--a63-brand-700);
+    --a63-brand-fill: var(--a63-brand-600);
+    --a63-brand-fill-hover: var(--a63-brand-700);
+    /* The label on the brand’s own fill, whatever primary a theme sets: the same light or
+       dark pick as the primary’s foreground. */
+    --a63-brand-fill-foreground: oklch(
+      from var(--a63-brand-fill) clamp(0.15, (0.57 - l) * 1000, 0.985) calc(c * 0.06) h
+    );
+    /* The brand as text on light surfaces (semantics.css --a63-text-accent). */
+    --a63-brand-text: var(--a63-brand-600);
+    /* The brand as a gradient for heroes and banners: ramp 500 to 700 at 135deg. Declared with the ramp so a nested brand gets its own. */
+    --a63-gradient-brand: linear-gradient(135deg, var(--a63-brand-500), var(--a63-brand-700));
+    /* A quiet brand gradient for illustration backgrounds and cards: ramp 50 to 100 at 135deg. */
+    --a63-gradient-brand-subtle: linear-gradient(135deg, var(--a63-brand-50), var(--a63-brand-100));
+  }
+
+  /* source: packages/design/tokens/brand-action.resolver.json#/sets/primary */
+  :root,
+  [data-a63-brand],
+  [data-a63-theme] {
+    /* Declared again on a theme scope, so a theme nested in one that sets its own
+       primary starts from the brand’s again. */
+    --a63-action-primary: var(--a63-brand-fill);
+    --a63-action-primary-hover: var(--a63-brand-fill-hover);
     /* Auto-contrast foreground: near-white on dark primaries, near-black on bright
        ones (light brand picks / wallpaper golds). oklch `l` is the proxy; the steep
        clamp is a light/dark STEP at l≈0.57, about where near-white and near-black
@@ -30,23 +54,14 @@
     --a63-action-primary-foreground: oklch(
       from var(--a63-action-primary) clamp(0.15, (0.57 - l) * 1000, 0.985) calc(c * 0.06) h
     );
-    /* Subtle depth shadow under text on the primary (theme lever; Aqua sets a gel
-       tint). Default none so flat themes stay crisp. */
-    --a63-action-primary-text-shadow: none;
-    /* The brand as text on light surfaces (semantics.css --a63-text-accent). */
-    --a63-brand-text: var(--a63-brand-600);
-    /* The brand as a gradient for heroes and banners: ramp 500 to 700 at 135deg. Declared with the ramp so a nested brand gets its own. */
-    --a63-gradient-brand: linear-gradient(135deg, var(--a63-brand-500), var(--a63-brand-700));
-    /* A quiet brand gradient for illustration backgrounds and cards: ramp 50 to 100 at 135deg. */
-    --a63-gradient-brand-subtle: linear-gradient(135deg, var(--a63-brand-50), var(--a63-brand-100));
   }
 
   /* source: packages/design/tokens/brand-action.resolver.json#/modifiers/brand/contexts/green */
   [data-a63-brand='green'] {
     /* Green is lighter than the other ramps: white on its 600 is about 4.2:1,
        so its primary action steps one shade further to reach AA. */
-    --a63-action-primary: var(--a63-brand-700);
-    --a63-action-primary-hover: var(--a63-brand-800);
+    --a63-brand-fill: var(--a63-brand-700);
+    --a63-brand-fill-hover: var(--a63-brand-800);
     --a63-brand-text: var(--a63-brand-700);
   }
 

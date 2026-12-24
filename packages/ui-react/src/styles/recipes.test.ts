@@ -54,7 +54,9 @@ describe('button.css radius', () => {
       button.className = 'a63-Button'
       Object.assign(button.dataset, { size, ...axis })
       const winner = radiusRules.filter(rule => button.matches(rule.selector)).at(-1)
-      expect(winner?.value, JSON.stringify(axis)).toBe('var(--radius-pill)')
+      expect(winner?.value, JSON.stringify(axis)).toBe(
+        'var(--a63-action-control-round-radius, var(--radius-pill))'
+      )
     }
   })
 })
@@ -67,7 +69,9 @@ describe('button-group.css quiet members', () => {
       ([, selector, body]) =>
         selector?.includes("[data-variant='secondary']") && body?.includes('--button-border-color:')
     )
-    expect(rule?.[2]).toContain('--button-border-width: var(--a63-control-border-width);')
+    expect(rule?.[2]).toContain(
+      '--button-border-width: var(--a63-segment-border-width, var(--a63-control-border-width));'
+    )
   })
 })
 

@@ -60,8 +60,8 @@
 /* ── Close button ──────────────────────────────────────────────────────── */
 .a63-Dialog-close-button {
   position: absolute;
-  inset-inline-end: var(--a63-space-2);
-  top: var(--a63-space-2);
+  inset-inline-end: var(--a63-dialog-close-inset, var(--a63-space-2));
+  top: var(--a63-dialog-close-inset, var(--a63-space-2));
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -116,7 +116,25 @@
   }
 }
 
+/* A theme can draw the title as the caption bar of a window: --a63-dialog-caption-inset is how
+   far the bar stays from the popup's edge, and the bar runs out from the header's padding to
+   there, under the close button too. Unset, the title has no bar and no offset. */
 .a63-Dialog-title {
+  --caption-outset: calc(var(--a63-space-4) - var(--a63-dialog-caption-inset, var(--a63-space-4)));
+  --caption-close: min(var(--dialog-close-size, 0px), var(--caption-outset) * 99);
+  margin-block-start: calc(-1 * var(--caption-outset));
+  margin-inline-start: calc(-1 * var(--caption-outset));
+  margin-inline-end: calc(-1 * var(--caption-outset) - var(--caption-close));
+  padding-block: var(--a63-dialog-caption-padding, 0px);
+  /* The words stay where the body text starts. */
+  padding-inline: var(--caption-outset);
+  padding-inline-end: calc(var(--caption-outset) + var(--caption-close));
+  border-start-start-radius: calc(
+    var(--a63-overlay-radius, var(--radius-xl)) - var(--a63-dialog-caption-inset, 0px)
+  );
+  border-start-end-radius: calc(
+    var(--a63-overlay-radius, var(--radius-xl)) - var(--a63-dialog-caption-inset, 0px)
+  );
   /* Even lines when a title wraps, not a last word on its own. */
   text-wrap: balance;
 }
@@ -198,9 +216,12 @@
 
 /* The popup: the raised overlay surface in primary text, with the close button’s size and its radius for the layout to read. */
 .a63-Dialog-popup {
-  --dialog-close-size: max(
-    calc(var(--a63-control-height-sm) * var(--a63-density-scale, 1)),
-    var(--a63-control-min-size)
+  --dialog-close-size: var(
+    --a63-dialog-close-size,
+    max(
+      calc(var(--a63-control-height-sm) * var(--a63-density-scale, 1)),
+      var(--a63-control-min-size)
+    )
   );
   --dialog-radius: var(--a63-overlay-radius, var(--radius-xl));
   border-width: var(--a63-overlay-border-width);
@@ -251,8 +272,9 @@
 /* The close button: an unfilled icon button at the control radius, in secondary text. */
 .a63-Dialog-popup .a63-Dialog-close-button {
   border-radius: var(--a63-radius-control);
-  background-color: transparent;
-  color: var(--a63-text-secondary);
+  background-color: var(--a63-dialog-close-background, transparent);
+  color: var(--a63-dialog-close-label, var(--a63-text-secondary));
+  box-shadow: var(--a63-dialog-close-shadow, none);
 }
 
 /* The close button’s cross: the small icon-only size. */
@@ -264,15 +286,16 @@
 /* Under a pointer, the close button takes the control hover fill and primary text. */
 @media (hover: hover) {
   .a63-Dialog-popup .a63-Dialog-close-button:hover {
-    background-color: var(--a63-surface-control-hover);
+    background-color: var(--a63-dialog-close-hover-background, var(--a63-surface-control-hover));
     color: var(--a63-text-primary);
   }
 }
 
 /* Pressed, on any pointer, the same. */
 .a63-Dialog-popup .a63-Dialog-close-button:active {
-  background-color: var(--a63-surface-control-hover);
+  background-color: var(--a63-dialog-close-hover-background, var(--a63-surface-control-hover));
   color: var(--a63-text-primary);
+  box-shadow: var(--a63-dialog-close-shadow-active, none);
 }
 
 /* With keyboard focus, the close button draws the control focus ring as an outline. */
@@ -293,10 +316,15 @@
 
 /* The title: medium primary text, 16px at the default type scale (a fifteenth above the base step, which is 15px), a weight above the content rather than a size. */
 .a63-Dialog-popup .a63-Dialog-title {
-  font-size: calc(var(--typography-base-font-size) * 1.0667);
-  font-weight: var(--font-weight-medium);
-  line-height: 1.375;
-  color: var(--a63-text-primary);
+  font-size: min(
+    calc(var(--typography-base-font-size) * 1.0667),
+    calc(var(--typography-sm-font-size) * var(--a63-dialog-caption-size, 9))
+  );
+  font-weight: var(--a63-dialog-caption-font-weight, var(--font-weight-medium));
+  line-height: var(--a63-dialog-caption-line-height, 1.375);
+  color: var(--a63-dialog-caption-label, var(--a63-text-primary));
+  background-color: var(--a63-dialog-caption-background, transparent);
+  background-image: var(--a63-dialog-caption-gloss, none);
 }
 
 /* The description: the sm control size in secondary text. */
@@ -324,7 +352,10 @@
   border-top-width: var(--a63-control-border-width);
   border-top-style: solid;
   border-top-color: var(--a63-border-subtle);
-  background-color: color-mix(in oklab, var(--a63-surface-muted) var(--a63-mix-veil), transparent);
+  background-color: var(
+    --a63-dialog-footer-background,
+    color-mix(in oklab, var(--a63-surface-muted) var(--a63-mix-veil), transparent)
+  );
 }
 
 /* The bare footer: no band, a group step above and a section step below. */

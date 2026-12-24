@@ -166,6 +166,9 @@
         "state": "invalid"
       },
       "properties": {
+        "border-width": {
+          "var": "--a63-control-border-width"
+        },
         "border-color": {
           "var": "--a63-border-danger"
         }

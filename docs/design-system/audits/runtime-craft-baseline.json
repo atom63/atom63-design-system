@@ -66,8 +66,6 @@
       "div[slot=frame] \"aqua / lightPanel\"": 1,
       "div[slot=frame] \"modern / darkPanel\"": 1,
       "div[slot=frame] \"modern / lightPanel\"": 1,
-      "div[slot=frame] \"retro / darkPanel\"": 1,
-      "div[slot=frame] \"retro / lightPanel\"": 1,
       "div[slot=frame] \"terminal / darkPanel\"": 1,
       "div[slot=frame] \"terminal / lightPanel\"": 1
     }

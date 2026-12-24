@@ -304,6 +304,7 @@
   height: var(--a63-menu-separator-height, 1px);
   margin-inline: calc(-1 * var(--a63-menu-popup-padding, 0.25rem));
   background-color: var(--a63-menu-separator, var(--a63-border-subtle));
+  box-shadow: var(--a63-menu-separator-shadow, none);
 }
 
 /* An inset row, and a checkbox or radio row, indent their start to the

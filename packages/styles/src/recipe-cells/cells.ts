@@ -130,6 +130,8 @@ function propertyValue(element: HTMLElement, name: string, expected: string): st
   if (BOX_SIZES.has(name) || unitless || expected === 'auto' || expected.endsWith('%'))
     return element.computedStyleMap().get(name)?.toString() ?? ''
   const value = getComputedStyle(element).getPropertyValue(name)
+  // Chromium keeps one `none` for each background layer; layers that are all none paint nothing.
+  if (/^none(, none)+$/.test(value)) return 'none'
   // Chromium serialises a zero letter or word spacing as `normal`.
   return SPACINGS.has(name) && value === 'normal' ? '0px' : value
 }

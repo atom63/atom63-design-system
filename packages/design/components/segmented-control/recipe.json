@@ -134,7 +134,10 @@
           "ref": "segmented-control.inset"
         },
         "border-width": {
-          "var": "--a63-control-border-width"
+          "var": "--a63-segment-border-width",
+          "fallback": {
+            "var": "--a63-control-border-width"
+          }
         },
         "border-color": {
           "var": "--a63-segment-track-border",

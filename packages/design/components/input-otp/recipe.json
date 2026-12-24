@@ -89,7 +89,10 @@
           "ref": "input-otp.slot-size"
         },
         "border-width": {
-          "var": "--a63-control-border-width"
+          "var": "--a63-field-border-width",
+          "fallback": {
+            "var": "--a63-control-border-width"
+          }
         },
         "border-style": {
           "keyword": "solid"
@@ -150,7 +153,7 @@
       }
     },
     {
-      "description": "A refused code: every box takes the danger edge, and the current one the danger status edge and ring.",
+      "description": "A refused code: every box takes the danger edge, and the current one the danger status edge and ring, and a theme whose boxes have no border can draw the danger line inside each.",
       "part": "slot",
       "when": {
         "state": "invalid"
@@ -164,6 +167,14 @@
         },
         "ring": {
           "var": "--a63-status-danger"
+        }
+      },
+      "properties": {
+        "box-shadow": {
+          "var": "--a63-field-slot-invalid-shadow",
+          "fallback": {
+            "var": "--a63-field-shadow"
+          }
         }
       }
     },

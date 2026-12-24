@@ -92,10 +92,9 @@
 .a63-Steps {
   --steps-fill: var(--a63-action-neutral);
   --steps-on-fill: var(--a63-action-neutral-foreground);
-  --steps-track: color-mix(
-    in oklab,
-    var(--steps-fill) var(--a63-mix-tone-fill),
-    var(--a63-surface-muted)
+  --steps-track: var(
+    --a63-steps-track,
+    color-mix(in oklab, var(--steps-fill) var(--a63-mix-tone-fill), var(--a63-surface-muted))
   );
 }
 

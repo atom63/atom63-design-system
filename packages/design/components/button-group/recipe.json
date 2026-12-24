@@ -496,7 +496,10 @@
           }
         },
         "border-width": {
-          "ref": "a63.control.border.width"
+          "var": "--a63-segment-border-width",
+          "fallback": {
+            "ref": "a63.control.border.width"
+          }
         },
         "gloss": {
           "var": "--a63-segment-gloss",
@@ -514,12 +517,6 @@
           "var": "--a63-segment-track-border",
           "fallback": {
             "var": "--a63-border-subtle"
-          }
-        },
-        "state-active-background": {
-          "var": "--a63-segment-selected-background",
-          "fallback": {
-            "var": "--a63-surface-overlay"
           }
         },
         "state-active-border-color": {
@@ -544,6 +541,12 @@
         },
         "text-decoration": {
           "keyword": "none"
+        },
+        "box-shadow": {
+          "var": "--a63-segment-cell-shadow",
+          "fallback": {
+            "keyword": "none"
+          }
         }
       }
     },
@@ -562,6 +565,29 @@
         },
         "background-image": {
           "var": "--button-gloss"
+        }
+      }
+    },
+    {
+      "description": "A momentary press of a quiet member shows the selected cell: its fill and its foreground.",
+      "part": "quiet-member",
+      "when": {
+        "state": "active"
+      },
+      "slots": {
+        "state-active-background": {
+          "var": "--a63-segment-selected-background",
+          "fallback": {
+            "var": "--a63-surface-overlay"
+          }
+        }
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-segment-selected-foreground",
+          "fallback": {
+            "var": "--a63-text-primary"
+          }
         }
       }
     },
@@ -665,7 +691,10 @@
       "when": {},
       "properties": {
         "border-width": {
-          "var": "--a63-control-border-width"
+          "var": "--a63-segment-border-width",
+          "fallback": {
+            "var": "--a63-control-border-width"
+          }
         },
         "border-style": {
           "keyword": "solid"
@@ -702,6 +731,12 @@
         },
         "font-weight": {
           "var": "--font-weight-medium"
+        },
+        "box-shadow": {
+          "var": "--a63-segment-cell-shadow",
+          "fallback": {
+            "keyword": "none"
+          }
         }
       }
     },

@@ -2,25 +2,15 @@
  * Generated from packages/design/tokens/themes/terminal/theme.resolver.json by scripts/build-css-from-dtcg.mjs. Do not edit;
  * change the DTCG source and run `pnpm --filter @atom63/styles generate:tokens`.
  *
- * Terminal theme — flat monochrome phosphor CRT.
+ * Terminal theme — a one-colour CRT terminal of the VT220 years.
  *
- * Value-overrides only. CRT glow recipes are theme-private under this selector
- * so color-mix(... var(--a63-action-primary) ...) re-resolves when brand changes
- * (prefer theme scope over foundation :root-only recipes).
+ * One mono face, one phosphor (the brand) in three intensities and no grey of its
+ * own. What is chosen is reverse video: a lit block with dark text. Lines are
+ * single, square and close to the text in strength.
  *
- * MODE-SPLIT (matches production): terminal supports BOTH modes — dark = bright
- * phosphor on near-black, light = dark-green phosphor on a light "paper" surface.
- * The surfaces + monochrome text + neutral action are mode-split semantics, so
- * each mode is declared twice: on the theme element itself (theme + mode class/
- * attr co-located) AND as a descendant re-assertion so a nested [data-a63-mode]
- * can't clobber the phosphor palette.
- *
- * ── Light terminal — dark-green phosphor on a light paper surface ────────
- *
- * No --a63-weather-shadow: the phosphor ring is the rim's job now, and the
- *    tile keeps the shared --terminal-overlay-glow like every other widget.
- *
- * ── Dark terminal — bright phosphor on near-black ───────────────────────
+ * Dark is the lit phosphor on a dark tube, and only what is lit blooms. Light is
+ * the reverse screen those terminals could switch to: dark characters on a lit
+ * page, with no bloom at all.
  */
 @layer theme, base, components, utilities, a63.tokens, a63.themes;
 @import './terminal.native.css' layer(a63.themes);
@@ -28,83 +18,164 @@
 @layer a63.themes {
   /* source: packages/design/tokens/themes/terminal/theme.resolver.json#/sets/01-data-a63-theme-terminal */
   [data-a63-theme='terminal'] {
-    /* Theme-private helper reused by overlay + widget. */
-    --terminal-overlay-glow: 0 0 20px -4px
-      color-mix(in oklch, var(--a63-action-primary) 40%, transparent);
     --a63-control-radius: var(--radius-sm);
     /* Monospace label + a soft phosphor text-glow — the CRT terminal signature. */
     --a63-control-font-face: var(--font-family-mono);
     --a63-control-text-shadow: 0 0 6px
       color-mix(in oklch, var(--a63-action-primary) 45%, transparent);
-    /* Monochrome phosphor glow (accent) — terminal is intentionally single-colour.
-          Uses --a63-action-primary (resolvable on the theme scope), not the per-button
-          tint, which a theme-declared shadow can't see. */
-    --a63-control-shadow:
-      inset 0 0 0 1px color-mix(in oklch, var(--a63-action-primary) 32%, transparent),
-      0 0 14px -2px color-mix(in oklch, var(--a63-action-primary) 45%, transparent);
-    /* Pressed: tighten the glow and deepen the phosphor edge (no bevel — terminal is flat). */
-    --a63-control-shadow-active:
-      inset 0 0 0 1px color-mix(in oklch, var(--a63-action-primary) 48%, transparent),
-      0 0 8px -2px color-mix(in oklch, var(--a63-action-primary) 55%, transparent);
-    --a63-control-focus-ring-color: color-mix(in oklch, var(--a63-action-primary) 55%, transparent);
     --a63-control-gloss: none;
-    --a63-field-shadow: inset 0 0 6px -2px
-      color-mix(in oklch, var(--a63-action-primary) 30%, transparent);
-    --a63-overlay-shadow:
-      inset 0 0 0 1px color-mix(in oklch, var(--a63-action-primary) 30%, transparent),
-      var(--terminal-overlay-glow);
-    --a63-overlay-texture-image: var(--a63-surface-texture-image);
-    /* Phosphor edge moved to the rim; keep only the outer glow. */
-    --a63-widget-shadow: var(--terminal-overlay-glow);
-    /* Phosphor edge as a real rim; the outer neon glow stays a shadow. */
-    --a63-widget-rim-image: linear-gradient(
-      180deg,
-      color-mix(in oklch, var(--a63-action-primary) 30%, transparent),
-      color-mix(in oklch, var(--a63-action-primary) 10%, transparent)
-    );
+    --a63-control-focus-ring-color: var(--a63-focus-ring);
+    --a63-control-outline-hover-border: var(--a63-border-input);
+    --a63-control-shadow-active: 0 0 #0000;
+    --a63-control-shadow-flat: 0 0 #0000;
+    --a63-control-shadow-tile: 0 0 #0000;
     /* Terminal surfaces draw one line, their border (one-boundary): no inner accent ring on top of it. A transparent shadow, not none, so a recipe's shadow list stays valid. */
     --a63-surface-shadow: 0 0 #0000;
-    /* Terminal surfaces/overlays get a faint CRT scanline texture. Square look
-          comes from the radius personalization axis, not hardcoded radii here. */
-    --a63-surface-texture-image: repeating-linear-gradient(
-      to bottom,
-      color-mix(in oklch, var(--a63-action-primary) 6%, transparent) 0px,
-      color-mix(in oklch, var(--a63-action-primary) 6%, transparent) 1px,
-      transparent 1px,
-      transparent 3px
-    );
-    --a63-surface-raised-shadow: var(--a63-surface-shadow);
+    /* Nothing floats on a character screen, so a raised surface has a line. */
+    --a63-surface-raised-shadow: 0 0 0 1px var(--a63-border-control);
+    --a63-surface-recessed: var(--a63-surface-page);
+    --a63-surface-sidebar: var(--a63-surface-page);
+    --a63-surface-sidebar-selected: var(--a63-surface-control-hover);
     --a63-track-rail-radius: var(--a63-control-radius);
     --a63-track-knob-radius: var(--a63-control-radius);
-    --a63-track-shadow: inset 0 0 4px -1px
-      color-mix(in oklch, var(--a63-action-primary) 22%, transparent);
-    --a63-choice-box-shadow: inset 0 0 5px -2px
-      color-mix(in oklch, var(--a63-action-primary) 32%, transparent);
-    --a63-choice-box-shadow-checked:
-      inset 0 0 0 1px color-mix(in oklch, var(--a63-action-primary) 44%, transparent),
-      0 0 10px -4px color-mix(in oklch, var(--a63-action-primary) 55%, transparent);
-    --a63-choice-indicator-gloss: none;
-    /* Segmented controls — flat phosphor cells; selected = edged glow, no gel. */
-    --a63-segment-track-background: var(--a63-field-background);
-    --a63-segment-track-border: var(--a63-border-subtle);
-    --a63-segment-background: var(--a63-surface-panel);
-    --a63-segment-foreground: var(--a63-text-secondary);
-    --a63-segment-selected-background: var(--a63-surface-muted);
-    --a63-segment-selected-foreground: var(--a63-text-primary);
-    --a63-segment-selected-shadow: inset 0 0 0 1px
-      color-mix(in oklch, var(--a63-action-primary) 36%, transparent);
-    --a63-segment-selected-gloss: none;
-    --a63-segment-primary-background: var(--a63-action-primary);
-    --a63-segment-primary-foreground: var(--a63-action-primary-foreground);
-    --a63-segment-primary-shadow:
-      inset 0 0 0 1px color-mix(in oklch, var(--a63-action-primary) 50%, transparent),
-      0 0 10px -3px color-mix(in oklch, var(--a63-action-primary) 40%, transparent);
-    --a63-segment-gloss: none;
+    --a63-track-shadow: 0 0 #0000;
     --a63-weather-border-color: color-mix(
       in oklab,
       var(--a63-action-primary) 44%,
       var(--a63-border-subtle)
     );
+    /* A terminal has one face, so titles, body and controls all take it. The font axis wins over it. */
+    --a63-font-face: var(--font-family-mono);
+    /* Neutral emphasis is reverse video too. */
+    --a63-action-neutral: var(--a63-text-primary);
+    --a63-action-neutral-foreground: var(--a63-surface-page);
+    /* Dim, and still in the phosphor. */
+    --a63-action-disabled-foreground: color-mix(
+      in oklab,
+      var(--a63-text-tertiary) 72%,
+      var(--a63-surface-page)
+    );
+    --a63-action-control-label: var(--a63-text-primary);
+    /* Only a lit block blooms, so the dim buttons stay flat. */
+    --a63-action-control-shadow: 0 0 #0000;
+    /* A label in a filled block does not bloom. */
+    --a63-action-control-text-shadow: 0 0 0 transparent;
+    /* A character grid has no round corners, so a pill follows the control radius. */
+    --a63-action-control-round-radius: var(--a63-control-radius);
+    --a63-action-primary-shadow: var(--a63-control-shadow);
+    --a63-action-secondary-shadow: 0 0 #0000;
+    --a63-action-raised-shadow: inset 0 0 0 1px var(--a63-border-control);
+    --a63-action-raised-shadow-active: inset 0 0 0 1px var(--a63-border-control);
+    --a63-command-panel-border: var(--a63-border-control);
+    --a63-command-field-background: var(--a63-surface-page);
+    --a63-command-field-shadow: inset 0 0 0 1px var(--a63-border-input);
+    /* The field keeps its fill, so focus shows in its line. */
+    --a63-command-field-focus-shadow: inset 0 0 0 1px var(--a63-focus-ring);
+    --a63-segment-track-background: var(--a63-surface-page);
+    --a63-segment-track-border: var(--a63-border-control);
+    --a63-segment-seam: var(--a63-border-control);
+    --a63-segment-background: var(--a63-surface-page);
+    --a63-segment-foreground: var(--a63-text-secondary);
+    /* Reverse video: the chosen cell is a lit block with the screen’s own colour as text. */
+    --a63-segment-selected-background: var(--a63-text-primary);
+    --a63-segment-selected-foreground: var(--a63-surface-page);
+    --a63-segment-selected-shadow: 0 0 #0000;
+    --a63-segment-selected-gloss: none;
+    --a63-segment-primary-background: var(--a63-action-primary);
+    --a63-segment-primary-foreground: var(--a63-action-primary-foreground);
+    --a63-segment-primary-shadow: 0 0 #0000;
+    --a63-segment-primary-plate-shadow: 0 0 #0000;
+    --a63-segment-track-shadow: 0 0 #0000;
+    --a63-segment-plate-shadow: 0 0 #0000;
+    --a63-segment-gloss: none;
+    --a63-segment-pill-radius: var(--a63-control-radius);
+    --a63-segment-inset: 0px;
+    /* Reverse video, like a chosen segment. */
+    --a63-toggle-on-background: var(--a63-text-primary);
+    --a63-toggle-on-foreground: var(--a63-surface-page);
+    --a63-tabs-track-background: var(--a63-surface-page);
+    --a63-tabs-plate-background: var(--a63-text-primary);
+    --a63-tabs-label: var(--a63-text-secondary);
+    --a63-tabs-selected-label: var(--a63-surface-page);
+    --a63-tabs-attached-border: var(--a63-border-control);
+    --a63-tabs-attached-selected-border: var(--a63-text-primary);
+    --a63-tabs-attached-seam-border: var(--a63-text-primary);
+    --a63-tabs-attached-selected-shadow: 0 0 #0000;
+    --a63-tabs-track-shadow: inset 0 0 0 1px var(--a63-border-control);
+    --a63-tabs-plate-shadow: 0 0 #0000;
+    /* The highlighted row is reverse video. */
+    --a63-menu-highlight-background: var(--a63-text-primary);
+    --a63-menu-highlight-foreground: var(--a63-surface-page);
+    --a63-menu-highlight-accessory-color: var(--a63-surface-page);
+    --a63-menu-selected-indicator: var(--a63-text-primary);
+    --a63-menu-popup-background: var(--a63-surface-overlay);
+    --a63-menu-item-margin-inline: -0.25rem;
+    --a63-menu-item-edge-inset: 0.25rem;
+    /* The lit row is mark enough for the keyboard too. */
+    --a63-menu-focus-ring-width: 0px;
+    --a63-tooltip-background: var(--a63-text-primary);
+    --a63-tooltip-label: var(--a63-surface-page);
+    --a63-tooltip-shadow: 0 0 #0000;
+    --a63-tooltip-texture-image: none;
+    /* Off is an empty box and on a lit one, so the two never read alike. */
+    --a63-switch-off-background: var(--a63-surface-page);
+    --a63-switch-off-border: var(--a63-border-input);
+    --a63-switch-on-thumb-background: var(--a63-action-primary-foreground);
+    --a63-switch-thumb-border: transparent;
+    --a63-switch-thumb-shadow: 0 0 #0000;
+    --a63-switch-thumb-gap: 2px;
+    --a63-selection-thumb: var(--a63-text-secondary);
+    /* A block cursor. */
+    --a63-slider-thumb-background: var(--a63-text-primary);
+    --a63-slider-thumb-border: var(--a63-text-primary);
+    --a63-slider-track-background: var(--a63-border-control);
+    --a63-slider-thumb-shadow: var(--a63-control-shadow);
+    --a63-slider-thumb-thickness: 0.5rem;
+    --a63-slider-thumb-length: 1.125rem;
+    --a63-progress-track-background: var(--a63-border-control);
+    --a63-progress-track-height: 0.5rem;
+    --a63-progress-track-radius: 0px;
+    --a63-scrollbar-thumb-background: var(--a63-border-input);
+    /* The title line of a full-screen program: a bar in reverse video. */
+    --a63-dialog-caption-background: var(--a63-text-primary);
+    --a63-dialog-caption-label: var(--a63-surface-page);
+    /* Caps the title at the sm type step, on every type scale. */
+    --a63-dialog-caption-size: 1;
+    --a63-dialog-caption-line-height: 1.375;
+    --a63-dialog-caption-inset: 0px;
+    --a63-dialog-caption-padding: 6px;
+    --a63-dialog-close-label: var(--a63-surface-page);
+    --a63-dialog-close-hover-background: color-mix(
+      in oklab,
+      var(--a63-surface-page) 80%,
+      var(--a63-text-primary)
+    );
+    --a63-dialog-close-size: 1.25rem;
+    --a63-dialog-close-inset: 6px;
+    --a63-dialog-footer-background: transparent;
+    --a63-selected-accent-background: color-mix(
+      in oklch,
+      var(--a63-action-primary) 10%,
+      transparent
+    );
+    --a63-choice-card-checked-border: color-mix(
+      in oklch,
+      var(--a63-action-primary) 30%,
+      transparent
+    );
+    --a63-choice-card-checked-background: color-mix(
+      in oklch,
+      var(--a63-action-primary) 8%,
+      transparent
+    );
+    --a63-choice-box-shadow: 0 0 #0000;
+    --a63-choice-box-shadow-checked: var(--a63-control-shadow);
+    --a63-choice-indicator-gloss: none;
+    --a63-field-shadow: 0 0 #0000;
+    --a63-marker-shadow: 0 0 #0000;
+    --a63-overlay-texture-image: var(--a63-surface-texture-image);
+    /* The line in the shadow draws the edge. */
+    --a63-overlay-border-width: 0px;
   }
 
   /* source: packages/design/tokens/themes/terminal/theme.resolver.json#/sets/02-data-a63-theme-terminal-is-root-light-data-a63-m */
@@ -128,42 +199,6 @@
         [data-a63-theme]:not([data-a63-theme='terminal'])
         *
     ) {
-    /* Darker phosphor ink on paper — pure brand-500 fails AA on near-white page. */
-    --a63-text-primary: color-mix(in oklch, var(--a63-action-primary) 52%, black);
-    --a63-text-secondary: color-mix(in oklch, var(--a63-action-primary) 70%, black);
-    /* Placeholders and meta: a lighter phosphor ink on paper, clearly below the primary ink and still AA 4.5:1. */
-    --a63-text-tertiary: color-mix(in oklch, var(--a63-action-primary) 90%, black);
-    --a63-border-control: color-mix(
-      in oklab,
-      var(--a63-action-primary) 26%,
-      color-mix(in oklab, var(--surface-light-5) 60%, white)
-    );
-    /* Phosphor form-control border: 3:1 against the tinted page, panel and field fill. */
-    --a63-border-input: color-mix(in oklab, var(--a63-action-primary) 70%, var(--surface-light-10));
-    --a63-border-subtle: color-mix(
-      in oklab,
-      var(--a63-action-primary) 16%,
-      color-mix(in oklab, var(--surface-light-6) 50%, white)
-    );
-    --a63-surface-page: color-mix(
-      in oklab,
-      color-mix(in oklab, var(--surface-light-1) 60%, white) calc(100% - var(--a63-surface-tint)),
-      var(--a63-brand-100) var(--a63-surface-tint)
-    );
-    --a63-surface-panel: color-mix(
-      in oklab,
-      color-mix(in oklab, var(--surface-light-2) 60%, white)
-        calc(calc(100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
-      var(--a63-brand-50) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
-    );
-    /* A neutral field fill: the phosphor border marks the field, so a blue-tinted fill would read as a field stuck in focus. */
-    --a63-field-background: var(--surface-light-2);
-    --a63-action-neutral: color-mix(in oklab, var(--surface-light-3) 60%, white);
-    --a63-action-neutral-foreground: color-mix(
-      in oklab,
-      var(--a63-action-primary) 80%,
-      var(--surface-light-12)
-    );
     --a63-weather-background-color: color-mix(in oklch, var(--a63-action-primary) 34%, white 66%);
     --a63-weather-background-image:
       linear-gradient(color-mix(in oklch, var(--a63-action-primary) 18%, transparent), transparent),
@@ -185,15 +220,88 @@
     --a63-weather-divider-color: color-mix(in oklch, var(--a63-action-primary) 38%, transparent);
     --a63-weather-text-shadow: 0 0 10px
       color-mix(in oklch, var(--a63-action-primary) 22%, transparent);
-    /* A pressed toggle is reverse video: phosphor ink fill with page-coloured text. The neutral solid sits too close to the page in both modes. */
-    --a63-toggle-on-background: var(--a63-text-primary);
-    --a63-toggle-on-foreground: var(--a63-surface-page);
-    /* Incoming Message bubble text: neutral, not the phosphor ink. A conversation is long body text, and in the phosphor colour every line read like a link. */
-    --a63-message-incoming-foreground: var(--surface-light-12);
-    /* The off Switch track: a neutral grey at the input border's 3:1, not the phosphor ink, so an off switch does not read as on. */
-    --a63-selection-track-off: var(--surface-light-10);
-    /* The outline button's rest fill in light Terminal: the panel, as in the other themes; declared here so the dark 16% share does not carry into a nested light scope. */
-    --a63-control-outline-background: var(--a63-surface-panel);
+    /* Ink, not light: a step deeper than the brand’s own fill. */
+    --a63-action-primary: var(--a63-brand-700);
+    --a63-action-primary-hover: var(--a63-brand-800);
+    --a63-action-primary-foreground: var(--a63-brand-50);
+    --a63-action-destructive-background: var(--a63-action-destructive);
+    --a63-action-destructive-hover-background: var(--a63-action-destructive-hover);
+    --a63-action-destructive-label: var(--a63-action-destructive-foreground);
+    /* A dim block: the lit ones are the main action and what is chosen. */
+    --a63-action-control-background: var(--a63-brand-200);
+    --a63-action-control-hover-background: color-mix(
+      in oklab,
+      var(--a63-brand-200),
+      var(--a63-brand-300) 45%
+    );
+    /* The lit page of a terminal set to reverse screen: the phosphor itself, near its brightest. */
+    --a63-surface-page: color-mix(
+      in oklab,
+      color-mix(in oklab, var(--a63-brand-50) 80%, var(--surface-light-2))
+        calc(100% - var(--a63-surface-tint)),
+      var(--a63-brand-50) calc(var(--a63-surface-tint) * 1)
+    );
+    --a63-surface-panel: color-mix(
+      in oklab,
+      color-mix(in oklab, var(--a63-brand-50) 45%, var(--surface-light-1))
+        calc((100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
+      var(--a63-brand-50) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
+    );
+    --a63-surface-overlay: color-mix(
+      in oklab,
+      color-mix(in oklab, var(--a63-brand-50) 45%, var(--surface-light-1))
+        calc((100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
+      var(--a63-brand-50) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
+    );
+    /* A dim block on the lit page, so a chip or a bubble shows without a line. */
+    --a63-surface-muted: color-mix(
+      in oklab,
+      color-mix(in oklab, var(--a63-brand-100) 86%, var(--surface-light-3)),
+      var(--a63-brand-200) calc(var(--a63-surface-tint) * 0.25)
+    );
+    --a63-surface-texture-image: repeating-linear-gradient(
+      to bottom,
+      color-mix(in oklch, var(--a63-action-primary) 3%, transparent) 0px,
+      color-mix(in oklch, var(--a63-action-primary) 3%, transparent) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+    --a63-field-background: var(--a63-surface-panel);
+    --a63-badge-destructive-background: var(--a63-action-danger);
+    --a63-badge-destructive-label: var(--a63-action-danger-foreground);
+    /* The unlit ink. */
+    --a63-text-primary: color-mix(in oklch, var(--a63-action-primary) 52%, black);
+    --a63-text-secondary: color-mix(in oklch, var(--a63-action-primary) 78%, black);
+    --a63-text-tertiary: color-mix(
+      in oklab,
+      var(--a63-action-primary) 94%,
+      var(--a63-surface-page)
+    );
+    --a63-border-subtle: color-mix(
+      in oklab,
+      var(--a63-action-primary) 34%,
+      var(--a63-surface-page)
+    );
+    --a63-border-control: color-mix(
+      in oklab,
+      var(--a63-action-primary) 62%,
+      var(--a63-surface-page)
+    );
+    --a63-border-input: color-mix(in oklch, var(--a63-action-primary) 82%, black);
+    --a63-border-danger: var(--color-danger-700);
+    /* A lit page has nothing to bloom. */
+    --a63-control-shadow: 0 0 #0000;
+    --a63-control-text-shadow: 0 0 0 transparent;
+    /* A line, and the solid block shadow of a text-mode window. */
+    --a63-overlay-shadow:
+      0 0 0 1px var(--a63-border-input),
+      6px 6px 0 0 color-mix(in oklch, var(--a63-action-primary) 22%, transparent);
+    --a63-widget-shadow: 0 0 #0000;
+    --a63-widget-rim-image: linear-gradient(
+      180deg,
+      var(--a63-border-control),
+      var(--a63-border-control)
+    );
   }
 
   /* source: packages/design/tokens/themes/terminal/theme.resolver.json#/sets/03-data-a63-theme-terminal-is-dark-data-a63-mode-da */
@@ -217,56 +325,6 @@
         [data-a63-theme]:not([data-a63-theme='terminal'])
         *
     ) {
-    /* Phosphor-tinted white, brighter than text-secondary for every brand, so a title reads before its help line. */
-    --a63-text-primary: color-mix(in oklch, var(--a63-action-primary) 25%, white);
-    /* Text mixes read the brand-as-text token; the primary fill is too dark here. It lightens toward brand 50 by three tenths of --a63-surface-tint, so it stays a 1.3 step above tertiary, which lightens toward brand 100. */
-    --a63-text-secondary: color-mix(
-      in oklab,
-      color-mix(in oklab, var(--a63-text-accent) 48%, var(--surface-dark-11))
-        calc(100% - var(--a63-surface-tint) * 0.3),
-      var(--a63-brand-50) calc(var(--a63-surface-tint) * 0.3)
-    );
-    /* Placeholders and meta: a dimmer phosphor than secondary, still AA 4.5:1. It lightens toward brand 100 with the surface tint, as the muted surface does. */
-    --a63-text-tertiary: color-mix(
-      in oklab,
-      color-mix(in oklab, var(--a63-text-accent) 40%, var(--surface-dark-10))
-        calc(100% - var(--a63-surface-tint) * 0.3),
-      var(--a63-brand-100) calc(var(--a63-surface-tint) * 0.3)
-    );
-    --a63-border-control: color-mix(in oklch, var(--a63-action-primary) 42%, transparent);
-    /* The phosphor at 60%, more opaque as --a63-surface-tint rises, so it keeps 3:1 on the tinted overlay and muted fill. */
-    --a63-border-input: color-mix(
-      in oklch,
-      var(--a63-text-accent) calc(60% + var(--a63-surface-tint) * 0.2),
-      transparent
-    );
-    --a63-border-subtle: color-mix(in oklch, var(--a63-action-primary) 22%, transparent);
-    --a63-surface-page: color-mix(
-      in oklab,
-      color-mix(in oklab, var(--surface-dark-1) 92%, var(--a63-action-primary))
-        calc(100% - var(--a63-surface-tint)),
-      var(--a63-brand-950) var(--a63-surface-tint)
-    );
-    --a63-surface-panel: color-mix(
-      in oklab,
-      color-mix(in oklab, var(--surface-dark-2) 92%, var(--a63-action-primary))
-        calc(calc(100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
-      var(--a63-brand-900) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
-    );
-    /* The hover and selection plate in dark: the page 0.04 darker in OKLab lightness, at 80%, so it sits below the page, the panel and the overlay alike. The phosphor text follows the brand, and a lighter plate (one at the panel's lightness) left it under 4.5:1 with a dark brand and the hover out of sight on the panel. */
-    --a63-surface-control-hover: oklab(from var(--a63-surface-page) calc(l - 0.04) a b / 0.8);
-    --a63-surface-sidebar-selected: oklab(from var(--a63-surface-page) calc(l - 0.04) a b / 0.8);
-    --a63-field-background: color-mix(
-      in oklab,
-      var(--surface-dark-1) 90%,
-      var(--a63-action-primary)
-    );
-    --a63-action-neutral: color-mix(
-      in oklab,
-      var(--surface-dark-3) 86%,
-      var(--a63-action-primary) 14%
-    );
-    --a63-action-neutral-foreground: var(--a63-text-accent);
     --a63-weather-background-color: color-mix(in oklch, var(--a63-action-primary) 22%, black 78%);
     --a63-weather-background-image:
       linear-gradient(color-mix(in oklch, var(--a63-action-primary) 12%, transparent), transparent),
@@ -280,23 +338,93 @@
     --a63-weather-divider-color: color-mix(in oklch, var(--a63-action-primary) 36%, transparent);
     --a63-weather-text-shadow: 0 0 8px
       color-mix(in oklch, var(--a63-action-primary) 38%, transparent);
-    --a63-toggle-on-background: var(--a63-text-primary);
-    --a63-toggle-on-foreground: var(--a63-surface-page);
-    /* Selected segment plate in dark: a phosphor-tinted step above the field-coloured track, so the selection reads without the gel other themes draw. */
-    --a63-segment-selected-background: color-mix(
+    /* The lit phosphor. The brand’s own fill is a mid tone, which on a dark tube reads as half lit. */
+    --a63-action-primary: var(--a63-brand-400);
+    --a63-action-primary-hover: var(--a63-brand-300);
+    --a63-action-primary-foreground: var(--a63-brand-950);
+    --a63-action-destructive-background: var(--color-danger-400);
+    --a63-action-destructive-hover-background: var(--color-danger-300);
+    --a63-action-destructive-label: var(--color-danger-950);
+    /* A dim block: the lit ones are the main action and what is chosen. */
+    --a63-action-control-background: color-mix(
       in oklab,
-      var(--surface-dark-3) 82%,
-      var(--a63-action-primary) 18%
+      var(--a63-brand-400) 28%,
+      var(--a63-surface-page)
     );
-    /* Selected segment label in dark: brighter than the resting label (text-secondary). */
-    --a63-segment-selected-foreground: color-mix(in oklch, var(--a63-text-accent) 72%, white);
-    /* Incoming Message bubble text: neutral, not the phosphor ink. A conversation is long body text, and in the phosphor colour every line read like a link. */
-    --a63-message-incoming-foreground: var(--surface-dark-12);
-    /* The off Switch track: a neutral grey at the input border's 3:1, not the phosphor ink, so an off switch does not read as on. */
-    --a63-selection-track-off: var(--surface-dark-9);
-    /* The outline button's rest fill in terminal dark: half the other themes' share of the control border, so the hover fill (64%) stands clearly above it. */
-    --a63-control-outline-background: oklch(
-      from var(--a63-border-control) min(l, 0.38) c h / calc(alpha * 0.16)
+    --a63-action-control-hover-background: color-mix(
+      in oklab,
+      var(--a63-brand-400) 38%,
+      var(--a63-surface-page)
+    );
+    --a63-badge-destructive-background: var(--color-danger-400);
+    --a63-badge-destructive-label: var(--color-danger-950);
+    --a63-focus-ring: var(--a63-brand-300);
+    --a63-surface-page: color-mix(
+      in oklab,
+      color-mix(in oklab, var(--surface-dark-1) 62%, var(--a63-brand-950))
+        calc(100% - var(--a63-surface-tint)),
+      var(--a63-brand-900) calc(var(--a63-surface-tint) * 1)
+    );
+    --a63-surface-panel: color-mix(
+      in oklab,
+      color-mix(
+          in oklab,
+          color-mix(in oklab, var(--surface-dark-1) 62%, var(--a63-brand-950)) 95%,
+          var(--a63-brand-400)
+        )
+        calc((100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
+      var(--a63-brand-900) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
+    );
+    --a63-surface-overlay: color-mix(
+      in oklab,
+      color-mix(
+          in oklab,
+          color-mix(in oklab, var(--surface-dark-1) 62%, var(--a63-brand-950)) 92%,
+          var(--a63-brand-400)
+        )
+        calc((100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
+      var(--a63-brand-900) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
+    );
+    --a63-surface-muted: color-mix(
+      in oklab,
+      color-mix(
+          in oklab,
+          color-mix(in oklab, var(--surface-dark-1) 62%, var(--a63-brand-950)) 87%,
+          var(--a63-brand-400)
+        )
+        calc(100% - var(--a63-surface-tint)),
+      color-mix(in oklab, var(--a63-brand-900) 90%, var(--a63-brand-400)) var(--a63-surface-tint)
+    );
+    --a63-surface-texture-image: repeating-linear-gradient(
+      to bottom,
+      color-mix(in oklch, var(--a63-action-primary) 5%, transparent) 0px,
+      color-mix(in oklch, var(--a63-action-primary) 5%, transparent) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+    --a63-field-background: var(--a63-surface-page);
+    /* Bold intensity. */
+    --a63-text-primary: color-mix(in oklab, var(--a63-brand-200) 80%, white);
+    /* Normal intensity. */
+    --a63-text-secondary: color-mix(in oklab, var(--a63-brand-400) 45%, var(--a63-brand-300));
+    /* Half intensity. */
+    --a63-text-tertiary: color-mix(in oklab, var(--a63-brand-400) 90%, var(--a63-surface-page));
+    --a63-border-subtle: color-mix(in oklab, var(--a63-brand-400) 32%, var(--a63-surface-page));
+    --a63-border-control: color-mix(in oklab, var(--a63-brand-400) 50%, var(--a63-surface-page));
+    --a63-border-input: color-mix(in oklab, var(--a63-brand-400) 72%, var(--a63-surface-page));
+    --a63-border-danger: var(--color-danger-400);
+    /* The bloom of a lit block, tight to its edge. */
+    --a63-control-shadow: 0 0 8px 0 color-mix(in oklch, var(--a63-action-primary) 45%, transparent);
+    --a63-control-text-shadow: 0 0 4px
+      color-mix(in oklch, var(--a63-action-primary) 45%, transparent);
+    --a63-overlay-shadow:
+      0 0 0 1px var(--a63-border-input),
+      0 0 16px 0 color-mix(in oklch, var(--a63-action-primary) 22%, transparent);
+    --a63-widget-shadow: 0 0 #0000;
+    --a63-widget-rim-image: linear-gradient(
+      180deg,
+      var(--a63-border-control),
+      var(--a63-border-control)
     );
   }
 
@@ -322,150 +450,171 @@
         *
     ) {
     /* The theme again on its element and the brand, surface, panel and mode scopes below it, keyed to the nearest mode scope. */
-    --a63-action-neutral: var(
+    --a63-action-control-background: var(--a63-if-light, var(--a63-brand-200))
+      var(--a63-if-dark, color-mix(in oklab, var(--a63-brand-400) 28%, var(--a63-surface-page)));
+    --a63-action-control-hover-background: var(
         --a63-if-light,
-        color-mix(in oklab, var(--surface-light-3) 60%, white)
+        color-mix(in oklab, var(--a63-brand-200), var(--a63-brand-300) 45%)
       )
-      var(
-        --a63-if-dark,
-        color-mix(in oklab, var(--surface-dark-3) 86%, var(--a63-action-primary) 14%)
-      );
-    --a63-action-neutral-foreground: var(
+      var(--a63-if-dark, color-mix(in oklab, var(--a63-brand-400) 38%, var(--a63-surface-page)));
+    --a63-action-control-label: var(--a63-text-primary);
+    --a63-action-control-shadow: 0 0 #0000;
+    --a63-action-destructive-background: var(--a63-if-light, var(--a63-action-destructive))
+      var(--a63-if-dark, var(--color-danger-400));
+    --a63-action-destructive-hover-background: var(
         --a63-if-light,
-        color-mix(in oklab, var(--a63-action-primary) 80%, var(--surface-light-12))
+        var(--a63-action-destructive-hover)
       )
-      var(--a63-if-dark, var(--a63-text-accent));
+      var(--a63-if-dark, var(--color-danger-300));
+    --a63-action-destructive-label: var(--a63-if-light, var(--a63-action-destructive-foreground))
+      var(--a63-if-dark, var(--color-danger-950));
+    --a63-action-disabled-foreground: color-mix(
+      in oklab,
+      var(--a63-text-tertiary) 72%,
+      var(--a63-surface-page)
+    );
+    --a63-action-neutral: var(--a63-text-primary);
+    --a63-action-neutral-foreground: var(--a63-surface-page);
+    --a63-action-primary: var(--a63-if-light, var(--a63-brand-700))
+      var(--a63-if-dark, var(--a63-brand-400));
+    --a63-action-primary-foreground: var(--a63-if-light, var(--a63-brand-50))
+      var(--a63-if-dark, var(--a63-brand-950));
+    --a63-action-primary-hover: var(--a63-if-light, var(--a63-brand-800))
+      var(--a63-if-dark, var(--a63-brand-300));
+    --a63-action-primary-shadow: var(--a63-control-shadow);
+    --a63-action-raised-shadow: inset 0 0 0 1px var(--a63-border-control);
+    --a63-action-raised-shadow-active: inset 0 0 0 1px var(--a63-border-control);
+    --a63-action-secondary-shadow: 0 0 #0000;
+    --a63-badge-destructive-background: var(--a63-if-light, var(--a63-action-danger))
+      var(--a63-if-dark, var(--color-danger-400));
+    --a63-badge-destructive-label: var(--a63-if-light, var(--a63-action-danger-foreground))
+      var(--a63-if-dark, var(--color-danger-950));
     --a63-border-control: var(
         --a63-if-light,
-        color-mix(
-          in oklab,
-          var(--a63-action-primary) 26%,
-          color-mix(in oklab, var(--surface-light-5) 60%, white)
-        )
+        color-mix(in oklab, var(--a63-action-primary) 62%, var(--a63-surface-page))
       )
-      var(--a63-if-dark, color-mix(in oklch, var(--a63-action-primary) 42%, transparent));
+      var(--a63-if-dark, color-mix(in oklab, var(--a63-brand-400) 50%, var(--a63-surface-page)));
+    --a63-border-danger: var(--a63-if-light, var(--color-danger-700))
+      var(--a63-if-dark, var(--color-danger-400));
     --a63-border-input: var(
         --a63-if-light,
-        color-mix(in oklab, var(--a63-action-primary) 70%, var(--surface-light-10))
+        color-mix(in oklch, var(--a63-action-primary) 82%, black)
       )
-      var(
-        --a63-if-dark,
-        color-mix(
-          in oklch,
-          var(--a63-text-accent) calc(60% + var(--a63-surface-tint) * 0.2),
-          transparent
-        )
-      );
+      var(--a63-if-dark, color-mix(in oklab, var(--a63-brand-400) 72%, var(--a63-surface-page)));
     --a63-border-subtle: var(
         --a63-if-light,
-        color-mix(
-          in oklab,
-          var(--a63-action-primary) 16%,
-          color-mix(in oklab, var(--surface-light-6) 50%, white)
-        )
+        color-mix(in oklab, var(--a63-action-primary) 34%, var(--a63-surface-page))
       )
-      var(--a63-if-dark, color-mix(in oklch, var(--a63-action-primary) 22%, transparent));
-    --a63-choice-box-shadow: inset 0 0 5px -2px
-      color-mix(in oklch, var(--a63-action-primary) 32%, transparent);
-    --a63-choice-box-shadow-checked:
-      inset 0 0 0 1px color-mix(in oklch, var(--a63-action-primary) 44%, transparent),
-      0 0 10px -4px color-mix(in oklch, var(--a63-action-primary) 55%, transparent);
-    --a63-control-focus-ring-color: color-mix(in oklch, var(--a63-action-primary) 55%, transparent);
-    --a63-control-outline-background: var(--a63-if-light, var(--a63-surface-panel))
+      var(--a63-if-dark, color-mix(in oklab, var(--a63-brand-400) 32%, var(--a63-surface-page)));
+    --a63-choice-box-shadow: 0 0 #0000;
+    --a63-choice-box-shadow-checked: var(--a63-control-shadow);
+    --a63-choice-card-checked-background: color-mix(
+      in oklch,
+      var(--a63-action-primary) 8%,
+      transparent
+    );
+    --a63-choice-card-checked-border: color-mix(
+      in oklch,
+      var(--a63-action-primary) 30%,
+      transparent
+    );
+    --a63-command-field-background: var(--a63-surface-page);
+    --a63-command-field-focus-shadow: inset 0 0 0 1px var(--a63-focus-ring);
+    --a63-command-field-shadow: inset 0 0 0 1px var(--a63-border-input);
+    --a63-command-panel-border: var(--a63-border-control);
+    --a63-control-focus-ring-color: var(--a63-focus-ring);
+    --a63-control-outline-hover-border: var(--a63-border-input);
+    --a63-control-shadow: var(--a63-if-light, 0 0 #0000)
+      var(--a63-if-dark, 0 0 8px 0 color-mix(in oklch, var(--a63-action-primary) 45%, transparent));
+    --a63-control-shadow-active: 0 0 #0000;
+    --a63-control-shadow-flat: 0 0 #0000;
+    --a63-control-text-shadow: var(--a63-if-light, 0 0 0 transparent)
+      var(--a63-if-dark, 0 0 4px color-mix(in oklch, var(--a63-action-primary) 45%, transparent));
+    --a63-dialog-caption-background: var(--a63-text-primary);
+    --a63-dialog-caption-label: var(--a63-surface-page);
+    --a63-dialog-close-hover-background: color-mix(
+      in oklab,
+      var(--a63-surface-page) 80%,
+      var(--a63-text-primary)
+    );
+    --a63-dialog-close-label: var(--a63-surface-page);
+    --a63-field-background: var(--a63-if-light, var(--a63-surface-panel))
+      var(--a63-if-dark, var(--a63-surface-page));
+    --a63-field-shadow: 0 0 #0000;
+    --a63-focus-ring: var(
+        --a63-if-light,
+        var(--a63-if-light, var(--a63-brand-600)) var(--a63-if-dark, var(--a63-brand-400))
+      )
+      var(--a63-if-dark, var(--a63-brand-300));
+    --a63-menu-highlight-accessory-color: var(--a63-surface-page);
+    --a63-menu-highlight-background: var(--a63-text-primary);
+    --a63-menu-highlight-foreground: var(--a63-surface-page);
+    --a63-menu-popup-background: var(--a63-surface-overlay);
+    --a63-menu-selected-indicator: var(--a63-text-primary);
+    --a63-overlay-shadow: var(
+        --a63-if-light,
+        0 0 0 1px var(--a63-border-input),
+        6px 6px 0 0 color-mix(in oklch, var(--a63-action-primary) 22%, transparent)
+      )
       var(
         --a63-if-dark,
-        oklch(from var(--a63-border-control) min(l, 0.38) c h / calc(alpha * 0.16))
+        0 0 0 1px var(--a63-border-input),
+        0 0 16px 0 color-mix(in oklch, var(--a63-action-primary) 22%, transparent)
       );
-    --a63-control-shadow:
-      inset 0 0 0 1px color-mix(in oklch, var(--a63-action-primary) 32%, transparent),
-      0 0 14px -2px color-mix(in oklch, var(--a63-action-primary) 45%, transparent);
-    --a63-control-shadow-active:
-      inset 0 0 0 1px color-mix(in oklch, var(--a63-action-primary) 48%, transparent),
-      0 0 8px -2px color-mix(in oklch, var(--a63-action-primary) 55%, transparent);
-    --a63-control-text-shadow: 0 0 6px
-      color-mix(in oklch, var(--a63-action-primary) 45%, transparent);
-    --a63-field-background: var(--a63-if-light, var(--surface-light-2))
-      var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-1) 90%, var(--a63-action-primary)));
-    --a63-field-shadow: inset 0 0 6px -2px
-      color-mix(in oklch, var(--a63-action-primary) 30%, transparent);
-    --a63-message-incoming-foreground: var(--a63-if-light, var(--surface-light-12))
-      var(--a63-if-dark, var(--surface-dark-12));
-    --a63-overlay-shadow:
-      inset 0 0 0 1px color-mix(in oklch, var(--a63-action-primary) 30%, transparent),
-      var(--terminal-overlay-glow);
     --a63-overlay-texture-image: var(--a63-surface-texture-image);
-    --a63-segment-background: var(--a63-surface-panel);
+    --a63-progress-track-background: var(--a63-border-control);
+    --a63-scrollbar-thumb-background: var(--a63-border-input);
+    --a63-segment-background: var(--a63-surface-page);
     --a63-segment-foreground: var(--a63-text-secondary);
+    --a63-segment-plate-shadow: 0 0 #0000;
     --a63-segment-primary-background: var(--a63-action-primary);
     --a63-segment-primary-foreground: var(--a63-action-primary-foreground);
-    --a63-segment-primary-shadow:
-      inset 0 0 0 1px color-mix(in oklch, var(--a63-action-primary) 50%, transparent),
-      0 0 10px -3px color-mix(in oklch, var(--a63-action-primary) 40%, transparent);
-    --a63-segment-selected-background: var(--a63-if-light, var(--a63-surface-muted))
-      var(
-        --a63-if-dark,
-        color-mix(in oklab, var(--surface-dark-3) 82%, var(--a63-action-primary) 18%)
-      );
-    --a63-segment-selected-foreground: var(--a63-if-light, var(--a63-text-primary))
-      var(--a63-if-dark, color-mix(in oklch, var(--a63-text-accent) 72%, white));
-    --a63-segment-selected-shadow: inset 0 0 0 1px
-      color-mix(in oklch, var(--a63-action-primary) 36%, transparent);
-    --a63-segment-track-background: var(--a63-field-background);
-    --a63-segment-track-border: var(--a63-border-subtle);
-    --a63-selection-track-off: var(--a63-if-light, var(--surface-light-10))
-      var(--a63-if-dark, var(--surface-dark-9));
-    --a63-surface-control-hover: var(
-        --a63-if-light,
-        var(
-            --a63-if-light,
-            oklch(
-              from
-                color-mix(
-                  in oklab,
-                  var(--surface-light-4) calc(100% - var(--a63-surface-tint)),
-                  var(--a63-brand-300) var(--a63-surface-tint)
-                )
-                max(l, 0.94) c h / 0.8
-            )
-          )
-          var(
-            --a63-if-dark,
-            oklch(
-              from
-                color-mix(
-                  in oklab,
-                  var(--surface-dark-6) calc(100% - var(--a63-surface-tint)),
-                  var(--a63-brand-600) var(--a63-surface-tint)
-                )
-                min(l, 0.32) c h / 0.8
-            )
-          )
-      )
-      var(--a63-if-dark, oklab(from var(--a63-surface-page) calc(l - 0.04) a b / 0.8));
-    --a63-surface-page: var(
+    --a63-segment-primary-plate-shadow: 0 0 #0000;
+    --a63-segment-primary-shadow: 0 0 #0000;
+    --a63-segment-seam: var(--a63-border-control);
+    --a63-segment-selected-background: var(--a63-text-primary);
+    --a63-segment-selected-foreground: var(--a63-surface-page);
+    --a63-segment-selected-shadow: 0 0 #0000;
+    --a63-segment-track-background: var(--a63-surface-page);
+    --a63-segment-track-border: var(--a63-border-control);
+    --a63-selected-accent-background: color-mix(
+      in oklch,
+      var(--a63-action-primary) 10%,
+      transparent
+    );
+    --a63-selection-thumb: var(--a63-text-secondary);
+    --a63-slider-thumb-background: var(--a63-text-primary);
+    --a63-slider-thumb-border: var(--a63-text-primary);
+    --a63-slider-thumb-shadow: var(--a63-control-shadow);
+    --a63-slider-track-background: var(--a63-border-control);
+    --a63-surface-muted: var(
         --a63-if-light,
         color-mix(
           in oklab,
-          color-mix(in oklab, var(--surface-light-1) 60%, white)
-            calc(100% - var(--a63-surface-tint)),
-          var(--a63-brand-100) var(--a63-surface-tint)
+          color-mix(in oklab, var(--a63-brand-100) 86%, var(--surface-light-3)),
+          var(--a63-brand-200) calc(var(--a63-surface-tint) * 0.25)
         )
       )
       var(
         --a63-if-dark,
         color-mix(
           in oklab,
-          color-mix(in oklab, var(--surface-dark-1) 92%, var(--a63-action-primary))
+          color-mix(
+              in oklab,
+              color-mix(in oklab, var(--surface-dark-1) 62%, var(--a63-brand-950)) 87%,
+              var(--a63-brand-400)
+            )
             calc(100% - var(--a63-surface-tint)),
-          var(--a63-brand-950) var(--a63-surface-tint)
+          color-mix(in oklab, var(--a63-brand-900) 90%, var(--a63-brand-400))
+            var(--a63-surface-tint)
         )
       );
-    --a63-surface-panel: var(
+    --a63-surface-overlay: var(
         --a63-if-light,
         color-mix(
           in oklab,
-          color-mix(in oklab, var(--surface-light-2) 60%, white)
-            calc(calc(100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
+          color-mix(in oklab, var(--a63-brand-50) 45%, var(--surface-light-1))
+            calc((100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
           var(--a63-brand-50) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
         )
       )
@@ -473,76 +622,114 @@
         --a63-if-dark,
         color-mix(
           in oklab,
-          color-mix(in oklab, var(--surface-dark-2) 92%, var(--a63-action-primary))
-            calc(calc(100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
+          color-mix(
+              in oklab,
+              color-mix(in oklab, var(--surface-dark-1) 62%, var(--a63-brand-950)) 92%,
+              var(--a63-brand-400)
+            )
+            calc((100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
           var(--a63-brand-900) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
         )
       );
-    --a63-surface-sidebar-selected: var(
+    --a63-surface-page: var(
         --a63-if-light,
-        var(
-            --a63-if-light,
-            oklab(
-              from var(--a63-surface-muted)
-                calc(l - 0.025 + 0.05 * clamp(0, round(up, 0.96 - l, 1), 1)) a b
-            )
-          )
-          var(
-            --a63-if-dark,
-            oklch(
-              from
-                color-mix(
-                  in oklab,
-                  var(--surface-dark-6) calc(100% - var(--a63-surface-tint)),
-                  var(--a63-brand-600) var(--a63-surface-tint)
-                )
-                min(l, 0.32) c h / 0.8
-            )
-          )
+        color-mix(
+          in oklab,
+          color-mix(in oklab, var(--a63-brand-50) 80%, var(--surface-light-2))
+            calc(100% - var(--a63-surface-tint)),
+          var(--a63-brand-50) calc(var(--a63-surface-tint) * 1)
+        )
       )
-      var(--a63-if-dark, oklab(from var(--a63-surface-page) calc(l - 0.04) a b / 0.8));
-    --a63-surface-texture-image: repeating-linear-gradient(
-      to bottom,
-      color-mix(in oklch, var(--a63-action-primary) 6%, transparent) 0px,
-      color-mix(in oklch, var(--a63-action-primary) 6%, transparent) 1px,
-      transparent 1px,
-      transparent 3px
-    );
+      var(
+        --a63-if-dark,
+        color-mix(
+          in oklab,
+          color-mix(in oklab, var(--surface-dark-1) 62%, var(--a63-brand-950))
+            calc(100% - var(--a63-surface-tint)),
+          var(--a63-brand-900) calc(var(--a63-surface-tint) * 1)
+        )
+      );
+    --a63-surface-panel: var(
+        --a63-if-light,
+        color-mix(
+          in oklab,
+          color-mix(in oklab, var(--a63-brand-50) 45%, var(--surface-light-1))
+            calc((100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
+          var(--a63-brand-50) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
+        )
+      )
+      var(
+        --a63-if-dark,
+        color-mix(
+          in oklab,
+          color-mix(
+              in oklab,
+              color-mix(in oklab, var(--surface-dark-1) 62%, var(--a63-brand-950)) 95%,
+              var(--a63-brand-400)
+            )
+            calc((100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
+          var(--a63-brand-900) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
+        )
+      );
+    --a63-surface-raised-shadow: 0 0 0 1px var(--a63-border-control);
+    --a63-surface-recessed: var(--a63-surface-page);
+    --a63-surface-shadow: 0 0 #0000;
+    --a63-surface-sidebar: var(--a63-surface-page);
+    --a63-surface-sidebar-selected: var(--a63-surface-control-hover);
+    --a63-surface-texture-image: var(
+        --a63-if-light,
+        repeating-linear-gradient(
+          to bottom,
+          color-mix(in oklch, var(--a63-action-primary) 3%, transparent) 0px,
+          color-mix(in oklch, var(--a63-action-primary) 3%, transparent) 1px,
+          transparent 1px,
+          transparent 3px
+        )
+      )
+      var(
+        --a63-if-dark,
+        repeating-linear-gradient(
+          to bottom,
+          color-mix(in oklch, var(--a63-action-primary) 5%, transparent) 0px,
+          color-mix(in oklch, var(--a63-action-primary) 5%, transparent) 1px,
+          transparent 1px,
+          transparent 3px
+        )
+      );
+    --a63-switch-off-background: var(--a63-surface-page);
+    --a63-switch-off-border: var(--a63-border-input);
+    --a63-switch-on-thumb-background: var(--a63-action-primary-foreground);
+    --a63-switch-thumb-shadow: 0 0 #0000;
+    --a63-tabs-attached-border: var(--a63-border-control);
+    --a63-tabs-attached-seam-border: var(--a63-text-primary);
+    --a63-tabs-attached-selected-border: var(--a63-text-primary);
+    --a63-tabs-attached-selected-shadow: 0 0 #0000;
+    --a63-tabs-label: var(--a63-text-secondary);
+    --a63-tabs-plate-background: var(--a63-text-primary);
+    --a63-tabs-plate-shadow: 0 0 #0000;
+    --a63-tabs-selected-label: var(--a63-surface-page);
+    --a63-tabs-track-background: var(--a63-surface-page);
+    --a63-tabs-track-shadow: inset 0 0 0 1px var(--a63-border-control);
     --a63-text-primary: var(
         --a63-if-light,
         color-mix(in oklch, var(--a63-action-primary) 52%, black)
       )
-      var(--a63-if-dark, color-mix(in oklch, var(--a63-action-primary) 25%, white));
+      var(--a63-if-dark, color-mix(in oklab, var(--a63-brand-200) 80%, white));
     --a63-text-secondary: var(
         --a63-if-light,
-        color-mix(in oklch, var(--a63-action-primary) 70%, black)
+        color-mix(in oklch, var(--a63-action-primary) 78%, black)
       )
-      var(
-        --a63-if-dark,
-        color-mix(
-          in oklab,
-          color-mix(in oklab, var(--a63-text-accent) 48%, var(--surface-dark-11))
-            calc(100% - var(--a63-surface-tint) * 0.3),
-          var(--a63-brand-50) calc(var(--a63-surface-tint) * 0.3)
-        )
-      );
+      var(--a63-if-dark, color-mix(in oklab, var(--a63-brand-400) 45%, var(--a63-brand-300)));
     --a63-text-tertiary: var(
         --a63-if-light,
-        color-mix(in oklch, var(--a63-action-primary) 90%, black)
+        color-mix(in oklab, var(--a63-action-primary) 94%, var(--a63-surface-page))
       )
-      var(
-        --a63-if-dark,
-        color-mix(
-          in oklab,
-          color-mix(in oklab, var(--a63-text-accent) 40%, var(--surface-dark-10))
-            calc(100% - var(--a63-surface-tint) * 0.3),
-          var(--a63-brand-100) calc(var(--a63-surface-tint) * 0.3)
-        )
-      );
+      var(--a63-if-dark, color-mix(in oklab, var(--a63-brand-400) 90%, var(--a63-surface-page)));
     --a63-toggle-on-background: var(--a63-text-primary);
     --a63-toggle-on-foreground: var(--a63-surface-page);
-    --a63-track-shadow: inset 0 0 4px -1px
-      color-mix(in oklch, var(--a63-action-primary) 22%, transparent);
+    --a63-tooltip-background: var(--a63-text-primary);
+    --a63-tooltip-label: var(--a63-surface-page);
+    --a63-tooltip-shadow: 0 0 #0000;
     --a63-weather-background-color: var(
         --a63-if-light,
         color-mix(in oklch, var(--a63-action-primary) 34%, white 66%)
@@ -599,12 +786,10 @@
       var(--a63-if-dark, 0 0 8px color-mix(in oklch, var(--a63-action-primary) 38%, transparent));
     --a63-widget-rim-image: linear-gradient(
       180deg,
-      color-mix(in oklch, var(--a63-action-primary) 30%, transparent),
-      color-mix(in oklch, var(--a63-action-primary) 10%, transparent)
+      var(--a63-border-control),
+      var(--a63-border-control)
     );
-    --a63-widget-shadow: var(--terminal-overlay-glow);
-    --terminal-overlay-glow: 0 0 20px -4px
-      color-mix(in oklch, var(--a63-action-primary) 40%, transparent);
+    --a63-widget-shadow: 0 0 #0000;
   }
 
   /* source: packages/design/tokens/themes/terminal/theme.resolver.json#/sets/04-data-a63-theme-terminal-radius-scope */
@@ -633,5 +818,9 @@
     --a63-track-rail-radius: var(--a63-control-radius);
     /* Again on a nested radius scope, so the knob follows the control radius the scope recomputes. */
     --a63-track-knob-radius: var(--a63-control-radius);
+    /* Again on a nested radius scope, so it follows the radius chosen there. */
+    --a63-action-control-round-radius: var(--a63-control-radius);
+    /* Again on a nested radius scope, so it follows the radius chosen there. */
+    --a63-segment-pill-radius: var(--a63-control-radius);
   }
 }

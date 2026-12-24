@@ -122,6 +122,12 @@
         },
         "filter": {
           "keyword": "none"
+        },
+        "box-shadow": {
+          "var": "--a63-segment-cell-shadow",
+          "fallback": {
+            "keyword": "none"
+          }
         }
       }
     },
@@ -268,10 +274,16 @@
       },
       "properties": {
         "border-width": {
-          "var": "--a63-control-border-width"
+          "var": "--a63-segment-border-width",
+          "fallback": {
+            "var": "--a63-control-border-width"
+          }
         },
         "border-radius": {
-          "var": "--radius-pill"
+          "var": "--a63-segment-pill-radius",
+          "fallback": {
+            "var": "--radius-pill"
+          }
         },
         "border-color": {
           "var": "--a63-segment-pill-border",
@@ -295,6 +307,12 @@
           "var": "--a63-segment-pill-label",
           "fallback": {
             "var": "--a63-text-primary"
+          }
+        },
+        "box-shadow": {
+          "var": "--a63-segment-cell-shadow",
+          "fallback": {
+            "keyword": "none"
           }
         }
       },

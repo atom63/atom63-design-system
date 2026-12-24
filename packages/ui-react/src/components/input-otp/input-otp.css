@@ -116,7 +116,7 @@
   );
   width: var(--input-otp-slot-size);
   height: var(--input-otp-slot-size);
-  border-width: var(--a63-control-border-width);
+  border-width: var(--a63-field-border-width, var(--a63-control-border-width));
   border-style: solid;
   border-color: var(--input-otp-border);
   background-color: var(--a63-field-background, var(--a63-surface-control));
@@ -134,12 +134,13 @@
   outline-color: var(--input-otp-ring);
 }
 
-/* A refused code: every box takes the danger edge, and the current one the danger status edge and ring. */
+/* A refused code: every box takes the danger edge, and the current one the danger status edge and ring, and a theme whose boxes have no border can draw the danger line inside each. */
 .a63-InputOTP-slot[aria-invalid='true'],
 .a63-InputOTP-slot:is(.a63-InputOTP:has(.a63-InputOTP-input[aria-invalid='true']) *) {
   --input-otp-border: var(--a63-border-danger);
   --input-otp-accent: var(--a63-status-danger);
   --input-otp-ring: var(--a63-status-danger);
+  box-shadow: var(--a63-field-slot-invalid-shadow, var(--a63-field-shadow));
 }
 
 /* A disabled code is quieter. */
@@ -159,7 +160,7 @@
   border-inline-start-width: 0;
 }
 .a63-InputOTP-slot:first-child {
-  border-inline-start-width: var(--a63-control-border-width);
+  border-inline-start-width: var(--a63-field-border-width, var(--a63-control-border-width));
   border-start-start-radius: var(--a63-control-radius);
   border-end-start-radius: var(--a63-control-radius);
 }

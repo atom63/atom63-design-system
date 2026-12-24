@@ -1083,6 +1083,7 @@
       var(--a63-action-primary-background) 82%,
       var(--a63-brand-700)
     );
+    --a63-progress-fill-gloss: var(--a63-segment-primary-gloss);
     --a63-progress-fill-shadow:
       inset 0 1px 1px var(--a63-tabs-attached-selected-border),
       1px 0 0 var(--a63-tabs-attached-selected-border);
@@ -1148,6 +1149,9 @@
     --a63-segment-pill-selected-background: var(--a63-segment-selected-background);
     --a63-segment-pill-selected-border: var(--a63-segment-track-border);
     --a63-segment-pill-selected-label: var(--a63-action-control-label);
+    --a63-segment-plate-shadow:
+      0 0 0 1px color-mix(in oklch, black 42%, transparent),
+      inset 0 1px 2px color-mix(in oklch, black 30%, transparent);
     --a63-segment-primary-background: var(--a63-action-primary-background);
     --a63-segment-primary-foreground: var(--a63-action-primary-label);
     --a63-segment-primary-plate-shadow:
@@ -1395,6 +1399,7 @@
     --a63-toggle-on-gloss: var(--a63-if-light, var(--a63-action-control-group-gloss))
       var(--a63-if-dark, var(--a63-segment-primary-gloss));
     --a63-toggle-shadow: var(--a63-segment-selected-shadow);
+    --a63-tooltip-background: oklch(0.973 0.071 103.193) /* --color-yellow-100 */;
     --a63-tooltip-label: var(--surface-light-12);
     --a63-track-shadow: var(
         --a63-if-light,
@@ -1458,8 +1463,6 @@
       color-mix(in oklch, white 12%, transparent)
     );
     --a63-widget-shadow: var(--aqua-overlay-drop);
-    --a63-elevation-1: var(--a63-surface-shadow);
-    --a63-elevation-2: var(--a63-surface-raised-shadow);
   }
 
   /* source: packages/design/tokens/themes/aqua/theme.resolver.json#/sets/04-data-a63-theme-aqua-radius-scope */
