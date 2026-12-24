@@ -137,6 +137,12 @@ describe('theme-private material under data-a63-theme', () => {
     expect(cssVar('--a63-action-control-border-width')).toBe('0px')
   })
 
+  it('retro draws no bevel inside a control that has its own border', () => {
+    root().setAttribute('data-a63-theme', 'retro')
+    expect(cssVar('--a63-control-shadow-flat')).toContain('2px 2px')
+    expect(cssVar('--a63-control-shadow-flat')).not.toContain('inset')
+  })
+
   it('terminal CRT glows track brand on the theme scope', () => {
     root().setAttribute('data-a63-theme', 'terminal')
     root().setAttribute('data-a63-brand', 'blue')

@@ -161,7 +161,7 @@ export const themeRegistry = [
       {
         lever: 'depth',
         note: 'Hard offset shadows under controls, fields and dragged windows.',
-        tokens: 15,
+        tokens: 16,
       },
       {
         lever: 'paint',
