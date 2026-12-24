@@ -136,9 +136,9 @@ function DrawerSpecimen() {
         <DrawerContent initialFocus={false}>
           <DrawerHeader>
             <DrawerTitle>Share album</DrawerTitle>
-            <DrawerDescription>Drag the handle down to close.</DrawerDescription>
+            <DrawerDescription>Drag down to close.</DrawerDescription>
           </DrawerHeader>
-          <DrawerBody>Anyone with the link can view it.</DrawerBody>
+          <DrawerBody>Anyone can view it.</DrawerBody>
           <DrawerFooter>
             <DrawerClose render={<Button variant="primary">Copy link</Button>} />
           </DrawerFooter>
