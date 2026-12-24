@@ -14,6 +14,7 @@ import {
   componentLabel,
   type ComponentCatalogItem,
 } from '../lib/component-catalog'
+import { loadChunk } from '../lib/load-chunk'
 import { getComponentDoc } from '../lib/component-docs'
 import { ComponentAccessibilitySection } from './component-accessibility-section'
 import { ComponentContractSection } from './component-contract-section'
@@ -84,7 +85,10 @@ const storyPreviews = Object.fromEntries(
     }
 
     const Preview = lazy(async () => {
-      const [storyModule, storySource] = await Promise.all([loadModule(), loadSource()])
+      const [storyModule, storySource] = await Promise.all([
+        loadChunk(loadModule),
+        loadChunk(loadSource),
+      ])
       return {
         default: function RepresentativeStory({ previewProfile }: GeneratedStoryPreviewProps) {
           return (
