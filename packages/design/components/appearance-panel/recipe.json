@@ -419,7 +419,10 @@
           "var": "--a63-action-primary"
         },
         "border-width": {
-          "var": "--a63-control-border-width"
+          "var": "--a63-action-sample-border-width",
+          "fallback": {
+            "var": "--a63-control-border-width"
+          }
         },
         "foreground": {
           "var": "--a63-action-primary-foreground"
