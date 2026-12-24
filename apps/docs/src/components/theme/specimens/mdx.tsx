@@ -1,4 +1,4 @@
-import { MDXContentProvider, mdxStyles } from '@atom63/mdx'
+import { MDXContentProvider, mdxStyles, PhotoSwipeGallery, PhotoSwipeImage } from '@atom63/mdx'
 import {
   Accordion,
   Callout,
@@ -7,6 +7,7 @@ import {
   Compare,
   ComparisonPair,
   CreditsBlock,
+  DemoConfigPanel,
   DemoStage,
   DocExample,
   ExampleContainer,
@@ -27,10 +28,18 @@ import {
   Timeline,
   VideoBlock,
 } from '@atom63/mdx/blocks'
-import { MdxSourceEditor } from '@atom63/mdx/editor'
-import { Aside, Section } from '@atom63/mdx/primitives'
+import { MdxLivePreview, MdxSourceEditor, MdxSourceView } from '@atom63/mdx/editor'
+import {
+  Aside,
+  Bleed,
+  Grid,
+  Reveal,
+  Section,
+  Stack as MdxStack,
+  Stagger,
+} from '@atom63/mdx/primitives'
 import { Button } from '@atom63/ui-react'
-import { type ReactNode, useId, useState } from 'react'
+import { type ReactNode, useId, useRef, useState } from 'react'
 import { PICTURE, PICTURE_MUTED, Stack, type ThemeSpecimenGroup } from './kit'
 import ProseSample from './prose.mdx'
 
@@ -68,6 +77,25 @@ function EditorSpecimen() {
     <div className="h-40 overflow-hidden rounded-lg border border-border">
       <MdxSourceEditor onChange={setSource} value={source} />
     </div>
+  )
+}
+
+const SOURCE = '## Hello\n\nA line of **MDX**.'
+
+function DemoStageSpecimen() {
+  const stage = useRef<HTMLElement>(null)
+  return (
+    <DemoStage
+      headerEnd={
+        // The media query never matches, so a phone draws the panel here and not a sheet.
+        <DemoConfigPanel defaultOpen mobileQuery="not all" panelWidth={180} stageRef={stage}>
+          <p className="m-0 p-item text-sm">Speed, 40%</p>
+        </DemoConfigPanel>
+      }
+      ref={stage}
+    >
+      <div className="h-32">Demo content</div>
+    </DemoStage>
   )
 }
 
@@ -130,6 +158,31 @@ const groups: readonly ThemeSpecimenGroup[] = [
               <p>The main column.</p>
               <Aside>A note beside it.</Aside>
             </Section>
+          </Article>
+        ),
+      },
+      {
+        covers: [],
+        label: 'Grid, stack, bleed, reveal',
+        Specimen: () => (
+          // The clip stands in for the window that a bleed fills.
+          <Article>
+            <Grid>
+              <p>First cell</p>
+              <p>Second cell</p>
+            </Grid>
+            <div className="overflow-clip">
+              <Bleed className="bg-muted py-item text-center">Edge to edge</Bleed>
+            </div>
+            <MdxStack gap="sm">
+              <Reveal>
+                <p>Fades in once.</p>
+              </Reveal>
+              <Stagger>
+                <p>One after</p>
+                <p>the other.</p>
+              </Stagger>
+            </MdxStack>
           </Article>
         ),
       },
@@ -254,6 +307,7 @@ const groups: readonly ThemeSpecimenGroup[] = [
       },
       {
         covers: ['mdx-resource-list', 'mdx-credits'],
+        cuts: "A resource's note ends in an ellipsis.",
         label: 'Resource list, credits',
         Specimen: () => (
           <Stack>
@@ -289,6 +343,7 @@ const groups: readonly ThemeSpecimenGroup[] = [
     specimens: [
       {
         covers: ['mdx-code-block', 'mdx-technical-frame'],
+        cuts: 'Long lines scroll sideways.',
         label: 'Code block',
         Specimen: () => <CodeBlock code={SNIPPET} lang="tsx" />,
       },
@@ -312,12 +367,30 @@ const groups: readonly ThemeSpecimenGroup[] = [
       },
       {
         covers: ['mdx-demo-stage'],
-        label: 'Demo stage',
-        Specimen: () => <DemoStage>Demo content</DemoStage>,
+        label: 'Demo stage, config panel',
+        Specimen: DemoStageSpecimen,
       },
-      { covers: ['mdx-editor'], label: 'Source editor', Specimen: EditorSpecimen },
+      {
+        covers: ['mdx-editor'],
+        cuts: 'Long lines scroll sideways.',
+        label: 'Source editor',
+        Specimen: EditorSpecimen,
+      },
+      {
+        covers: ['mdx-editor'],
+        label: 'Source view, live preview',
+        Specimen: () => (
+          <Stack>
+            <MdxSourceView activeRange={{ endLine: 3, startLine: 3 }} source={SOURCE} />
+            <Article>
+              <MdxLivePreview components={{}} source={SOURCE} />
+            </Article>
+          </Stack>
+        ),
+      },
       {
         covers: ['mdx-mermaid'],
+        cuts: 'The title ends in an ellipsis.',
         label: 'Diagram',
         Specimen: () => <MermaidDiagram chart={FLOW} title="From token to theme" />,
       },
@@ -333,6 +406,15 @@ const groups: readonly ThemeSpecimenGroup[] = [
         Specimen: () => (
           <Article>
             <FigureBlock alt="Hills at dusk" caption="Hills at dusk." src={PICTURE} />
+            <PhotoSwipeGallery images={[]}>
+              <PhotoSwipeImage
+                alt="Hills in grey"
+                height={540}
+                index={0}
+                src={PICTURE_MUTED}
+                width={960}
+              />
+            </PhotoSwipeGallery>
           </Article>
         ),
       },

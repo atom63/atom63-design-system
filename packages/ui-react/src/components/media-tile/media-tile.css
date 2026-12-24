@@ -19,6 +19,8 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: end;
+  /* A tile stretched to its row's height keeps its picture at the top, in line with its neighbours'. */
+  align-content: start;
   min-width: 0;
   transition: background-color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
 }

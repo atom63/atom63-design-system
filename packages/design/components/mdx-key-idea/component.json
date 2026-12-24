@@ -25,6 +25,10 @@
       "role": "The idea in a line.",
       "presence": "optional"
     },
+    "panel": {
+      "role": "The frame’s panel, which the body sits on.",
+      "presence": "always"
+    },
     "body": {
       "role": "The idea explained.",
       "presence": "always"

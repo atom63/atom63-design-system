@@ -68,8 +68,8 @@
   ],
   "summary": {
     "sourceFiles": 63,
-    "declarations": 4377,
-    "uniqueCssVariables": 1674,
+    "declarations": 4380,
+    "uniqueCssVariables": 1675,
     "publicCssVariables": 222
   },
   "publicTier": {
@@ -17606,6 +17606,42 @@
       "name": "a63-dialog-caption-line-height",
       "cssVar": "--a63-dialog-caption-line-height",
       "type": "typography",
+      "value": "initial",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "source": "packages/design/tokens/theme-scope.resolver.json#/sets/theme-scope",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":where([data-a63-theme])"
+    },
+    {
+      "name": "a63-dialog-caption-order",
+      "cssVar": "--a63-dialog-caption-order",
+      "type": "dimension",
+      "value": "-1",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "source": "packages/design/tokens/themes/retro/theme.resolver.json#/sets/01-data-a63-theme-retro",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='retro']"
+    },
+    {
+      "name": "a63-dialog-caption-order",
+      "cssVar": "--a63-dialog-caption-order",
+      "type": "dimension",
+      "value": "-1",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "source": "packages/design/tokens/themes/terminal/theme.resolver.json#/sets/01-data-a63-theme-terminal",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='terminal']"
+    },
+    {
+      "name": "a63-dialog-caption-order",
+      "cssVar": "--a63-dialog-caption-order",
+      "type": "string",
       "value": "initial",
       "sourceFile": "packages/styles/src/tokens/theme-scope.css",
       "source": "packages/design/tokens/theme-scope.resolver.json#/sets/theme-scope",

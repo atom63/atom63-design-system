@@ -135,6 +135,8 @@
   border-start-end-radius: calc(
     var(--a63-overlay-radius, var(--radius-xl)) - var(--a63-dialog-caption-inset, 0px)
   );
+  /* A caption bar is the top of its window, over the media. */
+  order: var(--a63-dialog-caption-order, 0);
   /* Even lines when a title wraps, not a last word on its own. */
   text-wrap: balance;
 }

@@ -1052,6 +1052,7 @@ const groups: readonly ThemeSpecimenGroup[] = [
       { covers: ['tabs'], label: 'Tabs', Specimen: TabsSpecimen },
       {
         covers: ['breadcrumb', 'pagination', 'menubar'],
+        cuts: 'A pagination that runs out of room scrolls.',
         label: 'Breadcrumb, pagination, menubar',
         Specimen: WayfindingSpecimen,
       },

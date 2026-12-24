@@ -44,7 +44,7 @@ export function NoticeBlock(props: NoticeBlockProps) {
           <MdxFrameDescription className="mdx-key-idea-label">{label}</MdxFrameDescription>
           {title ? <MdxFrameTitle className="mdx-key-idea-title">{title}</MdxFrameTitle> : null}
         </MdxFrameHeader>
-        <MdxFramePanel surface="none">
+        <MdxFramePanel className="mdx-key-idea-panel" surface="none">
           <div className="mdx-key-idea-body" data-slot="mdx-key-idea-body">
             {body}
           </div>

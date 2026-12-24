@@ -36,7 +36,28 @@ InformDialog's title unreadable on the Retro and Terminal caption bar, and banne
 - The Carousel's buttons were tested as round in every theme (#984). Since #1000 a round Button is square in Retro and
   Terminal, so they are too, and the test says so.
 
+## Follow-up: every exported part
+
+A spec covers a component, not each part it exports, and an export without a spec was invisible to the checks. About
+165 public exports were drawn by no row. They are now, most in a new set, "Parts", and two more checks hold it:
+
+- `theme-exports.test.tsx` renders every row, records what React is asked to draw, and fails for a public export of any
+  published package that none of them draws. `themeExportOmissions` holds the ones left out, each with its reason.
+- `theme-review.visual.ts` fails for text cut by its box. YZ found the case on a screenshot: "这个上面的line 2lines，导致gapping不对了"
+  (a Drawer whose second line ran under its footer). A row that scrolls or slides on purpose says why in `cuts`.
+
+YZ also asked of the code block: "header/content之间要有visual separation吗？" The answer built here is no rule: the gap was
+38px and the code sat 5px off the label, so the two now sit close and share a left edge. The changeset lists the other
+faults this set showed.
+
+Gotchas:
+
+- The docs site loaded `@atom63/mdx/styles/a63.css` before `@atom63/ui-react/recipes.css`, so KeyIdea lost its label
+  colour, title size and gradient there. MDX goes last. atom63-learn has the old order (it is paused).
+- A dialog in a browser test is portalled to the body, outside the themed provider. Set `data-a63-theme` on the root
+  element, or the test measures Modern under every theme's name.
+- `Input` goes beside `FieldLabel`, not inside it: the label is a flex row, and a full-width input breaks its text.
+
 ## Still open
 
-- Numbers of an ordered list hang about 8px outside the text column in Terminal, whose figures are wider.
-- Labels in the Radius row of the appearance panel are cut off in a pane this narrow.
+- Pagination's labels follow the viewport, not the pagination's own width, so in a narrow pane it scrolls.

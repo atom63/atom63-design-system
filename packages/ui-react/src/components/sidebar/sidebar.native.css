@@ -291,7 +291,8 @@
 }
 
 /* ── Separator ───────────────────────────────────────────────────────────── */
-.a63-Sidebar-separator {
+/* As specific as the Separator's own full width, plus one: at 100% its margins push it past the end. */
+.a63-Separator.a63-Sidebar-separator[data-orientation='horizontal'] {
   width: auto;
 }
 
@@ -340,10 +341,11 @@
   opacity: 0;
 }
 
+/* Level with the group's label (a 2rem row under the group's space-2 padding), in line with the rows' actions. */
 .a63-Sidebar-group-action {
   position: absolute;
-  top: 50%;
-  inset-inline-end: 0;
+  top: calc(var(--a63-space-2) + 1rem);
+  inset-inline-end: var(--a63-space-2);
   display: flex;
   aspect-ratio: 1 / 1;
   width: var(--a63-control-min-size);
@@ -611,7 +613,7 @@
 }
 
 /* Group and menu actions draw at the rendered floor; touch adds the hit area. */
-.a63-Sidebar-group-action,
+.a63-Sidebar-group-action::before,
 .a63-Sidebar-menu-action::before {
   content: '';
   position: absolute;

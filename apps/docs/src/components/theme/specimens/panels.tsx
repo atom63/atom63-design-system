@@ -41,10 +41,6 @@ import {
   HoverCardContent,
   HoverCardTrigger,
   Input,
-  Item,
-  ItemContent,
-  ItemGroup,
-  ItemTitle,
   LoadMoreTrigger,
   NavigationMenu,
   NavigationMenuContent,
@@ -92,7 +88,6 @@ import {
   Slider,
 } from '@atom63/ui-react'
 import {
-  AppView,
   Container,
   GridChrome,
   GridRule,
@@ -129,16 +124,17 @@ function SheetSpecimen() {
   )
 }
 
+/* Tall enough for the theme with the widest letters: a panel that runs out of room scrolls its body. */
 function DrawerSpecimen() {
   return (
-    <OverlayStage height={300}>
+    <OverlayStage height={360}>
       <Drawer modal={false} open>
         <DrawerContent initialFocus={false}>
           <DrawerHeader>
             <DrawerTitle>Share album</DrawerTitle>
-            <DrawerDescription>Drag down to close.</DrawerDescription>
+            <DrawerDescription>Drag the handle down to close.</DrawerDescription>
           </DrawerHeader>
-          <DrawerBody>Anyone can view it.</DrawerBody>
+          <DrawerBody>Anyone with the link can view it.</DrawerBody>
           <DrawerFooter>
             <DrawerClose render={<Button variant="primary">Copy link</Button>} />
           </DrawerFooter>
@@ -231,33 +227,6 @@ function ConnectedPanelSpecimen() {
 
 /* ------------------------------------------------------------ Page structure */
 
-function AppViewSpecimen() {
-  return (
-    <div className="h-80 overflow-clip rounded-lg border border-border">
-      <AppView
-        bottomBar={
-          <Wrap>
-            <span className="min-w-0 flex-1 text-sm">Quiet hours</span>
-            <Button size="sm">Play</Button>
-          </Wrap>
-        }
-        layout="phone"
-        topBar={<strong className="text-sm">Library</strong>}
-      >
-        <ItemGroup>
-          {['Morning rotation', 'Quiet hours', 'Late drive'].map(title => (
-            <Item key={title} size="xs">
-              <ItemContent>
-                <ItemTitle>{title}</ItemTitle>
-              </ItemContent>
-            </Item>
-          ))}
-        </ItemGroup>
-      </AppView>
-    </div>
-  )
-}
-
 function SidebarSpecimen() {
   return (
     <SidebarProvider className="min-h-0">
@@ -329,7 +298,7 @@ function PageTitleSpecimen() {
     // A scroller of its own, so the sticky bar stays in the row.
     <div className="isolate overflow-hidden">
       <PageTitle
-        back={<PageTitleBack href="#library">Library</PageTitleBack>}
+        back={<PageTitleBack href="#home">Home</PageTitleBack>}
         meta="30 albums"
         title="Albums"
         trailing={
@@ -350,7 +319,7 @@ function PageTitleSpecimen() {
 function PageLayoutSpecimen() {
   return (
     // The transform keeps the chrome's fixed rails inside the row, and the height its full-page look.
-    <div className="relative h-64 [transform:translateZ(0)] overflow-clip">
+    <div className="relative h-80 [transform:translateZ(0)] overflow-clip">
       <GridChrome maxWidth="fluid">
         <Page render={<div />}>
           <Container chrome="grid" maxWidth="fluid" padding="x">
@@ -605,7 +574,6 @@ const groups: readonly ThemeSpecimenGroup[] = [
     id: 'structure',
     title: 'Page structure',
     specimens: [
-      { covers: ['app-view'], label: 'App view', Specimen: AppViewSpecimen },
       { covers: ['sidebar'], label: 'Sidebar', Specimen: SidebarSpecimen },
       { covers: ['sidebar-nav-tree'], label: 'Sidebar tree', Specimen: SidebarTreeSpecimen },
       { covers: ['page-title'], label: 'Page title', Specimen: PageTitleSpecimen },
@@ -622,6 +590,7 @@ const groups: readonly ThemeSpecimenGroup[] = [
       { covers: ['resizable'], label: 'Resizable', Specimen: ResizableSpecimen },
       {
         covers: ['scroll-area', 'scrollable-list'],
+        cuts: 'Both scroll.',
         label: 'Scroll area, scrollable list',
         Specimen: ScrollSpecimen,
       },
@@ -663,6 +632,7 @@ const groups: readonly ThemeSpecimenGroup[] = [
       { covers: ['feedback-state'], label: 'Feedback state', Specimen: FeedbackSpecimen },
       {
         covers: ['chat-conversation'],
+        cuts: 'The conversation scrolls.',
         label: 'Chat conversation',
         Specimen: ChatScrollSpecimen,
       },

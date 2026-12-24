@@ -93,10 +93,10 @@
   box-shadow: none;
 }
 
-/* The article code's body: padded space-3.5 by space-4. */
+/* The article code's body: straight under the header row, whose own padding is the gap, on the header's space-3 inline edge, and padded space-3.5 below. */
 .mdx-code-block-body {
-  padding-block: var(--a63-space-3_5);
-  padding-inline: var(--a63-space-4);
+  padding-block-end: var(--a63-space-3_5);
+  padding-inline: var(--a63-space-3);
 }
 
 /* The embedded viewport: padded space-3.5 at the top and bottom, space-4 at the start, three space-4 steps at the end to clear the copy control. */

@@ -37,6 +37,11 @@
         "property:line-height": "1.25",
         "property:margin-block-start": "8px"
       },
+      "panel": {
+        "property:border-width": "0",
+        "property:padding-block-start": "0",
+        "property:padding-inline": "12px"
+      },
       "body": {
         "property:color": ["oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.5551 0 none)","oklch(0.7101 0 none)","oklch(0.3007 0 none)","oklch(0.8989 0 none)","oklch(0.3023 0.1344 261.44)","oklch(0.8225 0.0974 242.54)"],
         "property:font-size": "15px",

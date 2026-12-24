@@ -43,10 +43,13 @@ version for coding agents.
 - **Look things up with `pnpm atom63`** (or the `atom63` MCP server from `.mcp.json`) before
   reading source: `pnpm atom63 component dialog`, `pnpm atom63 token --a63-surface-page`.
 - **Add a component with `pnpm ds:new <name>`**, not by copying one. `pnpm ds:new <name> --dry-run …` shows what it would change.
-- **Place a new component on the theme review page.** Every component with a spec, in every package, has a row
-  in `apps/docs/src/components/theme/specimens` (docs page `/themes/review`), which draws it in each theme and mode.
-  The docs unit test fails for a component no row names, `docs-visual` fails for a row that names one without
-  drawing it, and its screenshots compare the rest. Look at the new row in all four themes before you merge.
+- **Place a new component on the theme review page.** Every component with a spec, and every public export that
+  draws something, in every package, has a row in `apps/docs/src/components/theme/specimens` (docs page
+  `/themes/review`), which draws it in each theme and mode. The docs unit tests fail for a component no row names and
+  for an export no row draws (`themeExportOmissions` lists the few left out, each with a reason). `docs-visual` fails
+  for a row that names a component without drawing it and for text cut by its box (a row that scrolls or slides on
+  purpose says why in `cuts`), and its screenshots compare the rest. Look at the new row in all four themes before you
+  merge.
 - **Change a token in its DTCG source** under `packages/design/tokens` (tokens, `contracts/`, `themes/`,
   native CSS, the public tier), then run `pnpm --filter @atom63/styles generate:tokens`, which builds
   the CSS and manifest from them and copies into `packages/styles/src` only what the package publishes

@@ -166,7 +166,7 @@ export const themeRegistry = [
       {
         lever: 'paint',
         note: 'One grey face per mode for the page, panes and controls, white fields, black checks, solid brand menu rows and yellow tooltips.',
-        tokens: 123,
+        tokens: 124,
       },
       {
         lever: 'material',
@@ -202,7 +202,7 @@ export const themeRegistry = [
       {
         lever: 'paint',
         note: 'The brand in three intensities on a dark tube, or as dark ink on a lit page. Chosen cells, menu rows, titles and tooltips are reverse video.',
-        tokens: 72,
+        tokens: 73,
       },
       {
         lever: 'depth',

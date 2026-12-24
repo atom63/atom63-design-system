@@ -7,11 +7,25 @@ import {
 import { MdxPageSkeleton } from '@atom63/mdx/blocks'
 import {
   Autocomplete,
+  AutocompleteEmpty,
+  AutocompleteGroup,
+  AutocompleteGroupLabel,
   AutocompleteInput,
   AutocompleteItem,
   AutocompleteList,
   AutocompletePopup,
+  AutocompleteSeparator,
+  AutocompleteStatus,
   Button,
+  Combobox,
+  ComboboxEmpty,
+  ComboboxGroup,
+  ComboboxGroupLabel,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList,
+  ComboboxPopup,
+  ComboboxSeparator,
   Command,
   CommandDialog,
   CommandDialogPopup,
@@ -20,17 +34,69 @@ import {
   CommandList,
   CommandPanel,
   ContextMenu,
+  ContextMenuCheckboxItem,
   ContextMenuContent,
+  ContextMenuGroup,
   ContextMenuItem,
+  ContextMenuLabel,
+  ContextMenuRadioGroup,
+  ContextMenuRadioItem,
   ContextMenuSeparator,
   ContextMenuShortcut,
+  ContextMenuSub,
+  ContextMenuSubContent,
+  ContextMenuSubTrigger,
   ContextMenuTrigger,
   Dialog,
   DialogDescription,
   DialogHeader,
   DialogPopup,
   DialogTitle,
+  Drawer,
+  DrawerContent,
+  DrawerHeader,
+  DrawerTitle,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuSeparator,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
+  DropdownMenuTrigger,
+  Menubar,
+  MenubarCheckboxItem,
+  MenubarContent,
+  MenubarGroup,
+  MenubarItem,
+  MenubarLabel,
+  MenubarMenu,
+  MenubarRadioGroup,
+  MenubarRadioItem,
+  MenubarSeparator,
+  MenubarShortcut,
+  MenubarSub,
+  MenubarSubContent,
+  MenubarSubTrigger,
+  MenubarTrigger,
+  Select,
+  SelectGroup,
+  SelectGroupLabel,
+  SelectItem,
+  SelectPopup,
+  SelectSeparator,
+  SelectTrigger,
+  SelectValue,
+  Item,
+  ItemContent,
+  ItemGroup,
+  ItemTitle,
 } from '@atom63/ui-react'
+import { AppView, ReaderLayout } from '@atom63/ui-react/layout'
 import { MediaLightbox, type MediaLightboxItem, VideoDialog } from '@atom63/ui-react/media'
 import { AppearanceMenu } from '@atom63/ui-react/theme'
 import { type ReactNode, useEffect, useRef } from 'react'
@@ -90,6 +156,21 @@ function ContextMenuScreen() {
           <ContextMenuShortcut>⌘C</ContextMenuShortcut>
         </ContextMenuItem>
         <ContextMenuItem disabled>Paste</ContextMenuItem>
+        <ContextMenuSub>
+          <ContextMenuSubTrigger>Share</ContextMenuSubTrigger>
+          <ContextMenuSubContent>
+            <ContextMenuItem>Email</ContextMenuItem>
+          </ContextMenuSubContent>
+        </ContextMenuSub>
+        <ContextMenuSeparator />
+        <ContextMenuGroup>
+          <ContextMenuLabel>View</ContextMenuLabel>
+          <ContextMenuCheckboxItem defaultChecked>Show grid</ContextMenuCheckboxItem>
+        </ContextMenuGroup>
+        <ContextMenuRadioGroup defaultValue="list">
+          <ContextMenuRadioItem value="grid">Grid</ContextMenuRadioItem>
+          <ContextMenuRadioItem value="list">List</ContextMenuRadioItem>
+        </ContextMenuRadioGroup>
         <ContextMenuSeparator />
         <ContextMenuItem variant="destructive">Delete</ContextMenuItem>
       </ContextMenuContent>
@@ -117,25 +198,200 @@ function MediaLightboxScreen() {
   )
 }
 
-const CITIES = ['Lisbon', 'London', 'Los Angeles']
+const CITIES = [
+  { cities: ['Lisbon', 'London'], region: 'Europe' },
+  { cities: ['Los Angeles'], region: 'Americas' },
+]
+const ALL_CITIES = CITIES.flatMap(group => group.cities)
 
 /* An open list hides the rest of its page from assistive technology, so it needs its own. */
 function AutocompleteScreen() {
   return (
     <div className="p-section">
-      <Autocomplete defaultValue="L" items={CITIES} open>
-        <AutocompleteInput aria-label="City" showClear />
+      <Autocomplete defaultValue="L" items={ALL_CITIES} open>
+        <AutocompleteInput aria-label="City" showClear showTrigger />
         <AutocompletePopup>
+          <AutocompleteStatus>3 cities</AutocompleteStatus>
           <AutocompleteList>
-            {(city: string) => (
-              <AutocompleteItem key={city} value={city}>
-                {city}
-              </AutocompleteItem>
-            )}
+            {CITIES.map((group, index) => (
+              <AutocompleteGroup key={group.region}>
+                {index > 0 ? <AutocompleteSeparator /> : null}
+                <AutocompleteGroupLabel>{group.region}</AutocompleteGroupLabel>
+                {group.cities.map(city => (
+                  <AutocompleteItem key={city} value={city}>
+                    {city}
+                  </AutocompleteItem>
+                ))}
+              </AutocompleteGroup>
+            ))}
           </AutocompleteList>
         </AutocompletePopup>
       </Autocomplete>
     </div>
+  )
+}
+
+function EmptyListScreen() {
+  return (
+    <div className="p-section">
+      <Autocomplete defaultValue="Zz" items={ALL_CITIES} open>
+        <AutocompleteInput aria-label="City" />
+        <AutocompletePopup>
+          <AutocompleteEmpty>No city found.</AutocompleteEmpty>
+        </AutocompletePopup>
+      </Autocomplete>
+    </div>
+  )
+}
+
+function ComboboxScreen() {
+  return (
+    <div className="p-section">
+      <Combobox defaultValue="London" items={ALL_CITIES} open>
+        <ComboboxInput aria-label="Office" />
+        <ComboboxPopup>
+          <ComboboxEmpty>No office found.</ComboboxEmpty>
+          <ComboboxList>
+            {CITIES.map((group, index) => (
+              <ComboboxGroup key={group.region}>
+                {index > 0 ? <ComboboxSeparator /> : null}
+                <ComboboxGroupLabel>{group.region}</ComboboxGroupLabel>
+                {group.cities.map(city => (
+                  <ComboboxItem key={city} value={city}>
+                    {city}
+                  </ComboboxItem>
+                ))}
+              </ComboboxGroup>
+            ))}
+          </ComboboxList>
+        </ComboboxPopup>
+      </Combobox>
+    </div>
+  )
+}
+
+function SelectScreen() {
+  return (
+    <div className="p-section">
+      <Select
+        defaultValue="London"
+        items={ALL_CITIES.map(city => ({ label: city, value: city }))}
+        open
+      >
+        <SelectTrigger aria-label="Branch">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectPopup>
+          {CITIES.map((group, index) => (
+            <SelectGroup key={group.region}>
+              {index > 0 ? <SelectSeparator /> : null}
+              <SelectGroupLabel>{group.region}</SelectGroupLabel>
+              {group.cities.map(city => (
+                <SelectItem key={city} value={city}>
+                  {city}
+                </SelectItem>
+              ))}
+            </SelectGroup>
+          ))}
+        </SelectPopup>
+      </Select>
+    </div>
+  )
+}
+
+function SubmenuScreen() {
+  return (
+    <div className="p-item">
+      <DropdownMenu open>
+        <DropdownMenuTrigger render={<Button variant="outline">Share</Button>} />
+        <DropdownMenuContent align="start">
+          <DropdownMenuSub open>
+            <DropdownMenuSubTrigger>Send to</DropdownMenuSubTrigger>
+            <DropdownMenuSubContent>
+              <DropdownMenuItem>Email</DropdownMenuItem>
+              <DropdownMenuItem>Messages</DropdownMenuItem>
+            </DropdownMenuSubContent>
+          </DropdownMenuSub>
+          <DropdownMenuSeparator />
+          <DropdownMenuGroup>
+            <DropdownMenuLabel>Access</DropdownMenuLabel>
+            <DropdownMenuRadioGroup defaultValue="view">
+              <DropdownMenuRadioItem value="view">View</DropdownMenuRadioItem>
+              <DropdownMenuRadioItem value="edit">Edit</DropdownMenuRadioItem>
+            </DropdownMenuRadioGroup>
+          </DropdownMenuGroup>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
+  )
+}
+
+function MenubarScreen() {
+  return (
+    <div className="p-item">
+      <Menubar>
+        <MenubarMenu open>
+          <MenubarTrigger>View</MenubarTrigger>
+          <MenubarContent>
+            <MenubarItem>
+              Reload
+              <MenubarShortcut>⌘R</MenubarShortcut>
+            </MenubarItem>
+            <MenubarSub>
+              <MenubarSubTrigger>Zoom</MenubarSubTrigger>
+              <MenubarSubContent>
+                <MenubarItem>Zoom in</MenubarItem>
+              </MenubarSubContent>
+            </MenubarSub>
+            <MenubarSeparator />
+            <MenubarGroup>
+              <MenubarLabel>Layout</MenubarLabel>
+              <MenubarCheckboxItem defaultChecked>Show sidebar</MenubarCheckboxItem>
+            </MenubarGroup>
+            <MenubarRadioGroup defaultValue="grid">
+              <MenubarRadioItem value="grid">Grid</MenubarRadioItem>
+              <MenubarRadioItem value="list">List</MenubarRadioItem>
+            </MenubarRadioGroup>
+          </MenubarContent>
+        </MenubarMenu>
+        <MenubarMenu>
+          <MenubarTrigger>Help</MenubarTrigger>
+        </MenubarMenu>
+      </Menubar>
+    </div>
+  )
+}
+
+function ReaderScreen() {
+  return (
+    <ReaderLayout aside={<p className="m-0 text-sm text-muted-foreground">On this page</p>}>
+      <p className="m-0 text-sm">The reading column, with room for a rail beside it.</p>
+    </ReaderLayout>
+  )
+}
+
+function AppViewScreen() {
+  return (
+    <AppView
+      bottomBar={
+        <div className="flex items-center gap-item">
+          <span className="min-w-0 flex-1 text-sm">Quiet hours</span>
+          <Button size="sm">Play</Button>
+        </div>
+      }
+      layout="phone"
+      topBar={<strong className="text-sm">Library</strong>}
+    >
+      <ItemGroup>
+        {['Morning rotation', 'Quiet hours', 'Late drive'].map(title => (
+          <Item key={title} size="xs">
+            <ItemContent>
+              <ItemTitle>{title}</ItemTitle>
+            </ItemContent>
+          </Item>
+        ))}
+      </ItemGroup>
+    </AppView>
   )
 }
 
@@ -179,11 +435,37 @@ export const themeScreens: readonly ThemeScreen[] = [
     ),
   },
   {
+    covers: ['drawer'],
+    id: 'drawer',
+    label: 'Drawer over its scrim',
+    Screen: () => (
+      <Drawer open>
+        <DrawerContent>
+          <DrawerHeader>
+            <DrawerTitle>Share album</DrawerTitle>
+          </DrawerHeader>
+        </DrawerContent>
+      </Drawer>
+    ),
+  },
+  {
     covers: ['autocomplete'],
     id: 'autocomplete',
     label: 'Autocomplete',
     Screen: AutocompleteScreen,
   },
+  {
+    covers: ['autocomplete'],
+    id: 'autocomplete-empty',
+    label: 'Autocomplete, nothing found',
+    Screen: EmptyListScreen,
+  },
+  { covers: [], id: 'combobox', label: 'Combobox', Screen: ComboboxScreen },
+  { covers: ['select'], id: 'select', label: 'Select', Screen: SelectScreen },
+  { covers: ['dropdown-menu'], id: 'submenu', label: 'Submenu', Screen: SubmenuScreen },
+  { covers: ['app-view'], id: 'app-view', label: 'App view', Screen: AppViewScreen },
+  { covers: [], id: 'reader', label: 'Reader layout', Screen: ReaderScreen },
+  { covers: ['menubar'], id: 'menubar', label: 'Open menubar', Screen: MenubarScreen },
   {
     covers: ['context-menu'],
     id: 'context-menu',
@@ -204,6 +486,7 @@ export const themeScreens: readonly ThemeScreen[] = [
       <InformDialog
         actions={[{ id: 'ok', label: 'Got it', onSelect: () => {}, variant: 'primary' }]}
         body="This interface is still changing."
+        media={<img alt="" src={PICTURE} />}
         open
         title="Before you continue"
       />

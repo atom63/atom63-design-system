@@ -45,6 +45,13 @@
   color: var(--a63-text-primary);
 }
 
+/* The panel under the header: no padding above, because the header’s own padding is the gap, and the header’s inline padding with no border, so the body starts on the title’s edge. */
+.mdx-key-idea-panel {
+  padding-block-start: 0;
+  padding-inline: var(--a63-space-3);
+  border-width: 0;
+}
+
 /* The body: base and relaxed, secondary, held to a 65ch measure. */
 .mdx-key-idea-body {
   max-inline-size: 65ch;

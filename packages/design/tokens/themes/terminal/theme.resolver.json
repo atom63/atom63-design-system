@@ -1427,6 +1427,11 @@
             },
             "dialog": {
               "caption": {
+                "order": {
+                  "$type": "number",
+                  "$value": -1,
+                  "$description": "A title bar is the top of its window, so it goes over an alert dialog's media."
+                },
                 "background": {
                   "$type": "color",
                   "$value": "{a63.text.primary}",

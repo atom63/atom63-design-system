@@ -81,6 +81,9 @@
 }
 .a63-Field[data-orientation='horizontal'] > [data-slot='field-label'] {
   flex: 1 1 auto;
+  /* Beside a control that fills the row a label may wrap between words, never inside one. */
+  min-inline-size: min-content;
+  overflow-wrap: break-word;
 }
 /* prod: nudge checkbox/radio to the first text line when content stacks beside them */
 .a63-Field[data-orientation='horizontal']:has(> [data-slot='field-content']) > [role='checkbox'],
@@ -111,6 +114,8 @@
   }
   .a63-Field[data-orientation='responsive'] > [data-slot='field-label'] {
     flex: 1 1 auto;
+    min-inline-size: min-content;
+    overflow-wrap: break-word;
   }
   .a63-Field[data-orientation='responsive']:has(> [data-slot='field-content']) > [role='checkbox'],
   .a63-Field[data-orientation='responsive']:has(> [data-slot='field-content']) > [role='radio'] {

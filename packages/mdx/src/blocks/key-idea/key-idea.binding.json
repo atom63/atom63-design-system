@@ -16,6 +16,9 @@
     "title": {
       "at": ".mdx-key-idea-title"
     },
+    "panel": {
+      "at": ".mdx-key-idea-panel"
+    },
     "body": {
       "at": ".mdx-key-idea-body"
     },

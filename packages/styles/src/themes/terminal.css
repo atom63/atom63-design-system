@@ -137,6 +137,8 @@
     --a63-progress-track-height: 0.5rem;
     --a63-progress-track-radius: 0px;
     --a63-scrollbar-thumb-background: var(--a63-border-input);
+    /* A title bar is the top of its window, so it goes over an alert dialog's media. */
+    --a63-dialog-caption-order: -1;
     /* The title line of a full-screen program: a bar in reverse video. */
     --a63-dialog-caption-background: var(--a63-text-primary);
     --a63-dialog-caption-label: var(--a63-surface-page);

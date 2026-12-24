@@ -87,7 +87,8 @@ Atom63 apps should import the Atom63 adapter after `@atom63/styles`, Tailwind, a
 @import "@atom63/styles";
 @import "@atom63/styles/tailwind";
 @import "@atom63/styles/compat/shadcn";
-@import "@atom63/mdx/styles/a63.css";
+@import "@atom63/ui-react/recipes.css";
+@import "@atom63/mdx/styles/a63.css"; /* after ui-react's recipes, whose parts its blocks restyle */
 @source "../../node_modules/@atom63/ui-react/dist/**/*.js"; /* your UI scan */
 ```
 

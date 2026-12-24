@@ -8777,7 +8777,7 @@ export const themeRegistry: readonly [{
     }, {
         readonly lever: "paint";
         readonly note: "One grey face per mode for the page, panes and controls, white fields, black checks, solid brand menu rows and yellow tooltips.";
-        readonly tokens: 123;
+        readonly tokens: 124;
     }, {
         readonly lever: "material";
         readonly note: "No gloss anywhere: every fill is flat.";
@@ -8805,7 +8805,7 @@ export const themeRegistry: readonly [{
     readonly levers: readonly [{
         readonly lever: "paint";
         readonly note: "The brand in three intensities on a dark tube, or as dark ink on a lit page. Chosen cells, menu rows, titles and tooltips are reverse video.";
-        readonly tokens: 72;
+        readonly tokens: 73;
     }, {
         readonly lever: "depth";
         readonly note: "In dark mode a lit block blooms, tight to its edge. In light mode nothing does, and a window has a solid block shadow.";

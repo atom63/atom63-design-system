@@ -10,6 +10,7 @@ import {
   CarouselPrevious,
   LayeredScene,
   LayeredSceneContent,
+  LayeredSceneForeground,
   LayeredScenePlate,
   LayeredSceneStage,
   Marquee,
@@ -18,9 +19,15 @@ import {
   Spot,
   TextTicker,
 } from '@atom63/ui-react'
-import { Image, Video, VideoModal } from '@atom63/ui-react/media'
+import {
+  Image,
+  MediaLightboxZoomCursor,
+  Video,
+  VideoModal,
+  VideoThumbnail,
+} from '@atom63/ui-react/media'
 import { Sun } from 'lucide-react'
-import { PICTURE, PICTURE_MUTED, Stack, type ThemeSpecimenGroup } from './kit'
+import { PICTURE, PICTURE_FRONT, PICTURE_MUTED, Stack, type ThemeSpecimenGroup } from './kit'
 
 function ImageSpecimen() {
   return (
@@ -68,6 +75,7 @@ function SceneSpecimen() {
       <LayeredSceneStage>
         <div className="h-24 rounded-lg bg-card" />
       </LayeredSceneStage>
+      <LayeredSceneForeground showOnPhone src={PICTURE_FRONT} />
     </LayeredScene>
   )
 }
@@ -114,8 +122,32 @@ const groups: readonly ThemeSpecimenGroup[] = [
         label: 'Video modal',
         Specimen: () => <VideoModal title="Product tour" videoSources={[]} />,
       },
+      {
+        covers: [],
+        label: 'Video thumbnail',
+        Specimen: () => (
+          <div className="aspect-video overflow-hidden rounded-lg">
+            <VideoThumbnail alt="Hills" playback="still" poster={PICTURE} src="/tour.mp4" />
+          </div>
+        ),
+      },
       { covers: ['media-tile'], label: 'Media tile', Specimen: TileSpecimen },
-      { covers: ['carousel'], label: 'Carousel', Specimen: CarouselSpecimen },
+      {
+        covers: [],
+        label: 'Zoom cursor',
+        // The cursor is fixed to the window; the transform holds it to the row.
+        Specimen: () => (
+          <div className="relative h-24 [transform:translateZ(0)] overflow-clip rounded-lg bg-muted">
+            <MediaLightboxZoomCursor active x={96} y={48} />
+          </div>
+        ),
+      },
+      {
+        covers: ['carousel'],
+        cuts: 'The next slides wait past the edge.',
+        label: 'Carousel',
+        Specimen: CarouselSpecimen,
+      },
     ],
   },
   {
@@ -144,6 +176,7 @@ const groups: readonly ThemeSpecimenGroup[] = [
       { covers: ['progressive-blur'], label: 'Progressive blur', Specimen: BlurSpecimen },
       {
         covers: ['marquee', 'text-ticker'],
+        cuts: 'Both move text past their edge.',
         label: 'Marquee, text ticker',
         Specimen: MovingTextSpecimen,
       },

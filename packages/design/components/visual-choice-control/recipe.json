@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/recipe.schema.json",
   "component": "visual-choice-control",
-  "description": "How VisualChoiceControl looks: the segment archetype, drawn as cards. A recessed tray (the --a63-segment-track-* treatment, the muted surface by default) holds the cards in the three or four equal columns the caller asks for, a tight step in from its hairline edge, and a raised plate (the segment's selected treatment with the control shadow, as in SegmentedControl) slides behind the chosen one. A card draws no edge or fill of its own: an item step in, its preview a tight step over its name, which is extra small and medium weight, both in secondary text. Under the pointer and when chosen it goes to primary text; pressed, it settles to 99%; focused from the keyboard it draws the focus ring as a 2px outline. The tray takes the xl radius, and the cards and the plate the same radius inside the inset. The web renderer prints it as the rules of visual-choice-control.css; visual-choice-control.native.css holds the fieldset reset, the column template, the plate's measured position and slide, the transitions (control feedback, none under reduced motion) and the forced colours.",
+  "description": "How VisualChoiceControl looks: the segment archetype, drawn as cards. A recessed tray (the --a63-segment-track-* treatment, the muted surface by default) holds the cards in the three or four equal columns the caller asks for, a tight step in from its hairline edge, and a raised plate (the segment's selected treatment with the control shadow, as in SegmentedControl) slides behind the chosen one. A card draws no edge or fill of its own: an item step in above and below and a tight step at the sides, its preview a tight step over its name, which is extra small and medium weight, both in secondary text. Under the pointer and when chosen it goes to primary text; pressed, it settles to 99%; focused from the keyboard it draws the focus ring as a 2px outline. The tray takes the xl radius, and the cards and the plate the same radius inside the inset. The web renderer prints it as the rules of visual-choice-control.css; visual-choice-control.native.css holds the fieldset reset, the column template (fewer columns in a narrow AppearanceSection, so no name is cut), the plate's measured position and slide, the transitions (control feedback, none under reduced motion) and the forced colours.",
   "axes": [],
   "rules": [
     {
@@ -112,7 +112,7 @@
       }
     },
     {
-      "description": "A card: an item step in, its preview a tight step over its name, in secondary text.",
+      "description": "A card: an item step in above and below, a tight step at the sides so its name has room, its preview a tight step over its name, in secondary text.",
       "part": "option",
       "when": {},
       "properties": {
@@ -123,7 +123,7 @@
           "var": "--a63-spacing-item"
         },
         "padding-inline": {
-          "var": "--a63-spacing-item"
+          "var": "--a63-spacing-tight"
         },
         "border-radius": {
           "fn": "max",

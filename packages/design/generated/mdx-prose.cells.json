@@ -232,7 +232,7 @@
       },
       "list": {
         "property:margin-block-start": "16px",
-        "property:padding-inline-start": "16px"
+        "property:padding-inline-start": "24px"
       },
       "bullet-list": {
         "property:list-style-type": "disc"
