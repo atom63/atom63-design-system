@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import { buttonSizes } from '@atom63/ui-foundation'
 import { describe, expect, it } from 'vitest'
 
 /*
@@ -35,6 +36,28 @@ const componentImportLines = recipesCss
   .split('\n')
   .map(line => line.trim())
   .filter(line => line.startsWith('@import') && line.includes('../components/'))
+
+describe('button.css radius', () => {
+  // The rules that set the radius have equal specificity, so the last match wins.
+  const radiusRules = [
+    ...readRecipe('button')
+      .replace(/\/\*[\s\S]*?\*\//g, '')
+      .matchAll(/([^{}]+)\{([^{}]*)\}/g),
+  ].flatMap(([, selector, body]) => {
+    const value = body?.match(/--button-radius:\s*([^;]+);/)?.[1]
+    return selector && value ? [{ selector: selector.trim(), value }] : []
+  })
+
+  it.each(buttonSizes)('keeps round and dashed buttons fully round at %s', size => {
+    for (const axis of [{ shape: 'round' }, { variant: 'dashed' }]) {
+      const button = document.createElement('button')
+      button.className = 'a63-Button'
+      Object.assign(button.dataset, { size, ...axis })
+      const winner = radiusRules.filter(rule => button.matches(rule.selector)).at(-1)
+      expect(winner?.value, JSON.stringify(axis)).toBe('var(--radius-pill)')
+    }
+  })
+})
 
 describe('recipes.css cascade layering', () => {
   it('imports every component recipe into @layer components', () => {

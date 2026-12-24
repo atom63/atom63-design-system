@@ -1,8 +1,5 @@
-import { buttonContract, buttonSizes } from '@atom63/ui-foundation'
+import { buttonContract } from '@atom63/ui-foundation'
 import { fireEvent, render, screen } from '@testing-library/react'
-import { readFileSync } from 'node:fs'
-import { dirname, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
 import { createRef } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 
@@ -177,37 +174,6 @@ describe('Button', () => {
     const el = screen.getByRole('button', { name: 'Busy' })
     expect(el.querySelector('[data-slot="button-label"]')).toBeTruthy()
     expect(el.querySelector('[data-slot="button-spinner"]')).toBeTruthy()
-  })
-
-  it('keeps round and dashed buttons fully round at every size', () => {
-    const css = readFileSync(
-      join(dirname(fileURLToPath(import.meta.url)), 'button.css'),
-      'utf8'
-    ).replace(/\/\*[\s\S]*?\*\//g, '')
-    // The rules that set the radius have equal specificity, so the last match wins.
-    const radiusRules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].flatMap(([, selector, body]) => {
-      const value = body?.match(/--button-radius:\s*([^;]+);/)?.[1]
-      return selector && value ? [{ selector: selector.trim(), value }] : []
-    })
-    for (const size of buttonSizes) {
-      const { unmount } = render(
-        <>
-          <Button shape="round" size={size}>
-            Round
-          </Button>
-          <Button size={size} variant="dashed">
-            Dashed
-          </Button>
-        </>
-      )
-      for (const button of screen.getAllByRole('button')) {
-        expect(
-          radiusRules.findLast(rule => button.matches(rule.selector))?.value,
-          `${button.textContent} ${size}`
-        ).toBe('var(--radius-pill)')
-      }
-      unmount()
-    }
   })
 
   it('defaults to the default shape and takes round', () => {
