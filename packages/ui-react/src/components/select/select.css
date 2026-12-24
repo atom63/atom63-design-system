@@ -42,25 +42,6 @@
   translate: 0 -50%;
 }
 
-/* The cap: the block a theme may set behind the chevron, as Mac OS X did on a pop-up
-   button. It is clear unless the theme fills it, and a ghost trigger has no box to cap. */
-.a63-Select-trigger:not([data-variant='ghost']) {
-  isolation: isolate;
-}
-.a63-Select-trigger:not([data-variant='ghost'])::after {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset-block: 0;
-  inset-inline-end: 0;
-  width: calc(var(--select-padding-inline) * 2 + var(--select-icon-size));
-  border-start-end-radius: calc(var(--select-radius) - var(--a63-control-border-width));
-  border-end-end-radius: calc(var(--select-radius) - var(--a63-control-border-width));
-  background-color: var(--a63-select-cap-background, transparent);
-  background-image: var(--a63-select-cap-gloss, none);
-  box-shadow: var(--a63-select-cap-shadow, none);
-}
-
 .a63-Select-trigger[data-disabled] {
   cursor: not-allowed;
 }
@@ -197,13 +178,10 @@
 
 /* The field: its background, border, radius and shadow (the field tokens, on the control surface and the input border by default); the focus ring and a focus border mixing the focus-edge weight of primary action into the input border; the md control height grown to the content floor, side padding, font size, icon size and gap. */
 .a63-Select-trigger {
-  --select-background: var(
-    --a63-select-background,
-    var(--a63-field-background, var(--a63-surface-control))
-  );
-  --select-border: var(--a63-select-border, var(--a63-field-border, var(--a63-border-input)));
-  --select-radius: var(--a63-select-radius, var(--a63-field-radius, var(--a63-control-radius)));
-  --select-shadow: var(--a63-select-shadow, var(--a63-field-shadow));
+  --select-background: var(--a63-field-background, var(--a63-surface-control));
+  --select-border: var(--a63-field-border, var(--a63-border-input));
+  --select-radius: var(--a63-field-radius, var(--a63-control-radius));
+  --select-shadow: var(--a63-field-shadow);
   --select-focus-ring: var(--a63-field-focus-ring, var(--a63-focus-ring));
   --select-focus-border: var(
     --a63-field-focus-border,
@@ -229,8 +207,6 @@
     var(--select-border),
     var(--a63-text-primary) var(--a63-mix-ink-lean)
   );
-  --select-gloss: var(--a63-select-gloss, none);
-  --select-icon: var(--a63-select-cap-label, var(--a63-text-secondary));
   gap: var(--select-gap);
   height: var(--select-height);
   min-height: var(--select-height);
@@ -246,12 +222,11 @@
   font-size: max(var(--select-font-size), var(--a63-editable-font-size-min, 0px));
   font-weight: var(--font-weight-normal);
   line-height: 1;
-  background-image: var(--select-gloss);
 }
 
 /* The chevron: secondary text, at the size’s icon size. */
 .a63-Select-trigger .a63-Select-icon {
-  color: var(--select-icon);
+  color: var(--a63-text-secondary);
 }
 
 /* The chevron’s glyph, at the size’s icon size. */
@@ -319,8 +294,6 @@
   --select-shadow: none;
   --select-focus-border: transparent;
   --select-hover-border: var(--select-border);
-  --select-gloss: none;
-  --select-icon: var(--a63-text-secondary);
 }
 
 /* Placeholder: the value in tertiary text, quieter than a chosen value. */

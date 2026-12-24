@@ -12,58 +12,6 @@
   "terminal/blue/light",
   "terminal/blue/dark"
  ],
- "tokens": {
-  "--a63-progress-band-width": {
-   "source": "dtcg",
-   "trees": [
-    null,
-    null,
-    {
-     "calc": {
-      "op": "+",
-      "args": [
-       {
-        "dim": [
-         100,
-         "%"
-        ]
-       },
-       {
-        "dim": [
-         6,
-         "rem"
-        ]
-       }
-      ]
-     }
-    },
-    {
-     "calc": {
-      "op": "+",
-      "args": [
-       {
-        "dim": [
-         100,
-         "%"
-        ]
-       },
-       {
-        "dim": [
-         6,
-         "rem"
-        ]
-       }
-      ]
-     }
-    },
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
-   ]
-  }
- },
+ "tokens": {},
  "values": {}
 }

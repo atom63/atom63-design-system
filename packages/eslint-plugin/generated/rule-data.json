@@ -189,18 +189,10 @@
     "--a63-choice-box-shadow-checked",
     "--a63-choice-card-checked-background",
     "--a63-choice-card-checked-border",
-    "--a63-choice-dot-size",
     "--a63-choice-feedback-duration",
     "--a63-choice-feedback-ease",
     "--a63-choice-focus-ring-width",
     "--a63-choice-indicator-gloss",
-    "--a63-choice-off-background",
-    "--a63-choice-off-border",
-    "--a63-choice-off-gloss",
-    "--a63-choice-on-background",
-    "--a63-choice-on-border",
-    "--a63-choice-on-label",
-    "--a63-choice-on-shadow",
     "--a63-choice-switch-thumb-size",
     "--a63-choice-thumb",
     "--a63-choice-thumb-fg",
@@ -272,7 +264,6 @@
     "--a63-field-border",
     "--a63-field-disabled-background",
     "--a63-field-invalid-shadow",
-    "--a63-field-radius",
     "--a63-field-shadow",
     "--a63-focus-ring",
     "--a63-font-app",
@@ -433,20 +424,6 @@
     "--a63-panel-backdrop",
     "--a63-paper",
     "--a63-paper-foreground",
-    "--a63-progress-band-from",
-    "--a63-progress-band-gloss",
-    "--a63-progress-band-to",
-    "--a63-progress-band-width",
-    "--a63-progress-fill-background",
-    "--a63-progress-fill-gloss",
-    "--a63-progress-fill-shadow",
-    "--a63-progress-neutral-fill-background",
-    "--a63-progress-neutral-fill-shadow",
-    "--a63-progress-track-background",
-    "--a63-progress-track-gloss",
-    "--a63-progress-track-height",
-    "--a63-progress-track-radius",
-    "--a63-progress-track-shadow",
     "--a63-radius-control",
     "--a63-row-min-size",
     "--a63-row-min-target",
@@ -459,14 +436,6 @@
     "--a63-safe-area-top",
     "--a63-scrim",
     "--a63-scrim-backdrop",
-    "--a63-scrollbar-margin",
-    "--a63-scrollbar-size",
-    "--a63-scrollbar-thumb-background",
-    "--a63-scrollbar-thumb-horizontal-gloss",
-    "--a63-scrollbar-thumb-shadow",
-    "--a63-scrollbar-thumb-vertical-gloss",
-    "--a63-scrollbar-track-background",
-    "--a63-scrollbar-track-shadow",
     "--a63-segment-background",
     "--a63-segment-border-width",
     "--a63-segment-disabled-opacity",
@@ -502,15 +471,6 @@
     "--a63-segment-track-border",
     "--a63-segment-track-gloss",
     "--a63-segment-track-shadow",
-    "--a63-select-background",
-    "--a63-select-border",
-    "--a63-select-cap-background",
-    "--a63-select-cap-gloss",
-    "--a63-select-cap-label",
-    "--a63-select-cap-shadow",
-    "--a63-select-gloss",
-    "--a63-select-radius",
-    "--a63-select-shadow",
     "--a63-selected-accent-background",
     "--a63-selected-accent-foreground",
     "--a63-selected-background",
@@ -523,15 +483,6 @@
     "--a63-shadow-color",
     "--a63-skeleton-base",
     "--a63-skeleton-highlight",
-    "--a63-slider-fill-background",
-    "--a63-slider-fill-gloss",
-    "--a63-slider-neutral-fill-background",
-    "--a63-slider-thumb-background",
-    "--a63-slider-thumb-border",
-    "--a63-slider-thumb-gloss",
-    "--a63-slider-thumb-shadow",
-    "--a63-slider-track-background",
-    "--a63-slider-track-shadow",
     "--a63-space-0",
     "--a63-space-0_5",
     "--a63-space-1",
@@ -2346,9 +2297,6 @@
     "--a63-choice-card-checked-border": {
       "tier": "internal"
     },
-    "--a63-choice-dot-size": {
-      "tier": "internal"
-    },
     "--a63-choice-feedback-duration": {
       "tier": "internal"
     },
@@ -2359,27 +2307,6 @@
       "tier": "internal"
     },
     "--a63-choice-indicator-gloss": {
-      "tier": "internal"
-    },
-    "--a63-choice-off-background": {
-      "tier": "internal"
-    },
-    "--a63-choice-off-border": {
-      "tier": "internal"
-    },
-    "--a63-choice-off-gloss": {
-      "tier": "internal"
-    },
-    "--a63-choice-on-background": {
-      "tier": "internal"
-    },
-    "--a63-choice-on-border": {
-      "tier": "internal"
-    },
-    "--a63-choice-on-label": {
-      "tier": "internal"
-    },
-    "--a63-choice-on-shadow": {
       "tier": "internal"
     },
     "--a63-choice-switch-thumb-size": {
@@ -2601,9 +2528,6 @@
       "tier": "internal"
     },
     "--a63-field-invalid-shadow": {
-      "tier": "internal"
-    },
-    "--a63-field-radius": {
       "tier": "internal"
     },
     "--a63-field-shadow": {
@@ -3104,48 +3028,6 @@
       "tier": "public",
       "readOnly": true
     },
-    "--a63-progress-band-from": {
-      "tier": "internal"
-    },
-    "--a63-progress-band-gloss": {
-      "tier": "internal"
-    },
-    "--a63-progress-band-to": {
-      "tier": "internal"
-    },
-    "--a63-progress-band-width": {
-      "tier": "internal"
-    },
-    "--a63-progress-fill-background": {
-      "tier": "internal"
-    },
-    "--a63-progress-fill-gloss": {
-      "tier": "internal"
-    },
-    "--a63-progress-fill-shadow": {
-      "tier": "internal"
-    },
-    "--a63-progress-neutral-fill-background": {
-      "tier": "internal"
-    },
-    "--a63-progress-neutral-fill-shadow": {
-      "tier": "internal"
-    },
-    "--a63-progress-track-background": {
-      "tier": "internal"
-    },
-    "--a63-progress-track-gloss": {
-      "tier": "internal"
-    },
-    "--a63-progress-track-height": {
-      "tier": "internal"
-    },
-    "--a63-progress-track-radius": {
-      "tier": "internal"
-    },
-    "--a63-progress-track-shadow": {
-      "tier": "internal"
-    },
     "--a63-radius-control": {
       "tier": "internal"
     },
@@ -3187,30 +3069,6 @@
     "--a63-scrim-backdrop": {
       "tier": "public",
       "readOnly": true
-    },
-    "--a63-scrollbar-margin": {
-      "tier": "internal"
-    },
-    "--a63-scrollbar-size": {
-      "tier": "internal"
-    },
-    "--a63-scrollbar-thumb-background": {
-      "tier": "internal"
-    },
-    "--a63-scrollbar-thumb-horizontal-gloss": {
-      "tier": "internal"
-    },
-    "--a63-scrollbar-thumb-shadow": {
-      "tier": "internal"
-    },
-    "--a63-scrollbar-thumb-vertical-gloss": {
-      "tier": "internal"
-    },
-    "--a63-scrollbar-track-background": {
-      "tier": "internal"
-    },
-    "--a63-scrollbar-track-shadow": {
-      "tier": "internal"
     },
     "--a63-segment-background": {
       "tier": "internal"
@@ -3317,33 +3175,6 @@
     "--a63-segment-track-shadow": {
       "tier": "internal"
     },
-    "--a63-select-background": {
-      "tier": "internal"
-    },
-    "--a63-select-border": {
-      "tier": "internal"
-    },
-    "--a63-select-cap-background": {
-      "tier": "internal"
-    },
-    "--a63-select-cap-gloss": {
-      "tier": "internal"
-    },
-    "--a63-select-cap-label": {
-      "tier": "internal"
-    },
-    "--a63-select-cap-shadow": {
-      "tier": "internal"
-    },
-    "--a63-select-gloss": {
-      "tier": "internal"
-    },
-    "--a63-select-radius": {
-      "tier": "internal"
-    },
-    "--a63-select-shadow": {
-      "tier": "internal"
-    },
     "--a63-selected-accent-background": {
       "tier": "internal"
     },
@@ -3379,33 +3210,6 @@
       "tier": "internal"
     },
     "--a63-skeleton-highlight": {
-      "tier": "internal"
-    },
-    "--a63-slider-fill-background": {
-      "tier": "internal"
-    },
-    "--a63-slider-fill-gloss": {
-      "tier": "internal"
-    },
-    "--a63-slider-neutral-fill-background": {
-      "tier": "internal"
-    },
-    "--a63-slider-thumb-background": {
-      "tier": "internal"
-    },
-    "--a63-slider-thumb-border": {
-      "tier": "internal"
-    },
-    "--a63-slider-thumb-gloss": {
-      "tier": "internal"
-    },
-    "--a63-slider-thumb-shadow": {
-      "tier": "internal"
-    },
-    "--a63-slider-track-background": {
-      "tier": "internal"
-    },
-    "--a63-slider-track-shadow": {
       "tier": "internal"
     },
     "--a63-space-0_5": {

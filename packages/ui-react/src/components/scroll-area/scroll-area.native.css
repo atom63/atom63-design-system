@@ -147,14 +147,6 @@
   flex: 1;
 }
 
-/* A theme's light on the thumb runs across the bar, so each orientation has its own. */
-.a63-ScrollArea-scrollbar[data-orientation='vertical'] .a63-ScrollArea-thumb {
-  background-image: var(--a63-scrollbar-thumb-vertical-gloss, none);
-}
-.a63-ScrollArea-scrollbar[data-orientation='horizontal'] .a63-ScrollArea-thumb {
-  background-image: var(--a63-scrollbar-thumb-horizontal-gloss, none);
-}
-
 /* @recipe: the generated recipe rules go here. */
 
 /* Touch widens where the thumb answers a drag, not the thumb it draws (decision 2026-12-14:

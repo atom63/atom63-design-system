@@ -152,36 +152,26 @@
   flex: 1;
 }
 
-/* A theme's light on the thumb runs across the bar, so each orientation has its own. */
-.a63-ScrollArea-scrollbar[data-orientation='vertical'] .a63-ScrollArea-thumb {
-  background-image: var(--a63-scrollbar-thumb-vertical-gloss, none);
-}
-.a63-ScrollArea-scrollbar[data-orientation='horizontal'] .a63-ScrollArea-thumb {
-  background-image: var(--a63-scrollbar-thumb-horizontal-gloss, none);
-}
-
 /* ── Recipe: packages/design/components/scroll-area/recipe.json ── */
 
 /* The geometry: a 24px edge fade, a 10px gutter beside the content, an 8px scrollbar. */
 .a63-ScrollArea {
   --scroll-area-fade-size: 1.5rem;
   --scroll-area-gutter: 0.625rem;
-  --scroll-area-scrollbar-size: var(--a63-scrollbar-size, 0.5rem);
+  --scroll-area-scrollbar-size: 0.5rem;
 }
 
 /* A scrollbar: 2px in from the edge, on a clear track, hidden at rest. */
 .a63-ScrollArea .a63-ScrollArea-scrollbar {
-  margin: var(--a63-scrollbar-margin, 0.125rem);
-  background-color: var(--a63-scrollbar-track-background, transparent);
+  margin: 0.125rem;
+  background-color: transparent;
   opacity: 0;
-  box-shadow: var(--a63-scrollbar-track-shadow, 0 0 #0000);
 }
 
 /* The thumb: a pill in the control border colour. */
 .a63-ScrollArea .a63-ScrollArea-thumb {
   border-radius: var(--radius-pill, 9999px);
-  background-color: var(--a63-scrollbar-thumb-background, var(--a63-border-control));
-  box-shadow: var(--a63-scrollbar-thumb-shadow, 0 0 #0000);
+  background-color: var(--a63-border-control);
 }
 
 /* The corner where two scrollbars meet: clear. */

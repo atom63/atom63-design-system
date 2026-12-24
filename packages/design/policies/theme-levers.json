@@ -47,7 +47,7 @@
         "-color$",
         "-opacity$",
         "muted-blend$",
-        "^--a63-(surface|text|toggle|selection|action|badge|segment|tabs|choice|select|slider|progress|scrollbar)-"
+        "^--a63-(surface|text|toggle|selection|action|badge|segment|tabs)-"
       ]
     }
   ]

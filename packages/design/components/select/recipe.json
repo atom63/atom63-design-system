@@ -9,37 +9,25 @@
       "when": {},
       "slots": {
         "background": {
-          "var": "--a63-select-background",
+          "var": "--a63-field-background",
           "fallback": {
-            "var": "--a63-field-background",
-            "fallback": {
-              "var": "--a63-surface-control"
-            }
+            "var": "--a63-surface-control"
           }
         },
         "border": {
-          "var": "--a63-select-border",
+          "var": "--a63-field-border",
           "fallback": {
-            "var": "--a63-field-border",
-            "fallback": {
-              "var": "--a63-border-input"
-            }
+            "var": "--a63-border-input"
           }
         },
         "radius": {
-          "var": "--a63-select-radius",
+          "var": "--a63-field-radius",
           "fallback": {
-            "var": "--a63-field-radius",
-            "fallback": {
-              "var": "--a63-control-radius"
-            }
+            "var": "--a63-control-radius"
           }
         },
         "shadow": {
-          "var": "--a63-select-shadow",
-          "fallback": {
-            "var": "--a63-field-shadow"
-          }
+          "var": "--a63-field-shadow"
         },
         "focus-ring": {
           "var": "--a63-field-focus-ring",
@@ -148,18 +136,6 @@
               }
             ]
           }
-        },
-        "gloss": {
-          "var": "--a63-select-gloss",
-          "fallback": {
-            "keyword": "none"
-          }
-        },
-        "icon": {
-          "var": "--a63-select-cap-label",
-          "fallback": {
-            "var": "--a63-text-secondary"
-          }
         }
       },
       "properties": {
@@ -216,10 +192,7 @@
         "font-weight": {
           "var": "--font-weight-normal"
         },
-        "line-height": 1,
-        "background-image": {
-          "ref": "select.gloss"
-        }
+        "line-height": 1
       }
     },
     {
@@ -228,10 +201,9 @@
       "when": {},
       "properties": {
         "color": {
-          "ref": "select.icon"
+          "var": "--a63-text-secondary"
         }
-      },
-      "slots": {}
+      }
     },
     {
       "description": "The chevron’s glyph, at the size’s icon size.",
@@ -449,15 +421,8 @@
         },
         "hover-border": {
           "ref": "select.border"
-        },
-        "gloss": {
-          "keyword": "none"
-        },
-        "icon": {
-          "var": "--a63-text-secondary"
         }
-      },
-      "properties": {}
+      }
     },
     {
       "description": "Placeholder: the value in tertiary text, quieter than a chosen value.",

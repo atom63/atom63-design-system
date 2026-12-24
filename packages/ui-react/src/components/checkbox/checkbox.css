@@ -81,19 +81,15 @@
   --checkbox-size: 1rem;
   --checkbox-glyph-size: 0.875rem;
   --checkbox-accent: var(--a63-selection-accent, var(--a63-action-primary));
-  --checkbox-border: var(
-    --a63-choice-off-border,
-    var(--a63-selection-border, var(--a63-border-input))
-  );
+  --checkbox-border: var(--a63-selection-border, var(--a63-border-input));
   --checkbox-focus-ring: var(--a63-selection-focus-ring, var(--a63-focus-ring));
   --checkbox-shadow: var(--a63-choice-box-shadow, none);
   --checkbox-shadow-checked: var(--a63-choice-box-shadow-checked, var(--checkbox-shadow));
   --checkbox-indicator-gloss: var(--a63-choice-indicator-gloss, none);
   border-color: var(--checkbox-border);
   border-radius: var(--radius-xs);
-  background-color: var(--a63-choice-off-background, var(--a63-surface-control));
+  background-color: var(--a63-surface-control);
   box-shadow: var(--checkbox-shadow);
-  background-image: var(--a63-choice-off-gloss, none);
 }
 
 /* The indicator draws its glyph in the primary foreground. */
@@ -103,16 +99,14 @@
 
 /* Checked, the box takes the accent as its border and the checked shadow. */
 .a63-Checkbox[data-checked] {
-  border-color: var(--a63-choice-on-border, var(--checkbox-accent));
+  border-color: var(--checkbox-accent);
   box-shadow: var(--checkbox-shadow-checked);
 }
 
 /* Checked, the indicator fills with the accent under the choice gloss. */
 .a63-Checkbox[data-checked] .a63-Checkbox-indicator {
-  background-color: var(--a63-choice-on-background, var(--checkbox-accent));
+  background-color: var(--checkbox-accent);
   background-image: var(--checkbox-indicator-gloss);
-  box-shadow: var(--a63-choice-on-shadow, 0 0 #0000);
-  color: var(--a63-choice-on-label, var(--a63-action-primary-foreground));
 }
 
 /* Indeterminate, the box stays outlined and neutral and the dash is primary text. */

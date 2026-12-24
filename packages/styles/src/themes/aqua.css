@@ -326,22 +326,36 @@
     --a63-progress-band-width: calc(100% + 6rem);
     --a63-progress-band-from: -6rem;
     --a63-progress-band-to: 0px;
-    /* The bar takes the whole gutter: a grey trough with a gel thumb. */
-    --a63-scrollbar-size: 0.75rem;
+    /* The bar takes the whole gutter: a pale trough with a gel thumb. */
+    --a63-scrollbar-size: 0.8125rem;
     --a63-scrollbar-margin: 0px;
-    --a63-scrollbar-thumb-background: var(--a63-action-primary-background);
+    /* A deeper blue than a button: the thumb is small and carries no label. */
+    --a63-scrollbar-thumb-background: color-mix(
+      in oklab,
+      var(--a63-action-primary-background) 35%,
+      var(--a63-brand-500)
+    );
     --a63-scrollbar-thumb-shadow:
-      inset 0 0 0 1px var(--a63-tabs-attached-selected-border),
-      inset 0 2px 2px color-mix(in oklab, var(--a63-brand-700) 60%, transparent);
+      inset 0 0 0 1px color-mix(in oklab, var(--a63-tabs-attached-selected-border) 55%, transparent),
+      inset 0 0 2px 1px color-mix(in oklab, var(--a63-brand-700) 55%, transparent);
     --a63-scrollbar-thumb-vertical-gloss: linear-gradient(
       to right,
-      color-mix(in oklch, white 86%, transparent),
-      color-mix(in oklch, white 40%, transparent) 42%,
-      transparent 48%,
-      color-mix(in oklch, white 62%, transparent)
+      color-mix(in oklch, white 66%, transparent),
+      color-mix(in oklch, white 46%, transparent) 38%,
+      transparent 46%,
+      color-mix(in oklch, white 62%, transparent) 88%,
+      color-mix(in oklch, white 30%, transparent)
     );
-    --a63-scrollbar-thumb-horizontal-gloss: var(--a63-segment-primary-gloss);
-    --a63-scrollbar-track-shadow: inset 1px 0 2px color-mix(in oklch, black 24%, transparent);
+    --a63-scrollbar-thumb-horizontal-gloss: linear-gradient(
+      to bottom,
+      color-mix(in oklch, white 66%, transparent),
+      color-mix(in oklch, white 46%, transparent) 38%,
+      transparent 46%,
+      color-mix(in oklch, white 62%, transparent) 88%,
+      color-mix(in oklch, white 30%, transparent)
+    );
+    /* The trough shades along both of its edges. */
+    --a63-scrollbar-track-shadow: inset 0 0 3px color-mix(in oklch, black 38%, transparent);
   }
 
   /* source: packages/design/tokens/themes/aqua/theme.resolver.json#/sets/02-data-a63-theme-aqua-is-root-light-data-a63-mode- */
@@ -476,7 +490,7 @@
         color-mix(in oklch, white 92%, transparent) 0.7071rem,
         color-mix(in oklch, white 92%, transparent) 1.4142rem
       );
-    --a63-scrollbar-track-background: var(--surface-light-7);
+    --a63-scrollbar-track-background: var(--surface-light-2);
   }
 
   /* source: packages/design/tokens/themes/aqua/theme.resolver.json#/sets/03-data-a63-theme-aqua-is-dark-data-a63-mode-dark */
@@ -843,11 +857,15 @@
     --a63-progress-track-shadow:
       0 0 0 1px var(--a63-segment-track-border),
       0 1px 2px 1px color-mix(in oklch, black 18%, transparent);
-    --a63-scrollbar-thumb-background: var(--a63-action-primary-background);
+    --a63-scrollbar-thumb-background: color-mix(
+      in oklab,
+      var(--a63-action-primary-background) 35%,
+      var(--a63-brand-500)
+    );
     --a63-scrollbar-thumb-shadow:
-      inset 0 0 0 1px var(--a63-tabs-attached-selected-border),
-      inset 0 2px 2px color-mix(in oklab, var(--a63-brand-700) 60%, transparent);
-    --a63-scrollbar-track-background: var(--a63-if-light, var(--surface-light-7))
+      inset 0 0 0 1px color-mix(in oklab, var(--a63-tabs-attached-selected-border) 55%, transparent),
+      inset 0 0 2px 1px color-mix(in oklab, var(--a63-brand-700) 55%, transparent);
+    --a63-scrollbar-track-background: var(--a63-if-light, var(--surface-light-2))
       var(--a63-if-dark, var(--surface-dark-5));
     --a63-segment-background: var(--a63-if-light, var(--surface-light-7))
       var(--a63-if-dark, var(--surface-dark-7));

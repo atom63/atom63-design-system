@@ -12,10 +12,7 @@
           "dim": [1, "rem"]
         },
         "dot-size": {
-          "var": "--a63-choice-dot-size",
-          "fallback": {
-            "dim": [0.5, "rem"]
-          }
+          "dim": [0.5, "rem"]
         },
         "accent": {
           "var": "--a63-selection-accent",
@@ -24,12 +21,9 @@
           }
         },
         "border": {
-          "var": "--a63-choice-off-border",
+          "var": "--a63-selection-border",
           "fallback": {
-            "var": "--a63-selection-border",
-            "fallback": {
-              "var": "--a63-border-input"
-            }
+            "var": "--a63-border-input"
           }
         },
         "focus-ring": {
@@ -62,19 +56,10 @@
           "ref": "radio.border"
         },
         "background-color": {
-          "var": "--a63-choice-off-background",
-          "fallback": {
-            "var": "--a63-surface-control"
-          }
+          "var": "--a63-surface-control"
         },
         "box-shadow": {
           "ref": "radio.shadow"
-        },
-        "background-image": {
-          "var": "--a63-choice-off-gloss",
-          "fallback": {
-            "keyword": "none"
-          }
         }
       }
     },
@@ -85,16 +70,12 @@
       },
       "properties": {
         "border-color": {
-          "var": "--a63-choice-on-border",
-          "fallback": {
-            "ref": "radio.accent"
-          }
+          "ref": "radio.accent"
         },
         "box-shadow": {
           "ref": "radio.shadow-checked"
         }
-      },
-      "slots": {}
+      }
     },
     {
       "description": "Checked: the indicator fills with the accent.",
@@ -104,28 +85,12 @@
       },
       "properties": {
         "background-color": {
-          "var": "--a63-choice-on-background",
-          "fallback": {
-            "ref": "radio.accent"
-          }
+          "ref": "radio.accent"
         },
         "background-image": {
           "ref": "radio.indicator-gloss"
-        },
-        "box-shadow": {
-          "var": "--a63-choice-on-shadow",
-          "fallback": {
-            "shadow": {
-              "x": 0,
-              "y": 0,
-              "color": {
-                "hex": "#0000"
-              }
-            }
-          }
         }
-      },
-      "slots": {}
+      }
     },
     {
       "description": "Focus: an outline in the selection focus colour.",
@@ -181,13 +146,9 @@
           "dim": [1, "rem"]
         },
         "dot-size": {
-          "var": "--a63-choice-dot-size",
-          "fallback": {
-            "dim": [0.4375, "rem"]
-          }
+          "dim": [0.4375, "rem"]
         }
-      },
-      "properties": {}
+      }
     }
   ]
 }
