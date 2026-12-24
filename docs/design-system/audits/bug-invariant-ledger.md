@@ -32,6 +32,7 @@ caught the bug; if it has none, write the check or add the class to Open.
 | One boundary per surface; popups stay in their review cells | #792, #819 | runtime craft `one-boundary` and `nested-outline` against `runtime-craft-baseline.json`, whose counts only go down |
 | Generated tokens agree across CSS, Figma and Swift | #13, #24, #192, #194, #197, #219, #288, #341 | `check:dtcg`, `check:figma`, `check:roles`, `check:tokens`; `figma-parity` and `swift-parity` browser tests; `check:craft` `raw-color` and `mode-branch` |
 | Docs pages render, pass axe and have their own meta | #426, #429, #430, #438, #466, #467 | `check:docs-routes` in a browser; docs build |
+| A tab opened before a deploy moves on to the new one, never to an error page | this fix | `check:docs-stale-chunk` in a browser; `updates.test.ts` in `@atom63/inform` |
 | Lint rules flag only what they mean to | #209, #263, #484, #494, #500, #720 | `packages/eslint-plugin` rule fixtures; `vibe-measure.test.mjs` |
 | iOS renders match the web contract | #102, #170, #185, #294 | iOS snapshot tests, `swift test`, the public API check |
 | One-off geometry (an icon's optical centre, a bubble's tail) | #118, #284, #327, #448, #490, #504, #706, #749, and the rest of the visual fixes | Visual regression screenshots only |

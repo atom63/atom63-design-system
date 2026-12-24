@@ -439,6 +439,10 @@ jobs:
       - name: Check docs routes in a browser
         run: pnpm check:docs-routes --shard=${{ matrix.shard }}/2
 
+      - name: Check a tab opened before a deploy recovers
+        if: matrix.shard == 1
+        run: pnpm check:docs-stale-chunk
+
   # Screenshots of the docs pages people land on (landing, installation, theme
   # builder, templates) at 390, 1280 and 2300px, against committed Linux
   # baselines made in this same container; visual.yml regenerates them. It
