@@ -8777,7 +8777,7 @@ export const themeRegistry: readonly [{
     }, {
         readonly lever: "paint";
         readonly note: "One grey face per mode for the page, panes and controls, white fields, black checks, solid brand menu rows and yellow tooltips.";
-        readonly tokens: 122;
+        readonly tokens: 123;
     }, {
         readonly lever: "material";
         readonly note: "No gloss anywhere: every fill is flat.";

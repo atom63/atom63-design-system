@@ -274,6 +274,8 @@
     /* A box that groups is etched, as a group box was: a grey line and the white one inside and beside it. */
     --a63-outline-shadow:
       1px 1px 0 0 var(--retro-bevel-outer-light), inset 1px 1px 0 0 var(--retro-bevel-outer-light);
+    /* The accent as text, not as a fill: the dot is 3px on the bare face, and the fill blue fades into the charcoal. */
+    --a63-calendar-today-mark: var(--a63-text-accent);
     /* A yellow star with a black outline, as Windows drew its icons. */
     --a63-rating-on-color: var(--retro-bevel-dark);
     --a63-rating-on-background: oklch(0.905 0.182 98.111) /* --color-yellow-300 */;
@@ -543,36 +545,37 @@
         [data-a63-theme]:not([data-a63-theme='retro'])
         *
     ) {
-    /* The same face in charcoal, light enough for both the light and the dark line to show. */
+    /* The same face in charcoal. Light enough that a black line reads on it (1.86 to 1), or every edge loses its dark half. */
     --a63-surface-page: color-mix(
-      in oklab,
-      var(--surface-dark-4) calc(100% - var(--a63-surface-tint)),
-      var(--a63-brand-900) var(--a63-surface-tint)
-    );
-    --a63-surface-panel: color-mix(
-      in oklab,
-      var(--surface-dark-4) calc((100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
-      var(--a63-brand-900) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
-    );
-    --a63-surface-overlay: color-mix(
-      in oklab,
-      var(--surface-dark-4) calc((100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
-      var(--a63-brand-900) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
-    );
-    --a63-surface-muted: color-mix(
       in oklab,
       var(--surface-dark-6) calc(100% - var(--a63-surface-tint)),
       var(--a63-brand-800) var(--a63-surface-tint)
+    );
+    --a63-surface-panel: color-mix(
+      in oklab,
+      var(--surface-dark-6) calc((100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
+      var(--a63-brand-800) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
+    );
+    --a63-surface-overlay: color-mix(
+      in oklab,
+      var(--surface-dark-6) calc((100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
+      var(--a63-brand-800) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
+    );
+    --a63-surface-muted: color-mix(
+      in oklab,
+      color-mix(in oklab, var(--surface-dark-7) 100%, var(--surface-dark-6))
+        calc(100% - var(--a63-surface-tint)),
+      var(--a63-brand-700) var(--a63-surface-tint)
     );
     --a63-surface-recessed: var(--a63-surface-panel);
     --a63-surface-control-hover: oklch(
       from
         color-mix(
           in oklab,
-          var(--surface-dark-6) calc(100% - var(--a63-surface-tint)),
+          var(--surface-dark-7) calc(100% - var(--a63-surface-tint)),
           var(--a63-brand-600) var(--a63-surface-tint)
         )
-        min(l, 0.32) c h / 0.8
+        min(l, 0.4) c h / 0.8
     );
     --a63-field-background: color-mix(
       in oklab,
@@ -587,26 +590,27 @@
     );
     --a63-text-tertiary: color-mix(
       in oklab,
-      var(--surface-dark-11) calc(100% - var(--a63-surface-tint) * 0.3),
+      color-mix(in oklab, var(--surface-dark-11) 92%, var(--surface-dark-12))
+        calc(100% - var(--a63-surface-tint) * 0.3),
       var(--a63-brand-100) calc(var(--a63-surface-tint) * 0.3)
     );
-    --a63-text-accent: var(--a63-brand-400);
-    --a63-text-danger: var(--color-danger-400);
-    --a63-text-info: var(--color-info-400);
+    --a63-text-accent: var(--a63-brand-300);
+    --a63-text-danger: var(--color-danger-300);
+    --a63-text-info: var(--color-info-300);
     --a63-text-success: var(--color-success-400);
     --a63-text-warning: var(--color-warning-400);
     --a63-status-danger: var(--color-danger-400);
-    --a63-status-danger-subtle-foreground: var(--color-danger-400);
-    --a63-status-info: var(--color-info-500);
+    --a63-status-danger-subtle-foreground: var(--color-danger-300);
+    --a63-status-info: var(--color-info-400);
     --a63-status-info-subtle-foreground: var(--color-info-400);
     --a63-status-success: var(--color-success-500);
     --a63-status-success-subtle-foreground: var(--color-success-400);
     --a63-status-warning: var(--color-warning-500);
     --a63-status-warning-subtle-foreground: var(--color-warning-400);
     --a63-border-danger: var(--color-danger-400);
-    --a63-border-subtle: color-mix(in oklab, var(--a63-surface-panel) 60%, black);
+    --a63-border-subtle: color-mix(in oklab, var(--a63-surface-panel) 25%, black);
     --a63-border-control: color-mix(in oklab, var(--a63-surface-panel) 78%, white);
-    --a63-border-input: color-mix(in oklab, var(--surface-dark-10) 50%, var(--surface-dark-11));
+    --a63-border-input: color-mix(in oklab, var(--surface-dark-10) 10%, var(--surface-dark-11));
     --a63-category-red-subtle-foreground: color-mix(
       in oklch,
       oklch(0.704 0.191 22.216) /* --color-red-400 */ 78%,
@@ -664,7 +668,7 @@
     );
     --a63-category-indigo-subtle-foreground: color-mix(
       in oklch,
-      oklch(0.673 0.182 276.935) /* --color-indigo-400 */ 78%,
+      oklch(0.673 0.182 276.935) /* --color-indigo-400 */ 66%,
       white
     );
     --a63-category-violet-subtle-foreground: color-mix(
@@ -795,12 +799,13 @@
     --a63-border-danger: var(--a63-if-light, var(--color-danger-700))
       var(--a63-if-dark, var(--color-danger-400));
     --a63-border-input: var(--a63-if-light, var(--surface-light-11))
-      var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-10) 50%, var(--surface-dark-11)));
+      var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-10) 10%, var(--surface-dark-11)));
     --a63-border-subtle: var(
         --a63-if-light,
         color-mix(in oklab, var(--a63-surface-panel) 72%, black)
       )
-      var(--a63-if-dark, color-mix(in oklab, var(--a63-surface-panel) 60%, black));
+      var(--a63-if-dark, color-mix(in oklab, var(--a63-surface-panel) 25%, black));
+    --a63-calendar-today-mark: var(--a63-text-accent);
     --a63-category-amber-subtle-foreground: var(
         --a63-if-light,
         color-mix(in oklch, oklch(0.473 0.137 46.201) /* --color-amber-800 */ 72%, black)
@@ -863,7 +868,7 @@
       )
       var(
         --a63-if-dark,
-        color-mix(in oklch, oklch(0.673 0.182 276.935) /* --color-indigo-400 */ 78%, white)
+        color-mix(in oklch, oklch(0.673 0.182 276.935) /* --color-indigo-400 */ 66%, white)
       );
     --a63-category-lime-subtle-foreground: var(
         --a63-if-light,
@@ -1096,9 +1101,9 @@
     --a63-status-danger: var(--a63-if-light, var(--color-danger-700))
       var(--a63-if-dark, var(--color-danger-400));
     --a63-status-danger-subtle-foreground: var(--a63-if-light, var(--color-danger-900))
-      var(--a63-if-dark, var(--color-danger-400));
+      var(--a63-if-dark, var(--color-danger-300));
     --a63-status-info: var(--a63-if-light, var(--color-info-700))
-      var(--a63-if-dark, var(--color-info-500));
+      var(--a63-if-dark, var(--color-info-400));
     --a63-status-info-subtle-foreground: var(--a63-if-light, var(--color-info-900))
       var(--a63-if-dark, var(--color-info-400));
     --a63-status-success: var(--a63-if-light, var(--color-success-800))
@@ -1117,10 +1122,10 @@
           from
             color-mix(
               in oklab,
-              var(--surface-dark-6) calc(100% - var(--a63-surface-tint)),
+              var(--surface-dark-7) calc(100% - var(--a63-surface-tint)),
               var(--a63-brand-600) var(--a63-surface-tint)
             )
-            min(l, 0.32) c h / 0.8
+            min(l, 0.4) c h / 0.8
         )
       );
     --a63-surface-muted: var(
@@ -1135,8 +1140,9 @@
         --a63-if-dark,
         color-mix(
           in oklab,
-          var(--surface-dark-6) calc(100% - var(--a63-surface-tint)),
-          var(--a63-brand-800) var(--a63-surface-tint)
+          color-mix(in oklab, var(--surface-dark-7) 100%, var(--surface-dark-6))
+            calc(100% - var(--a63-surface-tint)),
+          var(--a63-brand-700) var(--a63-surface-tint)
         )
       );
     --a63-surface-overlay: var(
@@ -1152,8 +1158,8 @@
         --a63-if-dark,
         color-mix(
           in oklab,
-          var(--surface-dark-4) calc((100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
-          var(--a63-brand-900) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
+          var(--surface-dark-6) calc((100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
+          var(--a63-brand-800) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
         )
       );
     --a63-surface-page: var(
@@ -1169,8 +1175,8 @@
         --a63-if-dark,
         color-mix(
           in oklab,
-          var(--surface-dark-4) calc(100% - var(--a63-surface-tint)),
-          var(--a63-brand-900) var(--a63-surface-tint)
+          var(--surface-dark-6) calc(100% - var(--a63-surface-tint)),
+          var(--a63-brand-800) var(--a63-surface-tint)
         )
       );
     --a63-surface-panel: var(
@@ -1186,8 +1192,8 @@
         --a63-if-dark,
         color-mix(
           in oklab,
-          var(--surface-dark-4) calc((100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
-          var(--a63-brand-900) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
+          var(--surface-dark-6) calc((100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
+          var(--a63-brand-800) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
         )
       );
     --a63-surface-raised-shadow: var(--a63-surface-shadow);
@@ -1212,11 +1218,11 @@
     --a63-tabs-track-background: var(--a63-surface-panel);
     --a63-tabs-track-shadow: inset 0 -1px 0 var(--retro-bevel-light);
     --a63-text-accent: var(--a63-if-light, var(--a63-brand-800))
-      var(--a63-if-dark, var(--a63-brand-400));
+      var(--a63-if-dark, var(--a63-brand-300));
     --a63-text-danger: var(--a63-if-light, var(--color-danger-800))
-      var(--a63-if-dark, var(--color-danger-400));
+      var(--a63-if-dark, var(--color-danger-300));
     --a63-text-info: var(--a63-if-light, var(--color-info-800))
-      var(--a63-if-dark, var(--color-info-400));
+      var(--a63-if-dark, var(--color-info-300));
     --a63-text-secondary: var(
         --a63-if-light,
         color-mix(
@@ -1250,7 +1256,8 @@
         --a63-if-dark,
         color-mix(
           in oklab,
-          var(--surface-dark-11) calc(100% - var(--a63-surface-tint) * 0.3),
+          color-mix(in oklab, var(--surface-dark-11) 92%, var(--surface-dark-12))
+            calc(100% - var(--a63-surface-tint) * 0.3),
           var(--a63-brand-100) calc(var(--a63-surface-tint) * 0.3)
         )
       );

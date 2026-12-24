@@ -59,7 +59,7 @@
         "-color$",
         "-opacity$",
         "muted-blend$",
-        "^--a63-(surface|text|toggle|selection|action|badge|segment|tabs|choice|select|slider|progress|scrollbar|tooltip|dialog|steps|toast|category|chart|selected|status|focus)-"
+        "^--a63-(surface|text|toggle|selection|action|badge|calendar|segment|tabs|choice|select|slider|progress|scrollbar|tooltip|dialog|steps|toast|category|chart|selected|status|focus)-"
       ]
     }
   ]

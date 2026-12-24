@@ -381,11 +381,11 @@
   text-decoration-line: line-through;
 }
 
-/* Today’s dot: the primary action colour, a pill. */
+/* Today’s dot: the primary action colour unless the theme names another, a pill. */
 .a63-Calendar
   .a63-Calendar-day.a63-Calendar-today:where(.a63-Calendar-today)
   > .a63-Calendar-day-button::after {
-  background-color: var(--a63-action-primary);
+  background-color: var(--a63-calendar-today-mark, var(--a63-action-primary));
 }
 
 /* On a selected end the dot turns to the page colour, to show on the primary fill. */
