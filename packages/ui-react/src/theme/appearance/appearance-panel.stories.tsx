@@ -45,7 +45,6 @@ function ThemePanelCard() {
           width: 'min(24rem, 100%)',
           overflow: 'hidden',
           borderRadius: 'var(--radius-2xl)',
-          border: '1px solid var(--a63-border-subtle)',
           background: 'var(--a63-surface-panel)',
           boxShadow: 'var(--a63-overlay-shadow)',
         }}
