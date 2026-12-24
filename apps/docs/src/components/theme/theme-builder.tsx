@@ -29,7 +29,7 @@ const DEFAULT_STATE: PersonalizationState = {
   surface: 'gray',
   surfaceTint: 0,
   typeScale: 'normal',
-  radius: 'default',
+  radius: 'theme',
   panel: 'solid',
   font: 'theme',
   os: 'macos',

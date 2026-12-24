@@ -14,7 +14,7 @@
     "--a63-control-height-lg": "36px",
     "--a63-control-icon-size-md": "16px",
     "--a63-control-min-size": "24px",
-    "--a63-control-radius": ["10px","10px","8px","8px","10px","10px","6px","6px","6px","6px"],
+    "--a63-control-radius": ["10px","10px","8px","8px","10px","10px","0px","0px","0px","0px"],
     "--a63-density-scale": "1",
     "--a63-focus-ring": ["oklch(0.5081 0.1951 259.18)","oklch(0.7821 0.1176 246.45)","oklch(0.5081 0.1951 259.18)","oklch(0.7821 0.1176 246.45)","oklch(0.5081 0.1951 259.18 / 0.5)","oklch(0.7821 0.1176 246.45 / 0.5)","oklch(0.3876 0.1723 261.44)","oklch(0.7821 0.1176 246.45)","oklch(0.5081 0.1951 259.18)","oklch(0.8556 0.0813 237.91)"],
     "--a63-mix-focus-soft": "50%",
@@ -42,7 +42,7 @@
       "nav-button": {
         "property:background-color": "oklch(0 0 none / 0)",
         "property:border-color": "oklch(0 0 none / 0)",
-        "property:border-radius": ["10px","10px","8px","8px","10px","10px","6px","6px","6px","6px"],
+        "property:border-radius": ["10px","10px","8px","8px","10px","10px","0px","0px","0px","0px"],
         "property:border-style": "solid",
         "property:border-width": "1px",
         "property:color": ["oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.1461 0 none)","oklch(0.9847 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2016 0.0896 261.44)","oklch(0.9308 0.0424 229.08)"]
@@ -56,7 +56,7 @@
       },
       "dropdown-root": {
         "property:border-color": ["oklch(0.9067 0 none)","oklch(0.4017 0 none)","oklch(0.9067 0 none)","oklch(0.4017 0 none)","oklch(0.922 0 none)","oklch(1 0 none / 0.15)","oklch(0.4831 0 none)","oklch(0.4423 0 none)","oklch(0.6136 0.1098 259.75)","oklch(0.4663 0.0723 249.81)"],
-        "property:border-radius": ["10px","10px","8px","8px","10px","10px","6px","6px","6px","6px"],
+        "property:border-radius": ["10px","10px","8px","8px","10px","10px","0px","0px","0px","0px"],
         "property:border-style": "solid",
         "property:border-width": "1px"
       },
@@ -73,10 +73,10 @@
       },
       "day-button": {
         "property:background-color": "oklch(0 0 none / 0)",
-        "property:border-end-end-radius": ["10px","10px","8px","8px","10px","10px","6px","6px","6px","6px"],
-        "property:border-end-start-radius": ["10px","10px","8px","8px","10px","10px","6px","6px","6px","6px"],
-        "property:border-start-end-radius": ["10px","10px","8px","8px","10px","10px","6px","6px","6px","6px"],
-        "property:border-start-start-radius": ["10px","10px","8px","8px","10px","10px","6px","6px","6px","6px"],
+        "property:border-end-end-radius": ["10px","10px","8px","8px","10px","10px","0px","0px","0px","0px"],
+        "property:border-end-start-radius": ["10px","10px","8px","8px","10px","10px","0px","0px","0px","0px"],
+        "property:border-start-end-radius": ["10px","10px","8px","8px","10px","10px","0px","0px","0px","0px"],
+        "property:border-start-start-radius": ["10px","10px","8px","8px","10px","10px","0px","0px","0px","0px"],
         "property:color": ["oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.1461 0 none)","oklch(0.9847 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2016 0.0896 261.44)","oklch(0.9308 0.0424 229.08)"]
       }
     },

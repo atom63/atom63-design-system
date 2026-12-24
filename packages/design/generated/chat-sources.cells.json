@@ -7,7 +7,7 @@
     "--a63-control-font-size-xs": "12px",
     "--a63-control-icon-size-sm": "14px",
     "--a63-control-min-size": "24px",
-    "--a63-control-radius": ["10px","10px","8px","8px","10px","10px","6px","6px","6px","6px"],
+    "--a63-control-radius": ["10px","10px","8px","8px","10px","10px","0px","0px","0px","0px"],
     "--a63-focus-ring": ["oklch(0.5081 0.1951 259.18)","oklch(0.7821 0.1176 246.45)","oklch(0.5081 0.1951 259.18)","oklch(0.7821 0.1176 246.45)","oklch(0.5081 0.1951 259.18 / 0.5)","oklch(0.7821 0.1176 246.45 / 0.5)","oklch(0.3876 0.1723 261.44)","oklch(0.7821 0.1176 246.45)","oklch(0.5081 0.1951 259.18)","oklch(0.8556 0.0813 237.91)"],
     "--a63-space-1": "4px",
     "--a63-space-1_5": "6px",
@@ -28,7 +28,7 @@
         "slot:icon-size": "14px"
       },
       "trigger": {
-        "property:border-radius": ["10px","10px","8px","8px","10px","10px","6px","6px","6px","6px"],
+        "property:border-radius": ["10px","10px","8px","8px","10px","10px","0px","0px","0px","0px"],
         "property:font-weight": "500",
         "property:gap": "6px",
         "property:min-block-size": "24px",
@@ -42,7 +42,7 @@
         "property:gap": "8px"
       },
       "source": {
-        "property:border-radius": ["10px","10px","8px","8px","10px","10px","6px","6px","6px","6px"],
+        "property:border-radius": ["10px","10px","8px","8px","10px","10px","0px","0px","0px","0px"],
         "property:gap": "8px"
       },
       "icon": {

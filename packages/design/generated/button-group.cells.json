@@ -48,7 +48,7 @@
     "--button-tint": null,
     "--button-tint-drop": null,
     "--font-weight-medium": "500",
-    "--radius-md": "8px"
+    "--radius-md": ["8px","8px","8px","8px","8px","8px","0px","0px","0px","0px"]
   },
   "base": "md/rest",
   "cells": {
@@ -56,10 +56,10 @@
       "root": {
         "property:background-color": "oklch(0 0 none / 0)",
         "property:background-image": "none",
-        "property:border-radius": "8px",
+        "property:border-radius": ["8px","8px","8px","8px","8px","8px","0px","0px","0px","0px"],
         "property:box-shadow": "none",
         "slot:height": "32px",
-        "slot:radius": "8px",
+        "slot:radius": ["8px","8px","8px","8px","8px","8px","0px","0px","0px","0px"],
         "slot:seam": ["oklch(0.931 0 none)","oklch(0.3485 0 none)","oklch(0.8693 0.0124 259.35)","oklch(0.3647 0.0124 259.35)","oklch(0.922 0 none)","oklch(1 0 none / 0.1)","oklch(0 0 none / 0.33)","oklch(0 0 none / 0.36)","oklch(0.6136 0.1098 259.75)","oklch(0.4663 0.0723 249.81)"]
       },
       "member": {

@@ -268,6 +268,15 @@
       'Segoe UI Emoji';
     /* The dashed outline of a blank area is a line, not a bevel, so it stays. */
     --a63-empty-border-width: 1px;
+    /* Windows 95 had no round corners. The scale the theme starts from; the radius axis wins over it. */
+    --a63-radius-default: 0;
+    /* A box that groups is etched, as a group box was: a grey line and the white one inside and beside it. */
+    --a63-outline-shadow:
+      1px 1px 0 0 var(--retro-bevel-outer-light), inset 1px 1px 0 0 var(--retro-bevel-outer-light);
+    /* A yellow star with a black outline, as Windows drew its icons. */
+    --a63-rating-on-color: var(--retro-bevel-dark);
+    --a63-rating-on-background: oklch(0.905 0.182 98.111) /* --color-yellow-300 */;
+    --a63-avatar-radius-default: 0;
     /* A push button: white and black outside, pale grey and mid grey inside, a pixel each. */
     --retro-bevel-raised:
       inset 1px 1px 0 var(--retro-bevel-light), inset -1px -1px 0 var(--retro-bevel-dark),
@@ -1040,6 +1049,8 @@
     --a63-menu-selected-indicator: var(--a63-text-primary);
     --a63-menu-separator: var(--retro-bevel-shade);
     --a63-menu-separator-shadow: 0 1px 0 0 var(--retro-bevel-outer-light);
+    --a63-outline-shadow:
+      1px 1px 0 0 var(--retro-bevel-outer-light), inset 1px 1px 0 0 var(--retro-bevel-outer-light);
     --a63-overlay-drag-shadow: var(--a63-overlay-shadow);
     --a63-overlay-shadow: var(--retro-bevel-window);
     --a63-progress-fill-gloss: repeating-linear-gradient(
@@ -1052,6 +1063,7 @@
     --a63-progress-track-background: var(--a63-surface-panel);
     --a63-progress-track-shadow:
       -1px -1px 0 0 var(--retro-bevel-outer-shade), 0 0 0 1px var(--retro-bevel-outer-light);
+    --a63-rating-on-color: var(--retro-bevel-dark);
     --a63-scrollbar-thumb-background: var(--a63-surface-panel);
     --a63-scrollbar-thumb-shadow: var(--retro-bevel-raised);
     --a63-scrollbar-track-background: var(--a63-surface-muted);

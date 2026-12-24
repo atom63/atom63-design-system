@@ -164,7 +164,7 @@
     "lists": {
       "fonts": ["theme", "sans", "serif", "mono", "pixel"],
       "typeScales": ["compact", "normal", "comfortable", "large"],
-      "radii": ["none", "subtle", "default", "round"],
+      "radii": ["theme", "none", "subtle", "default", "round"],
       "slots": [
         "appearance-panel",
         "appearance-section",
@@ -180,7 +180,7 @@
     "contract": {
       "defaultFont": "theme",
       "defaultTypeScale": "normal",
-      "defaultRadius": "default",
+      "defaultRadius": "theme",
       "fonts": {
         "$ref": "#/lists/fonts"
       },

@@ -1,0 +1,10 @@
+/*
+ * CSS-native value of the radius axis: `initial`, which has no DTCG type. Listed in
+ * native-values.json. Following the theme drops a scale chosen on a scope above, so
+ * --radius-multiplier and --a63-avatar-radius fall back to the theme's own.
+ */
+
+[data-a63-radius='theme'] {
+  --a63-avatar-radius-choice: initial;
+  --a63-radius-choice: initial;
+}

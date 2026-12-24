@@ -15,7 +15,7 @@ const { PersonalizationProvider, usePersonalization } = createPersonalizationCon
     surface: 'gray',
     surfaceTint: 0,
     typeScale: 'normal',
-    radius: 'default',
+    radius: 'theme',
     font: 'theme',
     os: 'macos',
     iconTheme: 'realistic',

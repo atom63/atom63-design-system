@@ -3,23 +3,23 @@
   "looks": ["default/blue/light","default/blue/dark","aqua/blue/light","aqua/blue/dark","modern/blue/light","modern/blue/dark","retro/blue/light","retro/blue/dark","terminal/blue/light","terminal/blue/dark"],
   "tokens": {
     "--a63-skeleton-base": ["oklch(0.9551 0 none)","oklch(0.252 0 none)","oklch(0.9567 0.0145 259.35)","oklch(0.254 0.0207 259.35)","oklch(0.97 0 none)","oklch(0.2685 0 none)","oklch(0.9067 0 none)","oklch(0.3485 0 none)","oklch(0.959 0.0251 218.18)","oklch(0.2326 0.0392 257.28)"],
-    "--radius-md": "8px",
+    "--radius-md": ["8px","8px","8px","8px","8px","8px","0px","0px","0px","0px"],
     "--radius-pill": "9999px",
-    "--radius-sm": "6px"
+    "--radius-sm": ["6px","6px","6px","6px","6px","6px","0px","0px","0px","0px"]
   },
   "base": "block/rest",
   "cells": {
     "block/rest": {
       "root": {
         "property:background-color": ["oklch(0.9551 0 none)","oklch(0.252 0 none)","oklch(0.9567 0.0145 259.35)","oklch(0.254 0.0207 259.35)","oklch(0.97 0 none)","oklch(0.2685 0 none)","oklch(0.9067 0 none)","oklch(0.3485 0 none)","oklch(0.959 0.0251 218.18)","oklch(0.2326 0.0392 257.28)"],
-        "property:border-radius": "8px"
+        "property:border-radius": ["8px","8px","8px","8px","8px","8px","0px","0px","0px","0px"]
       }
     },
     "block/loading": {},
     "block/reduced-motion": {},
     "text/rest": {
       "root": {
-        "property:border-radius": "6px"
+        "property:border-radius": ["6px","6px","6px","6px","6px","6px","0px","0px","0px","0px"]
       }
     },
     "text/loading": {},

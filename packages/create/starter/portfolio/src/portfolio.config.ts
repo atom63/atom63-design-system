@@ -54,9 +54,9 @@ export const portfolio = {
     brand: 'green',
     /** Neutral family: 'gray', 'mauve', 'slate', 'sage', 'olive' or 'sand'. */
     surface: 'sand',
-    /** Corner scale: 'none', 'subtle', 'default' or 'round'. */
-    radius: 'default',
-    /** Type personality: 'sans', 'serif', 'mono' or 'pixel'. */
+    /** Corner scale: 'theme' (the theme's own), 'none', 'subtle', 'default' or 'round'. */
+    radius: 'theme',
+    /** Type personality: 'theme' (the theme's own), 'sans', 'serif', 'mono' or 'pixel'. */
     font: 'theme',
   },
 

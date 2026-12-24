@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/recipe.schema.json",
   "component": "chat-attachment",
-  "description": "How a ChatAttachment chip looks: one boundary, the subtle border, on the panel surface, at the control radius one step up so the preview nests concentrically; a square preview as tall as the chip's two lines of type, on the muted surface; the name in the primary text at the small step and the type one step down in the secondary text. Chips wrap an item step apart. The remove button is a muted ghost Button. The web renderer prints it as the rules of chat-attachment.css; chat-attachment.native.css holds the layout (the row of chips, the chip's row, the preview's centred icon and cover image, one-line names).",
+  "description": "How a ChatAttachment chip looks: one boundary, the subtle border (with the line a theme draws beside it, --a63-outline-shadow), on the panel surface, at the control radius one step up so the preview nests concentrically; a square preview as tall as the chip's two lines of type, on the muted surface; the name in the primary text at the small step and the type one step down in the secondary text. Chips wrap an item step apart. The remove button is a muted ghost Button. The web renderer prints it as the rules of chat-attachment.css; chat-attachment.native.css holds the layout (the row of chips, the chip's row, the preview's centred icon and cover image, one-line names).",
   "axes": [],
   "externalStates": {
     "removable": "The host can remove the file, so the remove button closes the chip on the trailing side and takes the inset there."
@@ -94,6 +94,12 @@
         },
         "color": {
           "var": "--a63-text-primary"
+        },
+        "box-shadow": {
+          "var": "--a63-outline-shadow",
+          "fallback": {
+            "keyword": "none"
+          }
         }
       }
     },

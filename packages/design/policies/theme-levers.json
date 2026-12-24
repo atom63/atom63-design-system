@@ -13,6 +13,7 @@
       "description": "How round controls and surfaces are, and how far a selected cell or row sits from the edge around it.",
       "match": [
         "-radius$",
+        "radius-default$",
         "(segment|thumb)-(inset|gap)$",
         "menu-item-(margin-inline|edge-inset|inset)$"
       ]

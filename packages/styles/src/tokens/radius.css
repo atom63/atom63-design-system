@@ -9,14 +9,18 @@
  *
  * Radius personalization axis.
  *
- * [data-a63-radius] sets the multiplier the whole --radius-* scale (foundation/
- * radius.css) already multiplies by, so one attribute rescales every corner.
- * `default` = 1 restates the foundation default so a subtree can override back.
+ * --radius-multiplier scales the whole --radius-* ramp (foundation/radius.css), so
+ * one value rescales every corner. A theme may set the scale it starts from
+ * (--a63-radius-default: 0 in Retro and Terminal, 1 without one). [data-a63-radius='theme']
+ * (also no attribute) follows it; none, subtle, default and round are the user's choice
+ * (--a63-radius-choice) and win over it, in a nested theme too.
  * The --radius-* ramp is computed on :root, so every token built on the
- * multiplier is declared again on [data-a63-radius]: a nested scope recomputes
- * the ramp instead of inheriting the corners :root resolved.
+ * multiplier is declared again on [data-a63-radius] here and on [data-a63-theme] in theme-scope.css:
+ * a nested scope recomputes the ramp instead of inheriting the corners :root resolved.
  */
 @layer theme, base, components, utilities, a63.tokens, a63.themes;
+@import './radius.native.css' layer(a63.tokens);
+
 @layer a63.tokens {
   /* source: packages/design/tokens/radius.resolver.json#/sets/base */
   :root {
@@ -24,27 +28,50 @@
     --a63-radius-control: var(--radius-lg);
   }
 
+  /* source: packages/design/tokens/radius.resolver.json#/sets/theme-scale */
+  [data-a63-theme] {
+    /* The scale chosen on the radius axis, else the theme’s own, else 1. On theme scopes, so a nested theme starts from its own corners. */
+    --radius-multiplier: var(--a63-radius-choice, var(--a63-radius-default, 1));
+    /* A circle, unless the chosen scale or the theme makes avatars square. */
+    --a63-avatar-radius: var(--a63-avatar-radius-choice, var(--a63-avatar-radius-default, 50%));
+  }
+
+  /* source: packages/design/tokens/radius.resolver.json#/modifiers/radius/contexts/theme */
+  [data-a63-radius='theme'] {
+    --radius-multiplier: var(--a63-radius-choice, var(--a63-radius-default, 1));
+    --a63-avatar-radius: var(--a63-avatar-radius-choice, var(--a63-avatar-radius-default, 50%));
+  }
+
   /* source: packages/design/tokens/radius.resolver.json#/modifiers/radius/contexts/none */
   [data-a63-radius='none'] {
+    /* The scale the user chose. Unset where the radius axis follows the theme. */
+    --a63-radius-choice: 0;
     --a63-avatar-radius: 0;
+    --a63-avatar-radius-choice: 0;
     --radius-multiplier: 0;
   }
 
   /* source: packages/design/tokens/radius.resolver.json#/modifiers/radius/contexts/subtle */
   [data-a63-radius='subtle'] {
+    --a63-radius-choice: 0.5;
     --a63-avatar-radius: var(--radius-full);
+    --a63-avatar-radius-choice: var(--radius-full);
     --radius-multiplier: 0.5;
   }
 
   /* source: packages/design/tokens/radius.resolver.json#/modifiers/radius/contexts/default */
   [data-a63-radius='default'] {
+    --a63-radius-choice: 1;
     --a63-avatar-radius: 50%;
+    --a63-avatar-radius-choice: 50%;
     --radius-multiplier: 1;
   }
 
   /* source: packages/design/tokens/radius.resolver.json#/modifiers/radius/contexts/round */
   [data-a63-radius='round'] {
+    --a63-radius-choice: 1.5;
     --a63-avatar-radius: 50%;
+    --a63-avatar-radius-choice: 50%;
     --radius-multiplier: 1.5;
   }
 
@@ -63,6 +90,8 @@
     --radius-full: calc(var(--radius-xl) * 2);
     --a63-radius-control: var(--radius-lg);
     --a63-control-radius: var(--a63-radius-control);
+    --a63-menu-popup-padding: min(var(--a63-space-1), calc(1rem * var(--radius-multiplier)));
+    --a63-menu-gap: min(var(--a63-space-0_5), calc(1rem * var(--radius-multiplier)));
     --a63-toggle-radius: var(--a63-control-radius);
     --a63-trigger-radius: var(--a63-control-radius);
     --a63-widget-radius: var(--a63-overlay-radius, var(--radius-xl));

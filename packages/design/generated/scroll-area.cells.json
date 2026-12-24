@@ -11,7 +11,7 @@
     "--a63-scrollbar-thumb-shadow": [null,null,"inset 0px 0px 0px 1px oklch(0.3178 0.1413 261.44 / 0.55), inset 0px 0px 2px 1px oklch(0.3876 0.1723 261.44 / 0.55)","inset 0px 0px 0px 1px oklch(0.3178 0.1413 261.44 / 0.55), inset 0px 0px 2px 1px oklch(0.3876 0.1723 261.44 / 0.55)",null,null,"inset 1px 1px 0px 0px oklch(1 0 none), inset -1px -1px 0px 0px oklch(0.2435 0 none), inset 2px 2px 0px 0px oklch(1 0 none / 0.5), inset -2px -2px 0px 0px oklch(0 0 none / 0.33)","inset 1px 1px 0px 0px oklch(1 0 none / 0.38), inset -1px -1px 0px 0px oklch(0 0 none), inset 2px 2px 0px 0px oklch(1 0 none / 0.12), inset -2px -2px 0px 0px oklch(0 0 none / 0.36)",null,null],
     "--a63-scrollbar-track-background": [null,null,"oklch(0.9821 0 none)","oklch(0.3132 0 none)",null,null,"oklch(0.9067 0 none)","oklch(0.3485 0 none)",null,null],
     "--a63-scrollbar-track-shadow": [null,null,"inset 0px 0px 3px 0px oklch(0 0 none / 0.38)","inset 0px 0px 3px 0px oklch(0 0 none / 0.38)",null,null,null,null,null,null],
-    "--a63-track-knob-radius": ["9999px","9999px","9999px","9999px","9999px","9999px","6px","6px","6px","6px"],
+    "--a63-track-knob-radius": ["9999px","9999px","9999px","9999px","9999px","9999px","0px","0px","0px","0px"],
     "--radius-pill": "9999px"
   },
   "base": "rest",
@@ -30,7 +30,7 @@
       },
       "thumb": {
         "property:background-color": ["oklch(0.9067 0 none)","oklch(0.4017 0 none)","oklch(0.6769 0.1649 256.93)","oklch(0.6769 0.1649 256.93)","oklch(0.922 0 none)","oklch(1 0 none / 0.15)","oklch(0.8051 0 none)","oklch(0.285 0 none)","oklch(0.3178 0.1413 261.44)","oklch(0.6052 0.0922 247.92)"],
-        "property:border-radius": ["9999px","9999px","9999px","9999px","9999px","9999px","6px","6px","6px","6px"],
+        "property:border-radius": ["9999px","9999px","9999px","9999px","9999px","9999px","0px","0px","0px","0px"],
         "property:box-shadow": ["0px 0px 0px 0px oklch(0 0 none / 0)","0px 0px 0px 0px oklch(0 0 none / 0)","inset 0px 0px 0px 1px oklch(0.3178 0.1413 261.44 / 0.55), inset 0px 0px 2px 1px oklch(0.3876 0.1723 261.44 / 0.55)","inset 0px 0px 0px 1px oklch(0.3178 0.1413 261.44 / 0.55), inset 0px 0px 2px 1px oklch(0.3876 0.1723 261.44 / 0.55)","0px 0px 0px 0px oklch(0 0 none / 0)","0px 0px 0px 0px oklch(0 0 none / 0)","inset 1px 1px 0px 0px oklch(1 0 none), inset -1px -1px 0px 0px oklch(0.2435 0 none), inset 2px 2px 0px 0px oklch(1 0 none / 0.5), inset -2px -2px 0px 0px oklch(0 0 none / 0.33)","inset 1px 1px 0px 0px oklch(1 0 none / 0.38), inset -1px -1px 0px 0px oklch(0 0 none), inset 2px 2px 0px 0px oklch(1 0 none / 0.12), inset -2px -2px 0px 0px oklch(0 0 none / 0.36)","0px 0px 0px 0px oklch(0 0 none / 0)","0px 0px 0px 0px oklch(0 0 none / 0)"]
       },
       "corner": {

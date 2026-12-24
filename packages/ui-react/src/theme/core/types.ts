@@ -14,7 +14,8 @@ export type ThemeId = Theme
 export type BrandId = 'auto' | 'blue' | 'orange' | 'green' | 'pink' | 'violet' | 'rose'
 export type SurfaceId = 'gray' | 'mauve' | 'slate' | 'sage' | 'olive' | 'sand'
 export type TypeScale = 'compact' | 'normal' | 'comfortable' | 'large'
-export type RadiusScale = 'none' | 'subtle' | 'default' | 'round'
+/** `theme` follows the theme's own corners; any other value wins over them. */
+export type RadiusScale = 'theme' | 'none' | 'subtle' | 'default' | 'round'
 export type PanelMaterial = 'solid' | 'translucent'
 /** `theme` follows the theme's own faces; any other value wins over them. */
 export type FontFamily = 'theme' | 'sans' | 'serif' | 'mono' | 'pixel'

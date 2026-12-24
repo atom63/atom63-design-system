@@ -12,7 +12,7 @@ export interface VisualChoiceOption<T extends string> {
 
 export interface VisualChoiceControlProps<T extends string> {
   className?: string
-  columns?: 3 | 4
+  columns?: 3 | 4 | 5
   /**
    * Hide each card's name under its preview, for previews that read on their own (a type
    * size). The name stays the card's accessible name; show the current one elsewhere, such as

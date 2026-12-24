@@ -10,7 +10,7 @@
     "--a63-space-4": "16px",
     "--a63-space-unit": "4px",
     "--a63-surface-overlay": ["oklch(0.9911 0 none)","oklch(0.285 0 none)","oklch(0.9911 0 none)","oklch(0.2813 0.0165 259.35)","oklch(1 0 none)","oklch(0.2045 0 none)","oklch(0.8051 0 none)","oklch(0.285 0 none)","oklch(0.9871 0.0064 213.1)","oklch(0.201 0.0348 259.37)"],
-    "--radius-lg": "10px"
+    "--radius-lg": ["10px","10px","10px","10px","10px","10px","0px","0px","0px","0px"]
   },
   "base": "rest",
   "cells": {
@@ -28,8 +28,8 @@
         "property:padding-inline": "16px"
       },
       "config-panel": {
-        "property:border-radius": "10px",
-        "slot:config-radius": "10px"
+        "property:border-radius": ["10px","10px","10px","10px","10px","10px","0px","0px","0px","0px"],
+        "slot:config-radius": ["10px","10px","10px","10px","10px","10px","0px","0px","0px","0px"]
       },
       "config-sheet": {
         "property:background-color": ["oklch(0.9911 0 none)","oklch(0.285 0 none)","oklch(0.9911 0 none)","oklch(0.2813 0.0165 259.35)","oklch(1 0 none)","oklch(0.2045 0 none)","oklch(0.8051 0 none)","oklch(0.285 0 none)","oklch(0.9871 0.0064 213.1)","oklch(0.201 0.0348 259.37)"],

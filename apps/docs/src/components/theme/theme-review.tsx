@@ -3,7 +3,6 @@ import { Button, SegmentedControl, UIProvider } from '@atom63/ui-react'
 import { THEME_OPTIONS } from '@atom63/ui-react/theme'
 import { clsx } from 'clsx'
 import { useId, useState } from 'react'
-import { THEME_RADIUS_SCALE } from '../../../../../packages/ui-react/src/components/story-probes'
 import { useTheme } from '../../theme'
 import { type ThemeSpecimenGroup, themeSpecimenGroups } from './theme-specimens'
 
@@ -43,7 +42,6 @@ function ThemePane({
       aria-label={`${group.title} in ${label}`}
       // The docs route check leaves examples to Storybook, which audits each component on its own.
       className="doc-example-shell grid w-[calc(100%-2rem)] shrink-0 snap-start grid-cols-1 content-start gap-y-section rounded-lg bg-background p-inset font-(family-name:--a63-font-app) text-foreground @3xl:w-auto @3xl:grid-rows-subgrid"
-      data-a63-radius={THEME_RADIUS_SCALE[theme]}
       mode={mode}
       role="group"
       style={{ gridRow: `span ${group.specimens.length + 1}` }}

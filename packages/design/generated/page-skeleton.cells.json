@@ -5,7 +5,7 @@
     "--a63-spacing-group": "16px",
     "--a63-spacing-item": "8px",
     "--a63-spacing-section": "24px",
-    "--radius-sm": "6px"
+    "--radius-sm": ["6px","6px","6px","6px","6px","6px","0px","0px","0px","0px"]
   },
   "base": "rest",
   "cells": {
@@ -82,16 +82,16 @@
       },
       "thumb": {
         "property:block-size": "48px",
-        "property:border-radius": "6px",
+        "property:border-radius": ["6px","6px","6px","6px","6px","6px","0px","0px","0px","0px"],
         "property:inline-size": "48px"
       },
       "cover": {
         "property:block-size": "192px",
-        "property:border-radius": "6px"
+        "property:border-radius": ["6px","6px","6px","6px","6px","6px","0px","0px","0px","0px"]
       },
       "tile": {
         "property:aspect-ratio": "1",
-        "property:border-radius": "6px"
+        "property:border-radius": ["6px","6px","6px","6px","6px","6px","0px","0px","0px","0px"]
       },
       "heading": {
         "property:block-size": "20px"

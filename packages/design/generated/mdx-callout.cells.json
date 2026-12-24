@@ -18,7 +18,7 @@
     "--a63-status-warning": ["oklch(0.6318 0.1409 65.77)","oklch(0.7678 0.1646 71.75)","oklch(0.6318 0.1409 65.77)","oklch(0.7678 0.1646 71.75)","oklch(0.6318 0.1409 65.77)","oklch(0.7678 0.1646 71.75)","oklch(0.4787 0.1138 58.62)","oklch(0.7678 0.1646 71.75)","oklch(0.6318 0.1409 65.77)","oklch(0.7678 0.1646 71.75)"],
     "--a63-text-primary": ["oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.1461 0 none)","oklch(0.9847 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2016 0.0896 261.44)","oklch(0.9308 0.0424 229.08)"],
     "--font-weight-semibold": "600",
-    "--radius-lg": "10px",
+    "--radius-lg": ["10px","10px","10px","10px","10px","10px","0px","0px","0px","0px"],
     "--typography-base-font-size": "15px"
   },
   "base": "info/rest",
@@ -27,7 +27,7 @@
       "root": {
         "property:background-color": ["oklch(0.5189 0.1599 261.83 / 0.04)","oklch(0.634 0.1686 261.7 / 0.08)","oklch(0.5189 0.1599 261.83 / 0.04)","oklch(0.634 0.1686 261.7 / 0.08)","oklch(0.5189 0.1599 261.83 / 0.04)","oklch(0.634 0.1686 261.7 / 0.08)","oklch(0.3926 0.1436 261.9 / 0.04)","oklch(0.634 0.1686 261.7 / 0.08)","oklch(0.5189 0.1599 261.83 / 0.04)","oklch(0.634 0.1686 261.7 / 0.08)"],
         "property:border-color": ["oklch(0.5189 0.1599 261.83 / 0.32)","oklch(0.634 0.1686 261.7 / 0.32)","oklch(0.5189 0.1599 261.83 / 0.32)","oklch(0.634 0.1686 261.7 / 0.32)","oklch(0.5189 0.1599 261.83 / 0.32)","oklch(0.634 0.1686 261.7 / 0.32)","oklch(0.3926 0.1436 261.9 / 0.32)","oklch(0.634 0.1686 261.7 / 0.32)","oklch(0.5189 0.1599 261.83 / 0.32)","oklch(0.634 0.1686 261.7 / 0.32)"],
-        "property:border-radius": "10px",
+        "property:border-radius": ["10px","10px","10px","10px","10px","10px","0px","0px","0px","0px"],
         "property:border-style": "solid",
         "property:border-width": "1px",
         "property:color": ["oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.1461 0 none)","oklch(0.9847 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2016 0.0896 261.44)","oklch(0.9308 0.0424 229.08)"],

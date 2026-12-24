@@ -91,28 +91,8 @@ export function EnvironmentShell({ children }: { children: ReactNode }) {
 }
 
 /**
- * Each theme's DEFAULT radius scale — mirrors the os63 product personalization
- * defaults (`OS_THEME_REGISTRY.defaults.radiusScale` in
- * packages/os63/src/windowing/core/os-theme.ts). The "none" default is why
- * terminal/retro render square in the app even though the radius axis is still
- * user-configurable. The DS theme axis is documented to own radius, but
- * per-theme value overrides aren't built into the theme CSS yet (axes.ts
- * theme.owns radius = "partial"), so the preview supplies a representative
- * default here. Keep in sync until the DS owns it directly.
- */
-type RadiusScale = 'none' | 'subtle' | 'default' | 'round'
-
-export const THEME_RADIUS_SCALE: Record<string, RadiusScale> = {
-  modern: 'default',
-  aqua: 'default',
-  retro: 'none', // bevel — square by default
-  terminal: 'none', // CRT — square by default
-}
-
-/**
  * Theme probe — the same content across all four skins (modern/aqua/retro/
- * terminal) x light/dark, EACH at its true default radius scale (so terminal /
- * retro render square, matching the app). Pass the component in a few
+ * terminal) x light/dark, each at its own radius (retro and terminal are square). Pass the component in a few
  * representative states as `children`.
  */
 export function ThemeMatrix({ children }: { children: ReactNode }) {
@@ -125,16 +105,13 @@ export function ThemeMatrix({ children }: { children: ReactNode }) {
         padding: '1rem',
       }}
     >
-      {themes.map(theme => {
-        const scale = THEME_RADIUS_SCALE[theme] ?? 'default'
-        return (['light', 'dark'] as const).map(mode => (
-          // The radius scope recomputes the --radius-* ramp on this wrapper, and
-          // axis-keyed rules like the menu's 'none' flush density apply.
-          <UIProvider data-a63-radius={scale} key={`${theme}-${mode}`} mode={mode} theme={theme}>
+      {themes.map(theme =>
+        (['light', 'dark'] as const).map(mode => (
+          <UIProvider key={`${theme}-${mode}`} mode={mode} theme={theme}>
             <PreviewCard label={`${theme} / ${mode}`}>{children}</PreviewCard>
           </UIProvider>
         ))
-      })}
+      )}
     </div>
   )
 }

@@ -96,6 +96,7 @@
   border-radius: var(--chat-attachment-radius);
   background-color: var(--a63-surface-panel);
   color: var(--a63-text-primary);
+  box-shadow: var(--a63-outline-shadow, none);
 }
 
 /* A removable chip ends on its remove button, an inset from the edge. */

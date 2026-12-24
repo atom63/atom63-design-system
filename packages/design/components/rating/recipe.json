@@ -5,17 +5,26 @@
   "axes": ["size"],
   "rules": [
     {
-      "description": "The row: stars a hair apart, quiet in the input border colour; an on star is the warning status colour, at the medium size.",
+      "description": "The row: stars a hair apart, quiet in the input border colour; an on star is the warning status colour, or the outline and fill a theme sets, at the medium size.",
       "when": {},
       "slots": {
         "size": {
           "dim": [1.25, "rem"]
         },
         "on": {
-          "var": "--a63-status-warning"
+          "var": "--a63-rating-on-color",
+          "fallback": {
+            "var": "--a63-status-warning"
+          }
         },
         "off": {
           "var": "--a63-border-input"
+        },
+        "on-fill": {
+          "var": "--a63-rating-on-background",
+          "fallback": {
+            "keyword": "currentColor"
+          }
         }
       },
       "properties": {
@@ -111,7 +120,7 @@
       },
       "slots": {
         "glyph-fill": {
-          "keyword": "currentColor"
+          "ref": "rating.on-fill"
         }
       },
       "properties": {
@@ -128,7 +137,7 @@
       },
       "slots": {
         "glyph-fill": {
-          "keyword": "currentColor"
+          "ref": "rating.on-fill"
         }
       },
       "properties": {

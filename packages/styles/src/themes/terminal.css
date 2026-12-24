@@ -176,6 +176,9 @@
     --a63-overlay-texture-image: var(--a63-surface-texture-image);
     /* The line in the shadow draws the edge. */
     --a63-overlay-border-width: 0px;
+    /* A character grid has no round corners. The scale the theme starts from; the radius axis wins over it. */
+    --a63-radius-default: 0;
+    --a63-avatar-radius-default: 0;
   }
 
   /* source: packages/design/tokens/themes/terminal/theme.resolver.json#/sets/02-data-a63-theme-terminal-is-root-light-data-a63-m */

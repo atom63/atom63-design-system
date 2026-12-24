@@ -30,13 +30,12 @@
  * restored for rounded highlights, also on a radius scope nested in a 'none' one.
  */
 @layer theme, base, components, utilities, a63.tokens, a63.themes;
-@import './menu.native.css' layer(a63.tokens);
-
 @layer a63.tokens {
   /* source: packages/design/tokens/contracts/menu.resolver.json#/sets/01-root */
   :root {
-    /* ── Popup box metrics (surface treatment = OVERLAY contract) ──────────── */
-    --a63-menu-popup-padding: var(--a63-space-1);
+    /* ── Popup box metrics (surface treatment = OVERLAY contract) ────────────
+       Square menus (radius none, or a square theme) sit flush: the cap is 0 at a scale of 0 and past the padding on every other step. */
+    --a63-menu-popup-padding: min(var(--a63-space-1), calc(1rem * var(--radius-multiplier)));
     /* NOTE: --a63-menu-popup-radius and --a63-menu-item-radius are NOT declared
        here. Radius is a THEME-VARYING axis (themes set --a63-overlay-radius /
        --a63-control-radius), so declaring them at :root would freeze them to the
@@ -53,30 +52,12 @@
     --a63-menu-item-font-size: var(--a63-control-font-size-md);
     /* checkbox / radio / inset indent */
     --a63-menu-item-inset: 2rem;
-    /* vertical gap BETWEEN items/rows */
-    --a63-menu-gap: var(--a63-space-0_5);
+    /* vertical gap BETWEEN items/rows; none in a square menu */
+    --a63-menu-gap: min(var(--a63-space-0_5), calc(1rem * var(--radius-multiplier)));
     --a63-menu-highlight-shadow: none;
     /* Highlight treatment: a gel or glow layer over the highlighted item (background-image). An empty list is flat. */
     --a63-menu-highlight-gloss: none;
     /* ── Disabled fade (foreground-only intent, like Button) ───────────────── */
     --a63-menu-disabled-opacity: 0.56;
-  }
-
-  /* source: packages/design/tokens/contracts/menu.resolver.json#/sets/01a-radius-scope */
-  [data-a63-radius]:not([data-a63-radius='none']) {
-    --a63-menu-gap: var(--a63-space-0_5);
-    --a63-menu-popup-padding: var(--a63-space-1);
-  }
-
-  /* source: packages/design/tokens/contracts/menu.resolver.json#/sets/02-data-a63-radius-none */
-  [data-a63-radius='none'],
-  [data-a63-radius='none']
-    :is([data-a63-density], [data-density]):not(
-      [data-a63-radius='none'] [data-a63-radius]:not([data-a63-radius='none']),
-      [data-a63-radius='none'] [data-a63-radius]:not([data-a63-radius='none']) *
-    ) {
-    --a63-menu-gap: 0;
-    --a63-menu-item-radius: 0;
-    --a63-menu-popup-padding: 0;
   }
 }

@@ -8,7 +8,7 @@ import type { VisualArchetypeId } from '../../visual-archetypes'
 
 export const appearancePanelFonts = ['theme', 'sans', 'serif', 'mono', 'pixel'] as const
 export const appearancePanelTypeScales = ['compact', 'normal', 'comfortable', 'large'] as const
-export const appearancePanelRadii = ['none', 'subtle', 'default', 'round'] as const
+export const appearancePanelRadii = ['theme', 'none', 'subtle', 'default', 'round'] as const
 export const appearancePanelSlots = [
   'appearance-panel',
   'appearance-section',
@@ -30,7 +30,7 @@ export type AppearancePanelVisualArchetype = (typeof appearancePanelVisualArchet
 export interface AppearancePanelContract {
   defaultFont: AppearancePanelFont
   defaultTypeScale: AppearancePanelTypeScale
-  defaultRadius: AppearancePanelRadii
+  defaultRadius: string
   fonts: readonly AppearancePanelFont[]
   typeScales: readonly AppearancePanelTypeScale[]
   radii: readonly AppearancePanelRadii[]
@@ -41,7 +41,7 @@ export interface AppearancePanelContract {
 export const appearancePanelContract = {
   defaultFont: 'theme',
   defaultTypeScale: 'normal',
-  defaultRadius: 'default',
+  defaultRadius: 'theme',
   fonts: appearancePanelFonts,
   typeScales: appearancePanelTypeScales,
   radii: appearancePanelRadii,

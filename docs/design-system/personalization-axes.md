@@ -27,7 +27,7 @@ Attribute stamp map (canonical vs OS63/Storybook bridges):
 | Surface | `data-a63-surface` | **gray**, mauve, slate, sage, olive, sand | appearance | ✅ |
 | Surface tint | `--a63-surface-tint` (scalar) | **0%** … 100% | appearance | ✅ |
 | Type scale | `data-a63-type-scale` | compact, **normal**, comfortable, large | appearance | ✅ |
-| Radius | `data-a63-radius` | none, subtle, **default**, round | appearance | ✅ |
+| Radius | `data-a63-radius` | **theme**, none, subtle, default, round | appearance | ✅ |
 | Panel | `data-a63-panel` | **solid**, translucent | appearance | ✅ |
 | Font | `data-a63-font` | **theme**, sans, serif, mono, pixel | appearance | ✅ |
 | OS | `data-a63-os` | **macos**, windows | system | ✅ |
@@ -106,6 +106,7 @@ Status: ✅ built · 🟡 partial · 🔲 planned
 
 **Radius** — *corner multiplier across the shared ramp.*
 - ✅ `--radius-multiplier` via `tokens/radius.css`
+- ✅ the theme's own start: `theme` (the default) takes `--a63-radius-default`, 0 in Retro and Terminal and 1 without one; any other value is the user's choice (`--a63-radius-choice`) and wins, in a nested theme too
 - ✅ nested scopes — every token built on the multiplier (the `--radius-*` ramp, `--a63-control-radius` and the slots that read it) is declared again on `[data-a63-radius]`, so a nested scope recomputes its corners; themes that set the control radius restate it there
 
 **Panel** — *solid or translucent panel and overlay fills.*

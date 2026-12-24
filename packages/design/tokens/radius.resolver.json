@@ -1,6 +1,6 @@
 {
   "version": "2025.10",
-  "description": "Radius contract.\n\nA stable intent name over the radius anchor/multiplier model for executable UI\nrecipes. Raw --radius-* primitives remain available for other needs.\n\nRadius personalization axis.\n\n[data-a63-radius] sets the multiplier the whole --radius-* scale (foundation/\nradius.css) already multiplies by, so one attribute rescales every corner.\n`default` = 1 restates the foundation default so a subtree can override back.\nThe --radius-* ramp is computed on :root, so every token built on the\nmultiplier is declared again on [data-a63-radius]: a nested scope recomputes\nthe ramp instead of inheriting the corners :root resolved.",
+  "description": "Radius contract.\n\nA stable intent name over the radius anchor/multiplier model for executable UI\nrecipes. Raw --radius-* primitives remain available for other needs.\n\nRadius personalization axis.\n\n--radius-multiplier scales the whole --radius-* ramp (foundation/radius.css), so\none value rescales every corner. A theme may set the scale it starts from\n(--a63-radius-default: 0 in Retro and Terminal, 1 without one). [data-a63-radius='theme']\n(also no attribute) follows it; none, subtle, default and round are the user's choice\n(--a63-radius-choice) and win over it, in a nested theme too.\nThe --radius-* ramp is computed on :root, so every token built on the\nmultiplier is declared again on [data-a63-radius] here and on [data-a63-theme] in theme-scope.css:\na nested scope recomputes the ramp instead of inheriting the corners :root resolved.",
   "sets": {
     "base": {
       "sources": [
@@ -11,7 +11,9 @@
                 "$type": "number",
                 "$value": 50,
                 "$extensions": {
-                  "io.atom63.derive": { "dim": [50, "%"] }
+                  "io.atom63.derive": {
+                    "dim": [50, "%"]
+                  }
                 }
               }
             },
@@ -30,6 +32,53 @@
         }
       }
     },
+    "theme-scale": {
+      "sources": [
+        {
+          "radius": {
+            "multiplier": {
+              "$type": "number",
+              "$value": 1,
+              "$extensions": {
+                "io.atom63.derive": {
+                  "var": "--a63-radius-choice",
+                  "fallback": {
+                    "var": "--a63-radius-default",
+                    "fallback": 1
+                  }
+                }
+              },
+              "$description": "The scale chosen on the radius axis, else the theme’s own, else 1. On theme scopes, so a nested theme starts from its own corners."
+            }
+          },
+          "a63": {
+            "avatar": {
+              "radius": {
+                "$type": "number",
+                "$value": 50,
+                "$description": "A circle, unless the chosen scale or the theme makes avatars square.",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "var": "--a63-avatar-radius-choice",
+                    "fallback": {
+                      "var": "--a63-avatar-radius-default",
+                      "fallback": {
+                        "dim": [50, "%"]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "$extensions": {
+        "io.atom63.css": {
+          "selector": "[data-a63-theme]"
+        }
+      }
+    },
     "radius-scope": {
       "sources": [],
       "$extensions": {
@@ -42,13 +91,62 @@
   },
   "modifiers": {
     "radius": {
-      "default": "default",
+      "default": "theme",
       "contexts": {
-        "none": [
+        "theme": [
           {
+            "radius": {
+              "multiplier": {
+                "$type": "number",
+                "$value": 1,
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "var": "--a63-radius-choice",
+                    "fallback": {
+                      "var": "--a63-radius-default",
+                      "fallback": 1
+                    }
+                  }
+                }
+              }
+            },
             "a63": {
               "avatar": {
                 "radius": {
+                  "$type": "number",
+                  "$value": 50,
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "var": "--a63-avatar-radius-choice",
+                      "fallback": {
+                        "var": "--a63-avatar-radius-default",
+                        "fallback": {
+                          "dim": [50, "%"]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "none": [
+          {
+            "a63": {
+              "radius": {
+                "choice": {
+                  "$type": "number",
+                  "$value": 0,
+                  "$description": "The scale the user chose. Unset where the radius axis follows the theme."
+                }
+              },
+              "avatar": {
+                "radius": {
+                  "$type": "number",
+                  "$value": 0
+                },
+                "radius-choice": {
                   "$type": "number",
                   "$value": 0
                 }
@@ -65,8 +163,18 @@
         "subtle": [
           {
             "a63": {
+              "radius": {
+                "choice": {
+                  "$type": "number",
+                  "$value": 0.5
+                }
+              },
               "avatar": {
                 "radius": {
+                  "$type": "dimension",
+                  "$value": "{radius.full}"
+                },
+                "radius-choice": {
                   "$type": "dimension",
                   "$value": "{radius.full}"
                 }
@@ -83,12 +191,29 @@
         "default": [
           {
             "a63": {
+              "radius": {
+                "choice": {
+                  "$type": "number",
+                  "$value": 1
+                }
+              },
               "avatar": {
                 "radius": {
                   "$type": "number",
                   "$value": 50,
                   "$extensions": {
-                    "io.atom63.derive": { "dim": [50, "%"] }
+                    "io.atom63.derive": {
+                      "dim": [50, "%"]
+                    }
+                  }
+                },
+                "radius-choice": {
+                  "$type": "number",
+                  "$value": 50,
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "dim": [50, "%"]
+                    }
                   }
                 }
               }
@@ -104,12 +229,29 @@
         "round": [
           {
             "a63": {
+              "radius": {
+                "choice": {
+                  "$type": "number",
+                  "$value": 1.5
+                }
+              },
               "avatar": {
                 "radius": {
                   "$type": "number",
                   "$value": 50,
                   "$extensions": {
-                    "io.atom63.derive": { "dim": [50, "%"] }
+                    "io.atom63.derive": {
+                      "dim": [50, "%"]
+                    }
+                  }
+                },
+                "radius-choice": {
+                  "$type": "number",
+                  "$value": 50,
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "dim": [50, "%"]
+                    }
                   }
                 }
               }
@@ -130,6 +272,9 @@
       "$ref": "#/sets/base"
     },
     {
+      "$ref": "#/sets/theme-scale"
+    },
+    {
       "$ref": "#/modifiers/radius"
     },
     {
@@ -140,11 +285,13 @@
     "io.atom63.css": {
       "attribute": "data-a63-radius",
       "selectors": {
+        "theme": "[data-a63-radius='theme']",
         "none": "[data-a63-radius='none']",
         "subtle": "[data-a63-radius='subtle']",
         "default": "[data-a63-radius='default']",
         "round": "[data-a63-radius='round']"
-      }
+      },
+      "imports": ["./radius.native.css"]
     }
   }
 }

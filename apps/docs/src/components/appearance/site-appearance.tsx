@@ -16,6 +16,8 @@ import {
 import { useTheme } from '../../theme'
 
 const STORAGE_KEY = 'ds-appearance'
+/** Saved beside the state. Without it, a stored `default` radius was only the old first value. */
+const STORED_VERSION = 1
 
 /** Non-mode personalization axes owned here (mode lives in the theme context). */
 export type SiteAppearance = Omit<PersonalizationState, 'mode'>
@@ -26,7 +28,7 @@ export const DEFAULT_SITE_APPEARANCE: SiteAppearance = {
   surface: 'gray',
   surfaceTint: 0,
   typeScale: 'normal',
-  radius: 'default',
+  radius: 'theme',
   panel: 'solid',
   font: 'theme',
   os: 'macos',
@@ -43,11 +45,14 @@ export function readStoredAppearance(): SiteAppearance {
     if (!stored) {
       return DEFAULT_SITE_APPEARANCE
     }
+    const saved = JSON.parse(stored) as Partial<SiteAppearance> & { version?: number }
+    const { version, ...axes } = saved
+    if (version === undefined && axes.radius === 'default') axes.radius = 'theme'
     // withColorNames reads an old brand or surface id (b2, n3) as its color name.
     const appearance = withColorNames({
       ...DEFAULT_SITE_APPEARANCE,
-      ...JSON.parse(stored),
-    } as SiteAppearance)
+      ...axes,
+    })
     // The docs site has no wallpaper, so it does not offer the Auto primary; an
     // Auto saved by an older visit falls back to the default brand.
     return appearance.brand === 'auto'
@@ -83,7 +88,10 @@ export function SiteAppearanceProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(appearance))
+      window.localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({ ...appearance, version: STORED_VERSION })
+      )
     } catch {
       // Ignore persistence failures.
     }

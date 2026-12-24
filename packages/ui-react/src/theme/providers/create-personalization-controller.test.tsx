@@ -21,7 +21,7 @@ const DEFAULT_STATE: PersonalizationState = {
   surface: 'gray',
   surfaceTint: 0,
   typeScale: 'normal',
-  radius: 'default',
+  radius: 'theme',
   font: 'sans',
   os: 'macos',
   iconTheme: 'realistic',
@@ -107,6 +107,32 @@ describe('createPersonalizationController', () => {
     expect(document.documentElement.getAttribute('data-a63-surface')).toBe('slate')
     const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}')
     expect([stored.brand, stored.surface]).toEqual(['orange', 'slate'])
+  })
+
+  it.each([
+    [
+      'follows the theme with a default radius stored before the axis had a theme value',
+      {},
+      'theme',
+    ],
+    ['keeps a default radius the user chose since', { version: 1 }, 'default'],
+    ['keeps any other stored radius', { radius: 'round' }, 'round'],
+  ])('%s', async (_, saved, expected) => {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ ...DEFAULT_STATE, radius: 'default', ...saved })
+    )
+    const { PersonalizationProvider } = createPersonalizationController({
+      storageKey: STORAGE_KEY,
+      defaultState: DEFAULT_STATE,
+    })
+    const view = render(<PersonalizationProvider>hi</PersonalizationProvider>)
+    const radius = () => document.documentElement.getAttribute('data-a63-radius')
+    await waitFor(() => expect(radius()).toBe(expected))
+    // The state it wrote back reads the same on the next visit.
+    view.unmount()
+    render(<PersonalizationProvider>hi</PersonalizationProvider>)
+    await waitFor(() => expect(radius()).toBe(expected))
   })
 
   it('setters update state, attributes, and storage', async () => {

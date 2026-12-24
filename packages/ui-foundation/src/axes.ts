@@ -275,19 +275,19 @@ export const personalizationAxes = {
     id: 'radius',
     label: 'Radius',
     description:
-      'Corner-radius multiplier across the shared radius ramp. Independent of theme material.',
+      "Corner-radius multiplier across the shared radius ramp. `theme` follows the theme (Retro and Terminal are square); any other value is the user's choice and wins over the theme.",
     category: 'appearance',
     mechanism: 'attribute',
     attribute: 'data-a63-radius',
-    values: ['none', 'subtle', 'default', 'round'],
-    default: 'default',
+    values: ['theme', 'none', 'subtle', 'default', 'round'],
+    default: 'theme',
     runtime: true,
     owns: [
       {
         group: 'radius multiplier',
         tokens: '--radius-multiplier → --radius-*, --a63-radius-*',
         status: 'built',
-        note: 'tokens/radius.css; themes do not override this axis today',
+        note: 'tokens/radius.css; a theme sets the scale it starts from with --a63-radius-default',
       },
     ],
   },

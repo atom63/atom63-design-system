@@ -41,6 +41,21 @@ export interface CreatePersonalizationControllerOptions {
   resolveWallpaperSrc?: (wallpaper: string | null, isDark: boolean) => string | null | undefined
 }
 
+/**
+ * Written beside the stored state. A state without it was saved when `default`
+ * was the first radius, so its `default` says nothing about what the user wants:
+ * it follows the theme, which draws the same corners in Modern and Aqua. A later
+ * `default` is the user's choice and stays.
+ */
+const STORED_VERSION = 1
+
+function followThemeRadius(stored: string): unknown {
+  const saved = JSON.parse(stored) as (Partial<PersonalizationState> & { version?: number }) | null
+  return saved && saved.version === undefined && saved.radius === 'default'
+    ? { ...saved, radius: 'theme' }
+    : saved
+}
+
 function readStoredState(
   storageKey: string,
   defaultState: PersonalizationState
@@ -53,7 +68,7 @@ function readStoredState(
     if (!stored) {
       return defaultState
     }
-    return parsePersonalization(stored, defaultState)
+    return parsePersonalization(followThemeRadius(stored), defaultState)
   } catch {
     return defaultState
   }
@@ -73,7 +88,10 @@ export function createPersonalizationController({
     // Persist + apply attributes on every change.
     useEffect(() => {
       try {
-        window.localStorage.setItem(storageKey, JSON.stringify(state))
+        window.localStorage.setItem(
+          storageKey,
+          JSON.stringify({ ...state, version: STORED_VERSION })
+        )
       } catch {
         // ignore persistence failures
       }

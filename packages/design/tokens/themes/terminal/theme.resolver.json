@@ -1726,6 +1726,19 @@
                   "$description": "The line in the shadow draws the edge."
                 }
               }
+            },
+            "radius": {
+              "default": {
+                "$type": "number",
+                "$value": 0,
+                "$description": "A character grid has no round corners. The scale the theme starts from; the radius axis wins over it."
+              }
+            },
+            "avatar": {
+              "radius-default": {
+                "$type": "number",
+                "$value": 0
+              }
             }
           }
         }

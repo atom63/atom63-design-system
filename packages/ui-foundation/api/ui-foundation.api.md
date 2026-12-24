@@ -455,7 +455,7 @@ export interface AppearancePanelContract {
     // (undocumented)
     defaultFont: AppearancePanelFont;
     // (undocumented)
-    defaultRadius: AppearancePanelRadii;
+    defaultRadius: string;
     // (undocumented)
     defaultTypeScale: AppearancePanelTypeScale;
     // (undocumented)
@@ -474,10 +474,10 @@ export interface AppearancePanelContract {
 export const appearancePanelContract: {
     defaultFont: "theme";
     defaultTypeScale: "normal";
-    defaultRadius: "default";
+    defaultRadius: string;
     fonts: readonly ["theme", "sans", "serif", "mono", "pixel"];
     typeScales: readonly ["compact", "normal", "comfortable", "large"];
-    radii: readonly ["none", "subtle", "default", "round"];
+    radii: readonly ["theme", "none", "subtle", "default", "round"];
     slots: readonly ["appearance-panel", "appearance-section", "appearance-section-value", "appearance-mode-preview", "appearance-font-preview", "appearance-type-scale-preview", "appearance-radius-preview", "appearance-theme-preview"];
     visualArchetypes: readonly [];
 };
@@ -492,7 +492,7 @@ export const appearancePanelFonts: readonly ["theme", "sans", "serif", "mono", "
 export type AppearancePanelRadii = (typeof appearancePanelRadii)[number];
 
 // @public (undocumented)
-export const appearancePanelRadii: readonly ["none", "subtle", "default", "round"];
+export const appearancePanelRadii: readonly ["theme", "none", "subtle", "default", "round"];
 
 // @public (undocumented)
 export type AppearancePanelSlot = (typeof appearancePanelSlots)[number];
@@ -6499,18 +6499,18 @@ export const personalizationAxes: {
     readonly radius: {
         readonly id: "radius";
         readonly label: "Radius";
-        readonly description: "Corner-radius multiplier across the shared radius ramp. Independent of theme material.";
+        readonly description: "Corner-radius multiplier across the shared radius ramp. `theme` follows the theme (Retro and Terminal are square); any other value is the user's choice and wins over the theme.";
         readonly category: "appearance";
         readonly mechanism: "attribute";
         readonly attribute: "data-a63-radius";
-        readonly values: readonly ["none", "subtle", "default", "round"];
-        readonly default: "default";
+        readonly values: readonly ["theme", "none", "subtle", "default", "round"];
+        readonly default: "theme";
         readonly runtime: true;
         readonly owns: readonly [{
             readonly group: "radius multiplier";
             readonly tokens: "--radius-multiplier → --radius-*, --a63-radius-*";
             readonly status: "built";
-            readonly note: "tokens/radius.css; themes do not override this axis today";
+            readonly note: "tokens/radius.css; a theme sets the scale it starts from with --a63-radius-default";
         }];
     };
     readonly panel: {
@@ -6941,7 +6941,7 @@ export type ProseVisualArchetype = (typeof proseVisualArchetypes)[number];
 export const proseVisualArchetypes: readonly ["surface"];
 
 // @public (undocumented)
-export const radii: readonly ["none", "subtle", "default", "round"];
+export const radii: readonly ["theme", "none", "subtle", "default", "round"];
 
 // @public (undocumented)
 export interface RadioContract {
@@ -8773,11 +8773,11 @@ export const themeRegistry: readonly [{
     }, {
         readonly lever: "depth";
         readonly note: "Raised can be pressed, sunken can be filled in, windows are raised from the outside. Nothing casts a soft or offset shadow.";
-        readonly tokens: 44;
+        readonly tokens: 45;
     }, {
         readonly lever: "paint";
         readonly note: "One grey face per mode for the page, panes and controls, white fields, black checks, solid brand menu rows and yellow tooltips.";
-        readonly tokens: 120;
+        readonly tokens: 122;
     }, {
         readonly lever: "material";
         readonly note: "No gloss anywhere: every fill is flat.";
@@ -8785,7 +8785,7 @@ export const themeRegistry: readonly [{
     }, {
         readonly lever: "corner";
         readonly note: "Follows the radius axis, pills and round buttons included: square at none.";
-        readonly tokens: 10;
+        readonly tokens: 12;
     }, {
         readonly lever: "focus";
         readonly note: "A 2px focus ring.";
@@ -8829,7 +8829,7 @@ export const themeRegistry: readonly [{
     }, {
         readonly lever: "corner";
         readonly note: "Follows the radius axis, pills and round buttons included: square at none.";
-        readonly tokens: 10;
+        readonly tokens: 12;
     }];
 }];
 

@@ -12,7 +12,6 @@
     "packages/styles/src/contracts/index.css",
     "packages/styles/src/contracts/marker.css",
     "packages/styles/src/contracts/menu.css",
-    "packages/styles/src/contracts/menu.native.css",
     "packages/styles/src/contracts/overlay.css",
     "packages/styles/src/contracts/overlay.native.css",
     "packages/styles/src/contracts/segment.css",
@@ -58,6 +57,7 @@
     "packages/styles/src/tokens/panel.css",
     "packages/styles/src/tokens/panel.native.css",
     "packages/styles/src/tokens/radius.css",
+    "packages/styles/src/tokens/radius.native.css",
     "packages/styles/src/tokens/semantics.css",
     "packages/styles/src/tokens/semantics.native.css",
     "packages/styles/src/tokens/space.css",
@@ -68,8 +68,8 @@
   ],
   "summary": {
     "sourceFiles": 63,
-    "declarations": 4327,
-    "uniqueCssVariables": 1667,
+    "declarations": 4365,
+    "uniqueCssVariables": 1673,
     "publicCssVariables": 221
   },
   "publicTier": {
@@ -4522,6 +4522,129 @@
       "tier": "internal",
       "aliases": ["--radius-full"],
       "scope": "[data-a63-radius='subtle']"
+    },
+    {
+      "name": "a63-avatar-radius",
+      "cssVar": "--a63-avatar-radius",
+      "type": "radius",
+      "value": "var(--a63-avatar-radius-choice, var(--a63-avatar-radius-default, 50%))",
+      "sourceFile": "packages/styles/src/tokens/radius.css",
+      "source": "packages/design/tokens/radius.resolver.json#/modifiers/radius/contexts/theme",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-avatar-radius-choice", "--a63-avatar-radius-default"],
+      "scope": "[data-a63-radius='theme']"
+    },
+    {
+      "name": "a63-avatar-radius",
+      "cssVar": "--a63-avatar-radius",
+      "type": "radius",
+      "value": "var(--a63-avatar-radius-choice, var(--a63-avatar-radius-default, 50%))",
+      "sourceFile": "packages/styles/src/tokens/radius.css",
+      "source": "packages/design/tokens/radius.resolver.json#/sets/theme-scale",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-avatar-radius-choice", "--a63-avatar-radius-default"],
+      "scope": "[data-a63-theme]"
+    },
+    {
+      "name": "a63-avatar-radius-choice",
+      "cssVar": "--a63-avatar-radius-choice",
+      "type": "radius",
+      "value": "50%",
+      "sourceFile": "packages/styles/src/tokens/radius.css",
+      "source": "packages/design/tokens/radius.resolver.json#/modifiers/radius/contexts/default",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-radius='default']"
+    },
+    {
+      "name": "a63-avatar-radius-choice",
+      "cssVar": "--a63-avatar-radius-choice",
+      "type": "radius",
+      "value": "0",
+      "sourceFile": "packages/styles/src/tokens/radius.css",
+      "source": "packages/design/tokens/radius.resolver.json#/modifiers/radius/contexts/none",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-radius='none']"
+    },
+    {
+      "name": "a63-avatar-radius-choice",
+      "cssVar": "--a63-avatar-radius-choice",
+      "type": "radius",
+      "value": "50%",
+      "sourceFile": "packages/styles/src/tokens/radius.css",
+      "source": "packages/design/tokens/radius.resolver.json#/modifiers/radius/contexts/round",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-radius='round']"
+    },
+    {
+      "name": "a63-avatar-radius-choice",
+      "cssVar": "--a63-avatar-radius-choice",
+      "type": "radius",
+      "value": "var(--radius-full)",
+      "sourceFile": "packages/styles/src/tokens/radius.css",
+      "source": "packages/design/tokens/radius.resolver.json#/modifiers/radius/contexts/subtle",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--radius-full"],
+      "scope": "[data-a63-radius='subtle']"
+    },
+    {
+      "name": "a63-avatar-radius-choice",
+      "cssVar": "--a63-avatar-radius-choice",
+      "type": "radius",
+      "value": "initial",
+      "sourceFile": "packages/styles/src/tokens/radius.native.css",
+      "source": "packages/design/tokens/radius.native.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-radius='theme']"
+    },
+    {
+      "name": "a63-avatar-radius-default",
+      "cssVar": "--a63-avatar-radius-default",
+      "type": "radius",
+      "value": "0",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "source": "packages/design/tokens/themes/retro/theme.resolver.json#/sets/01-data-a63-theme-retro",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='retro']"
+    },
+    {
+      "name": "a63-avatar-radius-default",
+      "cssVar": "--a63-avatar-radius-default",
+      "type": "radius",
+      "value": "0",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "source": "packages/design/tokens/themes/terminal/theme.resolver.json#/sets/01-data-a63-theme-terminal",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='terminal']"
+    },
+    {
+      "name": "a63-avatar-radius-default",
+      "cssVar": "--a63-avatar-radius-default",
+      "type": "radius",
+      "value": "initial",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "source": "packages/design/tokens/theme-scope.resolver.json#/sets/theme-scope",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":where([data-a63-theme])"
     },
     {
       "name": "a63-badge-amber-accent",
@@ -19411,7 +19534,7 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--radius-2xl"],
-      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] [data-a63-radius]"
+      "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-radius], [data-a63-theme])"
     },
     {
       "name": "a63-inset-row-min-size",
@@ -19834,52 +19957,53 @@
       "name": "a63-menu-gap",
       "cssVar": "--a63-menu-gap",
       "type": "dimension",
-      "value": "var(--a63-space-0_5)",
+      "value": "min(var(--a63-space-0_5), calc(1rem * var(--radius-multiplier)))",
       "sourceFile": "packages/styles/src/contracts/environment.css",
       "source": "packages/design/tokens/contracts/environment.resolver.json#/sets/05a-density-scope",
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
-      "aliases": ["--a63-space-0_5"],
+      "aliases": ["--a63-space-0_5", "--radius-multiplier"],
       "scope": ":is([data-a63-density], [data-density])"
     },
     {
       "name": "a63-menu-gap",
       "cssVar": "--a63-menu-gap",
       "type": "dimension",
-      "value": "var(--a63-space-0_5)",
+      "value": "min(var(--a63-space-0_5), calc(1rem * var(--radius-multiplier)))",
       "sourceFile": "packages/styles/src/contracts/menu.css",
       "source": "packages/design/tokens/contracts/menu.resolver.json#/sets/01-root",
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
-      "aliases": ["--a63-space-0_5"],
+      "aliases": ["--a63-space-0_5", "--radius-multiplier"],
       "scope": ":root"
     },
     {
       "name": "a63-menu-gap",
       "cssVar": "--a63-menu-gap",
       "type": "dimension",
-      "value": "var(--a63-space-0_5)",
-      "sourceFile": "packages/styles/src/contracts/menu.css",
-      "source": "packages/design/tokens/contracts/menu.resolver.json#/sets/01a-radius-scope",
-      "layer": "contract",
+      "value": "min(var(--a63-space-0_5), calc(1rem * var(--radius-multiplier)))",
+      "sourceFile": "packages/styles/src/tokens/radius.css",
+      "source": "packages/design/tokens/radius.resolver.json#/sets/radius-scope",
+      "layer": "semantic",
       "lifecycle": "preview",
       "tier": "internal",
-      "aliases": ["--a63-space-0_5"],
-      "scope": "[data-a63-radius]:not([data-a63-radius='none'])"
+      "aliases": ["--a63-space-0_5", "--radius-multiplier"],
+      "scope": "[data-a63-radius]"
     },
     {
       "name": "a63-menu-gap",
       "cssVar": "--a63-menu-gap",
       "type": "dimension",
-      "value": "0",
-      "sourceFile": "packages/styles/src/contracts/menu.css",
-      "source": "packages/design/tokens/contracts/menu.resolver.json#/sets/02-data-a63-radius-none",
-      "layer": "contract",
+      "value": "min(var(--a63-space-0_5), calc(1rem * var(--radius-multiplier)))",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "source": "packages/design/tokens/theme-scope.resolver.json#/sets/theme-scope",
+      "layer": "semantic",
       "lifecycle": "preview",
       "tier": "internal",
-      "scope": "[data-a63-radius='none'], [data-a63-radius='none'] :is([data-a63-density], [data-density]):not( [data-a63-radius='none'] [data-a63-radius]:not([data-a63-radius='none']), [data-a63-radius='none'] [data-a63-radius]:not([data-a63-radius='none']) * )"
+      "aliases": ["--a63-space-0_5", "--radius-multiplier"],
+      "scope": ":where([data-a63-theme])"
     },
     {
       "name": "a63-menu-highlight-accessory-color",
@@ -20462,30 +20586,6 @@
       "scope": ":root"
     },
     {
-      "name": "a63-menu-item-radius",
-      "cssVar": "--a63-menu-item-radius",
-      "type": "radius",
-      "value": "0",
-      "sourceFile": "packages/styles/src/contracts/menu.css",
-      "source": "packages/design/tokens/contracts/menu.resolver.json#/sets/02-data-a63-radius-none",
-      "layer": "contract",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "scope": "[data-a63-radius='none'], [data-a63-radius='none'] :is([data-a63-density], [data-density]):not( [data-a63-radius='none'] [data-a63-radius]:not([data-a63-radius='none']), [data-a63-radius='none'] [data-a63-radius]:not([data-a63-radius='none']) * )"
-    },
-    {
-      "name": "a63-menu-item-radius",
-      "cssVar": "--a63-menu-item-radius",
-      "type": "radius",
-      "value": "initial",
-      "sourceFile": "packages/styles/src/contracts/menu.native.css",
-      "source": "packages/design/tokens/contracts/menu.native.css",
-      "layer": "contract",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "scope": "[data-a63-radius]:not([data-a63-radius='none'])"
-    },
-    {
       "name": "a63-menu-popup-background",
       "cssVar": "--a63-menu-popup-background",
       "type": "color",
@@ -20577,52 +20677,53 @@
       "name": "a63-menu-popup-padding",
       "cssVar": "--a63-menu-popup-padding",
       "type": "dimension",
-      "value": "var(--a63-space-1)",
+      "value": "min(var(--a63-space-1), calc(1rem * var(--radius-multiplier)))",
       "sourceFile": "packages/styles/src/contracts/environment.css",
       "source": "packages/design/tokens/contracts/environment.resolver.json#/sets/05a-density-scope",
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
-      "aliases": ["--a63-space-1"],
+      "aliases": ["--a63-space-1", "--radius-multiplier"],
       "scope": ":is([data-a63-density], [data-density])"
     },
     {
       "name": "a63-menu-popup-padding",
       "cssVar": "--a63-menu-popup-padding",
       "type": "dimension",
-      "value": "var(--a63-space-1)",
+      "value": "min(var(--a63-space-1), calc(1rem * var(--radius-multiplier)))",
       "sourceFile": "packages/styles/src/contracts/menu.css",
       "source": "packages/design/tokens/contracts/menu.resolver.json#/sets/01-root",
       "layer": "contract",
       "lifecycle": "preview",
       "tier": "internal",
-      "aliases": ["--a63-space-1"],
+      "aliases": ["--a63-space-1", "--radius-multiplier"],
       "scope": ":root"
     },
     {
       "name": "a63-menu-popup-padding",
       "cssVar": "--a63-menu-popup-padding",
       "type": "dimension",
-      "value": "var(--a63-space-1)",
-      "sourceFile": "packages/styles/src/contracts/menu.css",
-      "source": "packages/design/tokens/contracts/menu.resolver.json#/sets/01a-radius-scope",
-      "layer": "contract",
+      "value": "min(var(--a63-space-1), calc(1rem * var(--radius-multiplier)))",
+      "sourceFile": "packages/styles/src/tokens/radius.css",
+      "source": "packages/design/tokens/radius.resolver.json#/sets/radius-scope",
+      "layer": "semantic",
       "lifecycle": "preview",
       "tier": "internal",
-      "aliases": ["--a63-space-1"],
-      "scope": "[data-a63-radius]:not([data-a63-radius='none'])"
+      "aliases": ["--a63-space-1", "--radius-multiplier"],
+      "scope": "[data-a63-radius]"
     },
     {
       "name": "a63-menu-popup-padding",
       "cssVar": "--a63-menu-popup-padding",
       "type": "dimension",
-      "value": "0",
-      "sourceFile": "packages/styles/src/contracts/menu.css",
-      "source": "packages/design/tokens/contracts/menu.resolver.json#/sets/02-data-a63-radius-none",
-      "layer": "contract",
+      "value": "min(var(--a63-space-1), calc(1rem * var(--radius-multiplier)))",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "source": "packages/design/tokens/theme-scope.resolver.json#/sets/theme-scope",
+      "layer": "semantic",
       "lifecycle": "preview",
       "tier": "internal",
-      "scope": "[data-a63-radius='none'], [data-a63-radius='none'] :is([data-a63-density], [data-density]):not( [data-a63-radius='none'] [data-a63-radius]:not([data-a63-radius='none']), [data-a63-radius='none'] [data-a63-radius]:not([data-a63-radius='none']) * )"
+      "aliases": ["--a63-space-1", "--radius-multiplier"],
+      "scope": ":where([data-a63-theme])"
     },
     {
       "name": "a63-menu-popup-radius",
@@ -22637,6 +22738,44 @@
       "scope": "[data-a63-os='windows']"
     },
     {
+      "name": "a63-outline-shadow",
+      "cssVar": "--a63-outline-shadow",
+      "type": "shadow",
+      "value": "1px 1px 0 0 var(--retro-bevel-outer-light), inset 1px 1px 0 0 var(--retro-bevel-outer-light)",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "source": "packages/design/tokens/themes/retro/theme.resolver.json#/sets/01-data-a63-theme-retro",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--retro-bevel-outer-light"],
+      "scope": "[data-a63-theme='retro']"
+    },
+    {
+      "name": "a63-outline-shadow",
+      "cssVar": "--a63-outline-shadow",
+      "type": "shadow",
+      "value": "1px 1px 0 0 var(--retro-bevel-outer-light), inset 1px 1px 0 0 var(--retro-bevel-outer-light)",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "source": "packages/design/tokens/themes/retro/theme.resolver.json#/$extensions/io.atom63.css/rescope",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--retro-bevel-outer-light"],
+      "scope": "[data-a63-theme='retro'], [data-a63-theme='retro'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * ), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) [data-a63-theme='retro'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * )"
+    },
+    {
+      "name": "a63-outline-shadow",
+      "cssVar": "--a63-outline-shadow",
+      "type": "shadow",
+      "value": "initial",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "source": "packages/design/tokens/theme-scope.resolver.json#/sets/theme-scope",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":where([data-a63-theme])"
+    },
+    {
       "name": "a63-overlay-backdrop",
       "cssVar": "--a63-overlay-backdrop",
       "type": "blur",
@@ -24218,6 +24357,66 @@
       "scope": ":where([data-a63-theme])"
     },
     {
+      "name": "a63-radius-choice",
+      "cssVar": "--a63-radius-choice",
+      "type": "radius",
+      "value": "1",
+      "sourceFile": "packages/styles/src/tokens/radius.css",
+      "source": "packages/design/tokens/radius.resolver.json#/modifiers/radius/contexts/default",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-radius='default']"
+    },
+    {
+      "name": "a63-radius-choice",
+      "cssVar": "--a63-radius-choice",
+      "type": "radius",
+      "value": "0",
+      "sourceFile": "packages/styles/src/tokens/radius.css",
+      "source": "packages/design/tokens/radius.resolver.json#/modifiers/radius/contexts/none",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-radius='none']"
+    },
+    {
+      "name": "a63-radius-choice",
+      "cssVar": "--a63-radius-choice",
+      "type": "radius",
+      "value": "1.5",
+      "sourceFile": "packages/styles/src/tokens/radius.css",
+      "source": "packages/design/tokens/radius.resolver.json#/modifiers/radius/contexts/round",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-radius='round']"
+    },
+    {
+      "name": "a63-radius-choice",
+      "cssVar": "--a63-radius-choice",
+      "type": "radius",
+      "value": "0.5",
+      "sourceFile": "packages/styles/src/tokens/radius.css",
+      "source": "packages/design/tokens/radius.resolver.json#/modifiers/radius/contexts/subtle",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-radius='subtle']"
+    },
+    {
+      "name": "a63-radius-choice",
+      "cssVar": "--a63-radius-choice",
+      "type": "radius",
+      "value": "initial",
+      "sourceFile": "packages/styles/src/tokens/radius.native.css",
+      "source": "packages/design/tokens/radius.native.css",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-radius='theme']"
+    },
+    {
       "name": "a63-radius-control",
       "cssVar": "--a63-radius-control",
       "type": "radius",
@@ -24242,6 +24441,118 @@
       "tier": "internal",
       "aliases": ["--radius-lg"],
       "scope": "[data-a63-radius]"
+    },
+    {
+      "name": "a63-radius-control",
+      "cssVar": "--a63-radius-control",
+      "type": "radius",
+      "value": "var(--radius-lg)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "source": "packages/design/tokens/theme-scope.resolver.json#/sets/theme-scope",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--radius-lg"],
+      "scope": ":where([data-a63-theme])"
+    },
+    {
+      "name": "a63-radius-default",
+      "cssVar": "--a63-radius-default",
+      "type": "radius",
+      "value": "0",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "source": "packages/design/tokens/themes/retro/theme.resolver.json#/sets/01-data-a63-theme-retro",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='retro']"
+    },
+    {
+      "name": "a63-radius-default",
+      "cssVar": "--a63-radius-default",
+      "type": "radius",
+      "value": "0",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "source": "packages/design/tokens/themes/terminal/theme.resolver.json#/sets/01-data-a63-theme-terminal",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='terminal']"
+    },
+    {
+      "name": "a63-radius-default",
+      "cssVar": "--a63-radius-default",
+      "type": "radius",
+      "value": "initial",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "source": "packages/design/tokens/theme-scope.resolver.json#/sets/theme-scope",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":where([data-a63-theme])"
+    },
+    {
+      "name": "a63-rating-on-background",
+      "cssVar": "--a63-rating-on-background",
+      "type": "color",
+      "value": "oklch(0.905 0.182 98.111)",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "source": "packages/design/tokens/themes/retro/theme.resolver.json#/sets/01-data-a63-theme-retro",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--color-yellow-300"],
+      "scope": "[data-a63-theme='retro']"
+    },
+    {
+      "name": "a63-rating-on-background",
+      "cssVar": "--a63-rating-on-background",
+      "type": "color",
+      "value": "initial",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "source": "packages/design/tokens/theme-scope.resolver.json#/sets/theme-scope",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":where([data-a63-theme])"
+    },
+    {
+      "name": "a63-rating-on-color",
+      "cssVar": "--a63-rating-on-color",
+      "type": "color",
+      "value": "var(--retro-bevel-dark)",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "source": "packages/design/tokens/themes/retro/theme.resolver.json#/sets/01-data-a63-theme-retro",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--retro-bevel-dark"],
+      "scope": "[data-a63-theme='retro']"
+    },
+    {
+      "name": "a63-rating-on-color",
+      "cssVar": "--a63-rating-on-color",
+      "type": "color",
+      "value": "var(--retro-bevel-dark)",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "source": "packages/design/tokens/themes/retro/theme.resolver.json#/$extensions/io.atom63.css/rescope",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--retro-bevel-dark"],
+      "scope": "[data-a63-theme='retro'], [data-a63-theme='retro'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * ), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) [data-a63-theme='retro'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * )"
+    },
+    {
+      "name": "a63-rating-on-color",
+      "cssVar": "--a63-rating-on-color",
+      "type": "color",
+      "value": "initial",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "source": "packages/design/tokens/theme-scope.resolver.json#/sets/theme-scope",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":where([data-a63-theme])"
     },
     {
       "name": "a63-row-min-size",
@@ -49830,6 +50141,19 @@
       "scope": "[data-a63-radius]"
     },
     {
+      "name": "radius",
+      "cssVar": "--radius",
+      "type": "radius",
+      "value": "calc(var(--corner-radius) * 0.8 * var(--radius-multiplier))",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "source": "packages/design/tokens/theme-scope.resolver.json#/sets/theme-scope",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--corner-radius", "--radius-multiplier"],
+      "scope": ":where([data-a63-theme])"
+    },
+    {
       "name": "radius-2xl",
       "cssVar": "--radius-2xl",
       "type": "radius",
@@ -49854,6 +50178,19 @@
       "tier": "public",
       "aliases": ["--corner-radius", "--radius-multiplier"],
       "scope": "[data-a63-radius]"
+    },
+    {
+      "name": "radius-2xl",
+      "cssVar": "--radius-2xl",
+      "type": "radius",
+      "value": "calc(var(--corner-radius) * 1.8 * var(--radius-multiplier))",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "source": "packages/design/tokens/theme-scope.resolver.json#/sets/theme-scope",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--corner-radius", "--radius-multiplier"],
+      "scope": ":where([data-a63-theme])"
     },
     {
       "name": "radius-2xs",
@@ -49882,6 +50219,19 @@
       "scope": "[data-a63-radius]"
     },
     {
+      "name": "radius-2xs",
+      "cssVar": "--radius-2xs",
+      "type": "radius",
+      "value": "calc(var(--corner-radius) * 0.2 * var(--radius-multiplier))",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "source": "packages/design/tokens/theme-scope.resolver.json#/sets/theme-scope",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--corner-radius", "--radius-multiplier"],
+      "scope": ":where([data-a63-theme])"
+    },
+    {
       "name": "radius-3xl",
       "cssVar": "--radius-3xl",
       "type": "radius",
@@ -49906,6 +50256,19 @@
       "tier": "public",
       "aliases": ["--corner-radius", "--radius-multiplier"],
       "scope": "[data-a63-radius]"
+    },
+    {
+      "name": "radius-3xl",
+      "cssVar": "--radius-3xl",
+      "type": "radius",
+      "value": "calc(var(--corner-radius) * 2.2 * var(--radius-multiplier))",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "source": "packages/design/tokens/theme-scope.resolver.json#/sets/theme-scope",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--corner-radius", "--radius-multiplier"],
+      "scope": ":where([data-a63-theme])"
     },
     {
       "name": "radius-4xl",
@@ -49934,6 +50297,19 @@
       "scope": "[data-a63-radius]"
     },
     {
+      "name": "radius-4xl",
+      "cssVar": "--radius-4xl",
+      "type": "radius",
+      "value": "calc(var(--corner-radius) * 2.6 * var(--radius-multiplier))",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "source": "packages/design/tokens/theme-scope.resolver.json#/sets/theme-scope",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--corner-radius", "--radius-multiplier"],
+      "scope": ":where([data-a63-theme])"
+    },
+    {
       "name": "radius-full",
       "cssVar": "--radius-full",
       "type": "radius",
@@ -49958,6 +50334,19 @@
       "tier": "public",
       "aliases": ["--radius-xl"],
       "scope": "[data-a63-radius]"
+    },
+    {
+      "name": "radius-full",
+      "cssVar": "--radius-full",
+      "type": "radius",
+      "value": "calc(var(--radius-xl) * 2)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "source": "packages/design/tokens/theme-scope.resolver.json#/sets/theme-scope",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--radius-xl"],
+      "scope": ":where([data-a63-theme])"
     },
     {
       "name": "radius-lg",
@@ -49986,6 +50375,19 @@
       "scope": "[data-a63-radius]"
     },
     {
+      "name": "radius-lg",
+      "cssVar": "--radius-lg",
+      "type": "radius",
+      "value": "calc(var(--corner-radius) * var(--radius-multiplier))",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "source": "packages/design/tokens/theme-scope.resolver.json#/sets/theme-scope",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--corner-radius", "--radius-multiplier"],
+      "scope": ":where([data-a63-theme])"
+    },
+    {
       "name": "radius-md",
       "cssVar": "--radius-md",
       "type": "radius",
@@ -50010,6 +50412,19 @@
       "tier": "public",
       "aliases": ["--corner-radius", "--radius-multiplier"],
       "scope": "[data-a63-radius]"
+    },
+    {
+      "name": "radius-md",
+      "cssVar": "--radius-md",
+      "type": "radius",
+      "value": "calc(var(--corner-radius) * 0.8 * var(--radius-multiplier))",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "source": "packages/design/tokens/theme-scope.resolver.json#/sets/theme-scope",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--corner-radius", "--radius-multiplier"],
+      "scope": ":where([data-a63-theme])"
     },
     {
       "name": "radius-multiplier",
@@ -50072,6 +50487,32 @@
       "scope": "[data-a63-radius='subtle']"
     },
     {
+      "name": "radius-multiplier",
+      "cssVar": "--radius-multiplier",
+      "type": "radius",
+      "value": "var(--a63-radius-choice, var(--a63-radius-default, 1))",
+      "sourceFile": "packages/styles/src/tokens/radius.css",
+      "source": "packages/design/tokens/radius.resolver.json#/modifiers/radius/contexts/theme",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--a63-radius-choice", "--a63-radius-default"],
+      "scope": "[data-a63-radius='theme']"
+    },
+    {
+      "name": "radius-multiplier",
+      "cssVar": "--radius-multiplier",
+      "type": "radius",
+      "value": "var(--a63-radius-choice, var(--a63-radius-default, 1))",
+      "sourceFile": "packages/styles/src/tokens/radius.css",
+      "source": "packages/design/tokens/radius.resolver.json#/sets/theme-scale",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--a63-radius-choice", "--a63-radius-default"],
+      "scope": "[data-a63-theme]"
+    },
+    {
       "name": "radius-pill",
       "cssVar": "--radius-pill",
       "type": "radius",
@@ -50110,6 +50551,19 @@
       "scope": "[data-a63-radius]"
     },
     {
+      "name": "radius-sm",
+      "cssVar": "--radius-sm",
+      "type": "radius",
+      "value": "calc(var(--corner-radius) * 0.6 * var(--radius-multiplier))",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "source": "packages/design/tokens/theme-scope.resolver.json#/sets/theme-scope",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--corner-radius", "--radius-multiplier"],
+      "scope": ":where([data-a63-theme])"
+    },
+    {
       "name": "radius-xl",
       "cssVar": "--radius-xl",
       "type": "radius",
@@ -50136,6 +50590,19 @@
       "scope": "[data-a63-radius]"
     },
     {
+      "name": "radius-xl",
+      "cssVar": "--radius-xl",
+      "type": "radius",
+      "value": "calc(var(--corner-radius) * 1.4 * var(--radius-multiplier))",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "source": "packages/design/tokens/theme-scope.resolver.json#/sets/theme-scope",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--corner-radius", "--radius-multiplier"],
+      "scope": ":where([data-a63-theme])"
+    },
+    {
       "name": "radius-xs",
       "cssVar": "--radius-xs",
       "type": "radius",
@@ -50160,6 +50627,19 @@
       "tier": "public",
       "aliases": ["--corner-radius", "--radius-multiplier"],
       "scope": "[data-a63-radius]"
+    },
+    {
+      "name": "radius-xs",
+      "cssVar": "--radius-xs",
+      "type": "radius",
+      "value": "calc(var(--corner-radius) * 0.4 * var(--radius-multiplier))",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "source": "packages/design/tokens/theme-scope.resolver.json#/sets/theme-scope",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--corner-radius", "--radius-multiplier"],
+      "scope": ":where([data-a63-theme])"
     },
     {
       "name": "retro-bevel-dark",

@@ -11,7 +11,7 @@ const STATE: PersonalizationState = {
   surface: 'gray',
   surfaceTint: 0,
   typeScale: 'normal',
-  radius: 'default',
+  radius: 'theme',
   font: 'sans',
   os: 'macos',
   iconTheme: 'realistic',

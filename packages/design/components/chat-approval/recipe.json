@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/recipe.schema.json",
   "component": "chat-approval",
-  "description": "How ChatApproval looks: one boundary, the subtle border, on the panel surface at a reply bubble's radius and padding, in the base type. The title reads at a medium weight; the description and the result in the secondary text one step down, the description hanging under the title past the icon. The rows, the icon and title, Deny and Allow, and the result's icon and words sit an item step apart. The allowed result's icon takes the success status; a denial stays secondary. The web renderer prints it as the rules of chat-approval.css; chat-approval.native.css holds the layout (a column the width of a reply, icons centred on the first line, the actions on the trailing side, the result's focus ring).",
+  "description": "How ChatApproval looks: one boundary, the subtle border (with the line a theme draws beside it, --a63-outline-shadow), on the panel surface at a reply bubble's radius and padding, in the base type. The title reads at a medium weight; the description and the result in the secondary text one step down, the description hanging under the title past the icon. The rows, the icon and title, Deny and Allow, and the result's icon and words sit an item step apart. The allowed result's icon takes the success status; a denial stays secondary. The web renderer prints it as the rules of chat-approval.css; chat-approval.native.css holds the layout (a column the width of a reply, icons centred on the first line, the actions on the trailing side, the result's focus ring).",
   "axes": [],
   "rules": [
     {
@@ -45,6 +45,12 @@
         },
         "line-height": {
           "var": "--typography-base-line-height"
+        },
+        "box-shadow": {
+          "var": "--a63-outline-shadow",
+          "fallback": {
+            "keyword": "none"
+          }
         }
       }
     },

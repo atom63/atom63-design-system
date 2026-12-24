@@ -42,7 +42,7 @@ test('the spec has the D3 collections, with the default mode first', () => {
       ['theme', ['default', ...themeIds]],
       ['semantics', ['Light', 'Dark']],
       ['density', ['comfortable', 'compact']],
-      ['radius', ['default', 'none', 'subtle', 'round']],
+      ['radius', ['theme', 'none', 'subtle', 'default', 'round']],
       ['typography', ['xs', 'sm', 'md']],
       ['motion', ['Value']],
     ]
@@ -127,7 +127,10 @@ const STATES = {
     compact: { attrs: { 'data-a63-density': 'compact' } },
   },
   radius: Object.fromEntries(
-    ['default', 'none', 'subtle', 'round'].map(r => [r, { attrs: { 'data-a63-radius': r } }])
+    ['theme', 'none', 'subtle', 'default', 'round'].map(r => [
+      r,
+      { attrs: { 'data-a63-radius': r } },
+    ])
   ),
   typography: {
     xs: {},
@@ -241,6 +244,9 @@ test('the tokens left out are the ones Figma cannot hold', () => {
       'a63-gradient-scrim',
       'a63-gradient-brand-fade',
       'a63-avatar-radius',
+      // Unset while the radius axis follows the theme, and a Figma variable needs a value in every mode.
+      'a63-radius-choice',
+      'a63-avatar-radius-choice',
       'a63-type-display-hero-letter-spacing',
       'a63-type-display-large-letter-spacing',
       'a63-type-display-letter-spacing',

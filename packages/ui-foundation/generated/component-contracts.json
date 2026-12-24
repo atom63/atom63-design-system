@@ -363,12 +363,8 @@
           "values": ["compact", "normal", "comfortable", "large"],
           "default": "normal"
         },
-        { "name": "radii", "values": ["none", "subtle", "default", "round"] },
-        {
-          "name": "radiuss",
-          "values": ["none", "subtle", "default", "round"],
-          "default": "default"
-        }
+        { "name": "radii", "values": ["theme", "none", "subtle", "default", "round"] },
+        { "name": "radiuss", "values": [], "default": "theme" }
       ],
       "slots": [
         "appearance-panel",

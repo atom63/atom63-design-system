@@ -404,9 +404,10 @@
   border-color: transparent;
 }
 
-/* outline: the subtle border. */
+/* outline: the subtle border, with the line a theme draws beside it. */
 .a63-Item[data-variant='outline'] {
   border-color: var(--a63-border-subtle);
+  box-shadow: var(--a63-outline-shadow, none);
 }
 
 /* muted: half the muted fill, with no edge. */
