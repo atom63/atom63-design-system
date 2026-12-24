@@ -2221,6 +2221,16 @@
                 ],
                 "$description": "The face Microsoft set Windows in from Windows 2000 on, and a close relative of the MS Sans Serif before it. Windows and macOS have it, iOS has Verdana. The font axis wins over it."
               }
+            },
+            "empty": {
+              "border-width": {
+                "$type": "dimension",
+                "$value": {
+                  "value": 1,
+                  "unit": "px"
+                },
+                "$description": "The dashed outline of a blank area is a line, not a bevel, so it stays."
+              }
             }
           },
           "retro": {

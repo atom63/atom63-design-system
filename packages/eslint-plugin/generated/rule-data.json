@@ -307,6 +307,7 @@
     "--a63-elevation-2",
     "--a63-elevation-3",
     "--a63-elevation-4",
+    "--a63-empty-border-width",
     "--a63-field-background",
     "--a63-field-border",
     "--a63-field-border-width",
@@ -2806,6 +2807,9 @@
     "--a63-elevation-4": {
       "tier": "public",
       "readOnly": true
+    },
+    "--a63-empty-border-width": {
+      "tier": "internal"
     },
     "--a63-field-background": {
       "tier": "internal"

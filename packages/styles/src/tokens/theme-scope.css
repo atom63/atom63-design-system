@@ -387,6 +387,7 @@
     --a63-elevation-2: var(--a63-surface-raised-shadow);
     --a63-elevation-3: var(--a63-overlay-shadow);
     --a63-elevation-4: var(--a63-overlay-drag-shadow);
+    --a63-empty-border-width: initial;
     --a63-field-background: initial;
     --a63-field-border: initial;
     --a63-field-border-width: initial;

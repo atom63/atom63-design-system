@@ -266,6 +266,8 @@
     --a63-font-face:
       'Tahoma', 'Verdana', 'Geist', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
       'Segoe UI Emoji';
+    /* The dashed outline of a blank area is a line, not a bevel, so it stays. */
+    --a63-empty-border-width: 1px;
     /* A push button: white and black outside, pale grey and mid grey inside, a pixel each. */
     --retro-bevel-raised:
       inset 1px 1px 0 var(--retro-bevel-light), inset -1px -1px 0 var(--retro-bevel-dark),

@@ -156,7 +156,7 @@ export const themeRegistry = [
       {
         lever: 'edge',
         note: 'Every edge is a bevel of one-pixel lines, light on the top and left. It is the one boundary, so controls and surfaces have no border.',
-        tokens: 44,
+        tokens: 45,
       },
       {
         lever: 'depth',

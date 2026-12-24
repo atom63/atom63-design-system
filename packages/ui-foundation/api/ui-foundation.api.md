@@ -8769,7 +8769,7 @@ export const themeRegistry: readonly [{
     readonly levers: readonly [{
         readonly lever: "edge";
         readonly note: "Every edge is a bevel of one-pixel lines, light on the top and left. It is the one boundary, so controls and surfaces have no border.";
-        readonly tokens: 44;
+        readonly tokens: 45;
     }, {
         readonly lever: "depth";
         readonly note: "Raised can be pressed, sunken can be filled in, windows are raised from the outside. Nothing casts a soft or offset shadow.";
@@ -8777,7 +8777,7 @@ export const themeRegistry: readonly [{
     }, {
         readonly lever: "paint";
         readonly note: "One grey face per mode for the page, panes and controls, white fields, black checks, solid brand menu rows and yellow tooltips.";
-        readonly tokens: 119;
+        readonly tokens: 120;
     }, {
         readonly lever: "material";
         readonly note: "No gloss anywhere: every fill is flat.";
