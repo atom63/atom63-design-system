@@ -39,8 +39,17 @@ atom63-learn is paused and stays on its earlier beta.
 - **Changesets in atom63-vite:** `@atom63/os63` is on the ignore list, and a changeset that mixes it with other
   packages fails the pre-push hook.
 
+- **An inset shadow starts inside the border.** Retro's filled buttons had a border in their own fill colour, so the
+  bevel sat 2px in and a round button showed crescents. #993 takes the border off, as Aqua does. ButtonGroup's quiet
+  members read the same width and lost their outline with it (in Aqua since its redraw); they now take the control width.
+  When a theme changes `--a63-action-control-border-width`, look at ButtonGroup.
+
+## Second beta, the same day
+
+`styles` beta.47 and `ui-react` beta.63 (#986, #989) reached the apps through atom63-vite#690, atom63-tools#161,
+atom63-creative#434 and harness#133.
+
 ## Open
 
-- #986 reaches the apps with the next beta; until then the chat's send button on atom63.io is a rounded square in Modern.
+- #993 reaches the apps with the next beta.
 - Lucida Grande in Aqua has not been checked on a real Mac.
-- In Retro a round button shows its square bevel as crescents, which reads heavy in atom63.io's header.
