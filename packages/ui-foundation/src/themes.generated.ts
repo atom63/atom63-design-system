@@ -99,27 +99,27 @@ export const themeRegistry = [
       {
         lever: 'material',
         note: 'Pressable controls are gel: light at the top, pooled along the bottom, over a pale fill. Panes are flat and pinstriped; overlays keep a striped glass.',
-        tokens: 31,
+        tokens: 41,
       },
       {
         lever: 'depth',
         note: 'A gel edge in each control’s own colour over a short soft drop; a pane has a hairline and the same drop, and overlays keep the deep one.',
-        tokens: 24,
+        tokens: 34,
       },
       {
         lever: 'paint',
         note: 'Its own page and panel greys per mode, grey-white gel bars with the front tab in the brand’s gel, and pale flat badges.',
-        tokens: 50,
+        tokens: 72,
       },
       {
         lever: 'edge',
         note: 'Surfaces drop their border and keep the gel shadow alone.',
-        tokens: 14,
+        tokens: 18,
       },
       {
         lever: 'corner',
         note: 'Pill Buttons, controls at the medium radius, nearly square panes, and segments that fill their bar edge to edge.',
-        tokens: 4,
+        tokens: 7,
       },
       {
         lever: 'focus',

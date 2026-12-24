@@ -43,10 +43,10 @@
 
 @keyframes a63-progress-indeterminate {
   from {
-    transform: translateX(-100%);
+    transform: translateX(var(--a63-progress-band-from, -100%));
   }
   to {
-    transform: translateX(250%);
+    transform: translateX(var(--a63-progress-band-to, 250%));
   }
 }
 
@@ -54,8 +54,12 @@
 
 /* The fill of the indicator and the fill of the track: the brand accent over the field well. */
 .a63-Progress {
-  --progress-fill: var(--a63-action-primary);
-  --progress-track: var(--a63-field-background, var(--a63-border-control));
+  --progress-fill: var(--a63-progress-fill-background, var(--a63-action-primary));
+  --progress-track: var(
+    --a63-progress-track-background,
+    var(--a63-field-background, var(--a63-border-control))
+  );
+  --progress-fill-shadow: var(--a63-progress-fill-shadow, 0 0 #0000);
 }
 
 /* The label: medium control text in the primary text colour. */
@@ -68,18 +72,20 @@
 
 /* The track: a 0.375rem recessed rail with a subtle hairline. */
 .a63-Progress .a63-Progress-track {
-  height: 0.25rem;
+  height: var(--a63-progress-track-height, 0.25rem);
   border-width: 0;
   border-color: var(--a63-border-subtle);
-  border-radius: var(--radius-lg);
+  border-radius: var(--a63-progress-track-radius, var(--radius-lg));
   background-color: var(--progress-track);
-  box-shadow: var(--a63-track-shadow);
+  box-shadow: var(--a63-progress-track-shadow, var(--a63-track-shadow));
+  background-image: var(--a63-progress-track-gloss, none);
 }
 
 /* The indicator: the fill, with the control sheen where the theme has one. */
 .a63-Progress .a63-Progress-indicator {
   background-color: var(--progress-fill);
-  background-image: var(--a63-control-gloss, none);
+  background-image: var(--a63-progress-fill-gloss, var(--a63-control-gloss, none));
+  box-shadow: var(--progress-fill-shadow);
 }
 
 /* The value: control text with tabular figures, in the primary text colour. */
@@ -91,8 +97,9 @@
 
 /* tone="neutral": the primary text colour on a muted track. */
 .a63-Progress[data-tone='neutral'] {
-  --progress-fill: var(--a63-text-primary);
-  --progress-track: var(--a63-control-well-background);
+  --progress-fill: var(--a63-progress-neutral-fill-background, var(--a63-text-primary));
+  --progress-track: var(--a63-progress-track-background, var(--a63-control-well-background));
+  --progress-fill-shadow: var(--a63-progress-neutral-fill-shadow, 0 0 #0000);
 }
 
 /* valueTone="muted": a quiet count beside the bar, in the secondary text colour. */
@@ -102,7 +109,8 @@
 
 /* Indeterminate: a band 40% of the track wide, which the native sweep moves along it. */
 .a63-Progress .a63-Progress-indicator[data-indeterminate] {
-  width: 40%;
+  width: var(--a63-progress-band-width, 40%);
+  background-image: var(--a63-progress-band-gloss, var(--a63-control-gloss, none));
 }
 
 /* After the recipe, so the stripes and the forced fill win over the recipe's band and fill. */
@@ -115,11 +123,10 @@
      amount fills the whole track with stripes instead. */
   .a63-Progress .a63-Progress-indicator[data-indeterminate] {
     width: 100%;
-    background-color: transparent;
-    background-image: repeating-linear-gradient(
-      -45deg,
-      var(--progress-fill) 0 0.25rem,
-      transparent 0.25rem 0.5rem
+    background-color: var(--a63-progress-band-background, transparent);
+    background-image: var(
+      --a63-progress-band-gloss,
+      repeating-linear-gradient(-45deg, var(--progress-fill) 0 0.25rem, transparent 0.25rem 0.5rem)
     );
   }
 }

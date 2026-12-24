@@ -37,6 +37,25 @@
   translate: 0 -50%;
 }
 
+/* The cap: the block a theme may set behind the chevron, as Mac OS X did on a pop-up
+   button. It is clear unless the theme fills it, and a ghost trigger has no box to cap. */
+.a63-Select-trigger:not([data-variant='ghost']) {
+  isolation: isolate;
+}
+.a63-Select-trigger:not([data-variant='ghost'])::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: calc(var(--select-padding-inline) * 2 + var(--select-icon-size));
+  border-start-end-radius: calc(var(--select-radius) - var(--a63-control-border-width));
+  border-end-end-radius: calc(var(--select-radius) - var(--a63-control-border-width));
+  background-color: var(--a63-select-cap-background, transparent);
+  background-image: var(--a63-select-cap-gloss, none);
+  box-shadow: var(--a63-select-cap-shadow, none);
+}
+
 .a63-Select-trigger[data-disabled] {
   cursor: not-allowed;
 }
