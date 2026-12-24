@@ -5,6 +5,8 @@ project relayed that YZ picked "按推荐：做 5 关 2" on its decision card, a
 
 ## Outcome
 
+Pull request #991 holds the first four; a second one holds the last.
+
 - `.gitignore` ignores `node_modules` when it is a symlink too, as in a worktree.
 - The trusted-publisher table in `release-automation.md` gained `design`, `cli` and `create`. Tests hold that table
   and the changeset list in `AGENTS.md` to `published-packages.mjs`.
@@ -12,7 +14,7 @@ project relayed that YZ picked "按推荐：做 5 关 2" on its decision card, a
 - The CLI's "scanner is missing" test runs without `NODE_PATH`, so it passes in the cloud container, whose global
   ESLint it used to find. A second case puts an ESLint on `NODE_PATH` to hold the isolation.
 - `pnpm ds:new` also builds `mdx`, `inform`, `agent` and `widgets`, which `pnpm api:report` reads: in a fresh
-  checkout it used to stop there (a second pull request).
+  checkout it used to stop there.
 
 ## Gotchas worth keeping
 
