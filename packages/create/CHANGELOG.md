@@ -1,5 +1,20 @@
 # @atom63/create
 
+## 0.1.0-beta.29
+
+### Patch Changes
+
+- [#977](https://github.com/atom63/atom63-design-system/pull/977) [`a0fe5ca`](https://github.com/atom63/atom63-design-system/commit/a0fe5ca61ac003574e20aea514b00abaeeaf04c4) Thanks [@atom63](https://github.com/atom63)! - The theme gives the default and the user's choice wins: every personalization axis now works in every theme.
+  
+  - The font axis takes a new value, `theme`, which is the default and keeps the theme's own faces. `sans`, `serif`,
+    `mono` and `pixel` are the user's choice and reach every control in every theme, so Terminal can be set in a serif.
+    **Set `font: 'theme'` in your `defaultState`**: a stored or default `sans` now also changes Terminal's controls to sans.
+  - Surface tint and translucent panels reach the page and panel fills of Aqua and Terminal. At 0% and solid, both themes
+    look as before, apart from Aqua's dark page, one point less blue.
+  - `AppearancePanel` offers "Theme" as the first font.
+- Updated dependencies [[`f6b5303`](https://github.com/atom63/atom63-design-system/commit/f6b530325952f66eea625bae719c0549099b6970), [`b128927`](https://github.com/atom63/atom63-design-system/commit/b1289279b616afd2f5d893bf0551eefd644b750c), [`94abf1f`](https://github.com/atom63/atom63-design-system/commit/94abf1fe532c0924fba9f90e32993eacb5f987d4), [`445f1df`](https://github.com/atom63/atom63-design-system/commit/445f1df0563b05acb896cd3acfbe5c682360e26a), [`84f6c96`](https://github.com/atom63/atom63-design-system/commit/84f6c96b631f8f9da322b73c15f2d6a217e5e65c), [`f1be22c`](https://github.com/atom63/atom63-design-system/commit/f1be22c0707263c867af4e48d4370a1d0bb1eb46), [`a44be09`](https://github.com/atom63/atom63-design-system/commit/a44be092a45e41e15f86e6ea347fa416b1728485), [`a0fe5ca`](https://github.com/atom63/atom63-design-system/commit/a0fe5ca61ac003574e20aea514b00abaeeaf04c4)]:
+  - @atom63/cli@0.1.0-beta.37
+
 ## 0.1.0-beta.28
 
 ### Patch Changes
