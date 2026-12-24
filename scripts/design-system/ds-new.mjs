@@ -15,8 +15,8 @@
  * --dry-run  checks the name, the options and every registry anchor, and
  *            lists what would change, without writing. CI runs it so a
  *            registry that changes shape breaks the scaffold at once.
- * --no-generate  writes the files but skips the builds and audit rewrites.
-
+ * --no-generate  writes the files but skips the rule data, the agent index, the
+ *            builds and the audit rewrites.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
@@ -38,6 +38,7 @@ import {
   specSource,
   foundationExportBlock,
   foundationFamily,
+  generateSteps,
   insertCatalogDefinition,
   insertCatalogGroupSlug,
   insertExportBlock,
@@ -207,11 +208,7 @@ run('node', ['packages/design/scripts/generate.mjs'])
 run('node', ['scripts/generate-component-contracts.mjs'])
 
 if (!values['no-generate']) {
-  run('pnpm', ['--filter', '@atom63/ui-foundation', 'build'])
-  run('pnpm', ['--filter', '@atom63/ui-react', 'build'])
-  run('pnpm', ['check:package-surface'])
-  run('pnpm', ['api:report'])
-  run('pnpm', ['--filter', '@atom63/ui-react', 'generate:utilities'])
+  for (const args of generateSteps) run('pnpm', args)
 }
 
 process.stdout.write(`
@@ -221,7 +218,9 @@ Scaffolded ${pascal}. Next:
      the recipe in packages/design/components/${slug}/recipe.json (then \`pnpm generate:design\`;
      never edit ${slug}.css), its native structure, the component and stories (search for
      TODO(ds:new)).
-  2. Rerun \`pnpm api:report\` after the API settles.
+  2. After the contract, the API and the stories settle, rerun \`pnpm api:report\`,
+     \`pnpm --filter @atom63/eslint-plugin generate:data\` and
+     \`pnpm --filter @atom63/cli generate:index\`.
   3. Push, then run the visual workflow with "update" on the branch to record baselines.
   4. Optional: a hand-written page at apps/docs/src/pages/component-${slug}.mdx.
 `)

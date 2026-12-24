@@ -49,6 +49,7 @@ Before `publish=true` can work without an npm token, configure npm trusted publi
 
 | npm package | GitHub repository | Workflow file |
 | --- | --- | --- |
+| `@atom63/design` | `atom63/atom63-design-system` | `.github/workflows/release-beta.yml` |
 | `@atom63/styles` | `atom63/atom63-design-system` | `.github/workflows/release-beta.yml` |
 | `@atom63/ui-foundation` | `atom63/atom63-design-system` | `.github/workflows/release-beta.yml` |
 | `@atom63/ui-react` | `atom63/atom63-design-system` | `.github/workflows/release-beta.yml` |
@@ -56,6 +57,8 @@ Before `publish=true` can work without an npm token, configure npm trusted publi
 | `@atom63/inform` | `atom63/atom63-design-system` | `.github/workflows/release-beta.yml` |
 | `@atom63/agent` | `atom63/atom63-design-system` | `.github/workflows/release-beta.yml` |
 | `@atom63/widgets` | `atom63/atom63-design-system` | `.github/workflows/release-beta.yml` |
+| `@atom63/cli` | `atom63/atom63-design-system` | `.github/workflows/release-beta.yml` |
+| `@atom63/create` | `atom63/atom63-design-system` | `.github/workflows/release-beta.yml` |
 | `@atom63/eslint-plugin` | `atom63/atom63-design-system` | `.github/workflows/release-beta.yml` |
 
 On each trusted publisher, also select **Allow npm dist-tag**. It is off by default, and without it the publish step cannot move `latest` (it fails after the packages are published).
@@ -79,7 +82,7 @@ For each package, `scripts/design-system/bootstrap-npm-package.mjs`:
 
 npm asks for two-factor confirmation at each publish and each trust step. `--dry-run` prints the steps without running them.
 
-Then add the directories to `scripts/design-system/published-packages.mjs` and to `PUBLISHED_PACKAGES` in the workflow; `lib/published-packages.test.mjs` checks that the two lists agree. From then on, the package releases with the others.
+Then add the directories to `scripts/design-system/published-packages.mjs` and to `PUBLISHED_PACKAGES` in the workflow, and the package names to the table above and to the changeset list in `AGENTS.md`; `lib/published-packages.test.mjs` checks that all four agree. From then on, the package releases with the others.
 
 Recommended npm setting:
 
