@@ -21818,7 +21818,7 @@
    "values": [
     {
      "scope": ":root",
-     "value": "var(--a63-font-choice, var(--a63-font-face, var(--font-family-sans)))"
+     "value": "var(--font-family-sans)"
     },
     {
      "scope": "[data-a63-font='mono']",

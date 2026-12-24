@@ -13774,13 +13774,13 @@
       "name": "a63-font-app",
       "cssVar": "--a63-font-app",
       "type": "typography",
-      "value": "var(--a63-font-choice, var(--a63-font-face, var(--font-family-sans)))",
+      "value": "var(--font-family-sans)",
       "sourceFile": "packages/styles/src/tokens/font.css",
       "source": "packages/design/tokens/font.resolver.json#/sets/base",
       "layer": "semantic",
       "lifecycle": "stable",
       "tier": "public",
-      "aliases": ["--a63-font-choice", "--a63-font-face", "--font-family-sans"],
+      "aliases": ["--font-family-sans"],
       "scope": ":root"
     },
     {

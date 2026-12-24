@@ -447,6 +447,8 @@ function valueOf(css, type, R, typeOf, notes) {
 function asFigma(type, value) {
   if (value === undefined) throw new Unevaluable('not set in this look')
   if (type === 'COLOR' && value.kind === 'color') return value
+  if (type === 'STRING' && value.kind === 'fontFamily')
+    return { kind: 'string', v: figmaFamily(value.v[0]) }
   if (value.kind === 'number') {
     if (type === 'TIMING' && value.unit === 'ms') return { kind: 'number', v: value.v / 1000 }
     if (type === 'FLOAT' && (value.unit === 'px' || value.unit === ''))

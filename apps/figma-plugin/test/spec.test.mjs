@@ -402,7 +402,9 @@ test('every derived token resolves to its value in packages/design/generated/der
               const got = { ...value.color, a: value.color.a * opacity }
               return ['r', 'g', 'b', 'a'].every(k => Math.abs(got[k] - want[k]) <= 0.5 / 255)
             })()
-          : Math.abs(value.number - expected.v) <= 1e-6
+          : 'string' in value
+            ? value.string === expected.v
+            : Math.abs(value.number - expected.v) <= 1e-6
       if (!same) wrong.push(`${look} ${css}: spec ${JSON.stringify(value)}, derivations ${text}`)
     })
   }

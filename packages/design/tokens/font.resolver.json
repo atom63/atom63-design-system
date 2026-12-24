@@ -9,18 +9,7 @@
             "font": {
               "app": {
                 "$type": "fontFamily",
-                "$value": "{font.family.sans}",
-                "$extensions": {
-                  "io.atom63.derive": {
-                    "var": "--a63-font-choice",
-                    "fallback": {
-                      "var": "--a63-font-face",
-                      "fallback": {
-                        "ref": "font.family.sans"
-                      }
-                    }
-                  }
-                }
+                "$value": "{font.family.sans}"
               },
               "display": {
                 "$type": "fontFamily",

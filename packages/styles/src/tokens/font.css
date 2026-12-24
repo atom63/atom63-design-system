@@ -24,7 +24,7 @@
 @layer a63.tokens {
   /* source: packages/design/tokens/font.resolver.json#/sets/base */
   :root {
-    --a63-font-app: var(--a63-font-choice, var(--a63-font-face, var(--font-family-sans)));
+    --a63-font-app: var(--font-family-sans);
     /* Headline font role. Defaults to the app font; a page or a plate scope can set it to the serif stack while the UI stays sans. */
     --a63-font-display: var(--a63-font-app);
     --font-weight-normal: 400;
