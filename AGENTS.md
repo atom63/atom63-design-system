@@ -99,7 +99,7 @@ version for coding agents.
   `scripts/design-system/lib/use-client.mjs`; `examples/portfolio` is generated from
   `packages/create/starter` (`pnpm generate:example:portfolio`); spring values come from
   `packages/design/tokens/motion/springs.json`; `pnpm ds:new` writes the lint rule data and the agent
-  index once, so after a later contract change rerun `pnpm --filter @atom63/eslint-plugin generate:data` and
+  index once, so after a later contract, component or story change rerun `pnpm --filter @atom63/eslint-plugin generate:data` and
   `pnpm --filter @atom63/cli generate:index`, the second always before `pnpm build:registry`.
 - **Independent review:** a fresh Claude subagent by default. Ask Codex only when YZ asks for it or a second
   opinion is needed, not on every round.

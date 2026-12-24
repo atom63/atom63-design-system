@@ -218,7 +218,7 @@ Scaffolded ${pascal}. Next:
      the recipe in packages/design/components/${slug}/recipe.json (then \`pnpm generate:design\`;
      never edit ${slug}.css), its native structure, the component and stories (search for
      TODO(ds:new)).
-  2. After the contract and the API settle, rerun \`pnpm api:report\`,
+  2. After the contract, the API and the stories settle, rerun \`pnpm api:report\`,
      \`pnpm --filter @atom63/eslint-plugin generate:data\` and
      \`pnpm --filter @atom63/cli generate:index\`.
   3. Push, then run the visual workflow with "update" on the branch to record baselines.
