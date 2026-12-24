@@ -203,6 +203,22 @@
     --a63-segment-pill-primary-background: var(--a63-action-primary-background);
     --a63-segment-pill-primary-label: var(--a63-action-primary-label);
     --a63-segment-pill-primary-border: var(--a63-tabs-attached-selected-border);
+    /* A tray of cards (the appearance panel’s choices) is a quiet well with a raised plate. Gel is for a bar one line tall: stretched over a card it draws a hard line through the middle. */
+    --a63-segment-card-track-background: var(--a63-control-well-background);
+    --a63-segment-card-track-border: var(--a63-border-subtle);
+    --a63-segment-card-track-gloss: none;
+    --a63-segment-card-track-shadow: var(--a63-track-shadow);
+    --a63-segment-card-foreground: var(--a63-text-secondary);
+    --a63-segment-card-hover-foreground: var(--a63-text-primary);
+    --a63-segment-card-selected-background: var(--a63-surface-panel);
+    --a63-segment-card-selected-foreground: var(--a63-text-primary);
+    --a63-segment-card-selected-gloss: linear-gradient(
+      180deg,
+      color-mix(in oklch, white 28%, transparent) 0%,
+      color-mix(in oklch, white 10%, transparent) 42%,
+      color-mix(in oklch, black 10%, transparent) 58%,
+      color-mix(in oklch, white 4%, transparent) 100%
+    );
     /* Weather is an Aqua sky material rather than a live condition gradient. */
     --a63-weather-background-color: transparent;
     --a63-weather-foreground: white;
@@ -250,6 +266,17 @@
     );
     /* Aqua labels are dark on light gel. */
     --a63-action-destructive-label: var(--surface-light-12);
+    /* The highlight of a small swatch of the theme on a solid fill, the same in both modes. */
+    --a63-action-sample-highlight: linear-gradient(
+      to bottom,
+      color-mix(in oklch, white 82%, transparent) 0%,
+      color-mix(in oklch, white 30%, transparent) 55%,
+      transparent 100%
+    );
+    /* Its glow, in the action colour. */
+    --a63-action-sample-shadow:
+      inset 0 -6px 9px -3px color-mix(in oklch, var(--a63-action-primary) 40%, transparent),
+      0 2px 12px -3px color-mix(in oklch, var(--a63-action-primary) 40%, transparent);
     /* A badge is flat: Mac OS X kept its gel for what can be pressed and drew status as plain text. `0 0 #0000` rather than `none`, so it can sit in a shadow list. */
     --a63-badge-shadow: 0 0 #0000;
     --a63-tabs-track-background: var(--a63-segment-track-background);
@@ -579,6 +606,12 @@
     --a63-segment-track-border: color-mix(in oklab, var(--surface-dark-7) 45%, black);
     --a63-segment-background: var(--surface-dark-7);
     --a63-segment-selected-background: color-mix(in oklab, var(--surface-dark-7) 55%, black);
+    --a63-segment-card-selected-gloss: linear-gradient(
+      180deg,
+      color-mix(in oklch, white 18%, transparent) 0%,
+      color-mix(in oklch, white 4%, transparent) 40%,
+      color-mix(in oklch, black 18%, transparent) 100%
+    );
     /* The plain button in dark is smoked gel. */
     --a63-action-control-background: var(--surface-dark-7);
     --a63-action-control-hover-background: var(--surface-dark-8);
@@ -778,6 +811,9 @@
       var(--surface-light-9)
     );
     --a63-action-primary-label: var(--surface-light-12);
+    --a63-action-sample-shadow:
+      inset 0 -6px 9px -3px color-mix(in oklch, var(--a63-action-primary) 40%, transparent),
+      0 2px 12px -3px color-mix(in oklch, var(--a63-action-primary) 40%, transparent);
     --a63-badge-background: var(--a63-if-light, var(--surface-light-5))
       var(--a63-if-dark, var(--surface-dark-6));
     --a63-badge-destructive-background: var(
@@ -911,6 +947,32 @@
       var(--a63-if-dark, var(--surface-dark-5));
     --a63-segment-background: var(--a63-if-light, var(--surface-light-7))
       var(--a63-if-dark, var(--surface-dark-7));
+    --a63-segment-card-foreground: var(--a63-text-secondary);
+    --a63-segment-card-hover-foreground: var(--a63-text-primary);
+    --a63-segment-card-selected-background: var(--a63-surface-panel);
+    --a63-segment-card-selected-foreground: var(--a63-text-primary);
+    --a63-segment-card-selected-gloss: var(
+        --a63-if-light,
+        linear-gradient(
+          180deg,
+          color-mix(in oklch, white 28%, transparent) 0%,
+          color-mix(in oklch, white 10%, transparent) 42%,
+          color-mix(in oklch, black 10%, transparent) 58%,
+          color-mix(in oklch, white 4%, transparent) 100%
+        )
+      )
+      var(
+        --a63-if-dark,
+        linear-gradient(
+          180deg,
+          color-mix(in oklch, white 18%, transparent) 0%,
+          color-mix(in oklch, white 4%, transparent) 40%,
+          color-mix(in oklch, black 18%, transparent) 100%
+        )
+      );
+    --a63-segment-card-track-background: var(--a63-control-well-background);
+    --a63-segment-card-track-border: var(--a63-border-subtle);
+    --a63-segment-card-track-shadow: var(--a63-track-shadow);
     --a63-segment-foreground: var(--a63-action-control-label);
     --a63-segment-gloss: var(--a63-action-control-group-gloss);
     --a63-segment-hover-foreground: var(--a63-action-control-label);

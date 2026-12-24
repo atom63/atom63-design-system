@@ -43,6 +43,8 @@
     "--a63-action-primary-hover-background",
     "--a63-action-primary-label",
     "--a63-action-primary-text-shadow",
+    "--a63-action-sample-highlight",
+    "--a63-action-sample-shadow",
     "--a63-alert-background",
     "--a63-app-view-bottom-size",
     "--a63-app-view-tab-bar-size",
@@ -487,6 +489,15 @@
     "--a63-scrollbar-track-shadow",
     "--a63-segment-background",
     "--a63-segment-border-width",
+    "--a63-segment-card-foreground",
+    "--a63-segment-card-hover-foreground",
+    "--a63-segment-card-selected-background",
+    "--a63-segment-card-selected-foreground",
+    "--a63-segment-card-selected-gloss",
+    "--a63-segment-card-track-background",
+    "--a63-segment-card-track-border",
+    "--a63-segment-card-track-gloss",
+    "--a63-segment-card-track-shadow",
     "--a63-segment-disabled-opacity",
     "--a63-segment-foreground",
     "--a63-segment-gap",
@@ -1865,6 +1876,12 @@
       "tier": "internal"
     },
     "--a63-action-primary-text-shadow": {
+      "tier": "internal"
+    },
+    "--a63-action-sample-highlight": {
+      "tier": "internal"
+    },
+    "--a63-action-sample-shadow": {
       "tier": "internal"
     },
     "--a63-alert-background": {
@@ -3291,6 +3308,33 @@
       "tier": "internal"
     },
     "--a63-segment-border-width": {
+      "tier": "internal"
+    },
+    "--a63-segment-card-foreground": {
+      "tier": "internal"
+    },
+    "--a63-segment-card-hover-foreground": {
+      "tier": "internal"
+    },
+    "--a63-segment-card-selected-background": {
+      "tier": "internal"
+    },
+    "--a63-segment-card-selected-foreground": {
+      "tier": "internal"
+    },
+    "--a63-segment-card-selected-gloss": {
+      "tier": "internal"
+    },
+    "--a63-segment-card-track-background": {
+      "tier": "internal"
+    },
+    "--a63-segment-card-track-border": {
+      "tier": "internal"
+    },
+    "--a63-segment-card-track-gloss": {
+      "tier": "internal"
+    },
+    "--a63-segment-card-track-shadow": {
       "tier": "internal"
     },
     "--a63-segment-disabled-opacity": {

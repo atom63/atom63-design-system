@@ -88,6 +88,10 @@
     "theme-preview": {
       "role": "A theme card's preview, in the theme's app face.",
       "presence": "optional"
+    },
+    "theme-sample": {
+      "role": "The theme preview's small Button: the theme's material and corners on the solid action colour.",
+      "presence": "optional"
     }
   },
   "states": {

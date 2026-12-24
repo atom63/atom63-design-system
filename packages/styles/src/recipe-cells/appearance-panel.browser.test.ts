@@ -1,6 +1,6 @@
 // AppearancePanel's golden cells (packages/design/generated/appearance-panel.cells.json) against
 // Chromium; see ./cells.ts.
-import { describe } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
 
 import table from '../../../design/generated/appearance-panel.cells.json'
 import binding from '../../../ui-react/src/theme/appearance/appearance-panel.binding.json'
@@ -54,6 +54,12 @@ function draw(id: string): Promise<Drawn> {
   corner.dataset.radius = radius
   radiusPreview.append(corner)
   const themePreview = el('a63-AppearancePreview a63-AppearancePreview-theme', 'span')
+  const themeSample = el('a63-Button', 'span')
+  themeSample.dataset.variant = 'primary'
+  themeSample.dataset.size = 'xs'
+  const themeSampleProbe = el('', 'i')
+  themeSample.append(themeSampleProbe)
+  themePreview.append(themeSample)
   section.append(header, svg, fontPreview, typeScalePreview, radiusPreview, themePreview)
   sections.append(section)
   root.append(sections)
@@ -79,11 +85,26 @@ function draw(id: string): Promise<Drawn> {
       'radius-preview': radiusPreview,
       corner,
       'theme-preview': themePreview,
+      'theme-sample': themeSample,
     },
-    probes: {},
+    probes: { 'theme-sample': themeSampleProbe },
   })
 }
 
 describe('AppearancePanel golden cells match Chromium', () => {
-  checkCells(table, binding.slotPrefix, draw, { atLeast: 10 })
+  checkCells(table, binding, draw, { atLeast: 10 })
+
+  // Aqua's pale gel Button once made its own preview pale and pill-shaped beside three solid ones.
+  describe('previews every theme on the same solid fill and label', () => {
+    afterEach(() => document.documentElement.removeAttribute('data-a63-theme'))
+    const sample = async (theme: string) => {
+      document.documentElement.setAttribute('data-a63-theme', theme)
+      const { elements } = await draw('theme/normal/default/rest')
+      const { backgroundColor, color } = getComputedStyle(elements['theme-sample'])
+      return { backgroundColor, color }
+    }
+    it.each(['aqua', 'retro', 'terminal'])('%s', async theme => {
+      expect(await sample(theme)).toEqual(await sample('modern'))
+    })
+  })
 })

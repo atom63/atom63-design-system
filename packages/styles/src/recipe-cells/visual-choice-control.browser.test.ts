@@ -1,6 +1,6 @@
 // VisualChoiceControl's golden cells (packages/design/generated/visual-choice-control.cells.json)
 // against Chromium; see ./cells.ts.
-import { describe } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
 
 import table from '../../../design/generated/visual-choice-control.cells.json'
 import binding from '../../../ui-react/src/theme/controls/visual-choice-control.binding.json'
@@ -34,4 +34,14 @@ async function draw(id: string): Promise<Drawn> {
 
 describe('VisualChoiceControl golden cells match Chromium', () => {
   checkCells(table, binding.slotPrefix, draw, { atLeast: 5 })
+
+  // SegmentedControl's gel belongs to a bar one line tall; Aqua once stretched it over these cards.
+  describe('keeps the tray free of gel in every theme', () => {
+    afterEach(() => document.documentElement.removeAttribute('data-a63-theme'))
+    it.each(['modern', 'aqua', 'retro', 'terminal'])('%s', async theme => {
+      document.documentElement.setAttribute('data-a63-theme', theme)
+      const { elements } = await draw('rest')
+      expect(getComputedStyle(elements.root).backgroundImage).toBe('none')
+    })
+  })
 })
