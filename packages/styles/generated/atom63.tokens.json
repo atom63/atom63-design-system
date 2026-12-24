@@ -68,7 +68,7 @@
   ],
   "summary": {
     "sourceFiles": 63,
-    "declarations": 3319,
+    "declarations": 3325,
     "uniqueCssVariables": 1518,
     "publicCssVariables": 221
   },
@@ -17745,6 +17745,19 @@
       "name": "a63-segment-gloss",
       "cssVar": "--a63-segment-gloss",
       "type": "string",
+      "value": "var(--a63-action-control-group-gloss)",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "source": "packages/design/tokens/themes/aqua/theme.resolver.json#/$extensions/io.atom63.css/rescope",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-action-control-group-gloss"],
+      "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )"
+    },
+    {
+      "name": "a63-segment-gloss",
+      "cssVar": "--a63-segment-gloss",
+      "type": "string",
       "value": "none",
       "sourceFile": "packages/styles/src/themes/modern.css",
       "source": "packages/design/tokens/themes/modern/theme.resolver.json#/sets/01-data-a63-theme-modern",
@@ -17939,6 +17952,19 @@
       "tier": "internal",
       "aliases": ["--a63-action-control-group-gloss"],
       "scope": "[data-a63-theme='aqua']"
+    },
+    {
+      "name": "a63-segment-pill-gloss",
+      "cssVar": "--a63-segment-pill-gloss",
+      "type": "string",
+      "value": "var(--a63-action-control-group-gloss)",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "source": "packages/design/tokens/themes/aqua/theme.resolver.json#/$extensions/io.atom63.css/rescope",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-action-control-group-gloss"],
+      "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )"
     },
     {
       "name": "a63-segment-pill-gloss",
@@ -19052,6 +19078,19 @@
       "name": "a63-segment-selected-gloss",
       "cssVar": "--a63-segment-selected-gloss",
       "type": "string",
+      "value": "var(--a63-action-control-group-gloss)",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "source": "packages/design/tokens/themes/aqua/theme.resolver.json#/$extensions/io.atom63.css/rescope",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-action-control-group-gloss"],
+      "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )"
+    },
+    {
+      "name": "a63-segment-selected-gloss",
+      "cssVar": "--a63-segment-selected-gloss",
+      "type": "string",
       "value": "none",
       "sourceFile": "packages/styles/src/themes/modern.css",
       "source": "packages/design/tokens/themes/modern/theme.resolver.json#/sets/01-data-a63-theme-modern",
@@ -19501,6 +19540,19 @@
       "tier": "internal",
       "aliases": ["--a63-action-control-group-gloss"],
       "scope": "[data-a63-theme='aqua']"
+    },
+    {
+      "name": "a63-segment-track-gloss",
+      "cssVar": "--a63-segment-track-gloss",
+      "type": "string",
+      "value": "var(--a63-action-control-group-gloss)",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "source": "packages/design/tokens/themes/aqua/theme.resolver.json#/$extensions/io.atom63.css/rescope",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-action-control-group-gloss"],
+      "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )"
     },
     {
       "name": "a63-segment-track-gloss",
@@ -22707,6 +22759,19 @@
       "name": "a63-surface-radius",
       "cssVar": "--a63-surface-radius",
       "type": "radius",
+      "value": "var(--radius-md)",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "source": "packages/design/tokens/themes/aqua/theme.resolver.json#/sets/04-data-a63-theme-aqua-radius-scope",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--radius-md"],
+      "scope": "[data-a63-theme='aqua'] [data-a63-radius]:not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-radius]:not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )"
+    },
+    {
+      "name": "a63-surface-radius",
+      "cssVar": "--a63-surface-radius",
+      "type": "radius",
       "value": "initial",
       "sourceFile": "packages/styles/src/tokens/theme-scope.css",
       "source": "packages/design/tokens/theme-scope.resolver.json#/sets/theme-scope",
@@ -24126,6 +24191,19 @@
       "tier": "internal",
       "aliases": ["--a63-segment-track-gloss"],
       "scope": "[data-a63-theme='aqua']"
+    },
+    {
+      "name": "a63-tabs-track-gloss",
+      "cssVar": "--a63-tabs-track-gloss",
+      "type": "string",
+      "value": "var(--a63-segment-track-gloss)",
+      "sourceFile": "packages/styles/src/themes/aqua.css",
+      "source": "packages/design/tokens/themes/aqua/theme.resolver.json#/$extensions/io.atom63.css/rescope",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-segment-track-gloss"],
+      "scope": "[data-a63-theme='aqua'], [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * ), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']), [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) * )"
     },
     {
       "name": "a63-tabs-track-gloss",

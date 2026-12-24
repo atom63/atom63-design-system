@@ -6884,6 +6884,13 @@
                   }
                 }
               }
+            },
+            "surface": {
+              "radius": {
+                "$type": "dimension",
+                "$value": "{radius.md}",
+                "$description": "Again on a nested radius scope, so a pane follows the radius chosen there."
+              }
             }
           }
         }

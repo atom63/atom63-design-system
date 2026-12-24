@@ -1177,12 +1177,20 @@ function fillScopes(sources) {
     if (!theme.rules) continue
     const lines = []
     const names = new Set([...theme.base.keys(), ...theme.light.keys(), ...theme.dark.keys()])
+    // A token only the dark rule declares keeps its default in light mode.
+    const valuesOf = token => [
+      theme.light.get(token) ?? theme.base.get(token) ?? defaultOf(token),
+      theme.dark.get(token) ?? theme.light.get(token) ?? theme.base.get(token),
+    ]
+    // The theme's own mode pairs, and what reads one: only the theme may give the token a mode.
+    const byMode = closure(
+      [...names].filter(token => valuesOf(token)[0] !== valuesOf(token)[1]),
+      new Map([...names].map(token => [token, valuesOf(token).filter(Boolean)]))
+    )
     for (const token of [...names].sort()) {
-      // A token only the dark rule declares keeps its default in light mode.
-      const lightValue = theme.light.get(token) ?? theme.base.get(token) ?? defaultOf(token)
-      const darkValue = theme.dark.get(token) ?? theme.light.get(token) ?? theme.base.get(token)
+      const [lightValue, darkValue] = valuesOf(token)
       if (lightValue === undefined || lightValue === 'initial') continue
-      if (lightValue === darkValue && !byColor.has(token) && !colorDeclared.has(token)) continue
+      if (!byMode.has(token) && !byColor.has(token) && !colorDeclared.has(token)) continue
       lines.push(`--${token}: ${switched(lightValue, darkValue)};`)
     }
     const at = theme.rules.findIndex(rule => rule.rescope)
