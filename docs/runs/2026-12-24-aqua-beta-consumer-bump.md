@@ -50,8 +50,25 @@ atom63-learn is paused and stays on its earlier beta.
 `styles` beta.47 and `ui-react` beta.63 (#986, #989) reached the apps through atom63-vite#690, atom63-tools#161,
 atom63-creative#434 and harness#133.
 
+## Third beta, the same day
+
+Version Packages #992, merged on YZ's answer 「合并 #992 并发布」 (the text of the option he picked): `styles` beta.48,
+`ui-react` beta.64, `ui-foundation` beta.43, `design` beta.11, `mdx` beta.52, `inform` beta.21, `cli` beta.39, `create`
+beta.31 and `eslint-plugin` beta.24. It carries the Retro and Terminal redraw (#999, #1000, #1001), the Retro edge fixes
+(#993, #995, #996) and the theme review fixes (#997, #998, #1003, #1005). The apps took it in atom63-vite#691,
+atom63-tools#180, atom63-creative#446 and harness#140.
+
+- **Radius default `default` to `theme`**, with a migration for stored settings: atom63.io store version 5, OS63 version 7
+  (which also moves the `none` that Retro and Terminal used to force), and the DS controller's own migration in tools.
+- **To test a migration in screenshots**, seed `localStorage` with settings in the old version's shape, not the new
+  default: a fresh visitor looks right even when returning visitors do not.
+- **Tools always shows Modern**: `AppearanceMenu` keeps only the mode and type scale of a stored setting, so a Retro shot is Modern.
+- **The live site may refuse an automated browser.** Vercel's bot check answers some asset requests with 403
+  (`x-vercel-mitigated: challenge`), and the page then shows "Something broke, failed to fetch dynamically imported
+  module". Fetch the named file once with `curl` before calling it a broken deploy: a 200 means it is the check.
+
 ## Open
 
-- #993, the outline fix after it (#995) and the settings panel fix (SegmentedControl, the panel's trays, PanelSettingButton
-  and the Retro preview, one edge each) reach the apps with the next beta.
+- atom63.io raises the surface tint to at least 35% in Retro ("XP Luna energy" in `personalization-store.ts`). That fitted
+  the old Retro; on the Windows 95/98 grey it turns the whole page blue-grey. OS63 at 10% keeps the grey.
 - Lucida Grande in Aqua has not been checked on a real Mac.
