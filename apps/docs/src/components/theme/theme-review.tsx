@@ -41,7 +41,8 @@ function ThemePane({
   return (
     <UIProvider
       aria-label={`${group.title} in ${label}`}
-      className="grid w-[calc(100%-2rem)] shrink-0 snap-start grid-cols-1 content-start gap-y-section rounded-lg bg-background p-inset font-(family-name:--a63-font-app) text-foreground @3xl:w-auto @3xl:grid-rows-subgrid"
+      // The docs route check leaves examples to Storybook, which audits each component on its own.
+      className="doc-example-shell grid w-[calc(100%-2rem)] shrink-0 snap-start grid-cols-1 content-start gap-y-section rounded-lg bg-background p-inset font-(family-name:--a63-font-app) text-foreground @3xl:w-auto @3xl:grid-rows-subgrid"
       data-a63-radius={THEME_RADIUS_SCALE[theme]}
       mode={mode}
       role="group"
@@ -73,7 +74,7 @@ function PaneStrip({
   return (
     <div
       className={clsx(
-        'relative flex snap-x snap-mandatory scroll-px-item items-start gap-item overflow-x-auto rounded-xl bg-muted p-item @3xl:grid @3xl:grid-cols-2 @3xl:items-stretch @3xl:gap-x-item @3xl:gap-y-section @3xl:overflow-visible',
+        'relative flex snap-x snap-mandatory scroll-px-item items-start gap-item overflow-x-auto overflow-y-hidden rounded-xl bg-muted p-item @3xl:grid @3xl:grid-cols-2 @3xl:items-stretch @3xl:gap-x-item @3xl:gap-y-section @3xl:overflow-visible',
         panes.length > 2 && '@6xl:grid-cols-4'
       )}
     >

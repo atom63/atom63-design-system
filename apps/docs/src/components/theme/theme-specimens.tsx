@@ -651,6 +651,8 @@ function ToastSpecimen() {
   return (
     <OverlayStage height={220}>
       <Toaster
+        // A toast takes every touch for its swipe; here it must let the page scroll.
+        className="[&_[data-sonner-toast]]:touch-pan-y!"
         containerAriaLabel={`Example notifications ${id}`}
         expand
         id={id}

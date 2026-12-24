@@ -18,6 +18,10 @@ strip that swipes from theme to theme.
   `overflow-clip-margin` keeps the popup's shadow; Chrome drops a `calc()` there, so the margin is a plain length.
 - A horizontal strip needs `position: relative`, or visually hidden text inside it widens the page on a phone.
 
+- The docs shell locks the document (`overflow: hidden` on `html` and `body`) and scrolls inside. A page built from the
+  docs styles without that shell cannot scroll: YZ hit this on a phone ("手机上无法上下滚动页面").
+- Sonner toasts set `touch-action: none`, so a swipe that starts on one does not scroll the page.
+
 ## Open
 
 Seen on the page, not changed here:
