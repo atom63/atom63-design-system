@@ -86,7 +86,11 @@ function setAll(element: Element, settings: Settings) {
 /** A custom property keeps its declaration's whitespace, so the same value
  * declared in two rules can differ in line breaks and indentation only. */
 const normalize = (value: string) =>
-  value.replace(/\s+/g, ' ').replace(/\( /g, '(').replace(/ \)/g, ')').trim()
+  value
+    .replace(/\s+/g, ' ')
+    .replace(/\( /g, '(')
+    .replace(/ ([),])/g, '$1')
+    .trim()
 
 function read(element: Element, tokens: readonly string[]) {
   const style = getComputedStyle(element)

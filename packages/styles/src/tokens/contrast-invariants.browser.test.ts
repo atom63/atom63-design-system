@@ -183,6 +183,8 @@ const UNPAIRED: Record<string, string> = {
   '--a63-on-media-muted-foreground':
     'a scrim, veil or on-media surface over a picture, drawn with plus-lighter (muted-blend.browser.test.ts)',
   '--a63-segment-hover-foreground': 'a hovered segment on the segment track (a recipe pair)',
+  '--a63-segment-subtle-foreground':
+    'a selected subtle ToggleGroup item on its own fill, set by Aqua only (a recipe pair)',
   '--a63-weather-foreground':
     'the weather widget gradient image (muted-blend.browser.test.ts holds 4.5:1 on every tone)',
   '--a63-weather-muted-foreground':

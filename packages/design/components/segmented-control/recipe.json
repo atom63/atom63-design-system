@@ -78,7 +78,10 @@
           ]
         },
         "inset": {
-          "dim": [3, "px"]
+          "var": "--a63-segment-inset",
+          "fallback": {
+            "dim": [3, "px"]
+          }
         },
         "radius": {
           "var": "--a63-control-radius"
@@ -116,7 +119,8 @@
             "var": "--a63-focus-ring"
           }
         }
-      }
+      },
+      "properties": {}
     },
     {
       "description": "The track: recessed, in the segment track treatment, with a hairline edge.",
@@ -270,7 +274,10 @@
           ]
         },
         "inset": {
-          "dim": [2, "px"]
+          "var": "--a63-segment-inset",
+          "fallback": {
+            "dim": [2, "px"]
+          }
         },
         "font-size": {
           "var": "--a63-control-font-size-sm"
@@ -278,7 +285,8 @@
         "item-padding": {
           "var": "--a63-control-padding-inline-sm"
         }
-      }
+      },
+      "properties": {}
     },
     {
       "description": "size=\"lg\": the lg control height, font size and rendered floor, a 4px inset.",
@@ -343,7 +351,10 @@
           }
         },
         "inset": {
-          "dim": [4, "px"]
+          "var": "--a63-segment-inset",
+          "fallback": {
+            "dim": [4, "px"]
+          }
         },
         "font-size": {
           "var": "--a63-control-font-size-lg"
@@ -351,7 +362,8 @@
         "item-padding": {
           "var": "--a63-control-padding-inline-lg"
         }
-      }
+      },
+      "properties": {}
     },
     {
       "description": "size=\"lg\": a segment is at least the lg rendered floor wide.",
@@ -382,15 +394,22 @@
           }
         },
         "background-image": {
-          "var": "--a63-segment-selected-gloss",
+          "var": "--a63-segment-primary-gloss",
           "fallback": {
-            "keyword": "none"
+            "var": "--a63-segment-selected-gloss",
+            "fallback": {
+              "keyword": "none"
+            }
           }
         },
         "box-shadow": {
-          "var": "--a63-control-shadow"
+          "var": "--a63-segment-primary-plate-shadow",
+          "fallback": {
+            "var": "--a63-control-shadow"
+          }
         }
-      }
+      },
+      "slots": {}
     },
     {
       "description": "Hover, where a pointer can hover: the segment goes to full contrast.",

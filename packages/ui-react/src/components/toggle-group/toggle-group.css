@@ -130,14 +130,14 @@
 /* A selected accent cell: the primary plate, with the selected gloss and the primary shadow. */
 .a63-ToggleGroup[data-variant='segmented'] .a63-Toggle[data-tone='accent'][data-pressed] {
   background-color: var(--a63-segment-primary-background, var(--a63-action-primary));
-  background-image: var(--a63-segment-selected-gloss, none);
+  background-image: var(--a63-segment-primary-gloss, var(--a63-segment-selected-gloss, none));
   box-shadow: var(--a63-segment-primary-shadow, var(--a63-segment-selected-shadow, none));
   color: var(--a63-segment-primary-foreground, var(--a63-action-primary-foreground));
 }
 
 /* A selected subtle cell keeps the cell’s fill and shows its state in the accent text colour alone, as a subtle Toggle does. */
 .a63-ToggleGroup[data-variant='segmented'] .a63-Toggle[data-tone='subtle'][data-pressed] {
-  color: var(--a63-text-accent);
+  color: var(--a63-segment-subtle-foreground, var(--a63-text-accent));
 }
 
 /* pills: separate capsules that wrap, with an item gap between them. */
@@ -151,37 +151,38 @@
 .a63-ToggleGroup[data-variant='pills'] .a63-Toggle {
   border-width: var(--a63-control-border-width);
   border-radius: var(--radius-pill);
-  border-color: transparent;
-  background-color: var(--a63-control-well-background);
-  background-image: none;
-  color: var(--a63-text-primary);
+  border-color: var(--a63-segment-pill-border, transparent);
+  background-color: var(--a63-segment-pill-background, var(--a63-control-well-background));
+  background-image: var(--a63-segment-pill-gloss, none);
+  color: var(--a63-segment-pill-label, var(--a63-text-primary));
 }
 
 /* Hover on a pill that is not selected: the control hover surface. */
 .a63-ToggleGroup[data-variant='pills']
   .a63-Toggle:where(:not([data-disabled])):hover:where(:not([data-pressed])) {
-  background-color: var(--a63-surface-control-hover);
+  background-color: var(--a63-segment-pill-hover-background, var(--a63-surface-control-hover));
 }
 
 /* A selected neutral pill: the high-emphasis neutral solid, with the theme’s selected segment shadow. */
 .a63-ToggleGroup[data-variant='pills'] .a63-Toggle[data-tone='neutral'][data-pressed] {
-  border-color: transparent;
+  border-color: var(--a63-segment-pill-selected-border, transparent);
   box-shadow: var(--a63-segment-selected-shadow, none);
-  background-color: var(--a63-action-neutral);
-  color: var(--a63-action-neutral-foreground);
+  background-color: var(--a63-segment-pill-selected-background, var(--a63-action-neutral));
+  color: var(--a63-segment-pill-selected-label, var(--a63-action-neutral-foreground));
 }
 
 /* A selected accent pill: the primary solid, with the theme’s primary segment shadow. */
 .a63-ToggleGroup[data-variant='pills'] .a63-Toggle[data-tone='accent'][data-pressed] {
-  border-color: transparent;
+  border-color: var(--a63-segment-pill-primary-border, transparent);
   box-shadow: var(--a63-segment-primary-shadow, var(--a63-segment-selected-shadow, none));
-  background-color: var(--a63-action-primary);
-  color: var(--a63-action-primary-foreground);
+  background-color: var(--a63-segment-pill-primary-background, var(--a63-action-primary));
+  color: var(--a63-segment-pill-primary-label, var(--a63-action-primary-foreground));
+  background-image: var(--a63-segment-primary-gloss, var(--a63-segment-pill-gloss, none));
 }
 
 /* A selected subtle pill keeps the muted fill, in the accent text colour. */
 .a63-ToggleGroup[data-variant='pills'] .a63-Toggle[data-tone='subtle'][data-pressed] {
-  color: var(--a63-text-accent);
+  color: var(--a63-segment-subtle-foreground, var(--a63-text-accent));
 }
 
 /* ghost: plain items that wrap, with a tight gap between them. */

@@ -65,7 +65,10 @@
           ]
         },
         "inset": {
-          "dim": [3, "px"]
+          "var": "--a63-segment-inset",
+          "fallback": {
+            "dim": [3, "px"]
+          }
         },
         "radius": {
           "var": "--a63-control-radius"
@@ -97,7 +100,8 @@
         "font-size": {
           "var": "--a63-control-font-size-md"
         }
-      }
+      },
+      "properties": {}
     },
     {
       "description": "A tab: control type in secondary text, at least the rendered floor wide and the list’s height, behind a transparent control border, its corners inside the inset. A tab works out its own content floor, so a size of its own takes its own line height.",
@@ -131,6 +135,15 @@
           "fallback": {
             "var": "--a63-focus-ring"
           }
+        },
+        "label": {
+          "var": "--a63-text-secondary"
+        },
+        "hover-label": {
+          "var": "--a63-text-primary"
+        },
+        "selected-label": {
+          "var": "--a63-text-primary"
         }
       },
       "properties": {
@@ -171,7 +184,7 @@
           "keyword": "transparent"
         },
         "color": {
-          "var": "--a63-text-secondary"
+          "ref": "tabs.label"
         },
         "font-family": {
           "var": "--a63-control-font-family"
@@ -205,12 +218,25 @@
           "ref": "tabs.radius"
         },
         "background-color": {
-          "var": "--a63-control-well-background"
+          "var": "--a63-tabs-track-background",
+          "fallback": {
+            "var": "--a63-control-well-background"
+          }
         },
         "box-shadow": {
-          "var": "--a63-track-shadow"
+          "var": "--a63-tabs-track-shadow",
+          "fallback": {
+            "var": "--a63-track-shadow"
+          }
+        },
+        "background-image": {
+          "var": "--a63-tabs-track-gloss",
+          "fallback": {
+            "keyword": "none"
+          }
         }
-      }
+      },
+      "slots": {}
     },
     {
       "description": "variant=\"default\": a tab fits inside the track’s inset, so the plate insets evenly on all four sides.",
@@ -238,6 +264,26 @@
             ]
           }
         }
+      },
+      "slots": {
+        "label": {
+          "var": "--a63-tabs-label",
+          "fallback": {
+            "var": "--a63-text-secondary"
+          }
+        },
+        "hover-label": {
+          "var": "--a63-tabs-hover-label",
+          "fallback": {
+            "var": "--a63-text-primary"
+          }
+        },
+        "selected-label": {
+          "var": "--a63-tabs-selected-label",
+          "fallback": {
+            "var": "--a63-text-primary"
+          }
+        }
       }
     },
     {
@@ -251,18 +297,31 @@
           "ref": "tabs.active-radius"
         },
         "background-color": {
-          "var": "--a63-segment-plate-background",
+          "var": "--a63-tabs-plate-background",
           "fallback": {
-            "var": "--a63-surface-overlay"
+            "var": "--a63-segment-plate-background",
+            "fallback": {
+              "var": "--a63-surface-overlay"
+            }
           }
         },
         "box-shadow": {
-          "var": "--a63-segment-plate-shadow",
+          "var": "--a63-tabs-plate-shadow",
           "fallback": {
-            "var": "--a63-control-shadow"
+            "var": "--a63-segment-plate-shadow",
+            "fallback": {
+              "var": "--a63-control-shadow"
+            }
+          }
+        },
+        "background-image": {
+          "var": "--a63-tabs-plate-gloss",
+          "fallback": {
+            "keyword": "none"
           }
         }
-      }
+      },
+      "slots": {}
     },
     {
       "description": "variant=\"underline\": a flat row of tabs on a hairline.",
@@ -349,10 +408,36 @@
         "border-end-end-radius": 0,
         "border-end-start-radius": 0,
         "border-color": {
-          "var": "--a63-border-subtle"
+          "var": "--a63-tabs-attached-border",
+          "fallback": {
+            "var": "--a63-border-subtle"
+          }
         },
         "background-color": {
-          "var": "--a63-surface-muted"
+          "var": "--a63-tabs-track-background",
+          "fallback": {
+            "var": "--a63-surface-muted"
+          }
+        },
+        "background-image": {
+          "var": "--a63-tabs-track-gloss",
+          "fallback": {
+            "keyword": "none"
+          }
+        }
+      },
+      "slots": {
+        "label": {
+          "var": "--a63-tabs-label",
+          "fallback": {
+            "var": "--a63-text-secondary"
+          }
+        },
+        "hover-label": {
+          "var": "--a63-tabs-hover-label",
+          "fallback": {
+            "var": "--a63-text-primary"
+          }
         }
       }
     },
@@ -391,7 +476,10 @@
           ]
         },
         "inset": {
-          "dim": [2, "px"]
+          "var": "--a63-segment-inset",
+          "fallback": {
+            "dim": [2, "px"]
+          }
         },
         "item-padding": {
           "var": "--a63-control-padding-inline-xs"
@@ -399,7 +487,8 @@
         "font-size": {
           "var": "--a63-control-font-size-xs"
         }
-      }
+      },
+      "properties": {}
     },
     {
       "description": "size=\"sm\": the sm control height, font size and side padding, a 2px inset.",
@@ -436,7 +525,10 @@
           ]
         },
         "inset": {
-          "dim": [2, "px"]
+          "var": "--a63-segment-inset",
+          "fallback": {
+            "dim": [2, "px"]
+          }
         },
         "item-padding": {
           "var": "--a63-control-padding-inline-xs"
@@ -444,7 +536,8 @@
         "font-size": {
           "var": "--a63-control-font-size-sm"
         }
-      }
+      },
+      "properties": {}
     },
     {
       "description": "size=\"lg\": the lg control height, font size and side padding, a 4px inset.",
@@ -484,7 +577,10 @@
           ]
         },
         "inset": {
-          "dim": [4, "px"]
+          "var": "--a63-segment-inset",
+          "fallback": {
+            "dim": [4, "px"]
+          }
         },
         "item-padding": {
           "var": "--a63-control-padding-inline-xs"
@@ -492,7 +588,8 @@
         "font-size": {
           "var": "--a63-control-font-size-lg"
         }
-      }
+      },
+      "properties": {}
     },
     {
       "description": "size=\"lg\": a tab is at least the lg rendered floor wide.",
@@ -657,7 +754,7 @@
       },
       "properties": {
         "color": {
-          "var": "--a63-text-primary"
+          "ref": "tabs.hover-label"
         }
       }
     },
@@ -673,23 +770,26 @@
       },
       "properties": {
         "background-color": {
-          "mix": {
-            "space": "oklab",
-            "stops": [
-              {
-                "color": {
-                  "var": "--a63-surface-panel"
+          "var": "--a63-tabs-track-background",
+          "fallback": {
+            "mix": {
+              "space": "oklab",
+              "stops": [
+                {
+                  "color": {
+                    "var": "--a63-surface-panel"
+                  },
+                  "weight": {
+                    "var": "--a63-mix-veil"
+                  }
                 },
-                "weight": {
-                  "var": "--a63-mix-veil"
+                {
+                  "color": {
+                    "var": "--a63-surface-muted"
+                  }
                 }
-              },
-              {
-                "color": {
-                  "var": "--a63-surface-muted"
-                }
-              }
-            ]
+              ]
+            }
           }
         }
       }
@@ -731,9 +831,10 @@
       },
       "properties": {
         "color": {
-          "var": "--a63-text-primary"
+          "ref": "tabs.selected-label"
         }
-      }
+      },
+      "slots": {}
     },
     {
       "description": "variant=\"attached\", selected: the folder tab takes the primary action fill, gloss and control shadow, its label and focus ring in the action’s foreground. It keeps the label weight, so changing tabs never shifts its neighbours.",
@@ -744,24 +845,42 @@
       },
       "slots": {
         "focus-ring": {
-          "var": "--a63-action-primary-foreground"
+          "var": "--a63-tabs-selected-label",
+          "fallback": {
+            "var": "--a63-action-primary-foreground"
+          }
         }
       },
       "properties": {
         "border-color": {
-          "var": "--a63-action-primary"
+          "var": "--a63-tabs-attached-selected-border",
+          "fallback": {
+            "var": "--a63-action-primary"
+          }
         },
         "background-color": {
-          "var": "--a63-action-primary"
+          "var": "--a63-tabs-plate-background",
+          "fallback": {
+            "var": "--a63-action-primary"
+          }
         },
         "background-image": {
-          "var": "--a63-control-gloss"
+          "var": "--a63-tabs-plate-gloss",
+          "fallback": {
+            "var": "--a63-control-gloss"
+          }
         },
         "box-shadow": {
-          "var": "--a63-control-shadow"
+          "var": "--a63-tabs-attached-selected-shadow",
+          "fallback": {
+            "var": "--a63-control-shadow"
+          }
         },
         "color": {
-          "var": "--a63-action-primary-foreground"
+          "var": "--a63-tabs-selected-label",
+          "fallback": {
+            "var": "--a63-action-primary-foreground"
+          }
         }
       }
     },

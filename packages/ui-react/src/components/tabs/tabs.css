@@ -227,8 +227,11 @@
   border: var(--a63-surface-border-width) var(--a63-surface-border-style) var(--a63-border-subtle);
   /* Accent seam bar: the panel's top edge is the brand-accent connector the tab
      strip sits on; the active primary tab flows into it. */
-  border-top: 2px solid var(--a63-action-primary);
+  border-top: var(--a63-tabs-attached-seam-width, 2px) solid
+    var(--a63-tabs-attached-seam-border, var(--a63-action-primary));
   border-radius: var(--a63-surface-radius, 0 0 var(--radius-md) var(--radius-md));
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
   background-color: var(--a63-surface-panel);
   background-image: var(--a63-surface-gloss), var(--a63-surface-texture-image);
   background-blend-mode: normal, var(--a63-surface-texture-blend);
@@ -275,7 +278,7 @@
     var(--a63-control-min-size),
     var(--tabs-shell-floor)
   );
-  --tabs-inset: 3px;
+  --tabs-inset: var(--a63-segment-inset, 3px);
   --tabs-radius: var(--a63-control-radius);
   --tabs-active-radius: max(0px, calc(var(--tabs-radius) - var(--tabs-inset)));
   --tabs-item-padding: var(--a63-control-padding-inline-xs);
@@ -287,6 +290,9 @@
   --tabs-content-lh: var(--typography-sm-line-height);
   --tabs-content-floor: calc(var(--tabs-content-lh) + 2 * var(--a63-space-0_5));
   --tabs-focus-ring: var(--a63-control-focus-ring-color, var(--a63-focus-ring));
+  --tabs-label: var(--a63-text-secondary);
+  --tabs-hover-label: var(--a63-text-primary);
+  --tabs-selected-label: var(--a63-text-primary);
   gap: var(--a63-control-gap);
   min-width: var(--a63-control-min-size);
   height: var(--tabs-height);
@@ -299,7 +305,7 @@
   border-end-end-radius: var(--tabs-active-radius);
   border-end-start-radius: var(--tabs-active-radius);
   background-color: transparent;
-  color: var(--a63-text-secondary);
+  color: var(--tabs-label);
   font-family: var(--a63-control-font-family);
   font-size: var(--tabs-font-size);
   font-weight: var(--a63-control-font-weight);
@@ -313,20 +319,31 @@
   padding: var(--tabs-inset);
   border-width: 0;
   border-radius: var(--tabs-radius);
-  background-color: var(--a63-control-well-background);
-  box-shadow: var(--a63-track-shadow);
+  background-color: var(--a63-tabs-track-background, var(--a63-control-well-background));
+  box-shadow: var(--a63-tabs-track-shadow, var(--a63-track-shadow));
+  background-image: var(--a63-tabs-track-gloss, none);
 }
 
 /* variant="default": a tab fits inside the track’s inset, so the plate insets evenly on all four sides. */
 .a63-Tabs-list[data-variant='default'] .a63-Tabs-tab {
+  --tabs-label: var(--a63-tabs-label, var(--a63-text-secondary));
+  --tabs-hover-label: var(--a63-tabs-hover-label, var(--a63-text-primary));
+  --tabs-selected-label: var(--a63-tabs-selected-label, var(--a63-text-primary));
   height: calc(var(--tabs-height) - 2 * var(--tabs-inset));
 }
 
 /* variant="default": the plate, the theme's plate fill and shadow (the overlay surface and the control shadow by default), its corners inside the inset. */
 .a63-Tabs-list[data-variant='default'] .a63-Tabs-indicator {
   border-radius: var(--tabs-active-radius);
-  background-color: var(--a63-segment-plate-background, var(--a63-surface-overlay));
-  box-shadow: var(--a63-segment-plate-shadow, var(--a63-control-shadow));
+  background-color: var(
+    --a63-tabs-plate-background,
+    var(--a63-segment-plate-background, var(--a63-surface-overlay))
+  );
+  box-shadow: var(
+    --a63-tabs-plate-shadow,
+    var(--a63-segment-plate-shadow, var(--a63-control-shadow))
+  );
+  background-image: var(--a63-tabs-plate-gloss, none);
 }
 
 /* variant="underline": a flat row of tabs on a hairline. */
@@ -361,13 +378,16 @@
 
 /* variant="attached": a folder tab, rounded on top, bordered, on the muted surface. */
 .a63-Tabs-list[data-variant='attached'] .a63-Tabs-tab {
+  --tabs-label: var(--a63-tabs-label, var(--a63-text-secondary));
+  --tabs-hover-label: var(--a63-tabs-hover-label, var(--a63-text-primary));
   min-height: var(--tabs-height);
   border-start-start-radius: var(--radius-md);
   border-start-end-radius: var(--radius-md);
   border-end-end-radius: 0;
   border-end-start-radius: 0;
-  border-color: var(--a63-border-subtle);
-  background-color: var(--a63-surface-muted);
+  border-color: var(--a63-tabs-attached-border, var(--a63-border-subtle));
+  background-color: var(--a63-tabs-track-background, var(--a63-surface-muted));
+  background-image: var(--a63-tabs-track-gloss, none);
 }
 
 /* size="xs": the xs control height and font size, the sm side padding, a 2px inset. */
@@ -378,7 +398,7 @@
     var(--a63-control-min-size),
     var(--tabs-shell-floor)
   );
-  --tabs-inset: 2px;
+  --tabs-inset: var(--a63-segment-inset, 2px);
   --tabs-item-padding: var(--a63-control-padding-inline-xs);
   --tabs-font-size: var(--a63-control-font-size-xs);
 }
@@ -391,7 +411,7 @@
     var(--a63-control-min-size),
     var(--tabs-shell-floor)
   );
-  --tabs-inset: 2px;
+  --tabs-inset: var(--a63-segment-inset, 2px);
   --tabs-item-padding: var(--a63-control-padding-inline-xs);
   --tabs-font-size: var(--a63-control-font-size-sm);
 }
@@ -404,7 +424,7 @@
     var(--a63-control-min-size-lg, var(--a63-control-min-size)),
     var(--tabs-shell-floor)
   );
-  --tabs-inset: 4px;
+  --tabs-inset: var(--a63-segment-inset, 4px);
   --tabs-item-padding: var(--a63-control-padding-inline-xs);
   --tabs-font-size: var(--a63-control-font-size-lg);
 }
@@ -454,7 +474,7 @@
 /* Hover, where a pointer can hover: the tab goes to full contrast. */
 @media (hover: hover) {
   .a63-Tabs-list .a63-Tabs-tab:where(:not([data-disabled])):hover {
-    color: var(--a63-text-primary);
+    color: var(--tabs-hover-label);
   }
 }
 
@@ -462,10 +482,9 @@
 @media (hover: hover) {
   .a63-Tabs-list[data-variant='attached']
     .a63-Tabs-tab:where(:not([data-disabled])):hover:where(:not([data-active])) {
-    background-color: color-mix(
-      in oklab,
-      var(--a63-surface-panel) var(--a63-mix-veil),
-      var(--a63-surface-muted)
+    background-color: var(
+      --a63-tabs-track-background,
+      color-mix(in oklab, var(--a63-surface-panel) var(--a63-mix-veil), var(--a63-surface-muted))
     );
   }
 }
@@ -480,22 +499,28 @@
 
 /* Selected: full contrast. */
 .a63-Tabs-list .a63-Tabs-tab[data-active] {
-  color: var(--a63-text-primary);
+  color: var(--tabs-selected-label);
 }
 
 /* variant="attached", selected: the folder tab takes the primary action fill, gloss and control shadow, its label and focus ring in the action’s foreground. It keeps the label weight, so changing tabs never shifts its neighbours. */
 .a63-Tabs-list[data-variant='attached'] .a63-Tabs-tab[data-active] {
-  --tabs-focus-ring: var(--a63-action-primary-foreground);
-  border-color: var(--a63-action-primary);
-  background-color: var(--a63-action-primary);
-  background-image: var(--a63-control-gloss);
-  box-shadow: var(--a63-control-shadow);
-  color: var(--a63-action-primary-foreground);
+  --tabs-focus-ring: var(--a63-tabs-selected-label, var(--a63-action-primary-foreground));
+  border-color: var(--a63-tabs-attached-selected-border, var(--a63-action-primary));
+  background-color: var(--a63-tabs-plate-background, var(--a63-action-primary));
+  background-image: var(--a63-tabs-plate-gloss, var(--a63-control-gloss));
+  box-shadow: var(--a63-tabs-attached-selected-shadow, var(--a63-control-shadow));
+  color: var(--a63-tabs-selected-label, var(--a63-action-primary-foreground));
 }
 
 /* Disabled: the tab is drawn quieter. */
 .a63-Tabs-list .a63-Tabs-tab[data-disabled] {
   opacity: 0.56;
+}
+
+/* A theme that draws the seam in its own colour opens the active tab into it: the tab's
+   lower edge takes the seam's colour instead of closing the tab off. */
+.a63-Tabs-list[data-variant='attached'] .a63-Tabs-tab[data-active] {
+  border-bottom-color: var(--a63-tabs-attached-seam-border, var(--a63-action-primary));
 }
 
 /* Forced colors drop the indicator's plate, bar and shadow and flatten both

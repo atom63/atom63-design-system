@@ -91,35 +91,35 @@ export const themeRegistry = [
     id: 'aqua',
     name: 'Aqua',
     summary:
-      'Glossy gel: a top-half sheen, a specular rim, a tinted drop and a pinstripe overlay texture.',
+      'Early Mac OS X gel: glossy pale controls, blue for what is chosen, and flat pinstriped panes.',
     default: false,
     modeSplit: true,
     defining: ['material', 'depth'],
     levers: [
       {
         lever: 'material',
-        note: 'A glossy top-half sheen and specular highlight on controls, blurred translucent surfaces and a pinstripe overlay texture.',
-        tokens: 21,
+        note: 'Pressable controls are gel: light at the top, pooled along the bottom, over a pale fill. Panes are flat and pinstriped; overlays keep a striped glass.',
+        tokens: 31,
       },
       {
         lever: 'depth',
-        note: 'A gel edge in each Button’s own colour, and the deep gel drop shadow under surfaces and overlays, its signature edge.',
-        tokens: 17,
+        note: 'A gel edge in each control’s own colour over a short soft drop; a pane has a hairline and the same drop, and overlays keep the deep one.',
+        tokens: 24,
       },
       {
         lever: 'paint',
-        note: 'Its own page and panel greys in each mode, with menus and segments on lighter fills.',
-        tokens: 30,
+        note: 'Its own page and panel greys per mode, grey-white gel bars with the front tab in the brand’s gel, and pale flat badges.',
+        tokens: 50,
       },
       {
         lever: 'edge',
         note: 'Surfaces drop their border and keep the gel shadow alone.',
-        tokens: 5,
+        tokens: 14,
       },
       {
         lever: 'corner',
-        note: 'Rounder controls, at the medium radius, and pill Buttons.',
-        tokens: 2,
+        note: 'Pill Buttons, controls at the medium radius, nearly square panes, and segments that fill their bar edge to edge.',
+        tokens: 4,
       },
       {
         lever: 'focus',

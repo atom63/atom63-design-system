@@ -396,7 +396,6 @@
     --a63-overlay-texture-image: var(--a63-surface-texture-image);
     --a63-segment-background: var(--a63-surface-panel);
     --a63-segment-foreground: var(--a63-text-secondary);
-    --a63-segment-gloss: none;
     --a63-segment-primary-background: var(--a63-action-primary);
     --a63-segment-primary-foreground: var(--a63-action-primary-foreground);
     --a63-segment-primary-shadow:
