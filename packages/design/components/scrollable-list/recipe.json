@@ -41,7 +41,7 @@
           "var": "--a63-overlay-control-background",
           "fallback": {
             "mix": {
-              "space": "oklch",
+              "space": "oklab",
               "stops": [
                 {
                   "color": {
@@ -70,7 +70,7 @@
           "var": "--a63-overlay-control-hover-background",
           "fallback": {
             "mix": {
-              "space": "oklch",
+              "space": "oklab",
               "stops": [
                 {
                   "color": {
@@ -98,9 +98,12 @@
       },
       "properties": {
         "border-radius": {
-          "var": "--radius-pill",
+          "var": "--a63-action-control-round-radius",
           "fallback": {
-            "dim": [9999, "px"]
+            "var": "--radius-pill",
+            "fallback": {
+              "dim": [9999, "px"]
+            }
           }
         },
         "box-shadow": {

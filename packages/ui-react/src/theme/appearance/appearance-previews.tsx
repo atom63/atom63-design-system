@@ -180,7 +180,7 @@ export function TypeScalePreview({ scale }: { scale: TypeScale }) {
       className="a63-AppearancePreview a63-AppearancePreview-type-scale flex w-full items-center justify-center"
       data-slot="appearance-type-scale-preview"
     >
-      <span className="a63-AppearancePreview-type-glyph" data-scale={scale}>
+      <span className="a63-AppearancePreview-type-glyph whitespace-nowrap" data-scale={scale}>
         Aa
       </span>
       <span className="a63-AppearancePreview-type-lines grid grid-cols-1">

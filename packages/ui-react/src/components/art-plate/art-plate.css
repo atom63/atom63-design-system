@@ -154,7 +154,7 @@
   --art-plate-veil-color: var(--a63-surface-page);
   --art-plate-veil-strength: 0%;
   --art-plate-veil: color-mix(
-    in oklch,
+    in oklab,
     var(--art-plate-veil-color) var(--art-plate-veil-strength),
     transparent
   );

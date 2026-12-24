@@ -208,7 +208,7 @@
 .a63-InputGroup [data-input-group-button] {
   --button-foreground: var(--a63-text-secondary);
   --button-state-hover-background: color-mix(
-    in oklch,
+    in oklab,
     var(--a63-surface-control-hover) var(--a63-mix-state-hover),
     transparent
   );

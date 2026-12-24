@@ -117,7 +117,7 @@
   /* craft-allow: raw-color — the selection contract's own default, for hosts that skip the contracts */
   --switch-thumb-fg: var(
     --a63-selection-thumb-fg,
-    color-mix(in oklch, black var(--a63-mix-veil), transparent)
+    color-mix(in oklab, black var(--a63-mix-veil), transparent)
   );
   --switch-shadow: var(--a63-choice-box-shadow, none);
   --switch-shadow-checked: var(
@@ -138,11 +138,11 @@
   --switch-thumb-sx: 1;
   border-color: var(
     --a63-switch-thumb-border,
-    color-mix(in oklch, var(--a63-shadow-color) var(--a63-mix-shadow-faint), transparent)
+    color-mix(in oklab, var(--a63-shadow-color) var(--a63-mix-shadow-faint), transparent)
   );
   box-shadow: var(
     --a63-switch-thumb-shadow,
-    0 1px 2px color-mix(in oklch, var(--a63-shadow-color) var(--a63-mix-shadow), transparent)
+    0 1px 2px color-mix(in oklab, var(--a63-shadow-color) var(--a63-mix-shadow), transparent)
   );
   background-image: var(--a63-switch-thumb-gloss, none);
 }
@@ -165,12 +165,12 @@
 /* Hover while off: the track and its edge lean toward the text colour by the ink-lean weight. */
 .a63-Switch:where(:not([data-disabled])):hover:where(:not([data-checked])) {
   border-color: color-mix(
-    in oklch,
+    in oklab,
     var(--switch-border),
     var(--a63-text-primary) var(--a63-mix-ink-lean)
   );
   background-color: color-mix(
-    in oklch,
+    in oklab,
     var(--switch-track),
     var(--a63-text-primary) var(--a63-mix-ink-lean)
   );

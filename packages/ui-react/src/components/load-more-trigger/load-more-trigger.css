@@ -132,7 +132,7 @@
   padding: var(--a63-space-4);
   border-radius: var(--radius-sm);
   background-color: color-mix(
-    in oklch,
+    in oklab,
     var(--a63-surface-muted) var(--a63-mix-fill-quiet),
     transparent
   );

@@ -19,6 +19,15 @@ function RootRoute() {
   const [, area, slug] = location.pathname.split('/')
   const activeTarget = resolveDocTarget(area, slug)
 
+  // A full-screen component sets its own theme and mode, and must not save them as the reader's.
+  if (location.pathname.startsWith('/preview/screen/')) {
+    return (
+      <DocProviders>
+        <Outlet />
+      </DocProviders>
+    )
+  }
+
   // A template preview fills its frame on its own, with no docs chrome around it.
   if (location.pathname.startsWith('/preview/')) {
     return (

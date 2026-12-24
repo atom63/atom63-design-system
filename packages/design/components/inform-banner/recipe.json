@@ -1,14 +1,14 @@
 {
   "$schema": "../../schema/recipe.schema.json",
   "component": "inform-banner",
-  "description": "How InformBanner looks: a transparent row in the surface's border and radius, inset and spaced by space-3, its text secondary at the small size. The severity picks the edge: info the subtle border, success and warning their status colour mixed toward transparent by the tone-edge amount, error the danger border. Actions sit space-1 below the body. The web renderer prints it as the rules of inform-banner.css; inform-banner.native.css holds the layout (the flex row aligned to the first line, the full inline size, the pretty text wrap).",
+  "description": "How InformBanner looks: a transparent row in a hairline edge and the surface's radius, inset and spaced by space-3, its text secondary at the small size. The severity picks the edge: info the subtle border, success and warning their status colour mixed toward transparent by the tone-edge amount, error the danger border. Actions sit space-1 below the body. The web renderer prints it as the rules of inform-banner.css; inform-banner.native.css holds the layout (the flex row aligned to the first line, the full inline size, the pretty text wrap).",
   "axes": ["severity"],
   "axisLists": {
     "severity": "severities"
   },
   "rules": [
     {
-      "description": "The row: transparent, in the surface border and radius, inset and spaced by space-3; secondary text at the small size, a 1.375 line height, start-aligned.",
+      "description": "The row: transparent, in a hairline edge and the surface radius, inset and spaced by space-3; secondary text at the small size, a 1.375 line height, start-aligned. The edge carries the severity, so it stays in the themes whose surfaces have no border.",
       "when": {},
       "slots": {
         "edge": {
@@ -23,12 +23,14 @@
           "var": "--a63-space-3"
         },
         "border-width": {
-          "var": "--a63-surface-border-width"
+          "var": "--a63-control-border-width"
         },
         "border-style": {
-          "var": "--a63-surface-border-style"
+          "keyword": "solid"
         },
-        "border-color": { "ref": "inform-banner.edge" },
+        "border-color": {
+          "ref": "inform-banner.edge"
+        },
         "border-radius": {
           "var": "--a63-surface-radius",
           "fallback": {

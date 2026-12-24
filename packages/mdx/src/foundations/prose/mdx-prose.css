@@ -237,7 +237,7 @@
 .mdx-ins {
   text-decoration-line: underline;
   text-decoration-color: color-mix(
-    in oklch,
+    in oklab,
     var(--a63-status-success) var(--a63-mix-tone-strong),
     transparent
   );
@@ -420,7 +420,7 @@
   border-radius: var(--radius-sm);
   color: var(--a63-text-primary);
   background-color: color-mix(
-    in oklch,
+    in oklab,
     var(--a63-status-warning) var(--a63-mix-tone-fill-hover),
     transparent
   );

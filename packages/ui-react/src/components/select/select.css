@@ -211,7 +211,7 @@
   --select-focus-border: var(
     --a63-field-focus-border,
     color-mix(
-      in oklch,
+      in oklab,
       var(--a63-action-primary) var(--a63-mix-focus-edge),
       var(--a63-border-input)
     )
@@ -228,7 +228,7 @@
   --select-icon-size: var(--a63-control-icon-size-md);
   --select-gap: var(--a63-control-gap);
   --select-hover-border: color-mix(
-    in oklch,
+    in oklab,
     var(--select-border),
     var(--a63-text-primary) var(--a63-mix-ink-lean)
   );

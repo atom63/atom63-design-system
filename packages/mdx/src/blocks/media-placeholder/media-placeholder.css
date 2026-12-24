@@ -11,8 +11,10 @@
 /* ── Recipe: packages/design/components/mdx-media-placeholder/recipe.json ── */
 
 /* The frame: a dashed subtle edge on a faint veil of the muted surface, the 36rem column, space-6 inside, space-2_5 between icon and text. */
-.mdx-media-placeholder {
+.mdx-media-placeholder.mdx-frame-panel {
+  border-width: 1px;
   border-style: dashed;
+  box-shadow: none;
   border-color: var(--a63-border-subtle);
   background-color: color-mix(
     in oklab,

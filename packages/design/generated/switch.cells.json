@@ -86,8 +86,8 @@
     },
     "sm/hover": {
       "root": {
-        "property:background-color": ["oklch(0.5367 0 none)","oklch(0.6347 0 none)","oklch(0.757 0 none)","oklch(0.4404 0 none)","oklch(0.7668 0 none)","oklch(0.9897 0 none / 0.296)","oklch(0.7741 0 none)","oklch(0.5112 0 none)","oklch(0.8261 0.0271 261.44)","oklch(0.3066 0.0309 257.06)"],
-        "property:border-color": ["oklch(0.5367 0 none)","oklch(0.6347 0 none)","oklch(0.4029 0 none)","oklch(0.6204 0 none)","oklch(0.1461 0 none / 0.2)","oklch(0.9847 0 none / 0.2)","oklch(0.7741 0 none)","oklch(0.5112 0 none)","oklch(0.2946 0.131 261.44)","oklch(0.6703 0.0822 244.15)"]
+        "property:background-color": ["oklch(0.5367 0 none)","oklch(0.6347 0 none)","oklch(0.757 0 none)","oklch(0.4404 0 none)","oklch(0.7668 0 none)","oklch(0.9897 0 none / 0.296)","oklch(0.7741 0 none)","oklch(0.5112 0 none)","oklch(0.8261 0.0249 245.56)","oklch(0.3066 0.0297 254.64)"],
+        "property:border-color": ["oklch(0.5367 0 none)","oklch(0.6347 0 none)","oklch(0.4029 0 none)","oklch(0.6204 0 none)","oklch(0.1461 0 none / 0.2)","oklch(0.9847 0 none / 0.2)","oklch(0.7741 0 none)","oklch(0.5112 0 none)","oklch(0.2946 0.131 261.44)","oklch(0.6703 0.0818 246)"]
       }
     },
     "sm/focus-visible": {},
@@ -118,8 +118,8 @@
     },
     "md/hover": {
       "root": {
-        "property:background-color": ["oklch(0.5367 0 none)","oklch(0.6347 0 none)","oklch(0.757 0 none)","oklch(0.4404 0 none)","oklch(0.7668 0 none)","oklch(0.9897 0 none / 0.296)","oklch(0.7741 0 none)","oklch(0.5112 0 none)","oklch(0.8261 0.0271 261.44)","oklch(0.3066 0.0309 257.06)"],
-        "property:border-color": ["oklch(0.5367 0 none)","oklch(0.6347 0 none)","oklch(0.4029 0 none)","oklch(0.6204 0 none)","oklch(0.1461 0 none / 0.2)","oklch(0.9847 0 none / 0.2)","oklch(0.7741 0 none)","oklch(0.5112 0 none)","oklch(0.2946 0.131 261.44)","oklch(0.6703 0.0822 244.15)"]
+        "property:background-color": ["oklch(0.5367 0 none)","oklch(0.6347 0 none)","oklch(0.757 0 none)","oklch(0.4404 0 none)","oklch(0.7668 0 none)","oklch(0.9897 0 none / 0.296)","oklch(0.7741 0 none)","oklch(0.5112 0 none)","oklch(0.8261 0.0249 245.56)","oklch(0.3066 0.0297 254.64)"],
+        "property:border-color": ["oklch(0.5367 0 none)","oklch(0.6347 0 none)","oklch(0.4029 0 none)","oklch(0.6204 0 none)","oklch(0.1461 0 none / 0.2)","oklch(0.9847 0 none / 0.2)","oklch(0.7741 0 none)","oklch(0.5112 0 none)","oklch(0.2946 0.131 261.44)","oklch(0.6703 0.0818 246)"]
       }
     },
     "md/focus-visible": {},

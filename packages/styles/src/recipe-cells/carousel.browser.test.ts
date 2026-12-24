@@ -64,15 +64,23 @@ async function draw(id: string): Promise<Drawn> {
 describe('Carousel golden cells match Chromium', () => {
   checkCells(table, binding.slotPrefix, draw, { atLeast: 20 })
 
-  // A theme that squares its overlays (Aqua) once squared these controls too (#984).
-  describe('stay round in every theme', () => {
+  // They are round Buttons: round where a round Button is, even in a theme that squares its overlays
+  // (Aqua once squared these controls too, #984), and square in the square themes (#1000).
+  describe('take the corner of a round Button', () => {
     afterEach(() => document.documentElement.removeAttribute('data-a63-theme'))
-    it.each(['modern', 'aqua', 'retro', 'terminal'])('%s', async theme => {
+    it.each([
+      ['modern', true],
+      ['aqua', true],
+      ['retro', false],
+      ['terminal', false],
+    ])('%s', async (theme, round) => {
       document.documentElement.setAttribute('data-a63-theme', theme)
       const { elements } = await draw('round/neutral/horizontal/rest')
       for (const name of ['previous', 'next', 'cursor']) {
         const { width, borderTopLeftRadius } = getComputedStyle(elements[name])
-        expect(parseFloat(borderTopLeftRadius), name).toBeGreaterThanOrEqual(parseFloat(width) / 2)
+        const radius = parseFloat(borderTopLeftRadius)
+        if (round) expect(radius, name).toBeGreaterThanOrEqual(parseFloat(width) / 2)
+        else expect(radius, name).toBe(0)
       }
     })
   })

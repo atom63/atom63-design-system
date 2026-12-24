@@ -145,7 +145,7 @@
       "slots": {
         "border": {
           "mix": {
-            "space": "oklch",
+            "space": "oklab",
             "stops": [
               {
                 "color": {

@@ -41,10 +41,10 @@
 }
 .a63-Table-container::-webkit-scrollbar-thumb {
   border-radius: 9999px;
-  background: color-mix(in oklch, var(--a63-text-secondary) var(--a63-mix-ink-faint), transparent);
+  background: color-mix(in oklab, var(--a63-text-secondary) var(--a63-mix-ink-faint), transparent);
 }
 .a63-Table-container:hover::-webkit-scrollbar-thumb {
-  background: color-mix(in oklch, var(--a63-text-secondary) var(--a63-mix-ink-soft), transparent);
+  background: color-mix(in oklab, var(--a63-text-secondary) var(--a63-mix-ink-soft), transparent);
 }
 
 /* @recipe: the generated recipe rules go here. */

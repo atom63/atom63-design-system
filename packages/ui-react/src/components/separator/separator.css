@@ -58,7 +58,7 @@
   background-image: linear-gradient(
     to right,
     transparent,
-    color-mix(in oklch, var(--a63-border-subtle) var(--a63-mix-edge-soft), transparent),
+    color-mix(in oklab, var(--a63-border-subtle) var(--a63-mix-edge-soft), transparent),
     transparent
   );
 }
@@ -68,7 +68,7 @@
   background-image: linear-gradient(
     to bottom,
     transparent,
-    color-mix(in oklch, var(--a63-border-subtle) var(--a63-mix-edge-soft), transparent),
+    color-mix(in oklab, var(--a63-border-subtle) var(--a63-mix-edge-soft), transparent),
     transparent
   );
 }

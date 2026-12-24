@@ -163,18 +163,18 @@ function renderDiagram(chart: string, renderMermaidSVG: RenderMermaidSvg): Rende
       error: null,
       svg: withoutRemoteFonts(
         renderMermaidSVG(chart, {
-          accent: 'color-mix(in oklch, var(--a63-action-primary) 34%, var(--a63-text-primary) 66%)',
+          accent: 'color-mix(in oklab, var(--a63-action-primary) 34%, var(--a63-text-primary) 66%)',
           bg: 'var(--a63-surface-page)',
           border: 'color-mix(in oklab, var(--a63-border-subtle) 78%, var(--a63-text-primary) 22%)',
           fg: 'var(--a63-text-primary)',
           font: 'var(--font-mono, ui-monospace, monospace)',
           componentSpacing: 32,
           layerSpacing: 44,
-          line: 'color-mix(in oklch, var(--a63-text-secondary) 74%, var(--a63-text-primary) 26%)',
-          muted: 'color-mix(in oklch, var(--a63-text-secondary) 82%, var(--a63-text-primary) 18%)',
+          line: 'color-mix(in oklab, var(--a63-text-secondary) 74%, var(--a63-text-primary) 26%)',
+          muted: 'color-mix(in oklab, var(--a63-text-secondary) 82%, var(--a63-text-primary) 18%)',
           nodeSpacing: 32,
           padding: 16,
-          surface: 'color-mix(in oklch, var(--a63-surface-panel) 88%, var(--a63-text-primary) 12%)',
+          surface: 'color-mix(in oklab, var(--a63-surface-panel) 88%, var(--a63-text-primary) 12%)',
           transparent: true,
         })
       ),

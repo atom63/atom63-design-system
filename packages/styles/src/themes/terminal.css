@@ -270,6 +270,12 @@
       transparent 1px,
       transparent 3px
     );
+    /* One ink: a hovered or selected row is a dimmer block of the terminal's own colour, not a neutral grey. */
+    --a63-surface-control-hover: color-mix(
+      in oklab,
+      var(--a63-brand-200) 68%,
+      var(--a63-surface-page)
+    );
     --a63-field-background: var(--a63-surface-panel);
     --a63-badge-destructive-background: var(--a63-action-danger);
     --a63-badge-destructive-label: var(--a63-action-danger-foreground);
@@ -405,6 +411,12 @@
       color-mix(in oklch, var(--a63-action-primary) 5%, transparent) 1px,
       transparent 1px,
       transparent 3px
+    );
+    /* One ink: a hovered or selected row is a dimmer block of the terminal's own colour, not a neutral grey. */
+    --a63-surface-control-hover: color-mix(
+      in oklab,
+      var(--a63-surface-page) 80%,
+      var(--a63-brand-400)
     );
     --a63-field-background: var(--a63-surface-page);
     /* Bold intensity. */
@@ -591,6 +603,11 @@
     --a63-slider-thumb-border: var(--a63-text-primary);
     --a63-slider-thumb-shadow: var(--a63-control-shadow);
     --a63-slider-track-background: var(--a63-border-control);
+    --a63-surface-control-hover: var(
+        --a63-if-light,
+        color-mix(in oklab, var(--a63-brand-200) 68%, var(--a63-surface-page))
+      )
+      var(--a63-if-dark, color-mix(in oklab, var(--a63-surface-page) 80%, var(--a63-brand-400)));
     --a63-surface-muted: var(
         --a63-if-light,
         color-mix(

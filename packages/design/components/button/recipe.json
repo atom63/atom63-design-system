@@ -451,7 +451,7 @@
           "var": "--a63-action-control-hover-background",
           "fallback": {
             "mix": {
-              "space": "oklch",
+              "space": "oklab",
               "stops": [
                 {
                   "color": {
@@ -812,7 +812,7 @@
           "var": "--a63-action-secondary-hover-background",
           "fallback": {
             "mix": {
-              "space": "oklch",
+              "space": "oklab",
               "stops": [
                 {
                   "color": {
@@ -945,7 +945,7 @@
         },
         "background": {
           "mix": {
-            "space": "oklch",
+            "space": "oklab",
             "stops": [
               {
                 "color": {
@@ -965,7 +965,7 @@
         },
         "border-color": {
           "mix": {
-            "space": "oklch",
+            "space": "oklab",
             "stops": [
               {
                 "color": {
@@ -988,7 +988,7 @@
         },
         "state-hover-background": {
           "mix": {
-            "space": "oklch",
+            "space": "oklab",
             "stops": [
               {
                 "color": {
@@ -1008,7 +1008,7 @@
         },
         "state-hover-border-color": {
           "mix": {
-            "space": "oklch",
+            "space": "oklab",
             "stops": [
               {
                 "color": {
@@ -1028,7 +1028,7 @@
         },
         "state-active-background": {
           "mix": {
-            "space": "oklch",
+            "space": "oklab",
             "stops": [
               {
                 "color": {
@@ -1048,7 +1048,7 @@
         },
         "state-active-border-color": {
           "mix": {
-            "space": "oklch",
+            "space": "oklab",
             "stops": [
               {
                 "color": {
@@ -1408,7 +1408,7 @@
         },
         "background": {
           "mix": {
-            "space": "oklch",
+            "space": "oklab",
             "stops": [
               {
                 "color": {
@@ -1428,7 +1428,7 @@
         },
         "border-color": {
           "mix": {
-            "space": "oklch",
+            "space": "oklab",
             "stops": [
               {
                 "color": {
@@ -1460,7 +1460,7 @@
             },
             "color": {
               "mix": {
-                "space": "oklch",
+                "space": "oklab",
                 "stops": [
                   {
                     "color": {
@@ -1482,7 +1482,7 @@
         },
         "state-hover-background": {
           "mix": {
-            "space": "oklch",
+            "space": "oklab",
             "stops": [
               {
                 "color": {
@@ -1502,7 +1502,7 @@
         },
         "state-hover-border-color": {
           "mix": {
-            "space": "oklch",
+            "space": "oklab",
             "stops": [
               {
                 "color": {
@@ -1534,7 +1534,7 @@
                 },
                 "color": {
                   "mix": {
-                    "space": "oklch",
+                    "space": "oklab",
                     "stops": [
                       {
                         "color": {
@@ -1572,7 +1572,7 @@
             },
             "color": {
               "mix": {
-                "space": "oklch",
+                "space": "oklab",
                 "stops": [
                   {
                     "color": {
@@ -1603,7 +1603,7 @@
       "properties": {
         "background-color": {
           "mix": {
-            "space": "oklch",
+            "space": "oklab",
             "stops": [
               {
                 "color": {
@@ -1623,7 +1623,7 @@
         },
         "border-color": {
           "mix": {
-            "space": "oklch",
+            "space": "oklab",
             "stops": [
               {
                 "color": {

@@ -39,7 +39,7 @@
       "properties": {
         "background-color": {
           "mix": {
-            "space": "oklch",
+            "space": "oklab",
             "stops": [
               {
                 "color": {
@@ -103,7 +103,7 @@
         },
         "color": {
           "mix": {
-            "space": "oklch",
+            "space": "oklab",
             "stops": [
               {
                 "color": {
@@ -135,7 +135,7 @@
         },
         "color": {
           "mix": {
-            "space": "oklch",
+            "space": "oklab",
             "stops": [
               {
                 "color": {
@@ -180,7 +180,7 @@
       "properties": {
         "border-inline-start-color": {
           "mix": {
-            "space": "oklch",
+            "space": "oklab",
             "stops": [
               {
                 "color": {

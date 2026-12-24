@@ -40,7 +40,7 @@
   inline-size: 0.375rem;
   block-size: 0.375rem;
   background-color: color-mix(
-    in oklch,
+    in oklab,
     var(--a63-status-success) var(--a63-mix-tone-strong),
     transparent
   );
@@ -49,7 +49,7 @@
 /* On the before side the dot takes the danger colour. */
 .mdx-comparison-dot[data-side='before'] {
   background-color: color-mix(
-    in oklch,
+    in oklab,
     var(--a63-status-danger) var(--a63-mix-tone-strong),
     transparent
   );

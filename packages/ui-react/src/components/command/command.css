@@ -276,7 +276,7 @@
   border-style: var(--a63-surface-border-style);
   border-color: var(
     --a63-command-panel-border,
-    color-mix(in oklch, var(--a63-border-subtle) var(--a63-mix-edge-faint), transparent)
+    color-mix(in oklab, var(--a63-border-subtle) var(--a63-mix-edge-faint), transparent)
   );
   border-radius: var(--a63-surface-radius, calc(var(--radius-2xl) - 0.5rem));
   background-color: var(--command-panel-background);

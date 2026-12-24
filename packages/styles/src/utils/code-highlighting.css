@@ -2,15 +2,11 @@
  * Syntax highlighting for rehype-pretty-code / Shiki (MDX docs, prose).
  */
 
-/* Shiki dual-theme token colors */
+/* Shiki dual-theme token colors: the nearest mode picks one (color-scheme.css sets it wherever a
+   mode is), so a light scope inside a dark page reads its light colours. */
 pre[data-theme*=' '] span,
 pre[data-theme*=' '] code span {
-  color: var(--shiki-light);
-}
-
-:is(.dark, [data-a63-mode='dark']) pre[data-theme*=' '] span,
-:is(.dark, [data-a63-mode='dark']) pre[data-theme*=' '] code span {
-  color: var(--shiki-dark);
+  color: light-dark(var(--shiki-light), var(--shiki-dark));
 }
 
 pre > code {

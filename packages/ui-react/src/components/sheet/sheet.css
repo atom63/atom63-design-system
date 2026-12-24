@@ -333,7 +333,7 @@
   border-top-width: var(--a63-control-border-width);
   border-top-style: solid;
   border-top-color: var(--a63-border-subtle);
-  background-color: color-mix(in oklch, var(--a63-surface-muted) var(--a63-mix-veil), transparent);
+  background-color: color-mix(in oklab, var(--a63-surface-muted) var(--a63-mix-veil), transparent);
   padding-block: var(--a63-space-4);
 }
 

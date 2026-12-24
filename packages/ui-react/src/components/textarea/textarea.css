@@ -66,7 +66,7 @@
   --textarea-focus-border: var(
     --a63-field-focus-border,
     color-mix(
-      in oklch,
+      in oklab,
       var(--a63-action-primary) var(--a63-mix-focus-edge),
       var(--a63-border-input)
     )
@@ -141,7 +141,7 @@
 /* Under a pointer, the border strengthens toward the primary text by the ink-lean weight. */
 .a63-Textarea:not([data-unstyled]):hover {
   --textarea-hover-border: color-mix(
-    in oklch,
+    in oklab,
     var(--textarea-border),
     var(--a63-text-primary) var(--a63-mix-ink-lean)
   );

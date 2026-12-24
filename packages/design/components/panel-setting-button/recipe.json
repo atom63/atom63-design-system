@@ -10,7 +10,7 @@
       "slots": {
         "background": {
           "mix": {
-            "space": "oklch",
+            "space": "oklab",
             "stops": [
               {
                 "color": {
@@ -30,7 +30,7 @@
         },
         "border-color": {
           "mix": {
-            "space": "oklch",
+            "space": "oklab",
             "stops": [
               {
                 "color": {
@@ -128,7 +128,7 @@
       "slots": {
         "background": {
           "mix": {
-            "space": "oklch",
+            "space": "oklab",
             "stops": [
               {
                 "color": {
@@ -148,7 +148,7 @@
         },
         "border-color": {
           "mix": {
-            "space": "oklch",
+            "space": "oklab",
             "stops": [
               {
                 "color": {
@@ -167,11 +167,11 @@
           }
         },
         "foreground": {
-          "var": "--a63-action-primary"
+          "var": "--a63-text-accent"
         },
         "state-hover-background": {
           "mix": {
-            "space": "oklch",
+            "space": "oklab",
             "stops": [
               {
                 "color": {
@@ -191,7 +191,7 @@
         },
         "state-hover-border-color": {
           "mix": {
-            "space": "oklch",
+            "space": "oklab",
             "stops": [
               {
                 "color": {
@@ -211,7 +211,7 @@
         },
         "state-active-background": {
           "mix": {
-            "space": "oklch",
+            "space": "oklab",
             "stops": [
               {
                 "color": {
@@ -231,7 +231,7 @@
         },
         "state-active-border-color": {
           "mix": {
-            "space": "oklch",
+            "space": "oklab",
             "stops": [
               {
                 "color": {

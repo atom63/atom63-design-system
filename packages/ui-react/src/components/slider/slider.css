@@ -125,7 +125,7 @@
 .a63-Slider .a63-Slider-thumb {
   --slider-thumb-shadow:
     var(--a63-control-shadow),
-    0 1px 2px color-mix(in oklch, var(--a63-shadow-color) var(--a63-mix-shadow), transparent);
+    0 1px 2px color-mix(in oklab, var(--a63-shadow-color) var(--a63-mix-shadow), transparent);
   border-color: var(--a63-slider-thumb-border, var(--a63-border-input));
   background-color: var(--a63-slider-thumb-background, var(--a63-selection-thumb));
   box-shadow: var(--a63-slider-thumb-shadow, var(--slider-thumb-shadow));

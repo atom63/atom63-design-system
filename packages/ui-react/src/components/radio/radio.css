@@ -141,7 +141,7 @@
 @media (hover: hover) {
   .a63-Radio:hover:not([data-disabled]):not([data-checked]) {
     border-color: color-mix(
-      in oklch,
+      in oklab,
       var(--radio-border),
       var(--a63-text-primary) var(--a63-mix-ink-lean)
     );

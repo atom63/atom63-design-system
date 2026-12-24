@@ -317,7 +317,7 @@
           "var": "--a63-command-panel-border",
           "fallback": {
             "mix": {
-              "space": "oklch",
+              "space": "oklab",
               "stops": [
                 {
                   "color": {

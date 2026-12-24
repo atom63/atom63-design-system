@@ -5,7 +5,7 @@
  */
 /*
  * MdxResourceList: the layout its recipe leaves out. The frame and the panel clip; the list is
- * one column, two from the small viewport, with no bullets; the hairline sits at the top of each
+ * one column, two once the panel is 36rem wide, with no bullets; the hairline sits at the top of each
  * item after the first, none above the second item when it heads the second column. A row is a
  * grid of the favicon and the text, centred, with no underline, easing its fill and edge on the
  * control feedback motion; the name and the note truncate; the arrow nudges up and out on the
@@ -16,6 +16,11 @@
   overflow: hidden;
 }
 
+/* The columns follow the panel's own width: it sits in a reading column as often as across a page. */
+.mdx-resource-list-panel {
+  container-type: inline-size;
+}
+
 .mdx-resource-list-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -23,7 +28,7 @@
   list-style: none;
 }
 
-@media (min-width: 40rem) {
+@container (min-width: 36rem) {
   .mdx-resource-list-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -40,7 +45,7 @@
   content: '';
 }
 
-@media (min-width: 40rem) {
+@container (min-width: 36rem) {
   .mdx-resource-item:nth-child(2)::before {
     display: none;
   }
@@ -122,8 +127,8 @@
   padding: var(--a63-space-2);
 }
 
-/* From the small viewport, the two columns stand space-3 apart. */
-@media (min-width: 40rem) {
+/* Once the panel is 36rem wide, the two columns stand space-3 apart. */
+@container (min-width: 36rem) {
   .mdx-resource-list-grid {
     column-gap: var(--a63-space-3);
   }

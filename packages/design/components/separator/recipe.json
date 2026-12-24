@@ -82,7 +82,7 @@
               {
                 "color": {
                   "mix": {
-                    "space": "oklch",
+                    "space": "oklab",
                     "stops": [
                       {
                         "color": {
@@ -138,7 +138,7 @@
               {
                 "color": {
                   "mix": {
-                    "space": "oklch",
+                    "space": "oklab",
                     "stops": [
                       {
                         "color": {

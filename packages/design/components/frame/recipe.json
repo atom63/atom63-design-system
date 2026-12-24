@@ -274,7 +274,7 @@
       "properties": {
         "border-color": {
           "mix": {
-            "space": "oklch",
+            "space": "oklab",
             "stops": [
               {
                 "color": {
@@ -326,7 +326,7 @@
       "properties": {
         "border-color": {
           "mix": {
-            "space": "oklch",
+            "space": "oklab",
             "stops": [
               {
                 "color": {

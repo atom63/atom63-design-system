@@ -68,7 +68,7 @@
   ],
   "summary": {
     "sourceFiles": 63,
-    "declarations": 4374,
+    "declarations": 4377,
     "uniqueCssVariables": 1674,
     "publicCssVariables": 222
   },
@@ -32239,6 +32239,51 @@
       "tier": "public",
       "aliases": ["--a63-brand-600", "--a63-surface-tint", "--surface-dark-7"],
       "scope": "[data-a63-theme='retro']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='retro'] :is(.dark, [data-a63-mode='dark']):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * ), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) [data-a63-theme='retro'] :is(.dark, [data-a63-mode='dark']):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * )"
+    },
+    {
+      "name": "a63-surface-control-hover",
+      "cssVar": "--a63-surface-control-hover",
+      "type": "color",
+      "value": "var( --a63-if-light, color-mix(in oklab, var(--a63-brand-200) 68%, var(--a63-surface-page)) ) var(--a63-if-dark, color-mix(in oklab, var(--a63-surface-page) 80%, var(--a63-brand-400)))",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "source": "packages/design/tokens/themes/terminal/theme.resolver.json#/$extensions/io.atom63.css/rescope",
+      "layer": "theme",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": [
+        "--a63-brand-200",
+        "--a63-brand-400",
+        "--a63-if-dark",
+        "--a63-if-light",
+        "--a63-surface-page"
+      ],
+      "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * ), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * )"
+    },
+    {
+      "name": "a63-surface-control-hover",
+      "cssVar": "--a63-surface-control-hover",
+      "type": "color",
+      "value": "color-mix( in oklab, var(--a63-brand-200) 68%, var(--a63-surface-page) )",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "source": "packages/design/tokens/themes/terminal/theme.resolver.json#/sets/02-data-a63-theme-terminal-is-root-light-data-a63-m",
+      "layer": "theme",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--a63-brand-200", "--a63-surface-page"],
+      "scope": "[data-a63-theme='terminal']:is(:root, .light, [data-a63-mode='light']), [data-a63-theme='terminal'] :is(.light, [data-a63-mode='light']):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * ), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) [data-a63-theme='terminal'] :is(.light, [data-a63-mode='light']):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * )"
+    },
+    {
+      "name": "a63-surface-control-hover",
+      "cssVar": "--a63-surface-control-hover",
+      "type": "color",
+      "value": "color-mix( in oklab, var(--a63-surface-page) 80%, var(--a63-brand-400) )",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "source": "packages/design/tokens/themes/terminal/theme.resolver.json#/sets/03-data-a63-theme-terminal-is-dark-data-a63-mode-da",
+      "layer": "theme",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--a63-brand-400", "--a63-surface-page"],
+      "scope": "[data-a63-theme='terminal']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='terminal'] :is(.dark, [data-a63-mode='dark']):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * ), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) [data-a63-theme='terminal'] :is(.dark, [data-a63-mode='dark']):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * )"
     },
     {
       "name": "a63-surface-control-hover",

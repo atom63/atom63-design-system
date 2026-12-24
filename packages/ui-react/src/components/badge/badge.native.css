@@ -124,7 +124,7 @@
 @media (hover: hover) {
   .a63-Badge:is(button, a):hover {
     background-color: color-mix(
-      in oklch,
+      in oklab,
       var(--badge-bg, var(--a63-action-neutral)) var(--a63-mix-state-fade),
       transparent
     );

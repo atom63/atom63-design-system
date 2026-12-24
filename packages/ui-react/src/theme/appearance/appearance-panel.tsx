@@ -67,7 +67,7 @@ const surfaceSwatch = (id: SurfaceId): string => `var(--color-surface-${id}-ligh
  * the neutrals carry the most of their hue.
  */
 const surfaceDot = (id: SurfaceId): string =>
-  `linear-gradient(135deg, color-mix(in oklch, var(--color-surface-${id}-light-9) 28%, var(--a63-surface-page)) 50%, var(--color-surface-${id}-light-9) 50%)`
+  `linear-gradient(135deg, color-mix(in oklab, var(--color-surface-${id}-light-9) 28%, var(--a63-surface-page)) 50%, var(--color-surface-${id}-light-9) 50%)`
 
 /* The surface dots run cool to warm: Mauve and Slate, then Gray, then Sage, Olive and Sand. */
 const COOL_TO_WARM: readonly SurfaceId[] = ['mauve', 'slate', 'gray', 'sage', 'olive', 'sand']

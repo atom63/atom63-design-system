@@ -10,7 +10,7 @@ import { checkCells, host, type Drawn } from './cells'
 /** A placeholder as the web binding draws it: the frame, the icon, the kind and the label. */
 function draw(): Promise<Drawn> {
   const root = document.createElement('div')
-  root.className = 'mdx-media-placeholder'
+  root.className = 'mdx-media-placeholder mdx-frame-panel'
   const icon = document.createElement('span')
   icon.className = 'mdx-media-placeholder-icon'
   const text = document.createElement('div')

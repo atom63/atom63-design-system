@@ -62,9 +62,12 @@
           "var": "--a63-border-subtle"
         },
         "border-radius": {
-          "var": "--radius-pill",
+          "var": "--a63-action-control-round-radius",
           "fallback": {
-            "dim": [9999, "px"]
+            "var": "--radius-pill",
+            "fallback": {
+              "dim": [9999, "px"]
+            }
           }
         },
         "background-color": {
@@ -147,9 +150,12 @@
           "var": "--a63-border-subtle"
         },
         "border-radius": {
-          "var": "--radius-pill",
+          "var": "--a63-action-control-round-radius",
           "fallback": {
-            "dim": [9999, "px"]
+            "var": "--radius-pill",
+            "fallback": {
+              "dim": [9999, "px"]
+            }
           }
         },
         "background-color": {
@@ -342,9 +348,12 @@
           "var": "--a63-border-subtle"
         },
         "border-radius": {
-          "var": "--radius-pill",
+          "var": "--a63-action-control-round-radius",
           "fallback": {
-            "dim": [9999, "px"]
+            "var": "--radius-pill",
+            "fallback": {
+              "dim": [9999, "px"]
+            }
           }
         },
         "background-color": {
@@ -489,7 +498,7 @@
         },
         "background-color": {
           "mix": {
-            "space": "oklch",
+            "space": "oklab",
             "stops": [
               {
                 "color": {
@@ -518,7 +527,7 @@
       "properties": {
         "background-color": {
           "mix": {
-            "space": "oklch",
+            "space": "oklab",
             "stops": [
               {
                 "color": {

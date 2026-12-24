@@ -28,7 +28,7 @@
 /* Under the pointer a row takes half the Sidebar's selected plate. */
 .a63-SidebarNavTree-item:hover {
   background-color: color-mix(
-    in oklch,
+    in oklab,
     var(--sidebar-accent) var(--a63-mix-state-hover),
     transparent
   );
@@ -52,14 +52,14 @@
 /* The expand toggle: the small radius, the Sidebar's text at the soft ink weight. */
 .a63-SidebarNavTree-toggle {
   border-radius: var(--radius-sm);
-  color: color-mix(in oklch, var(--sidebar-fg) var(--a63-mix-ink-soft), transparent);
+  color: color-mix(in oklab, var(--sidebar-fg) var(--a63-mix-ink-soft), transparent);
 }
 
 /* Under a pointer the toggle takes the full plate. */
 @media (hover: hover) {
   .a63-SidebarNavTree-toggle:hover {
     background-color: var(--sidebar-accent);
-    color: color-mix(in oklch, var(--sidebar-fg) var(--a63-mix-ink-soft), transparent);
+    color: color-mix(in oklab, var(--sidebar-fg) var(--a63-mix-ink-soft), transparent);
   }
 }
 
@@ -73,7 +73,7 @@
 /* A nested list's guide line is the Sidebar border at the soft edge weight. */
 .a63-SidebarNavTree-sub-list {
   border-inline-start-color: color-mix(
-    in oklch,
+    in oklab,
     var(--sidebar-border) var(--a63-mix-edge-soft),
     transparent
   );
@@ -140,7 +140,7 @@
 /* Under the pointer an accent current row takes the hover plate and keeps its accent text. */
 .a63-SidebarNavTree-item[data-active='true'][data-tone='accent']:hover {
   background-color: color-mix(
-    in oklch,
+    in oklab,
     var(--sidebar-accent) var(--a63-mix-state-hover),
     transparent
   );
@@ -175,7 +175,7 @@
 .a63-SidebarNavTree-row:hover,
 .a63-SidebarNavTree-row:focus-within {
   background-color: color-mix(
-    in oklch,
+    in oklab,
     var(--sidebar-accent) var(--a63-mix-state-hover),
     transparent
   );
@@ -215,7 +215,7 @@
 }
 .a63-SidebarNavTree-row-trigger .a63-SidebarNavTree-chevron {
   flex-shrink: 0;
-  color: color-mix(in oklch, var(--sidebar-fg) var(--a63-mix-ink-soft), transparent);
+  color: color-mix(in oklab, var(--sidebar-fg) var(--a63-mix-ink-soft), transparent);
 }
 
 .a63-SidebarNavTree-toggle {

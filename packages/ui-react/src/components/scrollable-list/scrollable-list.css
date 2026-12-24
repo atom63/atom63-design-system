@@ -32,15 +32,15 @@
 .a63-Button.a63-ScrollableList-controlButton {
   --button-background: var(
     --a63-overlay-control-background,
-    color-mix(in oklch, var(--a63-surface-overlay) var(--a63-mix-veil), transparent)
+    color-mix(in oklab, var(--a63-surface-overlay) var(--a63-mix-veil), transparent)
   );
   --button-border-color: var(--a63-overlay-control-border, var(--a63-border-subtle));
   --button-state-hover-background: var(
     --a63-overlay-control-hover-background,
-    color-mix(in oklch, var(--a63-surface-overlay) var(--a63-mix-veil-strong), transparent)
+    color-mix(in oklab, var(--a63-surface-overlay) var(--a63-mix-veil-strong), transparent)
   );
   --button-state-hover-border-color: var(--a63-overlay-control-border, var(--a63-border-subtle));
-  border-radius: var(--radius-pill, 9999px);
+  border-radius: var(--a63-action-control-round-radius, var(--radius-pill, 9999px));
   box-shadow:
     var(--a63-overlay-inner-shadow, none),
     var(--a63-overlay-control-shadow, var(--a63-overlay-shadow));

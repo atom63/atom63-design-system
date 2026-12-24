@@ -31,7 +31,7 @@
 [data-slot='tooltip-popup'] .a63-Kbd {
   border-color: transparent;
   background-color: color-mix(
-    in oklch,
+    in oklab,
     var(--a63-surface-page) var(--a63-mix-veil-faint),
     transparent
   );
@@ -47,7 +47,7 @@
  */
 :is(.dark, [data-a63-mode='dark']) [data-slot='tooltip-popup'] .a63-Kbd {
   background-color: color-mix(
-    in oklch,
+    in oklab,
     var(--a63-text-primary) var(--a63-mix-ink-wash),
     transparent
   );

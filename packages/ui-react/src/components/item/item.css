@@ -45,7 +45,7 @@
   > .a63-ItemGroup-entry
   > :where(a, button, [role='button'], [role='link']).a63-Item:hover {
   background-color: color-mix(
-    in oklch,
+    in oklab,
     var(--a63-surface-muted),
     var(--a63-text-primary) var(--a63-mix-ink-wash)
   );
@@ -384,7 +384,7 @@
   ):hover,
 .a63-Item:has(:where(.a63-ItemTitle:is(a, button))):hover {
   background-color: color-mix(
-    in oklch,
+    in oklab,
     var(--a63-selected-background) var(--a63-mix-state-hover),
     transparent
   );
@@ -396,7 +396,7 @@
   border-color: var(--a63-focus-ring);
   outline-width: var(--a63-control-focus-ring-width);
   outline-style: solid;
-  outline-color: color-mix(in oklch, var(--a63-focus-ring) var(--a63-mix-focus-soft), transparent);
+  outline-color: color-mix(in oklab, var(--a63-focus-ring) var(--a63-mix-focus-soft), transparent);
 }
 
 /* default: no chrome. */
@@ -414,7 +414,7 @@
 .a63-Item[data-variant='muted'] {
   border-color: transparent;
   background-color: color-mix(
-    in oklch,
+    in oklab,
     var(--a63-surface-muted) var(--a63-mix-fill-quiet),
     transparent
   );

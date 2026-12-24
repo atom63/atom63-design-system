@@ -1,21 +1,28 @@
-import { describe, expect, it } from 'vitest'
-import { componentCatalogItems } from '../../lib/component-catalog'
-import { themeSpecimenGroups, themeSpecimenOmissions } from './theme-specimens'
+import { describe, expect, it, vi } from 'vitest'
+import { themeSpecimenOmissions, themeSpecimenSets } from './theme-specimens'
 
-const shown = new Set(
-  themeSpecimenGroups.flatMap(group => group.specimens.flatMap(specimen => specimen.covers))
-)
+// Vitest has no MDX plugin here; the browser check draws the real prose.
+vi.mock('./specimens/prose.mdx', () => ({ default: () => null }))
+
+/** Every component with a spec, in every package: ui-react, mdx, widgets and inform. */
+const specs = Object.keys(
+  import.meta.glob('../../../../../packages/design/components/*/component.json')
+).map(path => path.split('/').at(-2) ?? path)
 const omitted = Object.keys(themeSpecimenOmissions)
-const catalog = componentCatalogItems.map(item => item.slug as string)
+
+const loaded = await Promise.all(themeSpecimenSets.map(set => set.load()))
+const shown = new Set(
+  loaded.flatMap(set => set.default.flatMap(group => group.specimens.flatMap(row => row.covers)))
+)
 
 describe('theme review page', () => {
-  it('shows every catalog component or says why it does not', () => {
-    const missing = catalog.filter(slug => !shown.has(slug) && !omitted.includes(slug))
-    expect(missing, 'add each to themeSpecimenGroups or themeSpecimenOmissions').toEqual([])
+  it('draws every component that has a spec', () => {
+    const missing = specs.filter(name => !shown.has(name) && !omitted.includes(name))
+    expect(missing, 'draw each in apps/docs/src/components/theme/specimens').toEqual([])
   })
 
-  it('names only catalog components, each on one side', () => {
-    expect([...shown, ...omitted].filter(slug => !catalog.includes(slug))).toEqual([])
-    expect(omitted.filter(slug => shown.has(slug))).toEqual([])
+  it('names only components that have a spec, each on one side', () => {
+    expect([...shown, ...omitted].filter(name => !specs.includes(name))).toEqual([])
+    expect(omitted.filter(name => shown.has(name))).toEqual([])
   })
 })

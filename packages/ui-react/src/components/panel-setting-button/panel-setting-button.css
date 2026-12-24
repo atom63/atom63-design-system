@@ -41,12 +41,12 @@
 /* Off: a veil of the panel surface with a soft subtle edge, the primary text and the control shadow, no gloss or highlight; hover and press firm it to the panel surface and the subtle border. The tile is tall and roomy, its icon and label an item step apart. It keeps the shared control radius: a square tile is no pill, even where a theme draws its Buttons as one. */
 .a63-Button.a63-PanelSettingButton {
   --button-background: color-mix(
-    in oklch,
+    in oklab,
     var(--a63-surface-panel) var(--a63-mix-veil),
     transparent
   );
   --button-border-color: color-mix(
-    in oklch,
+    in oklab,
     var(--a63-border-subtle) var(--a63-mix-edge-soft),
     transparent
   );
@@ -76,33 +76,33 @@
 /* On: a primary tint with a primary edge and the primary foreground; hover and press deepen the tint and the edge. */
 .a63-Button.a63-PanelSettingButton[data-active] {
   --button-background: color-mix(
-    in oklch,
+    in oklab,
     var(--a63-action-primary) var(--a63-mix-tone-fill),
     transparent
   );
   --button-border-color: color-mix(
-    in oklch,
+    in oklab,
     var(--a63-action-primary) var(--a63-mix-tone-edge),
     transparent
   );
-  --button-foreground: var(--a63-action-primary);
+  --button-foreground: var(--a63-text-accent);
   --button-state-hover-background: color-mix(
-    in oklch,
+    in oklab,
     var(--a63-action-primary) var(--a63-mix-tone-fill-hover),
     transparent
   );
   --button-state-hover-border-color: color-mix(
-    in oklch,
+    in oklab,
     var(--a63-action-primary) var(--a63-mix-tone-mid),
     transparent
   );
   --button-state-active-background: color-mix(
-    in oklch,
+    in oklab,
     var(--a63-action-primary) var(--a63-mix-tone-fill-hover),
     transparent
   );
   --button-state-active-border-color: color-mix(
-    in oklch,
+    in oklab,
     var(--a63-action-primary) var(--a63-mix-tone-mid),
     transparent
   );

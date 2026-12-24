@@ -1,0 +1,4 @@
+/* The browser's own video controls draw their clock late or not at all; they are not ours to compare. */
+video::-webkit-media-controls {
+  display: none !important;
+}

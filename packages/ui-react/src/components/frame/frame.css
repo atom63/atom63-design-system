@@ -104,7 +104,7 @@
 /* Border subtle: a faint hairline, the subtle border mixed toward transparent, on the tray. */
 .a63-Frame[data-frame-border='subtle'] {
   border-color: color-mix(
-    in oklch,
+    in oklab,
     var(--a63-border-subtle) var(--a63-mix-edge-faint),
     transparent
   );
@@ -123,7 +123,7 @@
 /* Border subtle: a faint hairline, the subtle border mixed toward transparent, on the panel. */
 .a63-Frame-panel[data-frame-border='subtle'] {
   border-color: color-mix(
-    in oklch,
+    in oklab,
     var(--a63-border-subtle) var(--a63-mix-edge-faint),
     transparent
   );

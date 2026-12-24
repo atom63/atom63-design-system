@@ -213,7 +213,7 @@
 .a63-InputGroup [data-input-group-button] {
   --button-foreground: var(--a63-text-secondary);
   --button-state-hover-background: color-mix(
-    in oklch,
+    in oklab,
     var(--a63-surface-control-hover) var(--a63-mix-state-hover),
     transparent
   );
@@ -237,7 +237,7 @@
   --input-focus-border: var(
     --a63-field-focus-border,
     color-mix(
-      in oklch,
+      in oklab,
       var(--a63-action-primary) var(--a63-mix-focus-edge),
       var(--a63-border-input)
     )
@@ -332,7 +332,7 @@
 .a63-Input:not([data-unstyled]):hover,
 .a63-InputGroup:hover {
   --input-hover-border: color-mix(
-    in oklch,
+    in oklab,
     var(--input-border),
     var(--a63-text-primary) var(--a63-mix-ink-lean)
   );

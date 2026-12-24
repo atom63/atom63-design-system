@@ -35,7 +35,7 @@
 
 /* Open, the button-group variant is a muted well under a soft edge, with no shadow. */
 .a63-ConnectedPanel[data-variant='button-group'][data-open] {
-  border-color: color-mix(in oklch, var(--a63-border-subtle) var(--a63-mix-edge-soft), transparent);
+  border-color: color-mix(in oklab, var(--a63-border-subtle) var(--a63-mix-edge-soft), transparent);
   background-color: var(--a63-surface-muted);
   box-shadow: none;
 }
@@ -44,7 +44,7 @@
 .a63-ConnectedPanel[data-variant='default']
   .a63-ConnectedPanel-trigger:hover:where(:not(:disabled, [data-disabled])) {
   background-color: color-mix(
-    in oklch,
+    in oklab,
     var(--a63-surface-control-hover) var(--a63-mix-state-hover),
     transparent
   );
@@ -89,7 +89,7 @@
 /* The header is divided from the body by a soft hairline. */
 .a63-ConnectedPanel-header {
   border-bottom-color: color-mix(
-    in oklch,
+    in oklab,
     var(--a63-border-subtle) var(--a63-mix-edge-soft),
     transparent
   );
@@ -111,7 +111,7 @@
 /* The footer is divided from the body by a soft hairline. */
 .a63-ConnectedPanel-footer {
   border-top-color: color-mix(
-    in oklch,
+    in oklab,
     var(--a63-border-subtle) var(--a63-mix-edge-soft),
     transparent
   );
@@ -190,7 +190,7 @@
   width: auto;
   border-inline-end: var(--a63-control-border-width) solid
     color-mix(
-      in oklch,
+      in oklab,
       var(--a63-segment-seam, var(--a63-border-subtle)) var(--a63-mix-edge-soft),
       transparent
     );
@@ -222,7 +222,7 @@
   > .a63-ButtonGroup
   > .a63-ConnectedPanel-trigger {
   border-inline-end-color: color-mix(
-    in oklch,
+    in oklab,
     var(--a63-border-control) var(--a63-mix-edge-soft),
     transparent
   );
@@ -332,7 +332,7 @@
 
 .a63-ConnectedPanel[data-variant='button-group'][data-open] > .a63-ButtonGroup > [data-button] {
   --button-state-hover-background: color-mix(
-    in oklch,
+    in oklab,
     var(--a63-surface-control-hover) var(--a63-mix-state-hover),
     transparent
   );
@@ -347,7 +347,7 @@
   > .a63-ButtonGroup
   > [data-button]:hover:not(:disabled):not([data-disabled]) {
   background-color: color-mix(
-    in oklch,
+    in oklab,
     var(--a63-surface-control-hover) var(--a63-mix-state-hover),
     transparent
   );

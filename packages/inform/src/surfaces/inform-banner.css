@@ -21,13 +21,13 @@
 
 /* ── Recipe: packages/design/components/inform-banner/recipe.json ── */
 
-/* The row: transparent, in the surface border and radius, inset and spaced by space-3; secondary text at the small size, a 1.375 line height, start-aligned. */
+/* The row: transparent, in a hairline edge and the surface radius, inset and spaced by space-3; secondary text at the small size, a 1.375 line height, start-aligned. The edge carries the severity, so it stays in the themes whose surfaces have no border. */
 .a63-InformBanner {
   --inform-banner-edge: var(--a63-border-subtle);
   gap: var(--a63-space-3);
   padding: var(--a63-space-3);
-  border-width: var(--a63-surface-border-width);
-  border-style: var(--a63-surface-border-style);
+  border-width: var(--a63-control-border-width);
+  border-style: solid;
   border-color: var(--inform-banner-edge);
   border-radius: var(--a63-surface-radius, var(--radius-lg));
   background-color: transparent;

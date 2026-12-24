@@ -192,7 +192,7 @@
         },
         "text-decoration-color": {
           "mix": {
-            "space": "oklch",
+            "space": "oklab",
             "stops": [
               {
                 "color": {
