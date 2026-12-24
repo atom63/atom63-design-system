@@ -347,7 +347,7 @@
 }
 
 /* A row’s shortcut: the menu shortcut colour, the control face at the xs size, medium weight, tracked out 0.1em. */
-.a63-Command-item .a63-Command-shortcut {
+.a63-Command-shortcut {
   color: var(--a63-menu-shortcut-foreground, var(--a63-text-secondary));
   font-family: var(--a63-control-font-family);
   font-size: var(--a63-control-font-size-xs);
@@ -356,7 +356,7 @@
 }
 
 /* In the highlight, the shortcut keeps its colour unless a theme’s highlight needs another. */
-.a63-Command-item[data-highlighted] .a63-Command-shortcut {
+.a63-Command-shortcut:is(.a63-Command-item[data-highlighted] *) {
   color: var(
     --a63-menu-highlight-accessory-color,
     var(--a63-menu-shortcut-foreground, var(--a63-text-secondary))

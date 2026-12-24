@@ -183,12 +183,16 @@
   border-width: var(--a63-overlay-border-width);
   border-style: var(--a63-overlay-border-style);
   border-color: var(--a63-border-subtle);
-  border-radius: var(--a63-overlay-radius, var(--radius-pill, 9999px));
-  background-color: var(--a63-surface-overlay);
-  background-image: var(--a63-overlay-gloss), var(--a63-overlay-texture-image);
+  border-radius: var(--radius-pill, 9999px);
+  background-color: var(--a63-overlay-control-background, var(--a63-surface-overlay));
+  background-image:
+    var(--a63-overlay-control-gloss, var(--a63-overlay-gloss)),
+    var(--a63-overlay-control-texture-image, var(--a63-overlay-texture-image));
   background-blend-mode: normal, var(--a63-overlay-texture-blend);
   backdrop-filter: var(--a63-overlay-backdrop);
-  box-shadow: var(--a63-overlay-inner-shadow, none), var(--a63-overlay-shadow);
+  box-shadow:
+    var(--a63-overlay-inner-shadow, none),
+    var(--a63-overlay-control-shadow, var(--a63-overlay-shadow));
   color: var(--a63-text-primary);
   cursor: pointer;
 }
@@ -200,26 +204,30 @@
   border-width: var(--a63-overlay-border-width);
   border-style: var(--a63-overlay-border-style);
   border-color: var(--a63-border-subtle);
-  border-radius: var(--a63-overlay-radius, var(--radius-pill, 9999px));
-  background-color: var(--a63-surface-overlay);
-  background-image: var(--a63-overlay-gloss), var(--a63-overlay-texture-image);
+  border-radius: var(--radius-pill, 9999px);
+  background-color: var(--a63-overlay-control-background, var(--a63-surface-overlay));
+  background-image:
+    var(--a63-overlay-control-gloss, var(--a63-overlay-gloss)),
+    var(--a63-overlay-control-texture-image, var(--a63-overlay-texture-image));
   background-blend-mode: normal, var(--a63-overlay-texture-blend);
   backdrop-filter: var(--a63-overlay-backdrop);
-  box-shadow: var(--a63-overlay-inner-shadow, none), var(--a63-overlay-shadow);
+  box-shadow:
+    var(--a63-overlay-inner-shadow, none),
+    var(--a63-overlay-control-shadow, var(--a63-overlay-shadow));
   color: var(--a63-text-primary);
   cursor: pointer;
 }
 
-/* Hover on a button that can be used: the control hover fill, without the gloss (previous) */
+/* Hover on a button that can be used: the control hover fill, without the gloss unless the theme gives the button its own (previous) */
 .a63-Carousel .a63-Carousel-nav[data-direction='prev']:where(:not(:disabled)):hover {
-  background-color: var(--a63-surface-control-hover);
-  background-image: none;
+  background-color: var(--a63-overlay-control-hover-background, var(--a63-surface-control-hover));
+  background-image: var(--a63-overlay-control-gloss, none);
 }
 
-/* Hover on a button that can be used: the control hover fill, without the gloss (next) */
+/* Hover on a button that can be used: the control hover fill, without the gloss unless the theme gives the button its own (next) */
 .a63-Carousel .a63-Carousel-nav[data-direction='next']:where(:not(:disabled)):hover {
-  background-color: var(--a63-surface-control-hover);
-  background-image: none;
+  background-color: var(--a63-overlay-control-hover-background, var(--a63-surface-control-hover));
+  background-image: var(--a63-overlay-control-gloss, none);
 }
 
 /* Focus on a button: the control focus ring (previous) */
@@ -255,12 +263,16 @@
   border-width: var(--a63-overlay-border-width);
   border-style: var(--a63-overlay-border-style);
   border-color: var(--a63-border-subtle);
-  border-radius: var(--a63-overlay-radius, var(--radius-pill, 9999px));
-  background-color: var(--a63-surface-overlay);
-  background-image: var(--a63-overlay-gloss), var(--a63-overlay-texture-image);
+  border-radius: var(--radius-pill, 9999px);
+  background-color: var(--a63-overlay-control-background, var(--a63-surface-overlay));
+  background-image:
+    var(--a63-overlay-control-gloss, var(--a63-overlay-gloss)),
+    var(--a63-overlay-control-texture-image, var(--a63-overlay-texture-image));
   background-blend-mode: normal, var(--a63-overlay-texture-blend);
   backdrop-filter: var(--a63-overlay-backdrop);
-  box-shadow: var(--a63-overlay-inner-shadow, none), var(--a63-overlay-shadow);
+  box-shadow:
+    var(--a63-overlay-inner-shadow, none),
+    var(--a63-overlay-control-shadow, var(--a63-overlay-shadow));
   color: var(--a63-text-primary);
 }
 

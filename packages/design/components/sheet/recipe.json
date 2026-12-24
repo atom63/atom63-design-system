@@ -168,7 +168,8 @@
           "var": "--a63-control-border-width"
         },
         "border-radius": {
-          "var": "--radius-2xl"
+          "var": "--a63-overlay-radius",
+          "fallback": { "var": "--radius-2xl" }
         }
       }
     },
@@ -324,7 +325,8 @@
             "op": "-",
             "args": [
               {
-                "var": "--radius-2xl"
+                "var": "--a63-overlay-radius",
+                "fallback": { "var": "--radius-2xl" }
               },
               {
                 "var": "--a63-control-border-width"
@@ -337,7 +339,8 @@
             "op": "-",
             "args": [
               {
-                "var": "--radius-2xl"
+                "var": "--a63-overlay-radius",
+                "fallback": { "var": "--radius-2xl" }
               },
               {
                 "var": "--a63-control-border-width"

@@ -66,6 +66,17 @@
     --a63-overlay-border-width: 0px;
     /* A sheet is nearly square. */
     --a63-overlay-radius: var(--radius-sm);
+    /* A floating round control, such as a carousel arrow, is a gel button and not a sheet. */
+    --a63-overlay-control-background: var(--a63-action-control-background);
+    --a63-overlay-control-hover-background: var(--a63-action-control-hover-background);
+    --a63-overlay-control-gloss: var(--a63-action-control-group-gloss);
+    --a63-overlay-control-texture-image: none;
+    --a63-overlay-control-shadow:
+      0 0 0 1px color-mix(in oklch, black 42%, transparent),
+      inset 0 1px 2px color-mix(in oklch, black 30%, transparent),
+      0 2px 3px color-mix(in oklch, black 24%, transparent);
+    /* The rim in the shadow draws the edge. */
+    --a63-overlay-control-border: transparent;
     --a63-widget-shadow: var(--aqua-overlay-drop);
     /* Gel rim: bright specular top fading to clear, the inset that used to live in --a63-overlay-shadow, now able to gradate across the whole frame. */
     --a63-widget-rim-image: linear-gradient(
@@ -825,6 +836,9 @@
     --a63-menu-popup-background: color-mix(in oklab, var(--a63-surface-overlay) 92%, transparent);
     --a63-menu-selected-indicator: var(--a63-text-primary);
     --a63-overlay-backdrop: saturate(1.6) blur(20px);
+    --a63-overlay-control-background: var(--a63-action-control-background);
+    --a63-overlay-control-gloss: var(--a63-action-control-group-gloss);
+    --a63-overlay-control-hover-background: var(--a63-action-control-hover-background);
     --a63-overlay-shadow:
       0 0 0 1px color-mix(in oklch, black 16%, transparent),
       0 8px 18px -2px color-mix(in oklch, black 42%, transparent);

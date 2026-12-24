@@ -30,20 +30,20 @@
 
 /* The control is a round Button chip of frosted glass: a veil of the overlay surface under a subtle edge, firmer under the pointer, with the overlay shadow. The slots are the Button's, so its own recipe draws the hover. */
 .a63-Button.a63-ScrollableList-controlButton {
-  --button-background: color-mix(
-    in oklch,
-    var(--a63-surface-overlay) var(--a63-mix-veil),
-    transparent
+  --button-background: var(
+    --a63-overlay-control-background,
+    color-mix(in oklch, var(--a63-surface-overlay) var(--a63-mix-veil), transparent)
   );
-  --button-border-color: var(--a63-border-subtle);
-  --button-state-hover-background: color-mix(
-    in oklch,
-    var(--a63-surface-overlay) var(--a63-mix-veil-strong),
-    transparent
+  --button-border-color: var(--a63-overlay-control-border, var(--a63-border-subtle));
+  --button-state-hover-background: var(
+    --a63-overlay-control-hover-background,
+    color-mix(in oklch, var(--a63-surface-overlay) var(--a63-mix-veil-strong), transparent)
   );
-  --button-state-hover-border-color: var(--a63-border-subtle);
-  border-radius: var(--a63-overlay-radius, var(--radius-pill, 9999px));
-  box-shadow: var(--a63-overlay-inner-shadow, none), var(--a63-overlay-shadow);
+  --button-state-hover-border-color: var(--a63-overlay-control-border, var(--a63-border-subtle));
+  border-radius: var(--radius-pill, 9999px);
+  box-shadow:
+    var(--a63-overlay-inner-shadow, none),
+    var(--a63-overlay-control-shadow, var(--a63-overlay-shadow));
 }
 
 /* A row that drags shows the grab cursor. */

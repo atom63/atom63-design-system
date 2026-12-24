@@ -8729,19 +8729,19 @@ export const themeRegistry: readonly [{
     readonly levers: readonly [{
         readonly lever: "material";
         readonly note: "Pressable controls are gel: light at the top, pooled along the bottom, over a pale fill. Panes, menus and dialogs are flat and pinstriped.";
-        readonly tokens: 42;
+        readonly tokens: 44;
     }, {
         readonly lever: "depth";
         readonly note: "A gel edge in each control’s own colour over a short soft drop; a pane has a hairline and the same drop, and overlays keep the deep one.";
-        readonly tokens: 34;
+        readonly tokens: 35;
     }, {
         readonly lever: "paint";
         readonly note: "Its own page and panel greys per mode, grey-white gel bars with the front tab in the brand’s gel, flat badges, solid brand menu rows and yellow tooltips.";
-        readonly tokens: 78;
+        readonly tokens: 80;
     }, {
         readonly lever: "edge";
         readonly note: "Surfaces drop their border and keep the gel shadow alone.";
-        readonly tokens: 20;
+        readonly tokens: 21;
     }, {
         readonly lever: "corner";
         readonly note: "Pill Buttons, medium controls, nearly square panes and menus, and segments and menu rows that run edge to edge.";

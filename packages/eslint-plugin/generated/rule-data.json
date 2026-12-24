@@ -430,6 +430,12 @@
     "--a63-overlay-backdrop",
     "--a63-overlay-border-style",
     "--a63-overlay-border-width",
+    "--a63-overlay-control-background",
+    "--a63-overlay-control-border",
+    "--a63-overlay-control-gloss",
+    "--a63-overlay-control-hover-background",
+    "--a63-overlay-control-shadow",
+    "--a63-overlay-control-texture-image",
     "--a63-overlay-drag-shadow",
     "--a63-overlay-gloss",
     "--a63-overlay-highlight",
@@ -3101,6 +3107,24 @@
     "--a63-overlay-border-width": {
       "tier": "public",
       "readOnly": true
+    },
+    "--a63-overlay-control-background": {
+      "tier": "internal"
+    },
+    "--a63-overlay-control-border": {
+      "tier": "internal"
+    },
+    "--a63-overlay-control-gloss": {
+      "tier": "internal"
+    },
+    "--a63-overlay-control-hover-background": {
+      "tier": "internal"
+    },
+    "--a63-overlay-control-shadow": {
+      "tier": "internal"
+    },
+    "--a63-overlay-control-texture-image": {
+      "tier": "internal"
     },
     "--a63-overlay-drag-shadow": {
       "tier": "internal"

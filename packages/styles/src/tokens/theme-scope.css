@@ -221,6 +221,12 @@
     --a63-overlay-backdrop: var(--a63-panel-backdrop);
     --a63-overlay-border-style: solid;
     --a63-overlay-border-width: 1px;
+    --a63-overlay-control-background: initial;
+    --a63-overlay-control-border: initial;
+    --a63-overlay-control-gloss: initial;
+    --a63-overlay-control-hover-background: initial;
+    --a63-overlay-control-shadow: initial;
+    --a63-overlay-control-texture-image: initial;
     --a63-overlay-drag-shadow: var(--a63-overlay-shadow);
     --a63-overlay-gloss: none;
     --a63-overlay-highlight: none;
