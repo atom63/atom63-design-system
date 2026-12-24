@@ -12,6 +12,7 @@ import {
   componentCatalogItems,
   componentDocSlug,
 } from './component-catalog'
+import { loadChunk } from './load-chunk'
 
 type MdxModule = { default: ComponentType }
 
@@ -125,7 +126,7 @@ const generatedComponentPages = Object.fromEntries(
   componentCatalogItems.map(item => [
     componentDocSlug(item.slug),
     lazy(async () => {
-      const module = await import('../components/component-reference-page')
+      const module = await loadChunk(() => import('../components/component-reference-page'))
       return { default: module.createComponentReferencePage(item.slug) }
     }),
   ])
@@ -134,7 +135,7 @@ const generatedComponentPages = Object.fromEntries(
 const mdxPages = Object.fromEntries(
   Object.entries(pageModules).map(([path, loadModule]) => {
     const slug = slugFromPath(path)
-    const Page = lazy(() => loadModule().then(module => ({ default: module.default })))
+    const Page = lazy(() => loadChunk(loadModule).then(module => ({ default: module.default })))
     return [slug, Page]
   })
 )

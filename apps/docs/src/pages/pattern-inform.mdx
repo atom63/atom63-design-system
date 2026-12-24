@@ -240,6 +240,12 @@ function App() {
 
 `installStaleChunkReload()` covers the one case where reloading without asking is right: a tab opened before a deploy asks for a lazy chunk the new deploy no longer has, and Vite reports `vite:preloadError`. It reloads once, then waits ten seconds before it would again, so a chunk that is really broken reaches the error page instead of looping.
 
+While that reload is on its way, a held import resolves to `undefined`. Reading a page from it throws and paints the error page until the reload lands, so let a lazy page wait instead:
+
+```tsx
+const Page = lazy(async () => (await import('./page')) ?? new Promise(() => {}))
+```
+
 | Situation | What to do |
 |-----------|------------|
 | A newer deploy is live | The `useAppUpdate` toast; the reader refreshes when ready |

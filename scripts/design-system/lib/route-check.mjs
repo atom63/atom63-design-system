@@ -37,7 +37,7 @@ const freePort = () =>
     server.on('error', reject)
   })
 
-async function preview(appDir) {
+export async function preview(appDir) {
   const port = await freePort()
   const child = spawnServer(
     'pnpm',

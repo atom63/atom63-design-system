@@ -26,6 +26,7 @@
     "check:registry": "node scripts/design-system/build-registry.mjs --check",
     "check:templates": "node scripts/design-system/check-templates.mjs",
     "check:docs-routes": "node scripts/design-system/check-docs-routes.mjs",
+    "check:docs-stale-chunk": "node scripts/design-system/check-docs-stale-chunk.mjs",
     "check:generated": "pnpm --filter @atom63/design check:generated",
     "check:completeness": "pnpm --filter @atom63/design check:completeness",
     "check:dependency-version-policy": "node scripts/design-system/audit-dependency-version-policy.mjs",

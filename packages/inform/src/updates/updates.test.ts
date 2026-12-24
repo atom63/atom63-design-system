@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { buildManifest, defaultBuildId } from '../vite'
-import { shouldReloadForStaleChunk } from './stale-chunk-reload'
+import { installStaleChunkReload, shouldReloadForStaleChunk } from './stale-chunk-reload'
 import { fetchLiveBuildId, watchForUpdates } from './watch-for-updates'
 
 const respond = (body: unknown, ok = true) =>
@@ -122,5 +122,40 @@ describe('buildManifest', () => {
       fileName: 'build-manifest.json',
       source: '{"buildId":"v7"}',
     })
+  })
+})
+
+describe('installStaleChunkReload', () => {
+  const failChunk = () => {
+    const event = new Event('vite:preloadError', { cancelable: true })
+    window.dispatchEvent(event)
+    return event.defaultPrevented
+  }
+  let uninstall = () => {}
+
+  beforeEach(() => {
+    vi.useFakeTimers()
+    window.sessionStorage.clear()
+    // jsdom does not navigate; it reports the reload on its virtual console.
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+  })
+  afterEach(() => {
+    uninstall()
+    vi.useRealTimers()
+    vi.restoreAllMocks()
+  })
+
+  it('holds back every chunk that fails while the reload is on its way', () => {
+    uninstall = installStaleChunkReload()
+    expect([failChunk(), failChunk(), failChunk()]).toEqual([true, true, true])
+  })
+
+  it('lets a chunk that still fails after the reload reach the error page', () => {
+    uninstall = installStaleChunkReload()
+    failChunk()
+    uninstall()
+    // The reloaded page installs its own listener; only the session storage carries over.
+    uninstall = installStaleChunkReload()
+    expect(failChunk()).toBe(false)
   })
 })
