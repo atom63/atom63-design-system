@@ -33,16 +33,6 @@
       "div (empty)": 1
     }
   },
-  "ui-react-appearancepanel--dark": {
-    "one-boundary": {
-      "div \"PreferencesAdjust the surface, accent, …\"": 1
-    }
-  },
-  "ui-react-appearancepanel--playground": {
-    "one-boundary": {
-      "div \"PreferencesAdjust the surface, accent, …\"": 1
-    }
-  },
   "ui-react-command--endpoints": {
     "one-boundary": {
       "div \"NavigateHomeBlogTimelineActionsPreferen…\"": 3
