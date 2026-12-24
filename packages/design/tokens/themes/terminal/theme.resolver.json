@@ -4285,6 +4285,47 @@
           "selector": "[data-a63-theme='terminal'] [data-a63-radius]"
         }
       }
+    },
+    "05-data-a63-theme-terminal-density-scope": {
+      "sources": [
+        {
+          "a63": {
+            "menu": {
+              "item": {
+                "margin": {
+                  "inline": {
+                    "$type": "dimension",
+                    "$value": { "value": -0.25, "unit": "rem" },
+                    "$description": "Again on a nested density scope, which changes the popup’s padding.",
+                    "$extensions": {
+                      "io.atom63.derive": {
+                        "calc": {
+                          "op": "*",
+                          "args": [
+                            -1,
+                            {
+                              "fn": "min",
+                              "args": [
+                                { "dim": [0.25, "rem"] },
+                                { "ref": "a63.menu.popup.padding" }
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "$extensions": {
+        "io.atom63.css": {
+          "selector": "[data-a63-theme='terminal'] [data-a63-density],\n[data-a63-theme='terminal'] [data-density]"
+        }
+      }
     }
   },
   "resolutionOrder": [
@@ -4299,7 +4340,8 @@
     },
     {
       "$ref": "#/sets/04-data-a63-theme-terminal-radius-scope"
-    }
+    },
+    { "$ref": "#/sets/05-data-a63-theme-terminal-density-scope" }
   ],
   "$extensions": {
     "io.atom63.css": {

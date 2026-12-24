@@ -1502,4 +1502,47 @@
     /* Again on a nested radius scope, so it follows the radius chosen there. */
     --a63-menu-popup-radius: var(--radius-xs);
   }
+
+  /* source: packages/design/tokens/themes/aqua/theme.resolver.json#/sets/05-data-a63-theme-aqua-density-scope */
+  [data-a63-theme='aqua']
+    [data-a63-density]:not(
+      [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']),
+      [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) *
+    ),
+  [data-a63-theme='aqua']
+    [data-a63-theme]:not([data-a63-theme='aqua'])
+    [data-a63-theme='aqua']
+    [data-a63-density]:not(
+      [data-a63-theme='aqua']
+        [data-a63-theme]:not([data-a63-theme='aqua'])
+        [data-a63-theme='aqua']
+        [data-a63-theme]:not([data-a63-theme='aqua']),
+      [data-a63-theme='aqua']
+        [data-a63-theme]:not([data-a63-theme='aqua'])
+        [data-a63-theme='aqua']
+        [data-a63-theme]:not([data-a63-theme='aqua'])
+        *
+    ),
+  [data-a63-theme='aqua']
+    [data-density]:not(
+      [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']),
+      [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) *
+    ),
+  [data-a63-theme='aqua']
+    [data-a63-theme]:not([data-a63-theme='aqua'])
+    [data-a63-theme='aqua']
+    [data-density]:not(
+      [data-a63-theme='aqua']
+        [data-a63-theme]:not([data-a63-theme='aqua'])
+        [data-a63-theme='aqua']
+        [data-a63-theme]:not([data-a63-theme='aqua']),
+      [data-a63-theme='aqua']
+        [data-a63-theme]:not([data-a63-theme='aqua'])
+        [data-a63-theme='aqua']
+        [data-a63-theme]:not([data-a63-theme='aqua'])
+        *
+    ) {
+    /* Again on a nested density scope, which changes the popup’s padding. */
+    --a63-menu-item-margin-inline: calc(-1 * min(0.25rem, var(--a63-menu-popup-padding)));
+  }
 }

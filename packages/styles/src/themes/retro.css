@@ -1366,4 +1366,47 @@
     /* Again on a nested radius scope, whose menus may be square. */
     --a63-menu-item-margin-inline: calc(-1 * min(0.125rem, var(--a63-menu-popup-padding)));
   }
+
+  /* source: packages/design/tokens/themes/retro/theme.resolver.json#/sets/05-data-a63-theme-retro-density-scope */
+  [data-a63-theme='retro']
+    [data-a63-density]:not(
+      [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']),
+      [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) *
+    ),
+  [data-a63-theme='retro']
+    [data-a63-theme]:not([data-a63-theme='retro'])
+    [data-a63-theme='retro']
+    [data-a63-density]:not(
+      [data-a63-theme='retro']
+        [data-a63-theme]:not([data-a63-theme='retro'])
+        [data-a63-theme='retro']
+        [data-a63-theme]:not([data-a63-theme='retro']),
+      [data-a63-theme='retro']
+        [data-a63-theme]:not([data-a63-theme='retro'])
+        [data-a63-theme='retro']
+        [data-a63-theme]:not([data-a63-theme='retro'])
+        *
+    ),
+  [data-a63-theme='retro']
+    [data-density]:not(
+      [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']),
+      [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) *
+    ),
+  [data-a63-theme='retro']
+    [data-a63-theme]:not([data-a63-theme='retro'])
+    [data-a63-theme='retro']
+    [data-density]:not(
+      [data-a63-theme='retro']
+        [data-a63-theme]:not([data-a63-theme='retro'])
+        [data-a63-theme='retro']
+        [data-a63-theme]:not([data-a63-theme='retro']),
+      [data-a63-theme='retro']
+        [data-a63-theme]:not([data-a63-theme='retro'])
+        [data-a63-theme='retro']
+        [data-a63-theme]:not([data-a63-theme='retro'])
+        *
+    ) {
+    /* Again on a nested density scope, which changes the popup’s padding. */
+    --a63-menu-item-margin-inline: calc(-1 * min(0.125rem, var(--a63-menu-popup-padding)));
+  }
 }
