@@ -155,13 +155,13 @@ export const themeRegistry = [
     levers: [
       {
         lever: 'edge',
-        note: 'A 2px outset bevel on surfaces, overlays and widget rims, its signature edge, and 2px control borders.',
-        tokens: 10,
+        note: 'A 2px outset bevel on surfaces, overlays and widget rims, its signature edge, and 2px control borders (none on filled buttons).',
+        tokens: 11,
       },
       {
         lever: 'depth',
         note: 'Hard offset shadows under controls, fields and dragged windows.',
-        tokens: 16,
+        tokens: 15,
       },
       {
         lever: 'paint',

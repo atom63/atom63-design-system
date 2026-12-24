@@ -1,0 +1,8 @@
+---
+"@atom63/design": patch
+"@atom63/styles": patch
+"@atom63/ui-foundation": patch
+"@atom63/cli": patch
+---
+
+Retro: filled Buttons draw their bevel at the edge. A 2px border in the fill colour used to push the inset bevel inwards, which left a second ring that round buttons showed as crescents. The hard drop under controls is lighter too, so the bevel and its shadow no longer read as one thick band. The theme-private `--retro-bevel-drop-soft` is gone; `--retro-bevel-drop` takes its value.

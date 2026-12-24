@@ -14,11 +14,10 @@
 @layer a63.themes {
   /* source: packages/design/tokens/themes/retro/theme.resolver.json#/sets/01-data-a63-theme-retro */
   [data-a63-theme='retro'] {
-    /* Theme-private helpers reused across contract knobs. */
-    --retro-bevel-drop: 2px 2px 0 color-mix(in oklch, black 30%, transparent);
+    /* Theme-private helpers reused across contract knobs. The control drop is lighter than the bevel's own shade (28%), so the two read as an edge and its shadow and not as one thick band. */
+    --retro-bevel-drop: 2px 2px 0 color-mix(in oklch, black 16%, transparent);
     --retro-bevel-drop-md: 3px 3px 0 color-mix(in oklch, black 30%, transparent);
     --retro-bevel-drop-lg: 4px 4px 0 color-mix(in oklch, black 34%, transparent);
-    --retro-bevel-drop-soft: 2px 2px 0 color-mix(in oklch, black 16%, transparent);
     --a63-control-radius: var(--radius-sm);
     --a63-control-border-width: 2px;
     --a63-control-focus-ring-width: 2px;
@@ -31,6 +30,8 @@
       inset 2px 2px 0 color-mix(in oklch, black 30%, transparent),
       inset -1px -1px 0 color-mix(in oklch, white 22%, transparent);
     --a63-control-gloss: none;
+    /* The bevel is the filled button's edge. An inset shadow starts inside the border, so a border in the fill colour would push the bevel 2px in and draw a second ring, which a round button shows as crescents. */
+    --a63-action-control-border-width: 0px;
     --a63-field-shadow:
       inset 2px 2px 0 color-mix(in oklch, black 22%, transparent),
       inset -1px -1px 0 color-mix(in oklch, white 40%, transparent);

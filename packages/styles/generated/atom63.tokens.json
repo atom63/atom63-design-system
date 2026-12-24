@@ -68,8 +68,8 @@
   ],
   "summary": {
     "sourceFiles": 63,
-    "declarations": 3554,
-    "uniqueCssVariables": 1599,
+    "declarations": 3553,
+    "uniqueCssVariables": 1598,
     "publicCssVariables": 221
   },
   "publicTier": {
@@ -1220,6 +1220,18 @@
       "lifecycle": "preview",
       "tier": "internal",
       "scope": "[data-a63-theme='aqua']"
+    },
+    {
+      "name": "a63-action-control-border-width",
+      "cssVar": "--a63-action-control-border-width",
+      "type": "dimension",
+      "value": "0px",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "source": "packages/design/tokens/themes/retro/theme.resolver.json#/sets/01-data-a63-theme-retro",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='retro']"
     },
     {
       "name": "a63-action-control-border-width",
@@ -40580,7 +40592,7 @@
       "name": "retro-bevel-drop",
       "cssVar": "--retro-bevel-drop",
       "type": "string",
-      "value": "2px 2px 0 color-mix(in oklch, black 30%, transparent)",
+      "value": "2px 2px 0 color-mix(in oklch, black 16%, transparent)",
       "sourceFile": "packages/styles/src/themes/retro.css",
       "source": "packages/design/tokens/themes/retro/theme.resolver.json#/sets/01-data-a63-theme-retro",
       "layer": "theme",
@@ -40639,30 +40651,6 @@
     {
       "name": "retro-bevel-drop-md",
       "cssVar": "--retro-bevel-drop-md",
-      "type": "string",
-      "value": "initial",
-      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
-      "source": "packages/design/tokens/theme-scope.resolver.json#/sets/theme-scope",
-      "layer": "semantic",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "scope": ":where([data-a63-theme])"
-    },
-    {
-      "name": "retro-bevel-drop-soft",
-      "cssVar": "--retro-bevel-drop-soft",
-      "type": "string",
-      "value": "2px 2px 0 color-mix(in oklch, black 16%, transparent)",
-      "sourceFile": "packages/styles/src/themes/retro.css",
-      "source": "packages/design/tokens/themes/retro/theme.resolver.json#/sets/01-data-a63-theme-retro",
-      "layer": "theme",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "scope": "[data-a63-theme='retro']"
-    },
-    {
-      "name": "retro-bevel-drop-soft",
-      "cssVar": "--retro-bevel-drop-soft",
       "type": "string",
       "value": "initial",
       "sourceFile": "packages/styles/src/tokens/theme-scope.css",

@@ -5,7 +5,7 @@
   "modeSplit": false,
   "defining": ["edge", "depth"],
   "levers": {
-    "edge": "A 2px outset bevel on surfaces, overlays and widget rims, its signature edge, and 2px control borders.",
+    "edge": "A 2px outset bevel on surfaces, overlays and widget rims, its signature edge, and 2px control borders (none on filled buttons).",
     "depth": "Hard offset shadows under controls, fields and dragged windows.",
     "paint": "Segmented controls on the panel fill with a muted selected segment, and weather on the brand colour.",
     "material": "No gloss anywhere: every fill is flat.",
