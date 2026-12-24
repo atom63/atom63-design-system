@@ -79,6 +79,8 @@
 
   flex: 1 1 auto;
   min-height: 0;
+  /* The list clips, so it reaches out as far as a theme lets its rows run. */
+  margin-inline: var(--a63-menu-item-margin-inline, 0px);
   /* Surface already insets; ScrollArea only scrolls + scrollbar gutter. */
   padding: 0;
 }
@@ -88,7 +90,8 @@
 .a63-Autocomplete-list:not(:empty) {
   display: grid;
   gap: var(--a63-menu-gap, 0.125rem);
-  padding: 0;
+  padding-block: 0;
+  padding-inline: calc(-1 * var(--a63-menu-item-margin-inline, 0px));
   scroll-padding-block: var(--a63-menu-popup-padding, 0.25rem);
 }
 
@@ -103,12 +106,13 @@
 
 .a63-Autocomplete-empty:not(:empty) {
   padding: calc(var(--a63-menu-item-padding-block, 0.375rem) * 1.5)
-    var(--a63-menu-item-padding-inline, 0.5rem);
+    calc(var(--a63-menu-item-padding-inline, 0.5rem) + var(--a63-menu-item-edge-inset, 0px));
   text-align: center;
 }
 
 .a63-Autocomplete-status {
-  padding: var(--a63-menu-item-padding-block, 0.375rem) var(--a63-menu-item-padding-inline, 0.5rem);
+  padding: var(--a63-menu-item-padding-block, 0.375rem)
+    calc(var(--a63-menu-item-padding-inline, 0.5rem) + var(--a63-menu-item-edge-inset, 0px));
 }
 .a63-Autocomplete-status:empty {
   margin: 0;

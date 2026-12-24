@@ -14,7 +14,8 @@ export const themeLevers = [
   {
     id: 'corner',
     name: 'Corners',
-    description: 'How round controls and surfaces are.',
+    description:
+      'How round controls and surfaces are, and how far a selected cell or row sits from the edge around it.',
   },
   {
     id: 'type',
@@ -36,6 +37,12 @@ export const themeLevers = [
     name: 'Edges',
     description:
       'The lines that bound controls and surfaces: border, bevel, rim, outline and divider.',
+  },
+  {
+    id: 'motion',
+    name: 'Motion',
+    description:
+      'An animation a theme gives a control, such as the pulse of a dialog’s main button.',
   },
   {
     id: 'paint',
@@ -98,8 +105,8 @@ export const themeRegistry = [
     levers: [
       {
         lever: 'material',
-        note: 'Pressable controls are gel: light at the top, pooled along the bottom, over a pale fill. Panes are flat and pinstriped; overlays keep a striped glass.',
-        tokens: 41,
+        note: 'Pressable controls are gel: light at the top, pooled along the bottom, over a pale fill. Panes, menus and dialogs are flat and pinstriped.',
+        tokens: 42,
       },
       {
         lever: 'depth',
@@ -108,28 +115,33 @@ export const themeRegistry = [
       },
       {
         lever: 'paint',
-        note: 'Its own page and panel greys per mode, grey-white gel bars with the front tab in the brand’s gel, and pale flat badges.',
-        tokens: 72,
+        note: 'Its own page and panel greys per mode, grey-white gel bars with the front tab in the brand’s gel, flat badges, solid brand menu rows and yellow tooltips.',
+        tokens: 78,
       },
       {
         lever: 'edge',
         note: 'Surfaces drop their border and keep the gel shadow alone.',
-        tokens: 18,
+        tokens: 20,
       },
       {
         lever: 'corner',
-        note: 'Pill Buttons, controls at the medium radius, nearly square panes, and segments that fill their bar edge to edge.',
-        tokens: 7,
+        note: 'Pill Buttons, medium controls, nearly square panes and menus, and segments and menu rows that run edge to edge.',
+        tokens: 12,
       },
       {
         lever: 'focus',
         note: 'A wide 4px focus halo.',
-        tokens: 1,
+        tokens: 2,
       },
       {
         lever: 'type',
         note: 'Button labels cast a soft shadow into the gel, and weather text carries a soft dark shadow to hold its contrast over the gradient.',
         tokens: 2,
+      },
+      {
+        lever: 'motion',
+        note: 'The main button of a dialog pulses three times when it opens, then rests.',
+        tokens: 1,
       },
     ],
   },

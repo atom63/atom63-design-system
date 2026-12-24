@@ -82,7 +82,7 @@
 
 .a63-Menu-item-indicator {
   position: absolute;
-  inset-inline-start: 0.5rem;
+  inset-inline-start: calc(0.5rem - var(--a63-menu-item-margin-inline, 0px));
   display: inline-flex;
   align-items: center;
   justify-content: center;

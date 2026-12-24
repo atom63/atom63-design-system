@@ -117,6 +117,13 @@
   text-wrap: balance;
 }
 
+/* The main action may beat in a theme that asks for it; it stops under the pointer. */
+@media (prefers-reduced-motion: no-preference) {
+  .a63-AlertDialog-footer .a63-Button[data-variant='primary']:not(:hover, :active, :disabled) {
+    animation: var(--a63-dialog-action-animation, none);
+  }
+}
+
 /* @recipe: the generated recipe rules go here. */
 
 /* ── Mobile: stick the sheet to the bottom edge ──────────────────────────

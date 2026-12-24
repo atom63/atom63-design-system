@@ -631,10 +631,10 @@
      "keyword": "normal"
     },
     {
-     "keyword": "soft-light"
+     "keyword": "normal"
     },
     {
-     "keyword": "soft-light"
+     "keyword": "normal"
     },
     {
      "keyword": "normal"
@@ -696,8 +696,8 @@
   "--a63-overlay-gloss": [
    "none",
    "none",
-   "linear-gradient(to bottom, oklch(1 0 none / 0.22) 0%, oklch(1 0 none / 0.04) 48%, oklch(0 0 none / 0) 72%)",
-   "linear-gradient(to bottom, oklch(1 0 none / 0.22) 0%, oklch(1 0 none / 0.04) 48%, oklch(0 0 none / 0) 72%)",
+   "none",
+   "none",
    "none",
    "none",
    "none",
@@ -708,8 +708,8 @@
   "--a63-overlay-texture-image": [
    "none",
    "none",
-   "repeating-linear-gradient(to bottom, oklch(1 0 none / 0.1) 0px, oklch(1 0 none / 0.1) 1px, oklch(0 0 none / 0) 1px, oklch(0 0 none / 0) 2px)",
-   "repeating-linear-gradient(to bottom, oklch(1 0 none / 0.1) 0px, oklch(1 0 none / 0.1) 1px, oklch(0 0 none / 0) 1px, oklch(0 0 none / 0) 2px)",
+   "repeating-linear-gradient(to bottom, oklch(0 0 none / 0.035) 0px, oklch(0 0 none / 0.035) 1px, oklch(0 0 none / 0) 1px, oklch(0 0 none / 0) 4px)",
+   "repeating-linear-gradient(to bottom, oklch(1 0 none / 0.035) 0px, oklch(1 0 none / 0.035) 1px, oklch(0 0 none / 0) 1px, oklch(0 0 none / 0) 4px)",
    "none",
    "none",
    "none",

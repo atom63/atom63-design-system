@@ -40,7 +40,10 @@
           }
         },
         "background-color": {
-          "var": "--a63-surface-overlay"
+          "var": "--a63-tooltip-background",
+          "fallback": {
+            "var": "--a63-surface-overlay"
+          }
         },
         "background-image": {
           "list": [
@@ -48,7 +51,10 @@
               "var": "--a63-overlay-gloss"
             },
             {
-              "var": "--a63-overlay-texture-image"
+              "var": "--a63-tooltip-texture-image",
+              "fallback": {
+                "var": "--a63-overlay-texture-image"
+              }
             }
           ]
         },
@@ -89,7 +95,10 @@
           ]
         },
         "color": {
-          "var": "--a63-text-primary"
+          "var": "--a63-tooltip-label",
+          "fallback": {
+            "var": "--a63-text-primary"
+          }
         },
         "font-family": {
           "var": "--a63-control-font-family"

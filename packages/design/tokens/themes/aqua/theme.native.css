@@ -7,7 +7,8 @@
 [data-a63-theme='aqua'] {
   --a63-widget-rim-backdrop: saturate(1.6) blur(20px);
   --a63-overlay-backdrop: saturate(1.6) blur(20px);
-  --a63-overlay-texture-blend: soft-light;
+  /* The default button of a Mac OS X dialog pulsed. Three slow beats, under the five seconds past which motion needs a pause control, then it rests. */
+  --a63-dialog-action-animation: a63-button-pulse var(--duration-1500) ease-in-out 3;
   --a63-weather-backdrop: none;
   /* Normal blend: its dark text-shadow lifts the muted line, and plus-lighter would drop that shadow. */
   --a63-weather-muted-blend: normal;

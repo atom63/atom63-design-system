@@ -182,6 +182,8 @@
         var(--a63-control-well-background-deep)
       )
       var(--a63-if-dark, var(--a63-surface-muted));
+    --a63-dialog-action-animation: initial;
+    --a63-dialog-action-pulse-background: initial;
     --a63-elevation-1: var(--a63-surface-shadow);
     --a63-elevation-2: var(--a63-surface-raised-shadow);
     --a63-elevation-3: var(--a63-overlay-shadow);
@@ -202,9 +204,19 @@
     );
     --a63-marker-shadow: 0 0 #0000;
     --a63-menu-focus-ring-width: initial;
+    --a63-menu-highlight-accessory-color: initial;
     --a63-menu-highlight-background: initial;
+    --a63-menu-highlight-foreground: initial;
+    --a63-menu-highlight-gloss: none;
+    --a63-menu-item-edge-inset: initial;
+    --a63-menu-item-inset: 2rem;
+    --a63-menu-item-margin-inline: initial;
     --a63-menu-popup-background: initial;
     --a63-menu-popup-gloss: initial;
+    --a63-menu-popup-radius: initial;
+    --a63-menu-selected-indicator: initial;
+    --a63-menu-separator: initial;
+    --a63-menu-separator-height: initial;
     --a63-message-incoming-foreground: initial;
     --a63-overlay-backdrop: var(--a63-panel-backdrop);
     --a63-overlay-border-style: solid;
@@ -213,6 +225,7 @@
     --a63-overlay-gloss: none;
     --a63-overlay-highlight: none;
     --a63-overlay-highlight-opacity: 1;
+    --a63-overlay-radius: initial;
     --a63-overlay-shadow:
       0 8px 24px -6px color-mix(in oklch, black 22%, transparent),
       0 2px 6px -2px color-mix(in oklch, black 12%, transparent);
@@ -518,6 +531,9 @@
     --a63-toggle-primary-gloss: initial;
     --a63-toggle-radius: var(--a63-control-radius);
     --a63-toggle-shadow: none;
+    --a63-tooltip-background: initial;
+    --a63-tooltip-label: initial;
+    --a63-tooltip-texture-image: initial;
     --a63-track-knob-radius: var(--radius-pill);
     --a63-track-rail-radius: var(--radius-pill);
     --a63-track-shadow: inset 0 1px 1px color-mix(in oklch, black 6%, transparent);
@@ -540,6 +556,7 @@
     --a63-widget-border-color: var(--a63-border-subtle);
     --a63-widget-border-style: var(--a63-overlay-border-style);
     --a63-widget-foreground: var(--a63-text-primary);
+    --a63-widget-radius: var(--a63-overlay-radius, var(--radius-xl));
     --a63-widget-rim-backdrop: none;
     --a63-widget-rim-border-color: transparent;
     --a63-widget-rim-color: var(--a63-border-subtle);

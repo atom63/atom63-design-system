@@ -81,13 +81,14 @@
 .a63-Tooltip-popup {
   border: var(--a63-overlay-border-width) var(--a63-overlay-border-style) var(--a63-border-subtle);
   border-radius: var(--a63-overlay-radius, var(--radius-md));
-  background-color: var(--a63-surface-overlay);
-  background-image: var(--a63-overlay-gloss), var(--a63-overlay-texture-image);
+  background-color: var(--a63-tooltip-background, var(--a63-surface-overlay));
+  background-image:
+    var(--a63-overlay-gloss), var(--a63-tooltip-texture-image, var(--a63-overlay-texture-image));
   background-clip: padding-box, padding-box;
   background-blend-mode: normal, var(--a63-overlay-texture-blend);
   backdrop-filter: var(--a63-overlay-backdrop);
   box-shadow: var(--a63-overlay-inner-shadow, none), var(--a63-overlay-shadow);
-  color: var(--a63-text-primary);
+  color: var(--a63-tooltip-label, var(--a63-text-primary));
   font-family: var(--a63-control-font-family);
   font-size: var(--a63-control-font-size-sm);
   line-height: 1.35;

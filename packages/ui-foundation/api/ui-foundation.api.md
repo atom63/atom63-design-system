@@ -8663,7 +8663,7 @@ export const themeLevers: readonly [{
 }, {
     readonly id: "corner";
     readonly name: "Corners";
-    readonly description: "How round controls and surfaces are.";
+    readonly description: "How round controls and surfaces are, and how far a selected cell or row sits from the edge around it.";
 }, {
     readonly id: "type";
     readonly name: "Type";
@@ -8680,6 +8680,10 @@ export const themeLevers: readonly [{
     readonly id: "edge";
     readonly name: "Edges";
     readonly description: "The lines that bound controls and surfaces: border, bevel, rim, outline and divider.";
+}, {
+    readonly id: "motion";
+    readonly name: "Motion";
+    readonly description: "An animation a theme gives a control, such as the pulse of a dialog’s main button.";
 }, {
     readonly id: "paint";
     readonly name: "Paint";
@@ -8724,32 +8728,36 @@ export const themeRegistry: readonly [{
     readonly defining: readonly ["material", "depth"];
     readonly levers: readonly [{
         readonly lever: "material";
-        readonly note: "Pressable controls are gel: light at the top, pooled along the bottom, over a pale fill. Panes are flat and pinstriped; overlays keep a striped glass.";
-        readonly tokens: 41;
+        readonly note: "Pressable controls are gel: light at the top, pooled along the bottom, over a pale fill. Panes, menus and dialogs are flat and pinstriped.";
+        readonly tokens: 42;
     }, {
         readonly lever: "depth";
         readonly note: "A gel edge in each control’s own colour over a short soft drop; a pane has a hairline and the same drop, and overlays keep the deep one.";
         readonly tokens: 34;
     }, {
         readonly lever: "paint";
-        readonly note: "Its own page and panel greys per mode, grey-white gel bars with the front tab in the brand’s gel, and pale flat badges.";
-        readonly tokens: 72;
+        readonly note: "Its own page and panel greys per mode, grey-white gel bars with the front tab in the brand’s gel, flat badges, solid brand menu rows and yellow tooltips.";
+        readonly tokens: 78;
     }, {
         readonly lever: "edge";
         readonly note: "Surfaces drop their border and keep the gel shadow alone.";
-        readonly tokens: 18;
+        readonly tokens: 20;
     }, {
         readonly lever: "corner";
-        readonly note: "Pill Buttons, controls at the medium radius, nearly square panes, and segments that fill their bar edge to edge.";
-        readonly tokens: 7;
+        readonly note: "Pill Buttons, medium controls, nearly square panes and menus, and segments and menu rows that run edge to edge.";
+        readonly tokens: 12;
     }, {
         readonly lever: "focus";
         readonly note: "A wide 4px focus halo.";
-        readonly tokens: 1;
+        readonly tokens: 2;
     }, {
         readonly lever: "type";
         readonly note: "Button labels cast a soft shadow into the gel, and weather text carries a soft dark shadow to hold its contrast over the gradient.";
         readonly tokens: 2;
+    }, {
+        readonly lever: "motion";
+        readonly note: "The main button of a dialog pulses three times when it opens, then rests.";
+        readonly tokens: 1;
     }];
 }, {
     readonly id: "retro";

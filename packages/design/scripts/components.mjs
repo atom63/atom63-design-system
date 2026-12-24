@@ -211,6 +211,8 @@ export function componentProblems(
         for (const strong of loser.states)
           for (const weak of winner.states) {
             if (strong === weak || strength(strong) <= strength(weak)) continue
+            // The winning rule holds in the stronger state too, so it wins there by its own condition.
+            if (winner.states.includes(strong)) continue
             // The winning rule steps aside where it excludes the stronger state, or a state it implies.
             const excluded = asList(winner.rule.when.except?.state)
             if (excluded.some(state => implied(strong).has(state))) continue

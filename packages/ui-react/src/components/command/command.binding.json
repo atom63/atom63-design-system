@@ -21,7 +21,7 @@
     "group-label": { "at": ".a63-Command-group-label" },
     "item": { "at": ".a63-Command-item" },
     "separator": { "at": ".a63-Command-separator" },
-    "shortcut": { "at": ".a63-Command-shortcut" },
+    "shortcut": { "in": "item", "selector": " .a63-Command-shortcut" },
     "footer": { "at": ".a63-Command-footer" }
   },
   "axes": {},

@@ -5,12 +5,13 @@
   "modeSplit": true,
   "defining": ["material", "depth"],
   "levers": {
-    "material": "Pressable controls are gel: light at the top, pooled along the bottom, over a pale fill. Panes are flat and pinstriped; overlays keep a striped glass.",
+    "material": "Pressable controls are gel: light at the top, pooled along the bottom, over a pale fill. Panes, menus and dialogs are flat and pinstriped.",
     "depth": "A gel edge in each control’s own colour over a short soft drop; a pane has a hairline and the same drop, and overlays keep the deep one.",
-    "paint": "Its own page and panel greys per mode, grey-white gel bars with the front tab in the brand’s gel, and pale flat badges.",
+    "paint": "Its own page and panel greys per mode, grey-white gel bars with the front tab in the brand’s gel, flat badges, solid brand menu rows and yellow tooltips.",
     "edge": "Surfaces drop their border and keep the gel shadow alone.",
-    "corner": "Pill Buttons, controls at the medium radius, nearly square panes, and segments that fill their bar edge to edge.",
+    "corner": "Pill Buttons, medium controls, nearly square panes and menus, and segments and menu rows that run edge to edge.",
     "focus": "A wide 4px focus halo.",
-    "type": "Button labels cast a soft shadow into the gel, and weather text carries a soft dark shadow to hold its contrast over the gradient."
+    "type": "Button labels cast a soft shadow into the gel, and weather text carries a soft dark shadow to hold its contrast over the gradient.",
+    "motion": "The main button of a dialog pulses three times when it opens, then rests."
   }
 }

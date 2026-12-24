@@ -151,7 +151,10 @@
   gap: var(--a63-menu-gap, 0.125rem);
   min-width: 0;
   min-height: 0;
-  padding: 0;
+  /* The list clips, so it reaches out as far as a theme lets its rows run. */
+  margin-inline: var(--a63-menu-item-margin-inline, 0px);
+  padding-block: 0;
+  padding-inline: calc(-1 * var(--a63-menu-item-margin-inline, 0px));
   overflow-x: hidden;
   overflow-y: auto;
 }
@@ -268,7 +271,9 @@
     var(--a63-row-min-size, var(--a63-control-min-size))
   );
   gap: var(--a63-menu-item-gap, var(--a63-space-2));
-  padding-inline-end: var(--a63-menu-item-padding-inline, var(--a63-space-1_5));
+  padding-inline-end: calc(
+    var(--a63-menu-item-padding-inline, var(--a63-space-1_5)) + var(--a63-menu-item-edge-inset, 0px)
+  );
 }
 
 /* An option’s check: 14px, in the menu’s selected-indicator colour (the primary action by default). */

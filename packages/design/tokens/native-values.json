@@ -1,6 +1,7 @@
 {
   "$description": "CSS-native token values: values with no DTCG type, declared by hand in *.native.css files. Each entry says why it cannot be a DTCG token. build-css-from-dtcg.mjs --check fails on an unlisted declaration or a stale entry. See docs/design-system/token-single-source.md.",
   "values": {
+    "--a63-dialog-action-animation": "An animation shorthand (default none, unset): keyframes, duration, easing and a count; DTCG has no animation type.",
     "--a63-font-choice": "CSS-wide initial where the font axis follows the theme, so a family chosen on a scope above no longer wins over the theme's control face; DTCG has no keyword type.",
     "--a63-glass-backdrop": "The backdrop-filter of a translucent control over content or media (a blur on the blur scale and a saturation lift); DTCG has no filter type.",
     "--a63-menu-item-radius": "CSS-wide initial on a radius scope other than 'none', so a menu item drops the square corner a 'none' scope above it set and falls back to its concentric radius; DTCG has no keyword type.",

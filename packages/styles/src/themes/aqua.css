@@ -52,24 +52,20 @@
       inset 0 -1px 0 color-mix(in oklch, white 60%, transparent);
     /* A Mac OS X text field is nearly square; the pills are the round things. */
     --a63-field-radius: var(--radius-xs);
+    /* A hairline, and the deep soft drop that lifted menus and sheets. */
     --a63-overlay-shadow:
-      inset 0 1px 0 color-mix(in oklch, white 60%, transparent), var(--aqua-overlay-drop);
+      0 0 0 1px color-mix(in oklch, black 16%, transparent),
+      0 8px 18px -2px color-mix(in oklch, black 42%, transparent);
     --a63-overlay-highlight-opacity: 0.75;
     --a63-overlay-highlight: color-mix(in oklch, white 60%, transparent);
-    --a63-overlay-gloss: linear-gradient(
-      to bottom,
-      color-mix(in oklch, white 22%, transparent) 0%,
-      color-mix(in oklch, white 4%, transparent) 48%,
-      transparent 72%
-    );
-    /* Aqua pinstripe: faint horizontal hairlines, the Aqua signature. Chrome and floating surfaces only (overlay contract): window chrome, widgets, menus, popovers, dialogs. Static content surfaces stay clean. */
-    --a63-overlay-texture-image: repeating-linear-gradient(
-      to bottom,
-      color-mix(in oklch, white 10%, transparent) 0px,
-      color-mix(in oklch, white 10%, transparent) 1px,
-      transparent 1px,
-      transparent 2px
-    );
+    /* An early Mac OS X menu or sheet is flat paper with stripes, not glass. */
+    --a63-overlay-gloss: none;
+    /* The pinstripe of the panes, on everything that floats too. */
+    --a63-overlay-texture-image: var(--a63-surface-texture-image);
+    /* The hairline in the shadow draws the edge. */
+    --a63-overlay-border-width: 0px;
+    /* A sheet is nearly square. */
+    --a63-overlay-radius: var(--radius-sm);
     --a63-widget-shadow: var(--aqua-overlay-drop);
     /* Gel rim: bright specular top fading to clear, the inset that used to live in --a63-overlay-shadow, now able to gradate across the whole frame. */
     --a63-widget-rim-image: linear-gradient(
@@ -94,14 +90,35 @@
     --a63-surface-border-width: 0px;
     /* Panes are nearly square; the pills are the round things. */
     --a63-surface-radius: var(--radius-md);
-    /* Menus need a quieter, more even backplate than larger Aqua overlays so
-          dense rows remain legible from top to bottom. */
-    --a63-menu-popup-background: color-mix(in oklab, var(--a63-surface-overlay) 92%, white);
-    --a63-menu-popup-gloss: linear-gradient(
+    /* A little of the page shows through, as it did in 10.0. */
+    --a63-menu-popup-background: color-mix(in oklab, var(--a63-surface-overlay) 92%, transparent);
+    --a63-menu-popup-gloss: none;
+    /* A menu is squarer still. */
+    --a63-menu-popup-radius: var(--radius-xs);
+    /* The highlight runs edge to edge. */
+    --a63-menu-item-margin-inline: -0.25rem;
+    /* So the label keeps its distance from the edge the highlight now reaches. */
+    --a63-menu-item-edge-inset: 0.5rem;
+    --a63-menu-item-inset: 2.25rem;
+    /* The solid blue row with white text. */
+    --a63-menu-highlight-background: var(--a63-action-primary);
+    --a63-menu-highlight-foreground: var(--a63-action-primary-foreground);
+    --a63-menu-highlight-accessory-color: var(--a63-action-primary-foreground);
+    /* The pinstripe shows through the blue. */
+    --a63-menu-highlight-gloss: repeating-linear-gradient(
       to bottom,
-      color-mix(in oklch, white 10%, transparent),
-      transparent 64%
+      color-mix(in oklch, white 12%, transparent) 0px,
+      color-mix(in oklch, white 12%, transparent) 1px,
+      transparent 1px,
+      transparent 4px
     );
+    /* Early Mac OS X parted groups with a gap, not a line. */
+    --a63-menu-separator: transparent;
+    --a63-menu-separator-height: 0.5rem;
+    /* The solid row is mark enough for the keyboard too. */
+    --a63-menu-focus-ring-width: 0px;
+    /* A plain check, as Mac OS X drew it. */
+    --a63-menu-selected-indicator: var(--a63-text-primary);
     --a63-track-shadow:
       inset 0 2px 3px color-mix(in oklch, black 14%, transparent),
       inset 0 -1px 0 color-mix(in oklch, white 45%, transparent);
@@ -356,6 +373,16 @@
     );
     /* The trough shades along both of its edges. */
     --a63-scrollbar-track-shadow: inset 0 0 3px color-mix(in oklch, black 38%, transparent);
+    /* The pale yellow help tag, in both modes. */
+    --a63-tooltip-background: oklch(0.973 0.071 103.193) /* --color-yellow-100 */;
+    --a63-tooltip-label: var(--surface-light-12);
+    --a63-tooltip-texture-image: none;
+    /* The deeper end of the default button’s pulse. */
+    --a63-dialog-action-pulse-background: color-mix(
+      in oklab,
+      var(--a63-action-primary-background) 50%,
+      var(--a63-brand-500)
+    );
   }
 
   /* source: packages/design/tokens/themes/aqua/theme.resolver.json#/sets/02-data-a63-theme-aqua-is-root-light-data-a63-mode- */
@@ -398,8 +425,6 @@
         color-mix(in oklch, var(--a63-action-primary) 78%, white 10%),
         color-mix(in oklch, var(--a63-action-primary) 70%, var(--color-brand-blue-900) 30%)
       );
-    /* The menu recipe's fallback, so the highlight is a mode pair that follows a nested mode scope. */
-    --a63-menu-highlight-background: var(--a63-surface-control-hover);
     /* The plain button is grey-white gel, not a dark solid. */
     --a63-action-control-background: var(--surface-light-7);
     --a63-action-control-hover-background: color-mix(in oklab, var(--surface-light-7) 94%, black);
@@ -516,9 +541,6 @@
       transparent 1px,
       transparent 4px
     );
-    /* Lift neutral menu rows above the striped gray backplate without turning the
-          hover state into the stronger primary-selection treatment. */
-    --a63-menu-highlight-background: color-mix(in oklch, white 12%, transparent);
     --a63-weather-border-color: color-mix(in oklch, white 14%, transparent);
     --a63-weather-background-image:
       radial-gradient(
@@ -788,23 +810,25 @@
       inset 0 1px 0 color-mix(in oklch, white 52%, transparent),
       inset 0 -1px 1px color-mix(in oklch, black 7%, transparent),
       0 1px 2px color-mix(in oklch, black 14%, transparent);
+    --a63-dialog-action-pulse-background: color-mix(
+      in oklab,
+      var(--a63-action-primary-background) 50%,
+      var(--a63-brand-500)
+    );
     --a63-field-shadow:
       inset 0 2px 3px color-mix(in oklch, black 16%, transparent),
       inset 0 1px 0 color-mix(in oklch, black 10%, transparent),
       inset 0 -1px 0 color-mix(in oklch, white 60%, transparent);
-    --a63-menu-highlight-background: var(--a63-if-light, var(--a63-surface-control-hover))
-      var(--a63-if-dark, color-mix(in oklch, white 12%, transparent));
-    --a63-menu-popup-background: color-mix(in oklab, var(--a63-surface-overlay) 92%, white);
+    --a63-menu-highlight-accessory-color: var(--a63-action-primary-foreground);
+    --a63-menu-highlight-background: var(--a63-action-primary);
+    --a63-menu-highlight-foreground: var(--a63-action-primary-foreground);
+    --a63-menu-popup-background: color-mix(in oklab, var(--a63-surface-overlay) 92%, transparent);
+    --a63-menu-selected-indicator: var(--a63-text-primary);
     --a63-overlay-backdrop: saturate(1.6) blur(20px);
     --a63-overlay-shadow:
-      inset 0 1px 0 color-mix(in oklch, white 60%, transparent), var(--aqua-overlay-drop);
-    --a63-overlay-texture-image: repeating-linear-gradient(
-      to bottom,
-      color-mix(in oklch, white 10%, transparent) 0px,
-      color-mix(in oklch, white 10%, transparent) 1px,
-      transparent 1px,
-      transparent 2px
-    );
+      0 0 0 1px color-mix(in oklch, black 16%, transparent),
+      0 8px 18px -2px color-mix(in oklch, black 42%, transparent);
+    --a63-overlay-texture-image: var(--a63-surface-texture-image);
     --a63-progress-band-gloss: var(
         --a63-if-light,
         linear-gradient(
@@ -1062,6 +1086,7 @@
     --a63-toggle-on-gloss: var(--a63-if-light, var(--a63-action-control-group-gloss))
       var(--a63-if-dark, var(--a63-segment-primary-gloss));
     --a63-toggle-shadow: var(--a63-segment-selected-shadow);
+    --a63-tooltip-label: var(--surface-light-12);
     --a63-track-shadow:
       inset 0 2px 3px color-mix(in oklch, black 14%, transparent),
       inset 0 -1px 0 color-mix(in oklch, white 45%, transparent);
@@ -1149,5 +1174,9 @@
     --a63-field-radius: var(--radius-xs);
     /* Again on a nested radius scope, so it follows the radius chosen there. */
     --a63-select-radius: var(--a63-control-radius);
+    /* Again on a nested radius scope, so it follows the radius chosen there. */
+    --a63-overlay-radius: var(--radius-sm);
+    /* Again on a nested radius scope, so it follows the radius chosen there. */
+    --a63-menu-popup-radius: var(--radius-xs);
   }
 }

@@ -10,8 +10,8 @@
     {
       "id": "corner",
       "name": "Corners",
-      "description": "How round controls and surfaces are.",
-      "match": ["-radius$", "segment-inset$"]
+      "description": "How round controls and surfaces are, and how far a selected cell or row sits from the edge around it.",
+      "match": ["-radius$", "segment-inset$", "menu-item-(margin-inline|edge-inset|inset)$"]
     },
     {
       "id": "type",
@@ -35,7 +35,13 @@
       "id": "edge",
       "name": "Edges",
       "description": "The lines that bound controls and surfaces: border, bevel, rim, outline and divider.",
-      "match": ["border", "rim-", "outline", "divider"]
+      "match": ["border", "rim-", "outline", "divider", "menu-separator"]
+    },
+    {
+      "id": "motion",
+      "name": "Motion",
+      "description": "An animation a theme gives a control, such as the pulse of a dialog’s main button.",
+      "match": ["-animation$"]
     },
     {
       "id": "paint",
@@ -44,10 +50,11 @@
       "match": [
         "background",
         "foreground",
+        "selected-indicator",
         "-color$",
         "-opacity$",
         "muted-blend$",
-        "^--a63-(surface|text|toggle|selection|action|badge|segment|tabs|choice|select|slider|progress|scrollbar)-"
+        "^--a63-(surface|text|toggle|selection|action|badge|segment|tabs|choice|select|slider|progress|scrollbar|tooltip|dialog)-"
       ]
     }
   ]
