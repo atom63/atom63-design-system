@@ -396,18 +396,18 @@ const CAUSES: Cause[] = [
     worst: '4.47 at aqua/light brand=rose surface=- tint=99%',
     pairs: {
       '--a63-text-danger on --a63-surface-muted < 4.5:1': {
-        contexts: 99,
-        fingerprint: 'f815be4f',
+        contexts: 94,
+        fingerprint: '92b9234f',
         worst: 4.47,
       },
       '--a63-text-danger on --a63-surface-recessed < 4.5:1': {
-        contexts: 99,
-        fingerprint: 'f815be4f',
+        contexts: 94,
+        fingerprint: '92b9234f',
         worst: 4.47,
       },
       '--a63-text-danger on --a63-surface-sidebar < 4.5:1': {
-        contexts: 99,
-        fingerprint: 'f815be4f',
+        contexts: 94,
+        fingerprint: '92b9234f',
         worst: 4.47,
       },
     },
@@ -417,18 +417,18 @@ const CAUSES: Cause[] = [
     worst: '4.26 at modern/light brand=auto(h120 s0.9) surface=- tint=100%',
     pairs: {
       '--a63-text-accent on --a63-surface-muted < 4.5:1': {
-        contexts: 950,
-        fingerprint: '47f07985',
+        contexts: 946,
+        fingerprint: 'bfb23ad5',
         worst: 4.26,
       },
       '--a63-text-accent on --a63-surface-recessed < 4.5:1': {
-        contexts: 950,
-        fingerprint: '47f07985',
+        contexts: 946,
+        fingerprint: 'bfb23ad5',
         worst: 4.26,
       },
       '--a63-text-accent on --a63-surface-sidebar < 4.5:1': {
-        contexts: 950,
-        fingerprint: '47f07985',
+        contexts: 946,
+        fingerprint: 'bfb23ad5',
         worst: 4.26,
       },
     },
@@ -447,25 +447,25 @@ const CAUSES: Cause[] = [
   },
   {
     cause: 'the accent selection: its foreground on its wash, with a wallpaper ramp or the plate',
-    worst: '4.08 at aqua/light brand=auto(h120 s0.9) surface=sage tint=0%',
+    worst: '4.10 at modern/light brand=auto(h120 s0.9) surface=- tint=100%',
     pairs: {
       '--a63-selected-accent-foreground on --a63-selected-accent-background over --a63-surface-page < 4.5:1':
-        { contexts: 2916, fingerprint: 'e333a665', worst: 4.08 },
+        { contexts: 2813, fingerprint: '7ba19f0d', worst: 4.1 },
       '--a63-selected-accent-foreground on --a63-selected-accent-background over --a63-surface-panel < 4.5:1':
         { contexts: 1428, fingerprint: '352339ff', worst: 4.24 },
       'var(--a63-selected-accent-foreground) on var(--a63-selected-accent-background) over --a63-surface-page < 4.5:1':
-        { contexts: 2916, fingerprint: 'e333a665', worst: 4.08 },
+        { contexts: 2813, fingerprint: '7ba19f0d', worst: 4.1 },
       'var(--a63-selected-accent-foreground) on var(--a63-selected-accent-background) over --a63-surface-panel < 4.5:1':
         { contexts: 1428, fingerprint: '352339ff', worst: 4.24 },
     },
   },
   {
     cause: '--a63-text-tertiary on the muted fill, one of the surfaces its doc promises',
-    worst: '4.49 at modern/light brand=violet surface=mauve tint=2%',
+    worst: '4.49 at retro/light brand=violet surface=mauve tint=2%',
     pairs: {
       '--a63-text-tertiary on --a63-surface-muted < 4.5:1': {
-        contexts: 6,
-        fingerprint: 'e749f9c3',
+        contexts: 3,
+        fingerprint: 'f27e64eb',
         worst: 4.49,
       },
     },

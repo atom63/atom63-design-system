@@ -538,7 +538,7 @@ function WayfindingSpecimen() {
 function MenuSpecimen() {
   return (
     <OverlayStage height={244}>
-      <DropdownMenu defaultOpen modal={false}>
+      <DropdownMenu modal={false} open>
         <DropdownMenuTrigger render={<Button variant="outline">Options</Button>} />
         <DropdownMenuContent align="start" collisionAvoidance={{ side: 'none' }}>
           <DropdownMenuLabel>Project</DropdownMenuLabel>
@@ -560,7 +560,7 @@ function MenuSpecimen() {
 function DialogSpecimen() {
   return (
     <OverlayStage height={300}>
-      <Dialog defaultOpen modal={false}>
+      <Dialog modal={false} open>
         <DialogPopup initialFocus={false} mobilePlacement="center">
           <DialogHeader>
             <DialogTitle>Rename project</DialogTitle>
@@ -579,7 +579,7 @@ function DialogSpecimen() {
 function AlertDialogSpecimen() {
   return (
     <OverlayStage height={300}>
-      <Dialog defaultOpen modal={false}>
+      <Dialog modal={false} open>
         <AlertDialogPopup initialFocus={false} variant="error">
           <AlertDialogHeader>
             <AlertDialogTitle>Delete this project?</AlertDialogTitle>
@@ -598,7 +598,7 @@ function AlertDialogSpecimen() {
 function PopoverSpecimen() {
   return (
     <OverlayStage height={160}>
-      <Popover defaultOpen modal={false}>
+      <Popover modal={false} open>
         <PopoverTrigger render={<Button variant="outline">Share</Button>} />
         <PopoverContent
           align="start"

@@ -94,7 +94,10 @@
     --a63-surface-backdrop: saturate(1.4) blur(var(--blur-lg));
     --a63-surface-highlight: color-mix(in oklch, white 55%, transparent);
     --a63-surface-highlight-opacity: 0.75;
-    --a63-surface-raised-shadow: var(--a63-surface-shadow);
+    /* The same hairline with a longer drop, so an elevated card lifts off a resting one. */
+    --a63-surface-raised-shadow:
+      0 0 0 1px color-mix(in oklch, black 14%, transparent),
+      0 4px 10px -2px color-mix(in oklch, black 26%, transparent);
     /* A Mac OS X pane is flat: the gel belongs to its controls. */
     --a63-surface-gloss: none;
     /* Aqua surfaces draw their edge with the gel drop shadow alone (one-boundary): no border. */
@@ -425,6 +428,8 @@
     --a63-font-face:
       'Lucida Grande', 'Go', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
       'Segoe UI Emoji';
+    /* A panel in a tray is a pane of its own, so it takes the hairline of one. */
+    --a63-frame-panel-shadow: inset 0 0 0 1px color-mix(in oklch, black 14%, transparent);
   }
 
   /* source: packages/design/tokens/themes/aqua/theme.resolver.json#/sets/02-data-a63-theme-aqua-is-root-light-data-a63-mode- */
@@ -432,7 +437,7 @@
     /* Aqua's cool page. The tint goes to brand 50, a step lighter than the default page's brand 100: this page starts darker, and a deeper tint would take subtle badges and ghost hovers below their contrast floors. */
     --a63-surface-page: color-mix(
       in oklab,
-      color-mix(in oklab, var(--surface-light-2) 95%, var(--color-brand-blue-500))
+      color-mix(in oklab, var(--surface-light-2) 97%, var(--color-brand-blue-500))
         calc(100% - var(--a63-surface-tint)),
       var(--a63-brand-50) var(--a63-surface-tint)
     );
@@ -449,6 +454,13 @@
       color-mix(in oklch, black 3.5%, transparent) 1px,
       transparent 1px,
       transparent 4px
+    );
+    /* A cool grey that keeps the page's blue, as light as the text on it needs. */
+    --a63-surface-muted: color-mix(
+      in oklab,
+      color-mix(in oklab, var(--surface-light-2) 93%, var(--color-brand-blue-500))
+        calc(100% - var(--a63-surface-tint)),
+      var(--a63-brand-200) var(--a63-surface-tint)
     );
     --a63-weather-border-color: color-mix(in oklch, var(--a63-action-primary) 32%, transparent);
     --a63-weather-background-image:
@@ -558,6 +570,13 @@
         color-mix(in oklch, white 92%, transparent) 1.4142rem
       );
     --a63-scrollbar-track-background: var(--surface-light-2);
+    /* A cool hairline, dark enough to see on Aqua's page, which starts darker than the default one. */
+    --a63-border-subtle: color-mix(
+      in oklab,
+      color-mix(in oklab, var(--surface-light-6) 94%, var(--color-brand-blue-500))
+        calc(100% - var(--a63-surface-tint)),
+      var(--a63-brand-300) var(--a63-surface-tint)
+    );
   }
 
   /* source: packages/design/tokens/themes/aqua/theme.resolver.json#/sets/03-data-a63-theme-aqua-is-dark-data-a63-mode-dark */
@@ -582,6 +601,28 @@
       color-mix(in oklch, white 3.5%, transparent) 1px,
       transparent 1px,
       transparent 4px
+    );
+    /* The cool grey of the page, a step above the panel. */
+    --a63-surface-muted: color-mix(
+      in oklab,
+      color-mix(in oklab, var(--surface-dark-2) 90%, var(--color-brand-blue-500))
+        calc(100% - var(--a63-surface-tint)),
+      var(--a63-brand-800) var(--a63-surface-tint)
+    );
+    /* The hairline is light in dark mode: a black one is lost on a dark page. */
+    --a63-surface-shadow:
+      0 0 0 1px color-mix(in oklch, white 14%, transparent),
+      0 2px 5px color-mix(in oklch, black 50%, transparent);
+    /* The light hairline with a longer drop. */
+    --a63-surface-raised-shadow:
+      0 0 0 1px color-mix(in oklch, white 14%, transparent),
+      0 4px 10px -2px color-mix(in oklch, black 80%, transparent);
+    /* Menus and sheets take the page's cool grey, so a dialog and its footer band agree. */
+    --a63-surface-overlay: color-mix(
+      in oklab,
+      color-mix(in oklab, var(--surface-dark-3) 92%, var(--color-brand-blue-500))
+        calc(calc(100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
+      var(--a63-brand-800) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
     );
     --a63-weather-border-color: color-mix(in oklch, white 14%, transparent);
     --a63-weather-background-image:
@@ -640,6 +681,12 @@
       transparent 48%,
       color-mix(in oklch, white 18%, transparent) 100%
     );
+    /* A light hairline traces the gel in dark mode, where its own dark edge would melt into the page and leave a black ring. */
+    --a63-action-control-shadow:
+      0 0 0 1px color-mix(in oklch, white 16%, transparent),
+      0 2px 3px color-mix(in oklch, black 40%, transparent);
+    /* A lighter gel edge in dark mode, where the hairline draws the outline. */
+    --a63-action-control-shadow-tint: 70%;
     --a63-badge-background: var(--surface-dark-6);
     --a63-badge-label: var(--surface-dark-12);
     --a63-badge-primary-background: color-mix(
@@ -694,6 +741,43 @@
         color-mix(in oklch, black 55%, transparent) 1.4142rem
       );
     --a63-scrollbar-track-background: var(--surface-dark-5);
+    /* A cool hairline over the dark page. */
+    --a63-border-subtle: color-mix(
+      in oklab,
+      color-mix(in oklab, var(--surface-dark-6) 94%, var(--color-brand-blue-500))
+        calc(100% - var(--a63-surface-tint)),
+      var(--a63-brand-600) var(--a63-surface-tint)
+    );
+    /* The light hairline again, over the deep drop of menus and sheets. */
+    --a63-overlay-shadow:
+      0 0 0 1px color-mix(in oklch, white 18%, transparent),
+      0 8px 18px -2px color-mix(in oklch, black 70%, transparent);
+    /* The top light is dim in dark mode; the light mode one draws a bright arc. */
+    --a63-control-shadow:
+      inset 0 1px 0 color-mix(in oklch, white 18%, transparent),
+      inset 0 -1px 1px color-mix(in oklch, black 20%, transparent),
+      0 1px 2px color-mix(in oklch, black 40%, transparent);
+    /* A faint top light, for controls with no gel. */
+    --a63-control-shadow-flat:
+      inset 0 1px 0 color-mix(in oklch, white 10%, transparent),
+      0 1px 2px color-mix(in oklch, black 40%, transparent);
+    /* Pressed in, with no bright line along the bottom. */
+    --a63-control-shadow-active: inset 0 1px 2px color-mix(in oklch, black 40%, transparent);
+    /* A faint top light on a small plate, such as a key cap. */
+    --a63-marker-shadow:
+      inset 0 1px 0 color-mix(in oklch, white 12%, transparent),
+      0 1px 2px -1px color-mix(in oklch, black 40%, transparent);
+    /* The well is shaded along its top, with a faint light along the bottom. */
+    --a63-field-shadow:
+      inset 0 2px 3px color-mix(in oklch, black 40%, transparent),
+      inset 0 1px 0 color-mix(in oklch, black 30%, transparent),
+      inset 0 -1px 0 color-mix(in oklch, white 10%, transparent);
+    /* The groove, with a faint light along the bottom. */
+    --a63-track-shadow:
+      inset 0 2px 3px color-mix(in oklch, black 36%, transparent),
+      inset 0 -1px 0 color-mix(in oklch, white 10%, transparent);
+    /* The hairline is light in dark mode. */
+    --a63-frame-panel-shadow: inset 0 0 0 1px color-mix(in oklch, white 14%, transparent);
   }
 
   /* source: packages/design/tokens/themes/aqua/theme.resolver.json#/$extensions/io.atom63.css/rescope */
@@ -789,6 +873,17 @@
       var(--a63-if-dark, var(--surface-dark-8));
     --a63-action-control-label: var(--a63-if-light, var(--surface-light-12))
       var(--a63-if-dark, var(--surface-dark-12));
+    --a63-action-control-shadow: var(
+        --a63-if-light,
+        0 1px 1px color-mix(in oklch, black 28%, transparent),
+        0 2px 3px color-mix(in oklch, black 20%, transparent)
+      )
+      var(
+        --a63-if-dark,
+        0 0 0 1px color-mix(in oklch, white 16%, transparent),
+        0 2px 3px color-mix(in oklch, black 40%, transparent)
+      );
+    --a63-action-control-shadow-tint: var(--a63-if-light, 100%) var(--a63-if-dark, 70%);
     --a63-action-destructive-background: color-mix(
       in oklab,
       var(--color-danger-400) 76%,
@@ -832,6 +927,24 @@
       var(--a63-if-dark, color-mix(in oklab, var(--a63-brand-500) 34%, var(--surface-dark-3)));
     --a63-badge-primary-label: var(--a63-if-light, var(--a63-brand-900))
       var(--a63-if-dark, var(--a63-brand-100));
+    --a63-border-subtle: var(
+        --a63-if-light,
+        color-mix(
+          in oklab,
+          color-mix(in oklab, var(--surface-light-6) 94%, var(--color-brand-blue-500))
+            calc(100% - var(--a63-surface-tint)),
+          var(--a63-brand-300) var(--a63-surface-tint)
+        )
+      )
+      var(
+        --a63-if-dark,
+        color-mix(
+          in oklab,
+          color-mix(in oklab, var(--surface-dark-6) 94%, var(--color-brand-blue-500))
+            calc(100% - var(--a63-surface-tint)),
+          var(--a63-brand-600) var(--a63-surface-tint)
+        )
+      );
     --a63-choice-box-shadow:
       inset 0 1px 2px color-mix(in oklch, black 14%, transparent),
       inset 0 -1px 0 color-mix(in oklch, white 50%, transparent);
@@ -849,27 +962,68 @@
     --a63-choice-on-shadow:
       inset 0 0 0 1px var(--a63-tabs-attached-selected-border),
       inset 0 2px 2px color-mix(in oklab, var(--a63-brand-700) 60%, transparent);
-    --a63-control-shadow:
-      inset 0 1px 0 color-mix(in oklch, white 85%, transparent),
-      inset 0 -1px 1px color-mix(in oklch, black 10%, transparent),
-      0 1px 2px color-mix(in oklch, black 18%, transparent);
-    --a63-control-shadow-active:
-      inset 0 1px 1px color-mix(in oklch, black 14%, transparent),
-      inset 0 -1px 0 color-mix(in oklch, white 40%, transparent),
-      0 0 0 color-mix(in oklch, black 0%, transparent);
-    --a63-control-shadow-flat:
-      inset 0 1px 0 color-mix(in oklch, white 52%, transparent),
-      inset 0 -1px 1px color-mix(in oklch, black 7%, transparent),
-      0 1px 2px color-mix(in oklch, black 14%, transparent);
+    --a63-control-shadow: var(
+        --a63-if-light,
+        inset 0 1px 0 color-mix(in oklch, white 85%, transparent),
+        inset 0 -1px 1px color-mix(in oklch, black 10%, transparent),
+        0 1px 2px color-mix(in oklch, black 18%, transparent)
+      )
+      var(
+        --a63-if-dark,
+        inset 0 1px 0 color-mix(in oklch, white 18%, transparent),
+        inset 0 -1px 1px color-mix(in oklch, black 20%, transparent),
+        0 1px 2px color-mix(in oklch, black 40%, transparent)
+      );
+    --a63-control-shadow-active: var(
+        --a63-if-light,
+        inset 0 1px 1px color-mix(in oklch, black 14%, transparent),
+        inset 0 -1px 0 color-mix(in oklch, white 40%, transparent),
+        0 0 0 color-mix(in oklch, black 0%, transparent)
+      )
+      var(--a63-if-dark, inset 0 1px 2px color-mix(in oklch, black 40%, transparent));
+    --a63-control-shadow-flat: var(
+        --a63-if-light,
+        inset 0 1px 0 color-mix(in oklch, white 52%, transparent),
+        inset 0 -1px 1px color-mix(in oklch, black 7%, transparent),
+        0 1px 2px color-mix(in oklch, black 14%, transparent)
+      )
+      var(
+        --a63-if-dark,
+        inset 0 1px 0 color-mix(in oklch, white 10%, transparent),
+        0 1px 2px color-mix(in oklch, black 40%, transparent)
+      );
     --a63-dialog-action-pulse-background: color-mix(
       in oklab,
       var(--a63-action-primary-background) 50%,
       var(--a63-brand-500)
     );
-    --a63-field-shadow:
-      inset 0 2px 3px color-mix(in oklch, black 16%, transparent),
-      inset 0 1px 0 color-mix(in oklch, black 10%, transparent),
-      inset 0 -1px 0 color-mix(in oklch, white 60%, transparent);
+    --a63-field-shadow: var(
+        --a63-if-light,
+        inset 0 2px 3px color-mix(in oklch, black 16%, transparent),
+        inset 0 1px 0 color-mix(in oklch, black 10%, transparent),
+        inset 0 -1px 0 color-mix(in oklch, white 60%, transparent)
+      )
+      var(
+        --a63-if-dark,
+        inset 0 2px 3px color-mix(in oklch, black 40%, transparent),
+        inset 0 1px 0 color-mix(in oklch, black 30%, transparent),
+        inset 0 -1px 0 color-mix(in oklch, white 10%, transparent)
+      );
+    --a63-frame-panel-shadow: var(
+        --a63-if-light,
+        inset 0 0 0 1px color-mix(in oklch, black 14%, transparent)
+      )
+      var(--a63-if-dark, inset 0 0 0 1px color-mix(in oklch, white 14%, transparent));
+    --a63-marker-shadow: var(
+        --a63-if-light,
+        inset 0 1px 0 color-mix(in oklch, white 50%, transparent),
+        0 1px 2px -1px color-mix(in oklch, black 15%, transparent)
+      )
+      var(
+        --a63-if-dark,
+        inset 0 1px 0 color-mix(in oklch, white 12%, transparent),
+        0 1px 2px -1px color-mix(in oklch, black 40%, transparent)
+      );
     --a63-menu-highlight-accessory-color: var(--a63-action-primary-foreground);
     --a63-menu-highlight-background: var(--a63-action-primary);
     --a63-menu-highlight-foreground: var(--a63-action-primary-foreground);
@@ -879,9 +1033,16 @@
     --a63-overlay-control-background: var(--a63-action-control-background);
     --a63-overlay-control-gloss: var(--a63-action-control-group-gloss);
     --a63-overlay-control-hover-background: var(--a63-action-control-hover-background);
-    --a63-overlay-shadow:
-      0 0 0 1px color-mix(in oklch, black 16%, transparent),
-      0 8px 18px -2px color-mix(in oklch, black 42%, transparent);
+    --a63-overlay-shadow: var(
+        --a63-if-light,
+        0 0 0 1px color-mix(in oklch, black 16%, transparent),
+        0 8px 18px -2px color-mix(in oklch, black 42%, transparent)
+      )
+      var(
+        --a63-if-dark,
+        0 0 0 1px color-mix(in oklch, white 18%, transparent),
+        0 8px 18px -2px color-mix(in oklch, black 70%, transparent)
+      );
     --a63-overlay-texture-image: var(--a63-surface-texture-image);
     --a63-progress-band-gloss: var(
         --a63-if-light,
@@ -1043,11 +1204,59 @@
     --a63-slider-track-background: var(--a63-if-light, var(--surface-light-7))
       var(--a63-if-dark, var(--surface-dark-7));
     --a63-surface-backdrop: saturate(1.4) blur(var(--blur-lg));
+    --a63-surface-muted: var(
+        --a63-if-light,
+        color-mix(
+          in oklab,
+          color-mix(in oklab, var(--surface-light-2) 93%, var(--color-brand-blue-500))
+            calc(100% - var(--a63-surface-tint)),
+          var(--a63-brand-200) var(--a63-surface-tint)
+        )
+      )
+      var(
+        --a63-if-dark,
+        color-mix(
+          in oklab,
+          color-mix(in oklab, var(--surface-dark-2) 90%, var(--color-brand-blue-500))
+            calc(100% - var(--a63-surface-tint)),
+          var(--a63-brand-800) var(--a63-surface-tint)
+        )
+      );
+    --a63-surface-overlay: var(
+        --a63-if-light,
+        var(
+            --a63-if-light,
+            color-mix(
+              in oklab,
+              var(--surface-light-1)
+                calc((100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
+              var(--a63-brand-50) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
+            )
+          )
+          var(
+            --a63-if-dark,
+            color-mix(
+              in oklab,
+              var(--surface-dark-4)
+                calc((100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
+              var(--a63-brand-800) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
+            )
+          )
+      )
+      var(
+        --a63-if-dark,
+        color-mix(
+          in oklab,
+          color-mix(in oklab, var(--surface-dark-3) 92%, var(--color-brand-blue-500))
+            calc(calc(100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
+          var(--a63-brand-800) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
+        )
+      );
     --a63-surface-page: var(
         --a63-if-light,
         color-mix(
           in oklab,
-          color-mix(in oklab, var(--surface-light-2) 95%, var(--color-brand-blue-500))
+          color-mix(in oklab, var(--surface-light-2) 97%, var(--color-brand-blue-500))
             calc(100% - var(--a63-surface-tint)),
           var(--a63-brand-50) var(--a63-surface-tint)
         )
@@ -1078,6 +1287,26 @@
             calc(calc(100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
           var(--a63-brand-900) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
         )
+      );
+    --a63-surface-raised-shadow: var(
+        --a63-if-light,
+        0 0 0 1px color-mix(in oklch, black 14%, transparent),
+        0 4px 10px -2px color-mix(in oklch, black 26%, transparent)
+      )
+      var(
+        --a63-if-dark,
+        0 0 0 1px color-mix(in oklch, white 14%, transparent),
+        0 4px 10px -2px color-mix(in oklch, black 80%, transparent)
+      );
+    --a63-surface-shadow: var(
+        --a63-if-light,
+        0 0 0 1px color-mix(in oklch, black 14%, transparent),
+        0 2px 5px color-mix(in oklch, black 22%, transparent)
+      )
+      var(
+        --a63-if-dark,
+        0 0 0 1px color-mix(in oklch, white 14%, transparent),
+        0 2px 5px color-mix(in oklch, black 50%, transparent)
       );
     --a63-surface-texture-image: var(
         --a63-if-light,
@@ -1167,9 +1396,16 @@
       var(--a63-if-dark, var(--a63-segment-primary-gloss));
     --a63-toggle-shadow: var(--a63-segment-selected-shadow);
     --a63-tooltip-label: var(--surface-light-12);
-    --a63-track-shadow:
-      inset 0 2px 3px color-mix(in oklch, black 14%, transparent),
-      inset 0 -1px 0 color-mix(in oklch, white 45%, transparent);
+    --a63-track-shadow: var(
+        --a63-if-light,
+        inset 0 2px 3px color-mix(in oklch, black 14%, transparent),
+        inset 0 -1px 0 color-mix(in oklch, white 45%, transparent)
+      )
+      var(
+        --a63-if-dark,
+        inset 0 2px 3px color-mix(in oklch, black 36%, transparent),
+        inset 0 -1px 0 color-mix(in oklch, white 10%, transparent)
+      );
     --a63-weather-background-color: transparent;
     --a63-weather-background-image: var(
         --a63-if-light,
@@ -1222,6 +1458,8 @@
       color-mix(in oklch, white 12%, transparent)
     );
     --a63-widget-shadow: var(--aqua-overlay-drop);
+    --a63-elevation-1: var(--a63-surface-shadow);
+    --a63-elevation-2: var(--a63-surface-raised-shadow);
   }
 
   /* source: packages/design/tokens/themes/aqua/theme.resolver.json#/sets/04-data-a63-theme-aqua-radius-scope */

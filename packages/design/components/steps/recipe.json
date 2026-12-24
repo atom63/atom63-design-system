@@ -19,7 +19,7 @@
         },
         "track": {
           "mix": {
-            "space": "oklch",
+            "space": "oklab",
             "stops": [
               {
                 "color": {

@@ -48,7 +48,10 @@
   gap: inherit;
   /* Was `overflow: hidden` on the root, which clipped the hit-area pseudo below.
      The root's background/gloss is already clipped by its own border-radius, so
-     only the label ever needed clipping. */
+     only the label ever needed clipping. The clip box reaches past the one-em
+     line, so the tail of a g or a p is not cut; the margin takes the room back. */
+  margin-block: -0.2em;
+  padding-block: 0.2em;
   overflow: hidden;
   transition: transform var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
 }

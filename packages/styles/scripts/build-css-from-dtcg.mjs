@@ -930,7 +930,8 @@ function parseCssRules(css) {
  *   surface or mode value (a widget fill reads the overlay surface) is declared again.
  * - each theme's rescope (`[data-a63-theme='<name>']` and the brand, surface and mode
  *   scopes below it): every token the theme sets that those scopes change, or that a
- *   rule outside the themes declares again on them, keyed to the nearest mode scope.
+ *   rule outside the themes declares again on them, keyed to the nearest mode scope, and
+ *   every `:root` token that reads one of the theme's own mode pairs.
  *
  * A default is the token's plain `:root` expression (with any element rules no scope
  * attribute keys, such as a widget kind, left to win as they do over `:root`), its mode
@@ -1192,6 +1193,13 @@ function fillScopes(sources) {
       if (lightValue === undefined || lightValue === 'initial') continue
       if (!byMode.has(token) && !byColor.has(token) && !colorDeclared.has(token)) continue
       lines.push(`--${token}: ${switched(lightValue, darkValue)};`)
+    }
+    // A :root token that reads one of those pairs (an elevation reads a shadow) keeps the mode
+    // the theme's element resolved, unless a nested scope declares it again.
+    for (const token of [...closure(byMode, outsideThemes)].sort()) {
+      if (names.has(token) || colorDeclared.has(token)) continue
+      const css = defaultOf(token)
+      if (css !== undefined && css !== 'initial') lines.push(`--${token}: ${css};`)
     }
     const at = theme.rules.findIndex(rule => rule.rescope)
     const rule = {

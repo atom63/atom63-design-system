@@ -165,7 +165,7 @@ function renderDiagram(chart: string, renderMermaidSVG: RenderMermaidSvg): Rende
         renderMermaidSVG(chart, {
           accent: 'color-mix(in oklch, var(--a63-action-primary) 34%, var(--a63-text-primary) 66%)',
           bg: 'var(--a63-surface-page)',
-          border: 'color-mix(in oklch, var(--a63-border-subtle) 78%, var(--a63-text-primary) 22%)',
+          border: 'color-mix(in oklab, var(--a63-border-subtle) 78%, var(--a63-text-primary) 22%)',
           fg: 'var(--a63-text-primary)',
           font: 'var(--font-mono, ui-monospace, monospace)',
           componentSpacing: 32,

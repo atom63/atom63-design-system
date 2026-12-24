@@ -111,17 +111,17 @@ export const themeRegistry = [
       {
         lever: 'depth',
         note: 'A gel edge in each control’s own colour over a short soft drop; a pane has a hairline and the same drop, and overlays keep the deep one.',
-        tokens: 37,
+        tokens: 38,
       },
       {
         lever: 'paint',
         note: 'Its own page and panel greys per mode, grey-white gel bars with the front tab in the brand’s gel, flat badges, solid brand menu rows and yellow tooltips.',
-        tokens: 85,
+        tokens: 87,
       },
       {
         lever: 'edge',
         note: 'Surfaces drop their border and keep the gel shadow alone.',
-        tokens: 22,
+        tokens: 23,
       },
       {
         lever: 'corner',
