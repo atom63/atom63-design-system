@@ -68,8 +68,8 @@
   ],
   "summary": {
     "sourceFiles": 63,
-    "declarations": 4281,
-    "uniqueCssVariables": 1660,
+    "declarations": 4282,
+    "uniqueCssVariables": 1661,
     "publicCssVariables": 221
   },
   "publicTier": {
@@ -9115,6 +9115,19 @@
       "tier": "internal",
       "aliases": ["--a63-brand-700"],
       "scope": "[data-a63-brand='green']"
+    },
+    {
+      "name": "a63-brand-fill-foreground",
+      "cssVar": "--a63-brand-fill-foreground",
+      "type": "color",
+      "value": "oklch( from var(--a63-brand-fill) clamp(0.15, (0.57 - l) * 1000, 0.985) calc(c * 0.06) h )",
+      "sourceFile": "packages/styles/src/tokens/brand-action.css",
+      "source": "packages/design/tokens/brand-action.resolver.json#/sets/base",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-brand-fill"],
+      "scope": ":root, [data-a63-brand]"
     },
     {
       "name": "a63-brand-fill-hover",
@@ -31673,7 +31686,7 @@
       "name": "a63-surface-muted",
       "cssVar": "--a63-surface-muted",
       "type": "color",
-      "value": "var( --a63-if-light, color-mix( in oklab, var(--a63-brand-100), var(--a63-brand-200) calc(var(--a63-surface-tint) * 0.25) ) ) var( --a63-if-dark, color-mix( in oklab, color-mix( in oklab, color-mix(in oklab, var(--surface-dark-1) 62%, var(--a63-brand-950)) 87%, var(--a63-brand-400) ) calc(100% - var(--a63-surface-tint)), color-mix(in oklab, var(--a63-brand-900) 90%, var(--a63-brand-400)) var(--a63-surface-tint) ) )",
+      "value": "var( --a63-if-light, color-mix( in oklab, color-mix(in oklab, var(--a63-brand-100) 86%, var(--surface-light-3)), var(--a63-brand-200) calc(var(--a63-surface-tint) * 0.25) ) ) var( --a63-if-dark, color-mix( in oklab, color-mix( in oklab, color-mix(in oklab, var(--surface-dark-1) 62%, var(--a63-brand-950)) 87%, var(--a63-brand-400) ) calc(100% - var(--a63-surface-tint)), color-mix(in oklab, var(--a63-brand-900) 90%, var(--a63-brand-400)) var(--a63-surface-tint) ) )",
       "sourceFile": "packages/styles/src/themes/terminal.css",
       "source": "packages/design/tokens/themes/terminal/theme.resolver.json#/$extensions/io.atom63.css/rescope",
       "layer": "theme",
@@ -31688,7 +31701,8 @@
         "--a63-if-dark",
         "--a63-if-light",
         "--a63-surface-tint",
-        "--surface-dark-1"
+        "--surface-dark-1",
+        "--surface-light-3"
       ],
       "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * ), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * )"
     },
@@ -31696,13 +31710,13 @@
       "name": "a63-surface-muted",
       "cssVar": "--a63-surface-muted",
       "type": "color",
-      "value": "color-mix( in oklab, var(--a63-brand-100), var(--a63-brand-200) calc(var(--a63-surface-tint) * 0.25) )",
+      "value": "color-mix( in oklab, color-mix(in oklab, var(--a63-brand-100) 86%, var(--surface-light-3)), var(--a63-brand-200) calc(var(--a63-surface-tint) * 0.25) )",
       "sourceFile": "packages/styles/src/themes/terminal.css",
       "source": "packages/design/tokens/themes/terminal/theme.resolver.json#/sets/02-data-a63-theme-terminal-is-root-light-data-a63-m",
       "layer": "theme",
       "lifecycle": "stable",
       "tier": "public",
-      "aliases": ["--a63-brand-100", "--a63-brand-200", "--a63-surface-tint"],
+      "aliases": ["--a63-brand-100", "--a63-brand-200", "--a63-surface-tint", "--surface-light-3"],
       "scope": "[data-a63-theme='terminal']:is(:root, .light, [data-a63-mode='light']), [data-a63-theme='terminal'] :is(.light, [data-a63-mode='light']):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * ), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) [data-a63-theme='terminal'] :is(.light, [data-a63-mode='light']):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * )"
     },
     {

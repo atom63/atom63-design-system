@@ -254,7 +254,7 @@
     /* A dim block on the lit page, so a chip or a bubble shows without a line. */
     --a63-surface-muted: color-mix(
       in oklab,
-      var(--a63-brand-100),
+      color-mix(in oklab, var(--a63-brand-100) 86%, var(--surface-light-3)),
       var(--a63-brand-200) calc(var(--a63-surface-tint) * 0.25)
     );
     --a63-surface-texture-image: repeating-linear-gradient(
@@ -588,7 +588,7 @@
         --a63-if-light,
         color-mix(
           in oklab,
-          var(--a63-brand-100),
+          color-mix(in oklab, var(--a63-brand-100) 86%, var(--surface-light-3)),
           var(--a63-brand-200) calc(var(--a63-surface-tint) * 0.25)
         )
       )

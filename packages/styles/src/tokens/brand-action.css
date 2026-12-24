@@ -23,6 +23,11 @@
        4.5:1 for normal text (the default blue is about 3.5:1); 600 reaches it. */
     --a63-brand-fill: var(--a63-brand-600);
     --a63-brand-fill-hover: var(--a63-brand-700);
+    /* The label on the brand’s own fill, whatever primary a theme sets: the same light or
+       dark pick as the primary’s foreground. */
+    --a63-brand-fill-foreground: oklch(
+      from var(--a63-brand-fill) clamp(0.15, (0.57 - l) * 1000, 0.985) calc(c * 0.06) h
+    );
     /* The brand as text on light surfaces (semantics.css --a63-text-accent). */
     --a63-brand-text: var(--a63-brand-600);
     /* The brand as a gradient for heroes and banners: ramp 500 to 700 at 135deg. Declared with the ramp so a nested brand gets its own. */

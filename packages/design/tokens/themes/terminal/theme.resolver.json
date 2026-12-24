@@ -2252,7 +2252,24 @@
                       "stops": [
                         {
                           "color": {
-                            "ref": "a63.brand.100"
+                            "mix": {
+                              "space": "oklab",
+                              "stops": [
+                                {
+                                  "color": {
+                                    "ref": "a63.brand.100"
+                                  },
+                                  "weight": {
+                                    "dim": [86, "%"]
+                                  }
+                                },
+                                {
+                                  "color": {
+                                    "ref": "surface.light.3"
+                                  }
+                                }
+                              ]
+                            }
                           }
                         },
                         {

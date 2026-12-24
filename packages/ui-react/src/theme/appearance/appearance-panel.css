@@ -190,14 +190,14 @@
 
 /* The theme preview's Button: the solid action colour, its label and the theme's control corners, whatever fill and shape the theme gives its own buttons, with the theme's own shadow, gloss and highlight. */
 .a63-AppearancePreview-theme > .a63-Button {
-  --button-background: var(--a63-action-primary);
+  --button-background: var(--a63-brand-fill);
   --button-border-width: var(--a63-action-sample-border-width, var(--a63-control-border-width));
-  --button-foreground: var(--a63-action-primary-foreground);
+  --button-foreground: var(--a63-brand-fill-foreground);
   --button-text-shadow: var(--a63-control-text-shadow);
   --button-radius: calc(var(--a63-control-radius) * 0.8);
   --button-shadow: var(--a63-control-shadow);
   --button-tint-drop: var(--a63-action-sample-shadow, 0 0 transparent);
   --button-gloss: var(--a63-control-gloss);
   --button-highlight: var(--a63-action-sample-highlight, var(--a63-control-highlight));
-  --button-state-hover-background: var(--a63-action-primary-hover);
+  --button-state-hover-background: var(--a63-brand-fill-hover);
 }

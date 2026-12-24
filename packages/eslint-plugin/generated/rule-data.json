@@ -122,6 +122,7 @@
     "--a63-brand-900",
     "--a63-brand-950",
     "--a63-brand-fill",
+    "--a63-brand-fill-foreground",
     "--a63-brand-fill-hover",
     "--a63-brand-text",
     "--a63-card-cursor-x",
@@ -2176,6 +2177,9 @@
       "readOnly": true
     },
     "--a63-brand-fill": {
+      "tier": "internal"
+    },
+    "--a63-brand-fill-foreground": {
       "tier": "internal"
     },
     "--a63-brand-fill-hover": {

@@ -25,6 +25,59 @@
                 "hover": {
                   "$type": "color",
                   "$value": "{a63.brand.700}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{a63.brand.fill}",
+                  "$description": "The label on the brand’s own fill, whatever primary a theme sets: the same light or\ndark pick as the primary’s foreground.",
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "relative": {
+                        "space": "oklch",
+                        "from": {
+                          "ref": "a63.brand.fill"
+                        },
+                        "channels": [
+                          {
+                            "fn": "clamp",
+                            "args": [
+                              0.15,
+                              {
+                                "op": "*",
+                                "args": [
+                                  {
+                                    "op": "-",
+                                    "args": [
+                                      0.57,
+                                      {
+                                        "channel": "l"
+                                      }
+                                    ]
+                                  },
+                                  1000
+                                ]
+                              },
+                              0.985
+                            ]
+                          },
+                          {
+                            "calc": {
+                              "op": "*",
+                              "args": [
+                                {
+                                  "channel": "c"
+                                },
+                                0.06
+                              ]
+                            }
+                          },
+                          {
+                            "channel": "h"
+                          }
+                        ]
+                      }
+                    }
+                  }
                 }
               },
               "text": {
