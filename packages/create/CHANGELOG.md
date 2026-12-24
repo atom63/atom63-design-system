@@ -1,5 +1,25 @@
 # @atom63/create
 
+## 0.1.0-beta.31
+
+### Patch Changes
+
+- [#1000](https://github.com/atom63/atom63-design-system/pull/1000) [`92b686f`](https://github.com/atom63/atom63-design-system/commit/92b686f90b06d70d2455b3cbb7532596f6c1b719) Thanks [@atom63](https://github.com/atom63)! - Retro and Terminal are square by default, and a radius the user picks still wins.
+  
+  - The radius axis takes a new value, `theme`, which is the default and keeps the theme's own corners. A theme sets
+    where it starts with `--a63-radius-default` (0 in Retro and Terminal; Modern and Aqua look as before). `none`,
+    `subtle`, `default` and `round` are the user's choice and win over the theme. `AppearancePanel` offers "Theme"
+    first and names `default` "Normal".
+  - **Set `radius: 'theme'` in your `defaultState`.** The personalization controller then reads a `default` radius
+    stored before that as `theme`; until then it works as before. An app with a store of its own does that once in its own migration.
+  - `--a63-radius-default` is public: set it in a theme of your own instead of `--radius-multiplier`, which every
+    `data-a63-theme` scope now sets.
+  - Avatars and the flush menu rows follow a square theme too, not only `data-a63-radius="none"`.
+  - Retro: rating stars are yellow with a black outline, and an outline Item, the chat attachment and the chat approval
+    are etched like a Windows group box (`--a63-outline-shadow`, `--a63-rating-on-color`, `--a63-rating-on-background`).
+- Updated dependencies [[`5dcea8c`](https://github.com/atom63/atom63-design-system/commit/5dcea8c6296efb4259dcb059ef6205e1350223fe), [`8233933`](https://github.com/atom63/atom63-design-system/commit/8233933f3f0a97f9f710c69b601532dcf19bf081), [`992ffb2`](https://github.com/atom63/atom63-design-system/commit/992ffb2194ab5ee48153a48c6b2da45497e8ae81), [`4e9b848`](https://github.com/atom63/atom63-design-system/commit/4e9b848aad7b06af986f89665d301d9ba5f788f8), [`e61cdca`](https://github.com/atom63/atom63-design-system/commit/e61cdca42c1c9e37134fdf3484fc470e90bbd76a), [`58f7870`](https://github.com/atom63/atom63-design-system/commit/58f7870ce54128a5433c28de1ba774e6ca497dda), [`129ac8a`](https://github.com/atom63/atom63-design-system/commit/129ac8a7737efa35ca04c43023f0038f780396b4), [`92b686f`](https://github.com/atom63/atom63-design-system/commit/92b686f90b06d70d2455b3cbb7532596f6c1b719)]:
+  - @atom63/cli@0.1.0-beta.39
+
 ## 0.1.0-beta.30
 
 ### Patch Changes

@@ -1,5 +1,48 @@
 # @atom63/mdx
 
+## 0.4.0-beta.52
+
+### Patch Changes
+
+- [#998](https://github.com/atom63/atom63-design-system/pull/998) [`ccf45c4`](https://github.com/atom63/atom63-design-system/commit/ccf45c4575a985bdd20fc2ce47fea74c9668574b) Thanks [@atom63](https://github.com/atom63)! - Aqua: greys, hairlines and shadows that hold in both modes.
+  
+  - The muted surface, the subtle border and dark menus and dialogs carry the page's blue instead of a warm grey, and the light page is a shade lighter, so trays, filled cards and separators show against it.
+  - In dark mode the hairline of a card, alert, menu or gel button is light, and the bright arc along the top of an outline button or key cap is gone.
+  - An elevated Card casts a longer shadow than a resting one.
+  - A Frame panel draws a hairline inside its tray (`--a63-frame-panel-shadow`, which only Aqua sets).
+  - The elevation tokens follow a mode scope nested inside a theme whose shadows differ by mode.
+  
+  Steps and the Mermaid diagram mix their greys without a pink cast on a blue surface.
+  
+  Badge, Toggle and SegmentedControl labels no longer cut the tails of letters such as g and p, in every theme.
+
+- [#1003](https://github.com/atom63/atom63-design-system/pull/1003) [`5dcea8c`](https://github.com/atom63/atom63-design-system/commit/5dcea8c6296efb4259dcb059ef6205e1350223fe) Thanks [@atom63](https://github.com/atom63)! - Fixes from drawing every component of every package in every theme and mode.
+  
+  - Tints are mixed in oklab, so a near-neutral tint no longer turns pink: Sheet and Drawer footers, selected setting buttons and diagram nodes in Aqua.
+  - Round controls over a Carousel and a ScrollableList are square in Retro and Terminal, like a round Button.
+  - InformBanner keeps its edge in Aqua and Retro, and InformDialog's title sits on the caption bar in Retro and Terminal, icon included.
+  - A Drawer's handle shows in every theme, and Terminal's hover and selection fill is tinted instead of grey.
+  - Hovering an outer ScrollArea no longer reveals the scrollbars of the ones inside it.
+  - Code blocks take the colours of the nearest mode, so a light block on a dark page is readable.
+  - MediaPlaceholder draws its dashed edge, a colour swatch's checkerboard stays inside its edge, and MdxResourceList lays out by its own width.
+  - MdxSourceEditor loads in bundlers that hand it the CommonJS editor module.
+  - A selected setting button's icon is legible in dark mode.
+
+- [#1005](https://github.com/atom63/atom63-design-system/pull/1005) [`8233933`](https://github.com/atom63/atom63-design-system/commit/8233933f3f0a97f9f710c69b601532dcf19bf081) Thanks [@atom63](https://github.com/atom63)! - Faults found by drawing every exported part in every theme.
+  
+  - AlertDialog: in Retro and Terminal the title bar sits above the media instead of over it.
+  - AppearancePanel: in a narrow panel the Theme and Radius options wrap to more rows, so their labels are not cut.
+  - ArtPlate and MediaTile lay out by their own width, and a tile's picture stays at the top.
+  - Field: a label beside its control wraps between words, never inside one.
+  - Frame: a panel with `surface="none"` no longer paints the theme's texture over its tray.
+  - Sidebar: a group action sits level with the group label, and the separator is inset at both ends.
+  - CodeBlock and KeyIdea: the content starts close under the header and on its left edge.
+  - Prose lists are indented 24px in every theme (they were 16px), so Terminal's wider numbers stay in the column.
+  - `@atom63/mdx/styles/a63.css` goes after `@atom63/ui-react/recipes.css`; the README now shows the order. The other
+    way round, KeyIdea and other blocks lose their own type and fill.
+- Updated dependencies [[`ccf45c4`](https://github.com/atom63/atom63-design-system/commit/ccf45c4575a985bdd20fc2ce47fea74c9668574b), [`5dcea8c`](https://github.com/atom63/atom63-design-system/commit/5dcea8c6296efb4259dcb059ef6205e1350223fe), [`8233933`](https://github.com/atom63/atom63-design-system/commit/8233933f3f0a97f9f710c69b601532dcf19bf081), [`992ffb2`](https://github.com/atom63/atom63-design-system/commit/992ffb2194ab5ee48153a48c6b2da45497e8ae81), [`4e9b848`](https://github.com/atom63/atom63-design-system/commit/4e9b848aad7b06af986f89665d301d9ba5f788f8), [`e61cdca`](https://github.com/atom63/atom63-design-system/commit/e61cdca42c1c9e37134fdf3484fc470e90bbd76a), [`58f7870`](https://github.com/atom63/atom63-design-system/commit/58f7870ce54128a5433c28de1ba774e6ca497dda), [`129ac8a`](https://github.com/atom63/atom63-design-system/commit/129ac8a7737efa35ca04c43023f0038f780396b4), [`92b686f`](https://github.com/atom63/atom63-design-system/commit/92b686f90b06d70d2455b3cbb7532596f6c1b719)]:
+  - @atom63/styles@0.1.0-beta.48
+
 ## 0.4.0-beta.51
 
 ### Patch Changes

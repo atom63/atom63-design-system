@@ -1,5 +1,23 @@
 # @atom63/inform
 
+## 0.2.0-beta.21
+
+### Patch Changes
+
+- [#1003](https://github.com/atom63/atom63-design-system/pull/1003) [`5dcea8c`](https://github.com/atom63/atom63-design-system/commit/5dcea8c6296efb4259dcb059ef6205e1350223fe) Thanks [@atom63](https://github.com/atom63)! - Fixes from drawing every component of every package in every theme and mode.
+  
+  - Tints are mixed in oklab, so a near-neutral tint no longer turns pink: Sheet and Drawer footers, selected setting buttons and diagram nodes in Aqua.
+  - Round controls over a Carousel and a ScrollableList are square in Retro and Terminal, like a round Button.
+  - InformBanner keeps its edge in Aqua and Retro, and InformDialog's title sits on the caption bar in Retro and Terminal, icon included.
+  - A Drawer's handle shows in every theme, and Terminal's hover and selection fill is tinted instead of grey.
+  - Hovering an outer ScrollArea no longer reveals the scrollbars of the ones inside it.
+  - Code blocks take the colours of the nearest mode, so a light block on a dark page is readable.
+  - MediaPlaceholder draws its dashed edge, a colour swatch's checkerboard stays inside its edge, and MdxResourceList lays out by its own width.
+  - MdxSourceEditor loads in bundlers that hand it the CommonJS editor module.
+  - A selected setting button's icon is legible in dark mode.
+
+- [#990](https://github.com/atom63/atom63-design-system/pull/990) [`c552415`](https://github.com/atom63/atom63-design-system/commit/c552415f3ddfde4517cd4770524e97c5d34b2775) Thanks [@atom63](https://github.com/atom63)! - `installStaleChunkReload` holds back every chunk that fails while its reload is on the way. A page that asked for several chunks at once after a deploy showed the error page until the reload landed, because only the first failure was held back.
+
 ## 0.2.0-beta.20
 
 ### Minor Changes
