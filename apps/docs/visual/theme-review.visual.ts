@@ -140,11 +140,12 @@ for (const { compare, title } of SETS) {
         })
         .toEqual([])
 
-      expect
-        .soft(
-          await page.evaluate(FIND_CUT_TEXT),
-          'text cut off by its box (or give the row `cuts`)'
-        )
+      // Polled: a popup follows its trigger a moment after the window is resized.
+      await expect.soft
+        .poll(() => page.evaluate(FIND_CUT_TEXT), {
+          message: 'text cut off by its box (or give the row `cuts`)',
+          timeout: 10_000,
+        })
         .toEqual([])
 
       if (!compare) return
