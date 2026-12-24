@@ -50,6 +50,7 @@ export const NAV_LABEL_OVERRIDES: Record<string, string> = {
   'pattern-mdx-blocks': 'MDX blocks',
   'pattern-templates': 'Page templates',
   'theme-builder': 'Theme builder',
+  'theme-review': 'Theme review',
   'theme-overview': 'Theme axes',
   'theme-extending': 'Extend Atom63',
 }
@@ -141,7 +142,7 @@ export const DOC_AREA_SECTIONS: Record<DocAreaId, readonly DocSectionSpec[]> = {
     },
   ],
   blocks: [{ title: 'Blocks', slugs: ['pattern-templates'] }],
-  themes: [{ title: 'Themes', slugs: ['theme-builder'] }],
+  themes: [{ title: 'Themes', slugs: ['theme-builder', 'theme-review'] }],
 }
 
 export const DOC_AREA_DEFAULTS: Record<DocAreaId, string> = {
