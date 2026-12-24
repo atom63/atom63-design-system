@@ -8769,11 +8769,11 @@ export const themeRegistry: readonly [{
     readonly levers: readonly [{
         readonly lever: "edge";
         readonly note: "A 2px outset bevel on surfaces, overlays and widget rims, its signature edge, and 2px control borders (none on filled buttons).";
-        readonly tokens: 11;
+        readonly tokens: 12;
     }, {
         readonly lever: "depth";
         readonly note: "Hard offset shadows under controls, fields and dragged windows.";
-        readonly tokens: 16;
+        readonly tokens: 18;
     }, {
         readonly lever: "paint";
         readonly note: "Segmented controls on the panel fill with a muted selected segment, and weather on the brand colour.";

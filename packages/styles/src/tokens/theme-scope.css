@@ -60,6 +60,7 @@
     --a63-action-primary-background: initial;
     --a63-action-primary-hover-background: initial;
     --a63-action-primary-label: initial;
+    --a63-action-sample-border-width: initial;
     --a63-action-sample-highlight: initial;
     --a63-action-sample-shadow: initial;
     --a63-alert-background: var(--a63-if-light, transparent)
@@ -171,6 +172,7 @@
     --a63-control-shadow: 0 0 #0000;
     --a63-control-shadow-active: var(--a63-control-shadow);
     --a63-control-shadow-flat: var(--a63-control-shadow);
+    --a63-control-shadow-tile: initial;
     --a63-control-shadow-tint: 0%;
     --a63-control-text-shadow: none;
     --a63-control-well-background: var(--a63-surface-muted);

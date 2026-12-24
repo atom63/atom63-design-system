@@ -143,6 +143,13 @@ describe('theme-private material under data-a63-theme', () => {
     expect(cssVar('--a63-control-shadow-flat')).not.toContain('inset')
   })
 
+  it('retro gives the settings panel controls one edge', () => {
+    root().setAttribute('data-a63-theme', 'retro')
+    expect(cssVar('--a63-control-shadow-tile')).not.toContain('inset')
+    expect(cssVar('--a63-segment-track-shadow')).not.toContain('inset')
+    expect(cssVar('--a63-action-sample-border-width')).toBe('0px')
+  })
+
   it('terminal CRT glows track brand on the theme scope', () => {
     root().setAttribute('data-a63-theme', 'terminal')
     root().setAttribute('data-a63-brand', 'blue')

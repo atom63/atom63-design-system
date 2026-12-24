@@ -68,8 +68,8 @@
   ],
   "summary": {
     "sourceFiles": 63,
-    "declarations": 3555,
-    "uniqueCssVariables": 1598,
+    "declarations": 3560,
+    "uniqueCssVariables": 1600,
     "publicCssVariables": 221
   },
   "publicTier": {
@@ -3256,6 +3256,30 @@
       "lifecycle": "preview",
       "tier": "internal",
       "scope": ":root, [data-a63-brand]"
+    },
+    {
+      "name": "a63-action-sample-border-width",
+      "cssVar": "--a63-action-sample-border-width",
+      "type": "dimension",
+      "value": "0px",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "source": "packages/design/tokens/themes/retro/theme.resolver.json#/sets/01-data-a63-theme-retro",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='retro']"
+    },
+    {
+      "name": "a63-action-sample-border-width",
+      "cssVar": "--a63-action-sample-border-width",
+      "type": "dimension",
+      "value": "initial",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "source": "packages/design/tokens/theme-scope.resolver.json#/sets/theme-scope",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":where([data-a63-theme])"
     },
     {
       "name": "a63-action-sample-highlight",
@@ -12769,6 +12793,31 @@
       "scope": ":where([data-a63-theme])"
     },
     {
+      "name": "a63-control-shadow-tile",
+      "cssVar": "--a63-control-shadow-tile",
+      "type": "shadow",
+      "value": "var(--retro-bevel-drop)",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "source": "packages/design/tokens/themes/retro/theme.resolver.json#/sets/01-data-a63-theme-retro",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--retro-bevel-drop"],
+      "scope": "[data-a63-theme='retro']"
+    },
+    {
+      "name": "a63-control-shadow-tile",
+      "cssVar": "--a63-control-shadow-tile",
+      "type": "shadow",
+      "value": "initial",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "source": "packages/design/tokens/theme-scope.resolver.json#/sets/theme-scope",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":where([data-a63-theme])"
+    },
+    {
       "name": "a63-control-shadow-tint",
       "cssVar": "--a63-control-shadow-tint",
       "type": "shadow",
@@ -21714,6 +21763,18 @@
       "lifecycle": "preview",
       "tier": "internal",
       "scope": "[data-a63-theme='aqua']"
+    },
+    {
+      "name": "a63-segment-track-shadow",
+      "cssVar": "--a63-segment-track-shadow",
+      "type": "shadow",
+      "value": "0 0 #0000",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "source": "packages/design/tokens/themes/retro/theme.resolver.json#/sets/01-data-a63-theme-retro",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='retro']"
     },
     {
       "name": "a63-segment-track-shadow",

@@ -191,7 +191,7 @@
 /* The theme preview's Button: the solid action colour, its label and the theme's control corners, whatever fill and shape the theme gives its own buttons, with the theme's own shadow, gloss and highlight. */
 .a63-AppearancePreview-theme > .a63-Button {
   --button-background: var(--a63-action-primary);
-  --button-border-width: var(--a63-control-border-width);
+  --button-border-width: var(--a63-action-sample-border-width, var(--a63-control-border-width));
   --button-foreground: var(--a63-action-primary-foreground);
   --button-text-shadow: var(--a63-control-text-shadow);
   --button-radius: calc(var(--a63-control-radius) * 0.8);

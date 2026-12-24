@@ -24,6 +24,8 @@
     --a63-control-shadow:
       inset 2px 2px 0 color-mix(in oklch, white 55%, transparent),
       inset -2px -2px 0 color-mix(in oklch, black 28%, transparent), var(--retro-bevel-drop);
+    /* Under a settings tile (PanelSettingButton), which keeps its border in every state: the hard drop alone, as under an outline button. */
+    --a63-control-shadow-tile: var(--retro-bevel-drop);
     /* Under a control that draws its own border (an outline or disabled button): the hard drop alone. The bevel starts inside the border, so with both the control shows two edges. */
     --a63-control-shadow-flat: var(--retro-bevel-drop);
     /* Pressed: the bevel inverts (recessed) and the hard drop collapses — the
@@ -32,6 +34,8 @@
       inset 2px 2px 0 color-mix(in oklch, black 30%, transparent),
       inset -1px -1px 0 color-mix(in oklch, white 22%, transparent);
     --a63-control-gloss: none;
+    /* The appearance panel's preview Button shows the filled button, so its bevel is its edge too. */
+    --a63-action-sample-border-width: 0px;
     /* The bevel is the filled button's edge. An inset shadow starts inside the border, so a border in the fill colour would push the bevel 2px in and draw a second ring, which a round button shows as crescents. */
     --a63-action-control-border-width: 0px;
     --a63-field-shadow:
@@ -87,6 +91,8 @@
     /* Segmented controls — welded Win98 cells; selected = pressed-in bevel. */
     --a63-segment-track-background: var(--a63-surface-panel);
     --a63-segment-track-border: var(--a63-border-control);
+    /* The track and the trays of cards draw a border, so no recess inside it: with both they show two edges. Tracks with no border (tabs, progress, slider) keep --a63-track-shadow. */
+    --a63-segment-track-shadow: 0 0 #0000;
     --a63-segment-background: var(--a63-surface-panel);
     --a63-segment-foreground: var(--a63-text-secondary);
     --a63-segment-selected-background: var(--a63-surface-muted);
