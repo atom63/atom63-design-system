@@ -95,6 +95,22 @@ function Gallery({ items }: { items: MediaLightboxItem[] }) {
 }
 ```
 
+### Deciding on a picture
+
+`actions` puts your own buttons for the item on screen in the bottom dock, for a review or a pick. A viewer with `actions` keeps every picture and video between the controls and the dock instead of filling the screen, and its controls stay up instead of idling away, so nothing covers the picture and the buttons do not fade while it is being looked at. A tap still hides the controls on a phone, and the picture holds still when it does. Without `actions` a gallery fills the screen and its controls idle away.
+
+```tsx
+<MediaLightbox
+  actions={item => (
+    <>
+      <Button onClick={() => drop(item.id)} variant="overlay">Drop</Button>
+      <Button onClick={() => pick(item.id)} variant="overlay">Pick</Button>
+    </>
+  )}
+  {...viewer}
+/>
+```
+
 ### Pages and embeds
 
 An item with `render` shows any React tree instead of a photo: a scrolling document, a sandboxed `<iframe>`, a 3D viewer. The viewer treats it as a page to read:
@@ -124,7 +140,7 @@ const items: MediaLightboxItem[] = [
 - A video is capped at the slide height less the controls and the dock, so a portrait video fits a laptop screen with its own controls in view. It has no zoom controls unless you pass `zoomable: true`.
 - A photo that fails to load shows a message and a Retry button instead of the browser's broken-image icon, and the controls stay up while it is on screen. If its thumbnail loaded, the thumbnail stays with a small notice over it. Translate the text with `labels.imageError` and `labels.retry`.
 - Keys typed into a Drawer, Dialog or menu you open over the viewer stay with that layer: arrows do not page and Escape does not close the viewer underneath.
-- The previous and next buttons show at every width. On a phone they sit on the picture and fade with the other controls.
+- The previous and next buttons show at every width. On a phone they sit on the picture and fade with the other controls; beside a picture with `actions` they get a gutter of their own from the md viewport up.
 
 ## Lightbox parts
 

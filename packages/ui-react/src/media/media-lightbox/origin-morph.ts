@@ -79,20 +79,27 @@ export function guessedMediaBox(media: HTMLElement, origin: HTMLElement): Box | 
     return null
   }
   const stageRect = stage.getBoundingClientRect()
-  if (stageRect.width <= 0 || stageRect.height <= 0) {
+  // A slide kept clear of the chrome is padded; the media lands inside that.
+  const style = getComputedStyle(stage)
+  const padding = (side: string) => Number.parseFloat(side) || 0
+  const stageLeft = stageRect.left + padding(style.paddingLeft)
+  const stageTop = stageRect.top + padding(style.paddingTop)
+  const stageWidth = stageRect.right - padding(style.paddingRight) - stageLeft
+  const stageHeight = stageRect.bottom - padding(style.paddingBottom) - stageTop
+  if (stageWidth <= 0 || stageHeight <= 0) {
     return null
   }
   const aspect = originRect.width / originRect.height
-  let width = stageRect.width
+  let width = stageWidth
   let height = width / aspect
-  if (height > stageRect.height) {
-    height = stageRect.height
+  if (height > stageHeight) {
+    height = stageHeight
     width = height * aspect
   }
   return {
     height,
-    left: stageRect.left + (stageRect.width - width) / 2,
-    top: stageRect.top + (stageRect.height - height) / 2,
+    left: stageLeft + (stageWidth - width) / 2,
+    top: stageTop + (stageHeight - height) / 2,
     width,
   }
 }
