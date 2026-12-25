@@ -47,6 +47,9 @@ export const serverSafeByPackage = {
     'src/media/video-modal.tsx',
     'src/media/video-thumbnail.tsx',
     'src/media/video.tsx',
+    // Factories an app calls at module level, with no component of their own to mark.
+    'src/theme/providers/create-personalization-controller.tsx',
+    'src/theme/providers/create-theme-provider.tsx',
   ],
   '@atom63/mdx': [],
 }
