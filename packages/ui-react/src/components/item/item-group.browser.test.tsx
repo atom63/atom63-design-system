@@ -9,7 +9,11 @@ import { UIProvider } from '../../.'
 import { Item, ItemContent, ItemGroup, ItemTitle } from './index'
 
 const row = (name: string, props: { 'data-selected'?: '' } = {}, link = false) => (
-  <Item data-testid={name} render={link ? <a aria-label={name} href={`#${name}`} /> : undefined} {...props}>
+  <Item
+    data-testid={name}
+    render={link ? <a aria-label={name} href={`#${name}`} /> : undefined}
+    {...props}
+  >
     <ItemContent>
       <ItemTitle>{name}</ItemTitle>
     </ItemContent>
