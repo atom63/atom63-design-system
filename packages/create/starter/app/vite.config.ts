@@ -7,8 +7,9 @@ export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
-    // The build ships the CSS of the components and themes the app uses. Add a theme here to use it.
-    atom63Styles({ themes: ['modern'] }),
+    // The build ships the CSS of the components the app uses. With one theme, list it to drop the rest:
+    // atom63Styles({ themes: ['modern'] }).
+    atom63Styles(),
   ],
   resolve: {
     dedupe: ['react', 'react-dom'],

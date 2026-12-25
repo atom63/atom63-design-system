@@ -107,6 +107,10 @@ it('every component class in a stylesheet is named whole in the source, where th
   assert.deepEqual(missing, [], 'write the block name out: a63-Card-${part}, not a63-${name}')
 })
 
+it('finds a class name after an escaped newline', () => {
+  assert.deepEqual(blocksIn(String.raw`"card\na63-Badge"`), ['a63-Badge'])
+})
+
 describe('atom63Styles in a Vite build', () => {
   // One folder for every build, as in an app: the bundler hashes module paths too, so builds from
   // different folders never share a file name.
@@ -118,10 +122,11 @@ describe('atom63Styles in a Vite build', () => {
 
   const css = `
     .a63-Card{color:red}.a63-Badge{color:blue}.a63-Tabs{color:green}.a63-Menu{color:pink}
-    [data-a63-theme=aqua]{--x:1}[data-a63-theme=modern]{--x:2}`
+    [data-a63-theme=aqua]{--x:1}[data-a63-theme=modern]{--x:2}[data-a63-theme=retro]{--x:3}`
 
   /** Build an app with a lazy chunk that has its own stylesheet, and read back every file. */
   async function buildApp({
+    extraCss = '',
     options,
     entry = '',
     lazy = '',
@@ -133,7 +138,7 @@ describe('atom63Styles in a Vite build', () => {
       path.join(root, 'index.html'),
       `<html data-a63-theme="${theme}"><div class="a63-Tabs"></div><script type="module" src="./main.js"></script></html>`
     )
-    await writeFile(path.join(root, 'main.css'), css)
+    await writeFile(path.join(root, 'main.css'), css + extraCss)
     await writeFile(path.join(root, 'lazy.css'), `.lazy{color:red}${css}`)
     await writeFile(
       path.join(root, 'main.js'),
@@ -158,9 +163,11 @@ describe('atom63Styles in a Vite build', () => {
   }
 
   it('keeps what a chunk, the HTML or `keep` names, and drops the rest', async () => {
-    const { find } = await buildApp({ options: { themes: ['modern'], keep: ['Menu'] } })
-    for (const file of [/index-.*\.css$/, /lazy-.*\.css$/]) {
-      const [, text] = find(file)
+    const { files, find } = await buildApp({ options: { themes: ['modern'], keep: ['Menu'] } })
+    const [, html] = find(/index\.html$/)
+    const [, entry] = find(/index-.*\.js$/)
+    for (const from of [html, entry]) {
+      const text = files.get(from.match(/assets\/[\w-]+\.css/)[0])
       assert.match(text, /a63-Card/)
       assert.match(text, /a63-Tabs/)
       assert.match(text, /a63-Menu/)
@@ -169,13 +176,22 @@ describe('atom63Styles in a Vite build', () => {
     }
   })
 
-  it('names every stylesheet it renames in the HTML, the chunks and the manifest', async () => {
+  it('names the pruned stylesheets everywhere, and keeps the whole ones for a server build', async () => {
+    const whole = await buildApp({ plugin: false })
     const { files } = await buildApp()
-    const sheets = [...files.keys()].filter(name => name.endsWith('.css'))
-    assert.equal(sheets.length, 2)
-    const rest = [...files].filter(([name]) => !name.endsWith('.css')).map(([, text]) => text)
-    const asked = new Set(rest.join('\n').match(/assets\/[\w-]+\.css/g))
-    assert.deepEqual([...asked].sort(), sheets.sort())
+    const sheetsOf = map => [...map.keys()].filter(name => name.endsWith('.css'))
+    for (const name of sheetsOf(whole.files)) assert.equal(files.get(name), whole.files.get(name))
+
+    const pruned = sheetsOf(files).filter(name => !whole.files.has(name))
+    assert.equal(pruned.length, 2)
+    const loaders = [...files].filter(([name]) => /\.(?:html|js)$/.test(name))
+    const asked = new Set(
+      loaders
+        .map(([, text]) => text)
+        .join()
+        .match(/assets\/[\w-]+\.css/g)
+    )
+    assert.deepEqual([...asked].sort(), pruned.sort())
   })
 
   it('gives a file a new name whenever its content differs, so a cache cannot mix two builds', async () => {
@@ -211,8 +227,27 @@ describe('atom63Styles in a Vite build', () => {
     await assert.rejects(buildApp({ options, theme: 'aqua' }), /data-a63-theme="aqua"/)
   })
 
-  it('refuses a theme that does not exist', () => {
-    assert.throws(() => atom63Styles({ themes: ['mordern'] }), /mordern/)
-    assert.throws(() => atom63Styles({ themes: [] }), /got none/)
+  it('reads the starting theme from the html element only', async () => {
+    const theme = 'modern"><!-- data-a63-theme="aqua" --><i title="'
+    await buildApp({ options: { themes: ['modern'] }, theme })
+  })
+
+  it('refuses to drop a theme of the app itself', async () => {
+    const extraCss = '[data-a63-theme=acme]{--x:3}'
+    await assert.rejects(buildApp({ options: { themes: ['modern'] }, extraCss }), /acme/)
+    const { files } = await buildApp({ options: { themes: ['modern', 'acme'] }, extraCss })
+    assert.match([...files.values()].join(), /acme/)
+    await buildApp({ extraCss })
+  })
+
+  it('refuses a theme no stylesheet has, and an empty list', async () => {
+    await assert.rejects(buildApp({ options: { themes: ['modern', 'mordern'] } }), /mordern/)
+    assert.throws(() => atom63Styles({ themes: [] }), /needs a theme/)
+  })
+
+  it('leaves a stylesheet whole when it cannot give it a new name', async () => {
+    const output = { assetFileNames: 'assets/[hash]/[name][extname]' }
+    const { find } = await buildApp({ output })
+    assert.match(find(/index\.css$/)[1], /a63-Badge/)
   })
 })

@@ -12,21 +12,26 @@ themes. The coordinator gave the go-ahead, in line with YZ's standing instructio
 
   | App | Before | After |
   | --- | --- | --- |
-  | Starter, `app` kind | 1,271 KB (120 KB gzip) | 508 KB (59 KB gzip) |
-  | Creative board, modern only | 1,357 KB (131 KB gzip) | 661 KB (79 KB gzip) |
+  | Starter, `app` kind, all four themes | 1,271 KB (120 KB gzip) | 948 KB (79 KB gzip) |
+  | Starter, `app` kind, modern only | 1,271 KB (120 KB gzip) | 508 KB (59 KB gzip) |
   | Creative board, all four themes | 1,357 KB (131 KB gzip) | 1,101 KB (98 KB gzip) |
+  | Creative board, modern only | 1,357 KB (131 KB gzip) | 661 KB (79 KB gzip) |
 
-- Same rendering. The starter's five pages: 2,204 elements, no difference in any computed value. The docs site's theme
-  review page with component pruning only, all four themes: 11,456 elements, no difference but the angle of a spinning
-  spinner. With the docs built for modern alone, its modern specimens differ only in positions and page heights, because
-  the other themes' specimens beside them lose their styles.
-- The starters set the plugin up. The Vite installation page documents it.
+- Same rendering. The starter's five pages in each of the four themes, and again built for modern alone: 2,204 elements a
+  theme, no difference in any computed value. The docs site's theme review page, components only: 11,456 elements, no
+  difference but the angle of a running spinner. Computed values at rest; hover and open states were not compared.
+- The starters set the plugin up without `themes`, since their settings offer all four. The Vite installation page
+  documents it.
 
 ## Agent choices, not YZ's
 
 - A build plugin instead of one stylesheet import per component (option 1 in the issue). Imports from the components would
   change the cascade order and load twice beside `recipes.css` in apps that work today.
 - Themes are listed by the app, never guessed from its code: a theme can come from storage or a URL.
+- The whole stylesheet stays in the build under its first name, beside the pruned one. A server build works that name out
+  by itself (`import href from './app.css?url'`), and would link a file that is gone.
+- Vite 8 only. On Vite 7, Rollup hashes a chunk before the others are rendered, so the hash can miss a component another
+  page uses.
 - `@atom63/styles` depends on `postcss` and `postcss-selector-parser` now. A regular expression cannot tell a branch of
   `:is()` from a required class.
 
@@ -36,6 +41,9 @@ themes. The coordinator gave the go-ahead, in line with YZ's standing instructio
   The plugin renames the stylesheet by its new content, and feeds what decides the pruning into every chunk's hash, because
   a chunk names the stylesheets it loads. A test builds the same app six ways and fails if one name has two contents. The
   builds have to run in one folder: the bundler hashes module paths, so separate folders never collide and hide the bug.
+- An independent review found that the starters listed only modern while their settings offer four themes. The build check
+  reads the starting theme from `index.html` and cannot see a theme a setting picks. It also found that a theme of the
+  app's own was dropped in silence; the build now stops and names it.
 - **A block's class name has to appear whole in the source** (`a63-Card-${part}`, never `a63-${name}`), or the plugin drops
   its rules. All 196 blocks do, and a test in `packages/styles/scripts/lib/vite-plugin.test.mjs` holds it.
 - Tailwind scans every folder Git does not ignore. A build kept in `dist-old` beside the source adds utilities to the next

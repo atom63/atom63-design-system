@@ -2,7 +2,7 @@ import { Buffer } from 'node:buffer'
 import { createHash } from 'node:crypto'
 import path from 'node:path'
 
-import { blocksIn, pruneCss } from './prune.js'
+import { blocksIn, pruneCss, themesIn } from './prune.js'
 
 const THEMES = ['modern', 'aqua', 'retro', 'terminal']
 
@@ -14,11 +14,8 @@ const THEMES = ['modern', 'aqua', 'retro', 'terminal']
  * @returns {import('vite').Plugin}
  */
 export default function atom63Styles({ themes, keep = [] } = {}) {
-  const unknown = themes?.filter(theme => !THEMES.includes(theme)) ?? []
-  if (unknown.length > 0 || themes?.length === 0) {
-    throw new Error(
-      `atom63Styles: \`themes\` takes one or more of ${THEMES.join(', ')}; got ${unknown.join(', ') || 'none'}.`
-    )
+  if (themes?.length === 0) {
+    throw new Error('atom63Styles: `themes` needs a theme; leave it out to keep them all.')
   }
   const kept = keep.map(name => (name.startsWith('a63-') ? name : `a63-${name}`))
   /** Blocks named in HTML entries, which are read once and stay when a watch build reruns. */
@@ -34,7 +31,7 @@ export default function atom63Styles({ themes, keep = [] } = {}) {
     transformIndexHtml: {
       order: 'pre',
       handler(html, { path: file }) {
-        const shown = html.match(/\bdata-a63-theme=["']?(\w+)/)?.[1]
+        const shown = html.match(/<html\b[^>]*\bdata-a63-theme=["']?([\w-]+)/i)?.[1]
         if (themes && shown && !themes.includes(shown)) {
           throw new Error(
             `atom63Styles: ${file} sets data-a63-theme="${shown}", which \`themes\` leaves out of the build. Add it to \`themes\`.`
@@ -62,22 +59,40 @@ export default function atom63Styles({ themes, keep = [] } = {}) {
     generateBundle: {
       order: 'post',
       handler(output, bundle) {
+        const sheets = Object.values(bundle)
+          .filter(file => file.type === 'asset' && file.fileName.endsWith('.css'))
+          .map(asset => ({ asset, before: textOf(asset.source) }))
+        const defined = new Set(sheets.flatMap(({ before }) => themesIn(before)))
+        const own = [...defined].filter(name => !THEMES.includes(name) && !themes?.includes(name))
+        if (themes && own.length > 0) {
+          this.error(
+            `The CSS has a theme \`themes\` does not list: ${own.join(', ')}. Add it to \`themes\`.`
+          )
+        }
+        const missing = themes?.filter(name => !defined.has(name)) ?? []
+        if (defined.size > 0 && missing.length > 0) {
+          this.error(`No stylesheet has the theme ${missing.join(', ')}, which \`themes\` lists.`)
+        }
+
         const renamed = new Map()
-        for (const asset of Object.values(bundle)) {
-          if (asset.type !== 'asset' || !asset.fileName.endsWith('.css')) continue
-          const before = textOf(asset.source)
+        for (const { asset, before } of sheets) {
           if (!before.includes('a63-')) continue
           const source = pruneCss(before, { blocks, themes })
           if (source === before) continue
 
           const fileName = rehash(asset, source, output.assetFileNames)
-          if (fileName === asset.fileName) {
+          if (!fileName) {
+            this.warn(
+              `${asset.fileName} keeps all its CSS: its hash is not in the file's own name.`
+            )
+          } else if (fileName === asset.fileName) {
             asset.source = source
-            continue
+          } else {
+            // The whole stylesheet stays under its first name: a server build works that name out by
+            // itself (`import href from './app.css?url'`), and must not link a file that is gone.
+            renamed.set(asset.fileName, fileName)
+            this.emitFile({ type: 'asset', fileName, source })
           }
-          renamed.set(asset.fileName, fileName)
-          delete bundle[asset.fileName]
-          this.emitFile({ type: 'asset', fileName, source })
         }
         if (renamed.size > 0) updateReferences(bundle, renamed)
       },
@@ -88,14 +103,17 @@ export default function atom63Styles({ themes, keep = [] } = {}) {
 const textOf = source =>
   typeof source === 'string' ? source : Buffer.from(source).toString('utf8')
 
-/** The asset's name with the hash of its new content, as long as the old one so source maps hold. */
+/**
+ * The asset's name with the hash of its new content, as long as the old one so source maps hold. A
+ * name with no hash stays; `undefined` when there is one this cannot replace.
+ */
 function rehash(asset, source, assetFileNames) {
   const pattern = typeof assetFileNames === 'function' ? assetFileNames(asset) : assetFileNames
   const base = path.posix.basename(asset.fileName)
   const [before, length, after] = splitAtHash(path.posix.basename(pattern))
-  if (length === undefined) return asset.fileName
+  if (length === undefined) return pattern.includes('[hash') ? undefined : asset.fileName
   const match = base.match(new RegExp(`^(${before})[\\w-]{${length}}(${after})$`))
-  if (!match) return asset.fileName
+  if (!match) return undefined
   const hash = createHash('sha256').update(source).digest('base64url').slice(0, Number(length))
   return path.posix.join(path.posix.dirname(asset.fileName), `${match[1]}${hash}${match[2]}`)
 }

@@ -5,9 +5,17 @@ import selectorParser from 'postcss-selector-parser'
 const BLOCK = /^a63-[A-Z][A-Za-z0-9]*/
 const THEME_ATTRIBUTE = 'data-a63-theme'
 
-/** Every component block a piece of JavaScript or HTML names. */
+/**
+ * Every component block a piece of JavaScript or HTML names. No word boundary: in `"\na63-Card"` the
+ * character before the name is the `n` of the escape.
+ */
 export function blocksIn(code) {
-  return code.match(/\ba63-[A-Z][A-Za-z0-9]*/g) ?? []
+  return code.match(/a63-[A-Z][A-Za-z0-9]*/g) ?? []
+}
+
+/** Every theme a stylesheet has rules for. */
+export function themesIn(css) {
+  return [...css.matchAll(/data-a63-theme=["']?([\w-]+)/g)].map(([, theme]) => theme)
 }
 
 /**
@@ -94,7 +102,11 @@ function themesAllowedBy(node, used, every) {
 
 /** `[data-a63-theme]` and `[data-a63-theme=name]`, the two forms the stylesheets use. */
 function isThemeTest(node) {
-  return node.attribute === THEME_ATTRIBUTE && (!node.operator || node.operator === '=')
+  return (
+    node.attribute === THEME_ATTRIBUTE &&
+    !node.insensitive &&
+    (!node.operator || node.operator === '=')
+  )
 }
 
 function themesOfAttribute(node, every) {
