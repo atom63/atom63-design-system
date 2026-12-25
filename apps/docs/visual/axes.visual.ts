@@ -183,12 +183,13 @@ const READ_AXES = `(fixed => {
   /*
    * Colour. Every row paints a surface, or text on one, so the tint and its hue move them all. In
    * Terminal the hue is the brand's own, because the screen has one ink. A row that shows a panel in
-   * Modern shows one in every theme; a control is not a panel, whatever it is filled with.
+   * Modern shows one in every theme. A control is not a panel, whatever it is filled with, and
+   * neither is a tooltip, which Aqua and Terminal draw as a solid label.
    */
   const ROW = {
     surface: { attribute: 'data-a63-surface', values: ['gray', 'sand'], also: ['--a63-surface-tint', '100%'], skip: 'terminal' },
     'surface-tint': { attribute: '--a63-surface-tint', values: ['0%', '100%'], also: ['data-a63-surface', 'sand'] },
-    panel: { attribute: 'data-a63-panel', values: ['solid', 'translucent'], likeModern: true, except: 'button, input, .a63-media-lightbox-zoom-cursor' },
+    panel: { attribute: 'data-a63-panel', values: ['solid', 'translucent'], likeModern: true, except: 'button, input, .a63-media-lightbox-zoom-cursor, .a63-Tooltip-popup' },
   }
   const paint = element => {
     const css = style(element)
