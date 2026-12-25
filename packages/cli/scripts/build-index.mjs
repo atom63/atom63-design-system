@@ -43,6 +43,7 @@ const entryDocs = {
   '@atom63/ui-react/media/lightbox': 'pattern-media',
   '@atom63/ui-react/preview': 'architecture-preview-exports',
   '@atom63/ui-react/theme': 'architecture-appearance-ui',
+  '@atom63/ui-react/theme/appearance-menu': 'architecture-appearance-ui',
   '@atom63/mdx': 'pattern-mdx',
   '@atom63/mdx/blocks': 'pattern-mdx-blocks',
   '@atom63/mdx/blocks/credits-block': 'pattern-mdx-blocks',

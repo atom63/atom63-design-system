@@ -43,6 +43,7 @@ const packages = {
     'ui-react.media-lightbox': 'dist/media/media-lightbox/parts/index.d.ts',
     'ui-react.preview': 'dist/preview/index.d.ts',
     'ui-react.theme': 'dist/theme/index.d.ts',
+    'ui-react.theme-appearance-menu': 'dist/theme/appearance/appearance-menu.d.ts',
   },
   'packages/mdx': {
     mdx: 'dist/index.d.ts',

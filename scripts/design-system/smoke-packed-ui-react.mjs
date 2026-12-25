@@ -395,6 +395,7 @@ import {
   type ReactVerifiedContractId,
 } from '@atom63/ui-react/preview'
 import { MODE_OPTIONS, type ThemeMode } from '@atom63/ui-react/theme'
+import { AppearanceMenuTrigger } from '@atom63/ui-react/theme/appearance-menu'
 import { StrictMode } from 'react'
 
 import { createRoot } from 'react-dom/client'
@@ -412,6 +413,7 @@ const publicApiReferences = {
   InputOTP,
   Lightbox,
   MODE_OPTIONS,
+  AppearanceMenuTrigger,
   ATOM63_MOTION_EASE,
   ButtonGroupProvider,
   DialogPrimitive,
