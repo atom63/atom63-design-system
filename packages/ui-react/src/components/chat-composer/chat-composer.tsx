@@ -9,7 +9,6 @@ import { ArrowUp, AudioLines, Square } from 'lucide-react'
 import * as React from 'react'
 
 import { cn } from '../../lib/cn'
-import { mergeRefs } from '../../lib/merge-refs'
 import { Button } from '../button'
 import {
   InputGroup,
@@ -171,11 +170,12 @@ export function ChatComposer({
 
   // Measured after every change of the text, whoever makes it: typing, a starting value, a recalled
   // message or the host. Once the field is a block, its width says nothing about the row.
-  const fieldRef = React.useRef<HTMLTextAreaElement>(null)
+  const groupRef = React.useRef<HTMLDivElement>(null)
   React.useLayoutEffect(() => {
     if (layout !== 'inline' || multiline) return
-    const field = fieldRef.current
-    setWrappedAt(field && wraps(field) ? value.length : null)
+    const field = groupRef.current?.querySelector('textarea')
+    // An empty field is as tall as its placeholder, which may wrap where the text will not.
+    setWrappedAt(value && field && wraps(field) ? value.length : null)
   }, [layout, multiline, value])
 
   const setValue = (next: string) => {
@@ -189,8 +189,7 @@ export function ChatComposer({
     if (!controlled) setOwnValue('')
   }
 
-  const { onKeyDown, ref: hostRef, ...fieldProps } = textareaProps ?? {}
-  const mergedFieldRef = React.useMemo(() => mergeRefs(fieldRef, hostRef), [hostRef])
+  const { onKeyDown, ...fieldProps } = textareaProps ?? {}
 
   return (
     <form
@@ -206,7 +205,7 @@ export function ChatComposer({
       }}
       {...props}
     >
-      <InputGroup className="a63-ChatComposer-group" disabled={disabled}>
+      <InputGroup className="a63-ChatComposer-group" disabled={disabled} ref={groupRef}>
         <InputGroupTextarea
           aria-label={label}
           data-slot="chat-composer-field"
@@ -215,7 +214,6 @@ export function ChatComposer({
           {...fieldProps}
           disabled={disabled}
           enterKeyHint={submitOnEnter ? 'send' : 'enter'}
-          ref={mergedFieldRef}
           onChange={event => setValue(event.currentTarget.value)}
           onKeyDown={event => {
             onKeyDown?.(event)

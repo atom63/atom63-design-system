@@ -120,6 +120,33 @@ describe('ChatComposer layout', () => {
     height.mockRestore()
   })
 
+  it('stays one row while only its placeholder wraps', () => {
+    // A narrow field: the placeholder takes three lines, a short message one.
+    const height = vi
+      .spyOn(HTMLElement.prototype, 'scrollHeight', 'get')
+      .mockImplementation(function (this: HTMLElement) {
+        return this instanceof HTMLTextAreaElement && !this.value ? 60 : 20
+      })
+    const { container } = render(
+      <ChatComposer
+        placeholder="Ask anything about your trips and plans"
+        textareaProps={{ style: { lineHeight: '20px' } }}
+      />
+    )
+    const form = container.querySelector('[data-slot="chat-composer"]')
+    expect(form).not.toHaveAttribute('data-multiline')
+    fireEvent.change(screen.getByRole('textbox'), { target: { value: 'hi' } })
+    expect(form).not.toHaveAttribute('data-multiline')
+    height.mockRestore()
+  })
+
+  it("runs the cleanup of the host's ref", () => {
+    const cleanup = vi.fn()
+    const { unmount } = render(<ChatComposer textareaProps={{ ref: () => cleanup }} />)
+    unmount()
+    expect(cleanup).toHaveBeenCalledOnce()
+  })
+
   it('keeps the stacked layout without a multiline flag', () => {
     const { container } = render(<ChatComposer defaultValue={'One\nTwo'} layout="stacked" />)
     const form = container.querySelector('[data-slot="chat-composer"]')

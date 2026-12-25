@@ -1,5 +1,5 @@
 // ButtonGroup's golden cells (packages/design/generated/button-group.cells.json) against Chromium; see ./cells.ts.
-import { describe } from 'vitest'
+import { describe, expect, it } from 'vitest'
 
 import table from '../../../design/generated/button-group.cells.json'
 import binding from '../../../ui-react/src/components/button-group/button-group.binding.json'
@@ -65,4 +65,17 @@ async function draw(id: string): Promise<Drawn> {
 
 describe('ButtonGroup golden cells match Chromium', () => {
   checkCells(table, binding, draw, { atLeast: 40 })
+
+  it('fills a quiet member while it is pressed as it does while it stays selected', async () => {
+    const { elements } = await draw('md/rest')
+    const quiet = elements['quiet-member'] as HTMLElement
+    quiet.style.transition = 'none'
+    const rest = getComputedStyle(quiet).backgroundColor
+    quiet.setAttribute('aria-pressed', 'true')
+    const selected = getComputedStyle(quiet).backgroundColor
+    quiet.removeAttribute('aria-pressed')
+    await force(quiet, ['active'])
+    expect(selected).not.toBe(rest)
+    expect(getComputedStyle(quiet).backgroundColor).toBe(selected)
+  })
 })
