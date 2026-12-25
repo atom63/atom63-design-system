@@ -1,4 +1,3 @@
-export type ComponentPreviewProfile = 'canvas' | 'compact' | 'standard'
 import componentUsage from '../../../../packages/design/generated/component-usage.json'
 import { getComponentMaturity } from './component-contract'
 
@@ -34,11 +33,9 @@ export type ComponentCatalogItem = {
     | '@atom63/ui-react/calendar'
     | '@atom63/ui-react/chart'
     | '@atom63/ui-react/layout'
-  previewProfile: ComponentPreviewProfile
   relatedSlugs: readonly string[]
   slug: string
   status: ComponentStatus
-  storyExport: string
   summary: string
   usage: string
   usageExports: readonly string[]
@@ -243,54 +240,6 @@ const componentDefinitions: Record<string, ComponentDefinition> = {
   tooltip: { usageExports: ['TooltipProvider', 'Tooltip', 'TooltipTrigger', 'TooltipContent'] },
 }
 
-const canvasPreviewComponents = new Set([
-  'calendar',
-  'carousel',
-  'command',
-  'navigation-menu',
-  'resizable',
-  'scroll-area',
-  'scrollable-list',
-  'sidebar',
-  'sidebar-nav-tree',
-  'table',
-])
-
-const standardPreviewComponents = new Set([
-  'accordion',
-  'alert-dialog',
-  'autocomplete',
-  'card',
-  'connected-panel',
-  'context-menu',
-  'dialog',
-  'drawer',
-  'dropdown-menu',
-  'empty',
-  'feedback-state',
-  'form',
-  'input-otp',
-  'item',
-  'menubar',
-  'popover',
-  'preview-card',
-  'select',
-  'sheet',
-  'toaster',
-])
-
-const storyExportOverrides: Record<string, string> = {
-  command: 'Inline',
-  'destination-link': 'Internal',
-  'load-more-trigger': 'States',
-  meter: 'Levels',
-  progress: 'WithLabelAndValue',
-  resizable: 'Horizontal',
-  sidebar: 'DocsPreview',
-  toolbar: 'WithMainAction',
-  skeleton: 'CardPlaceholder',
-}
-
 function component(slug: string, category: string): ComponentCatalogItem {
   const definition = componentDefinitions[slug]
   if (!definition) {
@@ -320,14 +269,8 @@ function component(slug: string, category: string): ComponentCatalogItem {
     usage: usage.when,
     category,
     importPath: definition.importPath ?? '@atom63/ui-react',
-    previewProfile: canvasPreviewComponents.has(slug)
-      ? 'canvas'
-      : standardPreviewComponents.has(slug)
-        ? 'standard'
-        : 'compact',
     slug,
     status,
-    storyExport: storyExportOverrides[slug] ?? 'Playground',
   }
 }
 

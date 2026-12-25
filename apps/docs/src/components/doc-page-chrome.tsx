@@ -23,7 +23,9 @@ import { loadDocSource } from '../lib/doc-source'
 import { docNavSurface } from '../lib/doc-surfaces'
 import { clsx } from 'clsx'
 
-export const DOC_TOC_HEADING_SELECTOR = '[data-mdx-content] h2, article h2'
+/** The page's own sections: a heading inside a drawn component (a dialog's title) is not one. */
+export const DOC_TOC_HEADING_SELECTOR =
+  ':is([data-mdx-content], article) h2:not(:is(.docs-figure-stage, .doc-example) *)'
 
 export function DocBreadcrumb({
   area,

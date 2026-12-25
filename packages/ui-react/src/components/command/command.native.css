@@ -28,7 +28,7 @@
 }
 @media (min-width: 640px) {
   .a63-Command-viewport {
-    padding-block: 10vh;
+    padding-block: calc(var(--a63-viewport-height, 100vh) * 0.1);
   }
 }
 

@@ -950,3 +950,235 @@ article :is(h1, h2, h3) {
 .token-inspector .doc-example {
   margin-block: 0;
 }
+
+/* ── Component figures: the anatomy with its pins, and each state drawn ─── */
+
+.docs-figure-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  justify-items: center;
+  min-width: 0;
+  overflow: clip;
+  border: 1px solid var(--a63-border-subtle);
+  border-radius: var(--radius-xl);
+  background: var(--a63-surface-page);
+  color: var(--a63-text-primary);
+}
+
+.docs-anatomy-stage {
+  min-height: max(
+    --spacing(56),
+    calc(var(--docs-anatomy-pins, 0px) + 2 * var(--a63-spacing-group))
+  );
+  padding-block: var(--a63-spacing-section);
+  padding-inline: --spacing(14);
+}
+
+.docs-anatomy-sample {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  width: 100%;
+  max-width: 28rem;
+}
+
+.docs-anatomy-sample[data-zoom='2'] > * {
+  zoom: 2;
+}
+
+.docs-anatomy-sample[data-zoom='3'] > * {
+  zoom: 3;
+}
+
+.docs-anatomy-leaders {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.docs-anatomy-leaders line {
+  stroke: var(--a63-action-primary);
+  opacity: 0.5;
+}
+
+.docs-anatomy-leaders circle {
+  fill: var(--a63-action-primary);
+}
+
+.docs-anatomy-leaders rect {
+  fill: color-mix(in oklch, var(--a63-action-primary) 12%, transparent);
+  stroke: var(--a63-action-primary);
+  rx: 2px;
+}
+
+.docs-anatomy-leaders g[data-active] line {
+  opacity: 1;
+}
+
+.docs-anatomy-pin,
+.docs-anatomy-number {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.docs-anatomy-pin {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  translate: calc(var(--docs-pin-x) - 50%) calc(var(--docs-pin-y) - 50%);
+  background: var(--a63-action-primary);
+  color: var(--a63-action-primary-foreground);
+}
+
+.docs-anatomy-number {
+  flex: none;
+  background: var(--a63-surface-muted);
+  color: var(--a63-text-secondary);
+}
+
+.docs-anatomy-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--a63-spacing-group) var(--a63-spacing-section);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.docs-anatomy-list li {
+  display: flex;
+  gap: var(--a63-spacing-item);
+}
+
+.docs-anatomy-number[data-off-figure] {
+  background: none;
+}
+
+.docs-anatomy-list li[data-active] .docs-anatomy-number {
+  background: var(--a63-action-primary);
+  color: var(--a63-action-primary-foreground);
+}
+
+.docs-anatomy-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--a63-spacing-item);
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+.docs-anatomy-name > span {
+  color: var(--a63-text-tertiary);
+  font-size: var(--text-xs);
+}
+
+.docs-anatomy-role {
+  margin: var(--a63-spacing-tight) 0 0;
+  color: var(--a63-text-secondary);
+  font-size: var(--text-sm);
+  text-wrap: pretty;
+}
+
+.docs-state-grid,
+.docs-state-words {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--a63-spacing-section) var(--a63-spacing-group);
+  margin: 0;
+}
+
+.docs-state-grid figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.docs-state-stage {
+  min-height: --spacing(28);
+  padding: var(--a63-spacing-group);
+}
+
+/* A scrim shows the edge of the box it covers, so the box gets the corner of a small screen. */
+.docs-open-stage:has([data-slot$='-backdrop'], [data-slot='drawer-overlay']) {
+  overflow: clip;
+  border-radius: var(--radius-lg);
+}
+
+/* A scrim, and a panel at the edge of it, reach the frame. */
+.docs-state-stage:has(
+  > .docs-open-stage :is([data-slot$='-backdrop'], [data-slot='drawer-overlay'])
+) {
+  padding: 0;
+}
+
+.docs-state-grid figcaption,
+.docs-state-words > div {
+  display: grid;
+  align-content: start;
+  gap: var(--a63-spacing-tight);
+  color: var(--a63-text-secondary);
+  font-size: var(--text-sm);
+  text-wrap: pretty;
+}
+
+.docs-state-grid figcaption {
+  max-width: none;
+  margin: var(--a63-spacing-item) 0 0;
+  text-align: start;
+}
+
+.docs-state-grid figcaption strong,
+.docs-state-words dt {
+  color: var(--a63-text-primary);
+  font-weight: 500;
+}
+
+.docs-state-words dd {
+  margin: 0;
+}
+
+@container (min-width: 28rem) {
+  .docs-anatomy-list,
+  .docs-state-grid:not([data-layout='wide']),
+  .docs-state-words {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 42rem) {
+  .docs-state-grid[data-layout='grid'] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* The demo sits in the middle of a stage as wide as the example, whatever width it asks for. */
+.docs-demo-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  justify-items: center;
+  width: 100%;
+  min-height: --spacing(56);
+}
+
+.docs-open-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  justify-items: center;
+  width: 100%;
+  transform: translateZ(0);
+}

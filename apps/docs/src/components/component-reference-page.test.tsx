@@ -5,6 +5,7 @@ import { componentCatalogItems } from '../lib/component-catalog'
 import { componentAxisGuidanceHeading } from '../lib/component-docs'
 import { ComponentGuidanceSection, ComponentUsage } from './component-guidance'
 import { ComponentPreview } from './component-reference-page'
+import { demoLoaders } from './figures/figure-data'
 
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
 
@@ -36,41 +37,31 @@ if (typeof window.matchMedia !== 'function') {
 
 async function waitForPreview(container: HTMLElement) {
   for (let attempt = 0; attempt < 100; attempt += 1) {
-    if (!container.querySelector('[aria-label="Loading representative preview"]')) {
+    if (!container.querySelector('[aria-label="Loading preview"]')) {
       return
     }
     await act(async () => {
       await new Promise(resolve => window.setTimeout(resolve, 10))
     })
   }
-  throw new Error('Representative preview did not finish loading')
+  throw new Error('Preview did not finish loading')
 }
 
 describe('generated component references', () => {
-  it('renders every representative story without falling back to an error state', async () => {
-    for (const item of componentCatalogItems) {
+  it('renders every demo without falling back to an error state', async () => {
+    for (const item of componentCatalogItems.filter(({ slug }) => demoLoaders(slug))) {
       const container = document.createElement('div')
       document.body.append(container)
       const root = createRoot(container)
 
       await act(async () => {
-        root.render(<ComponentPreview previewProfile={item.previewProfile} slug={item.slug} />)
+        root.render(<ComponentPreview slug={item.slug} />)
       })
       await waitForPreview(container)
 
       expect(container.textContent, `${item.slug} preview`).not.toMatch(
-        /representative preview could not be rendered/i
+        /preview could not be rendered/i
       )
-      expect(container.textContent, `${item.slug} story`).not.toMatch(
-        /representative story is unavailable/i
-      )
-      expect(container.textContent, `${item.slug} story module`).not.toMatch(
-        /no co-located representative story/i
-      )
-      expect(
-        container.querySelector('[data-preview-profile]'),
-        `${item.slug} preview container`
-      ).not.toBeNull()
       expect(container.querySelector('.doc-example'), `${item.slug} example shell`).not.toBeNull()
       expect(
         container.querySelector('[data-component-preview-stage]'),

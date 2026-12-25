@@ -1,7 +1,63 @@
 import { THEME_OPTIONS } from '@atom63/ui-react/theme'
-import { useEffect, useLayoutEffect, useState } from 'react'
-import { templateStoryLoaders } from '../../lib/template-stories'
-import { type StoryModule, StoryModulePreview } from '../component-reference-page'
+import { type ComponentType, createElement, useEffect, useLayoutEffect, useState } from 'react'
+import {
+  type StoryDefinition,
+  type StoryModule,
+  templateStoryLoaders,
+} from '../../lib/template-stories'
+
+function StoryUnavailable({ reason }: { reason: string }) {
+  return (
+    <p className="m-0 text-sm text-muted-foreground" role="status">
+      {reason}
+    </p>
+  )
+}
+
+function isStoryDefinition(value: unknown): value is StoryDefinition {
+  return Boolean(value && typeof value === 'object')
+}
+
+function namedStory(storyModule: StoryModule, storyExport: string): StoryDefinition | null {
+  const story = storyModule[storyExport]
+  return isStoryDefinition(story) ? story : null
+}
+
+function StoryModulePreview({
+  storyExport,
+  storyModule,
+}: {
+  storyExport: string
+  storyModule: StoryModule
+}) {
+  const meta = storyModule.default ?? {}
+  const story = namedStory(storyModule, storyExport)
+  if (!story) {
+    return <StoryUnavailable reason="The template's story is unavailable." />
+  }
+
+  const args = { ...meta.args, ...story.args }
+  const BaseStory: ComponentType = () => {
+    if (story.render) {
+      return <>{story.render(args)}</>
+    }
+    if (meta.component) {
+      return createElement(meta.component, args)
+    }
+    return <StoryUnavailable reason="The template's story has no render function." />
+  }
+
+  const decorators = [...(meta.decorators ?? []), ...(story.decorators ?? [])]
+  const DecoratedStory = decorators.reduceRight<ComponentType>(
+    (CurrentStory, decorate) =>
+      function StoryWithDecorator() {
+        return <>{decorate(CurrentStory, { args })}</>
+      },
+    BaseStory
+  )
+
+  return <DecoratedStory />
+}
 
 /** The theme a gallery frame asked for in `?theme=`, when it names one of the bundled themes. */
 export function requestedTheme(search: string): string | null {

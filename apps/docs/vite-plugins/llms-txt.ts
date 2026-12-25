@@ -195,11 +195,13 @@ export async function readEntryMarkdown(
   }
 
   if (entry.componentSlug) {
-    return componentDocMarkdown(
-      entry.componentSlug,
-      uiReactIndexSource,
-      await readComponentSpec(pagesDir, entry.componentSlug)
-    )
+    return componentDocMarkdown(entry.componentSlug, uiReactIndexSource, {
+      demo: await fs.readFile(
+        path.resolve(pagesDir, '../demos', `${entry.componentSlug}.tsx`),
+        'utf8'
+      ),
+      spec: await readComponentSpec(pagesDir, entry.componentSlug),
+    })
   }
 
   const source = await fs.readFile(path.join(pagesDir, `${entry.slug}.mdx`), 'utf8')

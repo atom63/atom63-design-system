@@ -11,6 +11,7 @@ import {
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from './navigation-menu'
+import navigationMenuBinding from './navigation-menu.binding.json'
 
 function Example() {
   return (
@@ -63,6 +64,22 @@ function Interactive({ onNavigate }: { onNavigate?: () => void }) {
 const trigger = (name: string) => screen.getByRole('button', { name })
 
 describe('NavigationMenu', () => {
+  it('marks a disabled trigger with the attribute its stylesheet draws', () => {
+    render(
+      <NavigationMenu>
+        <NavigationMenuList>
+          <NavigationMenuItem>
+            <NavigationMenuTrigger disabled>Products</NavigationMenuTrigger>
+          </NavigationMenuItem>
+        </NavigationMenuList>
+      </NavigationMenu>
+    )
+    const [disabled] = navigationMenuBinding.states.disabled
+    expect(
+      screen.getByRole('button', { name: 'Products' }).matches(disabled?.selectors[0] ?? '')
+    ).toBe(true)
+  })
+
   it('renders the root, list, item and trigger with their slots', () => {
     const { container } = render(<Example />)
     expect(container.querySelector('[data-slot="navigation-menu"]')).toHaveClass(

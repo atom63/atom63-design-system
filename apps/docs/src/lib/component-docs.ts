@@ -257,7 +257,7 @@ ${related}`
 export function componentDocMarkdown(
   slug: string,
   uiReactIndexSource: string,
-  spec?: ComponentSpecSource
+  { demo, spec }: { demo?: string; spec?: ComponentSpecSource } = {}
 ): string {
   const doc = getComponentDoc(slug)
   if (!doc) {
@@ -276,11 +276,7 @@ ${doc.summary}
 
 **Status:** ${status}
 
-## Preview
-
-The live documentation page renders the \`${doc.item.storyExport}\` story maintained with the component.
-
-## Guidance
+${demo ? `## Preview\n\n\`\`\`tsx\n${demo.trim()}\n\`\`\`\n\n` : ''}## Guidance
 
 ${guidance}
 ${axisGuidance ? `\n${axisGuidance}\n` : ''}${accessibility ? `\n${accessibility}\n` : ''}

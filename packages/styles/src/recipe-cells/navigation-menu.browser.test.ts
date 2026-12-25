@@ -34,7 +34,7 @@ async function draw(id: string): Promise<Drawn> {
   content.append(link)
   popup.append(content)
   if (states.includes('open')) trigger.dataset.popupOpen = ''
-  if (states.includes('disabled')) trigger.dataset.disabled = ''
+  if (states.includes('disabled')) trigger.ariaDisabled = 'true'
   if (states.includes('current')) link.dataset.active = ''
   for (const edge of ['starting', 'ending'])
     if (states.includes(edge)) {

@@ -3,7 +3,8 @@
  * llms.txt lists) and fails on a page that throws or logs a console error, a
  * page without exactly one h1, a page wider than the viewport, or an axe
  * violation. The component examples a page embeds are left out of the h1
- * count and axe: Storybook renders and audits each of them.
+ * count and axe: Storybook renders and audits each of them. The anatomy and
+ * state figures are left out of the h1 count only.
  *
  * Desktop in light mode and phone in dark mode cover both widths and both
  * modes in half the time of every combination. A scroller that scrolls on past
@@ -83,6 +84,10 @@ const routes = shardOf(allRoutes, shardArg)
 /** The pages people land on, opened at a large-screen width too. */
 const LANDING_ROUTES = ['/', '/docs/installation', '/themes', '/blocks']
 
+const EXAMPLES = '.doc-example-shell'
+// An anatomy or state figure draws the component itself, and a PageTitle is an h1. axe still reads it.
+const FIGURES = '.docs-figure-stage'
+
 // At least 70% of the viewport, up to 900px: the docs column is about 1000px wide.
 const minMainWidth = viewportWidth => Math.min(viewportWidth * 0.7, 900)
 
@@ -92,7 +97,8 @@ const { problems: found, summary } = await checkRoutes({
     { mode: 'light', viewport: 'desktop' },
     { mode: 'dark', viewport: 'phone' },
   ],
-  exclude: '.doc-example-shell',
+  exclude: EXAMPLES,
+  excludeHeadings: `${EXAMPLES}, ${FIGURES}`,
   minMainWidth,
   routes,
 })
@@ -102,7 +108,8 @@ const wide =
     ? await checkRoutes({
         appDir,
         combinations: [{ mode: 'dark', viewport: 'wide' }],
-        exclude: '.doc-example-shell',
+        exclude: EXAMPLES,
+        excludeHeadings: `${EXAMPLES}, ${FIGURES}`,
         minMainWidth,
         routes: wideRoutes,
       })

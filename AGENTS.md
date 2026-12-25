@@ -52,6 +52,11 @@ version for coding agents.
   merge. `axes.visual.ts` in the same job fails for an element that ignores a personalization axis (radius, font, type
   scale, density, surface, tint, brand, panel) in any theme: take the value from a token, or add an exception with its
   reason when standing still is the design.
+- **Draw a new component on its docs page.** `apps/docs/src/demos/<name>.tsx` is the demo at the top of the page (and
+  its Code tab), `<name>.figures.tsx` what the Anatomy and States sections draw; the README there says how. A docs unit
+  test fails for a component without them, or for a part or state with no decision, and `docs-visual` opens every
+  page and fails for a part no pin finds or a state no element is in. A state is forced through the binding's own
+  selectors, so a picture that looks wrong is usually the component, not the figure: fix it there.
 - **Change a token in its DTCG source** under `packages/design/tokens` (tokens, `contracts/`, `themes/`,
   native CSS, the public tier), then run `pnpm --filter @atom63/styles generate:tokens`, which builds
   the CSS and manifest from them and copies into `packages/styles/src` only what the package publishes

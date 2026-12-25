@@ -1,159 +1,14 @@
 import { mdxComponents } from '@atom63/mdx'
-import { DocExample } from '@atom63/mdx/blocks'
-import {
-  Component,
-  createElement,
-  lazy,
-  Suspense,
-  type ComponentType,
-  type ErrorInfo,
-  type ReactNode,
-} from 'react'
-import {
-  componentCatalogItems,
-  componentLabel,
-  type ComponentCatalogItem,
-} from '../lib/component-catalog'
-import { loadChunk } from '../lib/load-chunk'
+import { Component, Suspense, type ComponentType, type ErrorInfo, type ReactNode } from 'react'
+import { componentLabel, type ComponentCatalogItem } from '../lib/component-catalog'
 import { getComponentDoc } from '../lib/component-docs'
 import { ComponentAccessibilitySection } from './component-accessibility-section'
+import { componentDemo } from './component-demo'
 import { ComponentContractSection } from './component-contract-section'
 import { ComponentSpecSection } from './component-spec-section'
 import { ComponentGuidanceSection } from './component-guidance'
 import { ComponentReferenceUtilities } from './component-reference-utilities'
-import { clsx } from 'clsx'
 import { TokenInspector } from './token-inspector'
-
-type StoryArgs = Record<string, unknown>
-
-type StoryDecorator = (Story: ComponentType, context: { args: StoryArgs }) => ReactNode
-
-type StoryDefinition = {
-  args?: StoryArgs
-  decorators?: readonly StoryDecorator[]
-  render?: (args: StoryArgs) => ReactNode
-}
-
-type StoryMeta = {
-  args?: StoryArgs
-  component?: ComponentType<StoryArgs>
-  decorators?: readonly StoryDecorator[]
-}
-
-export type StoryModule = Record<string, unknown> & {
-  default?: StoryMeta
-}
-
-type GeneratedStoryPreviewProps = {
-  previewProfile: ComponentCatalogItem['previewProfile']
-}
-
-const componentStoryModules = import.meta.glob<StoryModule>(
-  '../../../../packages/ui-react/src/components/*/*.stories.tsx'
-)
-const componentStorySources = import.meta.glob<string>(
-  '../../../../packages/ui-react/src/components/*/*.stories.tsx',
-  {
-    import: 'default',
-    query: '?raw',
-  }
-)
-
-function storySlugFromPath(path: string): string | null {
-  const match = /\/components\/([^/]+)\/([^/]+)\.stories\.tsx$/.exec(path)
-  if (!match || match[1] !== match[2]) {
-    return null
-  }
-
-  return match[1] ?? null
-}
-
-const storyPreviews = Object.fromEntries(
-  Object.entries(componentStoryModules).flatMap(([path, loadModule]) => {
-    const slug = storySlugFromPath(path)
-    if (!slug) {
-      return []
-    }
-    const item = componentCatalogItems.find(candidate => candidate.slug === slug)
-    if (!item) {
-      return []
-    }
-
-    const loadSource = componentStorySources[path]
-    if (!loadSource) {
-      return []
-    }
-
-    const Preview = lazy(async () => {
-      const [storyModule, storySource] = await Promise.all([
-        loadChunk(loadModule),
-        loadChunk(loadSource),
-      ])
-      return {
-        default: function RepresentativeStory({ previewProfile }: GeneratedStoryPreviewProps) {
-          return (
-            <GeneratedComponentExample
-              previewProfile={previewProfile}
-              storyExport={item.storyExport}
-              storyModule={storyModule}
-              storySource={storySource}
-            />
-          )
-        },
-      }
-    })
-
-    return [[slug, Preview]]
-  })
-) as Record<string, ComponentType<GeneratedStoryPreviewProps>>
-
-function isStoryDefinition(value: unknown): value is StoryDefinition {
-  return Boolean(value && typeof value === 'object')
-}
-
-function representativeStory(
-  storyModule: StoryModule,
-  storyExport: string
-): StoryDefinition | null {
-  const story = storyModule[storyExport]
-  return isStoryDefinition(story) ? story : null
-}
-
-export function StoryModulePreview({
-  storyExport,
-  storyModule,
-}: {
-  storyExport: string
-  storyModule: StoryModule
-}) {
-  const meta = storyModule.default ?? {}
-  const story = representativeStory(storyModule, storyExport)
-  if (!story) {
-    return <PreviewUnavailable reason="The selected representative story is unavailable." />
-  }
-
-  const args = { ...meta.args, ...story.args }
-  const BaseStory: ComponentType = () => {
-    if (story.render) {
-      return <>{story.render(args)}</>
-    }
-    if (meta.component) {
-      return createElement(meta.component, args)
-    }
-    return <PreviewUnavailable reason="The representative story has no render function." />
-  }
-
-  const decorators = [...(meta.decorators ?? []), ...(story.decorators ?? [])]
-  const DecoratedStory = decorators.reduceRight<ComponentType>(
-    (CurrentStory, decorate) =>
-      function StoryWithDecorator() {
-        return <>{decorate(CurrentStory, { args })}</>
-      },
-    BaseStory
-  )
-
-  return <DecoratedStory />
-}
 
 function PreviewUnavailable({ reason }: { reason: string }) {
   return (
@@ -192,7 +47,7 @@ class PreviewErrorBoundary extends Component<PreviewErrorBoundaryProps, PreviewE
   render() {
     if (this.state.error) {
       return (
-        <PreviewUnavailable reason="This representative preview could not be rendered. The usage and API reference remain available below." />
+        <PreviewUnavailable reason="This preview could not be rendered. The usage and API reference remain available below." />
       )
     }
 
@@ -200,73 +55,25 @@ class PreviewErrorBoundary extends Component<PreviewErrorBoundaryProps, PreviewE
   }
 }
 
-const previewProfileClassNames: Record<ComponentCatalogItem['previewProfile'], string> = {
-  canvas: 'min-h-60 max-h-[26rem] items-start',
-  compact: 'min-h-28 max-h-60 items-center',
-  standard: 'min-h-40 max-h-80 items-center',
-}
-
-function GeneratedComponentExample({
-  previewProfile,
-  storyExport,
-  storyModule,
-  storySource,
-}: {
-  previewProfile: ComponentCatalogItem['previewProfile']
-  storyExport: string
-  storyModule: StoryModule
-  storySource: string
-}) {
-  return (
-    <DocExample className="my-0" code={storySource.trim()} codeLabel="Code" wide>
-      <div
-        className="relative isolate w-full min-w-0 [transform:translateZ(0)] overflow-auto [contain:layout_paint]"
-        data-preview-profile={previewProfile}
-      >
-        <div
-          className={clsx(
-            'flex w-full min-w-full justify-center',
-            previewProfileClassNames[previewProfile]
-          )}
-          data-component-preview-stage=""
-        >
-          <div className="flex w-full max-w-full flex-wrap [&>*]:mx-auto">
-            <StoryModulePreview storyExport={storyExport} storyModule={storyModule} />
-          </div>
-        </div>
-      </div>
-    </DocExample>
-  )
-}
-
-export function ComponentPreview({
-  previewProfile,
-  slug,
-}: {
-  previewProfile: ComponentCatalogItem['previewProfile']
-  slug: string
-}) {
-  const StoryPreview = storyPreviews[slug]
+export function ComponentPreview({ slug }: { slug: string }) {
+  const Demo = componentDemo(slug)
+  if (!Demo) return <PreviewUnavailable reason="This component has no demo yet." />
 
   return (
     <PreviewErrorBoundary resetKey={slug}>
-      {StoryPreview ? (
-        <Suspense
-          fallback={
-            <div
-              aria-label="Loading representative preview"
-              className="flex min-h-44 w-full items-center justify-center rounded-xl border border-border/80 bg-card/40"
-              role="status"
-            >
-              <span className="h-8 w-32 animate-pulse rounded-md bg-muted motion-reduce:animate-none" />
-            </div>
-          }
-        >
-          <StoryPreview previewProfile={previewProfile} />
-        </Suspense>
-      ) : (
-        <PreviewUnavailable reason="No co-located representative story is available." />
-      )}
+      <Suspense
+        fallback={
+          <div
+            aria-label="Loading preview"
+            className="flex min-h-44 w-full items-center justify-center rounded-xl border border-border/80 bg-card/40"
+            role="status"
+          >
+            <span className="h-8 w-32 animate-pulse rounded-md bg-muted motion-reduce:animate-none" />
+          </div>
+        }
+      >
+        <Demo />
+      </Suspense>
     </PreviewErrorBoundary>
   )
 }
@@ -301,7 +108,7 @@ export function ComponentReferencePage({ componentSlug }: { componentSlug: strin
 
       <H2 id="preview">Preview</H2>
       <TokenInspector slug={componentSlug}>
-        <ComponentPreview previewProfile={doc.item.previewProfile} slug={componentSlug} />
+        <ComponentPreview slug={componentSlug} />
       </TokenInspector>
 
       <H2 id="guidance">Guidance</H2>
@@ -313,9 +120,9 @@ export function ComponentReferencePage({ componentSlug }: { componentSlug: strin
 
       <ComponentGuidanceSection slug={componentSlug} />
 
-      <ComponentAccessibilitySection componentSlug={componentSlug} />
-
       <ComponentSpecSection componentSlug={componentSlug} />
+
+      <ComponentAccessibilitySection componentSlug={componentSlug} />
 
       <ComponentContractSection componentSlug={componentSlug} />
 
