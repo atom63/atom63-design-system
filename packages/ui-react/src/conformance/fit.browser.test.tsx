@@ -250,10 +250,14 @@ it('a lightbox with actions keeps its slide on screen in an app with no CSS rese
     </UIProvider>
   )
   const slide = document.querySelector<HTMLElement>('[data-slot="media-lightbox-slide"]')
-  if (!slide?.parentElement) throw new Error('no slide')
-  // The padding that clears the dock is really there, and comes off the slide's size.
-  expect(Number.parseFloat(getComputedStyle(slide).paddingBottom)).toBeGreaterThan(0)
-  expect(slide.offsetHeight).toBe(slide.parentElement.offsetHeight)
+  const dock = document.querySelector<HTMLElement>('[data-slot="media-lightbox-dock"]')
+  if (!slide?.parentElement || !dock) throw new Error('no slide or no dock')
+  // The slide ends where the dock starts: the room for it comes off the slide's size.
+  const stage = slide.parentElement.getBoundingClientRect()
+  const { bottom, top } = slide.getBoundingClientRect()
+  expect(dock.offsetHeight).toBeGreaterThan(0)
+  expect(top).toBeGreaterThan(stage.top)
+  expect(Math.abs(stage.bottom - dock.offsetHeight - bottom)).toBeLessThanOrEqual(1)
 })
 
 describe('a sticky row under PageTitle', () => {

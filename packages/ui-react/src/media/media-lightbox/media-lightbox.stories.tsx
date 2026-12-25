@@ -607,6 +607,13 @@ async function checkReview(): Promise<void> {
         `${page.title} runs from ${picture.top} to ${picture.bottom}, under the chrome (controls end at ${controls.bottom}, the dock starts at ${dock.top})`
       )
     }
+    // Beside the controls, above the shortened slide: a press there still closes.
+    const above = document.elementFromPoint(window.innerWidth / 2, controls.top + 4)
+    if (!above?.matches('.a63-MediaLightbox-close-area')) {
+      throw new Error(
+        `${page.title}: a press above the picture lands on ${String(above?.className)}`
+      )
+    }
     document.body.dispatchEvent(new KeyboardEvent('keydown', { bubbles: true, key: 'ArrowRight' }))
     await settleOpen()
   }
