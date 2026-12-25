@@ -14,6 +14,11 @@ updates:
     ignore:
       - dependency-name: '@base-ui/react'
       - dependency-name: input-otp
+      # Moves together with the Playwright image tag in ci.yml and visual.yml,
+      # which Dependabot cannot change in the same pull request, and usually
+      # with the visual baselines.
+      - dependency-name: playwright
+      - dependency-name: '@playwright/test'
     groups:
       # Majors stay in their own pull requests: they need a changelog read.
       minor-and-patch:

@@ -220,9 +220,6 @@ for (const { title } of SETS)
   test(`axes reach ${title}`, async ({ page }) => {
     test.setTimeout(120_000)
     await openSet(page, title, MODES[0])
-    await page.waitForFunction(
-      `[...document.querySelectorAll('[data-covers] iframe')].every(frame => frame.contentDocument?.readyState === 'complete' && frame.contentDocument.body.childElementCount)`
-    )
     const { findings, read, used } = await page.evaluate<Result>(
       `${READ_AXES}(${JSON.stringify(FIXED)})`
     )

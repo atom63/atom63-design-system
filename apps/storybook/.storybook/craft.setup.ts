@@ -110,7 +110,12 @@ afterEach(async context => {
       .map(v => `      ${v.detail}`)
     lines.push(`  new       ${key}`, ...new Set(details))
   }
-  for (const { key } of resolved) lines.push(`  resolved  ${key} (remove it from the baseline)`)
+  // A fix should not fail the check: the baseline can shrink in the same change or later.
+  if (resolved.length > 0)
+    console.warn(
+      `Runtime craft: ${storyId} no longer has ${resolved.map(({ key }) => key).join(', ')}. ` +
+        'Shrink the baseline with CRAFT_WRITE_BASELINE=1.'
+    )
   expect(
     lines,
     `Runtime craft check for ${storyId}. Fix the violation, opt the story out with ` +

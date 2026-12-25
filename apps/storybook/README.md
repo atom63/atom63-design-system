@@ -9,6 +9,10 @@ pnpm --filter @atom63/storybook dev     # http://localhost:6006
 pnpm --filter @atom63/storybook build   # static build in storybook-static/
 ```
 
+Storybook is not published: it is a local workbench and the source of the tests below. The docs site
+shows the components to everyone, and its [theme review](https://system.atom63.io/themes/review) page is
+where their look is reviewed. `vercel.json` keeps the closed Vercel project from building.
+
 The toolbar drives every personalization axis the design system supports: mode, theme, brand,
 surface, tint, radius, type scale, density, and OS.
 
@@ -84,9 +88,9 @@ images and the DOM to settle, and moves the pointer onto a 2 px spot in the corn
 between steps. Axe is off here, since it already runs in `storybook`.
 
 Existing violations are listed in `docs/design-system/audits/runtime-craft-baseline.json`, by
-story id, rule and element. A violation the baseline does not list fails the story, and so does a
-baseline entry that no longer occurs; after a full run, so does an entry for a story that no longer
-exists. Rewrite the baseline after fixing or accepting violations:
+story id, rule and element. A violation the baseline does not list fails the story; a baseline entry
+that no longer occurs only prints a note, and an entry for a story that no longer exists fails
+`check:craft-baseline` (CI `checks`). Rewrite the baseline after fixing or accepting violations:
 
 ```bash
 pnpm --filter @atom63/storybook test:craft                               # check
@@ -106,7 +110,8 @@ parameters: { craft: { disable: ['focus-visible'] } },
 
 Use this sparingly: a real violation belongs in the baseline, where it stays visible until fixed.
 
-**Other browsers.** The `cross-browser` project renders every story in Firefox and WebKit. It
+**Other browsers.** The `cross-browser` project renders every story in Firefox and WebKit, nightly
+and before a release (CI leaves it out of other pull requests; run it locally for a risky change). It
 checks rendering only: axe and visual regression run in Chromium. Axe is off there because reading
 the computed `mask` shorthand of an element with more than one mask layer crashes WebKit 26.5, and
 the ScrollArea scroll fade uses four layers.

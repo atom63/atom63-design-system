@@ -24,7 +24,6 @@ import { templateSourceLoaders } from '../lib/template-stories'
 import { useTheme } from '../theme'
 import { clsx } from 'clsx'
 
-const STORYBOOK = 'https://storybook.system.atom63.io/?path=/story/'
 const REGISTRY = 'https://system.atom63.io/r/'
 
 const VIEWPORTS = {
@@ -192,8 +191,8 @@ function TemplateShowcase({ entry }: { entry: TemplateEntry }) {
               nativeButton={false}
               render={
                 <a
-                  aria-label={`Open ${entry.title} in Storybook`}
-                  href={`${STORYBOOK}${entry.storyId}`}
+                  aria-label={`Open ${entry.title} full screen in a new tab`}
+                  href={`/preview/${entry.id}?theme=${activeTheme}`}
                   rel="noopener"
                   target="_blank"
                 />
@@ -202,7 +201,7 @@ function TemplateShowcase({ entry }: { entry: TemplateEntry }) {
               tone="muted"
               variant="ghost"
             >
-              Storybook
+              Full screen
               <ArrowUpRight aria-hidden />
             </Button>
           </div>

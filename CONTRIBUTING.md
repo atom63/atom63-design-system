@@ -150,9 +150,7 @@ nowhere else (ADR 0010). It fails on four kinds of hand-written value:
 system, as an app does, with the Tailwind theme's utilities, and are copied into apps that have no
 recipes. Their components carry the looks.
 
-Findings that predate the gate are listed in `docs/design-system/audits/single-source-baseline.json`
-and may only shrink: a migration runs `pnpm check:single-source --write` and commits the smaller
-file. A new file has no entry, so a new component starts from a recipe.
+There is no baseline: a finding is fixed, not recorded, so a new component starts from a recipe.
 
 Some physical directions are intended. CSS rules scoped to `[data-side='left']` or
 `[data-side='right']` pass on their own. For anything else, add a `craft-allow: <rule>` comment

@@ -51,3 +51,14 @@ it('reuses the pull request CI only for an identical tree that passed', () => {
   assert.equal(pullCiCovers({ pull: undefined }).covered, false)
   assert.equal(pullCiCovers({ pull, headCheckRuns: [run('success')] }).covered, false)
 })
+
+it('asks a release for a run of every job, not for a passing ci-status', () => {
+  const full = (conclusion, at) => run(conclusion, at, { name: 'ci-full' })
+  const release = { pull, commitTree: 't', headTree: 't', check: 'ci-full' }
+  const covers = headCheckRuns => pullCiCovers({ ...release, headCheckRuns }).covered
+  assert.equal(covers([run('success')]), false)
+  assert.equal(covers([run('success'), full('skipped')]), false)
+  assert.equal(covers([run('success'), full('success')]), true)
+  assert.equal(covers([full('skipped'), full('success', '2026-12-24T23:30:00Z')]), true)
+  assert.equal(ciStatus([full('skipped')], 'ci-full'), 'skipped')
+})

@@ -28,7 +28,7 @@ font.
 | --- | --- | --- | --- |
 | T1 | Every semantic token resolves on every axis combination | `theme-overrides`, `personalization-axes`, `density` tests | Combinations the tests skip |
 | T2 | Contrast: declared pairs pass, and no token is used outside its role | `contrast` test; the new role check | Pairs nobody declared |
-| T3 | One naming grammar, no duplicate aliases, no dead tokens | `check:token-economy` | Whether names read as one system |
+| T3 | One naming grammar, no duplicate aliases, no dead tokens | `check:theme-authoring` | Whether names read as one system |
 | T4 | Scales (space, type, radius, motion) keep consistent ratios, and density scales them proportionally | — | Ratios and steps |
 | T5 | The generated CSS matches the DTCG sources | `check:dtcg` and the other byte checks | — |
 | T6 | Adding a theme or brand touches only the files it should, and the docs say how | `check:theme-authoring` | The docs |

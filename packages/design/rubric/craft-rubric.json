@@ -121,7 +121,7 @@
       "automated": [
         "`check:craft` `raw-color` flags literal colors and Tailwind palette classes in the design system packages.",
         "TypeScript rejects component props outside the values in the contract.",
-        "`check:tokens` and `check:token-economy` keep the token sources sound, but do not look at how a result uses them."
+        "`check:tokens` and `check:theme-authoring` keep the token sources sound, but do not look at how a result uses them."
       ],
       "judged": "One-off lengths, role tokens used for a different job, and `className` overrides that restyle a component with legal tokens."
     }

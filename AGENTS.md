@@ -72,19 +72,24 @@ version for coding agents.
   and `pnpm check:completeness` when a spec leaves a state, part, outcome test or motion unaccounted for.
 - **Every design value comes from `packages/design`.** `pnpm check:single-source` fails on an `--a63-*`
   token given a value outside a generated file, a component stylesheet not generated from a recipe, and a
-  spring, duration or curve written as a number in component TypeScript. Existing findings sit in
-  `docs/design-system/audits/single-source-baseline.json`, which only shrinks (`--write` after a migration).
+  spring, duration or curve written as a number in component TypeScript. It has no
+  baseline: fix a finding, never record it.
 - **Regenerate instead of hand-editing** anything a `check:*` script writes: API reports
   (`pnpm api:report`), audits (`pnpm check:<audit> --write`), the craft baseline
   (`pnpm check:craft --write`), `utilities.css`, the agent index
   (`pnpm --filter @atom63/cli generate:index`) and the block below
   (`pnpm --filter @atom63/cli sync:agents-md`).
+- **What CI runs.** `scripts/design-system/lib/ci-plan.mjs` picks the jobs: a pull request skips a job only when
+  every changed file is on that job's list of files it cannot see, and a push to `main` of files a pull request
+  already passed on runs nothing. Firefox, WebKit and the whole contrast domain run nightly (a failure opens an
+  issue) and on the Version Packages pull request, which stays a draft with a light run until it is marked ready
+  for review. A new job, or a check that reads a new folder, updates that file's lists.
 - **Verify the way CI does.** CI builds only some packages per job, so delete a workspace
   package's `dist` before checking code that newly imports it. `pnpm check:local` runs most of CI's
   non-browser checks in one go.
-- **Deploys:** Vercel builds no previews. It deploys the docs site and Storybook to production only for a
+- **Deploys:** Vercel builds no previews. It deploys the docs site to production only for a
   "chore: version packages" merge or a `main` commit whose message carries `[deploy]` (the `ignoreCommand` in
-  `apps/docs/vercel.json` and `apps/storybook/vercel.json`), because a build on every merge cost the most Vercel
+  `apps/docs/vercel.json`), because a build on every merge cost the most Vercel
   build minutes. When the site must update before the next release, put `[deploy]` in the merge commit's message
   (the squash subject, for example `commit_title` on the merge API); a pull request title alone can be dropped.
 - **Previews** run on YZ's Mac mini behind `tailscale serve`, not Vercel (ADR 0011, atom63/harness `preview/`). A

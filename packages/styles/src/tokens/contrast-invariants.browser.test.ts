@@ -23,6 +23,12 @@ import { themeIds } from '../test/themes'
  *          and 0.9; x theme x mode x surface palette x tint 0-100% by 10 = 16016
  *   plate  a plate scope (data-a63-plate with brand auto, the plate-scope
  *          test's fixture palette) x theme x mode x tint 0-100%       =   808
+ * Pull requests that leave the palette alone walk a sample of it (every tenth tint, and
+ * auto at 0, 50 and 100%), which still fails on a new pair or a worse ratio. The whole
+ * domain, with the exact contexts of the pinned pairs, takes about four minutes and runs
+ * with VITE_CONTRAST_DOMAIN=full: when the palette changes, nightly and before a release
+ * (scripts/design-system/lib/ci-plan.mjs).
+ *
  * The colour axes are the data-a63-* attributes in the scopes of the manifest's
  * colour declarations; the first test fails when a new axis or value appears.
  *
@@ -551,6 +557,9 @@ function domain(loaded: Loaded): Context[] {
   return out
 }
 const DOMAIN_SIZE = 39592 + 16016 + 808
+const FULL = import.meta.env.VITE_CONTRAST_DOMAIN === 'full'
+const inSample = (c: Context) => c.tint % (c.auto ? 50 : 10) === 0
+const SAMPLE_SIZE = 4312 + 4368 + 88
 
 function apply(c: Context, loaded: Loaded) {
   const el = root()
@@ -700,7 +709,9 @@ beforeAll(async () => {
   })
   document.body.replaceChildren(host)
 
-  const main = domain(loaded).map((c, index) => ({ c, index, inDomain: true }))
+  const contexts = domain(loaded).map((c, index) => ({ c, index, inDomain: true }))
+  expect(contexts).toHaveLength(DOMAIN_SIZE)
+  const main = FULL ? contexts : contexts.filter(({ c }) => inSample(c))
   const fractional: Context[] = []
   for (const tint of fractionalTints)
     for (const brand of brands)
@@ -828,7 +839,8 @@ const describeFinding = (f: Finding) =>
 
 /* Findings in `select` that differ from their pinned row: new, breaking in other
    contexts than pinned, or worse. With `exact`, a pinned pair of `kind` that holds
-   now, or got better, is reported too, so CAUSES stays true. */
+   now, or got better, is reported too, so CAUSES stays true. A sample can't tell those,
+   so it only reports a new pair or a worse ratio. */
 function drift(select: (f: Finding) => boolean, exact?: Kind) {
   const out: string[] = []
   const seen = new Set<string>()
@@ -841,12 +853,14 @@ function drift(select: (f: Finding) => boolean, exact?: Kind) {
       continue
     }
     const worst = Number(f.worstRatio.toFixed(2))
-    const same = f.failing.length === row.contexts && fingerprint(f.failing) === row.fingerprint
+    const same =
+      !FULL || (f.failing.length === row.contexts && fingerprint(f.failing) === row.fingerprint)
     if (worst < row.worst) out.push(`worse than pinned ${row.worst}: ${line}`)
     if (!same) out.push(`breaks in other contexts than pinned (${row.contexts}): ${line}`)
-    if (exact && worst > row.worst) out.push(`better than pinned ${row.worst}, update: ${line}`)
+    if (FULL && exact && worst > row.worst)
+      out.push(`better than pinned ${row.worst}, update: ${line}`)
   }
-  if (exact)
+  if (FULL && exact)
     for (const key of pinned.keys())
       if (!seen.has(key) && (kindOf(key) ?? exact) === exact && !findings.has(key))
         out.push(`pinned but holds now, remove it: ${key}`)
@@ -882,7 +896,7 @@ describe('contrast invariants: the domain', () => {
     })
     expect(loaded.plate, 'the plate fixture loads').toBe(true)
     expect(loaded.autoRamp, 'the auto ramp loads').toBeTypeOf('function')
-    expect(walked).toBe(DOMAIN_SIZE)
+    expect(walked).toBe(FULL ? DOMAIN_SIZE : SAMPLE_SIZE)
   })
 
   it('resolves every surface in every context', () => {
