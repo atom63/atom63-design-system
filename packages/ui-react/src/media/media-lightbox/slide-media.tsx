@@ -19,10 +19,10 @@ const MEDIA_BOX =
  * size container, so `cqh` is a height it can always resolve, and taking the
  * chrome insets off it keeps the native controls clear of the top bar and the
  * dock. A slide already padded clear of them sets its own height instead
- * (`--a63-media-lightbox-video-h`, native CSS).
+ * (`--media-lightbox-video-h`, native CSS).
  */
 const VIDEO_BOX =
-  'max-h-[var(--a63-media-lightbox-video-h,calc(100cqh-var(--a63-media-lightbox-inset-top,0px)-var(--a63-media-lightbox-inset-bottom,0px)))] max-w-[min(92vw,1400px)] object-contain'
+  'max-h-[var(--media-lightbox-video-h,calc(100cqh-var(--a63-media-lightbox-inset-top,0px)-var(--a63-media-lightbox-inset-bottom,0px)))] max-w-[min(92vw,1400px)] object-contain'
 
 /** Matches the media box so a `srcSet` can pick a width instead of the wallpaper's native pixels. */
 export const LIGHTBOX_IMAGE_SIZES = 'min(92vw, 1400px)'

@@ -625,6 +625,7 @@ export const ReviewWithActions: Story = {
 }
 
 export const ReviewWithActionsPhone: Story = {
+  globals: { viewport: { value: 'a63-phone' } },
   render: () => <ReviewDock />,
   play: checkReview,
 }
