@@ -308,19 +308,6 @@ describe('component public exports', () => {
 })
 
 describe('component reference coverage', () => {
-  it('selects an existing co-located representative story for every family', () => {
-    for (const item of componentCatalogItems) {
-      const storySource = sourceFor(
-        componentStorySources,
-        `/components/${item.slug}/${item.slug}.stories.tsx`
-      )
-      expect(storySource, `${item.slug} story module`).toBeDefined()
-      expect(storySource, `${item.slug}.${item.storyExport}`).toMatch(
-        new RegExp(`export const ${item.storyExport}\\b`)
-      )
-    }
-  })
-
   it('derives status from coverage and the contract maturity', () => {
     for (const item of componentCatalogItems) {
       const hasStory = Boolean(

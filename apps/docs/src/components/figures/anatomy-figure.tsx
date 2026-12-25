@@ -1,6 +1,4 @@
-import {
-  type CSSProperties,
- useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { type CSSProperties, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { bindingPartSelectors, type FigureBinding } from '../../lib/figure-selectors'
 import { layoutPins, type PartBox, PIN_SIZE, pinColumns, pinsHeight } from './anatomy-layout'
 import { demoComponent, ShownDemo } from './demo'
@@ -25,7 +23,8 @@ function findPart(stage: Element, selectors: readonly string[]): Element | null 
   for (const selector of selectors) {
     for (const element of stage.querySelectorAll(selector)) {
       const box = element.getBoundingClientRect()
-      if (box.width > 0 && box.height > 0) return element
+      // A rule or a grid line has no thickness of its own.
+      if (box.width > 0 || box.height > 0) return element
     }
   }
   return null
@@ -83,7 +82,12 @@ export function AnatomyFigure({
       resize.observe(sample)
     }
     void document.fonts?.ready.then(measure)
+    // A popup is measured first where its entry starts, so read it again where it lands.
+    stage.addEventListener('transitionend', measure)
+    stage.addEventListener('animationend', measure)
     return () => {
+      stage.removeEventListener('transitionend', measure)
+      stage.removeEventListener('animationend', measure)
       resize.disconnect()
       mutate.disconnect()
     }
@@ -94,19 +98,22 @@ export function AnatomyFigure({
 
   const Demo = demoComponent(slug)
   const activeBox = measured.boxes.find(box => box.name === active)
-  const missing = [...numbers.keys()].filter(
-    part => !measured.boxes.some(box => box.name === part)
-  )
+  const missing = [...numbers.keys()].filter(part => !measured.boxes.some(box => box.name === part))
 
   return (
     <div
-      className="docs-figure-stage docs-anatomy-stage"
+      className="docs-figure-stage docs-anatomy-stage not-mdx"
       data-anatomy-missing={missing.join(' ')}
       data-anatomy-figure=""
       ref={stageRef}
       style={{ '--docs-anatomy-pins': `${pinsHeight(measured.boxes.length)}px` } as CSSProperties}
     >
-      <div className="docs-anatomy-sample" data-figure-sample="" data-zoom={loaded.figures.anatomyZoom} inert>
+      <div
+        className="docs-anatomy-sample"
+        data-figure-sample=""
+        data-zoom={loaded.figures.anatomyZoom}
+        inert
+      >
         {loaded.figures.anatomy ??
           (Demo ? <ShownDemo Demo={Demo} open={loaded.figures.open} /> : loaded.figures.base)}
       </div>

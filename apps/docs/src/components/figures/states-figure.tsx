@@ -1,5 +1,5 @@
 import { type ReactNode, useLayoutEffect, useRef, useState } from 'react'
-import { type FigureBinding, stateTarget } from '../../lib/figure-selectors'
+import { FORCE_ATTRIBUTE, type FigureBinding, stateTarget } from '../../lib/figure-selectors'
 import { enableForcedStates, forceState } from '../../lib/forced-states'
 
 /**
@@ -24,21 +24,27 @@ export function StateStage({
     if (!stage || !target) return
     enableForcedStates()
     const apply = () => {
-      const element =
-        stage.querySelector('[data-figure-target]') ?? stage.querySelector(target.on.join(', '))
+      const chosen = stage.querySelector('[data-figure-target]')
+      const element = chosen ?? stage.querySelector(target.on.join(', '))
       if (element) for (const pseudo of target.pseudo) forceState(element, pseudo, stage)
-      setDrawn(stage.querySelector(target.matches.join(', ')) !== null)
+      // The state may belong to a composed component (the Input of a Combobox): it is then on the
+      // element the sample chose, which this binding does not name.
+      const composed =
+        chosen !== null && target.pseudo.length > 0 && !chosen.matches(target.on.join(', '))
+      setDrawn(composed || stage.querySelector(target.matches.join(', ')) !== null)
     }
     apply()
-    // A popup mounts a moment after its trigger.
-    const observer = new MutationObserver(apply)
-    observer.observe(stage, { childList: true, subtree: true })
+    // A popup mounts a moment after its trigger, and some states set an attribute later still.
+    const observer = new MutationObserver(records => {
+      if (records.some(record => record.attributeName !== FORCE_ATTRIBUTE)) apply()
+    })
+    observer.observe(stage, { attributes: true, childList: true, subtree: true })
     return () => observer.disconnect()
   }, [binding, name])
 
   return (
     <div
-      className="docs-figure-stage docs-state-stage"
+      className="docs-figure-stage docs-state-stage not-mdx"
       data-state-drawn={drawn ?? undefined}
       data-state-stage={name}
       inert

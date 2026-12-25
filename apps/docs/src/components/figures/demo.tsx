@@ -51,13 +51,7 @@ export function OpenStage({ children, height }: { children: ReactNode; height: n
 }
 
 /** The demo as the page shows it: an overlay open in its stage, anything else as it is. */
-export function ShownDemo({
-  Demo,
-  open,
-}: {
-  Demo: DemoComponent
-  open: ComponentFigures['open']
-}) {
+export function ShownDemo({ Demo, open }: { Demo: DemoComponent; open: ComponentFigures['open'] }) {
   if (!open) return <Demo />
   return (
     <OpenStage height={open.height}>

@@ -16,7 +16,7 @@
   "axes": {},
   "states": {
     "open": [{ "part": "trigger", "selectors": ["[data-popup-open]"] }],
-    "disabled": [{ "part": "trigger", "selectors": ["[data-disabled]"] }],
+    "disabled": [{ "part": "trigger", "selectors": ["[aria-disabled='true']"] }],
     "current": [{ "part": "link", "selectors": ["[data-active]"] }],
     "hover": [
       { "part": "trigger", "selectors": [":hover"], "media": "(hover: hover)" },

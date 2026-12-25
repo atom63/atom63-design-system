@@ -39,8 +39,8 @@ describe('component design spec', () => {
     const source = getComponentSpecSource('button')
     expect(source).toBeDefined()
     const markdown = source ? componentSpecMarkdown(source) : ''
-    expect(markdown).toMatch(/^## Design spec\n/)
-    expect(markdown).toContain('### Anatomy')
+    expect(markdown).toMatch(/^## Anatomy\n/)
+    expect(markdown).toContain('## States')
     expect(markdown).toContain('| `loading` |')
   })
 

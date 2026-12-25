@@ -1,4 +1,24 @@
-import type { StoryModule } from '../components/component-reference-page'
+import type { ComponentType, ReactNode } from 'react'
+
+export type StoryArgs = Record<string, unknown>
+
+type StoryDecorator = (Story: ComponentType, context: { args: StoryArgs }) => ReactNode
+
+export type StoryDefinition = {
+  args?: StoryArgs
+  decorators?: readonly StoryDecorator[]
+  render?: (args: StoryArgs) => ReactNode
+}
+
+type StoryMeta = {
+  args?: StoryArgs
+  component?: ComponentType<StoryArgs>
+  decorators?: readonly StoryDecorator[]
+}
+
+export type StoryModule = Record<string, unknown> & {
+  default?: StoryMeta
+}
 
 /* Each template's stories and source, keyed by template id (its folder name). */
 const storyModules = import.meta.glob<StoryModule>(

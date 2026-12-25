@@ -968,7 +968,10 @@ article :is(h1, h2, h3) {
 }
 
 .docs-anatomy-stage {
-  min-height: max(--spacing(56), calc(var(--docs-anatomy-pins, 0px) + 2 * var(--a63-spacing-group)));
+  min-height: max(
+    --spacing(56),
+    calc(var(--docs-anatomy-pins, 0px) + 2 * var(--a63-spacing-group))
+  );
   padding-block: var(--a63-spacing-section);
   padding-inline: --spacing(14);
 }
@@ -1108,9 +1111,23 @@ article :is(h1, h2, h3) {
   padding: var(--a63-spacing-group);
 }
 
+/* A scrim shows the edge of the box it covers, so the box gets the corner of a small screen. */
+.docs-open-stage:has([data-slot$='-backdrop'], [data-slot='drawer-overlay']) {
+  overflow: clip;
+  border-radius: var(--radius-lg);
+}
+
+/* A scrim, and a panel at the edge of it, reach the frame. */
+.docs-state-stage:has(
+  > .docs-open-stage :is([data-slot$='-backdrop'], [data-slot='drawer-overlay'])
+) {
+  padding: 0;
+}
+
 .docs-state-grid figcaption,
 .docs-state-words > div {
   display: grid;
+  align-content: start;
   gap: var(--a63-spacing-tight);
   color: var(--a63-text-secondary);
   font-size: var(--text-sm);
@@ -1118,7 +1135,8 @@ article :is(h1, h2, h3) {
 }
 
 .docs-state-grid figcaption {
-  margin-top: var(--a63-spacing-item);
+  max-width: none;
+  margin: var(--a63-spacing-item) 0 0;
   text-align: start;
 }
 

@@ -93,7 +93,7 @@ export const figures: ComponentFigures = {
     'focus-visible': (
       <OnPart selector='[data-slot="app-view-main"]'>
         {/* The binding names no part for this state, so the check looks for it on the root. */}
-        <Library data-figure-force="focus-visible" />
+        <Library />
       </OnPart>
     ),
   },

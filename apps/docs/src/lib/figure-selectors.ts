@@ -74,15 +74,17 @@ export function stateTarget(binding: FigureBinding, state: string): StateTarget 
   if (!bound) {
     const pseudo = PSEUDO_FOR_STATE[state]
     if (!pseudo) return null
-    const on = bindingPartSelectors(binding, 'root')
+    const on = [binding.root].flat()
     return { matches: joined(on, forcedSelector(`:${pseudo}`)), on, pseudo: [pseudo] }
   }
   // A state drawn on several parts at once is put on the first.
   const first = Array.isArray(bound) ? bound[0] : bound
   if (first === undefined) return null
-  const { part = 'root', selectors } =
+  const { part, selectors }: StateOn =
     typeof first === 'string' ? { selectors: bound as string[] } : first
-  const on = bindingPartSelectors(binding, part)
+  // No part means the element the stylesheet starts from, which the binding may name otherwise:
+  // Input's `root` part is the text field, and its states sit on the box around it.
+  const on = part === undefined ? [binding.root].flat() : bindingPartSelectors(binding, part)
   return {
     matches: selectors.flatMap(selector => joined(on, forcedSelector(selector))),
     on,

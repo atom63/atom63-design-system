@@ -22,7 +22,8 @@
   display: flex;
   flex: 1;
   align-items: center;
-  justify-content: center;
+  /* Safe: a list too narrow for its entries keeps the first one in reach. */
+  justify-content: safe center;
   gap: 0;
   max-width: 100%;
   margin: 0;
@@ -98,7 +99,7 @@
   translate: -50% -50%;
 }
 
-.a63-NavigationMenu-trigger[data-disabled] {
+.a63-NavigationMenu-trigger[aria-disabled='true'] {
   pointer-events: none;
 }
 
