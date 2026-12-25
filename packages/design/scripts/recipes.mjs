@@ -107,9 +107,18 @@ export function contractLists(component) {
 }
 const asList = value => (value === undefined ? [] : Array.isArray(value) ? value : [value])
 
-/** `{a.b-c}` → `var(--a-b-c)`, the way the token build prints a reference. */
-const cssOf = tree =>
-  print(tree).replace(/\{([^{}]+)\}/g, (_, reference) => `var(--${reference.split('.').join('-')})`)
+/**
+ * `{a.b-c}` → `var(--a-b-c)`, the way the token build prints a reference. A reference to one of the
+ * recipe's own slots (`{mdx-prose.measure}`) takes the prefix its binding prints the slots with
+ * (`--mdx-measure`).
+ */
+const cssOf = (tree, recipe, binding) =>
+  print(tree).replace(/\{([^{}]+)\}/g, (_, reference) => {
+    const own = `${recipe.component}.`
+    return reference.startsWith(own)
+      ? `var(${binding.slotPrefix}${reference.slice(own.length)})`
+      : `var(--${reference.split('.').join('-')})`
+  })
 
 /** Problems in a recipe: its schema, its trees, and axis values and states its contract lacks. */
 export function recipeProblems(recipe, file) {
@@ -362,13 +371,13 @@ export function slotPrefixOf(part, binding) {
 }
 
 /** One rule as CSS: its description, then the slots and the properties, each with its note. */
-function ruleCss(rule, binding) {
+function ruleCss(rule, recipe, binding) {
   const notes = rule.notes ?? {}
   const lines = []
   const prefix = slotPrefixOf(rule.part ?? 'root', binding)
   for (const [slot, tree] of Object.entries(rule.slots ?? {})) {
     if (notes[slot]) lines.push(comment(notes[slot], '  ').trimEnd())
-    lines.push(`  ${prefix}${slot}: ${cssOf(tree)};`)
+    lines.push(`  ${prefix}${slot}: ${cssOf(tree, recipe, binding)};`)
   }
   // A part the binding lists as `important` is painted by a sheet outside the cascade layers
   // (Sonner's), which a layered rule beats only with !important.
@@ -376,7 +385,7 @@ function ruleCss(rule, binding) {
   const properties = inlined(rule, binding) ? {} : (rule.properties ?? {})
   for (const [property, tree] of Object.entries(properties)) {
     if (notes[property]) lines.push(comment(notes[property], '  ').trimEnd())
-    lines.push(`  ${property}: ${cssOf(tree)}${important};`)
+    lines.push(`  ${property}: ${cssOf(tree, recipe, binding)}${important};`)
   }
   if (lines.length === 0) return ''
   const head = rule.description ? comment(rule.description) : ''
@@ -427,7 +436,7 @@ export function renderRecipes() {
       '',
     ].join('\n')
     const rules = recipe.rules
-      .map(rule => ruleCss(rule, binding))
+      .map(rule => ruleCss(rule, recipe, binding))
       .filter(Boolean)
       .join('\n')
     // The custom properties a caller may set, with their defaults, on the scopes the binding
@@ -443,7 +452,7 @@ export function renderRecipes() {
       }
     const aliasBlock = aliases.length
       ? `${binding.aliasScopes.join(',\n')} {\n${aliases
-          .map(([name, tree]) => `  ${name}: ${cssOf(tree)};`)
+          .map(([name, tree]) => `  ${name}: ${cssOf(tree, recipe, binding)};`)
           .join('\n')}\n}\n\n`
       : ''
     const recipeBlock = `/* ── Recipe: ${binding.recipe} ── */\n\n${aliasBlock}${rules}`
@@ -489,7 +498,7 @@ function inlineStyles(recipe, binding, dir) {
     const style = {}
     for (const { rule } of holding)
       for (const [property, tree] of Object.entries(rule.properties))
-        style[camel(property)] = cssOf(tree)
+        style[camel(property)] = cssOf(tree, recipe, binding)
     styles[value] = Object.fromEntries(Object.entries(style).sort(([a], [b]) => a.localeCompare(b)))
   }
   // A module only a client component imports carries its directive, so the build keeps that

@@ -1766,7 +1766,7 @@
           "dim": [100, "%"]
         },
         "max-inline-size": {
-          "var": "--mdx-measure"
+          "ref": "mdx-prose.measure"
         }
       }
     },
@@ -1784,7 +1784,7 @@
           "dim": [100, "%"]
         },
         "max-inline-size": {
-          "var": "--mdx-measure"
+          "ref": "mdx-prose.measure"
         }
       }
     },
@@ -1802,7 +1802,7 @@
           "dim": [100, "%"]
         },
         "max-inline-size": {
-          "var": "--mdx-measure"
+          "ref": "mdx-prose.measure"
         }
       }
     },
@@ -1852,7 +1852,7 @@
           "dim": [100, "%"]
         },
         "max-inline-size": {
-          "var": "--mdx-measure-wide"
+          "ref": "mdx-prose.measure-wide"
         }
       }
     },
@@ -1960,7 +1960,7 @@
           "dim": [100, "%"]
         },
         "max-inline-size": {
-          "var": "--mdx-measure"
+          "ref": "mdx-prose.measure"
         }
       }
     },
@@ -1976,7 +1976,7 @@
           "dim": [100, "%"]
         },
         "max-inline-size": {
-          "var": "--mdx-measure"
+          "ref": "mdx-prose.measure"
         }
       }
     },
@@ -1994,7 +1994,7 @@
           "dim": [100, "%"]
         },
         "max-inline-size": {
-          "var": "--mdx-measure-wide"
+          "ref": "mdx-prose.measure-wide"
         }
       }
     },
@@ -2010,7 +2010,7 @@
           "dim": [100, "%"]
         },
         "max-inline-size": {
-          "var": "--mdx-measure-wide"
+          "ref": "mdx-prose.measure-wide"
         }
       }
     },
