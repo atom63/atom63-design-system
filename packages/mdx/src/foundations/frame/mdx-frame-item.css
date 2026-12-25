@@ -101,7 +101,7 @@
 .mdx-frame-item-eyebrow {
   margin-block-end: var(--a63-space-1);
   font-family: var(--font-family-mono);
-  font-size: 0.6875rem;
+  font-size: var(--typography-2xs-font-size);
   line-height: 1;
   letter-spacing: 0.05em;
   text-transform: uppercase;

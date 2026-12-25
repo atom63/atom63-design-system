@@ -113,7 +113,7 @@
     --a63-menu-item-margin-inline: calc(-1 * min(0.25rem, var(--a63-menu-popup-padding)));
     /* So the label keeps its distance from the edge the highlight now reaches. */
     --a63-menu-item-edge-inset: 0.5rem;
-    --a63-menu-item-inset: 2.25rem;
+    --a63-menu-item-inset: calc(var(--a63-space-unit) * 9);
     /* The solid blue row with white text. */
     --a63-menu-highlight-background: var(--a63-action-primary);
     --a63-menu-highlight-foreground: var(--a63-action-primary-foreground);
@@ -1542,6 +1542,8 @@
         [data-a63-theme]:not([data-a63-theme='aqua'])
         *
     ) {
+    /* Again on a nested density scope, which sets the base menu’s indent. */
+    --a63-menu-item-inset: calc(var(--a63-space-unit) * 9);
     /* Again on a nested density scope, which changes the popup’s padding. */
     --a63-menu-item-margin-inline: calc(-1 * min(0.25rem, var(--a63-menu-popup-padding)));
   }

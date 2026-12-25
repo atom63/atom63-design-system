@@ -261,7 +261,7 @@ function Parts({
               ? 'Thought it through'
               : `Used ${tools} ${tools === 1 ? 'tool' : 'tools'}`
         return (
-          <div className="flex flex-col gap-2" key={index}>
+          <div className="gap-item flex flex-col" key={index}>
             <ChatSteps defaultOpen={running} label={label}>
               {group.parts.map((part, step) =>
                 part.type === 'reasoning' ? (
@@ -475,8 +475,8 @@ export function ChatThread({
 
   if (messages.length === 0) {
     return (
-      <div className="flex min-h-0 flex-1 flex-col justify-center overflow-y-auto px-4 py-8">
-        <div className={[column, 'flex flex-col gap-6'].filter(Boolean).join(' ')}>
+      <div className="px-inset flex min-h-0 flex-1 flex-col justify-center overflow-y-auto py-8">
+        <div className={[column, 'gap-section flex flex-col'].filter(Boolean).join(' ')}>
           <h2
             className={[
               'font-heading text-foreground text-center font-semibold',
@@ -489,7 +489,7 @@ export function ChatThread({
           </h2>
           {composer}
           {suggestions.length ? (
-            <ul aria-label="Suggestions" className="flex flex-wrap justify-center gap-2">
+            <ul aria-label="Suggestions" className="gap-item flex flex-wrap justify-center">
               {suggestions.map(suggestion => (
                 <li key={suggestion}>
                   <Button
@@ -511,7 +511,7 @@ export function ChatThread({
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <div className="min-h-0 flex-1 overflow-y-auto px-4 py-6" ref={scroller}>
+      <div className="px-inset min-h-0 flex-1 overflow-y-auto py-6" ref={scroller}>
         <ChatMessageList aria-label="Conversation" className={column} tabIndex={0}>
           {messages.map(message =>
             message.from === 'user' ? (
@@ -536,7 +536,7 @@ export function ChatThread({
           )}
         </ChatMessageList>
       </div>
-      <div className="px-4 pb-4">
+      <div className="px-inset pb-4">
         <div className={column}>{composer}</div>
       </div>
     </div>
@@ -563,10 +563,10 @@ export function ChatPanel({ onClose, onNewChat, title = 'Assistant', ...thread }
       aria-label={title}
       className="bg-background text-foreground flex h-full min-h-0 flex-col"
     >
-      <header className="border-border flex h-14 shrink-0 items-center gap-2 border-b px-4">
+      <header className="border-border gap-item px-inset flex h-14 shrink-0 items-center border-b">
         <Sparkles aria-hidden className="text-muted-foreground size-4" />
         <h2 className="text-foreground text-sm font-semibold">{title}</h2>
-        <div className="ms-auto flex items-center gap-1">
+        <div className="gap-tight ms-auto flex items-center">
           {onNewChat ? (
             <Button
               aria-label="New chat"

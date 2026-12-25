@@ -258,7 +258,7 @@
       },
       "properties": {
         "gap": {
-          "dim": [0.625, "rem"]
+          "var": "--a63-space-2_5"
         },
         "padding-block": {
           "var": "--a63-row-padding-block-xs"
@@ -281,7 +281,7 @@
           "var": "--a63-row-padding-block-xs"
         },
         "padding-inline": {
-          "dim": [0.625, "rem"]
+          "var": "--a63-space-2_5"
         },
         "font-size": {
           "var": "--a63-control-font-size-sm"

@@ -53,7 +53,7 @@ export function EmptyState({
       </EmptyHeader>
       {action || secondaryAction ? (
         <EmptyContent>
-          <div className="flex flex-wrap items-center justify-center gap-2">
+          <div className="gap-item flex flex-wrap items-center justify-center">
             {action}
             {secondaryAction}
           </div>

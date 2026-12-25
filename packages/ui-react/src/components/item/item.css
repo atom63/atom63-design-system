@@ -23,7 +23,7 @@
 }
 
 .a63-ItemGroup:has([data-size='sm']) {
-  gap: 0.625rem;
+  gap: var(--a63-space-2_5);
 }
 
 .a63-ItemGroup:has([data-size='xs']) {
@@ -460,7 +460,7 @@
 
 /* sm: a tighter gap, the sm row padding. */
 .a63-Item[data-size='sm'] {
-  gap: 0.625rem;
+  gap: var(--a63-space-2_5);
   padding-block: var(--a63-row-padding-block-xs);
   padding-inline: var(--a63-space-3);
 }
@@ -469,7 +469,7 @@
 .a63-Item[data-size='xs'] {
   gap: var(--a63-space-2);
   padding-block: var(--a63-row-padding-block-xs);
-  padding-inline: 0.625rem;
+  padding-inline: var(--a63-space-2_5);
   font-size: var(--a63-control-font-size-sm);
 }
 

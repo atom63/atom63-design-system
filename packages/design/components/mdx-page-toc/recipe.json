@@ -28,11 +28,9 @@
       "when": {},
       "properties": {
         "font-size": {
-          "dim": [0.8125, "rem"]
+          "var": "--typography-sm-font-size"
         },
-        "line-height": {
-          "dim": [1.0625, "rem"]
-        },
+        "line-height": 1.3077,
         "gap": {
           "var": "--a63-space-1_5"
         },
@@ -88,11 +86,9 @@
       },
       "properties": {
         "font-size": {
-          "dim": [0.8125, "rem"]
+          "var": "--typography-sm-font-size"
         },
-        "line-height": {
-          "dim": [1.0625, "rem"]
-        },
+        "line-height": 1.3077,
         "padding-block": {
           "dim": [1, "px"]
         },
@@ -115,9 +111,7 @@
         "font-size": {
           "var": "--typography-xs-font-size"
         },
-        "line-height": {
-          "dim": [1, "rem"]
-        }
+        "line-height": 1.3333
       }
     },
     {

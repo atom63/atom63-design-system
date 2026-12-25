@@ -82,7 +82,7 @@
 
 .a63-Menu-item-indicator {
   position: absolute;
-  inset-inline-start: calc(0.5rem - var(--a63-menu-item-margin-inline, 0px));
+  inset-inline-start: calc(var(--a63-space-2) - var(--a63-menu-item-margin-inline, 0px));
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -125,7 +125,7 @@
 .a63-Menu-item[data-inset],
 .a63-Menu-item--indicator,
 .a63-Menu-label[data-inset] {
-  padding-inline-start: var(--a63-menu-item-inset, 2rem);
+  padding-inline-start: var(--a63-menu-item-inset, calc(var(--a63-space-unit) * 8));
 }
 
 /* Keyboard focus: an inset ring on top of the highlight, which alone is too

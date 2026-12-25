@@ -165,7 +165,7 @@
 
 /* The gutter between slides; the size of the previous and next buttons and the pointer label, at least the rendered floor of the design language (a touch screen adds hit area, never size); and the colour of the current neutral page dot. */
 .a63-Carousel {
-  --carousel-gutter: 1rem;
+  --carousel-gutter: var(--a63-space-4);
   --carousel-nav-size: max(2.5rem, var(--a63-control-min-size));
   /* The current page dot is a mark the size of a full stop, read like text: it takes the primary text colour, the colour the page’s text has, not a fill. */
   --carousel-dot-current: var(--a63-text-primary);

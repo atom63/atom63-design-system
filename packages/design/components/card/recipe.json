@@ -517,7 +517,7 @@
           "var": "--a63-text-primary"
         },
         "font-size": {
-          "dim": [0.875, "rem"]
+          "var": "--typography-md-font-size"
         }
       }
     },
@@ -764,7 +764,7 @@
       },
       "properties": {
         "gap": {
-          "dim": [0.875, "rem"]
+          "var": "--a63-space-3_5"
         },
         "padding": {
           "calc": {
@@ -849,7 +849,7 @@
       "when": {},
       "properties": {
         "gap": {
-          "dim": [0.375, "rem"]
+          "var": "--a63-space-1_5"
         }
       }
     },
@@ -1233,7 +1233,7 @@
           "var": "--a63-on-media-foreground"
         },
         "font-size": {
-          "dim": [0.75, "rem"]
+          "var": "--typography-xs-font-size"
         },
         "font-weight": {
           "var": "--font-weight-medium"

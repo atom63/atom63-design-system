@@ -27,11 +27,13 @@ export interface PageHeaderProps {
  */
 export function PageHeader({ actions, description, title }: PageHeaderProps) {
   return (
-    <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <header className="gap-group flex flex-col sm:flex-row sm:items-end sm:justify-between">
       <div className="min-w-0 flex-1">
         <SectionHeader description={description} level={1} title={title} variant="secondary" />
       </div>
-      {actions ? <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div> : null}
+      {actions ? (
+        <div className="gap-item flex shrink-0 flex-wrap items-center">{actions}</div>
+      ) : null}
     </header>
   )
 }

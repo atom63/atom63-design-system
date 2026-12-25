@@ -52,7 +52,7 @@ export function DetailPanel({
           {description ? <SheetDescription>{description}</SheetDescription> : null}
         </SheetHeader>
         <SheetPanel>
-          <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-6 gap-y-3 text-sm">
+          <dl className="gap-x-section grid grid-cols-[auto_minmax(0,1fr)] gap-y-3 text-sm">
             {fields.map(field => (
               <div className="contents" key={field.label}>
                 <dt className="text-muted-foreground">{field.label}</dt>

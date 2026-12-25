@@ -50,8 +50,8 @@
     /* icon <-> label gap WITHIN an item */
     --a63-menu-item-gap: var(--a63-space-1_5);
     --a63-menu-item-font-size: var(--a63-control-font-size-md);
-    /* checkbox / radio / inset indent */
-    --a63-menu-item-inset: 2rem;
+    /* checkbox / radio / inset indent; follows density */
+    --a63-menu-item-inset: calc(var(--a63-space-unit) * 8);
     /* vertical gap BETWEEN items/rows; none in a square menu */
     --a63-menu-gap: min(var(--a63-space-0_5), calc(1rem * var(--radius-multiplier)));
     --a63-menu-highlight-shadow: none;

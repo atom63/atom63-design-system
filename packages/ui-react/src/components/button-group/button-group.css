@@ -362,7 +362,7 @@
   display: flex;
   align-items: center;
   gap: var(--a63-space-2);
-  padding-inline: 0.625rem;
+  padding-inline: var(--a63-space-2_5);
   white-space: nowrap;
 }
 

@@ -132,6 +132,7 @@
     --a63-menu-item-padding-block: var(--a63-space-1);
     --a63-menu-item-padding-inline: var(--a63-space-1_5);
     --a63-menu-item-gap: var(--a63-space-1_5);
+    --a63-menu-item-inset: calc(var(--a63-space-unit) * 8);
     --a63-menu-gap: min(var(--a63-space-0_5), calc(1rem * var(--radius-multiplier)));
     --a63-toggle-gap: var(--a63-control-gap);
     --a63-trigger-gap: var(--a63-control-gap);

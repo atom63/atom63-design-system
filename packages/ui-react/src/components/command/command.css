@@ -212,8 +212,8 @@
 /* The field row: the item gap between icon, field and end, 10px above and below and 14px at the sides, the control radius. */
 .a63-Command-input-wrapper {
   gap: var(--a63-space-2);
-  padding-block: 0.625rem;
-  padding-inline: 0.875rem;
+  padding-block: var(--a63-space-2_5);
+  padding-inline: var(--a63-space-3_5);
   border-radius: var(--a63-control-radius);
 }
 
@@ -301,7 +301,7 @@
 
 /* A group’s label: 6px above and below and an item step at the sides, the menu label colour, the control face at the xs size, medium weight. */
 .a63-Command-group-label {
-  padding-block: 0.375rem;
+  padding-block: var(--a63-space-1_5);
   padding-inline: var(--a63-space-2);
   color: var(--a63-menu-label-foreground, var(--a63-text-secondary));
   font-family: var(--a63-control-font-family);

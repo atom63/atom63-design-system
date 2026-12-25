@@ -184,7 +184,7 @@ export function DashboardContent({
             stats={state === 'empty' ? emptyStats : statsProp}
           />
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-            <section className="flex flex-col gap-4">
+            <section className="gap-group flex flex-col">
               <SectionHeader level={2} title="Recent invoices" variant="muted" />
               {state === 'loading' ? (
                 <LoadingBlock label="Loading recent invoices" rows={4} />
@@ -208,7 +208,7 @@ export function DashboardContent({
                 />
               )}
             </section>
-            <section className="flex flex-col gap-4">
+            <section className="gap-group flex flex-col">
               <SectionHeader level={2} title="Activity" variant="muted" />
               {state === 'loading' ? (
                 <LoadingBlock label="Loading activity" rows={4} />

@@ -73,7 +73,7 @@ export function SignInPage({ onSignIn = demoSignIn }: SignInPageProps) {
   return (
     <Page className="flex items-center">
       {/* Content padding sits inside Page, so Page keeps the inline safe-area inset. */}
-      <div className="w-full px-4">
+      <div className="px-inset w-full">
         <AuthCard
           description="Sign in to manage your invoices."
           footer={
@@ -113,7 +113,7 @@ export function SignInPage({ onSignIn = demoSignIn }: SignInPageProps) {
                 {emailError ? <FieldError id={emailErrorId}>{emailError}</FieldError> : null}
               </Field>
               <Field>
-                <div className="flex items-baseline justify-between gap-4">
+                <div className="gap-group flex items-baseline justify-between">
                   <FieldLabel htmlFor={passwordId}>Password</FieldLabel>
                   <span className="text-sm">
                     <DestinationLink href="#reset-password" kind="internal" variant="inline">

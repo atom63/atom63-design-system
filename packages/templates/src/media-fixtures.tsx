@@ -46,7 +46,7 @@ export const candidates: readonly MediaCandidate[] = [
 ]
 
 const history = (
-  <div className="grid grid-cols-3 gap-2">
+  <div className="gap-item grid grid-cols-3">
     {(['slate', 'stone', 'zinc'] as const).map((hue, index) => (
       <div className="aspect-3/4 overflow-hidden rounded-md" key={hue}>
         <Picture hue={hue} pose={index - 1} />

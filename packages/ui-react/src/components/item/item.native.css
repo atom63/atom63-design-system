@@ -18,7 +18,7 @@
 }
 
 .a63-ItemGroup:has([data-size='sm']) {
-  gap: 0.625rem;
+  gap: var(--a63-space-2_5);
 }
 
 .a63-ItemGroup:has([data-size='xs']) {

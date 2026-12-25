@@ -90,16 +90,16 @@ function Mosaic({ covers }: { covers: readonly ReactNode[] }) {
 
 function SkeletonCollections() {
   return (
-    <div aria-hidden className="flex flex-col gap-6">
+    <div aria-hidden className="gap-section flex flex-col">
       <div className={cardColumns}>
         {[0, 1, 2, 3].map(card => (
-          <div className="flex flex-col gap-2" key={card}>
+          <div className="gap-item flex flex-col" key={card}>
             <Skeleton className="aspect-square rounded-lg" />
             <Skeleton className="h-4 w-2/3" />
           </div>
         ))}
       </div>
-      <div className="flex flex-col gap-2">
+      <div className="gap-item flex flex-col">
         <Skeleton className="h-4 w-24" />
         <Skeleton className="h-40 rounded-lg" />
       </div>
@@ -148,7 +148,7 @@ export function CollectionsPage({
     )
   } else {
     body = (
-      <div className="flex flex-col gap-6">
+      <div className="gap-section flex flex-col">
         <ul aria-label="Collections" className={cardColumns}>
           {collections.map(collection => (
             <li className="min-w-0" key={collection.id}>

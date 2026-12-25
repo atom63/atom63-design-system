@@ -49,7 +49,9 @@ version for coding agents.
   for an export no row draws (`themeExportOmissions` lists the few left out, each with a reason). `docs-visual` fails
   for a row that names a component without drawing it and for text cut by its box (a row that scrolls or slides on
   purpose says why in `cuts`), and its screenshots compare the rest. Look at the new row in all four themes before you
-  merge.
+  merge. `axes.visual.ts` in the same job fails for an element that ignores a personalization axis (radius, font, type
+  scale, density, surface, tint, brand, panel) in any theme: take the value from a token, or add an exception with its
+  reason when standing still is the design.
 - **Change a token in its DTCG source** under `packages/design/tokens` (tokens, `contracts/`, `themes/`,
   native CSS, the public tier), then run `pnpm --filter @atom63/styles generate:tokens`, which builds
   the CSS and manifest from them and copies into `packages/styles/src` only what the package publishes

@@ -53,7 +53,7 @@ export function GettingStartedChecklist({
 
   return (
     <Card className="w-full" padding="none">
-      <CardContent className="flex flex-col gap-4" padding="lg">
+      <CardContent className="gap-group flex flex-col" padding="lg">
         <SectionHeader description={description} level={2} title={title} variant="muted" />
         <Progress
           aria-label={title}
@@ -68,7 +68,7 @@ export function GettingStartedChecklist({
             <ProgressIndicator />
           </ProgressTrack>
         </Progress>
-        <ol className="flex flex-col gap-4">
+        <ol className="gap-group flex flex-col">
           {steps.map(step => {
             const isCurrent = step === current
             const Icon = step.done ? CircleCheck : isCurrent ? CircleDot : Circle
@@ -86,7 +86,7 @@ export function GettingStartedChecklist({
                       : 'text-muted-foreground mt-0.5 size-4 shrink-0'
                   }
                 />
-                <div className="flex min-w-0 flex-1 flex-col gap-1 text-sm">
+                <div className="gap-tight flex min-w-0 flex-1 flex-col text-sm">
                   <p
                     className={step.done ? 'text-muted-foreground' : 'text-foreground font-medium'}
                   >

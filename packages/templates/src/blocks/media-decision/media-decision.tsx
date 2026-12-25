@@ -184,7 +184,10 @@ export function MediaDecision({
   }
 
   return (
-    <section aria-labelledby={titleId} className="@container flex w-full min-w-0 flex-col gap-6">
+    <section
+      aria-labelledby={titleId}
+      className="gap-section @container flex w-full min-w-0 flex-col"
+    >
       <div className="flex items-center gap-3">
         {onExit ? (
           <Button
@@ -207,7 +210,7 @@ export function MediaDecision({
           {index + 1} / {count}
         </span>
         {onPrevious || onNext ? (
-          <div className="flex items-center gap-1">
+          <div className="gap-tight flex items-center">
             <Button
               aria-keyshortcuts="ArrowLeft"
               aria-label={labels.previous}
@@ -234,7 +237,7 @@ export function MediaDecision({
         ) : null}
       </div>
 
-      <header className="flex flex-col gap-2">
+      <header className="gap-item flex flex-col">
         <Heading className="text-foreground text-2xl font-semibold text-balance" id={titleId}>
           {title}
         </Heading>
@@ -245,8 +248,8 @@ export function MediaDecision({
         aria-label={title}
         className={
           candidates.length > 2
-            ? 'grid grid-cols-2 gap-4 @3xl:grid-cols-4'
-            : 'grid grid-cols-2 gap-4'
+            ? 'gap-group grid grid-cols-2 @3xl:grid-cols-4'
+            : 'gap-group grid grid-cols-2'
         }
       >
         {candidates.map((candidate, position) => {
@@ -306,7 +309,7 @@ export function MediaDecision({
             ref={noteRef}
             value={note}
           />
-          <div className="flex flex-wrap items-center justify-end gap-2">
+          <div className="gap-item flex flex-wrap items-center justify-end">
             <Button onClick={closeNote} type="button" variant="outline">
               {labels.cancel}
             </Button>
@@ -316,7 +319,7 @@ export function MediaDecision({
           </div>
         </form>
       ) : (
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="gap-item flex flex-wrap items-center">
           <Button
             aria-keyshortcuts="Enter"
             className="basis-full @md:basis-auto"

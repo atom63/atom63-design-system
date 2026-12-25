@@ -9,7 +9,7 @@
       "when": {},
       "slots": {
         "gutter": {
-          "dim": [1, "rem"]
+          "var": "--a63-space-4"
         },
         "nav-size": {
           "fn": "max",

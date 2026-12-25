@@ -1769,6 +1769,11 @@
                   "$value": {
                     "value": 2.25,
                     "unit": "rem"
+                  },
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "calc": { "op": "*", "args": [{ "ref": "a63.space.unit" }, 9] }
+                    }
                   }
                 }
               },
@@ -10952,6 +10957,16 @@
           "a63": {
             "menu": {
               "item": {
+                "inset": {
+                  "$type": "dimension",
+                  "$value": { "value": 2.25, "unit": "rem" },
+                  "$description": "Again on a nested density scope, which sets the base menu’s indent.",
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "calc": { "op": "*", "args": [{ "ref": "a63.space.unit" }, 9] }
+                    }
+                  }
+                },
                 "margin": {
                   "inline": {
                     "$type": "dimension",

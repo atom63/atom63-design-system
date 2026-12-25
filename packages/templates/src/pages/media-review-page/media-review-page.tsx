@@ -121,18 +121,18 @@ export function MediaReviewPage({
       </main>
       <aside
         aria-label="Decision details"
-        className="border-border flex flex-col gap-6 border-s p-6 max-lg:hidden lg:w-80 lg:shrink-0"
+        className="border-border gap-section flex flex-col border-s p-6 max-lg:hidden lg:w-80 lg:shrink-0"
       >
-        <dl className="grid grid-cols-1 gap-4 text-sm">
+        <dl className="gap-group grid grid-cols-1 text-sm">
           {decision.details.map(row => (
-            <div className="flex min-w-0 flex-col gap-1" key={row.label}>
+            <div className="gap-tight flex min-w-0 flex-col" key={row.label}>
               <dt className="text-muted-foreground text-xs">{row.label}</dt>
               <dd className="text-foreground break-words">{row.value}</dd>
             </div>
           ))}
         </dl>
         {decision.history ? (
-          <section aria-labelledby={`${decision.id}-history`} className="flex flex-col gap-2">
+          <section aria-labelledby={`${decision.id}-history`} className="gap-item flex flex-col">
             <h2 className="text-muted-foreground text-xs" id={`${decision.id}-history`}>
               Earlier versions
             </h2>

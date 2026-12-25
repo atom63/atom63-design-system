@@ -65,7 +65,7 @@ export function SettingsSection({
   }
   return (
     <section className="@container min-w-0">
-      <div className="grid grid-cols-1 gap-4 @2xl:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] @2xl:gap-8">
+      <div className="gap-group grid grid-cols-1 @2xl:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] @2xl:gap-8">
         <SectionHeader description={description} level={2} title={title} variant="muted" />
         {rows}
       </div>
@@ -106,8 +106,8 @@ export function SettingsRow({ children, description, label, labelFor = true }: S
   const labelId = useId()
   const descriptionId = useId()
   return (
-    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 p-4">
-      <div className="flex min-w-0 grow basis-64 flex-col gap-1">
+    <div className="gap-x-group p-inset flex flex-wrap items-center justify-between gap-y-3">
+      <div className="gap-tight flex min-w-0 grow basis-64 flex-col">
         {labelFor ? (
           <Label htmlFor={controlId} id={labelId}>
             {label}
@@ -180,11 +180,11 @@ export function SettingsSwitchRow({
     <div
       className={
         legend
-          ? 'flex items-center justify-between gap-4'
-          : 'flex items-center justify-between gap-4 p-4'
+          ? 'gap-group flex items-center justify-between'
+          : 'gap-group p-inset flex items-center justify-between'
       }
     >
-      <div className="flex min-w-0 flex-col gap-1">
+      <div className="gap-tight flex min-w-0 flex-col">
         <div className="gap-item flex flex-wrap items-center">
           <Label htmlFor={switchId} id={labelId}>
             {label}
@@ -223,7 +223,7 @@ export function SettingsSwitchRow({
   )
   if (!legend) return row
   return (
-    <div className="gap-tight flex flex-col p-4">
+    <div className="gap-tight p-inset flex flex-col">
       {row}
       <div className="text-muted-foreground text-xs" id={legendId}>
         {legend}

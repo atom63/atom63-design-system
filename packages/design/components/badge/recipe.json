@@ -12,7 +12,7 @@
           "dim": [1.25, "rem"]
         },
         "padding-inline": {
-          "dim": [0.5, "rem"]
+          "var": "--a63-space-2"
         },
         "font-size": {
           "var": "--a63-control-font-size-xs"
@@ -109,7 +109,7 @@
           "dim": [1.5, "rem"]
         },
         "padding-inline": {
-          "dim": [0.5, "rem"]
+          "var": "--a63-space-2"
         },
         "font-size": {
           "calc": {

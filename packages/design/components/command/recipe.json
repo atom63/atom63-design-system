@@ -126,10 +126,10 @@
           "var": "--a63-space-2"
         },
         "padding-block": {
-          "dim": [0.625, "rem"]
+          "var": "--a63-space-2_5"
         },
         "padding-inline": {
-          "dim": [0.875, "rem"]
+          "var": "--a63-space-3_5"
         },
         "border-radius": {
           "var": "--a63-control-radius"
@@ -431,7 +431,7 @@
       "when": {},
       "properties": {
         "padding-block": {
-          "dim": [0.375, "rem"]
+          "var": "--a63-space-1_5"
         },
         "padding-inline": {
           "var": "--a63-space-2"
