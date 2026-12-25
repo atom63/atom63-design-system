@@ -276,8 +276,9 @@
       }
     },
     {
-      "description": "Border subtle: a faint hairline, the subtle border mixed toward transparent, on the tray.",
+      "description": "Border subtle: a faint hairline, the subtle border mixed toward transparent, on a card tray; a muted tray already has its edge and takes no ring.",
       "when": {
+        "tray": "card",
         "state": "border-subtle"
       },
       "properties": {
@@ -304,8 +305,38 @@
       }
     },
     {
-      "description": "Border strong: the subtle border at full strength, on the tray.",
+      "description": "Border subtle: a faint hairline, the subtle border mixed toward transparent, on a page tray.",
       "when": {
+        "tray": "background",
+        "state": "border-subtle"
+      },
+      "properties": {
+        "border-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-border-subtle"
+                },
+                "weight": {
+                  "var": "--a63-mix-edge-faint"
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "Border strong: the subtle border at full strength, on a card tray; a muted tray already has its edge and takes no ring.",
+      "when": {
+        "tray": "card",
         "state": "border-strong"
       },
       "properties": {
@@ -315,26 +346,14 @@
       }
     },
     {
-      "description": "Border subtle on a muted tray: the tray already has its edge, so the ring stays clear and the tray draws one edge, not two.",
+      "description": "Border strong: the subtle border at full strength, on a page tray.",
       "when": {
-        "tray": "muted",
-        "state": "border-subtle"
-      },
-      "properties": {
-        "border-color": {
-          "keyword": "transparent"
-        }
-      }
-    },
-    {
-      "description": "Border strong on a muted tray: the tray already has its edge, so the ring stays clear and the tray draws one edge, not two.",
-      "when": {
-        "tray": "muted",
+        "tray": "background",
         "state": "border-strong"
       },
       "properties": {
         "border-color": {
-          "keyword": "transparent"
+          "var": "--a63-border-subtle"
         }
       }
     },
