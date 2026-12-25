@@ -3,13 +3,11 @@ import type { ReactNode } from 'react'
 
 import {
   getComponentContractDoc,
-  outcomeLabel,
   patternOptionsLabel,
 } from '../lib/component-contract'
 
 const A = mdxComponents.a
 const H2 = mdxComponents.h2
-const H3 = mdxComponents.h3
 const P = mdxComponents.p
 const Ul = mdxComponents.ul
 const Li = mdxComponents.li
@@ -48,7 +46,6 @@ export function ComponentContractSection({ componentSlug }: { componentSlug: str
   if (!doc) {
     return null
   }
-  const shared = doc.crossRenderer
   const pattern = doc.accessibility
 
   return (
@@ -119,40 +116,6 @@ export function ComponentContractSection({ componentSlug }: { componentSlug: str
               ))}
             </Ul>
           ) : null}
-        </>
-      ) : null}
-
-      {shared ? (
-        <>
-          <H3 id="behavior">Behavior</H3>
-          <P>{shared.intent}</P>
-          <Row label="Required states">
-            <CodeList values={shared.requiredStates} />
-          </Row>
-          <P>
-            <Strong>Behavior outcomes:</Strong>
-          </P>
-          <Ul>
-            {shared.sharedOutcomes.map(outcome => (
-              <Li key={outcome}>{outcomeLabel(outcome)}</Li>
-            ))}
-          </Ul>
-          <P>
-            <Strong>Accessibility outcomes:</Strong>
-          </P>
-          <Ul>
-            {shared.accessibilityOutcomes.map(outcome => (
-              <Li key={outcome}>{outcomeLabel(outcome)}</Li>
-            ))}
-          </Ul>
-          <P>
-            <Strong>React:</Strong>
-          </P>
-          <Ul>
-            {shared.platformAdaptations.react.map(item => (
-              <Li key={item}>{item}</Li>
-            ))}
-          </Ul>
         </>
       ) : null}
     </>

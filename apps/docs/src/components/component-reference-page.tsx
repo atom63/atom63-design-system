@@ -17,6 +17,7 @@ import {
 import { loadChunk } from '../lib/load-chunk'
 import { getComponentDoc } from '../lib/component-docs'
 import { ComponentAccessibilitySection } from './component-accessibility-section'
+import { componentDemo } from './component-demo'
 import { ComponentContractSection } from './component-contract-section'
 import { ComponentSpecSection } from './component-spec-section'
 import { ComponentGuidanceSection } from './component-guidance'
@@ -246,6 +247,7 @@ export function ComponentPreview({
   previewProfile: ComponentCatalogItem['previewProfile']
   slug: string
 }) {
+  const Demo = componentDemo(slug)
   const StoryPreview = storyPreviews[slug]
 
   return (
@@ -262,7 +264,7 @@ export function ComponentPreview({
             </div>
           }
         >
-          <StoryPreview previewProfile={previewProfile} />
+          {Demo ? <Demo /> : <StoryPreview previewProfile={previewProfile} />}
         </Suspense>
       ) : (
         <PreviewUnavailable reason="No co-located representative story is available." />
@@ -313,9 +315,9 @@ export function ComponentReferencePage({ componentSlug }: { componentSlug: strin
 
       <ComponentGuidanceSection slug={componentSlug} />
 
-      <ComponentAccessibilitySection componentSlug={componentSlug} />
-
       <ComponentSpecSection componentSlug={componentSlug} />
+
+      <ComponentAccessibilitySection componentSlug={componentSlug} />
 
       <ComponentContractSection componentSlug={componentSlug} />
 

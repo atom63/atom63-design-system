@@ -77,7 +77,7 @@ export interface ComponentSpecDoc {
           reducedMotion: string
         }[]
       }
-  states: { description: string; drawn: string; name: string }[]
+  states: { description: string; drawn: string; isBase: boolean; name: string }[]
 }
 
 /** A spec value as a reader sees it: a token as its CSS variable, a dimension with its unit. */
@@ -155,7 +155,12 @@ export function componentSpecDoc(spec: ComponentSpecSource): ComponentSpecDoc {
           },
     states: stateNames.map(name => {
       const state = spec.states.values[name]
-      return { description: state.description, drawn: DRAWN[state.drawn], name }
+      return {
+        description: state.description,
+        drawn: DRAWN[state.drawn],
+        isBase: state.drawn === 'base',
+        name,
+      }
     }),
   }
 }
@@ -168,20 +173,20 @@ function cell(text: string): string {
 export function componentSpecMarkdown(source: ComponentSpecSource): string {
   const spec = componentSpecDoc(source)
 
-  const lines = ['## Design spec', '', spec.intent, '']
+  const lines: string[] = []
   if (spec.composes) {
     lines.push(
       `Composes \`${spec.composes}\`: it is drawn from that component's recipe, and from a recipe of its own for anything that one does not draw.`,
       ''
     )
   }
-  lines.push('### Anatomy', '', '| Part | Shown | Role |', '| --- | --- | --- |')
+  lines.push('## Anatomy', '', '| Part | Shown | Role |', '| --- | --- | --- |')
   for (const part of spec.anatomy) {
     lines.push(`| \`${part.name}\` | ${cell(part.presence)} | ${cell(part.role)} |`)
   }
   lines.push(
     '',
-    '### States',
+    '## States',
     '',
     'Listed by precedence: when two hold at once, the one higher in the list is drawn.',
     '',
@@ -191,7 +196,7 @@ export function componentSpecMarkdown(source: ComponentSpecSource): string {
   for (const state of spec.states) {
     lines.push(`| \`${state.name}\` | ${state.drawn} | ${cell(state.description)} |`)
   }
-  lines.push('', '### Behavior', '')
+  lines.push('', '## Behavior', '')
   for (const behavior of spec.behavior) {
     lines.push(`- **${behavior.name}**: ${behavior.description}`)
     for (const outcome of behavior.outcomes) {
@@ -200,7 +205,7 @@ export function componentSpecMarkdown(source: ComponentSpecSource): string {
       )
     }
   }
-  lines.push('', '### Motion', '')
+  lines.push('', '## Motion', '')
   if (spec.motion.kind === 'none') lines.push('Nothing on it animates.')
   if (spec.motion.kind === 'deferred') lines.push('Its motion is not specified yet.')
   if (spec.motion.kind === 'motion') {
