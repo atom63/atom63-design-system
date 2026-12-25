@@ -94,6 +94,8 @@ export const AutoPlay: Story = {
    truncated line with its ellipsis. Hover and focus still scroll it after. A
    pass of five seconds or less needs no pause toggle (WCAG 2.2.2). */
 export const PlayOnce: Story = {
+  // Reduced motion stops it, so its capture is AutoPlay's; `play` checks the difference.
+  tags: ['no-visual'],
   args: { autoPlay: 'once', marqueeSpeed: 2 },
   render: args => frame(<TextTicker {...args} />),
   play: async ({ canvasElement }) => {
