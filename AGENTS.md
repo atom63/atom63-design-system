@@ -87,9 +87,9 @@ version for coding agents.
 - **Verify the way CI does.** CI builds only some packages per job, so delete a workspace
   package's `dist` before checking code that newly imports it. `pnpm check:local` runs most of CI's
   non-browser checks in one go.
-- **Deploys:** Vercel builds no previews. It deploys the docs site and Storybook to production only for a
+- **Deploys:** Vercel builds no previews. It deploys the docs site to production only for a
   "chore: version packages" merge or a `main` commit whose message carries `[deploy]` (the `ignoreCommand` in
-  `apps/docs/vercel.json` and `apps/storybook/vercel.json`), because a build on every merge cost the most Vercel
+  `apps/docs/vercel.json`), because a build on every merge cost the most Vercel
   build minutes. When the site must update before the next release, put `[deploy]` in the merge commit's message
   (the squash subject, for example `commit_title` on the merge API); a pull request title alone can be dropped.
 - **Previews** run on YZ's Mac mini behind `tailscale serve`, not Vercel (ADR 0011, atom63/harness `preview/`). A

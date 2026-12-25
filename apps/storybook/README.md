@@ -9,6 +9,10 @@ pnpm --filter @atom63/storybook dev     # http://localhost:6006
 pnpm --filter @atom63/storybook build   # static build in storybook-static/
 ```
 
+Storybook is not published: it is a local workbench and the source of the tests below. The docs site
+shows the components to everyone, and its [theme review](https://system.atom63.io/themes/review) page is
+where their look is reviewed. `vercel.json` keeps the closed Vercel project from building.
+
 The toolbar drives every personalization axis the design system supports: mode, theme, brand,
 surface, tint, radius, type scale, density, and OS.
 
