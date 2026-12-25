@@ -16,70 +16,131 @@ const languageAliases: Record<string, string> = {
   yml: 'yaml',
 }
 
-const supportedLanguages = new Set([
-  'bash',
-  'css',
-  'diff',
-  'html',
-  'javascript',
-  'json',
-  'jsx',
-  'markdown',
-  'swift',
-  'tsx',
-  'typescript',
-  'yaml',
-])
+// One dynamic import per grammar, so a page downloads only the languages it shows.
+const grammarLoaders = {
+  bash: () => import('shiki/langs/bash.mjs'),
+  css: () => import('shiki/langs/css.mjs'),
+  diff: () => import('shiki/langs/diff.mjs'),
+  html: () => import('shiki/langs/html.mjs'),
+  javascript: () => import('shiki/langs/javascript.mjs'),
+  json: () => import('shiki/langs/json.mjs'),
+  jsx: () => import('shiki/langs/jsx.mjs'),
+  markdown: () => import('shiki/langs/markdown.mjs'),
+  swift: () => import('shiki/langs/swift.mjs'),
+  tsx: () => import('shiki/langs/tsx.mjs'),
+  typescript: () => import('shiki/langs/typescript.mjs'),
+  yaml: () => import('shiki/langs/yaml.mjs'),
+}
 
-// shiki highlighter loaded dynamically
+type SupportedLanguage = keyof typeof grammarLoaders
+
+const allLanguages = Object.keys(grammarLoaders) as SupportedLanguage[]
+
+function isSupportedLanguage(name: string): name is SupportedLanguage {
+  return Object.hasOwn(grammarLoaders, name)
+}
+
+// The grammars the Markdown grammar hands a fence to, by the names it accepts on the fence. They
+// are not `languageAliases`: it reads a `jsx` fence with the JavaScript grammar, for one.
+const markdownFenceLanguages: [RegExp, SupportedLanguage][] = [
+  [
+    /^(?:shell|sh|bash|zsh|bashrc|bash_profile|bash_login|profile|bash_logout|\.textmate_init)$/,
+    'bash',
+  ],
+  [/^css(?:\.erb)?$/, 'css'],
+  [/^(?:patch|diff|rej)$/, 'diff'],
+  [/^(?:html?|shtml|xhtml|inc|tmpl|tpl|php[345]?|phpt|phtml|aw|ctp)$/, 'html'],
+  [/^(?:jsx?|javascript|es6|mjs|cjs|dataviewjs)$/, 'javascript'],
+  [/^(?:json5?|sublime-[a-z]+)$/, 'json'],
+  [/^swift$/, 'swift'],
+  [/^tsx$/, 'tsx'],
+  [/^(?:typescript|ts)$/, 'typescript'],
+  [/^ya?ml$/, 'yaml'],
+]
+
+/** The grammars `code` needs: its own, and in Markdown those of its fences and front matter. */
+function languagesIn(code: string, language: SupportedLanguage): SupportedLanguage[] {
+  if (language !== 'markdown') {
+    return [language]
+  }
+  const languages = new Set<SupportedLanguage>([language])
+  if (code.startsWith('---')) {
+    languages.add('yaml')
+  }
+  for (const [, name = ''] of code.matchAll(/(?:`{3,}|~{3,})\s*(?:\{\.)?([\w.-]+)/g)) {
+    const match = markdownFenceLanguages.find(([names]) => names.test(name.toLowerCase()))
+    if (match) {
+      languages.add(match[1])
+    }
+  }
+  return [...languages]
+}
+
+// The highlighter and each grammar load once. A failed load is forgotten, so the next block retries.
+let pendingCore: Promise<HighlighterCore> | null = null
 let instance: HighlighterCore | null = null
-// shiki highlighter promise
-let pending: Promise<HighlighterCore> | null = null
+const pendingLanguages = new Map<SupportedLanguage, Promise<void>>()
+const loadedLanguages = new Set<SupportedLanguage>()
 
 const MAX_CACHE_ENTRIES = 200
 const htmlCache = new Map<string, string>()
 
-async function getHighlighter() {
-  if (instance) {
-    return instance
-  }
+function getCore(): Promise<HighlighterCore> {
+  pendingCore ??= (async () => {
+    const [{ createHighlighterCore }, { createOnigurumaEngine }] = await Promise.all([
+      import('shiki/core'),
+      import('shiki/engine/oniguruma'),
+    ])
+    return createHighlighterCore({
+      themes: [
+        import('shiki/themes/github-dark-dimmed.mjs'),
+        // The high-contrast light theme is the only GitHub light theme whose
+        // token colors all reach 4.5:1 on every light page surface.
+        import('shiki/themes/github-light-high-contrast.mjs'),
+      ],
+      langs: [],
+      engine: createOnigurumaEngine(import('shiki/wasm')),
+    })
+  })().catch((error: unknown) => {
+    pendingCore = null
+    throw error
+  })
+  return pendingCore
+}
+
+function loadLanguage(language: SupportedLanguage): Promise<void> {
+  let pending = pendingLanguages.get(language)
   if (!pending) {
-    pending = (async () => {
-      const [{ createHighlighterCore }, { createOnigurumaEngine }] = await Promise.all([
-        import('shiki/core'),
-        import('shiki/engine/oniguruma'),
-      ])
-      const h = await createHighlighterCore({
-        themes: [
-          import('shiki/themes/github-dark-dimmed.mjs'),
-          // The high-contrast light theme is the only GitHub light theme whose
-          // token colors all reach 4.5:1 on every light page surface.
-          import('shiki/themes/github-light-high-contrast.mjs'),
-        ],
-        langs: [
-          import('shiki/langs/tsx.mjs'),
-          import('shiki/langs/typescript.mjs'),
-          import('shiki/langs/javascript.mjs'),
-          import('shiki/langs/jsx.mjs'),
-          import('shiki/langs/css.mjs'),
-          import('shiki/langs/diff.mjs'),
-          import('shiki/langs/html.mjs'),
-          import('shiki/langs/bash.mjs'),
-          import('shiki/langs/json.mjs'),
-          import('shiki/langs/markdown.mjs'),
-          import('shiki/langs/swift.mjs'),
-          import('shiki/langs/yaml.mjs'),
-        ],
-        engine: createOnigurumaEngine(import('shiki/wasm')),
+    // Started together, so the grammar does not wait for the highlighter to arrive.
+    pending = Promise.all([getCore(), grammarLoaders[language]()])
+      .then(([highlighter, grammar]) => highlighter.loadLanguage(grammar))
+      .then(() => {
+        loadedLanguages.add(language)
       })
-      instance = h
-      return h
-    })()
+      .catch((error: unknown) => {
+        pendingLanguages.delete(language)
+        throw error
+      })
+    pendingLanguages.set(language, pending)
   }
   return pending
 }
 
-export function normalizeCodeLanguage(lang?: string): string | undefined {
+async function getHighlighter(languages: readonly SupportedLanguage[]): Promise<HighlighterCore> {
+  const [highlighter] = await Promise.all([getCore(), ...languages.map(loadLanguage)])
+  instance = highlighter
+  return highlighter
+}
+
+/** The supported languages among `names`; every one when none is named. */
+function requestedLanguages(names: readonly string[]): SupportedLanguage[] {
+  if (names.length === 0) {
+    return allLanguages
+  }
+  return names.map(toSupportedLanguage).filter(name => name !== undefined)
+}
+
+function toSupportedLanguage(lang?: string): SupportedLanguage | undefined {
   const raw = lang
     ?.replace(/^language-/, '')
     .trim()
@@ -89,7 +150,11 @@ export function normalizeCodeLanguage(lang?: string): string | undefined {
   }
 
   const normalized = languageAliases[raw] ?? raw
-  return supportedLanguages.has(normalized) ? normalized : undefined
+  return isSupportedLanguage(normalized) ? normalized : undefined
+}
+
+export function normalizeCodeLanguage(lang?: string): string | undefined {
+  return toSupportedLanguage(lang)
 }
 
 export type ShikiHighlightResult = {
@@ -103,7 +168,7 @@ export function useShikiHighlightResult(code: string, lang = 'tsx'): ShikiHighli
   const [html, setHtml] = useState<string | null>(null)
   const [error, setError] = useState<Error | null>(null)
   const [isLoading, setIsLoading] = useState(false)
-  const language = normalizeCodeLanguage(lang)
+  const language = toSupportedLanguage(lang)
 
   useEffect(() => {
     const trimmed = code.trim()
@@ -135,7 +200,7 @@ export function useShikiHighlightResult(code: string, lang = 'tsx'): ShikiHighli
     setError(null)
     setIsLoading(true)
 
-    getHighlighter()
+    getHighlighter(languagesIn(trimmed, language))
       .then(h => {
         if (!active) {
           return
@@ -184,24 +249,34 @@ export function useShikiHighlight(code: string, lang = 'tsx'): string | null {
   return useShikiHighlightResult(code, lang).html
 }
 
+/** Highlights `code` as TSX, or returns null until `loadHighlighter('tsx')` has finished. */
 export function highlightWithLoadedHighlighter(code: string): string | null {
-  if (!instance) {
+  const highlighter = getLoadedHighlighter('tsx')
+  if (!highlighter) {
     return null
   }
 
-  return instance.codeToHtml(code, {
+  return highlighter.codeToHtml(code, {
     lang: 'tsx',
     themes: { dark: 'github-dark-dimmed', light: 'github-light-high-contrast' },
     defaultColor: false,
   })
 }
 
-/** Trigger (or await) the shared shiki highlighter load. */
-export function loadHighlighter(): Promise<HighlighterCore> {
-  return getHighlighter()
+/**
+ * Trigger (or await) the shared shiki highlighter load with the grammars of the named languages.
+ * Name the ones you use: with none, all twelve supported grammars load.
+ */
+export function loadHighlighter(...languages: string[]): Promise<HighlighterCore> {
+  return getHighlighter(requestedLanguages(languages))
 }
 
-/** The loaded highlighter instance, or null if it hasn't finished loading. */
-export function getLoadedHighlighter(): HighlighterCore | null {
-  return instance
+/**
+ * The shared highlighter, or null while the grammars of the named languages (all supported ones
+ * when none is named) have not finished loading.
+ */
+export function getLoadedHighlighter(...languages: string[]): HighlighterCore | null {
+  return requestedLanguages(languages).every(language => loadedLanguages.has(language))
+    ? instance
+    : null
 }

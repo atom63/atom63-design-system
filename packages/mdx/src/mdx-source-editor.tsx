@@ -47,7 +47,7 @@ export function MdxSourceEditor({ value, onChange, className }: MdxSourceEditorP
     // loadHighlighter() dynamically imports shiki and CAN reject; without the
     // rejection handler a failed load became an unhandled rejection. On failure
     // we simply stay on the escaped plain-text fallback in highlight().
-    loadHighlighter().then(
+    loadHighlighter('tsx').then(
       () => {
         if (active) force(n => n + 1)
       },

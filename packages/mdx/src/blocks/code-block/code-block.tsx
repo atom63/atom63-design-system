@@ -10,6 +10,7 @@ import { mdxStyles } from '../../mdx-styles'
 import { type CodeBlockVariant, CodeBlockVariantContext } from '../code-block-variant-context'
 
 export type CodeBlockProps = {
+  /** Code highlighted at build time, shown as is. Without it, the block highlights `code` itself. */
   children?: ReactNode
   className?: string
   code: string
@@ -147,7 +148,8 @@ export function CodeBlock({
   const contextualVariant = useContext(CodeBlockVariantContext)
   const resolvedVariant = variant ?? contextualVariant ?? 'article'
   const normalizedLanguage = normalizeCodeLanguage(lang)
-  const { html, isLoading } = useShikiHighlightResult(code, lang)
+  // Children arrive already highlighted, so there is nothing to highlight and Shiki never loads.
+  const { html, isLoading } = useShikiHighlightResult(children ? '' : code, lang)
 
   // Smart default: number substantial article blocks, leave short snippets clean.
   const resolvedLineNumbers =

@@ -1,3 +1,4 @@
+import { Blob as NodeBlob } from 'node:buffer'
 import '@testing-library/jest-dom'
 import { expect } from 'vitest'
 import type { TestingLibraryMatchers } from '@testing-library/jest-dom/matchers'
@@ -50,3 +51,6 @@ if (typeof globalThis.matchMedia !== 'function') {
     },
   })
 }
+
+// Shiki unpacks its wasm through `Blob.stream()`, which jsdom's Blob lacks.
+globalThis.Blob = NodeBlob as unknown as typeof globalThis.Blob

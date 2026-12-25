@@ -1,6 +1,32 @@
 import { render, screen } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { CodeBlock } from './code-block'
+
+const shikiCore = vi.hoisted(() => ({ loads: 0 }))
+vi.mock('shiki/core', async importOriginal => {
+  shikiCore.loads += 1
+  return importOriginal()
+})
+
+// First in the file: a module loads once, so any earlier highlighted block would hide a load here.
+describe('CodeBlock highlighting', () => {
+  it('never loads Shiki for children highlighted at build time', async () => {
+    const { container, rerender } = render(
+      <CodeBlock code="const a = 1" lang="ts">
+        <pre>
+          <code>const a = 1</code>
+        </pre>
+      </CodeBlock>
+    )
+    await new Promise(resolve => setTimeout(resolve, 50))
+    expect(shikiCore.loads).toBe(0)
+    expect(container.querySelector('button[title^="Copy code"]')).not.toBeNull()
+
+    rerender(<CodeBlock code="const a = 1" lang="ts" />)
+    await vi.waitFor(() => expect(container.querySelector('.shiki')).not.toBeNull(), 5000)
+    expect(shikiCore.loads).toBe(1)
+  })
+})
 
 describe('CodeBlock i18n', () => {
   it('declares standalone code blocks as wide MDX content', () => {
