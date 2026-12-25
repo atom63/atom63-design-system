@@ -1,14 +1,9 @@
 import type { CSSProperties } from 'react'
 
-import { SYMBOL_SVG, WORDMARK_SVG } from './primitives'
+import { LOCKUP, SYMBOL_SVG, WORDMARK_SVG } from './primitives'
 
 const SYMBOL_ASPECT = 100 / 100
 const WORDMARK_ASPECT = 280 / 40
-
-const HORIZONTAL_WORDMARK_RATIO = 0.5
-const HORIZONTAL_GAP_RATIO = 0.25
-const VERTICAL_WORDMARK_RATIO = 0.36
-const VERTICAL_GAP_RATIO = 0.24
 
 function LogoSymbol() {
   return <path d={SYMBOL_SVG.path} fill="currentColor" />
@@ -25,6 +20,9 @@ interface PartProps {
   style?: CSSProperties
 }
 
+/** The drawings touch their view box, which a browser clips to whole pixels at a fractional size. */
+const UNCLIPPED = { overflow: 'visible' } as const
+
 const partA11y = (decorative?: boolean) =>
   decorative ? ({ 'aria-hidden': true } as const) : ({ role: 'img' } as const)
 
@@ -33,7 +31,7 @@ function SymbolSvg({ className, decorative, size, style }: PartProps & { size: n
     <svg
       className={className}
       {...partA11y(decorative)}
-      style={style}
+      style={{ ...UNCLIPPED, ...style }}
       fill="none"
       height={size}
       viewBox={SYMBOL_SVG.viewBox}
@@ -53,6 +51,7 @@ function WordmarkSvg({ className, decorative, height }: PartProps & { height: nu
       {...partA11y(decorative)}
       fill="none"
       height={height}
+      style={UNCLIPPED}
       viewBox={WORDMARK_SVG.viewBox}
       width={height * WORDMARK_ASPECT}
       xmlns="http://www.w3.org/2000/svg"
@@ -66,7 +65,9 @@ function WordmarkSvg({ className, decorative, height }: PartProps & { height: nu
 export interface AppLogoProps {
   className?: string
   colored?: boolean
+  /** The symbol's height in px; the wordmark and gap scale from it. */
   height?: number
+  /** Below a `height` of 44, use `horizontal` or `symbol` instead of `vertical`: its wordmark gets too small. */
   variant?: 'horizontal' | 'symbol' | 'vertical' | 'wordmark'
 }
 
@@ -89,11 +90,11 @@ export function AppLogo({
           style={{
             alignItems: 'center',
             display: 'inline-flex',
-            gap: height * HORIZONTAL_GAP_RATIO,
+            gap: height * LOCKUP.gap,
           }}
         >
           <SymbolSvg decorative size={height} style={symbolStyle} />
-          <WordmarkSvg decorative height={height * HORIZONTAL_WORDMARK_RATIO} />
+          <WordmarkSvg decorative height={height * LOCKUP.horizontalWordmarkHeight} />
         </div>
       )
 
@@ -107,11 +108,14 @@ export function AppLogo({
             alignItems: 'center',
             display: 'inline-flex',
             flexDirection: 'column',
-            gap: height * VERTICAL_GAP_RATIO,
+            gap: height * LOCKUP.gap,
           }}
         >
           <SymbolSvg decorative size={height} style={symbolStyle} />
-          <WordmarkSvg decorative height={height * VERTICAL_WORDMARK_RATIO} />
+          <WordmarkSvg
+            decorative
+            height={(height * LOCKUP.verticalWordmarkWidth) / WORDMARK_ASPECT}
+          />
         </div>
       )
 
