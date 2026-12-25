@@ -1,26 +1,30 @@
 /**
- * Decides whether CI already passed on the files a release commit holds.
+ * Decides whether CI already passed on the files a commit on `main` holds.
  *
- * Merging an up-to-date Version Packages pull request puts the exact tree CI
- * tested on `main` under a new commit id. CI on the pull request runs every job
- * the push to `main` runs, plus the release-set and changeset checks, so a second
- * run on the same tree proves nothing new and the publish need not wait for it.
- * Anything short of an identical tree and a passing ci-status waits for CI on the
- * commit itself.
+ * Merging an up-to-date pull request puts the exact tree CI tested on `main` under
+ * a new commit id, so a second run proves nothing new: CI on `main` skips its jobs
+ * (ci-plan.mjs), and a publish need not wait for it. The Version Packages pull
+ * request runs every job there is before it can merge. Anything short of an
+ * identical tree and a passing ci-status is tested on the commit itself.
  */
 
 export const releaseBranch = 'changeset-release/main'
 
-/** The merged Version Packages pull request that produced `sha`, if any. */
-export function findReleasePull(pulls, { sha, repository }) {
+/** The merged pull request that produced `sha`, if any. */
+export function findMergedPull(pulls, { sha, repository }) {
   return pulls.find(
     pull =>
       pull.merged_at &&
       pull.merge_commit_sha === sha &&
       pull.base.ref === 'main' &&
-      pull.head.ref === releaseBranch &&
       pull.head.repo?.full_name === repository
   )
+}
+
+/** The merged Version Packages pull request that produced `sha`, if any. */
+export function findReleasePull(pulls, commit) {
+  const pull = findMergedPull(pulls, commit)
+  return pull?.head.ref === releaseBranch ? pull : undefined
 }
 
 /** The state of the newest ci-status run GitHub Actions reported: 'passed', 'failed' or 'pending'. */

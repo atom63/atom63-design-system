@@ -106,7 +106,8 @@ parameters: { craft: { disable: ['focus-visible'] } },
 
 Use this sparingly: a real violation belongs in the baseline, where it stays visible until fixed.
 
-**Other browsers.** The `cross-browser` project renders every story in Firefox and WebKit. It
+**Other browsers.** The `cross-browser` project renders every story in Firefox and WebKit, nightly
+and before a release (CI leaves it out of other pull requests; run it locally for a risky change). It
 checks rendering only: axe and visual regression run in Chromium. Axe is off there because reading
 the computed `mask` shorthand of an element with more than one mask layer crashes WebKit 26.5, and
 the ScrollArea scroll fade uses four layers.

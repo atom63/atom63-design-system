@@ -79,6 +79,11 @@ version for coding agents.
   (`pnpm check:craft --write`), `utilities.css`, the agent index
   (`pnpm --filter @atom63/cli generate:index`) and the block below
   (`pnpm --filter @atom63/cli sync:agents-md`).
+- **What CI runs.** `scripts/design-system/lib/ci-plan.mjs` picks the jobs: a pull request skips a job only when
+  every changed file is on that job's list of files it cannot see, and a push to `main` of files a pull request
+  already passed on runs nothing. Firefox, WebKit and the whole contrast domain run nightly (a failure opens an
+  issue) and on the Version Packages pull request, which stays a draft with a light run until it is marked ready
+  for review. A new job, or a check that reads a new folder, updates that file's lists.
 - **Verify the way CI does.** CI builds only some packages per job, so delete a workspace
   package's `dist` before checking code that newly imports it. `pnpm check:local` runs most of CI's
   non-browser checks in one go.

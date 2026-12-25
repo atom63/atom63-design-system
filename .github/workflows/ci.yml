@@ -5,9 +5,14 @@ on:
   # request would only run the same commit twice.
   push:
     branches: [main]
+  # ready_for_review: the Version Packages pull request stays a draft with a light
+  # run while changes collect in it, and gets its full run when it is marked ready.
   pull_request:
-  # Lets the visual baseline job start CI for the commit it pushes: pushes made
-  # with GITHUB_TOKEN do not trigger workflows, but workflow_dispatch does.
+    types: [opened, synchronize, reopened, ready_for_review]
+  # Every job, with Firefox and WebKit and the whole contrast domain, once a night
+  # and by hand.
+  schedule:
+    - cron: '23 10 * * *'
   workflow_dispatch:
 
 permissions:
@@ -23,15 +28,40 @@ concurrency:
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
-  # CI runs as parallel jobs, each a few minutes long, so a pull request gets its
-  # answer in about five minutes. The slow browser suites run in shards (Vitest's
-  # --shard, check:docs-routes --shard); every shard runs on every pull request,
-  # so splitting a job never drops a check. Each job sets up its own workspace
-  # (about 15 seconds) and builds only the packages its checks read from dist.
+  # Which jobs this run needs (scripts/design-system/lib/ci-plan.mjs): all of them
+  # nightly and before a release, the ones that can see the change on a pull
+  # request, and none for a push to main of the files a pull request's CI passed on.
+  # The jobs run in parallel, each a few minutes long; the slow browser suites run
+  # in shards (Vitest's --shard, check:docs-routes --shard). Each job sets up its own
+  # workspace (about 15 seconds) and builds only the packages its checks read from dist.
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      checks: read
+      contents: read
+      pull-requests: read
+    outputs:
+      jobs: ${{ steps.plan.outputs.jobs }}
+      contrast: ${{ steps.plan.outputs.contrast }}
+      status: ${{ steps.plan.outputs.status }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+
+      - name: Plan the jobs
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/design-system/ci-plan.mjs
 
   # Generated drift, formatting, lint, policies and the script tests: everything
   # that needs neither a build nor a browser.
   checks:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.jobs), 'checks')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -136,6 +166,8 @@ jobs:
   # correctness, bundle budgets and the packed and registry smoke tests. MDX's
   # tests pack the package, so they run here, after its build.
   packages:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.jobs), 'packages')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -200,6 +232,8 @@ jobs:
   # packed packages, builds it and opens its routes, then adds a shadcn
   # component and builds again.
   starter:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.jobs), 'starter')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -227,6 +261,8 @@ jobs:
 
   # Typechecks and unit tests of the packages, which load each other from source.
   units:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.jobs), 'units')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -277,9 +313,12 @@ jobs:
         run: pnpm --filter atom63-replication-benchmark typecheck
 
   # The styles package's browser tests (token cascades, recipe cells, contrast
-  # invariants), in shards. contrast-invariants walks its whole domain in one
-  # file, about two minutes, which sets the floor for a shard.
+  # invariants), in shards. contrast-invariants walks its whole domain (about four
+  # minutes, in one file) when the palette changes, nightly and before a release,
+  # and a sample of it otherwise.
   styles:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.jobs), 'styles')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
@@ -298,12 +337,16 @@ jobs:
         run: pnpm exec playwright install --with-deps chromium
 
       - name: Test styles
+        env:
+          VITE_CONTRAST_DOMAIN: ${{ needs.plan.outputs.contrast }}
         run: pnpm --filter @atom63/styles test --shard=${{ matrix.shard }}/2
 
   # Storybook typecheck, build and SSR. The Playwright image ships the
   # browsers, so nothing is downloaded. Keep it in step with the root
   # `playwright` version, like the other story jobs and visual.yml.
   storybook:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.jobs), 'storybook')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     container: mcr.microsoft.com/playwright:v1.65.1-noble
@@ -332,6 +375,8 @@ jobs:
   # APG pattern contracts (a11y) and the contract-axis, hit-area,
   # selection-shift and forced-colours invariants.
   stories:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.jobs), 'stories')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     container: mcr.microsoft.com/playwright:v1.65.1-noble
@@ -350,9 +395,11 @@ jobs:
       - name: Render stories and run the craft, accessibility and invariant tests
         run: pnpm --filter @atom63/storybook test:stories --shard=${{ matrix.shard }}/4
 
-  # Every story renders in Firefox and WebKit. Render only: axe and visual
-  # regression run in Chromium in the stories and visual jobs.
+  # Every story renders in Firefox and WebKit, nightly and before a release. Render
+  # only: axe and visual regression run in Chromium in the stories and visual jobs.
   cross-browser:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.jobs), 'cross-browser')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     # Firefox and WebKit need their sandbox, which the image's default root user
@@ -379,6 +426,8 @@ jobs:
   # generated and compared only inside this pinned container, because font
   # rendering differs across operating systems; visual.yml regenerates them.
   visual:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.jobs), 'visual')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     container: mcr.microsoft.com/playwright:v1.65.1-noble
@@ -415,6 +464,8 @@ jobs:
   # violations and no console errors. The routes run in two shards, each with
   # its own build; the first shard also runs the typecheck, lint and tests.
   docs:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.jobs), 'docs')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
@@ -458,6 +509,8 @@ jobs:
   # personalization axis on the theme review page and names every element that
   # keeps a literal value in any theme.
   docs-visual:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.jobs), 'docs-visual')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     container: mcr.microsoft.com/playwright:v1.65.1-noble
@@ -492,7 +545,8 @@ jobs:
   # is still a pull request. Skipped when nothing is pending for a published
   # package.
   release-preview:
-    if: github.event_name == 'pull_request' && github.head_ref != 'changeset-release/main'
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.jobs), 'release-preview')
     runs-on: ubuntu-latest
     timeout-minutes: 30
 
@@ -538,10 +592,14 @@ jobs:
 
   # The one check branch protection requires. It passes when every job passed or
   # was skipped on purpose, so adding or splitting jobs never needs a settings change.
+  # The light run of a draft Version Packages pull request reports under another name,
+  # so the check stays missing, and the merge blocked, until the full run passes.
   ci-status:
+    name: ${{ needs.plan.outputs.status || 'ci-status' }}
     if: always()
     needs:
       [
+        plan,
         checks,
         packages,
         starter,
@@ -568,3 +626,27 @@ jobs:
             for (const [name, job] of Object.entries(needs)) console.log(`${name}: ${job.result}`)
             if (bad.length) process.exit(1)
           '
+
+  # Nobody watches a nightly run, so a failure opens an issue, or adds to the open one.
+  nightly-report:
+    if: failure() && github.event_name == 'schedule'
+    needs: ci-status
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Report the failure
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title='Nightly CI failed'
+          body="The nightly run failed on ${GITHUB_SHA}: ${RUN}"
+          open=$(gh issue list --state open --search "in:title \"${title}\"" --json number --jq '.[0].number // empty')
+          if [ -n "$open" ]; then
+            gh issue comment "$open" --body "$body"
+          else
+            gh issue create --title "$title" --body "$body"
+          fi
