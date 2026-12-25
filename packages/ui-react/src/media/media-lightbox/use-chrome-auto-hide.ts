@@ -102,7 +102,8 @@ export function isRevealingPointer(event: { pointerType?: string }): boolean {
  * there either way, and the hover hold would otherwise cover it anyway.
  *
  * **`pinned`** holds the chrome up for as long as it is true: the preset sets
- * it while the item on screen is `render` content. Auto-hide exists so a photo
+ * it while the item on screen is `render` content, failed to load, or carries
+ * the caller's `actions` (a picture is read before it is acted on). Auto-hide exists so a photo
  * can be seen edge to edge; a page is read and needs its controls, and a
  * pointer over an iframe sends its moves to the iframe's own document, never
  * to this window, so nothing would ever reveal the chrome again. A touch tap

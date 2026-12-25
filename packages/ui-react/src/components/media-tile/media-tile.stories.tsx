@@ -6,9 +6,9 @@ import { Eye } from 'lucide-react'
 import { useState } from 'react'
 
 /* Story pictures are drawn from the category palette, as content with its own colours is. */
-function Swatch({ hue }: { hue: string }) {
+function Swatch({ cover = false, hue }: { cover?: boolean; hue: string }) {
   return (
-    <svg aria-hidden viewBox="0 0 40 40">
+    <svg aria-hidden preserveAspectRatio={cover ? 'xMidYMid slice' : undefined} viewBox="0 0 40 40">
       <rect fill={`var(--a63-category-${hue}-subtle)`} height="40" width="40" />
       <circle cx="20" cy="20" fill={`var(--a63-category-${hue})`} r="11" />
     </svg>
@@ -196,6 +196,65 @@ export const PickPictures: Story = {
       </div>
     )
   },
+}
+
+/**
+ * Pictures only, for a dense contact sheet on a phone: `caption="hidden"` leaves the picture edge
+ * to edge and keeps the label as the tile's name. Tap to pick; the corner opens the picture; the
+ * one set aside is muted.
+ */
+function PictureSheet() {
+  const frames = ['amber', 'sky', 'rose', 'emerald', 'violet', 'orange', 'teal', 'pink', 'slate']
+  const [picked, setPicked] = useState<string[]>(['amber', 'violet'])
+  const [viewed, setViewed] = useState('')
+  return (
+    <div style={{ display: 'grid', gap: 12, inlineSize: '100%', maxInlineSize: 390 }}>
+      <div
+        style={{
+          display: 'grid',
+          gap: 'var(--a63-spacing-tight)',
+          gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+        }}
+      >
+        {frames.map((hue, index) => (
+          <MediaTile
+            aspectRatio="3 / 4"
+            caption="hidden"
+            corner={
+              <Button
+                aria-label={`View frame ${index + 1}`}
+                onClick={() => setViewed(`Frame ${index + 1}`)}
+                shape="round"
+                size="icon-xs"
+                variant="overlay"
+              >
+                <Eye aria-hidden />
+              </Button>
+            }
+            indicator="check"
+            key={hue}
+            label={`Frame ${index + 1}`}
+            media={<Swatch cover hue={hue} />}
+            muted={hue === 'rose'}
+            onPressedChange={pressed =>
+              setPicked(current =>
+                pressed ? [...current, hue] : current.filter(item => item !== hue)
+              )
+            }
+            pressed={picked.includes(hue)}
+          />
+        ))}
+      </div>
+      <p aria-live="polite" style={{ color: 'var(--a63-text-secondary)', fontSize: 13 }}>
+        {picked.length} picked{viewed ? `, viewing ${viewed}` : ''}
+      </p>
+    </div>
+  )
+}
+
+export const PicturesOnlyPhone: Story = {
+  globals: { viewport: { value: 'a63-phone' } },
+  render: () => <PictureSheet />,
 }
 
 /** The accent tone, for a view where the selection is one of its accent cues. */

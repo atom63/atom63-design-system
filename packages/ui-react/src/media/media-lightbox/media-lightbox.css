@@ -148,12 +148,14 @@
 }
 
 /*
- * The floating chrome keeps clear of the notch and the rounded corners. Both
- * sides take the larger side inset, so the inset holds in either direction.
+ * The floating chrome keeps clear of the notch and the rounded corners. The
+ * layer itself is inset, not padded: its controls are absolutely positioned,
+ * and padding does not move those. Both sides take the larger side inset, so
+ * the inset holds in either direction.
  */
 .a63-MediaLightbox-chrome-safe {
-  padding-block-start: env(safe-area-inset-top);
-  padding-inline: max(env(safe-area-inset-left), env(safe-area-inset-right));
+  inset-block-start: env(safe-area-inset-top, 0px);
+  inset-inline: max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
 }
 
 /* The dock clears the home indicator, never by less than its own inset. */
@@ -220,6 +222,62 @@
 .a63-MediaLightbox-render-slide {
   padding-block: var(--a63-media-lightbox-inset-top, 0px)
     var(--a63-media-lightbox-inset-bottom, 0px);
+}
+
+/*
+ * With caller actions a picture or a video keeps clear of the same insets, so
+ * the dock never covers what is being decided on. A video takes the whole of
+ * the slide that is left, instead of taking the insets off a second time.
+ */
+.a63-MediaLightbox-clear-slide {
+  --media-lightbox-video-h: 100cqh;
+
+  padding-block: var(--a63-media-lightbox-inset-top, 0px)
+    var(--a63-media-lightbox-inset-bottom, 0px);
+}
+
+/*
+ * From md up the chevrons stand beside the picture, and with the chrome held up
+ * they would cover its edges for good: their own size, the group step outside them
+ * and 12px inside. Below md there is no room for a gutter and they sit on it.
+ */
+@media (width >= 48rem) {
+  .a63-MediaLightbox-clear-slide[data-paged] {
+    padding-inline: calc(
+      max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)) +
+        var(--a63-spacing-group) + var(--media-lightbox-control-size) + var(--a63-space-3)
+    );
+  }
+}
+
+/*
+ * Zoomed, the picture runs under the dock again. The buttons bring their own
+ * plate; the caption has none, so it steps out until the picture is whole.
+ */
+[data-slot='media-lightbox'][data-zoomed='true']
+  .a63-MediaLightbox-dock[data-actions]
+  .a63-MediaLightbox-caption {
+  visibility: hidden;
+}
+
+/*
+ * On a phone held sideways height is what the picture is short of, so the dock
+ * with caller actions lays its caption, actions and strip in one row.
+ */
+@media (height < 30rem) and (orientation: landscape) {
+  .a63-MediaLightbox-dock[data-actions] .a63-MediaLightbox-dock-inner {
+    flex-direction: row;
+    justify-content: center;
+  }
+
+  .a63-MediaLightbox-dock[data-actions]
+    :is(.a63-MediaLightbox-caption-row, .a63-MediaLightbox-strip) {
+    min-inline-size: 0;
+  }
+
+  .a63-MediaLightbox-dock[data-actions] .a63-MediaLightbox-actions {
+    flex-shrink: 0;
+  }
 }
 
 /*
@@ -374,6 +432,11 @@
   inline-size: 2.75rem;
   block-size: 2.75rem;
   border-radius: var(--radius-pill);
+}
+
+/* A slide kept clear of the chrome knows a floating control's size, for the gutter it leaves beside the chevrons. */
+.a63-MediaLightbox-clear-slide {
+  --media-lightbox-control-size: 2.75rem;
 }
 
 /* Disabled, a floating control dims to 30%. */

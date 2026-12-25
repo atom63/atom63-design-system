@@ -215,7 +215,7 @@ describe('MediaLightbox video (#514)', () => {
     )
     const element = document.querySelector('[data-slot="media-lightbox-video"]')
     expect(element?.className).toContain(
-      'max-h-[calc(100cqh-var(--a63-media-lightbox-inset-top,0px)-var(--a63-media-lightbox-inset-bottom,0px))]'
+      'max-h-[var(--media-lightbox-video-h,calc(100cqh-var(--a63-media-lightbox-inset-top,0px)-var(--a63-media-lightbox-inset-bottom,0px)))]'
     )
   })
 

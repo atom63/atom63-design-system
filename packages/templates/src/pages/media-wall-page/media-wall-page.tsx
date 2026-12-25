@@ -1,8 +1,8 @@
 import {
   Button,
-  Card,
   LoadMoreTrigger,
   type LoadMoreTriggerState,
+  MediaTile,
   PageTitle,
   SearchField,
   Skeleton,
@@ -192,20 +192,12 @@ export function MediaWallPage({
                 const index = position++
                 return (
                   <li className="min-w-0" key={picture.id}>
-                    <Card
-                      aria-label={`View ${picture.title}`}
-                      className="aspect-square w-full overflow-hidden"
-                      padding="none"
-                      render={
-                        <button
-                          onClick={event => lightbox.openAt(index, event.currentTarget)}
-                          type="button"
-                        />
-                      }
-                      variant="interactive"
-                    >
-                      {picture.thumbnail}
-                    </Card>
+                    <MediaTile
+                      caption="hidden"
+                      label={`View ${picture.title}`}
+                      media={picture.thumbnail}
+                      onActivate={event => lightbox.openAt(index, event.currentTarget)}
+                    />
                   </li>
                 )
               })}

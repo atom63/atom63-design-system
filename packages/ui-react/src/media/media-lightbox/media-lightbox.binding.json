@@ -63,6 +63,10 @@
     "chevron-end": {
       "at": ".a63-MediaLightbox-chevron-anchor[data-side='end']"
     },
+    "clear-slide": {
+      "at": ".a63-MediaLightbox-clear-slide",
+      "slotPrefix": "--media-lightbox-"
+    },
     "dock": {
       "at": ".a63-MediaLightbox-dock"
     },

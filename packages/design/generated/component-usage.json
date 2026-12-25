@@ -521,7 +521,7 @@
     "related": ["image", "carousel", "dialog"]
   },
   "media-tile": {
-    "summary": "Media Tile is a pressable picture with a caption: a preset's thumbnail, a poster in a contact sheet or a colour swatch, with a pressed state for the chosen one.",
+    "summary": "Media Tile is a pressable picture with a caption: a preset's thumbnail, a poster in a contact sheet or a colour swatch, with a pressed state for the chosen one. With the caption hidden it is the picture alone, for a dense grid.",
     "when": "Use it where people pick by looking, such as presets, variations or palettes; use Toggle Group for choices that read as words and Card for a tile that opens a page.",
     "related": ["toggle", "card", "panel-setting-button"]
   },

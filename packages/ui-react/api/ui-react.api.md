@@ -116,6 +116,7 @@ import { LoadMoreTriggerState } from '@atom63/ui-foundation';
 import { LoadMoreTriggerStateAlias } from '@atom63/ui-foundation';
 import { LoadMoreTriggerVariant } from '@atom63/ui-foundation';
 import * as lucide_react from 'lucide-react';
+import { MediaTileCaption } from '@atom63/ui-foundation';
 import { MediaTileIndicator } from '@atom63/ui-foundation';
 import { MediaTileSize } from '@atom63/ui-foundation';
 import { MediaTileTone } from '@atom63/ui-foundation';
@@ -2273,6 +2274,7 @@ export function MediaTile(input: MediaTileProps): React$1.ReactElement;
 export type MediaTileProps = Omit<React$1.ComponentProps<'div'>, 'children' | 'onChange'> & {
     media: React$1.ReactNode;
     label: React$1.ReactNode;
+    caption?: MediaTileCaption;
     description?: React$1.ReactNode;
     actions?: React$1.ReactNode;
     corner?: React$1.ReactNode;

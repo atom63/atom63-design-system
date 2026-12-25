@@ -114,6 +114,7 @@
   --a63-shadow-color: rgba(0, 0, 0, 1);
   --a63-media-stage: rgba(0, 0, 0, 1);
   --a63-media-scrim: rgba(0, 0, 0, 0.7);
+  --a63-media-muted-opacity: 0.56;
   --a63-on-media-foreground: rgba(255, 255, 255, 1);
   --a63-on-media-surface: rgba(0, 0, 0, 0.6);
   --a63-on-media-surface-strong: rgba(0, 0, 0, 0.7);

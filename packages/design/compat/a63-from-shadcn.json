@@ -197,6 +197,9 @@
             "--a63-media-scrim": {
               "from": "foundation"
             },
+            "--a63-media-muted-opacity": {
+              "from": "foundation"
+            },
             "--a63-on-media-foreground": {
               "from": "foundation"
             },

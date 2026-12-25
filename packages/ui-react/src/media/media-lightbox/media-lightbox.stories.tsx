@@ -185,8 +185,8 @@ function Gallery({ items }: { items: MediaLightboxItem[] }) {
 
 /**
  * The caller's own controls: a row of actions in the dock and a details
- * button beside Close, both chosen per item. They hide with the chrome and
- * never page, zoom or close the viewer.
+ * button beside Close, both chosen per item. The chrome stays up with them,
+ * the picture keeps clear of it, and they never page, zoom or close the viewer.
  */
 function GalleryWithActions({ items }: { items: MediaLightboxItem[] }) {
   const lightbox = useMediaLightbox(items.length)
@@ -264,6 +264,59 @@ function GalleryWithActions({ items }: { items: MediaLightboxItem[] }) {
           </Button>
         )}
         transition={lightbox.transition}
+      />
+    </div>
+  )
+}
+
+/** Tall pictures, the shape a dock covers most; only some of them have a caption. */
+const PORTRAITS: MediaLightboxItem[] = [
+  { caption: 'Poster A, the quiet one', id: 'poster-a', photo: 1025, title: 'Poster A' },
+  { id: 'poster-b', photo: 1027, title: 'Poster B' },
+  { caption: 'Poster C, the loud one', id: 'poster-c', photo: 1035, title: 'Poster C' },
+].map(({ photo, ...item }) => ({
+  ...item,
+  alt: item.title,
+  src: `https://picsum.photos/id/${String(photo)}/1200/1600`,
+  thumbSrc: `https://picsum.photos/id/${String(photo)}/120/160`,
+}))
+
+/** A review: every picture gets a verdict, and is seen whole while it is given. */
+function ReviewDock() {
+  const [open, setOpen] = useState(true)
+  const [index, setIndex] = useState(0)
+  const [verdicts, setVerdicts] = useState<Record<string, string>>({})
+  return (
+    <div className="p-6">
+      <Button
+        onClick={() => {
+          setOpen(true)
+        }}
+        variant="outline"
+      >
+        Review posters
+      </Button>
+      <MediaLightbox
+        actions={item =>
+          ['Drop', 'Rework', 'Pick'].map(verdict => (
+            <Button
+              aria-pressed={verdicts[item.id] === verdict}
+              key={verdict}
+              onClick={() => {
+                setVerdicts(current => ({ ...current, [item.id]: verdict }))
+              }}
+              variant="overlay"
+            >
+              {verdict}
+            </Button>
+          ))
+        }
+        index={index}
+        items={PORTRAITS}
+        onIndexChange={setIndex}
+        onOpenChange={setOpen}
+        open={open}
+        thumbnails
       />
     </div>
   )
@@ -519,13 +572,62 @@ export const HomePageRow: Story = {
 
 /**
  * `actions` puts the caller's buttons in a row in the bottom dock and
- * `toolbar` adds a control beside Close, both chosen per item. Open a photo
- * and star it: the press does not page, zoom or close.
+ * `toolbar` adds a control beside Close, both chosen per item. Star the photo:
+ * the press does not page, zoom or close.
  */
 /* Opened, so the caller's dock actions and details button show. */
 export const WithActions: Story = {
   render: () => <GalleryWithActions items={GALLERY} />,
   play: async ({ canvasElement }) => openFirstTile(canvasElement),
+}
+
+/* The picture on screen, and the chrome it must stay clear of. */
+function measureReview() {
+  const box = (selector: string) => {
+    const element = document.querySelector(selector)
+    if (!element) throw new Error(`Expected ${selector}`)
+    return element.getBoundingClientRect()
+  }
+  return {
+    controls: box('[data-slot="media-lightbox-controls"]'),
+    dock: box('[data-slot="media-lightbox-dock"]'),
+    picture: box(
+      '[data-slot="media-lightbox-slide"][data-active] [data-slot="media-lightbox-frame"]'
+    ),
+  }
+}
+
+async function checkReview(): Promise<void> {
+  await settleOpen()
+  for (const page of PORTRAITS) {
+    const { controls, dock, picture } = measureReview()
+    if (picture.height < 1) throw new Error(`${page.title} has no box`)
+    if (picture.top < controls.bottom || picture.bottom > dock.top + 1) {
+      throw new Error(
+        `${page.title} runs from ${picture.top} to ${picture.bottom}, under the chrome (controls end at ${controls.bottom}, the dock starts at ${dock.top})`
+      )
+    }
+    document.body.dispatchEvent(new KeyboardEvent('keydown', { bubbles: true, key: 'ArrowRight' }))
+    await settleOpen()
+  }
+  document.body.dispatchEvent(new KeyboardEvent('keydown', { bubbles: true, key: 'Home' }))
+  await settleOpen()
+}
+
+/**
+ * A viewer where each picture gets a decision. With `actions` the picture sits
+ * between the controls and the dock instead of under them, and the chrome stays
+ * up while it is being looked at.
+ */
+export const ReviewWithActions: Story = {
+  render: () => <ReviewDock />,
+  play: checkReview,
+}
+
+export const ReviewWithActionsPhone: Story = {
+  globals: { viewport: { value: 'a63-phone' } },
+  render: () => <ReviewDock />,
+  play: checkReview,
 }
 
 export const Composition: Story = {
