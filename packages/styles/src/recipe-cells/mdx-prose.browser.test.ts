@@ -88,6 +88,10 @@ async function draw(id: string): Promise<Drawn> {
   const body = el('li', 'mdx-body', text('Two'), nested)
   const bullets = el('ul', 'mdx-ul', itemGap, body)
   const numbers = el('ol', 'mdx-ol', el('li', 'mdx-body', text('One')))
+  const taskCheckbox = el('input')
+  taskCheckbox.setAttribute('type', 'checkbox')
+  const taskItem = el('li', 'mdx-body task-list-item', taskCheckbox, text(' Done'))
+  const tasks = el('ul', 'mdx-ul contains-task-list', taskItem)
   const rule = el('hr', 'mdx-hr')
   const summary = el('summary', 'mdx-summary', text('More'))
   const afterSummary = el('p', '', text('Shown when open.'))
@@ -120,7 +124,9 @@ async function draw(id: string): Promise<Drawn> {
   const headRow = el('tr', 'mdx-tr', headCell)
   const tableHead = el('thead', 'mdx-thead', headRow)
   const tableCell = el('td', 'mdx-td', text('Value'))
-  const tableRow = el('tr', 'mdx-tr', tableCell)
+  const tableProseCell = el('td', 'mdx-td', text('A sentence that may wrap.'))
+  tableProseCell.dataset.prose = ''
+  const tableRow = el('tr', 'mdx-tr', tableCell, tableProseCell)
   const tableLastRow = el('tr', 'mdx-tr', el('td', 'mdx-td', text('Last')))
   const tableCaption = el('caption', 'mdx-caption', text('A caption.'))
   const tableElement = el(
@@ -155,6 +161,7 @@ async function draw(id: string): Promise<Drawn> {
     quote,
     bullets,
     numbers,
+    tasks,
     rule,
     details,
     bare,
@@ -222,6 +229,8 @@ async function draw(id: string): Promise<Drawn> {
       'numbered-list': numbers,
       'nested-list': nested,
       'list-item-gap': itemGap,
+      'task-item': taskItem,
+      'task-checkbox': taskCheckbox,
       rule,
       keyboard,
       details,
@@ -257,6 +266,7 @@ async function draw(id: string): Promise<Drawn> {
       'table-row': tableRow,
       'table-head-cell': headCell,
       'table-cell': tableCell,
+      'table-cell-prose': tableProseCell,
       'table-caption': tableCaption,
       'width-column': column,
       'width-wide': wide,
