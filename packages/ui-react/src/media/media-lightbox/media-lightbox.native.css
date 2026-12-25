@@ -214,26 +214,34 @@
 }
 
 /*
- * A `render` page keeps clear of the chrome's measured insets. The slide fills the
- * stage, so the insets come off its size, also in an app with no CSS reset.
+ * A `render` page keeps clear of the chrome's measured insets, and with caller
+ * actions so does a picture or a video: the dock never covers what is being
+ * decided on. The insets shorten the slide itself. As padding they changed only
+ * its content box, and Firefox then kept the old `cqh` for what is inside: the
+ * dock grew by a caption and the picture stayed under it.
  */
-.a63-MediaLightbox-render-slide {
+.a63-MediaLightbox-render-slide,
+.a63-MediaLightbox-clear-slide {
   box-sizing: border-box;
-  padding-block: var(--a63-media-lightbox-inset-top, 0px)
-    var(--a63-media-lightbox-inset-bottom, 0px);
+  margin-block-start: var(--a63-media-lightbox-inset-top, 0px);
+  max-block-size: calc(
+    100% - var(--a63-media-lightbox-inset-top, 0px) - var(--a63-media-lightbox-inset-bottom, 0px)
+  );
 }
 
-/*
- * With caller actions a picture or a video keeps clear of the same insets, so
- * the dock never covers what is being decided on. A video takes the whole of
- * the slide that is left, instead of taking the insets off a second time.
- */
+/* A press beside the controls still closes: the close area reaches the stage's edges. */
+:is(.a63-MediaLightbox-render-slide, .a63-MediaLightbox-clear-slide)
+  > .a63-MediaLightbox-close-area::after {
+  position: absolute;
+  inset-block: calc(-1 * var(--a63-media-lightbox-inset-top, 0px))
+    calc(-1 * var(--a63-media-lightbox-inset-bottom, 0px));
+  inset-inline: 0;
+  content: '';
+}
+
+/* A video takes the whole of the slide that is left, not the insets a second time. */
 .a63-MediaLightbox-clear-slide {
   --media-lightbox-video-h: 100cqh;
-
-  box-sizing: border-box;
-  padding-block: var(--a63-media-lightbox-inset-top, 0px)
-    var(--a63-media-lightbox-inset-bottom, 0px);
 }
 
 /*

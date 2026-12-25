@@ -382,7 +382,7 @@ function SlideCloseArea({ touchRef }: { touchRef: RefObject<boolean> }): ReactEl
     <button
       aria-hidden
       aria-label={labels.close}
-      className="absolute inset-0 cursor-default outline-none"
+      className="a63-MediaLightbox-close-area absolute inset-0 cursor-default outline-none"
       onClick={() => {
         if (!touchRef.current) {
           close()
@@ -489,15 +489,15 @@ function ChromeInsets({ itemId }: { itemId: string | undefined }): ReactElement 
 }
 
 /**
- * A `render` page is padded clear of the chrome's measured insets (native
- * CSS), which stays up over it. The slide is the size container, so content
+ * A `render` page is kept clear of the chrome's measured insets (native CSS),
+ * which stays up over it. The slide is the size container, so content
  * sized `100cqw` by `100cqh` fills exactly the clear area.
  */
 const RENDER_SLIDE_CLASS_NAME = 'a63-MediaLightbox-render-slide'
 
 /**
- * In a viewer with caller `actions`, a picture or a video is padded the same
- * way: it is looked at while deciding, so it is never under the buttons.
+ * In a viewer with caller `actions`, a picture or a video is kept clear the
+ * same way: it is looked at while deciding, so it is never under the buttons.
  */
 const CLEAR_SLIDE_CLASS_NAME = 'a63-MediaLightbox-clear-slide'
 
