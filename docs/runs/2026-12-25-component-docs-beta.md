@@ -16,7 +16,7 @@ Published: `styles` beta.50, `ui-react` beta.66, `ui-foundation` beta.44, `desig
 | harness (review sites' index) | harness#148 | the review kit gains the `sidebar` word |
 
 atom63-learn is paused and stays on its earlier beta. Before and after screenshots of atom63.io, OS63 and tools match, apart from
-the job card's faint edge. On the board no computed value differs between the small and the whole stylesheet.
+the job card's faint edge and the Blurb widget, where the stray space between a link and the punctuation after it is gone. On the board no computed value differs between the small and the whole stylesheet.
 
 ## The release waited for a Firefox bug
 
