@@ -33,6 +33,7 @@ export function NavSidebar({ activeArea, activeSection, areaNavOnly = false }: N
     <Sidebar
       className="docs-sidebar top-(--header-height) h-[calc(100svh-var(--header-height))]"
       collapsible="offcanvas"
+      role="none"
       variant="sidebar"
     >
       <MobileAreaNav activeArea={activeArea} />

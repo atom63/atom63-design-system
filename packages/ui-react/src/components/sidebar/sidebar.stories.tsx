@@ -150,7 +150,7 @@ export const Playground: StoryObj<Meta<SidebarPlaygroundArgs>> = {
 function StatesSidebar({ hover = false }: { hover?: boolean }) {
   return (
     <SidebarProvider style={{ minHeight: 0, width: 'auto' }}>
-      <Sidebar collapsible="none">
+      <Sidebar collapsible="none" role="none">
         <SidebarContent>
           <SidebarGroup>
             <SidebarGroupContent>
@@ -232,7 +232,7 @@ export const MenuButtonTones: Story = {
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 24 }}>
       {sidebarMenuButtonTones.map(tone => (
         <SidebarProvider key={tone} style={{ minHeight: 0, width: 'auto' }}>
-          <Sidebar collapsible="none">
+          <Sidebar aria-label={`${tone} sidebar`} collapsible="none">
             <SidebarContent>
               <SidebarGroup>
                 <SidebarGroupLabel>tone=&quot;{tone}&quot;</SidebarGroupLabel>
@@ -378,7 +378,8 @@ export const RightToLeft: Story = {
  * A compact, non-collapsible sidebar that renders inline (no fixed-position
  * app-shell chrome), so it composes cleanly inside the theme matrix and the
  * variant grid without overlapping. `collapsible="none"` short-circuits to the
- * static `.a63-Sidebar--static` branch.
+ * static `.a63-Sidebar--static` branch. The matrix repeats it, so it is no
+ * landmark (`role="none"`): a page would name each one instead.
  */
 function StaticDemo({
   variant = 'sidebar',
@@ -387,7 +388,7 @@ function StaticDemo({
 }) {
   return (
     <SidebarProvider style={{ minHeight: 0, width: 'auto' }}>
-      <Sidebar collapsible="none" style={{ width: '13rem' }} variant={variant}>
+      <Sidebar collapsible="none" role="none" style={{ width: '13rem' }} variant={variant}>
         <SidebarHeader>
           <SidebarInput placeholder="Search…" />
         </SidebarHeader>
@@ -479,6 +480,49 @@ export const StickyInScroller: Story = {
       )
     }
   },
+}
+
+/** Turns on axe's `region` rule, which Storybook leaves off, so content outside a landmark fails. */
+const landmarkParameters = { a11y: { config: { rules: [{ id: 'region', enabled: true }] } } }
+
+/*
+ * The column is a region landmark, so a group label or a footer outside your own nav still sits in
+ * one, and the same column works inside the page's main. Its aria-label tells two of them apart.
+ */
+export const Landmarks: Story = {
+  tags: ['no-visual'],
+  parameters: landmarkParameters,
+  render: () => (
+    <SidebarProvider style={{ minHeight: 0 }}>
+      <Sidebar collapsible="none" style={{ width: '13rem' }}>
+        <SidebarHeader>Atom63</SidebarHeader>
+        <SidebarContent>
+          <nav aria-label="Main">
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton isActive>Inbox</SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </nav>
+        </SidebarContent>
+        <SidebarFooter>Signed in as Ada</SidebarFooter>
+      </Sidebar>
+      <SidebarInset>
+        <Sidebar aria-label="Mailboxes" collapsible="none" style={{ width: '13rem' }}>
+          <SidebarContent>
+            <SidebarGroup>
+              <SidebarGroupLabel>Mailboxes</SidebarGroupLabel>
+              <SidebarMenu>
+                <SidebarMenuItem>
+                  <SidebarMenuButton>Drafts</SidebarMenuButton>
+                </SidebarMenuItem>
+              </SidebarMenu>
+            </SidebarGroup>
+          </SidebarContent>
+        </Sidebar>
+      </SidebarInset>
+    </SidebarProvider>
+  ),
 }
 
 export const DocsPreview: Story = {
@@ -658,6 +702,7 @@ function DarkSidebarPhoneDemo() {
 
 /** The `Phone` suffix gives this story a 390px visual-regression viewport. */
 export const DarkSidebarPhone: Story = {
+  parameters: landmarkParameters,
   render: () => <DarkSidebarPhoneDemo />,
   play: async ({ canvasElement }) => {
     const storyDocument = canvasElement.ownerDocument

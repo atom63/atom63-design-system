@@ -15,7 +15,7 @@ export function DocsSidebar() {
   return (
     <SidebarProvider className="min-h-0 w-auto">
       {/* Plain, so the column reads as part of the page rather than a panel. */}
-      <Sidebar collapsible="none" variant="plain">
+      <Sidebar aria-label="Documentation" collapsible="none" role="navigation" variant="plain">
         <SidebarContent>
           {groups.map(group => (
             <SidebarNavGroup key={group.name} label={group.name}>

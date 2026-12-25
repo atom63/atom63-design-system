@@ -4,7 +4,7 @@
   "intent": "Hold an app's main navigation in a column beside the content that collapses to icons or off the canvas, and becomes a sheet on a phone.",
   "usage": {
     "summary": "Sidebar provides responsive application-shell structure, state, rail, menus, and inset content.",
-    "when": "Mount it through Sidebar Provider and keep responsive visibility aligned to the md breakpoint. For navigation with folding groups and expandable sections, compose Sidebar Nav Tree (SidebarNavGroup collapsible) inside it. For a dark sidebar on a light app (a mail or chat client), wrap the Sidebar in <UIProvider mode=\"dark\"> and point PortalContainerProvider at an element in that scope so the mobile Sheet inherits the same tokens. A component you pass as `render` (or with the deprecated asChild) must spread the props it receives onto the element it renders and forward its ref.",
+    "when": "Mount it through Sidebar Provider and keep responsive visibility aligned to the md breakpoint. The column is a region landmark named by aria-label, so it can hold your own nav; pass role=\"navigation\" when it is only links, or role=\"none\" when it already sits in a landmark or everything in it does. For navigation with folding groups and expandable sections, compose Sidebar Nav Tree (SidebarNavGroup collapsible) inside it. For a dark sidebar on a light app (a mail or chat client), wrap the Sidebar in <UIProvider mode=\"dark\"> and point PortalContainerProvider at an element in that scope so the mobile Sheet inherits the same tokens. A component you pass as `render` (or with the deprecated asChild) must spread the props it receives onto the element it renders and forward its ref.",
     "related": ["sidebar-nav-tree", "navigation-menu", "resizable"]
   },
   "anatomy": {
@@ -169,9 +169,9 @@
       "outcomes": ["toggles-from-its-shortcut", "offcanvas-leaves-the-tab-order"]
     },
     "navigate": {
-      "description": "Rows mark the current page, carry the neutral tone unless told otherwise, and keep their render element's content.",
+      "description": "Rows mark the current page, carry the neutral tone unless told otherwise, and keep their render element's content. The column is a named landmark.",
       "states": ["expanded"],
-      "outcomes": ["marks-the-current-page", "renders-through-any-element"]
+      "outcomes": ["marks-the-current-page", "renders-through-any-element", "sits-in-a-landmark"]
     },
     "phone": {
       "description": "On a phone it opens as a sheet from the inline start, localised and portalled where asked.",
@@ -230,6 +230,22 @@
           "renderer": "react",
           "file": "packages/ui-react/src/components/sidebar/sidebar.test.tsx",
           "name": "defaults menu buttons to the neutral tone and forwards tone=\"accent\""
+        }
+      ]
+    },
+    "sits-in-a-landmark": {
+      "kind": "accessibility",
+      "description": "The column is a region landmark named Sidebar, or after its aria-label, which holds a nav of your own or nests in a landmark; role changes it or, with none, drops it.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/sidebar/sidebar.test.tsx",
+          "name": "is a named landmark with collapsible=\"%s\""
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/sidebar/sidebar.test.tsx",
+          "name": "takes its landmark name from the UI labels or the phone title"
         }
       ]
     },

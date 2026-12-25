@@ -90,7 +90,8 @@ export function ChatPage({
   const current = conversations.find(conversation => conversation.current)
   return (
     <SidebarProvider>
-      <Sidebar>
+      {/* The nav inside holds everything, so the sidebar adds no landmark around it. */}
+      <Sidebar role="none">
         <nav aria-label="Conversations" className="contents">
           <SidebarHeader>
             <div className="gap-item flex items-center px-2">

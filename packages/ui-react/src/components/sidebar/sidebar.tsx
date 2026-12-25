@@ -226,13 +226,22 @@ function SidebarProvider({
 }
 
 export type SidebarProps = React.ComponentProps<'div'> & {
+  /**
+   * The column's landmark, so nothing in it sits outside one. A `region` holds a `nav` of your own
+   * and nests in any landmark. Pass `navigation` when the column is only links, or `none` when it
+   * already sits in a landmark or everything in it does. The phone sheet is a dialog instead.
+   * @default 'region'
+   */
+  role?: React.AriaRole
+  /** Names the landmark and titles the phone sheet. Name each sidebar when a page has two. @default 'Sidebar' */
+  'aria-label'?: string
   /** The edge it sits on, logically: 'left' is the inline start (the right under dir="rtl"). */
   side?: SidebarSide
   /** `plain` drops the fill and the divider, so the column reads as part of the page, as a docs navigation does. @default 'sidebar' */
   variant?: SidebarVariant
   collapsible?: SidebarCollapsible
   dir?: React.ComponentProps<typeof SheetContent>['dir']
-  /** The phone sheet's accessible title, read when it opens. */
+  /** The phone sheet's accessible title, read when it opens. @default the `aria-label` */
   mobileTitle?: string
   /** The phone sheet's accessible description. */
   mobileDescription?: string
@@ -245,10 +254,13 @@ function Sidebar({
   className,
   children,
   dir,
-  mobileTitle = 'Sidebar',
+  mobileTitle,
   mobileDescription = 'Displays the mobile sidebar.',
+  role = 'region',
+  'aria-label': ariaLabel,
   ...props
 }: SidebarProps): React.ReactElement {
+  const labels = useUILabels()
   const { isMobile, state, openMobile, setOpenMobile } = useSidebar()
   // The sheet's sides are physical, so a start-side sidebar opens from the right under RTL.
   const direction = useDirection()
@@ -256,6 +268,13 @@ function Sidebar({
   // A plain column has no fill, so its controls keep the ground of the page around it.
   const ground: Ground | undefined = variant === 'plain' ? undefined : 'sidebar'
   const sheetSide = isRtl ? (side === 'left' ? 'right' : 'left') : side
+  const isLandmark = role !== 'none' && role !== 'presentation'
+  const landmark = {
+    role,
+    'aria-label':
+      ariaLabel ??
+      (isLandmark && !props['aria-labelledby'] ? (mobileTitle ?? labels.sidebar) : undefined),
+  }
 
   if (collapsible === 'none') {
     return (
@@ -267,6 +286,7 @@ function Sidebar({
         data-slot="sidebar"
         data-state="expanded"
         data-variant={variant}
+        {...landmark}
         {...props}
       >
         {children}
@@ -292,7 +312,7 @@ function Sidebar({
           }
         >
           <SheetHeader className="a63-Sidebar-sr-only">
-            <SheetTitle>{mobileTitle}</SheetTitle>
+            <SheetTitle>{mobileTitle ?? ariaLabel ?? labels.sidebar}</SheetTitle>
             <SheetDescription>{mobileDescription}</SheetDescription>
           </SheetHeader>
           <div className="a63-Sidebar-mobile-inner" data-a63-ground={ground}>
@@ -320,6 +340,7 @@ function Sidebar({
         // Off-screen while collapsed: keep its links out of the tab order and
         // the accessibility tree.
         inert={state === 'collapsed' && collapsible === 'offcanvas'}
+        {...landmark}
         {...props}
       >
         <div

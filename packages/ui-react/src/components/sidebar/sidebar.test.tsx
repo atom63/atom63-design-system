@@ -1,11 +1,13 @@
 import { DirectionProvider } from '@base-ui/react/direction-provider'
-import { fireEvent, render, waitFor } from '@testing-library/react'
+import { fireEvent, render, waitFor, within } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 
+import { UIProvider } from '../../provider'
 import { PortalContainerProvider } from '../portal-container'
 import {
   Sidebar,
   SidebarContent,
+  SidebarFooter,
   SidebarGroupAction,
   SidebarGroupLabel,
   SidebarMenu,
@@ -243,6 +245,10 @@ describe('Sidebar', () => {
       await waitFor(() => {
         expect(portalHost.querySelector('[data-mobile="true"]')).toHaveTextContent('Mobile content')
       })
+      // The sheet is a dialog named after the sidebar, with no landmark of its own inside.
+      const sheet = within(portalHost)
+      expect(sheet.getByRole('dialog', { name: 'Mobile navigation' })).toBeInTheDocument()
+      expect(sheet.queryByRole('region')).toBeNull()
     } finally {
       portalHost.remove()
       if (originalInnerWidth) {
@@ -366,6 +372,67 @@ describe('Sidebar', () => {
       </SidebarProvider>
     )
     expect(panel()).not.toHaveAttribute('inert')
+  })
+
+  it.each(['none', 'offcanvas', 'icon'] as const)(
+    'is a named landmark with collapsible="%s"',
+    collapsible => {
+      const { getByRole, queryByRole, rerender } = render(
+        <SidebarProvider>
+          <Sidebar collapsible={collapsible}>
+            <nav aria-label="Main">
+              <SidebarMenuButton>Home</SidebarMenuButton>
+            </nav>
+            <SidebarFooter>Ada</SidebarFooter>
+          </Sidebar>
+        </SidebarProvider>
+      )
+      expect(getByRole('region', { name: 'Sidebar' })).toHaveTextContent('Ada')
+
+      rerender(
+        <SidebarProvider>
+          <Sidebar aria-label="Mailboxes" collapsible={collapsible} role="navigation" />
+        </SidebarProvider>
+      )
+      expect(getByRole('navigation', { name: 'Mailboxes' })).toBeInTheDocument()
+
+      rerender(
+        <SidebarProvider>
+          <h2 id="mail">Mail</h2>
+          <Sidebar aria-labelledby="mail" collapsible={collapsible} />
+        </SidebarProvider>
+      )
+      expect(getByRole('region', { name: 'Mail' })).not.toHaveAttribute('aria-label')
+
+      // Everything inside already sits in the caller's landmarks: no landmark and no stray name.
+      rerender(
+        <SidebarProvider>
+          <Sidebar collapsible={collapsible} role="none">
+            <nav aria-label="Main" />
+          </Sidebar>
+        </SidebarProvider>
+      )
+      expect(queryByRole('region')).toBeNull()
+      expect(document.querySelector('[role="none"]')).not.toHaveAttribute('aria-label')
+    }
+  )
+
+  it('takes its landmark name from the UI labels or the phone title', () => {
+    const { getByRole, rerender } = render(
+      <UIProvider labels={{ sidebar: '侧边栏' }}>
+        <SidebarProvider>
+          <Sidebar />
+        </SidebarProvider>
+      </UIProvider>
+    )
+    expect(getByRole('region', { name: '侧边栏' })).toBeInTheDocument()
+
+    rerender(
+      <SidebarProvider>
+        <Sidebar mobileTitle="Workspace" />
+      </SidebarProvider>
+    )
+    expect(getByRole('region', { name: 'Workspace' })).toBeInTheDocument()
   })
 
   it('marks the active menu button and sub button as the current page', () => {

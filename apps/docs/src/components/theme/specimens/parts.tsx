@@ -752,7 +752,7 @@ function TrailPartsSpecimen() {
 function SidebarPartsSpecimen() {
   return (
     <SidebarProvider className="min-h-0" keyboardShortcut={false}>
-      <Sidebar className="w-full" collapsible="none">
+      <Sidebar className="w-full" collapsible="none" role="none">
         <SidebarContent>
           <SidebarMenu>
             <SidebarMenuItem>

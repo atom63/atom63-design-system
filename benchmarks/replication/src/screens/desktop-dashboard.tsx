@@ -115,7 +115,7 @@ export function DesktopDashboard() {
   const [period, setPeriod] = useState('12m')
   return (
     <SidebarProvider>
-      <Sidebar collapsible="icon">
+      <Sidebar collapsible="icon" role="none">
         <nav aria-label="Main" className="contents">
           <SidebarHeader>
             <SidebarMenu>

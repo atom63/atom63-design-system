@@ -197,10 +197,11 @@ export function AppShell({
         collapsible="icon"
         mobileDescription={labels.sheetDescription}
         mobileTitle={labels.sheetTitle}
+        role="none"
       >
-        {/* One navigation landmark holds the product name and the menu, so all
-            sidebar content sits in a landmark; `contents` keeps the sidebar's
-            own layout. */}
+        {/* One navigation landmark holds the product name and the menu, and the
+            account has its own, so the sidebar adds none around them; `contents`
+            keeps the sidebar's own layout. */}
         <nav aria-label={labels.navigation ?? 'Main'} className="contents">
           <SidebarHeader>
             {renderLink({
