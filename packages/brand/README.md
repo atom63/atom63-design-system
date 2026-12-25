@@ -29,3 +29,13 @@ whole group once instead of each part.
 
 The package needs no stylesheet and no Tailwind: layout and color come from inline styles and
 design tokens.
+
+## One source for the logo
+
+`src/logo/primitives.ts` is the only place the drawings and the `LOCKUP` proportions are set. The other repositories copy
+them from this file on `main`, and a scheduled check there fails when a copy differs:
+
+- atom63-vite: `pnpm sync:brand-logo` (`AppLogo` and the project share cards), checked nightly.
+- atom63-creative: `creative brand-logo` (the brand guidelines and the lockup SVGs), checked weekly.
+
+Both read the exports as text, so keep the names `SYMBOL_SVG`, `WORDMARK_SVG` and `LOCKUP` and their shape.
