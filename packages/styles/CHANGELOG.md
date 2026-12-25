@@ -1,5 +1,41 @@
 # @atom63/styles
 
+## 0.1.0-beta.50
+
+### Minor Changes
+
+- [#1025](https://github.com/atom63/atom63-design-system/pull/1025) [`375b357`](https://github.com/atom63/atom63-design-system/commit/375b3571c11101bb7ea8677e7a9033f9de03de12) Thanks [@atom63](https://github.com/atom63)! - Neutral status marks have public tokens: `--a63-status-neutral` (`bg-status-neutral`) for a quiet or settled dot, step
+  or timeline marker, and `--a63-status-neutral-strong` (`bg-status-neutral-strong`) for a done one or the one that leads.
+  Both are fills at 3:1 on every surface, in every theme and mode, and at least 2:1 apart from each other.
+
+### Patch Changes
+
+- [#1025](https://github.com/atom63/atom63-design-system/pull/1025) [`375b357`](https://github.com/atom63/atom63-design-system/commit/375b3571c11101bb7ea8677e7a9033f9de03de12) Thanks [@atom63](https://github.com/atom63)! - `LoadingRegion` keeps a loading placeholder from flashing. Give it `loading`, a `fallback` (skeletons, a Spinner, or
+  both) and the content: the fallback shows only once a load has taken 300ms, and then stays for at least 500ms. The
+  region is `aria-busy` at once. The times are the tokens `--a63-motion-loading-delay` and `--a63-motion-loading-hold`.
+
+- [#1025](https://github.com/atom63/atom63-design-system/pull/1025) [`375b357`](https://github.com/atom63/atom63-design-system/commit/375b3571c11101bb7ea8677e7a9033f9de03de12) Thanks [@atom63](https://github.com/atom63)! - A photo, clip or cover that is set aside but still usable has a public dim: `--a63-media-muted-opacity`, and the
+  `media-muted` utility, which also takes its colour out. A muted `MediaTile` reads the same token and looks the same. It is
+  for the picture alone, never for text, which would drop below 4.5:1.
+
+- [#1025](https://github.com/atom63/atom63-design-system/pull/1025) [`375b357`](https://github.com/atom63/atom63-design-system/commit/375b3571c11101bb7ea8677e7a9033f9de03de12) Thanks [@atom63](https://github.com/atom63)! - `MediaTile` takes `caption="hidden"` for a dense grid of pictures: the picture fills the tile edge to edge, and the
+  label still names the button. The hover shade and the pressed edge lie over the picture there.
+
+- [#1020](https://github.com/atom63/atom63-design-system/pull/1020) [`8280f69`](https://github.com/atom63/atom63-design-system/commit/8280f69d11f7a41dacb3f016f4ef72991fba5af0) Thanks [@atom63](https://github.com/atom63)! - Every surface draws one edge. A muted `Frame` tray takes no `border` ring, because its fill is already its edge
+  (`card` and `background` trays still do); in Aqua it takes the pane's fill under its drop shadow, through
+  `--a63-frame-muted-tray-background`. An inset `ItemGroup` draws its edge over the rows, so a selected row no longer
+  hides it, and the hairlines beside a selected row step aside. MDX keyboard keys and outputs lose the border on top of
+  their fill. The data table block's phone rows are an inset `ItemGroup`.
+
+- [#1025](https://github.com/atom63/atom63-design-system/pull/1025) [`375b357`](https://github.com/atom63/atom63-design-system/commit/375b3571c11101bb7ea8677e7a9033f9de03de12) Thanks [@atom63](https://github.com/atom63)! - Name the OS63 layer a window's title bar and window-scoped dialogs sit on: `--z-layer-window-chrome` (50) in `@atom63/styles/os/layers`, and `OS_Z_LAYERS.windowChrome` in JS. OS shells no longer read the foundation's `--z-layer-header` for it.
+
+- [#1021](https://github.com/atom63/atom63-design-system/pull/1021) [`99193b4`](https://github.com/atom63/atom63-design-system/commit/99193b447e2792dcbd70d52ebbfe68429c540368) Thanks [@atom63](https://github.com/atom63)! - The page tier has public tokens. `--a63-spacing-region-tight` to `-spacious` (32 to 160px, `py-region-loose` in
+  Tailwind) are the space above and below a region of a page: they grow at the sm and md viewports and follow density.
+  `--a63-page-width-narrowest` to `-widest` (576 to 1408px, `max-w-page-wide`) are the widths of `Container` and
+  `GridChrome`. `Section`, `Container` and `GridChrome` read them, with no change to what they draw.
+
+- [#1022](https://github.com/atom63/atom63-design-system/pull/1022) [`2d412c6`](https://github.com/atom63/atom63-design-system/commit/2d412c6224823ad1da21a582f55d7c9bf99fe288) Thanks [@atom63](https://github.com/atom63)! - Add `@atom63/styles/vite`, an optional Vite plugin that ships only the CSS an app uses: the components its JavaScript names, in the themes it lists (`atom63Styles({ themes: ['modern'] })`, or every theme when it lists none). It needs Vite 8. The starters set it up with every theme. Nothing changes for an app that does not add it.
+
 ## 0.1.0-beta.49
 
 ### Patch Changes

@@ -1,5 +1,80 @@
 # @atom63/ui-react
 
+## 0.2.0-beta.66
+
+### Minor Changes
+
+- [#1025](https://github.com/atom63/atom63-design-system/pull/1025) [`375b357`](https://github.com/atom63/atom63-design-system/commit/375b3571c11101bb7ea8677e7a9033f9de03de12) Thanks [@atom63](https://github.com/atom63)! - `LoadingRegion` keeps a loading placeholder from flashing. Give it `loading`, a `fallback` (skeletons, a Spinner, or
+  both) and the content: the fallback shows only once a load has taken 300ms, and then stays for at least 500ms. The
+  region is `aria-busy` at once. The times are the tokens `--a63-motion-loading-delay` and `--a63-motion-loading-hold`.
+
+- [#1025](https://github.com/atom63/atom63-design-system/pull/1025) [`375b357`](https://github.com/atom63/atom63-design-system/commit/375b3571c11101bb7ea8677e7a9033f9de03de12) Thanks [@atom63](https://github.com/atom63)! - `ToolbarLink` is a real link inside a `Toolbar`: it takes part in the toolbar's arrow-key focus and looks like a
+  `ToolbarButton`, with the same `size`, `variant`, `tone`, `shape`, `edge` and `indicator`. Pass `href`, or a router's
+  link as `render`.
+
+### Patch Changes
+
+- [#1026](https://github.com/atom63/atom63-design-system/pull/1026) [`d37507b`](https://github.com/atom63/atom63-design-system/commit/d37507b49b7af150eba34f80b1503f32e7615787) Thanks [@atom63](https://github.com/atom63)! - A disabled `NavigationMenuTrigger` is drawn at half strength and ignores the pointer: its stylesheet waited for an
+  attribute the trigger never gets. A navigation list too narrow for its entries scrolls from the first one instead of
+  cutting it off. The command palette opens by the height of the box it is mounted in (`--a63-viewport-height`), like
+  Dialog and Sheet, not always by the window's.
+
+- [#1027](https://github.com/atom63/atom63-design-system/pull/1027) [`545231c`](https://github.com/atom63/atom63-design-system/commit/545231cf3fafa827bb8246fc3de959852b8c22ac) Thanks [@atom63](https://github.com/atom63)! - Fixes found while drawing every component's states on its docs page. A size utility now sizes `Spinner` and
+  `AnimatedCheck`, and a parent that sizes its icons sizes them too. An icon in a `CommandItem` is 16px
+  unless a class sizes it; an icon's `size` prop does not. A press on a
+  quiet `ButtonGroup` member shows the selected fill. `SegmentedControl`'s plate covers its segment under CSS `zoom` or a
+  scale. `ChatComposer` opens as a block when its first value wraps. `InputOTP` takes `defaultValue` without a React
+  error. `AvatarGroupCount` keeps its icon size with a `label`. An external `DestinationLink` ends its underline with the
+  last word. `TextTicker` under reduced motion keeps its truncated text under the pointer. A `SidebarNavTree` section
+  without a page keeps the row gap between its icon and label. `PageTitle` collapses inside a scroller of its own, not only when the page scrolls. A
+  `SidebarMenuAction` stays on its row while the row's sub-list is open.
+
+- [#1025](https://github.com/atom63/atom63-design-system/pull/1025) [`375b357`](https://github.com/atom63/atom63-design-system/commit/375b3571c11101bb7ea8677e7a9033f9de03de12) Thanks [@atom63](https://github.com/atom63)! - `AppearanceMenu` has its own entry, `@atom63/ui-react/theme/appearance-menu`, so an app can `lazy()`-load the panel and
+  still apply stored choices at startup. The theme entry is now built one file per module: with the menu lazy, a Vite app
+  that imports `createThemeProvider` and `applyPersonalization` pays about 2 kB gzip at startup instead of 45.
+  `@atom63/ui-react/theme` still exports the menu.
+
+- [#1030](https://github.com/atom63/atom63-design-system/pull/1030) [`bd1123a`](https://github.com/atom63/atom63-design-system/commit/bd1123a26a4d58b3f677b65ce467d99d067c9b12) Thanks [@atom63](https://github.com/atom63)! - MediaLightbox: in Firefox, a picture in a viewer with `actions`, and a `render` page, no longer stays partly under the dock after the dock grows by a caption.
+
+- [#1025](https://github.com/atom63/atom63-design-system/pull/1025) [`375b357`](https://github.com/atom63/atom63-design-system/commit/375b3571c11101bb7ea8677e7a9033f9de03de12) Thanks [@atom63](https://github.com/atom63)! - `MediaLightbox` with caller `actions` keeps pictures and videos clear of its controls and dock, and its chrome stays up
+  instead of idling away, so nothing covers a picture while it is being decided on. A touch tap still hides the chrome,
+  and the picture holds still when it does. On a phone held sideways the dock is one row. A gallery without `actions`
+  still fills the screen and idles its chrome away. The floating controls now clear the notch: their safe-area inset had
+  no effect.
+
+- [#1025](https://github.com/atom63/atom63-design-system/pull/1025) [`375b357`](https://github.com/atom63/atom63-design-system/commit/375b3571c11101bb7ea8677e7a9033f9de03de12) Thanks [@atom63](https://github.com/atom63)! - A photo, clip or cover that is set aside but still usable has a public dim: `--a63-media-muted-opacity`, and the
+  `media-muted` utility, which also takes its colour out. A muted `MediaTile` reads the same token and looks the same. It is
+  for the picture alone, never for text, which would drop below 4.5:1.
+
+- [#1025](https://github.com/atom63/atom63-design-system/pull/1025) [`375b357`](https://github.com/atom63/atom63-design-system/commit/375b3571c11101bb7ea8677e7a9033f9de03de12) Thanks [@atom63](https://github.com/atom63)! - `MediaTile` takes `caption="hidden"` for a dense grid of pictures: the picture fills the tile edge to edge, and the
+  label still names the button. The hover shade and the pressed edge lie over the picture there.
+
+- [#1020](https://github.com/atom63/atom63-design-system/pull/1020) [`8280f69`](https://github.com/atom63/atom63-design-system/commit/8280f69d11f7a41dacb3f016f4ef72991fba5af0) Thanks [@atom63](https://github.com/atom63)! - Every surface draws one edge. A muted `Frame` tray takes no `border` ring, because its fill is already its edge
+  (`card` and `background` trays still do); in Aqua it takes the pane's fill under its drop shadow, through
+  `--a63-frame-muted-tray-background`. An inset `ItemGroup` draws its edge over the rows, so a selected row no longer
+  hides it, and the hairlines beside a selected row step aside. MDX keyboard keys and outputs lose the border on top of
+  their fill. The data table block's phone rows are an inset `ItemGroup`.
+
+- [#1021](https://github.com/atom63/atom63-design-system/pull/1021) [`99193b4`](https://github.com/atom63/atom63-design-system/commit/99193b447e2792dcbd70d52ebbfe68429c540368) Thanks [@atom63](https://github.com/atom63)! - The page tier has public tokens. `--a63-spacing-region-tight` to `-spacious` (32 to 160px, `py-region-loose` in
+  Tailwind) are the space above and below a region of a page: they grow at the sm and md viewports and follow density.
+  `--a63-page-width-narrowest` to `-widest` (576 to 1408px, `max-w-page-wide`) are the widths of `Container` and
+  `GridChrome`. `Section`, `Container` and `GridChrome` read them, with no change to what they draw.
+
+- [#1025](https://github.com/atom63/atom63-design-system/pull/1025) [`375b357`](https://github.com/atom63/atom63-design-system/commit/375b3571c11101bb7ea8677e7a9033f9de03de12) Thanks [@atom63](https://github.com/atom63)! - `PageTitle` publishes `--a63-page-title-bar-size` on the element around it: how far down the scrolling area its bar
+  reaches, safe area included. A filter row, a step rail or a section header sticks right under the title with
+  `top: var(--a63-page-title-bar-size)`. In an `AppView` with a top bar that scrolls the document, the title's bar now sticks
+  under that top bar instead of behind it, and the safe area is counted once. The compact title no longer stays hidden
+  after a fast scroll.
+
+- [#1025](https://github.com/atom63/atom63-design-system/pull/1025) [`375b357`](https://github.com/atom63/atom63-design-system/commit/375b3571c11101bb7ea8677e7a9033f9de03de12) Thanks [@atom63](https://github.com/atom63)! - `Sidebar` is a region landmark, so its group labels and footer no longer sit outside every landmark. It is named
+  "Sidebar" (the new `sidebar` UI label), or after its `mobileTitle` or `aria-label`, which now titles the phone sheet too. Pass
+  `role="navigation"` when the column is only links, or `role="none"` when it already sits in a landmark or everything in
+  it does; name each sidebar when a page has two. The `PageTableOfContents` rail is a `nav` alone, no longer inside an
+  `aside` that nested a second landmark in the page's `main`. The docs starter's page list is a navigation landmark.
+- Updated dependencies [[`375b357`](https://github.com/atom63/atom63-design-system/commit/375b3571c11101bb7ea8677e7a9033f9de03de12), [`375b357`](https://github.com/atom63/atom63-design-system/commit/375b3571c11101bb7ea8677e7a9033f9de03de12), [`375b357`](https://github.com/atom63/atom63-design-system/commit/375b3571c11101bb7ea8677e7a9033f9de03de12), [`8280f69`](https://github.com/atom63/atom63-design-system/commit/8280f69d11f7a41dacb3f016f4ef72991fba5af0), [`375b357`](https://github.com/atom63/atom63-design-system/commit/375b3571c11101bb7ea8677e7a9033f9de03de12), [`99193b4`](https://github.com/atom63/atom63-design-system/commit/99193b447e2792dcbd70d52ebbfe68429c540368), [`375b357`](https://github.com/atom63/atom63-design-system/commit/375b3571c11101bb7ea8677e7a9033f9de03de12), [`375b357`](https://github.com/atom63/atom63-design-system/commit/375b3571c11101bb7ea8677e7a9033f9de03de12), [`375b357`](https://github.com/atom63/atom63-design-system/commit/375b3571c11101bb7ea8677e7a9033f9de03de12), [`2d412c6`](https://github.com/atom63/atom63-design-system/commit/2d412c6224823ad1da21a582f55d7c9bf99fe288)]:
+  - @atom63/ui-foundation@0.2.0-beta.44
+  - @atom63/styles@0.1.0-beta.50
+
 ## 0.2.0-beta.65
 
 ### Patch Changes
