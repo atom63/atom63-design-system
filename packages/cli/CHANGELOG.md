@@ -1,5 +1,11 @@
 # @atom63/cli
 
+## 0.1.0-beta.40
+
+### Patch Changes
+
+- [#1010](https://github.com/atom63/atom63-design-system/pull/1010) [`d0b98fb`](https://github.com/atom63/atom63-design-system/commit/d0b98fb2ac977c8ebd43384ad684c3602ccfffe6) Thanks [@atom63](https://github.com/atom63)! - The craft rubric's examples point to component pages and `atom63 example`, now that the public Storybook site is closed.
+
 ## 0.1.0-beta.39
 
 ### Patch Changes

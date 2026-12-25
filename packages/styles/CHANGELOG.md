@@ -1,5 +1,17 @@
 # @atom63/styles
 
+## 0.1.0-beta.49
+
+### Patch Changes
+
+- [#1009](https://github.com/atom63/atom63-design-system/pull/1009) [`3b88573`](https://github.com/atom63/atom63-design-system/commit/3b88573b98d28143f969f5352664723a9e94dfb7) Thanks [@atom63](https://github.com/atom63)! - Components that kept a gap or a text size written as a literal now follow the density and type-scale
+  axes: Badge, Card, Command, Item, Alert, Empty, ButtonGroup text, ScrollableList, Carousel, the toast
+  button, inset menu items, and the MDX table of contents, frame eyebrow and media placeholder. Sizes at
+  the default settings are the same. Mermaid diagrams are set in the page's monospace face, as
+  intended, instead of the system font.
+
+- [#1010](https://github.com/atom63/atom63-design-system/pull/1010) [`d0b98fb`](https://github.com/atom63/atom63-design-system/commit/d0b98fb2ac977c8ebd43384ad684c3602ccfffe6) Thanks [@atom63](https://github.com/atom63)! - Remove a Terminal text glow that never applied, because light and dark each set their own. Nothing looks different.
+
 ## 0.1.0-beta.48
 
 ### Minor Changes
