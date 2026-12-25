@@ -65,6 +65,8 @@
   "runtimeDependencyPolicy": {
     "@atom63/design": {},
     "@atom63/styles": {
+      "postcss": "compatible-range-ok",
+      "postcss-selector-parser": "compatible-range-ok",
       "tw-animate-css": "pin-or-reviewed-minor-before-stable"
     },
     "@atom63/ui-foundation": {},

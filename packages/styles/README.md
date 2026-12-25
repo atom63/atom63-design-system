@@ -244,5 +244,7 @@ colours, so `bg-red-500`, `text-white` and the primitive ramps (`bg-brand-blue-5
 - `@atom63/styles/compat/shadcn` — shadcn variable names from `--a63-*` (Atom63 apps).
 - `@atom63/styles/compat/a63-from-shadcn` — `--a63-*` from shadcn (external hosts only; do not combine with `compat/shadcn`).
 - `@atom63/styles/compat/mdx` — `@atom63/mdx` motion names (opt-in).
+- `@atom63/styles/vite` — optional Vite plugin that builds only the components and themes an app
+  uses. See the docs page "Vite", section "Ship only the CSS you use".
 - Granular `./tokens/*`, `./contracts/*`, `./themes/*`, `./utils/*` exports for
   targeted imports.
