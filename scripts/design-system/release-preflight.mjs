@@ -53,13 +53,14 @@ function tryPull() {
 // may not have linked it to the commit yet.
 async function waitForCi() {
   for (let attempt = 1; attempt <= attempts; attempt += 1) {
-    const { covered, reason } = tryPull()
-    console.log(reason)
-    if (covered) return
     const status = ciStatus(checkRunsOf(sha))
     console.log(`ci-status on ${sha}: ${status} (attempt ${attempt})`)
     if (status === 'passed') return
+    // A failure on the commit itself wins over an earlier pass on the same files.
     if (status === 'failed') throw new Error(`CI did not pass on ${sha}`)
+    const { covered, reason } = tryPull()
+    console.log(reason)
+    if (covered) return
     await sleep(intervalMs)
   }
   throw new Error(`CI did not finish on ${sha} in time`)
