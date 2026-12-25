@@ -19,6 +19,10 @@ async function syncedVariables() {
   for (const [file, code] of await buildScripts(buildSpec()))
     if (file === '00-engine.js' || file.endsWith('-sync.js'))
       await new AsyncFunction('figma', code)(figma)
+  // A file synced before the radius axis had `theme` holds that mode last, so it is not the default.
+  const collections = await figma.variables.getLocalVariableCollectionsAsync()
+  const radius = collections.find(c => c.name === 'radius')
+  radius.modes.push(radius.modes.shift())
   return figma.variables
 }
 const variables = await syncedVariables()
