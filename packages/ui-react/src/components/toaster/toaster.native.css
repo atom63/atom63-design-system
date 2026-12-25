@@ -82,8 +82,12 @@
   min-height: var(--a63-control-min-size);
 }
 
+/* Sonner's unlayered sheet sets the button's text and padding in pixels, which no axis moves, so
+   these are !important too. */
 .a63-Toaster [data-sonner-toast] [data-button] {
   position: relative;
+  padding-inline: var(--a63-space-2) !important;
+  font-size: var(--a63-control-font-size-xs) !important;
 }
 
 /* The action button is Sonner's solid: --normal-text for its fill, --normal-bg for its label. A

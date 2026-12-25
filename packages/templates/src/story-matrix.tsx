@@ -18,7 +18,7 @@ const frameClass =
 
 export function ThemeMatrix({ children, frame = false }: { children: ReactNode; frame?: boolean }) {
   return (
-    <div className="flex flex-col gap-6">
+    <div className="gap-section flex flex-col">
       {themes.map(theme =>
         (['light', 'dark'] as const).map(mode => (
           <UIProvider key={`${theme}-${mode}`} mode={mode} theme={theme}>

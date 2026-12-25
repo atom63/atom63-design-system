@@ -147,14 +147,20 @@ function MermaidControlButton({
  * only fail, and JetBrains Mono for class members. Either request sends every
  * reader's address to a third party and breaks under a strict CSP. The imports
  * are dropped, and class members take the page's monospace font instead.
+ * It also quotes the `font` as one family name, which makes a `var()` stack
+ * invalid and leaves the text in the system font, so the quotes come off.
  */
 const FONT_IMPORT = /@import url\((['"])https:\/\/fonts\.googleapis\.com\/.*?\1\);?/g
 const MONO_RULE = /\.mono\s*\{\s*font-family:[^;}]*;?\s*\}/
+const QUOTED_FONT_STACK = /font-family:\s*'(var\([^']*\))'[^;}]*/g
 const PAGE_MONO_RULE =
   '.mono { font-family: var(--font-mono, var(--font-family-mono, ui-monospace, monospace)); }'
 
 function withoutRemoteFonts(svg: string): string {
-  return svg.replace(FONT_IMPORT, '').replace(MONO_RULE, PAGE_MONO_RULE)
+  return svg
+    .replace(FONT_IMPORT, '')
+    .replace(QUOTED_FONT_STACK, 'font-family: $1')
+    .replace(MONO_RULE, PAGE_MONO_RULE)
 }
 
 function renderDiagram(chart: string, renderMermaidSVG: RenderMermaidSvg): RenderResult {

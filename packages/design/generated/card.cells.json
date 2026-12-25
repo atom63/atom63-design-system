@@ -19,8 +19,10 @@
     "--a63-on-media-surface-strong": "oklch(0 0 none / 0.7)",
     "--a63-shadow-color": "oklch(0 0 none)",
     "--a63-space-1": "4px",
+    "--a63-space-1_5": "6px",
     "--a63-space-2": "8px",
     "--a63-space-3": "12px",
+    "--a63-space-3_5": "14px",
     "--a63-space-4": "16px",
     "--a63-space-5": "20px",
     "--a63-surface-border-style": "solid",
@@ -45,7 +47,8 @@
     "--typography-md-font-size": "14px",
     "--typography-md-line-height": "20px",
     "--typography-xl-font-size": "18px",
-    "--typography-xl-line-height": "23px"
+    "--typography-xl-line-height": "23px",
+    "--typography-xs-font-size": "12px"
   },
   "base": "default/md/md/md/md/neutral/md/default/rest",
   "cells": {

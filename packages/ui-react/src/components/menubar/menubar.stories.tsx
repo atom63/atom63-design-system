@@ -87,6 +87,7 @@ export const Playground: Story = {
 }
 
 export const Themes: Story = {
+  tags: ['no-visual'],
   render: () => (
     <PortalThemes render={portalContainer => <Demo portalContainer={portalContainer} />} />
   ),

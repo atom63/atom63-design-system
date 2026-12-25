@@ -64,4 +64,11 @@ describe('MermaidDiagram', () => {
     expect(css).not.toContain('JetBrains Mono')
     expect(css).toContain('.mono { font-family: var(--font-mono')
   })
+  it('sets the diagram text in the page font stack, not in a quoted name', async () => {
+    const { container } = render(<MermaidDiagram chart={'graph TD\n  A --> B'} />)
+    await waitFor(() => expect(container.querySelector('svg[role="img"] style')).not.toBeNull())
+    const css = container.querySelector('svg[role="img"] style')?.textContent ?? ''
+    expect(css).toContain('font-family: var(--font-mono')
+    expect(css).not.toContain("'var(")
+  })
 })

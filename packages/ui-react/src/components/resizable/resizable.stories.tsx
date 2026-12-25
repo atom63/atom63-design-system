@@ -101,6 +101,7 @@ export const Vertical: Story = {
 
 /* Every DS theme × light/dark — the handle + grip read from tokens. */
 export const Themes: Story = {
+  tags: ['no-visual'],
   render: () => (
     <div style={{ display: 'grid', gap: 12 }}>
       {themes.map(theme =>

@@ -96,8 +96,8 @@ export function AppViewPage() {
             <p className="truncate text-sm font-medium">First light</p>
             <p className="text-muted-foreground truncate text-xs">Mara Vale</p>
           </div>
-          <div className="flex flex-[2] flex-col items-center gap-1">
-            <div className="flex items-center gap-1">
+          <div className="gap-tight flex flex-[2] flex-col items-center">
+            <div className="gap-tight flex items-center">
               <Toggle aria-label="Shuffle" size="sm">
                 <Shuffle aria-hidden />
               </Toggle>
@@ -128,7 +128,7 @@ export function AppViewPage() {
               value={position}
             />
           </div>
-          <div className="hidden flex-1 items-center justify-end gap-2 md:flex">
+          <div className="gap-item hidden flex-1 items-center justify-end md:flex">
             <Volume2 aria-hidden className="text-muted-foreground size-4" />
             <Slider
               aria-label="Volume"
@@ -143,7 +143,7 @@ export function AppViewPage() {
       }
       panel={
         <>
-          <h2 className="flex items-center gap-2 px-2 py-1 text-sm font-semibold">
+          <h2 className="gap-item flex items-center px-2 py-1 text-sm font-semibold">
             <ListMusic aria-hidden className="size-4" />
             Your library
           </h2>
@@ -191,7 +191,7 @@ export function AppViewPage() {
               value={query}
             />
           </form>
-          <div className="ms-auto flex items-center gap-2">
+          <div className="gap-item ms-auto flex items-center">
             <Button aria-label="Notifications" size="icon" tone="muted" variant="ghost">
               <Bell aria-hidden />
             </Button>
@@ -202,7 +202,7 @@ export function AppViewPage() {
         </>
       }
     >
-      <div className="flex flex-col gap-6 p-6">
+      <div className="gap-section flex flex-col p-6">
         <div>
           <p className="text-muted-foreground text-sm">Album · 2024 · 5 songs</p>
           <h1 className="font-heading text-3xl font-semibold">Quiet hours</h1>
@@ -272,8 +272,8 @@ export function AppViewPhonePage() {
         />
       }
     >
-      <div className="flex flex-col gap-2 pt-[env(safe-area-inset-top)]">
-        <div className="px-4 pt-6">
+      <div className="gap-item flex flex-col pt-[env(safe-area-inset-top)]">
+        <div className="px-inset pt-6">
           <p className="text-muted-foreground text-sm">Album · 2024 · 5 songs</p>
           <h1 className="font-heading text-3xl font-semibold">Quiet hours</h1>
         </div>

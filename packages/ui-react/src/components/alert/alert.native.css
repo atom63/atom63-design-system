@@ -64,7 +64,7 @@
 .a63-Alert-description {
   display: flex;
   flex-direction: column;
-  gap: 0.625rem;
+  gap: var(--a63-space-2_5);
 }
 .a63-Alert > [data-slot='alert-icon'] ~ .a63-Alert-description,
 .a63-Alert > svg ~ .a63-Alert-description {

@@ -102,7 +102,7 @@ export function ReadingPage({ sections = sampleSections }: ReadingPageProps) {
             aside={
               <nav aria-label="On this page" className="sticky top-8 flex flex-col gap-3">
                 <p className="text-foreground text-sm font-semibold">On this page</p>
-                <ul className="flex flex-col gap-2">
+                <ul className="gap-item flex flex-col">
                   {sections.map(section => (
                     <li key={section.id}>
                       <a
@@ -118,7 +118,7 @@ export function ReadingPage({ sections = sampleSections }: ReadingPageProps) {
               </nav>
             }
           >
-            <header className="flex flex-col gap-4">
+            <header className="gap-group flex flex-col">
               <p className="text-muted-foreground text-sm font-medium">Guides</p>
               <h1 className="font-heading text-foreground text-4xl font-semibold tracking-tight">
                 How invoicing works
@@ -133,7 +133,7 @@ export function ReadingPage({ sections = sampleSections }: ReadingPageProps) {
             </header>
             <Separator />
             {sections.map(section => (
-              <section className="flex flex-col gap-4" key={section.id}>
+              <section className="gap-group flex flex-col" key={section.id}>
                 <h2
                   className="font-heading text-foreground scroll-mt-8 text-2xl font-semibold"
                   id={section.id}

@@ -245,9 +245,9 @@ export function AppShell({
         )}
       </Sidebar>
       <SidebarInset>
-        <header className="border-border box-content flex h-14 items-center gap-2 border-b px-[max(--spacing(4),var(--app-shell-inset-inline))] pt-[var(--a63-safe-area-top)] md:ps-4">
+        <header className="border-border gap-item box-content flex h-14 items-center border-b px-[max(--spacing(4),var(--app-shell-inset-inline))] pt-[var(--a63-safe-area-top)] md:ps-4">
           <SidebarTrigger label={labels.toggle} />
-          <div className="ms-auto flex items-center gap-2">{topBarActions}</div>
+          <div className="gap-item ms-auto flex items-center">{topBarActions}</div>
         </header>
         <div className="px-[max(--spacing(4),var(--app-shell-inset-inline))] pt-8 pb-[calc(--spacing(8)+var(--a63-safe-area-bottom))] sm:px-[max(--spacing(6),var(--app-shell-inset-inline))] md:ps-6">
           {children}

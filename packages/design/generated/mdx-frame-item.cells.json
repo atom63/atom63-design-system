@@ -30,6 +30,7 @@
     "--radius-md": ["8px","8px","8px","8px","8px","8px","0px","0px","0px","0px"],
     "--radius-pill": "9999px",
     "--radius-sm": ["6px","6px","6px","6px","6px","6px","0px","0px","0px","0px"],
+    "--typography-2xs-font-size": "11px",
     "--typography-sm-font-size": "13px",
     "--typography-xs-font-size": "12px",
     "--typography-xs-line-height": "18px"

@@ -454,6 +454,9 @@ jobs:
   # baselines made in this same container; visual.yml regenerates them. It
   # catches a layout that breaks without failing any other check, like the
   # landing page that once collapsed into a 300px column on large screens.
+  # axes.visual.ts, in the same run, needs no baseline: it sets each
+  # personalization axis on the theme review page and names every element that
+  # keeps a literal value in any theme.
   docs-visual:
     runs-on: ubuntu-latest
     timeout-minutes: 30

@@ -151,7 +151,7 @@
 /* The default look: the high-emphasis neutral solid at md, with no hairline. A theme can give badges their own fill, label and depth (--a63-badge-background, -label, -shadow); unset, they follow the neutral action and the marker shadow. */
 .a63-Badge {
   --badge-height: 1.25rem;
-  --badge-padding-inline: 0.5rem;
+  --badge-padding-inline: var(--a63-space-2);
   --badge-font-size: var(--a63-control-font-size-xs);
   --badge-bg: var(--a63-badge-background, var(--a63-action-neutral));
   --badge-fg: var(--a63-badge-label, var(--a63-action-neutral-foreground));
@@ -179,7 +179,7 @@
 /* lg: a 1.5rem chip, one pixel over the xs control text, so the ramp stays monotonic where xs and sm resolve equal. */
 .a63-Badge[data-size='lg'] {
   --badge-height: 1.5rem;
-  --badge-padding-inline: 0.5rem;
+  --badge-padding-inline: var(--a63-space-2);
   --badge-font-size: calc(var(--a63-control-font-size-xs) + 1px);
 }
 

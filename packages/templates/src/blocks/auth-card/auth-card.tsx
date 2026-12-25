@@ -24,8 +24,8 @@ export interface AuthCardProps {
 export function AuthCard({ children, description, footer, title }: AuthCardProps) {
   return (
     <Card className="mx-auto w-full max-w-sm" padding="none">
-      <CardContent className="flex flex-col gap-6" padding="lg">
-        <div className="flex flex-col gap-1">
+      <CardContent className="gap-section flex flex-col" padding="lg">
+        <div className="gap-tight flex flex-col">
           <CardTitle
             lineClamp={undefined}
             render={({ children, ...props }) => <h1 {...props}>{children}</h1>}

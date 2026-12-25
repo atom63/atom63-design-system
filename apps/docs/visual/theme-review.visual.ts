@@ -1,26 +1,13 @@
 import { globSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { expect, type Page, test } from '@playwright/test'
+import { applySettings, EXTREMES, MODES, openSet, SETS } from './theme-review'
 
 /*
  * The theme review page draws every component of every package in every theme. Its unit test finds
  * a component no row names; this one opens the page and finds a row that names a component without
  * drawing it, then compares what the rows look like.
  */
-
-const MODES = ['Light', 'Dark'] as const
-
-/** A set of the page. Every component of `Components` has a `Themes` story with its own baseline. */
-const SETS = [
-  { compare: false, title: 'Components' },
-  { compare: true, title: 'Parts' },
-  { compare: true, title: 'Panels' },
-  { compare: true, title: 'Media' },
-  { compare: true, title: 'MDX' },
-  { compare: true, title: 'Widgets' },
-  { compare: true, title: 'Inform' },
-  { compare: true, title: 'Full screen' },
-] as const
 
 type Binding = {
   parts?: Record<string, string | { at?: string }>
@@ -106,29 +93,34 @@ const FIND_CUT_TEXT = `(() => {
   return [...cut]
 })()`
 
-async function openSet(page: Page, set: string, mode: string) {
-  // The rows need no network: a favicon that loads one day and not the next is not a change.
-  await page.route(
-    url => url.hostname !== '127.0.0.1',
-    route => route.abort()
-  )
-  await page.setViewportSize({ height: 1000, width: 1600 })
-  await page.goto('/themes/review', { waitUntil: 'load' })
-  await page.getByRole('radiogroup', { name: 'Mode' }).getByRole('radio', { name: mode }).click()
-  await page
-    .getByRole('radiogroup', { name: 'Components' })
-    .getByRole('radio', { exact: true, name: set })
-    .click()
-  await page.locator('[data-covers]').first().waitFor()
-  await page.evaluate('document.fonts.ready.then(() => true)')
-  // The docs scroll inside the window and a shot can't reach past it, so fit the window to the set.
-  const height = await page.evaluate<number>(
-    `Math.ceil(document.querySelector('section[id]:last-of-type').getBoundingClientRect().bottom)`
-  )
-  await page.setViewportSize({ height: height + 500, width: 1600 })
+/** Each section of the set, against its baseline. */
+async function compareSections(page: Page, variant: string) {
+  // Each frame's dialog focuses itself; which one ends up with the ring is a race.
+  await page.evaluate('document.activeElement?.blur(); window.focus()')
+  for (const section of await page.locator('section[id]:has([data-covers])').all()) {
+    const id = await section.getAttribute('id')
+    await expect.soft(section).toHaveScreenshot(`theme-review-${id}-${variant}.png`, {
+      maxDiffPixels: 40,
+      stylePath: path.join(import.meta.dirname, 'screenshot.css'),
+      // Playwright's 0.2 lets a border go from grey 90% to 83%, and red to orange. This one catches
+      // a step of the neutral ramp; the shots are taken and compared in one container.
+      threshold: 0.02,
+      timeout: 30_000,
+    })
+  }
 }
 
-for (const { compare, title } of SETS) {
+async function expectNoCutText(page: Page) {
+  // Polled: a popup follows its trigger a moment after the window is resized.
+  await expect.soft
+    .poll(() => page.evaluate(FIND_CUT_TEXT), {
+      message: 'text cut off by its box (or give the row `cuts`)',
+      timeout: 10_000,
+    })
+    .toEqual([])
+}
+
+for (const { title } of SETS) {
   for (const mode of MODES) {
     test(`${title}, ${mode.toLowerCase()}`, async ({ page }) => {
       test.setTimeout(120_000)
@@ -139,28 +131,17 @@ for (const { compare, title } of SETS) {
           timeout: 30_000,
         })
         .toEqual([])
-
-      // Polled: a popup follows its trigger a moment after the window is resized.
-      await expect.soft
-        .poll(() => page.evaluate(FIND_CUT_TEXT), {
-          message: 'text cut off by its box (or give the row `cuts`)',
-          timeout: 10_000,
-        })
-        .toEqual([])
-
-      if (!compare) return
-      // Each frame's dialog focuses itself; which one ends up with the ring is a race.
-      await page.evaluate('document.activeElement?.blur(); window.focus()')
-      for (const section of await page.locator('section[id]:has([data-covers])').all()) {
-        const id = await section.getAttribute('id')
-        await expect
-          .soft(section)
-          .toHaveScreenshot(`theme-review-${id}-${mode.toLowerCase()}.png`, {
-            maxDiffPixels: 100,
-            stylePath: path.join(import.meta.dirname, 'screenshot.css'),
-            timeout: 30_000,
-          })
-      }
+      await expectNoCutText(page)
+      await compareSections(page, mode.toLowerCase())
     })
   }
 }
+
+for (const { mode, name, settings } of EXTREMES)
+  test(`Components, ${name} settings`, async ({ page }) => {
+    test.setTimeout(120_000)
+    await openSet(page, 'Components', mode)
+    await applySettings(page, settings)
+    await expectNoCutText(page)
+    await compareSections(page, name)
+  })

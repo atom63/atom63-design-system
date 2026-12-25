@@ -94,6 +94,8 @@ export const AutoPlay: Story = {
    truncated line with its ellipsis. Hover and focus still scroll it after. A
    pass of five seconds or less needs no pause toggle (WCAG 2.2.2). */
 export const PlayOnce: Story = {
+  // Reduced motion stops it, so its capture is AutoPlay's; `play` checks the difference.
+  tags: ['no-visual'],
   args: { autoPlay: 'once', marqueeSpeed: 2 },
   render: args => frame(<TextTicker {...args} />),
   play: async ({ canvasElement }) => {
@@ -121,6 +123,7 @@ export const StaticTruncate: Story = {
 /* The ticker across all 4 DS themes × light/dark. autoPlay so the marquee is
    visible without hover in the static grid. */
 export const Themes: Story = {
+  tags: ['no-visual'],
   render: () => (
     <div style={{ display: 'grid', gap: 12 }}>
       {themes.map(theme =>

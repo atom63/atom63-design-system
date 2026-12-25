@@ -120,6 +120,9 @@ export default defineConfig({
             expect: {
               toMatchScreenshot: {
                 comparatorName: 'pixelmatch',
+                // The default 0.1 lets a border drift from grey 90% to 83%. This one catches a
+                // step of the neutral ramp; baselines are taken and compared in one container.
+                comparatorOptions: { allowedMismatchedPixels: 20, threshold: 0.02 },
                 // One flat folder of `<story id>-<browser>-<platform>.png`, next to
                 // this config rather than next to the story files in ui-react.
                 resolveScreenshotPath: ({ arg, browserName, platform, ext, root }) =>

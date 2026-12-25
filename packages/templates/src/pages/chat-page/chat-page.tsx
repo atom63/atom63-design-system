@@ -93,7 +93,7 @@ export function ChatPage({
       <Sidebar>
         <nav aria-label="Conversations" className="contents">
           <SidebarHeader>
-            <div className="flex items-center gap-2 px-2">
+            <div className="gap-item flex items-center px-2">
               <span className="font-heading text-foreground truncate font-semibold">
                 {productName}
               </span>
@@ -133,7 +133,7 @@ export function ChatPage({
         </nav>
       </Sidebar>
       <SidebarInset className="flex h-svh min-h-0 flex-col px-[max(var(--a63-safe-area-left),var(--a63-safe-area-right))] pb-[var(--a63-safe-area-bottom)]">
-        <header className="border-border box-content flex h-14 shrink-0 items-center gap-2 border-b px-4 pt-[var(--a63-safe-area-top)]">
+        <header className="border-border gap-item px-inset box-content flex h-14 shrink-0 items-center border-b pt-[var(--a63-safe-area-top)]">
           <SidebarTrigger />
           <h1 className="text-foreground truncate text-sm font-semibold">
             {messages.length ? (current?.title ?? 'Chat') : 'New chat'}

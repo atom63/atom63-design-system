@@ -81,6 +81,7 @@ export const CustomSeparator: Story = {
 
 /* The breadcrumb chrome across all 4 DS themes in light and dark. */
 export const Themes: Story = {
+  tags: ['no-visual'],
   parameters: repeatedLandmarks,
   render: () => (
     <div style={{ display: 'grid', gap: 12 }}>

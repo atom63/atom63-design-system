@@ -40,7 +40,7 @@
 
 /* The kind: 11px medium uppercase tracked 0.025em, in the soft ink. */
 .mdx-media-placeholder-kind {
-  font-size: 0.6875rem;
+  font-size: var(--typography-2xs-font-size);
   font-weight: var(--font-weight-medium);
   letter-spacing: 0.025em;
   color: color-mix(in oklab, var(--a63-text-secondary) var(--a63-mix-ink-soft), transparent);

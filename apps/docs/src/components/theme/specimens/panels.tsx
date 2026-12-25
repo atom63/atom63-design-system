@@ -394,7 +394,7 @@ function CollapsibleSpecimen() {
         <CollapsibleIndicator />
       </CollapsibleTrigger>
       <CollapsibleContent>
-        <p className="m-0 px-3 py-item text-sm text-muted-foreground">
+        <p className="m-0 px-inset py-item text-sm text-muted-foreground">
           Leaves the warehouse on Tuesday.
         </p>
       </CollapsibleContent>

@@ -101,7 +101,7 @@
       "when": {},
       "properties": {
         "font-size": {
-          "dim": [0.6875, "rem"]
+          "var": "--typography-2xs-font-size"
         },
         "font-weight": {
           "var": "--font-weight-medium"

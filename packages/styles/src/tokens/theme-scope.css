@@ -419,7 +419,7 @@
     --a63-menu-highlight-foreground: initial;
     --a63-menu-highlight-gloss: none;
     --a63-menu-item-edge-inset: initial;
-    --a63-menu-item-inset: 2rem;
+    --a63-menu-item-inset: calc(var(--a63-space-unit) * 8);
     --a63-menu-item-margin-inline: initial;
     --a63-menu-popup-background: initial;
     --a63-menu-popup-gloss: initial;

@@ -63,8 +63,8 @@
 }
 
 .a63-ScrollableList {
-  --scrollable-list-gap: 0.5rem;
-  --scrollable-list-inset: 0.5rem;
+  --scrollable-list-gap: var(--a63-space-2);
+  --scrollable-list-inset: var(--a63-space-2);
   /* Offset chevrons from the frame edge. Full-bleed scrollers set this to the
      grid-rail inset so controls stay in-column while the track spans the viewport. */
   --scrollable-list-control-inset: 0px;

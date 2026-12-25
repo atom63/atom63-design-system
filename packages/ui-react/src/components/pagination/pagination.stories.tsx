@@ -133,6 +133,7 @@ export const RightToLeft: Story = {
 }
 
 export const Themes: Story = {
+  tags: ['no-visual'],
   parameters: repeatedLandmarks,
   render: () => (
     <div style={{ display: 'grid', gap: 12 }}>

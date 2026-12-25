@@ -70,11 +70,11 @@ export interface MediaWallPageProps {
   title?: string
 }
 
-const columns = 'grid grid-cols-3 gap-1 @xl:grid-cols-4 @4xl:grid-cols-6 @xl:gap-2'
+const columns = 'grid grid-cols-3 gap-tight @xl:grid-cols-4 @4xl:grid-cols-6 @xl:gap-item'
 
 function SkeletonWall() {
   return (
-    <div aria-hidden className="flex flex-col gap-6">
+    <div aria-hidden className="gap-section flex flex-col">
       {[0, 1].map(day => (
         <div className="flex flex-col gap-3" key={day}>
           <Skeleton className="h-4 w-24" />
@@ -177,7 +177,7 @@ export function MediaWallPage({
   } else {
     let position = 0
     body = (
-      <div className="flex flex-col gap-6">
+      <div className="gap-section flex flex-col">
         {shown.map(day => (
           <section
             aria-labelledby={`${headingPrefix}-${day.id}`}
@@ -226,7 +226,7 @@ export function MediaWallPage({
           meta={status === 'ready' ? `${total} pictures` : undefined}
           title={title}
         />
-        <div className="@container flex flex-col gap-6 px-(--a63-page-gutter)">
+        <div className="gap-section @container flex flex-col px-(--a63-page-gutter)">
           <div className="flex flex-col gap-3">
             <SearchField
               aria-label="Search pictures"

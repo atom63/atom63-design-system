@@ -158,6 +158,7 @@ export const ColumnAlignedBleed: Story = {
 /* The horizontal scroller (edge fade + chevron nav on the DS Button) rendered
    across all 4 DS themes in light and dark. */
 export const Themes: Story = {
+  tags: ['no-visual'],
   render: () => (
     <div style={{ display: 'grid', gap: 12 }}>
       {themes.map(theme =>

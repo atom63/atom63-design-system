@@ -38,7 +38,7 @@ export interface StatRowProps {
  * $48,200". A long value wraps inside its card rather than spilling out. The
  * card's content slot gives it the same inset as other cards.
  */
-const grid = 'grid grid-cols-[repeat(auto-fit,minmax(min(10rem,100%),1fr))] gap-4'
+const grid = 'grid grid-cols-[repeat(auto-fit,minmax(min(10rem,100%),1fr))] gap-group'
 
 export function StatRow({
   comparison,
@@ -68,13 +68,13 @@ export function StatRow({
         // Labels can repeat, so the key is the position.
         <Card className="min-w-0" key={index} padding="none">
           <CardContent padding="md">
-            <dl className="flex min-w-0 flex-col gap-2">
+            <dl className="gap-item flex min-w-0 flex-col">
               <dt className="text-muted-foreground text-sm">{stat.label}</dt>
               <dd className="font-heading text-foreground text-2xl font-semibold [overflow-wrap:anywhere] tabular-nums">
                 {stat.value}
               </dd>
               {stat.change ? (
-                <dd className="text-muted-foreground flex flex-wrap items-center gap-2 text-xs">
+                <dd className="text-muted-foreground gap-item flex flex-wrap items-center text-xs">
                   <Badge size="sm" variant={stat.change.tone === 'good' ? 'success' : 'error'}>
                     <span aria-hidden>{stat.change.direction === 'up' ? '↑' : '↓'}</span>
                     {stat.change.text}

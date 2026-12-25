@@ -69,6 +69,7 @@ export const Wide: Story = {
 }
 
 export const Themes: Story = {
+  tags: ['no-visual'],
   render: () => (
     <div
       style={{

@@ -39,7 +39,7 @@ const initials = (name: string) =>
 
 export function ActivityList({ items, label }: ActivityListProps) {
   return (
-    <ol aria-label={label} className="flex flex-col gap-4">
+    <ol aria-label={label} className="gap-group flex flex-col">
       {items.map(item => (
         <li className="flex items-start gap-3" key={item.id}>
           <Avatar size="sm">

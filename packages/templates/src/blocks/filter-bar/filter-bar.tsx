@@ -73,7 +73,7 @@ export function FilterBar({
   const searchId = useId()
   const filterLabelId = useId()
   return (
-    <div className="flex flex-col gap-4 sm:flex-row sm:items-end" role="search">
+    <div className="gap-group flex flex-col sm:flex-row sm:items-end" role="search">
       <Field className="sm:flex-1">
         <FieldLabel htmlFor={searchId}>{searchLabel}</FieldLabel>
         <Input

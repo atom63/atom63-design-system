@@ -170,7 +170,7 @@ export function DataTableSection<Row>({
           role="status"
         >
           {[0, 1, 2, 3, 4].map(index => (
-            <div className="flex items-center gap-4 p-4" key={index}>
+            <div className="gap-group p-inset flex items-center" key={index}>
               <Skeleton className="h-4 min-w-0 flex-1" />
               <Skeleton className="hidden h-4 w-24 sm:block" />
               <Skeleton className="h-4 w-16" />
@@ -242,19 +242,19 @@ export function DataTableSection<Row>({
             >
               {rows.map(row => (
                 <li
-                  className="flex items-start gap-3 p-4 data-[selected]:bg-[var(--a63-selected-background)] data-[selected]:text-[var(--a63-selected-foreground)]"
+                  className="p-inset flex items-start gap-3 data-[selected]:bg-[var(--a63-selected-background)] data-[selected]:text-[var(--a63-selected-foreground)]"
                   aria-current={getRowKey(row) === selectedRowKey ? 'true' : undefined}
                   data-selected={getRowKey(row) === selectedRowKey ? '' : undefined}
                   key={getRowKey(row)}
                 >
                   <>
-                    <div className="flex min-w-0 flex-1 flex-col gap-2">
+                    <div className="gap-item flex min-w-0 flex-1 flex-col">
                       {titleColumn ? (
                         <div className="text-foreground font-medium [overflow-wrap:anywhere]">
                           {titleColumn.cell(row)}
                         </div>
                       ) : null}
-                      <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1 text-sm">
+                      <dl className="gap-x-group gap-y-tight grid grid-cols-[auto_minmax(0,1fr)] text-sm">
                         {detailColumns.map(column => (
                           <div className="contents" key={column.key}>
                             <dt className="text-muted-foreground">{column.header}</dt>

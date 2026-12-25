@@ -35,8 +35,8 @@
 
 /* The rail's title: 13px on a 17px line, medium, in the primary colour, its icon space-1.5 before it. */
 .mdx-toc-title {
-  font-size: 0.8125rem;
-  line-height: 1.0625rem;
+  font-size: var(--typography-sm-font-size);
+  line-height: 1.3077;
   gap: var(--a63-space-1_5);
   font-weight: var(--font-weight-medium);
   color: var(--a63-text-primary);
@@ -61,8 +61,8 @@
 
 /* A rail link: 13px on a 17px line, padded 1px tall and space-2 at the end. */
 .mdx-toc-link[data-layout='rail'] {
-  font-size: 0.8125rem;
-  line-height: 1.0625rem;
+  font-size: var(--typography-sm-font-size);
+  line-height: 1.3077;
   padding-block: 1px;
   padding-inline-end: var(--a63-space-2);
 }
@@ -71,7 +71,7 @@
 .mdx-toc-link[data-layout='rail'][data-depth='3'] {
   padding-inline-start: var(--a63-space-3);
   font-size: var(--typography-xs-font-size);
-  line-height: 1rem;
+  line-height: 1.3333;
 }
 
 /* A list link: at least 32px tall, padded space-1.5 by space-2, small, rounded at the md radius. */
