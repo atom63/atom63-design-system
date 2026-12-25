@@ -84,6 +84,24 @@ Nested containers are valid when a region intentionally changes measure. Otherwi
 
 `Section` is a page region with vertical rhythm, not a grouped list section: for rows, reach for `ItemGroup`.
 
+## Rows that stick under a bar
+
+A filter row, a step rail or a section header that stays in view while the page scrolls sticks below the bar, not under it. Each bar publishes how far down it reaches, so nothing hard-codes a height or a safe area:
+
+| The row sits under | Offset |
+|--------------------|--------|
+| [`PageTitle`](/components/page-title) | `top-(--a63-page-title-bar-size)` |
+| `AppView`'s top bar with `scroll="document"`, no `PageTitle` | `top-(--a63-app-view-top-bar-size)` |
+
+`--a63-page-title-bar-size` is set on the element around the `PageTitle` and counts the safe area and an `AppView` top bar that sticks above the title, so it is the whole offset; do not add the two. Give the row the page's surface, the sticky layer and its own bottom edge: it covers the title bar's edge, and the two read as one surface.
+
+```tsx
+<PageTitle title="Albums" />
+<div className="bg-background border-border sticky top-(--a63-page-title-bar-size) z-(--a63-layer-sticky) border-b">
+  {filters}
+</div>
+```
+
 ## Accessibility boundary
 
 `Page` renders `<main>` by default, so use it at most once in a document. When `Page` sits inside `SidebarInset`, the inset already renders `<main>` and owns the landmark: give `Page` `render={<div />}` so the document keeps exactly one `main`. `Section` always renders `<section>`; give the region an accessible heading rather than using it as a generic spacing wrapper, and name it with `aria-labelledby` pointing at the heading (`SectionHeader`'s `titleId`). The primitives provide structure, but they do not infer a heading outline.
