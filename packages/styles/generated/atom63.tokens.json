@@ -68,9 +68,9 @@
   ],
   "summary": {
     "sourceFiles": 63,
-    "declarations": 4421,
-    "uniqueCssVariables": 1692,
-    "publicCssVariables": 236
+    "declarations": 4422,
+    "uniqueCssVariables": 1693,
+    "publicCssVariables": 237
   },
   "publicTier": {
     "--a63-action-danger": {
@@ -627,6 +627,11 @@
     "--a63-layer-tooltip": {
       "group": "layers",
       "description": "Tooltips, above popovers.",
+      "readOnly": true
+    },
+    "--a63-media-muted-opacity": {
+      "group": "media",
+      "description": "How far a photo, clip or cover fades when it is set aside but still usable, such as a rejected take or a stalled project's cover: `media-muted`, which also takes its colour out. For the picture alone, never for text: a faded row or card drops its text below 4.5:1.",
       "readOnly": true
     },
     "--a63-media-scrim": {
@@ -19936,6 +19941,18 @@
       "lifecycle": "preview",
       "tier": "internal",
       "scope": ":where([data-a63-theme])"
+    },
+    {
+      "name": "a63-media-muted-opacity",
+      "cssVar": "--a63-media-muted-opacity",
+      "type": "dimension",
+      "value": "0.56",
+      "sourceFile": "packages/styles/src/tokens/semantics.css",
+      "source": "packages/design/tokens/semantics.resolver.json#/sets/base",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "scope": ":root"
     },
     {
       "name": "a63-media-scrim",
