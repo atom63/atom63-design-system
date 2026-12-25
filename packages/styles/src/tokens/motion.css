@@ -23,6 +23,8 @@
     --a63-motion-ease-emphasized: var(--ease-emphasized);
     --a63-motion-control-feedback-duration: var(--a63-motion-duration-fast);
     --a63-motion-skeleton-shimmer-duration: var(--duration-1500);
+    --a63-motion-loading-delay: 300ms;
+    --a63-motion-loading-hold: var(--duration-500);
     --a63-motion-disclosure-duration: 200ms;
     --a63-motion-spinner-duration: 800ms;
     --a63-motion-progress-sweep-duration: var(--duration-1000);

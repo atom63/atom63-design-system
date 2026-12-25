@@ -29,6 +29,17 @@ describe('scanCss', () => {
     ])
   })
 
+  it("keeps an outside brand's colours in its .svg file: flagged in a class or a stylesheet", () => {
+    assert.deepEqual(rules(scanSource('<img alt="" src="/brands/instagram-ring.svg" />')), [])
+    assert.deepEqual(rules(scanSource('<span className="from-[#ffa367] to-[#5e0aca]" />')), [
+      '1 raw-color from-[#ffa367]',
+      '1 raw-color to-[#5e0aca]',
+    ])
+    assert.deepEqual(rules(scanCss('.ring { --instagram-pink: #e6438d; }')), [
+      '1 raw-color --instagram-pink: #e6438d',
+    ])
+  })
+
   it('flags selectors that branch on light or dark mode', () => {
     const css = `
       :is(.dark, [data-a63-mode='dark']) .a { color: var(--x); }

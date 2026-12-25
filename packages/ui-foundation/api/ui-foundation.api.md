@@ -4445,6 +4445,41 @@ export type LayeredSceneWidth = (typeof layeredSceneWidths)[number];
 export const layeredSceneWidths: readonly ["wide", "half"];
 
 // @public (undocumented)
+export interface LoadingRegionContract {
+    // (undocumented)
+    slots: readonly LoadingRegionSlot[];
+    // (undocumented)
+    states: readonly LoadingRegionState[];
+    // (undocumented)
+    visualArchetypes: readonly LoadingRegionVisualArchetype[];
+}
+
+// @public (undocumented)
+export const loadingRegionContract: {
+    slots: readonly ["loading-region"];
+    states: readonly ["loading", "ready"];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export type LoadingRegionSlot = (typeof loadingRegionSlots)[number];
+
+// @public (undocumented)
+export const loadingRegionSlots: readonly ["loading-region"];
+
+// @public (undocumented)
+export type LoadingRegionState = (typeof loadingRegionStates)[number];
+
+// @public (undocumented)
+export const loadingRegionStates: readonly ["loading", "ready"];
+
+// @public (undocumented)
+export type LoadingRegionVisualArchetype = (typeof loadingRegionVisualArchetypes)[number];
+
+// @public (undocumented)
+export const loadingRegionVisualArchetypes: readonly [];
+
+// @public (undocumented)
 export interface LoadMoreTriggerContract {
     // (undocumented)
     defaultVariant: LoadMoreTriggerVariant;
@@ -8789,7 +8824,7 @@ export const themeRegistry: readonly [{
     }, {
         readonly lever: "paint";
         readonly note: "One grey face per mode for the page, panes and controls, white fields, black checks, solid brand menu rows and yellow tooltips.";
-        readonly tokens: 124;
+        readonly tokens: 125;
     }, {
         readonly lever: "material";
         readonly note: "No gloss anywhere: every fill is flat.";

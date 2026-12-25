@@ -146,6 +146,21 @@ sheet does not change when the screen turns dark. For coloured paper, mix a cate
 at 25% into `--a63-paper-foreground` for the ink. A page or panel of the product is a surface, not
 paper: use `--a63-surface-page` or `--a63-surface-panel` there.
 
+## Another company's mark
+
+A sign-in logo, a payment badge or an Instagram ring has to keep its owner's exact colours in every theme and
+mode, so no `--a63-*` token holds them, and the system does not collect them. Treat the mark as a picture: keep
+it in an `.svg` file of its own, with the colours inside, and place it with `<img>` (`alt=""` when the name is
+beside it) or behind the content it frames.
+
+| Instead of | Write |
+|------------|-------|
+| `from-[#ffa367] to-[#5e0aca]` around an avatar | `<img alt="" src="/brands/instagram-ring.svg" />` behind it |
+| `text-[#e6438d]` on a one-colour icon | the owner's own coloured logo as an `.svg` file |
+
+`raw-color` still flags the same value in a class or a stylesheet, so the file is the only place for it. Colours
+that only suggest a category, and marks of your own, take the `--a63-category-*` palette.
+
 ## Compatibility
 
 The shadcn vocabulary (`background`, `primary`, `muted-foreground`, …) is an **opt-in adapter** (`@atom63/styles/compat/shadcn` + Tailwind theme keys). It re-references `--a63-*`; it does not own values (mirror rule).

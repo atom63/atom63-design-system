@@ -81,6 +81,7 @@
     "./recipes/combobox.css": "./src/components/combobox/combobox.css",
     "./recipes/file-dropzone.css": "./src/components/file-dropzone/file-dropzone.css",
     "./recipes/layered-scene.css": "./src/components/layered-scene/layered-scene.css",
+    "./recipes/loading-region.css": "./src/components/loading-region/loading-region.css",
     "./recipes/media-lightbox.css": "./src/media/media-lightbox/media-lightbox.css",
     "./recipes/accordion.css": "./src/components/accordion/accordion.css",
     "./recipes/alert-dialog.css": "./src/components/alert-dialog/alert-dialog.css",

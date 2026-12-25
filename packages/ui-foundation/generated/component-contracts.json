@@ -2619,6 +2619,16 @@
         }
       }
     },
+    "loading-region": {
+      "source": "packages/ui-foundation/contracts/components/loading-region.json",
+      "exportName": "loadingRegionContract",
+      "maturity": "preview",
+      "axes": [],
+      "slots": ["loading-region"],
+      "states": ["loading", "ready"],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
     "marquee": {
       "source": "packages/ui-foundation/contracts/components/marquee.json",
       "exportName": "marqueeContract",

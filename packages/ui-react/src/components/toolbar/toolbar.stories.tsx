@@ -4,6 +4,7 @@ import {
   Toolbar,
   ToolbarButton,
   ToolbarGroup,
+  ToolbarLink,
   ToolbarSeparator,
   UIProvider,
 } from '@atom63/ui-react'
@@ -14,6 +15,8 @@ import {
   AlignLeft,
   AlignRight,
   Bold,
+  ChevronLeft,
+  ChevronRight,
   Ellipsis,
   Image,
   Italic,
@@ -100,6 +103,27 @@ export const WithMainAction: Story = {
       </Toolbar>
       <Button size="sm">Share</Button>
     </div>
+  ),
+}
+
+/* A reading bar: previous and next are real links (they open in a new tab, show
+   their address, and can be a router's link through `render`), beside two actions.
+   The arrow keys walk links and buttons alike. */
+export const WithLinks: Story = {
+  render: () => (
+    <Toolbar aria-label="Reading">
+      <ToolbarLink aria-label="Previous piece" href="#previous" size="icon-sm">
+        <ChevronLeft aria-hidden />
+      </ToolbarLink>
+      <ToolbarLink aria-label="Next piece" href="#next" size="icon-sm">
+        <ChevronRight aria-hidden />
+      </ToolbarLink>
+      <ToolbarSeparator />
+      <ToolbarButton size="sm">Contents</ToolbarButton>
+      <ToolbarLink href="#source" size="sm">
+        Source
+      </ToolbarLink>
+    </Toolbar>
   ),
 }
 

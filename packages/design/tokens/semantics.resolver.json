@@ -1749,6 +1749,18 @@
                 }
               },
               "status": {
+                "neutral": {
+                  "$root": {
+                    "$type": "color",
+                    "$value": "{a63.text.tertiary}",
+                    "$description": "A neutral status mark: a dot, step or timeline marker that is settled or quiet, such as an answered question or the step in hand. The third text grey as a fill, so it keeps 3:1 (WCAG 1.4.11) on every surface as the surfaces tint and follows each theme's ink. Not text: that takes --a63-text-secondary."
+                  },
+                  "strong": {
+                    "$type": "color",
+                    "$value": "{a63.text.primary}",
+                    "$description": "A neutral status mark at full strength: a done step beside --a63-status-neutral, or the mark that leads. The ink as a fill, at least 2:1 from the quiet step, so the two read apart without colour."
+                  }
+                },
                 "info": {
                   "$root": {
                     "$type": "color",
@@ -3111,6 +3123,16 @@
                 }
               },
               "status": {
+                "neutral": {
+                  "$root": {
+                    "$type": "color",
+                    "$value": "{a63.text.tertiary}"
+                  },
+                  "strong": {
+                    "$type": "color",
+                    "$value": "{a63.text.primary}"
+                  }
+                },
                 "info": {
                   "$root": {
                     "$type": "color",
