@@ -1,4 +1,6 @@
-import type { Page } from '@playwright/test'
+import { globSync, readFileSync } from 'node:fs'
+import path from 'node:path'
+import { expect, type Page } from '@playwright/test'
 
 /* The theme review page, as the checks in this folder open it. */
 
@@ -25,6 +27,57 @@ async function fitWindow(page: Page) {
   await page.setViewportSize({ height: height + 500, width: 1600 })
 }
 
+type Binding = {
+  parts?: Record<string, string | { at?: string }>
+  recipe: string
+  root: string | string[]
+}
+
+/** The selectors a binding draws, without its pseudo-elements. A root can be a name no element has. */
+function bindingSelectors({ parts = {}, root }: Binding): string[] {
+  const roots = [root].flat()
+  const drawn = Object.values(parts).flatMap(part =>
+    typeof part === 'string' ? roots.map(selector => selector + part) : (part.at ?? [])
+  )
+  return [...roots, ...drawn].filter(selector => !selector.includes('::'))
+}
+
+/** What each component draws, from the bindings its stylesheets are generated from. */
+function componentSelectors(): Map<string, string> {
+  const packages = path.resolve(import.meta.dirname, '../../../packages')
+  const selectors = new Map<string, string>()
+  for (const file of globSync('*/src/**/*.binding.json', { cwd: packages })) {
+    const binding = JSON.parse(readFileSync(path.join(packages, file), 'utf8')) as Binding
+    const name = path.basename(path.dirname(binding.recipe))
+    const drawn = bindingSelectors(binding).join(', ')
+    const known = selectors.get(name)
+    selectors.set(name, known ? `${known}, ${drawn}` : drawn)
+  }
+  return selectors
+}
+
+const SELECTORS = componentSelectors()
+
+/*
+ * Every component a row names but doesn't draw. One drawn by another's recipe has no binding, so
+ * its slot names it. Read in the page in one pass: asking for each one
+ * on its own took minutes. A string, because this config is type-checked without the DOM library.
+ */
+const FIND_MISSING = `(selectors => {
+  const missing = []
+  for (const row of document.querySelectorAll('[data-covers]')) {
+    const frame = row.querySelector('iframe[src^="/preview/screen/"]')
+    const scope = frame ? frame.contentDocument : row
+    for (const component of row.dataset.covers.split(' ').filter(Boolean)) {
+      const drawn = [...scope.querySelectorAll(selectors[component] ?? '[data-slot*="' + component + '"]')]
+      if (!drawn.some(element => element.checkVisibility() && element.getClientRects().length > 0)) {
+        missing.push(row.parentElement.getAttribute('aria-label') + ': ' + component)
+      }
+    }
+  }
+  return missing
+})(${JSON.stringify(Object.fromEntries(SELECTORS))})`
+
 export async function openSet(page: Page, set: string, mode: string) {
   // The rows need no network: a favicon that loads one day and not the next is not a change.
   await page.route(
@@ -40,6 +93,13 @@ export async function openSet(page: Page, set: string, mode: string) {
     .click()
   await page.locator('[data-covers]').first().waitFor()
   await fitWindow(page)
+  // A dialog or a full screen in its frame opens a moment after the row around it.
+  await expect
+    .poll(() => page.evaluate(FIND_MISSING), {
+      message: 'components a row names but does not draw',
+      timeout: 60_000,
+    })
+    .toEqual([])
 }
 
 /**
