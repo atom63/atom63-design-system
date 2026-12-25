@@ -1,6 +1,7 @@
 // packages/mdx/src/lib/use-mdx-runtime.test.ts
 import { render, renderHook, waitFor } from '@testing-library/react'
 import { createElement } from 'react'
+import { renderToString } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
 import { compileMdx, type MdxCompileOptions, useMdxRuntime } from './use-mdx-runtime'
 
@@ -154,17 +155,44 @@ describe('compileMdx with allowCode: false', () => {
     expect(container.querySelector('hr')).not.toBeNull()
   })
 
+  // HTML reads attribute names in any case, and the server renderer writes strings the client drops.
+  it.each([
+    '<iframe SRC="javascript:alert(1)" />',
+    '<iframe src="JAVA&#x0A;SCRIPT:alert(1)" />',
+    '<a HREF=" javascript:alert(1)">Text</a>',
+    '<form><button formaction="javascript:alert(1)">Text</button></form>',
+    '<svg><a><animate attributeName="href" values="#;javascript:alert(1)" /></a></svg>',
+    '<svg><a xlink:href="javascript:alert(1)" /></svg>',
+    '<My-el onclick="alert(1)" onfocus="alert(1)" tabindex="0">Text</My-el>',
+    '<X:el onclick="alert(1)">Text</X:el>',
+    '<Probe to="javascript:alert(1)" />',
+  ])('leaves nothing to run in the server HTML of %s', async source => {
+    const Component = await compileMdx(source, { allowCode: false })
+    const html = renderToString(createElement(Component, { components: { Probe } }))
+    expect(html).not.toMatch(/alert|script|\son|&quot;to&quot;/i)
+  })
+
+  it('keeps component text that mentions a javascript: URL', async () => {
+    const Say = ({ text }: { text: string }) => createElement('output', null, text)
+    const container = await renderMdx(
+      '<Say text="Never use javascript: URLs" />',
+      { allowCode: false },
+      { Say }
+    )
+    expect(container.textContent).toBe('Never use javascript: URLs')
+  })
+
   // Documented limits: it drops code, it does not sanitize.
   it('leaves URLs to React and to the component that gets them', async () => {
     vi.spyOn(console, 'error').mockImplementation(() => {})
     const url = 'javascript:alert(1)'
     const container = await renderMdx(
-      `[a](${url})\n\n<Link to="${url}">b</Link>`,
+      `[a](${url})\n\n<Link to="data:text/html,x">b</Link>`,
       { allowCode: false },
       { Link: ({ to }: { to: string }) => createElement('output', null, to) }
     )
     expect(container.querySelector('a')?.getAttribute('href')).toContain('React has blocked')
-    expect(container.querySelector('output')?.textContent).toBe(url)
+    expect(container.querySelector('output')?.textContent).toBe('data:text/html,x')
     vi.restoreAllMocks()
   })
 })

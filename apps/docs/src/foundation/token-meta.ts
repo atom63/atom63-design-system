@@ -221,9 +221,16 @@ export const Z_LAYER_SCALE = [
   },
   {
     group: 'In-context',
+    token: 'window-chrome',
+    os: true,
+    value: 50,
+    role: "A window's title bar, and a dialog over its content",
+  },
+  {
+    group: 'In-context',
     token: 'header',
     value: 50,
-    role: 'Sticky section header, window-scoped dialog',
+    role: 'Sticky section header',
   },
   { group: 'In-context', token: 'drawer', value: 90, role: 'Slide-out drawer over window content' },
   {

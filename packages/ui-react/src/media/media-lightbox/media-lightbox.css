@@ -218,8 +218,12 @@
   scale: -1 1;
 }
 
-/* A `render` page keeps clear of the chrome's measured insets. */
+/*
+ * A `render` page keeps clear of the chrome's measured insets. The slide fills the
+ * stage, so the insets come off its size, also in an app with no CSS reset.
+ */
 .a63-MediaLightbox-render-slide {
+  box-sizing: border-box;
   padding-block: var(--a63-media-lightbox-inset-top, 0px)
     var(--a63-media-lightbox-inset-bottom, 0px);
 }
@@ -232,6 +236,7 @@
 .a63-MediaLightbox-clear-slide {
   --media-lightbox-video-h: 100cqh;
 
+  box-sizing: border-box;
   padding-block: var(--a63-media-lightbox-inset-top, 0px)
     var(--a63-media-lightbox-inset-bottom, 0px);
 }

@@ -68,12 +68,12 @@ export function StoredDoc({ source }: { source: string }) {
 
 An MDX file is a program: its imports, exports and expressions run when it renders. For a file a person or an agent sent you, use `format: 'md'`, or `allowCode: false` when it should still use your blocks.
 
-`allowCode: false` drops `import` and `export`, `{expressions}` in blocks and in text, attributes whose value is an expression, `{...spreads}`, `<script>`, `srcdoc`, and the `on…` attributes of HTML elements. A component keeps the props written as plain strings, so `<Callout type="warning">` still works and `<Steps items={[…]}>` arrives without its items.
+`allowCode: false` drops `import` and `export`, `{expressions}` in blocks and in text, attributes whose value is an expression, `{...spreads}`, `<script>`, `srcdoc`, attributes that hold a `javascript:` URL, and the `on…` attributes of HTML elements. A component keeps the other props written as plain strings, so `<Callout type="warning">` still works and `<Steps items={[…]}>` arrives without its items.
 
 It does not sanitize the rest:
 
 - The file picks which HTML elements render. An `<iframe>`, `<img>`, `<link>`, `<style>` or `<form>` in it still loads, restyles the page or posts to where it points.
-- URLs are not checked. React blocks `javascript:` in the `href` and `src` of HTML elements, but a component gets the string as written, and SVG animation can set a link's URL later.
+- Other URLs are not checked. A Markdown link keeps its URL too: React blocks a `javascript:` one on an `<a>`, but a component you map `a` to gets the string as written.
 - A component acts on its strings. Leave out of `components` anything that turns a prop into HTML, a request or an action.
 
 For content from strangers, use `format: 'md'`, or add a sanitizing rehype plugin. In every mode the compiler builds a function from a string, so the page's Content Security Policy has to allow `unsafe-eval`.

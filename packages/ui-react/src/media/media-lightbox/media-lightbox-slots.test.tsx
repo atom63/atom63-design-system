@@ -235,6 +235,31 @@ describe('MediaLightbox actions and toolbar slots', () => {
     height.mockRestore()
   })
 
+  it('measures again when the item on screen is removed and the next takes its index', () => {
+    let dockHeight = 120
+    const height = vi
+      .spyOn(HTMLElement.prototype, 'offsetHeight', 'get')
+      .mockImplementation(function offsetHeight(this: HTMLElement) {
+        return this.dataset.slot === 'media-lightbox-dock' ? dockHeight : 0
+      })
+    const props: MediaLightboxProps = {
+      actions: () => <button type="button">Reject</button>,
+      index: 1,
+      items,
+      onIndexChange: vi.fn(),
+      onOpenChange: vi.fn(),
+      open: true,
+    }
+    const view = render(<MediaLightbox {...props} />)
+    dockHeight = 240
+    view.rerender(<MediaLightbox {...props} index={0} />)
+    view.rerender(<MediaLightbox {...props} index={0} items={items.slice(1)} />)
+
+    const slide = document.querySelector<HTMLElement>('[data-slot="media-lightbox-slide"]')
+    expect(slide?.style.getPropertyValue('--a63-media-lightbox-inset-bottom')).toBe('240px')
+    height.mockRestore()
+  })
+
   it('keeps slot buttons inside the focus trap', () => {
     renderLightbox()
     const dialog = screen.getByRole('dialog')

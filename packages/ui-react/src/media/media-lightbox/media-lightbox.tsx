@@ -436,7 +436,7 @@ const INSET_BOTTOM = '--a63-media-lightbox-inset-bottom'
  * child's layout effect runs before the dialog's ref is attached, and the
  * marker's own ref is the way up to it.
  */
-function ChromeInsets(): ReactElement {
+function ChromeInsets({ itemId }: { itemId: string | undefined }): ReactElement {
   const markerRef = useRef<HTMLSpanElement>(null)
   const { index } = useLightboxState()
 
@@ -482,7 +482,8 @@ function ChromeInsets(): ReactElement {
     return () => {
       observer.disconnect()
     }
-  }, [index])
+    // Removing the item on screen shows another slide at the same index.
+  }, [index, itemId])
 
   return <span hidden ref={markerRef} />
 }
@@ -595,7 +596,7 @@ export function MediaLightbox({
             onKeyDownCapture={chrome.reveal}
             onPointerMove={revealFor(chrome)}
           >
-            <ChromeInsets />
+            <ChromeInsets itemId={activeItem?.id} />
             <Lightbox.Status />
             <ChromeTapToggle
               chrome={chrome}

@@ -32,12 +32,13 @@ export interface MdxCompileOptions {
   gfm?: boolean
   /**
    * `false` renders a file without running code written in it: `import` and `export`, `{expressions}`,
-   * expressions and spreads in JSX attributes, `<script>`, `srcdoc`, and the `on…` attributes of HTML
-   * elements are dropped, and components keep the props written as plain strings.
+   * expressions and spreads in JSX attributes, `<script>`, `srcdoc`, `javascript:` URLs in JSX
+   * attributes, and the `on…` attributes of HTML elements are dropped. Components keep the other props
+   * written as plain strings.
    *
    * It is not an HTML sanitizer. The file still picks which of your components and HTML elements
-   * render and with what strings, so it can load an iframe, an image or a stylesheet, or pass a
-   * `javascript:` URL. React blocks those in `href` and `src` on elements, not in your components.
+   * render and with what strings, so it can load an iframe, an image or a stylesheet. A Markdown link
+   * keeps its URL: React blocks a `javascript:` one on an `<a>`, not in a component you map `a` to.
    * @default true
    */
   allowCode?: boolean

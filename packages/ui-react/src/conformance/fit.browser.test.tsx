@@ -23,6 +23,7 @@ import { Field, FieldLabel } from '../components/field'
 import { Input } from '../components/input'
 import { MediaTile } from '../components/media-tile'
 import { PageTitle } from '../components/page-title'
+import { MediaLightbox } from '../media/media-lightbox'
 import {
   Sidebar,
   SidebarContent,
@@ -233,6 +234,26 @@ it('a muted MediaTile fades its picture as far as --a63-media-muted-opacity', ()
   expect(opacity('i')).toBe('0.56')
   expect(opacity('.a63-MediaTile-media > svg')).toBe(opacity('i'))
   expect(opacity('.a63-MediaTile-caption')).toBe('1')
+})
+
+it('a lightbox with actions keeps its slide on screen in an app with no CSS reset', () => {
+  render(
+    <UIProvider>
+      <MediaLightbox
+        actions={() => <button type="button">Pick</button>}
+        index={0}
+        items={[{ alt: 'Dusk', id: 'dusk', src: 'data:image/svg+xml,<svg/>', title: 'Dusk' }]}
+        onIndexChange={() => {}}
+        onOpenChange={() => {}}
+        open
+      />
+    </UIProvider>
+  )
+  const slide = document.querySelector<HTMLElement>('[data-slot="media-lightbox-slide"]')
+  if (!slide?.parentElement) throw new Error('no slide')
+  // The padding that clears the dock is really there, and comes off the slide's size.
+  expect(Number.parseFloat(getComputedStyle(slide).paddingBottom)).toBeGreaterThan(0)
+  expect(slide.offsetHeight).toBe(slide.parentElement.offsetHeight)
 })
 
 describe('a sticky row under PageTitle', () => {
