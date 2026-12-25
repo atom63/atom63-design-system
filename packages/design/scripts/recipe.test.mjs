@@ -132,3 +132,12 @@ test('a value one rule names alone is drawn on the default primary value too', (
   for (const id of ['segments/neutral/done/rest', 'labelled/neutral/done/rest'])
     assert.ok(ids.includes(id), id)
 })
+
+test('a recipe draws its cells at the steps it lists, where only its tokens change', () => {
+  const table = cellTable('page-layout')
+  const below = cell => table.cells[cell].section['property:padding-block-end']
+  assert.equal(below('8/all/generous/flush/on/rest'), '80px')
+  assert.equal(below('8/all/generous/flush/on/rest@sm'), '112px')
+  assert.equal(below('8/all/generous/flush/on/rest@md'), '128px')
+  assert.equal(below('8/all/loose/flush/on/rest@md'), '80px')
+})

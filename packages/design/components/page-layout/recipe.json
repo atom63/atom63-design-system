@@ -17,6 +17,7 @@
     "top": "tops",
     "sectionGap": "sectionGaps"
   },
+  "viewports": ["sm", "md"],
   "rules": [
     {
       "description": "Page: eight space units above (the bottom and side safe-area insets are structure, in page-layout.native.css).",

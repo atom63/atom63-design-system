@@ -24,6 +24,11 @@
       "--a63-spacing-region-generous": "112px",
       "--a63-spacing-region-spacious": "128px"
     },
+    "md": {
+      "--a63-spacing-region-generous": "128px",
+      "--a63-spacing-region-loose": "80px",
+      "--a63-spacing-region-spacious": "160px"
+    },
     "lg": {
       "--a63-spacing-region-generous": "128px",
       "--a63-spacing-region-loose": "80px",
@@ -242,6 +247,90 @@
       }
     },
     "8/all/default/flush/off/rest@sm": {
+      "reader-content": {
+        "property:padding-inline": "24px"
+      }
+    },
+    "8/all/default/flush/on/rest@md": {
+      "reader-content": {
+        "property:padding-inline": "24px"
+      }
+    },
+    "0/all/default/flush/on/rest@md": {
+      "reader-content": {
+        "property:padding-inline": "24px"
+      }
+    },
+    "2/all/default/flush/on/rest@md": {
+      "reader-content": {
+        "property:padding-inline": "24px"
+      }
+    },
+    "4/all/default/flush/on/rest@md": {
+      "reader-content": {
+        "property:padding-inline": "24px"
+      }
+    },
+    "6/all/default/flush/on/rest@md": {
+      "reader-content": {
+        "property:padding-inline": "24px"
+      }
+    },
+    "10/all/default/flush/on/rest@md": {
+      "reader-content": {
+        "property:padding-inline": "24px"
+      }
+    },
+    "12/all/default/flush/on/rest@md": {
+      "reader-content": {
+        "property:padding-inline": "24px"
+      }
+    },
+    "8/x/default/flush/on/rest@md": {
+      "reader-content": {
+        "property:padding-inline": "24px"
+      }
+    },
+    "8/none/default/flush/on/rest@md": {
+      "reader-content": {
+        "property:padding-inline": "24px"
+      }
+    },
+    "8/all/tight/flush/on/rest@md": {
+      "reader-content": {
+        "property:padding-inline": "24px"
+      }
+    },
+    "8/all/loose/flush/on/rest@md": {
+      "section": {
+        "property:padding-block-end": "80px"
+      },
+      "reader-content": {
+        "property:padding-inline": "24px"
+      }
+    },
+    "8/all/generous/flush/on/rest@md": {
+      "section": {
+        "property:padding-block-end": "128px"
+      },
+      "reader-content": {
+        "property:padding-inline": "24px"
+      }
+    },
+    "8/all/spacious/flush/on/rest@md": {
+      "section": {
+        "property:padding-block-end": "160px"
+      },
+      "reader-content": {
+        "property:padding-inline": "24px"
+      }
+    },
+    "8/all/default/spaced/on/rest@md": {
+      "reader-content": {
+        "property:padding-inline": "24px"
+      }
+    },
+    "8/all/default/flush/off/rest@md": {
       "reader-content": {
         "property:padding-inline": "24px"
       }

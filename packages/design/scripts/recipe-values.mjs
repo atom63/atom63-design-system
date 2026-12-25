@@ -110,9 +110,12 @@ export function cellsOf(name) {
         for (const state of states) add({ [primary]: p, [axis]: value }, [state])
       }
     }
-  // Every cell again at each viewport step a rule names, the steps up to it holding:
-  // `primary/…/state@md`.
-  const wide = new Set(recipe.rules.map(rule => rule.when.viewport).filter(Boolean))
+  // Every cell again at each viewport step a rule names or the recipe lists (a step only its
+  // tokens change at), the steps up to it holding: `primary/…/state@md`.
+  const wide = new Set([
+    ...recipe.rules.map(rule => rule.when.viewport).filter(Boolean),
+    ...(recipe.viewports ?? []),
+  ])
   const steps = viewportSteps.map(step => step.id)
   for (const step of steps.filter(id => wide.has(id))) {
     const viewports = steps.slice(0, steps.indexOf(step) + 1)

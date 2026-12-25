@@ -162,6 +162,9 @@ export function recipeProblems(recipe, file) {
       problems.push(`${file}: the default of axis "${axis}" is not one of its values`)
   }
   if (problems.length) return problems
+  for (const step of recipe.viewports ?? [])
+    if (!viewportSteps.some(({ id }) => id === step))
+      problems.push(`${file}: viewport "${step}" is not a step of policies/viewports.json`)
   recipe.rules.forEach((rule, index) => {
     const at = `${file} rule ${index}`
     for (const axis of axesOf(rule)) {
