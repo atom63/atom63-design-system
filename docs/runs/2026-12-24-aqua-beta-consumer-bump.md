@@ -56,7 +56,8 @@ Version Packages #992, merged on YZ's answer 「合并 #992 并发布」 (the te
 `ui-react` beta.64, `ui-foundation` beta.43, `design` beta.11, `mdx` beta.52, `inform` beta.21, `cli` beta.39, `create`
 beta.31 and `eslint-plugin` beta.24. It carries the Retro and Terminal redraw (#999, #1000, #1001), the Retro edge fixes
 (#993, #995, #996) and the theme review fixes (#997, #998, #1003, #1005). The apps took it in atom63-vite#691,
-atom63-tools#180, atom63-creative#446 and harness#140.
+atom63/tools#3, atom63-creative#446 and harness#140. The tools code moved to the public repository `atom63/tools` that day,
+so atom63-tools#180 was closed unmerged; `atom63-tools` takes no new changes.
 
 - **Radius default `default` to `theme`**, with a migration for stored settings: atom63.io store version 5, OS63 version 7
   (which also moves the `none` that Retro and Terminal used to force), and the DS controller's own migration in tools.
