@@ -3223,6 +3223,8 @@ export interface SidebarNavSubListProps {
 
 // @public (undocumented)
 export type SidebarProps = React$1.ComponentProps<'div'> & {
+    role?: React$1.AriaRole;
+    'aria-label'?: string;
     side?: SidebarSide;
     variant?: SidebarVariant;
     collapsible?: SidebarCollapsible;
@@ -3674,6 +3676,7 @@ export interface UILabels {
     searchCommands: string;
     showOptions: string;
     showSuggestions: string;
+    sidebar: string;
     slideOf: (index: number, count: number) => string;
     slides: string;
     stepDone: string;
