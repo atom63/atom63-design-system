@@ -472,7 +472,7 @@
 /* ── Menu action ─────────────────────────────────────────────────────────── */
 .a63-Sidebar-menu-action {
   position: absolute;
-  top: 50%;
+  top: calc(var(--sidebar-menu-action-row, 100%) / 2);
   inset-inline-end: 0;
   display: flex;
   aspect-ratio: 1 / 1;
@@ -483,6 +483,25 @@
   outline: none;
   translate: 0 -50%;
   transition: transform var(--a63-motion-duration-fast) var(--a63-motion-ease-standard);
+}
+/* A row's action is centred on the row, not on the item, which grows by its open sub-list. */
+.a63-Sidebar-menu-button[data-size='sm'] ~ .a63-Sidebar-menu-action {
+  --sidebar-menu-action-row: max(
+    calc(var(--a63-control-height-sm) * var(--a63-density-scale, 1)),
+    var(--a63-row-min-size, var(--a63-control-min-size))
+  );
+}
+.a63-Sidebar-menu-button[data-size='md'] ~ .a63-Sidebar-menu-action {
+  --sidebar-menu-action-row: max(
+    calc(var(--a63-control-height-md) * var(--a63-density-scale, 1)),
+    var(--a63-row-min-size, var(--a63-control-min-size))
+  );
+}
+.a63-Sidebar-menu-button[data-size='lg'] ~ .a63-Sidebar-menu-action {
+  --sidebar-menu-action-row: max(
+    calc(var(--a63-control-height-lg) * var(--a63-density-scale, 1)),
+    var(--a63-row-min-size, var(--a63-control-min-size-lg, var(--a63-control-min-size)))
+  );
 }
 .a63-Sidebar-menu-action > svg {
   width: 1rem;

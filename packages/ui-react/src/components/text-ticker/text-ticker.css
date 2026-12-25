@@ -185,16 +185,29 @@
   opacity: 1;
 }
 
-/* Under reduced motion an autoplaying line keeps its truncated copy. */
+/* Under reduced motion the line never scrolls, so its text area keeps both edges. */
 @media (prefers-reduced-motion: reduce) {
-  .a63-TextTicker-content:is(.a63-TextTicker--marquee[data-overflowing][data-autoplay] *) {
+  .a63-TextTicker-viewport:is(
+    .a63-TextTicker--marquee[data-overflowing]:is([data-autoplay], :hover, :focus-within) *
+  ) {
+    mask-image: none;
+  }
+}
+
+/* Under reduced motion the line keeps its truncated copy. */
+@media (prefers-reduced-motion: reduce) {
+  .a63-TextTicker-content:is(
+    .a63-TextTicker--marquee[data-overflowing]:is([data-autoplay], :hover, :focus-within) *
+  ) {
     opacity: 1;
   }
 }
 
-/* Under reduced motion an autoplaying line keeps the scrolling copy hidden. */
+/* Under reduced motion the line keeps the scrolling copy hidden. */
 @media (prefers-reduced-motion: reduce) {
-  .a63-TextTicker-marqueeLayer:is(.a63-TextTicker--marquee[data-overflowing][data-autoplay] *) {
+  .a63-TextTicker-marqueeLayer:is(
+    .a63-TextTicker--marquee[data-overflowing]:is([data-autoplay], :hover, :focus-within) *
+  ) {
     opacity: 0;
   }
 }

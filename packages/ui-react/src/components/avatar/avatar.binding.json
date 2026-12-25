@@ -17,7 +17,7 @@
     "group": { "at": ".a63-Avatar-group" },
     "group-face": { "in": "group", "selector": " > [data-slot='avatar']" },
     "group-count": { "in": "group", "selector": " .a63-Avatar-group-count" },
-    "group-count-glyph": { "in": "group-count", "selector": " > svg" }
+    "group-count-glyph": { "in": "group-count", "selector": " svg" }
   },
   "axes": {
     "size": "data-size",

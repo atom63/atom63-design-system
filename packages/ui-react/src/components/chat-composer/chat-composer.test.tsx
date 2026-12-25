@@ -99,6 +99,27 @@ describe('ChatComposer layout', () => {
     expect(form).not.toHaveAttribute('data-multiline')
   })
 
+  it('starts as a block when its first value wraps, and goes back to one row when it is cleared', () => {
+    // A field of 20px lines that holds 20 characters a line.
+    const height = vi
+      .spyOn(HTMLElement.prototype, 'scrollHeight', 'get')
+      .mockImplementation(function (this: HTMLElement) {
+        return this instanceof HTMLTextAreaElement ? Math.ceil(this.value.length / 20) * 20 : 0
+      })
+    const long = 'A first value that is longer than one line'
+    const textareaProps = { style: { lineHeight: '20px' } }
+    const { container, rerender } = render(
+      <ChatComposer textareaProps={textareaProps} value={long} />
+    )
+    const form = container.querySelector('[data-slot="chat-composer"]')
+    expect(form).toHaveAttribute('data-multiline')
+    rerender(<ChatComposer textareaProps={textareaProps} value="" />)
+    expect(form).not.toHaveAttribute('data-multiline')
+    rerender(<ChatComposer textareaProps={textareaProps} value={long} />)
+    expect(form).toHaveAttribute('data-multiline')
+    height.mockRestore()
+  })
+
   it('keeps the stacked layout without a multiline flag', () => {
     const { container } = render(<ChatComposer defaultValue={'One\nTwo'} layout="stacked" />)
     const form = container.querySelector('[data-slot="chat-composer"]')

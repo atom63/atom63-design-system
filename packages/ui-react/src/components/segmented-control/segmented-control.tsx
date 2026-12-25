@@ -90,19 +90,29 @@ export function SegmentedControl({
     if (!track) return
     const segments = () =>
       track.querySelectorAll<HTMLElement>('[data-slot="segmented-control-item"]')
+    /* Rects are measured on screen, the plate and the scroll in layout pixels. They differ under
+       CSS zoom or a scale (a dialog that grows as it opens). offsetWidth is rounded, so a
+       difference under a pixel is not a scale. */
+    const rects = (segment: HTMLElement) => {
+      const trackRect = track.getBoundingClientRect()
+      const scale =
+        Math.abs(trackRect.width - track.offsetWidth) < 1 ? 1 : trackRect.width / track.offsetWidth
+      return { rect: segment.getBoundingClientRect(), scale, trackRect }
+    }
     const measure = () => {
       const segment = segments()[selectedIndex]
       if (!segment) {
         setIndicator(null)
         return
       }
-      const trackRect = track.getBoundingClientRect()
-      const rect = segment.getBoundingClientRect()
-      const left = rect.left - trackRect.left + track.scrollLeft - track.clientLeft
+      const { rect, scale, trackRect } = rects(segment)
+      const left = (rect.left - trackRect.left) / scale + track.scrollLeft - track.clientLeft
+      const width = rect.width / scale
+      const height = rect.height / scale
       setIndicator(current =>
-        current?.left === left && current.width === rect.width && current.height === rect.height
+        current?.left === left && current.width === width && current.height === height
           ? current
-          : { height: rect.height, left, width: rect.width }
+          : { height, left, width }
       )
     }
     /* When the track scrolls, keep the selected segment fully in view: on
@@ -114,13 +124,15 @@ export function SegmentedControl({
     const reveal = () => {
       const segment = segments()[selectedIndex]
       if (!segment || track.scrollWidth <= track.clientWidth) return
-      const trackRect = track.getBoundingClientRect()
-      const rect = segment.getBoundingClientRect()
-      const start = trackRect.left + track.clientLeft
-      const end = start + track.clientWidth
+      const { rect, scale, trackRect } = rects(segment)
+      const start = trackRect.left + track.clientLeft * scale
+      const end = start + track.clientWidth * scale
       if (rect.left >= start - 0.5 && rect.right <= end + 0.5) return
       const rtl = getComputedStyle(track).direction === 'rtl'
-      track.scrollBy({ behavior: 'instant', left: rtl ? rect.right - end : rect.left - start })
+      track.scrollBy({
+        behavior: 'instant',
+        left: (rtl ? rect.right - end : rect.left - start) / scale,
+      })
     }
     /* The track scrolls only while its segments overflow it; otherwise its
        overflow stays visible so each segment's touch hit area can reach past it.

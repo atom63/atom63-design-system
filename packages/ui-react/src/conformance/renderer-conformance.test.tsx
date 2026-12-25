@@ -926,7 +926,7 @@ describe('React renderer conformance', () => {
       </DestinationLink>
     )
     const externalLink = screen.getByRole('link', {
-      name: 'View source (opens in new tab)',
+      name: /^View source\s*\(opens in new tab\)$/,
     })
     expect(externalLink).toHaveAttribute('target', '_blank')
     expect(externalLink).toHaveAttribute('rel', 'noopener noreferrer')

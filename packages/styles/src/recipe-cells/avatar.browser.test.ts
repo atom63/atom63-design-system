@@ -45,7 +45,11 @@ async function draw(id: string): Promise<Drawn> {
   const countGroup = element('div', 'a63-Avatar-group')
   const count = element('div', 'a63-Avatar-group-count')
   const countGlyph = glyph() as unknown as HTMLElement
-  count.append(countGlyph)
+  // As AvatarGroupCount draws a count with a `label`: the visible content in a hidden wrapper.
+  const visible = element('span', '')
+  visible.ariaHidden = 'true'
+  visible.append(countGlyph)
+  count.append(visible)
   // The probes read the slots, which belong to the frame.
   const probes = { root: document.createElement('i') }
   root.append(probes.root)

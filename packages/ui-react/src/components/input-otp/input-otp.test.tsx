@@ -192,4 +192,24 @@ describe('InputOTP', () => {
     vi.runOnlyPendingTimers()
     expect(vi.getTimerCount()).toBe(0)
   })
+
+  it('starts from defaultValue, takes typing and reports no React error', () => {
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const onChange = vi.fn()
+    const { container } = render(
+      <InputOTP aria-label="Code" defaultValue="12" maxLength={4} onChange={onChange}>
+        <InputOTPGroup>
+          <InputOTPSlot index={0} />
+        </InputOTPGroup>
+      </InputOTP>
+    )
+    const input = container.querySelector('input')
+    if (!input) throw new Error('No input')
+    expect(input).toHaveValue('12')
+    fireEvent.change(input, { target: { value: '123' } })
+    expect(input).toHaveValue('123')
+    expect(onChange).toHaveBeenCalledWith('123')
+    expect(error).not.toHaveBeenCalled()
+    error.mockRestore()
+  })
 })

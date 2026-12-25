@@ -24,6 +24,18 @@ export type PageTitleProps = Omit<React.ComponentProps<'div'>, 'title'> & {
   trailing?: React.ReactNode
 }
 
+/* The scroller the bar sticks in, or null for the page itself, whose scrolling is the viewport's. */
+function scrollerOf(element: Element): Element | null {
+  for (
+    let node = element.parentElement;
+    node && node !== document.body;
+    node = node.parentElement
+  ) {
+    if (/auto|scroll|hidden/.test(getComputedStyle(node).overflowY)) return node
+  }
+  return null
+}
+
 /*
  * The title of a phone screen. The root is `display: contents`, so the bar
  * sticks to the top of the scrolling area for the whole page, not only while
@@ -63,9 +75,11 @@ export function PageTitle({
         const entry = entries.at(-1)
         if (!entry) return
         // Collapsed only when the heading left over the top, not below the fold.
-        setCollapsed(!entry.isIntersecting && entry.boundingClientRect.top < barHeight)
+        // The root's bounds start under the bar; they are null in a cross-origin frame.
+        const edge = entry.rootBounds?.top ?? barHeight
+        setCollapsed(!entry.isIntersecting && entry.boundingClientRect.top < edge)
       },
-      { rootMargin: `-${barHeight}px 0px 0px 0px` }
+      { root: scrollerOf(heading), rootMargin: `-${barHeight}px 0px 0px 0px` }
     )
     observer.observe(heading)
     return () => observer.disconnect()

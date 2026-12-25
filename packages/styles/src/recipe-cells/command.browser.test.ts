@@ -89,6 +89,16 @@ describe('Command golden cells match Chromium', () => {
   beforeAll(() => page.viewport(1024, 768))
   checkCells(table, binding.slotPrefix, draw, { atLeast: 20 })
 
+  it("draws a row's icon at 16px", async () => {
+    await draw('highlighted')
+    const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+    icon.setAttribute('width', '24')
+    icon.setAttribute('height', '24')
+    host.querySelector('.a63-Command-item')?.prepend(icon)
+    const { height, width } = getComputedStyle(icon)
+    expect([width, height]).toEqual(['16px', '16px'])
+  })
+
   // The recipe once scoped the shortcut to a row, and the footer's lost its type (#984).
   it('draws a shortcut in the footer as in a row', async () => {
     const { elements } = await draw('rest')

@@ -407,7 +407,7 @@
 }
 
 /* The group count’s icon is four units. */
-.a63-Avatar-group .a63-Avatar-group-count > svg {
+.a63-Avatar-group .a63-Avatar-group-count svg {
   width: var(--a63-space-4);
   height: var(--a63-space-4);
 }
@@ -418,7 +418,7 @@
   width: calc(var(--a63-space-unit) * 6);
   height: calc(var(--a63-space-unit) * 6);
 }
-.a63-Avatar-group:has([data-size='sm']) .a63-Avatar-group-count > svg {
+.a63-Avatar-group:has([data-size='sm']) .a63-Avatar-group-count svg {
   width: var(--a63-space-3);
   height: var(--a63-space-3);
 }
@@ -426,7 +426,7 @@
   width: calc(var(--a63-space-unit) * 10);
   height: calc(var(--a63-space-unit) * 10);
 }
-.a63-Avatar-group:has([data-size='lg']) .a63-Avatar-group-count > svg {
+.a63-Avatar-group:has([data-size='lg']) .a63-Avatar-group-count svg {
   width: var(--a63-space-5);
   height: var(--a63-space-5);
 }

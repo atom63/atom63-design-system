@@ -139,9 +139,6 @@
 }
 
 /* Trigger-only row: the section has no page, so the whole row is one control. */
-.a63-SidebarNavTree-row-trigger {
-  gap: var(--a63-space-0_5);
-}
 .a63-SidebarNavTree-row-trigger .a63-SidebarNavTree-chevron {
   flex-shrink: 0;
   color: color-mix(in oklab, var(--sidebar-fg) var(--a63-mix-ink-soft), transparent);

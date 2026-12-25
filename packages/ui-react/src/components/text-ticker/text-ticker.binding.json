@@ -1,5 +1,5 @@
 {
-  "$comment": "How the web renderer draws TextTicker's recipe (packages/design/components/text-ticker/recipe.json): the marquee variant as the root, and its text area, truncated copy and scrolling layer as parts of their own, so a part's resting rule weighs one class as it did before the recipe and only a rule that tests the line's state is scoped to it. The line scrolls only while it overflows, so hover, focus-within and autoplay are each that state on a line that overflows; reduced motion is the media query on a line that autoplays. `pnpm generate:design` reads it to write text-ticker.css.",
+  "$comment": "How the web renderer draws TextTicker's recipe (packages/design/components/text-ticker/recipe.json): the marquee variant as the root, and its text area, truncated copy and scrolling layer as parts of their own, so a part's resting rule weighs one class as it did before the recipe and only a rule that tests the line's state is scoped to it. The line scrolls only while it overflows, so hover, focus-within and autoplay are each that state on a line that overflows; reduced motion is the media query on a line that would scroll. `pnpm generate:design` reads it to write text-ticker.css.",
   "recipe": "packages/design/components/text-ticker/recipe.json",
   "native": "text-ticker.native.css",
   "output": "text-ticker.css",
@@ -18,13 +18,24 @@
     "autoplay": ["[data-overflowing][data-autoplay]"],
     "reduced-motion": [
       {
+        "part": "viewport",
+        "selectors": [
+          ":is(.a63-TextTicker--marquee[data-overflowing]:is([data-autoplay], :hover, :focus-within) *)"
+        ],
+        "media": "(prefers-reduced-motion: reduce)"
+      },
+      {
         "part": "content",
-        "selectors": [":is(.a63-TextTicker--marquee[data-overflowing][data-autoplay] *)"],
+        "selectors": [
+          ":is(.a63-TextTicker--marquee[data-overflowing]:is([data-autoplay], :hover, :focus-within) *)"
+        ],
         "media": "(prefers-reduced-motion: reduce)"
       },
       {
         "part": "marquee",
-        "selectors": [":is(.a63-TextTicker--marquee[data-overflowing][data-autoplay] *)"],
+        "selectors": [
+          ":is(.a63-TextTicker--marquee[data-overflowing]:is([data-autoplay], :hover, :focus-within) *)"
+        ],
         "media": "(prefers-reduced-motion: reduce)"
       }
     ]

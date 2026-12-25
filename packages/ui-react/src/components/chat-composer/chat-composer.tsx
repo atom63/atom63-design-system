@@ -9,6 +9,7 @@ import { ArrowUp, AudioLines, Square } from 'lucide-react'
 import * as React from 'react'
 
 import { cn } from '../../lib/cn'
+import { mergeRefs } from '../../lib/merge-refs'
 import { Button } from '../button'
 import {
   InputGroup,
@@ -168,6 +169,15 @@ export function ChatComposer({
     layout === 'inline' &&
     (value.includes('\n') || (wrappedAt !== null && value.length >= wrappedAt))
 
+  // Measured after every change of the text, whoever makes it: typing, a starting value, a recalled
+  // message or the host. Once the field is a block, its width says nothing about the row.
+  const fieldRef = React.useRef<HTMLTextAreaElement>(null)
+  React.useLayoutEffect(() => {
+    if (layout !== 'inline' || multiline) return
+    const field = fieldRef.current
+    setWrappedAt(field && wraps(field) ? value.length : null)
+  }, [layout, multiline, value])
+
   const setValue = (next: string) => {
     if (!controlled) setOwnValue(next)
     onValueChange?.(next)
@@ -179,7 +189,8 @@ export function ChatComposer({
     if (!controlled) setOwnValue('')
   }
 
-  const { onKeyDown, ...fieldProps } = textareaProps ?? {}
+  const { onKeyDown, ref: hostRef, ...fieldProps } = textareaProps ?? {}
+  const mergedFieldRef = React.useMemo(() => mergeRefs(fieldRef, hostRef), [hostRef])
 
   return (
     <form
@@ -204,16 +215,8 @@ export function ChatComposer({
           {...fieldProps}
           disabled={disabled}
           enterKeyHint={submitOnEnter ? 'send' : 'enter'}
-          onChange={event => {
-            const field = event.currentTarget
-            if (layout === 'inline') {
-              if (wrappedAt !== null && field.value.length < wrappedAt) setWrappedAt(null)
-              else if (wrappedAt === null && !multiline && wraps(field)) {
-                setWrappedAt(field.value.length)
-              }
-            }
-            setValue(field.value)
-          }}
+          ref={mergedFieldRef}
+          onChange={event => setValue(event.currentTarget.value)}
           onKeyDown={event => {
             onKeyDown?.(event)
             if (event.defaultPrevented) return

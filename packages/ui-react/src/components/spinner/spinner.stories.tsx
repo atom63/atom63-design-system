@@ -22,11 +22,18 @@ export const Playground: Story = {
 export const Sizes: Story = {
   render: () => (
     <div className="flex items-center gap-4">
-      <Spinner style={{ height: 12, width: 12 }} />
-      <Spinner style={{ height: 20, width: 20 }} />
-      <Spinner style={{ height: 32, width: 32 }} />
+      <Spinner className="size-3" />
+      <Spinner className="size-5" />
+      <Spinner className="size-8" />
     </div>
   ),
+  /* A size utility wins over the built-in 16px. */
+  play: async ({ canvasElement }) => {
+    const widths = [...canvasElement.querySelectorAll('[data-slot="spinner"]')].map(
+      spinner => getComputedStyle(spinner).width
+    )
+    if (widths.join() !== '12px,20px,32px') throw new Error(`Spinners are ${widths.join()} wide`)
+  },
 }
 
 /* Playground in dark mode, so visual regression covers dark for this component,

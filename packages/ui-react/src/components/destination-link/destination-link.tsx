@@ -46,7 +46,9 @@ export function DestinationLink({
   const resolvedChildren =
     external && !ariaLabel ? (
       <>
-        {children} <span className="sr-only">(opens in new tab)</span>
+        {children}
+        {/* The space is inside the hidden text, so the underline ends with the last word. */}
+        <span className="sr-only"> (opens in new tab)</span>
       </>
     ) : (
       children

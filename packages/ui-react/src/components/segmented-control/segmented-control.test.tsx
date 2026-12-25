@@ -170,4 +170,24 @@ describe('SegmentedControl', () => {
     expect(icon).toHaveAttribute('aria-label', ITEMS[0].label)
     expect(icon).toHaveAttribute('title', ITEMS[0].label)
   })
+
+  it('places the plate in layout pixels when the track is drawn smaller than its layout', () => {
+    // A track 200px wide in layout, drawn at half size, with segments of 60px.
+    const rect = vi
+      .spyOn(HTMLElement.prototype, 'getBoundingClientRect')
+      .mockImplementation(function (this: HTMLElement) {
+        if (this.dataset.slot === 'segmented-control-track') return new DOMRect(10, 0, 100, 16)
+        const index = ITEMS.findIndex(item => this.textContent === item.label)
+        return new DOMRect(10 + index * 30, 0, 30, 14)
+      })
+    const width = vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(200)
+    const { container } = render(<SegmentedControl defaultValue="tree" items={ITEMS} />)
+    const plate = container.querySelector('[data-slot="segmented-control-indicator"]')
+    const style = plate?.getAttribute('style') ?? ''
+    expect(style).toContain('120px')
+    expect(style).toContain('60px')
+    expect(style).toContain('28px')
+    rect.mockRestore()
+    width.mockRestore()
+  })
 })
