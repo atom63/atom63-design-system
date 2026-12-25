@@ -178,7 +178,9 @@ jobs:
       # this run is going, so the committed evidence would look stale. The pull
       # request ran this check, and the release records new evidence afterwards.
       - name: Smoke-test registry packages
-        if: ${{ !(github.event_name == 'push' && startsWith(github.event.head_commit.message, 'chore: version packages')) }}
+        if: >-
+          ${{ !(github.event_name == 'push' &&
+          startsWith(github.event.head_commit.message, 'chore: version packages')) }}
         run: pnpm check:ds-registry-smoke
 
       # The Version Packages pull request: check the packages a consumer gets
