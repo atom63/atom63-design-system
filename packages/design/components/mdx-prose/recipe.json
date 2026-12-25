@@ -735,6 +735,51 @@
       }
     },
     {
+      "description": "A task has no marker: its checkbox is the marker.",
+      "part": "task-item",
+      "when": {},
+      "properties": {
+        "list-style-type": {
+          "keyword": "none"
+        }
+      }
+    },
+    {
+      "description": "The checkbox hangs in the list's indent, space-4 wide with space-1 and the text's own space after it, so tasks line up with the items of any other list.",
+      "part": "task-checkbox",
+      "when": {},
+      "properties": {
+        "inline-size": {
+          "var": "--a63-space-4"
+        },
+        "block-size": {
+          "var": "--a63-space-4"
+        },
+        "margin-block": 0,
+        "margin-inline": {
+          "seq": [
+            {
+              "calc": {
+                "op": "*",
+                "args": [
+                  {
+                    "var": "--a63-space-6"
+                  },
+                  -1
+                ]
+              }
+            },
+            {
+              "var": "--a63-space-1"
+            }
+          ]
+        },
+        "vertical-align": {
+          "keyword": "text-bottom"
+        }
+      }
+    },
+    {
       "description": "The rule: a hairline with eight units of space above and below.",
       "part": "rule",
       "when": {},
@@ -1701,7 +1746,7 @@
       }
     },
     {
-      "description": "A body cell: space-3 inline and space-2 block, centred on the row, secondary.",
+      "description": "A body cell: space-3 inline and space-2 block, at the top of the row, secondary. A short value or a token name stays on one line, as in any table.",
       "part": "table-cell",
       "when": {},
       "properties": {
@@ -1712,10 +1757,44 @@
           "var": "--a63-space-2"
         },
         "vertical-align": {
-          "keyword": "middle"
+          "keyword": "top"
         },
         "color": {
           "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "A cell of text wraps, inside a word only where the word is wider than the table. It keeps six characters to a line, so a Chinese or Japanese column, which may break after any character, is not squeezed to one or two.",
+      "part": "table-cell-prose",
+      "when": {},
+      "properties": {
+        "min-inline-size": {
+          "calc": {
+            "op": "+",
+            "args": [
+              {
+                "dim": [6, "em"]
+              },
+              {
+                "calc": {
+                  "op": "*",
+                  "args": [
+                    {
+                      "var": "--a63-space-3"
+                    },
+                    2
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "white-space": {
+          "keyword": "normal"
+        },
+        "overflow-wrap": {
+          "keyword": "break-word"
         }
       }
     },

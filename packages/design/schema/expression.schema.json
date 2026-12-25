@@ -128,7 +128,9 @@
             "local",
             "scroll",
             "no-repeat",
-            "anywhere"
+            "anywhere",
+            "break-word",
+            "text-bottom"
           ]
         }
       }
