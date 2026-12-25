@@ -92,11 +92,9 @@ function Palette() {
 export const Inline: Story = {
   render: () => (
     <div
+      className="material-overlay"
       style={{
-        border: '1px solid var(--a63-border-subtle)',
-        borderRadius: 'var(--radius-2xl)',
-        background: 'var(--a63-surface-overlay)',
-        boxShadow: 'var(--a63-overlay-shadow)',
+        borderRadius: 'var(--a63-overlay-radius, var(--radius-2xl))',
         maxWidth: 480,
         overflow: 'hidden',
       }}
@@ -116,10 +114,9 @@ export const ForcedColors: Story = { render: Inline.render }
 export const InputSlots: Story = {
   render: () => (
     <div
+      className="material-overlay"
       style={{
-        border: '1px solid var(--a63-border-subtle)',
-        borderRadius: 'var(--radius-2xl)',
-        background: 'var(--a63-surface-overlay)',
+        borderRadius: 'var(--a63-overlay-radius, var(--radius-2xl))',
         maxWidth: 360,
         overflow: 'hidden',
       }}
@@ -235,11 +232,9 @@ export const Themes: Story = {
                 {theme} / {mode}
               </span>
               <div
+                className="material-overlay"
                 style={{
-                  background: 'var(--a63-surface-overlay)',
-                  border: '1px solid var(--a63-border-subtle)',
-                  borderRadius: 'var(--radius-2xl)',
-                  boxShadow: 'var(--a63-overlay-shadow)',
+                  borderRadius: 'var(--a63-overlay-radius, var(--radius-2xl))',
                   flex: 1,
                   maxWidth: 420,
                   overflow: 'hidden',
@@ -294,11 +289,9 @@ export const Endpoints: Story = {
               {endpoint.label}
             </span>
             <div
+              className="material-overlay"
               style={{
-                background: 'var(--a63-surface-overlay)',
-                border: '1px solid var(--a63-border-subtle)',
-                borderRadius: 'var(--radius-2xl)',
-                boxShadow: 'var(--a63-overlay-shadow)',
+                borderRadius: 'var(--a63-overlay-radius, var(--radius-2xl))',
                 flex: 1,
                 maxWidth: 420,
                 overflow: 'hidden',

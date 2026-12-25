@@ -45,9 +45,9 @@
   box-shadow: var(--a63-surface-inner-shadow, none), var(--a63-surface-shadow);
 }
 
-/* A muted tray. */
+/* A muted tray. A theme whose panes draw their edge with a shadow sets the pane's fill here (--a63-frame-muted-tray-background), so the tray draws one edge. */
 .a63-Frame[data-frame-tray='muted'] {
-  background-color: var(--a63-surface-muted);
+  background-color: var(--a63-frame-muted-tray-background, var(--a63-surface-muted));
 }
 
 /* A card tray. */
@@ -115,6 +115,16 @@
 /* Border strong: the subtle border at full strength, on the tray. */
 .a63-Frame[data-frame-border='strong'] {
   border-color: var(--a63-border-subtle);
+}
+
+/* Border subtle on a muted tray: the tray already has its edge, so the ring stays clear and the tray draws one edge, not two. */
+.a63-Frame[data-frame-tray='muted'][data-frame-border='subtle'] {
+  border-color: transparent;
+}
+
+/* Border strong on a muted tray: the tray already has its edge, so the ring stays clear and the tray draws one edge, not two. */
+.a63-Frame[data-frame-tray='muted'][data-frame-border='strong'] {
+  border-color: transparent;
 }
 
 /* Border off: the panel has no ring; its fill is its edge. */

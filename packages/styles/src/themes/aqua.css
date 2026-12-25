@@ -428,6 +428,8 @@
     --a63-font-face:
       'Lucida Grande', 'Go', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
       'Segoe UI Emoji';
+    /* A muted tray is a pane with a pane's drop shadow, so it takes the pane's fill: the shadow is its one edge, and the panels inside keep apart by their hairline. */
+    --a63-frame-muted-tray-background: var(--a63-surface-panel);
     /* A panel in a tray is a pane of its own, so it takes the hairline of one. */
     --a63-frame-panel-shadow: inset 0 0 0 1px color-mix(in oklch, black 14%, transparent);
   }
@@ -1009,6 +1011,7 @@
         inset 0 1px 0 color-mix(in oklch, black 30%, transparent),
         inset 0 -1px 0 color-mix(in oklch, white 10%, transparent)
       );
+    --a63-frame-muted-tray-background: var(--a63-surface-panel);
     --a63-frame-panel-shadow: var(
         --a63-if-light,
         inset 0 0 0 1px color-mix(in oklch, black 14%, transparent)

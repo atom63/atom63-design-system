@@ -326,6 +326,7 @@
     "--a63-font-display",
     "--a63-font-face",
     "--a63-frame-border-width",
+    "--a63-frame-muted-tray-background",
     "--a63-frame-panel-shadow",
     "--a63-glass-backdrop",
     "--a63-gradient-brand",
@@ -2872,6 +2873,9 @@
       "tier": "internal"
     },
     "--a63-frame-border-width": {
+      "tier": "internal"
+    },
+    "--a63-frame-muted-tray-background": {
       "tier": "internal"
     },
     "--a63-frame-panel-shadow": {

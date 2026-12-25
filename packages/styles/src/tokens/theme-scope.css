@@ -404,6 +404,7 @@
     --a63-font-display: var(--a63-font-app);
     --a63-font-face: initial;
     --a63-frame-border-width: initial;
+    --a63-frame-muted-tray-background: initial;
     --a63-frame-panel-shadow: initial;
     --a63-gradient-brand-fade: linear-gradient(
       to bottom,

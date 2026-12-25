@@ -6867,6 +6867,13 @@
               }
             },
             "frame": {
+              "muted-tray": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{a63.surface.panel}",
+                  "$description": "A muted tray is a pane with a pane's drop shadow, so it takes the pane's fill: the shadow is its one edge, and the panels inside keep apart by their hairline."
+                }
+              },
               "panel": {
                 "shadow": {
                   "$type": "shadow",

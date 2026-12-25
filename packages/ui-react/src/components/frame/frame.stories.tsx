@@ -66,6 +66,30 @@ export const Variants: Story = {
   ),
 }
 
+/* The ring draws the edge of a tray in the panel or page material; a muted tray's fill is already
+   its edge, so it takes none. */
+export const Borders: Story = {
+  parameters: repeatedLandmarks,
+  render: () => (
+    <div style={{ display: 'grid', gap: 16 }}>
+      {frameBorders.map(border => (
+        <Frame
+          border={border}
+          key={border}
+          panel="muted"
+          style={{ maxWidth: '100%', width: 320 }}
+          tray="card"
+        >
+          <FrameHeader>
+            <FrameTitle>{border}</FrameTitle>
+          </FrameHeader>
+          <FramePanel>Panel</FramePanel>
+        </Frame>
+      ))}
+    </div>
+  ),
+}
+
 /* Chrome follows each theme + mode via the surface tokens. */
 export const Themes: Story = {
   parameters: repeatedLandmarks,
@@ -74,7 +98,7 @@ export const Themes: Story = {
       {themes.map(theme =>
         (['light', 'dark'] as const).map(mode => (
           <UIProvider key={`${theme}-${mode}`} mode={mode} theme={theme}>
-            <Frame border="subtle" style={{ maxWidth: '100%', width: 320 }} variant="muted-card">
+            <Frame style={{ maxWidth: '100%', width: 320 }} variant="muted-card">
               <FrameHeader>
                 <FrameTitle>
                   {theme} / {mode}
@@ -109,7 +133,7 @@ export const Endpoints: Story = {
       ].map(endpoint => (
         <UIProvider key={endpoint.label} {...endpoint.props}>
           <div style={{ background: 'var(--a63-surface-page)', padding: 12 }}>
-            <Frame border="subtle" style={{ maxWidth: '100%', width: 320 }} variant="muted-card">
+            <Frame style={{ maxWidth: '100%', width: 320 }} variant="muted-card">
               <FrameHeader>
                 <FrameTitle>{endpoint.label}</FrameTitle>
                 <FrameDescription>Endpoint-aware surface chrome.</FrameDescription>

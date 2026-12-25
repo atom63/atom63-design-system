@@ -17,7 +17,7 @@ import { groundOf } from '../../lib/ground'
 /*
  * Frame — OS-style window/flyout chrome. Faithful port of prod @atom63/ui frame.tsx.
  *
- *   <Frame variant="muted-card" border="subtle">
+ *   <Frame variant="muted-card">
  *     <FrameHeader>…</FrameHeader>
  *     <FramePanel>…</FramePanel>   ← inherits the panel surface from Frame
  *     <FrameFooter>…</FrameFooter>
@@ -27,7 +27,8 @@ import { groundOf } from '../../lib/ground'
  * override with `tray` / `panel`. The tray is a well: it draws the frame's one
  * edge, and its panels separate from it by fill, never by a ring of their own
  * (composition policy `no-nested-outlines`). `border` (off | subtle | strong)
- * rings the tray only; a panel takes a ring only from its own `border`.
+ * rings a `card` or `background` tray; a muted tray's fill is already its edge and takes
+ * no ring. A panel takes a ring only from its own `border`.
  * Styling keys off data-frame-tray / data-frame-surface / data-frame-border
  * (see frame.css), matching prod's shared data-frame-* hook vocabulary — no cva.
  */
@@ -47,7 +48,8 @@ export interface FrameProps extends React.ComponentProps<'div'> {
   tray?: FrameTray
   /** Default panel surface for nested `FramePanel`s; overrides `variant` panel. */
   panel?: FramePanelSurface
-  /** Ring weight for the tray. Default `off`: the tray's fill is its edge. */
+  /** Ring weight for the tray. Default `off`: the tray's fill is its edge. It rings a
+   * `card` or `background` tray; a `muted` tray keeps its fill as the one edge. */
   border?: FrameBorder
 }
 

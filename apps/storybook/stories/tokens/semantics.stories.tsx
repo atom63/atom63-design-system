@@ -56,8 +56,10 @@ const SIDEBAR_TOKENS: SemanticToken[] = [
 function TokenRow({ token }: { token: SemanticToken }) {
   return (
     <div className="flex items-center gap-3 py-1.5">
+      {/* A colour sample, not a surface: its hairline keeps a white token visible on a white page. */}
       <div
         className="border-border size-8 shrink-0 rounded-md border"
+        data-slot="token-swatch"
         style={{ backgroundColor: `var(${token.variable})` }}
       />
       <div className="flex min-w-0 flex-1 flex-col">

@@ -12,6 +12,10 @@
       "role": "The inset surface that holds the rows, with dividers between them.",
       "presence": "always"
     },
+    "group-edge": {
+      "role": "The inset surface's hairline, drawn over the rows so a filled row does not hide it.",
+      "presence": "always"
+    },
     "group-label": {
       "role": "The group’s heading above the surface.",
       "presence": "optional"

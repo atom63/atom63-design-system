@@ -144,7 +144,9 @@ const checkNoOverflow = (canvasElement: HTMLElement) => {
   if (document.documentElement.scrollWidth > window.innerWidth + 1) {
     throw new Error('The block overflows the page horizontally')
   }
-  for (const item of canvasElement.querySelectorAll<HTMLElement>('ul > li, ul > li dd')) {
+  for (const item of canvasElement.querySelectorAll<HTMLElement>(
+    '[role="listitem"], [role="listitem"] dd'
+  )) {
     if (item.checkVisibility() && item.scrollWidth > item.clientWidth + 1) {
       throw new Error(`"${item.textContent}" overflows its phone row`)
     }
@@ -303,7 +305,9 @@ export const LoadErrorPhone: Story = { ...LoadError, globals: phoneGlobals }
 export const Selected: Story = {
   args: { ...args, selectedRowKey: 'SO-2202' },
   play: async ({ canvasElement }) => {
-    const selected = canvasElement.querySelectorAll('ul > li[data-selected][aria-current="true"]')
+    const selected = canvasElement.querySelectorAll(
+      '[role="listitem"][data-selected][aria-current="true"]'
+    )
     if (selected.length !== 1 || !selected[0]?.textContent?.includes('SO-2202')) {
       throw new Error('Expected the SO-2202 phone row marked selected and current')
     }

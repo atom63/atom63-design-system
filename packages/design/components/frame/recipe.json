@@ -86,13 +86,16 @@
       }
     },
     {
-      "description": "A muted tray.",
+      "description": "A muted tray. A theme whose panes draw their edge with a shadow sets the pane's fill here (--a63-frame-muted-tray-background), so the tray draws one edge.",
       "when": {
         "tray": "muted"
       },
       "properties": {
         "background-color": {
-          "var": "--a63-surface-muted"
+          "var": "--a63-frame-muted-tray-background",
+          "fallback": {
+            "var": "--a63-surface-muted"
+          }
         }
       }
     },
@@ -308,6 +311,30 @@
       "properties": {
         "border-color": {
           "var": "--a63-border-subtle"
+        }
+      }
+    },
+    {
+      "description": "Border subtle on a muted tray: the tray already has its edge, so the ring stays clear and the tray draws one edge, not two.",
+      "when": {
+        "tray": "muted",
+        "state": "border-subtle"
+      },
+      "properties": {
+        "border-color": {
+          "keyword": "transparent"
+        }
+      }
+    },
+    {
+      "description": "Border strong on a muted tray: the tray already has its edge, so the ring stays clear and the tray draws one edge, not two.",
+      "when": {
+        "tray": "muted",
+        "state": "border-strong"
+      },
+      "properties": {
+        "border-color": {
+          "keyword": "transparent"
         }
       }
     },
