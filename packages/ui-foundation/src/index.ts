@@ -994,6 +994,7 @@ export type {
   MarqueeState,
 } from './components/marquee/marquee-contract'
 export {
+  mediaTileCaptions,
   mediaTileContract,
   mediaTileIndicators,
   mediaTileSizes,
@@ -1003,6 +1004,7 @@ export {
   mediaTileVisualArchetypes,
 } from './components/media-tile/media-tile-contract'
 export type {
+  MediaTileCaption,
   MediaTileContract,
   MediaTileIndicator,
   MediaTileSize,

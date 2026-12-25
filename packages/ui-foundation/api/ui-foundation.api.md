@@ -5650,7 +5650,17 @@ export type MediaLightboxVisualArchetype = (typeof mediaLightboxVisualArchetypes
 export const mediaLightboxVisualArchetypes: readonly [];
 
 // @public (undocumented)
+export type MediaTileCaption = (typeof mediaTileCaptions)[number];
+
+// @public (undocumented)
+export const mediaTileCaptions: readonly ["visible", "hidden"];
+
+// @public (undocumented)
 export interface MediaTileContract {
+    // (undocumented)
+    captions: readonly MediaTileCaption[];
+    // (undocumented)
+    defaultCaption: MediaTileCaption;
     // (undocumented)
     defaultIndicator: MediaTileIndicator;
     // (undocumented)
@@ -5674,12 +5684,14 @@ export interface MediaTileContract {
 // @public (undocumented)
 export const mediaTileContract: {
     defaultSize: "md";
+    defaultCaption: "visible";
     defaultIndicator: "none";
     defaultTone: "neutral";
     sizes: readonly ["sm", "md"];
     slots: readonly ["media-tile", "media-tile-button", "media-tile-media", "media-tile-check", "media-tile-corner", "media-tile-caption", "media-tile-label", "media-tile-description", "media-tile-actions"];
     states: readonly ["rest", "hover", "focus-visible", "pressed", "muted", "disabled"];
     visualArchetypes: readonly ["toggle"];
+    captions: readonly ["visible", "hidden"];
     indicators: readonly ["none", "check"];
     tones: readonly ["neutral", "accent"];
 };

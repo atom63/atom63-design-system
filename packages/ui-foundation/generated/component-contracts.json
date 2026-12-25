@@ -3018,6 +3018,7 @@
       "maturity": "preview",
       "axes": [
         { "name": "sizes", "values": ["sm", "md"], "default": "md" },
+        { "name": "captions", "values": ["visible", "hidden"], "default": "visible" },
         { "name": "indicators", "values": ["none", "check"], "default": "none" },
         { "name": "tones", "values": ["neutral", "accent"], "default": "neutral" }
       ],

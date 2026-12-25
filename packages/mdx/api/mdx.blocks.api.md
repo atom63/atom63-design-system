@@ -682,12 +682,12 @@ export type VideoBlockProps = {
 
 // Warnings were encountered during analysis:
 //
-// dist/video-block--V8J_YJ3.d.ts:137:5 - (ae-forgotten-export) The symbol "CalloutType" needs to be exported by the entry point index.d.ts
-// dist/video-block--V8J_YJ3.d.ts:164:5 - (ae-forgotten-export) The symbol "aspectRatioClasses" needs to be exported by the entry point index.d.ts
-// dist/video-block--V8J_YJ3.d.ts:173:5 - (ae-forgotten-export) The symbol "MediaSpacing" needs to be exported by the entry point index.d.ts
-// dist/video-block--V8J_YJ3.d.ts:232:5 - (ae-forgotten-export) The symbol "CodeBlockVariant" needs to be exported by the entry point index.d.ts
-// dist/video-block--V8J_YJ3.d.ts:254:5 - (ae-forgotten-export) The symbol "MdxFrameItemTone" needs to be exported by the entry point index.d.ts
-// dist/video-block--V8J_YJ3.d.ts:573:5 - (ae-forgotten-export) The symbol "fitClasses" needs to be exported by the entry point index.d.ts
+// dist/video-block-C8oaBi1Y.d.ts:137:5 - (ae-forgotten-export) The symbol "CalloutType" needs to be exported by the entry point index.d.ts
+// dist/video-block-C8oaBi1Y.d.ts:164:5 - (ae-forgotten-export) The symbol "aspectRatioClasses" needs to be exported by the entry point index.d.ts
+// dist/video-block-C8oaBi1Y.d.ts:173:5 - (ae-forgotten-export) The symbol "MediaSpacing" needs to be exported by the entry point index.d.ts
+// dist/video-block-C8oaBi1Y.d.ts:232:5 - (ae-forgotten-export) The symbol "CodeBlockVariant" needs to be exported by the entry point index.d.ts
+// dist/video-block-C8oaBi1Y.d.ts:254:5 - (ae-forgotten-export) The symbol "MdxFrameItemTone" needs to be exported by the entry point index.d.ts
+// dist/video-block-C8oaBi1Y.d.ts:573:5 - (ae-forgotten-export) The symbol "fitClasses" needs to be exported by the entry point index.d.ts
 
 // (No @packageDocumentation comment for this package)
 

@@ -5,6 +5,7 @@
 import type { VisualArchetypeId } from '../../visual-archetypes'
 
 export const mediaTileSizes = ['sm', 'md'] as const
+export const mediaTileCaptions = ['visible', 'hidden'] as const
 export const mediaTileIndicators = ['none', 'check'] as const
 export const mediaTileTones = ['neutral', 'accent'] as const
 export const mediaTileSlots = [
@@ -29,6 +30,7 @@ export const mediaTileStates = [
 export const mediaTileVisualArchetypes = ['toggle'] as const satisfies readonly VisualArchetypeId[]
 
 export type MediaTileSize = (typeof mediaTileSizes)[number]
+export type MediaTileCaption = (typeof mediaTileCaptions)[number]
 export type MediaTileIndicator = (typeof mediaTileIndicators)[number]
 export type MediaTileTone = (typeof mediaTileTones)[number]
 export type MediaTileSlot = (typeof mediaTileSlots)[number]
@@ -37,24 +39,28 @@ export type MediaTileVisualArchetype = (typeof mediaTileVisualArchetypes)[number
 
 export interface MediaTileContract {
   defaultSize: MediaTileSize
+  defaultCaption: MediaTileCaption
   defaultIndicator: MediaTileIndicator
   defaultTone: MediaTileTone
   sizes: readonly MediaTileSize[]
   slots: readonly MediaTileSlot[]
   states: readonly MediaTileState[]
   visualArchetypes: readonly MediaTileVisualArchetype[]
+  captions: readonly MediaTileCaption[]
   indicators: readonly MediaTileIndicator[]
   tones: readonly MediaTileTone[]
 }
 
 export const mediaTileContract = {
   defaultSize: 'md',
+  defaultCaption: 'visible',
   defaultIndicator: 'none',
   defaultTone: 'neutral',
   sizes: mediaTileSizes,
   slots: mediaTileSlots,
   states: mediaTileStates,
   visualArchetypes: mediaTileVisualArchetypes,
+  captions: mediaTileCaptions,
   indicators: mediaTileIndicators,
   tones: mediaTileTones,
 } satisfies MediaTileContract

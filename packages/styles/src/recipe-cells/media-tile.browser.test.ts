@@ -6,12 +6,12 @@ import binding from '../../../ui-react/src/components/media-tile/media-tile.bind
 import { checkCells, force, host, type Drawn } from './cells'
 
 /**
- * A MediaTile as the web binding draws a cell: the tile in the cell's size and tone, its button
- * holding the media, picture, check and caption, and its corner and actions. Pressed marks the
+ * A MediaTile as the web binding draws a cell: the tile in the cell's size, caption and tone, its
+ * button holding the media, picture, check, caption and the overlay (the media's ::after), and its corner and actions. Pressed marks the
  * button, muted the tile, disabled the button; hover and focus are forced.
  */
 async function draw(id: string): Promise<Drawn> {
-  const [size, tone, state] = id.split('/')
+  const [size, captioned, tone, state] = id.split('/')
   const probes: Record<string, HTMLElement> = {}
   const make = (tag: string, part: string, className: string) => {
     const node = document.createElement(tag)
@@ -22,6 +22,7 @@ async function draw(id: string): Promise<Drawn> {
   }
   const root = make('div', 'root', 'a63-MediaTile')
   root.dataset.size = size
+  if (captioned === 'hidden') root.dataset.caption = 'hidden'
   if (tone !== 'neutral') root.dataset.tone = tone
   if (state === 'muted') root.dataset.muted = ''
   const button = make('button', 'button', 'a63-MediaTile-button')
@@ -45,6 +46,7 @@ async function draw(id: string): Promise<Drawn> {
   return {
     elements: { root, button, media, picture, check, caption, label, description, corner, actions },
     probes,
+    pseudos: { overlay: { element: media, pseudo: '::after' } },
   }
 }
 

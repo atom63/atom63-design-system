@@ -62,6 +62,27 @@
   --media-tile-actions-width: calc(var(--a63-control-height-xs) * 2 + var(--a63-space-1));
 }
 
+/*
+ * A hidden caption leaves the layout but keeps naming the button. The hover lift and the pressed edge
+ * then have no fill to sit on, so an overlay on the picture takes them (the recipe paints it).
+ */
+.a63-MediaTile[data-caption='hidden'] .a63-MediaTile-caption {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.a63-MediaTile[data-caption='hidden'] .a63-MediaTile-media::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  content: '';
+  pointer-events: none;
+  transition: background-color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+}
+
 .a63-MediaTile-label {
   overflow: hidden;
   text-overflow: ellipsis;
@@ -131,7 +152,8 @@
 @media (prefers-reduced-motion: reduce) {
   .a63-MediaTile-check,
   .a63-MediaTile-check > svg,
-  .a63-MediaTile-media > * {
+  .a63-MediaTile-media > *,
+  .a63-MediaTile[data-caption='hidden'] .a63-MediaTile-media::after {
     transition: none;
   }
 }

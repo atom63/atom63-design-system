@@ -4,6 +4,7 @@
   "maturity": "preview",
   "lists": {
     "sizes": ["sm", "md"],
+    "captions": ["visible", "hidden"],
     "indicators": ["none", "check"],
     "tones": ["neutral", "accent"],
     "slots": [
@@ -22,6 +23,7 @@
   },
   "contract": {
     "defaultSize": "md",
+    "defaultCaption": "visible",
     "defaultIndicator": "none",
     "defaultTone": "neutral",
     "sizes": {
@@ -35,6 +37,9 @@
     },
     "visualArchetypes": {
       "$ref": "#/lists/visualArchetypes"
+    },
+    "captions": {
+      "$ref": "#/lists/captions"
     },
     "indicators": {
       "$ref": "#/lists/indicators"

@@ -1,6 +1,7 @@
 'use client'
 
 import {
+  type MediaTileCaption,
   type MediaTileIndicator,
   type MediaTileSize,
   type MediaTileTone,
@@ -17,6 +18,14 @@ export type MediaTileProps = Omit<React.ComponentProps<'div'>, 'children' | 'onC
   media: React.ReactNode
   /** The tile's name, under the picture. It names the button. */
   label: React.ReactNode
+  /**
+   * `hidden` drops the label and description from view, leaving the picture alone,
+   * edge to edge, for a dense grid such as a contact sheet or a photo picker. They
+   * still name the button. Pair it with `indicator="check"` when tiles are picked,
+   * and use `corner` rather than `actions`, which would land on the picture.
+   * Default `visible`.
+   */
+  caption?: MediaTileCaption
   /** A second line under the label, such as a seed or a size. */
   description?: React.ReactNode
   /** Small actions beside the caption, outside the button: view, save, more. */
@@ -63,7 +72,8 @@ export type MediaTileProps = Omit<React.ComponentProps<'div'>, 'children' | 'onC
  * caption are one toggle button (aria-pressed); actions sit beside the caption
  * outside it, so each stays its own control. The tile has a muted fill and no
  * border; the chosen one gets a single neutral edge, not an accent.
- * `indicator="check"` adds an on-media check for multi-select grids, and
+ * `indicator="check"` adds an on-media check for multi-select grids,
+ * `caption="hidden"` leaves the picture alone with its label still the name, and
  * `muted` dims a tile that was set aside without disabling it. With
  * `onActivate` the tile is a plain action button instead of a toggle.
  */
@@ -77,6 +87,7 @@ export function MediaTile({
   defaultPressed,
   onPressedChange,
   corner,
+  caption = mediaTileContract.defaultCaption,
   indicator = mediaTileContract.defaultIndicator,
   checkIcon,
   tone = mediaTileContract.defaultTone,
@@ -113,6 +124,7 @@ export function MediaTile({
   return (
     <div
       className={cn('a63-MediaTile', className)}
+      data-caption={caption === 'visible' ? undefined : caption}
       data-disabled={disabled || undefined}
       data-muted={muted || undefined}
       data-size={size}

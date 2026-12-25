@@ -40,7 +40,7 @@ import { Image, Video, VideoDialog } from '@atom63/ui-react/media'
 
 ## Picking pictures
 
-`MediaTile` is a pressable picture with a caption. For picking several pictures from a grid, `indicator="check"` adds a check over the picture's top-start corner, drawn with the on-media tokens so it holds on light and dark pictures, and filled when the tile is pressed. `corner` holds a badge or a small on-media action over the top-end corner, outside the tile's button. `muted` dims a tile that was set aside and keeps it pressable. The pressed edge and the check are neutral; set `tone="accent"` only when the selection is one of the view's accent cues.
+`MediaTile` is a pressable picture with a caption. For picking several pictures from a grid, `indicator="check"` adds a check over the picture's top-start corner, drawn with the on-media tokens so it holds on light and dark pictures, and filled when the tile is pressed. `corner` holds a badge or a small on-media action over the top-end corner, outside the tile's button. `muted` dims the picture of a tile that was set aside and keeps it pressable. The pressed edge and the check are neutral; set `tone="accent"` only when the selection is one of the view's accent cues.
 
 ```tsx
 import { MediaTile } from '@atom63/ui-react'
@@ -56,6 +56,26 @@ import { VideoThumbnail } from '@atom63/ui-react/media'
   pressed={picked}
 />
 ```
+
+For a dense grid of pictures and nothing else, such as a contact sheet or a photo picker, set `caption="hidden"`. The picture fills the tile edge to edge, and the label and description leave the view but still name the button, so write them as you would for a visible caption. Pair it with `indicator="check"`; put a tile's own action in `corner`.
+
+```tsx
+<div className="grid grid-cols-3 gap-tight">
+  {frames.map(frame => (
+    <MediaTile
+      aspectRatio="3 / 4"
+      caption="hidden"
+      indicator="check"
+      key={frame.id}
+      label={frame.title}
+      media={<img alt="" src={frame.src} />}
+      muted={frame.rejected}
+    />
+  ))}
+</div>
+```
+
+To dim a picture outside a tile, such as the cover of a stalled project, put the `media-muted` utility on the picture: it fades to `--a63-media-muted-opacity` and loses its colour, the same as a muted tile. Put it on the picture alone. A whole row or card faded this way takes its text below 4.5:1; say "stalled" in the text instead.
 
 ## Media viewer
 

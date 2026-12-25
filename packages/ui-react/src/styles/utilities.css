@@ -155,6 +155,9 @@
   .inset-y-0 {
     inset-block: 0px;
   }
+  .top-\(--a63-page-title-bar-size\) {
+    top: var(--a63-page-title-bar-size);
+  }
   .top-0 {
     top: 0px;
   }
@@ -264,11 +267,11 @@
   .h-full {
     height: 100%;
   }
-  .max-h-\[calc\(100cqh-var\(--a63-media-lightbox-inset-top\,0px\)-var\(--a63-media-lightbox-inset-bottom\,0px\)\)\] {
-    max-height: calc(100cqh - var(--a63-media-lightbox-inset-top,0px) - var(--a63-media-lightbox-inset-bottom,0px));
-  }
   .max-h-\[var\(--a63-media-lightbox-media-h\,100\%\)\] {
     max-height: var(--a63-media-lightbox-media-h,100%);
+  }
+  .max-h-\[var\(--media-lightbox-video-h\,calc\(100cqh-var\(--a63-media-lightbox-inset-top\,0px\)-var\(--a63-media-lightbox-inset-bottom\,0px\)\)\)\] {
+    max-height: var(--media-lightbox-video-h,calc(100cqh - var(--a63-media-lightbox-inset-top,0px) - var(--a63-media-lightbox-inset-bottom,0px)));
   }
   .max-h-full {
     max-height: 100%;

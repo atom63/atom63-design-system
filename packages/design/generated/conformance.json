@@ -3101,6 +3101,7 @@
         },
         "outcomes": {
           "is-a-named-toggle": "tested",
+          "keeps-its-name-without-a-caption": "tested",
           "reports-presses": "tested",
           "keeps-actions-apart": "tested"
         }
@@ -3119,6 +3120,7 @@
         },
         "outcomes": {
           "is-a-named-toggle": "untested",
+          "keeps-its-name-without-a-caption": "untested",
           "reports-presses": "untested",
           "keeps-actions-apart": "untested"
         }

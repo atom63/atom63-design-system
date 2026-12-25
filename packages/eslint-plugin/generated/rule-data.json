@@ -351,9 +351,8 @@
     "--a63-lightbox-pull-progress",
     "--a63-lightbox-zoom-progress",
     "--a63-marker-shadow",
-    "--a63-media-lightbox-inset-bottom",
-    "--a63-media-lightbox-inset-top",
     "--a63-media-lightbox-pull",
+    "--a63-media-muted-opacity",
     "--a63-media-scrim",
     "--a63-media-stage",
     "--a63-media-surface",
@@ -495,6 +494,7 @@
     "--a63-overlay-texture-blend",
     "--a63-overlay-texture-image",
     "--a63-page-gutter",
+    "--a63-page-title-bar-size",
     "--a63-page-width-default",
     "--a63-page-width-narrow",
     "--a63-page-width-narrower",
@@ -2965,6 +2965,10 @@
     },
     "--a63-marker-shadow": {
       "tier": "internal"
+    },
+    "--a63-media-muted-opacity": {
+      "tier": "public",
+      "readOnly": true
     },
     "--a63-media-scrim": {
       "tier": "public"

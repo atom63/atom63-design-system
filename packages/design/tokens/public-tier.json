@@ -600,6 +600,10 @@
         "--a63-media-scrim": {
           "description": "The veil behind a media overlay."
         },
+        "--a63-media-muted-opacity": {
+          "description": "How far a photo, clip or cover fades when it is set aside but still usable, such as a rejected take or a stalled project's cover: `media-muted`, which also takes its colour out. For the picture alone, never for text: a faded row or card drops its text below 4.5:1.",
+          "readOnly": true
+        },
         "--a63-on-media-foreground": {
           "description": "Text and icons drawn over a photo or video."
         },
