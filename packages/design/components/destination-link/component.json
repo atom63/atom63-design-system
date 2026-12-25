@@ -4,7 +4,21 @@
   "intent": "Move to an internal destination or open an external destination while making that distinction explicit.",
   "usage": {
     "summary": "Destination Link distinguishes internal navigation from safe external navigation.",
-    "when": "Pass the app router link through render for internal routes and preserve visible destination cues. It draws no underline by default, for cards, titles and icon links; set variant=\"inline\" for a text link in prose.",
+    "when": "Any link: to a page of the app, a section or another site.",
+    "whenNot": [
+      {
+        "case": "An action in place",
+        "use": "button"
+      },
+      {
+        "case": "The main navigation of a site",
+        "use": "navigation-menu"
+      }
+    ],
+    "guidance": [
+      "Pass the app router link through render for internal routes and preserve visible destination cues.",
+      "It draws no underline by default, for cards, titles and icon links; set variant=\"inline\" for a text link in prose."
+    ],
     "related": ["breadcrumb", "navigation-menu", "button"]
   },
   "anatomy": {

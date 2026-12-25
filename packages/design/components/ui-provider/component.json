@@ -4,7 +4,18 @@
   "intent": "Give everything inside it the system's text and sizing: the primary colour, the sans family, the body role and border-box boxes, in a layer every component overrides.",
   "usage": {
     "summary": "UIProvider is the root of an Atom63 app: it resolves the theme, mode and brand, and its scoped reset sets the text that components and plain markup inherit.",
-    "when": "Wrap the app once in UIProvider; wrap a region in Atom63Theme to give it another mode or theme.",
+    "when": "The root of every app, once.",
+    "whenNot": [
+      {
+        "case": "A region with another mode or theme",
+        "instead": "Atom63Theme around the region"
+      },
+      {
+        "case": "Overlays inside a window",
+        "use": "portal-container"
+      }
+    ],
+    "guidance": ["Set the theme, mode and personalization here, not on components."],
     "related": ["app-view", "portal-container"]
   },
   "anatomy": {

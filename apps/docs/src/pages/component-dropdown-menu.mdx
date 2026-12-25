@@ -10,6 +10,7 @@ import {
   DropdownMenuTrigger,
 } from '@atom63/ui-react'
 import { ChevronDown } from 'lucide-react'
+import { ComponentGuidanceList, ComponentUsage } from '../components/component-guidance'
 import { TokenInspector } from '../components/token-inspector'
 
 # Dropdown Menu
@@ -70,7 +71,11 @@ Open the menu and arrow through it: the highlight, the separator, and the destru
 
 ## When to use
 
-Use Dropdown Menu for a compact set of commands or choices revealed from a trigger. Use Select when choosing a form value, and use links when each destination should remain navigable by URL.
+<ComponentUsage slug="dropdown-menu" />
+
+## Guidance
+
+<ComponentGuidanceList slug="dropdown-menu" />
 
 A standalone `DropdownMenuLabel` is visual only. Use `DropdownMenuGroup` label wiring when the label must name a menu group. `DropdownMenuShortcut` displays supplementary text; it does not register a key handler.
 

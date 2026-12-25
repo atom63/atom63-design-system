@@ -4,7 +4,22 @@
   "intent": "Show a live example inside an article on a quiet dotted ground, with an optional title and description above it.",
   "usage": {
     "summary": "ExampleContainer (with ExampleFrame inside it) sets a live component example apart from the prose: a rounded, outlined frame on the page surface with a faint dot grid, the example centred or left-aligned in it, and an optional title and description above. Embedded in DocExample it drops its own outline and lets the parent draw the chrome.",
-    "when": "Use it to show a component working inside an article; to pair the example with its code in tabs, use DocExample, and for a static picture, use a figure.",
+    "when": "A component at work inside an article, without its code.",
+    "whenNot": [
+      {
+        "case": "The example and its code in tabs",
+        "use": "mdx-doc-example"
+      },
+      {
+        "case": "A centrepiece with controls",
+        "use": "mdx-demo-stage"
+      },
+      {
+        "case": "A still picture",
+        "instead": "FigureBlock"
+      }
+    ],
+    "guidance": ["Use real content in it."],
     "related": ["mdx-doc-example", "mdx-demo-stage", "mdx-technical-frame"]
   },
   "anatomy": {

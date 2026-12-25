@@ -4,7 +4,23 @@
   "intent": "Show a loading placeholder only when a load is slow enough to need one, and then long enough to read, so a fast load never flashes it.",
   "usage": {
     "summary": "LoadingRegion holds back a loading placeholder on a fast load and keeps it up long enough once shown.",
-    "when": "Wrap a data region whose placeholder (skeletons, a Spinner, or both) would flash on a fast load. Pass the placeholder as fallback and set loading while there is nothing to show yet; during a refresh keep loading off and leave the content up. The region is aria-busy from the start, before the placeholder is seen. As a Suspense fallback (a LoadingRegion that is always loading) it keeps the delay but not the minimum time.",
+    "when": "A region whose placeholder would flash when a load is fast.",
+    "whenNot": [
+      {
+        "case": "A load that is always slow, with a known shape",
+        "use": "skeleton"
+      },
+      {
+        "case": "A region that can also be empty or fail",
+        "use": "feedback-state"
+      }
+    ],
+    "guidance": [
+      "Pass the placeholder as fallback and set loading while there is nothing to show yet.",
+      "During a refresh keep loading off and leave the content up.",
+      "The region is aria-busy from the start, before the placeholder is seen.",
+      "As a Suspense fallback (a LoadingRegion that is always loading) it keeps the delay but not the minimum time."
+    ],
     "related": ["skeleton", "spinner", "feedback-state"]
   },
   "anatomy": {

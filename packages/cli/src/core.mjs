@@ -431,6 +431,7 @@ export function component(index, slug) {
       group: found.group,
       summary: found.summary,
       usage: found.usage,
+      whenNot: found.whenNot,
       guidance: found.guidance,
       axisGuidance: found.axisGuidance ?? null,
       import: `import { ${found.usageExports.join(', ')} } from '${found.importPath}'`,

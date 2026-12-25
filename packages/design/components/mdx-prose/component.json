@@ -4,7 +4,16 @@
   "intent": "Set the text an MDX article is written in: its headings, paragraphs, lists, quotes, code, tables and inline elements, and the rhythm of the blocks between them.",
   "usage": {
     "summary": "MDX prose is how the elements written in Markdown read inside an article: the MDX components map renders each one with its class hook, and the article root (mdxStyles.root) sets the text colour and the measures. Blocks keep their own rules for the prose inside them, and an element given a skip class or rendered inside an example drops the prose look.",
-    "when": "It applies on its own to every element written in Markdown in an MDX article; render an article with mdxStyles.root (or an ArticleMDXContentProvider) to get it. For a component outside MDX, use the Prose component.",
+    "when": "Every element written in Markdown in an MDX article; it applies by itself.",
+    "whenNot": [
+      {
+        "case": "Markdown that does not go through MDX",
+        "use": "prose"
+      }
+    ],
+    "guidance": [
+      "Render an article with mdxStyles.root (or an ArticleMDXContentProvider) to get it."
+    ],
     "related": ["prose", "mdx-media", "mdx-layout", "mdx-callout"]
   },
   "anatomy": {

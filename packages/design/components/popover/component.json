@@ -4,7 +4,25 @@
   "intent": "Show a small, non-modal panel of related content or controls next to the control that opened it, without leaving the page.",
   "usage": {
     "summary": "Popover anchors non-modal interactive content to a trigger or custom anchor.",
-    "when": "Use it when focus may remain in the surrounding page; use Dialog when the task must be modal. PopoverContent takes side (top, right, bottom, left, inline-start, inline-end; default bottom), align (default center), sideOffset (default 4), alignOffset, collisionPadding and portalContainer. It positions against its trigger, or against a PopoverAnchor placed inside the same Popover, or against an element passed as anchor.",
+    "when": "Something small to do or read beside its trigger, while the page stays usable.",
+    "whenNot": [
+      {
+        "case": "A task that needs full attention",
+        "use": "dialog"
+      },
+      {
+        "case": "The name of a control",
+        "use": "tooltip"
+      },
+      {
+        "case": "A list of actions",
+        "use": "dropdown-menu"
+      }
+    ],
+    "guidance": [
+      "PopoverContent takes side (top, right, bottom, left, inline-start, inline-end; default bottom), align (default center), sideOffset (default 4), alignOffset, collisionPadding and portalContainer.",
+      "It positions against its trigger, or against a PopoverAnchor placed inside the same Popover, or against an element passed as anchor."
+    ],
     "related": ["tooltip", "hover-card", "dialog"]
   },
   "anatomy": {

@@ -4,7 +4,24 @@
   "intent": "Turn a setting on or off from a tile with an icon and a label, as in a quick-settings panel.",
   "usage": {
     "summary": "Panel Setting Button is an icon-and-label pressed control for visual settings choices.",
-    "when": "Use active state for a persistent choice and pass decorative icons with aria-hidden.",
+    "when": "An option in a settings panel, drawn with an icon and a name, that stays selected.",
+    "whenNot": [
+      {
+        "case": "Two to five short names",
+        "use": "segmented-control"
+      },
+      {
+        "case": "An option on or off",
+        "use": "switch"
+      },
+      {
+        "case": "Options best seen as pictures",
+        "use": "visual-choice-control"
+      }
+    ],
+    "guidance": [
+      "Use active state for a persistent choice and pass decorative icons with aria-hidden."
+    ],
     "related": ["toggle", "segmented-control", "button"]
   },
   "motionDrawnBy": "./src/components/button/button.css",

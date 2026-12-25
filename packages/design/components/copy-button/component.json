@@ -5,7 +5,16 @@
   "intent": "Copy a value to the clipboard in one press, and confirm it in place and with a short toast.",
   "usage": {
     "summary": "Copy Button owns clipboard feedback and the temporary copied state for one value.",
-    "when": "Mount one Toaster at the app root so copy outcomes are rendered as well as announced.",
+    "when": "Text people will paste elsewhere: code, a link, a key.",
+    "whenNot": [
+      {
+        "case": "Any other action",
+        "use": "button"
+      }
+    ],
+    "guidance": [
+      "Mount one Toaster at the app root so copy outcomes are rendered as well as announced."
+    ],
     "related": ["button", "toaster", "tooltip"]
   },
   "anatomy": {

@@ -4,7 +4,20 @@
   "intent": "Frame a page in hairlines: rails down the sides of its content column, rules across it with a mark where they meet, and optional column guides.",
   "usage": {
     "summary": "GridChrome draws the technical page frame: continuous rails down the sides of a max-width column, GridRule hairlines across it with crosshair marks at the rails, GridGuides for inner columns, and a grid Container that draws its own rails when the chrome does not.",
-    "when": "Wrap the whole scroll document (header, main, footer) in one GridChrome so a single pair of rails meets every band; use GridRule between page bands. For a boxed group of content use a Card or a Frame, and for a plain divider a Separator.",
+    "when": "A page whose bands share one pair of vertical rails, from header to footer.",
+    "whenNot": [
+      {
+        "case": "A boxed group of content",
+        "use": "frame"
+      },
+      {
+        "case": "A line between two things",
+        "use": "separator"
+      }
+    ],
+    "guidance": [
+      "Wrap the whole scroll document (header, main, footer) in one GridChrome so a single pair of rails meets every band; use GridRule between page bands."
+    ],
     "related": ["page-layout", "separator", "frame"]
   },
   "anatomy": {

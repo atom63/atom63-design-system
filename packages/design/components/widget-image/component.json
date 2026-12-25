@@ -4,7 +4,18 @@
   "intent": "Show a picture in a widget at a fixed aspect ratio, crossfading when it changes.",
   "usage": {
     "summary": "WidgetImage is a picture sized for a widget: it covers a 1:1, 16:9 or 2:3 box, crossfades the next frame over the held one, and shows its alt text when there is no picture.",
-    "when": "Use it for a picture inside a widget; use Image elsewhere.",
+    "when": "A picture inside a widget.",
+    "whenNot": [
+      {
+        "case": "A picture anywhere else",
+        "use": "image"
+      },
+      {
+        "case": "A person in a widget",
+        "use": "widget-avatar"
+      }
+    ],
+    "guidance": ["Describe it in its alt text."],
     "related": ["image", "widget-card"]
   },
   "anatomy": {

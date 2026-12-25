@@ -5,7 +5,18 @@
   "composes": "frame",
   "usage": {
     "summary": "ResourceList is an MDX block that lists external links, each a row with a favicon, a name, an optional note and the domain.",
-    "when": "Use it at the end of an article or a doc page for further reading; for a single link, write a link in the prose.",
+    "when": "Further reading at the end of an article.",
+    "whenNot": [
+      {
+        "case": "One link",
+        "instead": "A link in the prose"
+      },
+      {
+        "case": "Rows in an app",
+        "use": "item"
+      }
+    ],
+    "guidance": ["Say in a few words why each one is worth opening."],
     "related": ["frame", "item"]
   },
   "anatomy": {

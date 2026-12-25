@@ -4,7 +4,18 @@
   "intent": "Find or filter relevant content by editing a query without leaving the current collection.",
   "usage": {
     "summary": "Search Field provides a clearable search input with shared keyboard and form behavior.",
-    "when": "Use it for text filtering and search queries; use Autocomplete when results also select a value.",
+    "when": "Searching, or filtering what is on the page.",
+    "whenNot": [
+      {
+        "case": "Picking a value for a form",
+        "use": "combobox"
+      },
+      {
+        "case": "Finding actions and pages from anywhere",
+        "use": "command"
+      }
+    ],
+    "guidance": ["Keep the query in view with its results."],
     "related": ["input", "autocomplete", "command"]
   },
   "composes": "input",

@@ -4,7 +4,22 @@
   "intent": "Frame a picture or a video in an article, with its caption and aside, and let a reader open a picture in the gallery.",
   "usage": {
     "summary": "The MDX media foundation draws what FigureBlock, VideoBlock and MDX images share: a frame rounded at the xl radius inside a subtle hairline, the picture rounded to match, the aside under the caption, and the lightbox trigger whose zoom badge rides an on-media plate in the corner of the picture.",
-    "when": "It is not used on its own: use FigureBlock for a picture, VideoBlock for a video, and a Markdown image for a picture in the prose; each draws from it.",
+    "when": "The frame shared by figures and videos; it is not used on its own.",
+    "whenNot": [
+      {
+        "case": "A video",
+        "use": "mdx-video"
+      },
+      {
+        "case": "Two pictures to compare",
+        "use": "mdx-image-compare"
+      },
+      {
+        "case": "A picture",
+        "instead": "FigureBlock, or a Markdown image in the prose"
+      }
+    ],
+    "guidance": ["Write a caption that adds to the picture instead of naming it."],
     "related": ["mdx-video", "mdx-image-compare", "media-lightbox"]
   },
   "anatomy": {

@@ -4,7 +4,18 @@
   "intent": "Open a settings panel that grows out of the control that opened it, joined to it as one surface, for filters and pickers in a toolbar.",
   "usage": {
     "summary": "Connected Panel expands a trigger and its content as one continuous inline surface.",
-    "when": "Use it when spatial continuity matters; use Popover when content should float independently.",
+    "when": "A panel that should read as part of its trigger, growing out of it.",
+    "whenNot": [
+      {
+        "case": "Content that floats on its own",
+        "use": "popover"
+      },
+      {
+        "case": "A plain region under its heading",
+        "use": "collapsible"
+      }
+    ],
+    "guidance": ["Use it for short content; a long panel pushes the rest of the page far down."],
     "related": ["collapsible", "popover", "button"]
   },
   "anatomy": {

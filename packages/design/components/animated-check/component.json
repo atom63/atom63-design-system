@@ -4,7 +4,20 @@
   "intent": "Confirm that something finished with a check that draws itself once, beside text that says what finished.",
   "usage": {
     "summary": "Animated Check is a decorative completion mark with a reduced-motion fallback.",
-    "when": "Pair it with visible status text; the glyph is intentionally hidden from assistive technology.",
+    "when": "A moment when something has just finished, beside text that says so.",
+    "whenNot": [
+      {
+        "case": "Work still under way",
+        "use": "spinner"
+      },
+      {
+        "case": "A box people tick",
+        "use": "checkbox"
+      }
+    ],
+    "guidance": [
+      "Pair it with visible status text; the glyph is intentionally hidden from assistive technology."
+    ],
     "related": ["spinner", "progress", "feedback-state"]
   },
   "anatomy": {

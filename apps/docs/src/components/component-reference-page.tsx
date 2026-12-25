@@ -6,7 +6,11 @@ import { ComponentAccessibilitySection } from './component-accessibility-section
 import { componentDemo } from './component-demo'
 import { ComponentContractSection } from './component-contract-section'
 import { ComponentSpecSection } from './component-spec-section'
-import { ComponentGuidanceSection } from './component-guidance'
+import {
+  ComponentGuidanceList,
+  ComponentGuidanceSection,
+  ComponentUsage,
+} from './component-guidance'
 import { ComponentReferenceUtilities } from './component-reference-utilities'
 import { TokenInspector } from './token-inspector'
 
@@ -91,8 +95,6 @@ export function ComponentReferencePage({ componentSlug }: { componentSlug: strin
   const H1 = mdxComponents.h1
   const H2 = mdxComponents.h2
   const P = mdxComponents.p
-  const Ul = mdxComponents.ul
-  const Li = mdxComponents.li
 
   if (!doc) {
     return <PreviewUnavailable reason={`Unknown component: ${componentSlug}`} />
@@ -111,12 +113,11 @@ export function ComponentReferencePage({ componentSlug }: { componentSlug: strin
         <ComponentPreview slug={componentSlug} />
       </TokenInspector>
 
+      <H2 id="when-to-use">When to use</H2>
+      <ComponentUsage slug={componentSlug} />
+
       <H2 id="guidance">Guidance</H2>
-      <Ul>
-        {doc.guidance.map(item => (
-          <Li key={item}>{item}</Li>
-        ))}
-      </Ul>
+      <ComponentGuidanceList slug={componentSlug} />
 
       <ComponentGuidanceSection slug={componentSlug} />
 

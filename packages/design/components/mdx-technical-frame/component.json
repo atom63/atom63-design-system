@@ -5,7 +5,18 @@
   "composes": "frame",
   "usage": {
     "summary": "TechnicalFrame is the MDX frame foundation that CodeBlock and DocExample share: a tray with a slim header row (a start such as a language or tabs, and an end such as a copy control) over one panel.",
-    "when": "Use it to build a block whose header is a row of controls over technical content; for a titled figure, use MdxFrame with a header and a caption.",
+    "when": "Building an MDX block whose header is a row of controls over technical content.",
+    "whenNot": [
+      {
+        "case": "A figure with a title and a caption",
+        "use": "mdx-frame"
+      },
+      {
+        "case": "Code to copy",
+        "use": "mdx-code-block"
+      }
+    ],
+    "guidance": ["Keep the controls in the header and the content below it."],
     "related": ["frame", "mdx-doc-example"]
   },
   "anatomy": {

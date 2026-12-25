@@ -4,7 +4,20 @@
   "intent": "Show the steps an assistant took for a reply, folded under a disclosure, each with its status as an icon and as text.",
   "usage": {
     "summary": "ChatSteps lists the tool calls and thinking steps behind an assistant reply in a collapsible group, each with a status icon.",
-    "when": "Put it above the assistant's answer; keep it collapsed once the reply is done and open while steps are running.",
+    "when": "What an assistant did on the way to its answer: searches, tool calls, reasoning.",
+    "whenNot": [
+      {
+        "case": "A call that needs the person's yes",
+        "use": "chat-approval"
+      },
+      {
+        "case": "Stages of a project or an order",
+        "use": "steps"
+      }
+    ],
+    "guidance": [
+      "Put it above the assistant's answer; keep it collapsed once the reply is done and open while steps are running."
+    ],
     "related": ["collapsible", "accordion", "spinner"]
   },
   "anatomy": {

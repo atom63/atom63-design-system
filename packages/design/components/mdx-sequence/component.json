@@ -5,7 +5,18 @@
   "composes": "frame",
   "usage": {
     "summary": "MdxSequence is the ordered list Steps and Timeline share: a spine runs from each item marker down to the next, beside a title and its text.",
-    "when": "It is internal to the MDX blocks that set items in order (Steps, Timeline). Use those blocks.",
+    "when": "The rail behind Steps and Timeline; it is not used on its own.",
+    "whenNot": [
+      {
+        "case": "A procedure",
+        "use": "mdx-steps"
+      },
+      {
+        "case": "Events in time",
+        "use": "mdx-timeline"
+      }
+    ],
+    "guidance": ["Let the block that owns it draw the markers."],
     "related": ["frame", "mdx-steps", "mdx-timeline"]
   },
   "anatomy": {

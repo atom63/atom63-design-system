@@ -4,7 +4,18 @@
   "intent": "Lay out one setting in an inspector: its name, its current value and quick actions over the control that changes it, so a column of rows reads as one aligned list.",
   "usage": {
     "summary": "Property Row lays out one setting in an inspector: its label, the current value, actions such as reset or keyframe, and the control.",
-    "when": "Use it for each parameter in an editor's inspector or settings panel, around a Slider, Select, Switch or Number Field; use Field for a form field with a description and an error.",
+    "when": "One parameter in an editor's inspector or a settings panel, with its name beside the control.",
+    "whenNot": [
+      {
+        "case": "A form field with help text and an error",
+        "use": "field"
+      },
+      {
+        "case": "A row in a list of things",
+        "use": "item"
+      }
+    ],
+    "guidance": ["Put a Slider, a Select, a Switch or a Number Field in it."],
     "related": ["field", "slider", "number-field"]
   },
   "anatomy": {

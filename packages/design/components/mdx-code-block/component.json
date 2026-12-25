@@ -5,7 +5,18 @@
   "composes": "mdx-technical-frame",
   "usage": {
     "summary": "CodeBlock is the MDX block for code: in an article it sits in a technical frame under its language or file name with a copy control, numbered when it runs past six lines; embedded, it sits flush in another surface with a copy control that shows on hover or focus.",
-    "when": "Use it for any code a reader may copy; to pair code with a live preview, use DocExample.",
+    "when": "Code in an article that a reader may copy.",
+    "whenNot": [
+      {
+        "case": "Code beside its result",
+        "use": "mdx-doc-example"
+      },
+      {
+        "case": "Source people edit",
+        "use": "mdx-editor"
+      }
+    ],
+    "guidance": ["Name the file or the language in the header."],
     "related": ["mdx-technical-frame", "mdx-doc-example", "copy-button"]
   },
   "anatomy": {

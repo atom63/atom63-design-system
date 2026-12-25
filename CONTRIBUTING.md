@@ -178,9 +178,14 @@ Start a new component with the scaffold instead of copying an existing one:
 ```bash
 pnpm ds:new stat-meter --archetype marker --category feedback-and-utilities \
   --summary "StatMeter shows one measured value against its range." \
-  --usage "Pair it with a visible label and keep the range meaningful." \
+  --when "One measured value read against its range." \
+  --when-not "The progress of a running task=progress" \
+  --guidance "Pair it with a visible label and keep the range meaningful." \
   --related progress,badge
 ```
+
+`--when-not` takes `<situation>=<what to use instead>`, a component's slug or words, and `--when-not` and
+`--guidance` can repeat.
 
 It creates the contract in `@atom63/ui-foundation` (as JSON, with `"maturity": "preview"`, so
 the docs catalog marks the component Preview until you change it to `stable`), then the

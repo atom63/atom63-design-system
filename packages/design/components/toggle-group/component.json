@@ -4,7 +4,22 @@
   "intent": "Choose one or more options from a compact peer group.",
   "usage": {
     "summary": "Toggle Group coordinates single or multiple pressed controls on a shared track.",
-    "when": "Choose single or multiple selection deliberately and label icon-only items.",
+    "when": "Options that switch on and off together, such as bold, italic and underline.",
+    "whenNot": [
+      {
+        "case": "One choice among peers",
+        "use": "segmented-control"
+      },
+      {
+        "case": "Actions that do not stay on",
+        "use": "button-group"
+      },
+      {
+        "case": "Options people pick by looking",
+        "use": "media-tile"
+      }
+    ],
+    "guidance": ["Choose single or multiple selection deliberately and label icon-only items."],
     "axes": {
       "variant": {
         "segmented": "One welded bar for a mode switch (Left / Center / Right).",

@@ -4,7 +4,26 @@
   "intent": "Give every inform surface the same parts: line-sized gutters for the glyph and the dismiss control, a text block whose title speaks in the severity's tone, an action strip and a media plate.",
   "usage": {
     "summary": "The parts @atom63/inform's surfaces share. The banner, corner flyout, dialog and spotlight compose them, so a notice reads the same wherever it appears.",
-    "when": "Reach for a surface (InformBanner, InformCornerFlyout, InformDialog, InformSpotlight); use the parts directly only to build a surface of your own.",
+    "when": "Building a message surface of your own on the inform registry.",
+    "whenNot": [
+      {
+        "case": "A notice in the page",
+        "use": "inform-banner"
+      },
+      {
+        "case": "A notice in the corner",
+        "use": "inform-corner-flyout"
+      },
+      {
+        "case": "A message to answer",
+        "use": "inform-dialog"
+      },
+      {
+        "case": "A guide step",
+        "use": "inform-spotlight"
+      }
+    ],
+    "guidance": ["Let the arbiter choose which message shows, so two never compete."],
     "related": ["inform-banner", "inform-corner-flyout", "inform-dialog", "inform-spotlight"]
   },
   "anatomy": {

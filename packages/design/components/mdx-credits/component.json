@@ -4,7 +4,14 @@
   "intent": "Credit the people behind a piece of work without spending the page on it until a reader asks.",
   "usage": {
     "summary": "CreditsBlock is an MDX block that folds a list of roles and names under a Credits disclosure at the end of a page.",
-    "when": "Use it once, at the end of a case study or an article; for a single author, write a byline in the page header.",
+    "when": "The people and roles behind a case study, once, at its end.",
+    "whenNot": [
+      {
+        "case": "One author",
+        "instead": "A byline in the page header"
+      }
+    ],
+    "guidance": ["List roles in the words the people use."],
     "related": ["collapsible", "separator"]
   },
   "anatomy": {

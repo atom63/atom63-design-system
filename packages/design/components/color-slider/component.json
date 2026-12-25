@@ -5,7 +5,22 @@
   "composes": "slider",
   "usage": {
     "summary": "ColorSliderControl picks one of a list of preset colours and ColorRangeControl a mix between two; both are the system Slider with the colours painted on its track and the chosen one in its thumb.",
-    "when": "Use them in an appearance or theme panel where the choice is a colour; use Slider for a number and SegmentedControl for a few named choices.",
+    "when": "A colour from a long run of presets, or a mix between two colours, in an appearance or theme panel.",
+    "whenNot": [
+      {
+        "case": "A handful of named colours",
+        "use": "swatch-token-control"
+      },
+      {
+        "case": "A number",
+        "use": "slider"
+      },
+      {
+        "case": "A few named options",
+        "use": "segmented-control"
+      }
+    ],
+    "guidance": ["Show the colour it makes beside it."],
     "related": ["slider", "segmented-control"]
   },
   "anatomy": {

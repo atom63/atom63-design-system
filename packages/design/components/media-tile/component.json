@@ -4,7 +4,22 @@
   "intent": "Show a photo or clip as a tile that can be picked, as in a gallery or a picker, with its own actions kept outside the pick.",
   "usage": {
     "summary": "Media Tile is a pressable picture with a caption: a preset's thumbnail, a poster in a contact sheet or a colour swatch, with a pressed state for the chosen one. With the caption hidden it is the picture alone, for a dense grid.",
-    "when": "Use it where people pick by looking, such as presets, variations or palettes; use Toggle Group for choices that read as words and Card for a tile that opens a page.",
+    "when": "Picking by looking: presets, variations, palettes.",
+    "whenNot": [
+      {
+        "case": "Choices that read as words",
+        "use": "toggle-group"
+      },
+      {
+        "case": "A tile that opens a page",
+        "use": "card"
+      },
+      {
+        "case": "A picture to look at",
+        "use": "image"
+      }
+    ],
+    "guidance": ["Name every tile, also where its caption is hidden."],
     "related": ["toggle", "card", "panel-setting-button"]
   },
   "anatomy": {

@@ -4,6 +4,7 @@ import { figureLabel } from '../lib/figure-selectors'
 import { ComponentAnatomy } from './component-anatomy'
 import { ComponentStates } from './component-states'
 import { getComponentSpecDoc } from '../lib/component-spec-sources'
+import { SpecText } from './spec-text'
 
 const H2 = mdxComponents.h2
 const P = mdxComponents.p
@@ -40,12 +41,13 @@ export function ComponentSpecSection({ componentSlug }: { componentSlug: string 
       <Ul>
         {spec.behavior.map(behavior => (
           <Li key={behavior.name}>
-            <Strong>{figureLabel(behavior.name)}</Strong>: {behavior.description}
+            <Strong>{figureLabel(behavior.name)}</Strong>:{' '}
+            <SpecText>{behavior.description}</SpecText>
             {behavior.outcomes.length > 0 ? (
               <Ul>
                 {behavior.outcomes.map(outcome => (
                   <Li key={outcome.name}>
-                    {outcome.description}
+                    <SpecText>{outcome.description}</SpecText>
                     {outcome.kind === 'accessibility' ? ' (accessibility)' : null}
                   </Li>
                 ))}
@@ -68,7 +70,7 @@ export function ComponentSpecSection({ componentSlug }: { componentSlug: string 
           <Ul>
             {spec.motion.rows.map(row => (
               <Li key={row.name}>
-                <Strong>{figureLabel(row.name)}</Strong>: {row.description}
+                <Strong>{figureLabel(row.name)}</Strong>: <SpecText>{row.description}</SpecText>
                 <Ul>
                   <Li>
                     Duration <Code>{row.duration}</Code>, easing <Code>{row.easing}</Code>

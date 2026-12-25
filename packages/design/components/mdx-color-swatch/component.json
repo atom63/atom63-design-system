@@ -4,7 +4,18 @@
   "intent": "Show one colour token as a chip a reader can see, with its name and the variable that holds it.",
   "usage": {
     "summary": "ColorSwatchItem is an MDX block for token documentation: a square chip painted from a CSS variable over a transparency checker, beside the colour’s name and its variable.",
-    "when": "Use it to list the colours of a palette or a role in a doc page; for a full palette table, use a list of them.",
+    "when": "One colour in a doc page, with its name and value.",
+    "whenNot": [
+      {
+        "case": "A figure in numbers",
+        "use": "mdx-stat-card"
+      },
+      {
+        "case": "A colour people pick",
+        "use": "swatch-token-control"
+      }
+    ],
+    "guidance": ["Set several side by side to show a palette."],
     "related": ["mdx-stat-card", "frame"]
   },
   "anatomy": {

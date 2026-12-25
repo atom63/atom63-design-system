@@ -4,7 +4,22 @@
   "intent": "Play a short film in place, silently looping when it stands in for a picture.",
   "usage": {
     "summary": "Video is a video element with its sources typed from their extensions; a single video file plays as a silent, looping, inline thumbnail.",
-    "when": "Use it for a film in a layout of your own; use VideoThumbnail for a tile in a grid, which plays only in view, and VideoModal for a preview that opens full size.",
+    "when": "A film in a layout of your own.",
+    "whenNot": [
+      {
+        "case": "A preview that opens full size",
+        "use": "video-modal"
+      },
+      {
+        "case": "A clip in an article",
+        "use": "mdx-video"
+      },
+      {
+        "case": "A tile in a grid",
+        "instead": "VideoThumbnail, which plays only in view"
+      }
+    ],
+    "guidance": ["Give it a poster, and captions when it has speech."],
     "related": ["video-modal", "image"]
   },
   "anatomy": {

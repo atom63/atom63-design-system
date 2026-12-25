@@ -5,7 +5,18 @@
   "composes": "frame",
   "usage": {
     "summary": "ImageCompare is an MDX block that lays an after picture over a before picture with a draggable handle between them, labelled Before and After on plates drawn for any picture; with a title, description or caption it sits in a Frame, otherwise it is a plain rounded picture block.",
-    "when": "Use it when two pictures of the same view differ in detail; to set two live states side by side, use ComparisonPair, and for a moving picture, use VideoBlock.",
+    "when": "Two pictures of one view that differ in detail.",
+    "whenNot": [
+      {
+        "case": "Two live states",
+        "use": "mdx-comparison-pair"
+      },
+      {
+        "case": "Something that moves",
+        "use": "mdx-video"
+      }
+    ],
+    "guidance": ["Use pictures with the same size and crop."],
     "related": ["mdx-comparison-pair", "mdx-video", "frame"]
   },
   "anatomy": {

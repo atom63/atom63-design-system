@@ -5,7 +5,22 @@
   "intent": "Enter a number, typed or stepped up and down, within the bounds and step the field sets.",
   "usage": {
     "summary": "Number Field is a numeric input with step buttons, keyboard and wheel stepping, clamping and locale formatting.",
-    "when": "Use it for a bounded number a person types or nudges, such as a seed, a count or a size; use Slider when the position in a range matters more than the exact value.",
+    "when": "A number people type or nudge: a count, a size, a seed.",
+    "whenNot": [
+      {
+        "case": "A place in a range, more than an exact value",
+        "use": "slider"
+      },
+      {
+        "case": "A code sent to a phone",
+        "use": "input-otp"
+      },
+      {
+        "case": "A phone or card number",
+        "use": "input"
+      }
+    ],
+    "guidance": ["Set its limits and its step."],
     "related": ["input", "slider", "field"]
   },
   "anatomy": {

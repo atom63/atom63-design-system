@@ -4,7 +4,22 @@
   "intent": "Switch between peer destinations or content views while keeping one selection active.",
   "usage": {
     "summary": "Tabs coordinate one active panel, its tab list, keyboard behavior, and indicator.",
-    "when": "Use tabs for peer panels in one task; use navigation links when the destination has its own URL.",
+    "when": "Peer panels of one page, one in view at a time.",
+    "whenNot": [
+      {
+        "case": "Destinations with a URL of their own",
+        "use": "navigation-menu"
+      },
+      {
+        "case": "Options that change one view",
+        "use": "segmented-control"
+      },
+      {
+        "case": "Sections people may want open together",
+        "use": "accordion"
+      }
+    ],
+    "guidance": ["Keep the names to a word or two."],
     "related": ["segmented-control", "collapsible", "navigation-menu"]
   },
   "anatomy": {

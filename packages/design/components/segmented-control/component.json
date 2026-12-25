@@ -4,7 +4,26 @@
   "intent": "Switch a compact local mode or view between a small set of mutually exclusive options.",
   "usage": {
     "summary": "Segmented Control presents one active value on a shared track with a moving indicator.",
-    "when": "Use it for a small set of peer choices and keep labels short enough to survive narrow widths.",
+    "when": "One of two to five peer options that changes what is shown at once.",
+    "whenNot": [
+      {
+        "case": "Panels of content",
+        "use": "tabs"
+      },
+      {
+        "case": "Several options at a time",
+        "use": "toggle-group"
+      },
+      {
+        "case": "A long list, or long names",
+        "use": "select"
+      },
+      {
+        "case": "A choice sent with a form",
+        "use": "radio"
+      }
+    ],
+    "guidance": ["Keep the labels short enough for narrow widths."],
     "related": ["toggle-group", "tabs", "radio"]
   },
   "anatomy": {

@@ -4,7 +4,20 @@
   "intent": "Enter a short one-time code, one character per box, typed or pasted at once, with the phone offering the code it received.",
   "usage": {
     "summary": "Input OTP composes accessible one-time-code slots over the input-otp primitive.",
-    "when": "Label the complete code field and let the slot group express presentation, not separate inputs.",
+    "when": "A short code sent to a phone or an email.",
+    "whenNot": [
+      {
+        "case": "A password or any other text",
+        "use": "input"
+      },
+      {
+        "case": "A number people choose",
+        "use": "number-field"
+      }
+    ],
+    "guidance": [
+      "Label the complete code field and let the slot group express presentation, not separate inputs."
+    ],
     "related": ["input", "field"]
   },
   "anatomy": {

@@ -4,7 +4,25 @@
   "intent": "Show one key figure with its label, and how it changed against a comparison, so the number reads at a glance.",
   "usage": {
     "summary": "Stat is a key figure on a dashboard: a label, a value in a large tabular figure, and an optional change against an earlier period.",
-    "when": "Put one Stat in each Card of a KPI row. Give the change a direction for its arrow and a tone for its colour separately, since a rising cost is bad news; write the sign into its text so it does not rely on the arrow or the colour.",
+    "when": "One figure with its label and its change, in a row of figures.",
+    "whenNot": [
+      {
+        "case": "The hero number of a screen",
+        "use": "amount"
+      },
+      {
+        "case": "How a figure moved over time",
+        "use": "chart"
+      },
+      {
+        "case": "A level in a range",
+        "use": "meter"
+      }
+    ],
+    "guidance": [
+      "Put one Stat in each Card of a KPI row.",
+      "Give the change a direction for its arrow and a tone for its colour separately, since a rising cost is bad news; write the sign into its text so it does not rely on the arrow or the colour."
+    ],
     "related": ["card", "amount", "chart", "badge"]
   },
   "anatomy": {

@@ -4,7 +4,25 @@
   "intent": "Temporarily move the user into a focused modal task without losing the originating context.",
   "usage": {
     "summary": "Dialog provides modal task structure, focus management, and responsive placement.",
-    "when": "Give every dialog a title and a deliberate close path; use Alert Dialog for confirmation. The built-in close button is named \"Close\" in English; pass a localized name as closeProps={{ 'aria-label': … }}.",
+    "when": "A short task that needs full attention, and can be left without harm.",
+    "whenNot": [
+      {
+        "case": "A decision that must be answered",
+        "use": "alert-dialog"
+      },
+      {
+        "case": "A longer task at the side of the page",
+        "use": "sheet"
+      },
+      {
+        "case": "Something small beside its trigger",
+        "use": "popover"
+      }
+    ],
+    "guidance": [
+      "Give every dialog a title and a deliberate close path; use Alert Dialog for confirmation.",
+      "The built-in close button is named \"Close\" in English; pass a localized name as closeProps={{ 'aria-label': … }}."
+    ],
     "related": ["alert-dialog", "sheet", "drawer"]
   },
   "anatomy": {

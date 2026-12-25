@@ -4,7 +4,18 @@
   "intent": "Set text on the widget type ramp, sized in widget units so it scales with the tile.",
   "usage": {
     "summary": "WidgetText is a widget's text: a step of the widget type ramp, sized for the tile's footprint, in the widget's foreground or, muted, the secondary text colour.",
-    "when": "Use it for every line of text inside a widget; use the design system type outside widgets.",
+    "when": "Every line of text inside a widget.",
+    "whenNot": [
+      {
+        "case": "Text outside widgets",
+        "instead": "The system's type utilities"
+      },
+      {
+        "case": "The ramp for markup of your own",
+        "use": "widget-type"
+      }
+    ],
+    "guidance": ["Choose the role, not a size."],
     "related": ["widget-surface", "widget-card"]
   },
   "anatomy": {
@@ -44,7 +55,7 @@
     },
     "takes-the-card-size": {
       "kind": "shared",
-      "description": "Without a size of its own it takes the enclosing card\u2019s.",
+      "description": "Without a size of its own it takes the enclosing card’s.",
       "tests": [
         {
           "renderer": "react",

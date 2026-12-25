@@ -4,7 +4,20 @@
   "intent": "Show a key or a shortcut as a key cap, quiet enough to sit inside a menu row, a tooltip or running text.",
   "usage": {
     "summary": "Kbd presents keyboard input notation without implying an interactive control.",
-    "when": "Render the same shortcut the product actually handles and keep it supplemental to an action label.",
+    "when": "A shortcut the product really has, beside the action it runs.",
+    "whenNot": [
+      {
+        "case": "A status or a count",
+        "use": "badge"
+      },
+      {
+        "case": "Code in a sentence",
+        "instead": "The code element"
+      }
+    ],
+    "guidance": [
+      "Render the same shortcut the product actually handles and keep it supplemental to an action label."
+    ],
     "related": ["command", "tooltip"]
   },
   "anatomy": {

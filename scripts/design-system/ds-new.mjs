@@ -10,15 +10,18 @@
  *
  * Usage:
  *   pnpm ds:new <slug> --archetype <id> --category <id> --summary <text>
- *     --usage <text> --related <slug,slug> [--dry-run] [--no-generate]
+ *     --when <text> --when-not <situation=slug or words> --guidance <text>
+ *     --related <slug,slug> [--dry-run] [--no-generate]
  *
+ * --when-not  repeats: a situation it does not fit, then what to use there.
+ * --guidance  repeats: one instruction on using it well a time.
  * --dry-run  checks the name, the options and every registry anchor, and
  *            lists what would change, without writing. CI runs it so a
  *            registry that changes shape breaks the scaffold at once.
  * --no-generate  writes the files but skips the rule data, the agent index, the
  *            builds and the audit rewrites.
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import process from 'node:process'
 import { parseArgs } from 'node:util'
@@ -52,6 +55,7 @@ import {
   addReactCells,
   storyFile,
   testFile,
+  parseWhenNot,
 } from './lib/ds-new.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
@@ -63,7 +67,9 @@ const { values, positionals } = parseArgs({
     archetype: { type: 'string' },
     category: { type: 'string' },
     summary: { type: 'string' },
-    usage: { type: 'string' },
+    when: { type: 'string' },
+    'when-not': { type: 'string', multiple: true, default: [] },
+    guidance: { type: 'string', multiple: true, default: [] },
     related: { type: 'string' },
     'dry-run': { type: 'boolean', default: false },
     'no-generate': { type: 'boolean', default: false },
@@ -103,6 +109,7 @@ const archetypes = archetypeIds(read(paths.archetypes))
 const catalogSource = read(paths.catalog)
 const categories = catalogCategories(catalogSource)
 const knownSlugs = catalogSlugs(catalogSource)
+const knownSpecs = readdirSync(path.join(root, 'packages/design/components'))
 const related = (values.related ?? '')
   .split(',')
   .map(item => item.trim())
@@ -118,10 +125,22 @@ if (!categories.includes(values.category)) {
 }
 for (const [option, text] of [
   ['summary', values.summary],
-  ['usage', values.usage],
+  ['when', values.when],
 ]) {
   if (!text || text.length <= 20)
     problems.push(`--${option} must be a sentence longer than 20 characters`)
+}
+let whenNot = []
+try {
+  whenNot = values['when-not'].map(text => parseWhenNot(text, knownSpecs))
+} catch (error) {
+  problems.push(error.message)
+}
+if (values['when-not'].length === 0) {
+  problems.push('--when-not needs at least one situation, as "<situation>=<slug or words>"')
+}
+if (values.guidance.length === 0 || values.guidance.some(line => line.length < 10)) {
+  problems.push('--guidance needs at least one line of 10 characters or more')
 }
 if (related.length < 2) problems.push('--related needs at least two existing component slugs')
 const unknown = related.filter(item => !knownSlugs.includes(item))
@@ -166,7 +185,9 @@ const created = new Map([
     paths.spec,
     specSource(names, values.archetype, {
       summary: values.summary,
-      usage: values.usage,
+      when: values.when,
+      whenNot,
+      guidance: values.guidance,
       related,
     }),
   ],

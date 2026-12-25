@@ -134,10 +134,16 @@ describe('component guidance from the catalog', () => {
     await cleanup()
   })
 
-  it('renders the catalog usage line', async () => {
+  it('says when to use a component, and links what to use where it does not fit', async () => {
     const button = componentCatalogItems.find(item => item.slug === 'button')
     const { container, cleanup } = await render(<ComponentUsage slug="button" />)
-    expect(container.textContent).toBe(button?.usage)
+    expect(container.querySelector('p')?.textContent).toBe(button?.usage)
+    const rows = [...container.querySelectorAll('tbody tr')].map(row => ({
+      case: row.querySelector('td')?.textContent,
+      href: row.querySelector('a')?.getAttribute('href'),
+    }))
+    expect(rows).toContainEqual({ case: 'Copying text', href: '/components/copy-button' })
+    expect(rows).toHaveLength(button?.whenNot.length ?? 0)
     await cleanup()
   })
 })

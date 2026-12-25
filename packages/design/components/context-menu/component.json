@@ -4,7 +4,20 @@
   "intent": "Offer the actions for a thing in a menu opened where the pointer is, by a secondary click or the keyboard's context-menu key, instead of the browser's own menu.",
   "usage": {
     "summary": "Context Menu exposes supplemental actions from right-click or long-press interaction.",
-    "when": "Never make it the only path to an action; provide a visible keyboard- and touch-reachable route.",
+    "when": "A faster route to actions on the thing under the pointer.",
+    "whenNot": [
+      {
+        "case": "The only way to an action",
+        "use": "dropdown-menu"
+      },
+      {
+        "case": "The commands of a whole app",
+        "use": "menubar"
+      }
+    ],
+    "guidance": [
+      "Never make it the only path to an action; provide a visible keyboard- and touch-reachable route."
+    ],
     "related": ["dropdown-menu", "menubar"]
   },
   "composes": "dropdown-menu",

@@ -4,7 +4,22 @@
   "intent": "Show where a page sits in a hierarchy and lead back up it, one link per level, ending at the current page.",
   "usage": {
     "summary": "Breadcrumb exposes the current page within a navigable hierarchy.",
-    "when": "Mark the final item as the current page and collapse only intermediate levels.",
+    "when": "A page several levels deep, where people need the way back up.",
+    "whenNot": [
+      {
+        "case": "Moving between pages of one list",
+        "use": "pagination"
+      },
+      {
+        "case": "The tree of a whole site or app",
+        "use": "sidebar-nav-tree"
+      },
+      {
+        "case": "The way back on a phone screen",
+        "use": "page-title"
+      }
+    ],
+    "guidance": ["Mark the final item as the current page and collapse only intermediate levels."],
     "related": ["pagination", "navigation-menu", "sidebar-nav-tree"]
   },
   "anatomy": {

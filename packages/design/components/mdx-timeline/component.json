@@ -5,7 +5,18 @@
   "composes": "mdx-sequence",
   "usage": {
     "summary": "Timeline is an MDX block that sets events down a spine, each a date and a dot beside a title and its content.",
-    "when": "Use it in an article or a case study for events in time order; for a procedure, use Steps.",
+    "when": "Events in time order, in an article or a case study.",
+    "whenNot": [
+      {
+        "case": "A procedure",
+        "use": "mdx-steps"
+      },
+      {
+        "case": "Layers of a model",
+        "use": "mdx-layer-stack"
+      }
+    ],
+    "guidance": ["Give every event a date."],
     "related": ["mdx-sequence", "mdx-steps"]
   },
   "anatomy": {

@@ -61,7 +61,8 @@ const checks = {
   scaffold:
     'pnpm ds:new scaffold-probe --dry-run --archetype marker --category feedback-and-utilities' +
     ' --summary "Probe that the scaffold still finds every registry anchor."' +
-    ' --usage "Never written: the dry run only resolves the registry edits." --related badge,kbd',
+    ' --when "Never written: the dry run only resolves the registry edits."' +
+    ' --when-not "A real component=badge" --guidance "Never written either." --related badge,kbd',
 }
 
 const words = process.argv.slice(2)

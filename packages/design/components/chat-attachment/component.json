@@ -4,7 +4,22 @@
   "intent": "Show a file sent with a message, or waiting in a composer to be sent, as a chip the reader recognises at a glance: the picture itself for an image, the file's icon and type for anything else.",
   "usage": {
     "summary": "Shows one file sent with a message: an image as a thumbnail, any other file as its name and type.",
-    "when": "Wrap chips in ChatAttachments. In a composer, give each a remove button (`onRemove`) and `busy` while it uploads; in a sent turn, pass them as ChatMessage's `attachments`, which draws them above the bubble on the turn's side. Map a `file` part from @atom63/agent to one chip.",
+    "when": "A file in a chat, waiting in the composer or sent with a turn.",
+    "whenNot": [
+      {
+        "case": "A place to drop files outside a chat",
+        "use": "file-dropzone"
+      },
+      {
+        "case": "A picture to look at in the reply",
+        "use": "image"
+      }
+    ],
+    "guidance": [
+      "Wrap chips in ChatAttachments.",
+      "In a composer, give each a remove button (`onRemove`) and `busy` while it uploads; in a sent turn, pass them as ChatMessage's `attachments`, which draws them above the bubble on the turn's side.",
+      "Map a `file` part from @atom63/agent to one chip."
+    ],
     "related": ["chat-composer", "chat-message", "file-dropzone"]
   },
   "anatomy": {

@@ -5,7 +5,14 @@
   "composes": "frame",
   "usage": {
     "summary": "AppearanceMenu is the floating flyout around AppearancePanel: a Frame in the bottom corner with a header (title, description, close), the panel in a scroll area, and a footer with the shortcut and a reset button. Its trigger shows the shortcut beside its label.",
-    "when": "Use it on a web page, opened by its trigger or the Cmd+, shortcut; in a settings surface of your own, render AppearancePanel directly.",
+    "when": "A web page that lets people change its look from a floating panel, opened by a trigger or Cmd+,.",
+    "whenNot": [
+      {
+        "case": "A settings screen of your own",
+        "use": "appearance-panel"
+      }
+    ],
+    "guidance": ["Mount it once, near the app root."],
     "related": ["appearance-panel", "frame", "kbd", "popover"]
   },
   "anatomy": {

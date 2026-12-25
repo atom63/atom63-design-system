@@ -4,7 +4,22 @@
   "intent": "Change a persistent boolean setting.",
   "usage": {
     "summary": "Switch changes one setting between immediate on and off states.",
-    "when": "Label the setting rather than the state, and use Checkbox when submission is deferred.",
+    "when": "A setting that takes effect at once.",
+    "whenNot": [
+      {
+        "case": "A choice sent with a form",
+        "use": "checkbox"
+      },
+      {
+        "case": "A tool that is on or off",
+        "use": "toggle"
+      },
+      {
+        "case": "Two named options",
+        "use": "segmented-control"
+      }
+    ],
+    "guidance": ["Name the setting, not its state."],
     "related": ["checkbox", "toggle", "field"]
   },
   "anatomy": {

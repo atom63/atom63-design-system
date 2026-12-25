@@ -1,6 +1,10 @@
 import { DocExample } from '@atom63/mdx/blocks'
 import { Badge } from '@atom63/ui-react'
-import { ComponentGuidanceSection, ComponentUsage } from '../components/component-guidance'
+import {
+  ComponentGuidanceList,
+  ComponentGuidanceSection,
+  ComponentUsage,
+} from '../components/component-guidance'
 import { TokenInspector } from '../components/token-inspector'
 
 # Badge
@@ -34,7 +38,11 @@ Badge is a small labelled chip for status or classification beside the content i
 
 <ComponentUsage slug="badge" />
 
-Use a badge for a short label that classifies or describes nearby content. Use a Button or a Toggle for an action, an Alert for a message the reader has to act on, and the Button `indicator` for an unread count on a control.
+## Guidance
+
+<ComponentGuidanceList slug="badge" />
+
+For an unread count on a control, use the Button's `indicator`.
 
 ## Choosing a variant
 

@@ -4,7 +4,24 @@
   "intent": "Communicate an ongoing operation or measured completion.",
   "usage": {
     "summary": "Progress composes labelled determinate or indeterminate task progress.",
-    "when": "Provide a value only when progress is measurable and keep the accessible label current.",
+    "when": "Work whose length is known: an upload, an export, a course.",
+    "whenNot": [
+      {
+        "case": "Work of unknown length",
+        "use": "spinner"
+      },
+      {
+        "case": "A level that does not advance",
+        "use": "meter"
+      },
+      {
+        "case": "A few named stages",
+        "use": "steps"
+      }
+    ],
+    "guidance": [
+      "Provide a value only when progress is measurable and keep the accessible label current."
+    ],
     "related": ["spinner", "skeleton", "load-more-trigger"]
   },
   "anatomy": {

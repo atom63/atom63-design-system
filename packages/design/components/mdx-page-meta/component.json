@@ -4,7 +4,18 @@
   "intent": "Open a page with its title, a one-line description and the facts a reader checks first.",
   "usage": {
     "summary": "PageMeta is an MDX block that heads a page: an eyebrow and meta row, the page title and a description.",
-    "when": "Use it once, at the top of an article or a doc page; for a section heading inside the page, write a heading in the prose.",
+    "when": "The top of an article or a doc page, once: its title, a description and a row of details.",
+    "whenNot": [
+      {
+        "case": "The people behind a project",
+        "use": "mdx-credits"
+      },
+      {
+        "case": "The title of a section",
+        "instead": "A heading in the prose"
+      }
+    ],
+    "guidance": ["Leave out details you cannot keep up to date."],
     "related": ["mdx-key-idea", "mdx-callout"]
   },
   "anatomy": {

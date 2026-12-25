@@ -4,7 +4,20 @@
   "intent": "Capture a multi-line text value while preserving editing and validation semantics.",
   "usage": {
     "summary": "Textarea provides the shared multiline field with size, invalid, disabled, and unstyled states.",
-    "when": "Pair it with a label and set a useful minimum height without preventing content growth.",
+    "when": "Text of more than one line: a note, a description.",
+    "whenNot": [
+      {
+        "case": "One line",
+        "use": "input"
+      },
+      {
+        "case": "A message to an assistant",
+        "use": "chat-composer"
+      }
+    ],
+    "guidance": [
+      "Pair it with a label and set a useful minimum height without preventing content growth."
+    ],
     "related": ["input", "field"]
   },
   "anatomy": {

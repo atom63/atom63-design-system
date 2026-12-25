@@ -34,7 +34,7 @@
       "description": "When to reach for the component and when not to, for the people and agents choosing one: the docs page, the `atom63` CLI and the agent index read it from here (packages/design/generated/component-usage.json). It is design guidance, so it lives with the rest of the design point of view, not in a renderer or the docs site.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["summary", "when", "related"],
+      "required": ["summary", "when", "whenNot", "guidance", "related"],
       "properties": {
         "summary": {
           "description": "What the component is, in one sentence (the docs page's lead).",
@@ -42,12 +42,48 @@
           "minLength": 21
         },
         "when": {
-          "description": "When to use it and what to use instead, in a sentence or two; the first line of the page's guidance.",
+          "description": "The situation to use it in, in a sentence or two. What to use instead goes in `whenNot`, and how to use it in `guidance`.",
           "type": "string",
           "minLength": 21
         },
+        "whenNot": {
+          "description": "The situations people reach for it in where something else fits better, each with what to use there: a component with a spec (`use`), or words when no component does the job (`instead`).",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["case"],
+            "properties": {
+              "case": {
+                "description": "The situation, as a phrase without a full stop, such as `Several lines of text`.",
+                "type": "string",
+                "pattern": "^[A-Z0-9`<].*[^.]$",
+                "maxLength": 119
+              },
+              "use": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$"
+              },
+              "instead": {
+                "type": "string",
+                "pattern": "^[A-Z0-9`<].*[^.]$",
+                "minLength": 4,
+                "maxLength": 119
+              }
+            },
+            "oneOf": [
+              {
+                "required": ["use"]
+              },
+              {
+                "required": ["instead"]
+              }
+            ]
+          }
+        },
         "guidance": {
-          "description": "Lines that replace its catalog group's general guidance on the docs page.",
+          "description": "How to use it well, one instruction a line: the Guidance list on the docs page.",
           "type": "array",
           "items": {
             "type": "string",

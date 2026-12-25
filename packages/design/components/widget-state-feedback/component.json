@@ -4,7 +4,14 @@
   "intent": "Tell the person a widget is loading, has nothing to show or failed, and offer recovery, at the tile's density.",
   "usage": {
     "summary": "WidgetStateFeedback is a widget's loading, empty and error state: a badge, a title and a description, and for an error a retry and a details disclosure, at the compact or the large density.",
-    "when": "Use it for any widget that is not showing its content; use FeedbackState outside widgets.",
+    "when": "A widget with no content to show: loading, empty or failed.",
+    "whenNot": [
+      {
+        "case": "A region outside widgets",
+        "use": "feedback-state"
+      }
+    ],
+    "guidance": ["Keep the widget's size while it shows."],
     "related": ["feedback-state", "widget-card"]
   },
   "anatomy": {

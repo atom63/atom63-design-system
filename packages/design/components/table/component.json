@@ -4,7 +4,28 @@
   "intent": "Lay out records in rows and columns to compare and scan, with sortable columns, selectable rows and a scroller for wide tables.",
   "usage": {
     "summary": "Table provides semantic table regions with shared typography, spacing, and states.",
-    "when": "Keep header relationships intact and add horizontal containment for genuinely wide data. For a dense table (admin, payments, issues), pass size=\"sm\": rows are 33px, and a row checkbox or a 24px row menu (size=\"icon-xs\") keeps its hit area without making the row taller. Mark a selected row with TableRow selected; cells stay on one line unless TableCell wrap lets long text break. Give a column of numbers or money align=\"end\" on its TableHead and TableCells: it ends the column at the inline end in tabular figures. Name an overflowing table with a TableCaption or aria-label, which also names its scroll region.",
+    "when": "Rows people compare by column.",
+    "whenNot": [
+      {
+        "case": "Rows with a title and little else",
+        "use": "item"
+      },
+      {
+        "case": "The shape of the numbers",
+        "use": "chart"
+      },
+      {
+        "case": "Editing many cells at once",
+        "instead": "A data grid"
+      }
+    ],
+    "guidance": [
+      "Keep header relationships intact and add horizontal containment for genuinely wide data.",
+      "For a dense table (admin, payments, issues), pass size=\"sm\": rows are 33px, and a row checkbox or a 24px row menu (size=\"icon-xs\") keeps its hit area without making the row taller.",
+      "Mark a selected row with TableRow selected; cells stay on one line unless TableCell wrap lets long text break.",
+      "Give a column of numbers or money align=\"end\" on its TableHead and TableCells: it ends the column at the inline end in tabular figures.",
+      "Name an overflowing table with a TableCaption or aria-label, which also names its scroll region."
+    ],
     "related": ["pagination", "scroll-area"]
   },
   "anatomy": {

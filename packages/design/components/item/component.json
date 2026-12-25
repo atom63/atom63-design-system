@@ -4,7 +4,26 @@
   "intent": "Group related rows on one inset surface with a divider between rows, as in a grouped settings list.",
   "usage": {
     "summary": "Item provides structured row regions for media, content, actions, and supporting detail.",
-    "when": "Keep the row hierarchy predictable and avoid nesting unrelated actions inside a row-level link. For a dense list (an inbox, a message list), pass size=\"sm\" (12px block padding) or size=\"xs\" (8px); the default is 16px. Put rows in an ItemGroup: it is a list, so a screen reader hears the count.",
+    "when": "A row in a list: a person, a file, a setting.",
+    "whenNot": [
+      {
+        "case": "A piece of content that stands alone",
+        "use": "card"
+      },
+      {
+        "case": "Rows people compare by column",
+        "use": "table"
+      },
+      {
+        "case": "Actions in a menu",
+        "use": "dropdown-menu"
+      }
+    ],
+    "guidance": [
+      "Keep the row hierarchy predictable and avoid nesting unrelated actions inside a row-level link.",
+      "For a dense list (an inbox, a message list), pass size=\"sm\" (12px block padding) or size=\"xs\" (8px); the default is 16px.",
+      "Put rows in an ItemGroup: it is a list, so a screen reader hears the count."
+    ],
     "related": ["card", "separator", "avatar"]
   },
   "anatomy": {

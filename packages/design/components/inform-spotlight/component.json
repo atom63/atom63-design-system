@@ -5,7 +5,18 @@
   "composes": "inform",
   "usage": {
     "summary": "InformSpotlight is the guiding surface of the inform pattern: a modal step that dims the page around an anchor and explains it in a bubble.",
-    "when": "Use it for a guide step about one control; use the dialog for a message that is not about a place on the page.",
+    "when": "One step of a guide, about one control on the page.",
+    "whenNot": [
+      {
+        "case": "News that is not about a place on the page",
+        "use": "inform-corner-flyout"
+      },
+      {
+        "case": "Help people open themselves",
+        "use": "popover"
+      }
+    ],
+    "guidance": ["Point at a control that is on screen."],
     "related": ["inform", "inform-dialog", "popover"]
   },
   "anatomy": {

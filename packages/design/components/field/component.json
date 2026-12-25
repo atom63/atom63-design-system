@@ -4,7 +4,20 @@
   "intent": "Associate a control with its label, supporting description, and validation feedback.",
   "usage": {
     "summary": "Field composes labels, descriptions, errors, and controls into consistent form structure.",
-    "when": "Keep the control id and ARIA relationships explicit; layout does not replace semantic wiring.",
+    "when": "One form control with its label, help text and error.",
+    "whenNot": [
+      {
+        "case": "A form that React Hook Form validates",
+        "use": "form"
+      },
+      {
+        "case": "A parameter in an inspector",
+        "use": "property-row"
+      }
+    ],
+    "guidance": [
+      "Point `FieldLabel`'s `htmlFor` at the control; Field connects the description and the error to it."
+    ],
     "related": ["form", "input", "label"]
   },
   "anatomy": {

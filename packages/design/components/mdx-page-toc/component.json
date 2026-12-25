@@ -5,7 +5,18 @@
   "composes": "connected-panel",
   "usage": {
     "summary": "PageTableOfContents lists an article’s headings and marks the one in view: as a sticky rail beside the article on wide screens, as a floating connected panel with a reading-progress line on narrow ones, as a dropdown menu, or as a plain list embedded in another surface.",
-    "when": "Use it on a long article with several sections; for a short page, leave it out, and for site navigation, use Sidebar.",
+    "when": "A long article with several sections.",
+    "whenNot": [
+      {
+        "case": "A short page",
+        "instead": "No contents list"
+      },
+      {
+        "case": "Navigation between pages",
+        "use": "sidebar"
+      }
+    ],
+    "guidance": ["Name the sections so the list reads as a summary."],
     "related": ["connected-panel", "dropdown-menu", "sidebar"]
   },
   "anatomy": {

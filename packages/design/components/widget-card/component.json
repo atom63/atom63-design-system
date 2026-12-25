@@ -5,7 +5,18 @@
   "composes": "widget-surface",
   "usage": {
     "summary": "WidgetCard is a widget tile with anatomy: a WidgetSurface whose header carries a quiet title and actions, and whose content holds blocks, text groups and rows, spaced for the tile's footprint.",
-    "when": "Use it for a widget with a title row; use WidgetSurface for a bare tile.",
+    "when": "A widget with a title row.",
+    "whenNot": [
+      {
+        "case": "A tile with no header",
+        "use": "widget-surface"
+      },
+      {
+        "case": "Content outside a widget board",
+        "use": "card"
+      }
+    ],
+    "guidance": ["Keep the title to one line."],
     "related": ["widget-surface", "widget-text"]
   },
   "anatomy": {

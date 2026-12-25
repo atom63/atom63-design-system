@@ -4,7 +4,24 @@
   "intent": "Show a picture at a reserved size, with a placeholder while it loads and a faint edge that keeps it bounded on any page.",
   "usage": {
     "summary": "Image is the system's picture: it reserves its box from the aspect ratio, shows a Skeleton while it loads, reveals the picture, draws a hairline edge just inside it, and stands a muted placeholder in for a missing or failed picture.",
-    "when": "Use it for every content image; use MediaTile for a picture that is also a link or a control, and Avatar for a person.",
+    "when": "Every picture that is content.",
+    "whenNot": [
+      {
+        "case": "A picture people press or pick",
+        "use": "media-tile"
+      },
+      {
+        "case": "A person",
+        "use": "avatar"
+      },
+      {
+        "case": "A picture in a widget",
+        "use": "widget-image"
+      }
+    ],
+    "guidance": [
+      "Describe what the picture shows in its alt text, or leave it empty when it is decoration."
+    ],
     "related": ["media-tile", "avatar", "skeleton"]
   },
   "anatomy": {

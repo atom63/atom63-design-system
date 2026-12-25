@@ -5,7 +5,18 @@
   "composes": "frame",
   "usage": {
     "summary": "MermaidDiagram is an MDX block that renders Mermaid source (flowcharts, sequence, class and state diagrams) in a Frame whose header holds the title and zoom controls; the reader zooms with the buttons and pans by dragging, and a chart that fails to parse shows the error with its source.",
-    "when": "Use it for a diagram written as Mermaid source; for a drawn figure, use FigureBlock, and for a live demo, use DemoStage.",
+    "when": "A diagram written as Mermaid source.",
+    "whenNot": [
+      {
+        "case": "A live demo",
+        "use": "mdx-demo-stage"
+      },
+      {
+        "case": "A drawn figure",
+        "instead": "FigureBlock"
+      }
+    ],
+    "guidance": ["Say in the text what the diagram shows, for people who cannot see it."],
     "related": ["frame", "mdx-demo-stage", "button"]
   },
   "anatomy": {

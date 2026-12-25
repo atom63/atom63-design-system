@@ -4,7 +4,18 @@
   "intent": "Show and hide one section of content under a trigger, with no chrome of its own, so the caller can draw the trigger it needs.",
   "usage": {
     "summary": "Collapsible controls one trigger and one region while preserving disclosure semantics.",
-    "when": "Use it for a single optional region; use Accordion when several disclosures form a set.",
+    "when": "One optional region that most people can skip.",
+    "whenNot": [
+      {
+        "case": "Several sections that form a set",
+        "use": "accordion"
+      },
+      {
+        "case": "A panel that grows out of its trigger",
+        "use": "connected-panel"
+      }
+    ],
+    "guidance": ["Say on the trigger what opens."],
     "related": ["accordion", "connected-panel"]
   },
   "anatomy": {

@@ -4,7 +4,20 @@
   "intent": "Show a money amount in a display text role, formatted for the locale, with its fraction at half size, raised or on the baseline.",
   "usage": {
     "summary": "Amount draws a money amount in a display text role, with the fraction smaller and raised, as banking and pricing screens draw a balance.",
-    "when": "Use Amount for a balance, a price or the amount being sent: the hero number of a screen. It formats the value for the locale with Intl.NumberFormat and reads as one label. Body-size amounts in rows stay plain text with tabular-nums.",
+    "when": "The hero number of a screen: a balance, a price or the amount being sent.",
+    "whenNot": [
+      {
+        "case": "A figure with a label and its change, in a row of figures",
+        "use": "stat"
+      },
+      {
+        "case": "Amounts in rows of text",
+        "instead": "Plain text with tabular-nums"
+      }
+    ],
+    "guidance": [
+      "It formats the value for the locale with Intl.NumberFormat and reads as one label."
+    ],
     "related": ["badge", "text-ticker"]
   },
   "anatomy": {

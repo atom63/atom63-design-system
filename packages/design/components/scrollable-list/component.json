@@ -4,7 +4,24 @@
   "intent": "Lay a row of cards or chips out on one line that scrolls sideways, with controls and fading edges that say there is more.",
   "usage": {
     "summary": "Scrollable List adds edge masks and optional controls to overflowing row or column content.",
-    "when": "Keep native scrolling available and use controls as an additional path, not the only one.",
+    "when": "A row of cards or chips that runs past the edge.",
+    "whenNot": [
+      {
+        "case": "One slide at a time",
+        "use": "carousel"
+      },
+      {
+        "case": "A region that scrolls down",
+        "use": "scroll-area"
+      },
+      {
+        "case": "Decoration that moves by itself",
+        "use": "marquee"
+      }
+    ],
+    "guidance": [
+      "Keep native scrolling available and use controls as an additional path, not the only one."
+    ],
     "related": ["scroll-area", "load-more-trigger", "carousel"]
   },
   "anatomy": {

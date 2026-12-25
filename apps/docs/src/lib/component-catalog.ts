@@ -13,21 +13,29 @@ export type ComponentAxisGuidance = {
   variant?: Readonly<Record<string, string>>
 }
 
+/** A situation the component does not fit, and what to use there: a component, or words. */
+export type ComponentWhenNot = {
+  case: string
+  instead?: string
+  use?: string
+}
+
 /** A spec's `usage` block, as packages/design/generated/component-usage.json carries it. */
 type ComponentUsage = {
   axes?: ComponentAxisGuidance
-  guidance?: readonly string[]
+  guidance: readonly string[]
   related: readonly string[]
   summary: string
   when: string
+  whenNot: readonly ComponentWhenNot[]
 }
 
 export type ComponentCatalogItem = {
   additionalValueExports?: readonly string[]
   axisGuidance?: ComponentAxisGuidance
   category: string
-  /** Lines that replace the group's general guidance for this component. */
-  guidance?: readonly string[]
+  /** How to use it well, one instruction a line. */
+  guidance: readonly string[]
   importPath:
     | '@atom63/ui-react'
     | '@atom63/ui-react/calendar'
@@ -37,8 +45,11 @@ export type ComponentCatalogItem = {
   slug: string
   status: ComponentStatus
   summary: string
+  /** The situation to use it in. */
   usage: string
   usageExports: readonly string[]
+  /** Where something else fits better. */
+  whenNot: readonly ComponentWhenNot[]
 }
 
 export type ComponentCatalogGroup = {
@@ -263,10 +274,11 @@ function component(slug: string, category: string): ComponentCatalogItem {
   return {
     ...definition,
     ...(usage.axes ? { axisGuidance: usage.axes } : {}),
-    ...(usage.guidance ? { guidance: usage.guidance } : {}),
+    guidance: usage.guidance,
     relatedSlugs: usage.related,
     summary: usage.summary,
     usage: usage.when,
+    whenNot: usage.whenNot,
     category,
     importPath: definition.importPath ?? '@atom63/ui-react',
     slug,
