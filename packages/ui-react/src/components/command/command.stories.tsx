@@ -214,6 +214,7 @@ export const ProgrammaticHandle: Story = {
 
 /* Every DS theme × light/dark — the inline palette chrome reads a63 overlay tokens. */
 export const Themes: Story = {
+  tags: ['no-visual'],
   render: () => (
     <div style={{ display: 'grid', gap: 12 }}>
       {themes.map(theme =>

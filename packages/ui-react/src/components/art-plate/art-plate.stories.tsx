@@ -98,6 +98,7 @@ export const Card: Story = {
 }
 
 export const Themes: Story = {
+  tags: ['no-visual'],
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--a63-space-3)' }}>
       {themes.map(theme =>

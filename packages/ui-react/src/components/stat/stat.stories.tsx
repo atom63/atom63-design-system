@@ -70,6 +70,7 @@ export const KpiRow: Story = {
 }
 
 export const Themes: Story = {
+  tags: ['no-visual'],
   render: args => (
     <div style={{ display: 'grid', gap: 12 }}>
       {themes.map(theme =>

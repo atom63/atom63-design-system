@@ -381,6 +381,7 @@ function SelectCell({ portalContainer }: { portalContainer: RefObject<HTMLDivEle
 }
 
 export const Themes: Story = {
+  tags: ['no-visual'],
   render: () => (
     <PortalThemes
       cellStyle={{ flexWrap: 'wrap', minHeight: 72 }}

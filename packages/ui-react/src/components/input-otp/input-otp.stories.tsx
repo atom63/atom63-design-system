@@ -90,6 +90,7 @@ export const Invalid: Story = {
 
 /* The segmented field across all 4 DS themes × light/dark. */
 export const Themes: Story = {
+  tags: ['no-visual'],
   render: () => (
     <div style={{ display: 'grid', gap: 12 }}>
       {themes.map(theme =>

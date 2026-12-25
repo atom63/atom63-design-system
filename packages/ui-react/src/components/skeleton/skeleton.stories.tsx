@@ -47,6 +47,7 @@ export const Shapes: Story = {
 
 /* The muted pulse resolves against each DS theme × mode surface. */
 export const Themes: Story = {
+  tags: ['no-visual'],
   render: () => (
     <div style={{ display: 'grid', gap: 12, width: 'min(36rem, 80vw)' }}>
       {themes.map(theme =>

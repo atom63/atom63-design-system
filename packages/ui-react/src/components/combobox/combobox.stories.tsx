@@ -256,6 +256,7 @@ export const Sizes: Story = {
 }
 
 export const Themes: Story = {
+  tags: ['no-visual'],
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--a63-spacing-item)' }}>
       {themes.map(theme =>

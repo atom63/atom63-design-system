@@ -134,6 +134,7 @@ export const ForcedColors: Story = {
 // The trigger bar is the always-visible surface; the shared content panel is
 // portalled, so the matrix documents the trigger chrome across all 4 DS themes.
 export const Themes: Story = {
+  tags: ['no-visual'],
   parameters: repeatedLandmarks,
   render: () => (
     <PortalThemes

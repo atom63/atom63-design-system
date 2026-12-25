@@ -187,7 +187,8 @@ committed baselines are the same image. Two stories that draw the same pixels me
 not show what its name says (a menu that only opens on right-click, a viewer that only opens on a
 click) or repeats another. Make the story show it, with a `play` that opens it or a `visualState`;
 a story whose difference no still capture can hold (a motion-only state, a layout that appears
-wider than the 1280px capture, a remote video that never decodes) gets `tags: ['no-visual']`,
+wider than the 1280px capture, a remote video that never decodes) and a `Themes` story that draws
+nothing the docs' theme review page doesn't (its screenshots cover it) gets `tags: ['no-visual']`,
 which keeps it out of the `visual` project, and its baseline is deleted. Its `play` still runs in
 the other projects.
 

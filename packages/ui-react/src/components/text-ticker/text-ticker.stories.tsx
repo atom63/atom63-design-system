@@ -121,6 +121,7 @@ export const StaticTruncate: Story = {
 /* The ticker across all 4 DS themes × light/dark. autoPlay so the marquee is
    visible without hover in the static grid. */
 export const Themes: Story = {
+  tags: ['no-visual'],
   render: () => (
     <div style={{ display: 'grid', gap: 12 }}>
       {themes.map(theme =>

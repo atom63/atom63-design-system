@@ -48,6 +48,7 @@ export const States: Story = {
 export const ForcedColors: Story = { render: States.render }
 
 export const Themes: Story = {
+  tags: ['no-visual'],
   render: () => (
     <div style={{ display: 'grid', gap: 12 }}>
       {themes.map(theme =>

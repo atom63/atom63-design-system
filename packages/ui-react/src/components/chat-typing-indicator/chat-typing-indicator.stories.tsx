@@ -34,6 +34,7 @@ export const InMessage: Story = {
 export const ForcedColors: Story = { render: InMessage.render }
 
 export const Themes: Story = {
+  tags: ['no-visual'],
   render: args => (
     <ThemeMatrix>
       <ChatTypingIndicator {...args} />

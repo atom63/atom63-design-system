@@ -66,6 +66,7 @@ export const Muted: Story = {
 }
 
 export const Themes: Story = {
+  tags: ['no-visual'],
   args: { href: '#internal', kind: 'internal' },
   render: () => (
     <div style={{ display: 'grid', gap: 12 }}>

@@ -66,6 +66,7 @@ export const Dark: Story = { ...Playground, globals: { mode: 'dark' } }
 /* The static check in every theme and mode, on the panel surface, in the success
    colour it is drawn in after a save and in the inherited text colour. */
 export const Themes: Story = {
+  tags: ['no-visual'],
   render: () => (
     <div style={{ display: 'grid', gap: 12 }}>
       {themes.map(theme =>

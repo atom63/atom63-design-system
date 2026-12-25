@@ -97,6 +97,7 @@ export const Options: Story = {
 }
 
 export const Themes: Story = {
+  tags: ['no-visual'],
   render: () => (
     <div style={{ display: 'grid', gap: 12 }}>
       {themes.map(theme =>

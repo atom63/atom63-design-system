@@ -219,6 +219,7 @@ export const Dark: Story = { ...Playground, globals: { mode: 'dark' } }
 /* Every tone across all four themes x light/dark, one host per cell. Each host
    is a Notifications region, repeated by design. */
 export const Themes: Story = {
+  tags: ['no-visual'],
   parameters: repeatedLandmarks,
   render: () => (
     <div

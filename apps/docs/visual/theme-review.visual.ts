@@ -1,7 +1,7 @@
 import { globSync, readFileSync } from 'node:fs'
 import path from 'node:path'
-import { expect, test } from '@playwright/test'
-import { MODES, openSet, SETS } from './theme-review'
+import { expect, type Page, test } from '@playwright/test'
+import { applySettings, EXTREMES, MODES, openSet, SETS } from './theme-review'
 
 /*
  * The theme review page draws every component of every package in every theme. Its unit test finds
@@ -93,7 +93,34 @@ const FIND_CUT_TEXT = `(() => {
   return [...cut]
 })()`
 
-for (const { compare, title } of SETS) {
+/** Each section of the set, against its baseline. */
+async function compareSections(page: Page, variant: string) {
+  // Each frame's dialog focuses itself; which one ends up with the ring is a race.
+  await page.evaluate('document.activeElement?.blur(); window.focus()')
+  for (const section of await page.locator('section[id]:has([data-covers])').all()) {
+    const id = await section.getAttribute('id')
+    await expect.soft(section).toHaveScreenshot(`theme-review-${id}-${variant}.png`, {
+      maxDiffPixels: 40,
+      stylePath: path.join(import.meta.dirname, 'screenshot.css'),
+      // Playwright's 0.2 lets a border go from grey 90% to 83%, and red to orange. This one catches
+      // a step of the neutral ramp; the shots are taken and compared in one container.
+      threshold: 0.02,
+      timeout: 30_000,
+    })
+  }
+}
+
+async function expectNoCutText(page: Page) {
+  // Polled: a popup follows its trigger a moment after the window is resized.
+  await expect.soft
+    .poll(() => page.evaluate(FIND_CUT_TEXT), {
+      message: 'text cut off by its box (or give the row `cuts`)',
+      timeout: 10_000,
+    })
+    .toEqual([])
+}
+
+for (const { title } of SETS) {
   for (const mode of MODES) {
     test(`${title}, ${mode.toLowerCase()}`, async ({ page }) => {
       test.setTimeout(120_000)
@@ -104,28 +131,17 @@ for (const { compare, title } of SETS) {
           timeout: 30_000,
         })
         .toEqual([])
-
-      // Polled: a popup follows its trigger a moment after the window is resized.
-      await expect.soft
-        .poll(() => page.evaluate(FIND_CUT_TEXT), {
-          message: 'text cut off by its box (or give the row `cuts`)',
-          timeout: 10_000,
-        })
-        .toEqual([])
-
-      if (!compare) return
-      // Each frame's dialog focuses itself; which one ends up with the ring is a race.
-      await page.evaluate('document.activeElement?.blur(); window.focus()')
-      for (const section of await page.locator('section[id]:has([data-covers])').all()) {
-        const id = await section.getAttribute('id')
-        await expect
-          .soft(section)
-          .toHaveScreenshot(`theme-review-${id}-${mode.toLowerCase()}.png`, {
-            maxDiffPixels: 100,
-            stylePath: path.join(import.meta.dirname, 'screenshot.css'),
-            timeout: 30_000,
-          })
-      }
+      await expectNoCutText(page)
+      await compareSections(page, mode.toLowerCase())
     })
   }
 }
+
+for (const { mode, name, settings } of EXTREMES)
+  test(`Components, ${name} settings`, async ({ page }) => {
+    test.setTimeout(120_000)
+    await openSet(page, 'Components', mode)
+    await applySettings(page, settings)
+    await expectNoCutText(page)
+    await compareSections(page, name)
+  })

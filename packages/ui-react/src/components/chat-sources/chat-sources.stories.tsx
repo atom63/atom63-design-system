@@ -67,6 +67,7 @@ export const RightToLeft: Story = {
 }
 
 export const Themes: Story = {
+  tags: ['no-visual'],
   render: () => (
     <ThemeMatrix>
       <ChatSources defaultOpen label="Used 4 sources">

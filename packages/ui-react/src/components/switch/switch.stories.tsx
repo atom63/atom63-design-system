@@ -299,6 +299,7 @@ export const WithThumbIconColorOverride: Story = {
 
 /* Checked = each theme's primary automatically (terminal green, etc.). */
 export const Themes: Story = {
+  tags: ['no-visual'],
   parameters: { layout: 'fullscreen' },
   render: () => (
     <div

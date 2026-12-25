@@ -46,6 +46,7 @@ export const Narrow: Story = {
 export const Disabled: Story = { args: { disabled: true } }
 
 export const Themes: Story = {
+  tags: ['no-visual'],
   render: args => (
     <ThemeMatrix>
       <ChatSuggestions {...args} />

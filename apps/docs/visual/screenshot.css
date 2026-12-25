@@ -2,3 +2,8 @@
 video::-webkit-media-controls {
   display: none !important;
 }
+
+/* A skeleton line takes its length from its React id, which depends on what was mounted before it. */
+.a63-Sidebar-menu-skeleton-text {
+  --skeleton-width: 70% !important;
+}

@@ -163,6 +163,7 @@ export const Streaming: Story = {
 }
 
 export const Themes: Story = {
+  tags: ['no-visual'],
   render: () => (
     <ThemeMatrix>
       <div style={{ display: 'flex', flexDirection: 'column', height: '14rem' }}>
