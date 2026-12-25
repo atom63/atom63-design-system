@@ -752,10 +752,11 @@ export {
   Toolbar,
   ToolbarButton,
   ToolbarGroup,
+  ToolbarLink,
   ToolbarPrimitive,
   ToolbarSeparator,
 } from './components/toolbar'
-export type { ToolbarButtonProps, ToolbarProps } from './components/toolbar'
+export type { ToolbarButtonProps, ToolbarLinkProps, ToolbarProps } from './components/toolbar'
 export {
   Tooltip,
   TooltipContent,

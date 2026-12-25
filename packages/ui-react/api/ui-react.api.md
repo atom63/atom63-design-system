@@ -3603,6 +3603,12 @@ export type ToolbarButtonProps = Omit<ButtonProps, 'render'> & Pick<ToolbarPrimi
 // @public (undocumented)
 export function ToolbarGroup(input: ToolbarPrimitive.Group.Props): React$1.ReactElement;
 
+// @public (undocumented)
+export function ToolbarLink(input: ToolbarLinkProps): React$1.ReactElement;
+
+// @public
+export type ToolbarLinkProps = Omit<useRender.ComponentProps<'a'>, 'type'> & Pick<ButtonProps, 'edge' | 'indicator' | 'indicatorLabel' | 'shape' | 'size' | 'tone' | 'variant'>;
+
 export { ToolbarPrimitive }
 
 // @public (undocumented)

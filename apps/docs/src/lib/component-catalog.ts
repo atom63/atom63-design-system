@@ -236,7 +236,9 @@ const componentDefinitions: Record<string, ComponentDefinition> = {
   toaster: { additionalValueExports: ['toast'], usageExports: ['Toaster', 'toast'] },
   toggle: { usageExports: ['Toggle'] },
   'toggle-group': { usageExports: ['ToggleGroup', 'ToggleGroupItem', 'ToggleGroupSeparator'] },
-  toolbar: { usageExports: ['Toolbar', 'ToolbarGroup', 'ToolbarButton', 'ToolbarSeparator'] },
+  toolbar: {
+    usageExports: ['Toolbar', 'ToolbarGroup', 'ToolbarButton', 'ToolbarLink', 'ToolbarSeparator'],
+  },
   tooltip: { usageExports: ['TooltipProvider', 'Tooltip', 'TooltipTrigger', 'TooltipContent'] },
 }
 

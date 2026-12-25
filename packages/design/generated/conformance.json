@@ -4711,6 +4711,7 @@
           "one-tab-stop": "tested",
           "arrow-keys-move-focus": "tested",
           "exposes-toolbar-role-and-orientation": "tested",
+          "links-stay-links": "tested",
           "disabled-toolbar-disables-controls": "tested"
         }
       },
@@ -4725,6 +4726,7 @@
           "one-tab-stop": "untested",
           "arrow-keys-move-focus": "untested",
           "exposes-toolbar-role-and-orientation": "untested",
+          "links-stay-links": "untested",
           "disabled-toolbar-disables-controls": "untested"
         }
       }

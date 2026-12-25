@@ -780,7 +780,7 @@
   },
   "toolbar": {
     "summary": "Toolbar groups the actions and controls that act on one view or selection into a single row with arrow-key focus.",
-    "when": "Put the view's secondary actions in a Toolbar as muted ghost buttons, group related ones, separate the groups, and keep the main action outside it at full contrast.",
+    "when": "Put the view's secondary actions in a Toolbar as muted ghost buttons, group related ones, separate the groups, and keep the main action outside it at full contrast. Use ToolbarLink, not ToolbarButton, for an action that navigates; it has no disabled state, so leave it out when there is nowhere to go.",
     "related": ["button", "button-group", "toggle-group"]
   },
   "tooltip": {
