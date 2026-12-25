@@ -46,9 +46,7 @@ test('no recipe reads its own slot by the name its web binding prints', () => {
       if (node?.var && node.fallback === undefined) bare.add(node.var)
       return node
     })
-    const slots = recipe.rules
-      .filter(rule => (rule.part ?? 'root') === 'root')
-      .flatMap(rule => Object.keys(rule.slots ?? {}))
+    const slots = recipe.rules.flatMap(rule => Object.keys(rule.slots ?? {}))
     for (const slot of new Set(slots))
       if (bare.has(`${slotPrefix}${slot}`)) reads.push(`${recipe.component}: ${slotPrefix}${slot}`)
   }
