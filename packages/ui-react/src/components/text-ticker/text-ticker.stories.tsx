@@ -62,6 +62,8 @@ export const FitsInContainer: Story = {
 /* autoPlay scrolls continuously once the content overflows, no hover needed.
    It pauses on hover and focus and shows a pause toggle (WCAG 2.2.2). */
 export const AutoPlay: Story = {
+  // Reduced motion leaves the truncated text, so its capture is StaticTruncate's.
+  tags: ['no-visual'],
   args: { autoPlay: true },
   render: args => frame(<TextTicker {...args} />),
   play: async ({ canvasElement }) => {
@@ -94,7 +96,7 @@ export const AutoPlay: Story = {
    truncated line with its ellipsis. Hover and focus still scroll it after. A
    pass of five seconds or less needs no pause toggle (WCAG 2.2.2). */
 export const PlayOnce: Story = {
-  // Reduced motion stops it, so its capture is AutoPlay's; `play` checks the difference.
+  // Reduced motion stops it, so its capture is StaticTruncate's; `play` checks the difference.
   tags: ['no-visual'],
   args: { autoPlay: 'once', marqueeSpeed: 2 },
   render: args => frame(<TextTicker {...args} />),
