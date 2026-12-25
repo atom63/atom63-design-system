@@ -92,7 +92,7 @@ export function SiteHeader({ nav }: { nav: NavItem[] }) {
   const assistant = useAssistant()
   return (
     <header className="border-border border-b print:hidden">
-      <div className="mx-auto flex max-w-6xl items-center gap-4 px-6 py-3">
+      <div className="max-w-page-wide mx-auto flex items-center gap-4 px-6 py-3">
         <Link className="text-foreground font-semibold" to="/">
           {portfolio.person.name}
         </Link>

@@ -20,11 +20,27 @@ The steps are also measured where people see them. Nobody sees a box. They see i
 | `section` | 24px | Sections and blocks; a hairline that marks the break gets 24 on each side |
 | `inset` | 16px | A panel's or a card's padding to its content edge |
 
-Page-level steps continue on the same ladder: 32, 48 and 64. Each step is a multiple of the spacing unit, so it follows density: compact density tightens every step together and the order between them holds.
+Each step is a multiple of the spacing unit, so it follows density: compact density tightens every step together and the order between them holds.
 
 <PublicTokenTable group="spacing" />
 
 In Tailwind, the steps are spacing keys of the same name: `gap-item`, `p-inset`, `space-y-section`, `ps-tight`. In CSS, read the token: `gap: var(--a63-spacing-group)`. Components inside the design system keep their own measured spacing; the hierarchy is for the layouts you compose from them.
+
+## Regions of a page
+
+The five steps space a view: a panel, a form, a list. A page of a website is read one region at a time, and a region needs more room around it than `section` gives. Five region steps continue the ladder for that, and only for that: the space above and below a region.
+
+| Step | Phone | From 640px | From 768px | For |
+|------|-------|------------|------------|-----|
+| `region-tight` | 32px | 32px | 32px | A toolbar band, a filter row, a list page |
+| `region-default` | 64px | 64px | 64px | An ordinary page |
+| `region-loose` | 64px | 64px | 80px | A region that should stand apart |
+| `region-generous` | 80px | 112px | 128px | A marketing page |
+| `region-spacious` | 96px | 128px | 160px | An opening or closing region |
+
+[`Section`](/docs/page-layout) draws them through its `spacing` prop, so reach for it first. For a full-bleed band or a region you build by hand, read the same step: `py-region-loose`, or `padding-block: var(--a63-spacing-region-loose)`. The token changes at the breakpoints itself, so write it once, with no `md:` variant. Region steps are whole multiples of the spacing unit and follow density like the rest.
+
+How wide the content of a region may get is a separate decision with its own tokens, on the [Layout](/docs/page-layout) page.
 
 ## Two passes
 
@@ -65,7 +81,7 @@ An optical pass that ends in 13px or 19px has traded one problem for another: va
 
 ### Five steps, not a scale
 
-The spacing scale has many more values, for components to be precise with. A layout needs five. Fewer steps make each one visible, and make a wrong one obvious in review.
+The spacing scale has many more values, for components to be precise with. A layout needs five, and a page picks one region step. Fewer steps make each one visible, and make a wrong one obvious in review.
 
 ## Review checklist
 

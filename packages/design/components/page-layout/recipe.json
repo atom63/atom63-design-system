@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/recipe.schema.json",
   "component": "page-layout",
-  "description": "How the page layout primitives pad, centre and space a page: Page pads its main region eight units from the top; a Container spaces its children by its gap and pads by the page gutter; the max-width frames run from 36rem to 88rem; a Section pads above and below by its spacing preset, growing at the sm and md viewports, and is flush at the top unless asked; ReaderLayout centres a reading column with an aside. The web renderer prints it as the rules of page-layout.css; page-layout.native.css holds Page's bottom and side padding, which add the safe-area insets; flex direction and centring stay in the components' utilities, and a grid Container's rails come from the grid-chrome recipe.",
+  "description": "How the page layout primitives pad, centre and space a page: Page pads its main region eight units from the top; a Container spaces its children by its gap and pads by the page gutter; the max-width frames read the page-width tokens, 576 to 1408px; a Section pads above and below by its spacing preset, which the region tokens grow at the sm and md viewports, and is flush at the top unless asked; ReaderLayout centres a reading column with an aside. The web renderer prints it as the rules of page-layout.css; page-layout.native.css holds Page's bottom and side padding, which add the safe-area insets; flex direction and centring stay in the components' utilities, and a grid Container's rails come from the grid-chrome recipe.",
   "axes": ["gap", "padding", "spacing", "top", "sectionGap"],
   "axisDefaults": {
     "gap": "8",
@@ -222,97 +222,89 @@
       }
     },
     {
-      "description": "The widest frame: at most var(--container-8xl) wide.",
+      "description": "The widest frame: at most the widest page width.",
       "part": "width-widest",
       "when": {},
       "properties": {
         "max-inline-size": {
-          "var": "--container-8xl"
+          "var": "--a63-page-width-widest"
         }
       }
     },
     {
-      "description": "The wider frame: at most var(--container-7xl) wide.",
+      "description": "The wider frame: at most the wider page width.",
       "part": "width-wider",
       "when": {},
       "properties": {
         "max-inline-size": {
-          "var": "--container-7xl"
+          "var": "--a63-page-width-wider"
         }
       }
     },
     {
-      "description": "The wide frame: at most var(--container-6xl) wide.",
+      "description": "The wide frame: at most the wide page width.",
       "part": "width-wide",
       "when": {},
       "properties": {
         "max-inline-size": {
-          "var": "--container-6xl"
+          "var": "--a63-page-width-wide"
         }
       }
     },
     {
-      "description": "The default frame: at most var(--container-5xl) wide.",
+      "description": "The default frame: at most the default page width.",
       "part": "width-default",
       "when": {},
       "properties": {
         "max-inline-size": {
-          "var": "--container-5xl"
+          "var": "--a63-page-width-default"
         }
       }
     },
     {
-      "description": "The narrow frame: at most var(--container-4xl) wide.",
+      "description": "The narrow frame: at most the narrow page width.",
       "part": "width-narrow",
       "when": {},
       "properties": {
         "max-inline-size": {
-          "var": "--container-4xl"
+          "var": "--a63-page-width-narrow"
         }
       }
     },
     {
-      "description": "The narrower frame: at most var(--container-2xl) wide.",
+      "description": "The narrower frame: at most the narrower page width.",
       "part": "width-narrower",
       "when": {},
       "properties": {
         "max-inline-size": {
-          "var": "--container-2xl"
+          "var": "--a63-page-width-narrower"
         }
       }
     },
     {
-      "description": "The narrowest frame: at most var(--container-xl) wide.",
+      "description": "The narrowest frame: at most the narrowest page width.",
       "part": "width-narrowest",
       "when": {},
       "properties": {
         "max-inline-size": {
-          "var": "--container-xl"
+          "var": "--a63-page-width-narrowest"
         }
       }
     },
     {
-      "description": "Section, tight: 8 space units below.",
+      "description": "Section, tight: the region step below.",
       "part": "section",
       "when": {
         "spacing": "tight"
       },
       "properties": {
         "padding-block-end": {
-          "calc": {
-            "op": "*",
-            "args": [
-              {
-                "var": "--a63-space-unit"
-              },
-              8
-            ]
-          }
+          "var": "--a63-spacing-region-tight"
         }
       }
     },
     {
-      "description": "Section, tight, spaced at the top: 8 space units above.",
+      "description": "Section, tight, spaced at the top: the region step above.",
       "part": "section",
       "when": {
         "spacing": "tight",
@@ -320,40 +312,24 @@
       },
       "properties": {
         "padding-block-start": {
-          "calc": {
-            "op": "*",
-            "args": [
-              {
-                "var": "--a63-space-unit"
-              },
-              8
-            ]
-          }
+          "var": "--a63-spacing-region-tight"
         }
       }
     },
     {
-      "description": "Section, default: 16 space units below.",
+      "description": "Section, default: the region step below.",
       "part": "section",
       "when": {
         "spacing": "default"
       },
       "properties": {
         "padding-block-end": {
-          "calc": {
-            "op": "*",
-            "args": [
-              {
-                "var": "--a63-space-unit"
-              },
-              16
-            ]
-          }
+          "var": "--a63-spacing-region-default"
         }
       }
     },
     {
-      "description": "Section, default, spaced at the top: 16 space units above.",
+      "description": "Section, default, spaced at the top: the region step above.",
       "part": "section",
       "when": {
         "spacing": "default",
@@ -361,40 +337,24 @@
       },
       "properties": {
         "padding-block-start": {
-          "calc": {
-            "op": "*",
-            "args": [
-              {
-                "var": "--a63-space-unit"
-              },
-              16
-            ]
-          }
+          "var": "--a63-spacing-region-default"
         }
       }
     },
     {
-      "description": "Section, loose: 16 space units below.",
+      "description": "Section, loose: the region step below.",
       "part": "section",
       "when": {
         "spacing": "loose"
       },
       "properties": {
         "padding-block-end": {
-          "calc": {
-            "op": "*",
-            "args": [
-              {
-                "var": "--a63-space-unit"
-              },
-              16
-            ]
-          }
+          "var": "--a63-spacing-region-loose"
         }
       }
     },
     {
-      "description": "Section, loose, spaced at the top: 16 space units above.",
+      "description": "Section, loose, spaced at the top: the region step above.",
       "part": "section",
       "when": {
         "spacing": "loose",
@@ -402,83 +362,24 @@
       },
       "properties": {
         "padding-block-start": {
-          "calc": {
-            "op": "*",
-            "args": [
-              {
-                "var": "--a63-space-unit"
-              },
-              16
-            ]
-          }
+          "var": "--a63-spacing-region-loose"
         }
       }
     },
     {
-      "description": "Section, loose from the md viewport: 20 space units below.",
-      "part": "section",
-      "when": {
-        "spacing": "loose",
-        "viewport": "md"
-      },
-      "properties": {
-        "padding-block-end": {
-          "calc": {
-            "op": "*",
-            "args": [
-              {
-                "var": "--a63-space-unit"
-              },
-              20
-            ]
-          }
-        }
-      }
-    },
-    {
-      "description": "Section, loose from the md viewport, spaced at the top: 20 space units above.",
-      "part": "section",
-      "when": {
-        "spacing": "loose",
-        "top": "spaced",
-        "viewport": "md"
-      },
-      "properties": {
-        "padding-block-start": {
-          "calc": {
-            "op": "*",
-            "args": [
-              {
-                "var": "--a63-space-unit"
-              },
-              20
-            ]
-          }
-        }
-      }
-    },
-    {
-      "description": "Section, generous: 20 space units below.",
+      "description": "Section, generous: the region step below.",
       "part": "section",
       "when": {
         "spacing": "generous"
       },
       "properties": {
         "padding-block-end": {
-          "calc": {
-            "op": "*",
-            "args": [
-              {
-                "var": "--a63-space-unit"
-              },
-              20
-            ]
-          }
+          "var": "--a63-spacing-region-generous"
         }
       }
     },
     {
-      "description": "Section, generous, spaced at the top: 20 space units above.",
+      "description": "Section, generous, spaced at the top: the region step above.",
       "part": "section",
       "when": {
         "spacing": "generous",
@@ -486,126 +387,24 @@
       },
       "properties": {
         "padding-block-start": {
-          "calc": {
-            "op": "*",
-            "args": [
-              {
-                "var": "--a63-space-unit"
-              },
-              20
-            ]
-          }
+          "var": "--a63-spacing-region-generous"
         }
       }
     },
     {
-      "description": "Section, generous from the sm viewport: 28 space units below.",
-      "part": "section",
-      "when": {
-        "spacing": "generous",
-        "viewport": "sm"
-      },
-      "properties": {
-        "padding-block-end": {
-          "calc": {
-            "op": "*",
-            "args": [
-              {
-                "var": "--a63-space-unit"
-              },
-              28
-            ]
-          }
-        }
-      }
-    },
-    {
-      "description": "Section, generous from the sm viewport, spaced at the top: 28 space units above.",
-      "part": "section",
-      "when": {
-        "spacing": "generous",
-        "top": "spaced",
-        "viewport": "sm"
-      },
-      "properties": {
-        "padding-block-start": {
-          "calc": {
-            "op": "*",
-            "args": [
-              {
-                "var": "--a63-space-unit"
-              },
-              28
-            ]
-          }
-        }
-      }
-    },
-    {
-      "description": "Section, generous from the md viewport: 32 space units below.",
-      "part": "section",
-      "when": {
-        "spacing": "generous",
-        "viewport": "md"
-      },
-      "properties": {
-        "padding-block-end": {
-          "calc": {
-            "op": "*",
-            "args": [
-              {
-                "var": "--a63-space-unit"
-              },
-              32
-            ]
-          }
-        }
-      }
-    },
-    {
-      "description": "Section, generous from the md viewport, spaced at the top: 32 space units above.",
-      "part": "section",
-      "when": {
-        "spacing": "generous",
-        "top": "spaced",
-        "viewport": "md"
-      },
-      "properties": {
-        "padding-block-start": {
-          "calc": {
-            "op": "*",
-            "args": [
-              {
-                "var": "--a63-space-unit"
-              },
-              32
-            ]
-          }
-        }
-      }
-    },
-    {
-      "description": "Section, spacious: 24 space units below.",
+      "description": "Section, spacious: the region step below.",
       "part": "section",
       "when": {
         "spacing": "spacious"
       },
       "properties": {
         "padding-block-end": {
-          "calc": {
-            "op": "*",
-            "args": [
-              {
-                "var": "--a63-space-unit"
-              },
-              24
-            ]
-          }
+          "var": "--a63-spacing-region-spacious"
         }
       }
     },
     {
-      "description": "Section, spacious, spaced at the top: 24 space units above.",
+      "description": "Section, spacious, spaced at the top: the region step above.",
       "part": "section",
       "when": {
         "spacing": "spacious",
@@ -613,101 +412,7 @@
       },
       "properties": {
         "padding-block-start": {
-          "calc": {
-            "op": "*",
-            "args": [
-              {
-                "var": "--a63-space-unit"
-              },
-              24
-            ]
-          }
-        }
-      }
-    },
-    {
-      "description": "Section, spacious from the sm viewport: 32 space units below.",
-      "part": "section",
-      "when": {
-        "spacing": "spacious",
-        "viewport": "sm"
-      },
-      "properties": {
-        "padding-block-end": {
-          "calc": {
-            "op": "*",
-            "args": [
-              {
-                "var": "--a63-space-unit"
-              },
-              32
-            ]
-          }
-        }
-      }
-    },
-    {
-      "description": "Section, spacious from the sm viewport, spaced at the top: 32 space units above.",
-      "part": "section",
-      "when": {
-        "spacing": "spacious",
-        "top": "spaced",
-        "viewport": "sm"
-      },
-      "properties": {
-        "padding-block-start": {
-          "calc": {
-            "op": "*",
-            "args": [
-              {
-                "var": "--a63-space-unit"
-              },
-              32
-            ]
-          }
-        }
-      }
-    },
-    {
-      "description": "Section, spacious from the md viewport: 40 space units below.",
-      "part": "section",
-      "when": {
-        "spacing": "spacious",
-        "viewport": "md"
-      },
-      "properties": {
-        "padding-block-end": {
-          "calc": {
-            "op": "*",
-            "args": [
-              {
-                "var": "--a63-space-unit"
-              },
-              40
-            ]
-          }
-        }
-      }
-    },
-    {
-      "description": "Section, spacious from the md viewport, spaced at the top: 40 space units above.",
-      "part": "section",
-      "when": {
-        "spacing": "spacious",
-        "top": "spaced",
-        "viewport": "md"
-      },
-      "properties": {
-        "padding-block-start": {
-          "calc": {
-            "op": "*",
-            "args": [
-              {
-                "var": "--a63-space-unit"
-              },
-              40
-            ]
-          }
+          "var": "--a63-spacing-region-spacious"
         }
       }
     },

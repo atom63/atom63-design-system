@@ -76,6 +76,30 @@
     --a63-row-min-target: 1.5rem;
     /* The inline padding between a page's content and the screen edge: 24px at defaults. A phone screen ([data-a63-form-factor='phone']) takes 16px, the iOS layout margin. Container padding and the page templates read it, so web and SwiftUI screens keep one gutter (AtomTokens.Layout.pageGutter on iOS). Follows density. */
     --a63-page-gutter: var(--a63-space-6);
+    /* How wide a page's content column may get (Container and GridChrome read them by `maxWidth`). Widths do not follow density. narrowest: 576px, one column of form fields. */
+    --a63-page-width-narrowest: var(--container-xl);
+    /* 672px, a column of running text. */
+    --a63-page-width-narrower: var(--container-2xl);
+    /* 896px, text with figures or a table. */
+    --a63-page-width-narrow: var(--container-4xl);
+    /* 1024px, a page of mixed content. */
+    --a63-page-width-default: var(--container-5xl);
+    /* 1152px, a page with an aside. */
+    --a63-page-width-wide: var(--container-6xl);
+    /* 1280px, a marketing page or a dashboard. */
+    --a63-page-width-wider: var(--container-7xl);
+    /* 1408px, a gallery or a wide data view. */
+    --a63-page-width-widest: var(--container-8xl);
+    /* The spacing hierarchy above `section`: the space above and below a region of a page (Section reads it by its `spacing`). Whole steps that follow density, smaller below the sm and md viewports, where a phone shows less than one region at a time. tight: 32px at every width. */
+    --a63-spacing-region-tight: calc(var(--a63-space-unit) * 8);
+    /* 64px at every width. */
+    --a63-spacing-region-default: calc(var(--a63-space-unit) * 16);
+    /* 64px, 80px from the md viewport. */
+    --a63-spacing-region-loose: calc(var(--a63-space-unit) * 16);
+    /* 80px, 112px from the sm viewport, 128px from md. */
+    --a63-spacing-region-generous: calc(var(--a63-space-unit) * 20);
+    /* 96px, 128px from the sm viewport, 160px from md. */
+    --a63-spacing-region-spacious: calc(var(--a63-space-unit) * 24);
   }
 
   @media (max-width: 40rem) {
@@ -128,6 +152,11 @@
     --a63-row-padding-block-sm: round(nearest, var(--a63-space-2_5), 1px);
     --a63-row-padding-block-md: round(nearest, var(--a63-space-4), 1px);
     --a63-page-gutter: var(--a63-space-6);
+    --a63-spacing-region-tight: calc(var(--a63-space-unit) * 8);
+    --a63-spacing-region-default: calc(var(--a63-space-unit) * 16);
+    --a63-spacing-region-loose: calc(var(--a63-space-unit) * 16);
+    --a63-spacing-region-generous: calc(var(--a63-space-unit) * 20);
+    --a63-spacing-region-spacious: calc(var(--a63-space-unit) * 24);
     --a63-menu-popup-padding: min(var(--a63-space-1), calc(1rem * var(--radius-multiplier)));
     --a63-menu-item-padding-block: var(--a63-space-1);
     --a63-menu-item-padding-inline: var(--a63-space-1_5);
@@ -136,6 +165,25 @@
     --a63-menu-gap: min(var(--a63-space-0_5), calc(1rem * var(--radius-multiplier)));
     --a63-toggle-gap: var(--a63-control-gap);
     --a63-trigger-gap: var(--a63-control-gap);
+  }
+
+  @media (min-width: 40rem) {
+    /* source: packages/design/tokens/contracts/environment.resolver.json#/sets/05b-region-spacing-sm */
+    :root,
+    :is([data-a63-density], [data-density]) {
+      --a63-spacing-region-generous: calc(var(--a63-space-unit) * 28);
+      --a63-spacing-region-spacious: calc(var(--a63-space-unit) * 32);
+    }
+  }
+
+  @media (min-width: 48rem) {
+    /* source: packages/design/tokens/contracts/environment.resolver.json#/sets/05c-region-spacing-md */
+    :root,
+    :is([data-a63-density], [data-density]) {
+      --a63-spacing-region-loose: calc(var(--a63-space-unit) * 20);
+      --a63-spacing-region-generous: calc(var(--a63-space-unit) * 32);
+      --a63-spacing-region-spacious: calc(var(--a63-space-unit) * 40);
+    }
   }
 
   @media (pointer: coarse) {

@@ -495,6 +495,13 @@
     "--a63-overlay-texture-blend",
     "--a63-overlay-texture-image",
     "--a63-page-gutter",
+    "--a63-page-width-default",
+    "--a63-page-width-narrow",
+    "--a63-page-width-narrower",
+    "--a63-page-width-narrowest",
+    "--a63-page-width-wide",
+    "--a63-page-width-wider",
+    "--a63-page-width-widest",
     "--a63-panel-backdrop",
     "--a63-paper",
     "--a63-paper-foreground",
@@ -633,6 +640,11 @@
     "--a63-spacing-group",
     "--a63-spacing-inset",
     "--a63-spacing-item",
+    "--a63-spacing-region-default",
+    "--a63-spacing-region-generous",
+    "--a63-spacing-region-loose",
+    "--a63-spacing-region-spacious",
+    "--a63-spacing-region-tight",
     "--a63-spacing-section",
     "--a63-spacing-tight",
     "--a63-status-danger",
@@ -3397,6 +3409,34 @@
     "--a63-page-gutter": {
       "tier": "public"
     },
+    "--a63-page-width-default": {
+      "tier": "public",
+      "readOnly": true
+    },
+    "--a63-page-width-narrow": {
+      "tier": "public",
+      "readOnly": true
+    },
+    "--a63-page-width-narrower": {
+      "tier": "public",
+      "readOnly": true
+    },
+    "--a63-page-width-narrowest": {
+      "tier": "public",
+      "readOnly": true
+    },
+    "--a63-page-width-wide": {
+      "tier": "public",
+      "readOnly": true
+    },
+    "--a63-page-width-wider": {
+      "tier": "public",
+      "readOnly": true
+    },
+    "--a63-page-width-widest": {
+      "tier": "public",
+      "readOnly": true
+    },
     "--a63-panel-backdrop": {
       "tier": "internal"
     },
@@ -3817,6 +3857,26 @@
       "readOnly": true
     },
     "--a63-spacing-item": {
+      "tier": "public",
+      "readOnly": true
+    },
+    "--a63-spacing-region-default": {
+      "tier": "public",
+      "readOnly": true
+    },
+    "--a63-spacing-region-generous": {
+      "tier": "public",
+      "readOnly": true
+    },
+    "--a63-spacing-region-loose": {
+      "tier": "public",
+      "readOnly": true
+    },
+    "--a63-spacing-region-spacious": {
+      "tier": "public",
+      "readOnly": true
+    },
+    "--a63-spacing-region-tight": {
       "tier": "public",
       "readOnly": true
     },
@@ -7118,6 +7178,13 @@
     "--color-white-90": "--a63-on-media-ring",
     "--color-yellow-500": "--a63-category-yellow",
     "--color-zinc-500": "--a63-category-zinc",
+    "--container-2xl": "--a63-page-width-narrower",
+    "--container-4xl": "--a63-page-width-narrow",
+    "--container-5xl": "--a63-page-width-default",
+    "--container-6xl": "--a63-page-width-wide",
+    "--container-7xl": "--a63-page-width-wider",
+    "--container-8xl": "--a63-page-width-widest",
+    "--container-xl": "--a63-page-width-narrowest",
     "--duration-fast": "--a63-motion-duration-fast",
     "--duration-instant": "--a63-motion-duration-instant",
     "--ease-emphasized": "--a63-motion-ease-emphasized",

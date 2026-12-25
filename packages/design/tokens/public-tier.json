@@ -433,6 +433,61 @@
         "--a63-spacing-inset": {
           "description": "16px. A panel's or card's padding to its content edge.",
           "readOnly": true
+        },
+        "--a63-spacing-region-tight": {
+          "description": "32px. Above and below a dense region of a page: a toolbar band, a filter row, a list page.",
+          "readOnly": true
+        },
+        "--a63-spacing-region-default": {
+          "description": "64px. Above and below a region of an ordinary page.",
+          "readOnly": true
+        },
+        "--a63-spacing-region-loose": {
+          "description": "64px, 80px from the 768px viewport. A region that should stand apart.",
+          "readOnly": true
+        },
+        "--a63-spacing-region-generous": {
+          "description": "80px, 112px from 640px, 128px from 768px. A marketing page.",
+          "readOnly": true
+        },
+        "--a63-spacing-region-spacious": {
+          "description": "96px, 128px from 640px, 160px from 768px. An opening or closing region.",
+          "readOnly": true
+        }
+      }
+    },
+    {
+      "id": "page-width",
+      "label": "Page width",
+      "description": "How wide a page's content column may get, narrowest to widest. Container and GridChrome read them by `maxWidth`; read one for a header or a band of your own that must share the column (max-w-page-wide in Tailwind). They do not follow density or the type scale. Read them; do not override them.",
+      "tokens": {
+        "--a63-page-width-narrowest": {
+          "description": "576px. A form: one column of fields.",
+          "readOnly": true
+        },
+        "--a63-page-width-narrower": {
+          "description": "672px. A column of running text.",
+          "readOnly": true
+        },
+        "--a63-page-width-narrow": {
+          "description": "896px. Text with figures or a table.",
+          "readOnly": true
+        },
+        "--a63-page-width-default": {
+          "description": "1024px. A page of mixed content.",
+          "readOnly": true
+        },
+        "--a63-page-width-wide": {
+          "description": "1152px. A page with an aside.",
+          "readOnly": true
+        },
+        "--a63-page-width-wider": {
+          "description": "1280px. A marketing page or a dashboard.",
+          "readOnly": true
+        },
+        "--a63-page-width-widest": {
+          "description": "1408px. A gallery or a wide data view.",
+          "readOnly": true
         }
       }
     },

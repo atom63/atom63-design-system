@@ -25,7 +25,7 @@ function SiteLayout({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col">
       <SiteHeader nav={nav} title={site.title} />
-      <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col md:flex-row">
+      <div className="max-w-page-wider mx-auto flex w-full flex-1 flex-col md:flex-row">
         <aside
           aria-label="Documentation"
           className="border-border border-b md:sticky md:top-0 md:max-h-screen md:w-64 md:shrink-0 md:self-start md:overflow-y-auto md:border-e md:border-b-0"

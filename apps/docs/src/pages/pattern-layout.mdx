@@ -1,3 +1,4 @@
+import { PublicTokenTable } from '../components/foundation/public-token-table'
 import { LayoutProps } from '../components/layout-props'
 
 # Page layout
@@ -12,7 +13,11 @@ import { LayoutProps } from '../components/layout-props'
 | `Container` | Centers a named max-width, adds a `gap` between direct children (`gap-8` by default), and pads by the page gutter (`--a63-page-gutter`), inline only, or not at all | Content needs a shared measure or inline inset |
 | `Section` | Renders `<section>`, applies a spacing preset, and optionally spaces direct children with a flex gap | A real page region needs repeatable vertical rhythm |
 
-`Container` pads inline by the page gutter, `--a63-page-gutter`: 24px, and 16px on a phone screen (`AppView layout="phone"`). `padding="all"` adds 24px above and below; `padding="x"` pads inline only. Read the token for a full-bleed band or a hand-built header that has to line up with a `Container`. `Section` owns breakpoint-dependent vertical padding. `tight` stays `py-8`; `default` stays `py-16`; `loose` changes from `py-16` to `py-20` at 768px. `generous` progresses from `py-20` to `py-28` at 640px and `py-32` at 768px; `spacious` progresses from `py-24` to `py-32` and `py-40`. Its default `removeTopSpacing` is `true`, so a section keeps its bottom padding but removes only the top padding at every breakpoint; set it to `false` for an opening region that needs the preset on both sides.
+`Container` pads inline by the page gutter, `--a63-page-gutter`: 24px, and 16px on a phone screen (`AppView layout="phone"`). `padding="all"` adds 24px above and below; `padding="x"` pads inline only. Read the token for a full-bleed band or a hand-built header that has to line up with a `Container`. `Section` pads by the region step its `spacing` names (`--a63-spacing-region-tight` to `-spacious`, 32 to 160px); the three larger ones grow at 640 and 768px ([Spacing](/docs/spacing)). Its default `removeTopSpacing` is `true`, so a section keeps its bottom padding but removes only the top padding at every breakpoint; set it to `false` for an opening region that needs the preset on both sides.
+
+`maxWidth` picks one of seven page widths. Each is a public token, so a header, a footer or a full-bleed band you build by hand shares the column without repeating the number: `max-w-page-wide`, or `max-inline-size: var(--a63-page-width-wide)`. Widths do not follow density.
+
+<PublicTokenTable group="page-width" />
 
 ## Default composition
 

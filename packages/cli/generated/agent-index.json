@@ -14031,7 +14031,7 @@
   {
    "area": "docs",
    "label": "Spacing",
-   "markdown": "# Spacing\n\nSpacing says what belongs together. Every layout in Atom63 is spaced from one hierarchy of five steps, and every step is checked twice: once as a number, once by eye. The numbers come first, the optical correction second, and the result still lands on a whole step of the scale.\n\n## Design intent\n\nA layout with a dozen spacing values has no hierarchy; the eye cannot tell a 14px gap from a 16px one, so it reads them all as noise. I wanted few steps that are far enough apart to be seen, and one rule for picking between them: the closer two things belong, the smaller the step.\n\nThe steps are also measured where people see them. Nobody sees a box. They see ink: the glyphs of a label, the strokes of an icon, the track of a slider. A 24px text row carries about 5px of half-leading above and below its glyphs, so two rows set 16px apart read about 26px apart. Spacing that is right in the inspector and wrong on the screen is wrong.\n\n## The hierarchy\n\n| Step | Value | Between |\n|------|-------|---------|\n| `tight` | 4px | A label and its value; an icon and its text |\n| `item` | 8px | A label and its control; items in a row |\n| `group` | 16px | A heading and its content; rows of a list; fields inside one group |\n| `section` | 24px | Sections and blocks; a hairline that marks the break gets 24 on each side |\n| `inset` | 16px | A panel's or a card's padding to its content edge |\n\nPage-level steps continue on the same ladder: 32, 48 and 64. Each step is a multiple of the spacing unit, so it follows density: compact density tightens every step together and the order between them holds.\n\nIn Tailwind, the steps are spacing keys of the same name: `gap-item`, `p-inset`, `space-y-section`, `ps-tight`. In CSS, read the token: `gap: var(--a63-spacing-group)`. Components inside the design system keep their own measured spacing; the hierarchy is for the layouts you compose from them.\n\n## Two passes\n\n### 1. Numbers\n\nPick the step from the hierarchy, and set every gap, padding and margin to a whole step. No 6, no 14, no 18. If no step fits, the hierarchy is wrong for this layout, not the number: decide which two things belong closer and move one step.\n\n### 2. Optical\n\nTake a screenshot at 2x, crop it to one surface, and measure the ink:\n\n```sh\natom63 spacing inspector.png --scale 2\n```\n\nIt prints the bands of ink from top to bottom, the gap between each pair in CSS px and the step each gap is nearest to (`--axis x` measures a row of items). A gap more than 2px from its step is off the ladder.\n\nWhere a gap is off, find the box that carries whitespace around its ink and offset it:\n\n| Whitespace inside the box | Typical size | Correction |\n|---------------------------|--------------|------------|\n| Half-leading of a text row | 4–6px per side of a 24–28px row | Set the gap between two rows one step smaller, or pull the row by `-4px` |\n| Padding of an icon button | 4–8px around the glyph | Outdent the button by its padding so the stroke meets the inset |\n| Hit area of a slider, switch or checkbox | 4–8px around the track | Count the track, not the hit area |\n| Cap height against a heading's box | 2–4px above the caps | Usually within tolerance; leave it |\n\nOffsets are whole 4px steps (`calc(var(--a63-spacing-group) - var(--a63-spacing-item))`, `-mt-1`), never a measured fraction, so the result is still a whole step that follows density. Measure again: every gap should now land on its step within 2px.\n\n## Decisions worth knowing\n\n### Ink, not boxes\n\nBox spacing is easy to check in code and wrong on screen. The difference is largest exactly where hierarchy matters most: between a heading and its content, and between rows of text, where half-leading doubles up. Measuring ink is the only way the hierarchy you designed is the one people read.\n\n### Whole steps after correction\n\nAn optical pass that ends in 13px or 19px has traded one problem for another: values no one can review, which drift every time someone touches them, and which no longer follow density. The correction changes which box carries the space, by whole steps, until the ink lands on the ladder. A measured 15 or 17 reads as 16; that is what the 2px tolerance is for.\n\n### Five steps, not a scale\n\nThe spacing scale has many more values, for components to be precise with. A layout needs five. Fewer steps make each one visible, and make a wrong one obvious in review.\n\n## Review checklist\n\n1. Is every gap, padding and margin a whole step of the hierarchy?\n2. Are related things closer than unrelated ones, at every level?\n3. Does `atom63 spacing` find every ink gap within 2px of its step?\n4. Is each optical correction a whole 4px step, with the reason (half-leading, icon padding, hit area) in a comment?\n5. Does the order of the steps hold at compact density?\n\n## In the vocabulary\n\nThe [Atom63 Learn vocabulary](https://learn.atom63.io/vocabulary) shows these ideas as a live demo, with the words to give an agent: [Spacing Ladder](https://learn.atom63.io/vocabulary/spacing-ladder), [Inset](https://learn.atom63.io/vocabulary/inset) and [Optical Spacing](https://learn.atom63.io/vocabulary/optical-spacing).",
+   "markdown": "# Spacing\n\nSpacing says what belongs together. Every layout in Atom63 is spaced from one hierarchy of five steps, and every step is checked twice: once as a number, once by eye. The numbers come first, the optical correction second, and the result still lands on a whole step of the scale.\n\n## Design intent\n\nA layout with a dozen spacing values has no hierarchy; the eye cannot tell a 14px gap from a 16px one, so it reads them all as noise. I wanted few steps that are far enough apart to be seen, and one rule for picking between them: the closer two things belong, the smaller the step.\n\nThe steps are also measured where people see them. Nobody sees a box. They see ink: the glyphs of a label, the strokes of an icon, the track of a slider. A 24px text row carries about 5px of half-leading above and below its glyphs, so two rows set 16px apart read about 26px apart. Spacing that is right in the inspector and wrong on the screen is wrong.\n\n## The hierarchy\n\n| Step | Value | Between |\n|------|-------|---------|\n| `tight` | 4px | A label and its value; an icon and its text |\n| `item` | 8px | A label and its control; items in a row |\n| `group` | 16px | A heading and its content; rows of a list; fields inside one group |\n| `section` | 24px | Sections and blocks; a hairline that marks the break gets 24 on each side |\n| `inset` | 16px | A panel's or a card's padding to its content edge |\n\nEach step is a multiple of the spacing unit, so it follows density: compact density tightens every step together and the order between them holds.\n\nIn Tailwind, the steps are spacing keys of the same name: `gap-item`, `p-inset`, `space-y-section`, `ps-tight`. In CSS, read the token: `gap: var(--a63-spacing-group)`. Components inside the design system keep their own measured spacing; the hierarchy is for the layouts you compose from them.\n\n## Regions of a page\n\nThe five steps space a view: a panel, a form, a list. A page of a website is read one region at a time, and a region needs more room around it than `section` gives. Five region steps continue the ladder for that, and only for that: the space above and below a region.\n\n| Step | Phone | From 640px | From 768px | For |\n|------|-------|------------|------------|-----|\n| `region-tight` | 32px | 32px | 32px | A toolbar band, a filter row, a list page |\n| `region-default` | 64px | 64px | 64px | An ordinary page |\n| `region-loose` | 64px | 64px | 80px | A region that should stand apart |\n| `region-generous` | 80px | 112px | 128px | A marketing page |\n| `region-spacious` | 96px | 128px | 160px | An opening or closing region |\n\n[`Section`](/docs/page-layout) draws them through its `spacing` prop, so reach for it first. For a full-bleed band or a region you build by hand, read the same step: `py-region-loose`, or `padding-block: var(--a63-spacing-region-loose)`. The token changes at the breakpoints itself, so write it once, with no `md:` variant. Region steps are whole multiples of the spacing unit and follow density like the rest.\n\nHow wide the content of a region may get is a separate decision with its own tokens, on the [Layout](/docs/page-layout) page.\n\n## Two passes\n\n### 1. Numbers\n\nPick the step from the hierarchy, and set every gap, padding and margin to a whole step. No 6, no 14, no 18. If no step fits, the hierarchy is wrong for this layout, not the number: decide which two things belong closer and move one step.\n\n### 2. Optical\n\nTake a screenshot at 2x, crop it to one surface, and measure the ink:\n\n```sh\natom63 spacing inspector.png --scale 2\n```\n\nIt prints the bands of ink from top to bottom, the gap between each pair in CSS px and the step each gap is nearest to (`--axis x` measures a row of items). A gap more than 2px from its step is off the ladder.\n\nWhere a gap is off, find the box that carries whitespace around its ink and offset it:\n\n| Whitespace inside the box | Typical size | Correction |\n|---------------------------|--------------|------------|\n| Half-leading of a text row | 4–6px per side of a 24–28px row | Set the gap between two rows one step smaller, or pull the row by `-4px` |\n| Padding of an icon button | 4–8px around the glyph | Outdent the button by its padding so the stroke meets the inset |\n| Hit area of a slider, switch or checkbox | 4–8px around the track | Count the track, not the hit area |\n| Cap height against a heading's box | 2–4px above the caps | Usually within tolerance; leave it |\n\nOffsets are whole 4px steps (`calc(var(--a63-spacing-group) - var(--a63-spacing-item))`, `-mt-1`), never a measured fraction, so the result is still a whole step that follows density. Measure again: every gap should now land on its step within 2px.\n\n## Decisions worth knowing\n\n### Ink, not boxes\n\nBox spacing is easy to check in code and wrong on screen. The difference is largest exactly where hierarchy matters most: between a heading and its content, and between rows of text, where half-leading doubles up. Measuring ink is the only way the hierarchy you designed is the one people read.\n\n### Whole steps after correction\n\nAn optical pass that ends in 13px or 19px has traded one problem for another: values no one can review, which drift every time someone touches them, and which no longer follow density. The correction changes which box carries the space, by whole steps, until the ink lands on the ladder. A measured 15 or 17 reads as 16; that is what the 2px tolerance is for.\n\n### Five steps, not a scale\n\nThe spacing scale has many more values, for components to be precise with. A layout needs five, and a page picks one region step. Fewer steps make each one visible, and make a wrong one obvious in review.\n\n## Review checklist\n\n1. Is every gap, padding and margin a whole step of the hierarchy?\n2. Are related things closer than unrelated ones, at every level?\n3. Does `atom63 spacing` find every ink gap within 2px of its step?\n4. Is each optical correction a whole 4px step, with the reason (half-leading, icon padding, hit area) in a comment?\n5. Does the order of the steps hold at compact density?\n\n## In the vocabulary\n\nThe [Atom63 Learn vocabulary](https://learn.atom63.io/vocabulary) shows these ideas as a live demo, with the words to give an agent: [Spacing Ladder](https://learn.atom63.io/vocabulary/spacing-ladder), [Inset](https://learn.atom63.io/vocabulary/inset) and [Optical Spacing](https://learn.atom63.io/vocabulary/optical-spacing).",
    "route": "/docs/spacing",
    "slug": "foundation-spacing"
   },
@@ -14080,7 +14080,7 @@
   {
    "area": "docs",
    "label": "Page layout",
-   "markdown": "# Page layout\n\n`Page`, `Container`, and `Section` separate three decisions that otherwise drift together: the document landmark, the content frame, and the rhythm between page regions. They are composable defaults, not a required wrapper stack for every product shell.\n\n## Responsibilities\n\n| Primitive | Actual contract | Use when |\n|-----------|-----------------|----------|\n| `Page` | Renders `<main>` (or the element passed to `render`), fills the available height, adds `pt-8` and `pb-20` plus the bottom safe-area inset, and takes the wider side safe-area inset inline, unless `noPadding` is set | The route does not already have a main landmark, or it does and `Page` renders a `div` |\n| `Container` | Centers a named max-width, adds a `gap` between direct children (`gap-8` by default), and pads by the page gutter (`--a63-page-gutter`), inline only, or not at all | Content needs a shared measure or inline inset |\n| `Section` | Renders `<section>`, applies a spacing preset, and optionally spaces direct children with a flex gap | A real page region needs repeatable vertical rhythm |\n\n`Container` pads inline by the page gutter, `--a63-page-gutter`: 24px, and 16px on a phone screen (`AppView layout=\"phone\"`). `padding=\"all\"` adds 24px above and below; `padding=\"x\"` pads inline only. Read the token for a full-bleed band or a hand-built header that has to line up with a `Container`. `Section` owns breakpoint-dependent vertical padding. `tight` stays `py-8`; `default` stays `py-16`; `loose` changes from `py-16` to `py-20` at 768px. `generous` progresses from `py-20` to `py-28` at 640px and `py-32` at 768px; `spacious` progresses from `py-24` to `py-32` and `py-40`. Its default `removeTopSpacing` is `true`, so a section keeps its bottom padding but removes only the top padding at every breakpoint; set it to `false` for an opening region that needs the preset on both sides.\n\n## Default composition\n\n```tsx\nimport { Container, Page, Section, SectionHeader } from '@atom63/ui-react/layout'\n\n<Page>\n  <Container maxWidth=\"wide\" padding=\"x\">\n    <Section removeTopSpacing={false} spacing=\"loose\">\n      <SectionHeader\n        title=\"Projects\"\n        description=\"Selected product systems and interface work.\"\n        variant=\"primary\"\n      />\n    </Section>\n\n    <Section>\n      <ProjectGrid />\n    </Section>\n  </Container>\n</Page>\n```\n\nThe first section opts into top spacing. The second uses the default top removal because the container gap and preceding section already establish separation.\n\n## Shell-owned layout\n\nDo not add wrappers only to match the diagram. Current consumers deliberately stop at different layers:\n\n- Design-system and Learn routes render `Page noPadding render={<div />}` because their app shells own the outer frame and the `main` landmark, then use `Container` and `Section` for reading layout.\n- atom63.io route screens commonly let `SiteShellLayout` own the route surface and compose `Container > Section` inside it.\n- Full-bleed desktops, split panes, and other application shells should use their own layout rather than force a document-page pattern.\n\n```tsx\n<Page noPadding render={<div />}>\n  <Container maxWidth=\"widest\" padding=\"none\">\n    <Section gap={false} spacing=\"tight\">\n      <ReaderLayout>{content}</ReaderLayout>\n    </Section>\n  </Container>\n</Page>\n```\n\n## Choose the layout owner\n\n| Decision | Owner |\n|----------|-------|\n| Main landmark, route inset and the bottom and inline safe-area insets | `Page` or the app shell, never both |\n| Maximum width and outer padding | `Container` |\n| Space around a page region | `Section` |\n| Gap between cards or controls | The local grid, stack, or component |\n| Card padding and control internals | The component |\n\nNested containers are valid when a region intentionally changes measure. Otherwise they usually indicate that page and component spacing have been mixed together.\n\n## Which part for which job\n\n| Intent | Use |\n|--------|-----|\n| A screen and its title, with a back link and actions in a bar | `Page` with [`PageTitle`](/components/page-title) (`display=\"large\"` collapses on scroll, `inline` stays in the bar) |\n| The content's inset from the screen edge | `Container` (`--a63-page-gutter`: 24px, 16px on a phone) |\n| A titled group of rows, as in settings | `ItemGroup variant=\"inset\"` with `ItemGroupLabel` above and `ItemGroupDescription` below |\n| A titled region of a reading or marketing page | `Section` with `SectionHeader` |\n\n`Section` is a page region with vertical rhythm, not a grouped list section: for rows, reach for `ItemGroup`.\n\n## Accessibility boundary\n\n`Page` renders `<main>` by default, so use it at most once in a document. When `Page` sits inside `SidebarInset`, the inset already renders `<main>` and owns the landmark: give `Page` `render={<div />}` so the document keeps exactly one `main`. `Section` always renders `<section>`; give the region an accessible heading rather than using it as a generic spacing wrapper, and name it with `aria-labelledby` pointing at the heading (`SectionHeader`'s `titleId`). The primitives provide structure, but they do not infer a heading outline.\n\n## Primitives\n\n### Page\n\nThe document landmark and the route's inset. Page owns the bottom and inline safe-area insets, which are 0 outside a notched or standalone screen; the top inset belongs to the header above it. Inside a shell that already renders `<main>`, pass `render={<div />}`; when the shell owns the inset too, add `noPadding`. Do not give Page inline padding through `className` (`px-4`): it replaces the inline safe-area inset. Put content padding on the `Container` inside it.\n\n```tsx\n<Page>\n  <Container maxWidth=\"wide\" padding=\"x\">{content}</Container>\n</Page>\n```\n\nProps of `Page`:\n\n- `noPadding`: `boolean` (default `false`). Drops the block padding and the safe-area insets, for a shell that owns them.\n\nIt also takes the attributes of `<main>` and `render`, which replaces the element.\n\n### Container\n\nThe content measure: a centred max-width with inline (or all-round) padding and a gap between its direct children. Its padding does not add the safe-area insets; `Page` or the app shell owns them. Set `gap` instead of overriding it with a class.\n\n```tsx\n<Container gap={6} maxWidth=\"wide\" padding=\"none\">\n  <PageHeader title=\"Invoices\" />\n  <DataTableSection {...table} />\n</Container>\n```\n\nProps of `Container`:\n\n- `children`: `ReactNode` (required)\n- `chrome`: `'none' | 'grid'` (default `'none'`). In-flow vertical rails (`border-x`). Skipped automatically when nested under {@link GridChrome } with `fixedRails` so lines don’t double up.\n- `className`: `string`\n- `gap`: `0 | 2 | 4 | 6 | 8 | 10 | 12` (default `8`). Space between direct children, as a spacing-scale step.\n- `maxWidth`: `'fluid' | 'widest' | 'wider' | 'wide' | 'default' | 'narrow' | 'narrower' | 'narrowest'` (default `'default'`)\n- `padding`: `'none' | 'all' | 'x'` (default `'all'`). Inline (and for `all`, block) padding. The inline padding is the page gutter (`--a63-page-gutter`: 24px, 16px on a phone screen), the phone's layout margin. It does not add the safe-area insets: `Page` or the app shell owns those.\n\n### Section\n\nA page region with a vertical spacing preset. Name it from its heading so it is a region landmark; other attributes and the ref reach the `<section>`.\n\n```tsx\n<Section aria-labelledby=\"pricing-title\" removeTopSpacing={false} spacing=\"loose\">\n  <SectionHeader title=\"Pricing\" titleId=\"pricing-title\" variant=\"secondary\" />\n  <PricingTable />\n</Section>\n```\n\nProps of `Section`:\n\n- `children`: `ReactNode` (required)\n- `gap`: `boolean` (default `true`). Spaces direct children with a flex gap sized by `spacing`.\n- `removeTopSpacing`: `boolean` (default `true`). Drops the top padding at every breakpoint, for a section that follows another.\n- `spacing`: `'default' | 'tight' | 'loose' | 'generous' | 'spacious'` (default `'default'`)\n\n### SectionHeader\n\nA heading with its description. `variant` sets the scale and `level` the heading element; the title and description take inline content such as a count badge or a link. `align` is logical: `start`, `center` or `end` follow the writing direction (`left` and `right` are deprecated aliases of `start` and `end`). The `label` variant keeps normal tracking in Chinese, Japanese and Korean.\n\n```tsx\n<SectionHeader\n  description=\"Invoices past their due date.\"\n  title={\n    <>\n      Overdue <Badge variant=\"error\">3</Badge>\n    </>\n  }\n  variant=\"secondary\"\n/>\n```\n\nProps of `SectionHeader`:\n\n- `title`: `ReactNode` (required). Text or inline content (a badge, a count); the heading element stays the title's.\n- `align`: `'center' | 'start' | 'end' | 'left' | 'right'` (default `'start'`)\n- `className`: `string`\n- `description`: `ReactNode`. Text or inline content (a link, a count) under the title.\n- `descriptionClassName`: `string`\n- `level`: `2 | 4 | 6 | 1 | 3 | 5`. Semantic heading level for the title. Visual scale is still controlled by `variant`; use this when the surrounding page hierarchy needs a different heading level than the variant default.\n- `titleClassName`: `string`\n- `titleId`: `string`. The title element's id, for a `Section`'s `aria-labelledby`.\n- `variant`: `'label' | 'display' | 'primary' | 'secondary' | 'muted' | 'subtle'` (default `'primary'`)",
+   "markdown": "# Page layout\n\n`Page`, `Container`, and `Section` separate three decisions that otherwise drift together: the document landmark, the content frame, and the rhythm between page regions. They are composable defaults, not a required wrapper stack for every product shell.\n\n## Responsibilities\n\n| Primitive | Actual contract | Use when |\n|-----------|-----------------|----------|\n| `Page` | Renders `<main>` (or the element passed to `render`), fills the available height, adds `pt-8` and `pb-20` plus the bottom safe-area inset, and takes the wider side safe-area inset inline, unless `noPadding` is set | The route does not already have a main landmark, or it does and `Page` renders a `div` |\n| `Container` | Centers a named max-width, adds a `gap` between direct children (`gap-8` by default), and pads by the page gutter (`--a63-page-gutter`), inline only, or not at all | Content needs a shared measure or inline inset |\n| `Section` | Renders `<section>`, applies a spacing preset, and optionally spaces direct children with a flex gap | A real page region needs repeatable vertical rhythm |\n\n`Container` pads inline by the page gutter, `--a63-page-gutter`: 24px, and 16px on a phone screen (`AppView layout=\"phone\"`). `padding=\"all\"` adds 24px above and below; `padding=\"x\"` pads inline only. Read the token for a full-bleed band or a hand-built header that has to line up with a `Container`. `Section` pads by the region step its `spacing` names (`--a63-spacing-region-tight` to `-spacious`, 32 to 160px); the three larger ones grow at 640 and 768px ([Spacing](/docs/spacing)). Its default `removeTopSpacing` is `true`, so a section keeps its bottom padding but removes only the top padding at every breakpoint; set it to `false` for an opening region that needs the preset on both sides.\n\n`maxWidth` picks one of seven page widths. Each is a public token, so a header, a footer or a full-bleed band you build by hand shares the column without repeating the number: `max-w-page-wide`, or `max-inline-size: var(--a63-page-width-wide)`. Widths do not follow density.\n\n## Default composition\n\n```tsx\nimport { Container, Page, Section, SectionHeader } from '@atom63/ui-react/layout'\n\n<Page>\n  <Container maxWidth=\"wide\" padding=\"x\">\n    <Section removeTopSpacing={false} spacing=\"loose\">\n      <SectionHeader\n        title=\"Projects\"\n        description=\"Selected product systems and interface work.\"\n        variant=\"primary\"\n      />\n    </Section>\n\n    <Section>\n      <ProjectGrid />\n    </Section>\n  </Container>\n</Page>\n```\n\nThe first section opts into top spacing. The second uses the default top removal because the container gap and preceding section already establish separation.\n\n## Shell-owned layout\n\nDo not add wrappers only to match the diagram. Current consumers deliberately stop at different layers:\n\n- Design-system and Learn routes render `Page noPadding render={<div />}` because their app shells own the outer frame and the `main` landmark, then use `Container` and `Section` for reading layout.\n- atom63.io route screens commonly let `SiteShellLayout` own the route surface and compose `Container > Section` inside it.\n- Full-bleed desktops, split panes, and other application shells should use their own layout rather than force a document-page pattern.\n\n```tsx\n<Page noPadding render={<div />}>\n  <Container maxWidth=\"widest\" padding=\"none\">\n    <Section gap={false} spacing=\"tight\">\n      <ReaderLayout>{content}</ReaderLayout>\n    </Section>\n  </Container>\n</Page>\n```\n\n## Choose the layout owner\n\n| Decision | Owner |\n|----------|-------|\n| Main landmark, route inset and the bottom and inline safe-area insets | `Page` or the app shell, never both |\n| Maximum width and outer padding | `Container` |\n| Space around a page region | `Section` |\n| Gap between cards or controls | The local grid, stack, or component |\n| Card padding and control internals | The component |\n\nNested containers are valid when a region intentionally changes measure. Otherwise they usually indicate that page and component spacing have been mixed together.\n\n## Which part for which job\n\n| Intent | Use |\n|--------|-----|\n| A screen and its title, with a back link and actions in a bar | `Page` with [`PageTitle`](/components/page-title) (`display=\"large\"` collapses on scroll, `inline` stays in the bar) |\n| The content's inset from the screen edge | `Container` (`--a63-page-gutter`: 24px, 16px on a phone) |\n| A titled group of rows, as in settings | `ItemGroup variant=\"inset\"` with `ItemGroupLabel` above and `ItemGroupDescription` below |\n| A titled region of a reading or marketing page | `Section` with `SectionHeader` |\n\n`Section` is a page region with vertical rhythm, not a grouped list section: for rows, reach for `ItemGroup`.\n\n## Accessibility boundary\n\n`Page` renders `<main>` by default, so use it at most once in a document. When `Page` sits inside `SidebarInset`, the inset already renders `<main>` and owns the landmark: give `Page` `render={<div />}` so the document keeps exactly one `main`. `Section` always renders `<section>`; give the region an accessible heading rather than using it as a generic spacing wrapper, and name it with `aria-labelledby` pointing at the heading (`SectionHeader`'s `titleId`). The primitives provide structure, but they do not infer a heading outline.\n\n## Primitives\n\n### Page\n\nThe document landmark and the route's inset. Page owns the bottom and inline safe-area insets, which are 0 outside a notched or standalone screen; the top inset belongs to the header above it. Inside a shell that already renders `<main>`, pass `render={<div />}`; when the shell owns the inset too, add `noPadding`. Do not give Page inline padding through `className` (`px-4`): it replaces the inline safe-area inset. Put content padding on the `Container` inside it.\n\n```tsx\n<Page>\n  <Container maxWidth=\"wide\" padding=\"x\">{content}</Container>\n</Page>\n```\n\nProps of `Page`:\n\n- `noPadding`: `boolean` (default `false`). Drops the block padding and the safe-area insets, for a shell that owns them.\n\nIt also takes the attributes of `<main>` and `render`, which replaces the element.\n\n### Container\n\nThe content measure: a centred max-width with inline (or all-round) padding and a gap between its direct children. Its padding does not add the safe-area insets; `Page` or the app shell owns them. Set `gap` instead of overriding it with a class.\n\n```tsx\n<Container gap={6} maxWidth=\"wide\" padding=\"none\">\n  <PageHeader title=\"Invoices\" />\n  <DataTableSection {...table} />\n</Container>\n```\n\nProps of `Container`:\n\n- `children`: `ReactNode` (required)\n- `chrome`: `'none' | 'grid'` (default `'none'`). In-flow vertical rails (`border-x`). Skipped automatically when nested under {@link GridChrome } with `fixedRails` so lines don’t double up.\n- `className`: `string`\n- `gap`: `0 | 2 | 4 | 6 | 8 | 10 | 12` (default `8`). Space between direct children, as a spacing-scale step.\n- `maxWidth`: `'fluid' | 'widest' | 'wider' | 'wide' | 'default' | 'narrow' | 'narrower' | 'narrowest'` (default `'default'`)\n- `padding`: `'none' | 'all' | 'x'` (default `'all'`). Inline (and for `all`, block) padding. The inline padding is the page gutter (`--a63-page-gutter`: 24px, 16px on a phone screen), the phone's layout margin. It does not add the safe-area insets: `Page` or the app shell owns those.\n\n### Section\n\nA page region with a vertical spacing preset. Name it from its heading so it is a region landmark; other attributes and the ref reach the `<section>`.\n\n```tsx\n<Section aria-labelledby=\"pricing-title\" removeTopSpacing={false} spacing=\"loose\">\n  <SectionHeader title=\"Pricing\" titleId=\"pricing-title\" variant=\"secondary\" />\n  <PricingTable />\n</Section>\n```\n\nProps of `Section`:\n\n- `children`: `ReactNode` (required)\n- `gap`: `boolean` (default `true`). Spaces direct children with a flex gap sized by `spacing`.\n- `removeTopSpacing`: `boolean` (default `true`). Drops the top padding at every breakpoint, for a section that follows another.\n- `spacing`: `'default' | 'tight' | 'loose' | 'generous' | 'spacious'` (default `'default'`)\n\n### SectionHeader\n\nA heading with its description. `variant` sets the scale and `level` the heading element; the title and description take inline content such as a count badge or a link. `align` is logical: `start`, `center` or `end` follow the writing direction (`left` and `right` are deprecated aliases of `start` and `end`). The `label` variant keeps normal tracking in Chinese, Japanese and Korean.\n\n```tsx\n<SectionHeader\n  description=\"Invoices past their due date.\"\n  title={\n    <>\n      Overdue <Badge variant=\"error\">3</Badge>\n    </>\n  }\n  variant=\"secondary\"\n/>\n```\n\nProps of `SectionHeader`:\n\n- `title`: `ReactNode` (required). Text or inline content (a badge, a count); the heading element stays the title's.\n- `align`: `'center' | 'start' | 'end' | 'left' | 'right'` (default `'start'`)\n- `className`: `string`\n- `description`: `ReactNode`. Text or inline content (a link, a count) under the title.\n- `descriptionClassName`: `string`\n- `level`: `2 | 4 | 6 | 1 | 3 | 5`. Semantic heading level for the title. Visual scale is still controlled by `variant`; use this when the surrounding page hierarchy needs a different heading level than the variant default.\n- `titleClassName`: `string`\n- `titleId`: `string`. The title element's id, for a `Section`'s `aria-labelledby`.\n- `variant`: `'label' | 'display' | 'primary' | 'secondary' | 'muted' | 'subtle'` (default `'primary'`)",
    "route": "/docs/page-layout",
    "slug": "pattern-layout"
   },
@@ -14185,7 +14185,7 @@
   {
    "area": "docs",
    "label": "Extend Atom63",
-   "markdown": "# Extend Atom63\n\nA product makes Atom63 its own through tokens, not through new component variants. A small set of tokens is public: you can read them and override them, and they keep their names and meaning between releases. Every other token is internal, an implementation detail that can change in any release.\n\n## What you can change\n\nThere are {publicTokenCount} public tokens, in ten groups. Each one is marked `public` and `stable` in the token manifest (`@atom63/styles/tokens.json`), and `atom63 token <name>` says so. The list itself ships as `@atom63/styles/tokens/public-tier.json`.\n\n### Semantic roles\n\nThe colours components paint with. Each one carries its shadcn role name, so `bg-primary` and `--a63-action-primary` mean the same thing. `accent` is the neutral hover plate, not the brand colour.\n\n### Brand ramp\n\nEleven steps derived from the brand axis. Read them for brand-coloured content; to change the brand, set the brand axis (`data-a63-brand`) rather than overriding a step.\n\n### Scale knobs\n\nSingle multipliers the personalization axes set. Change them through the axis where there is one.\n\n### Corner radius\n\nThe ladder the `rounded-*` utilities read. Every step scales with the theme's corner and `--radius-multiplier`, so a corner of your own follows the radius axis. Read them (`rounded-md`, or `rounded-[calc(var(--radius-md)-2px)]` for a corner nested inside another); change corners through the radius axis, not by overriding a step.\n\nThe rest of the Tailwind theme scale is public through its utilities and theme functions: space (`p-4`, `gap-2`, or `--spacing(2)` in CSS), type (`text-sm`, `--theme(--text-sm)`) and faces (`font-sans`, `font-mono`, `--theme(--font-mono)`). Use those names rather than the primitives behind them: the numbered `--spacing-*` and `--font-family-*` primitives, the `--color-*` palette (which does not follow the mode) and the `--z-layer-*` scale stay internal.\n\n### Environment\n\nSet by the platform and `UIProvider`. Read them for layout; do not override them.\n\n### Overlay placement\n\nWhere dialogs, sheets and drawers sit. An app with chrome that stays on screen above its overlays, such as a floating dock or a player bar, sets `--a63-overlay-inset-bottom` once on `:root` to the room that chrome takes from the bottom edge, gap included. Dialogs and alert dialogs then end above it, and sheets and drawers that reach the bottom edge pad their content past it. Set it in CSS rather than in a `style` prop:\n\n```css\n:root {\n  --a63-overlay-inset-bottom: 5.5rem; /* the dock, its gap and its distance from the edge */\n}\n```\n\n### Motion\n\nDurations and curves for a transition of your own, matching the components. `normal`, `slow` and `overlay` drop to 0ms under reduced motion. Read them, or use the `duration-*` and `ease-*` utilities of the same name ([Motion](/docs/motion)); do not override them.\n\n### Layers\n\nThe stacking order for floating and pinned UI of your own, lowest first. Set `z-index` from them (`z-modal`, `z-chrome` and the other layer utilities) so your UI stacks the same way as the components ([Z-index](/docs/z-index)). Read them; do not override them.\n\n### Spacing\n\nThe spacing hierarchy for layouts of your own: `tight` 4, `item` 8, `group` 16, `section` 24 and `inset` 16, following density. Use the Tailwind keys of the same name (`gap-item`, `p-inset`, `space-y-section`) and land the rendered ink on the step ([Spacing](/docs/spacing)). Read them; do not override them.\n\n### Elevation\n\nShadows and the floating material for surfaces of your own, matching the components at each depth and following the theme. Set `box-shadow` from them (`shadow-elevation-2`) instead of the `shadow-sm` … `shadow-2xl` scale, and paint a floating surface with `material-overlay` ([Effects](/docs/effects)). Read them; do not override them.\n\n### Media\n\nFor controls drawn over photos or video. They hold contrast on any picture and do not follow the theme.\n\n### Category palette\n\nFor content that carries its own colours: illustrations, game pieces, map series, story rings and category marks. Each hue has a `-subtle` fill and a `-subtle-foreground` for text on it, and all of them follow the theme and the mode. Read them, as utilities such as `bg-category-green`, or mix two with `color-mix(in oklch, …)` for another shade; do not override them. Chart series take `--a63-chart-1` to `--a63-chart-5` instead.\n\n## How to override\n\nWrite overrides in your own CSS, scoped the way Atom63 scopes its own values. Light and dark go on `[data-a63-mode]`, so an override survives a mode switch:\n\n```css\n[data-a63-mode='light'] {\n  --a63-action-primary: oklch(0.55 0.2 260);\n  --a63-surface-page: oklch(0.99 0 0);\n}\n\n[data-a63-mode='dark'] {\n  --a63-action-primary: oklch(0.7 0.16 260);\n  --a63-surface-page: oklch(0.16 0 0);\n}\n```\n\nA product theme of your own goes on its own `[data-a63-theme]` value, so it composes with mode, brand and density like the built-in themes:\n\n```css\n[data-a63-theme='acme'] {\n  --a63-surface-panel: oklch(0.97 0.01 80);\n  --a63-radius-default: 1.25;\n}\n```\n\n`--a63-radius-default` is the corner scale the theme starts from (0 is square). A radius the user picks still wins, which it would not over a `--radius-multiplier` of your own.\n\nAtom63 declares its tokens in two cascade layers, `a63.tokens` and `a63.themes`, ordered after Tailwind's own layers:\n\n```css\n@layer theme, base, components, utilities, a63.tokens, a63.themes;\n```\n\nCSS outside any layer beats every layer, so an override written in your own unlayered CSS wins whatever its selector and whichever stylesheet loads first. An override written inside a layer of your own (`@layer base { … }`) loses to Atom63's values; move it out of the layer.\n\nAn override wins on the element it is declared on: `:root`, or a scope element. A `:root` override does not reach into a nested theme or colour scope, an element (such as a `UIProvider`) that sets `data-a63-theme`, `data-a63-brand`, `data-a63-surface` or `data-a63-mode`, or carries `.light` or `.dark`. Such a scope declares the colour tokens again from its own settings, and a `data-a63-theme` scope the corner scale too, so that a theme nested in another starts from its defaults instead of the outer theme's values. To change a token inside those scopes too, name them in the override, as the mode example above does for mode scopes:\n\n```css\n:root,\n[data-a63-theme] {\n  --a63-surface-page: oklch(0.99 0 0);\n}\n```\n\n## What not to touch\n\nContract tokens (`--a63-control-*`, `--a63-overlay-*` and the like), component variables and theme material are internal. Overriding one may work today and silently stop working in the next release, when a recipe reads a different variable. In this repository `check:craft` reports any read or write of an internal token outside the component packages as `internal-token`, with the closest public token to use instead.\n\nIf a public token cannot express what you need, open an issue: the answer is a new public token or a component slot, not an override of an internal one.\n\n## Why there are no component variants to add\n\nVariants are part of a component's contract. The recipes, the visual baselines and the agent index are all built for exactly the variants the contract lists, so a variant added by one product would exist in that product only. Atom63 keeps the extension point at the token layer, where one change reaches every renderer. See [ADR 0009](/docs/adr-0009-opinionated-open-source-for-ai-products) and the [token optimization plan](https://github.com/atom63/atom63-design-system/blob/main/docs/design-system/token-optimization-plan.md).",
+   "markdown": "# Extend Atom63\n\nA product makes Atom63 its own through tokens, not through new component variants. A small set of tokens is public: you can read them and override them, and they keep their names and meaning between releases. Every other token is internal, an implementation detail that can change in any release.\n\n## What you can change\n\nThere are {publicTokenCount} public tokens, in ten groups. Each one is marked `public` and `stable` in the token manifest (`@atom63/styles/tokens.json`), and `atom63 token <name>` says so. The list itself ships as `@atom63/styles/tokens/public-tier.json`.\n\n### Semantic roles\n\nThe colours components paint with. Each one carries its shadcn role name, so `bg-primary` and `--a63-action-primary` mean the same thing. `accent` is the neutral hover plate, not the brand colour.\n\n### Brand ramp\n\nEleven steps derived from the brand axis. Read them for brand-coloured content; to change the brand, set the brand axis (`data-a63-brand`) rather than overriding a step.\n\n### Scale knobs\n\nSingle multipliers the personalization axes set. Change them through the axis where there is one.\n\n### Corner radius\n\nThe ladder the `rounded-*` utilities read. Every step scales with the theme's corner and `--radius-multiplier`, so a corner of your own follows the radius axis. Read them (`rounded-md`, or `rounded-[calc(var(--radius-md)-2px)]` for a corner nested inside another); change corners through the radius axis, not by overriding a step.\n\nThe rest of the Tailwind theme scale is public through its utilities and theme functions: space (`p-4`, `gap-2`, or `--spacing(2)` in CSS), type (`text-sm`, `--theme(--text-sm)`) and faces (`font-sans`, `font-mono`, `--theme(--font-mono)`). Use those names rather than the primitives behind them: the numbered `--spacing-*` and `--font-family-*` primitives, the `--color-*` palette (which does not follow the mode) and the `--z-layer-*` scale stay internal.\n\n### Environment\n\nSet by the platform and `UIProvider`. Read them for layout; do not override them.\n\n### Overlay placement\n\nWhere dialogs, sheets and drawers sit. An app with chrome that stays on screen above its overlays, such as a floating dock or a player bar, sets `--a63-overlay-inset-bottom` once on `:root` to the room that chrome takes from the bottom edge, gap included. Dialogs and alert dialogs then end above it, and sheets and drawers that reach the bottom edge pad their content past it. Set it in CSS rather than in a `style` prop:\n\n```css\n:root {\n  --a63-overlay-inset-bottom: 5.5rem; /* the dock, its gap and its distance from the edge */\n}\n```\n\n### Motion\n\nDurations and curves for a transition of your own, matching the components. `normal`, `slow` and `overlay` drop to 0ms under reduced motion. Read them, or use the `duration-*` and `ease-*` utilities of the same name ([Motion](/docs/motion)); do not override them.\n\n### Layers\n\nThe stacking order for floating and pinned UI of your own, lowest first. Set `z-index` from them (`z-modal`, `z-chrome` and the other layer utilities) so your UI stacks the same way as the components ([Z-index](/docs/z-index)). Read them; do not override them.\n\n### Spacing\n\nThe spacing hierarchy for layouts of your own: `tight` 4, `item` 8, `group` 16, `section` 24 and `inset` 16, following density. Use the Tailwind keys of the same name (`gap-item`, `p-inset`, `space-y-section`) and land the rendered ink on the step ([Spacing](/docs/spacing)). The `region` steps above them, 32 to 160, space the regions of a page (`py-region-loose`). Read them; do not override them.\n\n### Page width\n\nHow wide a page's content column may get, the widths `Container` and `GridChrome` take by name ([Layout](/docs/page-layout)). Read one, or its utility (`max-w-page-wide`), for a header or a band of your own that shares the column. Read them; do not override them.\n\n### Elevation\n\nShadows and the floating material for surfaces of your own, matching the components at each depth and following the theme. Set `box-shadow` from them (`shadow-elevation-2`) instead of the `shadow-sm` … `shadow-2xl` scale, and paint a floating surface with `material-overlay` ([Effects](/docs/effects)). Read them; do not override them.\n\n### Media\n\nFor controls drawn over photos or video. They hold contrast on any picture and do not follow the theme.\n\n### Category palette\n\nFor content that carries its own colours: illustrations, game pieces, map series, story rings and category marks. Each hue has a `-subtle` fill and a `-subtle-foreground` for text on it, and all of them follow the theme and the mode. Read them, as utilities such as `bg-category-green`, or mix two with `color-mix(in oklch, …)` for another shade; do not override them. Chart series take `--a63-chart-1` to `--a63-chart-5` instead.\n\n## How to override\n\nWrite overrides in your own CSS, scoped the way Atom63 scopes its own values. Light and dark go on `[data-a63-mode]`, so an override survives a mode switch:\n\n```css\n[data-a63-mode='light'] {\n  --a63-action-primary: oklch(0.55 0.2 260);\n  --a63-surface-page: oklch(0.99 0 0);\n}\n\n[data-a63-mode='dark'] {\n  --a63-action-primary: oklch(0.7 0.16 260);\n  --a63-surface-page: oklch(0.16 0 0);\n}\n```\n\nA product theme of your own goes on its own `[data-a63-theme]` value, so it composes with mode, brand and density like the built-in themes:\n\n```css\n[data-a63-theme='acme'] {\n  --a63-surface-panel: oklch(0.97 0.01 80);\n  --a63-radius-default: 1.25;\n}\n```\n\n`--a63-radius-default` is the corner scale the theme starts from (0 is square). A radius the user picks still wins, which it would not over a `--radius-multiplier` of your own.\n\nAtom63 declares its tokens in two cascade layers, `a63.tokens` and `a63.themes`, ordered after Tailwind's own layers:\n\n```css\n@layer theme, base, components, utilities, a63.tokens, a63.themes;\n```\n\nCSS outside any layer beats every layer, so an override written in your own unlayered CSS wins whatever its selector and whichever stylesheet loads first. An override written inside a layer of your own (`@layer base { … }`) loses to Atom63's values; move it out of the layer.\n\nAn override wins on the element it is declared on: `:root`, or a scope element. A `:root` override does not reach into a nested theme or colour scope, an element (such as a `UIProvider`) that sets `data-a63-theme`, `data-a63-brand`, `data-a63-surface` or `data-a63-mode`, or carries `.light` or `.dark`. Such a scope declares the colour tokens again from its own settings, and a `data-a63-theme` scope the corner scale too, so that a theme nested in another starts from its defaults instead of the outer theme's values. To change a token inside those scopes too, name them in the override, as the mode example above does for mode scopes:\n\n```css\n:root,\n[data-a63-theme] {\n  --a63-surface-page: oklch(0.99 0 0);\n}\n```\n\n## What not to touch\n\nContract tokens (`--a63-control-*`, `--a63-overlay-*` and the like), component variables and theme material are internal. Overriding one may work today and silently stop working in the next release, when a recipe reads a different variable. In this repository `check:craft` reports any read or write of an internal token outside the component packages as `internal-token`, with the closest public token to use instead.\n\nIf a public token cannot express what you need, open an issue: the answer is a new public token or a component slot, not an override of an internal one.\n\n## Why there are no component variants to add\n\nVariants are part of a component's contract. The recipes, the visual baselines and the agent index are all built for exactly the variants the contract lists, so a variant added by one product would exist in that product only. Atom63 keeps the extension point at the token layer, where one change reaches every renderer. See [ADR 0009](/docs/adr-0009-opinionated-open-source-for-ai-products) and the [token optimization plan](https://github.com/atom63/atom63-design-system/blob/main/docs/design-system/token-optimization-plan.md).",
    "route": "/docs/extending",
    "slug": "theme-extending"
   },
@@ -27008,6 +27008,118 @@
    ]
   },
   {
+   "cssVar": "--a63-page-width-default",
+   "layer": "contract",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "page-width",
+   "description": "1024px. A page of mixed content.",
+   "readOnly": true,
+   "type": "dimension",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "var(--container-5xl)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-page-width-narrow",
+   "layer": "contract",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "page-width",
+   "description": "896px. Text with figures or a table.",
+   "readOnly": true,
+   "type": "dimension",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "var(--container-4xl)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-page-width-narrower",
+   "layer": "contract",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "page-width",
+   "description": "672px. A column of running text.",
+   "readOnly": true,
+   "type": "dimension",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "var(--container-2xl)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-page-width-narrowest",
+   "layer": "contract",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "page-width",
+   "description": "576px. A form: one column of fields.",
+   "readOnly": true,
+   "type": "dimension",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "var(--container-xl)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-page-width-wide",
+   "layer": "contract",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "page-width",
+   "description": "1152px. A page with an aside.",
+   "readOnly": true,
+   "type": "dimension",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "var(--container-6xl)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-page-width-wider",
+   "layer": "contract",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "page-width",
+   "description": "1280px. A marketing page or a dashboard.",
+   "readOnly": true,
+   "type": "dimension",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "var(--container-7xl)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-page-width-widest",
+   "layer": "contract",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "page-width",
+   "description": "1408px. A gallery or a wide data view.",
+   "readOnly": true,
+   "type": "dimension",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "var(--container-8xl)"
+    }
+   ]
+  },
+  {
    "cssVar": "--a63-panel-backdrop",
    "layer": "semantic",
    "tier": "internal",
@@ -30389,6 +30501,126 @@
     {
      "scope": ":root",
      "value": "var(--a63-space-2)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-spacing-region-default",
+   "layer": "contract",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "spacing",
+   "description": "64px. Above and below a region of an ordinary page.",
+   "readOnly": true,
+   "type": "dimension",
+   "values": [
+    {
+     "scope": ":is([data-a63-density], [data-density])",
+     "value": "calc(var(--a63-space-unit) * 16)"
+    },
+    {
+     "scope": ":root",
+     "value": "calc(var(--a63-space-unit) * 16)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-spacing-region-generous",
+   "layer": "contract",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "spacing",
+   "description": "80px, 112px from 640px, 128px from 768px. A marketing page.",
+   "readOnly": true,
+   "type": "dimension",
+   "values": [
+    {
+     "scope": ":is([data-a63-density], [data-density])",
+     "value": "calc(var(--a63-space-unit) * 20)"
+    },
+    {
+     "scope": ":root",
+     "value": "calc(var(--a63-space-unit) * 20)"
+    },
+    {
+     "scope": ":root, :is([data-a63-density], [data-density])",
+     "value": "calc(var(--a63-space-unit) * 28)"
+    },
+    {
+     "scope": ":root, :is([data-a63-density], [data-density])",
+     "value": "calc(var(--a63-space-unit) * 32)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-spacing-region-loose",
+   "layer": "contract",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "spacing",
+   "description": "64px, 80px from the 768px viewport. A region that should stand apart.",
+   "readOnly": true,
+   "type": "dimension",
+   "values": [
+    {
+     "scope": ":is([data-a63-density], [data-density])",
+     "value": "calc(var(--a63-space-unit) * 16)"
+    },
+    {
+     "scope": ":root",
+     "value": "calc(var(--a63-space-unit) * 16)"
+    },
+    {
+     "scope": ":root, :is([data-a63-density], [data-density])",
+     "value": "calc(var(--a63-space-unit) * 20)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-spacing-region-spacious",
+   "layer": "contract",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "spacing",
+   "description": "96px, 128px from 640px, 160px from 768px. An opening or closing region.",
+   "readOnly": true,
+   "type": "dimension",
+   "values": [
+    {
+     "scope": ":is([data-a63-density], [data-density])",
+     "value": "calc(var(--a63-space-unit) * 24)"
+    },
+    {
+     "scope": ":root",
+     "value": "calc(var(--a63-space-unit) * 24)"
+    },
+    {
+     "scope": ":root, :is([data-a63-density], [data-density])",
+     "value": "calc(var(--a63-space-unit) * 32)"
+    },
+    {
+     "scope": ":root, :is([data-a63-density], [data-density])",
+     "value": "calc(var(--a63-space-unit) * 40)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-spacing-region-tight",
+   "layer": "contract",
+   "tier": "public",
+   "lifecycle": "stable",
+   "group": "spacing",
+   "description": "32px. Above and below a dense region of a page: a toolbar band, a filter row, a list page.",
+   "readOnly": true,
+   "type": "dimension",
+   "values": [
+    {
+     "scope": ":is([data-a63-density], [data-density])",
+     "value": "calc(var(--a63-space-unit) * 8)"
+    },
+    {
+     "scope": ":root",
+     "value": "calc(var(--a63-space-unit) * 8)"
     }
    ]
   },

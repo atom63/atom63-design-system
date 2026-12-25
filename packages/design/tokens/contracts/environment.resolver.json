@@ -80,6 +80,137 @@
                 "$type": "dimension",
                 "$value": "{a63.space.6}",
                 "$description": "The inline padding between a page's content and the screen edge: 24px at defaults. A phone screen ([data-a63-form-factor='phone']) takes 16px, the iOS layout margin. Container padding and the page templates read it, so web and SwiftUI screens keep one gutter (AtomTokens.Layout.pageGutter on iOS). Follows density."
+              },
+              "width": {
+                "narrowest": {
+                  "$type": "dimension",
+                  "$value": "{container.xl}",
+                  "$description": "How wide a page's content column may get (Container and GridChrome read them by `maxWidth`). Widths do not follow density. narrowest: 576px, one column of form fields."
+                },
+                "narrower": {
+                  "$type": "dimension",
+                  "$value": "{container.2xl}",
+                  "$description": "672px, a column of running text."
+                },
+                "narrow": {
+                  "$type": "dimension",
+                  "$value": "{container.4xl}",
+                  "$description": "896px, text with figures or a table."
+                },
+                "default": {
+                  "$type": "dimension",
+                  "$value": "{container.5xl}",
+                  "$description": "1024px, a page of mixed content."
+                },
+                "wide": {
+                  "$type": "dimension",
+                  "$value": "{container.6xl}",
+                  "$description": "1152px, a page with an aside."
+                },
+                "wider": {
+                  "$type": "dimension",
+                  "$value": "{container.7xl}",
+                  "$description": "1280px, a marketing page or a dashboard."
+                },
+                "widest": {
+                  "$type": "dimension",
+                  "$value": "{container.8xl}",
+                  "$description": "1408px, a gallery or a wide data view."
+                }
+              }
+            },
+            "spacing": {
+              "region": {
+                "tight": {
+                  "$type": "dimension",
+                  "$value": "{a63.space.unit}",
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [
+                          {
+                            "ref": "a63.space.unit"
+                          },
+                          8
+                        ]
+                      }
+                    }
+                  },
+                  "$description": "The spacing hierarchy above `section`: the space above and below a region of a page (Section reads it by its `spacing`). Whole steps that follow density, smaller below the sm and md viewports, where a phone shows less than one region at a time. tight: 32px at every width."
+                },
+                "default": {
+                  "$type": "dimension",
+                  "$value": "{a63.space.unit}",
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [
+                          {
+                            "ref": "a63.space.unit"
+                          },
+                          16
+                        ]
+                      }
+                    }
+                  },
+                  "$description": "64px at every width."
+                },
+                "loose": {
+                  "$type": "dimension",
+                  "$value": "{a63.space.unit}",
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [
+                          {
+                            "ref": "a63.space.unit"
+                          },
+                          16
+                        ]
+                      }
+                    }
+                  },
+                  "$description": "64px, 80px from the md viewport."
+                },
+                "generous": {
+                  "$type": "dimension",
+                  "$value": "{a63.space.unit}",
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [
+                          {
+                            "ref": "a63.space.unit"
+                          },
+                          20
+                        ]
+                      }
+                    }
+                  },
+                  "$description": "80px, 112px from the sm viewport, 128px from md."
+                },
+                "spacious": {
+                  "$type": "dimension",
+                  "$value": "{a63.space.unit}",
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [
+                          {
+                            "ref": "a63.space.unit"
+                          },
+                          24
+                        ]
+                      }
+                    }
+                  },
+                  "$description": "96px, 128px from the sm viewport, 160px from md."
+                }
               }
             }
           }
@@ -167,6 +298,127 @@
         "io.atom63.css": {
           "selector": ":is([data-a63-density], [data-density])",
           "rederive": "{a63.space.unit}"
+        }
+      }
+    },
+    "05b-region-spacing-sm": {
+      "sources": [
+        {
+          "a63": {
+            "spacing": {
+              "region": {
+                "generous": {
+                  "$type": "dimension",
+                  "$value": "{a63.space.unit}",
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [
+                          {
+                            "ref": "a63.space.unit"
+                          },
+                          28
+                        ]
+                      }
+                    }
+                  }
+                },
+                "spacious": {
+                  "$type": "dimension",
+                  "$value": "{a63.space.unit}",
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [
+                          {
+                            "ref": "a63.space.unit"
+                          },
+                          32
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "$extensions": {
+        "io.atom63.css": {
+          "selector": ":root,\n:is([data-a63-density], [data-density])",
+          "atRule": "@media (min-width: 40rem)"
+        }
+      }
+    },
+    "05c-region-spacing-md": {
+      "sources": [
+        {
+          "a63": {
+            "spacing": {
+              "region": {
+                "loose": {
+                  "$type": "dimension",
+                  "$value": "{a63.space.unit}",
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [
+                          {
+                            "ref": "a63.space.unit"
+                          },
+                          20
+                        ]
+                      }
+                    }
+                  }
+                },
+                "generous": {
+                  "$type": "dimension",
+                  "$value": "{a63.space.unit}",
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [
+                          {
+                            "ref": "a63.space.unit"
+                          },
+                          32
+                        ]
+                      }
+                    }
+                  }
+                },
+                "spacious": {
+                  "$type": "dimension",
+                  "$value": "{a63.space.unit}",
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [
+                          {
+                            "ref": "a63.space.unit"
+                          },
+                          40
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "$extensions": {
+        "io.atom63.css": {
+          "selector": ":root,\n:is([data-a63-density], [data-density])",
+          "atRule": "@media (min-width: 48rem)"
         }
       }
     },
@@ -1663,6 +1915,12 @@
     },
     {
       "$ref": "#/sets/05a-density-scope"
+    },
+    {
+      "$ref": "#/sets/05b-region-spacing-sm"
+    },
+    {
+      "$ref": "#/sets/05c-region-spacing-md"
     },
     {
       "$ref": "#/sets/06-media-pointer-coarse-root"
