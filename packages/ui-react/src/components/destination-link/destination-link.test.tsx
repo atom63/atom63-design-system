@@ -76,7 +76,11 @@ describe('DestinationLink', () => {
       </DestinationLink>
     )
 
-    expect(screen.getByRole('link', { name: 'View source (opens in new tab)' })).toBeInTheDocument()
+    const link = screen.getByRole('link', { name: /^View source\s*\(opens in new tab\)$/ })
+    expect(link).toHaveTextContent('View source (opens in new tab)')
+    // A space of its own after the label would carry the underline past the last word.
+    expect(link.firstChild?.textContent).toBe('View source')
+    expect(link.childNodes).toHaveLength(2)
   })
 })
 

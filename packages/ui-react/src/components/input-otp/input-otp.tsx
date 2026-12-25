@@ -14,16 +14,28 @@ import { cn } from '../../lib/cn'
 function InputOTP({
   className,
   containerClassName,
+  defaultValue,
+  onChange,
+  value,
   ...props
 }: React.ComponentProps<typeof OTPInput> & {
   containerClassName?: string
 }) {
+  // OTPInput passes both `value` and `defaultValue` to its input, which React reports as an
+  // error, so an initial value is kept here and the primitive is always controlled.
+  const [ownValue, setOwnValue] = React.useState(() => String(defaultValue ?? ''))
+
   return (
     <OTPInput
       className={cn('a63-InputOTP-input', className)}
       containerClassName={cn('a63-InputOTP', containerClassName)}
       data-slot="input-otp"
       {...props}
+      onChange={next => {
+        if (value === undefined) setOwnValue(next)
+        onChange?.(next)
+      }}
+      value={value ?? ownValue}
     />
   )
 }

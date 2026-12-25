@@ -171,6 +171,7 @@
     --a63-segment-selected-background,
     var(--a63-surface-overlay)
   );
+  background-color: var(--button-state-active-background);
   color: var(--a63-segment-selected-foreground, var(--a63-text-primary));
 }
 

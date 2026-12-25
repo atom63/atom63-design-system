@@ -168,6 +168,16 @@ export function ChatComposer({
     layout === 'inline' &&
     (value.includes('\n') || (wrappedAt !== null && value.length >= wrappedAt))
 
+  // Measured after every change of the text, whoever makes it: typing, a starting value, a recalled
+  // message or the host. Once the field is a block, its width says nothing about the row.
+  const groupRef = React.useRef<HTMLDivElement>(null)
+  React.useLayoutEffect(() => {
+    if (layout !== 'inline' || multiline) return
+    const field = groupRef.current?.querySelector('textarea')
+    // An empty field is as tall as its placeholder, which may wrap where the text will not.
+    setWrappedAt(value && field && wraps(field) ? value.length : null)
+  }, [layout, multiline, value])
+
   const setValue = (next: string) => {
     if (!controlled) setOwnValue(next)
     onValueChange?.(next)
@@ -195,7 +205,7 @@ export function ChatComposer({
       }}
       {...props}
     >
-      <InputGroup className="a63-ChatComposer-group" disabled={disabled}>
+      <InputGroup className="a63-ChatComposer-group" disabled={disabled} ref={groupRef}>
         <InputGroupTextarea
           aria-label={label}
           data-slot="chat-composer-field"
@@ -204,16 +214,7 @@ export function ChatComposer({
           {...fieldProps}
           disabled={disabled}
           enterKeyHint={submitOnEnter ? 'send' : 'enter'}
-          onChange={event => {
-            const field = event.currentTarget
-            if (layout === 'inline') {
-              if (wrappedAt !== null && field.value.length < wrappedAt) setWrappedAt(null)
-              else if (wrappedAt === null && !multiline && wraps(field)) {
-                setWrappedAt(field.value.length)
-              }
-            }
-            setValue(field.value)
-          }}
+          onChange={event => setValue(event.currentTarget.value)}
           onKeyDown={event => {
             onKeyDown?.(event)
             if (event.defaultPrevented) return

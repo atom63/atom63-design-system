@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/recipe.schema.json",
   "component": "text-ticker",
-  "description": "How TextTicker's marquee variant looks: a line that overflows rests on its truncated copy; while it scrolls (the pointer on it, focus in it, or autoplay) the truncated copy fades out, the scrolling copy fades in over it and the text area fades its two edges by the mask size. Under reduced motion an autoplaying line stays on its truncated copy. The web renderer prints it as the rules of text-ticker.css; text-ticker.native.css holds the layout (the one-line truncation, the text area and the pause toggle in a row, the hidden measuring copy, the scrolling layer stacked over the text, the two copies a gap apart), the scroll itself (its keyframes, when it runs, one pass for autoPlay=\"once\", the pause on hover, focus and the toggle, and none under reduced motion) and the cross-fade's transition.",
+  "description": "How TextTicker's marquee variant looks: a line that overflows rests on its truncated copy; while it scrolls (the pointer on it, focus in it, or autoplay) the truncated copy fades out, the scrolling copy fades in over it and the text area fades its two edges by the mask size. Under reduced motion the line stays on its truncated copy, under the pointer and focus too. The web renderer prints it as the rules of text-ticker.css; text-ticker.native.css holds the layout (the one-line truncation, the text area and the pause toggle in a row, the hidden measuring copy, the scrolling layer stacked over the text, the two copies a gap apart), the scroll itself (its keyframes, when it runs, one pass for autoPlay=\"once\", the pause on hover, focus and the toggle, and none under reduced motion) and the cross-fade's transition.",
   "axes": [],
   "rules": [
     {
@@ -102,7 +102,19 @@
       }
     },
     {
-      "description": "Under reduced motion an autoplaying line keeps its truncated copy.",
+      "description": "Under reduced motion the line never scrolls, so its text area keeps both edges.",
+      "part": "viewport",
+      "when": {
+        "state": "reduced-motion"
+      },
+      "properties": {
+        "mask-image": {
+          "keyword": "none"
+        }
+      }
+    },
+    {
+      "description": "Under reduced motion the line keeps its truncated copy.",
       "part": "content",
       "when": {
         "state": "reduced-motion"
@@ -112,7 +124,7 @@
       }
     },
     {
-      "description": "Under reduced motion an autoplaying line keeps the scrolling copy hidden.",
+      "description": "Under reduced motion the line keeps the scrolling copy hidden.",
       "part": "marquee",
       "when": {
         "state": "reduced-motion"

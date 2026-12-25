@@ -41,6 +41,9 @@
       }
     },
     "reduced-motion": {
+      "viewport": {
+        "property:mask-image": "none"
+      },
       "content": {
         "property:opacity": "1"
       }

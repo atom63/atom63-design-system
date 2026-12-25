@@ -45,6 +45,7 @@
     "--button-foreground": null,
     "--button-gloss": null,
     "--button-shadow": null,
+    "--button-state-active-background": null,
     "--button-tint": null,
     "--button-tint-drop": null,
     "--font-weight-medium": "500",

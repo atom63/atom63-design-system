@@ -3,12 +3,16 @@ import type * as React from 'react'
 
 import { cn } from '../../lib/cn'
 
+// The size sits in the components layer at no specificity, so a size utility or a parent that
+// sizes its icons wins over it. Unlayered, it would beat both.
 const ANIMATED_CHECK_STYLE = `
-.a63-AnimatedCheck {
-  display: inline-block;
-  flex-shrink: 0;
-  width: 1em;
-  height: 1em;
+@layer components {
+  :where(.a63-AnimatedCheck) {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 1em;
+    height: 1em;
+  }
 }
 
 .a63-AnimatedCheck[data-animate='true'] .a63-AnimatedCheck-path {

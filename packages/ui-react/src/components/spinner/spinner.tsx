@@ -5,6 +5,8 @@ import type * as React from 'react'
 import { cn } from '../../lib/cn'
 import { useUILabels } from '../../labels'
 
+// The size sits in the components layer at no specificity, so a size utility or a parent that
+// sizes its icons wins over it. Unlayered, it would beat both.
 const SPINNER_STYLE = `
 @keyframes a63-animated-spinner-spin {
   to {
@@ -12,11 +14,16 @@ const SPINNER_STYLE = `
   }
 }
 
+@layer components {
+  :where(.a63-Spinner) {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+  }
+}
+
 .a63-Spinner {
-  display: inline-block;
-  flex-shrink: 0;
-  width: 1rem;
-  height: 1rem;
   animation: a63-animated-spinner-spin var(--duration-slower, 1s) linear infinite;
 }
 

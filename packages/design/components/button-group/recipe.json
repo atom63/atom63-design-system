@@ -583,6 +583,9 @@
         }
       },
       "properties": {
+        "background-color": {
+          "var": "--button-state-active-background"
+        },
         "color": {
           "var": "--a63-segment-selected-foreground",
           "fallback": {
