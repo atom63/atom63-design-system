@@ -93,6 +93,7 @@
             "solid",
             "column",
             "linear",
+            "step-start",
             "baseline",
             "tabular-nums",
             "visible",
@@ -128,7 +129,9 @@
             "local",
             "scroll",
             "no-repeat",
-            "anywhere"
+            "anywhere",
+            "break-word",
+            "text-bottom"
           ]
         }
       }

@@ -3957,6 +3957,22 @@
               }
             },
             "status": {
+              "neutral": {
+                "$type": "color",
+                "$value": "{surface.light.11}",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "mix": {
+                      "space": "oklab",
+                      "stops": [
+                        { "color": { "ref": "surface.light.11" }, "weight": { "dim": [90, "%"] } },
+                        { "color": { "ref": "surface.light.12" } }
+                      ]
+                    }
+                  }
+                },
+                "$description": "Retro darkens its small text for the grey face, which leaves the third text grey close to the ink, so the quiet mark takes a lighter one, to stay apart from the strong mark."
+              },
               "danger": {
                 "$root": {
                   "$type": "color",
@@ -5331,6 +5347,21 @@
               }
             },
             "status": {
+              "neutral": {
+                "$type": "color",
+                "$value": "{surface.dark.11}",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "mix": {
+                      "space": "oklab",
+                      "stops": [
+                        { "color": { "ref": "surface.dark.11" }, "weight": { "dim": [70, "%"] } },
+                        { "color": { "ref": "surface.dark.10" } }
+                      ]
+                    }
+                  }
+                }
+              },
               "danger": {
                 "$root": {
                   "$type": "color",

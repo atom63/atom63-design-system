@@ -356,6 +356,7 @@
         "./recipes/combobox.css": "./src/components/combobox/combobox.css",
         "./recipes/file-dropzone.css": "./src/components/file-dropzone/file-dropzone.css",
         "./recipes/layered-scene.css": "./src/components/layered-scene/layered-scene.css",
+        "./recipes/loading-region.css": "./src/components/loading-region/loading-region.css",
         "./recipes/media-lightbox.css": "./src/media/media-lightbox/media-lightbox.css",
         "./recipes/accordion.css": "./src/components/accordion/accordion.css",
         "./recipes/alert-dialog.css": "./src/components/alert-dialog/alert-dialog.css",
@@ -453,6 +454,11 @@
           "types": "./dist/theme/index.d.ts",
           "import": "./dist/theme/index.js"
         },
+        "./theme/appearance-menu": {
+          "@atom63/source": "./src/theme/appearance/appearance-menu.tsx",
+          "types": "./dist/theme/appearance/appearance-menu.d.ts",
+          "import": "./dist/theme/appearance/appearance-menu.js"
+        },
         "./package.json": "./package.json"
       },
       "exportKeys": [
@@ -520,6 +526,7 @@
         "./recipes/label.css",
         "./recipes/layered-scene.css",
         "./recipes/load-more-trigger.css",
+        "./recipes/loading-region.css",
         "./recipes/marquee.css",
         "./recipes/media-lightbox.css",
         "./recipes/media-tile.css",
@@ -573,7 +580,8 @@
         "./recipes/visual-choice-control.css",
         "./reset.css",
         "./styles.css",
-        "./theme"
+        "./theme",
+        "./theme/appearance-menu"
       ],
       "files": ["dist", "src/**/*.css", "!src/**/*.native.css"],
       "sideEffects": ["*.css", "**/*.css"],

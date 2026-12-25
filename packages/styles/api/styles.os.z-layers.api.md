@@ -7,6 +7,7 @@
 // @public (undocumented)
 export const OS_Z_LAYERS: {
     readonly windowOverlay: 40
+    readonly windowChrome: 50
     readonly window: 300
     readonly snapPreview: 390
     readonly windowCeiling: 399

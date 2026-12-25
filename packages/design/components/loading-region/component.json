@@ -1,0 +1,143 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "loading-region",
+  "intent": "Show a loading placeholder only when a load is slow enough to need one, and then long enough to read, so a fast load never flashes it.",
+  "usage": {
+    "summary": "LoadingRegion holds back a loading placeholder on a fast load and keeps it up long enough once shown.",
+    "when": "Wrap a data region whose placeholder (skeletons, a Spinner, or both) would flash on a fast load. Pass the placeholder as fallback and set loading while there is nothing to show yet; during a refresh keep loading off and leave the content up. The region is aria-busy from the start, before the placeholder is seen. As a Suspense fallback (a LoadingRegion that is always loading) it keeps the delay but not the minimum time.",
+    "related": ["skeleton", "spinner", "feedback-state"]
+  },
+  "anatomy": {
+    "root": {
+      "role": "The region: it holds the placeholder while loading and the content after, in one box.",
+      "presence": "always"
+    }
+  },
+  "states": {
+    "precedence": ["loading", "ready"],
+    "values": {
+      "ready": {
+        "description": "The content shows.",
+        "drawn": "base",
+        "required": true
+      },
+      "loading": {
+        "description": "The placeholder is in place and the region is busy: unseen until the loading delay has passed, then shown for at least the loading hold.",
+        "drawn": "recipe",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "wait": {
+      "description": "The placeholder holds its space unseen through the delay; a load that ends before it goes straight to the content.",
+      "states": ["loading"],
+      "outcomes": ["fast-load-shows-no-placeholder", "busy-from-the-start"]
+    },
+    "hold": {
+      "description": "Once seen, the placeholder stays for the minimum time even when the load ends sooner; a load that restarts in that time keeps it up.",
+      "states": ["loading", "ready"],
+      "outcomes": ["seen-placeholder-stays-a-minimum-time", "restart-keeps-the-placeholder"]
+    },
+    "reduce-motion": {
+      "description": "The delay and the hold are waits, not movement, so reduced motion leaves them as they are.",
+      "states": ["loading"],
+      "outcomes": ["reduced-motion-keeps-the-times"]
+    }
+  },
+  "outcomes": {
+    "fast-load-shows-no-placeholder": {
+      "kind": "shared",
+      "description": "A load that ends before the delay never shows the placeholder.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/loading-region/loading-region.browser.test.tsx",
+          "name": "never shows the placeholder of a load that ends before the delay"
+        }
+      ]
+    },
+    "seen-placeholder-stays-a-minimum-time": {
+      "kind": "shared",
+      "description": "A placeholder that was seen stays up for the hold, then gives way to the content.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/loading-region/loading-region.browser.test.tsx",
+          "name": "keeps a placeholder that was seen for the minimum time"
+        }
+      ]
+    },
+    "restart-keeps-the-placeholder": {
+      "kind": "shared",
+      "description": "A load that restarts while the placeholder is held keeps it up, with no blink.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/loading-region/loading-region.browser.test.tsx",
+          "name": "keeps the placeholder up when the load restarts during the hold"
+        }
+      ]
+    },
+    "reduced-motion-keeps-the-times": {
+      "kind": "shared",
+      "description": "Reduced motion changes neither time.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/loading-region/loading-region.browser.test.tsx",
+          "name": "keeps both times under reduced motion"
+        }
+      ]
+    },
+    "busy-from-the-start": {
+      "kind": "accessibility",
+      "description": "The region is marked busy, and a Spinner in it is announced, at once: neither waits for the delay.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/loading-region/loading-region.test.tsx",
+          "name": "is busy, with its placeholder in the accessibility tree, as soon as it loads"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/loading-region/loading-region.browser.test.tsx",
+          "name": "is in the accessibility tree while it is unseen"
+        }
+      ]
+    }
+  },
+  "motion": {
+    "appear": {
+      "description": "The placeholder appears in one step once the delay has passed, with no fade.",
+      "states": ["loading"],
+      "duration": {
+        "var": "--a63-motion-loading-hold"
+      },
+      "easing": {
+        "keyword": "step-start"
+      },
+      "direction": "none",
+      "reducedMotion": "none"
+    }
+  },
+  "contract": {
+    "maturity": "preview",
+    "lists": {
+      "slots": ["loading-region"],
+      "states": ["loading", "ready"],
+      "visualArchetypes": []
+    },
+    "contract": {
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "states": {
+        "$ref": "#/lists/states"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
+    }
+  }
+}

@@ -101,6 +101,9 @@
         "property:border-radius": "9999px",
         "property:inline-size": "44px"
       },
+      "clear-slide": {
+        "slot:control-size": "44px"
+      },
       "capsule": {
         "property:border-radius": "9999px"
       },

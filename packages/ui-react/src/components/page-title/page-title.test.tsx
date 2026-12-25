@@ -73,6 +73,26 @@ describe('PageTitle', () => {
     expect(root).not.toHaveAttribute('data-collapsed')
   })
 
+  it('takes the latest of several reports in one batch', () => {
+    vi.stubGlobal('IntersectionObserver', FakeObserver)
+    const { container } = render(<PageTitle title="Albums" />)
+    act(() =>
+      observerCallback?.([
+        { boundingClientRect: { top: 80 } as DOMRect, isIntersecting: true },
+        { boundingClientRect: { top: -140 } as DOMRect, isIntersecting: false },
+      ])
+    )
+    expect(container.querySelector('[data-slot="page-title"]')).toHaveAttribute('data-collapsed')
+  })
+
+  it('publishes its bar size around itself, and takes it back when it leaves', () => {
+    const { container, rerender } = render(<PageTitle title="Albums" />)
+    // The title's own root and any other `display: contents` wrapper hold nothing to stick in.
+    expect(container.style.getPropertyValue('--a63-page-title-bar-size')).toMatch(/px\)$/)
+    rerender(<p>Gone</p>)
+    expect(container.style.getPropertyValue('--a63-page-title-bar-size')).toBe('')
+  })
+
   it('renders the back link and the actions in the bar', () => {
     render(
       <PageTitle

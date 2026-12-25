@@ -1,6 +1,7 @@
 /*
  * OS63 window layers — the stacking order of the desktop shell: windows and
- * their snap preview, the launcher, the dock, the overview, the window
+ * their snap preview, a window's own chrome (its title bar, and the dialog over
+ * its content), the launcher, the dock, the overview, the window
  * switcher, the lock screen and the boot screen.
  *
  * These belong to the OS metaphor, not to product UI, so they live in the OS
@@ -13,6 +14,7 @@
 
 :root {
   --z-layer-window-overlay: 40;
+  --z-layer-window-chrome: 50;
   --z-layer-window: 300;
   --z-layer-snap-preview: 390;
   --z-layer-window-ceiling: 399;

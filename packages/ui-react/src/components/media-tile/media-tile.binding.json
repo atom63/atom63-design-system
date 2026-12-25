@@ -1,5 +1,5 @@
 {
-  "$comment": "How the web renderer draws MediaTile's recipe (packages/design/components/media-tile/recipe.json): the tile as the root, its button, media, picture and check (inside the button), its caption parts, the corner and actions outside it; the attribute of each axis (size, and tone, which a neutral tile leaves off); the selector of each state (hover on an enabled tile, pressed on the tile that holds a pressed button and on the button, focus and disabled on the button, muted on the tile); and the custom-property prefix of the slots. `pnpm generate:design` reads it to write media-tile.css.",
+  "$comment": "How the web renderer draws MediaTile's recipe (packages/design/components/media-tile/recipe.json): the tile as the root, its button, media, picture, overlay (the media's ::after) and check (inside the button), its caption parts, the corner and actions outside it; the attribute of each axis (size, and caption and tone, which a tile with a visible caption or in neutral leaves off); the selector of each state (hover on an enabled tile, pressed on the tile that holds a pressed button and on the button, focus and disabled on the button, muted on the tile); and the custom-property prefix of the slots. `pnpm generate:design` reads it to write media-tile.css.",
   "recipe": "packages/design/components/media-tile/recipe.json",
   "native": "media-tile.native.css",
   "output": "media-tile.css",
@@ -10,6 +10,7 @@
     "button": " .a63-MediaTile-button",
     "media": { "in": "button", "selector": " .a63-MediaTile-media" },
     "picture": { "in": "media", "selector": " > :not(.a63-MediaTile-check)" },
+    "overlay": { "in": "media", "selector": "::after" },
     "check": { "in": "media", "selector": " .a63-MediaTile-check" },
     "corner": " .a63-MediaTile-corner",
     "caption": " .a63-MediaTile-caption",
@@ -19,6 +20,7 @@
   },
   "axes": {
     "size": "data-size",
+    "caption": "data-caption",
     "tone": "data-tone"
   },
   "states": {

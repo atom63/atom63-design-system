@@ -35,7 +35,7 @@ function Tree({ tone }: { tone?: SidebarNavTreeTone }) {
   const [open, setOpen] = useState(true)
   return (
     <SidebarProvider>
-      <Sidebar collapsible="none">
+      <Sidebar aria-label={`${tone ?? 'default'} navigation`} collapsible="none">
         <SidebarContent>
           <SidebarNavGroup label="Getting started">
             <SidebarNavLinkItem isActive tone={tone}>
@@ -225,7 +225,7 @@ function CompactTree() {
   const [open, setOpen] = useState(true)
   return (
     <SidebarProvider style={{ minHeight: 0 }}>
-      <Sidebar collapsible="none">
+      <Sidebar collapsible="none" role="none">
         <SidebarContent>
           <SidebarNavGroup label="Docs">
             <SidebarNavLinkItem isActive>

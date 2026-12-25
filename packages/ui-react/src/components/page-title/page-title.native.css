@@ -15,7 +15,7 @@
 
 .a63-PageTitle-bar {
   position: sticky;
-  inset-block-start: 0;
+  inset-block-start: var(--page-title-sticky-top, 0px);
   z-index: var(--a63-layer-sticky);
   box-sizing: border-box;
   display: grid;
@@ -30,7 +30,23 @@
 
 /* At the very top of a phone page the bar starts below the status bar. */
 .a63-PageTitle:first-child > .a63-PageTitle-bar {
-  --page-title-inset-top: env(safe-area-inset-top, 0px);
+  --page-title-inset-top: var(--a63-safe-area-top, env(safe-area-inset-top, 0px));
+}
+
+/*
+ * In an AppView with a top bar, that bar owns the safe area. When the document scrolls, it also
+ * sticks to the top of it, and the title's bar sticks right under it.
+ */
+.a63-AppView:has([data-slot='app-view-top-bar']) .a63-PageTitle:first-child > .a63-PageTitle-bar {
+  --page-title-inset-top: 0px;
+}
+
+.a63-AppView[data-scroll='document'] {
+  --page-title-sticky-top: var(--a63-app-view-top-bar-size, 0px);
+}
+
+.a63-AppView[data-scroll='region'] {
+  --page-title-sticky-top: 0px;
 }
 
 .a63-PageTitle-leading,

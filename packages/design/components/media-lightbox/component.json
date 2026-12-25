@@ -84,6 +84,10 @@
       "role": "The next chevron and its place at the trailing edge.",
       "presence": "optional"
     },
+    "clear-slide": {
+      "role": "A picture or video slide kept clear of the chrome while the viewer has caller actions.",
+      "presence": "optional"
+    },
     "dock": {
       "role": "The bottom dock: caption, counter, actions and thumbnails over the lower edge.",
       "presence": "always"

@@ -981,6 +981,18 @@ export type {
   LoadMoreTriggerVisualArchetype,
 } from './components/load-more-trigger/load-more-trigger-contract'
 export {
+  loadingRegionContract,
+  loadingRegionSlots,
+  loadingRegionStates,
+  loadingRegionVisualArchetypes,
+} from './components/loading-region/loading-region-contract'
+export type {
+  LoadingRegionContract,
+  LoadingRegionSlot,
+  LoadingRegionState,
+  LoadingRegionVisualArchetype,
+} from './components/loading-region/loading-region-contract'
+export {
   marqueeContract,
   marqueeOrientations,
   marqueeSlots,
@@ -994,6 +1006,7 @@ export type {
   MarqueeState,
 } from './components/marquee/marquee-contract'
 export {
+  mediaTileCaptions,
   mediaTileContract,
   mediaTileIndicators,
   mediaTileSizes,
@@ -1003,6 +1016,7 @@ export {
   mediaTileVisualArchetypes,
 } from './components/media-tile/media-tile-contract'
 export type {
+  MediaTileCaption,
   MediaTileContract,
   MediaTileIndicator,
   MediaTileSize,

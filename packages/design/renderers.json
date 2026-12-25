@@ -323,6 +323,10 @@
           "file": "packages/styles/src/recipe-cells/navigation-menu.browser.test.ts",
           "name": "NavigationMenu golden cells match Chromium"
         },
+        "loading-region": {
+          "file": "packages/styles/src/recipe-cells/loading-region.browser.test.ts",
+          "name": "LoadingRegion golden cells match Chromium"
+        },
         "marquee": {
           "file": "packages/styles/src/recipe-cells/marquee.browser.test.ts",
           "name": "Marquee golden cells match Chromium"

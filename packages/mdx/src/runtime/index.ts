@@ -1,7 +1,9 @@
 export {
   compileMdx,
   useMdxRuntime,
+  type MdxCompileOptions,
   type MdxComponent,
+  type MdxRuntimeOptions,
   type MdxRuntimeResult,
 } from '../lib/use-mdx-runtime'
 export {

@@ -1,7 +1,34 @@
 import { MDXContentProvider, mdxComponents, mdxStyles } from '@atom63/mdx'
+import { useMdxRuntime } from '@atom63/mdx/runtime'
 import '@atom63/ui-react/styles.css'
 import '@atom63/mdx/styles/index.css'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect, within } from 'storybook/test'
+
+/** What a phone reads most: tables of sentences, short tables, task lists and one-line commands. */
+const githubMarkdown = `
+| 段 | 时间 | 内容 | 版本 |
+| - | - | - | - |
+| Verse 1 | 0:21–0:49 | 五句长句，字密，低音区念唱，句尾落在主音上，标题用粗体 | v2 |
+| Chorus | 0:49–1:12 | 三句短句，高音区，留白 | v3 |
+
+| Token | What it does |
+| - | - |
+| \`--a63-spacing-tight\` | The gap between two things that read as one, such as an icon and its label |
+
+| # | W | D | L | Pts |
+| - | - | - | - | - |
+| 1 | 20 | 4 | 2 | 64 |
+
+- [x] Record the take
+- [ ] Mix the chorus, then listen to it on a phone speaker and in a car
+  - [ ] Check the low end
+- A plain item beside the tasks
+
+\`\`\`bash
+pnpm install
+\`\`\`
+`
 
 const {
   h1: H1,
@@ -433,4 +460,43 @@ export const DetailsSummary: Story = { render: () => <DetailsShowcase /> }
 export const FullPage: Story = {
   name: 'Kitchen Sink',
   render: () => <KitchenSink />,
+}
+
+function GithubMarkdown() {
+  const { Component } = useMdxRuntime(githubMarkdown, { debounceMs: 0, format: 'md' })
+  return Component ? <Component components={mdxComponents} /> : null
+}
+
+/** GitHub Flavored Markdown compiled at runtime. The `Phone` suffix gives it a 390px viewport. */
+export const GithubMarkdownPhone: Story = {
+  render: () => <GithubMarkdown />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const [song] = await canvas.findAllByRole('table', undefined, { timeout: 15_000 })
+    // Text wraps inside the table, at more than a few characters a line; short values do not.
+    for (const table of canvas.getAllByRole('table')) {
+      await expect(table.scrollWidth).toBeLessThanOrEqual(table.parentElement?.clientWidth ?? 0)
+    }
+    const lines = (text: string) => {
+      const range = document.createRange()
+      range.selectNodeContents(within(song as HTMLElement).getByText(text))
+      return new Set([...range.getClientRects()].map(rect => Math.round(rect.top))).size
+    }
+    await expect(lines('0:21–0:49')).toBe(1)
+    await expect(
+      lines('五句长句，字密，低音区念唱，句尾落在主音上，标题用粗体')
+    ).toBeLessThanOrEqual(5)
+    // A task's checkbox is its marker, and its text starts where a plain item's does.
+    const plain = canvas.getByText('A plain item beside the tasks')
+    const [box] = canvas.getAllByRole('checkbox')
+    const task = box?.closest('li') as HTMLElement
+    await expect(getComputedStyle(task).listStyleType).toBe('none')
+    await expect(getComputedStyle(plain).listStyleType).toBe('disc')
+    await expect(box?.getBoundingClientRect().right).toBeLessThan(
+      plain.getBoundingClientRect().left
+    )
+    // The frame spaces the code; the pre adds nothing.
+    const pre = canvasElement.querySelector('.code-block pre') as HTMLElement
+    await expect(getComputedStyle(pre).padding).toBe('0px')
+  },
 }

@@ -166,7 +166,7 @@ export const themeRegistry = [
       {
         lever: 'paint',
         note: 'One grey face per mode for the page, panes and controls, white fields, black checks, solid brand menu rows and yellow tooltips.',
-        tokens: 124,
+        tokens: 125,
       },
       {
         lever: 'material',

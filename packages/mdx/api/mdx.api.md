@@ -188,9 +188,8 @@ export const mdxComponents: {
     ol: (input: React__default.HTMLAttributes<HTMLOListElement>) => React__default.ReactElement<Omit<React__default.HTMLAttributes<HTMLOListElement>, "className"> & {
         className: string;
     }, string | React__default.JSXElementConstructor<any>>;
-    li: (input: React__default.HTMLAttributes<HTMLLIElement>) => React__default.ReactElement<Omit<React__default.HTMLAttributes<HTMLLIElement>, "className"> & {
-        className: string;
-    }, string | React__default.JSXElementConstructor<any>>;
+    li: typeof MdxListItem;
+    input: typeof MdxTaskCheckbox;
     a: typeof MdxAnchor;
     strong: (input: React__default.HTMLAttributes<HTMLElement>) => React__default.ReactElement<Omit<React__default.HTMLAttributes<HTMLElement>, "className"> & {
         className: string;
@@ -369,39 +368,41 @@ export function useMdxStyle(style: string, className?: string): string;
 
 // Warnings were encountered during analysis:
 //
-// dist/mdx-provider-Dglz1olV.d.ts:17:5 - (ae-forgotten-export) The symbol "Accordion" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Dglz1olV.d.ts:18:5 - (ae-forgotten-export) The symbol "Callout" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Dglz1olV.d.ts:19:5 - (ae-forgotten-export) The symbol "CodeBlock" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Dglz1olV.d.ts:20:5 - (ae-forgotten-export) The symbol "ColorSwatchItem" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Dglz1olV.d.ts:21:5 - (ae-forgotten-export) The symbol "Compare" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Dglz1olV.d.ts:22:5 - (ae-forgotten-export) The symbol "ComparisonPair" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Dglz1olV.d.ts:23:5 - (ae-forgotten-export) The symbol "CreditsBlock" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Dglz1olV.d.ts:24:5 - (ae-forgotten-export) The symbol "DemoStageProps" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Dglz1olV.d.ts:25:5 - (ae-forgotten-export) The symbol "ExampleContainer" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Dglz1olV.d.ts:26:5 - (ae-forgotten-export) The symbol "FigureBlock" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Dglz1olV.d.ts:28:9 - (ae-forgotten-export) The symbol "ImageCompareImage" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Dglz1olV.d.ts:47:5 - (ae-forgotten-export) The symbol "KeyIdea" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Dglz1olV.d.ts:48:5 - (ae-forgotten-export) The symbol "LayerStack" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Dglz1olV.d.ts:49:5 - (ae-forgotten-export) The symbol "MdxPageSkeleton" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Dglz1olV.d.ts:50:5 - (ae-forgotten-export) The symbol "MediaCaption" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Dglz1olV.d.ts:51:5 - (ae-forgotten-export) The symbol "MediaPlaceholder" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Dglz1olV.d.ts:52:5 - (ae-forgotten-export) The symbol "MermaidDiagram" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Dglz1olV.d.ts:53:5 - (ae-forgotten-export) The symbol "PageMeta" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Dglz1olV.d.ts:54:5 - (ae-forgotten-export) The symbol "PageTableOfContents" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Dglz1olV.d.ts:55:5 - (ae-forgotten-export) The symbol "ResourceList" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Dglz1olV.d.ts:56:5 - (ae-forgotten-export) The symbol "ScrollStage" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Dglz1olV.d.ts:57:5 - (ae-forgotten-export) The symbol "StatCard" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Dglz1olV.d.ts:58:5 - (ae-forgotten-export) The symbol "StatGrid" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Dglz1olV.d.ts:59:5 - (ae-forgotten-export) The symbol "Steps" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Dglz1olV.d.ts:60:5 - (ae-forgotten-export) The symbol "Tabs" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Dglz1olV.d.ts:61:5 - (ae-forgotten-export) The symbol "Timeline" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Dglz1olV.d.ts:62:5 - (ae-forgotten-export) The symbol "VideoBlock" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Dglz1olV.d.ts:143:5 - (ae-forgotten-export) The symbol "MdxParagraph" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Dglz1olV.d.ts:147:5 - (ae-forgotten-export) The symbol "MdxCode" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Dglz1olV.d.ts:148:5 - (ae-forgotten-export) The symbol "MdxFigure" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Dglz1olV.d.ts:161:5 - (ae-forgotten-export) The symbol "MdxAnchor" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Dglz1olV.d.ts:181:5 - (ae-forgotten-export) The symbol "MdxImage" needs to be exported by the entry point index.d.ts
-// dist/mdx-provider-Dglz1olV.d.ts:240:5 - (ae-forgotten-export) The symbol "MdxComponentsMap" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-DXNazZgu.d.ts:17:5 - (ae-forgotten-export) The symbol "Accordion" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-DXNazZgu.d.ts:18:5 - (ae-forgotten-export) The symbol "Callout" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-DXNazZgu.d.ts:19:5 - (ae-forgotten-export) The symbol "CodeBlock" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-DXNazZgu.d.ts:20:5 - (ae-forgotten-export) The symbol "ColorSwatchItem" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-DXNazZgu.d.ts:21:5 - (ae-forgotten-export) The symbol "Compare" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-DXNazZgu.d.ts:22:5 - (ae-forgotten-export) The symbol "ComparisonPair" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-DXNazZgu.d.ts:23:5 - (ae-forgotten-export) The symbol "CreditsBlock" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-DXNazZgu.d.ts:24:5 - (ae-forgotten-export) The symbol "DemoStageProps" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-DXNazZgu.d.ts:25:5 - (ae-forgotten-export) The symbol "ExampleContainer" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-DXNazZgu.d.ts:26:5 - (ae-forgotten-export) The symbol "FigureBlock" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-DXNazZgu.d.ts:28:9 - (ae-forgotten-export) The symbol "ImageCompareImage" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-DXNazZgu.d.ts:47:5 - (ae-forgotten-export) The symbol "KeyIdea" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-DXNazZgu.d.ts:48:5 - (ae-forgotten-export) The symbol "LayerStack" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-DXNazZgu.d.ts:49:5 - (ae-forgotten-export) The symbol "MdxPageSkeleton" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-DXNazZgu.d.ts:50:5 - (ae-forgotten-export) The symbol "MediaCaption" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-DXNazZgu.d.ts:51:5 - (ae-forgotten-export) The symbol "MediaPlaceholder" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-DXNazZgu.d.ts:52:5 - (ae-forgotten-export) The symbol "MermaidDiagram" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-DXNazZgu.d.ts:53:5 - (ae-forgotten-export) The symbol "PageMeta" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-DXNazZgu.d.ts:54:5 - (ae-forgotten-export) The symbol "PageTableOfContents" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-DXNazZgu.d.ts:55:5 - (ae-forgotten-export) The symbol "ResourceList" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-DXNazZgu.d.ts:56:5 - (ae-forgotten-export) The symbol "ScrollStage" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-DXNazZgu.d.ts:57:5 - (ae-forgotten-export) The symbol "StatCard" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-DXNazZgu.d.ts:58:5 - (ae-forgotten-export) The symbol "StatGrid" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-DXNazZgu.d.ts:59:5 - (ae-forgotten-export) The symbol "Steps" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-DXNazZgu.d.ts:60:5 - (ae-forgotten-export) The symbol "Tabs" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-DXNazZgu.d.ts:61:5 - (ae-forgotten-export) The symbol "Timeline" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-DXNazZgu.d.ts:62:5 - (ae-forgotten-export) The symbol "VideoBlock" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-DXNazZgu.d.ts:146:5 - (ae-forgotten-export) The symbol "MdxParagraph" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-DXNazZgu.d.ts:150:5 - (ae-forgotten-export) The symbol "MdxCode" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-DXNazZgu.d.ts:151:5 - (ae-forgotten-export) The symbol "MdxFigure" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-DXNazZgu.d.ts:161:5 - (ae-forgotten-export) The symbol "MdxListItem" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-DXNazZgu.d.ts:162:5 - (ae-forgotten-export) The symbol "MdxTaskCheckbox" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-DXNazZgu.d.ts:163:5 - (ae-forgotten-export) The symbol "MdxAnchor" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-DXNazZgu.d.ts:183:5 - (ae-forgotten-export) The symbol "MdxImage" needs to be exported by the entry point index.d.ts
+// dist/mdx-provider-DXNazZgu.d.ts:242:5 - (ae-forgotten-export) The symbol "MdxComponentsMap" needs to be exported by the entry point index.d.ts
 
 // (No @packageDocumentation comment for this package)
 

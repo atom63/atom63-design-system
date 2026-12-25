@@ -144,6 +144,14 @@
       "role": "A list item followed by another.",
       "presence": "optional"
     },
+    "task-item": {
+      "role": "An item of a GitHub task list.",
+      "presence": "optional"
+    },
+    "task-checkbox": {
+      "role": "A task's checkbox, in the place of the marker.",
+      "presence": "optional"
+    },
     "rule": {
       "role": "A thematic break (horizontal rule).",
       "presence": "optional"
@@ -282,6 +290,10 @@
     },
     "table-cell": {
       "role": "A body cell.",
+      "presence": "optional"
+    },
+    "table-cell-prose": {
+      "role": "A body cell that holds more text than fits on one short line.",
       "presence": "optional"
     },
     "table-caption": {
@@ -501,7 +513,9 @@
         "list-hooks",
         "inline-hooks",
         "opts-out",
-        "variant-class"
+        "variant-class",
+        "table-text",
+        "task-name"
       ]
     }
   },
@@ -569,6 +583,28 @@
           "renderer": "react",
           "file": "packages/mdx/src/foundations/prose/mdx-prose.test.tsx",
           "name": "marks the article with its variant"
+        }
+      ]
+    },
+    "table-text": {
+      "kind": "shared",
+      "description": "Table cells of text are marked, so they wrap; short values and single words are not.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/mdx/src/foundations/prose/mdx-prose.test.tsx",
+          "name": "marks the table cells that hold text"
+        }
+      ]
+    },
+    "task-name": {
+      "kind": "shared",
+      "description": "A task's checkbox is named by the first line of its task.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/mdx/src/foundations/prose/mdx-prose.test.tsx",
+          "name": "names each task checkbox with the first line of its task"
         }
       ]
     }

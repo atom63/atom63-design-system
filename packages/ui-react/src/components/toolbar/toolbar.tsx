@@ -2,6 +2,8 @@
 
 import { type ToolbarOrientation, toolbarContract } from '@atom63/ui-foundation'
 import { Toolbar as ToolbarPrimitive } from '@base-ui/react/toolbar'
+import type { useRender } from '@base-ui/react/use-render'
+import { createElement } from 'react'
 import type * as React from 'react'
 
 import { cn } from '../../lib/cn'
@@ -80,6 +82,37 @@ export function ToolbarButton({
           tone={tone}
           variant={variant}
           {...props}
+        />
+      }
+    />
+  )
+}
+
+/** A toolbar action that navigates: a link with the look and axes of a ToolbarButton. */
+export type ToolbarLinkProps = Omit<useRender.ComponentProps<'a'>, 'type'> &
+  Pick<ButtonProps, 'edge' | 'indicator' | 'indicatorLabel' | 'shape' | 'size' | 'tone' | 'variant'>
+
+/* A real link among the actions, on the same arrow-key walk. Pass `href`, or a
+   router's link as `render`. A link has no disabled state, so a disabled toolbar
+   leaves it working; leave the link out when there is nowhere to go. */
+export function ToolbarLink({
+  className,
+  ref,
+  render = createElement('a'),
+  tone = 'muted',
+  variant = 'ghost',
+  ...props
+}: ToolbarLinkProps): React.ReactElement {
+  return (
+    <ToolbarPrimitive.Link
+      ref={ref}
+      render={
+        <Button
+          className={cn('a63-Toolbar-button', className)}
+          render={render as ButtonProps['render']}
+          tone={tone}
+          variant={variant}
+          {...(props as ButtonProps)}
         />
       }
     />

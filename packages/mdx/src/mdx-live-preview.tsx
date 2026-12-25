@@ -4,7 +4,7 @@
 import { MDXProvider } from '@mdx-js/react'
 import type { ComponentType, ReactNode } from 'react'
 import { Component as ReactComponent, useEffect } from 'react'
-import { useMdxRuntime } from './lib/use-mdx-runtime'
+import { type MdxCompileOptions, useMdxRuntime } from './lib/use-mdx-runtime'
 
 class MdxErrorBoundary extends ReactComponent<
   { children: ReactNode; resetKey: string; fallback: (e: Error) => ReactNode },
@@ -24,7 +24,7 @@ class MdxErrorBoundary extends ReactComponent<
   }
 }
 
-export interface MdxLivePreviewProps {
+export interface MdxLivePreviewProps extends MdxCompileOptions {
   source: string
   components: Record<string, ComponentType<unknown>>
   onError?: (error: Error | null) => void
@@ -35,8 +35,13 @@ export interface MdxLivePreviewProps {
  * runtime throws in an error boundary. Compile errors are surfaced via onError
  * while the last good render stays on screen.
  */
-export function MdxLivePreview({ source, components, onError }: MdxLivePreviewProps) {
-  const { Component, error } = useMdxRuntime(source)
+export function MdxLivePreview({
+  source,
+  components,
+  onError,
+  ...compileOptions
+}: MdxLivePreviewProps) {
+  const { Component, error } = useMdxRuntime(source, compileOptions)
 
   useEffect(() => {
     onError?.(error)

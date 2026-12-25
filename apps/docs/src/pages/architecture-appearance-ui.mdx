@@ -95,6 +95,44 @@ function Appearance() {
 }
 ```
 
+### Load the menu on demand
+
+An app reads and applies the stored choices at startup, but most visits never open the menu. `@atom63/ui-react/theme/appearance-menu` holds `AppearanceMenu` alone, so `lazy()` can keep it, its controls and their Base UI parts (about 40 kB gzip in a Vite build) out of the first load. Importing it from `@atom63/ui-react/theme` still works, and keeps it in the same chunk as the provider.
+
+```tsx
+import { lazy, Suspense, useEffect, useState } from 'react'
+
+const AppearanceMenu = lazy(() =>
+  import('@atom63/ui-react/theme/appearance-menu').then(module => ({
+    default: module.AppearanceMenu,
+  }))
+)
+
+function Appearance() {
+  const controller = usePersonalization()
+  const [wanted, setWanted] = useState(false)
+
+  // The menu brings its own Cmd+, once it has loaded; until then this listens for the first one.
+  useEffect(() => {
+    if (wanted) return
+    const open = (event: KeyboardEvent) => {
+      if (!(event.metaKey || event.ctrlKey) || event.key !== ',') return
+      event.preventDefault()
+      setWanted(true)
+    }
+    window.addEventListener('keydown', open)
+    return () => window.removeEventListener('keydown', open)
+  }, [wanted])
+
+  if (!wanted) return null
+  return (
+    <Suspense>
+      <AppearanceMenu autoBrand={false} controller={controller} defaultOpen showTrigger={false} />
+    </Suspense>
+  )
+}
+```
+
 If a new axis becomes shared, add it to `@atom63/ui-foundation`, implement its runtime/style behavior, and only then decide whether it belongs in the appearance UI.
 
 Verify the integration by opening the surface, exercising Reset, and confirming that the expected `data-a63-*` attributes update on the target root.

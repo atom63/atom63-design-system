@@ -94,6 +94,8 @@
   --color-success-foreground: var(--a63-status-success-foreground);
   --color-warning: var(--a63-status-warning);
   --color-warning-foreground: var(--a63-status-warning-foreground);
+  --color-status-neutral: var(--a63-status-neutral);
+  --color-status-neutral-strong: var(--a63-status-neutral-strong);
   --color-destructive-subtle: var(--a63-action-danger-subtle);
   --color-destructive-subtle-foreground: var(--a63-action-danger-subtle-foreground);
   --color-info-subtle: var(--a63-status-info-subtle);

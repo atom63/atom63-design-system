@@ -288,6 +288,13 @@
                 "$type": "color",
                 "$value": "{color.black.70}",
                 "$description": "Media scrim — the dim behind a video dialog; heavier than --a63-scrim because the video is the only thing on screen."
+              },
+              "muted": {
+                "opacity": {
+                  "$type": "number",
+                  "$value": 0.56,
+                  "$description": "Media muted — how far a photo, clip or cover fades when it is set aside but still usable: a rejected take, a stalled project's cover. For the picture alone, never a row or card with text in it: at this opacity text drops below 4.5:1. Not a disabled control, which fades with its own contract."
+                }
               }
             },
             "on-media": {
@@ -1742,6 +1749,18 @@
                 }
               },
               "status": {
+                "neutral": {
+                  "$root": {
+                    "$type": "color",
+                    "$value": "{a63.text.tertiary}",
+                    "$description": "A neutral status mark: a dot, step or timeline marker that is settled or quiet, such as an answered question or the step in hand. The third text grey as a fill, so it keeps 3:1 (WCAG 1.4.11) on every surface as the surfaces tint and follows each theme's ink. Not text: that takes --a63-text-secondary."
+                  },
+                  "strong": {
+                    "$type": "color",
+                    "$value": "{a63.text.primary}",
+                    "$description": "A neutral status mark at full strength: a done step beside --a63-status-neutral, or the mark that leads. The ink as a fill, at least 2:1 from the quiet step, so the two read apart without colour."
+                  }
+                },
                 "info": {
                   "$root": {
                     "$type": "color",
@@ -3104,6 +3123,16 @@
                 }
               },
               "status": {
+                "neutral": {
+                  "$root": {
+                    "$type": "color",
+                    "$value": "{a63.text.tertiary}"
+                  },
+                  "strong": {
+                    "$type": "color",
+                    "$value": "{a63.text.primary}"
+                  }
+                },
                 "info": {
                   "$root": {
                     "$type": "color",

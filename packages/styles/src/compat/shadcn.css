@@ -48,6 +48,8 @@
   --success-foreground: var(--a63-status-success-foreground);
   --warning: var(--a63-status-warning);
   --warning-foreground: var(--a63-status-warning-foreground);
+  --status-neutral: var(--a63-status-neutral);
+  --status-neutral-strong: var(--a63-status-neutral-strong);
 
   /* Tints */
   --destructive-subtle: var(--a63-action-danger-subtle);

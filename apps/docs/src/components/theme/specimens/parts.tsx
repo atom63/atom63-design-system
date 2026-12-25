@@ -172,6 +172,7 @@ import {
   Toolbar,
   ToolbarButton,
   ToolbarGroup,
+  ToolbarLink,
   ToolbarSeparator,
 } from '@atom63/ui-react'
 import { Container, GridChrome, GridGuides } from '@atom63/ui-react/layout'
@@ -245,6 +246,9 @@ function ActionPartsSpecimen() {
           <ToolbarButton aria-label="Copy" size="icon-sm">
             <Copy aria-hidden />
           </ToolbarButton>
+          <ToolbarLink href="#theme-review" size="sm">
+            Open
+          </ToolbarLink>
         </ToolbarGroup>
       </Toolbar>
     </Stack>
@@ -752,7 +756,7 @@ function TrailPartsSpecimen() {
 function SidebarPartsSpecimen() {
   return (
     <SidebarProvider className="min-h-0" keyboardShortcut={false}>
-      <Sidebar className="w-full" collapsible="none">
+      <Sidebar className="w-full" collapsible="none" role="none">
         <SidebarContent>
           <SidebarMenu>
             <SidebarMenuItem>

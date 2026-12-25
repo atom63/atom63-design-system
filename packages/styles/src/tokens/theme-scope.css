@@ -574,6 +574,8 @@
     --a63-status-info-subtle: color-mix(in oklab, var(--a63-status-info) 14%, transparent);
     --a63-status-info-subtle-foreground: var(--a63-if-light, var(--color-info-700))
       var(--a63-if-dark, var(--color-info-400));
+    --a63-status-neutral: var(--a63-text-tertiary);
+    --a63-status-neutral-strong: var(--a63-text-primary);
     --a63-status-success: var(
         --a63-if-light,
         color-mix(
@@ -990,6 +992,8 @@
       from var(--a63-status-info) clamp(0.15, (0.57 - l) * 1000, 0.985) calc(c * 0.06) h
     );
     --a63-status-info-subtle: color-mix(in oklab, var(--a63-status-info) 14%, transparent);
+    --a63-status-neutral: var(--a63-text-tertiary);
+    --a63-status-neutral-strong: var(--a63-text-primary);
     --a63-status-success-foreground: oklch(
       from var(--a63-status-success) clamp(0.15, (0.57 - l) * 1000, 0.985) calc(c * 0.06) h
     );

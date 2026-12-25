@@ -1,4 +1,5 @@
 import { act, fireEvent, render, screen } from '@testing-library/react'
+import { useLayoutEffect, useRef } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { MediaLightbox } from './media-lightbox'
 import type { MediaLightboxItem, MediaLightboxProps } from './types'
@@ -145,8 +146,8 @@ describe('MediaLightbox actions and toolbar slots', () => {
     expect(dockHidden()).toBe(false)
   })
 
-  it('fades and goes click-through with the rest of the chrome', () => {
-    renderLightbox()
+  it('fades the toolbar and goes click-through with the rest of the chrome', () => {
+    renderLightbox({ actions: undefined })
     expect(dockHidden()).toBe(false)
 
     wait(2500)
@@ -155,6 +156,108 @@ describe('MediaLightbox actions and toolbar slots', () => {
     const floating = slot('toolbar').closest<HTMLElement>('[style*="chrome-hidden"]')
     expect(floating?.style.getPropertyValue('--a63-media-lightbox-chrome-hidden')).toBe('1')
     expect(slot('toolbar').parentElement?.className).toContain('pointer-events-none')
+  })
+
+  it('keeps the chrome up with actions, and still lets a tap hide it', () => {
+    renderLightbox()
+
+    wait(10_000)
+    expect(dockHidden()).toBe(false)
+
+    const slide = document.querySelector('[data-slot="media-lightbox-slide"][data-active]')
+    if (!slide) {
+      throw new Error('slide missing')
+    }
+    touch('pointerdown', slide, 42)
+    wait(40)
+    touch('pointerup', window, 42)
+    wait(400)
+    expect(dockHidden()).toBe(true)
+  })
+
+  it('keeps pictures clear of the chrome only with actions, and measures it before the slides', () => {
+    const height = vi
+      .spyOn(HTMLElement.prototype, 'offsetHeight', 'get')
+      .mockImplementation(function offsetHeight(this: HTMLElement) {
+        return this.dataset.slot === 'media-lightbox-dock' ? 120 : 0
+      })
+    // What a slide's own layout effect (the opening morph) would read.
+    const seen: string[] = []
+    function Probe() {
+      const ref = useRef<HTMLDivElement>(null)
+      useLayoutEffect(() => {
+        const slide = ref.current?.closest<HTMLElement>('[data-slot="media-lightbox-slide"]')
+        seen.push(slide?.style.getPropertyValue('--a63-media-lightbox-inset-bottom') ?? '')
+      }, [])
+      return <div ref={ref} />
+    }
+    const slides = () =>
+      [...document.querySelectorAll('[data-slot="media-lightbox-slide"]')].map(slide =>
+        slide.classList.contains('a63-MediaLightbox-clear-slide')
+      )
+
+    const { view } = renderLightbox()
+    expect(slides()).toEqual([true, true])
+    view.unmount()
+
+    const plain = renderLightbox({ actions: undefined })
+    expect(slides()).toEqual([false, false])
+    plain.view.unmount()
+
+    renderLightbox({ items: [{ alt: 'Page', id: 'page', render: <Probe />, title: 'Page' }] })
+    expect(seen[0]).toBe('120px')
+    height.mockRestore()
+  })
+
+  it('keeps the insets of the slide on its way out when the dock changes height', () => {
+    let dockHeight = 120
+    const height = vi
+      .spyOn(HTMLElement.prototype, 'offsetHeight', 'get')
+      .mockImplementation(function offsetHeight(this: HTMLElement) {
+        return this.dataset.slot === 'media-lightbox-dock' ? dockHeight : 0
+      })
+    const props: MediaLightboxProps = {
+      actions: () => <button type="button">Pick</button>,
+      index: 0,
+      items,
+      onIndexChange: vi.fn(),
+      onOpenChange: vi.fn(),
+      open: true,
+    }
+    const view = render(<MediaLightbox {...props} />)
+    dockHeight = 90
+    view.rerender(<MediaLightbox {...props} index={1} />)
+
+    const insets = [
+      ...document.querySelectorAll<HTMLElement>('[data-slot="media-lightbox-slide"]'),
+    ].map(slide => slide.style.getPropertyValue('--a63-media-lightbox-inset-bottom'))
+    expect(insets).toEqual(['120px', '90px'])
+    height.mockRestore()
+  })
+
+  it('measures again when the item on screen is removed and the next takes its index', () => {
+    let dockHeight = 120
+    const height = vi
+      .spyOn(HTMLElement.prototype, 'offsetHeight', 'get')
+      .mockImplementation(function offsetHeight(this: HTMLElement) {
+        return this.dataset.slot === 'media-lightbox-dock' ? dockHeight : 0
+      })
+    const props: MediaLightboxProps = {
+      actions: () => <button type="button">Reject</button>,
+      index: 1,
+      items,
+      onIndexChange: vi.fn(),
+      onOpenChange: vi.fn(),
+      open: true,
+    }
+    const view = render(<MediaLightbox {...props} />)
+    dockHeight = 240
+    view.rerender(<MediaLightbox {...props} index={0} />)
+    view.rerender(<MediaLightbox {...props} index={0} items={items.slice(1)} />)
+
+    const slide = document.querySelector<HTMLElement>('[data-slot="media-lightbox-slide"]')
+    expect(slide?.style.getPropertyValue('--a63-media-lightbox-inset-bottom')).toBe('240px')
+    height.mockRestore()
   })
 
   it('keeps slot buttons inside the focus trap', () => {
