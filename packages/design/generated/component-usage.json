@@ -355,6 +355,11 @@
     "when": "Attach fetching to the forwarded ref and announce loading without turning the sentinel into a button.",
     "related": ["scrollable-list", "spinner", "progress"]
   },
+  "loading-region": {
+    "summary": "LoadingRegion holds back a loading placeholder on a fast load and keeps it up long enough once shown.",
+    "when": "Wrap a data region whose placeholder (skeletons, a Spinner, or both) would flash on a fast load. Pass the placeholder as fallback and set loading while there is nothing to show yet; during a refresh keep loading off and leave the content up. The region is aria-busy from the start, before the placeholder is seen. As a Suspense fallback (a LoadingRegion that is always loading) it keeps the delay but not the minimum time.",
+    "related": ["skeleton", "spinner", "feedback-state"]
+  },
   "marquee": {
     "summary": "Marquee loops arbitrary content horizontally or vertically with pause and direction controls.",
     "when": "Use it only for non-essential repeated content and preserve the reduced-motion behavior. It pauses on hover and focus and renders a pause toggle (WCAG 2.2.2); if you pass `paused`, the toggle is not rendered and you provide the control.",
@@ -682,8 +687,8 @@
   },
   "skeleton": {
     "summary": "Skeleton reserves content geometry while a known layout is loading.",
-    "when": "Match the expected content shape, set aria-busy=\"true\" on the region being loaded (the skeleton itself is decorative) and remove it with the skeletons. Do not use skeletons for errors or genuinely empty results.",
-    "related": ["spinner", "progress", "empty"]
+    "when": "Match the expected content shape, set aria-busy=\"true\" on the region being loaded (the skeleton itself is decorative) and remove it with the skeletons. Where the load may be fast, put them in a LoadingRegion as its fallback: it sets aria-busy and shows them only once the load is slow, so they never flash. Do not use skeletons for errors or genuinely empty results.",
+    "related": ["loading-region", "spinner", "progress", "empty"]
   },
   "slider": {
     "summary": "Slider captures a scalar or range value with pointer and keyboard interaction.",
@@ -692,8 +697,8 @@
   },
   "spinner": {
     "summary": "Spinner announces an indeterminate loading state and stops motion when requested.",
-    "when": "Use it for an unknown wait; use Progress when completion can be measured.",
-    "related": ["progress", "skeleton", "load-more-trigger"]
+    "when": "Use it for an unknown wait; use Progress when completion can be measured. Where the wait may be short, make it the fallback of a LoadingRegion, so it does not flash.",
+    "related": ["progress", "skeleton", "loading-region", "load-more-trigger"]
   },
   "spot": {
     "summary": "Spot draws a small geometric illustration from the category palette for onboarding, empty and first-run screens.",

@@ -757,6 +757,12 @@
             "--a63-motion-skeleton-shimmer-duration": {
               "from": "foundation"
             },
+            "--a63-motion-loading-delay": {
+              "from": "foundation"
+            },
+            "--a63-motion-loading-hold": {
+              "from": "foundation"
+            },
             "--a63-motion-disclosure-duration": {
               "from": "foundation"
             },

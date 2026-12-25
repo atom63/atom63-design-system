@@ -1,0 +1,22 @@
+/*
+ * LoadingRegion structure: the step from unseen to seen. The two times are design data in
+ * packages/design/components/loading-region/recipe.json; `pnpm generate:design` writes
+ * loading-region.css from the two. Edit structure here and values there; never edit loading-region.css.
+ *
+ * One animation is the whole clock. Its backwards fill keeps the placeholder at opacity 0 through the
+ * delay; step-start then shows it at once, and the component swaps in the content when it has run out.
+ * In CSS it runs before hydration too. Opacity, not visibility, keeps the placeholder's space and its
+ * place in the accessibility tree. With animations off the placeholder simply shows at once.
+ */
+
+.a63-LoadingRegion[data-loading] {
+  animation: a63-loading-region-appear step-start backwards;
+}
+
+@keyframes a63-loading-region-appear {
+  from {
+    opacity: 0;
+  }
+}
+
+/* @recipe: the generated recipe rules go here. */

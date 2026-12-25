@@ -1,0 +1,21 @@
+{
+  "$schema": "../schema/component-intent.schema.json",
+  "component": "loading-region",
+  "maturity": "preview",
+  "lists": {
+    "slots": ["loading-region"],
+    "states": ["loading", "ready"],
+    "visualArchetypes": []
+  },
+  "contract": {
+    "slots": {
+      "$ref": "#/lists/slots"
+    },
+    "states": {
+      "$ref": "#/lists/states"
+    },
+    "visualArchetypes": {
+      "$ref": "#/lists/visualArchetypes"
+    }
+  }
+}

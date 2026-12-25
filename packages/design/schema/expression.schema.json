@@ -93,6 +93,7 @@
             "solid",
             "column",
             "linear",
+            "step-start",
             "baseline",
             "tabular-nums",
             "visible",

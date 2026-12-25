@@ -424,6 +424,8 @@
     "--a63-motion-ease-overlay",
     "--a63-motion-ease-scrim",
     "--a63-motion-ease-standard",
+    "--a63-motion-loading-delay",
+    "--a63-motion-loading-hold",
     "--a63-motion-progress-sweep-duration",
     "--a63-motion-skeleton-shimmer-duration",
     "--a63-motion-spinner-duration",
@@ -3183,6 +3185,12 @@
     "--a63-motion-ease-standard": {
       "tier": "public",
       "readOnly": true
+    },
+    "--a63-motion-loading-delay": {
+      "tier": "internal"
+    },
+    "--a63-motion-loading-hold": {
+      "tier": "internal"
     },
     "--a63-motion-progress-sweep-duration": {
       "tier": "internal"

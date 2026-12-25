@@ -69,6 +69,20 @@
                   }
                 }
               },
+              "loading": {
+                "$description": "When a loading placeholder shows: only once a load has taken `delay`, and then for at least `hold`, so a fast load never flashes one. Waits, not movement: they stay the same under reduced motion.",
+                "delay": {
+                  "$type": "duration",
+                  "$value": {
+                    "value": 300,
+                    "unit": "ms"
+                  }
+                },
+                "hold": {
+                  "$type": "duration",
+                  "$value": "{duration.500}"
+                }
+              },
               "disclosure": {
                 "duration": {
                   "$type": "duration",

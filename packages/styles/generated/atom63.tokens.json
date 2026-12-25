@@ -68,8 +68,8 @@
   ],
   "summary": {
     "sourceFiles": 63,
-    "declarations": 4406,
-    "uniqueCssVariables": 1688,
+    "declarations": 4408,
+    "uniqueCssVariables": 1690,
     "publicCssVariables": 234
   },
   "publicTier": {
@@ -21903,6 +21903,31 @@
       "lifecycle": "stable",
       "tier": "public",
       "aliases": ["--ease-standard"],
+      "scope": ":root"
+    },
+    {
+      "name": "a63-motion-loading-delay",
+      "cssVar": "--a63-motion-loading-delay",
+      "type": "motion",
+      "value": "300ms",
+      "sourceFile": "packages/styles/src/tokens/motion.css",
+      "source": "packages/design/tokens/motion.resolver.json#/sets/01-root",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":root"
+    },
+    {
+      "name": "a63-motion-loading-hold",
+      "cssVar": "--a63-motion-loading-hold",
+      "type": "motion",
+      "value": "var(--duration-500)",
+      "sourceFile": "packages/styles/src/tokens/motion.css",
+      "source": "packages/design/tokens/motion.resolver.json#/sets/01-root",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--duration-500"],
       "scope": ":root"
     },
     {

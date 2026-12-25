@@ -168,6 +168,7 @@ const componentDefinitions: Record<string, ComponentDefinition> = {
     ],
   },
   'load-more-trigger': { usageExports: ['LoadMoreTrigger'] },
+  'loading-region': { usageExports: ['LoadingRegion'] },
   marquee: { usageExports: ['Marquee'] },
   'media-tile': { usageExports: ['MediaTile'] },
   menubar: {
@@ -462,6 +463,7 @@ export const componentCatalogGroups = [
       'chat-typing-indicator',
       'kbd',
       'load-more-trigger',
+      'loading-region',
       'marquee',
       'meter',
       'progress',

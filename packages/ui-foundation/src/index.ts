@@ -981,6 +981,18 @@ export type {
   LoadMoreTriggerVisualArchetype,
 } from './components/load-more-trigger/load-more-trigger-contract'
 export {
+  loadingRegionContract,
+  loadingRegionSlots,
+  loadingRegionStates,
+  loadingRegionVisualArchetypes,
+} from './components/loading-region/loading-region-contract'
+export type {
+  LoadingRegionContract,
+  LoadingRegionSlot,
+  LoadingRegionState,
+  LoadingRegionVisualArchetype,
+} from './components/loading-region/loading-region-contract'
+export {
   marqueeContract,
   marqueeOrientations,
   marqueeSlots,

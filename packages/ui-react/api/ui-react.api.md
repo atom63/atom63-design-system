@@ -2217,6 +2217,15 @@ export function loadAndExtractColor(imageUrl: string, options?: ExtractColorOpti
 }): Promise<ExtractedColor>;
 
 // @public (undocumented)
+export function LoadingRegion(input: LoadingRegionProps): React$1.ReactElement;
+
+// @public (undocumented)
+export type LoadingRegionProps = useRender.ComponentProps<'div'> & {
+    fallback: React$1.ReactNode;
+    loading: boolean;
+};
+
+// @public (undocumented)
 export const LoadMoreTrigger: React$1.ForwardRefExoticComponent<LoadMoreTriggerProps & React$1.RefAttributes<HTMLDivElement>>;
 
 // @public (undocumented)

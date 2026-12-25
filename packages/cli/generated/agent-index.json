@@ -398,6 +398,10 @@
      "loadMoreTriggerStates",
      "loadMoreTriggerVariants",
      "loadMoreTriggerVisualArchetypes",
+     "loadingRegionContract",
+     "loadingRegionSlots",
+     "loadingRegionStates",
+     "loadingRegionVisualArchetypes",
      "marqueeContract",
      "marqueeOrientations",
      "marqueeSlots",
@@ -1204,6 +1208,7 @@
      "LayeredScenePlate",
      "LayeredSceneStage",
      "LoadMoreTrigger",
+     "LoadingRegion",
      "Marquee",
      "MediaTile",
      "Menubar",
@@ -12786,6 +12791,66 @@
    "axisGuidance": null,
    "contract": {
     "archetypes": [],
+    "axes": [],
+    "exportName": "loadingRegionContract",
+    "requiredParts": [],
+    "slots": [
+     "loading-region"
+    ],
+    "source": "packages/ui-foundation/contracts/components/loading-region.json",
+    "states": [
+     "loading",
+     "ready"
+    ],
+    "tokenSlots": []
+   },
+   "exports": {
+    "types": [
+     "LoadingRegionProps"
+    ],
+    "values": [
+     "LoadingRegion"
+    ]
+   },
+   "group": {
+    "id": "feedback-and-utilities",
+    "title": "Feedback and utilities"
+   },
+   "guidance": [
+    "Wrap a data region whose placeholder (skeletons, a Spinner, or both) would flash on a fast load. Pass the placeholder as fallback and set loading while there is nothing to show yet; during a refresh keep loading off and leave the content up. The region is aria-busy from the start, before the placeholder is seen. As a Suspense fallback (a LoadingRegion that is always loading) it keeps the delay but not the minimum time.",
+    "Keep the utility’s semantic purpose explicit instead of relying on visual treatment alone.",
+    "For animated or transient members, preserve reduced-motion behavior and surrounding layout."
+   ],
+   "importPath": "@atom63/ui-react",
+   "label": "Loading Region",
+   "markdown": "# Loading Region\n\nLoadingRegion holds back a loading placeholder on a fast load and keeps it up long enough once shown.\n\n**Status:** Preview\n\n## Preview\n\nThe live documentation page renders the `Playground` story maintained with the component.\n\n## Guidance\n\n- Wrap a data region whose placeholder (skeletons, a Spinner, or both) would flash on a fast load. Pass the placeholder as fallback and set loading while there is nothing to show yet; during a refresh keep loading off and leave the content up. The region is aria-busy from the start, before the placeholder is seen. As a Suspense fallback (a LoadingRegion that is always loading) it keeps the delay but not the minimum time.\n- Keep the utility’s semantic purpose explicit instead of relying on visual treatment alone.\n- For animated or transient members, preserve reduced-motion behavior and surrounding layout.\n\n## Usage\n\n```tsx\nimport { LoadingRegion } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `LoadingRegion`\n\n**Types:** `LoadingRegionProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/loading-region.json` (`loadingRegionContract` in `@atom63/ui-foundation`).\n\n**Slots:** `loading-region`\n\n**States:** `loading`, `ready`\n\n## Related components\n\n- [Skeleton](/components/skeleton)\n- [Spinner](/components/spinner)\n- [Feedback State](/components/feedback-state)\n",
+   "related": [
+    "skeleton",
+    "spinner",
+    "feedback-state"
+   ],
+   "route": "/components/loading-region",
+   "slug": "loading-region",
+   "status": "preview",
+   "stories": {
+    "file": "packages/ui-react/src/components/loading-region/loading-region.stories.tsx",
+    "names": [
+     "Playground",
+     "FastAndSlow",
+     "WithSpinner"
+    ],
+    "source": "import {\n  Button,\n  Item,\n  ItemContent,\n  ItemDescription,\n  ItemGroup,\n  ItemMedia,\n  ItemTitle,\n  LoadingRegion,\n  Skeleton,\n  Spinner,\n} from '@atom63/ui-react'\nimport '@atom63/ui-react/styles.css'\nimport type { Meta, StoryObj } from '@storybook/react-vite'\nimport { useEffect, useState } from 'react'\n\nconst meta = {\n  title: 'UI React/LoadingRegion',\n  component: LoadingRegion,\n  args: { fallback: <Spinner />, loading: true },\n} satisfies Meta<typeof LoadingRegion>\n\nexport default meta\ntype Story = StoryObj<typeof meta>\n\nconst people = ['Ada Park', 'Noor Haddad', 'Liu Wen']\n\nfunction PeopleSkeleton() {\n  return (\n    <ItemGroup>\n      {people.map(name => (\n        <Item key={name}>\n          <ItemMedia>\n            <Skeleton shape=\"circle\" style={{ height: 32, width: 32 }} />\n          </ItemMedia>\n          <ItemContent>\n            <Skeleton shape=\"text\" style={{ height: 14, width: '45%' }} />\n            <Skeleton shape=\"text\" style={{ height: 12, width: '70%' }} />\n          </ItemContent>\n        </Item>\n      ))}\n    </ItemGroup>\n  )\n}\n\nfunction People() {\n  return (\n    <ItemGroup>\n      {people.map(name => (\n        <Item key={name}>\n          <ItemMedia variant=\"icon\">{name.charAt(0)}</ItemMedia>\n          <ItemContent>\n            <ItemTitle>{name}</ItemTitle>\n            <ItemDescription>Joined this week</ItemDescription>\n          </ItemContent>\n        </Item>\n      ))}\n    </ItemGroup>\n  )\n}\n\n/* A slow load: the skeletons show once the load has taken longer than the delay. */\nexport const Playground: Story = {\n  args: { fallback: <PeopleSkeleton />, loading: true },\n  render: args => (\n    <LoadingRegion {...args} style={{ width: 320 }}>\n      <People />\n    </LoadingRegion>\n  ),\n}\n\n/* Load it fast and slow: the 150ms load shows no skeleton at all, and the 350ms one, which ends\n   just after the skeletons appear, keeps them long enough to read. */\nexport const FastAndSlow: Story = {\n  tags: ['no-visual'],\n  render: function FastAndSlowStory() {\n    const [load, setLoad] = useState<{ ms: number } | null>(null)\n    useEffect(() => {\n      if (!load) return\n      const timer = setTimeout(() => setLoad(null), load.ms)\n      return () => clearTimeout(timer)\n    }, [load])\n    return (\n      <div style={{ display: 'grid', gap: 'var(--a63-spacing-group)', width: 320 }}>\n        <div style={{ display: 'flex', gap: 'var(--a63-spacing-item)' }}>\n          {[150, 350, 2000].map(ms => (\n            <Button key={ms} onClick={() => setLoad({ ms })} size=\"sm\">\n              {ms}ms\n            </Button>\n          ))}\n        </div>\n        <LoadingRegion fallback={<PeopleSkeleton />} loading={load !== null}>\n          <People />\n        </LoadingRegion>\n      </div>\n    )\n  },\n}\n\n/* A Spinner waits the same way, and is announced at once. */\nexport const WithSpinner: Story = {\n  render: () => (\n    <LoadingRegion fallback={<Spinner />} loading>\n      Content\n    </LoadingRegion>\n  ),\n}\n"
+   },
+   "summary": "LoadingRegion holds back a loading placeholder on a fast load and keeps it up long enough once shown.",
+   "usage": "Wrap a data region whose placeholder (skeletons, a Spinner, or both) would flash on a fast load. Pass the placeholder as fallback and set loading while there is nothing to show yet; during a refresh keep loading off and leave the content up. The region is aria-busy from the start, before the placeholder is seen. As a Suspense fallback (a LoadingRegion that is always loading) it keeps the delay but not the minimum time.",
+   "usageExports": [
+    "LoadingRegion"
+   ]
+  },
+  {
+   "axisGuidance": null,
+   "contract": {
+    "archetypes": [],
     "axes": [
      {
       "name": "orientations",
@@ -13320,14 +13385,15 @@
     "title": "Feedback and utilities"
    },
    "guidance": [
-    "Match the expected content shape, set aria-busy=\"true\" on the region being loaded (the skeleton itself is decorative) and remove it with the skeletons. Do not use skeletons for errors or genuinely empty results.",
+    "Match the expected content shape, set aria-busy=\"true\" on the region being loaded (the skeleton itself is decorative) and remove it with the skeletons. Where the load may be fast, put them in a LoadingRegion as its fallback: it sets aria-busy and shows them only once the load is slow, so they never flash. Do not use skeletons for errors or genuinely empty results.",
     "Keep the utility’s semantic purpose explicit instead of relying on visual treatment alone.",
     "For animated or transient members, preserve reduced-motion behavior and surrounding layout."
    ],
    "importPath": "@atom63/ui-react",
    "label": "Skeleton",
-   "markdown": "# Skeleton\n\nSkeleton reserves content geometry while a known layout is loading.\n\n**Status:** Stable\n\n## Preview\n\nThe live documentation page renders the `CardPlaceholder` story maintained with the component.\n\n## Guidance\n\n- Match the expected content shape, set aria-busy=\"true\" on the region being loaded (the skeleton itself is decorative) and remove it with the skeletons. Do not use skeletons for errors or genuinely empty results.\n- Keep the utility’s semantic purpose explicit instead of relying on visual treatment alone.\n- For animated or transient members, preserve reduced-motion behavior and surrounding layout.\n\n## Usage\n\n```tsx\nimport { Skeleton } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `Skeleton`\n\n**Types:** `SkeletonProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/skeleton.json` (`skeletonContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `shapes` | `block`, `text`, `circle` | `block` |\n\n**Slots:** `skeleton`\n\n**States:** `loading`, `reduced-motion`\n\n### Behavior\n\nPreserve layout while content loads without exposing placeholder content as real content.\n\n**Required states:** `loading`, `reduced-motion`\n\n**Behavior outcomes:**\n\n- Placeholder is hidden from assistive technology\n- Interaction is blocked while loading\n- Reduced motion result is static\n\n**Accessibility outcomes:**\n\n- Hidden from accessibility tree\n- Blocks interaction while active\n\n**React:**\n\n- Uses a CSS pseudo-element shimmer and media-query motion preference.\n\n## Related components\n\n- [Spinner](/components/spinner)\n- [Progress](/components/progress)\n- [Empty](/components/empty)\n",
+   "markdown": "# Skeleton\n\nSkeleton reserves content geometry while a known layout is loading.\n\n**Status:** Stable\n\n## Preview\n\nThe live documentation page renders the `CardPlaceholder` story maintained with the component.\n\n## Guidance\n\n- Match the expected content shape, set aria-busy=\"true\" on the region being loaded (the skeleton itself is decorative) and remove it with the skeletons. Where the load may be fast, put them in a LoadingRegion as its fallback: it sets aria-busy and shows them only once the load is slow, so they never flash. Do not use skeletons for errors or genuinely empty results.\n- Keep the utility’s semantic purpose explicit instead of relying on visual treatment alone.\n- For animated or transient members, preserve reduced-motion behavior and surrounding layout.\n\n## Usage\n\n```tsx\nimport { Skeleton } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `Skeleton`\n\n**Types:** `SkeletonProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/skeleton.json` (`skeletonContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `shapes` | `block`, `text`, `circle` | `block` |\n\n**Slots:** `skeleton`\n\n**States:** `loading`, `reduced-motion`\n\n### Behavior\n\nPreserve layout while content loads without exposing placeholder content as real content.\n\n**Required states:** `loading`, `reduced-motion`\n\n**Behavior outcomes:**\n\n- Placeholder is hidden from assistive technology\n- Interaction is blocked while loading\n- Reduced motion result is static\n\n**Accessibility outcomes:**\n\n- Hidden from accessibility tree\n- Blocks interaction while active\n\n**React:**\n\n- Uses a CSS pseudo-element shimmer and media-query motion preference.\n\n## Related components\n\n- [Loading Region](/components/loading-region)\n- [Spinner](/components/spinner)\n- [Progress](/components/progress)\n- [Empty](/components/empty)\n",
    "related": [
+    "loading-region",
     "spinner",
     "progress",
     "empty"
@@ -13349,7 +13415,7 @@
     "source": "import { skeletonContract, themes } from '@atom63/ui-foundation'\nimport { Skeleton, UIProvider } from '@atom63/ui-react'\nimport '@atom63/ui-react/styles.css'\nimport type { Meta, StoryObj } from '@storybook/react-vite'\n\nconst meta = {\n  title: 'UI React/Skeleton',\n  component: Skeleton,\n} satisfies Meta<typeof Skeleton>\n\nexport default meta\ntype Story = StoryObj<typeof meta>\n\nexport const Playground: Story = {\n  render: args => <Skeleton {...args} style={{ height: 20, width: 200 }} />,\n}\n\n/* Composed into a card placeholder — the muted pulse reads per theme/mode. */\nexport const CardPlaceholder: Story = {\n  render: () => (\n    <div style={{ display: 'grid', gap: 10, width: 260 }}>\n      <Skeleton style={{ borderRadius: 'var(--radius-lg)', height: 140 }} />\n      <Skeleton style={{ height: 16, width: '75%' }} />\n      <Skeleton style={{ height: 14, width: '55%' }} />\n      <div style={{ display: 'flex', gap: 8 }}>\n        <Skeleton style={{ height: 24, width: 56 }} />\n        <Skeleton style={{ height: 24, width: 72 }} />\n      </div>\n    </div>\n  ),\n}\n\n/* The three shapes: a block for media and rows, a text line with the smaller\n   radius, and a circle for an avatar. */\nexport const Shapes: Story = {\n  render: () => (\n    <div style={{ alignItems: 'center', display: 'flex', gap: 16, maxWidth: '100%', width: 360 }}>\n      <Skeleton shape=\"circle\" style={{ height: 40, width: 40 }} />\n      <div style={{ display: 'grid', flex: 1, gap: 8 }}>\n        <Skeleton shape=\"text\" style={{ height: 14, width: '70%' }} />\n        <Skeleton shape=\"text\" style={{ height: 12, width: '45%' }} />\n      </div>\n      <Skeleton style={{ height: 40, width: 64 }} />\n    </div>\n  ),\n}\n\n/* The muted pulse resolves against each DS theme × mode surface. */\nexport const Themes: Story = {\n  tags: ['no-visual'],\n  render: () => (\n    <div style={{ display: 'grid', gap: 12, width: 'min(36rem, 80vw)' }}>\n      {themes.map(theme =>\n        (['light', 'dark'] as const).map(mode => (\n          <UIProvider key={`${theme}-${mode}`} mode={mode} theme={theme}>\n            <div\n              style={{\n                alignItems: 'center',\n                background: 'var(--a63-surface-panel)',\n                borderRadius: 'var(--radius-lg)',\n                color: 'var(--a63-text-primary)',\n                display: 'flex',\n                gap: 12,\n                padding: '0.75rem',\n              }}\n            >\n              <span style={{ fontSize: 12, color: 'var(--a63-text-secondary)', width: 96 }}>\n                {theme} / {mode}\n              </span>\n              <div style={{ display: 'grid', flex: 1, gap: 8, minWidth: 0 }}>\n                <Skeleton style={{ height: 16, width: '80%' }} />\n                <Skeleton style={{ height: 12, width: '55%' }} />\n              </div>\n            </div>\n          </UIProvider>\n        ))\n      )}\n    </div>\n  ),\n}\n\nexport const Endpoints: Story = {\n  render: () => (\n    <div style={{ display: 'grid', gap: 12 }}>\n      <UIProvider designLanguage=\"web\" input=\"pointer\">\n        <EndpointSkeleton label=\"Web\" />\n      </UIProvider>\n      <UIProvider designLanguage=\"ios\" input=\"touch\">\n        <EndpointSkeleton label=\"iOS touch\" />\n      </UIProvider>\n      <UIProvider density=\"compact\" designLanguage=\"web\" input=\"pointer\">\n        <EndpointSkeleton label=\"Compact extension\" />\n      </UIProvider>\n    </div>\n  ),\n}\n\nfunction EndpointSkeleton({ label }: { label: string }) {\n  return (\n    <div style={{ background: 'var(--a63-surface-panel)', display: 'grid', gap: 8, padding: 12 }}>\n      <span style={{ color: 'var(--a63-text-secondary)', fontSize: 12 }}>{label}</span>\n      <Skeleton style={{ height: 16, width: 200 }} />\n    </div>\n  )\n}\n\nexport const ContractMetadata: Story = {\n  render: () => (\n    <pre style={{ fontSize: 12, margin: 0, whiteSpace: 'pre-wrap' }}>\n      {JSON.stringify(skeletonContract, null, 2)}\n    </pre>\n  ),\n}\n\n/* Forced colors drop the fill; each placeholder keeps a GrayText edge. */\nexport const ForcedColors: Story = {\n  render: () => (\n    <div aria-busy=\"true\" style={{ display: 'grid', gap: 8, width: 240 }}>\n      <Skeleton style={{ height: 120 }} />\n      <Skeleton style={{ height: 16, width: '70%' }} />\n      <Skeleton style={{ height: 16, width: '40%' }} />\n    </div>\n  ),\n}\n"
    },
    "summary": "Skeleton reserves content geometry while a known layout is loading.",
-   "usage": "Match the expected content shape, set aria-busy=\"true\" on the region being loaded (the skeleton itself is decorative) and remove it with the skeletons. Do not use skeletons for errors or genuinely empty results.",
+   "usage": "Match the expected content shape, set aria-busy=\"true\" on the region being loaded (the skeleton itself is decorative) and remove it with the skeletons. Where the load may be fast, put them in a LoadingRegion as its fallback: it sets aria-busy and shows them only once the load is slow, so they never flash. Do not use skeletons for errors or genuinely empty results.",
    "usageExports": [
     "Skeleton"
    ]
@@ -13382,16 +13448,17 @@
     "title": "Feedback and utilities"
    },
    "guidance": [
-    "Use it for an unknown wait; use Progress when completion can be measured.",
+    "Use it for an unknown wait; use Progress when completion can be measured. Where the wait may be short, make it the fallback of a LoadingRegion, so it does not flash.",
     "Keep the utility’s semantic purpose explicit instead of relying on visual treatment alone.",
     "For animated or transient members, preserve reduced-motion behavior and surrounding layout."
    ],
    "importPath": "@atom63/ui-react",
    "label": "Spinner",
-   "markdown": "# Spinner\n\nSpinner announces an indeterminate loading state and stops motion when requested.\n\n**Status:** Stable\n\n## Preview\n\nThe live documentation page renders the `Playground` story maintained with the component.\n\n## Guidance\n\n- Use it for an unknown wait; use Progress when completion can be measured.\n- Keep the utility’s semantic purpose explicit instead of relying on visual treatment alone.\n- For animated or transient members, preserve reduced-motion behavior and surrounding layout.\n\n## Usage\n\n```tsx\nimport { Spinner } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `Spinner`\n\n**Types:** None.\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/spinner.json` (`spinnerContract` in `@atom63/ui-foundation`).\n\n**Slots:** `spinner`\n\n**States:** `loading`, `reduced-motion`\n\n## Related components\n\n- [Progress](/components/progress)\n- [Skeleton](/components/skeleton)\n- [Load More Trigger](/components/load-more-trigger)\n",
+   "markdown": "# Spinner\n\nSpinner announces an indeterminate loading state and stops motion when requested.\n\n**Status:** Stable\n\n## Preview\n\nThe live documentation page renders the `Playground` story maintained with the component.\n\n## Guidance\n\n- Use it for an unknown wait; use Progress when completion can be measured. Where the wait may be short, make it the fallback of a LoadingRegion, so it does not flash.\n- Keep the utility’s semantic purpose explicit instead of relying on visual treatment alone.\n- For animated or transient members, preserve reduced-motion behavior and surrounding layout.\n\n## Usage\n\n```tsx\nimport { Spinner } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `Spinner`\n\n**Types:** None.\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/spinner.json` (`spinnerContract` in `@atom63/ui-foundation`).\n\n**Slots:** `spinner`\n\n**States:** `loading`, `reduced-motion`\n\n## Related components\n\n- [Progress](/components/progress)\n- [Skeleton](/components/skeleton)\n- [Loading Region](/components/loading-region)\n- [Load More Trigger](/components/load-more-trigger)\n",
    "related": [
     "progress",
     "skeleton",
+    "loading-region",
     "load-more-trigger"
    ],
    "route": "/components/spinner",
@@ -13407,7 +13474,7 @@
     "source": "import type { Meta, StoryObj } from '@storybook/react-vite'\n\nimport { Spinner } from './spinner'\n\nconst meta = {\n  title: 'UI React/Spinner',\n  component: Spinner,\n} satisfies Meta<typeof Spinner>\n\nexport default meta\ntype Story = StoryObj<typeof meta>\n\nexport const Playground: Story = {\n  render: () => (\n    <div className=\"flex items-center gap-3\">\n      <Spinner />\n      <span>Loading component data</span>\n    </div>\n  ),\n}\n\nexport const Sizes: Story = {\n  render: () => (\n    <div className=\"flex items-center gap-4\">\n      <Spinner style={{ height: 12, width: 12 }} />\n      <Spinner style={{ height: 20, width: 20 }} />\n      <Spinner style={{ height: 32, width: 32 }} />\n    </div>\n  ),\n}\n\n/* Playground in dark mode, so visual regression covers dark for this component,\n   which has no Themes matrix. The global applies to <html>, so portals are dark too. */\nexport const Dark: Story = { ...Playground, globals: { mode: 'dark' } }\n"
    },
    "summary": "Spinner announces an indeterminate loading state and stops motion when requested.",
-   "usage": "Use it for an unknown wait; use Progress when completion can be measured.",
+   "usage": "Use it for an unknown wait; use Progress when completion can be measured. Where the wait may be short, make it the fallback of a LoadingRegion, so it does not flash.",
    "usageExports": [
     "Spinner"
    ]
@@ -25654,6 +25721,32 @@
     {
      "scope": ":root",
      "value": "var(--ease-standard)"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-motion-loading-delay",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "motion",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "300ms"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-motion-loading-hold",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "motion",
+   "values": [
+    {
+     "scope": ":root",
+     "value": "var(--duration-500)"
     }
    ]
   },

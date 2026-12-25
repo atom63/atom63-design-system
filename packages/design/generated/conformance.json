@@ -2094,6 +2094,37 @@
         }
       }
     },
+    "loading-region": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/loading-region.browser.test.ts › LoadingRegion golden cells match Chromium"
+        },
+        "outcomes": {
+          "fast-load-shows-no-placeholder": "tested",
+          "seen-placeholder-stays-a-minimum-time": "tested",
+          "restart-keeps-the-placeholder": "tested",
+          "reduced-motion-keeps-the-times": "tested",
+          "busy-from-the-start": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing"
+        },
+        "outcomes": {
+          "fast-load-shows-no-placeholder": "untested",
+          "seen-placeholder-stays-a-minimum-time": "untested",
+          "restart-keeps-the-placeholder": "untested",
+          "reduced-motion-keeps-the-times": "untested",
+          "busy-from-the-start": "untested"
+        }
+      }
+    },
     "marquee": {
       "react": {
         "role": "product",

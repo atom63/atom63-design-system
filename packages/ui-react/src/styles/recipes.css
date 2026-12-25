@@ -96,6 +96,7 @@
 @import '../components/chat-attachment/chat-attachment.css' layer(components);
 @import '../components/toolbar/toolbar.css' layer(components);
 @import '../components/combobox/combobox.css' layer(components);
+@import '../components/loading-region/loading-region.css' layer(components);
 @import '../layout/page-layout.css' layer(components);
 @import '../layout/section-header.css' layer(components);
 @import '../layout/page-skeleton.css' layer(components);
