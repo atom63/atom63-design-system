@@ -4,7 +4,7 @@ import path from 'node:path'
 import { Resvg } from '@resvg/resvg-js'
 import satori from 'satori'
 
-import { SYMBOL_SVG, WORDMARK_SVG } from '../../../packages/brand/src/logo/primitives'
+import { LOCKUP, SYMBOL_SVG, WORDMARK_SVG } from '../../../packages/brand/src/logo/primitives'
 
 export const OG_WIDTH = 1200
 export const OG_HEIGHT = 630
@@ -48,6 +48,31 @@ function svgDataUri({ path: d, viewBox }: { path: string; viewBox: string }, col
   return `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`
 }
 
+/** The symbol's height on the card. A multiple of five keeps the logo's parts on whole pixels. */
+const LOGO_HEIGHT = 45
+
+/** `AppLogo`'s horizontal logo, which satori cannot render from the component. */
+function logo(): Node {
+  const wordmarkHeight = LOGO_HEIGHT * LOCKUP.horizontal.wordmarkHeight
+  const wordmarkWidth = wordmarkHeight * 7
+  return h(
+    'div',
+    { display: 'flex', alignItems: 'center', gap: LOGO_HEIGHT * LOCKUP.horizontal.gap },
+    [
+      h('img', { width: LOGO_HEIGHT, height: LOGO_HEIGHT }, undefined, {
+        src: svgDataUri(SYMBOL_SVG, COLORS.text),
+        width: LOGO_HEIGHT,
+        height: LOGO_HEIGHT,
+      }),
+      h('img', { width: wordmarkWidth, height: wordmarkHeight }, undefined, {
+        src: svgDataUri(WORDMARK_SVG, COLORS.text),
+        width: wordmarkWidth,
+        height: wordmarkHeight,
+      }),
+    ]
+  )
+}
+
 /** Cuts text to `length` characters at a word boundary. */
 function shorten(text: string, length: number): string {
   if (text.length <= length) return text
@@ -73,16 +98,7 @@ function card({ eyebrow, title, description }: OgCard): Node {
     },
     [
       h('div', { display: 'flex', alignItems: 'center', gap: 20 }, [
-        h('img', { width: 44, height: 44 }, undefined, {
-          src: svgDataUri(SYMBOL_SVG, COLORS.text),
-          width: 44,
-          height: 44,
-        }),
-        h('img', { width: 154, height: 22 }, undefined, {
-          src: svgDataUri(WORDMARK_SVG, COLORS.text),
-          width: 154,
-          height: 22,
-        }),
+        logo(),
         h('div', { fontSize: 26, color: COLORS.muted, marginLeft: 4 }, 'Design System'),
       ]),
       h('div', { display: 'flex', flexDirection: 'column', gap: 24 }, [

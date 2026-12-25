@@ -21,6 +21,7 @@ import { AppLogo, Atom63Logo } from '@atom63/brand'
 | --- | --- |
 | `AppLogo` | The symbol, the wordmark, or both in a `horizontal` or `vertical` lockup. `height` sets the symbol size; the wordmark and gap scale from it. |
 | `Atom63Logo` | The monogram mark (40 × 48). |
+| `LOCKUP` | The proportions of the combined logos, for renderers that cannot use `AppLogo`. |
 | `SYMBOL_SVG`, `WORDMARK_SVG` | Raw path data and view boxes, for favicons, canvases or other renderers. |
 
 Each logo is an image named "ATOM63" (`title` changes it on `Atom63Logo`). A lockup names the

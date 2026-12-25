@@ -23,12 +23,22 @@ describe('AppLogo', () => {
     }
   )
 
-  it('scales the symbol and wordmark from height', () => {
+  it('sets the horizontal wordmark at two fifths of the symbol, one fifth away', () => {
     const { container } = render(<AppLogo height={40} variant="horizontal" />)
     const [symbol, wordmark] = container.querySelectorAll('svg')
     expect(symbol).toHaveAttribute('height', '40')
-    expect(wordmark).toHaveAttribute('height', '20')
-    expect(wordmark).toHaveAttribute('width', '140')
+    expect(wordmark).toHaveAttribute('height', '16')
+    expect(wordmark).toHaveAttribute('width', '112')
+    expect(screen.getByRole('img', { name: 'ATOM63' })).toHaveStyle({ gap: '8px' })
+  })
+
+  it('sets the vertical wordmark wider than the symbol, so it stays legible', () => {
+    const { container } = render(<AppLogo height={50} variant="vertical" />)
+    const [symbol, wordmark] = container.querySelectorAll('svg')
+    expect(symbol).toHaveAttribute('width', '50')
+    expect(wordmark).toHaveAttribute('height', '18')
+    expect(wordmark).toHaveAttribute('width', '126')
+    expect(screen.getByRole('img', { name: 'ATOM63' })).toHaveStyle({ gap: '12px' })
   })
 
   it('paints the symbol with the primary action token when colored', () => {
@@ -36,7 +46,14 @@ describe('AppLogo', () => {
     const [symbol, wordmark] = container.querySelectorAll('svg')
     // Inline, as written: getComputedStyle resolves the unset token.
     expect(symbol?.style.color).toBe('var(--a63-action-primary)')
-    expect(wordmark).not.toHaveAttribute('style')
+    expect(wordmark?.style.color).toBe('')
+  })
+
+  it('does not clip a drawing at a fractional size', () => {
+    const { container } = render(<AppLogo height={32} variant="horizontal" />)
+    for (const svg of container.querySelectorAll('svg')) {
+      expect(svg.style.overflow).toBe('visible')
+    }
   })
 
   it('has no axe violations', async () => {
