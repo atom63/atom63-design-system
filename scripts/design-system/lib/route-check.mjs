@@ -118,7 +118,16 @@ function measureDeadScroll(tolerance) {
  * wider than the viewport, empty scroll past the content, a collapsed <main>,
  * axe violations and console errors.
  */
-async function checkPage({ page, errors, label, url, viewport, exclude, minMainWidth }) {
+async function checkPage({
+  page,
+  errors,
+  label,
+  url,
+  viewport,
+  exclude,
+  excludeHeadings,
+  minMainWidth,
+}) {
   const problems = []
   errors.length = 0
   // Wait for the network to go quiet, but not forever: with several pages open
@@ -136,7 +145,7 @@ async function checkPage({ page, errors, label, url, viewport, exclude, minMainW
         [...document.querySelectorAll('h1')].some(
           heading => !excluded || !heading.closest(excluded)
         ),
-      exclude,
+      excludeHeadings,
       { timeout: 10_000 }
     )
     .catch(() => {})
@@ -150,7 +159,7 @@ async function checkPage({ page, errors, label, url, viewport, exclude, minMainW
       mainWidth: Math.round(document.querySelector('main')?.getBoundingClientRect().width ?? 0),
       overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
     }),
-    exclude
+    excludeHeadings
   )
   if (headings !== 1) problems.push(`${label}: renders ${headings} h1 elements, expected 1`)
   if (overflow > 0) problems.push(`${label}: is ${overflow}px wider than the viewport`)
@@ -218,12 +227,15 @@ const ALL_COMBINATIONS = ['desktop', 'phone'].flatMap(viewport =>
  *   routes: string[],
  *   combinations?: Array<{ viewport: 'desktop' | 'phone' | 'wide', mode: 'light' | 'dark' }>,
  *   exclude?: string,
+ *   excludeHeadings?: string,
  *   minMainWidth?: (viewportWidth: number) => number,
  *   concurrency?: number,
  * }} options `routes` are paths to open, appended to the preview URL
  *   (`/invoices`, `/#invoices`). `combinations` limits the widths and modes
  *   (every width in both modes by default). `exclude` is a selector for
  *   content the `h1` count and axe leave out, such as embedded examples.
+ *   `excludeHeadings` replaces it for the `h1` count, where axe should still
+ *   read some of that content.
  *   `minMainWidth` fails a page whose `<main>` is narrower than it returns
  *   for the viewport's width, which catches a layout that collapses into a
  *   column (`wide` is 2300px, for checking that on a large screen).
@@ -236,6 +248,7 @@ export async function checkRoutes({
   routes,
   combinations = ALL_COMBINATIONS,
   exclude,
+  excludeHeadings = exclude,
   minMainWidth,
   concurrency = Number(process.env.ROUTE_CHECK_CONCURRENCY) || DEFAULT_CONCURRENCY,
 }) {
@@ -284,6 +297,7 @@ export async function checkRoutes({
             url: `${server.url}${route}`,
             viewport,
             exclude,
+            excludeHeadings,
             minMainWidth,
           })
           checked++

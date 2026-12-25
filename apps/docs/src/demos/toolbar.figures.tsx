@@ -1,5 +1,11 @@
-import { Toolbar, ToolbarButton, ToolbarGroup, ToolbarSeparator } from '@atom63/ui-react'
-import { Bold, Italic, Link, List, ListOrdered } from 'lucide-react'
+import {
+  Toolbar,
+  ToolbarButton,
+  ToolbarGroup,
+  ToolbarLink,
+  ToolbarSeparator,
+} from '@atom63/ui-react'
+import { ArrowUpRight, Bold, Italic, Link, List, ListOrdered } from 'lucide-react'
 import type { ComponentFigures } from '../components/figures/figure-types'
 
 function Formatting({ disabled }: { disabled?: boolean }) {
@@ -45,10 +51,16 @@ export const figures: ComponentFigures = {
       <ToolbarButton aria-label="Add a link" size="icon-sm">
         <Link aria-hidden />
       </ToolbarButton>
+      <ToolbarLink aria-label="Open the page" href="#page" size="icon-sm">
+        <ArrowUpRight aria-hidden />
+      </ToolbarLink>
     </Toolbar>
   ),
   anatomyZoom: 2,
   base: <Formatting />,
-  parts: { button: '.a63-Toolbar > .a63-Toolbar-button' },
+  parts: {
+    button: '.a63-Toolbar > button',
+    link: '.a63-Toolbar > a',
+  },
   states: { disabled: <Formatting disabled /> },
 }
