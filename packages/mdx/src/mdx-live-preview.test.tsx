@@ -16,4 +16,11 @@ describe('MdxLivePreview', () => {
     const note = await screen.findByText('Runtime error: boom', undefined, { timeout: 5000 })
     expect(note).toHaveClass('mdx-editor-error')
   })
+
+  it('hands its compile options to the runtime', async () => {
+    const source = '{1 + 1}\n\n| a |\n| - |\n| cell |'
+    render(<MdxLivePreview allowCode={false} components={{}} source={source} />)
+    expect(await screen.findByRole('cell', undefined, { timeout: 5000 })).toHaveTextContent('cell')
+    expect(screen.queryByText('2')).toBeNull()
+  })
 })

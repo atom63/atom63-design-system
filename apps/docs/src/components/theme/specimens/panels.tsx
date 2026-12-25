@@ -230,7 +230,7 @@ function ConnectedPanelSpecimen() {
 function SidebarSpecimen() {
   return (
     <SidebarProvider className="min-h-0">
-      <Sidebar className="w-full" collapsible="none">
+      <Sidebar className="w-full" collapsible="none" role="none">
         <SidebarHeader>
           <SidebarInput aria-label="Search the workspace" placeholder="Search" />
         </SidebarHeader>
@@ -265,7 +265,7 @@ function SidebarTreeSpecimen() {
   const [open, setOpen] = useState(true)
   return (
     <SidebarProvider className="min-h-0">
-      <Sidebar className="w-full" collapsible="none">
+      <Sidebar className="w-full" collapsible="none" role="none">
         <SidebarContent>
           <SidebarNavGroup label="Docs">
             <SidebarNavLinkItem>

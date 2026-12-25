@@ -21,6 +21,9 @@ const {
   code: Code,
   kbd: Kbd,
   mark: Mark,
+  table: Table,
+  td: Td,
+  input: Input,
 } = mdxComponents
 
 describe('mdx-prose hooks', () => {
@@ -61,6 +64,49 @@ describe('mdx-prose hooks', () => {
     for (const item of container.querySelectorAll('li')) {
       expect(item).toHaveClass('mdx-body')
     }
+  })
+
+  it('names each task checkbox with the first line of its task', () => {
+    const { getAllByRole } = render(
+      <Ul className="contains-task-list">
+        <Li className="task-list-item">
+          <Input type="checkbox" disabled /> Mix <Strong>the chorus</Strong>
+          {'\n'}
+          <Ul className="contains-task-list">
+            <Li className="task-list-item">
+              <Input type="checkbox" disabled /> Check the low end
+            </Li>
+          </Ul>
+        </Li>
+      </Ul>
+    )
+    const names = getAllByRole('checkbox').map(box => box.getAttribute('aria-label'))
+    expect(names).toEqual(['Mix the chorus', 'Check the low end'])
+  })
+
+  it('marks the table cells that hold text', () => {
+    const { getByText } = render(
+      <Table>
+        <tbody>
+          <tr>
+            <Td>
+              A sentence with <Strong>a mark</Strong> in it
+            </Td>
+            <Td>五句长句，字密</Td>
+            <Td>0:21–0:49</Td>
+            <Td>1,024</Td>
+            <Td>
+              <Code>--a63-surface-page</Code>
+            </Td>
+          </tr>
+        </tbody>
+      </Table>
+    )
+    expect(getByText(/A sentence/)).toHaveAttribute('data-prose')
+    expect(getByText('五句长句，字密')).toHaveAttribute('data-prose')
+    expect(getByText('0:21–0:49')).not.toHaveAttribute('data-prose')
+    expect(getByText('1,024')).not.toHaveAttribute('data-prose')
+    expect(getByText('--a63-surface-page').closest('td')).not.toHaveAttribute('data-prose')
   })
 
   it('puts the inline hooks on inline elements', () => {

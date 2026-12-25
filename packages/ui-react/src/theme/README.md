@@ -2,7 +2,7 @@
 
 Personalization state, apply logic, React providers, and Appearance UI for Atom63 apps. This submodule replaces the appearance concerns that lived in archived `@atom63/theme` (now `archive/theme/`); `@atom63/styles` owns CSS contracts; apps own persistence and wallpaper catalogs.
 
-**Import only from the public entry** — apps and packages must use `@atom63/ui-react/theme`. Do not deep-import from `packages/ui-react/src/theme/*` (paths are internal and may change).
+**Import only from the public entry** — apps and packages must use `@atom63/ui-react/theme`, or `@atom63/ui-react/theme/appearance-menu` to load the menu on demand. Do not deep-import from `packages/ui-react/src/theme/*` (paths are internal and may change).
 
 ## Folder map
 

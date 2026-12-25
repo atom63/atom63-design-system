@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
+import { axe } from 'vitest-axe'
 import { buildTocItems, PageTableOfContents } from './page-table-of-contents'
 
 describe('buildTocItems', () => {
@@ -17,6 +18,7 @@ describe('buildTocItems', () => {
 
     expect(items.map(item => item.id)).toEqual(['intro', 'intro-2', 'intro-3'])
     expect(headings.map(heading => heading.id)).toEqual(['intro', 'intro-2', 'intro-3'])
+    document.body.innerHTML = ''
   })
 })
 
@@ -44,6 +46,28 @@ describe('PageTableOfContents', () => {
     await waitFor(() => {
       expect(screen.queryByRole('menuitem', { name: 'Overview' })).not.toBeInTheDocument()
     })
+  })
+
+  it('is one navigation landmark inside the page main', async () => {
+    const { container } = render(
+      <main data-mdx-scroll-root>
+        <article data-mdx-content>
+          <h1>Page</h1>
+          <h2>Overview</h2>
+        </article>
+        <PageTableOfContents variant="rail" />
+      </main>
+    )
+
+    expect(await screen.findByRole('navigation', { name: 'On this page' })).toBeInTheDocument()
+    expect(screen.queryByRole('complementary')).toBeNull()
+    const results = await axe(container, {
+      rules: {
+        region: { enabled: true },
+        'landmark-complementary-is-top-level': { enabled: true },
+      },
+    })
+    expect(results).toHaveNoViolations()
   })
 
   it('renders an embedded list and reports navigation', async () => {

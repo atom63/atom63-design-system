@@ -453,6 +453,11 @@
           "types": "./dist/theme/index.d.ts",
           "import": "./dist/theme/index.js"
         },
+        "./theme/appearance-menu": {
+          "@atom63/source": "./src/theme/appearance/appearance-menu.tsx",
+          "types": "./dist/theme/appearance/appearance-menu.d.ts",
+          "import": "./dist/theme/appearance/appearance-menu.js"
+        },
         "./package.json": "./package.json"
       },
       "exportKeys": [
@@ -573,7 +578,8 @@
         "./recipes/visual-choice-control.css",
         "./reset.css",
         "./styles.css",
-        "./theme"
+        "./theme",
+        "./theme/appearance-menu"
       ],
       "files": ["dist", "src/**/*.css", "!src/**/*.native.css"],
       "sideEffects": ["*.css", "**/*.css"],

@@ -60,6 +60,8 @@ export interface UILabels {
   stepOf: (index: number, count: number) => string
   /** The ChatSuggestions group. */
   suggestions: string
+  /** The Sidebar landmark, and its phone sheet. */
+  sidebar: string
   /** SidebarTrigger and SidebarRail. */
   toggleSidebar: string
 }
@@ -86,6 +88,7 @@ export const defaultUILabels: UILabels = {
   searchCommands: 'Search commands',
   showOptions: 'Show options',
   showSuggestions: 'Show suggestions',
+  sidebar: 'Sidebar',
   slideOf: (index, count) => `Slide ${index + 1} of ${count}`,
   slides: 'Slides',
   stepDone: 'done',

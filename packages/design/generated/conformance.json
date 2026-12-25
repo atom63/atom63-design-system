@@ -2775,7 +2775,9 @@
           "list-hooks": "tested",
           "inline-hooks": "tested",
           "opts-out": "tested",
-          "variant-class": "tested"
+          "variant-class": "tested",
+          "table-text": "tested",
+          "task-name": "tested"
         }
       },
       "rune": {
@@ -2790,7 +2792,9 @@
           "list-hooks": "untested",
           "inline-hooks": "untested",
           "opts-out": "untested",
-          "variant-class": "untested"
+          "variant-class": "untested",
+          "table-text": "untested",
+          "task-name": "untested"
         }
       }
     },
@@ -4091,6 +4095,7 @@
           "toggles-from-its-shortcut": "tested",
           "offcanvas-leaves-the-tab-order": "tested",
           "marks-the-current-page": "tested",
+          "sits-in-a-landmark": "tested",
           "renders-through-any-element": "tested",
           "becomes-a-sheet-on-a-phone": "tested"
         }
@@ -4105,6 +4110,7 @@
           "toggles-from-its-shortcut": "untested",
           "offcanvas-leaves-the-tab-order": "untested",
           "marks-the-current-page": "untested",
+          "sits-in-a-landmark": "untested",
           "renders-through-any-element": "untested",
           "becomes-a-sheet-on-a-phone": "untested"
         }
