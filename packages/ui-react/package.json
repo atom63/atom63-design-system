@@ -207,10 +207,10 @@
     "clsx": "^2.1.1",
     "embla-carousel-react": "^8.6.0",
     "input-otp": "^1.4.2",
-    "lucide-react": "^1.87.0",
+    "lucide-react": "^1.94.0",
     "motion": "^14.14.0",
-    "react-day-picker": "^10.0.2",
-    "react-resizable-panels": "^4.27.1",
+    "react-day-picker": "^10.0.3",
+    "react-resizable-panels": "^4.27.7",
     "sonner": "^2.0.7",
     "tailwind-merge": "^3.7.3"
   },
@@ -234,7 +234,7 @@
     "@vitejs/plugin-react": "catalog:",
     "@vitest/browser": "5.1.2",
     "@vitest/browser-playwright": "5.1.2",
-    "eslint": "10.16.0",
+    "eslint": "10.17.0",
     "eslint-plugin-jsx-a11y": "6.10.2",
     "eslint-plugin-react-compiler": "19.1.0-rc.2",
     "eslint-plugin-react-hooks": "7.1.1",
@@ -242,11 +242,11 @@
     "playwright": "1.65.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-hook-form": "^7.92.0",
+    "react-hook-form": "^7.94.0",
     "tailwindcss": "catalog:",
     "tsup": "^9.0.0",
     "typescript": "catalog:",
-    "typescript-eslint": "8.74.0",
+    "typescript-eslint": "8.77.0",
     "vitest": "catalog:"
   }
 }
