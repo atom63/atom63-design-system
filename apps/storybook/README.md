@@ -84,9 +84,9 @@ images and the DOM to settle, and moves the pointer onto a 2 px spot in the corn
 between steps. Axe is off here, since it already runs in `storybook`.
 
 Existing violations are listed in `docs/design-system/audits/runtime-craft-baseline.json`, by
-story id, rule and element. A violation the baseline does not list fails the story, and so does a
-baseline entry that no longer occurs; after a full run, so does an entry for a story that no longer
-exists. Rewrite the baseline after fixing or accepting violations:
+story id, rule and element. A violation the baseline does not list fails the story; a baseline entry
+that no longer occurs only prints a note, and an entry for a story that no longer exists fails
+`check:craft-baseline` (CI `checks`). Rewrite the baseline after fixing or accepting violations:
 
 ```bash
 pnpm --filter @atom63/storybook test:craft                               # check

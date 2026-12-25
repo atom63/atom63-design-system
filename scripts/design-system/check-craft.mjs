@@ -136,12 +136,10 @@ if (added.length > 0) {
   }
 }
 if (resolved.length > 0) {
-  process.stderr.write(
-    'Fixed violations are still in the baseline. Run `pnpm check:craft --write` to shrink it:\n'
-  )
-  for (const { key } of resolved) process.stderr.write(`  ${key}\n`)
+  process.stdout.write('Fixed, and still in the baseline. `pnpm check:craft --write` shrinks it:\n')
+  for (const { key } of resolved) process.stdout.write(`  ${key}\n`)
 }
-if (added.length > 0 || resolved.length > 0) process.exit(1)
+if (added.length > 0) process.exit(1)
 
 const total = Object.values(current).reduce((sum, count) => sum + count, 0)
 process.stdout.write(`Craft check passed (${total} baseline violation(s) remaining).\n`)

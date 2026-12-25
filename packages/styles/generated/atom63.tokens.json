@@ -68,7 +68,7 @@
   ],
   "summary": {
     "sourceFiles": 63,
-    "declarations": 4382,
+    "declarations": 4381,
     "uniqueCssVariables": 1675,
     "publicCssVariables": 222
   },
@@ -16921,19 +16921,6 @@
       "lifecycle": "preview",
       "tier": "internal",
       "scope": ":root"
-    },
-    {
-      "name": "a63-control-text-shadow",
-      "cssVar": "--a63-control-text-shadow",
-      "type": "shadow",
-      "value": "0 0 6px color-mix(in oklch, var(--a63-action-primary) 45%, transparent)",
-      "sourceFile": "packages/styles/src/themes/terminal.css",
-      "source": "packages/design/tokens/themes/terminal/theme.resolver.json#/sets/01-data-a63-theme-terminal",
-      "layer": "theme",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "aliases": ["--a63-action-primary"],
-      "scope": "[data-a63-theme='terminal']"
     },
     {
       "name": "a63-control-text-shadow",

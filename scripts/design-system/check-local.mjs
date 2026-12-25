@@ -1,7 +1,8 @@
 /**
  * The local stand-in for CI's checks, packages, units and styles jobs, to run before pushing. Runs
- * their steps one after another and stops at the first failure. Left to CI: the project starter, the pack and registry smoke tests, the Version Packages checks and the
- * browser jobs (stories, cross-browser, visual, docs). Keep the list in step with
+ * their steps one after another and stops at the first failure. Left to CI: the project starter,
+ * the pack and release-set smoke tests, and the browser jobs (stories, cross-browser, visual,
+ * docs). The `checks` job is `pnpm check:static` here too; keep the rest in step with
  * .github/workflows/ci.yml.
  *
  * Usage: pnpm check:local
@@ -16,67 +17,7 @@ const f = (pkg, script) => `pnpm --filter ${pkg} ${script}`
 
 const steps = [
   ['changeset', 'pnpm changeset status --since=origin/main'],
-  [
-    'generated styles and utilities',
-    [
-      f('@atom63/styles', 'check:dtcg'),
-      f('@atom63/styles', 'check:z-layers'),
-      f('@atom63/styles', 'check:motion'),
-      f('@atom63/ui-react', 'check:utilities'),
-    ],
-  ],
-  ['format', 'pnpm format:check'],
-  [
-    'lint',
-    [
-      'styles',
-      'ui-foundation',
-      'ui-react',
-      'mdx',
-      'brand',
-      'inform',
-      'agent',
-      'widgets',
-      'templates',
-    ].map(p => f(`@atom63/${p}`, 'lint')),
-  ],
-  [
-    'dependency policy and package surface',
-    [
-      'pnpm check:dependency-version-policy',
-      'pnpm check:package-surface',
-      'git diff --exit-code -- docs/design-system/audits/package-surface.json',
-    ],
-  ],
-  [
-    'contracts, tokens and roles',
-    [
-      f('@atom63/ui-foundation', 'check:contracts'),
-      f('@atom63/styles', 'check:tokens'),
-      f('@atom63/styles', 'check:roles'),
-    ],
-  ],
-  [
-    'scripts, craft, templates, registry, agent index',
-    [
-      'pnpm test:scripts',
-      'pnpm check:theme-authoring',
-      'pnpm check:token-economy',
-      'pnpm check:craft',
-      'pnpm check:single-source',
-      'pnpm check:contract-consistency',
-      'pnpm check:templates',
-      'pnpm check:registry',
-      'pnpm check:agent-index',
-      'pnpm check:agents-md',
-      f('@atom63/cli', 'test'),
-      f('@atom63/eslint-plugin', 'test'),
-      f('@atom63/eslint-plugin', 'check:data'),
-      'pnpm ds:new scaffold-probe --dry-run --archetype marker --category feedback-and-utilities' +
-        ' --summary "Probe that the scaffold still finds every registry anchor."' +
-        ' --usage "Never written: the dry run only resolves the registry edits." --related badge,kbd',
-    ],
-  ],
+  ['static checks', 'pnpm check:static'],
   [
     'build',
     ['ui-foundation', 'ui-react', 'mdx', 'inform', 'agent', 'widgets'].map(p =>
@@ -100,6 +41,7 @@ const steps = [
       f('@atom63/ui-foundation', 'typecheck'),
       f('@atom63/ui-react', 'typecheck'),
       f('@atom63/ui-react', 'test'),
+      f('@atom63/ui-react', 'test:browser'),
       f('@atom63/mdx', 'typecheck'),
       f('@atom63/mdx', 'test'),
       ...['brand', 'inform', 'agent', 'widgets'].flatMap(p => [
@@ -107,6 +49,8 @@ const steps = [
         f(`@atom63/${p}`, 'test'),
       ]),
       f('@atom63/templates', 'typecheck'),
+      f('@atom63/storybook', 'typecheck'),
+      f('@atom63/storybook', 'test:ssr'),
       f('atom63-replication-benchmark', 'typecheck'),
     ],
   ],

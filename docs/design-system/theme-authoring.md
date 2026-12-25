@@ -41,8 +41,8 @@ theme needs only its folder:
   `@atom63/ui-react/theme` and the `@atom63/create` starter's picker follow;
 - the Figma plugin's bundled sources (`apps/figma-plugin/src/sources.mjs`), so the token sync draws
   a mode for it;
-- the checks that walk the themes: `check:theme-authoring` (scope, overlays and, for a mode-split
-  theme, light and dark paint), the computed-style compare, the contrast and scope browser tests
+- the checks that walk the themes: `check:theme-authoring` (a sound theme folder, no value both modes
+  replace, and the brand lists), the computed-style compare, the contrast and scope browser tests
   and the replication benchmark.
 
 Deleting a folder removes its stylesheet, value table and export the same way. `check:generated`

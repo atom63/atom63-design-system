@@ -15,44 +15,7 @@
                 "face": {
                   "$type": "fontFamily",
                   "$value": "{font.family.mono}",
-                  "$description": "Monospace label + a soft phosphor text-glow — the CRT terminal signature."
-                }
-              },
-              "text": {
-                "shadow": {
-                  "$type": "shadow",
-                  "$value": "{a63.action.primary}",
-                  "$extensions": {
-                    "io.atom63.derive": {
-                      "shadow": {
-                        "x": 0,
-                        "y": 0,
-                        "blur": {
-                          "dim": [6, "px"]
-                        },
-                        "color": {
-                          "mix": {
-                            "space": "oklch",
-                            "stops": [
-                              {
-                                "color": {
-                                  "ref": "a63.action.primary"
-                                },
-                                "weight": {
-                                  "dim": [45, "%"]
-                                }
-                              },
-                              {
-                                "color": {
-                                  "keyword": "transparent"
-                                }
-                              }
-                            ]
-                          }
-                        }
-                      }
-                    }
-                  }
+                  "$description": "Monospace label, the CRT terminal signature. Its glow is set per mode: only dark blooms."
                 }
               },
               "gloss": {

@@ -10,20 +10,17 @@
  * left without one; `pnpm check:craft` holds raw colours, lengths, radii, shadows, z-indexes and
  * Tailwind motion classes in the component sources.
  *
- * Findings that predate the gate live in docs/design-system/audits/single-source-baseline.json,
- * counted per `rule | file | match`. The check fails on a finding the baseline does not cover and on
- * a baseline entry that no longer occurs, so a migration must also shrink the baseline. `--write`
- * rewrites it from the current tree; never use it to let a new finding in.
+ * There is no baseline: every value moved into packages/design by 2026-12-22, and a new finding is
+ * fixed, not recorded.
  *
- * Usage: node scripts/design-system/check-single-source.mjs [--write]
+ * Usage: node scripts/design-system/check-single-source.mjs
  */
 import { execFileSync } from 'node:child_process'
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 
-import { compareToBaseline, countViolations } from '../../packages/eslint-plugin/src/core/craft.mjs'
 import { stylesSrcDir, tokenSourceKeys } from '../../packages/design/scripts/token-sources.mjs'
 import {
   effectLiterals,
@@ -38,7 +35,6 @@ import {
 } from './lib/single-source.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
-const baselinePath = path.join(root, 'docs/design-system/audits/single-source-baseline.json')
 
 /** The packages whose components draw the system: their looks and motion belong in the source. */
 const componentPackages = [
@@ -110,30 +106,6 @@ for (const file of tracked) {
   }
 }
 
-const current = countViolations(violations)
-const total = counts => Object.values(counts).reduce((sum, count) => sum + count, 0)
-const byRule = counts => {
-  const rules = {}
-  for (const [key, count] of Object.entries(counts)) {
-    const rule = key.split(' | ')[0]
-    rules[rule] = (rules[rule] ?? 0) + count
-  }
-  return Object.entries(rules)
-    .map(([rule, count]) => `${rule} ${count}`)
-    .join(', ')
-}
-
-if (process.argv.includes('--write')) {
-  writeFileSync(baselinePath, `${JSON.stringify(current, null, 2)}\n`)
-  process.stdout.write(
-    `Wrote ${total(current)} finding(s) (${byRule(current)}) to ${path.relative(root, baselinePath)}\n`
-  )
-  process.exit(0)
-}
-
-const baseline = JSON.parse(readFileSync(baselinePath, 'utf8'))
-const { added, resolved } = compareToBaseline(current, baseline)
-
 const HINTS = {
   'token-definition':
     'give the token its value in packages/design/tokens, or point it at a token with var(--a63-…)',
@@ -151,27 +123,13 @@ const HINTS = {
     'read MOTION_SPRING, MOTION_TRANSITION, MOTION_DURATION_MS or MOTION_EASE from @atom63/styles/motion; a missing value goes into packages/design/tokens/motion',
 }
 
-if (added.length > 0) {
+if (violations.length > 0) {
   process.stderr.write('Design values written outside packages/design (ADR 0010):\n')
-  for (const { key } of added) {
-    const [rule, file, match] = key.split(' | ')
-    const lines = violations
-      .filter(v => v.rule === rule && v.file === file && v.match === match)
-      .map(v => v.line)
-    process.stderr.write(`  ${file}:${lines.join(',')}  ${rule}  ${match}\n`)
-  }
-  const rules = new Set(added.map(({ key }) => key.split(' | ')[0]))
+  for (const { file, line, rule, match } of violations)
+    process.stderr.write(`  ${file}:${line}  ${rule}  ${match}\n`)
   process.stderr.write('\nFix:\n')
-  for (const rule of rules) process.stderr.write(`  ${rule}: ${HINTS[rule]}\n`)
+  for (const rule of new Set(violations.map(violation => violation.rule)))
+    process.stderr.write(`  ${rule}: ${HINTS[rule]}\n`)
+  process.exit(1)
 }
-if (resolved.length > 0) {
-  process.stderr.write(
-    'Migrated findings are still in the baseline. Run `pnpm check:single-source --write` to shrink it:\n'
-  )
-  for (const { key } of resolved) process.stderr.write(`  ${key}\n`)
-}
-if (added.length > 0 || resolved.length > 0) process.exit(1)
-
-process.stdout.write(
-  `Single-source check passed: ${total(current)} finding(s) left to migrate into packages/design (${byRule(current)}).\n`
-)
+process.stdout.write('Single-source check passed.\n')

@@ -9,19 +9,19 @@ const release = { event: 'pull_request', headRef: 'changeset-release/main' }
 const all = pull(['some/new/path.ts']).jobs
 
 it('runs every job for a path it does not know, or with no list of files', () => {
-  assert.equal(all.length, 11)
+  assert.equal(all.length, 9)
   assert.ok(!all.includes('cross-browser'))
   assert.deepEqual(pull([]).jobs, all)
   assert.deepEqual(pull(['docs/runs/a.md', 'pnpm-lock.yaml']).jobs, all)
   assert.deepEqual(pull(['.github/workflows/ci.yml']).jobs, all)
 })
 
-it('runs only checks for a record, and the preview when a changeset releases something', () => {
+it('runs only checks for a record, and the packages when a changeset releases something', () => {
   const record = ['docs/runs/a.md', '.changeset/a.md', 'AGENTS.md']
   assert.deepEqual(pull(record, { changesets: ['---\n---\n'] }).jobs, ['checks'])
   assert.deepEqual(pull(record, { changesets: ["---\n'@atom63/mdx': patch\n---\nFix."] }).jobs, [
     'checks',
-    'release-preview',
+    'packages',
   ])
   // The docs site reads this one.
   assert.ok(pull(['docs/design-system/roadmap-next.md']).jobs.includes('docs'))
@@ -50,8 +50,7 @@ it('runs everything before a release, and only the version set while it is a dra
   const ready = planCi({ ...release, files: ['docs/runs/a.md'] })
   assert.equal(ready.contrast, 'full')
   assert.equal(ready.status, 'ci-status')
-  for (const job of [...all.filter(job => job !== 'release-preview'), 'cross-browser'])
-    assert.ok(ready.jobs.includes(job), job)
+  for (const job of [...all, 'cross-browser']) assert.ok(ready.jobs.includes(job), job)
   assert.deepEqual(planCi({ event: 'schedule' }).jobs, ready.jobs)
   const draft = planCi({ ...release, draft: true })
   assert.deepEqual(draft.jobs, ['checks', 'packages'])
@@ -62,10 +61,7 @@ it('runs everything before a release, and only the version set while it is a dra
 it('tests files on main once', () => {
   assert.deepEqual(planCi({ event: 'push', covered: true, versionCommit: true }).jobs, [])
   assert.ok(planCi({ event: 'push', versionCommit: true }).jobs.includes('cross-browser'))
-  assert.deepEqual(
-    planCi({ event: 'push' }).jobs,
-    all.filter(job => job !== 'release-preview')
-  )
+  assert.deepEqual(planCi({ event: 'push' }).jobs, all)
 })
 
 it('tells an empty changeset from one that releases', () => {

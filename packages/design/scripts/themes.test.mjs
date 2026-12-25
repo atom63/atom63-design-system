@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 
-import { leverOf, readLevers, readThemes, signatureProblems } from './themes.mjs'
+import { deadBaseTokens, leverOf, readLevers, readThemes, signatureProblems } from './themes.mjs'
 
 const levers = readLevers()
 const meta = {
@@ -16,6 +16,22 @@ test('every shipped theme accounts for every token it sets', () => {
     assert.ok(theme.levers.length > 0, `${theme.id} turns no lever`)
     for (const { lever, tokens } of theme.levers) assert.ok(tokens > 0, `${theme.id} ${lever}`)
   }
+})
+
+test('a token set for the theme and again for both modes is dead', () => {
+  const set = (...names) => ({
+    sources: [{ a63: Object.fromEntries(names.map(name => [name, { $value: 0 }])) }],
+  })
+  const resolver = {
+    sets: {
+      base: set('both', 'dark-only', 'base-only'),
+      l: set('both'),
+      d: set('both', 'dark-only'),
+    },
+    $extensions: { 'io.atom63.css': { rescope: { base: 'base', light: 'l', dark: 'd' } } },
+  }
+  assert.deepEqual(deadBaseTokens(resolver), ['--a63-both'])
+  assert.deepEqual(deadBaseTokens({ sets: resolver.sets }), [])
 })
 
 test('a token falls under the first lever that names it', () => {

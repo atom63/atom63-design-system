@@ -69,7 +69,7 @@ export class CraftBaselineReporter implements Reporter {
     const project = modules[0].project
     const { testFiles } = await project.globTestFiles()
     // Only a run of every story can tell that a story no longer exists. CI runs the
-    // stories in shards and makes that check from the built index instead
+    // stories in shards and makes that check from the story index instead
     // (craft/check-baseline-stories.mjs).
     const complete = modules.length === testFiles.length && !this.vitest.config.testNamePattern
     const log = (text: string) => process.stdout.write(`${text}\n`)

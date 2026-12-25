@@ -19,10 +19,8 @@
   /* source: packages/design/tokens/themes/terminal/theme.resolver.json#/sets/01-data-a63-theme-terminal */
   [data-a63-theme='terminal'] {
     --a63-control-radius: var(--radius-sm);
-    /* Monospace label + a soft phosphor text-glow — the CRT terminal signature. */
+    /* Monospace label, the CRT terminal signature. Its glow is set per mode: only dark blooms. */
     --a63-control-font-face: var(--font-family-mono);
-    --a63-control-text-shadow: 0 0 6px
-      color-mix(in oklch, var(--a63-action-primary) 45%, transparent);
     --a63-control-gloss: none;
     --a63-control-focus-ring-color: var(--a63-focus-ring);
     --a63-control-outline-hover-border: var(--a63-border-input);

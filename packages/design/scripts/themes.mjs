@@ -45,6 +45,17 @@ export const leverOf = (levers, token) =>
  * `--a63-control-gloss`) and the properties its theme.native.css declares.
  */
 export function themeTokens(folder) {
+  const resolver = JSON.parse(readFileSync(path.join(folder, 'theme.resolver.json'), 'utf8'))
+  const names = new Set(Object.values(resolver.sets ?? {}).flatMap(set => [...setTokens(set)]))
+  const native = path.join(folder, 'theme.native.css')
+  if (existsSync(native))
+    for (const [, name] of readFileSync(native, 'utf8').matchAll(/(--[a-z0-9-]+)\s*:/g))
+      names.add(name)
+  return [...names].sort()
+}
+
+/** The custom properties one set of a resolver gives a value. */
+function setTokens(set) {
   const names = new Set()
   const walk = (node, at) => {
     if (Array.isArray(node)) for (const item of node) walk(item, at)
@@ -55,13 +66,21 @@ export function themeTokens(folder) {
           if (!key.startsWith('$')) walk(value, [...at, key])
     }
   }
-  const resolver = JSON.parse(readFileSync(path.join(folder, 'theme.resolver.json'), 'utf8'))
-  for (const set of Object.values(resolver.sets ?? {})) walk(set.sources, [])
-  const native = path.join(folder, 'theme.native.css')
-  if (existsSync(native))
-    for (const [, name] of readFileSync(native, 'utf8').matchAll(/(--[a-z0-9-]+)\s*:/g))
-      names.add(name)
-  return [...names].sort()
+  walk(set?.sources, [])
+  return names
+}
+
+/**
+ * The tokens a theme sets for itself and again for both of its modes. One of the modes is always
+ * on, so the first value never applies: someone will edit it and see nothing change.
+ */
+export function deadBaseTokens(resolver) {
+  const { base, light, dark } = resolver.$extensions?.['io.atom63.css']?.rescope ?? {}
+  if (!base || !light || !dark) return []
+  const [lightTokens, darkTokens] = [light, dark].map(name => setTokens(resolver.sets[name]))
+  return [...setTokens(resolver.sets[base])]
+    .filter(token => lightTokens.has(token) && darkTokens.has(token))
+    .sort()
 }
 
 /**
@@ -139,6 +158,13 @@ export function readThemes(dir = path.join(root, themesDir)) {
       ? signatureProblems(where, meta, themeTokens(path.join(dir, entry.name)), levers)
       : { problems: [], turned: new Map() }
     problems.push(...signature.problems)
+    if (files.includes('theme.resolver.json')) {
+      const file = path.join(dir, entry.name, 'theme.resolver.json')
+      for (const token of deadBaseTokens(JSON.parse(readFileSync(file, 'utf8'))))
+        problems.push(
+          `${where}/theme.resolver.json: ${token} is set for the theme and again for both modes, so the first value never applies; remove it`
+        )
+    }
     themes.push({
       id: entry.name,
       name: meta.name,

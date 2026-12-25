@@ -21,14 +21,12 @@ const PULL_JOBS = [
   'starter',
   'units',
   'styles',
-  'storybook',
   'stories',
   'visual',
   'docs',
   'docs-visual',
-  'release-preview',
 ]
-const RELEASE_JOBS = [...PULL_JOBS.filter(job => job !== 'release-preview'), 'cross-browser']
+const RELEASE_JOBS = [...PULL_JOBS, 'cross-browser']
 
 /** Files only people, agents and the `checks` job read. */
 const RECORDS = [
@@ -55,10 +53,8 @@ const PACKAGE_BLIND = [...RECORDS, ADRS, BENCHMARKS, /^apps\/(?!docs\/package\.j
 const BLIND = {
   packages: PACKAGE_BLIND,
   starter: PACKAGE_BLIND,
-  'release-preview': PACKAGE_BLIND,
-  units: [...RECORDS, ADRS, TOOL_PACKAGES, /^apps\/storybook\//],
+  units: [...RECORDS, ADRS, TOOL_PACKAGES],
   styles: [...STORY_BLIND, /^apps\/storybook\//, REACT_TESTS],
-  storybook: STORY_BLIND,
   stories: STORY_BLIND,
   visual: STORY_BLIND,
   docs: RECORDS,
@@ -110,8 +106,8 @@ export function planCi({
   const released = changesets.some(bumpsPackage)
   const contrast = files.length === 0 || files.some(file => PALETTE.test(file)) ? 'full' : 'sample'
   const jobs = PULL_JOBS.filter(job => {
-    if (job === 'release-preview' && event !== 'pull_request') return false
-    if (job === 'release-preview' && released) return true
+    // It installs the set the pending changesets would release.
+    if (job === 'packages' && released) return true
     const blind = BLIND[job]
     // No list of files is no reason to leave a job out.
     return !blind || files.length === 0 || !files.every(file => blind.some(path => path.test(file)))

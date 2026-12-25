@@ -94,77 +94,19 @@ jobs:
         if: github.event_name == 'pull_request' && github.head_ref != 'changeset-release/main'
         run: pnpm changeset status --since="origin/${{ github.base_ref }}"
 
-      - name: Check DTCG token output
-        run: pnpm --filter @atom63/styles check:dtcg
-
-      - name: Check z-layer output
-        run: pnpm --filter @atom63/styles check:z-layers
-
-      - name: Check motion output
-        run: pnpm --filter @atom63/styles check:motion
-
-      - name: Check React UI utilities CSS
-        run: pnpm --filter @atom63/ui-react check:utilities
-
-      - name: Check formatting
-        run: pnpm format:check
-
-      - name: Lint packages
-        run: |
-          pnpm --filter @atom63/styles lint
-          pnpm --filter @atom63/ui-foundation lint
-          pnpm --filter @atom63/ui-react lint
-          pnpm --filter @atom63/mdx lint
-          pnpm --filter @atom63/brand lint
-          pnpm --filter @atom63/inform lint
-          pnpm --filter @atom63/agent lint
-          pnpm --filter @atom63/widgets lint
-          pnpm --filter @atom63/templates lint
-
-      - name: Check dependency version policy
-        run: pnpm check:dependency-version-policy
-
-      - name: Check package surface audit
-        run: |
-          pnpm check:package-surface
-          git diff --exit-code -- docs/design-system/audits/package-surface.json
-
-      - name: Check the component contracts
-        run: pnpm --filter @atom63/ui-foundation check:contracts
-
-      - name: Check tokens
-        run: pnpm --filter @atom63/styles check:tokens
-
-      - name: Check the shadcn role bridges
-        run: pnpm --filter @atom63/styles check:roles
-
-      - name: Check theme authoring, token economy, craft, contracts, templates and the scaffold
-        run: |
-          pnpm test:scripts
-          pnpm check:theme-authoring
-          pnpm check:token-economy
-          pnpm check:craft
-          pnpm check:contract-consistency
-          pnpm check:templates
-          pnpm check:registry
-          pnpm check:generated
-          pnpm check:single-source
-          pnpm check:visual-baselines
-          pnpm check:completeness
-          pnpm --filter @atom63/design test
-          pnpm check:agent-index
-          pnpm check:agents-md
-          pnpm --filter @atom63/cli test
-          pnpm --filter @atom63/eslint-plugin test
-          pnpm --filter @atom63/eslint-plugin check:data
-          pnpm ds:new scaffold-probe --dry-run --archetype marker --category feedback-and-utilities \
-            --summary "Probe that the scaffold still finds every registry anchor." \
-            --usage "Never written: the dry run only resolves the registry edits." \
-            --related badge,kbd
+      # Every check that needs no build and no browser, side by side and to the end,
+      # so one run names everything stale or wrong (scripts/design-system/check-static.mjs).
+      - name: Run the static checks
+        run: pnpm check:static
 
   # The published packages as a consumer gets them: builds, API reports, package
-  # correctness, bundle budgets and the packed and registry smoke tests. MDX's
-  # tests pack the package, so they run here, after its build.
+  # correctness, bundle budgets and an install in a clean project. With changesets
+  # pending, the packages are versioned the way the next release will do it and
+  # installed as the set a consumer would get (registry tarballs for versions
+  # already on npm, the bumped packages packed from this branch): that catches a
+  # package built against code its published dependency lacks while the change is
+  # still a pull request. MDX's tests pack the package, so they run here, after its
+  # build.
   packages:
     needs: plan
     if: contains(fromJSON(needs.plan.outputs.jobs), 'packages')
@@ -173,9 +115,28 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
 
       - name: Set up the workspace
         uses: ./.github/actions/setup
+
+      - name: Find pending changesets for published packages
+        id: pending
+        run: |
+          if pnpm check:changesets-consumed; then
+            echo "release=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "release=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # The GitHub changelog needs a token and is thrown away here.
+      - name: Version the packages as the next release would
+        if: steps.pending.outputs.release == 'true'
+        run: |
+          node -e "const fs = require('fs'); const f = '.changeset/config.json'; const c = JSON.parse(fs.readFileSync(f, 'utf8')); c.changelog = false; fs.writeFileSync(f, JSON.stringify(c))"
+          pnpm exec changeset version
+          git diff --stat -- '**/package.json'
 
       - name: Build packages
         run: |
@@ -203,29 +164,26 @@ jobs:
           pnpm --filter @atom63/mdx typecheck
           pnpm --filter @atom63/mdx test
 
+      # The set the next release installs. The Version Packages pull request already
+      # holds the versions, and the publish job runs this again.
+      - name: Check the release set
+        if: steps.pending.outputs.release == 'true' || github.head_ref == 'changeset-release/main'
+        run: pnpm check:release-set
+
       - name: Smoke-test packed packages
+        if: steps.pending.outputs.release != 'true' && github.head_ref != 'changeset-release/main'
         run: pnpm check:ds-pack-smoke
 
-      # Not on the Version Packages commit: the release moves the npm beta tag while
-      # this run is going, so the committed evidence would look stale. The pull
-      # request ran this check, and the release records new evidence afterwards.
+      # What npm serves today, which no pull request changes. The release records
+      # new evidence after each publish.
       - name: Smoke-test registry packages
-        if: >-
-          ${{ !(github.event_name == 'push' &&
-          startsWith(github.event.head_commit.message, 'chore: version packages')) }}
+        if: github.event_name == 'schedule'
         run: pnpm check:ds-registry-smoke
-
-      # The Version Packages pull request: check the packages a consumer gets
-      # once it merges, registry tarballs for versions already on npm and the
-      # rest packed from this branch. The publish job runs it again.
-      - name: Check the release set
-        if: ${{ github.head_ref == 'changeset-release/main' }}
-        run: pnpm check:release-set
 
       # The Version Packages pull request must carry every pending changeset
       # for a published package; one merged after it was computed is not in it.
       - name: Check every changeset is in the version
-        if: ${{ github.head_ref == 'changeset-release/main' }}
+        if: github.head_ref == 'changeset-release/main'
         run: pnpm check:changesets-consumed
 
   # Generates an app with @atom63/create for every kind, installs it against the
@@ -311,6 +269,11 @@ jobs:
         run: pnpm --filter @atom63/templates typecheck
       - name: Typecheck the replication benchmark
         run: pnpm --filter atom63-replication-benchmark typecheck
+      # Every story rendered to a string in Node, where `window` does not exist.
+      - name: Typecheck Storybook and render the stories on the server
+        run: |
+          pnpm --filter @atom63/storybook typecheck
+          pnpm --filter @atom63/storybook test:ssr
 
   # The styles package's browser tests (token cascades, recipe cells, contrast
   # invariants), in shards. contrast-invariants walks its whole domain (about four
@@ -340,36 +303,6 @@ jobs:
         env:
           VITE_CONTRAST_DOMAIN: ${{ needs.plan.outputs.contrast }}
         run: pnpm --filter @atom63/styles test --shard=${{ matrix.shard }}/2
-
-  # Storybook typecheck, build and SSR. The Playwright image ships the
-  # browsers, so nothing is downloaded. Keep it in step with the root
-  # `playwright` version, like the other story jobs and visual.yml.
-  storybook:
-    needs: plan
-    if: contains(fromJSON(needs.plan.outputs.jobs), 'storybook')
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    container: mcr.microsoft.com/playwright:v1.65.1-noble
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Set up the workspace
-        uses: ./.github/actions/setup
-
-      - name: Typecheck Storybook
-        run: pnpm --filter @atom63/storybook typecheck
-
-      - name: Build Storybook
-        run: pnpm --filter @atom63/storybook build
-
-      # The story shards below cannot tell that a story in the runtime craft
-      # baseline is gone (no shard sees every story); the built index can.
-      - name: Check the runtime craft baseline lists only stories that exist
-        run: pnpm --filter @atom63/storybook check:craft-baseline
-
-      - name: Run SSR tests
-        run: pnpm --filter @atom63/storybook test:ssr
 
   # Every story in Chromium, in shards: render (and play), runtime craft, the
   # APG pattern contracts (a11y) and the contract-axis, hit-area,
@@ -537,59 +470,6 @@ jobs:
           path: apps/docs/visual/__report__
           if-no-files-found: ignore
 
-  # What the next release would publish if this pull request merged: version
-  # the pending changesets as the Version Packages pull request will, then
-  # check the set a consumer would install (registry tarballs for versions
-  # already on npm, the bumped packages packed from this branch). It catches a
-  # package built against code its published dependency lacks while the change
-  # is still a pull request. Skipped when nothing is pending for a published
-  # package.
-  release-preview:
-    needs: plan
-    if: contains(fromJSON(needs.plan.outputs.jobs), 'release-preview')
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
-
-      - name: Set up the workspace
-        uses: ./.github/actions/setup
-
-      - name: Find pending changesets for published packages
-        id: pending
-        run: |
-          if pnpm check:changesets-consumed; then
-            echo "release=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "release=true" >> "$GITHUB_OUTPUT"
-          fi
-
-      # The GitHub changelog needs a token and is thrown away here.
-      - name: Version the packages as the next release would
-        if: steps.pending.outputs.release == 'true'
-        run: |
-          node -e "const fs = require('fs'); const f = '.changeset/config.json'; const c = JSON.parse(fs.readFileSync(f, 'utf8')); c.changelog = false; fs.writeFileSync(f, JSON.stringify(c))"
-          pnpm exec changeset version
-          git diff --stat -- '**/package.json'
-
-      - name: Build packages
-        if: steps.pending.outputs.release == 'true'
-        run: |
-          pnpm --filter @atom63/ui-foundation build
-          pnpm --filter @atom63/ui-react build
-          pnpm --filter @atom63/mdx build
-          pnpm --filter @atom63/inform build
-          pnpm --filter @atom63/agent build
-          pnpm --filter @atom63/widgets build
-
-      - name: Check the next release set
-        if: steps.pending.outputs.release == 'true'
-        run: pnpm check:release-set
-
   # The one check branch protection requires. It passes when every job passed or
   # was skipped on purpose, so adding or splitting jobs never needs a settings change.
   # The light run of a draft Version Packages pull request reports under another name,
@@ -605,13 +485,11 @@ jobs:
         starter,
         units,
         styles,
-        storybook,
         stories,
         cross-browser,
         visual,
         docs,
         docs-visual,
-        release-preview,
       ]
     runs-on: ubuntu-latest
     timeout-minutes: 5
