@@ -85,6 +85,8 @@ export const SEMANTIC_COLORS = [
   { name: 'status-warning', variable: '--a63-status-warning' },
   { name: 'status-info', variable: '--a63-status-info' },
   { name: 'status-danger', variable: '--a63-status-danger' },
+  { name: 'status-neutral', variable: '--a63-status-neutral' },
+  { name: 'status-neutral-strong', variable: '--a63-status-neutral-strong' },
   { name: 'focus-ring', variable: '--a63-focus-ring' },
   { name: 'scrim', variable: '--a63-scrim' },
   { name: 'media-stage', variable: '--a63-media-stage' },

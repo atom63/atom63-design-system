@@ -44,7 +44,9 @@
         "success": "--a63-status-success",
         "success-foreground": "--a63-status-success-foreground",
         "warning": "--a63-status-warning",
-        "warning-foreground": "--a63-status-warning-foreground"
+        "warning-foreground": "--a63-status-warning-foreground",
+        "status-neutral": "--a63-status-neutral",
+        "status-neutral-strong": "--a63-status-neutral-strong"
       }
     },
     {

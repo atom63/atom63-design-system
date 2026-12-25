@@ -69,6 +69,14 @@ const statusPairs = [
   // the error icon on a panel (LoadMoreTrigger, FeedbackState).
   { fg: '--a63-status-danger', bg: '--a63-surface-panel', min: AA_UI },
   { fg: '--a63-status-danger', bg: '--a63-surface-control', min: AA_UI },
+  // The neutral marks: a dot, step or timeline marker, whose fill alone says where it stands.
+  ...(['--a63-status-neutral', '--a63-status-neutral-strong'] as const).flatMap(fg =>
+    (['--a63-surface-page', '--a63-surface-panel', '--a63-surface-muted'] as const).map(bg => ({
+      fg,
+      bg,
+      min: AA_UI,
+    }))
+  ),
 ] as const
 
 // WCAG 1.4.11: an invalid control's border is how a person finds the error, so it
@@ -239,6 +247,27 @@ describe('core semantic contrast (WCAG AA)', () => {
     }
 
     expect(failures, failures.join('\n')).toEqual([])
+  })
+})
+
+/* A done step beside the current one tells the two apart by the fill alone. */
+describe('neutral status marks', () => {
+  it('keeps the strong mark a clear step above the quiet one, and the quiet one above the to-do track', () => {
+    const low: string[] = []
+    for (const theme of themes) {
+      for (const mode of modes) {
+        applyThemeMode(theme, mode)
+        const [strong, quiet, track] = [
+          '--a63-status-neutral-strong',
+          '--a63-status-neutral',
+          '--a63-surface-muted',
+        ].map(token => parseCssColor(resolvePaintedColor(token, 'background'))) as [Rgb, Rgb, Rgb]
+        const steps = { strong: contrastRatio(strong, quiet), quiet: contrastRatio(quiet, track) }
+        if (steps.strong < 2 || steps.quiet < AA_UI)
+          low.push(`${theme}/${mode} ${steps.strong.toFixed(2)} ${steps.quiet.toFixed(2)}`)
+      }
+    }
+    expect(low).toEqual([])
   })
 })
 

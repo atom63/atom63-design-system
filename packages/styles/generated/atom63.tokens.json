@@ -68,9 +68,9 @@
   ],
   "summary": {
     "sourceFiles": 63,
-    "declarations": 4408,
-    "uniqueCssVariables": 1690,
-    "publicCssVariables": 234
+    "declarations": 4421,
+    "uniqueCssVariables": 1692,
+    "publicCssVariables": 236
   },
   "publicTier": {
     "--a63-action-danger": {
@@ -934,6 +934,16 @@
       "group": "roles",
       "role": "info-foreground",
       "description": "Text and icons on info."
+    },
+    "--a63-status-neutral": {
+      "group": "roles",
+      "role": "status-neutral",
+      "description": "Neutral status: a quiet or settled dot, step or timeline marker, such as an answered question or the current step beside a done one. A fill at 3:1 on every surface, not text."
+    },
+    "--a63-status-neutral-strong": {
+      "group": "roles",
+      "role": "status-neutral-strong",
+      "description": "Neutral status at full strength: a done step or the mark that leads, beside --a63-status-neutral. A step still to do takes --a63-surface-muted."
     },
     "--a63-status-success": {
       "group": "roles",
@@ -31729,6 +31739,182 @@
       "lifecycle": "preview",
       "tier": "internal",
       "aliases": ["--a63-if-dark", "--a63-if-light", "--color-info-400", "--color-info-700"],
+      "scope": ":where([data-a63-theme])"
+    },
+    {
+      "name": "a63-status-neutral",
+      "cssVar": "--a63-status-neutral",
+      "type": "color",
+      "value": "var( --a63-if-light, color-mix(in oklab, var(--surface-light-11) 90%, var(--surface-light-12)) ) var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-11) 70%, var(--surface-dark-10)))",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "source": "packages/design/tokens/themes/retro/theme.resolver.json#/$extensions/io.atom63.css/rescope",
+      "layer": "theme",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": [
+        "--a63-if-dark",
+        "--a63-if-light",
+        "--surface-dark-10",
+        "--surface-dark-11",
+        "--surface-light-11",
+        "--surface-light-12"
+      ],
+      "scope": "[data-a63-theme='retro'], [data-a63-theme='retro'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * ), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) [data-a63-theme='retro'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * )"
+    },
+    {
+      "name": "a63-status-neutral",
+      "cssVar": "--a63-status-neutral",
+      "type": "color",
+      "value": "color-mix(in oklab, var(--surface-light-11) 90%, var(--surface-light-12))",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "source": "packages/design/tokens/themes/retro/theme.resolver.json#/sets/02-data-a63-theme-retro-is-root-light-data-a63-mode-",
+      "layer": "theme",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--surface-light-11", "--surface-light-12"],
+      "scope": "[data-a63-theme='retro']:is(:root, .light, [data-a63-mode='light']), [data-a63-theme='retro'] :is(.light, [data-a63-mode='light']):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * ), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) [data-a63-theme='retro'] :is(.light, [data-a63-mode='light']):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * )"
+    },
+    {
+      "name": "a63-status-neutral",
+      "cssVar": "--a63-status-neutral",
+      "type": "color",
+      "value": "color-mix(in oklab, var(--surface-dark-11) 70%, var(--surface-dark-10))",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "source": "packages/design/tokens/themes/retro/theme.resolver.json#/sets/03-data-a63-theme-retro-is-dark-data-a63-mode-dark",
+      "layer": "theme",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--surface-dark-10", "--surface-dark-11"],
+      "scope": "[data-a63-theme='retro']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='retro'] :is(.dark, [data-a63-mode='dark']):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * ), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) [data-a63-theme='retro'] :is(.dark, [data-a63-mode='dark']):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * )"
+    },
+    {
+      "name": "a63-status-neutral",
+      "cssVar": "--a63-status-neutral",
+      "type": "color",
+      "value": "var(--a63-text-tertiary)",
+      "sourceFile": "packages/styles/src/tokens/semantics.css",
+      "source": "packages/design/tokens/semantics.resolver.json#/modifiers/mode/contexts/dark",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--a63-text-tertiary"],
+      "scope": ":is(.dark, [data-a63-mode='dark'])"
+    },
+    {
+      "name": "a63-status-neutral",
+      "cssVar": "--a63-status-neutral",
+      "type": "color",
+      "value": "var(--a63-text-tertiary)",
+      "sourceFile": "packages/styles/src/tokens/semantics.css",
+      "source": "packages/design/tokens/semantics.resolver.json#/modifiers/mode/contexts/light",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--a63-text-tertiary"],
+      "scope": ":root, .light, [data-a63-mode='light']"
+    },
+    {
+      "name": "a63-status-neutral",
+      "cssVar": "--a63-status-neutral",
+      "type": "color",
+      "value": "var(--a63-text-tertiary)",
+      "sourceFile": "packages/styles/src/tokens/semantics.css",
+      "source": "packages/design/tokens/semantics.resolver.json#/$extensions/io.atom63.css/rescope",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--a63-text-tertiary"],
+      "scope": "[data-a63-brand], [data-a63-surface], [data-a63-panel]"
+    },
+    {
+      "name": "a63-status-neutral",
+      "cssVar": "--a63-status-neutral",
+      "type": "color",
+      "value": "var(--a63-text-tertiary)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "source": "packages/design/tokens/theme-scope.resolver.json#/sets/color-scope",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--a63-text-tertiary"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode])"
+    },
+    {
+      "name": "a63-status-neutral",
+      "cssVar": "--a63-status-neutral",
+      "type": "color",
+      "value": "var(--a63-text-tertiary)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "source": "packages/design/tokens/theme-scope.resolver.json#/sets/theme-scope",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--a63-text-tertiary"],
+      "scope": ":where([data-a63-theme])"
+    },
+    {
+      "name": "a63-status-neutral-strong",
+      "cssVar": "--a63-status-neutral-strong",
+      "type": "color",
+      "value": "var(--a63-text-primary)",
+      "sourceFile": "packages/styles/src/tokens/semantics.css",
+      "source": "packages/design/tokens/semantics.resolver.json#/modifiers/mode/contexts/dark",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--a63-text-primary"],
+      "scope": ":is(.dark, [data-a63-mode='dark'])"
+    },
+    {
+      "name": "a63-status-neutral-strong",
+      "cssVar": "--a63-status-neutral-strong",
+      "type": "color",
+      "value": "var(--a63-text-primary)",
+      "sourceFile": "packages/styles/src/tokens/semantics.css",
+      "source": "packages/design/tokens/semantics.resolver.json#/modifiers/mode/contexts/light",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--a63-text-primary"],
+      "scope": ":root, .light, [data-a63-mode='light']"
+    },
+    {
+      "name": "a63-status-neutral-strong",
+      "cssVar": "--a63-status-neutral-strong",
+      "type": "color",
+      "value": "var(--a63-text-primary)",
+      "sourceFile": "packages/styles/src/tokens/semantics.css",
+      "source": "packages/design/tokens/semantics.resolver.json#/$extensions/io.atom63.css/rescope",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--a63-text-primary"],
+      "scope": "[data-a63-brand], [data-a63-surface], [data-a63-panel]"
+    },
+    {
+      "name": "a63-status-neutral-strong",
+      "cssVar": "--a63-status-neutral-strong",
+      "type": "color",
+      "value": "var(--a63-text-primary)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "source": "packages/design/tokens/theme-scope.resolver.json#/sets/color-scope",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--a63-text-primary"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode])"
+    },
+    {
+      "name": "a63-status-neutral-strong",
+      "cssVar": "--a63-status-neutral-strong",
+      "type": "color",
+      "value": "var(--a63-text-primary)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "source": "packages/design/tokens/theme-scope.resolver.json#/sets/theme-scope",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--a63-text-primary"],
       "scope": ":where([data-a63-theme])"
     },
     {

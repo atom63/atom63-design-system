@@ -119,6 +119,14 @@
           "role": "warning-foreground",
           "description": "Text and icons on warning."
         },
+        "--a63-status-neutral": {
+          "role": "status-neutral",
+          "description": "Neutral status: a quiet or settled dot, step or timeline marker, such as an answered question or the current step beside a done one. A fill at 3:1 on every surface, not text."
+        },
+        "--a63-status-neutral-strong": {
+          "role": "status-neutral-strong",
+          "description": "Neutral status at full strength: a done step or the mark that leads, beside --a63-status-neutral. A step still to do takes --a63-surface-muted."
+        },
         "--a63-chart-1": {
           "role": "chart-1",
           "description": "Chart series 1. Follows primary by default."
