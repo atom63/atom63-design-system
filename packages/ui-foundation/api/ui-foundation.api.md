@@ -8737,7 +8737,7 @@ export const themeRegistry: readonly [{
     }, {
         readonly lever: "paint";
         readonly note: "Its own page and panel greys per mode, grey-white gel bars with the front tab in the brand’s gel, flat badges, solid brand menu rows and yellow tooltips.";
-        readonly tokens: 87;
+        readonly tokens: 88;
     }, {
         readonly lever: "edge";
         readonly note: "Surfaces drop their border and keep the gel shadow alone.";

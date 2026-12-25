@@ -1,5 +1,8 @@
 import {
   FeedbackState,
+  Item,
+  ItemActions,
+  ItemContent,
   ItemGroup,
   Skeleton,
   Table,
@@ -229,54 +232,38 @@ export function DataTableSection<Row>({
               </TableBody>
             </Table>
           </div>
-          {renderPhoneRow ? (
-            <ItemGroup aria-label={label} className="sm:hidden" variant="inset">
-              {rows.map(row => (
-                <Fragment key={getRowKey(row)}>{renderPhoneRow(row)}</Fragment>
-              ))}
-            </ItemGroup>
-          ) : (
-            <ul
-              aria-label={label}
-              className="divide-border border-border flex flex-col divide-y overflow-hidden rounded-lg border sm:hidden"
-            >
-              {rows.map(row => (
-                <li
-                  className="p-inset flex items-start gap-3 data-[selected]:bg-[var(--a63-selected-background)] data-[selected]:text-[var(--a63-selected-foreground)]"
-                  aria-current={getRowKey(row) === selectedRowKey ? 'true' : undefined}
-                  data-selected={getRowKey(row) === selectedRowKey ? '' : undefined}
-                  key={getRowKey(row)}
+          <ItemGroup aria-label={label} className="sm:hidden" variant="inset">
+            {rows.map(row => {
+              const key = getRowKey(row)
+              if (renderPhoneRow) return <Fragment key={key}>{renderPhoneRow(row)}</Fragment>
+              const selected = key === selectedRowKey
+              return (
+                <Item
+                  aria-current={selected ? 'true' : undefined}
+                  className="p-inset items-start"
+                  data-selected={selected ? '' : undefined}
+                  key={key}
                 >
-                  <>
-                    <div className="gap-item flex min-w-0 flex-1 flex-col">
-                      {titleColumn ? (
-                        <div className="text-foreground font-medium [overflow-wrap:anywhere]">
-                          {titleColumn.cell(row)}
+                  <ItemContent className="gap-item">
+                    {titleColumn ? (
+                      <div className="text-foreground font-medium">{titleColumn.cell(row)}</div>
+                    ) : null}
+                    <dl className="gap-x-group gap-y-tight grid grid-cols-[auto_minmax(0,1fr)] text-sm">
+                      {detailColumns.map(column => (
+                        <div className="contents" key={column.key}>
+                          <dt className="text-muted-foreground">{column.header}</dt>
+                          <dd className={column.align === 'end' ? 'tabular-nums' : undefined}>
+                            {column.cell(row)}
+                          </dd>
                         </div>
-                      ) : null}
-                      <dl className="gap-x-group gap-y-tight grid grid-cols-[auto_minmax(0,1fr)] text-sm">
-                        {detailColumns.map(column => (
-                          <div className="contents" key={column.key}>
-                            <dt className="text-muted-foreground">{column.header}</dt>
-                            <dd
-                              className={
-                                column.align === 'end'
-                                  ? '[overflow-wrap:anywhere] tabular-nums'
-                                  : '[overflow-wrap:anywhere]'
-                              }
-                            >
-                              {column.cell(row)}
-                            </dd>
-                          </div>
-                        ))}
-                      </dl>
-                    </div>
-                    {rowActions ? rowActions(row) : null}
-                  </>
-                </li>
-              ))}
-            </ul>
-          )}
+                      ))}
+                    </dl>
+                  </ItemContent>
+                  {rowActions ? <ItemActions>{rowActions(row)}</ItemActions> : null}
+                </Item>
+              )
+            })}
+          </ItemGroup>
           {pagination}
         </>
       )}

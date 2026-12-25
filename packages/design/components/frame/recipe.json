@@ -86,13 +86,16 @@
       }
     },
     {
-      "description": "A muted tray.",
+      "description": "A muted tray. A theme whose panes draw their edge with a shadow sets the pane's fill here (--a63-frame-muted-tray-background), so the tray draws one edge.",
       "when": {
         "tray": "muted"
       },
       "properties": {
         "background-color": {
-          "var": "--a63-surface-muted"
+          "var": "--a63-frame-muted-tray-background",
+          "fallback": {
+            "var": "--a63-surface-muted"
+          }
         }
       }
     },
@@ -273,8 +276,9 @@
       }
     },
     {
-      "description": "Border subtle: a faint hairline, the subtle border mixed toward transparent, on the tray.",
+      "description": "Border subtle: a faint hairline, the subtle border mixed toward transparent, on a card tray; a muted tray already has its edge and takes no ring.",
       "when": {
+        "tray": "card",
         "state": "border-subtle"
       },
       "properties": {
@@ -301,8 +305,50 @@
       }
     },
     {
-      "description": "Border strong: the subtle border at full strength, on the tray.",
+      "description": "Border subtle: a faint hairline, the subtle border mixed toward transparent, on a page tray.",
       "when": {
+        "tray": "background",
+        "state": "border-subtle"
+      },
+      "properties": {
+        "border-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-border-subtle"
+                },
+                "weight": {
+                  "var": "--a63-mix-edge-faint"
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "Border strong: the subtle border at full strength, on a card tray; a muted tray already has its edge and takes no ring.",
+      "when": {
+        "tray": "card",
+        "state": "border-strong"
+      },
+      "properties": {
+        "border-color": {
+          "var": "--a63-border-subtle"
+        }
+      }
+    },
+    {
+      "description": "Border strong: the subtle border at full strength, on a page tray.",
+      "when": {
+        "tray": "background",
         "state": "border-strong"
       },
       "properties": {

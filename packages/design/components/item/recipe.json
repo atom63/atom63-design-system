@@ -949,7 +949,7 @@
       }
     },
     {
-      "description": "An inset group: one large-cornered card (or the corner a product sets) on the panel fill. In light mode the panel sits within a hair of the page, so an inset hairline in the subtle border colour draws its edge; dark mode has the contrast in the fill and keeps no edge. The mode switch comes from the if-light and if-dark tokens, not a selector.",
+      "description": "An inset group: one large-cornered card (or the corner a product sets) on the panel fill.",
       "part": "group",
       "when": {
         "groupVariant": "inset"
@@ -963,7 +963,29 @@
         },
         "background-color": {
           "var": "--a63-surface-panel"
-        },
+        }
+      }
+    },
+    {
+      "description": "A muted inset group: the grey card for a white page.",
+      "part": "group",
+      "when": {
+        "groupVariant": "inset",
+        "groupSurface": "muted"
+      },
+      "properties": {
+        "background-color": {
+          "var": "--a63-surface-muted"
+        }
+      }
+    },
+    {
+      "description": "An inset group's edge, drawn over its rows so a selected or hovered row does not paint it out. In light mode the panel sits within a hair of the page, so an inset hairline in the subtle border colour draws the edge; dark mode has the contrast in the fill and keeps none. The mode switch comes from the if-light and if-dark tokens, not a selector.",
+      "part": "group-edge",
+      "when": {
+        "groupVariant": "inset"
+      },
+      "properties": {
         "box-shadow": {
           "seq": [
             {
@@ -996,16 +1018,13 @@
       }
     },
     {
-      "description": "A muted inset group: the grey card for a white page, with no edge.",
-      "part": "group",
+      "description": "A muted inset group has no edge: its fill is one.",
+      "part": "group-edge",
       "when": {
         "groupVariant": "inset",
         "groupSurface": "muted"
       },
       "properties": {
-        "background-color": {
-          "var": "--a63-surface-muted"
-        },
         "box-shadow": {
           "keyword": "none"
         }

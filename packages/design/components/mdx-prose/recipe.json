@@ -782,7 +782,7 @@
       }
     },
     {
-      "description": "A keyboard key: a small mono key cap, medium weight, space-6 tall, bordered on a muted fill, in secondary text.",
+      "description": "A keyboard key: a small mono key cap, medium weight, space-6 tall, its muted fill the one edge, in secondary text.",
       "part": "keyboard",
       "when": {},
       "properties": {
@@ -815,15 +815,6 @@
         },
         "border-radius": {
           "var": "--radius-lg"
-        },
-        "border-width": {
-          "dim": [1, "px"]
-        },
-        "border-style": {
-          "keyword": "solid"
-        },
-        "border-color": {
-          "var": "--a63-border-subtle"
         },
         "background-color": {
           "var": "--a63-surface-muted"
@@ -1057,7 +1048,7 @@
       }
     },
     {
-      "description": "An output: a small mono chip, bordered on a muted fill.",
+      "description": "An output: a small mono chip, its muted fill the one edge.",
       "part": "output",
       "when": {},
       "properties": {
@@ -1078,15 +1069,6 @@
         },
         "border-radius": {
           "var": "--radius-lg"
-        },
-        "border-width": {
-          "dim": [1, "px"]
-        },
-        "border-style": {
-          "keyword": "solid"
-        },
-        "border-color": {
-          "var": "--a63-border-subtle"
         },
         "background-color": {
           "var": "--a63-surface-muted"

@@ -430,6 +430,6 @@
     "default/md/neutral/default/square/-/default/muted/rest": {}
   },
   "unevaluable": {
-    "group property:box-shadow": "a seq"
+    "group-edge property:box-shadow": "a seq"
   }
 }

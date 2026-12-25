@@ -366,7 +366,7 @@
   }
 }
 
-/* A keyboard key: a small mono key cap, medium weight, space-6 tall, bordered on a muted fill, in secondary text. */
+/* A keyboard key: a small mono key cap, medium weight, space-6 tall, its muted fill the one edge, in secondary text. */
 .mdx-kbd {
   block-size: var(--a63-space-6);
   user-select: none;
@@ -378,9 +378,6 @@
   line-height: var(--typography-xs-line-height);
   font-weight: var(--font-weight-medium);
   border-radius: var(--radius-lg);
-  border-width: 1px;
-  border-style: solid;
-  border-color: var(--a63-border-subtle);
   background-color: var(--a63-surface-muted);
   color: var(--a63-text-secondary);
 }
@@ -480,7 +477,7 @@
   background-color: var(--a63-surface-muted);
 }
 
-/* An output: a small mono chip, bordered on a muted fill. */
+/* An output: a small mono chip, its muted fill the one edge. */
 .mdx-output {
   padding-inline: var(--a63-space-2);
   padding-block: var(--a63-space-1);
@@ -488,9 +485,6 @@
   font-size: var(--typography-xs-font-size);
   line-height: var(--typography-xs-line-height);
   border-radius: var(--radius-lg);
-  border-width: 1px;
-  border-style: solid;
-  border-color: var(--a63-border-subtle);
   background-color: var(--a63-surface-muted);
 }
 

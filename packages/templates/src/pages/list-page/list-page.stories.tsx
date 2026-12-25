@@ -137,7 +137,9 @@ const checkNoOverflow = (canvasElement: HTMLElement) => {
   if (document.documentElement.scrollWidth > window.innerWidth + 1) {
     throw new Error('The page overflows horizontally')
   }
-  for (const element of canvasElement.querySelectorAll<HTMLElement>('ul > li, li span')) {
+  for (const element of canvasElement.querySelectorAll<HTMLElement>(
+    '[role="listitem"], [role="listitem"] span, li span'
+  )) {
     if (element.checkVisibility() && element.scrollWidth > element.clientWidth + 1) {
       throw new Error(`"${element.textContent}" overflows its row`)
     }

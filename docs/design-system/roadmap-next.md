@@ -42,11 +42,9 @@ Figma or iOS, the bullets here win.
   `one-boundary` and `nested-outline` over surfaces (#786 Frame as a well, #789 floating surfaces, #792 one
   signature edge per theme); 6c runtime `accent-cues`, two per template view, all 26 templates within budget
   (#797); 6d `atom63 check` reports every policy and says which ones only a render can hold (#798). The Figma half
-  landed as #742. **Open:** the runtime baseline (`audits/runtime-craft-baseline.json`) still holds 151
-  `one-boundary` and 19 `nested-outline` findings (Card and stat-row Themes matrices, Frame trays, the Menu
-  preview, MDX kbd/output, token swatches, Autocomplete, the templates sheet popup), to be fixed in the system,
-  not baselined; atom63-rust must re-sync the alert/card/command cells that #792 changed (Rune conformance is
-  stale for them).
+  landed as #742. The runtime baseline (`audits/runtime-craft-baseline.json`)
+  reached zero on 2026-12-25 (`docs/runs/2026-12-25-runtime-craft-zero.md`), from 151 `one-boundary` and 19
+  `nested-outline` findings. Open: atom63-rust re-syncs the cells that change made stale.
 - **Holistic review (2026-12-14):** findings and the order of the next work are in [`plan-2026-12-review.md`](./plan-2026-12-review.md); YZ's answers are in `DECISIONS.md`.
 - **Open:** lead-harness run outcomes and open questions are in "Outcomes and open questions" at the end.
 

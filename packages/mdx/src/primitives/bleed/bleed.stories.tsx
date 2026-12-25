@@ -12,7 +12,7 @@ const meta = {
   },
   args: {
     children: (
-      <div className="border-border bg-muted text-secondary-foreground rounded-lg border p-6 text-center text-sm">
+      <div className="bg-muted text-secondary-foreground rounded-lg p-6 text-center text-sm">
         This block breaks out of the narrow column to full viewport width.
       </div>
     ),

@@ -25,4 +25,17 @@ describe.each(themes)('in %s', theme => {
     expect(style.backdropFilter).toBe('none')
     expect(style.boxShadow).toBe('none')
   })
+
+  it.each(['subtle', 'strong'] as const)('a %s border never rings a muted tray', border => {
+    const { getByTestId } = render(
+      <UIProvider theme={theme}>
+        <Frame data-testid="off" />
+        <Frame border={border} data-testid="muted" />
+        <Frame border={border} data-testid="card" tray="card" />
+      </UIProvider>
+    )
+    const ring = (id: string) => getComputedStyle(getByTestId(id)).borderTopColor
+    expect(ring('muted')).toBe(ring('off'))
+    expect(ring('card')).not.toBe(ring('off'))
+  })
 })

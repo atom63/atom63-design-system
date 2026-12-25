@@ -9,8 +9,9 @@ import type { VisualArchetypeId } from '../../visual-archetypes'
 // the variant unions live in the foundation and the recipe keys off data-* attributes (badge/button
 // pattern). Chrome is tray (outer) + panel (inner). `variant` is a named tray+panel PRESET; `tray` /
 // `panel` override the preset surface; The tray is a well: it draws the one edge, and its panels
-// separate from it by fill, so `border` rings the tray only (default `off`) and a panel takes a ring
-// only from its own `border`.
+// separate from it by fill, so `border` rings the tray only (default `off`), and only a `card` or
+// `background` tray: a `muted` tray's fill is already its edge. A panel takes a ring only from its
+// own `border`.
 
 // Named tray+panel pairs (prod FRAME_PRESETS).
 export const frameVariants = ['muted-background', 'muted-card'] as const

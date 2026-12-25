@@ -116,7 +116,7 @@ export const themeRegistry = [
       {
         lever: 'paint',
         note: 'Its own page and panel greys per mode, grey-white gel bars with the front tab in the brand’s gel, flat badges, solid brand menu rows and yellow tooltips.',
-        tokens: 87,
+        tokens: 88,
       },
       {
         lever: 'edge',

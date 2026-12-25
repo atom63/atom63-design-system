@@ -9,29 +9,62 @@
     "root": "",
     "glyph": " svg",
     "media": " .a63-ItemMedia",
-    "media-glyph": { "in": "media", "selector": " svg:not([class*='size-'])" },
+    "media-glyph": {
+      "in": "media",
+      "selector": " svg:not([class*='size-'])"
+    },
     "content": " .a63-ItemContent",
     "title": " .a63-ItemTitle",
     "meta": " .a63-ItemMeta",
     "description": " .a63-ItemDescription",
-    "description-link": { "in": "description", "selector": " a" },
+    "description-link": {
+      "in": "description",
+      "selector": " a"
+    },
     "actions": " .a63-ItemActions",
     "header": " .a63-ItemHeader",
     "footer": " .a63-ItemFooter",
-    "group": { "at": ".a63-ItemGroup" },
-    "group-label": { "at": ".a63-ItemGroupLabel" },
-    "group-description": { "at": ".a63-ItemGroupDescription" },
-    "separator": { "at": ".a63-ItemSeparator" }
+    "group": {
+      "at": ".a63-ItemGroup"
+    },
+    "group-edge": {
+      "in": "group",
+      "selector": "::after"
+    },
+    "group-label": {
+      "at": ".a63-ItemGroupLabel"
+    },
+    "group-description": {
+      "at": ".a63-ItemGroupDescription"
+    },
+    "separator": {
+      "at": ".a63-ItemSeparator"
+    }
   },
   "axes": {
     "variant": "data-variant",
     "size": "data-size",
     "tone": "data-tone",
-    "mediaVariant": { "part": "media", "attribute": "data-variant" },
-    "mediaAspect": { "part": "media", "attribute": "data-aspect" },
-    "mediaHue": { "part": "media", "attribute": "data-hue" },
-    "groupVariant": { "part": "group", "attribute": "data-variant" },
-    "groupSurface": { "part": "group", "attribute": "data-surface" }
+    "mediaVariant": {
+      "part": "media",
+      "attribute": "data-variant"
+    },
+    "mediaAspect": {
+      "part": "media",
+      "attribute": "data-aspect"
+    },
+    "mediaHue": {
+      "part": "media",
+      "attribute": "data-hue"
+    },
+    "groupVariant": {
+      "part": "group",
+      "attribute": "data-variant"
+    },
+    "groupSurface": {
+      "part": "group",
+      "attribute": "data-surface"
+    }
   },
   "states": {
     "hover": [
@@ -42,7 +75,10 @@
           ":has(:where(.a63-ItemTitle:is(a, button))):hover"
         ]
       },
-      { "part": "description-link", "selectors": [":hover"] }
+      {
+        "part": "description-link",
+        "selectors": [":hover"]
+      }
     ],
     "focus-visible": [":focus-visible", ":has(:where(.a63-ItemTitle:is(a, button)):focus-visible)"],
     "selected": ["[data-selected]:where(:not([data-selected='false']))"],

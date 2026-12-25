@@ -68,11 +68,9 @@ export const Filled: Story = {
 export const Plain: Story = {
   render: () => (
     <div
+      className="material-overlay"
       style={{
-        background: 'var(--a63-surface-overlay)',
-        border: '1px solid var(--a63-border-subtle)',
         borderRadius: 'var(--a63-overlay-radius, var(--radius-lg))',
-        boxShadow: 'var(--a63-overlay-shadow)',
         maxWidth: 280,
         overflow: 'hidden',
       }}

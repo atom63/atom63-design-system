@@ -28,8 +28,17 @@
 /* Inset group: one rounded card, rows joined by hairlines that stop short of the
    inline edges, as in a grouped settings list. */
 .a63-ItemGroup[data-variant='inset'] {
+  position: relative;
   gap: 0;
   overflow: hidden;
+}
+
+.a63-ItemGroup[data-variant='inset']::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
 }
 
 /* surface="muted": a row's hover (half the muted fill) would vanish on the grey
@@ -98,6 +107,54 @@
   inset-inline: var(--a63-space-4) 0;
   height: var(--a63-control-border-width);
   background-color: var(--a63-border-subtle);
+}
+
+/* A selected row's fill is its edge, so the hairlines above and below it step aside.
+   Forced colours drop the fill, so there they stay. */
+@media (forced-colors: none) {
+  .a63-ItemGroup[data-variant='inset']
+    > .a63-Item:is(
+      [aria-current]:not([aria-current='false']),
+      [data-selected]:not([data-selected='false'])
+    )::before,
+  .a63-ItemGroup[data-variant='inset']
+    > .a63-ItemGroup-entry
+    > .a63-Item:is(
+      [aria-current]:not([aria-current='false']),
+      [data-selected]:not([data-selected='false'])
+    )::before,
+  .a63-ItemGroup[data-variant='inset']
+    > .a63-Item:is(
+      [aria-current]:not([aria-current='false']),
+      [data-selected]:not([data-selected='false'])
+    )
+    + .a63-Item::before,
+  .a63-ItemGroup[data-variant='inset']
+    > .a63-Item:is(
+      [aria-current]:not([aria-current='false']),
+      [data-selected]:not([data-selected='false'])
+    )
+    + .a63-ItemGroup-entry
+    > .a63-Item::before,
+  .a63-ItemGroup[data-variant='inset']
+    > .a63-ItemGroup-entry:has(
+      > .a63-Item:is(
+          [aria-current]:not([aria-current='false']),
+          [data-selected]:not([data-selected='false'])
+        )
+    )
+    + .a63-Item::before,
+  .a63-ItemGroup[data-variant='inset']
+    > .a63-ItemGroup-entry:has(
+      > .a63-Item:is(
+          [aria-current]:not([aria-current='false']),
+          [data-selected]:not([data-selected='false'])
+        )
+    )
+    + .a63-ItemGroup-entry
+    > .a63-Item::before {
+    display: none;
+  }
 }
 
 /* The list item around a rendered link or button row adds no box of its own. */

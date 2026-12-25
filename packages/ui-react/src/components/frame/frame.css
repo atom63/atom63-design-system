@@ -45,9 +45,9 @@
   box-shadow: var(--a63-surface-inner-shadow, none), var(--a63-surface-shadow);
 }
 
-/* A muted tray. */
+/* A muted tray. A theme whose panes draw their edge with a shadow sets the pane's fill here (--a63-frame-muted-tray-background), so the tray draws one edge. */
 .a63-Frame[data-frame-tray='muted'] {
-  background-color: var(--a63-surface-muted);
+  background-color: var(--a63-frame-muted-tray-background, var(--a63-surface-muted));
 }
 
 /* A card tray. */
@@ -103,8 +103,8 @@
   border-color: transparent;
 }
 
-/* Border subtle: a faint hairline, the subtle border mixed toward transparent, on the tray. */
-.a63-Frame[data-frame-border='subtle'] {
+/* Border subtle: a faint hairline, the subtle border mixed toward transparent, on a card tray; a muted tray already has its edge and takes no ring. */
+.a63-Frame[data-frame-tray='card'][data-frame-border='subtle'] {
   border-color: color-mix(
     in oklab,
     var(--a63-border-subtle) var(--a63-mix-edge-faint),
@@ -112,8 +112,22 @@
   );
 }
 
-/* Border strong: the subtle border at full strength, on the tray. */
-.a63-Frame[data-frame-border='strong'] {
+/* Border subtle: a faint hairline, the subtle border mixed toward transparent, on a page tray. */
+.a63-Frame[data-frame-tray='background'][data-frame-border='subtle'] {
+  border-color: color-mix(
+    in oklab,
+    var(--a63-border-subtle) var(--a63-mix-edge-faint),
+    transparent
+  );
+}
+
+/* Border strong: the subtle border at full strength, on a card tray; a muted tray already has its edge and takes no ring. */
+.a63-Frame[data-frame-tray='card'][data-frame-border='strong'] {
+  border-color: var(--a63-border-subtle);
+}
+
+/* Border strong: the subtle border at full strength, on a page tray. */
+.a63-Frame[data-frame-tray='background'][data-frame-border='strong'] {
   border-color: var(--a63-border-subtle);
 }
 
