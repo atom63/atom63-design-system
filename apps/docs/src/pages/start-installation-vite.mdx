@@ -136,6 +136,26 @@ export function App() {
 }
 ```
 
+### 6. Ship only the CSS you use
+
+The stylesheet holds every component in all four themes. `atom63Styles` cuts the build down to the components your JavaScript names and the themes you list:
+
+```ts
+// vite.config.ts
+import atom63Styles from '@atom63/styles/vite'
+import react from '@vitejs/plugin-react'
+import { defineConfig } from 'vite'
+
+export default defineConfig({
+  plugins: [react(), atom63Styles({ themes: ['modern'] })],
+})
+```
+
+In the starter's app it takes the CSS from 1,271 KB to 508 KB (120 to 59 KB gzipped), and every page renders the same. It needs Vite 7 or later. The starter sets it up for you.
+
+- **`themes`** lists every theme the app can show, nested ones included. Leave it out if people can pick any theme. The dev server always has all four, so a theme you forget shows in dev and not in the build. The build stops if `index.html` starts in a theme that is not on the list.
+- **`keep`** names components no client JavaScript mentions, such as one only the server renders: `keep: ['Card', 'Badge']`.
+
 ## Next steps
 
 - [Dark mode](/docs/dark-mode): the mode script, nested dark regions and the Tailwind `dark:` variant.

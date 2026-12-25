@@ -1,0 +1,218 @@
+import assert from 'node:assert/strict'
+import { mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises'
+import path from 'node:path'
+import { after, before, describe, it } from 'node:test'
+import { fileURLToPath } from 'node:url'
+
+import postcss from 'postcss'
+import { build } from 'vite'
+
+import atom63Styles from '../../vite/index.js'
+import { blocksIn, pruneCss } from '../../vite/prune.js'
+
+const packages = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..')
+
+const prune = (selector, { blocks = ['a63-Card'], themes } = {}) =>
+  pruneCss(`${selector}{color:red}`, { blocks: new Set(blocks), themes }).replace('{color:red}', '')
+
+describe('pruneCss', () => {
+  const modern = { themes: ['modern'] }
+  const cases = [
+    // [what, selector, what is left, options]
+    ['a used block, with its parts', '.a63-Card,.a63-Card-header', '.a63-Card,.a63-Card-header'],
+    ['an unused block', '.a63-Badge', ''],
+    ['a block whose name starts with a used one', '.a63-CardStack', ''],
+    ['only the dead part of a list', '.a63-Card,.a63-Badge', '.a63-Card'],
+    ['a used block inside an unused one', '.a63-Badge .a63-Card', ''],
+    ['a class that is no component', '.a63-root .mdx-page', '.a63-root .mdx-page'],
+    ['an :is with one live branch', ':is(.a63-Card,.a63-Badge) p', ':is(.a63-Card,.a63-Badge) p'],
+    ['an :is with none', ':where(.a63-Badge,.a63-Tabs) p', ''],
+    ['a :has that cannot hold', '.a63-Card:has(>.a63-Badge)', ''],
+    ['a :not of an unused block', '.a63-Card:not(.a63-Badge)', '.a63-Card:not(.a63-Badge)'],
+    ['every theme when none is listed', '[data-a63-theme=aqua]', '[data-a63-theme=aqua]'],
+    ['a listed theme', '[data-a63-theme="modern"].dark', '[data-a63-theme="modern"].dark', modern],
+    ['another theme', '[data-a63-theme=aqua] .a63-Card', '', modern],
+    [
+      'another theme in every branch',
+      '.dark:is([data-a63-theme=aqua],[data-a63-theme=aqua] *)',
+      '',
+      modern,
+    ],
+    [
+      'a rule for the themes that are not listed',
+      '[data-a63-theme]:not([data-a63-theme=modern])',
+      '',
+      modern,
+    ],
+    [
+      'a root with no theme',
+      ':root:not([data-a63-theme=aqua])',
+      ':root:not([data-a63-theme=aqua])',
+      modern,
+    ],
+    [
+      'one theme nested in another',
+      '[data-a63-theme=aqua] [data-a63-theme=retro]',
+      '[data-a63-theme=aqua] [data-a63-theme=retro]',
+      { themes: ['aqua', 'retro'] },
+    ],
+    [
+      'two themes on one element',
+      '[data-a63-theme=aqua][data-a63-theme=retro]',
+      '',
+      { themes: ['aqua', 'retro'] },
+    ],
+  ]
+  for (const [what, selector, expected, options] of cases) {
+    it(`${expected ? 'keeps' : 'removes'} ${what}`, () => {
+      assert.equal(prune(selector, options), expected)
+    })
+  }
+
+  it('drops emptied at-rules, but keeps the layer that sets the order', () => {
+    const css = '@layer a{@media print{.a63-Badge{color:red}}}@keyframes x{from{color:red}}'
+    assert.equal(pruneCss(css, { blocks: new Set() }), '@layer a{}@keyframes x{from{color:red}}')
+  })
+
+  it('leaves the published themes as they are for an app that uses all of them', async () => {
+    const css = await readFile(path.join(packages, 'styles/src/themes/aqua.css'), 'utf8')
+    const all = { blocks: new Set(blocksIn(css)) }
+    assert.equal(pruneCss(css, all), css)
+    assert.equal(pruneCss(css, { ...all, themes: ['modern', 'aqua', 'retro', 'terminal'] }), css)
+    assert.doesNotMatch(
+      pruneCss(css, { ...all, themes: ['modern'] }),
+      /[^:]\[data-a63-theme='aqua'\]/
+    )
+  })
+})
+
+it('every component class in a stylesheet is named whole in the source, where the plugin looks', async () => {
+  const styled = new Map()
+  const named = new Set()
+  for (const name of ['ui-react', 'inform', 'widgets', 'mdx']) {
+    const source = path.join(packages, name, 'src')
+    for (const file of await readdir(source, { recursive: true })) {
+      const isCss = file.endsWith('.css')
+      if (!isCss && (!/\.tsx?$/.test(file) || /\.(test|stories)\./.test(file))) continue
+      const text = await readFile(path.join(source, file), 'utf8')
+      if (!isCss) for (const block of blocksIn(text)) named.add(block)
+      else
+        postcss.parse(text).walkRules(rule => {
+          for (const block of blocksIn(rule.selector)) styled.set(block, `${name}/src/${file}`)
+        })
+    }
+  }
+  assert.ok(styled.size > 150)
+  const missing = [...styled].filter(([block]) => !named.has(block))
+  assert.deepEqual(missing, [], 'write the block name out: a63-Card-${part}, not a63-${name}')
+})
+
+describe('atom63Styles in a Vite build', () => {
+  // One folder for every build, as in an app: the bundler hashes module paths too, so builds from
+  // different folders never share a file name.
+  let root
+  before(async () => {
+    root = await mkdtemp(path.join(import.meta.dirname, '.vite-plugin-test-'))
+  })
+  after(() => rm(root, { recursive: true, force: true }))
+
+  const css = `
+    .a63-Card{color:red}.a63-Badge{color:blue}.a63-Tabs{color:green}.a63-Menu{color:pink}
+    [data-a63-theme=aqua]{--x:1}[data-a63-theme=modern]{--x:2}`
+
+  /** Build an app with a lazy chunk that has its own stylesheet, and read back every file. */
+  async function buildApp({
+    options,
+    entry = '',
+    lazy = '',
+    theme = 'modern',
+    plugin = true,
+    output,
+  } = {}) {
+    await writeFile(
+      path.join(root, 'index.html'),
+      `<html data-a63-theme="${theme}"><div class="a63-Tabs"></div><script type="module" src="./main.js"></script></html>`
+    )
+    await writeFile(path.join(root, 'main.css'), css)
+    await writeFile(path.join(root, 'lazy.css'), `.lazy{color:red}${css}`)
+    await writeFile(
+      path.join(root, 'main.js'),
+      `import './main.css'; document.body.className = 'a63-Card-header ${entry}'; import('./lazy.js')`
+    )
+    await writeFile(
+      path.join(root, 'lazy.js'),
+      `import './lazy.css'; document.body.title = 'lazy ${lazy}'`
+    )
+    const result = await build({
+      root,
+      configFile: false,
+      logLevel: 'silent',
+      plugins: plugin ? [atom63Styles(options)] : [],
+      build: { write: false, manifest: true, rollupOptions: { output } },
+    })
+    const files = new Map(
+      result.output.map(file => [file.fileName, String(file.code ?? file.source)])
+    )
+    const find = pattern => [...files].find(([name]) => pattern.test(name))
+    return { files, find }
+  }
+
+  it('keeps what a chunk, the HTML or `keep` names, and drops the rest', async () => {
+    const { find } = await buildApp({ options: { themes: ['modern'], keep: ['Menu'] } })
+    for (const file of [/index-.*\.css$/, /lazy-.*\.css$/]) {
+      const [, text] = find(file)
+      assert.match(text, /a63-Card/)
+      assert.match(text, /a63-Tabs/)
+      assert.match(text, /a63-Menu/)
+      assert.match(text, /modern/)
+      assert.doesNotMatch(text, /a63-Badge|aqua/)
+    }
+  })
+
+  it('names every stylesheet it renames in the HTML, the chunks and the manifest', async () => {
+    const { files } = await buildApp()
+    const sheets = [...files.keys()].filter(name => name.endsWith('.css'))
+    assert.equal(sheets.length, 2)
+    const rest = [...files].filter(([name]) => !name.endsWith('.css')).map(([, text]) => text)
+    const asked = new Set(rest.join('\n').match(/assets\/[\w-]+\.css/g))
+    assert.deepEqual([...asked].sort(), sheets.sort())
+  })
+
+  it('gives a file a new name whenever its content differs, so a cache cannot mix two builds', async () => {
+    const seen = new Map()
+    const builds = [
+      { plugin: false },
+      {},
+      { options: { themes: ['modern'] } },
+      { options: { keep: ['Menu'] } },
+      { entry: 'a63-Badge' },
+      { lazy: 'a63-Badge' },
+    ]
+    for (const options of builds) {
+      const { files } = await buildApp(options)
+      for (const [name, text] of files) {
+        if (!/-[\w-]{8}\.(css|js)$/.test(name)) continue
+        assert.equal(seen.get(name) ?? text, text, `${name} has two contents`)
+        seen.set(name, text)
+      }
+    }
+  })
+
+  it('leaves a name with no hash alone', async () => {
+    const output = { assetFileNames: 'assets/app-settings-[name][extname]' }
+    const { find } = await buildApp({ output })
+    const [, text] = find(/^assets\/app-settings-index\.css$/)
+    assert.doesNotMatch(text, /a63-Badge/)
+  })
+
+  it('refuses to leave out the theme the page starts in', async () => {
+    const options = { themes: ['modern', 'retro'] }
+    await buildApp({ options, theme: 'retro' })
+    await assert.rejects(buildApp({ options, theme: 'aqua' }), /data-a63-theme="aqua"/)
+  })
+
+  it('refuses a theme that does not exist', () => {
+    assert.throws(() => atom63Styles({ themes: ['mordern'] }), /mordern/)
+    assert.throws(() => atom63Styles({ themes: [] }), /got none/)
+  })
+})

@@ -1,3 +1,4 @@
+import atom63Styles from '@atom63/styles/vite'
 import mdx from '@mdx-js/rollup'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
@@ -18,6 +19,8 @@ export default defineConfig({
     },
     react({ include: /\.(mdx|tsx?)$/ }),
     tailwindcss(),
+    // The build ships the CSS of the components and themes the app uses. Add a theme here to use it.
+    atom63Styles({ themes: ['modern'] }),
   ],
   resolve: {
     dedupe: ['react', 'react-dom'],

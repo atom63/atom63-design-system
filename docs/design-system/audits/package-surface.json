@@ -20,7 +20,7 @@
     "privateCount": 0,
     "packagesWithExports": 10,
     "packagesWithFilesWhitelist": 11,
-    "packagesWithPeerDependencies": 6,
+    "packagesWithPeerDependencies": 7,
     "packagesWithPublishAccess": 11
   },
   "packages": [
@@ -171,6 +171,10 @@
           "types": "./generated/motion.d.ts",
           "default": "./generated/motion.js"
         },
+        "./vite": {
+          "types": "./vite/index.d.ts",
+          "default": "./vite/index.js"
+        },
         "./package.json": "./package.json"
       },
       "exportKeys": [
@@ -246,11 +250,14 @@
         "./utils/scroll-bar",
         "./utils/scroll-mask",
         "./utils/view-transition",
+        "./vite",
         "./z-layers"
       ],
-      "files": ["generated", "src", "!src/**/*.test.ts", "!src/test", "!src/recipe-cells"],
+      "files": ["generated", "src", "vite", "!src/**/*.test.ts", "!src/test", "!src/recipe-cells"],
       "sideEffects": ["*.css"],
-      "peerDependencies": {},
+      "peerDependencies": {
+        "vite": "^7.0.0 || ^8.0.0"
+      },
       "qualityScripts": {
         "lint": "eslint . --cache --max-warnings 0",
         "test": "vitest run"
