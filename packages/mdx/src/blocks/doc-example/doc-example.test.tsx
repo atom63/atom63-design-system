@@ -98,6 +98,7 @@ describe('DocExample keyboard', () => {
     await user.click(screen.getByRole('tab', { name: 'Preview' }))
     await user.keyboard('{ArrowRight}')
     expect(screen.getByRole('tab', { name: 'Code' })).toHaveAttribute('aria-selected', 'true')
-    expect(screen.getByText(CODE)).toBeInTheDocument()
+    // The panel's text, not one element's: highlighting may already have split the line into tokens.
+    expect(screen.getByRole('tabpanel')).toHaveTextContent(CODE)
   })
 })
