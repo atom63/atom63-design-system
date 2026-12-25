@@ -47,7 +47,8 @@ The six releases of 2026-12-23 and 24 took 15 to 25 minutes from merge to `beta`
 | Publishing to `release-candidate` | 40 s | Four packages at a time |
 | Checking the release set before publishing | 30 to 50 s | The same: it is the only check of the tarballs before npm accepts them for good |
 
-Expect about 7 to 10 minutes. `beta` has moved when the `Publish beta` job is green; the evidence job after it does
+Expect about 7 to 10 minutes; #1008 on 2026-12-25 took 8 min 39 s, 5 min 17 s of it npm processing the tarballs. Before the merge, the full CI
+run on the Version Packages pull request took 8 minutes. `beta` has moved when the `Publish beta` job is green; the evidence job after it does
 not hold up consumers. An agent that merged the pull request schedules its next look for then: on 2026-12-24 the versions sat on `beta`
 for 10 minutes before the thread upgrading the apps noticed.
 
