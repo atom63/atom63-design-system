@@ -87,20 +87,19 @@ const htmlCache = new Map<string, string>()
 
 function getCore(): Promise<HighlighterCore> {
   pendingCore ??= (async () => {
-    const [{ createHighlighterCore }, { createOnigurumaEngine }] = await Promise.all([
-      import('shiki/core'),
-      import('shiki/engine/oniguruma'),
-    ])
-    return createHighlighterCore({
-      themes: [
+    // Awaited here, all together: Shiki awaits a promise it is handed only after others, so one
+    // that failed meanwhile would be an unhandled rejection, and Shiki keeps a failed wasm load.
+    const [{ createHighlighterCore }, { createOnigurumaEngine }, wasm, ...themes] =
+      await Promise.all([
+        import('shiki/core'),
+        import('shiki/engine/oniguruma'),
+        import('shiki/wasm'),
         import('shiki/themes/github-dark-dimmed.mjs'),
         // The high-contrast light theme is the only GitHub light theme whose
         // token colors all reach 4.5:1 on every light page surface.
         import('shiki/themes/github-light-high-contrast.mjs'),
-      ],
-      langs: [],
-      engine: createOnigurumaEngine(import('shiki/wasm')),
-    })
+      ])
+    return createHighlighterCore({ themes, langs: [], engine: createOnigurumaEngine(wasm) })
   })().catch((error: unknown) => {
     pendingCore = null
     throw error

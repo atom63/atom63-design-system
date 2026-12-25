@@ -93,6 +93,7 @@
       "motion": "monitor-minor-compatible-range",
       "react-compare-slider": "monitor-minor-compatible-range",
       "react-simple-code-editor": "monitor-minor-compatible-range",
+      "remark-gfm": "compatible-range-ok",
       "shiki": "monitor-minor-compatible-range"
     },
     "@atom63/inform": {},
