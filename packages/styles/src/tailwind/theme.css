@@ -262,6 +262,25 @@
   --spacing-group: var(--a63-spacing-group);
   --spacing-section: var(--a63-spacing-section);
   --spacing-inset: var(--a63-spacing-inset);
+  /* Above `section`, the space around a region of a page: `py-region-loose`. */
+  --spacing-region-tight: var(--a63-spacing-region-tight);
+  --spacing-region-default: var(--a63-spacing-region-default);
+  --spacing-region-loose: var(--a63-spacing-region-loose);
+  --spacing-region-generous: var(--a63-spacing-region-generous);
+  --spacing-region-spacious: var(--a63-spacing-region-spacious);
+}
+
+/* contracts/environment.css: the page widths */
+
+@theme inline {
+  /* The public --a63-page-width-* roles as container keys: `max-w-page-wide`. */
+  --container-page-narrowest: var(--a63-page-width-narrowest);
+  --container-page-narrower: var(--a63-page-width-narrower);
+  --container-page-narrow: var(--a63-page-width-narrow);
+  --container-page-default: var(--a63-page-width-default);
+  --container-page-wide: var(--a63-page-width-wide);
+  --container-page-wider: var(--a63-page-width-wider);
+  --container-page-widest: var(--a63-page-width-widest);
 }
 
 /* tokens/foundation/fonts.css */

@@ -6,7 +6,7 @@ export function SiteFooter() {
   const { email, links, name } = portfolio.person
   return (
     <footer className="border-border border-t print:hidden">
-      <div className="text-muted-foreground mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-8 text-sm">
+      <div className="text-muted-foreground max-w-page-wide mx-auto flex flex-wrap items-center justify-between gap-4 px-6 py-8 text-sm">
         <p>
           {name} · {portfolio.title} · Built with the Atom63 design system
         </p>

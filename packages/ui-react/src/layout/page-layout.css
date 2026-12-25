@@ -74,159 +74,89 @@
   max-inline-size: 100%;
 }
 
-/* The widest frame: at most var(--container-8xl) wide. */
+/* The widest frame: at most the widest page width. */
 .a63-MaxWidth-widest {
-  max-inline-size: var(--container-8xl);
+  max-inline-size: var(--a63-page-width-widest);
 }
 
-/* The wider frame: at most var(--container-7xl) wide. */
+/* The wider frame: at most the wider page width. */
 .a63-MaxWidth-wider {
-  max-inline-size: var(--container-7xl);
+  max-inline-size: var(--a63-page-width-wider);
 }
 
-/* The wide frame: at most var(--container-6xl) wide. */
+/* The wide frame: at most the wide page width. */
 .a63-MaxWidth-wide {
-  max-inline-size: var(--container-6xl);
+  max-inline-size: var(--a63-page-width-wide);
 }
 
-/* The default frame: at most var(--container-5xl) wide. */
+/* The default frame: at most the default page width. */
 .a63-MaxWidth-default {
-  max-inline-size: var(--container-5xl);
+  max-inline-size: var(--a63-page-width-default);
 }
 
-/* The narrow frame: at most var(--container-4xl) wide. */
+/* The narrow frame: at most the narrow page width. */
 .a63-MaxWidth-narrow {
-  max-inline-size: var(--container-4xl);
+  max-inline-size: var(--a63-page-width-narrow);
 }
 
-/* The narrower frame: at most var(--container-2xl) wide. */
+/* The narrower frame: at most the narrower page width. */
 .a63-MaxWidth-narrower {
-  max-inline-size: var(--container-2xl);
+  max-inline-size: var(--a63-page-width-narrower);
 }
 
-/* The narrowest frame: at most var(--container-xl) wide. */
+/* The narrowest frame: at most the narrowest page width. */
 .a63-MaxWidth-narrowest {
-  max-inline-size: var(--container-xl);
+  max-inline-size: var(--a63-page-width-narrowest);
 }
 
-/* Section, tight: 8 space units below. */
+/* Section, tight: the region step below. */
 .a63-Section[data-spacing='tight'] {
-  padding-block-end: calc(var(--a63-space-unit) * 8);
+  padding-block-end: var(--a63-spacing-region-tight);
 }
 
-/* Section, tight, spaced at the top: 8 space units above. */
+/* Section, tight, spaced at the top: the region step above. */
 .a63-Section[data-spacing='tight'][data-top='spaced'] {
-  padding-block-start: calc(var(--a63-space-unit) * 8);
+  padding-block-start: var(--a63-spacing-region-tight);
 }
 
-/* Section, default: 16 space units below. */
+/* Section, default: the region step below. */
 .a63-Section[data-spacing='default'] {
-  padding-block-end: calc(var(--a63-space-unit) * 16);
+  padding-block-end: var(--a63-spacing-region-default);
 }
 
-/* Section, default, spaced at the top: 16 space units above. */
+/* Section, default, spaced at the top: the region step above. */
 .a63-Section[data-spacing='default'][data-top='spaced'] {
-  padding-block-start: calc(var(--a63-space-unit) * 16);
+  padding-block-start: var(--a63-spacing-region-default);
 }
 
-/* Section, loose: 16 space units below. */
+/* Section, loose: the region step below. */
 .a63-Section[data-spacing='loose'] {
-  padding-block-end: calc(var(--a63-space-unit) * 16);
+  padding-block-end: var(--a63-spacing-region-loose);
 }
 
-/* Section, loose, spaced at the top: 16 space units above. */
+/* Section, loose, spaced at the top: the region step above. */
 .a63-Section[data-spacing='loose'][data-top='spaced'] {
-  padding-block-start: calc(var(--a63-space-unit) * 16);
+  padding-block-start: var(--a63-spacing-region-loose);
 }
 
-/* Section, loose from the md viewport: 20 space units below. */
-@media (min-width: 48rem) {
-  .a63-Section[data-spacing='loose'] {
-    padding-block-end: calc(var(--a63-space-unit) * 20);
-  }
-}
-
-/* Section, loose from the md viewport, spaced at the top: 20 space units above. */
-@media (min-width: 48rem) {
-  .a63-Section[data-spacing='loose'][data-top='spaced'] {
-    padding-block-start: calc(var(--a63-space-unit) * 20);
-  }
-}
-
-/* Section, generous: 20 space units below. */
+/* Section, generous: the region step below. */
 .a63-Section[data-spacing='generous'] {
-  padding-block-end: calc(var(--a63-space-unit) * 20);
+  padding-block-end: var(--a63-spacing-region-generous);
 }
 
-/* Section, generous, spaced at the top: 20 space units above. */
+/* Section, generous, spaced at the top: the region step above. */
 .a63-Section[data-spacing='generous'][data-top='spaced'] {
-  padding-block-start: calc(var(--a63-space-unit) * 20);
+  padding-block-start: var(--a63-spacing-region-generous);
 }
 
-/* Section, generous from the sm viewport: 28 space units below. */
-@media (min-width: 40rem) {
-  .a63-Section[data-spacing='generous'] {
-    padding-block-end: calc(var(--a63-space-unit) * 28);
-  }
-}
-
-/* Section, generous from the sm viewport, spaced at the top: 28 space units above. */
-@media (min-width: 40rem) {
-  .a63-Section[data-spacing='generous'][data-top='spaced'] {
-    padding-block-start: calc(var(--a63-space-unit) * 28);
-  }
-}
-
-/* Section, generous from the md viewport: 32 space units below. */
-@media (min-width: 48rem) {
-  .a63-Section[data-spacing='generous'] {
-    padding-block-end: calc(var(--a63-space-unit) * 32);
-  }
-}
-
-/* Section, generous from the md viewport, spaced at the top: 32 space units above. */
-@media (min-width: 48rem) {
-  .a63-Section[data-spacing='generous'][data-top='spaced'] {
-    padding-block-start: calc(var(--a63-space-unit) * 32);
-  }
-}
-
-/* Section, spacious: 24 space units below. */
+/* Section, spacious: the region step below. */
 .a63-Section[data-spacing='spacious'] {
-  padding-block-end: calc(var(--a63-space-unit) * 24);
+  padding-block-end: var(--a63-spacing-region-spacious);
 }
 
-/* Section, spacious, spaced at the top: 24 space units above. */
+/* Section, spacious, spaced at the top: the region step above. */
 .a63-Section[data-spacing='spacious'][data-top='spaced'] {
-  padding-block-start: calc(var(--a63-space-unit) * 24);
-}
-
-/* Section, spacious from the sm viewport: 32 space units below. */
-@media (min-width: 40rem) {
-  .a63-Section[data-spacing='spacious'] {
-    padding-block-end: calc(var(--a63-space-unit) * 32);
-  }
-}
-
-/* Section, spacious from the sm viewport, spaced at the top: 32 space units above. */
-@media (min-width: 40rem) {
-  .a63-Section[data-spacing='spacious'][data-top='spaced'] {
-    padding-block-start: calc(var(--a63-space-unit) * 32);
-  }
-}
-
-/* Section, spacious from the md viewport: 40 space units below. */
-@media (min-width: 48rem) {
-  .a63-Section[data-spacing='spacious'] {
-    padding-block-end: calc(var(--a63-space-unit) * 40);
-  }
-}
-
-/* Section, spacious from the md viewport, spaced at the top: 40 space units above. */
-@media (min-width: 48rem) {
-  .a63-Section[data-spacing='spacious'][data-top='spaced'] {
-    padding-block-start: calc(var(--a63-space-unit) * 40);
-  }
+  padding-block-start: var(--a63-spacing-region-spacious);
 }
 
 /* Section, tight, gapped: its children 4 space units apart. */

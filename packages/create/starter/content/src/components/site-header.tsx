@@ -7,7 +7,7 @@ export type NavItem = { label: string; to: string }
 export function SiteHeader({ nav, title }: { nav: NavItem[]; title: string }) {
   return (
     <header className="border-border border-b">
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-6 py-4">
+      <div className="max-w-page-default mx-auto flex flex-wrap items-center justify-between gap-4 px-6 py-4">
         <div className="flex items-center gap-6">
           <Link className="font-semibold" to="/">
             {title}

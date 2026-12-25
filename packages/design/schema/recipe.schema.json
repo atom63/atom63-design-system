@@ -45,6 +45,13 @@
       "propertyNames": { "pattern": "^[a-z][a-zA-Z]*$" },
       "additionalProperties": { "type": "string", "pattern": "^[a-z][a-zA-Z]*$" }
     },
+    "viewports": {
+      "description": "Steps of policies/viewports.json at which a token the recipe reads changes the drawing though no rule names the step (Section's region spacing grows at sm and md inside its tokens). The cells are drawn at these steps too, so a native renderer sees every size.",
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1,
+      "uniqueItems": true
+    },
     "axisEnvironments": {
       "description": "Axis values the component also carries as a design-system environment on its root (a widget state's compact density is the compact density of the whole system): axis → value → the environment attributes it sets. Every token under the root then takes that environment's value, so the cells of that value are computed in it.",
       "type": "object",

@@ -66,9 +66,15 @@ The stacking order for floating and pinned UI of your own, lowest first. Set `z-
 
 ### Spacing
 
-The spacing hierarchy for layouts of your own: `tight` 4, `item` 8, `group` 16, `section` 24 and `inset` 16, following density. Use the Tailwind keys of the same name (`gap-item`, `p-inset`, `space-y-section`) and land the rendered ink on the step ([Spacing](/docs/spacing)). Read them; do not override them.
+The spacing hierarchy for layouts of your own: `tight` 4, `item` 8, `group` 16, `section` 24 and `inset` 16, following density. Use the Tailwind keys of the same name (`gap-item`, `p-inset`, `space-y-section`) and land the rendered ink on the step ([Spacing](/docs/spacing)). The `region` steps above them, 32 to 160, space the regions of a page (`py-region-loose`). Read them; do not override them.
 
 <PublicTokenTable group="spacing" />
+
+### Page width
+
+How wide a page's content column may get, the widths `Container` and `GridChrome` take by name ([Layout](/docs/page-layout)). Read one, or its utility (`max-w-page-wide`), for a header or a band of your own that shares the column. Read them; do not override them.
+
+<PublicTokenTable group="page-width" />
 
 ### Elevation
 
