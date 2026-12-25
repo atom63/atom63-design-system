@@ -37,10 +37,10 @@
           "var": "--a63-overlay-border-style"
         },
         "border-color": {
-          "var": "--a63-lightbox-on-media-border"
+          "ref": "media-lightbox.border"
         },
         "background-color": {
-          "var": "--a63-lightbox-on-media-surface"
+          "ref": "media-lightbox.surface"
         },
         "background-image": {
           "list": [
@@ -79,7 +79,7 @@
           ]
         },
         "color": {
-          "var": "--a63-lightbox-on-media-fg"
+          "ref": "media-lightbox.fg"
         }
       }
     },
@@ -91,7 +91,7 @@
       },
       "properties": {
         "background-color": {
-          "var": "--a63-lightbox-on-media-surface-hover"
+          "ref": "media-lightbox.surface-hover"
         }
       }
     },
@@ -111,13 +111,13 @@
       "when": {},
       "slots": {
         "background": {
-          "var": "--a63-lightbox-on-media-surface"
+          "ref": "media-lightbox.surface"
         },
         "border-color": {
-          "var": "--a63-lightbox-on-media-border"
+          "ref": "media-lightbox.border"
         },
         "foreground": {
-          "var": "--a63-lightbox-on-media-fg"
+          "ref": "media-lightbox.fg"
         },
         "shadow": {
           "list": [
@@ -133,10 +133,10 @@
           ]
         },
         "state-hover-background": {
-          "var": "--a63-lightbox-on-media-surface-hover"
+          "ref": "media-lightbox.surface-hover"
         },
         "state-hover-border-color": {
-          "var": "--a63-lightbox-on-media-border"
+          "ref": "media-lightbox.border"
         }
       },
       "properties": {
@@ -375,7 +375,7 @@
           "keyword": "solid"
         },
         "outline-color": {
-          "var": "--a63-lightbox-on-media-ring"
+          "ref": "media-lightbox.ring"
         }
       }
     },
@@ -401,7 +401,7 @@
           "dim": [2.75, "rem"]
         },
         "color": {
-          "var": "--a63-lightbox-on-media-fg"
+          "ref": "media-lightbox.fg"
         }
       }
     },
@@ -413,7 +413,7 @@
       },
       "properties": {
         "background-color": {
-          "var": "--a63-lightbox-on-media-surface-hover"
+          "ref": "media-lightbox.surface-hover"
         }
       }
     },
@@ -441,7 +441,7 @@
           "keyword": "solid"
         },
         "outline-color": {
-          "var": "--a63-lightbox-on-media-ring"
+          "ref": "media-lightbox.ring"
         },
         "outline-offset": {
           "dim": [-2, "px"]
@@ -460,7 +460,7 @@
           "dim": [1.25, "rem"]
         },
         "background-color": {
-          "var": "--a63-lightbox-on-media-border"
+          "ref": "media-lightbox.border"
         }
       }
     },
@@ -663,7 +663,7 @@
           "var": "--radius-md"
         },
         "background-color": {
-          "var": "--a63-lightbox-on-media-surface"
+          "ref": "media-lightbox.surface"
         },
         "opacity": 0.5
       }
@@ -695,7 +695,7 @@
               "dim": [2, "px"]
             },
             "color": {
-              "var": "--a63-lightbox-on-media-fg"
+              "ref": "media-lightbox.fg"
             }
           }
         }
@@ -715,7 +715,7 @@
           "keyword": "solid"
         },
         "outline-color": {
-          "var": "--a63-lightbox-on-media-ring"
+          "ref": "media-lightbox.ring"
         }
       }
     },
@@ -851,10 +851,10 @@
           "keyword": "solid"
         },
         "border-color": {
-          "var": "--a63-lightbox-on-media-border"
+          "ref": "media-lightbox.border"
         },
         "background-color": {
-          "var": "--a63-lightbox-on-media-surface-hover"
+          "ref": "media-lightbox.surface-hover"
         }
       }
     },
@@ -872,7 +872,7 @@
           "keyword": "solid"
         },
         "outline-color": {
-          "var": "--a63-lightbox-on-media-ring"
+          "ref": "media-lightbox.ring"
         }
       }
     },

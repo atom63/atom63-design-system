@@ -32,6 +32,27 @@ test('the Button recipe is valid and prints', () => {
   }
 })
 
+// A slot read as `var(--mdx-measure)` is only a custom property to a renderer without CSS, so its
+// golden cells miss every field that reads it. A recipe reads its own slots as `{ ref }`. A `var` with a
+// fallback stays: it reads what an element around it may set (WidgetType's floor), and has a value alone.
+test('no recipe reads its own slot by the name its web binding prints', () => {
+  const bindings = globSync('packages/*/src/**/*.binding.json', { cwd: root })
+  assert.ok(bindings.length > 100)
+  const reads = []
+  for (const file of bindings) {
+    const { recipe: recipeFile, slotPrefix } = JSON.parse(readFileSync(path.join(root, file)))
+    const bare = new Set()
+    const recipe = JSON.parse(readFileSync(path.join(root, recipeFile), 'utf8'), (_, node) => {
+      if (node?.var && node.fallback === undefined) bare.add(node.var)
+      return node
+    })
+    const slots = recipe.rules.flatMap(rule => Object.keys(rule.slots ?? {}))
+    for (const slot of new Set(slots))
+      if (bare.has(`${slotPrefix}${slot}`)) reads.push(`${recipe.component}: ${slotPrefix}${slot}`)
+  }
+  assert.deepEqual(reads, [])
+})
+
 test('a value the contract lacks is a problem', () => {
   const recipe = {
     ...button,
