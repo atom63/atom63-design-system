@@ -1,0 +1,15 @@
+{
+  "$comment": "How the web renderer draws LoadingRegion's recipe (packages/design/components/loading-region/recipe.json): the root class and the attribute it carries while its placeholder is in place. `pnpm generate:design` reads it to write loading-region.css.",
+  "recipe": "packages/design/components/loading-region/recipe.json",
+  "native": "loading-region.native.css",
+  "output": "loading-region.css",
+  "root": ".a63-LoadingRegion",
+  "slotPrefix": "--loading-region-",
+  "parts": {
+    "root": ""
+  },
+  "axes": {},
+  "states": {
+    "loading": ["[data-loading]"]
+  }
+}

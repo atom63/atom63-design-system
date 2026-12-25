@@ -168,6 +168,7 @@ const componentDefinitions: Record<string, ComponentDefinition> = {
     ],
   },
   'load-more-trigger': { usageExports: ['LoadMoreTrigger'] },
+  'loading-region': { usageExports: ['LoadingRegion'] },
   marquee: { usageExports: ['Marquee'] },
   'media-tile': { usageExports: ['MediaTile'] },
   menubar: {
@@ -236,7 +237,9 @@ const componentDefinitions: Record<string, ComponentDefinition> = {
   toaster: { additionalValueExports: ['toast'], usageExports: ['Toaster', 'toast'] },
   toggle: { usageExports: ['Toggle'] },
   'toggle-group': { usageExports: ['ToggleGroup', 'ToggleGroupItem', 'ToggleGroupSeparator'] },
-  toolbar: { usageExports: ['Toolbar', 'ToolbarGroup', 'ToolbarButton', 'ToolbarSeparator'] },
+  toolbar: {
+    usageExports: ['Toolbar', 'ToolbarGroup', 'ToolbarButton', 'ToolbarLink', 'ToolbarSeparator'],
+  },
   tooltip: { usageExports: ['TooltipProvider', 'Tooltip', 'TooltipTrigger', 'TooltipContent'] },
 }
 
@@ -460,6 +463,7 @@ export const componentCatalogGroups = [
       'chat-typing-indicator',
       'kbd',
       'load-more-trigger',
+      'loading-region',
       'marquee',
       'meter',
       'progress',

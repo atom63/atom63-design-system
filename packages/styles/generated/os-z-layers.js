@@ -2,6 +2,7 @@
 // src/os/layers.css. Do not edit.
 export const OS_Z_LAYERS = Object.freeze({
   windowOverlay: 40,
+  windowChrome: 50,
   window: 300,
   snapPreview: 390,
   windowCeiling: 399,

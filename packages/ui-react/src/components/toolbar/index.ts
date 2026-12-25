@@ -1,2 +1,9 @@
-export { Toolbar, ToolbarButton, ToolbarGroup, ToolbarPrimitive, ToolbarSeparator } from './toolbar'
-export type { ToolbarButtonProps, ToolbarProps } from './toolbar'
+export {
+  Toolbar,
+  ToolbarButton,
+  ToolbarGroup,
+  ToolbarLink,
+  ToolbarPrimitive,
+  ToolbarSeparator,
+} from './toolbar'
+export type { ToolbarButtonProps, ToolbarLinkProps, ToolbarProps } from './toolbar'

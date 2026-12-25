@@ -2,6 +2,7 @@
 // src/os/layers.css. Do not edit.
 export declare const OS_Z_LAYERS: {
   readonly windowOverlay: 40
+  readonly windowChrome: 50
   readonly window: 300
   readonly snapPreview: 390
   readonly windowCeiling: 399

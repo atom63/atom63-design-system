@@ -3,7 +3,7 @@
   "component": "media-tile",
   "intent": "Show a photo or clip as a tile that can be picked, as in a gallery or a picker, with its own actions kept outside the pick.",
   "usage": {
-    "summary": "Media Tile is a pressable picture with a caption: a preset's thumbnail, a poster in a contact sheet or a colour swatch, with a pressed state for the chosen one.",
+    "summary": "Media Tile is a pressable picture with a caption: a preset's thumbnail, a poster in a contact sheet or a colour swatch, with a pressed state for the chosen one. With the caption hidden it is the picture alone, for a dense grid.",
     "when": "Use it where people pick by looking, such as presets, variations or palettes; use Toggle Group for choices that read as words and Card for a tile that opens a page.",
     "related": ["toggle", "card", "panel-setting-button"]
   },
@@ -24,6 +24,10 @@
       "role": "The photo, clip or drawing inside the media, the part a muted tile fades.",
       "presence": "always"
     },
+    "overlay": {
+      "role": "The hover shade and the pressed edge over the picture, where the caption is hidden and no fill surrounds it.",
+      "presence": "optional"
+    },
     "check": {
       "role": "The decorative check in the corner that fills when picked.",
       "presence": "optional"
@@ -33,7 +37,7 @@
       "presence": "optional"
     },
     "caption": {
-      "role": "The label and description under or over the media.",
+      "role": "The label and description under or over the media; hidden, they still name the tile.",
       "presence": "optional"
     },
     "label": {
@@ -85,7 +89,12 @@
     "pick": {
       "description": "A press toggles whether the tile is picked and reports it; a disabled tile reports nothing; its actions stay separate controls.",
       "states": ["rest", "pressed", "disabled", "muted"],
-      "outcomes": ["is-a-named-toggle", "reports-presses", "keeps-actions-apart"],
+      "outcomes": [
+        "is-a-named-toggle",
+        "keeps-its-name-without-a-caption",
+        "reports-presses",
+        "keeps-actions-apart"
+      ],
       "transitions": [
         {
           "on": {
@@ -124,6 +133,17 @@
           "renderer": "react",
           "file": "packages/ui-react/src/components/media-tile/media-tile.test.tsx",
           "name": "is a plain action button with onActivate"
+        }
+      ]
+    },
+    "keeps-its-name-without-a-caption": {
+      "kind": "accessibility",
+      "description": "With the caption hidden the label still names the toggle, and only the picture shows.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/media-tile/media-tile.test.tsx",
+          "name": "keeps the label as its name with the caption hidden"
         }
       ]
     },
@@ -183,6 +203,7 @@
     "maturity": "preview",
     "lists": {
       "sizes": ["sm", "md"],
+      "captions": ["visible", "hidden"],
       "indicators": ["none", "check"],
       "tones": ["neutral", "accent"],
       "slots": [
@@ -201,6 +222,7 @@
     },
     "contract": {
       "defaultSize": "md",
+      "defaultCaption": "visible",
       "defaultIndicator": "none",
       "defaultTone": "neutral",
       "sizes": {
@@ -214,6 +236,9 @@
       },
       "visualArchetypes": {
         "$ref": "#/lists/visualArchetypes"
+      },
+      "captions": {
+        "$ref": "#/lists/captions"
       },
       "indicators": {
         "$ref": "#/lists/indicators"

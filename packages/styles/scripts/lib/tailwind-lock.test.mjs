@@ -46,6 +46,7 @@ const ROLES = [
   'bg-category-green',
   'text-on-media-foreground',
   'bg-media-stage/90',
+  'media-muted',
   'bg-light',
   'bg-transparent',
   'text-current',

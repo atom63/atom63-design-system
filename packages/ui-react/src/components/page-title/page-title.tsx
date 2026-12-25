@@ -29,7 +29,10 @@ export type PageTitleProps = Omit<React.ComponentProps<'div'>, 'title'> & {
  * sticks to the top of the scrolling area for the whole page, not only while
  * its own box is in view. An IntersectionObserver watches the h1: once it
  * passes under the bar, `data-collapsed` is set and the bar shows the title
- * itself. Not a page header for wide screens, where the title and the actions
+ * itself. The element around it gets `--a63-page-title-bar-size`, how far down
+ * the scrolling area the stuck bar reaches (its safe area, and an AppView's top
+ * bar that sticks above it, included), so a sticky row in the page sits right
+ * under the bar: `sticky top-(--a63-page-title-bar-size)`. Not a page header for wide screens, where the title and the actions
  * sit side by side: use the `page-header` block there.
  */
 export function PageTitle({
@@ -45,14 +48,19 @@ export function PageTitle({
   const headingRef = React.useRef<HTMLHeadingElement>(null)
   const [collapsed, setCollapsed] = React.useState(false)
   const large = display === 'large'
+  usePageTitleBarSize(barRef)
 
   React.useEffect(() => {
     const heading = headingRef.current
     const bar = barRef.current
     if (!large || !heading || !bar || typeof IntersectionObserver === 'undefined') return
-    const barHeight = Math.round(bar.getBoundingClientRect().height)
+    // Under an AppView's sticky top bar the bar sticks lower: count that in.
+    const stuckAt = Number.parseFloat(getComputedStyle(bar).top) || 0
+    const barHeight = Math.round(stuckAt + bar.getBoundingClientRect().height)
     const observer = new IntersectionObserver(
-      ([entry]) => {
+      entries => {
+        // A fast scroll can report twice in one batch; the last entry is where the heading is now.
+        const entry = entries.at(-1)
         if (!entry) return
         // Collapsed only when the heading left over the top, not below the fold.
         setCollapsed(!entry.isIntersecting && entry.boundingClientRect.top < barHeight)
@@ -106,6 +114,44 @@ export function PageTitle({
       ) : null}
     </div>
   )
+}
+
+/*
+ * Publishes the stuck bar's lower end on the element the bar sticks within,
+ * which is the one around it: a row that has to clear the bar scrolls in there
+ * too, and two titles in one document keep apart. The bar's own edge is left
+ * out, so a row on the sticky layer covers it and the two read as one surface
+ * with one edge, the row's. The offset stays a `var()`, so it follows an
+ * AppView's top bar without measuring it again.
+ */
+function usePageTitleBarSize(barRef: React.RefObject<HTMLDivElement | null>): void {
+  React.useLayoutEffect(() => {
+    const bar = barRef.current
+    let scope = bar?.parentElement?.parentElement
+    // A wrapper with no box of its own (another `display: contents`) holds nothing to stick in.
+    while (scope?.parentElement && getComputedStyle(scope).display === 'contents') {
+      scope = scope.parentElement
+    }
+    if (!bar || !scope) return
+    const target = scope
+    const measure = () => {
+      // The computed size keeps its fraction of a pixel, which `offsetHeight` would round into a gap.
+      const { blockSize, borderBlockEndWidth } = getComputedStyle(bar)
+      const size =
+        (Number.parseFloat(blockSize) || 0) - (Number.parseFloat(borderBlockEndWidth) || 0)
+      target.style.setProperty(
+        '--a63-page-title-bar-size',
+        `calc(var(--page-title-sticky-top, 0px) + ${size}px)`
+      )
+    }
+    measure()
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(measure)
+    observer?.observe(bar, { box: 'border-box' })
+    return () => {
+      observer?.disconnect()
+      target.style.removeProperty('--a63-page-title-bar-size')
+    }
+  }, [barRef])
 }
 
 export type PageTitleBackProps = useRender.ComponentProps<'a'> & {

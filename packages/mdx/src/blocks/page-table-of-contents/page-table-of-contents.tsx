@@ -346,7 +346,8 @@ export function PageTableOfContents({
   }
 
   return (
-    <aside className={clsx('not-mdx mdx-toc mdx-page-nav hidden xl:block', className)}>
+    // The nav is the landmark; an aside around it would nest a second one in the page's main.
+    <div className={clsx('not-mdx mdx-toc mdx-page-nav hidden xl:block', className)}>
       <nav
         aria-label={label}
         className="mdx-toc-rail-nav flex flex-col"
@@ -374,6 +375,6 @@ export function PageTableOfContents({
           ))}
         </div>
       </nav>
-    </aside>
+    </div>
   )
 }

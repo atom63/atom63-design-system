@@ -4,8 +4,8 @@
   "intent": "Say that something is under way when its length is unknown, with a small turning mark that sits inline with text or in a control.",
   "usage": {
     "summary": "Spinner announces an indeterminate loading state and stops motion when requested.",
-    "when": "Use it for an unknown wait; use Progress when completion can be measured.",
-    "related": ["progress", "skeleton", "load-more-trigger"]
+    "when": "Use it for an unknown wait; use Progress when completion can be measured. Where the wait may be short, make it the fallback of a LoadingRegion, so it does not flash.",
+    "related": ["progress", "skeleton", "loading-region", "load-more-trigger"]
   },
   "anatomy": {
     "root": {

@@ -7,6 +7,7 @@ import '../styles/index.css'
 
 import { themes } from '@atom63/ui-foundation'
 import { render } from '@testing-library/react'
+import type { CSSProperties } from 'react'
 import { page } from 'vitest/browser'
 
 import {
@@ -16,10 +17,13 @@ import {
   AlertDialogMedia,
   AlertDialogTitle,
 } from '../components/alert-dialog'
+import { AppView } from '../components/app-view'
 import { ArtPlate } from '../components/art-plate'
 import { Field, FieldLabel } from '../components/field'
 import { Input } from '../components/input'
 import { MediaTile } from '../components/media-tile'
+import { PageTitle } from '../components/page-title'
+import { MediaLightbox } from '../media/media-lightbox'
 import {
   Sidebar,
   SidebarContent,
@@ -191,6 +195,147 @@ it('MediaTiles in a row line their pictures up when one has a longer caption', (
     media => media.getBoundingClientRect().top
   )
   expect(tops[0]).toBe(tops[1])
+})
+
+it('a MediaTile with its caption hidden is exactly its picture, still named', () => {
+  const { container, getByRole } = render(
+    <UIProvider>
+      <div style={{ width: 120 }}>
+        <MediaTile
+          aspectRatio="3 / 4"
+          caption="hidden"
+          description="Seed 14"
+          label="Dusk"
+          media={<svg />}
+        />
+      </div>
+    </UIProvider>
+  )
+  const box = (selector: string) => {
+    const rect = container.querySelector(selector)?.getBoundingClientRect()
+    return [rect?.left, rect?.top, rect?.width, rect?.height]
+  }
+  expect(box('.a63-MediaTile')).toEqual(box('.a63-MediaTile-media'))
+  expect(box('.a63-MediaTile').slice(2)).toEqual([120, 160])
+  expect(getByRole('button', { name: /Dusk/ })).toBeVisible()
+})
+
+it('a muted MediaTile fades its picture as far as --a63-media-muted-opacity', () => {
+  const { container } = render(
+    <UIProvider>
+      <MediaTile label="Dusk" media={<svg />} muted />
+      <i style={{ opacity: 'var(--a63-media-muted-opacity)' }} />
+    </UIProvider>
+  )
+  const opacity = (selector: string) => {
+    const element = container.querySelector(selector)
+    return element ? getComputedStyle(element).opacity : undefined
+  }
+  expect(opacity('i')).toBe('0.56')
+  expect(opacity('.a63-MediaTile-media > svg')).toBe(opacity('i'))
+  expect(opacity('.a63-MediaTile-caption')).toBe('1')
+})
+
+it('a lightbox with actions keeps its slide on screen in an app with no CSS reset', () => {
+  render(
+    <UIProvider>
+      <MediaLightbox
+        actions={() => <button type="button">Pick</button>}
+        index={0}
+        items={[{ alt: 'Dusk', id: 'dusk', src: 'data:image/svg+xml,<svg/>', title: 'Dusk' }]}
+        onIndexChange={() => {}}
+        onOpenChange={() => {}}
+        open
+      />
+    </UIProvider>
+  )
+  const slide = document.querySelector<HTMLElement>('[data-slot="media-lightbox-slide"]')
+  if (!slide?.parentElement) throw new Error('no slide')
+  // The padding that clears the dock is really there, and comes off the slide's size.
+  expect(Number.parseFloat(getComputedStyle(slide).paddingBottom)).toBeGreaterThan(0)
+  expect(slide.offsetHeight).toBe(slide.parentElement.offsetHeight)
+})
+
+describe('a sticky row under PageTitle', () => {
+  const screen = (
+    <>
+      <PageTitle title="Albums" />
+      <div
+        data-testid="row"
+        style={{ height: 40, position: 'sticky', top: 'var(--a63-page-title-bar-size)' }}
+      />
+      <div style={{ height: 3000 }} />
+    </>
+  )
+  const nextFrame = () =>
+    new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+  /* The bar's lower end less its own edge, which the row covers. */
+  const barEnd = (container: HTMLElement) => {
+    const bar = container.querySelector('[data-slot="page-title-bar"]')
+    if (!bar) throw new Error('no bar')
+    return (
+      bar.getBoundingClientRect().bottom -
+      Number.parseFloat(getComputedStyle(bar).borderBottomWidth)
+    )
+  }
+
+  it('sits under the bar in a scrolling region', async () => {
+    const { container, getByTestId } = render(
+      <UIProvider>
+        <div data-testid="scroller" style={{ height: 300, overflowY: 'auto' }}>
+          {screen}
+        </div>
+      </UIProvider>
+    )
+    getByTestId('scroller').scrollTop = 400
+    await nextFrame()
+    const top = getByTestId('scroller').getBoundingClientRect().top
+    expect(barEnd(container)).toBeGreaterThan(top + 20)
+    expect(getByTestId('row').getBoundingClientRect().top).toBeCloseTo(barEnd(container), 1)
+  })
+
+  it('stacks under the top bar of an AppView that scrolls the document, safe area counted once', async () => {
+    const { container, getByTestId } = render(
+      <UIProvider>
+        <div style={{ '--a63-safe-area-top': '47px' } as CSSProperties}>
+          <AppView layout="phone" scroll="document" topBar={<span>Studio</span>}>
+            {screen}
+          </AppView>
+        </div>
+      </UIProvider>
+    )
+    window.scrollTo(0, 400)
+    await nextFrame()
+    const topBar = container
+      .querySelector('[data-slot="app-view-top-bar"]')
+      ?.getBoundingClientRect()
+    const bar = container.querySelector('[data-slot="page-title-bar"]')
+    expect(topBar?.top).toBe(0)
+    expect(bar?.getBoundingClientRect().top).toBeCloseTo(topBar?.bottom ?? -1, 0)
+    expect(bar && getComputedStyle(bar).paddingTop).toBe('0px')
+    expect(getByTestId('row').getBoundingClientRect().top).toBeCloseTo(barEnd(container), 1)
+    window.scrollTo(0, 0)
+  })
+
+  it('clears the safe area with the bar where there is no top bar', async () => {
+    const { container, getByTestId } = render(
+      <UIProvider>
+        <div style={{ '--a63-safe-area-top': '47px' } as CSSProperties}>
+          <AppView layout="phone" scroll="document">
+            {screen}
+          </AppView>
+        </div>
+      </UIProvider>
+    )
+    window.scrollTo(0, 400)
+    await nextFrame()
+    expect(
+      container.querySelector('[data-slot="page-title-bar"]')?.getBoundingClientRect().top
+    ).toBe(0)
+    expect(getByTestId('row').getBoundingClientRect().top).toBeCloseTo(barEnd(container), 1)
+    expect(barEnd(container)).toBeGreaterThan(47 + 40)
+    window.scrollTo(0, 0)
+  })
 })
 
 it('a SidebarSeparator is inset at both ends', () => {

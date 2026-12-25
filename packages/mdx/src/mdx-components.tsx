@@ -11,7 +11,16 @@ import {
 } from '@atom63/ui-react'
 import { clsx } from 'clsx'
 import type React from 'react'
-import { Children, cloneElement, createElement, isValidElement, useEffect, useState } from 'react'
+import {
+  Children,
+  cloneElement,
+  createContext,
+  createElement,
+  isValidElement,
+  useContext,
+  useEffect,
+  useState,
+} from 'react'
 import { Callout } from './blocks/callout/callout'
 import { FigureBlock } from './blocks/figure-block/figure-block'
 import {
@@ -103,14 +112,50 @@ function MdxAnchor({ className, href, rel, target, ...props }: React.ComponentPr
 
 function getCodeContent(element: React.ReactNode): string {
   if (typeof element === 'string') return element
+  if (Array.isArray(element)) return element.map(getCodeContent).join('')
   if (element && typeof element === 'object' && 'props' in element) {
     const el = element as { props: { children?: React.ReactNode } }
-    if (el.props?.children) {
-      if (Array.isArray(el.props.children)) return el.props.children.map(getCodeContent).join('')
-      return getCodeContent(el.props.children)
-    }
+    return getCodeContent(el.props?.children)
   }
   return ''
+}
+
+/**
+ * Whether a table cell holds text to wrap: wider than the six characters a line of it keeps, and
+ * more than one word, which any CJK text is. CSS cannot ask for the smaller of a cell's text and a
+ * width, so a short value and a single token name stay unmarked.
+ */
+function isProseCell(children: React.ReactNode): boolean {
+  const text = getCodeContent(children).trim()
+  if (!/[\s\u2E80-\u{10FFFF}]/u.test(text)) return false
+  let width = 0
+  for (const character of text) {
+    // A CJK character is one em wide, a Latin one about half.
+    width += character >= '\u2E80' ? 1 : 0.5
+    if (width > 6) return true
+  }
+  return false
+}
+
+const StyledListItem = createStyledTag<React.HTMLAttributes<HTMLLIElement>>(
+  'li',
+  mdxStyles.content.li
+)
+
+/** The first line of the task a checkbox belongs to, which names it. */
+const TaskNameContext = createContext<string | undefined>(undefined)
+
+function MdxListItem(props: React.HTMLAttributes<HTMLLIElement>) {
+  const item = <StyledListItem {...props} />
+  if (!props.className?.split(' ').includes('task-list-item')) return item
+  const [name] = getCodeContent(props.children).trim().split('\n')
+  return <TaskNameContext.Provider value={name}>{item}</TaskNameContext.Provider>
+}
+
+/** GitHub's task lists write a checkbox with no label. */
+function MdxTaskCheckbox(props: React.ComponentProps<'input'>) {
+  const name = useContext(TaskNameContext)
+  return <input aria-label={name || undefined} {...props} />
 }
 
 type PrettyCodeFigureProps = React.HTMLAttributes<HTMLElement> & {
@@ -358,7 +403,8 @@ export const mdxComponents = {
 
   ul: createStyledTag<React.HTMLAttributes<HTMLUListElement>>('ul', mdxStyles.content.ul),
   ol: createStyledTag<React.HTMLAttributes<HTMLOListElement>>('ol', mdxStyles.content.ol),
-  li: createStyledTag<React.HTMLAttributes<HTMLLIElement>>('li', mdxStyles.content.li),
+  li: MdxListItem,
+  input: MdxTaskCheckbox,
 
   a: MdxAnchor,
 
@@ -385,7 +431,11 @@ export const mdxComponents = {
     <TableHead className={cn(mdxStyles.content.th, className)} {...props} />
   ),
   td: ({ className, ...props }: React.HTMLAttributes<HTMLTableCellElement>) => (
-    <TableCell className={cn(mdxStyles.content.td, className)} {...props} />
+    <TableCell
+      className={cn(mdxStyles.content.td, className)}
+      data-prose={isProseCell(props.children) ? '' : undefined}
+      {...props}
+    />
   ),
   caption: ({ className, ...props }: React.HTMLAttributes<HTMLTableCaptionElement>) => (
     <TableCaption className={cn(mdxStyles.content.caption, className)} {...props} />

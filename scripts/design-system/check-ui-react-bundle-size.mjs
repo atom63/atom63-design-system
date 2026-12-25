@@ -4,6 +4,7 @@ import { readdir, readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { build } from 'esbuild'
+import { build as viteBuild } from 'vite'
 
 const workspaceRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const distDirectory = path.join(workspaceRoot, 'packages/ui-react/dist')
@@ -318,6 +319,57 @@ await checkImport(
   path.join(distDirectory, 'chart/index.js'),
   'Chart',
   18
+)
+
+// An app needs createThemeProvider and applyPersonalization at startup and can load the appearance
+// panel on demand (#818). While AppearanceMenu sat in the theme entry's one module, its import() kept
+// the panel, its controls and their Base UI parts in the startup chunk: 45.3 kB, against 1.9 kB from
+// `./theme/appearance-menu`. Vite builds it, since esbuild splits by file and not by what is used.
+const themeStartupBudgetKB = 3
+const { output: themeOutput } = await viteBuild({
+  configFile: false,
+  logLevel: 'error',
+  root: workspaceRoot,
+  build: {
+    write: false,
+    rollupOptions: {
+      external: ['react', 'react-dom', 'react/jsx-runtime'],
+      input: 'theme-startup',
+      preserveEntrySignatures: 'strict',
+    },
+  },
+  plugins: [
+    {
+      name: 'theme-startup',
+      resolveId: id =>
+        id === 'theme-startup' ? path.join(distDirectory, 'theme-startup.js') : null,
+      load: id =>
+        id.endsWith('theme-startup.js')
+          ? `export { applyPersonalization, createThemeProvider } from './theme/index.js'
+             export const loadMenu = () => import('./theme/appearance/appearance-menu.js')`
+          : null,
+    },
+  ],
+})
+const themeChunks = new Map(themeOutput.map(chunk => [chunk.fileName, chunk]))
+const themeStartup = new Set()
+const visitTheme = file => {
+  if (themeStartup.has(file) || !themeChunks.has(file)) return
+  themeStartup.add(file)
+  themeChunks.get(file).imports.forEach(visitTheme)
+}
+visitTheme(themeOutput.find(chunk => chunk.isEntry).fileName)
+const themeStartupBytes = [...themeStartup].reduce(
+  (bytes, file) => bytes + gzipSync(themeChunks.get(file).code).byteLength,
+  0
+)
+if (themeStartupBytes > themeStartupBudgetKB * 1024) {
+  failures.push(
+    `theme startup: ${kB(themeStartupBytes)} gzip exceeds ${kB(themeStartupBudgetKB * 1024)} budget`
+  )
+}
+console.log(
+  `theme startup, appearance menu lazy: ${kB(themeStartupBytes)} gzip / ${kB(themeStartupBudgetKB * 1024)} budget`
 )
 
 // The same per-import check for @atom63/mdx. Its entries were built into

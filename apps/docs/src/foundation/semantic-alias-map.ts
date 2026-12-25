@@ -115,4 +115,16 @@ export const SEMANTIC_ALIAS_MAP = [
     a63: '--a63-text-warning',
     meaning: 'Warning text on the page, a card or the muted fill (4.5:1)',
   },
+  {
+    utility: 'bg-status-neutral',
+    shadcn: '--status-neutral',
+    a63: '--a63-status-neutral',
+    meaning: 'Neutral status: a quiet or settled dot, step or timeline marker (3:1, not text)',
+  },
+  {
+    utility: 'bg-status-neutral-strong',
+    shadcn: '--status-neutral-strong',
+    a63: '--a63-status-neutral-strong',
+    meaning: 'Neutral status at full strength: a done step beside the quiet one',
+  },
 ] as const

@@ -2,7 +2,7 @@
 
 import { ChevronLeft, ChevronRight, X, ZoomIn, ZoomOut } from 'lucide-react'
 import { motion } from 'motion/react'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useLayoutEffect, useRef, useState } from 'react'
 import type { CSSProperties, FocusEvent, PointerEvent, ReactElement, RefObject } from 'react'
 import { cn } from '../../lib/cn'
 import { CHROME_EXIT_OFFSET, CHROME_IN, CHROME_OUT } from './motion'
@@ -213,7 +213,8 @@ function PresetFloatingChrome({
  * destination controls in one overlay rather than a permanent flex-flow
  * band. Bottom-anchored and out of the layout flow — the photo underneath is
  * free to fill the whole stage, and the dock floats over its lower edge only
- * while the chrome is up.
+ * while the chrome is up. With caller `actions` the photo is padded clear of it
+ * instead (`CLEAR_SLIDE_CLASS_NAME`) and the dock stays up.
  */
 function Dock({
   actions,
@@ -282,6 +283,7 @@ function Dock({
         */}
         <div
           className="a63-MediaLightbox-dock flex w-full flex-col items-center"
+          data-actions={actions ? '' : undefined}
           data-slot="media-lightbox-dock"
         >
           <div className="a63-MediaLightbox-dock-inner flex w-full flex-col items-center">
@@ -412,36 +414,62 @@ function ChromeTapToggle({
 /** Room between the top controls and content kept clear of them. */
 const CHROME_CLEARANCE_PX = 12
 
+const INSET_TOP = '--a63-media-lightbox-inset-top'
+const INSET_BOTTOM = '--a63-media-lightbox-inset-bottom'
+
 /**
  * Publishes how far the chrome reaches in from the top and bottom edges as
  * `--a63-media-lightbox-inset-top` and `-bottom` on the dialog, safe areas
- * included, so `render` content can stay clear of it. Measured from layout
+ * included, so a slide can stay clear of it. Measured from layout
  * (`offsetTop`/`offsetHeight`), which the chrome's fade and slide transforms
  * do not move, and kept current as the dock grows (a caption, an actions row)
- * or the viewport changes.
+ * or the viewport changes. Hiding the chrome changes nothing here, so a slide
+ * kept clear of it never moves when it hides or shows.
+ *
+ * The slide on screen keeps its own copy. The dock changes height with the
+ * item (one has a caption, the next has none), and without the copy the slide
+ * on its way out would resize in the middle of the turn.
+ *
+ * Measured in a layout effect, before the slides': the opening morph reads the
+ * box it flies to in its own layout effect, so the insets have to be in place
+ * by then. Hence the marker element, rendered ahead of the viewport: a
+ * child's layout effect runs before the dialog's ref is attached, and the
+ * marker's own ref is the way up to it.
  */
-function ChromeInsets(): null {
-  const { rootRef } = useLightboxRefs()
+function ChromeInsets({ itemId }: { itemId: string | undefined }): ReactElement {
+  const markerRef = useRef<HTMLSpanElement>(null)
+  const { index } = useLightboxState()
 
-  // A passive effect, not a layout one: a child's layout effect runs before
-  // the dialog's own ref is attached, so `rootRef` would still be empty.
-  useEffect(() => {
-    const root = rootRef.current
+  useLayoutEffect(() => {
+    const root = markerRef.current?.closest<HTMLElement>('[data-slot="media-lightbox"]')
     const controls = root?.querySelector<HTMLElement>('[data-slot="media-lightbox-controls"]')
     const dock = root?.querySelector<HTMLElement>('[data-slot="media-lightbox-dock"]')
+    const slides = root?.querySelectorAll<HTMLElement>('[data-slot="media-lightbox-slide"]')
+    const slide = slides?.[index]
     if (!root || !controls || !dock) {
       return
     }
+    let width = root.offsetWidth
+    let height = root.offsetHeight
     const measure = () => {
-      const top = controls.offsetTop + controls.offsetHeight
-      root.style.setProperty(
-        '--a63-media-lightbox-inset-top',
-        `${Math.round(top + CHROME_CLEARANCE_PX)}px`
-      )
-      root.style.setProperty(
-        '--a63-media-lightbox-inset-bottom',
-        `${Math.round(dock.offsetHeight)}px`
-      )
+      if (root.offsetWidth !== width || root.offsetHeight !== height) {
+        // A resized or rotated screen lays every dock out again: the copies
+        // the other slides kept were measured on the old one.
+        width = root.offsetWidth
+        height = root.offsetHeight
+        for (const other of slides ?? []) {
+          other.style.removeProperty(INSET_TOP)
+          other.style.removeProperty(INSET_BOTTOM)
+        }
+      }
+      // The controls sit in a layer that is itself inset by the safe area.
+      const layer = controls.offsetParent
+      const layerTop = layer instanceof HTMLElement && layer !== root ? layer.offsetTop : 0
+      const top = layerTop + controls.offsetTop + controls.offsetHeight + CHROME_CLEARANCE_PX
+      for (const element of slide ? [root, slide] : [root]) {
+        element.style.setProperty(INSET_TOP, `${Math.round(top)}px`)
+        element.style.setProperty(INSET_BOTTOM, `${Math.round(dock.offsetHeight)}px`)
+      }
     }
     measure()
     if (typeof ResizeObserver === 'undefined') {
@@ -454,18 +482,24 @@ function ChromeInsets(): null {
     return () => {
       observer.disconnect()
     }
-  }, [rootRef])
+    // Removing the item on screen shows another slide at the same index.
+  }, [index, itemId])
 
-  return null
+  return <span hidden ref={markerRef} />
 }
 
 /**
- * A `render` slide is padded clear of the chrome, which stays up over it (see
- * `useChromeAutoHide`'s `pinned`). The slide is the size container, so content
+ * A `render` page is padded clear of the chrome's measured insets (native
+ * CSS), which stays up over it. The slide is the size container, so content
  * sized `100cqw` by `100cqh` fills exactly the clear area.
  */
-/** A `render` page keeps clear of the chrome's measured insets (native CSS). */
 const RENDER_SLIDE_CLASS_NAME = 'a63-MediaLightbox-render-slide'
+
+/**
+ * In a viewer with caller `actions`, a picture or a video is padded the same
+ * way: it is looked at while deciding, so it is never under the buttons.
+ */
+const CLEAR_SLIDE_CLASS_NAME = 'a63-MediaLightbox-clear-slide'
 
 /** Reveals the chrome for a mouse; on touch it answers to taps alone. */
 function revealFor(chrome: ChromeAutoHide) {
@@ -511,7 +545,9 @@ export function MediaLightbox({
   // its own idle clock and drifting out of sync.
   // A `render` item is a page to read: its chrome stays up (#399). So does
   // an item that failed to load: with the chrome faded away there would be
-  // nothing left on screen to tap (#406).
+  // nothing left on screen to tap (#406). And so does a viewer with caller
+  // `actions`: the picture is being decided on, and the buttons would fade
+  // while it is being looked at (#619). A tap still hides them.
   const [failedIds, setFailedIds] = useState<ReadonlySet<string>>(() => new Set())
   const reportMediaError = useCallback((id: string, failed: boolean) => {
     setFailedIds(current => {
@@ -529,7 +565,8 @@ export function MediaLightbox({
   }, [])
   const activeItem = items[index]
   const activeFailed = activeItem !== undefined && failedIds.has(activeItem.id)
-  const chrome = useChromeAutoHide(open, Boolean(activeItem?.render) || activeFailed)
+  const hasActions = Boolean(actions)
+  const chrome = useChromeAutoHide(open, hasActions || Boolean(activeItem?.render) || activeFailed)
   const touchRef = useRef(false)
 
   return (
@@ -559,6 +596,7 @@ export function MediaLightbox({
             onKeyDownCapture={chrome.reveal}
             onPointerMove={revealFor(chrome)}
           >
+            <ChromeInsets itemId={activeItem?.id} />
             <Lightbox.Status />
             <ChromeTapToggle
               chrome={chrome}
@@ -573,12 +611,20 @@ export function MediaLightbox({
               <Lightbox.Slides>
                 {slide => (
                   <Lightbox.Slide
-                    className={slide.item.render ? RENDER_SLIDE_CLASS_NAME : undefined}
+                    className={
+                      slide.item.render
+                        ? RENDER_SLIDE_CLASS_NAME
+                        : hasActions
+                          ? CLEAR_SLIDE_CLASS_NAME
+                          : undefined
+                    }
+                    data-paged={items.length > 1 ? '' : undefined}
                     key={slide.item.id}
                   >
                     <SlideCloseArea touchRef={touchRef} />
                     {/*
-                    No gutter and no width ceiling: the screen is the frame.
+                    No gutter and no width ceiling: the screen is the frame
+                    (less the chrome, in a viewer with `actions`).
                     A cap at the photo's own resolution reads as principled —
                     upscaling past it only magnifies compression — but it also
                     left a 900px photo floating in the middle of a 1920px
@@ -599,7 +645,6 @@ export function MediaLightbox({
               <PresetFloatingChrome chrome={chrome} failed={activeFailed} toolbar={toolbar} />
             </Lightbox.Viewport>
             <Dock actions={actions} chrome={chrome} thumbnails={Boolean(thumbnails)} />
-            <ChromeInsets />
           </Lightbox.Content>
         </Lightbox.Portal>
       </MediaErrorReporterContext.Provider>

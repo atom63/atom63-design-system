@@ -78,6 +78,15 @@ describe('MediaTile', () => {
     expect(screen.getByRole('button', { name: 'Take 3' })).not.toBeDisabled()
   })
 
+  it('keeps the label as its name with the caption hidden', () => {
+    const { container, rerender } = render(<MediaTile label="Frame 3" media={<span />} />)
+    const root = container.querySelector('[data-slot="media-tile"]')
+    expect(root).not.toHaveAttribute('data-caption')
+    rerender(<MediaTile caption="hidden" label="Frame 3" media={<span />} />)
+    expect(root).toHaveAttribute('data-caption', 'hidden')
+    expect(screen.getByRole('button', { name: 'Frame 3' })).toHaveAttribute('aria-pressed', 'false')
+  })
+
   it('is a plain action button with onActivate', () => {
     const onActivate = vi.fn()
     render(<MediaTile label="Forest" media={<span />} onActivate={onActivate} />)

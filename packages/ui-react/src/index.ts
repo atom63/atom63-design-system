@@ -481,6 +481,8 @@ export type {
 } from './components/load-more-trigger'
 export { getReactRendererConformance, reactRendererConformance } from './conformance'
 export type { ReactRendererConformanceEvidence, ReactVerifiedContractId } from './conformance'
+export { LoadingRegion } from './components/loading-region'
+export type { LoadingRegionProps } from './components/loading-region'
 export { Marquee } from './components/marquee'
 export type { MarqueeProps } from './components/marquee'
 export { MediaTile } from './components/media-tile'
@@ -752,10 +754,11 @@ export {
   Toolbar,
   ToolbarButton,
   ToolbarGroup,
+  ToolbarLink,
   ToolbarPrimitive,
   ToolbarSeparator,
 } from './components/toolbar'
-export type { ToolbarButtonProps, ToolbarProps } from './components/toolbar'
+export type { ToolbarButtonProps, ToolbarLinkProps, ToolbarProps } from './components/toolbar'
 export {
   Tooltip,
   TooltipContent,

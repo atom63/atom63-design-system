@@ -176,6 +176,7 @@ heavier libraries behind narrower user actions:
 | Dependency | Why it exists |
 |------------|---------------|
 | `@mdx-js/mdx` | Runtime compilation in `@atom63/mdx/runtime` and live preview |
+| `remark-gfm` | GitHub Flavored Markdown in runtime compilation, loaded with the compiler unless `gfm` is `false` |
 | `react-simple-code-editor` | `@atom63/mdx/editor` source editing |
 | `shiki` | Code block/source highlighting, loaded on demand |
 | `react-compare-slider` | `ImageCompare` block |

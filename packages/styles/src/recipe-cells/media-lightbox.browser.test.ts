@@ -92,7 +92,20 @@ async function draw(id: string): Promise<Drawn> {
   for (const made of [button, capsuleButton]) {
     if (state === 'disabled') (made as HTMLButtonElement).disabled = true
   }
-  root.append(control, controls, chevronStart, chevronEnd, dock, strip, errorCompact, errorPanel)
+  const clearSlide = element('div', 'a63-MediaLightbox-clear-slide')
+  const slideProbe = document.createElement('span')
+  clearSlide.append(slideProbe)
+  root.append(
+    control,
+    clearSlide,
+    controls,
+    chevronStart,
+    chevronEnd,
+    dock,
+    strip,
+    errorCompact,
+    errorPanel
+  )
   root.append(cursor, probe)
   host.replaceChildren(backdrop, presetBackdrop, root)
   if (state === 'hover') await force([control, capsuleButton, thumb], ['hover'])
@@ -117,6 +130,7 @@ async function draw(id: string): Promise<Drawn> {
       divider,
       controls,
       toolbar,
+      'clear-slide': clearSlide,
       'chevron-start': chevronStart,
       'chevron-end': chevronEnd,
       dock,
@@ -135,7 +149,12 @@ async function draw(id: string): Promise<Drawn> {
       retry,
       'retry-icon': retryIcon,
     },
-    probes: { root: probe, 'toolbar-icon-button': iconProbe, 'glass-button': glassProbe },
+    probes: {
+      root: probe,
+      'clear-slide': slideProbe,
+      'toolbar-icon-button': iconProbe,
+      'glass-button': glassProbe,
+    },
   }
 }
 

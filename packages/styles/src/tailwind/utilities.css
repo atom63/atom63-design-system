@@ -135,6 +135,14 @@
   mix-blend-mode: var(--a63-weather-muted-blend);
 }
 
+/* Media set aside but still usable: a rejected take, a stalled project's cover. The picture
+   fades and loses its colour, as MediaTile's `muted` draws it. Put it on the picture, never on
+   a row or card with text in it, whose text would drop below 4.5:1. */
+@utility media-muted {
+  opacity: var(--a63-media-muted-opacity);
+  filter: grayscale(1);
+}
+
 /* The floating material of menus, popovers and dialogs in one utility, for a
    surface of your own that floats: a dock, a command bar, a widget. It paints
    what the components paint (fill, the theme's gloss and texture, border,

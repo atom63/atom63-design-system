@@ -351,9 +351,8 @@
     "--a63-lightbox-pull-progress",
     "--a63-lightbox-zoom-progress",
     "--a63-marker-shadow",
-    "--a63-media-lightbox-inset-bottom",
-    "--a63-media-lightbox-inset-top",
     "--a63-media-lightbox-pull",
+    "--a63-media-muted-opacity",
     "--a63-media-scrim",
     "--a63-media-stage",
     "--a63-media-surface",
@@ -424,6 +423,8 @@
     "--a63-motion-ease-overlay",
     "--a63-motion-ease-scrim",
     "--a63-motion-ease-standard",
+    "--a63-motion-loading-delay",
+    "--a63-motion-loading-hold",
     "--a63-motion-progress-sweep-duration",
     "--a63-motion-skeleton-shimmer-duration",
     "--a63-motion-spinner-duration",
@@ -495,6 +496,7 @@
     "--a63-overlay-texture-blend",
     "--a63-overlay-texture-image",
     "--a63-page-gutter",
+    "--a63-page-title-bar-size",
     "--a63-page-width-default",
     "--a63-page-width-narrow",
     "--a63-page-width-narrower",
@@ -656,6 +658,8 @@
     "--a63-status-info-foreground",
     "--a63-status-info-subtle",
     "--a63-status-info-subtle-foreground",
+    "--a63-status-neutral",
+    "--a63-status-neutral-strong",
     "--a63-status-success",
     "--a63-status-success-foreground",
     "--a63-status-success-subtle",
@@ -1729,6 +1733,8 @@
     "success-foreground": "--a63-status-success-foreground",
     "warning": "--a63-status-warning",
     "warning-foreground": "--a63-status-warning-foreground",
+    "status-neutral": "--a63-status-neutral",
+    "status-neutral-strong": "--a63-status-neutral-strong",
     "destructive-subtle": "--a63-action-danger-subtle",
     "destructive-subtle-foreground": "--a63-action-danger-subtle-foreground",
     "info-subtle": "--a63-status-info-subtle",
@@ -2966,6 +2972,10 @@
     "--a63-marker-shadow": {
       "tier": "internal"
     },
+    "--a63-media-muted-opacity": {
+      "tier": "public",
+      "readOnly": true
+    },
     "--a63-media-scrim": {
       "tier": "public"
     },
@@ -3183,6 +3193,12 @@
     "--a63-motion-ease-standard": {
       "tier": "public",
       "readOnly": true
+    },
+    "--a63-motion-loading-delay": {
+      "tier": "internal"
+    },
+    "--a63-motion-loading-hold": {
+      "tier": "internal"
     },
     "--a63-motion-progress-sweep-duration": {
       "tier": "internal"
@@ -3914,6 +3930,12 @@
     },
     "--a63-status-info-subtle-foreground": {
       "tier": "internal"
+    },
+    "--a63-status-neutral": {
+      "tier": "public"
+    },
+    "--a63-status-neutral-strong": {
+      "tier": "public"
     },
     "--a63-status-success": {
       "tier": "public"

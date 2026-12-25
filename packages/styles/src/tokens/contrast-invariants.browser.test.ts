@@ -48,7 +48,7 @@ import { themeIds } from '../test/themes'
  *             theme, so anything that must be read takes secondary." So
  *             tertiary is measured on page, panel, control and muted only.
  *   graphic   every --a63-border-* token, --a63-focus-ring and every status
- *             accent --a63-status-<name> on every surface: 3:1 (WCAG 1.4.11).
+ *             accent --a63-status-<name> (and -strong) on every surface: 3:1 (WCAG 1.4.11).
  *             Exempt as decorative, per their docs: --a63-border-subtle
  *             ("hairlines between and around surfaces", public-tier.json) and
  *             --a63-border-control ("decorative edges keep --a63-border-control",
@@ -126,7 +126,9 @@ const TEXT = colorVars.filter(v => v.startsWith('--a63-text-'))
 const GRAPHIC = colorVars.filter(
   v =>
     !DECORATIVE.includes(v) &&
-    (v.startsWith('--a63-border-') || v === '--a63-focus-ring' || /^--a63-status-[a-z]+$/.test(v))
+    (v.startsWith('--a63-border-') ||
+      v === '--a63-focus-ring' ||
+      /^--a63-status-[a-z]+(?:-strong)?$/.test(v))
 )
 /* A surface token is a fill when its declarations are colours, not keywords. */
 const isKeyword = (value: string) =>

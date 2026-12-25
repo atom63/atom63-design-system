@@ -352,6 +352,16 @@
       }
     },
     {
+      "description": "A slide kept clear of the chrome knows a floating control's size, for the gutter it leaves beside the chevrons.",
+      "part": "clear-slide",
+      "when": {},
+      "slots": {
+        "control-size": {
+          "dim": [2.75, "rem"]
+        }
+      }
+    },
+    {
       "description": "Disabled, a floating control dims to 30%.",
       "part": "button",
       "when": {

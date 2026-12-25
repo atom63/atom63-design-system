@@ -67,6 +67,27 @@
   --media-tile-actions-width: calc(var(--a63-control-height-xs) * 2 + var(--a63-space-1));
 }
 
+/*
+ * A hidden caption leaves the layout but keeps naming the button. The hover lift and the pressed edge
+ * then have no fill to sit on, so an overlay on the picture takes them (the recipe paints it).
+ */
+.a63-MediaTile[data-caption='hidden'] .a63-MediaTile-caption {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.a63-MediaTile[data-caption='hidden'] .a63-MediaTile-media::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  content: '';
+  pointer-events: none;
+  transition: background-color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+}
+
 .a63-MediaTile-label {
   overflow: hidden;
   text-overflow: ellipsis;
@@ -136,7 +157,8 @@
 @media (prefers-reduced-motion: reduce) {
   .a63-MediaTile-check,
   .a63-MediaTile-check > svg,
-  .a63-MediaTile-media > * {
+  .a63-MediaTile-media > *,
+  .a63-MediaTile[data-caption='hidden'] .a63-MediaTile-media::after {
     transition: none;
   }
 }
@@ -160,6 +182,11 @@
   --media-tile-padding: var(--a63-space-1_5);
   --media-tile-radius: var(--radius-sm);
   --media-tile-font-size: var(--a63-control-font-size-xs);
+}
+
+/* A tile with its caption hidden is the picture alone, edge to edge. */
+.a63-MediaTile[data-caption='hidden'] {
+  --media-tile-padding: 0px;
 }
 
 /* The accent tone: the pressed edge takes the selection accent. */
@@ -207,7 +234,24 @@
 
 /* A muted tile fades its picture. */
 .a63-MediaTile[data-muted] .a63-MediaTile-button .a63-MediaTile-media > :not(.a63-MediaTile-check) {
-  opacity: var(--a63-action-disabled-opacity);
+  opacity: var(--a63-media-muted-opacity);
+}
+
+/* A pointer over a tile with its caption hidden shades the picture, where a captioned tile lifts its fill. */
+.a63-MediaTile[data-caption='hidden']:hover:not([data-disabled])
+  .a63-MediaTile-button
+  .a63-MediaTile-media::after {
+  background-color: var(--a63-on-media-veil);
+}
+
+/* Pressed with its caption hidden, the edge lies over the picture: two pixels, inside it. */
+.a63-MediaTile[data-caption='hidden']
+  .a63-MediaTile-button[data-pressed]
+  .a63-MediaTile-media::after {
+  outline-width: 2px;
+  outline-style: solid;
+  outline-color: var(--media-tile-pressed-edge);
+  outline-offset: -2px;
 }
 
 /* The check: an empty ring a step and a half from the corner, on the strong on-media veil, its icon hidden. */
@@ -251,6 +295,18 @@
   inset-inline-end: calc(var(--media-tile-padding) + var(--a63-space-1));
   gap: var(--a63-space-1);
   color: var(--a63-on-media-foreground);
+}
+
+/* With the caption hidden the corner mark sits as far in as the check across from it. */
+.a63-MediaTile[data-caption='hidden'] .a63-MediaTile-corner {
+  inset-block-start: var(--a63-space-1_5);
+  inset-inline-end: var(--a63-space-1_5);
+}
+
+/* A small tile's corner mark keeps in line with its smaller check. */
+.a63-MediaTile[data-size='sm'][data-caption='hidden'] .a63-MediaTile-corner {
+  inset-block-start: var(--a63-space-1);
+  inset-inline-end: var(--a63-space-1);
 }
 
 /* The label reads at a medium weight. */

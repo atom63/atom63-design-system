@@ -101,6 +101,7 @@ import {
   Kbd,
   KbdGroup,
   Label,
+  LoadingRegion,
   Menubar,
   MenubarMenu,
   MenubarTrigger,
@@ -859,10 +860,16 @@ function ProgressSpecimen() {
         ]}
         variant="labelled"
       />
-      <div className="flex items-center gap-group">
-        <Spinner />
-        <Skeleton className="h-4 flex-1" />
-      </div>
+      <LoadingRegion
+        className="flex items-center gap-group"
+        fallback={
+          <>
+            <Spinner />
+            <Skeleton className="h-4 flex-1" />
+          </>
+        }
+        loading
+      />
     </Stack>
   )
 }
@@ -1103,8 +1110,8 @@ const groups: readonly ThemeSpecimenGroup[] = [
       },
       { covers: ['alert'], label: 'Alert', Specimen: AlertSpecimen },
       {
-        covers: ['progress', 'meter', 'steps', 'spinner', 'skeleton'],
-        label: 'Progress, meter, steps, spinner, skeleton',
+        covers: ['progress', 'meter', 'steps', 'spinner', 'skeleton', 'loading-region'],
+        label: 'Progress, meter, steps, spinner, skeleton, loading region',
         Specimen: ProgressSpecimen,
       },
       {

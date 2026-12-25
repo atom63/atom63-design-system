@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { measureOriginMorph, paintOriginMorph } from './origin-morph'
+import { guessedMediaBox, measureOriginMorph, paintOriginMorph } from './origin-morph'
 
 function rect(left: number, top: number, width: number, height: number): DOMRect {
   return {
@@ -143,5 +143,17 @@ describe('paintOriginMorph', () => {
     const [insetY, insetX] = parse(media.style.clipPath)
     expect(insetX).toBeGreaterThanOrEqual(0)
     expect(insetY).toBeGreaterThanOrEqual(0)
+  })
+})
+
+describe('guessedMediaBox', () => {
+  it('lands inside a stage padded clear of the chrome', () => {
+    const stage = elementAt(rect(0, 0, 1000, 800), '0px')
+    stage.style.padding = '70px 50px 130px'
+    const media = document.createElement('div')
+    stage.append(media)
+    const origin = elementAt(rect(0, 0, 100, 100), '0px')
+
+    expect(guessedMediaBox(media, origin)).toEqual({ height: 600, left: 200, top: 70, width: 600 })
   })
 })

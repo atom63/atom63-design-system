@@ -4445,6 +4445,41 @@ export type LayeredSceneWidth = (typeof layeredSceneWidths)[number];
 export const layeredSceneWidths: readonly ["wide", "half"];
 
 // @public (undocumented)
+export interface LoadingRegionContract {
+    // (undocumented)
+    slots: readonly LoadingRegionSlot[];
+    // (undocumented)
+    states: readonly LoadingRegionState[];
+    // (undocumented)
+    visualArchetypes: readonly LoadingRegionVisualArchetype[];
+}
+
+// @public (undocumented)
+export const loadingRegionContract: {
+    slots: readonly ["loading-region"];
+    states: readonly ["loading", "ready"];
+    visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export type LoadingRegionSlot = (typeof loadingRegionSlots)[number];
+
+// @public (undocumented)
+export const loadingRegionSlots: readonly ["loading-region"];
+
+// @public (undocumented)
+export type LoadingRegionState = (typeof loadingRegionStates)[number];
+
+// @public (undocumented)
+export const loadingRegionStates: readonly ["loading", "ready"];
+
+// @public (undocumented)
+export type LoadingRegionVisualArchetype = (typeof loadingRegionVisualArchetypes)[number];
+
+// @public (undocumented)
+export const loadingRegionVisualArchetypes: readonly [];
+
+// @public (undocumented)
 export interface LoadMoreTriggerContract {
     // (undocumented)
     defaultVariant: LoadMoreTriggerVariant;
@@ -5650,7 +5685,17 @@ export type MediaLightboxVisualArchetype = (typeof mediaLightboxVisualArchetypes
 export const mediaLightboxVisualArchetypes: readonly [];
 
 // @public (undocumented)
+export type MediaTileCaption = (typeof mediaTileCaptions)[number];
+
+// @public (undocumented)
+export const mediaTileCaptions: readonly ["visible", "hidden"];
+
+// @public (undocumented)
 export interface MediaTileContract {
+    // (undocumented)
+    captions: readonly MediaTileCaption[];
+    // (undocumented)
+    defaultCaption: MediaTileCaption;
     // (undocumented)
     defaultIndicator: MediaTileIndicator;
     // (undocumented)
@@ -5674,12 +5719,14 @@ export interface MediaTileContract {
 // @public (undocumented)
 export const mediaTileContract: {
     defaultSize: "md";
+    defaultCaption: "visible";
     defaultIndicator: "none";
     defaultTone: "neutral";
     sizes: readonly ["sm", "md"];
     slots: readonly ["media-tile", "media-tile-button", "media-tile-media", "media-tile-check", "media-tile-corner", "media-tile-caption", "media-tile-label", "media-tile-description", "media-tile-actions"];
     states: readonly ["rest", "hover", "focus-visible", "pressed", "muted", "disabled"];
     visualArchetypes: readonly ["toggle"];
+    captions: readonly ["visible", "hidden"];
     indicators: readonly ["none", "check"];
     tones: readonly ["neutral", "accent"];
 };
@@ -8777,7 +8824,7 @@ export const themeRegistry: readonly [{
     }, {
         readonly lever: "paint";
         readonly note: "One grey face per mode for the page, panes and controls, white fields, black checks, solid brand menu rows and yellow tooltips.";
-        readonly tokens: 124;
+        readonly tokens: 125;
     }, {
         readonly lever: "material";
         readonly note: "No gloss anywhere: every fill is flat.";

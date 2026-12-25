@@ -116,6 +116,7 @@ import { LoadMoreTriggerState } from '@atom63/ui-foundation';
 import { LoadMoreTriggerStateAlias } from '@atom63/ui-foundation';
 import { LoadMoreTriggerVariant } from '@atom63/ui-foundation';
 import * as lucide_react from 'lucide-react';
+import { MediaTileCaption } from '@atom63/ui-foundation';
 import { MediaTileIndicator } from '@atom63/ui-foundation';
 import { MediaTileSize } from '@atom63/ui-foundation';
 import { MediaTileTone } from '@atom63/ui-foundation';
@@ -2217,6 +2218,15 @@ export function loadAndExtractColor(imageUrl: string, options?: ExtractColorOpti
 }): Promise<ExtractedColor>;
 
 // @public (undocumented)
+export function LoadingRegion(input: LoadingRegionProps): React$1.ReactElement;
+
+// @public (undocumented)
+export type LoadingRegionProps = useRender.ComponentProps<'div'> & {
+    fallback: React$1.ReactNode;
+    loading: boolean;
+};
+
+// @public (undocumented)
 export const LoadMoreTrigger: React$1.ForwardRefExoticComponent<LoadMoreTriggerProps & React$1.RefAttributes<HTMLDivElement>>;
 
 // @public (undocumented)
@@ -2273,6 +2283,7 @@ export function MediaTile(input: MediaTileProps): React$1.ReactElement;
 export type MediaTileProps = Omit<React$1.ComponentProps<'div'>, 'children' | 'onChange'> & {
     media: React$1.ReactNode;
     label: React$1.ReactNode;
+    caption?: MediaTileCaption;
     description?: React$1.ReactNode;
     actions?: React$1.ReactNode;
     corner?: React$1.ReactNode;
@@ -3223,6 +3234,8 @@ export interface SidebarNavSubListProps {
 
 // @public (undocumented)
 export type SidebarProps = React$1.ComponentProps<'div'> & {
+    role?: React$1.AriaRole;
+    'aria-label'?: string;
     side?: SidebarSide;
     variant?: SidebarVariant;
     collapsible?: SidebarCollapsible;
@@ -3603,6 +3616,12 @@ export type ToolbarButtonProps = Omit<ButtonProps, 'render'> & Pick<ToolbarPrimi
 // @public (undocumented)
 export function ToolbarGroup(input: ToolbarPrimitive.Group.Props): React$1.ReactElement;
 
+// @public (undocumented)
+export function ToolbarLink(input: ToolbarLinkProps): React$1.ReactElement;
+
+// @public
+export type ToolbarLinkProps = Omit<useRender.ComponentProps<'a'>, 'type'> & Pick<ButtonProps, 'edge' | 'indicator' | 'indicatorLabel' | 'shape' | 'size' | 'tone' | 'variant'>;
+
 export { ToolbarPrimitive }
 
 // @public (undocumented)
@@ -3674,6 +3693,7 @@ export interface UILabels {
     searchCommands: string;
     showOptions: string;
     showSuggestions: string;
+    sidebar: string;
     slideOf: (index: number, count: number) => string;
     slides: string;
     stepDone: string;

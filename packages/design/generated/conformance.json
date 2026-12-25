@@ -2094,6 +2094,37 @@
         }
       }
     },
+    "loading-region": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/loading-region.browser.test.ts › LoadingRegion golden cells match Chromium"
+        },
+        "outcomes": {
+          "fast-load-shows-no-placeholder": "tested",
+          "seen-placeholder-stays-a-minimum-time": "tested",
+          "restart-keeps-the-placeholder": "tested",
+          "reduced-motion-keeps-the-times": "tested",
+          "busy-from-the-start": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing"
+        },
+        "outcomes": {
+          "fast-load-shows-no-placeholder": "untested",
+          "seen-placeholder-stays-a-minimum-time": "untested",
+          "restart-keeps-the-placeholder": "untested",
+          "reduced-motion-keeps-the-times": "untested",
+          "busy-from-the-start": "untested"
+        }
+      }
+    },
     "marquee": {
       "react": {
         "role": "product",
@@ -2775,7 +2806,9 @@
           "list-hooks": "tested",
           "inline-hooks": "tested",
           "opts-out": "tested",
-          "variant-class": "tested"
+          "variant-class": "tested",
+          "table-text": "tested",
+          "task-name": "tested"
         }
       },
       "rune": {
@@ -2790,7 +2823,9 @@
           "list-hooks": "untested",
           "inline-hooks": "untested",
           "opts-out": "untested",
-          "variant-class": "untested"
+          "variant-class": "untested",
+          "table-text": "untested",
+          "task-name": "untested"
         }
       }
     },
@@ -3101,6 +3136,7 @@
         },
         "outcomes": {
           "is-a-named-toggle": "tested",
+          "keeps-its-name-without-a-caption": "tested",
           "reports-presses": "tested",
           "keeps-actions-apart": "tested"
         }
@@ -3119,6 +3155,7 @@
         },
         "outcomes": {
           "is-a-named-toggle": "untested",
+          "keeps-its-name-without-a-caption": "untested",
           "reports-presses": "untested",
           "keeps-actions-apart": "untested"
         }
@@ -4091,6 +4128,7 @@
           "toggles-from-its-shortcut": "tested",
           "offcanvas-leaves-the-tab-order": "tested",
           "marks-the-current-page": "tested",
+          "sits-in-a-landmark": "tested",
           "renders-through-any-element": "tested",
           "becomes-a-sheet-on-a-phone": "tested"
         }
@@ -4105,6 +4143,7 @@
           "toggles-from-its-shortcut": "untested",
           "offcanvas-leaves-the-tab-order": "untested",
           "marks-the-current-page": "untested",
+          "sits-in-a-landmark": "untested",
           "renders-through-any-element": "untested",
           "becomes-a-sheet-on-a-phone": "untested"
         }
@@ -4711,6 +4750,7 @@
           "one-tab-stop": "tested",
           "arrow-keys-move-focus": "tested",
           "exposes-toolbar-role-and-orientation": "tested",
+          "links-stay-links": "tested",
           "disabled-toolbar-disables-controls": "tested"
         }
       },
@@ -4725,6 +4765,7 @@
           "one-tab-stop": "untested",
           "arrow-keys-move-focus": "untested",
           "exposes-toolbar-role-and-orientation": "untested",
+          "links-stay-links": "untested",
           "disabled-toolbar-disables-controls": "untested"
         }
       }

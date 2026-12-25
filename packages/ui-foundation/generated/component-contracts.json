@@ -2619,6 +2619,16 @@
         }
       }
     },
+    "loading-region": {
+      "source": "packages/ui-foundation/contracts/components/loading-region.json",
+      "exportName": "loadingRegionContract",
+      "maturity": "preview",
+      "axes": [],
+      "slots": ["loading-region"],
+      "states": ["loading", "ready"],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
     "marquee": {
       "source": "packages/ui-foundation/contracts/components/marquee.json",
       "exportName": "marqueeContract",
@@ -3018,6 +3028,7 @@
       "maturity": "preview",
       "axes": [
         { "name": "sizes", "values": ["sm", "md"], "default": "md" },
+        { "name": "captions", "values": ["visible", "hidden"], "default": "visible" },
         { "name": "indicators", "values": ["none", "check"], "default": "none" },
         { "name": "tones", "values": ["neutral", "accent"], "default": "neutral" }
       ],

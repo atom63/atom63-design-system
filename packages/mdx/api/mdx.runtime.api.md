@@ -4,22 +4,37 @@
 
 ```ts
 
+import { CompileOptions } from '@mdx-js/mdx';
 import { ComponentType } from 'react';
 import { HighlighterCore } from 'shiki/core';
 
 // @public
-export function compileMdx(source: string): Promise<MdxComponent>;
+export function compileMdx(source: string, input?: MdxCompileOptions): Promise<MdxComponent>;
 
 // @public
-export function getLoadedHighlighter(): HighlighterCore | null;
+export function getLoadedHighlighter(...languages: string[]): HighlighterCore | null;
 
 // @public
-export function loadHighlighter(): Promise<HighlighterCore>;
+export function loadHighlighter(...languages: string[]): Promise<HighlighterCore>;
+
+// @public (undocumented)
+export interface MdxCompileOptions {
+    allowCode?: boolean;
+    format?: 'md' | 'mdx';
+    gfm?: boolean;
+    rehypePlugins?: CompileOptions['rehypePlugins'];
+    remarkPlugins?: CompileOptions['remarkPlugins'];
+}
 
 // @public (undocumented)
 export type MdxComponent = ComponentType<{
     components?: Record<string, unknown>;
 }>;
+
+// @public (undocumented)
+export interface MdxRuntimeOptions extends MdxCompileOptions {
+    debounceMs?: number;
+}
 
 // @public (undocumented)
 export interface MdxRuntimeResult {
@@ -43,7 +58,7 @@ export type ShikiHighlightResult = {
 };
 
 // @public
-export function useMdxRuntime(source: string, debounceMs?: number): MdxRuntimeResult;
+export function useMdxRuntime(source: string, options?: number | MdxRuntimeOptions): MdxRuntimeResult;
 
 // @public (undocumented)
 export function useShikiHighlight(code: string, lang?: string): string | null;

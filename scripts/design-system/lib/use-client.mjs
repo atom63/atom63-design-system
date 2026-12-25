@@ -20,9 +20,8 @@
 
 // Modules without the directive that share a built file with client modules.
 // The file stays unmarked so their exports (DEFAULT_MEDIA_LIGHTBOX_LABELS,
-// isVideoSrc, THEME_OPTIONS, …) keep working in a server component; the client
-// modules beside them get no boundary there. Today that is the media and
-// lightbox internals and the theme entry.
+// isVideoSrc, …) keep working in a server component; the client modules beside
+// them get no boundary there. Today that is the media and lightbox internals.
 export const serverSafeByPackage = {
   '@atom63/ui-react': [
     'src/lib/component-motion/image.generated.ts',
@@ -48,12 +47,7 @@ export const serverSafeByPackage = {
     'src/media/video-modal.tsx',
     'src/media/video-thumbnail.tsx',
     'src/media/video.tsx',
-    'src/theme/appearance/appearance-section.tsx',
-    'src/theme/core/apply-personalization.ts',
-    'src/theme/core/auto-contrast.ts',
-    'src/theme/core/auto-primary.ts',
-    'src/theme/core/options.ts',
-    'src/theme/core/parse-personalization.ts',
+    // Factories an app calls at module level, with no component of their own to mark.
     'src/theme/providers/create-personalization-controller.tsx',
     'src/theme/providers/create-theme-provider.tsx',
   ],

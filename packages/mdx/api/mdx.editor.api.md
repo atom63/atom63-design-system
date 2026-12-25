@@ -4,14 +4,17 @@
 
 ```ts
 
+import { CompileOptions } from '@mdx-js/mdx';
 import { ComponentType } from 'react';
 import * as React_2 from 'react';
 
 // @public
 export function MdxLivePreview(input: MdxLivePreviewProps): React_2.JSX.Element;
 
+// Warning: (ae-forgotten-export) The symbol "MdxCompileOptions" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
-export interface MdxLivePreviewProps {
+export interface MdxLivePreviewProps extends MdxCompileOptions {
     // (undocumented)
     components: Record<string, ComponentType<unknown>>;
     // (undocumented)

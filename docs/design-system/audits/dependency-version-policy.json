@@ -91,6 +91,7 @@
         "motion": "^14.14.0",
         "react-compare-slider": "^4.0.0",
         "react-simple-code-editor": "^0.14.1",
+        "remark-gfm": "^4.0.1",
         "shiki": "^4.6.0"
       }
     },

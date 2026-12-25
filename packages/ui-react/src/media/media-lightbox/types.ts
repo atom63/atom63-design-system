@@ -173,9 +173,13 @@ export interface MediaLightboxProps {
    * phone. Called per item, so each one can offer different actions; return
    * `null` for none.
    *
-   * The row fades with the rest of the chrome (auto-hide and the
-   * pull-to-dismiss fade), clears the bottom safe area, and stays inside the
-   * focus trap. Presses there never page, zoom or close. Draw the buttons as
+   * A viewer with `actions` is one where people decide on what they see, so
+   * pictures and videos keep clear of the controls and the dock instead of
+   * filling the screen, and the chrome stays up instead of idling away; a
+   * touch tap still hides it, and the picture holds still when it does. This
+   * holds for the whole gallery, including an item whose own row is `null`.
+   *
+   * The row clears the bottom safe area and stays inside the focus trap. Presses there never page, zoom or close. Draw the buttons as
    * `Button variant="overlay"`: in this row it takes the same dark glass as
    * the built-in controls, which holds contrast on the black phone stage, the
    * themed backdrop above `sm` and light `render` content alike.
@@ -184,8 +188,8 @@ export interface MediaLightboxProps {
   /**
    * Extra controls for the item on screen, at the start of the top-right
    * cluster beside Close: one icon button, such as a details toggle, fits
-   * best. Called per item; return `null` for none. Same chrome rules as
-   * `actions`. Draw it as `Button variant="overlay" shape="round"
+   * best. Called per item; return `null` for none. It fades with the rest of
+   * the chrome, and presses there never page, zoom or close. Draw it as `Button variant="overlay" shape="round"
    * size="icon-xl"` with an `aria-label` to match the built-in controls.
    */
   toolbar?: (item: MediaLightboxItem, index: number) => React.ReactNode

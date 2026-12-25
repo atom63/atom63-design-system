@@ -1,8 +1,9 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import type * as React from 'react'
 import { describe, expect, it, vi } from 'vitest'
 
-import { Toolbar, ToolbarButton, ToolbarGroup, ToolbarSeparator } from './toolbar'
+import { Toolbar, ToolbarButton, ToolbarGroup, ToolbarLink, ToolbarSeparator } from './toolbar'
 
 function Formatting({ disabled, onBold }: { disabled?: boolean; onBold?: () => void }) {
   return (
@@ -69,5 +70,79 @@ describe('Toolbar', () => {
     expect(bold).toHaveClass('a63-Button', 'a63-Toolbar-button')
     expect(bold).toHaveAttribute('data-variant', 'ghost')
     expect(bold).toHaveAttribute('data-tone', 'muted')
+  })
+
+  it('walks links with the arrow keys, as real links that look like its buttons', async () => {
+    const user = userEvent.setup()
+    render(
+      <Toolbar aria-label="Reading">
+        <ToolbarLink href="/previous">Previous</ToolbarLink>
+        <ToolbarButton>Contents</ToolbarButton>
+        <ToolbarLink aria-label="Next" href="/next" size="icon-sm">
+          <svg aria-hidden />
+        </ToolbarLink>
+      </Toolbar>
+    )
+    const previous = screen.getByRole('link', { name: 'Previous' })
+    const next = screen.getByRole('link', { name: 'Next' })
+    expect(previous.tagName).toBe('A')
+    expect(previous).toHaveAttribute('href', '/previous')
+    expect(previous).not.toHaveAttribute('type')
+    expect(previous).not.toHaveAttribute('role')
+    expect(previous).toHaveClass('a63-Button', 'a63-Toolbar-button')
+    expect(previous).toHaveAttribute('data-variant', 'ghost')
+    expect(previous).toHaveAttribute('data-tone', 'muted')
+    expect(next).toHaveAttribute('data-size', 'icon-sm')
+
+    await user.tab()
+    expect(previous).toHaveFocus()
+    expect(next).toHaveAttribute('tabindex', '-1')
+    await user.keyboard('{ArrowRight}{ArrowRight}')
+    expect(next).toHaveFocus()
+    await user.keyboard('{ArrowRight}')
+    expect(previous).toHaveFocus()
+  })
+
+  it('renders a router link through render, keeping its props, ref and click handler', async () => {
+    const user = userEvent.setup()
+    const navigate = vi.fn()
+    const onClick = vi.fn()
+    const ref = { current: null as HTMLAnchorElement | null }
+    function RouterLink({
+      children,
+      onClick,
+      to,
+      ...props
+    }: React.ComponentProps<'a'> & { to: string }) {
+      return (
+        <a
+          {...props}
+          href={to}
+          onClick={event => {
+            onClick?.(event)
+            event.preventDefault()
+            navigate(to)
+          }}
+        >
+          {children}
+        </a>
+      )
+    }
+    render(
+      <Toolbar aria-label="Reading">
+        <ToolbarButton>Contents</ToolbarButton>
+        <ToolbarLink onClick={onClick} ref={ref} render={<RouterLink to="/next" />}>
+          Next
+        </ToolbarLink>
+      </Toolbar>
+    )
+    const next = screen.getByRole('link', { name: 'Next' })
+    expect(next).toHaveAttribute('href', '/next')
+    expect(next).toHaveClass('a63-Toolbar-button')
+    expect(ref.current).toBe(next)
+    await user.tab()
+    await user.keyboard('{ArrowRight}{Enter}')
+    expect(onClick).toHaveBeenCalledOnce()
+    expect(navigate).toHaveBeenCalledExactlyOnceWith('/next')
   })
 })

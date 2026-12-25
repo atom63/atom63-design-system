@@ -105,6 +105,12 @@
     "list-item-gap": {
       "at": ":where(.mdx-ul, .mdx-ol) > :not(:last-child)"
     },
+    "task-item": {
+      "at": ":is(.mdx-ul, .mdx-ol) > .task-list-item"
+    },
+    "task-checkbox": {
+      "at": ":is(.mdx-ul, .mdx-ol) > .task-list-item input[type='checkbox']"
+    },
     "rule": {
       "at": ".mdx-hr"
     },
@@ -209,6 +215,9 @@
     },
     "table-cell": {
       "at": ".mdx-td"
+    },
+    "table-cell-prose": {
+      "at": ".mdx-td[data-prose]"
     },
     "table-caption": {
       "at": ".mdx-caption"

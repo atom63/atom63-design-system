@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "loading-region",
+  "description": "When LoadingRegion shows its placeholder: after the loading delay, and then for at least the loading hold. It draws no look of its own. The web runs the two as one animation, whose delay keeps the placeholder unseen and whose length is the time the component waits out before it swaps in the content; loading-region.native.css holds its keyframes, fill and easing.",
+  "axes": [],
+  "rules": [
+    {
+      "description": "While loading, the placeholder waits out the delay, then holds.",
+      "when": {
+        "state": "loading"
+      },
+      "properties": {
+        "animation-delay": {
+          "var": "--a63-motion-loading-delay"
+        },
+        "animation-duration": {
+          "var": "--a63-motion-loading-hold"
+        }
+      }
+    }
+  ]
+}

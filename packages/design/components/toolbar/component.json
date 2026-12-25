@@ -4,7 +4,7 @@
   "intent": "Gather the actions and controls that act on one view or one selection into a single row (or column), reached as one Tab stop and walked with the arrow keys.",
   "usage": {
     "summary": "Toolbar groups the actions and controls that act on one view or selection into a single row with arrow-key focus.",
-    "when": "Put the view's secondary actions in a Toolbar as muted ghost buttons, group related ones, separate the groups, and keep the main action outside it at full contrast.",
+    "when": "Put the view's secondary actions in a Toolbar as muted ghost buttons, group related ones, separate the groups, and keep the main action outside it at full contrast. Use ToolbarLink, not ToolbarButton, for an action that navigates; it has no disabled state, so leave it out when there is nowhere to go.",
     "related": ["button", "button-group", "toggle-group"]
   },
   "composes": "button",
@@ -24,6 +24,10 @@
     "button": {
       "role": "An action: a muted ghost Button, icon-only in dense rows, at full contrast on hover, focus and press.",
       "presence": "always"
+    },
+    "link": {
+      "role": "An action that goes somewhere, such as the next piece: a real link with the look and axes of a button.",
+      "presence": "optional"
     }
   },
   "states": {
@@ -50,7 +54,12 @@
     "navigate": {
       "description": "Tab enters the toolbar on one control and leaves it on the next; the arrow keys along its direction move between its controls and wrap at the ends.",
       "states": ["rest", "focus-visible"],
-      "outcomes": ["one-tab-stop", "arrow-keys-move-focus", "exposes-toolbar-role-and-orientation"]
+      "outcomes": [
+        "one-tab-stop",
+        "arrow-keys-move-focus",
+        "exposes-toolbar-role-and-orientation",
+        "links-stay-links"
+      ]
     },
     "disable": {
       "description": "A disabled toolbar disables every control in it; a disabled control keeps its place in the arrow-key order.",
@@ -89,6 +98,17 @@
           "renderer": "react",
           "file": "packages/ui-react/src/components/toolbar/toolbar.test.tsx",
           "name": "exposes the toolbar role, name and orientation"
+        }
+      ]
+    },
+    "links-stay-links": {
+      "kind": "accessibility",
+      "description": "A link in the toolbar is read as a link, keeps its destination and takes its place in the arrow-key walk.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/toolbar/toolbar.test.tsx",
+          "name": "walks links with the arrow keys, as real links that look like its buttons"
         }
       ]
     },

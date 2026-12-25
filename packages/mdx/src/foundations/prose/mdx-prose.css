@@ -351,6 +351,20 @@
   margin-block-end: var(--a63-space-2);
 }
 
+/* A task has no marker: its checkbox is the marker. */
+:is(.mdx-ul, .mdx-ol) > .task-list-item {
+  list-style-type: none;
+}
+
+/* The checkbox hangs in the list's indent, space-4 wide with space-1 and the text's own space after it, so tasks line up with the items of any other list. */
+:is(.mdx-ul, .mdx-ol) > .task-list-item input[type='checkbox'] {
+  inline-size: var(--a63-space-4);
+  block-size: var(--a63-space-4);
+  margin-block: 0;
+  margin-inline: calc(var(--a63-space-6) * -1) var(--a63-space-1);
+  vertical-align: text-bottom;
+}
+
 /* The rule: a hairline with eight units of space above and below. */
 .mdx-hr {
   margin-block: calc(var(--a63-space-unit) * 8);
@@ -668,12 +682,19 @@
   color: var(--a63-text-primary);
 }
 
-/* A body cell: space-3 inline and space-2 block, centred on the row, secondary. */
+/* A body cell: space-3 inline and space-2 block, at the top of the row, secondary. A short value or a token name stays on one line, as in any table. */
 .mdx-td {
   padding-inline: var(--a63-space-3);
   padding-block: var(--a63-space-2);
-  vertical-align: middle;
+  vertical-align: top;
   color: var(--a63-text-secondary);
+}
+
+/* A cell of text wraps, inside a word only where the word is wider than the table. It keeps six characters to a line, so a Chinese or Japanese column, which may break after any character, is not squeezed to one or two. */
+.mdx-td[data-prose] {
+  min-inline-size: calc(6em + calc(var(--a63-space-3) * 2));
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 
 /* The caption: xs and balanced, secondary, space-3 below the table. */
