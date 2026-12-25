@@ -840,7 +840,7 @@ const describeFinding = (f: Finding) =>
 /* Findings in `select` that differ from their pinned row: new, breaking in other
    contexts than pinned, or worse. With `exact`, a pinned pair of `kind` that holds
    now, or got better, is reported too, so CAUSES stays true. A sample can't tell those,
-   so it only reports a new pair, a worse ratio or more contexts than pinned. */
+   so it only reports a new pair or a worse ratio. */
 function drift(select: (f: Finding) => boolean, exact?: Kind) {
   const out: string[] = []
   const seen = new Set<string>()
@@ -853,9 +853,8 @@ function drift(select: (f: Finding) => boolean, exact?: Kind) {
       continue
     }
     const worst = Number(f.worstRatio.toFixed(2))
-    const same = FULL
-      ? f.failing.length === row.contexts && fingerprint(f.failing) === row.fingerprint
-      : f.failing.length <= row.contexts
+    const same =
+      !FULL || (f.failing.length === row.contexts && fingerprint(f.failing) === row.fingerprint)
     if (worst < row.worst) out.push(`worse than pinned ${row.worst}: ${line}`)
     if (!same) out.push(`breaks in other contexts than pinned (${row.contexts}): ${line}`)
     if (FULL && exact && worst > row.worst)

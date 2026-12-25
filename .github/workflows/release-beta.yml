@@ -179,7 +179,9 @@ jobs:
           open=$(gh pr list --head "$BRANCH" --state open --json isDraft --jq '.[] | .isDraft')
           # Back to a draft before the push, so CI runs only the light check on
           # each rewrite; the full run waits for "Ready for review".
-          if [ "$open" = "false" ]; then gh pr ready --undo "$BRANCH"; fi
+          if [ "$open" = "false" ]; then
+            gh pr ready --undo "$BRANCH" || echo "::warning::Could not turn the pull request back into a draft; it runs the full CI."
+          fi
           git push --force origin "$BRANCH"
           body=$(printf '%s\n\n%s\n\n%s\n' \
             "Merging this pull request publishes these versions to the npm \`beta\` tag through the Release beta workflow. It stays a draft while changes collect; mark it ready for review to run the full CI, which the merge needs:" \
@@ -214,8 +216,8 @@ jobs:
           test -f .changeset/pre.json
           node -e "const pre=require('./.changeset/pre.json'); if (pre.mode !== 'pre' || pre.tag !== 'beta') { throw new Error('Expected Changesets prerelease mode with tag beta') }"
 
-      # ci-status is the job branch protection requires; it passes only when every
-      # CI job passed or was skipped on purpose. It appears once the other CI jobs end.
+      # ci-full passes only when a run left no CI job out and all of them passed.
+      # It appears once the other CI jobs end.
       - name: Check that CI passed on these files
         env:
           GH_TOKEN: ${{ github.token }}

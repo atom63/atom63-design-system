@@ -45,6 +45,7 @@ jobs:
       jobs: ${{ steps.plan.outputs.jobs }}
       contrast: ${{ steps.plan.outputs.contrast }}
       status: ${{ steps.plan.outputs.status }}
+      full: ${{ steps.plan.outputs.full }}
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -504,6 +505,17 @@ jobs:
             for (const [name, job] of Object.entries(needs)) console.log(`${name}: ${job.result}`)
             if (bad.length) process.exit(1)
           '
+
+  # Passes only when every job there is ran and passed. The release preflight asks for
+  # it, because a pull request's ci-status also passes with jobs left out.
+  ci-full:
+    if: always() && needs.plan.outputs.full == 'true'
+    needs: [plan, ci-status]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require a passing ci-status
+        run: test "${{ needs.ci-status.result }}" = success
 
   # Nobody watches a nightly run, so a failure opens an issue, or adds to the open one.
   nightly-report:

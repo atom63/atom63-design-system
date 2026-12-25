@@ -27,23 +27,30 @@ export function findReleasePull(pulls, commit) {
   return pull?.head.ref === releaseBranch ? pull : undefined
 }
 
-/** The state of the newest ci-status run GitHub Actions reported: 'passed', 'failed' or 'pending'. */
-export function ciStatus(checkRuns) {
+/**
+ * The check a CI run reports once every job there is passed. A pull request's `ci-status` also passes
+ * when jobs were left out because they could not see the change, so a release asks for this one.
+ */
+export const fullRunCheck = 'ci-full'
+
+/** The state of the newest run of a check GitHub Actions reported: 'passed', 'failed', 'skipped' or 'pending'. */
+export function ciStatus(checkRuns, name = 'ci-status') {
   const latest = checkRuns
-    .filter(run => run.name === 'ci-status' && run.app?.slug === 'github-actions')
+    .filter(run => run.name === name && run.app?.slug === 'github-actions')
     .sort((a, b) => Date.parse(a.started_at) - Date.parse(b.started_at))
     .at(-1)
   if (latest?.status !== 'completed') return 'pending'
+  if (latest.conclusion === 'skipped') return 'skipped'
   return latest.conclusion === 'success' ? 'passed' : 'failed'
 }
 
 /** Whether the pull request's CI covers the release commit, with the reason for the log. */
-export function pullCiCovers({ pull, commitTree, headTree, headCheckRuns }) {
-  if (!pull) return { covered: false, reason: 'no merged Version Packages pull request' }
+export function pullCiCovers({ pull, commitTree, headTree, headCheckRuns, check = 'ci-status' }) {
+  if (!pull) return { covered: false, reason: 'no merged pull request' }
   if (!commitTree || commitTree !== headTree)
     return { covered: false, reason: `main differs from the head of #${pull.number}` }
-  const status = ciStatus(headCheckRuns)
+  const status = ciStatus(headCheckRuns, check)
   if (status !== 'passed')
-    return { covered: false, reason: `ci-status on the head of #${pull.number}: ${status}` }
+    return { covered: false, reason: `${check} on the head of #${pull.number}: ${status}` }
   return { covered: true, reason: `CI passed on the same tree (${commitTree}) in #${pull.number}` }
 }

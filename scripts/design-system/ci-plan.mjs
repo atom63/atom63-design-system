@@ -8,6 +8,7 @@ import process from 'node:process'
 import { setTimeout as sleep } from 'node:timers/promises'
 
 import { planCi } from './lib/ci-plan.mjs'
+import { publishedPackageDirs } from './published-packages.mjs'
 import { findMergedPull, pullCiCovers } from './lib/release-preflight.mjs'
 
 const {
@@ -20,6 +21,7 @@ const payload = JSON.parse(readFileSync(eventPath, 'utf8'))
 
 const run = (command, args) =>
   execFileSync(command, args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })
+const git = (...args) => run('git', args)
 const api = path => JSON.parse(run('gh', ['api', `repos/${repository}/${path}`]))
 const treeOf = commit => api(`git/commits/${commit}`).tree.sha
 
@@ -47,20 +49,37 @@ async function coveredByPull() {
   return false
 }
 
-// HEAD is the pull request's merge into its base, or a squashed merge on main: either way the
-// change is the difference from the first parent.
-const files =
-  event === 'pull_request' || event === 'push'
-    ? run('git', ['diff', '--name-only', '--no-renames', 'HEAD^1', 'HEAD'])
-        .split('\n')
-        .filter(Boolean)
-    : []
+/**
+ * The files this run's change touches, against HEAD's first parent: the pull request's merge into
+ * main, or a squashed merge on main. Empty when that parent is not the whole story (a pull request
+ * into another branch, a push of several commits), and an empty list runs every job.
+ */
+function changedFiles() {
+  const base = event === 'pull_request' && payload.pull_request.base.ref === 'main'
+  const single = event === 'push' && payload.before === git('rev-parse', 'HEAD^1').trim()
+  if (!base && !single) return []
+  return git('diff', '--name-only', '--no-renames', 'HEAD^1', 'HEAD').split('\n').filter(Boolean)
+}
 
+/** Whether a push changed a published version, however it was merged and titled. */
+const bumpsVersion = () =>
+  publishedPackageDirs.some(dir => {
+    const version = commit => {
+      try {
+        return JSON.parse(git('show', `${commit}:${dir}/package.json`)).version
+      } catch {
+        return undefined
+      }
+    }
+    return version('HEAD^1') !== version('HEAD')
+  })
+
+const files = changedFiles()
 const plan = planCi({
   event,
   headRef: payload.pull_request?.head.ref,
   draft: payload.pull_request?.draft,
-  versionCommit: (payload.head_commit?.message ?? '').startsWith('chore: version packages'),
+  versionCommit: event === 'push' && bumpsVersion(),
   covered: event === 'push' && (await coveredByPull()),
   files,
   changesets: files

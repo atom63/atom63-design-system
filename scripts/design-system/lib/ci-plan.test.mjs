@@ -22,6 +22,8 @@ it('runs only checks for a record, and the packages when a changeset releases so
   assert.deepEqual(pull(record, { changesets: ["---\n'@atom63/mdx': patch\n---\nFix."] }).jobs, [
     'checks',
     'packages',
+    'docs',
+    'docs-visual',
   ])
   // The docs site reads this one.
   assert.ok(pull(['docs/design-system/roadmap-next.md']).jobs.includes('docs'))
@@ -43,6 +45,7 @@ it('leaves out only the jobs that cannot see a change', () => {
 
 it('walks the whole contrast domain when the palette changes', () => {
   assert.equal(pull(['packages/design/tokens/surface.resolver.json']).contrast, 'full')
+  assert.equal(pull(['packages/ui-react/src/theme/core/auto-primary.ts']).contrast, 'full')
   assert.equal(pull(['packages/ui-react/src/components/card/card.css']).contrast, 'sample')
 })
 
@@ -50,6 +53,10 @@ it('runs everything before a release, and only the version set while it is a dra
   const ready = planCi({ ...release, files: ['docs/runs/a.md'] })
   assert.equal(ready.contrast, 'full')
   assert.equal(ready.status, 'ci-status')
+  assert.equal(ready.full, true)
+  // A release needs `ci-full`, which a run that left something out never reports.
+  assert.equal(planCi({ event: 'push', covered: true }).full, false)
+  assert.equal(pull([]).full, false)
   for (const job of [...all, 'cross-browser']) assert.ok(ready.jobs.includes(job), job)
   assert.deepEqual(planCi({ event: 'schedule' }).jobs, ready.jobs)
   const draft = planCi({ ...release, draft: true })

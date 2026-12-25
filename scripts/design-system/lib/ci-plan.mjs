@@ -32,6 +32,7 @@ const RELEASE_JOBS = [...PULL_JOBS, 'cross-browser']
 const RECORDS = [
   /^docs\/(runs|harness|research)\//,
   /^docs\/design-system\/(?!roadmap-next\.md$)[^/]+\.md$/,
+  /^docs\/design-system\/audits\/registry-consumer-smoke\.json$/,
   /^\.claude\//,
   /^[^/]+\.md$/,
   /^\.changeset\//,
@@ -61,8 +62,16 @@ const BLIND = {
   'docs-visual': RECORDS,
 }
 
+/** `packages` installs the set the pending changesets would release; the docs changelog lists them. */
+const READS_CHANGESETS = new Set(['packages', 'docs', 'docs-visual'])
+
 /** A palette change can fail between two of the sampled tints, so it walks them all. */
-const PALETTE = /^packages\/design\/(tokens|lib)\//
+const PALETTE = [
+  /^packages\/design\/(tokens|lib)\//,
+  /^packages\/styles\/(scripts\/|src\/tokens\/contrast)/,
+  /^packages\/ui-react\/src\/theme\/core\//,
+  /^scripts\/design-system\/(plate-palette|lib\/plate-palette)\.mjs$/,
+]
 
 /** Whether a changeset releases something, rather than recording that nothing ships. */
 export const bumpsPackage = changeset =>
@@ -77,7 +86,7 @@ export const bumpsPackage = changeset =>
  * @param {boolean} [run.covered] whether a pull request's CI passed on the files a push holds
  * @param {string[]} [run.files] the changed files
  * @param {string[]} [run.changesets] the text of the changed changesets
- * @returns {{ kind: string, jobs: string[], contrast: 'full' | 'sample', status: string }}
+ * @returns {{ kind: string, jobs: string[], contrast: 'full' | 'sample', status: string, full: boolean }}
  */
 export function planCi({
   event,
@@ -93,6 +102,8 @@ export function planCi({
     jobs,
     contrast,
     status,
+    // Everything ran: the `ci-full` check says so, and only that lets a release publish.
+    full: kind === 'nightly' || kind === 'release',
   })
   if (event === 'schedule' || event === 'workflow_dispatch')
     return plan('nightly', RELEASE_JOBS, 'full')
@@ -104,10 +115,12 @@ export function planCi({
   if (event === 'push' && versionCommit) return plan('release', RELEASE_JOBS, 'full')
 
   const released = changesets.some(bumpsPackage)
-  const contrast = files.length === 0 || files.some(file => PALETTE.test(file)) ? 'full' : 'sample'
+  const contrast =
+    files.length === 0 || files.some(file => PALETTE.some(path => path.test(file)))
+      ? 'full'
+      : 'sample'
   const jobs = PULL_JOBS.filter(job => {
-    // It installs the set the pending changesets would release.
-    if (job === 'packages' && released) return true
+    if (released && READS_CHANGESETS.has(job)) return true
     const blind = BLIND[job]
     // No list of files is no reason to leave a job out.
     return !blind || files.length === 0 || !files.every(file => blind.some(path => path.test(file)))
