@@ -240,7 +240,7 @@
         {
           "renderer": "react",
           "file": "packages/ui-react/src/components/sidebar/sidebar.test.tsx",
-          "name": "is a named landmark with collapsible=\"%s\""
+          "name": "is a named landmark however it collapses"
         },
         {
           "renderer": "react",

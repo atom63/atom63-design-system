@@ -374,10 +374,9 @@ describe('Sidebar', () => {
     expect(panel()).not.toHaveAttribute('inert')
   })
 
-  it.each(['none', 'offcanvas', 'icon'] as const)(
-    'is a named landmark with collapsible="%s"',
-    collapsible => {
-      const { getByRole, queryByRole, rerender } = render(
+  it('is a named landmark however it collapses', () => {
+    for (const collapsible of ['none', 'offcanvas', 'icon'] as const) {
+      const { getByRole, queryByRole, rerender, unmount } = render(
         <SidebarProvider>
           <Sidebar collapsible={collapsible}>
             <nav aria-label="Main">
@@ -414,8 +413,9 @@ describe('Sidebar', () => {
       )
       expect(queryByRole('region')).toBeNull()
       expect(document.querySelector('[role="none"]')).not.toHaveAttribute('aria-label')
+      unmount()
     }
-  )
+  })
 
   it('takes its landmark name from the UI labels or the phone title', () => {
     const { getByRole, rerender } = render(
