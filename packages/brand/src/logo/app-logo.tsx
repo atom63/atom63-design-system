@@ -67,7 +67,6 @@ export interface AppLogoProps {
   colored?: boolean
   /** The symbol's height in px; the wordmark and gap scale from it. */
   height?: number
-  /** Below a `height` of 44, use `horizontal` or `symbol` instead of `vertical`: its wordmark gets too small. */
   variant?: 'horizontal' | 'symbol' | 'vertical' | 'wordmark'
 }
 
@@ -90,11 +89,11 @@ export function AppLogo({
           style={{
             alignItems: 'center',
             display: 'inline-flex',
-            gap: height * LOCKUP.gap,
+            gap: height * LOCKUP.horizontal.gap,
           }}
         >
           <SymbolSvg decorative size={height} style={symbolStyle} />
-          <WordmarkSvg decorative height={height * LOCKUP.horizontalWordmarkHeight} />
+          <WordmarkSvg decorative height={height * LOCKUP.horizontal.wordmarkHeight} />
         </div>
       )
 
@@ -108,14 +107,11 @@ export function AppLogo({
             alignItems: 'center',
             display: 'inline-flex',
             flexDirection: 'column',
-            gap: height * LOCKUP.gap,
+            gap: height * LOCKUP.vertical.gap,
           }}
         >
           <SymbolSvg decorative size={height} style={symbolStyle} />
-          <WordmarkSvg
-            decorative
-            height={(height * LOCKUP.verticalWordmarkWidth) / WORDMARK_ASPECT}
-          />
+          <WordmarkSvg decorative height={height * LOCKUP.vertical.wordmarkHeight} />
         </div>
       )
 

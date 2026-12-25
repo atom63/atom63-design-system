@@ -32,13 +32,13 @@ describe('AppLogo', () => {
     expect(screen.getByRole('img', { name: 'ATOM63' })).toHaveStyle({ gap: '8px' })
   })
 
-  it('sets the vertical wordmark as wide as the symbol, one fifth below it', () => {
-    const { container } = render(<AppLogo height={70} variant="vertical" />)
+  it('sets the vertical wordmark wider than the symbol, so it stays legible', () => {
+    const { container } = render(<AppLogo height={50} variant="vertical" />)
     const [symbol, wordmark] = container.querySelectorAll('svg')
-    expect(symbol).toHaveAttribute('width', '70')
-    expect(wordmark).toHaveAttribute('width', '70')
-    expect(wordmark).toHaveAttribute('height', '10')
-    expect(screen.getByRole('img', { name: 'ATOM63' })).toHaveStyle({ gap: '14px' })
+    expect(symbol).toHaveAttribute('width', '50')
+    expect(wordmark).toHaveAttribute('height', '18')
+    expect(wordmark).toHaveAttribute('width', '126')
+    expect(screen.getByRole('img', { name: 'ATOM63' })).toHaveStyle({ gap: '12px' })
   })
 
   it('paints the symbol with the primary action token when colored', () => {

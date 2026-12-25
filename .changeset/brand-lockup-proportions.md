@@ -1,4 +1,4 @@
 ---
 ---
 
-Set the ATOM63 logo lockups to the approved proportions (private brand package and docs site only).
+Set the horizontal ATOM63 logo to the approved proportions (private brand package and docs site only).

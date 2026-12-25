@@ -53,20 +53,24 @@ const LOGO_HEIGHT = 45
 
 /** `AppLogo`'s horizontal logo, which satori cannot render from the component. */
 function logo(): Node {
-  const wordmarkHeight = LOGO_HEIGHT * LOCKUP.horizontalWordmarkHeight
+  const wordmarkHeight = LOGO_HEIGHT * LOCKUP.horizontal.wordmarkHeight
   const wordmarkWidth = wordmarkHeight * 7
-  return h('div', { display: 'flex', alignItems: 'center', gap: LOGO_HEIGHT * LOCKUP.gap }, [
-    h('img', { width: LOGO_HEIGHT, height: LOGO_HEIGHT }, undefined, {
-      src: svgDataUri(SYMBOL_SVG, COLORS.text),
-      width: LOGO_HEIGHT,
-      height: LOGO_HEIGHT,
-    }),
-    h('img', { width: wordmarkWidth, height: wordmarkHeight }, undefined, {
-      src: svgDataUri(WORDMARK_SVG, COLORS.text),
-      width: wordmarkWidth,
-      height: wordmarkHeight,
-    }),
-  ])
+  return h(
+    'div',
+    { display: 'flex', alignItems: 'center', gap: LOGO_HEIGHT * LOCKUP.horizontal.gap },
+    [
+      h('img', { width: LOGO_HEIGHT, height: LOGO_HEIGHT }, undefined, {
+        src: svgDataUri(SYMBOL_SVG, COLORS.text),
+        width: LOGO_HEIGHT,
+        height: LOGO_HEIGHT,
+      }),
+      h('img', { width: wordmarkWidth, height: wordmarkHeight }, undefined, {
+        src: svgDataUri(WORDMARK_SVG, COLORS.text),
+        width: wordmarkWidth,
+        height: wordmarkHeight,
+      }),
+    ]
+  )
 }
 
 /** Cuts text to `length` characters at a word boundary. */

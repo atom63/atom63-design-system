@@ -16,11 +16,10 @@ export const WORDMARK_SVG: SvgData = {
 }
 
 /**
- * The proportions of the combined logos, as fractions of the symbol's height. They follow the
- * symbol's own five-part grid: the horizontal wordmark is two parts high, and both gaps are one.
+ * The proportions of the combined logos, as fractions of the symbol's height. The vertical
+ * wordmark is wider than the symbol, so it stays legible at small sizes.
  */
 export const LOCKUP = {
-  gap: 0.2,
-  horizontalWordmarkHeight: 0.4,
-  verticalWordmarkWidth: 1,
+  horizontal: { gap: 0.2, wordmarkHeight: 0.4 },
+  vertical: { gap: 0.24, wordmarkHeight: 0.36 },
 } as const
