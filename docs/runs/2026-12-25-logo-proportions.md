@@ -12,6 +12,10 @@ A project thread. `AppLogo` still drew the combined logos at the proportions fro
   symbol.
 - `LOCKUP` in `packages/brand/src/logo/primitives.ts` holds the proportions. `AppLogo` and the docs share card read it.
 - atom63-vite's copy of `AppLogo` takes the same values in a pull request of its own.
+- YZ then asked for the leftovers too, with one source: 「都改了，保证SoT」. `primitives.ts` here is that source. atom63-vite
+  (`pnpm sync:brand-logo`, nightly check) and atom63-creative (`creative brand-logo`, weekly check) copy from it.
+- atom63-creative's guidelines and vertical SVGs show the kept vertical logo, and atom63.io's 23 project share cards are
+  rendered again as v2 with the 0.2 gap (was 0.4).
 
 ## Gotchas worth keeping
 
@@ -21,7 +25,4 @@ A project thread. `AppLogo` still drew the combined logos at the proportions fro
 
 ## Open
 
-- atom63-creative's `selected/kit.html` and `selected/logo/atom63-vertical-*.svg` still show the vertical logo YZ dropped.
-- atom63.io's project share cards (`generate-og-cards.mjs`) have a 0.4 gap. They are published pictures and need rendering
-  again.
 - atom63-learn has its own copy with the old horizontal values; it is paused.
