@@ -19,7 +19,7 @@ It runs on every push to `main` and on `workflow_dispatch`:
 
 1. `detect` counts pending changesets (`.changeset/*.md`) and first-wave package versions that are not on npm yet.
 2. `version-pr` runs on a push with pending changesets. It runs `pnpm release:version` (`changeset version` plus the audit regenerations the version bump requires), force-pushes the result to `changeset-release/main`, and opens or updates the **chore: version packages** pull request.
-3. `preflight` runs when there are unpublished versions (or on `workflow_dispatch`): it checks prerelease mode, then waits for the `ci-status` check of the CI run on the same commit and fails unless it passed. CI runs on every push to `main`, so the release gates are exactly the CI gates.
+3. `preflight` runs when there are unpublished versions (or on `workflow_dispatch`): it checks prerelease mode, then that CI passed on the files this commit holds (`scripts/design-system/release-preflight.mjs`). A merged Version Packages pull request that was up to date has the same git tree as its head, which its own CI already tested with every job `main` runs plus the release-set and changeset checks, so that run counts and the publish starts at once. If the trees differ, or that CI did not pass, it waits for `ci-status` on the commit itself. CI still runs on `main`, but no longer holds up the publish.
 4. `publish` runs after a green preflight when there are unpublished versions on a push, or when `workflow_dispatch` sets `publish=true`. It uses `permissions.id-token: write`, runs in the `npm-publish` environment, and publishes with `NPM_CONFIG_PROVENANCE=true`. Before publishing it runs `pnpm check:release-set` (below), and `publish-beta.mjs` refuses to publish a package whose already-published dependency changed since its `<name>@<version>` tag. It publishes in two steps: `publish-beta.mjs --stage release-candidate` puts the new versions on the `release-candidate` dist-tag only, the job waits until they resolve on npm and runs `pnpm check:release-set` again (now every package comes from the registry), and only then does `publish-beta.mjs --promote release-candidate` move `beta` and `latest` and remove the staging tag. If the second check fails, nobody installing `beta` or `latest` gets the broken set; fix forward with new versions.
 5. `record-evidence` runs after a publish. It waits until the npm `beta` tag resolves to the published versions, regenerates `docs/design-system/audits/registry-consumer-smoke.json`, and commits it to `main`, so CI does not fail on evidence that still names the previous versions. The publish step also moves each package's `latest` to its current beta.
 
@@ -34,6 +34,22 @@ When the publish job refused the versions (the guard above, or a failed check) a
 A dependency update that touches a published package's `package.json`, dev dependencies included, needs a changeset for that package; otherwise the guard refuses its dependents.
 
 `workflow_dispatch` with `publish=false` remains a dry run of the preflight: it reports whether CI passed on the dispatched commit.
+
+## How long it takes
+
+The six releases of 2026-12-23 and 24 took 15 to 25 minutes from merge to `beta`:
+
+| Step | Time | Now |
+| --- | --- | --- |
+| Waiting for CI to repeat on the merge commit | 6 to 11 min | A few seconds: the pull request's run on the same tree counts |
+| npm processing the new tarballs | 3 to 5.5 min | The same: npm serves a tarball 1 to 5 minutes after it accepts the publish, each package on its own schedule |
+| Moving `beta` and `latest` | 1 min | Four packages at a time |
+| Publishing to `release-candidate` | 40 s | Four packages at a time |
+| Checking the release set before publishing | 30 to 50 s | The same: it is the only check of the tarballs before npm accepts them for good |
+
+Expect about 7 to 10 minutes. `beta` has moved when the `Publish beta` job is green; the evidence job after it does
+not hold up consumers. An agent that merged the pull request schedules its next look for then: on 2026-12-24 the versions sat on `beta`
+for 10 minutes before the thread upgrading the apps noticed.
 
 ## Release set check
 
@@ -96,7 +112,7 @@ The workflow also references a GitHub environment named `npm-publish`. Create it
 
 1. Land changes on `main` with a changeset.
 2. The workflow opens or updates the **chore: version packages** pull request. Review the versions and changelog entries.
-3. Merge it. The workflow waits for CI on the merge commit and publishes the new versions to `beta`. If the `npm-publish` environment has required reviewers, approve the deployment.
+3. Merge it while it is up to date with `main` and green. The workflow accepts that CI run and publishes the new versions to `beta`. If the `npm-publish` environment has required reviewers, approve the deployment.
 4. Read back npm registry state:
 
    ```bash
@@ -115,7 +131,7 @@ The workflow also references a GitHub environment named `npm-publish`. Create it
 
 - npm always keeps a `latest` tag; the publish step keeps it on the newest beta.
 - The workflow currently uses `changeset publish` through `pnpm release`. It should publish only package versions that are not already present in npm.
-- The version pull request is created with `GITHUB_TOKEN`, so GitHub does not run CI on it. The version job regenerates every audit the checks compare, and the preflight runs again on the merge commit before anything publishes.
+- The version pull request is pushed by the Atom63 bot app, not `GITHUB_TOKEN`, so CI runs on it. The preflight relies on that run.
 - Moving `latest` over OIDC needs **Allow npm dist-tag** on each trusted publisher and npm 11.21.0 or later (the workflow pins 11.21.1).
 - The repository setting **Allow GitHub Actions to create and approve pull requests** must be on for `version-pr` to open the pull request.
 - No npm token is stored in this repo. If trusted publisher is not configured in npm, `publish=true` should fail rather than falling back to a local token.

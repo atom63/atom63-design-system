@@ -4,7 +4,7 @@ name: Release beta
 # 1. A push to main with pending changesets opens or updates the
 #    "Version Packages" pull request (versions, changelogs, regenerated audits).
 # 2. Merging that pull request pushes unpublished versions to main; this
-#    workflow waits for CI to pass on that commit and publishes them to the
+#    workflow checks that CI passed on those files and publishes them to the
 #    npm beta tag. Only that commit publishes: a later push that still finds
 #    unpublished versions fails in detect and publishes nothing.
 #    The npm-publish environment's protection rules, if any, still apply.
@@ -186,8 +186,9 @@ jobs:
             gh pr create --base main --head "$BRANCH" --title "chore: version packages" --body "$body"
           fi
 
-  # CI already runs on every push to main, so the preflight waits for that run
-  # on the same commit instead of repeating a copy of its steps that drifts.
+  # The merged Version Packages pull request normally holds the exact files its CI
+  # tested, so the preflight accepts that run; CI on main then repeats it without
+  # holding up the publish. When the files differ, it waits for CI on this commit.
   preflight:
     name: Release preflight
     needs: detect
@@ -197,6 +198,7 @@ jobs:
     permissions:
       contents: read
       checks: read
+      pull-requests: read
 
     steps:
       - name: Check out repository
@@ -209,23 +211,10 @@ jobs:
 
       # ci-status is the job branch protection requires; it passes only when every
       # CI job passed or was skipped on purpose. It appears once the other CI jobs end.
-      - name: Wait for CI on this commit
+      - name: Check that CI passed on these files
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          for attempt in $(seq 1 140); do
-            run=$(gh api "repos/${GITHUB_REPOSITORY}/commits/${GITHUB_SHA}/check-runs?check_name=ci-status" \
-              --jq '.check_runs | sort_by(.started_at) | last | if . == null then "not started" else "\(.status) \(.conclusion)" end')
-            echo "ci-status: ${run} (attempt ${attempt})"
-            case "${run}" in
-              "completed success") exit 0 ;;
-              completed*) echo "CI did not pass on ${GITHUB_SHA}" >&2; exit 1 ;;
-            esac
-            sleep 30
-          done
-          echo "CI did not finish on ${GITHUB_SHA} in time" >&2
-          exit 1
+        run: node scripts/design-system/release-preflight.mjs
 
   publish:
     name: Publish beta
@@ -293,10 +282,12 @@ jobs:
           # Verbose npm logs show the OIDC token exchange if publishing fails.
           NPM_CONFIG_LOGLEVEL: verbose
 
+      # npm serves a new tarball 1 to 5 minutes after it accepts the publish, and
+      # each package takes its own time, so this is the longest step of a release.
       - name: Wait for the published versions on npm
         run: |
           set -euo pipefail
-          for attempt in $(seq 1 30); do
+          for attempt in $(seq 1 90); do
             pending=0
             for dir in ${PUBLISHED_PACKAGES}; do
               spec=$(node -p "const p = require('./${dir}/package.json'); p.name + '@' + p.version")
@@ -306,7 +297,7 @@ jobs:
             done
             [ "${pending}" = 0 ] && exit 0
             echo "Waiting for npm (attempt ${attempt})"
-            sleep 20
+            sleep 5
           done
           echo "The published versions or their tarballs did not resolve on npm in time" >&2
           exit 1

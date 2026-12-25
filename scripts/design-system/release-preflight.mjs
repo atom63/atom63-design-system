@@ -1,0 +1,68 @@
+/**
+ * Passes once CI is known to have passed on the files this commit would publish.
+ * It accepts the Version Packages pull request's CI when that tested the identical
+ * tree (lib/release-preflight.mjs), and otherwise waits for ci-status, the check
+ * branch protection requires, on the commit itself.
+ *
+ * Runs in the release workflow before any install, so it uses only Node and `gh`.
+ * Needs GH_TOKEN, GITHUB_REPOSITORY and GITHUB_SHA.
+ */
+import { execFileSync } from 'node:child_process'
+import process from 'node:process'
+import { setTimeout as sleep } from 'node:timers/promises'
+
+import { ciStatus, findReleasePull, pullCiCovers } from './lib/release-preflight.mjs'
+
+const { GITHUB_REPOSITORY: repository, GITHUB_SHA: sha } = process.env
+if (!repository || !sha) throw new Error('GITHUB_REPOSITORY and GITHUB_SHA are required')
+
+const attempts = 140
+const intervalMs = 30_000
+
+const api = path =>
+  JSON.parse(
+    execFileSync('gh', ['api', `repos/${repository}/${path}`], {
+      encoding: 'utf8',
+      maxBuffer: 64 * 1024 * 1024,
+    })
+  )
+const treeOf = commit => api(`git/commits/${commit}`).tree.sha
+const checkRunsOf = commit => api(`commits/${commit}/check-runs?check_name=ci-status`).check_runs
+
+function checkPull() {
+  const pull = findReleasePull(api(`commits/${sha}/pulls`), { sha, repository })
+  if (!pull) return pullCiCovers({ pull })
+  return pullCiCovers({
+    pull,
+    commitTree: treeOf(sha),
+    headTree: treeOf(pull.head.sha),
+    headCheckRuns: checkRunsOf(pull.head.sha),
+  })
+}
+
+/** The shortcut is optional: without an answer from GitHub, CI on the commit decides. */
+function tryPull() {
+  try {
+    return checkPull()
+  } catch (error) {
+    return { covered: false, reason: `could not read the pull request (${error.message})` }
+  }
+}
+
+// The pull request is read again on every attempt: right after a merge GitHub
+// may not have linked it to the commit yet.
+async function waitForCi() {
+  for (let attempt = 1; attempt <= attempts; attempt += 1) {
+    const { covered, reason } = tryPull()
+    console.log(reason)
+    if (covered) return
+    const status = ciStatus(checkRunsOf(sha))
+    console.log(`ci-status on ${sha}: ${status} (attempt ${attempt})`)
+    if (status === 'passed') return
+    if (status === 'failed') throw new Error(`CI did not pass on ${sha}`)
+    await sleep(intervalMs)
+  }
+  throw new Error(`CI did not finish on ${sha} in time`)
+}
+
+await waitForCi()

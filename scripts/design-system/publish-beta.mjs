@@ -26,6 +26,11 @@
  * `latest` to every package's current version and removes the staging tag.
  * Without either flag it publishes straight to `beta` and moves `latest`.
  *
+ * Staging and promoting handle several packages at once. Nobody installs the
+ * staging tag, so its order does not matter, and a faster promotion shortens the
+ * time `beta` mixes old and new packages. A publish straight to `beta` keeps the
+ * dependency order.
+ *
  * Usage: node scripts/design-system/publish-beta.mjs [--dry-run] [--stage <tag> | --promote <tag>]
  */
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs'
@@ -34,7 +39,8 @@ import path from 'node:path'
 import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 
-import { execCommandSync } from './lib/command.mjs'
+import { execCommandSync, spawnCommand } from './lib/command.mjs'
+import { mapLimit } from './lib/map-limit.mjs'
 import { publishedPackageDirs } from './published-packages.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
@@ -53,6 +59,23 @@ const stageTag = flagValue('--stage')
 const promoteTag = flagValue('--promote')
 if (stageTag && promoteTag) throw new Error('Pass --stage or --promote, not both')
 const tag = stageTag ?? 'beta'
+const concurrency = 4
+
+/** Run npm without blocking the other packages; its output prints in one piece when it ends. */
+function runNpm(args, options = {}) {
+  return new Promise((resolve, reject) => {
+    const child = spawnCommand('npm', args, { ...options, stdio: ['ignore', 'pipe', 'pipe'] })
+    const output = []
+    child.stdout.on('data', chunk => output.push(chunk))
+    child.stderr.on('data', chunk => output.push(chunk))
+    child.on('error', reject)
+    child.on('close', code => {
+      process.stdout.write(`$ npm ${args.join(' ')}\n${Buffer.concat(output)}`)
+      if (code === 0) resolve()
+      else reject(new Error(`npm ${args.join(' ')} exited with code ${code ?? 'unknown'}`))
+    })
+  })
+}
 
 function isPublished(name, version) {
   try {
@@ -128,12 +151,10 @@ const plan = packageDirectories.map(directory => {
   }
 })
 
-function moveDistTag(name, version, distTag) {
+async function moveDistTag(name, version, distTag) {
   if (distTagVersion(name, distTag) === version) return
   process.stdout.write(`${dryRun ? 'dry-run ' : ''}dist-tag add ${name}@${version} ${distTag}\n`)
-  if (!dryRun) {
-    execCommandSync('npm', ['dist-tag', 'add', `${name}@${version}`, distTag], { stdio: 'inherit' })
-  }
+  if (!dryRun) await runNpm(['dist-tag', 'add', `${name}@${version}`, distTag])
 }
 
 if (promoteTag) {
@@ -143,15 +164,14 @@ if (promoteTag) {
       `Cannot promote versions that are not on npm: ${missing.map(e => `${e.name}@${e.version}`).join(', ')}`
     )
   }
-  for (const { name, version } of plan) {
-    moveDistTag(name, version, 'beta')
-    moveDistTag(name, version, 'latest')
+  await mapLimit(plan, concurrency, async ({ name, version }) => {
+    await moveDistTag(name, version, 'beta')
+    await moveDistTag(name, version, 'latest')
     if (distTagVersion(name, promoteTag)) {
       process.stdout.write(`${dryRun ? 'dry-run ' : ''}dist-tag rm ${name} ${promoteTag}\n`)
-      if (!dryRun)
-        execCommandSync('npm', ['dist-tag', 'rm', name, promoteTag], { stdio: 'inherit' })
+      if (!dryRun) await runNpm(['dist-tag', 'rm', name, promoteTag])
     }
-  }
+  })
   process.stdout.write(
     `${dryRun ? 'Dry run: would promote' : 'Promoted'} ${plan.length} package(s) to "beta" and "latest".\n`
   )
@@ -187,8 +207,9 @@ if (stale.length > 0) {
 }
 
 const outDir = mkdtempSync(path.join(tmpdir(), 'atom63-publish-'))
-let published = 0
+const tarballs = []
 try {
+  // Pack everything first, so a package that cannot be packed stops the run before any publish.
   for (const { name, version, packageDir, files, published: onNpm } of plan) {
     if (files.includes('dist') && !existsSync(path.join(packageDir, 'dist/index.js'))) {
       throw new Error(`${name} has no dist/index.js; build it before publishing`)
@@ -206,21 +227,28 @@ try {
     const tarball = readdirSync(outDir).find(file => !before.has(file))
     if (!tarball) throw new Error(`pnpm pack produced no tarball for ${name}`)
 
-    const args = ['publish', path.join(outDir, tarball), '--tag', tag, '--access', 'public']
-    if (dryRun) args.push('--dry-run')
-    process.stdout.write(`${dryRun ? 'dry-run ' : ''}publish ${name}@${version} --tag ${tag}\n`)
-    execCommandSync('npm', args, { cwd: packageDir, stdio: 'inherit' })
-    published += 1
+    tarballs.push({ name, version, packageDir, file: path.join(outDir, tarball) })
   }
+
+  await mapLimit(
+    tarballs,
+    stageTag ? concurrency : 1,
+    async ({ name, version, packageDir, file }) => {
+      const args = ['publish', file, '--tag', tag, '--access', 'public']
+      if (dryRun) args.push('--dry-run')
+      process.stdout.write(`${dryRun ? 'dry-run ' : ''}publish ${name}@${version} --tag ${tag}\n`)
+      await runNpm(args, { cwd: packageDir })
+    }
+  )
 } finally {
   rmSync(outDir, { recursive: true, force: true })
 }
 
 process.stdout.write(
-  `${dryRun ? 'Dry run: would publish' : 'Published'} ${published} package(s) to "${tag}".\n`
+  `${dryRun ? 'Dry run: would publish' : 'Published'} ${tarballs.length} package(s) to "${tag}".\n`
 )
 
 // A staged run leaves `beta` and `latest` alone until --promote.
 if (!stageTag) {
-  for (const { name, version } of plan) moveDistTag(name, version, 'latest')
+  for (const { name, version } of plan) await moveDistTag(name, version, 'latest')
 }
