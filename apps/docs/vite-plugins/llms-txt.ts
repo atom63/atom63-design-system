@@ -15,6 +15,8 @@ import {
   componentDocMarkdown,
   componentReferenceMarkdown,
   isComponentDocSlug,
+  componentGuidanceMarkdown,
+  componentUsageMarkdown,
 } from '../src/lib/component-docs'
 import type { ComponentSpecSource } from '../src/lib/component-spec'
 import {
@@ -151,8 +153,12 @@ function expandComponentGuidance(source: string): string {
       (tag, slug: string) => componentAxisGuidanceSectionMarkdown(slug) || tag
     )
     .replace(
+      /^<ComponentGuidanceList slug="([^"]+)" \/>$/gm,
+      (tag, slug: string) => componentGuidanceMarkdown(slug) || tag
+    )
+    .replace(
       /^<ComponentUsage slug="([^"]+)" \/>$/gm,
-      (tag, slug: string) => componentCatalogItems.find(item => item.slug === slug)?.usage ?? tag
+      (tag, slug: string) => componentUsageMarkdown(slug) || tag
     )
 }
 

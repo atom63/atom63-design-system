@@ -3,6 +3,7 @@ import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { craftCriteria } from '../../../scripts/design-system/lib/craft-rubric.mjs'
 import { componentCatalogItems, componentDocSlug } from '../src/lib/component-catalog'
+import { componentGuidanceMarkdown, componentUsageMarkdown } from '../src/lib/component-docs'
 import { buildLlmsTxt, markdownRoute, readEntries, readEntryMarkdown } from './llms-txt'
 
 const pagesDir = path.resolve(process.cwd(), 'src/pages')
@@ -73,8 +74,9 @@ describe('LLM documentation inventory', () => {
       '| State | `loading` | Label keeps its width; the spinner overlays it. |'
     )
     expect(markdown).toContain(
-      'Use it for an in-place action such as submitting, saving, confirming or changing state'
+      'An action in place: submit, save, confirm or change something.\n\n| Not for | Use instead |'
     )
+    expect(markdown).toContain('| Copying text | [Copy Button](/components/copy-button) |')
     // The design spec comes from packages/design through the file system, as the build reads it.
     expect(markdown).toContain('## Anatomy')
     expect(markdown).toContain('| `loading` | Recipe |')
@@ -84,6 +86,18 @@ describe('LLM documentation inventory', () => {
     expect(markdown).toContain("import { Button } from '@atom63/ui-react'")
     expect(markdown).toContain('## API surface')
     expect(markdown).toContain('## Related components')
+  })
+
+  it('says when, when not and how to use every component', async () => {
+    const entries = await readEntries(pagesDir)
+    const uiReactIndexSource = await fs.readFile(uiReactIndexPath, 'utf8')
+    for (const item of componentCatalogItems) {
+      const entry = entries.find(candidate => candidate.slug === componentDocSlug(item.slug))
+      if (!entry) throw new Error(`${item.slug} has no page`)
+      const markdown = await readEntryMarkdown(pagesDir, entry, uiReactIndexSource)
+      expect(markdown, item.slug).toContain(componentUsageMarkdown(item.slug))
+      expect(markdown, item.slug).toContain(componentGuidanceMarkdown(item.slug))
+    }
   })
 
   it('expands generated changelog sections in the page twin', async () => {

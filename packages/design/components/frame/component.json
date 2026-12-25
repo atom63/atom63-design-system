@@ -4,7 +4,18 @@
   "intent": "Group related panels on a quiet tray, so several cards read as one unit without adding a second outline around each.",
   "usage": {
     "summary": "Frame composes header, panel, description, and footer regions into a chrome-aware surface.",
-    "when": "Use it for application chrome with distinct regions; use Card for content-first composition.",
+    "when": "The distinct regions of one app surface, in one tray: a toolbar, a list, a footer.",
+    "whenNot": [
+      {
+        "case": "One piece of content",
+        "use": "card"
+      },
+      {
+        "case": "The layout of the whole view",
+        "use": "app-view"
+      }
+    ],
+    "guidance": ["Give the tray one edge: its fill, or a border."],
     "related": ["card", "connected-panel"]
   },
   "anatomy": {

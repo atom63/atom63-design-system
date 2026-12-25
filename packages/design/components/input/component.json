@@ -4,7 +4,28 @@
   "intent": "Capture a single-line text value with visible focus and validation state.",
   "usage": {
     "summary": "Input provides the shared single-line field and composable Input Group anatomy.",
-    "when": "Pair it with a persistent label and use Input Group for addons instead of absolute positioning.",
+    "when": "One line of text: a name, an address, a link.",
+    "whenNot": [
+      {
+        "case": "Several lines",
+        "use": "textarea"
+      },
+      {
+        "case": "A number people nudge",
+        "use": "number-field"
+      },
+      {
+        "case": "A search",
+        "use": "search-field"
+      },
+      {
+        "case": "A value from a list",
+        "use": "select"
+      }
+    ],
+    "guidance": [
+      "Pair it with a persistent label and use Input Group for addons instead of absolute positioning."
+    ],
     "related": ["field", "textarea", "autocomplete"]
   },
   "anatomy": {

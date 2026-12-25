@@ -5,7 +5,18 @@
   "composes": "frame",
   "usage": {
     "summary": "ComparisonPair is an MDX block that frames a before and an after in one panel, side by side from the xl container step and stacked below it, each with a labelled dot, and an optional slow-motion switch in its footer.",
-    "when": "Use it to show the effect of one change on a live demo; to compare written options, use Compare.",
+    "when": "The effect of one change, on a live demo in two states.",
+    "whenNot": [
+      {
+        "case": "Written options",
+        "use": "mdx-compare"
+      },
+      {
+        "case": "Two still pictures",
+        "use": "mdx-image-compare"
+      }
+    ],
+    "guidance": ["Change one thing between the two sides."],
     "related": ["mdx-compare", "frame", "switch"]
   },
   "anatomy": {

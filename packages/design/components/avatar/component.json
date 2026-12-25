@@ -4,7 +4,20 @@
   "intent": "Represent a person or entity with an image and identity-preserving fallback.",
   "usage": {
     "summary": "Avatar composes an image, fallback, badge, and grouped identity presentation.",
-    "when": "Provide meaningful image alternative text and a stable fallback for failed or missing media.",
+    "when": "A person, a team or an account, wherever it stands next to a name or a message.",
+    "whenNot": [
+      {
+        "case": "A picture that is not an identity",
+        "use": "image"
+      },
+      {
+        "case": "A person inside a widget",
+        "use": "widget-avatar"
+      }
+    ],
+    "guidance": [
+      "Provide meaningful image alternative text and a stable fallback for failed or missing media."
+    ],
     "related": ["badge", "item"]
   },
   "anatomy": {

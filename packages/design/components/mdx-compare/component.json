@@ -5,7 +5,18 @@
   "composes": "mdx-frame-item",
   "usage": {
     "summary": "MdxCompare is an MDX block that frames a title, a description and toned items side by side: before and after, do and do not, option against option.",
-    "when": "Use it in an article or a doc page to contrast cases; for two images, use ImageCompare.",
+    "when": "Written cases side by side in an article: do and don't, before and after.",
+    "whenNot": [
+      {
+        "case": "Two images of one view",
+        "use": "mdx-image-compare"
+      },
+      {
+        "case": "Two states of a live demo",
+        "use": "mdx-comparison-pair"
+      }
+    ],
+    "guidance": ["Keep the cases parallel, so a line in one answers a line in the other."],
     "related": ["mdx-frame-item", "frame"]
   },
   "anatomy": {

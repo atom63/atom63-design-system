@@ -4,7 +4,22 @@
   "intent": "Offer a few choices that are easier to see than to name, each as a card that previews itself.",
   "usage": {
     "summary": "VisualChoiceControl is a tray of toggle cards, each rendering its own preview (a window mockup, an \"Aa\" in a typeface, a radius corner) over its name, with a raised plate behind the chosen one.",
-    "when": "Use it for a personalization axis whose options read best as pictures; for named options use SegmentedControl, and for colours SwatchTokenControl or ColorSlider.",
+    "when": "A personalization option that reads best as pictures.",
+    "whenNot": [
+      {
+        "case": "Named options",
+        "use": "segmented-control"
+      },
+      {
+        "case": "Colours",
+        "use": "swatch-token-control"
+      },
+      {
+        "case": "Pictures people pick outside settings",
+        "use": "media-tile"
+      }
+    ],
+    "guidance": ["Draw each picture so the options differ in one thing."],
     "related": ["appearance-panel", "swatch-token-control", "segmented-control", "toggle-group"]
   },
   "anatomy": {

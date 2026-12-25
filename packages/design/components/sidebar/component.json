@@ -4,7 +4,28 @@
   "intent": "Hold an app's main navigation in a column beside the content that collapses to icons or off the canvas, and becomes a sheet on a phone.",
   "usage": {
     "summary": "Sidebar provides responsive application-shell structure, state, rail, menus, and inset content.",
-    "when": "Mount it through Sidebar Provider and keep responsive visibility aligned to the md breakpoint. The column is a region landmark named by aria-label, so it can hold your own nav; pass role=\"navigation\" when it is only links, or role=\"none\" when it already sits in a landmark or everything in it does. For navigation with folding groups and expandable sections, compose Sidebar Nav Tree (SidebarNavGroup collapsible) inside it. For a dark sidebar on a light app (a mail or chat client), wrap the Sidebar in <UIProvider mode=\"dark\"> and point PortalContainerProvider at an element in that scope so the mobile Sheet inherits the same tokens. A component you pass as `render` (or with the deprecated asChild) must spread the props it receives onto the element it renders and forward its ref.",
+    "when": "The navigation of an app or a docs site, down the side.",
+    "whenNot": [
+      {
+        "case": "A site with a handful of pages",
+        "use": "navigation-menu"
+      },
+      {
+        "case": "Destinations on a phone",
+        "use": "tab-bar"
+      },
+      {
+        "case": "Details over the page",
+        "use": "sheet"
+      }
+    ],
+    "guidance": [
+      "Mount it through Sidebar Provider and keep responsive visibility aligned to the md breakpoint.",
+      "The column is a region landmark named by aria-label, so it can hold your own nav; pass role=\"navigation\" when it is only links, or role=\"none\" when it already sits in a landmark or everything in it does.",
+      "For navigation with folding groups and expandable sections, compose Sidebar Nav Tree (SidebarNavGroup collapsible) inside it.",
+      "For a dark sidebar on a light app (a mail or chat client), wrap the Sidebar in <UIProvider mode=\"dark\"> and point PortalContainerProvider at an element in that scope so the mobile Sheet inherits the same tokens.",
+      "A component you pass as `render` (or with the deprecated asChild) must spread the props it receives onto the element it renders and forward its ref."
+    ],
     "related": ["sidebar-nav-tree", "navigation-menu", "resizable"]
   },
   "anatomy": {

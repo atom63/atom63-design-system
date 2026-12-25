@@ -17,6 +17,7 @@ import {
   insertRecipeExport,
   reactFamily,
   specSource,
+  parseWhenNot,
 } from './ds-new.mjs'
 
 describe('componentNames', () => {
@@ -192,14 +193,31 @@ describe('contract', () => {
   const names = { slug: 'stat-meter', camel: 'statMeter', pascal: 'StatMeter' }
 
   it('starts the contract as preview and writes the usage guidance', () => {
-    const usage = { summary: 'A summary.', usage: 'Use it for this.', related: ['badge', 'kbd'] }
+    const usage = {
+      summary: 'A summary.',
+      when: 'One value.',
+      whenNot: [{ case: 'A running task', use: 'progress' }],
+      guidance: ['Give it a label.'],
+      related: ['badge', 'kbd'],
+    }
     const spec = JSON.parse(specSource(names, 'marker', usage))
     assert.equal(spec.contract.maturity, 'preview')
-    assert.deepEqual(spec.usage, {
-      summary: 'A summary.',
-      when: 'Use it for this.',
-      related: ['badge', 'kbd'],
+    assert.deepEqual(spec.usage, usage)
+  })
+
+  it('reads what to use instead as a component or as words', () => {
+    const known = ['progress']
+    assert.deepEqual(parseWhenNot('A running task=progress', known), {
+      case: 'A running task',
+      use: 'progress',
     })
+    assert.deepEqual(parseWhenNot('Live data = A charting library', known), {
+      case: 'Live data',
+      instead: 'A charting library',
+    })
+    assert.throws(() => parseWhenNot('A running task=progres', known), /has no spec/)
+    assert.throws(() => parseWhenNot('A running task', known), /<situation>/)
+    assert.throws(() => parseWhenNot('Live data=a charting library.', known), /capital/)
   })
 })
 

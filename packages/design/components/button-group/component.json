@@ -4,7 +4,22 @@
   "intent": "Join related buttons into one segmented row or column that reads as a single control, sharing its edges.",
   "usage": {
     "summary": "Button Group welds adjacent controls into one visual run without changing their semantics.",
-    "when": "Use Toggle Group or Segmented Control when the group itself represents persistent selection.",
+    "when": "Actions that belong together and are used one after another, such as previous and next.",
+    "whenNot": [
+      {
+        "case": "One choice among peers that stays selected",
+        "use": "segmented-control"
+      },
+      {
+        "case": "Options that switch on and off",
+        "use": "toggle-group"
+      },
+      {
+        "case": "A row of many tools",
+        "use": "toolbar"
+      }
+    ],
+    "guidance": ["Keep every member at the same size."],
     "related": ["button", "toggle-group", "segmented-control"]
   },
   "anatomy": {

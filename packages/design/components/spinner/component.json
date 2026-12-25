@@ -4,7 +4,22 @@
   "intent": "Say that something is under way when its length is unknown, with a small turning mark that sits inline with text or in a control.",
   "usage": {
     "summary": "Spinner announces an indeterminate loading state and stops motion when requested.",
-    "when": "Use it for an unknown wait; use Progress when completion can be measured. Where the wait may be short, make it the fallback of a LoadingRegion, so it does not flash.",
+    "when": "A short wait of unknown length, in a control or a small region.",
+    "whenNot": [
+      {
+        "case": "Work that can be measured",
+        "use": "progress"
+      },
+      {
+        "case": "Content whose shape is known",
+        "use": "skeleton"
+      },
+      {
+        "case": "A wait that is often too short to see",
+        "use": "loading-region"
+      }
+    ],
+    "guidance": ["Say what is loading, in its label or beside it."],
     "related": ["progress", "skeleton", "loading-region", "load-more-trigger"]
   },
   "anatomy": {

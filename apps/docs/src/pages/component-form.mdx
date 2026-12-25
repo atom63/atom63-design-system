@@ -1,3 +1,5 @@
+import { ComponentGuidanceList, ComponentUsage } from '../components/component-guidance'
+
 # Form
 
 Form connects React Hook Form to labelled controls. `FormField` binds a field name to a `Controller`; `FormItem`, `FormLabel`, `FormControl`, `FormDescription` and `FormMessage` wire the label, the description and the validation message to the control from the form state. Install `react-hook-form` alongside `@atom63/ui-react`.
@@ -103,7 +105,13 @@ export function SignupForm() {
 
 ## When to use
 
-Use Form when React Hook Form owns the values and the validation. For a form without it, use Field, which draws the same layout and wires the same relationships from what renders.
+<ComponentUsage slug="form" />
+
+## Guidance
+
+<ComponentGuidanceList slug="form" />
+
+For a form without React Hook Form, Field draws the same layout and wires the same relationships from what renders.
 
 ## What each part does
 

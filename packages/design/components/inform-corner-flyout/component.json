@@ -5,7 +5,22 @@
   "composes": "inform",
   "usage": {
     "summary": "InformCornerFlyout is the persistent, non-blocking surface of the inform pattern: a card on the overlay surface that waits in a corner of the screen.",
-    "when": "Use it for news that should outlast a toast but must not interrupt; use the banner for a notice that belongs to one page and the dialog when it must be answered.",
+    "when": "News that should outlast a toast without interrupting.",
+    "whenNot": [
+      {
+        "case": "News for one page only",
+        "use": "inform-banner"
+      },
+      {
+        "case": "News that must be answered",
+        "use": "inform-dialog"
+      },
+      {
+        "case": "The result of an action",
+        "use": "toaster"
+      }
+    ],
+    "guidance": ["Keep it to a title, a line and one action."],
     "related": ["inform", "inform-banner", "toaster"]
   },
   "anatomy": {

@@ -4,7 +4,24 @@
   "intent": "Move through pages of results: the current page, its neighbours, previous and next, with gaps shown.",
   "usage": {
     "summary": "Pagination provides a navigation landmark and consistent previous, next, and page links.",
-    "when": "Give every page link a real href and mark the current page with isActive, so navigation works without client state. Window long ranges: show the first and last page, one or two pages either side of the current one, and PaginationEllipsis for the gaps. On the first page pass disabled to Previous, on the last to Next: the control stays in place, faded and out of the tab order. Pass children to replace the Previous, Next and More pages text; translated Previous and Next children also name the links, so no English aria-label is left. The chevrons mirror under dir=\"rtl\".",
+    "when": "A long list people return to by page, with a link for each.",
+    "whenNot": [
+      {
+        "case": "A feed people read on",
+        "use": "load-more-trigger"
+      },
+      {
+        "case": "Steps of a task",
+        "use": "steps"
+      }
+    ],
+    "guidance": [
+      "Give every page link a real href and mark the current page with isActive, so navigation works without client state.",
+      "Window long ranges: show the first and last page, one or two pages either side of the current one, and PaginationEllipsis for the gaps.",
+      "On the first page pass disabled to Previous, on the last to Next: the control stays in place, faded and out of the tab order.",
+      "Pass children to replace the Previous, Next and More pages text; translated Previous and Next children also name the links, so no English aria-label is left.",
+      "The chevrons mirror under dir=\"rtl\"."
+    ],
     "related": ["breadcrumb", "button"]
   },
   "composes": "button",

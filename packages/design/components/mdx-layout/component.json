@@ -4,7 +4,18 @@
   "intent": "Lay out the blocks of an article: stack them, set them in columns, break one out to the full width, or set a note in the margin.",
   "usage": {
     "summary": "The MDX layout primitives (Stack, Grid, StatGrid, Bleed and Aside) arrange blocks inside an article. Stack and Grid space their children by a small, medium or large gap; StatGrid sets stat cards in one to three columns by its own width; Bleed breaks a block out to the full viewport width; Section sets a block in the text or wide column; Aside sets a small secondary note in the margin on a wide page.",
-    "when": "Use them to arrange blocks in MDX; for a framed group with a title, use a Frame, and for a figure, use FigureBlock.",
+    "when": "Setting blocks side by side in an MDX page.",
+    "whenNot": [
+      {
+        "case": "A titled group of content",
+        "use": "mdx-frame"
+      },
+      {
+        "case": "A picture with a caption",
+        "instead": "FigureBlock"
+      }
+    ],
+    "guidance": ["Check the result at phone width, where the columns stack."],
     "related": ["mdx-stat-card", "mdx-media", "frame"]
   },
   "anatomy": {

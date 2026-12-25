@@ -4,7 +4,24 @@
   "intent": "Find and run a command or jump to a place by typing: a field that filters a list of results, opened as a palette over the page (⌘K) or set inline.",
   "usage": {
     "summary": "Command provides a searchable command collection that can render inline or in a dialog.",
-    "when": "Group actions by intent, expose empty results, and keep shortcuts supplementary to labels.",
+    "when": "Finding any action or page by typing, from anywhere in an app.",
+    "whenNot": [
+      {
+        "case": "A value in a form",
+        "use": "combobox"
+      },
+      {
+        "case": "A few actions behind one button",
+        "use": "dropdown-menu"
+      },
+      {
+        "case": "Filtering one list",
+        "use": "search-field"
+      }
+    ],
+    "guidance": [
+      "Group actions by intent, expose empty results, and keep shortcuts supplementary to labels."
+    ],
     "related": ["autocomplete", "dialog", "kbd"]
   },
   "anatomy": {

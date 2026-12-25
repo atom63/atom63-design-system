@@ -5,7 +5,18 @@
   "composes": "skeleton",
   "usage": {
     "summary": "MdxPageSkeleton is the loading state of an MDX page: Skeleton lines in the places the page header, the inline contents, the first sections and the side rail will take, announced politely as loading.",
-    "when": "Use it as the fallback while a docs page or a lesson loads; for one block that loads on its own, use that block’s own placeholder or a Skeleton.",
+    "when": "The wait for a whole docs page or a lesson.",
+    "whenNot": [
+      {
+        "case": "One block that loads on its own",
+        "use": "skeleton"
+      },
+      {
+        "case": "A page that lists things",
+        "use": "page-skeleton"
+      }
+    ],
+    "guidance": ["Match the layout of the page it stands for."],
     "related": ["skeleton", "mdx-page-toc", "mdx-page-meta"]
   },
   "anatomy": {

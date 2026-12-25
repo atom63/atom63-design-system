@@ -4,7 +4,25 @@
   "intent": "Gather the actions and controls that act on one view or one selection into a single row (or column), reached as one Tab stop and walked with the arrow keys.",
   "usage": {
     "summary": "Toolbar groups the actions and controls that act on one view or selection into a single row with arrow-key focus.",
-    "when": "Put the view's secondary actions in a Toolbar as muted ghost buttons, group related ones, separate the groups, and keep the main action outside it at full contrast. Use ToolbarLink, not ToolbarButton, for an action that navigates; it has no disabled state, so leave it out when there is nowhere to go.",
+    "when": "The secondary actions of one view or selection, in a row.",
+    "whenNot": [
+      {
+        "case": "Two or three joined actions",
+        "use": "button-group"
+      },
+      {
+        "case": "The commands of a whole app",
+        "use": "menubar"
+      },
+      {
+        "case": "The main action of the view",
+        "use": "button"
+      }
+    ],
+    "guidance": [
+      "Draw its buttons muted and ghost, group related ones and separate the groups.",
+      "Use ToolbarLink, not ToolbarButton, for an action that navigates; it has no disabled state, so leave it out when there is nowhere to go."
+    ],
     "related": ["button", "button-group", "toggle-group"]
   },
   "composes": "button",

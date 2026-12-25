@@ -4,7 +4,18 @@
   "intent": "Give a widget its themed tile: a rim shell at the tile edge and a card face with its material, all from the widget contract.",
   "usage": {
     "summary": "WidgetSurface is a widget's tile: the rim shell casts the shadow and carries the rim, and the face inside it carries the card material and the foreground. Themes and widget kinds restyle it through the --a63-widget-* tokens.",
-    "when": "Use it for a widget tile drawn without a header; use WidgetCard for a tile with a title row.",
+    "when": "A widget tile with no header.",
+    "whenNot": [
+      {
+        "case": "A tile with a title row",
+        "use": "widget-card"
+      },
+      {
+        "case": "A panel outside widgets",
+        "use": "card"
+      }
+    ],
+    "guidance": ["Put one idea in a tile."],
     "related": ["widget-text", "card"]
   },
   "anatomy": {

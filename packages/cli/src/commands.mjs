@@ -31,7 +31,7 @@ export const commands = [
   {
     name: 'component',
     summary:
-      'How to use a component: import line, one line of guidance per variant, size and state where written, contract (axes, defaults, slots, states, behavior), related components and examples.',
+      'When to use a component and what to use instead, and how: import line, one line of guidance per variant, size and state where written, contract (axes, defaults, slots, states, behavior), related components and examples.',
     args: [{ name: 'slug', description: 'Component slug, e.g. dialog or segmented-control.' }],
     flags: [],
     returns: ['component.detail'],

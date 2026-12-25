@@ -4,7 +4,18 @@
   "intent": "Show a person in a widget, with their presence and an optional control to shuffle to another.",
   "usage": {
     "summary": "WidgetAvatar is a ui-react Avatar sized for widget tiles, with a presence dot, a busy ring and an optional shuffle control over the photo.",
-    "when": "Use it for a person inside a widget; use Avatar elsewhere.",
+    "when": "A person inside a widget.",
+    "whenNot": [
+      {
+        "case": "A person anywhere else",
+        "use": "avatar"
+      },
+      {
+        "case": "A picture in a widget",
+        "use": "widget-image"
+      }
+    ],
+    "guidance": ["Pick its `size` for the widget's size."],
     "related": ["avatar", "widget-card"]
   },
   "anatomy": {

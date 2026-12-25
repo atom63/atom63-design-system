@@ -5,7 +5,18 @@
   "composes": "frame",
   "usage": {
     "summary": "KeyIdea is an MDX block that frames a labelled takeaway: a label, an optional title and a short body on a faint accent wash.",
-    "when": "Use it once or twice in an article for the idea to remember; for a warning or a note, use Callout.",
+    "when": "The idea of an article to remember, once or twice at most.",
+    "whenNot": [
+      {
+        "case": "A warning or a side note",
+        "use": "mdx-callout"
+      },
+      {
+        "case": "A figure worth showing",
+        "use": "mdx-stat-card"
+      }
+    ],
+    "guidance": ["Write it as one sentence that stands alone."],
     "related": ["mdx-callout", "frame"]
   },
   "anatomy": {

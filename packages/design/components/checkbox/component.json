@@ -4,7 +4,21 @@
   "intent": "Turn one option on or off, alone or among a list of independent options, with a mixed state for a parent whose children differ.",
   "usage": {
     "summary": "Checkbox captures an independent checked, unchecked, or indeterminate choice, alone or in a checkbox group.",
-    "when": "Associate every checkbox with a persistent label and explain indeterminate state in context. Group related boxes in CheckboxGroup with a group label; a parent box checks or clears them all.",
+    "when": "Several choices that can all be true, or one agreement sent with a form.",
+    "whenNot": [
+      {
+        "case": "A setting that takes effect at once",
+        "use": "switch"
+      },
+      {
+        "case": "One choice of several",
+        "use": "radio"
+      }
+    ],
+    "guidance": [
+      "Associate every checkbox with a persistent label and explain indeterminate state in context.",
+      "Group related boxes in CheckboxGroup with a group label; a parent box checks or clears them all."
+    ],
     "related": ["switch", "radio", "field"]
   },
   "anatomy": {

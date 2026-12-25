@@ -4,7 +4,14 @@
   "intent": "Let a person tune how the product looks, one labelled choice at a time, each shown as what it does.",
   "usage": {
     "summary": "AppearancePanel stacks the personalization sections (mode, theme, primary, surface, type scale, radius, font and the rest), each a title over its control, with a preview card for every choice that has one.",
-    "when": "Use it inside a settings surface; for the floating flyout opened by the shortcut, use AppearanceMenu, which wraps it.",
+    "when": "The appearance section of a settings surface, always in view.",
+    "whenNot": [
+      {
+        "case": "A panel that floats over the page and opens from a shortcut",
+        "use": "appearance-menu"
+      }
+    ],
+    "guidance": ["Put it inside UIProvider, which holds the choices it changes."],
     "related": [
       "visual-choice-control",
       "swatch-token-control",

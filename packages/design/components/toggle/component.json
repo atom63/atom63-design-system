@@ -4,7 +4,22 @@
   "intent": "Select or deselect a compact option without leaving the current context.",
   "usage": {
     "summary": "Toggle is a pressed control for one independently persistent option.",
-    "when": "Expose pressed state with a clear label; use Button for one-shot actions.",
+    "when": "One tool or option that stays on until pressed again.",
+    "whenNot": [
+      {
+        "case": "A setting in a list",
+        "use": "switch"
+      },
+      {
+        "case": "An action",
+        "use": "button"
+      },
+      {
+        "case": "Several of them side by side",
+        "use": "toggle-group"
+      }
+    ],
+    "guidance": ["Name what it turns on; the name stays the same in both states."],
     "related": ["toggle-group", "button", "checkbox"]
   },
   "anatomy": {

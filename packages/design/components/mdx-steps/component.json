@@ -5,7 +5,22 @@
   "composes": "mdx-sequence",
   "usage": {
     "summary": "Steps is an MDX block that numbers its steps 1 to n in document order, each a badge on a spine beside a title and its content.",
-    "when": "Use it in an article or a doc page for a procedure the reader follows in order; for dated events, use Timeline.",
+    "when": "A procedure the reader follows in order.",
+    "whenNot": [
+      {
+        "case": "Dated events",
+        "use": "mdx-timeline"
+      },
+      {
+        "case": "Steps that each change a picture",
+        "use": "mdx-scroll-stage"
+      },
+      {
+        "case": "Progress in an app",
+        "use": "steps"
+      }
+    ],
+    "guidance": ["Start each step with what to do."],
     "related": ["mdx-sequence", "mdx-timeline"]
   },
   "anatomy": {

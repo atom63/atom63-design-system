@@ -5,7 +5,18 @@
   "composes": "tabs",
   "usage": {
     "summary": "DocExample is an MDX block that frames a live preview and its source as two tabs in a technical frame, with an optional title above it and a copy control that shows on the code tab.",
-    "when": "Use it in documentation to pair an example with its code; for code alone, use CodeBlock, and for a live demo with controls, use DemoStage.",
+    "when": "A component example in documentation, with its code in a tab.",
+    "whenNot": [
+      {
+        "case": "Code alone",
+        "use": "mdx-code-block"
+      },
+      {
+        "case": "A demo with controls",
+        "use": "mdx-demo-stage"
+      }
+    ],
+    "guidance": ["Show the shortest code that makes the example."],
     "related": ["tabs", "mdx-technical-frame", "mdx-demo-stage"]
   },
   "anatomy": {

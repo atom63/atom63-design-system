@@ -4,7 +4,21 @@
   "intent": "Explain absent or unavailable content and provide an appropriate recovery path.",
   "usage": {
     "summary": "Empty provides composable structure for empty collections and unavailable content.",
-    "when": "Use Empty to lay out your own empty or error message from parts (media, title, description, actions, EmptyErrorDetail); it announces nothing. Use FeedbackState instead when a data region switches between loading, empty, error or no results: it ships the copy and icons and announces each change. Explain why content is absent and offer an action only when there is a useful next step.",
+    "when": "An empty message you lay out yourself, from a picture, a title, text and actions.",
+    "whenNot": [
+      {
+        "case": "A data region that also loads and fails",
+        "use": "feedback-state"
+      },
+      {
+        "case": "A problem on a page that has content",
+        "use": "alert"
+      }
+    ],
+    "guidance": [
+      "It announces nothing to a screen reader.",
+      "Explain why content is absent and offer an action only when there is a useful next step."
+    ],
     "related": ["feedback-state", "alert", "button"]
   },
   "anatomy": {

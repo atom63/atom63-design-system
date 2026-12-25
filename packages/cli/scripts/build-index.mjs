@@ -132,6 +132,7 @@ try {
       summary: item.summary,
       usage: item.usage,
       usageExports: [...item.usageExports],
+      whenNot: item.whenNot.map(row => ({ ...row })),
     }
   })
 

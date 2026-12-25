@@ -4,7 +4,20 @@
   "intent": "Preview what a link points to, in a rich card that opens while the link is hovered or focused, so the reader can decide whether to follow it.",
   "usage": {
     "summary": "Preview Card presents a rich linked-resource preview from a hover- or focusable trigger.",
-    "when": "Treat it as enhancement and keep the destination understandable without opening the preview.",
+    "when": "A look at the page behind a link, before opening it.",
+    "whenNot": [
+      {
+        "case": "Details of a person",
+        "use": "hover-card"
+      },
+      {
+        "case": "Content people act on",
+        "use": "popover"
+      }
+    ],
+    "guidance": [
+      "Treat it as enhancement and keep the destination understandable without opening the preview."
+    ],
     "related": ["hover-card", "card", "popover"]
   },
   "anatomy": {

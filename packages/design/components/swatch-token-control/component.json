@@ -4,7 +4,18 @@
   "intent": "Pick one colour from a short row by sight.",
   "usage": {
     "summary": "SwatchTokenControl is a tray of round colour swatches, each a native radio named by its option, with a raised plate behind the chosen one.",
-    "when": "Use it for a handful of named colours (a surface tone); for a continuous hue use ColorSlider, and for choices that are not colours VisualChoiceControl or SegmentedControl.",
+    "when": "A handful of named colours, such as a surface tone.",
+    "whenNot": [
+      {
+        "case": "A long run of colours, or a mix between two",
+        "use": "color-slider"
+      },
+      {
+        "case": "Options that are not colours",
+        "use": "visual-choice-control"
+      }
+    ],
+    "guidance": ["Name every colour: the name is what a screen reader hears."],
     "related": ["color-slider", "visual-choice-control", "appearance-panel", "radio"]
   },
   "anatomy": {

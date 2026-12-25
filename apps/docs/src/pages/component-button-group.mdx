@@ -1,6 +1,7 @@
 import { DocExample } from '@atom63/mdx/blocks'
 import { Button, ButtonGroup, ButtonGroupSeparator, ButtonGroupText } from '@atom63/ui-react'
 import { AlignCenter, AlignLeft, AlignRight, ChevronDown } from 'lucide-react'
+import { ComponentGuidanceList, ComponentUsage } from '../components/component-guidance'
 import { TokenInspector } from '../components/token-inspector'
 
 # Button Group
@@ -61,7 +62,11 @@ Button Group turns adjacent controls into one welded segment. It is not a row wi
 
 ## When to use
 
-Use Button Group for related adjacent actions that should read as one visual run. Use Toggle Group or Segmented Control when the group represents persistent selection instead of independent commands.
+<ComponentUsage slug="button-group" />
+
+## Guidance
+
+<ComponentGuidanceList slug="button-group" />
 
 The group supplies `role="group"` but cannot infer its name. Add `aria-label` or `aria-labelledby` when the surrounding context does not already identify the grouped controls.
 

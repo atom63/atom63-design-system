@@ -4,7 +4,14 @@
   "intent": "Tell every popup inside a subtree where to render, such as a shadow root or an app window, so overlays stay inside the host that owns them.",
   "usage": {
     "summary": "Portal Container supplies a shared mount target to package overlays.",
-    "when": "Use it to keep overlays inside an application or window boundary; it does not manage focus.",
+    "when": "Keeping overlays inside a window, a preview or a themed region.",
+    "whenNot": [
+      {
+        "case": "An overlay for the whole page",
+        "instead": "Nothing: overlays mount in the body by themselves"
+      }
+    ],
+    "guidance": ["It does not manage focus."],
     "related": ["popover", "dialog", "tooltip"]
   },
   "anatomy": {

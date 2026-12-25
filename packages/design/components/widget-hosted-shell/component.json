@@ -4,7 +4,20 @@
   "intent": "Host a widget module: show it loading or failed, and crossfade its content and title when it changes size.",
   "usage": {
     "summary": "WidgetHostedShell is the frame a host puts around a widget module: a loading shell while the module loads, an error fallback if it fails, and crossfade layers for the content and the title when the widget changes size.",
-    "when": "Use it in a host that loads widgets as modules; a widget itself draws WidgetCard or WidgetSurface.",
+    "when": "A host that loads widgets as modules.",
+    "whenNot": [
+      {
+        "case": "The widget itself",
+        "use": "widget-card"
+      },
+      {
+        "case": "A tile with no header",
+        "use": "widget-surface"
+      }
+    ],
+    "guidance": [
+      "Let it draw the loading and error states, so a widget that fails does not take the board with it."
+    ],
     "related": ["widget-card", "widget-state-feedback"]
   },
   "anatomy": {

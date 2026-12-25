@@ -4,7 +4,31 @@
   "intent": "Fill a view that has nothing to show yet, or cannot show it, with what happened and what to do next: empty, loading, error, not found, no results, offline or stale.",
   "usage": {
     "summary": "Feedback State packages common empty, error, and no-results messages with actions.",
-    "when": "Use FeedbackState for the state of a data region (a table, a list, a widget): set state to loading, empty, error, not-found, no-results, offline or stale, and it supplies the icon and copy and announces each change (an error as an alert). For a one-off empty message you compose yourself, use Empty; for a whole page, the empty-state block. Keep the root mounted while the region loads. With state error and an Error, the friendly description stays and error.message shows as a smaller detail line under it. To localize, pass labels.titles and labels.descriptions (per kind) and labels.noResults.",
+    "when": "A table, a list or another data region that moves between loading, empty, error and no results.",
+    "whenNot": [
+      {
+        "case": "An empty message of your own design",
+        "use": "empty"
+      },
+      {
+        "case": "A message above content that is still there",
+        "use": "alert"
+      },
+      {
+        "case": "A widget",
+        "use": "widget-state-feedback"
+      },
+      {
+        "case": "A whole page that is empty",
+        "instead": "The empty-state block"
+      }
+    ],
+    "guidance": [
+      "Use FeedbackState for the state of a data region (a table, a list): set state to loading, empty, error, not-found, no-results, offline or stale, and it supplies the icon and copy and announces each change (an error as an alert).",
+      "Keep the root mounted while the region loads.",
+      "With state error and an Error, the friendly description stays and error.message shows as a smaller detail line under it.",
+      "To localize, pass labels.titles and labels.descriptions (per kind) and labels.noResults."
+    ],
     "related": ["empty", "alert", "toaster"]
   },
   "anatomy": {

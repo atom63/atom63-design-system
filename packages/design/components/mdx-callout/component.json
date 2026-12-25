@@ -4,7 +4,18 @@
   "intent": "Set a note, a warning, an error or a success apart from the prose around it.",
   "usage": {
     "summary": "Callout is an MDX block that boxes a note in the colour of its tone, with an optional icon, title, body and actions.",
-    "when": "Use it in an article or a doc page for a note the reader must not miss; for a key takeaway, use KeyIdea; in an app, use Alert.",
+    "when": "A note in an article that the reader must not miss.",
+    "whenNot": [
+      {
+        "case": "The one idea to remember",
+        "use": "mdx-key-idea"
+      },
+      {
+        "case": "A message in an app",
+        "use": "alert"
+      }
+    ],
+    "guidance": ["Say it in a sentence or two."],
     "related": ["alert", "mdx-key-idea"]
   },
   "anatomy": {

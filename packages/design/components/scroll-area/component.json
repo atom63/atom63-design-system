@@ -4,7 +4,20 @@
   "intent": "Scroll content that overflows its box with thin scrollbars that stay out of the way until the area is hovered or scrolled, while the content keeps native scrolling and keyboard access.",
   "usage": {
     "summary": "Scroll Area supplies themed scrollbars while preserving native scrolling behavior.",
-    "when": "Constrain its viewport explicitly and avoid hiding overflow that users still need to reach.",
+    "when": "A region inside the page that scrolls on its own, with a quiet scrollbar.",
+    "whenNot": [
+      {
+        "case": "A row of cards that scrolls sideways",
+        "use": "scrollable-list"
+      },
+      {
+        "case": "The page itself",
+        "instead": "The browser's own scrolling"
+      }
+    ],
+    "guidance": [
+      "Constrain its viewport explicitly and avoid hiding overflow that users still need to reach."
+    ],
     "related": ["scrollable-list", "carousel"]
   },
   "anatomy": {

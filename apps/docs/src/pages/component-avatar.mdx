@@ -7,7 +7,11 @@ import {
   AvatarGroupCount,
   AvatarImage,
 } from '@atom63/ui-react'
-import { ComponentGuidanceSection, ComponentUsage } from '../components/component-guidance'
+import {
+  ComponentGuidanceList,
+  ComponentGuidanceSection,
+  ComponentUsage,
+} from '../components/component-guidance'
 import { TokenInspector } from '../components/token-inspector'
 
 # Avatar
@@ -60,7 +64,11 @@ Avatar shows a person or an entity: an image with a fallback, an optional status
 
 <ComponentUsage slug="avatar" />
 
-Use Avatar wherever a person, team, organisation or app is identified: comment authors, assignees, account menus, chat. Use `shape="square"` for organisations and apps; people stay circles.
+## Guidance
+
+<ComponentGuidanceList slug="avatar" />
+
+Use `shape="square"` for organisations and apps; people stay circles.
 
 ## Image and fallback
 

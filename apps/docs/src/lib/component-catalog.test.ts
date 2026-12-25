@@ -15,7 +15,12 @@ import {
   componentSlugFromDocSlug,
 } from './component-catalog'
 import { getComponentContractDoc, getComponentMaturity } from './component-contract'
-import { componentDocMarkdown, componentExportSurface, getComponentDoc } from './component-docs'
+import {
+  componentWhenNotRows,
+  componentDocMarkdown,
+  componentExportSurface,
+  getComponentDoc,
+} from './component-docs'
 
 // Calendar, Chart and AppView have their own entries; with the root entry they export every component family.
 const uiReactApi = {
@@ -122,7 +127,9 @@ describe('component catalog inventory', () => {
 
       const doc = getComponentDoc(item.slug)
       expect(doc?.related.map(related => related.slug)).toEqual(item.relatedSlugs)
-      expect(doc?.guidance[0]).toBe(item.usage)
+      expect(doc?.guidance.length).toBeGreaterThan(0)
+      // Throws for a component to use instead that has no page.
+      expect(componentWhenNotRows(item.slug).length).toBeGreaterThan(0)
     }
   })
 

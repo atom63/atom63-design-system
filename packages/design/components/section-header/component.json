@@ -4,7 +4,18 @@
   "intent": "Title a page or a region of it: a heading at a level the page needs, an optional description below, set in one of six typographic steps.",
   "usage": {
     "summary": "SectionHeader titles a page, a Section or a group: a heading and an optional line of description, from a display hero down to an uppercase label.",
-    "when": "Use it at the top of a page or a Section, with the Section's aria-labelledby pointing at its titleId; for the title of a card or a panel, use the component's own header.",
+    "when": "The title of a page or a section, with a line of text under it.",
+    "whenNot": [
+      {
+        "case": "The title of a card or a panel",
+        "instead": "The header of that component"
+      },
+      {
+        "case": "The top of a phone page",
+        "use": "page-title"
+      }
+    ],
+    "guidance": ["Point the Section's aria-labelledby at its titleId."],
     "related": ["page-layout", "page-title"]
   },
   "anatomy": {

@@ -1,42 +1,137 @@
 {
   "accordion": {
     "summary": "Accordion coordinates a set of disclosure sections with shared keyboard behavior.",
-    "when": "Use it when several related sections may be collapsed; use Collapsible for one disclosure.",
+    "when": "Several related sections that a reader opens one or a few at a time, such as an FAQ or grouped settings.",
+    "whenNot": [
+      {
+        "case": "One region that folds on its own",
+        "use": "collapsible"
+      },
+      {
+        "case": "Peer views where one is always open",
+        "use": "tabs"
+      }
+    ],
+    "guidance": ["Name each section so it makes sense while closed."],
     "related": ["collapsible", "tabs"]
   },
   "alert": {
     "summary": "Alert presents persistent inline feedback with optional icon, action, and description.",
-    "when": "Keep it in the page when the message should remain available after the triggering event.",
+    "when": "A message that belongs to this page and should stay after the event that caused it.",
+    "whenNot": [
+      {
+        "case": "A brief confirmation that can disappear",
+        "use": "toaster"
+      },
+      {
+        "case": "A region that is loading, empty or failed",
+        "use": "feedback-state"
+      },
+      {
+        "case": "A decision that must be answered",
+        "use": "alert-dialog"
+      }
+    ],
+    "guidance": ["Say what happened, then what to do about it."],
     "related": ["feedback-state", "toaster", "alert-dialog"]
   },
   "alert-dialog": {
     "summary": "Alert Dialog interrupts a flow to confirm a consequential decision.",
-    "when": "Reserve it for decisions that need explicit acknowledgement, not routine information.",
+    "when": "A decision that must be made before anything else happens, such as deleting a project.",
+    "whenNot": [
+      {
+        "case": "Information, a form or anything a press outside may close",
+        "use": "dialog"
+      },
+      {
+        "case": "A result that needs no answer",
+        "use": "toaster"
+      }
+    ],
+    "guidance": [
+      "Name the action on its button (Delete project), not OK or Yes.",
+      "Give focus first to the choice that does no harm."
+    ],
     "related": ["dialog", "sheet", "drawer"]
   },
   "amount": {
     "summary": "Amount draws a money amount in a display text role, with the fraction smaller and raised, as banking and pricing screens draw a balance.",
-    "when": "Use Amount for a balance, a price or the amount being sent: the hero number of a screen. It formats the value for the locale with Intl.NumberFormat and reads as one label. Body-size amounts in rows stay plain text with tabular-nums.",
+    "when": "The hero number of a screen: a balance, a price or the amount being sent.",
+    "whenNot": [
+      {
+        "case": "A figure with a label and its change, in a row of figures",
+        "use": "stat"
+      },
+      {
+        "case": "Amounts in rows of text",
+        "instead": "Plain text with tabular-nums"
+      }
+    ],
+    "guidance": [
+      "It formats the value for the locale with Intl.NumberFormat and reads as one label."
+    ],
     "related": ["badge", "text-ticker"]
   },
   "animated-check": {
     "summary": "Animated Check is a decorative completion mark with a reduced-motion fallback.",
-    "when": "Pair it with visible status text; the glyph is intentionally hidden from assistive technology.",
+    "when": "A moment when something has just finished, beside text that says so.",
+    "whenNot": [
+      {
+        "case": "Work still under way",
+        "use": "spinner"
+      },
+      {
+        "case": "A box people tick",
+        "use": "checkbox"
+      }
+    ],
+    "guidance": [
+      "Pair it with visible status text; the glyph is intentionally hidden from assistive technology."
+    ],
     "related": ["spinner", "progress", "feedback-state"]
   },
   "app-view": {
     "summary": "A full-window app frame: a top bar, an icon rail, a side panel, the scrolling main region, a details aside and docked bars, for a window or a phone screen.",
-    "when": "Wrap a product view that has no site header or footer; pass layout=\"phone\" for a phone app screen. A window takes chrome=\"flush\" for columns to its edges, panelWidth for the side panel (18rem by default), and overlay for a control floating over the main region. For a multi-pane app, add rail (an icon column before the panel), aside (a thread or details pane after the main region, from lg up) and topBarSpan=\"main\" (the top bar starts after the panel, which runs full height).",
+    "when": "A product view with no site header or footer: an app window or a phone screen.",
+    "whenNot": [
+      {
+        "case": "A page of a site, with bands of content",
+        "use": "page-layout"
+      },
+      {
+        "case": "A panel inside a view",
+        "use": "frame"
+      }
+    ],
+    "guidance": [
+      "Pass layout=\"phone\" for a phone app screen.",
+      "A window takes chrome=\"flush\" for columns to its edges, panelWidth for the side panel (18rem by default), and overlay for a control floating over the main region.",
+      "For a multi-pane app, add rail (an icon column before the panel), aside (a thread or details pane after the main region, from lg up) and topBarSpan=\"main\" (the top bar starts after the panel, which runs full height)."
+    ],
     "related": ["sidebar", "tabs"]
   },
   "appearance-menu": {
     "summary": "AppearanceMenu is the floating flyout around AppearancePanel: a Frame in the bottom corner with a header (title, description, close), the panel in a scroll area, and a footer with the shortcut and a reset button. Its trigger shows the shortcut beside its label.",
-    "when": "Use it on a web page, opened by its trigger or the Cmd+, shortcut; in a settings surface of your own, render AppearancePanel directly.",
+    "when": "A web page that lets people change its look from a floating panel, opened by a trigger or Cmd+,.",
+    "whenNot": [
+      {
+        "case": "A settings screen of your own",
+        "use": "appearance-panel"
+      }
+    ],
+    "guidance": ["Mount it once, near the app root."],
     "related": ["appearance-panel", "frame", "kbd", "popover"]
   },
   "appearance-panel": {
     "summary": "AppearancePanel stacks the personalization sections (mode, theme, primary, surface, type scale, radius, font and the rest), each a title over its control, with a preview card for every choice that has one.",
-    "when": "Use it inside a settings surface; for the floating flyout opened by the shortcut, use AppearanceMenu, which wraps it.",
+    "when": "The appearance section of a settings surface, always in view.",
+    "whenNot": [
+      {
+        "case": "A panel that floats over the page and opens from a shortcut",
+        "use": "appearance-menu"
+      }
+    ],
+    "guidance": ["Put it inside UIProvider, which holds the choices it changes."],
     "related": [
       "visual-choice-control",
       "swatch-token-control",
@@ -46,32 +141,120 @@
   },
   "art-plate": {
     "summary": "Art Plate shows a full-bleed picture that owns its crop and keeps a safe area for headline and product UI.",
-    "when": "Use Art Plate for a landing hero, a section band or a portfolio cover where the picture leads and content sits in a calm region of it.",
+    "when": "A landing hero, a section band or a portfolio cover where the picture leads and content sits in a calm part of it.",
+    "whenNot": [
+      {
+        "case": "Product UI floating on the picture",
+        "use": "layered-scene"
+      },
+      {
+        "case": "A picture that is content in itself",
+        "use": "image"
+      }
+    ],
+    "guidance": ["Keep text in the calm part of the picture and check its contrast in both modes."],
     "related": ["card", "frame", "progressive-blur"]
   },
   "autocomplete": {
     "summary": "Autocomplete combines text entry with a filtered, keyboard-navigable collection.",
-    "when": "Use it when typing should filter available values; use Select when scanning the list is enough.",
+    "when": "A text field that suggests values as people type, where their own text is also a valid answer.",
+    "whenNot": [
+      {
+        "case": "A value that must come from the list",
+        "use": "combobox"
+      },
+      {
+        "case": "A short list that is easy to scan",
+        "use": "select"
+      },
+      {
+        "case": "Filtering what is already on the page",
+        "use": "search-field"
+      }
+    ],
+    "guidance": ["Say so when nothing matches, instead of closing the list."],
     "related": ["input", "command", "select"]
   },
   "avatar": {
     "summary": "Avatar composes an image, fallback, badge, and grouped identity presentation.",
-    "when": "Provide meaningful image alternative text and a stable fallback for failed or missing media.",
+    "when": "A person, a team or an account, wherever it stands next to a name or a message.",
+    "whenNot": [
+      {
+        "case": "A picture that is not an identity",
+        "use": "image"
+      },
+      {
+        "case": "A person inside a widget",
+        "use": "widget-avatar"
+      }
+    ],
+    "guidance": [
+      "Provide meaningful image alternative text and a stable fallback for failed or missing media."
+    ],
     "related": ["badge", "item"]
   },
   "badge": {
     "summary": "Badge carries compact status or classification metadata beside primary content.",
-    "when": "Keep badges short and non-interactive unless the surrounding semantic element owns the action.",
+    "when": "A short status, count or category beside the thing it describes.",
+    "whenNot": [
+      {
+        "case": "A keyboard shortcut",
+        "use": "kbd"
+      },
+      {
+        "case": "A message that needs a sentence",
+        "use": "alert"
+      },
+      {
+        "case": "Something to press",
+        "use": "button"
+      }
+    ],
+    "guidance": ["Keep it to a word or two."],
     "related": ["avatar", "kbd", "alert"]
   },
   "breadcrumb": {
     "summary": "Breadcrumb exposes the current page within a navigable hierarchy.",
-    "when": "Mark the final item as the current page and collapse only intermediate levels.",
+    "when": "A page several levels deep, where people need the way back up.",
+    "whenNot": [
+      {
+        "case": "Moving between pages of one list",
+        "use": "pagination"
+      },
+      {
+        "case": "The tree of a whole site or app",
+        "use": "sidebar-nav-tree"
+      },
+      {
+        "case": "The way back on a phone screen",
+        "use": "page-title"
+      }
+    ],
+    "guidance": ["Mark the final item as the current page and collapse only intermediate levels."],
     "related": ["pagination", "navigation-menu", "sidebar-nav-tree"]
   },
   "button": {
     "summary": "Button is the shared action primitive and defaults to safe non-submit behavior.",
-    "when": "Use it for an in-place action such as submitting, saving, confirming or changing state; use a link when the outcome is navigation. Choose emphasis from the action hierarchy rather than making every action primary, and give icon-only buttons an accessible name. Draw secondary actions in toolbars, rows and card headers as variant=\"ghost\" with tone=\"muted\". shape=\"round\" makes icon buttons circles (a play button) and labelled buttons pills.",
+    "when": "An action in place: submit, save, confirm or change something.",
+    "whenNot": [
+      {
+        "case": "Going to another page",
+        "use": "destination-link"
+      },
+      {
+        "case": "An option that stays on or off",
+        "use": "toggle"
+      },
+      {
+        "case": "Copying text",
+        "use": "copy-button"
+      }
+    ],
+    "guidance": [
+      "Choose emphasis from the action hierarchy rather than making every action primary, and give icon-only buttons an accessible name.",
+      "Draw secondary actions in toolbars, rows and card headers as variant=\"ghost\" with tone=\"muted\".",
+      "shape=\"round\" makes icon buttons circles (a play button) and labelled buttons pills."
+    ],
     "axes": {
       "variant": {
         "primary": "The one primary action per view, when the product's main action is in its brand colour.",
@@ -107,27 +290,121 @@
   },
   "button-group": {
     "summary": "Button Group welds adjacent controls into one visual run without changing their semantics.",
-    "when": "Use Toggle Group or Segmented Control when the group itself represents persistent selection.",
+    "when": "Actions that belong together and are used one after another, such as previous and next.",
+    "whenNot": [
+      {
+        "case": "One choice among peers that stays selected",
+        "use": "segmented-control"
+      },
+      {
+        "case": "Options that switch on and off",
+        "use": "toggle-group"
+      },
+      {
+        "case": "A row of many tools",
+        "use": "toolbar"
+      }
+    ],
+    "guidance": ["Keep every member at the same size."],
     "related": ["button", "toggle-group", "segmented-control"]
   },
   "calendar": {
     "summary": "Calendar provides themed single, range, and multi-date selection through React DayPicker.",
-    "when": "Keep the selected value available outside the calendar when it is used in a form or popover.",
+    "when": "Picking a date or a range where the month itself helps, always in view.",
+    "whenNot": [
+      {
+        "case": "A date in a form, with the month behind a button",
+        "use": "date-picker"
+      },
+      {
+        "case": "A date people know by heart, such as a birthday",
+        "use": "input"
+      }
+    ],
+    "guidance": [
+      "Keep the selected value available outside the calendar when it is used in a form or popover."
+    ],
     "related": ["input", "select", "popover"]
   },
   "card": {
     "summary": "Card composes media, metadata, actions, and content into a reusable surface.",
-    "when": "Put CardTitle and CardDescription inside CardContent. Keep CardFooter’s default band for actions such as Cancel and Save, and pass variant=\"bare\" for a meta line such as a date. Unlike shadcn, CardHeader is a single row for a CardLabel and a CardAction, so a title placed there is squeezed and truncated. Do not make the whole card clickable when it also contains independent interactive controls. In a rounded panel you draw yourself, pass nested so the card’s corner stays inside the panel’s; in a Dialog, Sheet, Drawer, Popover or FramePanel it does so by itself. Pin an action over media with CardMediaOverlayTopEnd and CardMediaOverlayIconButton, a real overlay Button that needs an aria-label.",
+    "when": "One piece of content with its own boundary among others like it: a project, a plan, a summary.",
+    "whenNot": [
+      {
+        "case": "A row in a list",
+        "use": "item"
+      },
+      {
+        "case": "Regions of an app that share one tray",
+        "use": "frame"
+      },
+      {
+        "case": "A picture people pick",
+        "use": "media-tile"
+      }
+    ],
+    "guidance": [
+      "Put CardTitle and CardDescription inside CardContent.",
+      "Keep CardFooter’s default band for actions such as Cancel and Save, and pass variant=\"bare\" for a meta line such as a date.",
+      "Unlike shadcn, CardHeader is a single row for a CardLabel and a CardAction, so a title placed there is squeezed and truncated.",
+      "Do not make the whole card clickable when it also contains independent interactive controls.",
+      "In a rounded panel you draw yourself, pass nested so the card’s corner stays inside the panel’s; in a Dialog, Sheet, Drawer, Popover or FramePanel it does so by itself.",
+      "Pin an action over media with CardMediaOverlayTopEnd and CardMediaOverlayIconButton, a real overlay Button that needs an aria-label."
+    ],
     "related": ["item", "frame", "preview-card"]
   },
   "carousel": {
     "summary": "Carousel coordinates an Embla viewport, slides, controls, and shared carousel state.",
-    "when": "Use stable slide labels and keep essential content reachable without relying on drag alone. For a full-screen photo viewer use `MediaLightbox` from `@atom63/ui-react/media`; do not put a Carousel inside a fixed overlay, which has no scroll lock and no `touch-action` and lets the page drift vertically under a swipe.",
+    "when": "A few peer slides where seeing one at a time is fine, such as product shots.",
+    "whenNot": [
+      {
+        "case": "A row of cards people scan",
+        "use": "scrollable-list"
+      },
+      {
+        "case": "A full-screen photo viewer",
+        "use": "media-lightbox"
+      },
+      {
+        "case": "Content everyone must see",
+        "instead": "A grid, with nothing hidden"
+      }
+    ],
+    "guidance": [
+      "Use stable slide labels and keep essential content reachable without relying on drag alone.",
+      "Do not put a Carousel inside a fixed overlay, which has no scroll lock and no `touch-action` and lets the page drift vertically under a swipe."
+    ],
     "related": ["scrollable-list", "scroll-area", "button"]
   },
   "chart": {
     "summary": "Chart draws a small line, area or bar chart (grouped or stacked) of a few series over a categorical axis, with a tooltip, a legend and a data table for screen readers.",
-    "when": "Pass a `label`, the `categories` and up to five `series`; set `type` to line, area or bar and `layout=\"stacked\"` to stack bars or areas. Series take --a63-chart-1 to 5 in order, which keep apart from the brand on every brand; give a series `color` to pin it. The plot is one tab stop: arrow keys, Home and End pick a category and show its tooltip; on a touchscreen a tap picks one and the reading stays until a tap outside. With no categories or series the plot shows `labels.empty`; while data loads, show a Skeleton the size of the plot and set aria-busy on the region. Every chart carries a data table of the same numbers, visually hidden unless `table=\"toggle\"` adds a button that shows it. For big or live data, zooming, scatter or pie charts, or values below zero (they draw at zero, while the tooltip and table show the real value), use a charting library; when the exact numbers matter more than the shape, use a Table.",
+    "when": "A trend or a comparison across categories, where the shape matters more than the exact numbers.",
+    "whenNot": [
+      {
+        "case": "Exact values people look up",
+        "use": "table"
+      },
+      {
+        "case": "One figure and its change",
+        "use": "stat"
+      },
+      {
+        "case": "Progress towards one total",
+        "use": "progress"
+      },
+      {
+        "case": "Large or live data, values below zero, zooming, scatter or pie charts",
+        "instead": "A charting library"
+      }
+    ],
+    "guidance": [
+      "Pass a `label`, the `categories` and up to five `series`; set `type` to line, area or bar and `layout=\"stacked\"` to stack bars or areas.",
+      "Series take --a63-chart-1 to 5 in order, which keep apart from the brand on every brand; give a series `color` to pin it.",
+      "The plot is one tab stop: arrow keys, Home and End pick a category and show its tooltip; on a touchscreen a tap picks one and the reading stays until a tap outside.",
+      "With no categories or series the plot shows `labels.empty`; while data loads, show a Skeleton the size of the plot and set aria-busy on the region.",
+      "Every chart carries a data table of the same numbers, visually hidden unless `table=\"toggle\"` adds a button that shows it.",
+      "Values below zero draw at zero, while the tooltip and the table show the real value."
+    ],
     "axes": {
       "size": {
         "md": "A 240px plot with five y-axis ticks, for a chart that leads a section.",
@@ -142,619 +419,2316 @@
   },
   "chat-approval": {
     "summary": "Asks the person to allow or deny one action an assistant wants to take, then shows their answer in its place.",
-    "when": "Render one inside the assistant reply for each tool call in `approval-requested` (@atom63/agent). Allow and Deny only call `onAllow` and `onDeny`: record the answer with `runtime.respondToApproval` and pass the new `status` back, and the result takes the buttons' place. Say what will change in the children: the files, the recipient, the amount.",
+    "when": "A tool call in an assistant's reply that waits for the person to allow or deny it.",
+    "whenNot": [
+      {
+        "case": "Steps the assistant took without asking",
+        "use": "chat-steps"
+      },
+      {
+        "case": "A decision outside a chat",
+        "use": "alert-dialog"
+      }
+    ],
+    "guidance": [
+      "Render one inside the assistant reply for each tool call in `approval-requested` (@atom63/agent).",
+      "Allow and Deny only call `onAllow` and `onDeny`: record the answer with `runtime.respondToApproval` and pass the new `status` back, and the result takes the buttons' place.",
+      "Say what will change in the children: the files, the recipient, the amount."
+    ],
     "related": ["chat-steps", "chat-message", "alert"]
   },
   "chat-attachment": {
     "summary": "Shows one file sent with a message: an image as a thumbnail, any other file as its name and type.",
-    "when": "Wrap chips in ChatAttachments. In a composer, give each a remove button (`onRemove`) and `busy` while it uploads; in a sent turn, pass them as ChatMessage's `attachments`, which draws them above the bubble on the turn's side. Map a `file` part from @atom63/agent to one chip.",
+    "when": "A file in a chat, waiting in the composer or sent with a turn.",
+    "whenNot": [
+      {
+        "case": "A place to drop files outside a chat",
+        "use": "file-dropzone"
+      },
+      {
+        "case": "A picture to look at in the reply",
+        "use": "image"
+      }
+    ],
+    "guidance": [
+      "Wrap chips in ChatAttachments.",
+      "In a composer, give each a remove button (`onRemove`) and `busy` while it uploads; in a sent turn, pass them as ChatMessage's `attachments`, which draws them above the bubble on the turn's side.",
+      "Map a `file` part from @atom63/agent to one chip."
+    ],
     "related": ["chat-composer", "chat-message", "file-dropzone"]
   },
   "chat-composer": {
     "summary": "ChatComposer is the message field of an assistant chat: by default one pill row with the attach slot, a growing textarea, the actions and a solid send button that turns into stop while a reply streams.",
-    "when": "Place it at the bottom of a chat surface, the same width as the transcript; Enter sends and Shift+Enter adds a line; on a touchscreen Enter adds a line and the send button sends (set submitOnEnter to choose). The footnote holds the AI disclaimer. Keep the default inline layout (it grows into a block when the text wraps); use layout=\"stacked\" when several actions need their own row. Pass onVoice for a voice button while the field is empty. Pass the last user message as recallValue so Up arrow brings it back to edit; Escape stops a streaming reply.",
+    "when": "The place to write to an assistant, at the bottom of a chat.",
+    "whenNot": [
+      {
+        "case": "Long text in a form",
+        "use": "textarea"
+      },
+      {
+        "case": "A search",
+        "use": "search-field"
+      }
+    ],
+    "guidance": [
+      "Place it at the bottom of a chat surface, the same width as the transcript; Enter sends and Shift+Enter adds a line; on a touchscreen Enter adds a line and the send button sends (set submitOnEnter to choose).",
+      "The footnote holds the AI disclaimer.",
+      "Keep the default inline layout (it grows into a block when the text wraps); use layout=\"stacked\" when several actions need their own row.",
+      "Pass onVoice for a voice button while the field is empty.",
+      "Pass the last user message as recallValue so Up arrow brings it back to edit; Escape stops a streaming reply."
+    ],
     "related": ["textarea", "input", "button"]
   },
   "chat-conversation": {
     "summary": "ChatConversation is the scrolling viewport of an assistant chat: it follows the newest turn as replies stream in and offers a jump-to-latest button once the reader scrolls up.",
-    "when": "Put a named ChatMessageList inside it, between the header and the ChatComposer, in a flex column that gives it the remaining height. It owns scrolling: it keeps the reader at the newest turn and stops following once they scroll back to read. For a scroll container of your own, use useChatAutoScroll.",
+    "when": "The scrolling column of a chat, between its header and the composer.",
+    "whenNot": [
+      {
+        "case": "A list that is not a conversation",
+        "use": "scroll-area"
+      }
+    ],
+    "guidance": [
+      "Put a named ChatMessageList inside it, between the header and the ChatComposer, in a flex column that gives it the remaining height.",
+      "It owns scrolling: it keeps the reader at the newest turn and stops following once they scroll back to read.",
+      "For a scroll container of your own, use useChatAutoScroll."
+    ],
     "related": ["chat-message", "chat-composer", "scroll-area"]
   },
   "chat-message": {
     "summary": "ChatMessage shows one turn of a conversation: the user's message in a tinted bubble on the trailing side, the assistant's as plain text or a bubble.",
-    "when": "Render each turn of an assistant conversation inside a list about 48rem wide; put copy and feedback buttons in its actions slot. Render markdown replies at the full column width: the narrow MDX variant caps prose at 36rem.",
+    "when": "One turn in a conversation with an AI assistant.",
+    "whenNot": [
+      {
+        "case": "A message between people",
+        "use": "message"
+      },
+      {
+        "case": "The steps behind a reply",
+        "use": "chat-steps"
+      }
+    ],
+    "guidance": [
+      "Render each turn of an assistant conversation inside a list about 48rem wide; put copy and feedback buttons in its actions slot.",
+      "Render markdown replies at the full column width: the narrow MDX variant caps prose at 36rem."
+    ],
     "related": ["avatar", "copy-button", "card"]
   },
   "chat-sources": {
     "summary": "Lists the sources an assistant reply drew on, folded under one trigger that counts them.",
-    "when": "Put it under the reply, next to ChatSteps, closed by default with a label that counts the sources. Map each `source` part from @atom63/agent to a ChatSource: a page by `href` (its host shows under the title), a document with no `href` as text with your own `description`.",
+    "when": "The pages and documents an assistant's reply is based on.",
+    "whenNot": [
+      {
+        "case": "One link inside the reply",
+        "use": "destination-link"
+      },
+      {
+        "case": "What the assistant did",
+        "use": "chat-steps"
+      }
+    ],
+    "guidance": [
+      "Put it under the reply, next to ChatSteps, closed by default with a label that counts the sources.",
+      "Map each `source` part from @atom63/agent to a ChatSource: a page by `href` (its host shows under the title), a document with no `href` as text with your own `description`."
+    ],
     "related": ["chat-steps", "chat-message", "destination-link"]
   },
   "chat-steps": {
     "summary": "ChatSteps lists the tool calls and thinking steps behind an assistant reply in a collapsible group, each with a status icon.",
-    "when": "Put it above the assistant's answer; keep it collapsed once the reply is done and open while steps are running.",
+    "when": "What an assistant did on the way to its answer: searches, tool calls, reasoning.",
+    "whenNot": [
+      {
+        "case": "A call that needs the person's yes",
+        "use": "chat-approval"
+      },
+      {
+        "case": "Stages of a project or an order",
+        "use": "steps"
+      }
+    ],
+    "guidance": [
+      "Put it above the assistant's answer; keep it collapsed once the reply is done and open while steps are running."
+    ],
     "related": ["collapsible", "accordion", "spinner"]
   },
   "chat-suggestions": {
     "summary": "ChatSuggestions offers a few prompts the reader can send with one press, usually in an empty conversation above the ChatComposer.",
-    "when": "Show three or four short prompts while the conversation is empty and hide them once it starts; each press sends its prompt as the reader's message.",
+    "when": "An empty conversation, to show what can be asked.",
+    "whenNot": [
+      {
+        "case": "Actions in the middle of a task",
+        "use": "button-group"
+      },
+      {
+        "case": "A conversation that has started",
+        "use": "chat-composer"
+      }
+    ],
+    "guidance": [
+      "Show three or four short prompts while the conversation is empty and hide them once it starts; each press sends its prompt as the reader's message."
+    ],
     "related": ["chat-composer", "chat-message", "button"]
   },
   "chat-typing-indicator": {
     "summary": "ChatTypingIndicator shows three pulsing dots while an assistant is preparing its reply, and announces it politely.",
-    "when": "Show it in place of the assistant's message until the first text arrives, then replace it with the ChatMessage.",
+    "when": "The moment between sending a message and the first words of the reply.",
+    "whenNot": [
+      {
+        "case": "Loading outside a chat",
+        "use": "spinner"
+      },
+      {
+        "case": "Work with steps to show",
+        "use": "chat-steps"
+      }
+    ],
+    "guidance": [
+      "Show it in place of the assistant's message until the first text arrives, then replace it with the ChatMessage."
+    ],
     "related": ["spinner", "skeleton"]
   },
   "checkbox": {
     "summary": "Checkbox captures an independent checked, unchecked, or indeterminate choice, alone or in a checkbox group.",
-    "when": "Associate every checkbox with a persistent label and explain indeterminate state in context. Group related boxes in CheckboxGroup with a group label; a parent box checks or clears them all.",
+    "when": "Several choices that can all be true, or one agreement sent with a form.",
+    "whenNot": [
+      {
+        "case": "A setting that takes effect at once",
+        "use": "switch"
+      },
+      {
+        "case": "One choice of several",
+        "use": "radio"
+      }
+    ],
+    "guidance": [
+      "Associate every checkbox with a persistent label and explain indeterminate state in context.",
+      "Group related boxes in CheckboxGroup with a group label; a parent box checks or clears them all."
+    ],
     "related": ["switch", "radio", "field"]
   },
   "collapsible": {
     "summary": "Collapsible controls one trigger and one region while preserving disclosure semantics.",
-    "when": "Use it for a single optional region; use Accordion when several disclosures form a set.",
+    "when": "One optional region that most people can skip.",
+    "whenNot": [
+      {
+        "case": "Several sections that form a set",
+        "use": "accordion"
+      },
+      {
+        "case": "A panel that grows out of its trigger",
+        "use": "connected-panel"
+      }
+    ],
+    "guidance": ["Say on the trigger what opens."],
     "related": ["accordion", "connected-panel"]
   },
   "color-slider": {
     "summary": "ColorSliderControl picks one of a list of preset colours and ColorRangeControl a mix between two; both are the system Slider with the colours painted on its track and the chosen one in its thumb.",
-    "when": "Use them in an appearance or theme panel where the choice is a colour; use Slider for a number and SegmentedControl for a few named choices.",
+    "when": "A colour from a long run of presets, or a mix between two colours, in an appearance or theme panel.",
+    "whenNot": [
+      {
+        "case": "A handful of named colours",
+        "use": "swatch-token-control"
+      },
+      {
+        "case": "A number",
+        "use": "slider"
+      },
+      {
+        "case": "A few named options",
+        "use": "segmented-control"
+      }
+    ],
+    "guidance": ["Show the colour it makes beside it."],
     "related": ["slider", "segmented-control"]
   },
   "combobox": {
     "summary": "Combobox picks one or several values from a list that typing filters.",
-    "when": "Use it when the list is too long to scan and the value must be one of its items; use Autocomplete when free text is allowed and Select when scanning is enough.",
+    "when": "A value that must come from a list too long to scan.",
+    "whenNot": [
+      {
+        "case": "A short list",
+        "use": "select"
+      },
+      {
+        "case": "A field where free text is also an answer",
+        "use": "autocomplete"
+      },
+      {
+        "case": "Running a command",
+        "use": "command"
+      }
+    ],
+    "guidance": ["Say so when nothing matches."],
     "related": ["autocomplete", "select", "badge"]
   },
   "command": {
     "summary": "Command provides a searchable command collection that can render inline or in a dialog.",
-    "when": "Group actions by intent, expose empty results, and keep shortcuts supplementary to labels.",
+    "when": "Finding any action or page by typing, from anywhere in an app.",
+    "whenNot": [
+      {
+        "case": "A value in a form",
+        "use": "combobox"
+      },
+      {
+        "case": "A few actions behind one button",
+        "use": "dropdown-menu"
+      },
+      {
+        "case": "Filtering one list",
+        "use": "search-field"
+      }
+    ],
+    "guidance": [
+      "Group actions by intent, expose empty results, and keep shortcuts supplementary to labels."
+    ],
     "related": ["autocomplete", "dialog", "kbd"]
   },
   "connected-panel": {
     "summary": "Connected Panel expands a trigger and its content as one continuous inline surface.",
-    "when": "Use it when spatial continuity matters; use Popover when content should float independently.",
+    "when": "A panel that should read as part of its trigger, growing out of it.",
+    "whenNot": [
+      {
+        "case": "Content that floats on its own",
+        "use": "popover"
+      },
+      {
+        "case": "A plain region under its heading",
+        "use": "collapsible"
+      }
+    ],
+    "guidance": ["Use it for short content; a long panel pushes the rest of the page far down."],
     "related": ["collapsible", "popover", "button"]
   },
   "context-menu": {
     "summary": "Context Menu exposes supplemental actions from right-click or long-press interaction.",
-    "when": "Never make it the only path to an action; provide a visible keyboard- and touch-reachable route.",
+    "when": "A faster route to actions on the thing under the pointer.",
+    "whenNot": [
+      {
+        "case": "The only way to an action",
+        "use": "dropdown-menu"
+      },
+      {
+        "case": "The commands of a whole app",
+        "use": "menubar"
+      }
+    ],
+    "guidance": [
+      "Never make it the only path to an action; provide a visible keyboard- and touch-reachable route."
+    ],
     "related": ["dropdown-menu", "menubar"]
   },
   "copy-button": {
     "summary": "Copy Button owns clipboard feedback and the temporary copied state for one value.",
-    "when": "Mount one Toaster at the app root so copy outcomes are rendered as well as announced.",
+    "when": "Text people will paste elsewhere: code, a link, a key.",
+    "whenNot": [
+      {
+        "case": "Any other action",
+        "use": "button"
+      }
+    ],
+    "guidance": [
+      "Mount one Toaster at the app root so copy outcomes are rendered as well as announced."
+    ],
     "related": ["button", "toaster", "tooltip"]
   },
   "date-picker": {
     "summary": "Date Picker shows a chosen date, or a range, in a field that opens a calendar.",
-    "when": "Use it when people pick a date near a reference point and seeing the month helps; type into an Input when the date is known exactly, such as a birthday.",
+    "when": "A date near today, where seeing the month helps.",
+    "whenNot": [
+      {
+        "case": "A date known exactly, such as a birthday",
+        "use": "input"
+      },
+      {
+        "case": "A calendar that stays in view",
+        "use": "calendar"
+      }
+    ],
+    "guidance": ["Show the chosen date in full, with its month in words."],
     "related": ["calendar", "select", "popover"]
   },
   "destination-link": {
     "summary": "Destination Link distinguishes internal navigation from safe external navigation.",
-    "when": "Pass the app router link through render for internal routes and preserve visible destination cues. It draws no underline by default, for cards, titles and icon links; set variant=\"inline\" for a text link in prose.",
+    "when": "Any link: to a page of the app, a section or another site.",
+    "whenNot": [
+      {
+        "case": "An action in place",
+        "use": "button"
+      },
+      {
+        "case": "The main navigation of a site",
+        "use": "navigation-menu"
+      }
+    ],
+    "guidance": [
+      "Pass the app router link through render for internal routes and preserve visible destination cues.",
+      "It draws no underline by default, for cards, titles and icon links; set variant=\"inline\" for a text link in prose."
+    ],
     "related": ["breadcrumb", "navigation-menu", "button"]
   },
   "dialog": {
     "summary": "Dialog provides modal task structure, focus management, and responsive placement.",
-    "when": "Give every dialog a title and a deliberate close path; use Alert Dialog for confirmation. The built-in close button is named \"Close\" in English; pass a localized name as closeProps={{ 'aria-label': … }}.",
+    "when": "A short task that needs full attention, and can be left without harm.",
+    "whenNot": [
+      {
+        "case": "A decision that must be answered",
+        "use": "alert-dialog"
+      },
+      {
+        "case": "A longer task at the side of the page",
+        "use": "sheet"
+      },
+      {
+        "case": "Something small beside its trigger",
+        "use": "popover"
+      }
+    ],
+    "guidance": [
+      "Give every dialog a title and a deliberate close path; use Alert Dialog for confirmation.",
+      "The built-in close button is named \"Close\" in English; pass a localized name as closeProps={{ 'aria-label': … }}."
+    ],
     "related": ["alert-dialog", "sheet", "drawer"]
   },
   "drawer": {
     "summary": "Drawer presents modal content from a viewport edge with drag-aware behavior.",
-    "when": "Use it for a temporary edge surface, not as a replacement for persistent page navigation. A top or bottom drawer stops --a63-drawer-gutter (6rem) short of the opposite edge; pass gutter to change it for one drawer. When the app keeps a dock or bar on screen above its overlays, set --a63-overlay-inset-bottom on :root and drawers, sheets and dialogs leave room for it.",
+    "when": "A temporary surface people drag away, most often from the bottom of a phone.",
+    "whenNot": [
+      {
+        "case": "A side panel that is not dragged",
+        "use": "sheet"
+      },
+      {
+        "case": "Navigation that stays",
+        "use": "sidebar"
+      },
+      {
+        "case": "A task in the middle of the page",
+        "use": "dialog"
+      }
+    ],
+    "guidance": [
+      "A top or bottom drawer stops --a63-drawer-gutter (6rem) short of the opposite edge; pass gutter to change it for one drawer.",
+      "When the app keeps a dock or bar on screen above its overlays, set --a63-overlay-inset-bottom on :root and drawers, sheets and dialogs leave room for it."
+    ],
     "related": ["sheet", "dialog"]
   },
   "dropdown-menu": {
     "summary": "Dropdown Menu presents a button-triggered set of compact actions and choices.",
-    "when": "Write action labels as commands and use checkbox or radio items only for persistent choices.",
+    "when": "A few actions behind one button.",
+    "whenNot": [
+      {
+        "case": "Picking a value for a field",
+        "use": "select"
+      },
+      {
+        "case": "Actions under the pointer",
+        "use": "context-menu"
+      },
+      {
+        "case": "One action",
+        "instead": "A Button that names it"
+      }
+    ],
+    "guidance": [
+      "Write action labels as commands and use checkbox or radio items only for persistent choices."
+    ],
     "related": ["context-menu", "menubar", "button"]
   },
   "empty": {
     "summary": "Empty provides composable structure for empty collections and unavailable content.",
-    "when": "Use Empty to lay out your own empty or error message from parts (media, title, description, actions, EmptyErrorDetail); it announces nothing. Use FeedbackState instead when a data region switches between loading, empty, error or no results: it ships the copy and icons and announces each change. Explain why content is absent and offer an action only when there is a useful next step.",
+    "when": "An empty message you lay out yourself, from a picture, a title, text and actions.",
+    "whenNot": [
+      {
+        "case": "A data region that also loads and fails",
+        "use": "feedback-state"
+      },
+      {
+        "case": "A problem on a page that has content",
+        "use": "alert"
+      }
+    ],
+    "guidance": [
+      "It announces nothing to a screen reader.",
+      "Explain why content is absent and offer an action only when there is a useful next step."
+    ],
     "related": ["feedback-state", "alert", "button"]
   },
   "feedback-state": {
     "summary": "Feedback State packages common empty, error, and no-results messages with actions.",
-    "when": "Use FeedbackState for the state of a data region (a table, a list, a widget): set state to loading, empty, error, not-found, no-results, offline or stale, and it supplies the icon and copy and announces each change (an error as an alert). For a one-off empty message you compose yourself, use Empty; for a whole page, the empty-state block. Keep the root mounted while the region loads. With state error and an Error, the friendly description stays and error.message shows as a smaller detail line under it. To localize, pass labels.titles and labels.descriptions (per kind) and labels.noResults.",
+    "when": "A table, a list or another data region that moves between loading, empty, error and no results.",
+    "whenNot": [
+      {
+        "case": "An empty message of your own design",
+        "use": "empty"
+      },
+      {
+        "case": "A message above content that is still there",
+        "use": "alert"
+      },
+      {
+        "case": "A widget",
+        "use": "widget-state-feedback"
+      },
+      {
+        "case": "A whole page that is empty",
+        "instead": "The empty-state block"
+      }
+    ],
+    "guidance": [
+      "Use FeedbackState for the state of a data region (a table, a list): set state to loading, empty, error, not-found, no-results, offline or stale, and it supplies the icon and copy and announces each change (an error as an alert).",
+      "Keep the root mounted while the region loads.",
+      "With state error and an Error, the friendly description stays and error.message shows as a smaller detail line under it.",
+      "To localize, pass labels.titles and labels.descriptions (per kind) and labels.noResults."
+    ],
     "related": ["empty", "alert", "toaster"]
   },
   "field": {
     "summary": "Field composes labels, descriptions, errors, and controls into consistent form structure.",
-    "when": "Keep the control id and ARIA relationships explicit; layout does not replace semantic wiring.",
+    "when": "One form control with its label, help text and error.",
+    "whenNot": [
+      {
+        "case": "A form that React Hook Form validates",
+        "use": "form"
+      },
+      {
+        "case": "A parameter in an inspector",
+        "use": "property-row"
+      }
+    ],
+    "guidance": [
+      "Point `FieldLabel`'s `htmlFor` at the control; Field connects the description and the error to it."
+    ],
     "related": ["form", "input", "label"]
   },
   "file-dropzone": {
     "summary": "File Dropzone takes files dropped onto it or chosen from the system picker, with a title, a hint about accepted files and a dragging state.",
-    "when": "Use it where a person adds a photo, a document or several files; it filters drops by accept, reports accepted and rejected files, and keeps the native file input so keyboard and screen readers pick files the usual way. Pass orientation horizontal for a compact row in a form or side panel.",
+    "when": "Adding a photo, a document or several files.",
+    "whenNot": [
+      {
+        "case": "A file already added, in a chat",
+        "use": "chat-attachment"
+      },
+      {
+        "case": "A value people type",
+        "use": "input"
+      }
+    ],
+    "guidance": [
+      "It filters drops by accept, reports accepted and rejected files, and keeps the native file input for keyboards and screen readers.",
+      "Pass orientation horizontal for a compact row in a form or side panel."
+    ],
     "related": ["input", "field", "button"]
   },
   "form": {
     "summary": "Form connects React Hook Form state to shared labels, controls, descriptions, and messages.",
-    "when": "Use it when React Hook Form owns validation; use Field for framework-neutral layout.",
+    "when": "A form whose validation React Hook Form owns.",
+    "whenNot": [
+      {
+        "case": "Any other form layout",
+        "use": "field"
+      },
+      {
+        "case": "Parameters in an inspector",
+        "use": "property-row"
+      }
+    ],
+    "guidance": ["Keep what people typed when a submit fails."],
     "related": ["field", "input", "button"]
   },
   "frame": {
     "summary": "Frame composes header, panel, description, and footer regions into a chrome-aware surface.",
-    "when": "Use it for application chrome with distinct regions; use Card for content-first composition.",
+    "when": "The distinct regions of one app surface, in one tray: a toolbar, a list, a footer.",
+    "whenNot": [
+      {
+        "case": "One piece of content",
+        "use": "card"
+      },
+      {
+        "case": "The layout of the whole view",
+        "use": "app-view"
+      }
+    ],
+    "guidance": ["Give the tray one edge: its fill, or a border."],
     "related": ["card", "connected-panel"]
   },
   "grid-chrome": {
     "summary": "GridChrome draws the technical page frame: continuous rails down the sides of a max-width column, GridRule hairlines across it with crosshair marks at the rails, GridGuides for inner columns, and a grid Container that draws its own rails when the chrome does not.",
-    "when": "Wrap the whole scroll document (header, main, footer) in one GridChrome so a single pair of rails meets every band; use GridRule between page bands. For a boxed group of content use a Card or a Frame, and for a plain divider a Separator.",
+    "when": "A page whose bands share one pair of vertical rails, from header to footer.",
+    "whenNot": [
+      {
+        "case": "A boxed group of content",
+        "use": "frame"
+      },
+      {
+        "case": "A line between two things",
+        "use": "separator"
+      }
+    ],
+    "guidance": [
+      "Wrap the whole scroll document (header, main, footer) in one GridChrome so a single pair of rails meets every band; use GridRule between page bands."
+    ],
     "related": ["page-layout", "separator", "frame"]
   },
   "hover-card": {
     "summary": "Hover Card reveals contextual preview content from a hover- or focusable trigger.",
-    "when": "Keep essential information outside the card because hover is not available in every input mode.",
+    "when": "A preview of a person or an object, for people with a pointer.",
+    "whenNot": [
+      {
+        "case": "A short name for a control",
+        "use": "tooltip"
+      },
+      {
+        "case": "Content people act on",
+        "use": "popover"
+      },
+      {
+        "case": "A preview of a link's page",
+        "use": "preview-card"
+      }
+    ],
+    "guidance": [
+      "Keep essential information outside the card because hover is not available in every input mode."
+    ],
     "related": ["preview-card", "tooltip", "popover"]
   },
   "image": {
     "summary": "Image is the system's picture: it reserves its box from the aspect ratio, shows a Skeleton while it loads, reveals the picture, draws a hairline edge just inside it, and stands a muted placeholder in for a missing or failed picture.",
-    "when": "Use it for every content image; use MediaTile for a picture that is also a link or a control, and Avatar for a person.",
+    "when": "Every picture that is content.",
+    "whenNot": [
+      {
+        "case": "A picture people press or pick",
+        "use": "media-tile"
+      },
+      {
+        "case": "A person",
+        "use": "avatar"
+      },
+      {
+        "case": "A picture in a widget",
+        "use": "widget-image"
+      }
+    ],
+    "guidance": [
+      "Describe what the picture shows in its alt text, or leave it empty when it is decoration."
+    ],
     "related": ["media-tile", "avatar", "skeleton"]
   },
   "inform": {
     "summary": "The parts @atom63/inform's surfaces share. The banner, corner flyout, dialog and spotlight compose them, so a notice reads the same wherever it appears.",
-    "when": "Reach for a surface (InformBanner, InformCornerFlyout, InformDialog, InformSpotlight); use the parts directly only to build a surface of your own.",
+    "when": "Building a message surface of your own on the inform registry.",
+    "whenNot": [
+      {
+        "case": "A notice in the page",
+        "use": "inform-banner"
+      },
+      {
+        "case": "A notice in the corner",
+        "use": "inform-corner-flyout"
+      },
+      {
+        "case": "A message to answer",
+        "use": "inform-dialog"
+      },
+      {
+        "case": "A guide step",
+        "use": "inform-spotlight"
+      }
+    ],
+    "guidance": ["Let the arbiter choose which message shows, so two never compete."],
     "related": ["inform-banner", "inform-corner-flyout", "inform-dialog", "inform-spotlight"]
   },
   "inform-banner": {
     "summary": "InformBanner is the in-flow surface of the inform pattern: a notice in the page, coloured by its severity only where the severity is loud.",
-    "when": "Use it for a message that can wait in the page; use the corner flyout or the dialog when it must reach someone wherever they are.",
+    "when": "News that belongs to one page and can wait.",
+    "whenNot": [
+      {
+        "case": "News for people wherever they are",
+        "use": "inform-corner-flyout"
+      },
+      {
+        "case": "News that must be answered",
+        "use": "inform-dialog"
+      },
+      {
+        "case": "The result of something on this page",
+        "use": "alert"
+      }
+    ],
+    "guidance": ["Show one message at a time."],
     "related": ["alert", "message", "toaster"]
   },
   "inform-corner-flyout": {
     "summary": "InformCornerFlyout is the persistent, non-blocking surface of the inform pattern: a card on the overlay surface that waits in a corner of the screen.",
-    "when": "Use it for news that should outlast a toast but must not interrupt; use the banner for a notice that belongs to one page and the dialog when it must be answered.",
+    "when": "News that should outlast a toast without interrupting.",
+    "whenNot": [
+      {
+        "case": "News for one page only",
+        "use": "inform-banner"
+      },
+      {
+        "case": "News that must be answered",
+        "use": "inform-dialog"
+      },
+      {
+        "case": "The result of an action",
+        "use": "toaster"
+      }
+    ],
+    "guidance": ["Keep it to a title, a line and one action."],
     "related": ["inform", "inform-banner", "toaster"]
   },
   "inform-dialog": {
     "summary": "InformDialog is the blocking surface of the inform pattern: a Dialog whose header carries the glyph and the message.",
-    "when": "Use it for a message that must be answered; use the banner or the corner flyout for one that can wait.",
+    "when": "News that must be answered before going on.",
+    "whenNot": [
+      {
+        "case": "News that can wait",
+        "use": "inform-banner"
+      },
+      {
+        "case": "A task the person started",
+        "use": "dialog"
+      },
+      {
+        "case": "Confirming an action",
+        "use": "alert-dialog"
+      }
+    ],
+    "guidance": ["Use it rarely: it stops everything else."],
     "related": ["inform", "dialog", "alert-dialog"]
   },
   "inform-spotlight": {
     "summary": "InformSpotlight is the guiding surface of the inform pattern: a modal step that dims the page around an anchor and explains it in a bubble.",
-    "when": "Use it for a guide step about one control; use the dialog for a message that is not about a place on the page.",
+    "when": "One step of a guide, about one control on the page.",
+    "whenNot": [
+      {
+        "case": "News that is not about a place on the page",
+        "use": "inform-corner-flyout"
+      },
+      {
+        "case": "Help people open themselves",
+        "use": "popover"
+      }
+    ],
+    "guidance": ["Point at a control that is on screen."],
     "related": ["inform", "inform-dialog", "popover"]
   },
   "input": {
     "summary": "Input provides the shared single-line field and composable Input Group anatomy.",
-    "when": "Pair it with a persistent label and use Input Group for addons instead of absolute positioning.",
+    "when": "One line of text: a name, an address, a link.",
+    "whenNot": [
+      {
+        "case": "Several lines",
+        "use": "textarea"
+      },
+      {
+        "case": "A number people nudge",
+        "use": "number-field"
+      },
+      {
+        "case": "A search",
+        "use": "search-field"
+      },
+      {
+        "case": "A value from a list",
+        "use": "select"
+      }
+    ],
+    "guidance": [
+      "Pair it with a persistent label and use Input Group for addons instead of absolute positioning."
+    ],
     "related": ["field", "textarea", "autocomplete"]
   },
   "input-otp": {
     "summary": "Input OTP composes accessible one-time-code slots over the input-otp primitive.",
-    "when": "Label the complete code field and let the slot group express presentation, not separate inputs.",
+    "when": "A short code sent to a phone or an email.",
+    "whenNot": [
+      {
+        "case": "A password or any other text",
+        "use": "input"
+      },
+      {
+        "case": "A number people choose",
+        "use": "number-field"
+      }
+    ],
+    "guidance": [
+      "Label the complete code field and let the slot group express presentation, not separate inputs."
+    ],
     "related": ["input", "field"]
   },
   "item": {
     "summary": "Item provides structured row regions for media, content, actions, and supporting detail.",
-    "when": "Keep the row hierarchy predictable and avoid nesting unrelated actions inside a row-level link. For a dense list (an inbox, a message list), pass size=\"sm\" (12px block padding) or size=\"xs\" (8px); the default is 16px. Put rows in an ItemGroup: it is a list, so a screen reader hears the count.",
+    "when": "A row in a list: a person, a file, a setting.",
+    "whenNot": [
+      {
+        "case": "A piece of content that stands alone",
+        "use": "card"
+      },
+      {
+        "case": "Rows people compare by column",
+        "use": "table"
+      },
+      {
+        "case": "Actions in a menu",
+        "use": "dropdown-menu"
+      }
+    ],
+    "guidance": [
+      "Keep the row hierarchy predictable and avoid nesting unrelated actions inside a row-level link.",
+      "For a dense list (an inbox, a message list), pass size=\"sm\" (12px block padding) or size=\"xs\" (8px); the default is 16px.",
+      "Put rows in an ItemGroup: it is a list, so a screen reader hears the count."
+    ],
     "related": ["card", "separator", "avatar"]
   },
   "kbd": {
     "summary": "Kbd presents keyboard input notation without implying an interactive control.",
-    "when": "Render the same shortcut the product actually handles and keep it supplemental to an action label.",
+    "when": "A shortcut the product really has, beside the action it runs.",
+    "whenNot": [
+      {
+        "case": "A status or a count",
+        "use": "badge"
+      },
+      {
+        "case": "Code in a sentence",
+        "instead": "The code element"
+      }
+    ],
+    "guidance": [
+      "Render the same shortcut the product actually handles and keep it supplemental to an action label."
+    ],
     "related": ["command", "tooltip"]
   },
   "label": {
     "summary": "Label provides the styled native labeling primitive for form controls.",
-    "when": "Connect htmlFor to the control id; placeholder text is not a label.",
+    "when": "The name of a form control.",
+    "whenNot": [
+      {
+        "case": "A control with help text or an error",
+        "use": "field"
+      },
+      {
+        "case": "A heading of a section",
+        "use": "section-header"
+      }
+    ],
+    "guidance": ["Connect htmlFor to the control id; placeholder text is not a label."],
     "related": ["field", "input", "checkbox"]
   },
   "layered-scene": {
     "summary": "Layered Scene stacks a plate, a stage of product UI and an inert foreground cut-out so the interface sits inside the picture.",
-    "when": "Use Layered Scene for a landing or portfolio hero where live product UI floats on an ArtPlate and a cut-out of the scene passes in front of it.",
+    "when": "A landing or portfolio hero where live product UI floats on artwork and part of the scene passes in front of it.",
+    "whenNot": [
+      {
+        "case": "A picture with content in its calm part",
+        "use": "art-plate"
+      },
+      {
+        "case": "A plain product shot",
+        "use": "image"
+      }
+    ],
+    "guidance": ["Keep the UI readable: only its edge goes behind the scene."],
     "related": ["art-plate", "frame", "card"]
   },
   "load-more-trigger": {
     "summary": "Load More Trigger is an observable sentinel row for incremental collection loading.",
-    "when": "Attach fetching to the forwarded ref and announce loading without turning the sentinel into a button.",
+    "when": "A list that loads its next page as the reader reaches the end.",
+    "whenNot": [
+      {
+        "case": "A list people return to by page number",
+        "use": "pagination"
+      },
+      {
+        "case": "A first load",
+        "use": "skeleton"
+      }
+    ],
+    "guidance": [
+      "Attach fetching to the forwarded ref and announce loading without turning the sentinel into a button."
+    ],
     "related": ["scrollable-list", "spinner", "progress"]
   },
   "loading-region": {
     "summary": "LoadingRegion holds back a loading placeholder on a fast load and keeps it up long enough once shown.",
-    "when": "Wrap a data region whose placeholder (skeletons, a Spinner, or both) would flash on a fast load. Pass the placeholder as fallback and set loading while there is nothing to show yet; during a refresh keep loading off and leave the content up. The region is aria-busy from the start, before the placeholder is seen. As a Suspense fallback (a LoadingRegion that is always loading) it keeps the delay but not the minimum time.",
+    "when": "A region whose placeholder would flash when a load is fast.",
+    "whenNot": [
+      {
+        "case": "A load that is always slow, with a known shape",
+        "use": "skeleton"
+      },
+      {
+        "case": "A region that can also be empty or fail",
+        "use": "feedback-state"
+      }
+    ],
+    "guidance": [
+      "Pass the placeholder as fallback and set loading while there is nothing to show yet.",
+      "During a refresh keep loading off and leave the content up.",
+      "The region is aria-busy from the start, before the placeholder is seen.",
+      "As a Suspense fallback (a LoadingRegion that is always loading) it keeps the delay but not the minimum time."
+    ],
     "related": ["skeleton", "spinner", "feedback-state"]
   },
   "marquee": {
     "summary": "Marquee loops arbitrary content horizontally or vertically with pause and direction controls.",
-    "when": "Use it only for non-essential repeated content and preserve the reduced-motion behavior. It pauses on hover and focus and renders a pause toggle (WCAG 2.2.2); if you pass `paused`, the toggle is not rendered and you provide the control.",
+    "when": "A row of logos or pictures that sets a mood and carries no information of its own.",
+    "whenNot": [
+      {
+        "case": "One line of text too long for its space",
+        "use": "text-ticker"
+      },
+      {
+        "case": "Content people need to read",
+        "use": "scrollable-list"
+      }
+    ],
+    "guidance": [
+      "It pauses on hover and focus and renders a pause toggle (WCAG 2.2.2); if you pass `paused`, the toggle is not rendered and you provide the control."
+    ],
     "related": ["text-ticker", "scroll-area"]
   },
   "mdx-callout": {
     "summary": "Callout is an MDX block that boxes a note in the colour of its tone, with an optional icon, title, body and actions.",
-    "when": "Use it in an article or a doc page for a note the reader must not miss; for a key takeaway, use KeyIdea; in an app, use Alert.",
+    "when": "A note in an article that the reader must not miss.",
+    "whenNot": [
+      {
+        "case": "The one idea to remember",
+        "use": "mdx-key-idea"
+      },
+      {
+        "case": "A message in an app",
+        "use": "alert"
+      }
+    ],
+    "guidance": ["Say it in a sentence or two."],
     "related": ["alert", "mdx-key-idea"]
   },
   "mdx-code-block": {
     "summary": "CodeBlock is the MDX block for code: in an article it sits in a technical frame under its language or file name with a copy control, numbered when it runs past six lines; embedded, it sits flush in another surface with a copy control that shows on hover or focus.",
-    "when": "Use it for any code a reader may copy; to pair code with a live preview, use DocExample.",
+    "when": "Code in an article that a reader may copy.",
+    "whenNot": [
+      {
+        "case": "Code beside its result",
+        "use": "mdx-doc-example"
+      },
+      {
+        "case": "Source people edit",
+        "use": "mdx-editor"
+      }
+    ],
+    "guidance": ["Name the file or the language in the header."],
     "related": ["mdx-technical-frame", "mdx-doc-example", "copy-button"]
   },
   "mdx-color-swatch": {
     "summary": "ColorSwatchItem is an MDX block for token documentation: a square chip painted from a CSS variable over a transparency checker, beside the colour’s name and its variable.",
-    "when": "Use it to list the colours of a palette or a role in a doc page; for a full palette table, use a list of them.",
+    "when": "One colour in a doc page, with its name and value.",
+    "whenNot": [
+      {
+        "case": "A figure in numbers",
+        "use": "mdx-stat-card"
+      },
+      {
+        "case": "A colour people pick",
+        "use": "swatch-token-control"
+      }
+    ],
+    "guidance": ["Set several side by side to show a palette."],
     "related": ["mdx-stat-card", "frame"]
   },
   "mdx-compare": {
     "summary": "MdxCompare is an MDX block that frames a title, a description and toned items side by side: before and after, do and do not, option against option.",
-    "when": "Use it in an article or a doc page to contrast cases; for two images, use ImageCompare.",
+    "when": "Written cases side by side in an article: do and don't, before and after.",
+    "whenNot": [
+      {
+        "case": "Two images of one view",
+        "use": "mdx-image-compare"
+      },
+      {
+        "case": "Two states of a live demo",
+        "use": "mdx-comparison-pair"
+      }
+    ],
+    "guidance": ["Keep the cases parallel, so a line in one answers a line in the other."],
     "related": ["mdx-frame-item", "frame"]
   },
   "mdx-comparison-pair": {
     "summary": "ComparisonPair is an MDX block that frames a before and an after in one panel, side by side from the xl container step and stacked below it, each with a labelled dot, and an optional slow-motion switch in its footer.",
-    "when": "Use it to show the effect of one change on a live demo; to compare written options, use Compare.",
+    "when": "The effect of one change, on a live demo in two states.",
+    "whenNot": [
+      {
+        "case": "Written options",
+        "use": "mdx-compare"
+      },
+      {
+        "case": "Two still pictures",
+        "use": "mdx-image-compare"
+      }
+    ],
+    "guidance": ["Change one thing between the two sides."],
     "related": ["mdx-compare", "frame", "switch"]
   },
   "mdx-credits": {
     "summary": "CreditsBlock is an MDX block that folds a list of roles and names under a Credits disclosure at the end of a page.",
-    "when": "Use it once, at the end of a case study or an article; for a single author, write a byline in the page header.",
+    "when": "The people and roles behind a case study, once, at its end.",
+    "whenNot": [
+      {
+        "case": "One author",
+        "instead": "A byline in the page header"
+      }
+    ],
+    "guidance": ["List roles in the words the people use."],
     "related": ["collapsible", "separator"]
   },
   "mdx-demo-stage": {
     "summary": "DemoStage is an MDX block that frames a live demo on a wide stage with a faint accent wash from the top, 4:3 below the xl container step and 16:9 from it, with optional header chrome; DemoConfigPanel puts the demo’s controls in a floating panel on wide screens and in a bottom sheet on phones.",
-    "when": "Use it for a live demo or a single centrepiece visual; to compare two states, use ComparisonPair, and for a static figure, use FigureBlock.",
+    "when": "One live demo or centrepiece in an article.",
+    "whenNot": [
+      {
+        "case": "Two states side by side",
+        "use": "mdx-comparison-pair"
+      },
+      {
+        "case": "A demo with its code",
+        "use": "mdx-doc-example"
+      },
+      {
+        "case": "A still picture",
+        "instead": "FigureBlock"
+      }
+    ],
+    "guidance": ["Say in the title or the text beside it what to try."],
     "related": ["mdx-comparison-pair", "frame", "sheet", "toggle"]
   },
   "mdx-doc-example": {
     "summary": "DocExample is an MDX block that frames a live preview and its source as two tabs in a technical frame, with an optional title above it and a copy control that shows on the code tab.",
-    "when": "Use it in documentation to pair an example with its code; for code alone, use CodeBlock, and for a live demo with controls, use DemoStage.",
+    "when": "A component example in documentation, with its code in a tab.",
+    "whenNot": [
+      {
+        "case": "Code alone",
+        "use": "mdx-code-block"
+      },
+      {
+        "case": "A demo with controls",
+        "use": "mdx-demo-stage"
+      }
+    ],
+    "guidance": ["Show the shortest code that makes the example."],
     "related": ["tabs", "mdx-technical-frame", "mdx-demo-stage"]
   },
   "mdx-editor": {
     "summary": "The MDX editor entry (@atom63/mdx/editor) draws three surfaces: MdxSourceView, read-only highlighted source with a band over the lines a reader is looking at; MdxSourceEditor, the editable source; and MdxLivePreview, the rendered page with its empty and error notes. The source sits in the mono face on a quiet panel well, and the editor rings inside its edge while it has keyboard focus.",
-    "when": "Use it to show or edit the MDX behind a rendered page (a source panel, a resume editor); to show a fixed snippet of code in an article, use CodeBlock.",
+    "when": "The source behind a rendered page, to read or to edit.",
+    "whenNot": [
+      {
+        "case": "A fixed snippet in an article",
+        "use": "mdx-code-block"
+      },
+      {
+        "case": "An example with its code",
+        "use": "mdx-doc-example"
+      }
+    ],
+    "guidance": ["Keep the rendered result in view beside it."],
     "related": ["mdx-code-block", "mdx-doc-example"]
   },
   "mdx-example": {
     "summary": "ExampleContainer (with ExampleFrame inside it) sets a live component example apart from the prose: a rounded, outlined frame on the page surface with a faint dot grid, the example centred or left-aligned in it, and an optional title and description above. Embedded in DocExample it drops its own outline and lets the parent draw the chrome.",
-    "when": "Use it to show a component working inside an article; to pair the example with its code in tabs, use DocExample, and for a static picture, use a figure.",
+    "when": "A component at work inside an article, without its code.",
+    "whenNot": [
+      {
+        "case": "The example and its code in tabs",
+        "use": "mdx-doc-example"
+      },
+      {
+        "case": "A centrepiece with controls",
+        "use": "mdx-demo-stage"
+      },
+      {
+        "case": "A still picture",
+        "instead": "FigureBlock"
+      }
+    ],
+    "guidance": ["Use real content in it."],
     "related": ["mdx-doc-example", "mdx-demo-stage", "mdx-technical-frame"]
   },
   "mdx-frame": {
     "summary": "MdxFrame is the MDX frame foundation most blocks are built on (KeyIdea, Compare, figures with a title): it composes the Frame tray, and its header and footer take the MDX insets and edges.",
-    "when": "Use it to build an MDX block that needs a tray; in an app, use Frame.",
+    "when": "Building an MDX block that needs a tray.",
+    "whenNot": [
+      {
+        "case": "A tray in an app",
+        "use": "frame"
+      },
+      {
+        "case": "A header with a row of controls",
+        "use": "mdx-technical-frame"
+      }
+    ],
+    "guidance": ["Put one kind of content in a tray."],
     "related": ["frame", "mdx-frame-item", "mdx-technical-frame"]
   },
   "mdx-frame-item": {
     "summary": "MdxFrameItem is the panel Compare sets side by side: a marker, an optional eyebrow and a title over a body of prose or code, its marker and text in the colour of its tone.",
-    "when": "It is internal to the MDX blocks that compare cases (Compare). Use those blocks; in an app, use Frame panels.",
+    "when": "One case inside an MDX block that compares cases; it is not used alone.",
+    "whenNot": [
+      {
+        "case": "Comparing cases in an article",
+        "use": "mdx-compare"
+      },
+      {
+        "case": "A panel in an app",
+        "use": "frame"
+      }
+    ],
+    "guidance": ["Let the block that owns it set its place."],
     "related": ["frame", "mdx-compare"]
   },
   "mdx-image-compare": {
     "summary": "ImageCompare is an MDX block that lays an after picture over a before picture with a draggable handle between them, labelled Before and After on plates drawn for any picture; with a title, description or caption it sits in a Frame, otherwise it is a plain rounded picture block.",
-    "when": "Use it when two pictures of the same view differ in detail; to set two live states side by side, use ComparisonPair, and for a moving picture, use VideoBlock.",
+    "when": "Two pictures of one view that differ in detail.",
+    "whenNot": [
+      {
+        "case": "Two live states",
+        "use": "mdx-comparison-pair"
+      },
+      {
+        "case": "Something that moves",
+        "use": "mdx-video"
+      }
+    ],
+    "guidance": ["Use pictures with the same size and crop."],
     "related": ["mdx-comparison-pair", "mdx-video", "frame"]
   },
   "mdx-key-idea": {
     "summary": "KeyIdea is an MDX block that frames a labelled takeaway: a label, an optional title and a short body on a faint accent wash.",
-    "when": "Use it once or twice in an article for the idea to remember; for a warning or a note, use Callout.",
+    "when": "The idea of an article to remember, once or twice at most.",
+    "whenNot": [
+      {
+        "case": "A warning or a side note",
+        "use": "mdx-callout"
+      },
+      {
+        "case": "A figure worth showing",
+        "use": "mdx-stat-card"
+      }
+    ],
+    "guidance": ["Write it as one sentence that stands alone."],
     "related": ["mdx-callout", "frame"]
   },
   "mdx-layer-stack": {
     "summary": "LayerStack is an MDX block that stacks a system’s layers as numbered rows in one Frame: each row names its layer and reads it across up to three facets (by default its metaphor, its role in the system and its AI constraint), side by side once the block is wide enough.",
-    "when": "Use it for a model built in layers that a reader compares facet by facet; for an ordered process, use Steps, and for dates, use Timeline.",
+    "when": "A model built in layers that a reader compares facet by facet.",
+    "whenNot": [
+      {
+        "case": "Steps in order",
+        "use": "mdx-steps"
+      },
+      {
+        "case": "Events in time",
+        "use": "mdx-timeline"
+      }
+    ],
+    "guidance": ["Give every layer the same facets."],
     "related": ["mdx-steps", "mdx-timeline", "frame"]
   },
   "mdx-layout": {
     "summary": "The MDX layout primitives (Stack, Grid, StatGrid, Bleed and Aside) arrange blocks inside an article. Stack and Grid space their children by a small, medium or large gap; StatGrid sets stat cards in one to three columns by its own width; Bleed breaks a block out to the full viewport width; Section sets a block in the text or wide column; Aside sets a small secondary note in the margin on a wide page.",
-    "when": "Use them to arrange blocks in MDX; for a framed group with a title, use a Frame, and for a figure, use FigureBlock.",
+    "when": "Setting blocks side by side in an MDX page.",
+    "whenNot": [
+      {
+        "case": "A titled group of content",
+        "use": "mdx-frame"
+      },
+      {
+        "case": "A picture with a caption",
+        "instead": "FigureBlock"
+      }
+    ],
+    "guidance": ["Check the result at phone width, where the columns stack."],
     "related": ["mdx-stat-card", "mdx-media", "frame"]
   },
   "mdx-media": {
     "summary": "The MDX media foundation draws what FigureBlock, VideoBlock and MDX images share: a frame rounded at the xl radius inside a subtle hairline, the picture rounded to match, the aside under the caption, and the lightbox trigger whose zoom badge rides an on-media plate in the corner of the picture.",
-    "when": "It is not used on its own: use FigureBlock for a picture, VideoBlock for a video, and a Markdown image for a picture in the prose; each draws from it.",
+    "when": "The frame shared by figures and videos; it is not used on its own.",
+    "whenNot": [
+      {
+        "case": "A video",
+        "use": "mdx-video"
+      },
+      {
+        "case": "Two pictures to compare",
+        "use": "mdx-image-compare"
+      },
+      {
+        "case": "A picture",
+        "instead": "FigureBlock, or a Markdown image in the prose"
+      }
+    ],
+    "guidance": ["Write a caption that adds to the picture instead of naming it."],
     "related": ["mdx-video", "mdx-image-compare", "media-lightbox"]
   },
   "mdx-media-placeholder": {
     "summary": "MediaPlaceholder is an MDX block that draws a dashed frame at the aspect ratio of media to come, with its kind and a label.",
-    "when": "Use it in a draft where media will go; replace it with the image, video or diagram before the page ships.",
+    "when": "A draft, where a picture or a video will go.",
+    "whenNot": [
+      {
+        "case": "A picture that is loading",
+        "use": "image"
+      },
+      {
+        "case": "Content that is loading",
+        "use": "skeleton"
+      }
+    ],
+    "guidance": ["Replace it before the page ships."],
     "related": ["frame", "image"]
   },
   "mdx-mermaid": {
     "summary": "MermaidDiagram is an MDX block that renders Mermaid source (flowcharts, sequence, class and state diagrams) in a Frame whose header holds the title and zoom controls; the reader zooms with the buttons and pans by dragging, and a chart that fails to parse shows the error with its source.",
-    "when": "Use it for a diagram written as Mermaid source; for a drawn figure, use FigureBlock, and for a live demo, use DemoStage.",
+    "when": "A diagram written as Mermaid source.",
+    "whenNot": [
+      {
+        "case": "A live demo",
+        "use": "mdx-demo-stage"
+      },
+      {
+        "case": "A drawn figure",
+        "instead": "FigureBlock"
+      }
+    ],
+    "guidance": ["Say in the text what the diagram shows, for people who cannot see it."],
     "related": ["frame", "mdx-demo-stage", "button"]
   },
   "mdx-page-meta": {
     "summary": "PageMeta is an MDX block that heads a page: an eyebrow and meta row, the page title and a description.",
-    "when": "Use it once, at the top of an article or a doc page; for a section heading inside the page, write a heading in the prose.",
+    "when": "The top of an article or a doc page, once: its title, a description and a row of details.",
+    "whenNot": [
+      {
+        "case": "The people behind a project",
+        "use": "mdx-credits"
+      },
+      {
+        "case": "The title of a section",
+        "instead": "A heading in the prose"
+      }
+    ],
+    "guidance": ["Leave out details you cannot keep up to date."],
     "related": ["mdx-key-idea", "mdx-callout"]
   },
   "mdx-page-skeleton": {
     "summary": "MdxPageSkeleton is the loading state of an MDX page: Skeleton lines in the places the page header, the inline contents, the first sections and the side rail will take, announced politely as loading.",
-    "when": "Use it as the fallback while a docs page or a lesson loads; for one block that loads on its own, use that block’s own placeholder or a Skeleton.",
+    "when": "The wait for a whole docs page or a lesson.",
+    "whenNot": [
+      {
+        "case": "One block that loads on its own",
+        "use": "skeleton"
+      },
+      {
+        "case": "A page that lists things",
+        "use": "page-skeleton"
+      }
+    ],
+    "guidance": ["Match the layout of the page it stands for."],
     "related": ["skeleton", "mdx-page-toc", "mdx-page-meta"]
   },
   "mdx-page-toc": {
     "summary": "PageTableOfContents lists an article’s headings and marks the one in view: as a sticky rail beside the article on wide screens, as a floating connected panel with a reading-progress line on narrow ones, as a dropdown menu, or as a plain list embedded in another surface.",
-    "when": "Use it on a long article with several sections; for a short page, leave it out, and for site navigation, use Sidebar.",
+    "when": "A long article with several sections.",
+    "whenNot": [
+      {
+        "case": "A short page",
+        "instead": "No contents list"
+      },
+      {
+        "case": "Navigation between pages",
+        "use": "sidebar"
+      }
+    ],
+    "guidance": ["Name the sections so the list reads as a summary."],
     "related": ["connected-panel", "dropdown-menu", "sidebar"]
   },
   "mdx-prose": {
     "summary": "MDX prose is how the elements written in Markdown read inside an article: the MDX components map renders each one with its class hook, and the article root (mdxStyles.root) sets the text colour and the measures. Blocks keep their own rules for the prose inside them, and an element given a skip class or rendered inside an example drops the prose look.",
-    "when": "It applies on its own to every element written in Markdown in an MDX article; render an article with mdxStyles.root (or an ArticleMDXContentProvider) to get it. For a component outside MDX, use the Prose component.",
+    "when": "Every element written in Markdown in an MDX article; it applies by itself.",
+    "whenNot": [
+      {
+        "case": "Markdown that does not go through MDX",
+        "use": "prose"
+      }
+    ],
+    "guidance": [
+      "Render an article with mdxStyles.root (or an ArticleMDXContentProvider) to get it."
+    ],
     "related": ["prose", "mdx-media", "mdx-layout", "mdx-callout"]
   },
   "mdx-resource-list": {
     "summary": "ResourceList is an MDX block that lists external links, each a row with a favicon, a name, an optional note and the domain.",
-    "when": "Use it at the end of an article or a doc page for further reading; for a single link, write a link in the prose.",
+    "when": "Further reading at the end of an article.",
+    "whenNot": [
+      {
+        "case": "One link",
+        "instead": "A link in the prose"
+      },
+      {
+        "case": "Rows in an app",
+        "use": "item"
+      }
+    ],
+    "guidance": ["Say in a few words why each one is worth opening."],
     "related": ["frame", "item"]
   },
   "mdx-scroll-stage": {
     "summary": "ScrollStage is an MDX block that pins the media of the current step beside the prose of the steps from a wide container, and stacks media above prose below it.",
-    "when": "Use it for a walkthrough of three or more steps that each change one picture; for steps without media, use Steps.",
+    "when": "A walkthrough of three or more steps that each change one picture.",
+    "whenNot": [
+      {
+        "case": "Steps without a picture",
+        "use": "mdx-steps"
+      },
+      {
+        "case": "One demo",
+        "use": "mdx-demo-stage"
+      }
+    ],
+    "guidance": ["Keep each step to a short paragraph."],
     "related": ["mdx-steps", "frame"]
   },
   "mdx-sequence": {
     "summary": "MdxSequence is the ordered list Steps and Timeline share: a spine runs from each item marker down to the next, beside a title and its text.",
-    "when": "It is internal to the MDX blocks that set items in order (Steps, Timeline). Use those blocks.",
+    "when": "The rail behind Steps and Timeline; it is not used on its own.",
+    "whenNot": [
+      {
+        "case": "A procedure",
+        "use": "mdx-steps"
+      },
+      {
+        "case": "Events in time",
+        "use": "mdx-timeline"
+      }
+    ],
+    "guidance": ["Let the block that owns it draw the markers."],
     "related": ["frame", "mdx-steps", "mdx-timeline"]
   },
   "mdx-stat-card": {
     "summary": "MdxStatCard is an MDX block that puts one metric on a Card: a muted label, the value large in tabular figures, and an optional change coloured by its trend.",
-    "when": "Use it in an article or a doc page to call out a number; group several in a StatGrid. In an app, use Stat.",
+    "when": "A number worth calling out in an article.",
+    "whenNot": [
+      {
+        "case": "A number in an app",
+        "use": "stat"
+      },
+      {
+        "case": "An idea in words",
+        "use": "mdx-key-idea"
+      }
+    ],
+    "guidance": ["Group several in a StatGrid."],
     "related": ["card", "stat"]
   },
   "mdx-steps": {
     "summary": "Steps is an MDX block that numbers its steps 1 to n in document order, each a badge on a spine beside a title and its content.",
-    "when": "Use it in an article or a doc page for a procedure the reader follows in order; for dated events, use Timeline.",
+    "when": "A procedure the reader follows in order.",
+    "whenNot": [
+      {
+        "case": "Dated events",
+        "use": "mdx-timeline"
+      },
+      {
+        "case": "Steps that each change a picture",
+        "use": "mdx-scroll-stage"
+      },
+      {
+        "case": "Progress in an app",
+        "use": "steps"
+      }
+    ],
+    "guidance": ["Start each step with what to do."],
     "related": ["mdx-sequence", "mdx-timeline"]
   },
   "mdx-technical-frame": {
     "summary": "TechnicalFrame is the MDX frame foundation that CodeBlock and DocExample share: a tray with a slim header row (a start such as a language or tabs, and an end such as a copy control) over one panel.",
-    "when": "Use it to build a block whose header is a row of controls over technical content; for a titled figure, use MdxFrame with a header and a caption.",
+    "when": "Building an MDX block whose header is a row of controls over technical content.",
+    "whenNot": [
+      {
+        "case": "A figure with a title and a caption",
+        "use": "mdx-frame"
+      },
+      {
+        "case": "Code to copy",
+        "use": "mdx-code-block"
+      }
+    ],
+    "guidance": ["Keep the controls in the header and the content below it."],
     "related": ["frame", "mdx-doc-example"]
   },
   "mdx-timeline": {
     "summary": "Timeline is an MDX block that sets events down a spine, each a date and a dot beside a title and its content.",
-    "when": "Use it in an article or a case study for events in time order; for a procedure, use Steps.",
+    "when": "Events in time order, in an article or a case study.",
+    "whenNot": [
+      {
+        "case": "A procedure",
+        "use": "mdx-steps"
+      },
+      {
+        "case": "Layers of a model",
+        "use": "mdx-layer-stack"
+      }
+    ],
+    "guidance": ["Give every event a date."],
     "related": ["mdx-sequence", "mdx-steps"]
   },
   "mdx-video": {
     "summary": "VideoBlock is an MDX block that plays an MP4 in a framed 16:9 stage, with captions, and a pause toggle when it autoplays without controls.",
-    "when": "Use it for a short clip that shows motion a still cannot; for a still, use an image.",
+    "when": "A short clip of motion that a still cannot show.",
+    "whenNot": [
+      {
+        "case": "A still picture",
+        "use": "image"
+      },
+      {
+        "case": "A film that opens full size",
+        "use": "video-modal"
+      }
+    ],
+    "guidance": ["Give it a poster and a caption."],
     "related": ["frame", "image"]
   },
   "media-lightbox": {
     "summary": "MediaLightbox is the full-screen viewer for a gallery: a modal track of slides with chrome that floats over the photo on its own on-media backplate.",
-    "when": "Use it to enlarge pictures from a grid or a carousel; use Dialog for content that is not a gallery of media.",
+    "when": "Enlarging the pictures of a grid or a carousel, and moving between them.",
+    "whenNot": [
+      {
+        "case": "One film",
+        "use": "video-dialog"
+      },
+      {
+        "case": "Content that is not a gallery",
+        "use": "dialog"
+      }
+    ],
+    "guidance": ["Open it at the picture that was pressed."],
     "related": ["image", "carousel", "dialog"]
   },
   "media-tile": {
     "summary": "Media Tile is a pressable picture with a caption: a preset's thumbnail, a poster in a contact sheet or a colour swatch, with a pressed state for the chosen one. With the caption hidden it is the picture alone, for a dense grid.",
-    "when": "Use it where people pick by looking, such as presets, variations or palettes; use Toggle Group for choices that read as words and Card for a tile that opens a page.",
+    "when": "Picking by looking: presets, variations, palettes.",
+    "whenNot": [
+      {
+        "case": "Choices that read as words",
+        "use": "toggle-group"
+      },
+      {
+        "case": "A tile that opens a page",
+        "use": "card"
+      },
+      {
+        "case": "A picture to look at",
+        "use": "image"
+      }
+    ],
+    "guidance": ["Name every tile, also where its caption is hidden."],
     "related": ["toggle", "card", "panel-setting-button"]
   },
   "menu": {
     "summary": "Menu is the panel and rows that every menu and option list in the system draws with.",
-    "when": "It is not used on its own: reach for Dropdown Menu for actions behind a button, Context Menu for a right-click, Menubar for an app's menus, and Select or Autocomplete to pick a value.",
+    "when": "The popup shared by the menus and pickers; it is not used on its own.",
+    "whenNot": [
+      {
+        "case": "Actions behind a button",
+        "use": "dropdown-menu"
+      },
+      {
+        "case": "Actions under the pointer",
+        "use": "context-menu"
+      },
+      {
+        "case": "The commands of an app",
+        "use": "menubar"
+      },
+      {
+        "case": "Picking a value",
+        "use": "select"
+      }
+    ],
+    "guidance": ["Change how it looks here, and every menu follows."],
     "related": ["dropdown-menu", "context-menu", "menubar", "select", "autocomplete"]
   },
   "menubar": {
     "summary": "Menubar coordinates persistent desktop-style menus and their keyboard relationships.",
-    "when": "Use it for application commands, not ordinary site navigation or a row of unrelated buttons.",
+    "when": "The commands of a whole app, as on a desktop.",
+    "whenNot": [
+      {
+        "case": "The pages of a site",
+        "use": "navigation-menu"
+      },
+      {
+        "case": "Actions of one object",
+        "use": "dropdown-menu"
+      },
+      {
+        "case": "Tools of one view",
+        "use": "toolbar"
+      }
+    ],
+    "guidance": ["Keep File, Edit and View in the order people expect."],
     "related": ["dropdown-menu", "navigation-menu"]
   },
   "message": {
     "summary": "Message shows one message in a thread between people: a bubble on its sender's side, joined to the messages around it, with its time and delivery status. For an AI assistant, use ChatMessage.",
-    "when": "Wrap the thread in MessageList (a named log region). Pass direction (incoming or outgoing), position in the run of one sender (single, first, middle, last), time and, for your own messages, status. Use MessageEvent for calls and dates, Avatar ring for stories, and ChatMessage instead for an AI assistant.",
+    "when": "A message between people, in a thread.",
+    "whenNot": [
+      {
+        "case": "A turn with an AI assistant",
+        "use": "chat-message"
+      },
+      {
+        "case": "A row that opens a thread",
+        "use": "item"
+      }
+    ],
+    "guidance": [
+      "Wrap the thread in MessageList (a named log region).",
+      "Pass direction (incoming or outgoing), position in the run of one sender (single, first, middle, last), time and, for your own messages, status.",
+      "Use MessageEvent for calls and dates, Avatar ring for stories, and ChatMessage instead for an AI assistant."
+    ],
     "related": ["chat-message", "avatar"]
   },
   "meter": {
     "summary": "Meter shows a measured amount within a known range, such as storage used or a quota, as a filled track.",
-    "when": "Use Meter for a quantity that sits at a level, not one that advances to done; give it a label and let the value text say the amount in the unit people read.",
+    "when": "A level within a known range: storage used, a score, a charge.",
+    "whenNot": [
+      {
+        "case": "Work that advances to done",
+        "use": "progress"
+      },
+      {
+        "case": "A value people set",
+        "use": "slider"
+      },
+      {
+        "case": "A figure and its change",
+        "use": "stat"
+      }
+    ],
+    "guidance": ["Give it a label, and let the value text say the amount in the unit people read."],
     "related": ["progress", "slider", "stat"]
   },
   "navigation-menu": {
     "summary": "Navigation Menu composes site links with optional positioned navigation panels.",
-    "when": "Keep link semantics intact and avoid putting command-style actions in the navigation hierarchy.",
+    "when": "The main navigation of a site, with panels under some of its links.",
+    "whenNot": [
+      {
+        "case": "The commands of an app",
+        "use": "menubar"
+      },
+      {
+        "case": "Navigation down the side",
+        "use": "sidebar"
+      },
+      {
+        "case": "Destinations on a phone",
+        "use": "tab-bar"
+      }
+    ],
+    "guidance": [
+      "Keep link semantics intact and avoid putting command-style actions in the navigation hierarchy."
+    ],
     "related": ["menubar", "breadcrumb", "dropdown-menu"]
   },
   "number-field": {
     "summary": "Number Field is a numeric input with step buttons, keyboard and wheel stepping, clamping and locale formatting.",
-    "when": "Use it for a bounded number a person types or nudges, such as a seed, a count or a size; use Slider when the position in a range matters more than the exact value.",
+    "when": "A number people type or nudge: a count, a size, a seed.",
+    "whenNot": [
+      {
+        "case": "A place in a range, more than an exact value",
+        "use": "slider"
+      },
+      {
+        "case": "A code sent to a phone",
+        "use": "input-otp"
+      },
+      {
+        "case": "A phone or card number",
+        "use": "input"
+      }
+    ],
+    "guidance": ["Set its limits and its step."],
     "related": ["input", "slider", "field"]
   },
   "page-layout": {
     "summary": "The page layout primitives (Page, Container, Section, ReaderLayout and the max-width frames GridChrome shares) set a route's outer padding, its content width and its vertical rhythm.",
-    "when": "Use Page once per route, a Container for a centred column of content, a Section for each region of a long page and ReaderLayout for an article with a side column; for a titled group of content inside a page, use a Card or a Frame.",
+    "when": "The bones of every page: its width, its bands and its side column.",
+    "whenNot": [
+      {
+        "case": "An app window or a phone screen",
+        "use": "app-view"
+      },
+      {
+        "case": "A titled group inside a page",
+        "use": "card"
+      }
+    ],
+    "guidance": [
+      "Use Page once per route, a Container for a centred column of content, a Section for each region of a long page and ReaderLayout for an article with a side column; for a titled group of content inside a page, use a Card or a Frame."
+    ],
     "related": ["section-header", "page-title", "frame", "grid-chrome"]
   },
   "page-skeleton": {
     "summary": "PageSkeleton is the loading state of a listing page: Skeleton blocks where the header, the filters and the items will be, the items drawn as a list, cards or a grid, announced politely as loading.",
-    "when": "Use it as the fallback while a listing page (a list of projects, posts or files) loads; for an MDX page use MdxPageSkeleton, and for one block that loads on its own, a Skeleton.",
+    "when": "The wait for a page that lists things: projects, posts, files.",
+    "whenNot": [
+      {
+        "case": "An article or a docs page",
+        "use": "mdx-page-skeleton"
+      },
+      {
+        "case": "One block that loads on its own",
+        "use": "skeleton"
+      }
+    ],
+    "guidance": ["Match the number of columns the page will have."],
     "related": ["skeleton", "mdx-page-skeleton", "page-layout"]
   },
   "page-title": {
     "summary": "A phone screen's large title with an optional back link, a meta line and trailing actions; it collapses into a compact sticky bar once the large title scrolls away.",
-    "when": "Use it as the first child of a phone page, in place of a hand-made h1, so the title, back link and actions sit in one bar.",
+    "when": "The top of a phone page: its title, the way back and its actions.",
+    "whenNot": [
+      {
+        "case": "A page on a wide screen",
+        "use": "section-header"
+      },
+      {
+        "case": "A path of several levels",
+        "use": "breadcrumb"
+      }
+    ],
+    "guidance": ["Make it the first child of the page, in place of a hand-made h1."],
     "related": ["tab-bar", "app-view", "breadcrumb"]
   },
   "pagination": {
     "summary": "Pagination provides a navigation landmark and consistent previous, next, and page links.",
-    "when": "Give every page link a real href and mark the current page with isActive, so navigation works without client state. Window long ranges: show the first and last page, one or two pages either side of the current one, and PaginationEllipsis for the gaps. On the first page pass disabled to Previous, on the last to Next: the control stays in place, faded and out of the tab order. Pass children to replace the Previous, Next and More pages text; translated Previous and Next children also name the links, so no English aria-label is left. The chevrons mirror under dir=\"rtl\".",
+    "when": "A long list people return to by page, with a link for each.",
+    "whenNot": [
+      {
+        "case": "A feed people read on",
+        "use": "load-more-trigger"
+      },
+      {
+        "case": "Steps of a task",
+        "use": "steps"
+      }
+    ],
+    "guidance": [
+      "Give every page link a real href and mark the current page with isActive, so navigation works without client state.",
+      "Window long ranges: show the first and last page, one or two pages either side of the current one, and PaginationEllipsis for the gaps.",
+      "On the first page pass disabled to Previous, on the last to Next: the control stays in place, faded and out of the tab order.",
+      "Pass children to replace the Previous, Next and More pages text; translated Previous and Next children also name the links, so no English aria-label is left.",
+      "The chevrons mirror under dir=\"rtl\"."
+    ],
     "related": ["breadcrumb", "button"]
   },
   "panel-setting-button": {
     "summary": "Panel Setting Button is an icon-and-label pressed control for visual settings choices.",
-    "when": "Use active state for a persistent choice and pass decorative icons with aria-hidden.",
+    "when": "An option in a settings panel, drawn with an icon and a name, that stays selected.",
+    "whenNot": [
+      {
+        "case": "Two to five short names",
+        "use": "segmented-control"
+      },
+      {
+        "case": "An option on or off",
+        "use": "switch"
+      },
+      {
+        "case": "Options best seen as pictures",
+        "use": "visual-choice-control"
+      }
+    ],
+    "guidance": [
+      "Use active state for a persistent choice and pass decorative icons with aria-hidden."
+    ],
     "related": ["toggle", "segmented-control", "button"]
   },
   "popover": {
     "summary": "Popover anchors non-modal interactive content to a trigger or custom anchor.",
-    "when": "Use it when focus may remain in the surrounding page; use Dialog when the task must be modal. PopoverContent takes side (top, right, bottom, left, inline-start, inline-end; default bottom), align (default center), sideOffset (default 4), alignOffset, collisionPadding and portalContainer. It positions against its trigger, or against a PopoverAnchor placed inside the same Popover, or against an element passed as anchor.",
+    "when": "Something small to do or read beside its trigger, while the page stays usable.",
+    "whenNot": [
+      {
+        "case": "A task that needs full attention",
+        "use": "dialog"
+      },
+      {
+        "case": "The name of a control",
+        "use": "tooltip"
+      },
+      {
+        "case": "A list of actions",
+        "use": "dropdown-menu"
+      }
+    ],
+    "guidance": [
+      "PopoverContent takes side (top, right, bottom, left, inline-start, inline-end; default bottom), align (default center), sideOffset (default 4), alignOffset, collisionPadding and portalContainer.",
+      "It positions against its trigger, or against a PopoverAnchor placed inside the same Popover, or against an element passed as anchor."
+    ],
     "related": ["tooltip", "hover-card", "dialog"]
   },
   "portal-container": {
     "summary": "Portal Container supplies a shared mount target to package overlays.",
-    "when": "Use it to keep overlays inside an application or window boundary; it does not manage focus.",
+    "when": "Keeping overlays inside a window, a preview or a themed region.",
+    "whenNot": [
+      {
+        "case": "An overlay for the whole page",
+        "instead": "Nothing: overlays mount in the body by themselves"
+      }
+    ],
+    "guidance": ["It does not manage focus."],
     "related": ["popover", "dialog", "tooltip"]
   },
   "preview-card": {
     "summary": "Preview Card presents a rich linked-resource preview from a hover- or focusable trigger.",
-    "when": "Treat it as enhancement and keep the destination understandable without opening the preview.",
+    "when": "A look at the page behind a link, before opening it.",
+    "whenNot": [
+      {
+        "case": "Details of a person",
+        "use": "hover-card"
+      },
+      {
+        "case": "Content people act on",
+        "use": "popover"
+      }
+    ],
+    "guidance": [
+      "Treat it as enhancement and keep the destination understandable without opening the preview."
+    ],
     "related": ["hover-card", "card", "popover"]
   },
   "progress": {
     "summary": "Progress composes labelled determinate or indeterminate task progress.",
-    "when": "Provide a value only when progress is measurable and keep the accessible label current.",
+    "when": "Work whose length is known: an upload, an export, a course.",
+    "whenNot": [
+      {
+        "case": "Work of unknown length",
+        "use": "spinner"
+      },
+      {
+        "case": "A level that does not advance",
+        "use": "meter"
+      },
+      {
+        "case": "A few named stages",
+        "use": "steps"
+      }
+    ],
+    "guidance": [
+      "Provide a value only when progress is measurable and keep the accessible label current."
+    ],
     "related": ["spinner", "skeleton", "load-more-trigger"]
   },
   "progressive-blur": {
     "summary": "Progressive Blur ramps stacked backdrop blur across a band so text can sit over imagery.",
-    "when": "Pair it with a scrim — blur removes detail but does not darken — and clip the parent with clip-path rather than overflow hidden.",
+    "when": "Content that fades out under a bar, or text over the edge of a picture.",
+    "whenNot": [
+      {
+        "case": "Text over a busy picture that needs contrast",
+        "instead": "A scrim"
+      },
+      {
+        "case": "The edges of a scrolling list",
+        "use": "scroll-area"
+      }
+    ],
+    "guidance": [
+      "Pair it with a scrim — blur removes detail but does not darken — and clip the parent with clip-path rather than overflow hidden."
+    ],
     "related": ["skeleton", "scroll-area", "marquee"]
   },
   "property-row": {
     "summary": "Property Row lays out one setting in an inspector: its label, the current value, actions such as reset or keyframe, and the control.",
-    "when": "Use it for each parameter in an editor's inspector or settings panel, around a Slider, Select, Switch or Number Field; use Field for a form field with a description and an error.",
+    "when": "One parameter in an editor's inspector or a settings panel, with its name beside the control.",
+    "whenNot": [
+      {
+        "case": "A form field with help text and an error",
+        "use": "field"
+      },
+      {
+        "case": "A row in a list of things",
+        "use": "item"
+      }
+    ],
+    "guidance": ["Put a Slider, a Select, a Switch or a Number Field in it."],
     "related": ["field", "slider", "number-field"]
   },
   "prose": {
     "summary": "Prose sets plain HTML from Markdown or a CMS (headings, paragraphs, lists, quotes, code, tables and images) in the system's reading type.",
-    "when": "Wrap rendered Markdown that does not go through MDX, such as react-markdown output or stored HTML, instead of styling its elements one by one; use @atom63/mdx for MDX documents. Pass size sm for a panel or window, md for an article and lg for a long read.",
+    "when": "Rendered Markdown that does not go through MDX, such as a chat reply or stored HTML.",
+    "whenNot": [
+      {
+        "case": "An MDX document",
+        "use": "mdx-prose"
+      },
+      {
+        "case": "One line of text",
+        "instead": "A type utility"
+      }
+    ],
+    "guidance": [
+      "Wrap the whole text instead of styling its elements one by one.",
+      "Pass size sm for a panel or window, md for an article and lg for a long read."
+    ],
     "related": ["message", "card", "table"]
   },
   "radio": {
     "summary": "Radio provides single-choice items and a coordinated radio group.",
-    "when": "Use a group label and reserve radio choices for options that can be compared at once.",
+    "when": "One choice of a few, all in view, sent with a form.",
+    "whenNot": [
+      {
+        "case": "A long list",
+        "use": "select"
+      },
+      {
+        "case": "Short names in a toolbar or panel",
+        "use": "segmented-control"
+      },
+      {
+        "case": "Choices that can all be true",
+        "use": "checkbox"
+      }
+    ],
+    "guidance": [
+      "Use a group label and reserve radio choices for options that can be compared at once."
+    ],
     "related": ["checkbox", "segmented-control", "select"]
   },
   "rating": {
     "summary": "Rating shows a score out of five stars, or collects one as a radio group.",
-    "when": "Give a read-only rating its value in words; use the input form inside a form with a visible label.",
+    "when": "A score in stars, to show or to give.",
+    "whenNot": [
+      {
+        "case": "A level with a unit",
+        "use": "meter"
+      },
+      {
+        "case": "Like or dislike",
+        "use": "toggle-group"
+      }
+    ],
+    "guidance": [
+      "Give a read-only rating its value in words; use the input form inside a form with a visible label."
+    ],
     "related": ["radio", "badge"]
   },
   "resizable": {
     "summary": "Resizable composes keyboard-operable panel groups, panels, and drag handles.",
-    "when": "Give each panel usable minimums and make the handle visible when resizing is not otherwise obvious.",
+    "when": "Two panes whose balance depends on the task, such as a list and its detail.",
+    "whenNot": [
+      {
+        "case": "Navigation that opens and closes",
+        "use": "sidebar"
+      },
+      {
+        "case": "A line that does not move",
+        "use": "separator"
+      }
+    ],
+    "guidance": [
+      "Give each panel usable minimums and make the handle visible when resizing is not otherwise obvious."
+    ],
     "related": ["separator", "sidebar"]
   },
   "scroll-area": {
     "summary": "Scroll Area supplies themed scrollbars while preserving native scrolling behavior.",
-    "when": "Constrain its viewport explicitly and avoid hiding overflow that users still need to reach.",
+    "when": "A region inside the page that scrolls on its own, with a quiet scrollbar.",
+    "whenNot": [
+      {
+        "case": "A row of cards that scrolls sideways",
+        "use": "scrollable-list"
+      },
+      {
+        "case": "The page itself",
+        "instead": "The browser's own scrolling"
+      }
+    ],
+    "guidance": [
+      "Constrain its viewport explicitly and avoid hiding overflow that users still need to reach."
+    ],
     "related": ["scrollable-list", "carousel"]
   },
   "scrollable-list": {
     "summary": "Scrollable List adds edge masks and optional controls to overflowing row or column content.",
-    "when": "Keep native scrolling available and use controls as an additional path, not the only one.",
+    "when": "A row of cards or chips that runs past the edge.",
+    "whenNot": [
+      {
+        "case": "One slide at a time",
+        "use": "carousel"
+      },
+      {
+        "case": "A region that scrolls down",
+        "use": "scroll-area"
+      },
+      {
+        "case": "Decoration that moves by itself",
+        "use": "marquee"
+      }
+    ],
+    "guidance": [
+      "Keep native scrolling available and use controls as an additional path, not the only one."
+    ],
     "related": ["scroll-area", "load-more-trigger", "carousel"]
   },
   "search-field": {
     "summary": "Search Field provides a clearable search input with shared keyboard and form behavior.",
-    "when": "Use it for text filtering and search queries; use Autocomplete when results also select a value.",
+    "when": "Searching, or filtering what is on the page.",
+    "whenNot": [
+      {
+        "case": "Picking a value for a form",
+        "use": "combobox"
+      },
+      {
+        "case": "Finding actions and pages from anywhere",
+        "use": "command"
+      }
+    ],
+    "guidance": ["Keep the query in view with its results."],
     "related": ["input", "autocomplete", "command"]
   },
   "section-header": {
     "summary": "SectionHeader titles a page, a Section or a group: a heading and an optional line of description, from a display hero down to an uppercase label.",
-    "when": "Use it at the top of a page or a Section, with the Section's aria-labelledby pointing at its titleId; for the title of a card or a panel, use the component's own header.",
+    "when": "The title of a page or a section, with a line of text under it.",
+    "whenNot": [
+      {
+        "case": "The title of a card or a panel",
+        "instead": "The header of that component"
+      },
+      {
+        "case": "The top of a phone page",
+        "use": "page-title"
+      }
+    ],
+    "guidance": ["Point the Section's aria-labelledby at its titleId."],
     "related": ["page-layout", "page-title"]
   },
   "segmented-control": {
     "summary": "Segmented Control presents one active value on a shared track with a moving indicator.",
-    "when": "Use it for a small set of peer choices and keep labels short enough to survive narrow widths.",
+    "when": "One of two to five peer options that changes what is shown at once.",
+    "whenNot": [
+      {
+        "case": "Panels of content",
+        "use": "tabs"
+      },
+      {
+        "case": "Several options at a time",
+        "use": "toggle-group"
+      },
+      {
+        "case": "A long list, or long names",
+        "use": "select"
+      },
+      {
+        "case": "A choice sent with a form",
+        "use": "radio"
+      }
+    ],
+    "guidance": ["Keep the labels short enough for narrow widths."],
     "related": ["toggle-group", "tabs", "radio"]
   },
   "select": {
     "summary": "Select constrains a field to values from a keyboard-navigable popup collection.",
-    "when": "Use Autocomplete when typing should filter values; label Select like any other field.",
+    "when": "One value from a list short enough to scan.",
+    "whenNot": [
+      {
+        "case": "A long list",
+        "use": "combobox"
+      },
+      {
+        "case": "Two to five options with room to show them",
+        "use": "segmented-control"
+      },
+      {
+        "case": "Actions",
+        "use": "dropdown-menu"
+      }
+    ],
+    "guidance": ["Label it like any other field."],
     "related": ["autocomplete", "radio", "dropdown-menu"]
   },
   "separator": {
     "summary": "Separator draws visual or semantic division in horizontal and vertical layouts.",
-    "when": "Mark purely decorative rules accordingly and do not use a separator as a substitute for spacing.",
+    "when": "A line between groups that space alone does not part.",
+    "whenNot": [
+      {
+        "case": "Space between two things",
+        "instead": "A gap"
+      },
+      {
+        "case": "A line people drag",
+        "use": "resizable"
+      }
+    ],
+    "guidance": ["Mark a purely decorative line as decorative."],
     "related": ["item", "button-group", "resizable"]
   },
   "sheet": {
     "summary": "Sheet presents modal content from a chosen viewport side using dialog focus behavior.",
-    "when": "Use it for a side-oriented modal task; use Drawer when drag interaction is part of the experience. side=\"inline-start\" and side=\"inline-end\" follow the text direction (a navigation sheet opens from the reading start in right-to-left pages too); left and right stay physical screen edges. The built-in close button is named \"Close\" in English; pass a localized name as closeProps={{ 'aria-label': … }}.",
+    "when": "A longer task or details at the side, over the page.",
+    "whenNot": [
+      {
+        "case": "A surface people drag",
+        "use": "drawer"
+      },
+      {
+        "case": "A short task in the middle",
+        "use": "dialog"
+      },
+      {
+        "case": "Navigation that stays",
+        "use": "sidebar"
+      }
+    ],
+    "guidance": [
+      "side=\"inline-start\" and side=\"inline-end\" follow the text direction (a navigation sheet opens from the reading start in right-to-left pages too); left and right stay physical screen edges.",
+      "The built-in close button is named \"Close\" in English; pass a localized name as closeProps={{ 'aria-label': … }}."
+    ],
     "related": ["dialog", "drawer", "alert-dialog"]
   },
   "sidebar": {
     "summary": "Sidebar provides responsive application-shell structure, state, rail, menus, and inset content.",
-    "when": "Mount it through Sidebar Provider and keep responsive visibility aligned to the md breakpoint. The column is a region landmark named by aria-label, so it can hold your own nav; pass role=\"navigation\" when it is only links, or role=\"none\" when it already sits in a landmark or everything in it does. For navigation with folding groups and expandable sections, compose Sidebar Nav Tree (SidebarNavGroup collapsible) inside it. For a dark sidebar on a light app (a mail or chat client), wrap the Sidebar in <UIProvider mode=\"dark\"> and point PortalContainerProvider at an element in that scope so the mobile Sheet inherits the same tokens. A component you pass as `render` (or with the deprecated asChild) must spread the props it receives onto the element it renders and forward its ref.",
+    "when": "The navigation of an app or a docs site, down the side.",
+    "whenNot": [
+      {
+        "case": "A site with a handful of pages",
+        "use": "navigation-menu"
+      },
+      {
+        "case": "Destinations on a phone",
+        "use": "tab-bar"
+      },
+      {
+        "case": "Details over the page",
+        "use": "sheet"
+      }
+    ],
+    "guidance": [
+      "Mount it through Sidebar Provider and keep responsive visibility aligned to the md breakpoint.",
+      "The column is a region landmark named by aria-label, so it can hold your own nav; pass role=\"navigation\" when it is only links, or role=\"none\" when it already sits in a landmark or everything in it does.",
+      "For navigation with folding groups and expandable sections, compose Sidebar Nav Tree (SidebarNavGroup collapsible) inside it.",
+      "For a dark sidebar on a light app (a mail or chat client), wrap the Sidebar in <UIProvider mode=\"dark\"> and point PortalContainerProvider at an element in that scope so the mobile Sheet inherits the same tokens.",
+      "A component you pass as `render` (or with the deprecated asChild) must spread the props it receives onto the element it renders and forward its ref."
+    ],
     "related": ["sidebar-nav-tree", "navigation-menu", "resizable"]
   },
   "sidebar-nav-tree": {
     "summary": "Sidebar Nav Tree composes labelled navigation groups that can fold, links, sublists, and collapsible sections with icons.",
-    "when": "Preserve link semantics and expose the current route independently from expanded branch state. Give SidebarNavLinkItem href and icon (or a router link as render) instead of a child element; a link component you pass as the child or as render must spread the props it receives onto the element it renders and forward its ref.",
+    "when": "Navigation with sections that fold, inside a Sidebar.",
+    "whenNot": [
+      {
+        "case": "A flat list of a few pages",
+        "use": "sidebar"
+      },
+      {
+        "case": "A path back up",
+        "use": "breadcrumb"
+      },
+      {
+        "case": "Sections of content",
+        "use": "accordion"
+      }
+    ],
+    "guidance": [
+      "Preserve link semantics and expose the current route independently from expanded branch state.",
+      "Give SidebarNavLinkItem href and icon (or a router link as render) instead of a child element; a link component you pass as the child or as render must spread the props it receives onto the element it renders and forward its ref."
+    ],
     "related": ["sidebar", "breadcrumb", "collapsible"]
   },
   "skeleton": {
     "summary": "Skeleton reserves content geometry while a known layout is loading.",
-    "when": "Match the expected content shape, set aria-busy=\"true\" on the region being loaded (the skeleton itself is decorative) and remove it with the skeletons. Where the load may be fast, put them in a LoadingRegion as its fallback: it sets aria-busy and shows them only once the load is slow, so they never flash. Do not use skeletons for errors or genuinely empty results.",
+    "when": "Content that is loading and whose shape is known.",
+    "whenNot": [
+      {
+        "case": "An unknown shape, or work in a control",
+        "use": "spinner"
+      },
+      {
+        "case": "A load that is often fast",
+        "use": "loading-region"
+      },
+      {
+        "case": "An error, or nothing to show",
+        "use": "feedback-state"
+      }
+    ],
+    "guidance": [
+      "Match the expected content shape, set aria-busy=\"true\" on the region being loaded (the skeleton itself is decorative) and remove it with the skeletons."
+    ],
     "related": ["loading-region", "spinner", "progress", "empty"]
   },
   "slider": {
     "summary": "Slider captures a scalar or range value with pointer and keyboard interaction.",
-    "when": "Provide an accessible label and show the current value when the surrounding context does not.",
+    "when": "A value in a range, where the feel matters more than the exact number.",
+    "whenNot": [
+      {
+        "case": "An exact number",
+        "use": "number-field"
+      },
+      {
+        "case": "A colour",
+        "use": "color-slider"
+      },
+      {
+        "case": "A value people only read",
+        "use": "meter"
+      }
+    ],
+    "guidance": [
+      "Provide an accessible label and show the current value when the surrounding context does not."
+    ],
     "related": ["progress", "input"]
   },
   "spinner": {
     "summary": "Spinner announces an indeterminate loading state and stops motion when requested.",
-    "when": "Use it for an unknown wait; use Progress when completion can be measured. Where the wait may be short, make it the fallback of a LoadingRegion, so it does not flash.",
+    "when": "A short wait of unknown length, in a control or a small region.",
+    "whenNot": [
+      {
+        "case": "Work that can be measured",
+        "use": "progress"
+      },
+      {
+        "case": "Content whose shape is known",
+        "use": "skeleton"
+      },
+      {
+        "case": "A wait that is often too short to see",
+        "use": "loading-region"
+      }
+    ],
+    "guidance": ["Say what is loading, in its label or beside it."],
     "related": ["progress", "skeleton", "loading-region", "load-more-trigger"]
   },
   "spot": {
     "summary": "Spot draws a small geometric illustration from the category palette for onboarding, empty and first-run screens.",
-    "when": "Use Spot where a screen needs a friendly picture but has no artwork: an onboarding step, an empty state or a feature intro.",
+    "when": "A friendly picture on a screen that has no artwork: an onboarding step, an empty state, a feature intro.",
+    "whenNot": [
+      {
+        "case": "A picture you have",
+        "use": "image"
+      },
+      {
+        "case": "A whole hero",
+        "use": "art-plate"
+      }
+    ],
+    "guidance": ["Use one for each message."],
     "related": ["empty", "art-plate", "item"]
   },
   "stat": {
     "summary": "Stat is a key figure on a dashboard: a label, a value in a large tabular figure, and an optional change against an earlier period.",
-    "when": "Put one Stat in each Card of a KPI row. Give the change a direction for its arrow and a tone for its colour separately, since a rising cost is bad news; write the sign into its text so it does not rely on the arrow or the colour.",
+    "when": "One figure with its label and its change, in a row of figures.",
+    "whenNot": [
+      {
+        "case": "The hero number of a screen",
+        "use": "amount"
+      },
+      {
+        "case": "How a figure moved over time",
+        "use": "chart"
+      },
+      {
+        "case": "A level in a range",
+        "use": "meter"
+      }
+    ],
+    "guidance": [
+      "Put one Stat in each Card of a KPI row.",
+      "Give the change a direction for its arrow and a tone for its colour separately, since a rising cost is bad news; write the sign into its text so it does not rely on the arrow or the colour."
+    ],
     "related": ["card", "amount", "chart", "badge"]
   },
   "steps": {
     "summary": "Steps shows where a task stands in a short, fixed sequence: which steps are done, which one is current and which are still to do.",
-    "when": "Put segments under a list row's title and the labelled variant in a project header. Keep the labels to a word or two so five fit a phone. Use Progress for a continuous amount and Tabs for steps the user moves between.",
+    "when": "Where something stands in a few named stages: an order, a project.",
+    "whenNot": [
+      {
+        "case": "A continuous amount",
+        "use": "progress"
+      },
+      {
+        "case": "Views people move between",
+        "use": "tabs"
+      },
+      {
+        "case": "What an assistant did",
+        "use": "chat-steps"
+      }
+    ],
+    "guidance": [
+      "Put segments under a list row's title and the labelled variant in a project header.",
+      "Keep the labels to a word or two so five fit a phone."
+    ],
     "related": ["progress", "chat-steps", "tabs"]
   },
   "swatch-token-control": {
     "summary": "SwatchTokenControl is a tray of round colour swatches, each a native radio named by its option, with a raised plate behind the chosen one.",
-    "when": "Use it for a handful of named colours (a surface tone); for a continuous hue use ColorSlider, and for choices that are not colours VisualChoiceControl or SegmentedControl.",
+    "when": "A handful of named colours, such as a surface tone.",
+    "whenNot": [
+      {
+        "case": "A long run of colours, or a mix between two",
+        "use": "color-slider"
+      },
+      {
+        "case": "Options that are not colours",
+        "use": "visual-choice-control"
+      }
+    ],
+    "guidance": ["Name every colour: the name is what a screen reader hears."],
     "related": ["color-slider", "visual-choice-control", "appearance-panel", "radio"]
   },
   "switch": {
     "summary": "Switch changes one setting between immediate on and off states.",
-    "when": "Label the setting rather than the state, and use Checkbox when submission is deferred.",
+    "when": "A setting that takes effect at once.",
+    "whenNot": [
+      {
+        "case": "A choice sent with a form",
+        "use": "checkbox"
+      },
+      {
+        "case": "A tool that is on or off",
+        "use": "toggle"
+      },
+      {
+        "case": "Two named options",
+        "use": "segmented-control"
+      }
+    ],
+    "guidance": ["Name the setting, not its state."],
     "related": ["checkbox", "toggle", "field"]
   },
   "tab-bar": {
     "summary": "Tab Bar is the bottom navigation of a phone app: four or five destinations, each an icon over a label, with the current one marked.",
-    "when": "Pass it to the AppView tabBar slot on a phone screen. Give each destination an href, an icon and a label, and mark the current one; render links through your router with renderLink.",
+    "when": "The four or five main destinations of a phone app.",
+    "whenNot": [
+      {
+        "case": "Views inside one screen",
+        "use": "tabs"
+      },
+      {
+        "case": "Navigation on a wide screen",
+        "use": "sidebar"
+      }
+    ],
+    "guidance": [
+      "Pass it to the AppView tabBar slot on a phone screen.",
+      "Give each destination an href, an icon and a label, and mark the current one; render links through your router with renderLink."
+    ],
     "related": ["app-view", "tabs", "navigation-menu"]
   },
   "table": {
     "summary": "Table provides semantic table regions with shared typography, spacing, and states.",
-    "when": "Keep header relationships intact and add horizontal containment for genuinely wide data. For a dense table (admin, payments, issues), pass size=\"sm\": rows are 33px, and a row checkbox or a 24px row menu (size=\"icon-xs\") keeps its hit area without making the row taller. Mark a selected row with TableRow selected; cells stay on one line unless TableCell wrap lets long text break. Give a column of numbers or money align=\"end\" on its TableHead and TableCells: it ends the column at the inline end in tabular figures. Name an overflowing table with a TableCaption or aria-label, which also names its scroll region.",
+    "when": "Rows people compare by column.",
+    "whenNot": [
+      {
+        "case": "Rows with a title and little else",
+        "use": "item"
+      },
+      {
+        "case": "The shape of the numbers",
+        "use": "chart"
+      },
+      {
+        "case": "Editing many cells at once",
+        "instead": "A data grid"
+      }
+    ],
+    "guidance": [
+      "Keep header relationships intact and add horizontal containment for genuinely wide data.",
+      "For a dense table (admin, payments, issues), pass size=\"sm\": rows are 33px, and a row checkbox or a 24px row menu (size=\"icon-xs\") keeps its hit area without making the row taller.",
+      "Mark a selected row with TableRow selected; cells stay on one line unless TableCell wrap lets long text break.",
+      "Give a column of numbers or money align=\"end\" on its TableHead and TableCells: it ends the column at the inline end in tabular figures.",
+      "Name an overflowing table with a TableCaption or aria-label, which also names its scroll region."
+    ],
     "related": ["pagination", "scroll-area"]
   },
   "tabs": {
     "summary": "Tabs coordinate one active panel, its tab list, keyboard behavior, and indicator.",
-    "when": "Use tabs for peer panels in one task; use navigation links when the destination has its own URL.",
+    "when": "Peer panels of one page, one in view at a time.",
+    "whenNot": [
+      {
+        "case": "Destinations with a URL of their own",
+        "use": "navigation-menu"
+      },
+      {
+        "case": "Options that change one view",
+        "use": "segmented-control"
+      },
+      {
+        "case": "Sections people may want open together",
+        "use": "accordion"
+      }
+    ],
+    "guidance": ["Keep the names to a word or two."],
     "related": ["segmented-control", "collapsible", "navigation-menu"]
   },
   "text-ticker": {
     "summary": "Text Ticker truncates text and can reveal overflow with a measured marquee.",
-    "when": "Keep the full text accessible elsewhere and avoid autoplay for essential reading.",
+    "when": "One line that may be too long for its space, such as a track title.",
+    "whenNot": [
+      {
+        "case": "A moving row of logos",
+        "use": "marquee"
+      },
+      {
+        "case": "Text that may take two lines",
+        "instead": "Let it wrap"
+      }
+    ],
+    "guidance": [
+      "Keep the full text accessible elsewhere and avoid autoplay for essential reading."
+    ],
     "related": ["marquee", "tooltip"]
   },
   "textarea": {
     "summary": "Textarea provides the shared multiline field with size, invalid, disabled, and unstyled states.",
-    "when": "Pair it with a label and set a useful minimum height without preventing content growth.",
+    "when": "Text of more than one line: a note, a description.",
+    "whenNot": [
+      {
+        "case": "One line",
+        "use": "input"
+      },
+      {
+        "case": "A message to an assistant",
+        "use": "chat-composer"
+      }
+    ],
+    "guidance": [
+      "Pair it with a label and set a useful minimum height without preventing content growth."
+    ],
     "related": ["input", "field"]
   },
   "toaster": {
     "summary": "Toaster is the app-level host for transient messages raised through the exported toast API.",
-    "when": "Mount one host near the app root and keep messages concise, actionable, and non-essential. Raise a toast with toast(message) for the default tone, or toast.info, toast.success, toast.warning, toast.error and toast.loading for the contract tones; toast.promise moves one toast from loading to success or error. Pass { description } for a second line and { action: { label, onClick } } for one action; set closeButton on the Toaster to give every toast a close button. The English labels are props: containerAriaLabel names the region, toastOptions.closeButtonAriaLabel the close button, and statusLabels the visually hidden status word (\"Error:\", \"Success:\") each toned toast starts with, so a screen reader hears the tone the coloured icon shows. Inside a nested theme region, point PortalContainerProvider at an element in that scope so the toast inherits its tokens and direction; otherwise it falls back to body. For a short status in a dark pill, as macOS and iOS draw it, use <Toaster variant=\"inverse\" position=\"bottom-center\" /> with toast.loading(…).",
+    "when": "A brief result people can miss: saved, sent, copied.",
+    "whenNot": [
+      {
+        "case": "A decision",
+        "use": "alert-dialog"
+      },
+      {
+        "case": "An error that blocks the task",
+        "use": "alert"
+      },
+      {
+        "case": "News about the product",
+        "use": "inform-corner-flyout"
+      }
+    ],
     "guidance": [
-      "A toast is announced politely and never takes focus, so it cannot carry anything the user must act on: use Alert Dialog for a decision and an inline Alert for an error that blocks the task.",
+      "Mount one host near the app root and keep messages concise, actionable, and non-essential.",
+      "Raise a toast with toast(message) for the default tone, or toast.info, toast.success, toast.warning, toast.error and toast.loading for the contract tones; toast.promise moves one toast from loading to success or error.",
+      "Pass { description } for a second line and { action: { label, onClick } } for one action; set closeButton on the Toaster to give every toast a close button.",
+      "The English labels are props: containerAriaLabel names the region, toastOptions.closeButtonAriaLabel the close button, and statusLabels the visually hidden status word (\"Error:\", \"Success:\") each toned toast starts with, so a screen reader hears the tone the coloured icon shows.",
+      "Inside a nested theme region, point PortalContainerProvider at an element in that scope so the toast inherits its tokens and direction; otherwise it falls back to body.",
+      "For a short status in a dark pill, as macOS and iOS draw it, use <Toaster variant=\"inverse\" position=\"bottom-center\" /> with toast.loading(…).",
+      "A toast is announced politely and never takes focus, so it cannot carry anything people must act on.",
       "A toast closes itself after a few seconds; give one with an action duration: Infinity (or a longer duration) so a keyboard or screen-reader user can reach the action.",
       "A toned toast keeps the overlay fill and shows its tone in the icon and the status word, so a stack of toasts stays calm. Pass richColors to the Toaster, or { richColors: true } to one toast, to lay the status tint over the fill and edge when the tone must read at a glance, as for an error in a busy view."
     ],
@@ -768,12 +2742,42 @@
   },
   "toggle": {
     "summary": "Toggle is a pressed control for one independently persistent option.",
-    "when": "Expose pressed state with a clear label; use Button for one-shot actions.",
+    "when": "One tool or option that stays on until pressed again.",
+    "whenNot": [
+      {
+        "case": "A setting in a list",
+        "use": "switch"
+      },
+      {
+        "case": "An action",
+        "use": "button"
+      },
+      {
+        "case": "Several of them side by side",
+        "use": "toggle-group"
+      }
+    ],
+    "guidance": ["Name what it turns on; the name stays the same in both states."],
     "related": ["toggle-group", "button", "checkbox"]
   },
   "toggle-group": {
     "summary": "Toggle Group coordinates single or multiple pressed controls on a shared track.",
-    "when": "Choose single or multiple selection deliberately and label icon-only items.",
+    "when": "Options that switch on and off together, such as bold, italic and underline.",
+    "whenNot": [
+      {
+        "case": "One choice among peers",
+        "use": "segmented-control"
+      },
+      {
+        "case": "Actions that do not stay on",
+        "use": "button-group"
+      },
+      {
+        "case": "Options people pick by looking",
+        "use": "media-tile"
+      }
+    ],
+    "guidance": ["Choose single or multiple selection deliberately and label icon-only items."],
     "axes": {
       "variant": {
         "segmented": "One welded bar for a mode switch (Left / Center / Right).",
@@ -785,82 +2789,283 @@
   },
   "toolbar": {
     "summary": "Toolbar groups the actions and controls that act on one view or selection into a single row with arrow-key focus.",
-    "when": "Put the view's secondary actions in a Toolbar as muted ghost buttons, group related ones, separate the groups, and keep the main action outside it at full contrast. Use ToolbarLink, not ToolbarButton, for an action that navigates; it has no disabled state, so leave it out when there is nowhere to go.",
+    "when": "The secondary actions of one view or selection, in a row.",
+    "whenNot": [
+      {
+        "case": "Two or three joined actions",
+        "use": "button-group"
+      },
+      {
+        "case": "The commands of a whole app",
+        "use": "menubar"
+      },
+      {
+        "case": "The main action of the view",
+        "use": "button"
+      }
+    ],
+    "guidance": [
+      "Draw its buttons muted and ghost, group related ones and separate the groups.",
+      "Use ToolbarLink, not ToolbarButton, for an action that navigates; it has no disabled state, so leave it out when there is nowhere to go."
+    ],
     "related": ["button", "button-group", "toggle-group"]
   },
   "tooltip": {
     "summary": "Tooltip supplies brief supplementary text for a hover- or focusable trigger.",
-    "when": "Do not put interactive or essential content in a tooltip; keep the trigger independently labelled.",
+    "when": "The name of an icon button, or its shortcut.",
+    "whenNot": [
+      {
+        "case": "Content people act on or must read",
+        "use": "popover"
+      },
+      {
+        "case": "A preview of a person or an object",
+        "use": "hover-card"
+      },
+      {
+        "case": "Help for a field",
+        "use": "field"
+      },
+      {
+        "case": "A preview of a link's page",
+        "use": "preview-card"
+      }
+    ],
+    "guidance": ["Keep the trigger labelled on its own: touch shows no tooltip."],
     "related": ["popover", "hover-card", "kbd"]
   },
   "ui-provider": {
     "summary": "UIProvider is the root of an Atom63 app: it resolves the theme, mode and brand, and its scoped reset sets the text that components and plain markup inherit.",
-    "when": "Wrap the app once in UIProvider; wrap a region in Atom63Theme to give it another mode or theme.",
+    "when": "The root of every app, once.",
+    "whenNot": [
+      {
+        "case": "A region with another mode or theme",
+        "instead": "Atom63Theme around the region"
+      },
+      {
+        "case": "Overlays inside a window",
+        "use": "portal-container"
+      }
+    ],
+    "guidance": ["Set the theme, mode and personalization here, not on components."],
     "related": ["app-view", "portal-container"]
   },
   "video": {
     "summary": "Video is a video element with its sources typed from their extensions; a single video file plays as a silent, looping, inline thumbnail.",
-    "when": "Use it for a film in a layout of your own; use VideoThumbnail for a tile in a grid, which plays only in view, and VideoModal for a preview that opens full size.",
+    "when": "A film in a layout of your own.",
+    "whenNot": [
+      {
+        "case": "A preview that opens full size",
+        "use": "video-modal"
+      },
+      {
+        "case": "A clip in an article",
+        "use": "mdx-video"
+      },
+      {
+        "case": "A tile in a grid",
+        "instead": "VideoThumbnail, which plays only in view"
+      }
+    ],
+    "guidance": ["Give it a poster, and captions when it has speech."],
     "related": ["video-modal", "image"]
   },
   "video-dialog": {
     "summary": "VideoDialog is the media layer's modal player: a scrim and a centred player holding a local video or a Vimeo or YouTube embed, mounted only while it is open, pausing the page's other videos meanwhile.",
-    "when": "Use it to open a film from a trigger of your own; VideoModal pairs it with a playing preview. For a picture or a gallery, use MediaLightbox.",
+    "when": "Opening a film from a trigger of your own.",
+    "whenNot": [
+      {
+        "case": "A preview that plays in the page and opens full size",
+        "use": "video-modal"
+      },
+      {
+        "case": "A gallery",
+        "use": "media-lightbox"
+      }
+    ],
+    "guidance": ["Name the trigger after the film."],
     "related": ["video-modal", "media-lightbox", "dialog"]
   },
   "video-modal": {
     "summary": "VideoModal is a playing preview of a film (a local video, or a Vimeo embed or thumbnail) with a full-screen trigger over it that opens VideoDialog.",
-    "when": "Use it for a hero or case-study film that should move on the page and open on request; for a silent tile in a grid, use VideoThumbnail, and for a film with controls in the flow of an article, the MDX VideoBlock.",
+    "when": "A hero or case-study film that moves on the page and opens on request.",
+    "whenNot": [
+      {
+        "case": "A trigger of your own",
+        "use": "video-dialog"
+      },
+      {
+        "case": "A film with controls in an article",
+        "use": "mdx-video"
+      },
+      {
+        "case": "A silent tile in a grid",
+        "instead": "VideoThumbnail"
+      }
+    ],
+    "guidance": ["Give it a poster for the moment before it plays."],
     "related": ["video-dialog", "video", "image"]
   },
   "visual-choice-control": {
     "summary": "VisualChoiceControl is a tray of toggle cards, each rendering its own preview (a window mockup, an \"Aa\" in a typeface, a radius corner) over its name, with a raised plate behind the chosen one.",
-    "when": "Use it for a personalization axis whose options read best as pictures; for named options use SegmentedControl, and for colours SwatchTokenControl or ColorSlider.",
+    "when": "A personalization option that reads best as pictures.",
+    "whenNot": [
+      {
+        "case": "Named options",
+        "use": "segmented-control"
+      },
+      {
+        "case": "Colours",
+        "use": "swatch-token-control"
+      },
+      {
+        "case": "Pictures people pick outside settings",
+        "use": "media-tile"
+      }
+    ],
+    "guidance": ["Draw each picture so the options differ in one thing."],
     "related": ["appearance-panel", "swatch-token-control", "segmented-control", "toggle-group"]
   },
   "widget-avatar": {
     "summary": "WidgetAvatar is a ui-react Avatar sized for widget tiles, with a presence dot, a busy ring and an optional shuffle control over the photo.",
-    "when": "Use it for a person inside a widget; use Avatar elsewhere.",
+    "when": "A person inside a widget.",
+    "whenNot": [
+      {
+        "case": "A person anywhere else",
+        "use": "avatar"
+      },
+      {
+        "case": "A picture in a widget",
+        "use": "widget-image"
+      }
+    ],
+    "guidance": ["Pick its `size` for the widget's size."],
     "related": ["avatar", "widget-card"]
   },
   "widget-card": {
     "summary": "WidgetCard is a widget tile with anatomy: a WidgetSurface whose header carries a quiet title and actions, and whose content holds blocks, text groups and rows, spaced for the tile's footprint.",
-    "when": "Use it for a widget with a title row; use WidgetSurface for a bare tile.",
+    "when": "A widget with a title row.",
+    "whenNot": [
+      {
+        "case": "A tile with no header",
+        "use": "widget-surface"
+      },
+      {
+        "case": "Content outside a widget board",
+        "use": "card"
+      }
+    ],
+    "guidance": ["Keep the title to one line."],
     "related": ["widget-surface", "widget-text"]
   },
   "widget-grid": {
     "summary": "WidgetGrid lays widget tiles on a fixed number of tracks with square rows, and publishes its track count and gutter so each tile derives its widget unit from its cell.",
-    "when": "Use it to arrange widgets in a board; a single widget renders in WidgetViewport alone.",
+    "when": "Arranging widgets on a board.",
+    "whenNot": [
+      {
+        "case": "Cards on a page",
+        "instead": "A CSS grid in a Section"
+      },
+      {
+        "case": "One widget alone",
+        "instead": "WidgetViewport"
+      }
+    ],
+    "guidance": ["Give each widget one of the grid's sizes."],
     "related": ["widget-surface", "widget-card"]
   },
   "widget-hosted-shell": {
     "summary": "WidgetHostedShell is the frame a host puts around a widget module: a loading shell while the module loads, an error fallback if it fails, and crossfade layers for the content and the title when the widget changes size.",
-    "when": "Use it in a host that loads widgets as modules; a widget itself draws WidgetCard or WidgetSurface.",
+    "when": "A host that loads widgets as modules.",
+    "whenNot": [
+      {
+        "case": "The widget itself",
+        "use": "widget-card"
+      },
+      {
+        "case": "A tile with no header",
+        "use": "widget-surface"
+      }
+    ],
+    "guidance": [
+      "Let it draw the loading and error states, so a widget that fails does not take the board with it."
+    ],
     "related": ["widget-card", "widget-state-feedback"]
   },
   "widget-image": {
     "summary": "WidgetImage is a picture sized for a widget: it covers a 1:1, 16:9 or 2:3 box, crossfades the next frame over the held one, and shows its alt text when there is no picture.",
-    "when": "Use it for a picture inside a widget; use Image elsewhere.",
+    "when": "A picture inside a widget.",
+    "whenNot": [
+      {
+        "case": "A picture anywhere else",
+        "use": "image"
+      },
+      {
+        "case": "A person in a widget",
+        "use": "widget-avatar"
+      }
+    ],
+    "guidance": ["Describe it in its alt text."],
     "related": ["image", "widget-card"]
   },
   "widget-state-feedback": {
     "summary": "WidgetStateFeedback is a widget's loading, empty and error state: a badge, a title and a description, and for an error a retry and a details disclosure, at the compact or the large density.",
-    "when": "Use it for any widget that is not showing its content; use FeedbackState outside widgets.",
+    "when": "A widget with no content to show: loading, empty or failed.",
+    "whenNot": [
+      {
+        "case": "A region outside widgets",
+        "use": "feedback-state"
+      }
+    ],
+    "guidance": ["Keep the widget's size while it shows."],
     "related": ["feedback-state", "widget-card"]
   },
   "widget-surface": {
     "summary": "WidgetSurface is a widget's tile: the rim shell casts the shadow and carries the rim, and the face inside it carries the card material and the foreground. Themes and widget kinds restyle it through the --a63-widget-* tokens.",
-    "when": "Use it for a widget tile drawn without a header; use WidgetCard for a tile with a title row.",
+    "when": "A widget tile with no header.",
+    "whenNot": [
+      {
+        "case": "A tile with a title row",
+        "use": "widget-card"
+      },
+      {
+        "case": "A panel outside widgets",
+        "use": "card"
+      }
+    ],
+    "guidance": ["Put one idea in a tile."],
     "related": ["widget-text", "card"]
   },
   "widget-text": {
     "summary": "WidgetText is a widget's text: a step of the widget type ramp, sized for the tile's footprint, in the widget's foreground or, muted, the secondary text colour.",
-    "when": "Use it for every line of text inside a widget; use the design system type outside widgets.",
+    "when": "Every line of text inside a widget.",
+    "whenNot": [
+      {
+        "case": "Text outside widgets",
+        "instead": "The system's type utilities"
+      },
+      {
+        "case": "The ramp for markup of your own",
+        "use": "widget-type"
+      }
+    ],
+    "guidance": ["Choose the role, not a size."],
     "related": ["widget-surface", "widget-card"]
   },
   "widget-type": {
     "summary": "The widget type ramp and body inset are classes (widgetTypeClass, widgetInsetClass, widgetClampReliefClass) and inline-style helpers that read the same values, in design px times the unit a host publishes.",
-    "when": "Use them for text and padding inside a widget; WidgetText applies the ramp for you.",
+    "when": "Text and padding in widget markup of your own.",
+    "whenNot": [
+      {
+        "case": "A line of text",
+        "use": "widget-text"
+      },
+      {
+        "case": "A tile with a header",
+        "use": "widget-card"
+      }
+    ],
+    "guidance": ["Use the ramp's steps as they are."],
     "related": ["widget-text", "widget-card"]
   }
 }

@@ -4,7 +4,26 @@
   "intent": "Name or briefly explain a control in a short label that appears while the control is hovered or focused, and never holds anything to act on.",
   "usage": {
     "summary": "Tooltip supplies brief supplementary text for a hover- or focusable trigger.",
-    "when": "Do not put interactive or essential content in a tooltip; keep the trigger independently labelled.",
+    "when": "The name of an icon button, or its shortcut.",
+    "whenNot": [
+      {
+        "case": "Content people act on or must read",
+        "use": "popover"
+      },
+      {
+        "case": "A preview of a person or an object",
+        "use": "hover-card"
+      },
+      {
+        "case": "Help for a field",
+        "use": "field"
+      },
+      {
+        "case": "A preview of a link's page",
+        "use": "preview-card"
+      }
+    ],
+    "guidance": ["Keep the trigger labelled on its own: touch shows no tooltip."],
     "related": ["popover", "hover-card", "kbd"]
   },
   "anatomy": {

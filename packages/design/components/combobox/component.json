@@ -4,7 +4,22 @@
   "intent": "Combobox picks one or several values from a list that typing filters.",
   "usage": {
     "summary": "Combobox picks one or several values from a list that typing filters.",
-    "when": "Use it when the list is too long to scan and the value must be one of its items; use Autocomplete when free text is allowed and Select when scanning is enough.",
+    "when": "A value that must come from a list too long to scan.",
+    "whenNot": [
+      {
+        "case": "A short list",
+        "use": "select"
+      },
+      {
+        "case": "A field where free text is also an answer",
+        "use": "autocomplete"
+      },
+      {
+        "case": "Running a command",
+        "use": "command"
+      }
+    ],
+    "guidance": ["Say so when nothing matches."],
     "related": ["autocomplete", "select", "badge"]
   },
   "composes": "input",

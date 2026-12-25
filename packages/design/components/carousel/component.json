@@ -4,7 +4,25 @@
   "intent": "Show which slide of a paged carousel is current, and go to a slide by choosing its dot.",
   "usage": {
     "summary": "Carousel coordinates an Embla viewport, slides, controls, and shared carousel state.",
-    "when": "Use stable slide labels and keep essential content reachable without relying on drag alone. For a full-screen photo viewer use `MediaLightbox` from `@atom63/ui-react/media`; do not put a Carousel inside a fixed overlay, which has no scroll lock and no `touch-action` and lets the page drift vertically under a swipe.",
+    "when": "A few peer slides where seeing one at a time is fine, such as product shots.",
+    "whenNot": [
+      {
+        "case": "A row of cards people scan",
+        "use": "scrollable-list"
+      },
+      {
+        "case": "A full-screen photo viewer",
+        "use": "media-lightbox"
+      },
+      {
+        "case": "Content everyone must see",
+        "instead": "A grid, with nothing hidden"
+      }
+    ],
+    "guidance": [
+      "Use stable slide labels and keep essential content reachable without relying on drag alone.",
+      "Do not put a Carousel inside a fixed overlay, which has no scroll lock and no `touch-action` and lets the page drift vertically under a swipe."
+    ],
     "related": ["scrollable-list", "scroll-area", "button"]
   },
   "anatomy": {

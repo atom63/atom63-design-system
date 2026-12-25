@@ -5,6 +5,7 @@
  * loudly (the CI dry run catches it) instead of producing a half-wired
  * component.
  */
+import { readFileSync } from 'node:fs'
 
 /** @param {string} slug kebab-case component name, e.g. `stat-meter` */
 export function componentNames(slug) {
@@ -144,12 +145,48 @@ export function insertCatalogGroupSlug(source, category, slug) {
 
 /* ── Files ───────────────────────────────────────────────────────────────── */
 
+const usageSchema = JSON.parse(
+  readFileSync(
+    new URL('../../../packages/design/schema/component.schema.json', import.meta.url),
+    'utf8'
+  )
+).properties.usage.properties
+
+/** Hold a `whenNot` text to the spec schema, before the scaffold writes anything. */
+function phrase(text, field) {
+  const { maxLength, pattern } = usageSchema.whenNot.items.properties[field]
+  if (text.length > maxLength || !new RegExp(pattern).test(text)) {
+    throw new Error(
+      `--when-not "${text}" must start with a capital, end without a full stop and stay under ${maxLength + 1} characters`
+    )
+  }
+}
+
+/** `--when-not` text, `<situation>=<slug or words>`, as a spec's `whenNot` row. */
+export function parseWhenNot(text, knownSpecs) {
+  const [situation, instead] = text.split(/=(.*)/s).map(part => part.trim())
+  if (!situation || !instead) {
+    throw new Error(`--when-not "${text}" must be "<situation>=<slug or words>"`)
+  }
+  phrase(situation, 'case')
+  if (knownSpecs.includes(instead)) return { case: situation, use: instead }
+  if (/^[a-z0-9]+(-[a-z0-9]+)*$/.test(instead)) {
+    throw new Error(`--when-not names "${instead}", which has no spec`)
+  }
+  phrase(instead, 'instead')
+  return { case: situation, instead }
+}
+
 /**
  * The component's spec in packages/design: the one source of its contract (the `contract` block,
  * which `pnpm generate:design` writes to ui-foundation/contracts for the TypeScript generator) and a
  * first, minimal design point of view that passes `pnpm check:completeness` as scaffolded.
  */
-export function specSource({ slug, pascal }, archetype, { summary, usage, related }) {
+export function specSource(
+  { slug, pascal },
+  archetype,
+  { summary, when, whenNot, guidance, related }
+) {
   const ref = key => ({ $ref: `#/lists/${key}` })
   const test = name => ({
     renderer: 'react',
@@ -160,7 +197,7 @@ export function specSource({ slug, pascal }, archetype, { summary, usage, relate
     $schema: '../../schema/component.schema.json',
     component: slug,
     intent: summary,
-    usage: { summary, when: usage, related },
+    usage: { summary, when, whenNot, guidance, related },
     anatomy: {
       root: { role: `The ${pascal}: its slot and size.`, presence: 'always' },
     },
@@ -232,6 +269,7 @@ export type { ${pascal}Props } from './components/${slug}'
 
 export function componentFile({ camel, pascal, slug }) {
   return `import { type ${pascal}Size, ${camel}Contract } from '@atom63/ui-foundation'
+import { readFileSync } from 'node:fs'
 import type * as React from 'react'
 
 import { cn } from '../../lib/cn'

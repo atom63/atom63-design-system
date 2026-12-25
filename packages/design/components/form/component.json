@@ -4,7 +4,18 @@
   "intent": "Tie each field's label, control, description and error together, run the form's rules on submit and lead the person to what needs fixing.",
   "usage": {
     "summary": "Form connects React Hook Form state to shared labels, controls, descriptions, and messages.",
-    "when": "Use it when React Hook Form owns validation; use Field for framework-neutral layout.",
+    "when": "A form whose validation React Hook Form owns.",
+    "whenNot": [
+      {
+        "case": "Any other form layout",
+        "use": "field"
+      },
+      {
+        "case": "Parameters in an inspector",
+        "use": "property-row"
+      }
+    ],
+    "guidance": ["Keep what people typed when a submit fails."],
     "related": ["field", "input", "button"]
   },
   "anatomy": {

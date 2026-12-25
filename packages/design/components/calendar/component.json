@@ -4,7 +4,20 @@
   "intent": "Select an allowed calendar date while understanding its day, month, and current selection.",
   "usage": {
     "summary": "Calendar provides themed single, range, and multi-date selection through React DayPicker.",
-    "when": "Keep the selected value available outside the calendar when it is used in a form or popover.",
+    "when": "Picking a date or a range where the month itself helps, always in view.",
+    "whenNot": [
+      {
+        "case": "A date in a form, with the month behind a button",
+        "use": "date-picker"
+      },
+      {
+        "case": "A date people know by heart, such as a birthday",
+        "use": "input"
+      }
+    ],
+    "guidance": [
+      "Keep the selected value available outside the calendar when it is used in a form or popover."
+    ],
     "related": ["input", "select", "popover"]
   },
   "anatomy": {

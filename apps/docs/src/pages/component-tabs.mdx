@@ -1,5 +1,6 @@
 import { DocExample } from '@atom63/mdx/blocks'
 import { Tabs, TabsList, TabsPanel, TabsTab } from '@atom63/ui-react'
+import { ComponentGuidanceList, ComponentUsage } from '../components/component-guidance'
 import { TokenInspector } from '../components/token-inspector'
 
 # Tabs
@@ -8,7 +9,11 @@ Tabs organize related panels without leaving the current task. The component own
 
 ## When to use
 
-Use Tabs for peer panels inside one task or surface. Use navigation links when each destination has its own URL, should appear in browser history, or needs to remain directly addressable.
+<ComponentUsage slug="tabs" />
+
+## Guidance
+
+<ComponentGuidanceList slug="tabs" />
 
 Give each `TabsList` an accessible name with `aria-label` or `aria-labelledby`; otherwise assistive technology announces an unnamed tab list. Base UI supplies keyboard movement and tab-panel relationships, but it cannot infer the group's purpose.
 

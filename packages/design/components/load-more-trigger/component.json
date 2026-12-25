@@ -4,7 +4,20 @@
   "intent": "Load the next collection segment and communicate recovery or completion.",
   "usage": {
     "summary": "Load More Trigger is an observable sentinel row for incremental collection loading.",
-    "when": "Attach fetching to the forwarded ref and announce loading without turning the sentinel into a button.",
+    "when": "A list that loads its next page as the reader reaches the end.",
+    "whenNot": [
+      {
+        "case": "A list people return to by page number",
+        "use": "pagination"
+      },
+      {
+        "case": "A first load",
+        "use": "skeleton"
+      }
+    ],
+    "guidance": [
+      "Attach fetching to the forwarded ref and announce loading without turning the sentinel into a button."
+    ],
     "related": ["scrollable-list", "spinner", "progress"]
   },
   "anatomy": {

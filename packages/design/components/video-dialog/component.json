@@ -4,7 +4,18 @@
   "intent": "Play a film full size over the page, with the page set aside behind it, and give the page back where it was.",
   "usage": {
     "summary": "VideoDialog is the media layer's modal player: a scrim and a centred player holding a local video or a Vimeo or YouTube embed, mounted only while it is open, pausing the page's other videos meanwhile.",
-    "when": "Use it to open a film from a trigger of your own; VideoModal pairs it with a playing preview. For a picture or a gallery, use MediaLightbox.",
+    "when": "Opening a film from a trigger of your own.",
+    "whenNot": [
+      {
+        "case": "A preview that plays in the page and opens full size",
+        "use": "video-modal"
+      },
+      {
+        "case": "A gallery",
+        "use": "media-lightbox"
+      }
+    ],
+    "guidance": ["Name the trigger after the film."],
     "related": ["video-modal", "media-lightbox", "dialog"]
   },
   "anatomy": {

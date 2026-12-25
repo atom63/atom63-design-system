@@ -5,7 +5,18 @@
   "composes": "skeleton",
   "usage": {
     "summary": "PageSkeleton is the loading state of a listing page: Skeleton blocks where the header, the filters and the items will be, the items drawn as a list, cards or a grid, announced politely as loading.",
-    "when": "Use it as the fallback while a listing page (a list of projects, posts or files) loads; for an MDX page use MdxPageSkeleton, and for one block that loads on its own, a Skeleton.",
+    "when": "The wait for a page that lists things: projects, posts, files.",
+    "whenNot": [
+      {
+        "case": "An article or a docs page",
+        "use": "mdx-page-skeleton"
+      },
+      {
+        "case": "One block that loads on its own",
+        "use": "skeleton"
+      }
+    ],
+    "guidance": ["Match the number of columns the page will have."],
     "related": ["skeleton", "mdx-page-skeleton", "page-layout"]
   },
   "anatomy": {

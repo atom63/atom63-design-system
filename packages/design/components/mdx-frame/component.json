@@ -5,7 +5,18 @@
   "composes": "frame",
   "usage": {
     "summary": "MdxFrame is the MDX frame foundation most blocks are built on (KeyIdea, Compare, figures with a title): it composes the Frame tray, and its header and footer take the MDX insets and edges.",
-    "when": "Use it to build an MDX block that needs a tray; in an app, use Frame.",
+    "when": "Building an MDX block that needs a tray.",
+    "whenNot": [
+      {
+        "case": "A tray in an app",
+        "use": "frame"
+      },
+      {
+        "case": "A header with a row of controls",
+        "use": "mdx-technical-frame"
+      }
+    ],
+    "guidance": ["Put one kind of content in a tray."],
     "related": ["frame", "mdx-frame-item", "mdx-technical-frame"]
   },
   "anatomy": {

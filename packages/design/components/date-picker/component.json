@@ -4,7 +4,18 @@
   "intent": "Date Picker shows a chosen date, or a range, in a field that opens a calendar.",
   "usage": {
     "summary": "Date Picker shows a chosen date, or a range, in a field that opens a calendar.",
-    "when": "Use it when people pick a date near a reference point and seeing the month helps; type into an Input when the date is known exactly, such as a birthday.",
+    "when": "A date near today, where seeing the month helps.",
+    "whenNot": [
+      {
+        "case": "A date known exactly, such as a birthday",
+        "use": "input"
+      },
+      {
+        "case": "A calendar that stays in view",
+        "use": "calendar"
+      }
+    ],
+    "guidance": ["Show the chosen date in full, with its month in words."],
     "related": ["calendar", "select", "popover"]
   },
   "composes": "select",

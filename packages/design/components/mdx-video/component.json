@@ -5,7 +5,18 @@
   "composes": "frame",
   "usage": {
     "summary": "VideoBlock is an MDX block that plays an MP4 in a framed 16:9 stage, with captions, and a pause toggle when it autoplays without controls.",
-    "when": "Use it for a short clip that shows motion a still cannot; for a still, use an image.",
+    "when": "A short clip of motion that a still cannot show.",
+    "whenNot": [
+      {
+        "case": "A still picture",
+        "use": "image"
+      },
+      {
+        "case": "A film that opens full size",
+        "use": "video-modal"
+      }
+    ],
+    "guidance": ["Give it a poster and a caption."],
     "related": ["frame", "image"]
   },
   "anatomy": {

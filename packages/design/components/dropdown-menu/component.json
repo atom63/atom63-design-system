@@ -4,7 +4,24 @@
   "intent": "Present a compact set of contextual actions or choices without navigating away from the current task.",
   "usage": {
     "summary": "Dropdown Menu presents a button-triggered set of compact actions and choices.",
-    "when": "Write action labels as commands and use checkbox or radio items only for persistent choices.",
+    "when": "A few actions behind one button.",
+    "whenNot": [
+      {
+        "case": "Picking a value for a field",
+        "use": "select"
+      },
+      {
+        "case": "Actions under the pointer",
+        "use": "context-menu"
+      },
+      {
+        "case": "One action",
+        "instead": "A Button that names it"
+      }
+    ],
+    "guidance": [
+      "Write action labels as commands and use checkbox or radio items only for persistent choices."
+    ],
     "related": ["context-menu", "menubar", "button"]
   },
   "anatomy": {

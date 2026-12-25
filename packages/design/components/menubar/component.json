@@ -4,7 +4,22 @@
   "intent": "Keep an application's menus in a row of always-visible titles, each opening a menu, as a desktop app's menu bar does.",
   "usage": {
     "summary": "Menubar coordinates persistent desktop-style menus and their keyboard relationships.",
-    "when": "Use it for application commands, not ordinary site navigation or a row of unrelated buttons.",
+    "when": "The commands of a whole app, as on a desktop.",
+    "whenNot": [
+      {
+        "case": "The pages of a site",
+        "use": "navigation-menu"
+      },
+      {
+        "case": "Actions of one object",
+        "use": "dropdown-menu"
+      },
+      {
+        "case": "Tools of one view",
+        "use": "toolbar"
+      }
+    ],
+    "guidance": ["Keep File, Edit and View in the order people expect."],
     "related": ["dropdown-menu", "navigation-menu"]
   },
   "composes": "dropdown-menu",

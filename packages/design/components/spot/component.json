@@ -4,7 +4,18 @@
   "intent": "Mark an empty or introductory moment with a small, abstract cluster of shapes in category hues, around an optional centred mark.",
   "usage": {
     "summary": "Spot draws a small geometric illustration from the category palette for onboarding, empty and first-run screens.",
-    "when": "Use Spot where a screen needs a friendly picture but has no artwork: an onboarding step, an empty state or a feature intro.",
+    "when": "A friendly picture on a screen that has no artwork: an onboarding step, an empty state, a feature intro.",
+    "whenNot": [
+      {
+        "case": "A picture you have",
+        "use": "image"
+      },
+      {
+        "case": "A whole hero",
+        "use": "art-plate"
+      }
+    ],
+    "guidance": ["Use one for each message."],
     "related": ["empty", "art-plate", "item"]
   },
   "anatomy": {

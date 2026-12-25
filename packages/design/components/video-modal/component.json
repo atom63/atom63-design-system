@@ -5,7 +5,22 @@
   "composes": "video-dialog",
   "usage": {
     "summary": "VideoModal is a playing preview of a film (a local video, or a Vimeo embed or thumbnail) with a full-screen trigger over it that opens VideoDialog.",
-    "when": "Use it for a hero or case-study film that should move on the page and open on request; for a silent tile in a grid, use VideoThumbnail, and for a film with controls in the flow of an article, the MDX VideoBlock.",
+    "when": "A hero or case-study film that moves on the page and opens on request.",
+    "whenNot": [
+      {
+        "case": "A trigger of your own",
+        "use": "video-dialog"
+      },
+      {
+        "case": "A film with controls in an article",
+        "use": "mdx-video"
+      },
+      {
+        "case": "A silent tile in a grid",
+        "instead": "VideoThumbnail"
+      }
+    ],
+    "guidance": ["Give it a poster for the moment before it plays."],
     "related": ["video-dialog", "video", "image"]
   },
   "anatomy": {

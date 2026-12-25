@@ -4,7 +4,22 @@
   "intent": "Choose one value from a finite set while keeping the current selection visible.",
   "usage": {
     "summary": "Select constrains a field to values from a keyboard-navigable popup collection.",
-    "when": "Use Autocomplete when typing should filter values; label Select like any other field.",
+    "when": "One value from a list short enough to scan.",
+    "whenNot": [
+      {
+        "case": "A long list",
+        "use": "combobox"
+      },
+      {
+        "case": "Two to five options with room to show them",
+        "use": "segmented-control"
+      },
+      {
+        "case": "Actions",
+        "use": "dropdown-menu"
+      }
+    ],
+    "guidance": ["Label it like any other field."],
     "related": ["autocomplete", "radio", "dropdown-menu"]
   },
   "anatomy": {

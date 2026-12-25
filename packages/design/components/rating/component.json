@@ -4,7 +4,20 @@
   "intent": "Show a score out of a small scale as a row of stars, or take one, picked with a press or the arrow keys.",
   "usage": {
     "summary": "Rating shows a score out of five stars, or collects one as a radio group.",
-    "when": "Give a read-only rating its value in words; use the input form inside a form with a visible label.",
+    "when": "A score in stars, to show or to give.",
+    "whenNot": [
+      {
+        "case": "A level with a unit",
+        "use": "meter"
+      },
+      {
+        "case": "Like or dislike",
+        "use": "toggle-group"
+      }
+    ],
+    "guidance": [
+      "Give a read-only rating its value in words; use the input form inside a form with a visible label."
+    ],
     "related": ["radio", "badge"]
   },
   "anatomy": {

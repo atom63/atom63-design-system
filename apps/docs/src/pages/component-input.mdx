@@ -1,6 +1,7 @@
 import { DocExample } from '@atom63/mdx/blocks'
 import { Input, InputGroup, InputGroupAddon, InputGroupInput, Label } from '@atom63/ui-react'
 import { Search } from 'lucide-react'
+import { ComponentGuidanceList, ComponentUsage } from '../components/component-guidance'
 import { TokenInspector } from '../components/token-inspector'
 
 # Input
@@ -37,7 +38,13 @@ Input is the field archetype in React form: a readable editing surface with cons
 
 ## When to use
 
-Use Input for free-form, single-line text. Use Textarea for multi-line content, Select when the value must come from a fixed list, and Autocomplete when typing should filter available values. Pair every field with a persistent label; placeholder text is not a label.
+<ComponentUsage slug="input" />
+
+## Guidance
+
+<ComponentGuidanceList slug="input" />
+
+Pair every field with a persistent label; placeholder text is not a label.
 
 ## Why it exists
 

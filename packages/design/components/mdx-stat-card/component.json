@@ -5,7 +5,18 @@
   "composes": "card",
   "usage": {
     "summary": "MdxStatCard is an MDX block that puts one metric on a Card: a muted label, the value large in tabular figures, and an optional change coloured by its trend.",
-    "when": "Use it in an article or a doc page to call out a number; group several in a StatGrid. In an app, use Stat.",
+    "when": "A number worth calling out in an article.",
+    "whenNot": [
+      {
+        "case": "A number in an app",
+        "use": "stat"
+      },
+      {
+        "case": "An idea in words",
+        "use": "mdx-key-idea"
+      }
+    ],
+    "guidance": ["Group several in a StatGrid."],
     "related": ["card", "stat"]
   },
   "anatomy": {

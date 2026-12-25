@@ -12,6 +12,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@atom63/ui-react'
+import { ComponentGuidanceList, ComponentUsage } from '../components/component-guidance'
 import { TokenInspector } from '../components/token-inspector'
 
 export const plans = [
@@ -101,7 +102,11 @@ const plans = [
 
 ## When to use
 
-Use Select when the value must come from a short, fixed list. Use RadioGroup when every option should stay visible, Autocomplete or Combobox when typing should filter a long list, and DropdownMenu for actions rather than a value.
+<ComponentUsage slug="select" />
+
+## Guidance
+
+<ComponentGuidanceList slug="select" />
 
 ## Pass `items` to Select
 

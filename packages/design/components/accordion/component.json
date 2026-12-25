@@ -4,7 +4,18 @@
   "intent": "Reveal or hide supporting content in place while preserving the surrounding context.",
   "usage": {
     "summary": "Accordion coordinates a set of disclosure sections with shared keyboard behavior.",
-    "when": "Use it when several related sections may be collapsed; use Collapsible for one disclosure.",
+    "when": "Several related sections that a reader opens one or a few at a time, such as an FAQ or grouped settings.",
+    "whenNot": [
+      {
+        "case": "One region that folds on its own",
+        "use": "collapsible"
+      },
+      {
+        "case": "Peer views where one is always open",
+        "use": "tabs"
+      }
+    ],
+    "guidance": ["Name each section so it makes sense while closed."],
     "related": ["collapsible", "tabs"]
   },
   "anatomy": {

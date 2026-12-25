@@ -5,7 +5,18 @@
   "composes": "frame",
   "usage": {
     "summary": "MediaPlaceholder is an MDX block that draws a dashed frame at the aspect ratio of media to come, with its kind and a label.",
-    "when": "Use it in a draft where media will go; replace it with the image, video or diagram before the page ships.",
+    "when": "A draft, where a picture or a video will go.",
+    "whenNot": [
+      {
+        "case": "A picture that is loading",
+        "use": "image"
+      },
+      {
+        "case": "Content that is loading",
+        "use": "skeleton"
+      }
+    ],
+    "guidance": ["Replace it before the page ships."],
     "related": ["frame", "image"]
   },
   "anatomy": {

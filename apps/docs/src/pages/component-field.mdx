@@ -7,6 +7,7 @@ import {
   FieldLabel,
   Input,
 } from '@atom63/ui-react'
+import { ComponentGuidanceList, ComponentUsage } from '../components/component-guidance'
 import { TokenInspector } from '../components/token-inspector'
 
 # Field
@@ -66,7 +67,13 @@ Field lays out a form control with its label, description and error, and wires t
 
 ## When to use
 
-Use Field for every labelled control in a form or settings page. Use `FieldSet` and `FieldLegend` to group related fields, `FieldGroup` to space a list of fields, and `orientation="horizontal"` or `"responsive"` to put the label beside a control. When React Hook Form owns validation, use Form, which wires the same relationships from the form state.
+<ComponentUsage slug="field" />
+
+## Guidance
+
+<ComponentGuidanceList slug="field" />
+
+Use `FieldSet` and `FieldLegend` to group related fields, `FieldGroup` to space a list of fields, and `orientation="horizontal"` or `"responsive"` to put the label beside a control.
 
 ## State
 

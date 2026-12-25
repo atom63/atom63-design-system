@@ -4,7 +4,18 @@
   "intent": "Look at a gallery's pictures one at a time, full size, morphing out of the tile that opened them and back into it.",
   "usage": {
     "summary": "MediaLightbox is the full-screen viewer for a gallery: a modal track of slides with chrome that floats over the photo on its own on-media backplate.",
-    "when": "Use it to enlarge pictures from a grid or a carousel; use Dialog for content that is not a gallery of media.",
+    "when": "Enlarging the pictures of a grid or a carousel, and moving between them.",
+    "whenNot": [
+      {
+        "case": "One film",
+        "use": "video-dialog"
+      },
+      {
+        "case": "Content that is not a gallery",
+        "use": "dialog"
+      }
+    ],
+    "guidance": ["Open it at the picture that was pressed."],
     "related": ["image", "carousel", "dialog"]
   },
   "anatomy": {

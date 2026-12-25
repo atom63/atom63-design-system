@@ -4,7 +4,18 @@
   "intent": "Name the screen once, as its top-level heading, with a way back and the page actions in the bar; a large title gives way to a compact one as the page scrolls.",
   "usage": {
     "summary": "A phone screen's large title with an optional back link, a meta line and trailing actions; it collapses into a compact sticky bar once the large title scrolls away.",
-    "when": "Use it as the first child of a phone page, in place of a hand-made h1, so the title, back link and actions sit in one bar.",
+    "when": "The top of a phone page: its title, the way back and its actions.",
+    "whenNot": [
+      {
+        "case": "A page on a wide screen",
+        "use": "section-header"
+      },
+      {
+        "case": "A path of several levels",
+        "use": "breadcrumb"
+      }
+    ],
+    "guidance": ["Make it the first child of the page, in place of a hand-made h1."],
     "related": ["tab-bar", "app-view", "breadcrumb"]
   },
   "anatomy": {

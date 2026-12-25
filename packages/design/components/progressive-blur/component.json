@@ -4,7 +4,20 @@
   "intent": "Fade content into an edge with blur that grows towards it, so text scrolling under a bar or off a card softens instead of cutting.",
   "usage": {
     "summary": "Progressive Blur ramps stacked backdrop blur across a band so text can sit over imagery.",
-    "when": "Pair it with a scrim — blur removes detail but does not darken — and clip the parent with clip-path rather than overflow hidden.",
+    "when": "Content that fades out under a bar, or text over the edge of a picture.",
+    "whenNot": [
+      {
+        "case": "Text over a busy picture that needs contrast",
+        "instead": "A scrim"
+      },
+      {
+        "case": "The edges of a scrolling list",
+        "use": "scroll-area"
+      }
+    ],
+    "guidance": [
+      "Pair it with a scrim — blur removes detail but does not darken — and clip the parent with clip-path rather than overflow hidden."
+    ],
     "related": ["skeleton", "scroll-area", "marquee"]
   },
   "anatomy": {

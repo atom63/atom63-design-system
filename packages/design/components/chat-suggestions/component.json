@@ -4,7 +4,20 @@
   "intent": "Offer a few prompts the person can send with one tap, as a named group of buttons above the composer.",
   "usage": {
     "summary": "ChatSuggestions offers a few prompts the reader can send with one press, usually in an empty conversation above the ChatComposer.",
-    "when": "Show three or four short prompts while the conversation is empty and hide them once it starts; each press sends its prompt as the reader's message.",
+    "when": "An empty conversation, to show what can be asked.",
+    "whenNot": [
+      {
+        "case": "Actions in the middle of a task",
+        "use": "button-group"
+      },
+      {
+        "case": "A conversation that has started",
+        "use": "chat-composer"
+      }
+    ],
+    "guidance": [
+      "Show three or four short prompts while the conversation is empty and hide them once it starts; each press sends its prompt as the reader's message."
+    ],
     "related": ["chat-composer", "chat-message", "button"]
   },
   "anatomy": {

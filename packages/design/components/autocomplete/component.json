@@ -4,7 +4,22 @@
   "intent": "Type into a field and pick from suggestions that narrow as you type, while free text stays allowed.",
   "usage": {
     "summary": "Autocomplete combines text entry with a filtered, keyboard-navigable collection.",
-    "when": "Use it when typing should filter available values; use Select when scanning the list is enough.",
+    "when": "A text field that suggests values as people type, where their own text is also a valid answer.",
+    "whenNot": [
+      {
+        "case": "A value that must come from the list",
+        "use": "combobox"
+      },
+      {
+        "case": "A short list that is easy to scan",
+        "use": "select"
+      },
+      {
+        "case": "Filtering what is already on the page",
+        "use": "search-field"
+      }
+    ],
+    "guidance": ["Say so when nothing matches, instead of closing the list."],
     "related": ["input", "command", "select"]
   },
   "composes": "input",

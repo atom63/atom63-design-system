@@ -4,7 +4,21 @@
   "intent": "Require an explicit decision before committing or abandoning a consequential action.",
   "usage": {
     "summary": "Alert Dialog interrupts a flow to confirm a consequential decision.",
-    "when": "Reserve it for decisions that need explicit acknowledgement, not routine information.",
+    "when": "A decision that must be made before anything else happens, such as deleting a project.",
+    "whenNot": [
+      {
+        "case": "Information, a form or anything a press outside may close",
+        "use": "dialog"
+      },
+      {
+        "case": "A result that needs no answer",
+        "use": "toaster"
+      }
+    ],
+    "guidance": [
+      "Name the action on its button (Delete project), not OK or Yes.",
+      "Give focus first to the choice that does no harm."
+    ],
     "related": ["dialog", "sheet", "drawer"]
   },
   "anatomy": {

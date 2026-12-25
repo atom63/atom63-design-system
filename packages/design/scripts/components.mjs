@@ -89,12 +89,17 @@ export function componentProblems(
     at('has no `contract` block')
     return problems
   }
-  // Usage: every related component has a spec, and axis guidance names only contract values.
+  // Usage: every component it names has a spec, and axis guidance names only contract values.
   const known = specComponents()
   for (const related of spec.usage.related) {
     if (related === name) at('usage lists itself as related')
     else if (!known.includes(related))
       at(`usage names related component "${related}", which has no spec`)
+  }
+  for (const { case: situation, use } of spec.usage.whenNot) {
+    if (use === name) at(`usage sends "${situation}" back to itself`)
+    else if (use && !known.includes(use))
+      at(`usage sends "${situation}" to "${use}", which has no spec`)
   }
   const listValues = list => (Array.isArray(list) ? list : list?.values)
   const axisValues = {

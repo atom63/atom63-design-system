@@ -4,7 +4,22 @@
   "intent": "Communicate persistent semantic feedback and an optional recovery action.",
   "usage": {
     "summary": "Alert presents persistent inline feedback with optional icon, action, and description.",
-    "when": "Keep it in the page when the message should remain available after the triggering event.",
+    "when": "A message that belongs to this page and should stay after the event that caused it.",
+    "whenNot": [
+      {
+        "case": "A brief confirmation that can disappear",
+        "use": "toaster"
+      },
+      {
+        "case": "A region that is loading, empty or failed",
+        "use": "feedback-state"
+      },
+      {
+        "case": "A decision that must be answered",
+        "use": "alert-dialog"
+      }
+    ],
+    "guidance": ["Say what happened, then what to do about it."],
     "related": ["feedback-state", "toaster", "alert-dialog"]
   },
   "requiredVariants": ["info", "success", "warning", "error"],

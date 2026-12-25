@@ -4,7 +4,24 @@
   "intent": "Choose exactly one value from a visible set of mutually exclusive options.",
   "usage": {
     "summary": "Radio provides single-choice items and a coordinated radio group.",
-    "when": "Use a group label and reserve radio choices for options that can be compared at once.",
+    "when": "One choice of a few, all in view, sent with a form.",
+    "whenNot": [
+      {
+        "case": "A long list",
+        "use": "select"
+      },
+      {
+        "case": "Short names in a toolbar or panel",
+        "use": "segmented-control"
+      },
+      {
+        "case": "Choices that can all be true",
+        "use": "checkbox"
+      }
+    ],
+    "guidance": [
+      "Use a group label and reserve radio choices for options that can be compared at once."
+    ],
     "related": ["checkbox", "segmented-control", "select"]
   },
   "anatomy": {

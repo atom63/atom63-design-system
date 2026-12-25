@@ -5,7 +5,18 @@
   "composes": "frame",
   "usage": {
     "summary": "LayerStack is an MDX block that stacks a system’s layers as numbered rows in one Frame: each row names its layer and reads it across up to three facets (by default its metaphor, its role in the system and its AI constraint), side by side once the block is wide enough.",
-    "when": "Use it for a model built in layers that a reader compares facet by facet; for an ordered process, use Steps, and for dates, use Timeline.",
+    "when": "A model built in layers that a reader compares facet by facet.",
+    "whenNot": [
+      {
+        "case": "Steps in order",
+        "use": "mdx-steps"
+      },
+      {
+        "case": "Events in time",
+        "use": "mdx-timeline"
+      }
+    ],
+    "guidance": ["Give every layer the same facets."],
     "related": ["mdx-steps", "mdx-timeline", "frame"]
   },
   "anatomy": {

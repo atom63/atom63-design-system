@@ -4,7 +4,22 @@
   "intent": "Frame a full-window app view: the bars, the side columns and the one main region that scrolls, set apart as cards in a padded window or by hairlines edge to edge, and fitted to a phone.",
   "usage": {
     "summary": "A full-window app frame: a top bar, an icon rail, a side panel, the scrolling main region, a details aside and docked bars, for a window or a phone screen.",
-    "when": "Wrap a product view that has no site header or footer; pass layout=\"phone\" for a phone app screen. A window takes chrome=\"flush\" for columns to its edges, panelWidth for the side panel (18rem by default), and overlay for a control floating over the main region. For a multi-pane app, add rail (an icon column before the panel), aside (a thread or details pane after the main region, from lg up) and topBarSpan=\"main\" (the top bar starts after the panel, which runs full height).",
+    "when": "A product view with no site header or footer: an app window or a phone screen.",
+    "whenNot": [
+      {
+        "case": "A page of a site, with bands of content",
+        "use": "page-layout"
+      },
+      {
+        "case": "A panel inside a view",
+        "use": "frame"
+      }
+    ],
+    "guidance": [
+      "Pass layout=\"phone\" for a phone app screen.",
+      "A window takes chrome=\"flush\" for columns to its edges, panelWidth for the side panel (18rem by default), and overlay for a control floating over the main region.",
+      "For a multi-pane app, add rail (an icon column before the panel), aside (a thread or details pane after the main region, from lg up) and topBarSpan=\"main\" (the top bar starts after the panel, which runs full height)."
+    ],
     "related": ["sidebar", "tabs"]
   },
   "anatomy": {

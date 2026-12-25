@@ -4,7 +4,20 @@
   "intent": "Fit a line of text that may be too long into one line: truncate it, or let it scroll past when hovered or on its own, with a way to pause.",
   "usage": {
     "summary": "Text Ticker truncates text and can reveal overflow with a measured marquee.",
-    "when": "Keep the full text accessible elsewhere and avoid autoplay for essential reading.",
+    "when": "One line that may be too long for its space, such as a track title.",
+    "whenNot": [
+      {
+        "case": "A moving row of logos",
+        "use": "marquee"
+      },
+      {
+        "case": "Text that may take two lines",
+        "instead": "Let it wrap"
+      }
+    ],
+    "guidance": [
+      "Keep the full text accessible elsewhere and avoid autoplay for essential reading."
+    ],
     "related": ["marquee", "tooltip"]
   },
   "anatomy": {

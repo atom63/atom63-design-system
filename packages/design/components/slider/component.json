@@ -4,7 +4,24 @@
   "intent": "Adjust a bounded numeric value through direct manipulation or assistive increment and decrement actions.",
   "usage": {
     "summary": "Slider captures a scalar or range value with pointer and keyboard interaction.",
-    "when": "Provide an accessible label and show the current value when the surrounding context does not.",
+    "when": "A value in a range, where the feel matters more than the exact number.",
+    "whenNot": [
+      {
+        "case": "An exact number",
+        "use": "number-field"
+      },
+      {
+        "case": "A colour",
+        "use": "color-slider"
+      },
+      {
+        "case": "A value people only read",
+        "use": "meter"
+      }
+    ],
+    "guidance": [
+      "Provide an accessible label and show the current value when the surrounding context does not."
+    ],
     "related": ["progress", "input"]
   },
   "anatomy": {

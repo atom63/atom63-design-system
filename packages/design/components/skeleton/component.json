@@ -4,7 +4,24 @@
   "intent": "Preserve layout while content loads without exposing placeholder content as real content.",
   "usage": {
     "summary": "Skeleton reserves content geometry while a known layout is loading.",
-    "when": "Match the expected content shape, set aria-busy=\"true\" on the region being loaded (the skeleton itself is decorative) and remove it with the skeletons. Where the load may be fast, put them in a LoadingRegion as its fallback: it sets aria-busy and shows them only once the load is slow, so they never flash. Do not use skeletons for errors or genuinely empty results.",
+    "when": "Content that is loading and whose shape is known.",
+    "whenNot": [
+      {
+        "case": "An unknown shape, or work in a control",
+        "use": "spinner"
+      },
+      {
+        "case": "A load that is often fast",
+        "use": "loading-region"
+      },
+      {
+        "case": "An error, or nothing to show",
+        "use": "feedback-state"
+      }
+    ],
+    "guidance": [
+      "Match the expected content shape, set aria-busy=\"true\" on the region being loaded (the skeleton itself is decorative) and remove it with the skeletons."
+    ],
     "related": ["loading-region", "spinner", "progress", "empty"]
   },
   "anatomy": {

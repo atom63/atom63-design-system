@@ -4,7 +4,18 @@
   "intent": "Name a form control, so a reader and assistive technology know what it asks for, and follow that control when it is disabled.",
   "usage": {
     "summary": "Label provides the styled native labeling primitive for form controls.",
-    "when": "Connect htmlFor to the control id; placeholder text is not a label.",
+    "when": "The name of a form control.",
+    "whenNot": [
+      {
+        "case": "A control with help text or an error",
+        "use": "field"
+      },
+      {
+        "case": "A heading of a section",
+        "use": "section-header"
+      }
+    ],
+    "guidance": ["Connect htmlFor to the control id; placeholder text is not a label."],
     "related": ["field", "input", "checkbox"]
   },
   "anatomy": {

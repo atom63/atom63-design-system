@@ -2,7 +2,6 @@ import { componentAccessibilityMarkdown } from './component-accessibility'
 import { componentContractMarkdown } from './component-contract'
 import { type ComponentSpecSource, componentSpecMarkdown } from './component-spec'
 import {
-  componentCatalogGroupForSlug,
   componentCatalogItems,
   componentDocPath,
   componentDocSlug,
@@ -10,32 +9,78 @@ import {
   type ComponentAxisGuidance,
   type ComponentCatalogItem,
 } from './component-catalog'
+import { pathForSlug } from './doc-taxonomy'
 
-const groupGuidance: Record<string, readonly string[]> = {
-  actions: [
-    'Keep the semantic action or link element intact when composing custom content.',
-    'Make loading, disabled, and destructive behavior explicit in the product flow.',
-  ],
-  'content-and-surfaces': [
-    'Keep product data and fetching outside the presentational component.',
-    'Test long, empty, and narrow content before adding local layout overrides.',
-  ],
-  'feedback-and-utilities': [
-    'Keep the utility’s semantic purpose explicit instead of relying on visual treatment alone.',
-    'For animated or transient members, preserve reduced-motion behavior and surrounding layout.',
-  ],
-  'forms-and-selection': [
-    'Pair controls with persistent labels and explain errors beside the affected field.',
-    'Validate focus visibility, disabled state, invalid state, and touch input together.',
-  ],
-  navigation: [
-    'Preserve link, menu, command, or selection semantics instead of styling generic containers.',
-    'Expose current location when applicable and verify alternate input paths at narrow widths.',
-  ],
-  overlays: [
-    'When the family opens a surface, preserve its focus, Escape, and dismissal semantics.',
-    'Check portal placement, stacking, and small-viewport containment in the consuming product.',
-  ],
+/**
+ * Components with a spec that a "use instead" can name but that have no page in the catalog: the name
+ * they are exported under and the docs page that covers them. A unit test fails for one left out.
+ */
+const outsideCatalog: Readonly<Record<string, { label: string; path: string }>> = {
+  'color-slider': {
+    label: 'ColorSliderControl or ColorRangeControl',
+    path: pathForSlug('foundation-personalization'),
+  },
+  image: { label: 'Image', path: pathForSlug('pattern-media') },
+  'inform-corner-flyout': { label: 'InformCornerFlyout', path: pathForSlug('pattern-inform') },
+  'mdx-prose': { label: 'MDX prose', path: pathForSlug('pattern-mdx') },
+  'media-lightbox': { label: 'MediaLightbox', path: pathForSlug('pattern-media') },
+  'page-layout': { label: 'PageLayout', path: pathForSlug('pattern-layout') },
+  'section-header': { label: 'SectionHeader', path: pathForSlug('pattern-section-header') },
+  'visual-choice-control': {
+    label: 'VisualChoiceControl',
+    path: pathForSlug('foundation-personalization'),
+  },
+  'widget-avatar': { label: 'WidgetAvatar', path: pathForSlug('pattern-widgets') },
+  'widget-state-feedback': { label: 'WidgetStateFeedback', path: pathForSlug('pattern-widgets') },
+}
+
+export type ComponentWhenNotRow = {
+  case: string
+  /** What to use instead: a component's name, or words. */
+  instead: string
+  /** The page of the component to use instead. */
+  path?: string
+}
+
+/** Where the component does not fit, each with the name and page of what does. */
+export function componentWhenNotRows(slug: string): ComponentWhenNotRow[] {
+  const item = componentCatalogItems.find(candidate => candidate.slug === slug)
+  return (item?.whenNot ?? []).map(({ case: situation, instead, use }) => {
+    if (!use) {
+      return { case: situation, instead: instead ?? '' }
+    }
+    if (componentCatalogItems.some(candidate => candidate.slug === use)) {
+      return { case: situation, instead: componentLabel(use), path: componentDocPath(use) }
+    }
+    const outside = outsideCatalog[use]
+    if (!outside) {
+      throw new Error(`${slug} sends "${situation}" to ${use}, which has no page: add it here`)
+    }
+    return { case: situation, instead: outside.label, path: outside.path }
+  })
+}
+
+/** When to use the component, then a table of where to use something else. */
+export function componentUsageMarkdown(slug: string): string {
+  const item = componentCatalogItems.find(candidate => candidate.slug === slug)
+  if (!item) {
+    return ''
+  }
+  const rows = componentWhenNotRows(slug).map(
+    row =>
+      `| ${tableCell(row.case)} | ${row.path ? `[${row.instead}](${row.path})` : tableCell(row.instead)} |`
+  )
+  return [item.usage, '', '| Not for | Use instead |', '| --- | --- |', ...rows].join('\n')
+}
+
+/** How to use the component well, as a list. */
+export function componentGuidanceMarkdown(slug: string): string {
+  const item = componentCatalogItems.find(candidate => candidate.slug === slug)
+  return (item?.guidance ?? []).map(line => `- ${line}`).join('\n')
+}
+
+function tableCell(text: string): string {
+  return text.replaceAll('|', '\\|')
 }
 
 export type ComponentExportSurface = {
@@ -166,11 +211,10 @@ function componentAxisGuidanceMarkdown(slug: string): string {
     return ''
   }
 
-  const cell = (text: string) => text.replaceAll('|', '\\|')
   return [
     '| Axis | Value | Guidance |',
     '| --- | --- | --- |',
-    ...rows.map(row => `| ${row.label} | \`${row.value}\` | ${cell(row.text)} |`),
+    ...rows.map(row => `| ${row.label} | \`${row.value}\` | ${tableCell(row.text)} |`),
   ].join('\n')
 }
 
@@ -193,13 +237,12 @@ export type ComponentDoc = {
 
 export function getComponentDoc(slug: string): ComponentDoc | null {
   const item = componentCatalogItems.find(candidate => candidate.slug === slug)
-  const group = componentCatalogGroupForSlug(slug)
-  if (!item || !group) {
+  if (!item) {
     return null
   }
 
   return {
-    guidance: [item.usage, ...(item.guidance ?? groupGuidance[group.id] ?? [])],
+    guidance: item.guidance,
     item,
     label: componentLabel(slug),
     path: componentDocPath(slug),
@@ -265,7 +308,6 @@ export function componentDocMarkdown(
   }
 
   const status = doc.item.status === 'stable' ? 'Stable' : 'Preview'
-  const guidance = doc.guidance.map(item => `- ${item}`).join('\n')
   const axisGuidance = componentAxisGuidanceSectionMarkdown(slug)
   const accessibility = componentAccessibilityMarkdown(slug)
   const reference = componentReferenceMarkdown(slug, uiReactIndexSource, spec)
@@ -276,9 +318,13 @@ ${doc.summary}
 
 **Status:** ${status}
 
-${demo ? `## Preview\n\n\`\`\`tsx\n${demo.trim()}\n\`\`\`\n\n` : ''}## Guidance
+${demo ? `## Preview\n\n\`\`\`tsx\n${demo.trim()}\n\`\`\`\n\n` : ''}## When to use
 
-${guidance}
+${componentUsageMarkdown(slug)}
+
+## Guidance
+
+${componentGuidanceMarkdown(slug)}
 ${axisGuidance ? `\n${axisGuidance}\n` : ''}${accessibility ? `\n${accessibility}\n` : ''}
 ${reference}
 `
