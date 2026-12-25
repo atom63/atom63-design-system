@@ -9,7 +9,7 @@ function Formatting({ disabled }: { disabled?: boolean }) {
         <ToolbarButton aria-label="Bold" size="icon-sm">
           <Bold aria-hidden />
         </ToolbarButton>
-        <ToolbarButton aria-label="Italic" data-figure-target="" size="icon-sm">
+        <ToolbarButton aria-label="Italic" data-figure-target="composed" size="icon-sm">
           <Italic aria-hidden />
         </ToolbarButton>
       </ToolbarGroup>

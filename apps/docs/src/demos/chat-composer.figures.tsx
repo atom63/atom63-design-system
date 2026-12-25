@@ -4,7 +4,7 @@ import type { ComponentFigures } from '../components/figures/figure-types'
 
 /** Focus goes to the field, not to the form around it. */
 function markField(form: HTMLFormElement | null) {
-  form?.querySelector('textarea')?.setAttribute('data-figure-target', '')
+  form?.querySelector('textarea')?.setAttribute('data-figure-target', 'composed')
 }
 
 function Composer(props: ChatComposerProps) {

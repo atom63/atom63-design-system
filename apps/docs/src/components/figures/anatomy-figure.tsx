@@ -115,7 +115,7 @@ export function AnatomyFigure({
         inert
       >
         {loaded.figures.anatomy ??
-          (Demo ? <ShownDemo Demo={Demo} open={loaded.figures.open} /> : loaded.figures.base)}
+          (Demo ? <ShownDemo Demo={Demo} open={loaded.figures.open} still /> : loaded.figures.base)}
       </div>
       <svg aria-hidden className="docs-anatomy-leaders">
         {pins.map(pin => {

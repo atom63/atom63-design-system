@@ -27,10 +27,10 @@ export function StateStage({
       const chosen = stage.querySelector('[data-figure-target]')
       const element = chosen ?? stage.querySelector(target.on.join(', '))
       if (element) for (const pseudo of target.pseudo) forceState(element, pseudo, stage)
-      // The state may belong to a composed component (the Input of a Combobox): it is then on the
-      // element the sample chose, which this binding does not name.
+      // The state may belong to a component inside (the Input of a Combobox), which this binding
+      // does not name: the sample says so with `data-figure-target="composed"`.
       const composed =
-        chosen !== null && target.pseudo.length > 0 && !chosen.matches(target.on.join(', '))
+        chosen?.getAttribute('data-figure-target') === 'composed' && target.pseudo.length > 0
       setDrawn(composed || stage.querySelector(target.matches.join(', ')) !== null)
     }
     apply()

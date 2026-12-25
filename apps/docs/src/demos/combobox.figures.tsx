@@ -33,7 +33,7 @@ function Plate({ children }: { children: ReactNode }) {
 function Closed({ disabled, ...props }: ComboboxInputProps) {
   return (
     <Combobox defaultValue="Ana Duarte" disabled={disabled} items={TEAM}>
-      <ComboboxInput aria-label="Reviewer" data-figure-target="" {...props} />
+      <ComboboxInput aria-label="Reviewer" data-figure-target="composed" {...props} />
     </Combobox>
   )
 }

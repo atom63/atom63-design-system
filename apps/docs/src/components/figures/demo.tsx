@@ -50,12 +50,25 @@ export function OpenStage({ children, height }: { children: ReactNode; height: n
   )
 }
 
-/** The demo as the page shows it: an overlay open in its stage, anything else as it is. */
-export function ShownDemo({ Demo, open }: { Demo: DemoComponent; open: ComponentFigures['open'] }) {
+/**
+ * The demo as the page shows it: an overlay open in its stage, anything else as it is. The preview's
+ * overlay closes like any other; a `still` one stays open, since a press on the page or Escape would
+ * leave a figure of nothing that no one can open again.
+ */
+export function ShownDemo({
+  Demo,
+  open,
+  still = false,
+}: {
+  Demo: DemoComponent
+  open: ComponentFigures['open']
+  still?: boolean
+}) {
   if (!open) return <Demo />
+  const { defaultOpen, ...props } = open.props
   return (
     <OpenStage height={open.height}>
-      <Demo {...open.props} />
+      <Demo {...(still && defaultOpen ? { ...props, open: true } : open.props)} />
     </OpenStage>
   )
 }

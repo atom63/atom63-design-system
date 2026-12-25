@@ -1,7 +1,8 @@
 import { mdxComponents } from '@atom63/mdx'
-import { Suspense, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import type { ComponentSpecDoc } from '../lib/component-spec'
 import { AnatomyFigure } from './figures/anatomy-figure'
+import { FigureBoundary } from './figures/figure-boundary'
 import { hasFigures } from './figures/figure-data'
 import type { ComponentFigures } from './figures/figure-types'
 import { useFigures } from './figures/use-figures'
@@ -47,6 +48,7 @@ function PartList({
             <p className="docs-anatomy-name">
               <Code>{part.name}</Code>
               {part.presence === 'Always' ? null : <span>{part.presence}</span>}
+              {numbers.has(part.name) ? null : <span>Not in the figure</span>}
             </p>
             <p className="docs-anatomy-role">{part.role}</p>
           </div>
@@ -56,6 +58,7 @@ function PartList({
   )
 }
 
+/** The parts, drawn. Pointing at a part, in the figure or the list, marks it in both. */
 function DrawnAnatomy({ anatomy, slug }: { anatomy: Anatomy; slug: string }) {
   const [active, setActive] = useState<string | null>(null)
   const loaded = useFigures(slug)
@@ -92,9 +95,9 @@ export function ComponentAnatomy({ anatomy, slug }: { anatomy: Anatomy; slug: st
   return (
     <div className="not-prose @container my-6 grid grid-cols-1 gap-section">
       {hasFigures(slug) ? (
-        <Suspense fallback={list}>
+        <FigureBoundary fallback={list} key={slug}>
           <DrawnAnatomy anatomy={anatomy} slug={slug} />
-        </Suspense>
+        </FigureBoundary>
       ) : (
         list
       )}

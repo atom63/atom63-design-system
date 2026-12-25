@@ -13,9 +13,10 @@ import {
   FieldLabel,
   Input,
 } from '@atom63/ui-react'
-import type { ComponentProps } from 'react'
+import { type ComponentProps, useId } from 'react'
 
 export default function DialogDemo(props: ComponentProps<typeof Dialog>) {
+  const id = useId()
   return (
     <Dialog {...props}>
       <DialogTrigger render={<Button variant="outline">Rename project</Button>} />
@@ -26,8 +27,8 @@ export default function DialogDemo(props: ComponentProps<typeof Dialog>) {
         </DialogHeader>
         <DialogPanel>
           <Field>
-            <FieldLabel htmlFor="project-name">Name</FieldLabel>
-            <Input defaultValue="Spring campaign" id="project-name" />
+            <FieldLabel htmlFor={id}>Name</FieldLabel>
+            <Input defaultValue="Spring campaign" id={id} />
           </Field>
         </DialogPanel>
         <DialogFooter>

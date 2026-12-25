@@ -39,7 +39,7 @@ export const figures: ComponentFigures = {
     </OpenStage>
   ),
   base: NOTICE,
-  open: { height: 288, props: { duration: Infinity } },
+  open: { height: 320, props: { duration: Infinity } },
   // The region is a fixed list whose toasts are out of its flow, so it has no height.
   parts: { root: null },
   stateLayout: 'wide',

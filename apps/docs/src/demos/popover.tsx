@@ -11,15 +11,16 @@ import {
   Switch,
 } from '@atom63/ui-react'
 import { Bell } from 'lucide-react'
-import type { ComponentProps } from 'react'
+import { type ComponentProps, useId } from 'react'
 
 const ALERTS = [
-  { id: 'mentions', label: 'Mentions', on: true },
-  { id: 'comments', label: 'Comments', on: true },
-  { id: 'edits', label: 'Every edit', on: false },
+  { label: 'Mentions', on: true },
+  { label: 'Comments', on: true },
+  { label: 'Every edit', on: false },
 ]
 
 export default function PopoverDemo(props: ComponentProps<typeof Popover>) {
+  const id = useId()
   return (
     <div className="min-h-72 w-full max-w-md rounded-xl border border-border bg-background">
       <div className="flex items-center justify-between gap-group border-b border-border py-item ps-inset pe-item">
@@ -40,9 +41,9 @@ export default function PopoverDemo(props: ComponentProps<typeof Popover>) {
             </PopoverHeader>
             <div className="grid grid-cols-1 gap-item py-item">
               {ALERTS.map(alert => (
-                <div className="flex items-center justify-between gap-group" key={alert.id}>
-                  <Label htmlFor={alert.id}>{alert.label}</Label>
-                  <Switch defaultChecked={alert.on} id={alert.id} />
+                <div className="flex items-center justify-between gap-group" key={alert.label}>
+                  <Label htmlFor={`${id}-${alert.label}`}>{alert.label}</Label>
+                  <Switch defaultChecked={alert.on} id={`${id}-${alert.label}`} />
                 </div>
               ))}
             </div>

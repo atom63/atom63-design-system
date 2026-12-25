@@ -23,7 +23,7 @@ function OnPart({ children, selector }: { children: ReactNode; selector: string 
   return (
     <div
       className="w-full"
-      ref={node => node?.querySelector(selector)?.setAttribute('data-figure-target', '')}
+      ref={node => node?.querySelector(selector)?.setAttribute('data-figure-target', 'composed')}
     >
       {children}
     </div>

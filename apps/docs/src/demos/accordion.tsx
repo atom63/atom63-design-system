@@ -2,7 +2,8 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@a
 
 const QUESTIONS = [
   {
-    answer: 'Yes. Plans move up or down at any time, and the difference is settled on the next bill.',
+    answer:
+      'Yes. Plans move up or down at any time, and the difference is settled on the next bill.',
     question: 'Can I change my plan later?',
   },
   {

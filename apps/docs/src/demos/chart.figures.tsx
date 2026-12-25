@@ -4,18 +4,26 @@ import type { ComponentFigures } from '../components/figures/figure-types'
 
 function Energy({ picked, ...props }: Partial<ChartProps> & { picked?: boolean }) {
   const stage = useRef<HTMLDivElement>(null)
-  // A category is picked by the pointer or the arrow keys, so a pointer rests on one here.
+  // A category is picked by the pointer or the arrow keys, so a pointer rests on one here, and comes
+  // back after a press elsewhere on the page, which clears it.
   useEffect(() => {
     if (!picked) return
-    const frame = requestAnimationFrame(() => {
-      const plot = stage.current?.querySelector('[data-slot="chart-plot"]')
-      const box = plot?.getBoundingClientRect()
-      if (!plot || !box) return
-      plot.dispatchEvent(
-        new PointerEvent('pointermove', { bubbles: true, clientX: box.left + box.width * 0.3 })
-      )
-    })
-    return () => cancelAnimationFrame(frame)
+    let frame = 0
+    const pick = () => {
+      frame = requestAnimationFrame(() => {
+        const plot = stage.current?.querySelector('[data-slot="chart-plot"]')
+        const box = plot?.getBoundingClientRect()
+        if (!plot || !box) return
+        const clientX = box.left + box.width * 0.3
+        plot.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, clientX }))
+      })
+    }
+    pick()
+    document.addEventListener('pointerdown', pick)
+    return () => {
+      document.removeEventListener('pointerdown', pick)
+      cancelAnimationFrame(frame)
+    }
   }, [picked])
 
   return (

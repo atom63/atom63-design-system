@@ -39,7 +39,7 @@ function Closed({ query, ...props }: AutocompleteInputProps & { query?: string }
     <Autocomplete defaultValue={query} items={PLACES}>
       <AutocompleteInput
         aria-label="Place"
-        data-figure-target=""
+        data-figure-target="composed"
         placeholder="A city or a place"
         {...props}
       />

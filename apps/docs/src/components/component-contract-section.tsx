@@ -1,10 +1,7 @@
 import { mdxComponents } from '@atom63/mdx'
 import type { ReactNode } from 'react'
 
-import {
-  getComponentContractDoc,
-  patternOptionsLabel,
-} from '../lib/component-contract'
+import { getComponentContractDoc, patternOptionsLabel } from '../lib/component-contract'
 
 const A = mdxComponents.a
 const H2 = mdxComponents.h2

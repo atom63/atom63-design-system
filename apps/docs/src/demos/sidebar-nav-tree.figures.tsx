@@ -13,7 +13,15 @@ import type { ComponentFigures } from '../components/figures/figure-types'
 
 const noop = () => {}
 
-function Tree({ current, open = false }: { current?: boolean; open?: boolean }) {
+function Tree({
+  current,
+  open = false,
+  section = true,
+}: {
+  current?: boolean
+  open?: boolean
+  section?: boolean
+}) {
   return (
     <SidebarProvider className="min-h-0 max-w-56" keyboardShortcut={false}>
       <Sidebar className="w-full" collapsible="none" variant="plain">
@@ -22,26 +30,28 @@ function Tree({ current, open = false }: { current?: boolean; open?: boolean }) 
             <SidebarNavLinkItem href="#first-week" icon={<Sun aria-hidden />} isActive={current}>
               First week
             </SidebarNavLinkItem>
-            <SidebarNavCollapsibleItem
-              label="Travel"
-              link={
-                <a href="#travel">
-                  <Plane aria-hidden />
-                  <span>Travel</span>
-                </a>
-              }
-              onOpenChange={noop}
-              open={open}
-            >
-              <SidebarNavSubList>
-                <SidebarNavSubLinkItem>
-                  <a href="#booking">Booking</a>
-                </SidebarNavSubLinkItem>
-                <SidebarNavSubLinkItem>
-                  <a href="#expenses">Expenses</a>
-                </SidebarNavSubLinkItem>
-              </SidebarNavSubList>
-            </SidebarNavCollapsibleItem>
+            {section ? (
+              <SidebarNavCollapsibleItem
+                label="Travel"
+                link={
+                  <a href="#travel">
+                    <Plane aria-hidden />
+                    <span>Travel</span>
+                  </a>
+                }
+                onOpenChange={noop}
+                open={open}
+              >
+                <SidebarNavSubList>
+                  <SidebarNavSubLinkItem>
+                    <a href="#booking">Booking</a>
+                  </SidebarNavSubLinkItem>
+                  <SidebarNavSubLinkItem>
+                    <a href="#expenses">Expenses</a>
+                  </SidebarNavSubLinkItem>
+                </SidebarNavSubList>
+              </SidebarNavCollapsibleItem>
+            ) : null}
           </SidebarNavGroup>
         </SidebarContent>
       </Sidebar>
@@ -57,5 +67,6 @@ export const figures: ComponentFigures = {
     collapsed: <Tree />,
     current: <Tree current />,
     expanded: <Tree open />,
+    rest: <Tree section={false} />,
   },
 }

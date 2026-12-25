@@ -23,6 +23,8 @@ const PIN_GAP = 6
 const STEP = PIN_SIZE + PIN_GAP
 /** Two leaders that end closer than this read as one. */
 const ANCHOR_GAP = 10
+/** A narrower part has one place to point at, whichever side its pin is on. */
+const MIN_FLIP_WIDTH = 48
 
 type Draft = Omit<Pin, 'y'>
 
@@ -44,17 +46,18 @@ function spread(drafts: Draft[], height: number): Pin[] {
   return pins
 }
 
-export function layoutPins(parts: readonly PartBox[], stage: { height: number; width: number }) {
-  const center = stage.width / 2
-  const drafts: Draft[] = []
+type Side = Pin['side']
+
+/** Which side each part's pin stands on, with about as many pins on each. */
+function pinSides(ordered: readonly PartBox[], width: number): Map<string, Side> {
+  const center = width / 2
+  const sides = new Map<string, Side>()
   const count = { left: 0, right: 0 }
 
   // The parts that can only go one way first, then the wide ones fill the emptier side.
-  const lean = (part: PartBox) => part.left + part.width / 2 - center
-  const ordered = [...parts].sort((a, b) => Math.abs(lean(b)) - Math.abs(lean(a)))
   for (const part of ordered) {
-    const offset = lean(part)
-    const wide = part.width > stage.width * 0.4 || Math.abs(offset) < 8
+    const offset = part.left + part.width / 2 - center
+    const wide = part.width > width * 0.4 || Math.abs(offset) < 8
     const side = wide
       ? count.left <= count.right
         ? 'left'
@@ -63,6 +66,29 @@ export function layoutPins(parts: readonly PartBox[], stage: { height: number; w
         ? 'left'
         : 'right'
     count[side] += 1
+    sides.set(part.name, side)
+  }
+
+  // A menu hangs from one side of its stage: its widest rows can be read from the other edge as well.
+  for (const part of [...ordered].sort((a, b) => b.width - a.width)) {
+    const [from, to]: [Side, Side] =
+      count.left > count.right ? ['left', 'right'] : ['right', 'left']
+    if (count[from] - count[to] <= 2 || part.width < MIN_FLIP_WIDTH) break
+    if (sides.get(part.name) !== from) continue
+    sides.set(part.name, to)
+    count[from] -= 1
+    count[to] += 1
+  }
+  return sides
+}
+
+export function layoutPins(parts: readonly PartBox[], stage: { height: number; width: number }) {
+  const lean = (part: PartBox) => Math.abs(part.left + part.width / 2 - stage.width / 2)
+  const ordered = [...parts].sort((a, b) => lean(b) - lean(a))
+  const sides = pinSides(ordered, stage.width)
+  const drafts: Draft[] = []
+  for (const part of ordered) {
+    const side = sides.get(part.name) ?? 'left'
     const x = side === 'left' ? part.left : part.left + part.width
     let y = part.top + Math.min(part.height / 2, 16)
     const taken = drafts.filter(draft => Math.abs(draft.anchor.x - x) < ANCHOR_GAP)

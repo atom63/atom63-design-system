@@ -5,6 +5,8 @@ import {
   forcedSelector,
   pseudoStatesIn,
   stateTarget,
+  waitsForPseudoState,
+  widenedSelector,
 } from './figure-selectors'
 
 const binding: FigureBinding = {
@@ -29,6 +31,14 @@ describe('figure selectors', () => {
     )
     expect(pseudoStatesIn('.a:focus-within, .b:active')).toEqual(['focus-within', 'active'])
     expect(pseudoStatesIn('.a::before')).toEqual([])
+  })
+
+  it('widens a pseudo-class in place, so a negated one keeps its meaning', () => {
+    expect(widenedSelector('.x:not(:hover):active')).toBe(
+      '.x:not(:is(:hover, [data-figure-force~="hover"])):is(:active, [data-figure-force~="active"])'
+    )
+    expect(waitsForPseudoState('.x:not(:where(:hover))')).toBe(false)
+    expect(waitsForPseudoState('.x:not([data-disabled]):hover')).toBe(true)
   })
 
   it('finds a part under each root, by itself, or inside another part', () => {

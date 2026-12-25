@@ -28,6 +28,19 @@ export function forcedSelector(selector: string): string {
   return selector.replace(PSEUDO, `[${FORCE_ATTRIBUTE}~="$1"]`)
 }
 
+/**
+ * A selector that matches in the real state and in the forced one. It widens each pseudo-class where
+ * it stands, so `:not(:hover)` still stops matching under a real pointer; `:is()` keeps the weight.
+ */
+export function widenedSelector(selector: string): string {
+  return selector.replace(PSEUDO, `:is(:$1, [${FORCE_ATTRIBUTE}~="$1"])`)
+}
+
+/** Whether a selector needs a pseudo-class to match, rather than only its absence. */
+export function waitsForPseudoState(selector: string): boolean {
+  return pseudoStatesIn(selector.replace(/:not\((?:[^()]|\([^()]*\))*\)/g, '')).length > 0
+}
+
 export function pseudoStatesIn(selector: string): PseudoState[] {
   return [...new Set([...selector.matchAll(PSEUDO)].map(match => match[1] as PseudoState))]
 }

@@ -1,4 +1,11 @@
-import { FORCE_ATTRIBUTE, forcedSelector, type PseudoState, pseudoStatesIn } from './figure-selectors'
+import {
+  FORCE_ATTRIBUTE,
+  forcedSelector,
+  type PseudoState,
+  pseudoStatesIn,
+  waitsForPseudoState,
+  widenedSelector,
+} from './figure-selectors'
 
 /*
  * Draws a pointer or keyboard state without a pointer or a keyboard. Every rule that waits for
@@ -11,8 +18,8 @@ const done = new WeakSet<CSSStyleSheet>()
 
 function forceRule(rule: CSSStyleRule) {
   if (pseudoStatesIn(rule.selectorText).length === 0) return
-  // The browser drops an invalid selector list (a scrollbar part can't take an attribute).
-  rule.selectorText = `${rule.selectorText}, ${forcedSelector(rule.selectorText)}`
+  // The browser keeps the old selector when the new one is invalid (after a scrollbar part).
+  rule.selectorText = widenedSelector(rule.selectorText)
 }
 
 type RuleContainer = CSSStyleSheet | CSSGroupingRule
@@ -30,7 +37,7 @@ function forceRules(container: RuleContainer) {
       // A touchscreen skips the hover rules: give the figure its own copy outside the query.
       const copies = [...rule.cssRules].filter(inner => inner instanceof CSSStyleRule)
       for (const inner of copies.reverse()) {
-        if (pseudoStatesIn(inner.selectorText).length === 0) continue
+        if (!waitsForPseudoState(inner.selectorText)) continue
         container.insertRule(
           `${forcedSelector(inner.selectorText)} { ${inner.style.cssText} }`,
           index + 1

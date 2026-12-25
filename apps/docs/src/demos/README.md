@@ -7,7 +7,8 @@ Each component page shows two files from this folder, both named after the compo
   component whose page is written by hand (`src/pages/component-<name>.mdx`) brings its own examples and has none.
 - `<name>.figures.tsx`: what the Anatomy and States sections draw.
 
-`src/components/figures/figures.test.ts` fails for a component without them.
+`src/components/figures/figures.test.ts` fails for a component without them, and `visual/component-figures.visual.ts`
+for a part no pin finds, a state no element is in, and two states drawn by the same sample.
 
 ## The demo
 
@@ -28,7 +29,8 @@ The fields are described in `src/components/figures/figure-types.ts`.
 
 - `base` is one instance at rest, as small as it can be. Hover, pressed and focus are forced onto it through the web
   binding (`<name>.binding.json`), so they need no sample. Put `data-figure-target` on an element to choose which one
-  of several takes the state.
+  of several takes the state, and `data-figure-target="composed"` when it belongs to a component inside that has its
+  own binding (the Input of a Combobox).
 - `states` holds a sample for each state the component keeps (checked, open, disabled), set through its props, never
   by writing the attribute by hand. Use `null` only for a state a still can't show: an entry, an exit, reduced motion.
 - `anatomy` defaults to the demo. Give one that shows as many parts as one instance can. `anatomyZoom` enlarges a

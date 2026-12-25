@@ -4,7 +4,7 @@ import type { ComponentFigures } from '../components/figures/figure-types'
 import SheetDemo from './sheet'
 
 /** Marks the sheet's own close button as the control that has the focus. */
-const FOCUS_CLOSE: object = { 'data-figure-target': '' }
+const FOCUS_CLOSE: object = { 'data-figure-target': 'composed' }
 
 function Panel({ focused }: { focused?: boolean }) {
   return (

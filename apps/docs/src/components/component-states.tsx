@@ -1,7 +1,8 @@
 import { mdxComponents } from '@atom63/mdx'
-import { type ReactNode, Suspense } from 'react'
+import type { ReactNode } from 'react'
 import type { ComponentSpecDoc } from '../lib/component-spec'
 import { figureLabel, stateTarget } from '../lib/figure-selectors'
+import { FigureBoundary } from './figures/figure-boundary'
 import { hasFigures, type LoadedFigures } from './figures/figure-data'
 import { StateStage } from './figures/states-figure'
 import { useFigures } from './figures/use-figures'
@@ -69,9 +70,9 @@ export function ComponentStates({ slug, states }: { slug: string; states: readon
       ) : null}
       <div className="not-prose @container my-6 grid grid-cols-1 gap-section">
         {hasFigures(slug) ? (
-          <Suspense fallback={<StateCaptions states={ordered} />}>
+          <FigureBoundary fallback={<StateCaptions states={ordered} />} key={slug}>
             <DrawnStates slug={slug} states={ordered} />
-          </Suspense>
+          </FigureBoundary>
         ) : (
           <StateCaptions states={ordered} />
         )}

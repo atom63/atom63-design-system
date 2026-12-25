@@ -17,11 +17,12 @@ import {
   SheetTitle,
   SheetTrigger,
 } from '@atom63/ui-react'
-import type { ComponentProps } from 'react'
+import { type ComponentProps, useId } from 'react'
 
 const STATUSES = ['Paid', 'Sent', 'Overdue']
 
 export default function SheetDemo(props: ComponentProps<typeof Sheet>) {
+  const id = useId()
   return (
     <Sheet {...props}>
       <SheetTrigger render={<Button variant="outline">Filter invoices</Button>} />
@@ -32,15 +33,15 @@ export default function SheetDemo(props: ComponentProps<typeof Sheet>) {
         </SheetHeader>
         <SheetPanel className="grid grid-cols-1 content-start gap-section">
           <Field>
-            <FieldLabel htmlFor="invoice-client">Client</FieldLabel>
-            <Input id="invoice-client" placeholder="Any client" />
+            <FieldLabel htmlFor={`${id}-client`}>Client</FieldLabel>
+            <Input id={`${id}-client`} placeholder="Any client" />
           </Field>
           <FieldSet>
             <FieldLegend variant="label">Status</FieldLegend>
             {STATUSES.map(status => (
               <div className="flex items-center gap-item" key={status}>
-                <Checkbox defaultChecked={status === 'Overdue'} id={`invoice-${status}`} />
-                <Label htmlFor={`invoice-${status}`}>{status}</Label>
+                <Checkbox defaultChecked={status === 'Overdue'} id={`${id}-${status}`} />
+                <Label htmlFor={`${id}-${status}`}>{status}</Label>
               </div>
             ))}
           </FieldSet>
