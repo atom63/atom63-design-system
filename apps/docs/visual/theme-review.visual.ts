@@ -41,6 +41,52 @@ const FIND_CUT_TEXT = `(() => {
   return [...cut]
 })()`
 
+/*
+ * An icon no stylesheet sizes keeps the width its library gives it (24px), which is larger than
+ * the text beside it. Its width follows the attribute; one a component sizes stays as it is.
+ */
+const FIND_UNSIZED_ICONS = `(() => {
+  const unsized = new Set()
+  for (const icon of document.querySelectorAll('[data-covers] svg.lucide')) {
+    if (!icon.checkVisibility()) continue
+    const attribute = icon.getAttribute('width')
+    const before = Number.parseFloat(getComputedStyle(icon).width)
+    icon.setAttribute('width', String(Number(attribute) + 40))
+    const after = Number.parseFloat(getComputedStyle(icon).width)
+    icon.setAttribute('width', attribute)
+    if (after > before) {
+      const row = icon.closest('[data-covers]')
+      unsized.add(row.dataset.covers + ': ' + icon.getAttribute('class'))
+    }
+  }
+  return [...unsized]
+})()`
+
+/*
+ * A part stacked above the sticky layer (20) with nothing between it and the page that keeps its
+ * order in: it is drawn over an app's sticky bar. Isolate the component's root. The cursor label
+ * of a card follows the pointer over its neighbours, so it leaves its card on purpose.
+ */
+const FIND_LEAKING_LAYERS = `(() => {
+  const keepsOrder = element => {
+    const style = getComputedStyle(element)
+    return style.isolation === 'isolate' || style.position === 'fixed' || style.position === 'sticky' ||
+      (style.zIndex !== 'auto' && style.position !== 'static') || style.opacity !== '1' ||
+      ['transform', 'translate', 'scale', 'rotate', 'filter', 'backdropFilter'].some(name => style[name] !== 'none')
+  }
+  const leaking = new Set()
+  for (const row of document.querySelectorAll('[data-covers]')) {
+    for (const part of row.querySelectorAll('*:not([data-slot="card-cursor-label"])')) {
+      const style = getComputedStyle(part)
+      if (!(Number(style.zIndex) > 20) || style.position === 'static') continue
+      let box = part.parentElement
+      while (box !== row && !keepsOrder(box)) box = box.parentElement
+      if (box === row) leaking.add(row.dataset.covers + ': ' + part.getAttribute('class'))
+    }
+  }
+  return [...leaking]
+})()`
+
 /** Each section of the set, against its baseline. */
 async function compareSections(page: Page, variant: string) {
   // Each frame's dialog focuses itself; which one ends up with the ring is a race.
@@ -74,6 +120,10 @@ for (const { title } of SETS) {
       test.setTimeout(120_000)
       await openSet(page, title, mode)
       await expectNoCutText(page)
+      expect.soft(await page.evaluate(FIND_UNSIZED_ICONS), 'icons no stylesheet sizes').toEqual([])
+      expect
+        .soft(await page.evaluate(FIND_LEAKING_LAYERS), 'parts stacked over a sticky bar')
+        .toEqual([])
       await compareSections(page, mode.toLowerCase())
     })
   }
