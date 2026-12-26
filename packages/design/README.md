@@ -156,9 +156,9 @@ block it (`blockedBy`: nothing happens), the state it goes `to`, what it `emits`
 (`lib/transitions.mjs` says what a case means), one per state an input applies in and one per state
 that blocks it. Each renderer runs that file, so none re-reads the specs to work out what to check.
 The web runs it twice, from one set of fixtures in `packages/ui-react/src/conformance/`: in jsdom
-(`transitions.test.tsx`) and in Chromium (`transitions.browser.test.tsx`, `pnpm --filter
-@atom63/ui-react test:browser`). Components whose transitions need layout, such as Carousel, which
-scrolls by measuring its slides, run only in Chromium. Another renderer proves the same cases with a
+(`transitions.test.tsx`) and in a browser (`transitions.browser.test.tsx`): Chromium with `pnpm --filter
+@atom63/ui-react test:browser`, Firefox and WebKit with `test:cross-browser`, which runs nightly. Components
+whose transitions need layout, such as Carousel, which scrolls by measuring its slides, run only in a browser. Another renderer proves the same cases with a
 runner of its own.
 
 ## Conformance matrix

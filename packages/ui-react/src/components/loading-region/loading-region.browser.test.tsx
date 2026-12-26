@@ -1,14 +1,20 @@
-// When the placeholder shows, measured in Chromium: jsdom runs no CSS animation.
+// When the placeholder shows, measured in a browser: jsdom runs no CSS animation.
 import '@atom63/styles'
 import '../../styles/index.css'
 
 import { act, render, screen } from '@testing-library/react'
 import { hydrateRoot } from 'react-dom/client'
 import { renderToString } from 'react-dom/server'
-import { cdp } from 'vitest/browser'
+import { commands } from 'vitest/browser'
 
 import { Spinner } from '../spinner'
 import { LoadingRegion } from './loading-region'
+
+declare module 'vitest/browser' {
+  interface BrowserCommands {
+    emulateReducedMotion(value: 'reduce' | null): Promise<void>
+  }
+}
 
 const token = (name: string) =>
   Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name))
@@ -112,11 +118,12 @@ describe('LoadingRegion', () => {
 
   it('shows the content when the region is hidden during the hold', async () => {
     const { rerender } = render(ui(true))
-    const clock = at(DELAY + 1)
+    // Read before the region is hidden: a cancelled animation gets a new promise, still pending.
+    const ended = at(DELAY + 1).finished.catch(() => undefined)
     rerender(ui(false))
     await act(async () => {
       region().style.display = 'none'
-      await clock.finished.catch(() => undefined)
+      await ended
     })
     expect(showsContent()).toBe(true)
   })
@@ -147,11 +154,7 @@ describe('LoadingRegion', () => {
   })
 
   it('keeps both times under reduced motion', async () => {
-    const emulate = (value: string) =>
-      cdp().send('Emulation.setEmulatedMedia', {
-        features: [{ name: 'prefers-reduced-motion', value }],
-      })
-    await emulate('reduce')
+    await commands.emulateReducedMotion('reduce')
     try {
       const { rerender } = render(ui(true))
       const timing = region().getAnimations()[0]?.effect?.getComputedTiming()
@@ -163,7 +166,7 @@ describe('LoadingRegion', () => {
       rerender(ui(false))
       expect(showsContent()).toBe(false)
     } finally {
-      await emulate('')
+      await commands.emulateReducedMotion(null)
     }
   })
 })

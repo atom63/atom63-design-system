@@ -2,11 +2,19 @@ import { playwright } from '@vitest/browser-playwright'
 import react from '@vitejs/plugin-react'
 import { defaultClientConditions } from 'vite'
 import { defineConfig } from 'vitest/config'
+import type { BrowserCommand } from 'vitest/node'
 
 import { sharedTestOptions } from '../../config/vite/vitest-defaults'
 
+/** Turns the reader's reduced-motion setting on, or back to the browser's own with `null`. */
+const emulateReducedMotion: BrowserCommand<[value: 'reduce' | null]> = async (context, value) => {
+  if (context.provider.name !== 'playwright') return
+  await context.page.emulateMedia({ reducedMotion: value })
+}
+
 // The tests that need a real browser: layout, scrolling and real focus. Only *.browser.test.tsx
-// files are collected; `vitest.config.ts` runs the rest in jsdom.
+// files are collected; `vitest.config.ts` runs the rest in jsdom. `test:browser` runs them in
+// Chromium, `test:cross-browser` in Firefox and WebKit.
 export default defineConfig({
   plugins: [react()],
   resolve: {
@@ -18,13 +26,21 @@ export default defineConfig({
     include: ['src/**/*.browser.test.tsx'],
     browser: {
       enabled: true,
-      provider: playwright(
-        process.env.PW_CHROMIUM
-          ? { launchOptions: { executablePath: process.env.PW_CHROMIUM } }
-          : undefined
-      ),
+      provider: playwright(),
       headless: true,
-      instances: [{ browser: 'chromium' }],
+      commands: { emulateReducedMotion },
+      instances: [
+        {
+          browser: 'chromium',
+          provider: playwright(
+            process.env.PW_CHROMIUM
+              ? { launchOptions: { executablePath: process.env.PW_CHROMIUM } }
+              : undefined
+          ),
+        },
+        { browser: 'firefox' },
+        { browser: 'webkit' },
+      ],
     },
   },
 })

@@ -1,4 +1,4 @@
-// Corners drawn by one element to follow another's, measured in Chromium: jsdom resolves no calc() or var().
+// Corners drawn by one element to follow another's, measured in a browser: jsdom resolves no calc() or var().
 import '@atom63/styles'
 import '@atom63/styles/themes/aqua'
 import '@atom63/styles/themes/retro'

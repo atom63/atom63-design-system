@@ -1,4 +1,4 @@
-// What a theme's shades must keep apart, and what a label's clip box must not cut, measured in Chromium: jsdom paints nothing.
+// What a theme's shades must keep apart, and what a label's clip box must not cut, measured in a browser: jsdom paints nothing.
 import '@atom63/styles'
 import '@atom63/styles/themes/aqua'
 import '@atom63/styles/themes/retro'
