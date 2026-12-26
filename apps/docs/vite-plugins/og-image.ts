@@ -4,7 +4,12 @@ import path from 'node:path'
 import { Resvg } from '@resvg/resvg-js'
 import satori from 'satori'
 
-import { LOCKUP, SYMBOL_SVG, WORDMARK_SVG } from '../../../packages/brand/src/logo/primitives'
+import {
+  LOCKUP,
+  SYMBOL_SVG,
+  WORDMARK_SVG,
+  type SvgData,
+} from '../../../packages/brand/src/logo/primitives'
 
 export const OG_WIDTH = 1200
 export const OG_HEIGHT = 630
@@ -43,8 +48,8 @@ function h(
   return { type, props: { ...props, style, children } }
 }
 
-function svgDataUri({ path: d, viewBox }: { path: string; viewBox: string }, color: string) {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}"><path fill="${color}" fill-rule="evenodd" d="${d}"/></svg>`
+function svgDataUri({ path: d, viewBox, fillRule }: SvgData, color: string) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}"><path fill="${color}" fill-rule="${fillRule}" d="${d}"/></svg>`
   return `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`
 }
 
@@ -54,7 +59,8 @@ const LOGO_HEIGHT = 45
 /** `AppLogo`'s horizontal logo, which satori cannot render from the component. */
 function logo(): Node {
   const wordmarkHeight = LOGO_HEIGHT * LOCKUP.horizontal.wordmarkHeight
-  const wordmarkWidth = wordmarkHeight * 7
+  const [, , boxWidth = 1, boxHeight = 1] = WORDMARK_SVG.viewBox.split(' ').map(Number)
+  const wordmarkWidth = (wordmarkHeight * boxWidth) / boxHeight
   return h(
     'div',
     { display: 'flex', alignItems: 'center', gap: LOGO_HEIGHT * LOCKUP.horizontal.gap },

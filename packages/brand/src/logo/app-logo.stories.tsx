@@ -16,7 +16,8 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-/** Every variant in the surrounding text color, then with the colored symbol. */
+/** Every variant in the surrounding text color, then with the colored symbol, then the symbol at
+    sizes on both sides of the switch to the small drawing. */
 export const Variants: Story = {
   render: args => (
     <div style={{ color: 'var(--a63-text-primary)', display: 'grid', gap: '2rem' }}>
@@ -32,6 +33,11 @@ export const Variants: Story = {
           <Atom63Logo height={args.height} />
         </div>
       ))}
+      <div style={{ alignItems: 'center', display: 'flex', gap: '1.5rem' }}>
+        {[16, 24, 31, 32, 48, 96].map(height => (
+          <AppLogo height={height} key={height} variant="symbol" />
+        ))}
+      </div>
     </div>
   ),
 }
