@@ -1,5 +1,5 @@
 // The transition cases of packages/design, run in jsdom (run.tsx). Components whose transitions
-// need layout (Carousel scrolls by measuring its slides) run only in Chromium,
+// need layout (Carousel scrolls by measuring its slides) run only in a browser,
 // transitions.browser.test.tsx.
 import transitions from '../../../design/generated/transitions.json'
 import { type TransitionCase, runTransitions } from './run'

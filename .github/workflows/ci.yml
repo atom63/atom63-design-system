@@ -329,8 +329,9 @@ jobs:
       - name: Render stories and run the craft, accessibility and invariant tests
         run: pnpm --filter @atom63/storybook test:stories --shard=${{ matrix.shard }}/4
 
-  # Every story renders in Firefox and WebKit, nightly and before a release. Render
-  # only: axe and visual regression run in Chromium in the stories and visual jobs.
+  # Every story renders in Firefox and WebKit, and ui-react's browser tests run there,
+  # nightly and before a release. The stories only render: axe and visual regression run
+  # in Chromium in the stories and visual jobs.
   cross-browser:
     needs: plan
     if: contains(fromJSON(needs.plan.outputs.jobs), 'cross-browser')
@@ -355,6 +356,12 @@ jobs:
 
       - name: Render stories in Firefox and WebKit
         run: pnpm --filter @atom63/storybook test:cross-browser --shard=${{ matrix.shard }}/3
+
+      # Layout, focus and every transition, which rendering a story does not reach. `units` runs
+      # the same tests in Chromium.
+      - name: Test React UI in Firefox and WebKit
+        if: ${{ !cancelled() && matrix.shard == 1 }}
+        run: pnpm --filter @atom63/ui-react test:cross-browser
 
   # Compares every story against its committed Linux baseline. Baselines are
   # generated and compared only inside this pinned container, because font

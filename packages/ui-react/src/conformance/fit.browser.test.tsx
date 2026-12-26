@@ -1,4 +1,4 @@
-// Parts that keep to the room they are given, measured in Chromium: jsdom lays nothing out.
+// Parts that keep to the room they are given, measured in a browser: jsdom lays nothing out.
 import '@atom63/styles'
 import '@atom63/styles/themes/aqua'
 import '@atom63/styles/themes/retro'
@@ -103,7 +103,23 @@ describe.each(themes)('in %s', theme => {
     const plate = part(container, '.a63-ArtPlate').getBoundingClientRect()
     const text = part(container, 'p').getBoundingClientRect()
     expect(text.bottom).toBeLessThanOrEqual(plate.bottom)
+    expect(text.right).toBeLessThanOrEqual(plate.right)
     expect(text.width).toBeGreaterThan(plate.width / 2)
+  })
+
+  it('a card-sized ArtPlate with little text keeps its shape', () => {
+    const { container } = render(
+      <UIProvider theme={theme}>
+        <div style={{ width: 320 }}>
+          <ArtPlate alt="" size="card" src="">
+            <p>Short</p>
+          </ArtPlate>
+        </div>
+      </UIProvider>
+    )
+    const plate = part(container, '.a63-ArtPlate').getBoundingClientRect()
+    const shape = window.innerWidth < 768 ? 5 / 4 : 9 / 16
+    expect(plate.height).toBeCloseTo(plate.width * shape, 0)
   })
 
   it('an AlertDialog title and its media never overlap', () => {

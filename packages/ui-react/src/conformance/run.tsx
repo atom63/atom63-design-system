@@ -1,7 +1,7 @@
 // Runs the transition cases of packages/design (generated/transitions.json, which each test file
 // imports; lib/transitions.mjs says what a case means) against the React renderer: each case renders a fixture (fixtures.tsx)
 // in its state, gives it the input, and checks the state, the event and the focus it ends with.
-// transitions.test.tsx runs them in jsdom, transitions.browser.test.tsx in Chromium.
+// transitions.test.tsx runs them in jsdom, transitions.browser.test.tsx in a browser.
 import { act } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
@@ -68,7 +68,9 @@ export function runTransitions(
             const rendered = await fixture(c.state, user)
             const before = rendered.focused?.()
             await fire(user, rendered, c.on)
-            expect(rendered.state()).toBe(expected.state)
+            // A popup that animates out leaves the page when the animation ends, which takes
+            // Firefox longer than a frame.
+            await vi.waitFor(() => expect(rendered.state()).toBe(expected.state))
             if (expected.emits)
               expect(rendered.channels?.[expected.emits] ?? rendered.emitted).toHaveBeenCalledTimes(
                 1

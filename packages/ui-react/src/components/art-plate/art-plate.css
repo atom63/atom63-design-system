@@ -29,14 +29,30 @@
   min-block-size: 75svh;
 }
 
-/* A card takes its height from its shape, and grows for content that needs more. */
+/* A card takes its height from its shape, and grows for content that needs more. The shape is a
+   box in the content's own grid cell, so the row is as tall as the taller of the two. An
+   aspect-ratio on the plate itself would not grow in Safari, which gives a clipped box no
+   automatic minimum height. */
 .a63-ArtPlate[data-size='card'] {
+  grid-template-columns: minmax(0, 1fr);
   min-block-size: auto;
+}
+
+.a63-ArtPlate[data-size='card']::after {
+  content: '';
+  grid-area: 1 / 1;
+  align-self: start;
+  inline-size: 100%;
   aspect-ratio: 4 / 5;
+  pointer-events: none;
+}
+
+.a63-ArtPlate[data-size='card'] .a63-ArtPlate-content {
+  grid-area: 1 / 1;
 }
 
 @media (min-width: 768px) {
-  .a63-ArtPlate[data-size='card'] {
+  .a63-ArtPlate[data-size='card']::after {
     aspect-ratio: 16 / 9;
   }
 }
