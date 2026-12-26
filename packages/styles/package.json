@@ -138,9 +138,9 @@
     "check:dtcg": "node scripts/build-css-from-dtcg.mjs --check"
   },
   "dependencies": {
-    "postcss": "^8.5.34",
+    "postcss": "^8.5.35",
     "postcss-selector-parser": "^7.1.0",
-    "tw-animate-css": "1.4.0"
+    "tw-animate-css": "1.5.0"
   },
   "peerDependencies": {
     "vite": "^8.0.0"
@@ -154,7 +154,7 @@
     "@atom63/eslint-config": "workspace:*",
     "@vitest/browser": "5.1.2",
     "@vitest/browser-playwright": "5.1.2",
-    "eslint": "10.16.0",
+    "eslint": "10.17.0",
     "fast-check": "4.11.0",
     "playwright": "1.65.2",
     "vite": "catalog:",
