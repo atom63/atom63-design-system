@@ -15,6 +15,7 @@ import path from 'node:path'
 import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 
+import { loadContractSources } from '../../../scripts/design-system/lib/component-contracts.mjs'
 import { declaredTokens, nearestPublicToken, roleTokens, tokenTiers } from '../src/core/craft.mjs'
 import { publicHints } from '../src/data/public-hints.mjs'
 
@@ -68,7 +69,9 @@ const hints = publicHints(
 const pascal = slug => slug.replace(/(^|-)([a-z])/g, (_, __, letter) => letter.toUpperCase())
 /* A contract list and the prop that takes its values, where the contract does not say. */
 const conventionalProps = { sizes: 'size', variants: 'variant' }
-const contractsDir = path.join(repo, 'packages/ui-foundation/contracts/components')
+const contracts = [...loadContractSources(repo).values()]
+  .filter(source => source.folder === 'components')
+  .map(source => source.doc)
 /* `export { DialogPopup as DialogContent }` and `export const SelectContent = SelectPopup`
    in ui-react: each name with its aliases. */
 const uiReact = path.join(repo, 'packages/ui-react/src/components')
@@ -107,10 +110,7 @@ const exportedFunctions = file => {
   }))
 }
 const deprecatedValues = {}
-for (const name of readdirSync(contractsDir)
-  .filter(f => f.endsWith('.json'))
-  .sort()) {
-  const contract = JSON.parse(readFileSync(path.join(contractsDir, name), 'utf8'))
+for (const contract of contracts) {
   const webProps = contract.intent?.platforms?.web?.props ?? {}
   const source = path.join(uiReact, contract.component, `${contract.component}.tsx`)
   for (const [listName, list] of Object.entries(contract.lists)) {
@@ -126,7 +126,7 @@ for (const name of readdirSync(contractsDir)
     )
     if (parts.length === 0) {
       throw new Error(
-        `${name} lists deprecated ${listName} aliases, but no part in ${path.relative(repo, source)} resolves them.`
+        `${contract.component} lists deprecated ${listName} aliases, but no part in ${path.relative(repo, source)} resolves them.`
       )
     }
     for (const part of parts.flatMap(({ name: partName }) => [
@@ -143,10 +143,7 @@ const sortedDeprecatedValues = Object.fromEntries(
 )
 
 const requiredParts = []
-for (const name of readdirSync(contractsDir)
-  .filter(f => f.endsWith('.json'))
-  .sort()) {
-  const contract = JSON.parse(readFileSync(path.join(contractsDir, name), 'utf8'))
+for (const contract of contracts) {
   for (const required of contract.composition?.requiredParts ?? []) {
     requiredParts.push({
       part: withAliases(required.part),

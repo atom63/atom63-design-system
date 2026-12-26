@@ -17,7 +17,7 @@
       "type": "string"
     },
     "component": {
-      "description": "The component name, the same as the file name: contracts/components/<name>.json.",
+      "description": "The component name, the same as its folder: components/<name>/component.json, whose `contract` block this schema describes.",
       "$ref": "#/$defs/name"
     },
     "maturity": {

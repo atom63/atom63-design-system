@@ -17,9 +17,9 @@ interface Contract {
   }
 }
 
-const contracts = import.meta.glob<Contract>('../../../ui-foundation/contracts/components/*.json', {
+const contracts = import.meta.glob<Contract>('../../../design/components/*/component.json', {
   eager: true,
-  import: 'default',
+  import: 'contract',
 })
 const minimum = { pointer: 24, touch: 44 }
 const densities = ['comfortable', 'compact']

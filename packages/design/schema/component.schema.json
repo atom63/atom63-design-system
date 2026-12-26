@@ -21,7 +21,7 @@
       "type": "string"
     },
     "component": {
-      "description": "The contract name in packages/ui-foundation/contracts/components.",
+      "description": "The component name, the same as its folder.",
       "type": "string",
       "pattern": "^[a-z][a-z0-9-]*$"
     },
@@ -226,7 +226,7 @@
       "minLength": 1
     },
     "contract": {
-      "description": "The component's foundation contract: its maturity, the lists its axes, slots and states draw from, the platform-agnostic axes with each platform's props, and the hand-written part of its cross-renderer block (foundationAxis, reactRenderer, stateTones, platformAdaptations; the rest is projected from this spec). `pnpm generate:design` writes it to packages/ui-foundation/contracts/components/<name>.json, where packages/design/contracts/schema/component-intent.schema.json validates it and `$ref`s resolve.",
+      "description": "The component's foundation contract: its maturity, the lists its axes, slots and states draw from, the platform-agnostic axes with each platform's props, and the hand-written part of its cross-renderer block (foundationAxis, reactRenderer, stateTones, platformAdaptations; the rest is projected from this spec). packages/design/contracts/schema/component-intent.schema.json validates it, and a `$ref` to another file names that component's contract (`./button.json#/lists/sizes`) or a shared list (`../shared/selection.json#/lists/tokenSlots`).",
       "type": "object",
       "required": ["lists"],
       "properties": {

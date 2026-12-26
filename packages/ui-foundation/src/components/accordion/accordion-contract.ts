@@ -1,6 +1,6 @@
 // Generated from the `contract` block of packages/design/components/accordion/component.json
-// (through packages/ui-foundation/contracts/components/accordion.json and scripts/generate-component-contracts.mjs).
-// Do not edit; change the source and run `pnpm generate:design`, then `pnpm --filter @atom63/ui-foundation generate:contracts`.
+// by scripts/generate-component-contracts.mjs. Do not edit; change the source and run
+// `pnpm --filter @atom63/ui-foundation generate:contracts`.
 
 import type { A11yPatternBinding } from '../../a11y/types'
 import type { VisualArchetypeId } from '../../visual-archetypes'

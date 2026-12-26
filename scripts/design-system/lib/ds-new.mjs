@@ -179,7 +179,7 @@ export function parseWhenNot(text, knownSpecs) {
 
 /**
  * The component's spec in packages/design: the one source of its contract (the `contract` block,
- * which `pnpm generate:design` writes to ui-foundation/contracts for the TypeScript generator) and a
+ * which ui-foundation's TypeScript is generated from) and a
  * first, minimal design point of view that passes `pnpm check:completeness` as scaffolded.
  */
 export function specSource(

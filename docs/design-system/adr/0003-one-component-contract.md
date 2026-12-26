@@ -15,7 +15,8 @@ web's 10 variants and 11 sizes.
 
 ## Decision
 
-Each component has one contract source, `packages/ui-foundation/contracts/components/<name>.json`,
+Each component has one contract source (first `packages/ui-foundation/contracts/components/<name>.json`,
+since ADR 0010 the `contract` block of `packages/design/components/<name>/component.json`),
 validated by a JSON Schema. It holds intent, axes, defaults, slots, states, token slots, maturity
 and, where an iOS counterpart exists, a `crossRenderer` block. From it the build generates the
 TypeScript contract types used by React props, the docs contract section, the agent index and the

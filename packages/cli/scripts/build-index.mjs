@@ -104,7 +104,7 @@ try {
   ].filter(slug => !contracts.getComponentContractDoc(slug))
   if (withoutContract.length > 0) {
     throw new Error(
-      `No contract for ${withoutContract.join(', ')}. Add packages/ui-foundation/contracts/components/<name>.json and run \`pnpm --filter @atom63/ui-foundation generate:contracts\`.`
+      `No contract for ${withoutContract.join(', ')}. Add a \`contract\` block to packages/design/components/<name>/component.json and run \`pnpm --filter @atom63/ui-foundation generate:contracts\`.`
     )
   }
 

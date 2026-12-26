@@ -5,7 +5,7 @@
  * fails the build. "Docs: n/a" on a line of its own in the PR body skips it.
  */
 const DOCS_SOURCE =
-  /^(packages\/ui-foundation\/contracts\/components\/[^/]+\.json$|packages\/design\/tokens\/.+\.json$|packages\/(ui-react|mdx|inform|widgets|agent)\/src\/.+\.(ts|tsx|css)$)/
+  /^(packages\/design\/components\/[^/]+\/component\.json$|packages\/design\/tokens\/.+\.json$|packages\/(ui-react|mdx|inform|widgets|agent)\/src\/.+\.(ts|tsx|css)$)/
 
 const NOT_DOCS_SOURCE = /(\.test\.|\.stories\.|\.d\.ts$|\/__snapshots__\/|-contract\.ts$)/
 

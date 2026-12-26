@@ -10,4 +10,4 @@ This page lists, for each component, what assistive technology must get. The tab
 
 ## Adding a behavior contract
 
-Add a `crossRenderer` block to the component's contract in `packages/ui-foundation/contracts/components/<name>.json` and its name to `contracts/cross-renderer.json`. Then regenerate the contracts with `pnpm --filter @atom63/ui-foundation generate:contracts`; the component appears here with its outcomes.
+Add a `crossRenderer` block to the `contract` block of `packages/design/components/<name>/component.json` and its name to `packages/design/contracts/cross-renderer.json`. Then regenerate the contracts with `pnpm --filter @atom63/ui-foundation generate:contracts`; the component appears here with its outcomes.

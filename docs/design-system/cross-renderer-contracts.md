@@ -10,8 +10,7 @@ renderers to use the same implementation primitive. Each component keeps its
 cross-renderer contract under `crossRenderer` in the `contract` block of its spec,
 `packages/design/components/<name>/component.json` (the intent, required states, outcomes and
 motion are projected from the spec itself), and `packages/design/contracts/cross-renderer.json`
-lists those components in catalog order. `pnpm generate:design` writes both into
-`packages/ui-foundation/contracts/`.
+lists those components in catalog order.
 
 The registry currently covers the shared mobile-ready subset: actions, fields,
 search, selection, menus, disclosure, date input, modal tasks, navigation, content

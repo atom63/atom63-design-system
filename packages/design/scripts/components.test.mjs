@@ -204,12 +204,11 @@ test('required variants stand in for required states in the contract block', () 
 test('a deferred motion keeps the motion its contract already describes', () => {
   const spec = specOf('toaster')
   spec.motion = 'deferred'
-  const current = JSON.parse(
-    readFileSync(
-      path.join(root, 'packages/ui-foundation/contracts/components/toaster.json'),
-      'utf8'
-    )
-  ).crossRenderer
+  const current = {
+    ...spec.contract.crossRenderer,
+    motion: crossRendererProjection('toaster').motion,
+  }
+  assert.ok(current.motion)
   assert.deepEqual(crossRendererProjection('toaster', current, spec).motion, current.motion)
 })
 

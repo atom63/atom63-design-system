@@ -187,7 +187,7 @@ pnpm ds:new stat-meter --archetype marker --category feedback-and-utilities \
 `--when-not` takes `<situation>=<what to use instead>`, a component's slug or words, and `--when-not` and
 `--guidance` can repeat.
 
-It creates the contract in `@atom63/ui-foundation` (as JSON, with `"maturity": "preview"`, so
+It creates the spec in `packages/design`, contract included (with `"maturity": "preview"`, so
 the docs catalog marks the component Preview until you change it to `stable`), then the
 component, recipe, stories, test and a changeset in `@atom63/ui-react`. It adds the component to every registry the checks read: the
 package exports, `recipes.css`, the visual archetype and the docs catalog. It then regenerates
@@ -228,7 +228,7 @@ keyboard map (each key, the state and focus before it, and the state and focus a
    (tab activation, menu wrapping), add it to `options` and tag the rows that depend on it with
    `when`. Register the pattern in `src/a11y/index.ts`.
 2. **Bind the component** with `accessibility: { pattern, options }` in `contract.contract` of its
-   spec, `packages/design/components/<name>/component.json`, then run `pnpm generate:design` and
+   spec, `packages/design/components/<name>/component.json`, then run
    `pnpm --filter @atom63/ui-foundation generate:contracts`. The docs Contract section shows the
    binding.
 3. **Name the stories** that exercise it in `bindings` in `apps/storybook/a11y/patterns.test.ts`,

@@ -25,6 +25,7 @@ import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 
 import { extractSlotNames, isAnalysedFile, summariseApp } from './lib/adoption.mjs'
+import { loadContractSources } from './lib/component-contracts.mjs'
 import { publishedPackageDirs } from './published-packages.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
@@ -91,10 +92,8 @@ function systemSlotNames() {
         names.add(name)
     }
   }
-  const contracts = path.join(root, 'packages/ui-foundation/contracts/components')
-  for (const file of readdirSync(contracts)) {
-    const contract = JSON.parse(readFileSync(path.join(contracts, file), 'utf8'))
-    const slots = contract.lists?.slots ?? []
+  for (const { doc } of loadContractSources(root).values()) {
+    const slots = doc.lists?.slots ?? []
     for (const name of Array.isArray(slots) ? slots : (slots.values ?? [])) names.add(name)
   }
   return [...names].sort()

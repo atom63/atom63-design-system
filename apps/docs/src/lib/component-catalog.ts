@@ -259,7 +259,7 @@ function component(slug: string, category: string): ComponentCatalogItem {
   const status = getComponentMaturity(slug)
   if (!status) {
     throw new Error(
-      `${slug} has no contract maturity: add packages/ui-foundation/contracts/components/${slug}.json`
+      `${slug} has no contract maturity: add it to the contract in packages/design/components/${slug}/component.json`
     )
   }
 

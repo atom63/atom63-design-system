@@ -18,13 +18,7 @@ import * as prettier from 'prettier'
 import { parse, print } from '../lib/expression.mjs'
 import { derivationTable, renderDerivationTable } from './derivation-values.mjs'
 import { renderThemeTable, themeTables, themeValuesDir } from './theme-values.mjs'
-import {
-  contractFile,
-  crossRendererProjection,
-  readJson as readRootJson,
-  specComponents,
-  specFile,
-} from './components.mjs'
+import { readJson as readRootJson, specComponents, specFile } from './components.mjs'
 import { cellComponents, cellsOutput, cellTable, renderCellTable } from './recipe-values.mjs'
 import { conformanceOutput, renderConformance, renderersProblems } from './conformance.mjs'
 import { layersOutput, layerTable, renderLayerTable } from './layer-values.mjs'
@@ -474,56 +468,6 @@ async function main() {
     if (checkOnly) stale.push(`${inline.output} (from its recipe)`)
     else writeFileSync(file, next)
   }
-  // A component's contract lives in its spec (the `contract` block); the files @atom63/ui-foundation
-  // generates its contract modules from are written here, with the cross-renderer block projected
-  // from the spec. The lists every contract shares, the contract schema and the cross-renderer
-  // catalog are copied from packages/design/contracts.
-  const contractOutputs = new Map()
-  for (const name of specComponents()) {
-    const { contract } = readRootJson(specFile(name))
-    if (!contract) {
-      problems.push(`${specFile(name)}: no \`contract\` block`)
-      continue
-    }
-    const body = { ...contract }
-    if (body.crossRenderer) body.crossRenderer = crossRendererProjection(name, body.crossRenderer)
-    contractOutputs.set(contractFile(name), {
-      json: { $schema: '../schema/component-intent.schema.json', component: name, ...body },
-      from: `packages/design/components/${name}/component.json`,
-    })
-  }
-  for (const file of listFiles(path.join(designDir, 'contracts'))) {
-    const relative = path.relative(path.join(designDir, 'contracts'), file)
-    contractOutputs.set(path.join('packages/ui-foundation/contracts', relative), {
-      text: readFileSync(file, 'utf8'),
-      from: path.relative(root, file),
-    })
-  }
-  const contractsOut = path.join(root, 'packages/ui-foundation/contracts')
-  for (const file of listFiles(contractsOut)) {
-    const relative = path.relative(root, file)
-    if (contractOutputs.has(relative)) continue
-    if (checkOnly) stale.push(`${relative} (no source in packages/design)`)
-    else rmSync(file)
-  }
-  for (const [relative, { json, text, from }] of contractOutputs) {
-    const file = path.join(root, relative)
-    let next = text
-    if (json) {
-      const options = (await prettier.resolveConfig(file)) ?? {}
-      next = await prettier.format(JSON.stringify(json, null, 2), { ...options, filepath: file })
-    }
-    let current = null
-    try {
-      current = readFileSync(file, 'utf8')
-    } catch {}
-    if (current === next) continue
-    if (checkOnly) stale.push(`${relative} (from ${from})`)
-    else {
-      mkdirSync(path.dirname(file), { recursive: true })
-      writeFileSync(file, next)
-    }
-  }
   // Every component's usage guidance in one file, for readers that cannot list the specs (the docs
   // site's catalog, which its Vite config also loads, and the agent index).
   await emit(
@@ -596,14 +540,7 @@ async function main() {
     }
   }
   const generatedCount =
-    targets.length +
-    1 +
-    themeFiles +
-    recipes.length +
-    contractOutputs.size +
-    tokenCopies +
-    cellComponents.length +
-    3
+    targets.length + 1 + themeFiles + recipes.length + tokenCopies + cellComponents.length + 3
   if (problems.length) {
     console.error(
       `The design source does not match its schema:\n${problems.map(p => `  ${p}`).join('\n')}`
