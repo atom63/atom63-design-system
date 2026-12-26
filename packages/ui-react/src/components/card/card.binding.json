@@ -44,8 +44,6 @@
       "[data-nested]",
       ":is(:is([data-slot='dialog-popup'], [data-slot='alert-dialog-popup'], [data-slot='sheet-popup'], [data-slot='drawer-content'], [data-slot='frame-panel']) *)"
     ],
-    "in-popover": [
-      ":is(:is([data-slot='popover-content'], [data-slot='hover-card-content'], [data-slot='preview-card-content']) *)"
-    ]
+    "in-popover": [":is(:is([data-slot='popover-content'], [data-slot='hover-card-content']) *)"]
   }
 }

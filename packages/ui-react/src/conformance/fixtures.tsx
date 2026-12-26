@@ -82,7 +82,6 @@ import {
   PopoverTitle,
   PopoverTrigger,
 } from '../components/popover'
-import { PreviewCard, PreviewCardPopup, PreviewCardTrigger } from '../components/preview-card'
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from '../components/sheet'
 import { Tooltip, TooltipPopup, TooltipProvider, TooltipTrigger } from '../components/tooltip'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '../components/collapsible'
@@ -861,7 +860,7 @@ fixtures.popover = panel('popover', 'Done', emitted => (
   </Popover>
 ))
 
-/** A hint (Tooltip, HoverCard, PreviewCard) shown on its trigger; Escape on the trigger hides it. */
+/** A hint (Tooltip, HoverCard) shown on its trigger; Escape on the trigger hides it. */
 const hint =
   (name: string, draw: (emitted: Spy) => ReactElement): Fixture =>
   async state => {
@@ -894,12 +893,6 @@ fixtures['hover-card'] = hint('hover-card', emitted => (
     <HoverCardTrigger href="#profile">@atom63</HoverCardTrigger>
     <HoverCardContent>Design engineer</HoverCardContent>
   </HoverCard>
-))
-fixtures['preview-card'] = hint('preview-card', emitted => (
-  <PreviewCard defaultOpen onOpenChange={emitted}>
-    <PreviewCardTrigger href="#profile">@atom63</PreviewCardTrigger>
-    <PreviewCardPopup>Design engineer</PreviewCardPopup>
-  </PreviewCard>
 ))
 
 fixtures['context-menu'] = async state => {

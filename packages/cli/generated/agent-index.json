@@ -610,10 +610,6 @@
      "portalContainerStates",
      "portalContainerTargets",
      "portalContainerVisualArchetypes",
-     "previewCardContract",
-     "previewCardSlots",
-     "previewCardStates",
-     "previewCardVisualArchetypes",
      "progressContract",
      "progressSlots",
      "progressStates",
@@ -1267,9 +1263,6 @@
      "PopoverTitle",
      "PopoverTrigger",
      "PortalContainerProvider",
-     "PreviewCard",
-     "PreviewCardPopup",
-     "PreviewCardTrigger",
      "Progress",
      "ProgressIndicator",
      "ProgressLabel",
@@ -8575,11 +8568,11 @@
    ],
    "importPath": "@atom63/ui-react",
    "label": "Hover Card",
-   "markdown": "# Hover Card\n\nHover Card reveals contextual preview content from a hover- or focusable trigger.\n\n**Status:** Stable\n\n## When to use\n\nA preview of a person or an object, for people with a pointer.\n\n| Not for | Use instead |\n| --- | --- |\n| A short name for a control | [Tooltip](/components/tooltip) |\n| Content people act on | [Popover](/components/popover) |\n| A preview of a link's page | [Preview Card](/components/preview-card) |\n\n## Guidance\n\n- Keep essential information outside the card because hover is not available in every input mode.\n\n## Usage\n\n```tsx\nimport { HoverCard, HoverCardTrigger, HoverCardContent } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `HoverCard`, `HoverCardContent`, `HoverCardTrigger`\n\n**Types:** `HoverCardContentProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/hover-card.json` (`hoverCardContract` in `@atom63/ui-foundation`).\n\n**Slots:** `hover-card`, `hover-card-trigger`, `hover-card-portal`, `hover-card-positioner`, `hover-card-content`\n\n**States:** `closed`, `open`, `starting`, `ending`\n\n**Visual archetype:** Overlay surfaces — Floating material above the page or current surface.; Static content surfaces — In-flow containers and content surfaces that do not inherently manipulate state.; Triggers — Controls whose primary job is to open another surface.\n\n## Related components\n\n- [Preview Card](/components/preview-card)\n- [Tooltip](/components/tooltip)\n- [Popover](/components/popover)\n",
+   "markdown": "# Hover Card\n\nHover Card reveals contextual preview content from a hover- or focusable trigger.\n\n**Status:** Stable\n\n## When to use\n\nA preview of a person, an object or the page behind a link, for people with a pointer.\n\n| Not for | Use instead |\n| --- | --- |\n| A short name for a control | [Tooltip](/components/tooltip) |\n| Content people act on | [Popover](/components/popover) |\n\n## Guidance\n\n- Keep essential information outside the card because hover is not available in every input mode.\n\n## Usage\n\n```tsx\nimport { HoverCard, HoverCardTrigger, HoverCardContent } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `HoverCard`, `HoverCardContent`, `HoverCardTrigger`\n\n**Types:** `HoverCardContentProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/hover-card.json` (`hoverCardContract` in `@atom63/ui-foundation`).\n\n**Slots:** `hover-card`, `hover-card-trigger`, `hover-card-portal`, `hover-card-positioner`, `hover-card-content`\n\n**States:** `closed`, `open`, `starting`, `ending`\n\n**Visual archetype:** Overlay surfaces — Floating material above the page or current surface.; Static content surfaces — In-flow containers and content surfaces that do not inherently manipulate state.; Triggers — Controls whose primary job is to open another surface.\n\n## Related components\n\n- [Tooltip](/components/tooltip)\n- [Popover](/components/popover)\n- [Card](/components/card)\n",
    "related": [
-    "preview-card",
     "tooltip",
-    "popover"
+    "popover",
+    "card"
    ],
    "route": "/components/hover-card",
    "slug": "hover-card",
@@ -8595,7 +8588,7 @@
     "source": "import { hoverCardContract } from '@atom63/ui-foundation'\nimport { HoverCard, HoverCardContent, HoverCardTrigger } from '@atom63/ui-react'\nimport '@atom63/ui-react/styles.css'\nimport type { Meta, StoryObj } from '@storybook/react-vite'\nimport type { RefObject } from 'react'\nimport { PortalEndpoints, PortalThemes } from '../story-probes'\n\n/* Shared preview body — the popup surface that reskins per theme. */\nfunction CardBody() {\n  return (\n    <div style={{ display: 'grid', gap: 6 }}>\n      <strong style={{ color: 'var(--a63-text-primary)' }}>You Zhang</strong>\n      <span style={{ color: 'var(--a63-text-secondary)', fontSize: 13 }}>\n        Design Engineer — builds the design system in code.\n      </span>\n    </div>\n  )\n}\n\nconst meta = {\n  title: 'UI React/HoverCard',\n  component: HoverCard,\n} satisfies Meta<typeof HoverCard>\n\nexport default meta\ntype Story = StoryObj<typeof meta>\n\nfunction OpenCardCell({ portalContainer }: { portalContainer: RefObject<HTMLDivElement | null> }) {\n  return (\n    <HoverCard defaultOpen>\n      <HoverCardTrigger\n        render={\n          <a href=\"#a\" style={{ color: 'var(--a63-text-accent)' }}>\n            @atom63\n          </a>\n        }\n      />\n      <HoverCardContent portalContainer={portalContainer} side=\"right\">\n        <CardBody />\n      </HoverCardContent>\n    </HoverCard>\n  )\n}\n\n/* The overlay-archetype popover (elevation from the --a63-overlay-shadow lever —\n   themes reskin it, like the Select popup). It opens on load so the visual and\n   axe runs capture the card; hovering the trigger opens it in an app. */\nexport const Playground: Story = {\n  render: () => (\n    <div style={{ padding: 80 }}>\n      <HoverCard defaultOpen>\n        <HoverCardTrigger\n          render={\n            <a href=\"#a\" style={{ color: 'var(--a63-text-accent)' }}>\n              @atom63\n            </a>\n          }\n        />\n        <HoverCardContent>\n          <CardBody />\n        </HoverCardContent>\n      </HoverCard>\n    </div>\n  ),\n}\n\n/* Each popup stays inside its theme cell's portal container so the overlay\n   inherits the same theme and endpoint context as its trigger. */\nexport const Themes: Story = {\n  render: () => (\n    <PortalThemes\n      cellStyle={{ minHeight: 88 }}\n      render={portalContainer => <OpenCardCell portalContainer={portalContainer} />}\n    />\n  ),\n}\n\nexport const Endpoints: Story = {\n  render: () => (\n    <PortalEndpoints\n      cellStyle={{ minHeight: 88 }}\n      render={portalContainer => <OpenCardCell portalContainer={portalContainer} />}\n    />\n  ),\n}\n\nexport const ContractMetadata: Story = {\n  render: () => (\n    <pre style={{ fontSize: 12, margin: 0, whiteSpace: 'pre-wrap' }}>\n      {JSON.stringify(hoverCardContract, null, 2)}\n    </pre>\n  ),\n}\n"
    },
    "summary": "Hover Card reveals contextual preview content from a hover- or focusable trigger.",
-   "usage": "A preview of a person or an object, for people with a pointer.",
+   "usage": "A preview of a person, an object or the page behind a link, for people with a pointer.",
    "usageExports": [
     "HoverCard",
     "HoverCardTrigger",
@@ -8609,10 +8602,6 @@
     {
      "case": "Content people act on",
      "use": "popover"
-    },
-    {
-     "case": "A preview of a link's page",
-     "use": "preview-card"
     }
    ]
   },
@@ -8819,101 +8808,6 @@
     {
      "case": "An overlay for the whole page",
      "instead": "Nothing: overlays mount in the body by themselves"
-    }
-   ]
-  },
-  {
-   "axisGuidance": null,
-   "contract": {
-    "archetypes": [
-     {
-      "description": "Controls whose primary job is to open another surface.",
-      "id": "trigger",
-      "label": "Triggers"
-     },
-     {
-      "description": "Floating material above the page or current surface.",
-      "id": "overlay",
-      "label": "Overlay surfaces"
-     },
-     {
-      "description": "In-flow containers and content surfaces that do not inherently manipulate state.",
-      "id": "surface",
-      "label": "Static content surfaces"
-     }
-    ],
-    "axes": [],
-    "exportName": "previewCardContract",
-    "requiredParts": [],
-    "slots": [
-     "preview-card",
-     "preview-card-trigger",
-     "preview-card-portal",
-     "preview-card-positioner",
-     "preview-card-content"
-    ],
-    "source": "packages/ui-foundation/contracts/components/preview-card.json",
-    "states": [
-     "closed",
-     "open",
-     "starting",
-     "ending"
-    ],
-    "tokenSlots": []
-   },
-   "exports": {
-    "types": [
-     "PreviewCardPopupProps"
-    ],
-    "values": [
-     "PreviewCard",
-     "PreviewCardPopup",
-     "PreviewCardTrigger"
-    ]
-   },
-   "group": {
-    "id": "overlays",
-    "title": "Overlays"
-   },
-   "guidance": [
-    "Treat it as enhancement and keep the destination understandable without opening the preview."
-   ],
-   "importPath": "@atom63/ui-react",
-   "label": "Preview Card",
-   "markdown": "# Preview Card\n\nPreview Card presents a rich linked-resource preview from a hover- or focusable trigger.\n\n**Status:** Stable\n\n## When to use\n\nA look at the page behind a link, before opening it.\n\n| Not for | Use instead |\n| --- | --- |\n| Details of a person | [Hover Card](/components/hover-card) |\n| Content people act on | [Popover](/components/popover) |\n\n## Guidance\n\n- Treat it as enhancement and keep the destination understandable without opening the preview.\n\n## Usage\n\n```tsx\nimport { PreviewCard, PreviewCardTrigger, PreviewCardPopup } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `PreviewCard`, `PreviewCardPopup`, `PreviewCardTrigger`\n\n**Types:** `PreviewCardPopupProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/preview-card.json` (`previewCardContract` in `@atom63/ui-foundation`).\n\n**Slots:** `preview-card`, `preview-card-trigger`, `preview-card-portal`, `preview-card-positioner`, `preview-card-content`\n\n**States:** `closed`, `open`, `starting`, `ending`\n\n**Visual archetype:** Triggers — Controls whose primary job is to open another surface.; Overlay surfaces — Floating material above the page or current surface.; Static content surfaces — In-flow containers and content surfaces that do not inherently manipulate state.\n\n## Related components\n\n- [Hover Card](/components/hover-card)\n- [Card](/components/card)\n- [Popover](/components/popover)\n",
-   "related": [
-    "hover-card",
-    "card",
-    "popover"
-   ],
-   "route": "/components/preview-card",
-   "slug": "preview-card",
-   "status": "stable",
-   "stories": {
-    "file": "packages/ui-react/src/components/preview-card/preview-card.stories.tsx",
-    "names": [
-     "Playground",
-     "Themes",
-     "Endpoints",
-     "ContractMetadata"
-    ],
-    "source": "import { previewCardContract } from '@atom63/ui-foundation'\nimport { PreviewCard, PreviewCardPopup, PreviewCardTrigger } from '@atom63/ui-react'\nimport '@atom63/ui-react/styles.css'\nimport type { Meta, StoryObj } from '@storybook/react-vite'\nimport type { ComponentProps } from 'react'\nimport { PortalEndpoints, PortalThemes } from '../story-probes'\n\nconst meta = {\n  title: 'UI React/PreviewCard',\n  component: PreviewCard,\n  decorators: [\n    Story => (\n      <div style={{ padding: 96, display: 'flex', justifyContent: 'center' }}>\n        <Story />\n      </div>\n    ),\n  ],\n} satisfies Meta<typeof PreviewCard>\n\nexport default meta\ntype Story = StoryObj<typeof meta>\n\nexport const Playground: Story = {\n  render: () => (\n    <p style={{ color: 'var(--a63-text-primary)' }}>\n      Follow{' '}\n      <PreviewCard>\n        <PreviewCardTrigger\n          render={\n            <a\n              href=\"https://atom63.io\"\n              style={{ color: 'var(--a63-text-accent)', textDecoration: 'underline' }}\n            >\n              @atom63\n            </a>\n          }\n        />\n        <PreviewCardPopup>\n          <strong>ATOM63</strong>\n          <span style={{ color: 'var(--a63-text-secondary)' }}>\n            Design engineering, tokens, and a React-first design system.\n          </span>\n        </PreviewCardPopup>\n      </PreviewCard>{' '}\n      for more.\n    </p>\n  ),\n}\n\nexport const Themes: Story = {\n  render: () => (\n    <PortalThemes render={portalContainer => <OpenCard portalContainer={portalContainer} />} />\n  ),\n}\n\nexport const Endpoints: Story = {\n  render: () => (\n    <PortalEndpoints render={portalContainer => <OpenCard portalContainer={portalContainer} />} />\n  ),\n}\n\nexport const ContractMetadata: Story = {\n  render: () => (\n    <pre style={{ fontSize: 12, margin: 0, whiteSpace: 'pre-wrap' }}>\n      {JSON.stringify(previewCardContract, null, 2)}\n    </pre>\n  ),\n}\n\ntype PortalContainer = ComponentProps<typeof PreviewCardPopup>['portalContainer']\n\nfunction OpenCard({ portalContainer }: { portalContainer: PortalContainer }) {\n  return (\n    <PreviewCard defaultOpen>\n      <PreviewCardTrigger\n        render={\n          <a\n            href=\"https://atom63.io\"\n            style={{ color: 'var(--a63-text-accent)', textDecoration: 'underline' }}\n          >\n            @atom63\n          </a>\n        }\n      />\n      <PreviewCardPopup portalContainer={portalContainer}>\n        <strong>ATOM63</strong>\n        <span style={{ color: 'var(--a63-text-secondary)' }}>\n          Design engineering, tokens, and a React-first design system.\n        </span>\n      </PreviewCardPopup>\n    </PreviewCard>\n  )\n}\n"
-   },
-   "summary": "Preview Card presents a rich linked-resource preview from a hover- or focusable trigger.",
-   "usage": "A look at the page behind a link, before opening it.",
-   "usageExports": [
-    "PreviewCard",
-    "PreviewCardTrigger",
-    "PreviewCardPopup"
-   ],
-   "whenNot": [
-    {
-     "case": "Details of a person",
-     "use": "hover-card"
-    },
-    {
-     "case": "Content people act on",
-     "use": "popover"
     }
    ]
   },
@@ -9181,7 +9075,7 @@
    ],
    "importPath": "@atom63/ui-react",
    "label": "Tooltip",
-   "markdown": "# Tooltip\n\nTooltip supplies brief supplementary text for a hover- or focusable trigger.\n\n**Status:** Stable\n\n## When to use\n\nThe name of an icon button, or its shortcut.\n\n| Not for | Use instead |\n| --- | --- |\n| Content people act on or must read | [Popover](/components/popover) |\n| A preview of a person or an object | [Hover Card](/components/hover-card) |\n| Help for a field | [Field](/components/field) |\n| A preview of a link's page | [Preview Card](/components/preview-card) |\n\n## Guidance\n\n- Keep the trigger labelled on its own: touch shows no tooltip.\n\n## Keyboard and screen readers\n\nRecorded from the component’s stories; no pattern contract checks it yet.\n\n| Key | Result |\n| --- | --- |\n| Tab (focus the trigger) | Shows the tooltip, as hovering does. |\n| Escape | Hides the tooltip; focus stays on the trigger. |\n\n- The tooltip text is not announced: the popup is not linked to its trigger, so a screen reader reads only the trigger’s own name.\n- Give every trigger its own accessible name (visible text or aria-label); an icon-only button with only a tooltip has no name.\n- Keep tooltip text supplementary, never the only place a fact or an action lives, since touch screens never show it.\n\n## Usage\n\n```tsx\nimport { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `Tooltip`, `TooltipContent`, `TooltipCreateHandle`, `TooltipPopup`, `TooltipPrimitive`, `TooltipProvider`, `TooltipTrigger`\n\n**Types:** `TooltipContentProps`, `TooltipPopupProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/tooltip.json` (`tooltipContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `alignments` | `start`, `center`, `end` | `center` |\n| `sides` | `top`, `right`, `bottom`, `left` | `top` |\n\n**Slots:** `tooltip-trigger`, `tooltip-positioner`, `tooltip-popup`, `tooltip-viewport`\n\n**States:** `closed`, `open`, `starting`, `ending`, `instant`\n\n**Token slots:** `overlay.background`, `overlay.border`, `overlay.radius`, `overlay.gloss`, `overlay.texture`, `overlay.backdrop`, `overlay.shadow`, `overlay.innerShadow`\n\n**Visual archetype:** Overlay surfaces — Floating material above the page or current surface.\n\n## Related components\n\n- [Popover](/components/popover)\n- [Hover Card](/components/hover-card)\n- [Kbd](/components/kbd)\n",
+   "markdown": "# Tooltip\n\nTooltip supplies brief supplementary text for a hover- or focusable trigger.\n\n**Status:** Stable\n\n## When to use\n\nThe name of an icon button, or its shortcut.\n\n| Not for | Use instead |\n| --- | --- |\n| Content people act on or must read | [Popover](/components/popover) |\n| A preview of a person, an object or a link's page | [Hover Card](/components/hover-card) |\n| Help for a field | [Field](/components/field) |\n\n## Guidance\n\n- Keep the trigger labelled on its own: touch shows no tooltip.\n\n## Keyboard and screen readers\n\nRecorded from the component’s stories; no pattern contract checks it yet.\n\n| Key | Result |\n| --- | --- |\n| Tab (focus the trigger) | Shows the tooltip, as hovering does. |\n| Escape | Hides the tooltip; focus stays on the trigger. |\n\n- The tooltip text is not announced: the popup is not linked to its trigger, so a screen reader reads only the trigger’s own name.\n- Give every trigger its own accessible name (visible text or aria-label); an icon-only button with only a tooltip has no name.\n- Keep tooltip text supplementary, never the only place a fact or an action lives, since touch screens never show it.\n\n## Usage\n\n```tsx\nimport { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `Tooltip`, `TooltipContent`, `TooltipCreateHandle`, `TooltipPopup`, `TooltipPrimitive`, `TooltipProvider`, `TooltipTrigger`\n\n**Types:** `TooltipContentProps`, `TooltipPopupProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/tooltip.json` (`tooltipContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `alignments` | `start`, `center`, `end` | `center` |\n| `sides` | `top`, `right`, `bottom`, `left` | `top` |\n\n**Slots:** `tooltip-trigger`, `tooltip-positioner`, `tooltip-popup`, `tooltip-viewport`\n\n**States:** `closed`, `open`, `starting`, `ending`, `instant`\n\n**Token slots:** `overlay.background`, `overlay.border`, `overlay.radius`, `overlay.gloss`, `overlay.texture`, `overlay.backdrop`, `overlay.shadow`, `overlay.innerShadow`\n\n**Visual archetype:** Overlay surfaces — Floating material above the page or current surface.\n\n## Related components\n\n- [Popover](/components/popover)\n- [Hover Card](/components/hover-card)\n- [Kbd](/components/kbd)\n",
    "related": [
     "popover",
     "hover-card",
@@ -9217,16 +9111,12 @@
      "use": "popover"
     },
     {
-     "case": "A preview of a person or an object",
+     "case": "A preview of a person, an object or a link's page",
      "use": "hover-card"
     },
     {
      "case": "Help for a field",
      "use": "field"
-    },
-    {
-     "case": "A preview of a link's page",
-     "use": "preview-card"
     }
    ]
   },
@@ -10426,11 +10316,11 @@
    ],
    "importPath": "@atom63/ui-react",
    "label": "Card",
-   "markdown": "# Card\n\nCard composes media, metadata, actions, and content into a reusable surface.\n\n**Status:** Stable\n\n## When to use\n\nOne piece of content with its own boundary among others like it: a project, a plan, a summary.\n\n| Not for | Use instead |\n| --- | --- |\n| A row in a list | [Item](/components/item) |\n| Regions of an app that share one tray | [Frame](/components/frame) |\n| A picture people pick | [Media Tile](/components/media-tile) |\n\n## Guidance\n\n- Put CardTitle and CardDescription inside CardContent.\n- Keep CardFooter’s default band for actions such as Cancel and Save, and pass variant=\"bare\" for a meta line such as a date.\n- Unlike shadcn, CardHeader is a single row for a CardLabel and a CardAction, so a title placed there is squeezed and truncated.\n- Do not make the whole card clickable when it also contains independent interactive controls.\n- In a rounded panel you draw yourself, pass nested so the card’s corner stays inside the panel’s; in a Dialog, Sheet, Drawer, Popover or FramePanel it does so by itself.\n- Pin an action over media with CardMediaOverlayTopEnd and CardMediaOverlayIconButton, a real overlay Button that needs an aria-label.\n\n## Usage\n\n```tsx\nimport { Card, CardHeader, CardTitle, CardContent } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `Card`, `CardAction`, `CardContent`, `CardCursorLabel`, `CardDescription`, `CardFooter`, `CardHeader`, `CardLabel`, `CardMedia`, `CardMediaOverlay`, `CardMediaOverlayBottom`, `CardMediaOverlayIconButton`, `CardMediaOverlayImage`, `CardMediaOverlayScrim`, `CardMediaOverlayTopEnd`, `CardMediaOverlayTopRight`, `CardTags`, `CardTitle`, `cardLinkClassName`, `useCardCursor`\n\n**Types:** `CardContentProps`, `CardCursorBinding`, `CardDescriptionProps`, `CardFooterProps`, `CardHeaderProps`, `CardLabelProps`, `CardMediaOverlayProps`, `CardMediaProps`, `CardProps`, `CardResponsivePadding`, `CardTitleProps`, `UseCardCursorOptions`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/card.json` (`cardContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `variants` | `default`, `filled`, `elevated`, `ghost`, `interactive`, `overlay` | `default` |\n| `paddings` | `none`, `sm`, `md`, `lg` | — |\n| `contentPaddings` | `none`, `xs`, `sm`, `md`, `lg` | — |\n| `lineClamps` | `1`, `2`, `3` | — |\n| `labelTones` | `neutral`, `muted` | `neutral` |\n| `titleSizes` | `md`, `lg` | `md` |\n| `footerVariants` | `default`, `bare` | `default` |\n\n**Slots:** `card`, `card-header`, `card-label`, `card-media`, `card-media-overlay`, `card-media-overlay-image`, `card-media-overlay-scrim`, `card-media-overlay-top-end`, `card-media-overlay-top-right`, `card-media-overlay-bottom`, `card-media-overlay-icon-button`, `card-content`, `card-title`, `card-description`, `card-tags`, `card-footer`, `card-action`, `card-cursor-label`\n\n**States:** `rest`, `hover`, `pressed`, `focus-visible`, `interactive`, `cursor-active`\n\n**Visual archetype:** Static content surfaces — In-flow containers and content surfaces that do not inherently manipulate state.\n\n### Behavior\n\nGroup related content and optionally expose one primary action.\n\n**Required states:** `rest`, `interactive`, `focus-visible`\n\n**Behavior outcomes:**\n\n- Content order is preserved\n- Static card does not imply action\n- Interactive card has one primary action\n\n**Accessibility outcomes:**\n\n- Preserves content order\n- Does not imply action when static\n\n**React:**\n\n- Hover and focus-visible may communicate interactivity.\n\n## Related components\n\n- [Item](/components/item)\n- [Frame](/components/frame)\n- [Preview Card](/components/preview-card)\n",
+   "markdown": "# Card\n\nCard composes media, metadata, actions, and content into a reusable surface.\n\n**Status:** Stable\n\n## When to use\n\nOne piece of content with its own boundary among others like it: a project, a plan, a summary.\n\n| Not for | Use instead |\n| --- | --- |\n| A row in a list | [Item](/components/item) |\n| Regions of an app that share one tray | [Frame](/components/frame) |\n| A picture people pick | [Media Tile](/components/media-tile) |\n\n## Guidance\n\n- Put CardTitle and CardDescription inside CardContent.\n- Keep CardFooter’s default band for actions such as Cancel and Save, and pass variant=\"bare\" for a meta line such as a date.\n- Unlike shadcn, CardHeader is a single row for a CardLabel and a CardAction, so a title placed there is squeezed and truncated.\n- Do not make the whole card clickable when it also contains independent interactive controls.\n- In a rounded panel you draw yourself, pass nested so the card’s corner stays inside the panel’s; in a Dialog, Sheet, Drawer, Popover or FramePanel it does so by itself.\n- Pin an action over media with CardMediaOverlayTopEnd and CardMediaOverlayIconButton, a real overlay Button that needs an aria-label.\n\n## Usage\n\n```tsx\nimport { Card, CardHeader, CardTitle, CardContent } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `Card`, `CardAction`, `CardContent`, `CardCursorLabel`, `CardDescription`, `CardFooter`, `CardHeader`, `CardLabel`, `CardMedia`, `CardMediaOverlay`, `CardMediaOverlayBottom`, `CardMediaOverlayIconButton`, `CardMediaOverlayImage`, `CardMediaOverlayScrim`, `CardMediaOverlayTopEnd`, `CardMediaOverlayTopRight`, `CardTags`, `CardTitle`, `cardLinkClassName`, `useCardCursor`\n\n**Types:** `CardContentProps`, `CardCursorBinding`, `CardDescriptionProps`, `CardFooterProps`, `CardHeaderProps`, `CardLabelProps`, `CardMediaOverlayProps`, `CardMediaProps`, `CardProps`, `CardResponsivePadding`, `CardTitleProps`, `UseCardCursorOptions`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/ui-foundation/contracts/components/card.json` (`cardContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `variants` | `default`, `filled`, `elevated`, `ghost`, `interactive`, `overlay` | `default` |\n| `paddings` | `none`, `sm`, `md`, `lg` | — |\n| `contentPaddings` | `none`, `xs`, `sm`, `md`, `lg` | — |\n| `lineClamps` | `1`, `2`, `3` | — |\n| `labelTones` | `neutral`, `muted` | `neutral` |\n| `titleSizes` | `md`, `lg` | `md` |\n| `footerVariants` | `default`, `bare` | `default` |\n\n**Slots:** `card`, `card-header`, `card-label`, `card-media`, `card-media-overlay`, `card-media-overlay-image`, `card-media-overlay-scrim`, `card-media-overlay-top-end`, `card-media-overlay-top-right`, `card-media-overlay-bottom`, `card-media-overlay-icon-button`, `card-content`, `card-title`, `card-description`, `card-tags`, `card-footer`, `card-action`, `card-cursor-label`\n\n**States:** `rest`, `hover`, `pressed`, `focus-visible`, `interactive`, `cursor-active`\n\n**Visual archetype:** Static content surfaces — In-flow containers and content surfaces that do not inherently manipulate state.\n\n### Behavior\n\nGroup related content and optionally expose one primary action.\n\n**Required states:** `rest`, `interactive`, `focus-visible`\n\n**Behavior outcomes:**\n\n- Content order is preserved\n- Static card does not imply action\n- Interactive card has one primary action\n\n**Accessibility outcomes:**\n\n- Preserves content order\n- Does not imply action when static\n\n**React:**\n\n- Hover and focus-visible may communicate interactivity.\n\n## Related components\n\n- [Item](/components/item)\n- [Frame](/components/frame)\n- [Hover Card](/components/hover-card)\n",
    "related": [
     "item",
     "frame",
-    "preview-card"
+    "hover-card"
    ],
    "route": "/components/card",
    "slug": "card",

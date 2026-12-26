@@ -27,7 +27,7 @@
       "In a rounded panel you draw yourself, pass nested so the card’s corner stays inside the panel’s; in a Dialog, Sheet, Drawer, Popover or FramePanel it does so by itself.",
       "Pin an action over media with CardMediaOverlayTopEnd and CardMediaOverlayIconButton, a real overlay Button that needs an aria-label."
     ],
-    "related": ["item", "frame", "preview-card"]
+    "related": ["item", "frame", "hover-card"]
   },
   "anatomy": {
     "root": {

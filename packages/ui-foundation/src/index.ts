@@ -1183,18 +1183,6 @@ export type {
   PortalContainerTarget,
 } from './components/portal-container/portal-container-contract'
 export {
-  previewCardContract,
-  previewCardSlots,
-  previewCardStates,
-  previewCardVisualArchetypes,
-} from './components/preview-card/preview-card-contract'
-export type {
-  PreviewCardContract,
-  PreviewCardSlot,
-  PreviewCardState,
-  PreviewCardVisualArchetype,
-} from './components/preview-card/preview-card-contract'
-export {
   progressContract,
   progressSlots,
   progressStates,

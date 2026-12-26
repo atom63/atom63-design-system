@@ -51,9 +51,6 @@ import {
   PageTitle,
   PageTitleBack,
   PanelSettingButton,
-  PreviewCard,
-  PreviewCardPopup,
-  PreviewCardTrigger,
   PropertyRow,
   ResizableHandle,
   ResizablePanel,
@@ -180,20 +177,6 @@ function HoverCardSpecimen() {
           <p className="m-0 text-sm text-muted-foreground">Joined in March 2024</p>
         </HoverCardContent>
       </HoverCard>
-    </OverlayStage>
-  )
-}
-
-function PreviewCardSpecimen() {
-  return (
-    <OverlayStage height={140}>
-      <PreviewCard open>
-        <PreviewCardTrigger href="#colors">Colors</PreviewCardTrigger>
-        <PreviewCardPopup align="start" side="bottom">
-          <strong>Colors</strong>
-          <span className="text-muted-foreground">Every role the themes fill in.</span>
-        </PreviewCardPopup>
-      </PreviewCard>
     </OverlayStage>
   )
 }
@@ -566,7 +549,6 @@ const groups: readonly ThemeSpecimenGroup[] = [
       { covers: ['drawer'], label: 'Drawer', Specimen: DrawerSpecimen },
       { covers: ['navigation-menu'], label: 'Navigation menu', Specimen: NavigationMenuSpecimen },
       { covers: ['hover-card'], label: 'Hover card', Specimen: HoverCardSpecimen },
-      { covers: ['preview-card'], label: 'Preview card', Specimen: PreviewCardSpecimen },
       { covers: ['connected-panel'], label: 'Connected panel', Specimen: ConnectedPanelSpecimen },
     ],
   },

@@ -3411,22 +3411,6 @@
       "tokenSlots": [],
       "visualArchetypes": []
     },
-    "preview-card": {
-      "source": "packages/ui-foundation/contracts/components/preview-card.json",
-      "exportName": "previewCardContract",
-      "maturity": "stable",
-      "axes": [],
-      "slots": [
-        "preview-card",
-        "preview-card-trigger",
-        "preview-card-portal",
-        "preview-card-positioner",
-        "preview-card-content"
-      ],
-      "states": ["closed", "open", "starting", "ending"],
-      "tokenSlots": [],
-      "visualArchetypes": ["trigger", "overlay", "surface"]
-    },
     "progress": {
       "source": "packages/ui-foundation/contracts/components/progress.json",
       "exportName": "progressContract",

@@ -2925,30 +2925,6 @@ const COMPONENTS = {
     },
   },
 
-  'preview-card': {
-    contract: 'packages/ui-foundation/contracts/components/preview-card.json',
-    markup({ phase, side }) {
-      const style = phase === 'open' ? '' : ` data-${phase}-style=""`
-      return `<div class="a63-PreviewCard-positioner" data-slot="preview-card-positioner" style="position:relative"><div class="a63-PreviewCard-popup" data-slot="preview-card-content" data-side="${side}"${style} style="--available-width:400px;--transform-origin:center top">A long preview of the linked page, wrapped and balanced.</div></div>`
-    },
-    parts: [
-      ['.a63-PreviewCard-positioner', null],
-      ['.a63-PreviewCard-popup', null],
-    ],
-    forced: {},
-    /** Open, entering and leaving from each side, in every look. */
-    cases() {
-      const list = []
-      for (const phase of ['open', 'starting', 'ending'])
-        for (const side of ['bottom', 'top', 'left', 'right'])
-          list.push({ phase, side, state: phase === 'open' ? 'open' : phase })
-      const looks = THEMES.flatMap(theme => MODES.map(mode => ({ theme, mode, brand: 'blue' })))
-      const out = []
-      for (const look of looks) for (const c of list) out.push({ ...c, ...look })
-      return out
-    },
-  },
-
   'hover-card': {
     contract: 'packages/ui-foundation/contracts/components/hover-card.json',
     markup({ phase, side }) {

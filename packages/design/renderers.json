@@ -99,10 +99,6 @@
           "file": "packages/styles/src/recipe-cells/stat.browser.test.ts",
           "name": "Stat golden cells match Chromium"
         },
-        "preview-card": {
-          "file": "packages/styles/src/recipe-cells/preview-card.browser.test.ts",
-          "name": "PreviewCard golden cells match Chromium"
-        },
         "tooltip": {
           "file": "packages/styles/src/recipe-cells/tooltip.browser.test.ts",
           "name": "Tooltip golden cells match Chromium"
@@ -1064,9 +1060,9 @@
         "file": "crates/atom63-behavior/tests/transitions.rs",
         "name": "every_transition_case_passes",
         "passed": {
-          "commit": "ee9b198",
-          "transitionsSha256": "5c7105475a7fecf2c8a6b14b56ff506c0a35b6aadf4c012be22d0e3637445653",
-          "cases": 164
+          "commit": "5817f2d",
+          "transitionsSha256": "6ea268acba18431f955ce27aaad3ef888f89550f747083036487da25a0d29297",
+          "cases": 163
         }
       }
     }
