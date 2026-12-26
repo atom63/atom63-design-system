@@ -19,3 +19,9 @@ YZ asked whether to refresh the review file before drawing in it ("figma 是否�
   `semantics`, and look steps) stay, with their scopes cleared so no picker offers them, because the "Learn · Page
   patterns" page still uses `a63/action/primary` and its foreground.
 - A redraw is slower than a first draw, because the old boards are removed too.
+
+## Open
+
+- The editable boards draw no shadows (the cells mark them unevaluable), so Retro's bevels are missing there: a default
+  Retro button reads as plain text. The Rendered boards show them. Drawing the inset edges as Figma effects would fix it.
+- Most components still use the generic parts drawer, as in the first refresh.
