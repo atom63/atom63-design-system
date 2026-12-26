@@ -19,11 +19,14 @@ import {
 } from '../components/alert-dialog'
 import { AppView } from '../components/app-view'
 import { ArtPlate } from '../components/art-plate'
+import { Badge } from '../components/badge'
+import { Button } from '../components/button'
 import { Field, FieldLabel } from '../components/field'
 import { Input } from '../components/input'
 import { LayeredScene, LayeredSceneContent, LayeredScenePlate } from '../components/layered-scene'
 import { MediaTile } from '../components/media-tile'
 import { PageTitle } from '../components/page-title'
+import { Select, SelectTrigger, SelectValue } from '../components/select'
 import { MediaLightbox } from '../media/media-lightbox'
 import {
   Sidebar,
@@ -65,6 +68,21 @@ function part(container: HTMLElement, selector: string): Element {
   const element = container.querySelector(selector)
   if (!element) throw new Error(`No ${selector}`)
   return element
+}
+
+/* How far a line's descenders reach past the box that cuts it, in px; 0 or less is whole. */
+function cutBelow(element: Element): number {
+  const probe = document.createElement('span')
+  probe.style.cssText = 'display:inline-block;width:0;height:0'
+  element.prepend(probe)
+  const baseline = probe.getBoundingClientRect().bottom
+  probe.remove()
+  const { fontFamily, fontSize, fontWeight } = getComputedStyle(element)
+  const context = document.createElement('canvas').getContext('2d')
+  if (!context) throw new Error('no canvas')
+  context.font = `${fontWeight} ${fontSize} ${fontFamily}`
+  const { actualBoundingBoxDescent } = context.measureText('gjpqy')
+  return baseline + actualBoundingBoxDescent - element.getBoundingClientRect().bottom
 }
 
 afterEach(() => {
@@ -111,6 +129,33 @@ describe.each(themes)('in %s', theme => {
     ].filter(label => label.scrollWidth > label.clientWidth)
     expect(labels.map(label => label.textContent)).toEqual([])
   })
+
+  it.each(['sans-serif', 'serif', 'monospace'])(
+    'a label cut to its box keeps its descenders in %s',
+    fontFamily => {
+      const { container } = render(
+        <UIProvider theme={theme}>
+          <div style={{ fontFamily }}>
+            <AppearancePanel controller={controller} />
+            <Badge>gjpqy</Badge>
+            <Button>gjpqy</Button>
+            <Select defaultValue="gjpqy">
+              <SelectTrigger aria-label="Letters">
+                <SelectValue />
+              </SelectTrigger>
+            </Select>
+          </div>
+        </UIProvider>
+      )
+      const parts = ['VisualChoiceControl-label', 'Badge-label', 'Button-text', 'Select-value']
+      const cut = parts.flatMap(name => {
+        const elements = [...container.querySelectorAll(`.a63-${name}:not(.sr-only)`)]
+        expect(elements).not.toHaveLength(0)
+        return elements.some(element => cutBelow(element) > 0.5) ? [name] : []
+      })
+      expect(cut).toEqual([])
+    }
+  )
 
   it('a card-sized ArtPlate in a narrow column holds all its text', () => {
     const { container } = render(
