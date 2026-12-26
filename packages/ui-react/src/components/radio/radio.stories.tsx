@@ -1,10 +1,4 @@
-import {
-  type RadioIndicator,
-  radioContract,
-  type RadioSize,
-  radioSizes,
-  themes,
-} from '@atom63/ui-foundation'
+import { radioContract, type RadioIndicator, type RadioSize, themes } from '@atom63/ui-foundation'
 import {
   Field,
   FieldContent,
@@ -151,7 +145,7 @@ export const ForcedColors: Story = { render: States.render }
 export const Sizes: Story = {
   render: () => (
     <RadioGroup defaultValue="a" style={{ flexDirection: 'row', gap: 16 }}>
-      {radioSizes.map(size => (
+      {radioContract.sizes.map(size => (
         <Radio aria-label="Example radio option" key={size} size={size} value={size} />
       ))}
     </RadioGroup>

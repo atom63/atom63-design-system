@@ -4,7 +4,7 @@ import { it } from 'node:test'
 import { docsImpact, isDocsSource, optsOutOfDocs } from './docs-impact.mjs'
 
 it('treats contracts, component sources, token sources and pattern packages as docs sources', () => {
-  assert.equal(isDocsSource('packages/ui-foundation/contracts/components/button.json'), true)
+  assert.equal(isDocsSource('packages/design/components/button/component.json'), true)
   assert.equal(isDocsSource('packages/ui-react/src/components/button/button.tsx'), true)
   assert.equal(isDocsSource('packages/ui-react/src/components/button/button.css'), true)
   assert.equal(isDocsSource('packages/design/tokens/foundation/palette.tokens.json'), true)
@@ -38,7 +38,7 @@ it('passes when a docs page or a story changed with the source', () => {
 })
 
 it('flags a source change with no docs or story change', () => {
-  const source = 'packages/ui-foundation/contracts/components/button.json'
+  const source = 'packages/design/components/button/component.json'
   assert.deepEqual(docsImpact([source, '.changeset/blue-cats.md']), {
     status: 'missing-docs',
     sources: [source],

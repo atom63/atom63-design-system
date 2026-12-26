@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { buttonSizes } from '@atom63/ui-foundation'
+import { buttonContract } from '@atom63/ui-foundation'
 import { describe, expect, it } from 'vitest'
 
 /*
@@ -48,7 +48,7 @@ describe('button.css radius', () => {
     return selector && value ? [{ selector: selector.trim(), value }] : []
   })
 
-  it.each(buttonSizes)('keeps round and dashed buttons fully round at %s', size => {
+  it.each(buttonContract.sizes)('keeps round and dashed buttons fully round at %s', size => {
     for (const axis of [{ shape: 'round' }, { variant: 'dashed' }]) {
       const button = document.createElement('button')
       button.className = 'a63-Button'

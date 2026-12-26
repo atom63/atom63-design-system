@@ -1,11 +1,4 @@
-import {
-  datePickerContract,
-  type DatePickerMode,
-  datePickerModes,
-  type DatePickerSize,
-  datePickerSizes,
-  themes,
-} from '@atom63/ui-foundation'
+import { datePickerContract, type DatePickerSize, themes } from '@atom63/ui-foundation'
 import { Label, PortalContainerProvider, UIProvider } from '@atom63/ui-react'
 import { DatePicker } from '@atom63/ui-react/calendar'
 import '@atom63/ui-react/styles.css'
@@ -35,10 +28,12 @@ const field = { display: 'grid', gap: 'var(--a63-spacing-item)' } as const
 const label = { color: 'var(--a63-text-primary)' } as const
 
 /** One date, or a range. The field is Select's trigger; the plate is Popover's. */
-export const Playground: StoryObj<Meta<{ mode?: DatePickerMode; size?: DatePickerSize }>> = {
+export const Playground: StoryObj<
+  Meta<{ mode?: (typeof datePickerContract.modes)[number]; size?: DatePickerSize }>
+> = {
   argTypes: {
-    mode: { control: 'inline-radio', options: datePickerModes },
-    size: { control: 'inline-radio', options: datePickerSizes },
+    mode: { control: 'inline-radio', options: datePickerContract.modes },
+    size: { control: 'inline-radio', options: datePickerContract.sizes },
   },
   args: { mode: datePickerContract.defaultMode, size: datePickerContract.defaultSize },
   render: ({ mode, size }) => (
@@ -153,7 +148,7 @@ export const Locales: Story = {
 export const Sizes: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--a63-spacing-item)' }}>
-      {datePickerSizes.map(size => (
+      {datePickerContract.sizes.map(size => (
         <DatePicker
           aria-label={`Due date, ${size}`}
           defaultValue={dec15}

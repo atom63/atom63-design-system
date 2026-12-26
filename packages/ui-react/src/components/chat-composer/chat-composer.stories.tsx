@@ -1,4 +1,4 @@
-import { chatComposerLayouts, chatComposerStatuses } from '@atom63/ui-foundation'
+import { chatComposerContract } from '@atom63/ui-foundation'
 import { Button, ChatComposer, UIProvider } from '@atom63/ui-react'
 import '@atom63/ui-react/styles.css'
 import type { Meta, StoryObj } from '@storybook/react-vite'
@@ -11,8 +11,8 @@ const meta = {
   title: 'UI React/ChatComposer',
   component: ChatComposer,
   argTypes: {
-    layout: { control: 'inline-radio', options: chatComposerLayouts },
-    status: { control: 'inline-radio', options: chatComposerStatuses },
+    layout: { control: 'inline-radio', options: chatComposerContract.layouts },
+    status: { control: 'inline-radio', options: chatComposerContract.statuses },
   },
   args: {
     footnote: 'AI can make mistakes. Check important info.',

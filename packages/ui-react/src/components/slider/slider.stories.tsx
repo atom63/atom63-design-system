@@ -1,4 +1,4 @@
-import { sliderContract, sliderTones, themes } from '@atom63/ui-foundation'
+import { sliderContract, themes } from '@atom63/ui-foundation'
 import { Slider, SliderValue, UIProvider } from '@atom63/ui-react'
 import '@atom63/ui-react/styles.css'
 import type { Meta, StoryObj } from '@storybook/react-vite'
@@ -97,7 +97,7 @@ export const Vertical: Story = {
 export const Tones: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 16, width: 280 }}>
-      {sliderTones.map(tone => (
+      {sliderContract.tones.map(tone => (
         <Slider aria-label={`${tone} tone`} defaultValue={60} key={tone} tone={tone} />
       ))}
     </div>

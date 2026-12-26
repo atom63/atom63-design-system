@@ -1,9 +1,8 @@
 import {
   comboboxContract,
   type ComboboxSize,
-  comboboxSizes,
+  inputContract,
   type InputVariant,
-  inputVariants,
   themes,
 } from '@atom63/ui-foundation'
 import {
@@ -146,8 +145,8 @@ function Multiple({
 /** One value: the field shows the chosen city; the list filters as you type. */
 export const Playground: StoryObj<Meta<{ size?: ComboboxSize; variant?: InputVariant }>> = {
   argTypes: {
-    size: { control: 'inline-radio', options: comboboxSizes },
-    variant: { control: 'inline-radio', options: inputVariants },
+    size: { control: 'inline-radio', options: comboboxContract.sizes },
+    variant: { control: 'inline-radio', options: inputContract.variants },
   },
   args: { size: comboboxContract.defaultSize, variant: comboboxContract.defaultVariant },
   render: ({ size, variant }) => (
@@ -232,7 +231,7 @@ export const Invalid: Story = {
 export const Variants: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--a63-spacing-group)' }}>
-      {inputVariants.map(variant => (
+      {inputContract.variants.map(variant => (
         <div key={variant} style={{ display: 'grid', gap: 'var(--a63-spacing-tight)' }}>
           <Single defaultValue="Tokyo" showClear variant={variant} />
           <Multiple variant={variant} />
@@ -245,7 +244,7 @@ export const Variants: Story = {
 export const Sizes: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--a63-spacing-group)' }}>
-      {comboboxSizes.map(size => (
+      {comboboxContract.sizes.map(size => (
         <div key={size} style={{ display: 'grid', gap: 'var(--a63-spacing-tight)' }}>
           <Single defaultValue="Tokyo" showClear size={size} />
           <Multiple size={size} />

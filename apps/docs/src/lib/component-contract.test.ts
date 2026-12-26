@@ -1,4 +1,4 @@
-import { buttonContract, buttonSizes, crossRendererContracts } from '@atom63/ui-foundation'
+import { buttonContract, crossRendererContracts } from '@atom63/ui-foundation'
 import { describe, expect, it } from 'vitest'
 
 import { componentCatalogItems } from './component-catalog'
@@ -30,7 +30,7 @@ describe('component contract docs', () => {
     const doc = getComponentContractDoc('button')
     const sizes = doc?.axes.find(axis => axis.name === 'sizes')
 
-    expect(sizes?.values).toEqual([...buttonSizes])
+    expect(sizes?.values).toEqual([...buttonContract.sizes])
     expect(sizes?.default).toBe(buttonContract.defaultSize)
     expect(doc?.axes.map(axis => axis.name)).not.toContain('slots')
     expect(doc?.archetypes.map(archetype => archetype.id)).toEqual([

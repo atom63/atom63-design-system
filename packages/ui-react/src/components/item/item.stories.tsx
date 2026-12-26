@@ -3,9 +3,7 @@ import {
   type ItemGroupSurface,
   type ItemGroupVariant,
   type ItemMediaAspect,
-  itemMediaAspects,
   type ItemMediaVariant,
-  itemTones,
   themes,
 } from '@atom63/ui-foundation'
 import { Bell, Bookmark, ChevronRight, Globe, Moon } from 'lucide-react'
@@ -157,7 +155,7 @@ export const SelectedAndCurrent: Story = {
 export const Tones: Story = {
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 24 }}>
-      {itemTones.map(tone => (
+      {itemContract.tones.map(tone => (
         <ItemGroup key={tone} style={{ width: 240 }}>
           {['Inbox', 'My issues', 'Projects'].map(label => (
             <Item
@@ -697,7 +695,7 @@ export const ForcedColors: Story = {
 export const MediaAspect: Story = {
   render: () => (
     <ItemGroup style={{ width: 'min(360px, 100%)' }}>
-      {itemMediaAspects.map((aspect, index) => (
+      {itemContract.mediaAspects.map((aspect, index) => (
         <Item key={aspect} variant="outline">
           <ItemMedia aspect={aspect} variant="image">
             <span

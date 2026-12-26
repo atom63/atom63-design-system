@@ -1,11 +1,4 @@
-import {
-  badgeContract,
-  badgeDotColors,
-  badgePaletteVariants,
-  badgeSizes,
-  badgeVariants,
-  themes,
-} from '@atom63/ui-foundation'
+import { badgeContract, themes } from '@atom63/ui-foundation'
 import { Badge, UIProvider } from '@atom63/ui-react'
 import '@atom63/ui-react/styles.css'
 import type { Meta, StoryObj } from '@storybook/react-vite'
@@ -15,8 +8,8 @@ const meta = {
   component: Badge,
   tags: ['!autodocs'],
   argTypes: {
-    variant: { control: 'inline-radio', options: badgeVariants },
-    size: { control: 'inline-radio', options: badgeSizes },
+    variant: { control: 'inline-radio', options: badgeContract.variants },
+    size: { control: 'inline-radio', options: badgeContract.sizes },
   },
   args: { children: 'Badge', variant: 'default', size: 'md' },
 } satisfies Meta<typeof Badge>
@@ -35,7 +28,7 @@ function Row({
   items,
 }: {
   label: string
-  items: readonly (typeof badgeVariants)[number][]
+  items: readonly (typeof badgeContract.variants)[number][]
 }) {
   return (
     <div>
@@ -67,7 +60,7 @@ export const Variants: Story = {
 export const Palette: Story = {
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
-      {badgePaletteVariants.map(variant => (
+      {badgeContract.paletteVariants.map(variant => (
         <Badge key={variant} variant={variant}>
           {variant}
         </Badge>
@@ -82,7 +75,7 @@ export const Dot: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 12 }}>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
-        {badgeDotColors.map(color => (
+        {badgeContract.dotColors.map(color => (
           <Badge dot={color} key={color} variant="outline">
             {color}
           </Badge>
@@ -106,7 +99,7 @@ export const Dot: Story = {
 export const Sizes: Story = {
   render: () => (
     <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-      {badgeSizes.map(size => (
+      {badgeContract.sizes.map(size => (
         <Badge key={size} size={size} variant="primary">
           {size}
         </Badge>

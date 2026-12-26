@@ -12,16 +12,6 @@ import { describe, expect, it } from 'vitest'
  */
 
 const componentsDir = dirname(fileURLToPath(import.meta.url))
-const contractsDir = join(
-  componentsDir,
-  '..',
-  '..',
-  '..',
-  'ui-foundation',
-  'contracts',
-  'components'
-)
-
 const packagesDir = join(componentsDir, '..', '..', '..')
 
 /** Every recipe binding under a package's src, by the component its recipe draws. */
@@ -52,10 +42,12 @@ const sourceOf = (slug: string): string => {
   return existsSync(own) || !bound ? own : bound
 }
 
-const withVariants = readdirSync(contractsDir)
-  .filter(file => file.endsWith('.json'))
-  .map(file => JSON.parse(readFileSync(join(contractsDir, file), 'utf8')))
-  .filter(source => source.contract?.variants)
+const specsDir = join(packagesDir, 'design', 'components')
+const withVariants = readdirSync(specsDir)
+  .map(name => join(specsDir, name, 'component.json'))
+  .filter(file => existsSync(file))
+  .map(file => JSON.parse(readFileSync(file, 'utf8')))
+  .filter(source => source.contract?.contract?.variants)
   .map(source => source.component as string)
 
 describe('contract variants', () => {

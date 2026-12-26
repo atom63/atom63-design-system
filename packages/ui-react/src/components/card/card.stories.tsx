@@ -1,4 +1,4 @@
-import { cardContract, type CardTitleSize, cardVariants, themes } from '@atom63/ui-foundation'
+import { cardContract, type CardTitleSize, themes } from '@atom63/ui-foundation'
 import {
   Badge,
   Button,
@@ -99,7 +99,7 @@ export const Playground: StoryObj<Meta<ComponentProps<typeof FullCard>>> = {
 export const Variants: Story = {
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 20 }}>
-      {cardVariants.map(variant => (
+      {cardContract.variants.map(variant => (
         <Card key={variant} style={{ width: 240 }} variant={variant}>
           <CardHeader>
             <CardLabel>{variant}</CardLabel>

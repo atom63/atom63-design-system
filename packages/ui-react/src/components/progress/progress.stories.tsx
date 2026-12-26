@@ -1,9 +1,4 @@
-import {
-  progressContract,
-  progressTones,
-  type ProgressValueTone,
-  themes,
-} from '@atom63/ui-foundation'
+import { progressContract, type ProgressValueTone, themes } from '@atom63/ui-foundation'
 import {
   Progress,
   ProgressIndicator,
@@ -85,7 +80,7 @@ export const Indeterminate: Story = {
 export const Tones: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 16, width: 280 }}>
-      {progressTones.map(tone => (
+      {progressContract.tones.map(tone => (
         <Progress aria-label={`${tone} tone`} key={tone} tone={tone} value={60} />
       ))}
     </div>
@@ -97,7 +92,7 @@ export const Tones: Story = {
 export const ForcedColors: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 16, width: 280 }}>
-      {progressTones.map(tone => (
+      {progressContract.tones.map(tone => (
         <Progress aria-label={`${tone} tone`} key={tone} tone={tone} value={60} />
       ))}
       <Progress aria-label="Indeterminate" value={null} />

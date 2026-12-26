@@ -1,13 +1,4 @@
-import {
-  brands,
-  buttonContract,
-  buttonShapes,
-  buttonSizes,
-  buttonVariants,
-  densities,
-  designLanguages,
-  inputs,
-} from '@atom63/ui-foundation'
+import { brands, buttonContract, densities, designLanguages, inputs } from '@atom63/ui-foundation'
 import { Button, UIProvider } from '@atom63/ui-react'
 import '@atom63/ui-react/styles.css'
 import type { Meta, StoryObj } from '@storybook/react-vite'
@@ -32,11 +23,11 @@ const meta = {
   argTypes: {
     variant: {
       control: 'select',
-      options: buttonVariants,
+      options: buttonContract.variants,
     },
     size: {
       control: 'select',
-      options: buttonSizes,
+      options: buttonContract.sizes,
     },
     loading: { control: 'boolean' },
     disabled: { control: 'boolean' },
@@ -78,7 +69,9 @@ export const Playground: Story = {
 }
 
 /* The media-facing variants (overlay, glass) only read over a backdrop; OverMedia shows them. */
-const flatVariants = buttonVariants.filter(variant => variant !== 'overlay' && variant !== 'glass')
+const flatVariants = buttonContract.variants.filter(
+  variant => variant !== 'overlay' && variant !== 'glass'
+)
 
 export const Variants: Story = {
   render: () => (
@@ -529,7 +522,7 @@ export const Shapes: Story = {
   render: () => (
     <EnvironmentShell>
       <div style={{ alignItems: 'center', display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
-        {buttonShapes.map(shape => (
+        {buttonContract.shapes.map(shape => (
           <Button key={shape} shape={shape} variant="outline">
             {shape}
           </Button>
@@ -652,7 +645,7 @@ export const Sizes: Story = {
   render: () => (
     <EnvironmentShell>
       <div style={{ alignItems: 'center', display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
-        {buttonSizes.map(size => (
+        {buttonContract.sizes.map(size => (
           <Button aria-label={size.startsWith('icon') ? 'Add' : undefined} key={size} size={size}>
             {size.startsWith('icon') ? <PlusIcon /> : size}
           </Button>
@@ -789,7 +782,7 @@ export const Loading: Story = {
     <EnvironmentShell>
       <div style={{ display: 'grid', gap: '0.875rem' }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
-          {buttonVariants
+          {buttonContract.variants
             .filter(variant => variant !== 'overlay' && variant !== 'glass')
             .map(variant => (
               <Button key={variant} loading variant={variant}>

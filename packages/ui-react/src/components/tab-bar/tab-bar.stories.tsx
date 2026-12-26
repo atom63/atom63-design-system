@@ -1,4 +1,4 @@
-import { tabBarTones, themes } from '@atom63/ui-foundation'
+import { tabBarContract, themes } from '@atom63/ui-foundation'
 import { TabBar, type TabBarItem, UIProvider } from '@atom63/ui-react'
 import '@atom63/ui-react/styles.css'
 import type { Meta, StoryObj } from '@storybook/react-vite'
@@ -31,7 +31,7 @@ const meta = {
   title: 'UI React/TabBar',
   component: TabBar,
   argTypes: {
-    tone: { control: 'inline-radio', options: tabBarTones },
+    tone: { control: 'inline-radio', options: tabBarContract.tones },
   },
   args: { items, tone: 'neutral' },
   decorators: [
@@ -51,7 +51,7 @@ export const Playground: Story = {}
 export const Tones: Story = {
   render: args => (
     <div style={{ display: 'grid', gap: 16 }}>
-      {tabBarTones.map(tone => (
+      {tabBarContract.tones.map(tone => (
         <TabBar {...args} key={tone} label={`Main (${tone})`} tone={tone} />
       ))}
     </div>

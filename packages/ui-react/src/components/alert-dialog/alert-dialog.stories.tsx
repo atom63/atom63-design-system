@@ -1,4 +1,4 @@
-import { alertDialogContract, alertDialogVariants, themes } from '@atom63/ui-foundation'
+import { alertDialogContract, themes } from '@atom63/ui-foundation'
 import {
   AlertDialog,
   AlertDialogAction,
@@ -34,7 +34,7 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-function VariantIcon({ variant }: { variant: (typeof alertDialogVariants)[number] }) {
+function VariantIcon({ variant }: { variant: (typeof alertDialogContract.variants)[number] }) {
   if (variant === 'success') {
     return <CheckCircle2 aria-hidden />
   }
@@ -102,7 +102,7 @@ function StagedAlert({
   variant,
 }: {
   label: string
-  variant: (typeof alertDialogVariants)[number]
+  variant: (typeof alertDialogContract.variants)[number]
 }) {
   return (
     <div style={cellStyle}>
@@ -181,7 +181,7 @@ export const Confirm: Story = {
 export const Variants: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 12, inlineSize: '100%' }}>
-      {alertDialogVariants.map(variant => (
+      {alertDialogContract.variants.map(variant => (
         <StagedAlert key={variant} label={variant} variant={variant} />
       ))}
     </div>

@@ -1,4 +1,4 @@
-import { mediaTileSizes, themes } from '@atom63/ui-foundation'
+import { mediaTileContract, themes } from '@atom63/ui-foundation'
 import { Button, MediaTile, UIProvider } from '@atom63/ui-react'
 import '@atom63/ui-react/styles.css'
 import type { Meta, StoryObj } from '@storybook/react-vite'
@@ -26,7 +26,7 @@ const meta = {
   title: 'UI React/MediaTile',
   component: MediaTile,
   argTypes: {
-    size: { control: 'inline-radio', options: mediaTileSizes },
+    size: { control: 'inline-radio', options: mediaTileContract.sizes },
   },
   args: { label: 'Forest', media: <Swatch hue="green" />, size: 'md' },
 } satisfies Meta<typeof MediaTile>
@@ -276,7 +276,7 @@ export const AccentTone: Story = {
 export const Sizes: Story = {
   render: () => (
     <div style={{ display: 'flex', gap: 12, alignItems: 'end' }}>
-      {mediaTileSizes.map(size => (
+      {mediaTileContract.sizes.map(size => (
         <div key={size} style={{ inlineSize: size === 'sm' ? '6rem' : '9rem' }}>
           <MediaTile label={`Forest ${size}`} media={<Swatch hue="green" />} size={size} />
         </div>

@@ -1,4 +1,4 @@
-import { themes, toggleContract, toggleSizes, toggleTones } from '@atom63/ui-foundation'
+import { themes, toggleContract } from '@atom63/ui-foundation'
 import { Toggle, UIProvider } from '@atom63/ui-react'
 import '@atom63/ui-react/styles.css'
 import type { Meta, StoryObj } from '@storybook/react-vite'
@@ -9,8 +9,8 @@ const meta = {
   title: 'UI React/Toggle',
   component: Toggle,
   argTypes: {
-    size: { control: 'inline-radio', options: toggleSizes },
-    tone: { control: 'inline-radio', options: toggleTones },
+    size: { control: 'inline-radio', options: toggleContract.sizes },
+    tone: { control: 'inline-radio', options: toggleContract.tones },
     defaultPressed: { control: 'boolean' },
     disabled: { control: 'boolean' },
   },
@@ -25,7 +25,7 @@ export const Playground: Story = {}
 export const Sizes: Story = {
   render: () => (
     <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-      {toggleSizes.map(size => (
+      {toggleContract.sizes.map(size => (
         <Toggle key={size} defaultPressed size={size}>
           {size}
         </Toggle>
@@ -37,7 +37,7 @@ export const Sizes: Story = {
 export const IconSizes: Story = {
   render: () => (
     <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-      {toggleSizes.map(size => (
+      {toggleContract.sizes.map(size => (
         <Toggle key={size} defaultPressed size={size}>
           <Star aria-hidden fill="currentColor" />
           {size}

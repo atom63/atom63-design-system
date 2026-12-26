@@ -1,5 +1,5 @@
 {
-  "$comment": "The components with a SwiftUI renderer, in catalog order. Each component keeps its cross-renderer contract in contracts/components/<name>.json under crossRenderer.",
+  "$comment": "The components with a SwiftUI renderer, in catalog order. Each component keeps its cross-renderer contract in components/<name>/component.json under contract.crossRenderer.",
   "version": 3,
   "components": [
     "button",

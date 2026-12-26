@@ -1,4 +1,4 @@
-import { numberFieldSizes, themes } from '@atom63/ui-foundation'
+import { numberFieldContract, themes } from '@atom63/ui-foundation'
 import { Field, FieldLabel, NumberField, UIProvider } from '@atom63/ui-react'
 import '@atom63/ui-react/styles.css'
 import type { Meta, StoryObj } from '@storybook/react-vite'
@@ -7,7 +7,7 @@ const meta = {
   title: 'UI React/NumberField',
   component: NumberField,
   argTypes: {
-    size: { control: 'inline-radio', options: numberFieldSizes },
+    size: { control: 'inline-radio', options: numberFieldContract.sizes },
   },
   args: { 'aria-label': 'Seed', defaultValue: 28176, min: 0, size: 'md' },
 } satisfies Meta<typeof NumberField>
@@ -38,7 +38,7 @@ export const WithLabel: Story = {
 export const Sizes: Story = {
   render: () => (
     <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-      {numberFieldSizes.map(size => (
+      {numberFieldContract.sizes.map(size => (
         <div key={size} style={{ inlineSize: '10rem' }}>
           <NumberField aria-label={`Value, ${size}`} defaultValue={12} size={size} />
         </div>

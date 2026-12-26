@@ -1,4 +1,4 @@
-import { chartLayouts, chartSizes, chartTypes, themes } from '@atom63/ui-foundation'
+import { chartContract, themes } from '@atom63/ui-foundation'
 import { Skeleton, UIProvider } from '@atom63/ui-react'
 import { Chart } from '@atom63/ui-react/chart'
 import '@atom63/ui-react/styles.css'
@@ -35,9 +35,9 @@ const meta = {
   title: 'UI React/Chart',
   component: Chart,
   argTypes: {
-    size: { control: 'inline-radio', options: chartSizes },
-    type: { control: 'inline-radio', options: chartTypes },
-    layout: { control: 'inline-radio', options: chartLayouts },
+    size: { control: 'inline-radio', options: chartContract.sizes },
+    type: { control: 'inline-radio', options: chartContract.types },
+    layout: { control: 'inline-radio', options: chartContract.layouts },
     table: { control: 'inline-radio', options: ['hidden', 'toggle'] },
   },
   args: {

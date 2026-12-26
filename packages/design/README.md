@@ -18,11 +18,11 @@ generator in `scripts/` stays in the repository.
 | `policies/containers.json` | `schema/containers.schema.json` | the container query of each container step a recipe rule names (`when.container`), for a component laid out by the width it is given (Timeline's date column); `scripts/policies.test.mjs` holds them to Tailwind's `--container-*` |
 | `policies/viewports.json` | `schema/viewports.schema.json` | the media query of each viewport step a recipe rule names (`when.viewport`), read by `scripts/recipes.mjs`; `scripts/policies.test.mjs` holds the type scale's `@media` steps and Tailwind's `--breakpoint-*` to the same widths |
 | `components/button/recipe.json` | `schema/recipe.schema.json` | `packages/ui-react/src/components/button/button.css`, through `button.binding.json` |
-| `components/<name>/component.json` (all 98) | `schema/component.schema.json` | `packages/ui-foundation/contracts/components/<name>.json` from its `contract` block, with `crossRenderer` projected from the spec; `generated/transitions.json` from its transitions; `generated/component-usage.json` from its `usage` |
+| `components/<name>/component.json` (all 98) | `schema/component.schema.json` | `packages/ui-foundation/src/components/<name>/<name>-contract.ts` and `generated/component-contracts.json` from its `contract` block, and the cross-renderer contracts with the rest projected from the spec (`pnpm --filter @atom63/ui-foundation generate:contracts`); `generated/transitions.json` from its transitions; `generated/component-usage.json` from its `usage` |
 | `motion/component-motion.json` | `schema/component-motion.schema.json` | the springs and tweens components run in JavaScript (Motion), one module per package: `packages/ui-react/src/lib/component-motion.generated.ts`, and the same in `@atom63/mdx` and `@atom63/widgets`; a value a motion token holds is referenced as the token |
 | `tokens/**` | the DTCG and resolver schemas the styles build checks | `@atom63/styles`' CSS and manifest, built from these files where they are (`scripts/token-sources.mjs` maps each to the path styles serves it at); `pnpm --filter @atom63/styles generate:tokens` copies into `packages/styles/src/` only the stylesheets and the exported JSON the package publishes |
 | `tokens/themes/<id>/theme.json` | `schema/theme.schema.json` (its signature checked against `policies/theme-levers.json`, `schema/theme-levers.schema.json`) | the theme registry: `themes/index.css`, the `./themes/<id>` exports and value tables of `@atom63/styles`, `themeRegistry` in `@atom63/ui-foundation` and the Figma plugin's sources (a theme folder's resolver and native CSS are copied flat, `themes/<id>.resolver.json`) |
-| `contracts/**` | `contracts/schema/component-intent.schema.json` | a copy under `packages/ui-foundation/contracts/` (the shared lists, the contract schema, the cross-renderer catalog) |
+| `contracts/**` | `contracts/schema/component-intent.schema.json` | the shared lists' TypeScript in `packages/ui-foundation/src/components`, the schema every `contract` block is checked against, and the catalog order of the cross-renderer contracts |
 | `components/<name>/recipe.json`, through `lib/recipe.mjs` | | `generated/<name>.cells.json`: the golden cells every renderer must draw; `generated/<name>.layers.json`: the expression tree, per look, of each layered token the cells leave unevaluated (shadow lists, stacked gradients, transforms, native-only values) and the values those trees read, so a native renderer evaluates them itself |
 
 ## Derivation expressions
@@ -74,9 +74,8 @@ of one axis, to a generated TypeScript module the component spreads on the eleme
 (Toaster's `toaster-style.ts`).
 The root may be a list of selectors, each keeping its own weight (Input's styled box and its group),
 so a component's own class on one of them wins or loses as it did before the recipe.
-`pnpm generate:design` prints `<name>.css` from the three for every binding it finds. Button is the first component here
-(ADR 0010, Phase 3); `pnpm compare:computed --component button` showed no computed-style
-difference from the hand-written stylesheet across every axis and state.
+`pnpm generate:design` prints `<name>.css` from the three for every binding it finds. Button was the first component here
+(ADR 0010, Phase 3).
 
 ## Recipe semantics and golden cells
 

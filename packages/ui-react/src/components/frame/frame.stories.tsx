@@ -1,4 +1,4 @@
-import { frameBorders, frameContract, frameVariants, themes } from '@atom63/ui-foundation'
+import { frameContract, themes } from '@atom63/ui-foundation'
 import {
   Frame,
   FrameDescription,
@@ -16,8 +16,8 @@ const meta = {
   title: 'UI React/Frame',
   component: Frame,
   argTypes: {
-    variant: { control: 'inline-radio', options: frameVariants },
-    border: { control: 'inline-radio', options: frameBorders },
+    variant: { control: 'inline-radio', options: frameContract.variants },
+    border: { control: 'inline-radio', options: frameContract.borders },
   },
   args: { variant: frameContract.defaultVariant, border: frameContract.defaultBorder },
 } satisfies Meta<typeof Frame>
@@ -54,7 +54,7 @@ export const Variants: Story = {
   parameters: repeatedLandmarks,
   render: args => (
     <div style={{ display: 'grid', gap: 16 }}>
-      {frameVariants.map(variant => (
+      {frameContract.variants.map(variant => (
         <Frame {...args} key={variant} style={{ maxWidth: '100%', width: 320 }} variant={variant}>
           <FrameHeader>
             <FrameTitle>{variant}</FrameTitle>
@@ -72,7 +72,7 @@ export const Borders: Story = {
   parameters: repeatedLandmarks,
   render: () => (
     <div style={{ display: 'grid', gap: 16 }}>
-      {frameBorders.map(border => (
+      {frameContract.borders.map(border => (
         <Frame
           border={border}
           key={border}

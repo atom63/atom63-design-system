@@ -1,4 +1,4 @@
-import { chatMessageAppearances, chatMessageRoles } from '@atom63/ui-foundation'
+import { chatMessageContract } from '@atom63/ui-foundation'
 import {
   Avatar,
   AvatarFallback,
@@ -17,8 +17,8 @@ const meta = {
   title: 'UI React/ChatMessage',
   component: ChatMessage,
   argTypes: {
-    appearance: { control: 'inline-radio', options: chatMessageAppearances },
-    from: { control: 'inline-radio', options: chatMessageRoles },
+    appearance: { control: 'inline-radio', options: chatMessageContract.appearances },
+    from: { control: 'inline-radio', options: chatMessageContract.roles },
   },
   args: {
     appearance: 'plain',

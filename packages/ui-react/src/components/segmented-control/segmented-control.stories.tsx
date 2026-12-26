@@ -1,10 +1,4 @@
-import {
-  segmentedControlContract,
-  segmentedControlSizes,
-  segmentedControlTones,
-  segmentedControlVariants,
-  themes,
-} from '@atom63/ui-foundation'
+import { segmentedControlContract, themes } from '@atom63/ui-foundation'
 import { SegmentedControl, UIProvider } from '@atom63/ui-react'
 import '@atom63/ui-react/styles.css'
 import type { Meta, StoryObj } from '@storybook/react-vite'
@@ -61,10 +55,10 @@ function Demo({
   animateBackplate?: boolean
   initialValue?: string
   items?: { disabled?: boolean; label: string; value: string }[]
-  size?: (typeof segmentedControlSizes)[number]
+  size?: (typeof segmentedControlContract.sizes)[number]
   tabClassName?: string
-  tone?: (typeof segmentedControlTones)[number]
-  variant?: (typeof segmentedControlVariants)[number]
+  tone?: (typeof segmentedControlContract.tones)[number]
+  variant?: (typeof segmentedControlContract.variants)[number]
 }) {
   const [value, setValue] = useState(initialValue)
   return (
@@ -86,9 +80,9 @@ const meta = {
   title: 'UI React/SegmentedControl',
   component: SegmentedControl,
   argTypes: {
-    size: { control: 'inline-radio', options: segmentedControlSizes },
-    variant: { control: 'inline-radio', options: segmentedControlVariants },
-    tone: { control: 'inline-radio', options: segmentedControlTones },
+    size: { control: 'inline-radio', options: segmentedControlContract.sizes },
+    variant: { control: 'inline-radio', options: segmentedControlContract.variants },
+    tone: { control: 'inline-radio', options: segmentedControlContract.tones },
     animateBackplate: { control: 'boolean' },
   },
   args: {
@@ -136,7 +130,7 @@ export const Backplate: Story = {
 export const Sizes: Story = {
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'center' }}>
-      {segmentedControlSizes.map(size => (
+      {segmentedControlContract.sizes.map(size => (
         <Demo key={size} size={size} />
       ))}
     </div>
@@ -198,7 +192,7 @@ export const PhoneTarget: Story = {
   render: () => (
     <UIProvider input="pointer">
       <div data-a63-form-factor="phone" style={{ display: 'grid', gap: 12, justifyItems: 'start' }}>
-        {segmentedControlSizes.map(size => (
+        {segmentedControlContract.sizes.map(size => (
           <Demo key={size} size={size} />
         ))}
       </div>

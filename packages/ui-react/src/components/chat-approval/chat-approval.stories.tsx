@@ -1,4 +1,4 @@
-import { chatApprovalStatuses } from '@atom63/ui-foundation'
+import { chatApprovalContract } from '@atom63/ui-foundation'
 import { ChatApproval, ChatMessage } from '@atom63/ui-react'
 import '@atom63/ui-react/styles.css'
 import type { Meta, StoryObj } from '@storybook/react-vite'
@@ -12,7 +12,7 @@ const meta = {
   component: ChatApproval,
   args: { title: 'Delete 3 drafts?', status: 'requested' },
   argTypes: {
-    status: { control: 'inline-radio', options: chatApprovalStatuses },
+    status: { control: 'inline-radio', options: chatApprovalContract.statuses },
   },
 } satisfies Meta<typeof ChatApproval>
 
@@ -35,7 +35,7 @@ export const Playground: Story = {
 export const Statuses: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: '1rem' }}>
-      {chatApprovalStatuses.map(status => (
+      {chatApprovalContract.statuses.map(status => (
         <ChatApproval icon={<Trash2 />} key={status} status={status} title="Delete 3 drafts?">
           {detail}
         </ChatApproval>

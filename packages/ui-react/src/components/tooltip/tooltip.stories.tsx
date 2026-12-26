@@ -1,4 +1,4 @@
-import { themes, tooltipContract, tooltipSides } from '@atom63/ui-foundation'
+import { themes, tooltipContract } from '@atom63/ui-foundation'
 import {
   Button,
   Tooltip,
@@ -41,7 +41,7 @@ export const Playground: Story = {
 export const Sides: Story = {
   render: () => (
     <>
-      {tooltipSides.map(side => (
+      {tooltipContract.sides.map(side => (
         <Tooltip key={side}>
           <TooltipTrigger render={<Button variant="outline">{side}</Button>} />
           <TooltipPopup side={side} sideOffset={8}>

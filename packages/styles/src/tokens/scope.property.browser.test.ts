@@ -202,6 +202,7 @@ const oneAxis = fc
 const settings = fc.oneof(anySettings, oneAxis, fc.constant({} as Settings))
 
 describe('nested scopes resolve every manifest token like the root', () => {
+  // A thousand nested scopes take 6 to 13 s on a CI runner, too close to the default 15 s limit.
   it('for any 1-4 levels of random scope settings', () => {
     fc.assert(
       fc.property(
@@ -223,7 +224,7 @@ describe('nested scopes resolve every manifest token like the root', () => {
         ],
       }
     )
-  })
+  }, 60_000)
 
   it('generates a themed root with a nested theme-only scope', () => {
     const samples = fc.sample(

@@ -1,4 +1,4 @@
-import { alertContract, alertVariants, themes } from '@atom63/ui-foundation'
+import { alertContract, themes } from '@atom63/ui-foundation'
 import {
   Alert,
   AlertAction,
@@ -102,7 +102,7 @@ export const Playground: Story = {
 export const Variants: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 10, maxWidth: 420 }}>
-      {alertVariants.map(variant => (
+      {alertContract.variants.map(variant => (
         <Alert key={variant} variant={variant}>
           <AlertIcon>
             <Info aria-hidden />
@@ -138,7 +138,7 @@ export const ActionVariants: Story = {
   play: ({ canvasElement }) => expectActionContrast(canvasElement),
   render: () => (
     <div style={{ display: 'grid', gap: 10, maxWidth: 560 }}>
-      {alertVariants.map(variant => (
+      {alertContract.variants.map(variant => (
         <Alert key={variant} variant={variant}>
           <AlertIcon>
             <Info aria-hidden />
@@ -272,7 +272,7 @@ export const ActionThemes: Story = {
                 padding: '0.75rem',
               }}
             >
-              {alertVariants.map(variant => (
+              {alertContract.variants.map(variant => (
                 <Alert key={variant} variant={variant}>
                   <AlertTitle style={{ textTransform: 'capitalize' }}>
                     {theme} {mode} {variant}

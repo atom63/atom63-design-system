@@ -38,7 +38,6 @@ export function specComponents() {
     .sort()
 }
 
-export const contractFile = name => `packages/ui-foundation/contracts/components/${name}.json`
 export const specFile = name => `packages/design/components/${name}/component.json`
 const recipeFile = name => `packages/design/components/${name}/recipe.json`
 
@@ -83,7 +82,7 @@ export function componentProblems(
   const at = message => problems.push(`${file}: ${message}`)
   if (spec.component !== name)
     at(`names component "${spec.component}" but sits in components/${name}`)
-  // The spec's own `contract` block is the contract; ui-foundation's JSON is generated from it.
+  // The spec's own `contract` block is the contract.
   contract ??= spec.contract
   if (!contract) {
     at('has no `contract` block')

@@ -123,7 +123,7 @@ describe('resolved components', () => {
       { name: 'sizes', values: ['sm', 'md'], default: 'md' },
     ])
     assert.deepEqual(resolved.slots, ['root'])
-    assert.equal(resolved.source, 'packages/ui-foundation/contracts/components/button.json')
+    assert.equal(resolved.source, 'packages/design/components/button/component.json')
     assert.equal(resolved.maturity, 'stable')
   })
 

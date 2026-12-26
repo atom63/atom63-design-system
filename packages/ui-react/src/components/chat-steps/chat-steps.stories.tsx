@@ -1,4 +1,4 @@
-import { chatStepsStatuses } from '@atom63/ui-foundation'
+import { chatStepsContract } from '@atom63/ui-foundation'
 import { ChatMessage, ChatStep, ChatSteps } from '@atom63/ui-react'
 import '@atom63/ui-react/styles.css'
 import type { Meta, StoryObj } from '@storybook/react-vite'
@@ -40,7 +40,7 @@ export const Playground: Story = {
 export const Statuses: Story = {
   render: args => (
     <ChatSteps {...args} label="Every status">
-      {chatStepsStatuses.map(status => (
+      {chatStepsContract.statuses.map(status => (
         <ChatStep key={status} status={status}>
           {`Step with status ${status}`}
         </ChatStep>

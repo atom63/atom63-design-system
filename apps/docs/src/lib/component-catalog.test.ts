@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buttonSizes, buttonStates, buttonVariants } from '@atom63/ui-foundation'
+import { buttonContract } from '@atom63/ui-foundation'
 import * as uiReactRootApi from '@atom63/ui-react'
 import * as uiReactCalendarApi from '@atom63/ui-react/calendar'
 import * as uiReactChartApi from '@atom63/ui-react/chart'
@@ -170,11 +170,13 @@ describe('component catalog inventory', () => {
     const keys = (lines: Readonly<Record<string, string>> | undefined) =>
       Object.keys(lines ?? {}).sort()
 
-    expect(keys(button?.axisGuidance?.variant)).toEqual([...buttonVariants].sort())
+    expect(keys(button?.axisGuidance?.variant)).toEqual([...buttonContract.variants].sort())
     // Rendered sizes only: icon-only steps and the tile are layouts of the same sizes.
-    const renderedSizes = buttonSizes.filter(size => !size.startsWith('icon') && size !== 'tile')
+    const renderedSizes = buttonContract.sizes.filter(
+      size => !size.startsWith('icon') && size !== 'tile'
+    )
     expect(keys(button?.axisGuidance?.size)).toEqual([...renderedSizes].sort())
-    expect(keys(button?.axisGuidance?.state)).toEqual([...buttonStates].sort())
+    expect(keys(button?.axisGuidance?.state)).toEqual([...buttonContract.states].sort())
   })
 
   it('carries axis guidance into the component Markdown only when present', () => {

@@ -187,12 +187,12 @@ export const otherPackageReferences = {
 import '@atom63/ui-react/styles.css'
 
 import { Badge, Button, Card, CardContent, CardHeader, CardTitle, Input } from '@atom63/ui-react'
-import { buttonContract, type ButtonContract } from '@atom63/ui-foundation'
+import { buttonContract, type ButtonVariant } from '@atom63/ui-foundation'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 
-const foundationContract: ButtonContract = buttonContract
-void foundationContract
+const foundationVariant: ButtonVariant = buttonContract.defaultVariant
+void foundationVariant
 
 function App() {
   return (

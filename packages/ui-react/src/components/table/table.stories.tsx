@@ -1,4 +1,4 @@
-import { tableContract, tableTones, themes } from '@atom63/ui-foundation'
+import { tableContract, themes } from '@atom63/ui-foundation'
 import {
   Button,
   Checkbox,
@@ -407,7 +407,7 @@ export const Tones: Story = {
         maxWidth: '100%',
       }}
     >
-      {tableTones.map(tone => (
+      {tableContract.tones.map(tone => (
         <Table key={tone} size="sm" tone={tone}>
           <TableCaption>tone=&quot;{tone}&quot;</TableCaption>
           <TableHeader>

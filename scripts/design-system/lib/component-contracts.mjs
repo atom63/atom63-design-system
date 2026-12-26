@@ -1,43 +1,64 @@
 /**
- * Reads the component contract sources in packages/ui-foundation/contracts:
- * components/<slug>.json (one per component), shared/<name>.json (lists several
- * components use) and cross-renderer.json (the components with a behavior
- * contract, in catalog order). The format is described by
- * contracts/schema/component-intent.schema.json.
+ * Reads the component contract sources in packages/design: the `contract` block
+ * of components/<slug>/component.json (one per component), and in contracts/
+ * shared/<name>.json (lists several components use) and cross-renderer.json (the
+ * components with a behavior contract, in catalog order). The format is described
+ * by contracts/schema/component-intent.schema.json.
  *
  * A source has `lists` (the value lists a contract is made of: axes, states,
  * slots, token slots, or a map such as Frame's presets), a `contract` object
- * whose fields are literals or `{ "$ref": "#/lists/<key>" }` (another file:
- * `./button.json#/lists/sizes`, `../shared/selection.json#/lists/tokenSlots`),
+ * whose fields are literals or `{ "$ref": "#/lists/<key>" }` (another source by
+ * name: `./button.json#/lists/sizes`, `../shared/selection.json#/lists/tokenSlots`),
  * optional `parts` with their own lists and contract (Input's `group`), and an
  * optional `crossRenderer` contract. The TypeScript names follow from the
  * component name; `exportPrefix`, `exportName` and `typeName` override them.
  */
-import { readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 
-export const contractsDir = 'packages/ui-foundation/contracts'
+import { crossRendererProjection } from '../../../packages/design/scripts/components.mjs'
+
+export const contractsDir = 'packages/design/contracts'
+
+/** The file a source is written in, from the repository root. */
+export const sourceFile = ({ folder, name }) =>
+  folder === 'components'
+    ? `packages/design/components/${name}/component.json`
+    : `${contractsDir}/${folder}/${name}.json`
 
 export const camel = slug => slug.replace(/-([a-z0-9])/g, (_, letter) => letter.toUpperCase())
 export const pascal = name => camel(name).replace(/^./, letter => letter.toUpperCase())
 export const singular = name => name.replace(/ies$/, 'y').replace(/s$/, '')
 
-/** Every contract source, keyed by `components/<slug>` or `shared/<name>`. */
+/**
+ * Every contract source, keyed by `components/<slug>` or `shared/<name>`. A component's
+ * cross-renderer block is completed from its spec, which holds the shared half of it.
+ */
 export function loadContractSources(root) {
+  const read = file => JSON.parse(readFileSync(path.join(root, file), 'utf8'))
   const sources = new Map()
-  for (const folder of ['components', 'shared']) {
-    const dir = path.join(root, contractsDir, folder)
-    for (const file of readdirSync(dir)
-      .filter(name => name.endsWith('.json'))
-      .sort()) {
-      const name = file.slice(0, -'.json'.length)
-      const doc = JSON.parse(readFileSync(path.join(dir, file), 'utf8'))
-      const declared = folder === 'components' ? doc.component : doc.shared
-      if (declared !== name) {
-        throw new Error(`${folder}/${file}: names itself "${declared}"; expected "${name}"`)
-      }
-      sources.set(`${folder}/${name}`, { id: `${folder}/${name}`, folder, name, doc })
+  const add = (folder, name, doc, declared) => {
+    const source = { id: `${folder}/${name}`, folder, name, doc }
+    if (declared !== name) {
+      throw new Error(`${sourceFile(source)}: names itself "${declared}"; expected "${name}"`)
     }
+    sources.set(source.id, source)
+  }
+  for (const name of readdirSync(path.join(root, 'packages/design/components')).sort()) {
+    const file = sourceFile({ folder: 'components', name })
+    if (!existsSync(path.join(root, file))) continue
+    const { component, contract, ...spec } = read(file)
+    if (!contract) throw new Error(`${file}: no \`contract\` block`)
+    const doc = { component, ...contract }
+    if (doc.crossRenderer) {
+      doc.crossRenderer = crossRendererProjection(name, doc.crossRenderer, spec)
+    }
+    add('components', name, doc, component)
+  }
+  for (const file of readdirSync(path.join(root, contractsDir, 'shared')).sort()) {
+    const name = file.replace(/\.json$/, '')
+    const doc = read(sourceFile({ folder: 'shared', name }))
+    add('shared', name, doc, doc.shared)
   }
   return sources
 }
@@ -247,7 +268,7 @@ export function resolvedComponent(sources, source) {
   const named = field => (listOf(field) ? values(listOf(field)) : [])
   const contract = source.doc.contract ?? {}
   return {
-    source: `${contractsDir}/${source.folder}/${source.name}.json`,
+    source: sourceFile(source),
     exportName: `${main.prefix}Contract`,
     maturity: source.doc.maturity,
     ...(source.doc.description ? { description: source.doc.description } : {}),

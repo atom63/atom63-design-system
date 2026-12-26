@@ -2,7 +2,6 @@ import {
   sidebarContract,
   type SidebarMenuButtonSize,
   type SidebarMenuButtonTone,
-  sidebarMenuButtonTones,
   type SidebarMenuButtonVariant,
   type SidebarMenuSubButtonSize,
   themes,
@@ -230,7 +229,7 @@ export const States: Story = {
 export const MenuButtonTones: Story = {
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 24 }}>
-      {sidebarMenuButtonTones.map(tone => (
+      {sidebarContract.menuButtonTones.map(tone => (
         <SidebarProvider key={tone} style={{ minHeight: 0, width: 'auto' }}>
           <Sidebar aria-label={`${tone} sidebar`} collapsible="none">
             <SidebarContent>

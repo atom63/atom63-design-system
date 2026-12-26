@@ -1,4 +1,4 @@
-import { brands, switchContract, switchSizes, themes } from '@atom63/ui-foundation'
+import { brands, switchContract, themes } from '@atom63/ui-foundation'
 import { Switch, UIProvider } from '@atom63/ui-react'
 import '@atom63/ui-react/styles.css'
 import type { Meta, StoryObj } from '@storybook/react-vite'
@@ -9,7 +9,7 @@ const meta = {
   title: 'UI React/Switch',
   component: Switch,
   argTypes: {
-    size: { control: 'inline-radio', options: switchSizes },
+    size: { control: 'inline-radio', options: switchContract.sizes },
     defaultChecked: { control: 'boolean' },
     disabled: { control: 'boolean' },
   },
@@ -113,7 +113,7 @@ function IconSwitch({
 }: {
   className?: string
   defaultChecked?: boolean
-  size?: (typeof switchSizes)[number]
+  size?: (typeof switchContract.sizes)[number]
 }) {
   const [checked, setChecked] = useState(defaultChecked)
   return (
@@ -172,7 +172,7 @@ export const Sizes: Story = {
   render: () => (
     <EnvironmentShell>
       <div style={{ display: 'grid', gap: '0.75rem' }}>
-        {switchSizes.map(size => (
+        {switchContract.sizes.map(size => (
           <Row key={size}>
             <Switch aria-label="Example switch" size={size} />
             <Switch aria-label="Example switch, checked" defaultChecked size={size} />
@@ -190,7 +190,7 @@ export const RightToLeft: Story = {
   render: () => (
     <UIProvider dir="rtl" lang="ar">
       <div style={{ display: 'grid', gap: '0.75rem' }}>
-        {switchSizes.map(size => (
+        {switchContract.sizes.map(size => (
           <Row key={size}>
             <Switch aria-label="مثال" size={size} />
             <Switch aria-label="مثال، مفعّل" defaultChecked size={size} />
@@ -226,7 +226,7 @@ export const PhoneFormFactor: Story = {
         <UIProvider designLanguage="web" input="pointer" key={mode} mode={mode}>
           <div data-a63-form-factor="phone">
             <PreviewCard label={`phone / ${mode}`}>
-              {switchSizes.map(size => (
+              {switchContract.sizes.map(size => (
                 <Row key={size}>
                   <Switch aria-label="Example switch" size={size} />
                   <Switch aria-label="Example switch, checked" defaultChecked size={size} />
@@ -258,7 +258,7 @@ export const WithThumbIcon: Story = {
             default tokens
           </span>
         </Row>
-        {switchSizes.map(size => (
+        {switchContract.sizes.map(size => (
           <Row key={size}>
             <IconSwitch size={size} />
             <IconSwitch defaultChecked size={size} />

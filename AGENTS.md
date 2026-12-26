@@ -9,7 +9,7 @@ version for coding agents.
 | Path | Contents |
 | --- | --- |
 | `packages/styles` | `@atom63/styles`: the CSS and manifest generated from the DTCG token sources in `packages/design/tokens` |
-| `packages/ui-foundation` | `@atom63/ui-foundation`: the component contracts generated from `packages/design` (`contracts/**` and `src/components/<name>/<name>-contract.ts`) and the cross-renderer contracts |
+| `packages/ui-foundation` | `@atom63/ui-foundation`: the component contracts generated from `packages/design` (`src/components/<name>/<name>-contract.ts`) and the cross-renderer contracts |
 | `packages/ui-react` | `@atom63/ui-react`: React components, recipes (`<name>.css`), stories and tests |
 | `packages/mdx` | `@atom63/mdx`: MDX prose components and blocks |
 | `packages/logo` | `@atom63/logo`: the ATOM63 logo components |
@@ -64,10 +64,10 @@ version for coding agents.
   `packages/design/tokens`, never a copy (`packages/design/scripts/token-sources.mjs`). Never edit a
   copy, the generated CSS or the manifest by hand; `pnpm check:generated` fails on one that differs.
 - **Change a component contract in its spec**: the `contract` block of
-  `packages/design/components/<name>/component.json`. Run `pnpm generate:design`, which writes
-  `packages/ui-foundation/contracts/**` (with `crossRenderer` projected from the spec), then
-  `pnpm --filter @atom63/ui-foundation generate:contracts`. Never edit anything under
-  `packages/ui-foundation/contracts`, the generated `*-contract.ts` or the component barrels by hand.
+  `packages/design/components/<name>/component.json`. Then run
+  `pnpm --filter @atom63/ui-foundation generate:contracts`, which writes the TypeScript from it (with
+  `crossRenderer` completed from the spec). Never edit the generated `*-contract.ts` or the component
+  barrels by hand.
 - **Write design decisions in `packages/design`** (ADR 0010), the one code source of the design point
   of view. It holds the agent rules, the craft rubric and every component's spec (`component.json`:
   usage, anatomy, states, behaviour, outcomes, motion and contract), with a recipe (`recipe.json`, which

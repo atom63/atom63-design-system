@@ -1,4 +1,4 @@
-import { layeredScenePlacements, layeredSceneWidths } from '@atom63/ui-foundation'
+import { layeredSceneContract } from '@atom63/ui-foundation'
 import {
   Badge,
   Button,
@@ -33,8 +33,8 @@ const meta = {
   component: LayeredScene,
   parameters: { layout: 'fullscreen' },
   argTypes: {
-    placement: { control: 'inline-radio', options: layeredScenePlacements },
-    width: { control: 'inline-radio', options: layeredSceneWidths },
+    placement: { control: 'inline-radio', options: layeredSceneContract.placements },
+    width: { control: 'inline-radio', options: layeredSceneContract.widths },
   },
   args: { placement: 'center-bottom', width: 'wide' },
 } satisfies Meta<typeof LayeredScene>

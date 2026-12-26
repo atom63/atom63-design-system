@@ -1,9 +1,6 @@
 /**
  * Validates the component contract sources against
- * contracts/schema/component-intent.schema.json. It lives apart from
- * component-contracts.mjs because it needs ajv, and the iOS CI job runs the
- * cross-renderer generator, which reads that module, without installing
- * dependencies.
+ * packages/design/contracts/schema/component-intent.schema.json.
  */
 import { readFileSync } from 'node:fs'
 import path from 'node:path'

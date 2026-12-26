@@ -1,9 +1,4 @@
-import {
-  messageDeliveryStates,
-  messageDirections,
-  messagePositions,
-  themes,
-} from '@atom63/ui-foundation'
+import { messageContract, themes } from '@atom63/ui-foundation'
 import {
   Avatar,
   AvatarFallback,
@@ -20,9 +15,9 @@ const meta = {
   title: 'UI React/Message',
   component: Message,
   argTypes: {
-    direction: { control: 'inline-radio', options: messageDirections },
-    position: { control: 'inline-radio', options: messagePositions },
-    status: { control: 'select', options: [undefined, ...messageDeliveryStates] },
+    direction: { control: 'inline-radio', options: messageContract.directions },
+    position: { control: 'inline-radio', options: messageContract.positions },
+    status: { control: 'select', options: [undefined, ...messageContract.deliveryStates] },
   },
   args: {
     children: 'Are we still on for Saturday?',
@@ -94,7 +89,7 @@ export const DeliveryStates: Story = {
   render: () => (
     <Frame>
       <MessageList aria-label="Delivery states">
-        {messageDeliveryStates.map(status => (
+        {messageContract.deliveryStates.map(status => (
           <Message direction="outgoing" key={status} label="You" status={status} time="12:04">
             {status}
           </Message>

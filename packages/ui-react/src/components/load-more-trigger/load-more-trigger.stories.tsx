@@ -1,4 +1,4 @@
-import { loadMoreTriggerContract, loadMoreTriggerVariants, themes } from '@atom63/ui-foundation'
+import { loadMoreTriggerContract, themes } from '@atom63/ui-foundation'
 import { Button, LoadMoreTrigger, UIProvider } from '@atom63/ui-react'
 import '@atom63/ui-react/styles.css'
 import type { Meta, StoryObj } from '@storybook/react-vite'
@@ -7,7 +7,7 @@ const meta = {
   title: 'UI React/LoadMoreTrigger',
   component: LoadMoreTrigger,
   argTypes: {
-    variant: { control: 'inline-radio', options: loadMoreTriggerVariants },
+    variant: { control: 'inline-radio', options: loadMoreTriggerContract.variants },
     state: {
       control: 'select',
       options: loadMoreTriggerContract.states.filter(state => state !== 'custom'),
@@ -38,7 +38,7 @@ export const States: Story = {
 export const Variants: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 12 }}>
-      {loadMoreTriggerVariants.map(variant => (
+      {loadMoreTriggerContract.variants.map(variant => (
         <LoadMoreTrigger hasMore isLoading key={variant} variant={variant} />
       ))}
     </div>

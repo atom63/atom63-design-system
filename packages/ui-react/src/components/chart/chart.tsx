@@ -2,11 +2,10 @@
 
 import {
   type ChartColor,
+  chartContract,
   type ChartLayout,
   type ChartSize,
   type ChartType,
-  chartColors,
-  chartContract,
 } from '@atom63/ui-foundation'
 import * as React from 'react'
 
@@ -142,7 +141,9 @@ export function Chart({
   const empty = categories.length === 0 || series.length === 0
   const count = empty ? 0 : categories.length
   const stacks = layout === 'stacked' && type !== 'line'
-  const colors = series.map((item, index) => item.color ?? chartColors[index % chartColors.length])
+  const colors = series.map(
+    (item, index) => item.color ?? chartContract.colors[index % chartContract.colors.length]
+  )
   // The value as given, for the tooltip, the readout and the table.
   const raw = (seriesIndex: number, category: number) => series[seriesIndex]?.values[category] ?? 0
   // The value as drawn: the marks start at zero, so a value below zero draws at zero.

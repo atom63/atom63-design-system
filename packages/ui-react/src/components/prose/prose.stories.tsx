@@ -1,4 +1,4 @@
-import { proseSizes, themes } from '@atom63/ui-foundation'
+import { proseContract, themes } from '@atom63/ui-foundation'
 import { Prose, UIProvider } from '@atom63/ui-react'
 import '@atom63/ui-react/styles.css'
 import type { Meta, StoryObj } from '@storybook/react-vite'
@@ -83,7 +83,7 @@ const meta = {
   title: 'UI React/Prose',
   component: Prose,
   argTypes: {
-    size: { control: 'inline-radio', options: proseSizes },
+    size: { control: 'inline-radio', options: proseContract.sizes },
   },
   args: { size: 'md' },
   render: args => (
@@ -104,7 +104,7 @@ export const Playground: Story = {}
 export const Sizes: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 32 }}>
-      {proseSizes.map(size => (
+      {proseContract.sizes.map(size => (
         <div key={size} style={{ maxWidth: '42rem' }}>
           <Prose size={size}>
             <h2>Size {size}</h2>

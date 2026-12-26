@@ -1,5 +1,5 @@
 /**
- * Contract consistency lint over packages/ui-foundation/contracts/components
+ * Contract consistency lint over the component contracts in packages/design
  * (see lib/contract-consistency.mjs for the rules), including that every
  * contract slot is a data-slot value in the ui-react renderer's source.
  *
@@ -17,18 +17,15 @@ import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 
 import { compareToBaseline } from '../../packages/eslint-plugin/src/core/craft.mjs'
+import { loadContractSources } from './lib/component-contracts.mjs'
 import { checkContracts, checkSlots, countFindings } from './lib/contract-consistency.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
-const dir = path.join(root, 'packages/ui-foundation/contracts/components')
 const baselinePath = path.join(root, 'docs/design-system/audits/contract-consistency-baseline.json')
 
-const contracts = readdirSync(dir)
-  .filter(file => file.endsWith('.json'))
-  .map(file => ({
-    component: file.replace(/\.json$/, ''),
-    lists: JSON.parse(readFileSync(path.join(dir, file), 'utf8')).lists,
-  }))
+const contracts = [...loadContractSources(root).values()]
+  .filter(source => source.folder === 'components')
+  .map(({ name, doc }) => ({ component: name, lists: doc.lists }))
 
 const componentsDir = path.join(root, 'packages/ui-react/src/components')
 
