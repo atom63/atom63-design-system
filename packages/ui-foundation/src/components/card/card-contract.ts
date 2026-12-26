@@ -26,7 +26,6 @@ export const cardSlots = [
   'card-media-overlay-image',
   'card-media-overlay-scrim',
   'card-media-overlay-top-end',
-  'card-media-overlay-top-right',
   'card-media-overlay-bottom',
   'card-media-overlay-icon-button',
   'card-content',

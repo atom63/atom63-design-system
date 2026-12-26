@@ -133,10 +133,7 @@
         "frame-panel-footer"
       ],
       "states": {
-        "values": ["rest", "border-off", "border-subtle", "border-strong"],
-        "deprecatedAliases": {
-          "default": "rest"
-        }
+        "values": ["rest", "border-off", "border-subtle", "border-strong"]
       },
       "visualArchetypes": ["surface"],
       "presets": {

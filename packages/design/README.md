@@ -125,8 +125,8 @@ another one composed (SearchField is an InputGroup) names it in `composes`: it h
 own, its states drawn `"recipe"` must be states that recipe draws, and the conformance matrix holds it
 to that component's golden cells. Phase 4 adds a spec
 for each of the 35 cross-renderer components; a spec does not need a recipe, and the checks that
-bind a spec to its recipe run once the recipe exists. `pnpm generate:design` writes the contract's
-`crossRenderer` block in `@atom63/ui-foundation` from it.
+bind a spec to its recipe run once the recipe exists. `pnpm --filter @atom63/ui-foundation
+generate:contracts` completes the contract's `crossRenderer` block from it.
 
 `pnpm check:completeness` (`scripts/components.mjs`) fails where a spec and what it binds disagree:
 

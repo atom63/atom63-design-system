@@ -1,8 +1,6 @@
 import {
   getCrossRendererContract,
   type LoadMoreTriggerState,
-  type LoadMoreTriggerStateAlias,
-  loadMoreTriggerStateAliases,
   type LoadMoreTriggerVariant,
   loadMoreTriggerContract,
 } from '@atom63/ui-foundation'
@@ -24,8 +22,7 @@ export interface LoadMoreTriggerProps {
   loadingMessage?: string
   onRetry?: () => void
   retryLabel?: string
-  /** `idle` is the earlier name of `rest` and still accepted. */
-  state?: Exclude<LoadMoreTriggerState, 'custom'> | LoadMoreTriggerStateAlias
+  state?: Exclude<LoadMoreTriggerState, 'custom'>
   variant?: LoadMoreTriggerVariant
 }
 
@@ -55,9 +52,7 @@ export const LoadMoreTrigger = forwardRef<HTMLDivElement, LoadMoreTriggerProps>(
     },
     ref
   ) => {
-    const resolvedState =
-      (state === 'idle' ? loadMoreTriggerStateAliases[state] : state) ??
-      (isLoading ? 'loading' : hasMore ? 'rest' : 'hidden')
+    const resolvedState = state ?? (isLoading ? 'loading' : hasMore ? 'rest' : 'hidden')
     const isHidden = resolvedState === 'hidden'
 
     if (children && !isHidden) {

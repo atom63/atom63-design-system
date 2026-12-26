@@ -17,10 +17,9 @@ export type SectionHeaderVariant =
 
 /**
  * Inline alignment. `start` and `end` follow the writing direction, so `end` is
- * on the left under `dir="rtl"`. `left` and `right` are deprecated aliases of
- * `start` and `end`.
+ * on the left under `dir="rtl"`.
  */
-export type SectionHeaderAlign = 'start' | 'center' | 'end' | 'left' | 'right'
+export type SectionHeaderAlign = 'start' | 'center' | 'end'
 
 export interface SectionHeaderProps {
   /** @default 'start' */
@@ -70,11 +69,10 @@ export function SectionHeader({
   level,
   titleId,
   variant = 'primary',
-  align: alignProp = 'start',
+  align = 'start',
 }: SectionHeaderProps) {
   const titleLevel = level ?? defaultLevels[variant]
   const TitleTag = titleLevel ? headingTags[titleLevel] : 'p'
-  const align = alignProp === 'left' ? 'start' : alignProp === 'right' ? 'end' : alignProp
 
   return (
     // The section-header recipe sets the type, measure and alignment by variant and align (section-header.css).

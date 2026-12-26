@@ -31,12 +31,6 @@ export type FieldState = (typeof fieldStates)[number]
 export type FieldSlot = (typeof fieldSlots)[number]
 export type FieldVisualArchetype = (typeof fieldVisualArchetypes)[number]
 
-/** Earlier names of FieldState values, each mapped to the value that replaced it. Kept until a breaking release; components that take the value as a prop still accept them. */
-export const fieldStateAliases = { default: 'rest' } as const satisfies Record<string, FieldState>
-
-/** @deprecated An earlier name of a value of FieldState; use the value fieldStateAliases maps it to. */
-export type FieldStateAlias = keyof typeof fieldStateAliases
-
 export interface FieldContract {
   defaultLegendVariant: FieldLegendVariant
   defaultOrientation: FieldOrientation

@@ -79,21 +79,6 @@ export type ItemSlot = (typeof itemSlots)[number]
 export type ItemState = (typeof itemStates)[number]
 export type ItemVisualArchetype = (typeof itemVisualArchetypes)[number]
 
-/** Earlier names of ItemSize values, each mapped to the value that replaced it. Kept until a breaking release; components that take the value as a prop still accept them. */
-export const itemSizeAliases = { default: 'md' } as const satisfies Record<string, ItemSize>
-
-/** @deprecated An earlier name of a value of ItemSize; use the value itemSizeAliases maps it to. */
-export type ItemSizeAlias = keyof typeof itemSizeAliases
-
-/** Earlier names of ItemState values, each mapped to the value that replaced it. Kept until a breaking release; components that take the value as a prop still accept them. */
-export const itemStateAliases = { focus: 'focus-visible' } as const satisfies Record<
-  string,
-  ItemState
->
-
-/** @deprecated An earlier name of a value of ItemState; use the value itemStateAliases maps it to. */
-export type ItemStateAlias = keyof typeof itemStateAliases
-
 export interface ItemContract {
   defaultVariant: ItemVariant
   defaultSize: ItemSize

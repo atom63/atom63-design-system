@@ -100,7 +100,7 @@ describe('Table', () => {
     rerender(<Table size="sm" variant="plain" />)
     expect(wrapper()).toHaveAttribute('data-size', 'sm')
     expect(wrapper()).toHaveAttribute('data-variant', 'plain')
-    rerender(<Table size="default" />)
+    rerender(<Table />)
     expect(wrapper()).toHaveAttribute('data-size', 'md')
   })
 

@@ -95,7 +95,7 @@
   "outcomes": {
     "truncates-or-scrolls": {
       "kind": "shared",
-      "description": "It is a static truncated line by default and a marquee with the variant (or the deprecated animationType).",
+      "description": "It is a static truncated line by default and a marquee with the variant.",
       "tests": [
         {
           "renderer": "react",
@@ -106,11 +106,6 @@
           "renderer": "react",
           "file": "packages/ui-react/src/components/text-ticker/text-ticker.test.tsx",
           "name": "takes the contract variant: truncate by default, marquee with variant=\"marquee\""
-        },
-        {
-          "renderer": "react",
-          "file": "packages/ui-react/src/components/text-ticker/text-ticker.test.tsx",
-          "name": "renders the marquee variant when animationType=\"marquee\""
         }
       ]
     },

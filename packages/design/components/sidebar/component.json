@@ -24,7 +24,7 @@
       "The column is a region landmark named by aria-label, so it can hold your own nav; pass role=\"navigation\" when it is only links, or role=\"none\" when it already sits in a landmark or everything in it does.",
       "For navigation with folding groups and expandable sections, compose Sidebar Nav Tree (SidebarNavGroup collapsible) inside it.",
       "For a dark sidebar on a light app (a mail or chat client), wrap the Sidebar in <UIProvider mode=\"dark\"> and point PortalContainerProvider at an element in that scope so the mobile Sheet inherits the same tokens.",
-      "A component you pass as `render` (or with the deprecated asChild) must spread the props it receives onto the element it renders and forward its ref."
+      "A component you pass as `render` must spread the props it receives onto the element it renders and forward its ref."
     ],
     "related": ["sidebar-nav-tree", "navigation-menu", "resizable"]
   },
@@ -288,11 +288,6 @@
           "renderer": "react",
           "file": "packages/ui-react/src/components/sidebar/sidebar.test.tsx",
           "name": "keeps the content of a render element that brings its own"
-        },
-        {
-          "renderer": "react",
-          "file": "packages/ui-react/src/components/sidebar/sidebar.test.tsx",
-          "name": "still renders the child element with asChild"
         }
       ]
     },
@@ -336,10 +331,7 @@
       "collapsibles": ["offcanvas", "icon", "none"],
       "menuButtonVariants": ["default", "outline"],
       "menuButtonSizes": {
-        "values": ["sm", "md", "lg"],
-        "deprecatedAliases": {
-          "default": "md"
-        }
+        "values": ["sm", "md", "lg"]
       },
       "menuButtonTones": ["neutral", "accent"],
       "menuSubButtonSizes": ["sm", "md"],

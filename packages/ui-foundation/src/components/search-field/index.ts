@@ -2,7 +2,6 @@
 export {
   searchFieldContract,
   searchFieldSlots,
-  searchFieldStateAliases,
   searchFieldStates,
   searchFieldVisualArchetypes,
 } from './search-field-contract'
@@ -10,6 +9,5 @@ export type {
   SearchFieldContract,
   SearchFieldSlot,
   SearchFieldState,
-  SearchFieldStateAlias,
   SearchFieldVisualArchetype,
 } from './search-field-contract'

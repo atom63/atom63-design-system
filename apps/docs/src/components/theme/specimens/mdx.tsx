@@ -1,4 +1,4 @@
-import { MDXContentProvider, mdxStyles, PhotoSwipeGallery, PhotoSwipeImage } from '@atom63/mdx'
+import { MDXContentProvider, mdxStyles } from '@atom63/mdx'
 import {
   Accordion,
   Callout,
@@ -406,15 +406,7 @@ const groups: readonly ThemeSpecimenGroup[] = [
         Specimen: () => (
           <Article>
             <FigureBlock alt="Hills at dusk" caption="Hills at dusk." src={PICTURE} />
-            <PhotoSwipeGallery images={[]}>
-              <PhotoSwipeImage
-                alt="Hills in grey"
-                height={540}
-                index={0}
-                src={PICTURE_MUTED}
-                width={960}
-              />
-            </PhotoSwipeGallery>
+            <FigureBlock alt="Hills in grey" src={PICTURE_MUTED} />
           </Article>
         ),
       },

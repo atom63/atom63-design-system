@@ -14,7 +14,6 @@ export {
   CardMediaOverlayImage,
   CardMediaOverlayScrim,
   CardMediaOverlayTopEnd,
-  CardMediaOverlayTopRight,
   CardTags,
   CardTitle,
   cardLinkClassName,

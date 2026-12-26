@@ -4,7 +4,6 @@ import {
   type TableAlign,
   type TableEmphasisLevel,
   type TableSize,
-  type TableSizeAlias,
   type TableStickyEdge,
   type TableTone,
   type TableVariant,
@@ -42,8 +41,7 @@ const TableSortContext = createContext<TableSortContextValue>({})
    inline edge while the container scrolls. */
 
 export type TableProps = React.ComponentProps<'table'> & {
-  /** `'default'` is a deprecated alias of `'md'`. */
-  size?: TableSize | TableSizeAlias
+  size?: TableSize
   /**
    * How selected rows (`TableRow selected`) are coloured. `neutral` (the
    * default) is a muted fill with primary text; `accent` is a light primary wash
@@ -103,7 +101,7 @@ export function Table({
       <div
         className="a63-Table-container"
         data-overflowing={overflowing ? '' : undefined}
-        data-size={size === 'default' ? 'md' : size}
+        data-size={size}
         data-slot="table-container"
         data-tone={tone}
         data-variant={variant}

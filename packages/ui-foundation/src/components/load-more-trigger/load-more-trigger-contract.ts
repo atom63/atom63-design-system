@@ -30,15 +30,6 @@ export type LoadMoreTriggerState = (typeof loadMoreTriggerStates)[number]
 export type LoadMoreTriggerSlot = (typeof loadMoreTriggerSlots)[number]
 export type LoadMoreTriggerVisualArchetype = (typeof loadMoreTriggerVisualArchetypes)[number]
 
-/** Earlier names of LoadMoreTriggerState values, each mapped to the value that replaced it. Kept until a breaking release; components that take the value as a prop still accept them. */
-export const loadMoreTriggerStateAliases = { idle: 'rest' } as const satisfies Record<
-  string,
-  LoadMoreTriggerState
->
-
-/** @deprecated An earlier name of a value of LoadMoreTriggerState; use the value loadMoreTriggerStateAliases maps it to. */
-export type LoadMoreTriggerStateAlias = keyof typeof loadMoreTriggerStateAliases
-
 export interface LoadMoreTriggerContract {
   defaultVariant: LoadMoreTriggerVariant
   slots: readonly LoadMoreTriggerSlot[]

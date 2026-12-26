@@ -26,12 +26,6 @@ export type TabsState = (typeof tabsStates)[number]
 export type TabsSlot = (typeof tabsSlots)[number]
 export type TabsVisualArchetype = (typeof tabsVisualArchetypes)[number]
 
-/** Earlier names of TabsSize values, each mapped to the value that replaced it. Kept until a breaking release; components that take the value as a prop still accept them. */
-export const tabsSizeAliases = { default: 'md' } as const satisfies Record<string, TabsSize>
-
-/** @deprecated An earlier name of a value of TabsSize; use the value tabsSizeAliases maps it to. */
-export type TabsSizeAlias = keyof typeof tabsSizeAliases
-
 export interface TabsContract {
   /** The WAI-ARIA APG pattern the component implements. */
   accessibility: A11yPatternBinding

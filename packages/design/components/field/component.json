@@ -179,10 +179,7 @@
       "orientations": ["vertical", "horizontal", "responsive"],
       "legendVariants": ["legend", "label"],
       "states": {
-        "values": ["rest", "invalid", "disabled"],
-        "deprecatedAliases": {
-          "default": "rest"
-        }
+        "values": ["rest", "invalid", "disabled"]
       },
       "slots": [
         "field-set",

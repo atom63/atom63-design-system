@@ -44,26 +44,21 @@ export interface AnimatedCheckProps extends Omit<
    * reduced motion); `static` shows it at once. Defaults to `animated`.
    */
   variant?: AnimatedCheckVariant
-  /** @deprecated Use `variant="static"` instead of `animate={false}`. */
-  animate?: boolean
 }
 
 export function AnimatedCheck({
-  variant,
-  animate,
+  variant = animatedCheckContract.defaultVariant,
   className,
   ...props
 }: AnimatedCheckProps): React.ReactElement {
-  const resolvedVariant =
-    variant ?? (animate === false ? 'static' : animatedCheckContract.defaultVariant)
   return (
     <svg
       {...props}
       aria-hidden
       className={cn('a63-AnimatedCheck', className)}
-      data-animate={resolvedVariant === 'animated' ? 'true' : undefined}
+      data-animate={variant === 'animated' ? 'true' : undefined}
       data-slot="animated-check"
-      data-variant={resolvedVariant}
+      data-variant={variant}
       fill="none"
       stroke="currentColor"
       strokeLinecap="round"

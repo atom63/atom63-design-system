@@ -141,8 +141,6 @@ export const figures: ComponentFigures = {
     'cursor-label-glyph': '.a63-Card-cursor-label svg',
     'media-overlay': '.a63-Card-media-overlay',
     'media-overlay-icon-button': '.a63-Card-media-overlay-icon-button',
-    // The older name of the top-end corner, deprecated.
-    'media-overlay-top-right': null,
     // The ghost card's ::before, which only shows under the pointer.
     wash: null,
   },

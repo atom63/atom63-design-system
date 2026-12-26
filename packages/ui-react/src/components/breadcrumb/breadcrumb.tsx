@@ -45,34 +45,23 @@ export function BreadcrumbItem({
   )
 }
 
-export type BreadcrumbLinkProps = useRender.ComponentProps<'a'> & {
-  /** @deprecated Use `render` instead */
-  asChild?: boolean
-}
+export type BreadcrumbLinkProps = useRender.ComponentProps<'a'>
 
 export function BreadcrumbLink({
   className,
   render,
-  asChild = false,
-  children,
   ...props
 }: BreadcrumbLinkProps): React.ReactElement {
-  // asChild consumes `children` AS the rendered element (don't re-render it);
-  // an explicit `render` prop keeps `children` so they render inside it.
-  const childrenAsRender = !render && asChild && React.isValidElement(children)
-  const resolvedRender = render ?? (childrenAsRender ? children : undefined)
-
   return useRender({
     defaultTagName: 'a',
     props: mergeProps<'a'>(
       {
-        children: childrenAsRender ? undefined : children,
         className: cn('a63-Breadcrumb-link', className),
       },
       props,
       { 'data-slot': 'breadcrumb-link' } as React.ComponentProps<'a'>
     ),
-    render: resolvedRender,
+    render,
     state: {
       slot: 'breadcrumb-link',
     },

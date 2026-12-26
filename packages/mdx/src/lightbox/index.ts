@@ -7,11 +7,4 @@ export {
 } from './figure-lightbox-host'
 export { FigureLightboxTrigger, type FigureLightboxTriggerProps } from './figure-lightbox-trigger'
 export { collectFigureLightboxImages, isFigureLightboxOpen } from './open-lightbox'
-export {
-  PhotoSwipeGallery,
-  PhotoSwipeImage,
-  usePhotoSwipe,
-  type PhotoSwipeGalleryProps,
-  type PhotoSwipeImageData,
-  type PhotoSwipeImageProps,
-} from './photo-swipe'
+export type { PhotoSwipeImageData } from './types'

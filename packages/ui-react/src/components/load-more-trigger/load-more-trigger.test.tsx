@@ -48,11 +48,6 @@ describe('LoadMoreTrigger', () => {
     expect(el).toHaveAttribute('role', 'status')
   })
 
-  it('still accepts the earlier state name idle as rest', () => {
-    const { container } = render(<LoadMoreTrigger state="idle" />)
-    expect(container.querySelector('.a63-LoadMoreTrigger')).toHaveAttribute('data-state', 'rest')
-  })
-
   it('renders the loading message + spinner + status role while loading', () => {
     const { container, getByText } = render(<LoadMoreTrigger hasMore isLoading />)
     const el = container.querySelector('.a63-LoadMoreTrigger')

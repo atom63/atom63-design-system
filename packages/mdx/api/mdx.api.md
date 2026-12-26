@@ -345,16 +345,6 @@ export const mdxStyles: {
     };
 };
 
-// Warning: (ae-forgotten-export) The symbol "PhotoSwipeGalleryProps" needs to be exported by the entry point index.d.ts
-//
-// @public
-export function PhotoSwipeGallery(input: PhotoSwipeGalleryProps): React_2.JSX.Element;
-
-// Warning: (ae-forgotten-export) The symbol "PhotoSwipeImageProps" needs to be exported by the entry point index.d.ts
-//
-// @public @deprecated (undocumented)
-export function PhotoSwipeImage(input: PhotoSwipeImageProps): React_2.JSX.Element;
-
 // Warning: (ae-forgotten-export) The symbol "ComparisonContextValue" needs to be exported by the entry point index.d.ts
 //
 // @public (undocumented)

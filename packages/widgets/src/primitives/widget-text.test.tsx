@@ -49,15 +49,6 @@ describe('WidgetText', () => {
     expect(declarations('.a63-WidgetText').margin).toBe('0')
   })
 
-  it('reads the deprecated default tone as neutral', () => {
-    const { container } = render(
-      <WidgetText tone="default" variant="label">
-        Lisbon
-      </WidgetText>
-    )
-    expect(text(container).getAttribute('data-tone')).toBe('neutral')
-  })
-
   it('renders the element passed as render, keeping its props', async () => {
     const { container } = render(
       // eslint-disable-next-line jsx-a11y/anchor-has-content -- WidgetText passes its children in.

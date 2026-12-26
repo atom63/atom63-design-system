@@ -4,7 +4,6 @@ export {
   menuItemVariants,
   menuSlots,
   menuStates,
-  menuToneAliases,
   menuTones,
   menuVisualArchetypes,
 } from './menu-contract'
@@ -14,6 +13,5 @@ export type {
   MenuSlot,
   MenuState,
   MenuTone,
-  MenuToneAlias,
   MenuVisualArchetype,
 } from './menu-contract'

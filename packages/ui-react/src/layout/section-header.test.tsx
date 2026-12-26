@@ -16,23 +16,23 @@ describe('SectionHeader', () => {
     expect(titles.map(t => t.tagName)).toEqual(['H1', 'H3', 'H2', 'P'])
   })
 
-  it('marks its variant and alignment, mapping left and right to start and end', () => {
+  it('marks its variant and alignment, start and end', () => {
     const { container } = render(
       <>
         <SectionHeader description="Below" title="Default" />
-        <SectionHeader align="right" title="Right" variant="secondary" />
-        <SectionHeader align="left" title="Left" />
+        <SectionHeader align="end" title="End" variant="secondary" />
+        <SectionHeader align="start" title="Start" />
       </>
     )
-    const [plain, right, left] = container.querySelectorAll('[data-slot="section-header"]')
+    const [plain, end, start] = container.querySelectorAll('[data-slot="section-header"]')
     expect(plain).toHaveClass('a63-SectionHeader')
     expect(plain).toHaveAttribute('data-variant', 'primary')
     expect(plain).toHaveAttribute('data-align', 'start')
     expect(plain?.querySelector('[data-slot="section-header-description"]')).toHaveClass(
       'a63-SectionHeader-description'
     )
-    expect(right).toHaveAttribute('data-variant', 'secondary')
-    expect(right).toHaveAttribute('data-align', 'end')
-    expect(left).toHaveAttribute('data-align', 'start')
+    expect(end).toHaveAttribute('data-variant', 'secondary')
+    expect(end).toHaveAttribute('data-align', 'end')
+    expect(start).toHaveAttribute('data-align', 'start')
   })
 })

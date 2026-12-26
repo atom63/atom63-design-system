@@ -16,9 +16,6 @@ import { ReactNode } from 'react';
 // @public
 export function useWidgetSurfaceSize(): WidgetSize | undefined;
 
-// @public @deprecated (undocumented)
-export const WIDGET_BODY_INSET_CLASS: Record<WidgetSize, string>;
-
 // @public
 export const WIDGET_CARD_SURFACE_CLASS = "a63-WidgetSurface-face";
 
@@ -136,16 +133,13 @@ export interface WidgetTextProps extends Omit<HTMLAttributes<HTMLElement>, 'styl
         style?: CSSProperties;
     }>;
     size?: WidgetSize;
-    tone?: WidgetTextToneInput;
-    // Warning: (ae-forgotten-export) The symbol "WidgetTypeRampRoleInput" needs to be exported by the entry point index.d.ts
-    variant: WidgetTypeRampRoleInput;
+    tone?: WidgetTextTone;
+    // Warning: (ae-forgotten-export) The symbol "WidgetTypeRampRole" needs to be exported by the entry point index.d.ts
+    variant: WidgetTypeRampRole;
 }
 
 // @public (undocumented)
 export type WidgetTextTone = 'neutral' | 'muted';
-
-// @public
-export type WidgetTextToneInput = WidgetTextTone | 'default';
 
 // (No @packageDocumentation comment for this package)
 

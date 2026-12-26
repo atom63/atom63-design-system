@@ -9,28 +9,10 @@ export const GRID_CHROME_VARS = {
 } as const
 
 export type GridChromeLineStyle = 'solid' | 'dashed'
-/** `default` is the old name of `neutral`, kept as an alias. */
-export type GridChromeTone = 'subtle' | 'neutral' | 'strong' | 'default'
+export type GridChromeTone = 'subtle' | 'neutral' | 'strong'
 
 export type GridChromeCssVars = Partial<
   Record<(typeof GRID_CHROME_VARS)[keyof typeof GRID_CHROME_VARS], string>
 >
 
 export type GridChromeStyle = CSSProperties & GridChromeCssVars
-
-/**
- * The GridChrome style for a tone and a line style.
- *
- * @deprecated The grid-chrome recipe draws the tone and the line style from GridChrome's
- * `tone` and `lineStyle` props; this returns the `style` it is given, so existing callers keep
- * their overrides. Set the `GRID_CHROME_VARS` variables on `style` to override a colour.
- */
-export function gridChromeStyle({
-  style,
-}: {
-  lineStyle: GridChromeLineStyle
-  style?: GridChromeStyle
-  tone: GridChromeTone
-}): GridChromeStyle {
-  return { ...style }
-}

@@ -7265,74 +7265,7 @@
     "--z-layer-menu": "--a63-layer-popover",
     "--z-layer-overlay": "--a63-layer-overlay"
   },
-  "deprecatedValues": {
-    "AlertDialogContent": {
-      "variant": {
-        "destructive": "error"
-      },
-      "size": {
-        "default": "md"
-      }
-    },
-    "AlertDialogPopup": {
-      "variant": {
-        "destructive": "error"
-      },
-      "size": {
-        "default": "md"
-      }
-    },
-    "AutocompleteInput": {
-      "size": {
-        "default": "md"
-      }
-    },
-    "Avatar": {
-      "size": {
-        "default": "md"
-      }
-    },
-    "ButtonGroup": {
-      "size": {
-        "default": "md"
-      }
-    },
-    "DialogContent": {
-      "size": {
-        "default": "md"
-      }
-    },
-    "DialogPopup": {
-      "size": {
-        "default": "md"
-      }
-    },
-    "Item": {
-      "size": {
-        "default": "md"
-      }
-    },
-    "Table": {
-      "size": {
-        "default": "md"
-      }
-    },
-    "TabsList": {
-      "size": {
-        "default": "md"
-      }
-    },
-    "TabsTab": {
-      "size": {
-        "default": "md"
-      }
-    },
-    "TabsTrigger": {
-      "size": {
-        "default": "md"
-      }
-    }
-  },
+  "deprecatedValues": {},
   "requiredParts": [
     {
       "part": [

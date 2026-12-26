@@ -246,10 +246,7 @@
     "lists": {
       "variants": ["default", "underline", "attached"],
       "sizes": {
-        "values": ["xs", "sm", "md", "lg"],
-        "deprecatedAliases": {
-          "default": "md"
-        }
+        "values": ["xs", "sm", "md", "lg"]
       },
       "orientations": ["horizontal", "vertical"],
       "states": ["rest", "hover", "selected", "focus-visible", "disabled"],

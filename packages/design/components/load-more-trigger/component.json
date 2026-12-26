@@ -196,10 +196,7 @@
     "lists": {
       "variants": ["default", "minimal", "prominent"],
       "states": {
-        "values": ["rest", "loading", "failed", "exhausted", "hidden", "custom"],
-        "deprecatedAliases": {
-          "idle": "rest"
-        }
+        "values": ["rest", "loading", "failed", "exhausted", "hidden", "custom"]
       },
       "slots": [
         "load-more-trigger",

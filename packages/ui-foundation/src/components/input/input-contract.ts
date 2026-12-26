@@ -33,15 +33,6 @@ export type InputSlot = (typeof inputSlots)[number]
 export type InputTokenSlot = (typeof inputTokenSlots)[number]
 export type InputVisualArchetype = (typeof inputVisualArchetypes)[number]
 
-/** Earlier names of InputState values, each mapped to the value that replaced it. Kept until a breaking release; components that take the value as a prop still accept them. */
-export const inputStateAliases = { focus: 'focus-visible' } as const satisfies Record<
-  string,
-  InputState
->
-
-/** @deprecated An earlier name of a value of InputState; use the value inputStateAliases maps it to. */
-export type InputStateAlias = keyof typeof inputStateAliases
-
 export interface InputContract {
   defaultSize: InputSize
   defaultVariant: InputVariant

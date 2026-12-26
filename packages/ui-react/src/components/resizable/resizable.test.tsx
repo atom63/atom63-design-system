@@ -42,17 +42,6 @@ describe('Resizable', () => {
     )
   })
 
-  it('renders the grip only when withHandle is set', () => {
-    const { container } = render(
-      <ResizablePanelGroup direction="horizontal">
-        <ResizablePanel>a</ResizablePanel>
-        <ResizableHandle withHandle />
-        <ResizablePanel>b</ResizablePanel>
-      </ResizablePanelGroup>
-    )
-    expect(container.querySelector('[data-slot="resizable-handle-grip"]')).not.toBeNull()
-  })
-
   it('draws the contract variants: line by default, grip with variant="grip"', () => {
     const { container } = render(
       <ResizablePanelGroup direction="horizontal">

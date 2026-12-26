@@ -5122,7 +5122,7 @@
           "check": "packages/styles/src/recipe-cells/widget-type.browser.test.ts › Widget type ramp golden cells match Chromium"
         },
         "outcomes": {
-          "classes-match-the-helpers": "tested"
+          "classes-match-the-ramps": "tested"
         }
       },
       "rune": {
@@ -5132,7 +5132,7 @@
           "status": "missing"
         },
         "outcomes": {
-          "classes-match-the-helpers": "untested"
+          "classes-match-the-ramps": "untested"
         }
       }
     }

@@ -2392,7 +2392,7 @@
       "The column is a region landmark named by aria-label, so it can hold your own nav; pass role=\"navigation\" when it is only links, or role=\"none\" when it already sits in a landmark or everything in it does.",
       "For navigation with folding groups and expandable sections, compose Sidebar Nav Tree (SidebarNavGroup collapsible) inside it.",
       "For a dark sidebar on a light app (a mail or chat client), wrap the Sidebar in <UIProvider mode=\"dark\"> and point PortalContainerProvider at an element in that scope so the mobile Sheet inherits the same tokens.",
-      "A component you pass as `render` (or with the deprecated asChild) must spread the props it receives onto the element it renders and forward its ref."
+      "A component you pass as `render` must spread the props it receives onto the element it renders and forward its ref."
     ],
     "related": ["sidebar-nav-tree", "navigation-menu", "resizable"]
   },
@@ -3027,7 +3027,7 @@
     "related": ["widget-surface", "widget-card"]
   },
   "widget-type": {
-    "summary": "The widget type ramp and body inset are classes (widgetTypeClass, widgetInsetClass, widgetClampReliefClass) and inline-style helpers that read the same values, in design px times the unit a host publishes.",
+    "summary": "The widget type ramp and body inset are classes (widgetTypeClass, widgetInsetClass, widgetClampReliefClass), in design px times the unit a host publishes.",
     "when": "Text and padding in widget markup of your own.",
     "whenNot": [
       {

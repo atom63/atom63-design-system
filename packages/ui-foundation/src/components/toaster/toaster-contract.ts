@@ -27,15 +27,6 @@ export type ToasterSlot = (typeof toasterSlots)[number]
 export type ToasterVisualArchetype = (typeof toasterVisualArchetypes)[number]
 export type ToasterTint = (typeof toasterTints)[number]
 
-/** Earlier names of ToasterTone values, each mapped to the value that replaced it. Kept until a breaking release; components that take the value as a prop still accept them. */
-export const toasterToneAliases = { default: 'neutral' } as const satisfies Record<
-  string,
-  ToasterTone
->
-
-/** @deprecated An earlier name of a value of ToasterTone; use the value toasterToneAliases maps it to. */
-export type ToasterToneAlias = keyof typeof toasterToneAliases
-
 export interface ToasterContract {
   defaultVariant: ToasterVariant
   variants: readonly ToasterVariant[]

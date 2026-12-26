@@ -19,8 +19,6 @@ import { Button } from '../button'
 export interface TextTickerProps extends Omit<ComponentProps<'span'>, 'children'> {
   /** `truncate` ends overflowing text with an ellipsis; `marquee` scrolls it. Defaults to `truncate`. */
   variant?: TextTickerVariant
-  /** @deprecated Use `variant="marquee"`. */
-  animationType?: 'marquee'
   /**
    * When true and the text overflows, the marquee runs continuously
    * instead of only on hover/focus. It pauses while hovered or focused and
@@ -57,8 +55,7 @@ export interface TextTickerProps extends Omit<ComponentProps<'span'>, 'children'
 export function TextTicker({
   children,
   className,
-  variant,
-  animationType,
+  variant = textTickerContract.defaultVariant,
   autoPlay = false,
   paused,
   pauseLabel = 'Pause',
@@ -68,7 +65,7 @@ export function TextTicker({
   style,
   ...props
 }: TextTickerProps) {
-  const marquee = (variant ?? animationType ?? textTickerContract.defaultVariant) === 'marquee'
+  const marquee = variant === 'marquee'
   const containerRef = useRef<HTMLSpanElement>(null)
   const measureRef = useRef<HTMLSpanElement>(null)
   const [isOverflowing, setIsOverflowing] = useState(false)

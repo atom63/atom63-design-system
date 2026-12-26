@@ -183,10 +183,7 @@
         "values": ["default", "filled", "plain"]
       },
       "states": {
-        "values": ["rest", "hover", "focus-visible", "disabled", "invalid"],
-        "deprecatedAliases": {
-          "focus": "focus-visible"
-        }
+        "values": ["rest", "hover", "focus-visible", "disabled", "invalid"]
       },
       "slots": ["textarea-control", "textarea"],
       "tokenSlots": [

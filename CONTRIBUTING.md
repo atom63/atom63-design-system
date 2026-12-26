@@ -209,8 +209,7 @@ Run with `--dry-run` to see what would change.
   `packages/ui-react/src/labels.tsx`, with its English default there. Read it with
   `useUILabels()`, and keep a per-instance prop (`label`, `aria-label`, `children`) that wins
   over it. Never write an English string into a component's markup.
-- **`render`, not `asChild`.** A part that renders as another element takes `render`. `asChild`
-  remains only on Drawer and Sidebar parts, deprecated.
+- **`render`, not `asChild`.** A part that renders as another element takes `render`.
 - **Icon-only controls need a name.** Button warns in the console when an `icon-*` size renders
   without an `aria-label`, an `aria-labelledby` or text inside it.
 

@@ -123,7 +123,7 @@ function resolveScale(scale: number, density: WidgetDensity): string {
  * `widgetSizeStyle()` cannot serve that host: its cell is `100cqi`-derived, so
  * with no `@container` ancestor it silently resolves against the VIEWPORT, and
  * its `gridColumn`/`gridRow` would fight the desktop's own placement. This
- * returns the unit properties only, so content authored in `wuStyle` renders in
+ * returns the unit properties only, so content authored in widget units renders in
  * both hosts instead of collapsing to dropped `calc()` declarations in one.
  */
 export function widgetUnitStyle(

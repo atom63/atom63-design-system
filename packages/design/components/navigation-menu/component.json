@@ -284,10 +284,7 @@
           "ending",
           "hover",
           "focus-visible"
-        ],
-        "deprecatedAliases": {
-          "active": "current"
-        }
+        ]
       },
       "slots": [
         "navigation-menu",

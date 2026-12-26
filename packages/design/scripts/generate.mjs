@@ -143,7 +143,7 @@ export const PRIMARY_BUDGET = ${literal(budget('single-primary'))}
     output: compatBridgeOutput,
     render: data => renderCompatBridge(data, readManifest()),
   },
-  // The widget type ramp and insets, for the inline-style helpers that read them in TypeScript.
+  // The widget type ramp and insets, for the layout helpers that read them in TypeScript.
   {
     source: widgetRampsSource,
     schema: 'schema/recipe.schema.json',

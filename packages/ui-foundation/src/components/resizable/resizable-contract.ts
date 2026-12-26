@@ -21,15 +21,6 @@ export type ResizableState = (typeof resizableStates)[number]
 export type ResizableSlot = (typeof resizableSlots)[number]
 export type ResizableVisualArchetype = (typeof resizableVisualArchetypes)[number]
 
-/** Earlier names of ResizableState values, each mapped to the value that replaced it. Kept until a breaking release; components that take the value as a prop still accept them. */
-export const resizableStateAliases = { idle: 'rest' } as const satisfies Record<
-  string,
-  ResizableState
->
-
-/** @deprecated An earlier name of a value of ResizableState; use the value resizableStateAliases maps it to. */
-export type ResizableStateAlias = keyof typeof resizableStateAliases
-
 export interface ResizableContract {
   defaultOrientation: ResizableOrientation
   orientations: readonly ResizableOrientation[]

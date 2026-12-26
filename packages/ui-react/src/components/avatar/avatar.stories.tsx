@@ -137,10 +137,10 @@ export const ShapesAndRing: Story = {
       <Avatar shape="square">
         <AvatarFallback>NW</AvatarFallback>
       </Avatar>
-      <Avatar ring>
+      <Avatar ring="unseen">
         <AvatarFallback>JL</AvatarFallback>
       </Avatar>
-      <Avatar ring shape="square" size="lg">
+      <Avatar ring="unseen" shape="square" size="lg">
         <AvatarFallback>PS</AvatarFallback>
       </Avatar>
       <Avatar shape="square" size="xs">

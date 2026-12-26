@@ -166,10 +166,7 @@
     "lists": {
       "compositions": ["full", "collapsed", "custom-separator"],
       "states": {
-        "values": ["rest", "hover", "focus-visible", "current"],
-        "deprecatedAliases": {
-          "focus": "focus-visible"
-        }
+        "values": ["rest", "hover", "focus-visible", "current"]
       },
       "slots": [
         "breadcrumb",

@@ -189,10 +189,7 @@
     "lists": {
       "variants": ["default", "plain"],
       "sizes": {
-        "values": ["md", "sm"],
-        "deprecatedAliases": {
-          "default": "md"
-        }
+        "values": ["md", "sm"]
       },
       "tones": ["neutral", "accent"],
       "stickyEdges": ["start", "end"],

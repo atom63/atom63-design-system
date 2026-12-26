@@ -53,11 +53,6 @@ describe('Item', () => {
     expect(el).toHaveAttribute('data-size', 'sm')
   })
 
-  it('accepts the deprecated size name default as md', () => {
-    const { container } = render(<Item size="default">row</Item>)
-    expect(container.querySelector('.a63-Item')).toHaveAttribute('data-size', 'md')
-  })
-
   it('render prop swaps the container to an anchor', () => {
     const { container } = render(<Item render={<a href="/x">link row</a>} />)
     const el = container.querySelector('.a63-Item')

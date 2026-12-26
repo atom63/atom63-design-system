@@ -1,11 +1,6 @@
 export { ComparisonProvider, useComparisonContext } from './comparison-context'
 export { ExampleContext, useIsInsideExample } from './example-context'
-export {
-  MDX_FIGURE_LIGHTBOX_GALLERY_ID,
-  PhotoSwipeGallery,
-  PhotoSwipeImage,
-  getRealImageDimensions,
-} from './lightbox'
+export { MDX_FIGURE_LIGHTBOX_GALLERY_ID, getRealImageDimensions } from './lightbox'
 export { blockMdxComponents, mdxComponents } from './mdx-components'
 export { isExternalMdxHref } from './mdx-external-href'
 export {

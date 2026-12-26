@@ -56,12 +56,6 @@ export type TableState = (typeof tableStates)[number]
 export type TableSlot = (typeof tableSlots)[number]
 export type TableVisualArchetype = (typeof tableVisualArchetypes)[number]
 
-/** Earlier names of TableSize values, each mapped to the value that replaced it. Kept until a breaking release; components that take the value as a prop still accept them. */
-export const tableSizeAliases = { default: 'md' } as const satisfies Record<string, TableSize>
-
-/** @deprecated An earlier name of a value of TableSize; use the value tableSizeAliases maps it to. */
-export type TableSizeAlias = keyof typeof tableSizeAliases
-
 export interface TableContract {
   defaultVariant: TableVariant
   defaultSize: TableSize

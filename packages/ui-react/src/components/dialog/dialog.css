@@ -364,7 +364,7 @@
   padding-bottom: var(--a63-space-4);
 }
 
-/* ── Mobile: stick the sheet to the bottom edge (prod bottomStickOnMobile) ──
+/* ── Mobile: stick the sheet to the bottom edge ──
    After the recipe, so the sheet's full width, square corners and open sides
    beat the popup's width step and border. */
 @media (max-width: 639px) {

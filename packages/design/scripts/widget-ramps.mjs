@@ -1,8 +1,8 @@
 /**
  * The widget ramps (components/widget-type/recipe.json): the type ramp and the body insets are
  * one source for two renderers. The web binding prints them as widget-units.css; this prints the
- * same values as a TypeScript module the inline-style helpers read (widgetTypeStyle,
- * widgetInsetStyle), so no ramp value is written twice.
+ * same values as a TypeScript module the layout helpers read (widgetTypeDesignPx,
+ * widgetInsetPx), so no ramp value is written twice.
  */
 export const widgetRampsSource = 'components/widget-type/recipe.json'
 export const widgetRampsOutput = 'packages/widgets/src/layout/widget-ramps.generated.ts'

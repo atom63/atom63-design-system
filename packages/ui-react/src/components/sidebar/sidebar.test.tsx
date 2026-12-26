@@ -303,20 +303,6 @@ describe('Sidebar', () => {
         'sidebar-menu-button'
       )
     })
-
-    it('still renders the child element with asChild', () => {
-      const { getByRole } = render(
-        <SidebarProvider>
-          <SidebarMenuButton asChild>
-            <a href="/docs">Docs</a>
-          </SidebarMenuButton>
-        </SidebarProvider>
-      )
-      expect(getByRole('link', { name: 'Docs' })).toHaveAttribute(
-        'data-slot',
-        'sidebar-menu-button'
-      )
-    })
   })
 
   it('opens the phone sheet from the inline start under RTL, with localised names', async () => {

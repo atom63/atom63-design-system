@@ -5,7 +5,6 @@ import {
   type AvatarRing,
   type AvatarShape,
   type AvatarSize,
-  type AvatarSizeAlias,
   avatarContract,
 } from '@atom63/ui-foundation'
 import { Avatar as AvatarPrimitive } from '@base-ui/react/avatar'
@@ -24,14 +23,12 @@ export type AvatarProps = AvatarPrimitive.Root.Props & {
    * A ring for a story or new activity, set off from the face by a gap of the
    * page surface. `unseen` draws `--a63-avatar-ring-fill`, the accent unless a
    * product sets it, for example to a gradient of the category palette; `seen`
-   * draws a thin border-coloured ring. `true` is a deprecated alias of
-   * `'unseen'`: pass `ring="unseen"`.
+   * draws a thin border-coloured ring.
    */
-  ring?: boolean | AvatarRing
+  ring?: AvatarRing | false
   /** `square` suits organisations and apps; people stay `circle`. */
   shape?: AvatarShape
-  /** `'default'` is a deprecated alias of `'md'`. */
-  size?: AvatarSize | AvatarSizeAlias
+  size?: AvatarSize
 }
 
 /* Avatar — a user/entity image with a graceful fallback (Base UI Avatar).
@@ -49,9 +46,9 @@ export function Avatar({
     <AvatarPrimitive.Root
       className={cn('a63-Avatar', className)}
       data-hue={hue}
-      data-ring={ring === true ? 'unseen' : ring || undefined}
+      data-ring={ring || undefined}
       data-shape={shape}
-      data-size={size === 'default' ? 'md' : size}
+      data-size={size}
       data-slot="avatar"
       {...props}
     />

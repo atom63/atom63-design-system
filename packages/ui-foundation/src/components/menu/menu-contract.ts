@@ -28,12 +28,6 @@ export type MenuState = (typeof menuStates)[number]
 export type MenuSlot = (typeof menuSlots)[number]
 export type MenuVisualArchetype = (typeof menuVisualArchetypes)[number]
 
-/** Earlier names of MenuTone values, each mapped to the value that replaced it. Kept until a breaking release; components that take the value as a prop still accept them. */
-export const menuToneAliases = { primary: 'accent' } as const satisfies Record<string, MenuTone>
-
-/** @deprecated An earlier name of a value of MenuTone; use the value menuToneAliases maps it to. */
-export type MenuToneAlias = keyof typeof menuToneAliases
-
 export interface MenuContract {
   defaultItemVariant: MenuItemVariant
   defaultTone: MenuTone

@@ -54,19 +54,6 @@ describe('AlertDialog', () => {
     expect(document.querySelector('[data-slot="alert-dialog-description"]')).not.toBeNull()
   })
 
-  it('accepts the deprecated variant and size names', () => {
-    render(
-      <AlertDialog defaultOpen>
-        <AlertDialogPopup size="default" variant="destructive">
-          <AlertDialogTitle>Delete?</AlertDialogTitle>
-        </AlertDialogPopup>
-      </AlertDialog>
-    )
-    const popup = document.querySelector('[data-slot="alert-dialog-popup"]')
-    expect(popup).toHaveAttribute('data-variant', 'error')
-    expect(popup).toHaveAttribute('data-size', 'md')
-  })
-
   it('renders action + cancel as Buttons', () => {
     render(<Example />)
     const action = document.querySelector('[data-trigger-slot="alert-dialog-action"]')

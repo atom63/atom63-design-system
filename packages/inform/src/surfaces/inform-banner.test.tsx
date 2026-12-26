@@ -144,13 +144,6 @@ describe('InformBanner', () => {
     expect(svg).toHaveAttribute('aria-hidden')
   })
 
-  it('reads the deprecated danger severity as error', () => {
-    render(<InformBanner body="Body" severity="danger" />)
-
-    const banner = screen.getByRole('status')
-    expect(banner).toHaveAttribute('data-severity', 'error')
-  })
-
   it('gives each severity a distinct default glyph', () => {
     const shapes = new Set<string>()
     for (const severity of ['info', 'success', 'warning', 'error'] as const) {

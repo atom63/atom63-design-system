@@ -8,7 +8,7 @@
  * classes, so widget content needs no `style` prop. The helpers
  * `widgetTypeClass()`, `widgetInsetClass()` and `widgetClampReliefClass()`
  * return these class names; `widget-units.cascade.test.ts` holds every class to
- * the same computed values as the style helpers it replaces. Every value is the
+ * the values its ramp declares. Every value is the
  * recipe's (packages/design/components/widget-type), which also writes the
  * ramps those helpers read (widget-ramps.generated.ts).
  */

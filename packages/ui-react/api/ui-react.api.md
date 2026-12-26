@@ -7,9 +7,7 @@
 import { Accordion as Accordion_2 } from '@base-ui/react/accordion';
 import { AlertDialog as AlertDialogPrimitive } from '@base-ui/react/alert-dialog';
 import { AlertDialogSize } from '@atom63/ui-foundation';
-import { AlertDialogSizeAlias } from '@atom63/ui-foundation';
 import { AlertDialogVariant } from '@atom63/ui-foundation';
-import { AlertDialogVariantAlias } from '@atom63/ui-foundation';
 import { AlertVariant } from '@atom63/ui-foundation';
 import { AmountFraction } from '@atom63/ui-foundation';
 import { AmountSize } from '@atom63/ui-foundation';
@@ -20,20 +18,17 @@ import { ArtPlateTone } from '@atom63/ui-foundation';
 import { ArtPlateVeil } from '@atom63/ui-foundation';
 import { Autocomplete as AutocompletePrimitive } from '@base-ui/react/autocomplete';
 import { AutocompleteSize } from '@atom63/ui-foundation';
-import { AutocompleteSizeAlias } from '@atom63/ui-foundation';
 import { AvatarHue } from '@atom63/ui-foundation';
 import { Avatar as AvatarPrimitive } from '@base-ui/react/avatar';
 import { AvatarRing } from '@atom63/ui-foundation';
 import { AvatarShape } from '@atom63/ui-foundation';
 import { AvatarSize } from '@atom63/ui-foundation';
-import { AvatarSizeAlias } from '@atom63/ui-foundation';
 import { BadgeDotColor } from '@atom63/ui-foundation';
 import { BadgeSize } from '@atom63/ui-foundation';
 import { BadgeVariant } from '@atom63/ui-foundation';
 import { ButtonEdge } from '@atom63/ui-foundation';
 import { ButtonGroupOrientation } from '@atom63/ui-foundation';
 import { ButtonGroupSize } from '@atom63/ui-foundation';
-import { ButtonGroupSizeAlias } from '@atom63/ui-foundation';
 import { ButtonShape } from '@atom63/ui-foundation';
 import { ButtonSize } from '@atom63/ui-foundation';
 import { ButtonTone } from '@atom63/ui-foundation';
@@ -78,7 +73,6 @@ import { Dialog as Dialog_2 } from '@base-ui/react/dialog';
 import { DialogFooterVariant } from '@atom63/ui-foundation';
 import { DialogMobilePlacement } from '@atom63/ui-foundation';
 import { DialogSize } from '@atom63/ui-foundation';
-import { DialogSizeAlias } from '@atom63/ui-foundation';
 import { Drawer as Drawer_2 } from '@base-ui/react/drawer';
 import { DrawerDirection } from '@atom63/ui-foundation';
 import { DrawerFooterVariant } from '@atom63/ui-foundation';
@@ -106,14 +100,12 @@ import { ItemMediaAspect } from '@atom63/ui-foundation';
 import { ItemMediaHue } from '@atom63/ui-foundation';
 import { ItemMediaVariant } from '@atom63/ui-foundation';
 import { ItemSize } from '@atom63/ui-foundation';
-import { ItemSizeAlias } from '@atom63/ui-foundation';
 import { ItemTone } from '@atom63/ui-foundation';
 import { ItemVariant } from '@atom63/ui-foundation';
 import { KbdSize } from '@atom63/ui-foundation';
 import { LayeredScenePlacement } from '@atom63/ui-foundation';
 import { LayeredSceneWidth } from '@atom63/ui-foundation';
 import { LoadMoreTriggerState } from '@atom63/ui-foundation';
-import { LoadMoreTriggerStateAlias } from '@atom63/ui-foundation';
 import { LoadMoreTriggerVariant } from '@atom63/ui-foundation';
 import * as lucide_react from 'lucide-react';
 import { MediaTileCaption } from '@atom63/ui-foundation';
@@ -123,7 +115,6 @@ import { MediaTileTone } from '@atom63/ui-foundation';
 import { Menu } from '@base-ui/react/menu';
 import { Menubar as Menubar_2 } from '@base-ui/react/menubar';
 import { MenuTone } from '@atom63/ui-foundation';
-import { MenuToneAlias } from '@atom63/ui-foundation';
 import { MessageDeliveryState } from '@atom63/ui-foundation';
 import { MessageDirection } from '@atom63/ui-foundation';
 import { MessagePosition } from '@atom63/ui-foundation';
@@ -176,7 +167,6 @@ import { SheetSide as SheetSide_2 } from '@atom63/ui-foundation';
 import { SheetVariant as SheetVariant_2 } from '@atom63/ui-foundation';
 import { SidebarCollapsible } from '@atom63/ui-foundation';
 import { SidebarMenuButtonSize } from '@atom63/ui-foundation';
-import { SidebarMenuButtonSizeAlias } from '@atom63/ui-foundation';
 import { SidebarMenuButtonTone } from '@atom63/ui-foundation';
 import { SidebarMenuButtonVariant } from '@atom63/ui-foundation';
 import { SidebarMenuSubButtonSize } from '@atom63/ui-foundation';
@@ -202,13 +192,11 @@ import { TabBarTone } from '@atom63/ui-foundation';
 import { TableAlign } from '@atom63/ui-foundation';
 import { TableEmphasisLevel } from '@atom63/ui-foundation';
 import { TableSize } from '@atom63/ui-foundation';
-import { TableSizeAlias } from '@atom63/ui-foundation';
 import { TableStickyEdge } from '@atom63/ui-foundation';
 import { TableTone } from '@atom63/ui-foundation';
 import { TableVariant } from '@atom63/ui-foundation';
 import { Tabs as Tabs_2 } from '@base-ui/react/tabs';
 import { TabsSize } from '@atom63/ui-foundation';
-import { TabsSizeAlias } from '@atom63/ui-foundation';
 import { TabsVariant } from '@atom63/ui-foundation';
 import { TextareaSize } from '@atom63/ui-foundation';
 import { TextareaVariant } from '@atom63/ui-foundation';
@@ -304,8 +292,8 @@ export function AlertDialogMedia(input: React$1.ComponentProps<'div'>): React$1.
 function AlertDialogPopup(input: AlertDialogPrimitive.Popup.Props & {
     bottomStickOnMobile?: boolean;
     portalProps?: AlertDialogPrimitive.Portal.Props;
-    size?: AlertDialogSize | AlertDialogSizeAlias;
-    variant?: AlertDialogVariant | AlertDialogVariantAlias;
+    size?: AlertDialogSize;
+    variant?: AlertDialogVariant;
 }): React$1.ReactElement;
 export { AlertDialogPopup as AlertDialogContent }
 export { AlertDialogPopup }
@@ -358,8 +346,6 @@ export function AnimatedCheck(input: AnimatedCheckProps): React$1.ReactElement;
 
 // @public (undocumented)
 export interface AnimatedCheckProps extends Omit<React$1.ComponentProps<'svg'>, 'animate' | 'children'> {
-    // @deprecated (undocumented)
-    animate?: boolean;
     variant?: AnimatedCheckVariant;
 }
 
@@ -470,7 +456,7 @@ export interface AutocompleteInputProps extends Omit<AutocompletePrimitive.Input
     showClear?: boolean;
     // (undocumented)
     showTrigger?: boolean;
-    size?: AutocompleteSize | AutocompleteSizeAlias | number;
+    size?: AutocompleteSize | number;
     // (undocumented)
     startAddon?: React$1.ReactNode;
     // (undocumented)
@@ -501,7 +487,7 @@ export interface AutocompletePopupProps extends AutocompletePrimitive.Popup.Prop
     side?: AutocompletePrimitive.Positioner.Props['side'];
     // (undocumented)
     sideOffset?: AutocompletePrimitive.Positioner.Props['sideOffset'];
-    tone?: MenuTone | MenuToneAlias;
+    tone?: MenuTone;
 }
 
 export { AutocompletePrimitive }
@@ -556,9 +542,9 @@ export { AvatarPrimitive }
 // @public (undocumented)
 export type AvatarProps = AvatarPrimitive.Root.Props & {
     hue?: AvatarHue;
-    ring?: boolean | AvatarRing;
+    ring?: AvatarRing | false;
     shape?: AvatarShape;
-    size?: AvatarSize | AvatarSizeAlias;
+    size?: AvatarSize;
 };
 
 export { AvatarSize }
@@ -586,9 +572,7 @@ export function BreadcrumbItem(input: React$1.ComponentProps<'li'>): React$1.Rea
 export function BreadcrumbLink(input: BreadcrumbLinkProps): React$1.ReactElement;
 
 // @public (undocumented)
-export type BreadcrumbLinkProps = useRender.ComponentProps<'a'> & {
-    asChild?: boolean;
-};
+export type BreadcrumbLinkProps = useRender.ComponentProps<'a'>;
 
 // @public (undocumented)
 export function BreadcrumbList(input: React$1.ComponentProps<'ol'>): React$1.ReactElement;
@@ -608,7 +592,7 @@ export function ButtonGroup(input: ButtonGroupProps): React$1.ReactElement;
 // @public (undocumented)
 export type ButtonGroupProps = React$1.ComponentProps<'div'> & {
     orientation?: ButtonGroupOrientation;
-    size?: ButtonGroupSize | ButtonGroupSizeAlias;
+    size?: ButtonGroupSize;
 };
 
 // @public (undocumented)
@@ -733,9 +717,6 @@ export function CardMediaOverlayScrim(input: useRender.ComponentProps<'div'>): R
 
 // @public
 export function CardMediaOverlayTopEnd(input: useRender.ComponentProps<'div'>): React$1.ReactElement;
-
-// @public @deprecated (undocumented)
-export function CardMediaOverlayTopRight(input: useRender.ComponentProps<'div'>): React$1.ReactElement;
 
 // @public (undocumented)
 export type CardMediaProps = useRender.ComponentProps<'div'> & {
@@ -1139,7 +1120,7 @@ export interface ComboboxPopupProps extends ComboboxPrimitive.Popup.Props {
     side?: ComboboxPrimitive.Positioner.Props['side'];
     // (undocumented)
     sideOffset?: ComboboxPrimitive.Positioner.Props['sideOffset'];
-    tone?: MenuTone | MenuToneAlias;
+    tone?: MenuTone;
 }
 
 export { ComboboxPrimitive }
@@ -1322,7 +1303,7 @@ export interface ContextMenuContentProps extends ContextMenu_2.Popup.Props {
     side?: ContextMenu_2.Positioner.Props['side'];
     // (undocumented)
     sideOffset?: ContextMenu_2.Positioner.Props['sideOffset'];
-    tone?: MenuTone | MenuToneAlias;
+    tone?: MenuTone;
 }
 
 // @public (undocumented)
@@ -1380,7 +1361,7 @@ export interface ContextMenuSubContentProps extends ContextMenu_2.Popup.Props {
     portalProps?: ContextMenu_2.Portal.Props;
     // (undocumented)
     sideOffset?: ContextMenu_2.Positioner.Props['sideOffset'];
-    tone?: MenuTone | MenuToneAlias;
+    tone?: MenuTone;
 }
 
 // @public (undocumented)
@@ -1496,8 +1477,7 @@ export function DialogPanel(input: useRender.ComponentProps<'div'> & {
 function DialogPopup(input: Dialog_2.Popup.Props & {
     showCloseButton?: boolean;
     mobilePlacement?: DialogMobilePlacement;
-    size?: DialogSize | DialogSizeAlias;
-    bottomStickOnMobile?: boolean;
+    size?: DialogSize;
     closeProps?: Dialog_2.Close.Props;
     portalProps?: Dialog_2.Portal.Props;
 }): React$1.ReactElement;
@@ -1522,20 +1502,13 @@ export function DialogViewport(input: Dialog_2.Viewport.Props): React$1.ReactEle
 export function Drawer(input: DrawerRootProps): React$1.ReactElement;
 
 // @public (undocumented)
-export type DrawerAsChildProps = {
-    asChild?: boolean;
-    render?: ReactElement;
-    children?: ReactNode;
-};
-
-// @public (undocumented)
 export function DrawerBody(input: React$1.ComponentProps<'div'>): React$1.ReactElement;
 
 // @public (undocumented)
 export function DrawerClose(input: DrawerCloseProps): React$1.ReactElement;
 
 // @public (undocumented)
-export type DrawerCloseProps = Drawer_2.Close.Props & DrawerAsChildProps;
+export type DrawerCloseProps = Drawer_2.Close.Props & DrawerRenderProps;
 
 // @public (undocumented)
 export function DrawerContent(input: DrawerContentProps): React$1.ReactElement;
@@ -1570,6 +1543,12 @@ export function DrawerOverlay(input: Drawer_2.Backdrop.Props): React$1.ReactElem
 export function DrawerPortal(props: Drawer_2.Portal.Props): React$1.ReactElement | null;
 
 // @public (undocumented)
+export type DrawerRenderProps = {
+    render?: ReactElement;
+    children?: ReactNode;
+};
+
+// @public (undocumented)
 export type DrawerRootProps = Omit<Drawer_2.Root.Props, 'swipeDirection'> & {
     direction?: DrawerDirection;
     swipeDirection?: Drawer_2.Root.Props['swipeDirection'];
@@ -1582,7 +1561,7 @@ export function DrawerTitle(input: Drawer_2.Title.Props): React$1.ReactElement;
 export function DrawerTrigger(input: DrawerTriggerProps): React$1.ReactElement;
 
 // @public (undocumented)
-export type DrawerTriggerProps = Drawer_2.Trigger.Props & DrawerAsChildProps;
+export type DrawerTriggerProps = Drawer_2.Trigger.Props & DrawerRenderProps;
 
 // @public
 export function DropdownMenu(props: Menu.Root.Props): React$1.ReactElement;
@@ -1613,7 +1592,7 @@ export interface DropdownMenuContentProps extends Menu.Popup.Props {
     side?: Menu.Positioner.Props['side'];
     // (undocumented)
     sideOffset?: Menu.Positioner.Props['sideOffset'];
-    tone?: MenuTone | MenuToneAlias;
+    tone?: MenuTone;
 }
 
 // @public (undocumented)
@@ -1674,7 +1653,7 @@ export interface DropdownMenuSubContentProps extends Menu.Popup.Props {
     portalProps?: Menu.Portal.Props;
     // (undocumented)
     sideOffset?: Menu.Positioner.Props['sideOffset'];
-    tone?: MenuTone | MenuToneAlias;
+    tone?: MenuTone;
 }
 
 // @public (undocumented)
@@ -2143,7 +2122,7 @@ export function ItemMeta(input: React$1.ComponentProps<'span'>): React$1.ReactEl
 // @public (undocumented)
 export type ItemProps = useRender.ComponentProps<'div'> & {
     variant?: ItemVariant;
-    size?: ItemSize | ItemSizeAlias;
+    size?: ItemSize;
     tone?: ItemTone;
     unread?: boolean;
 };
@@ -2251,7 +2230,8 @@ export interface LoadMoreTriggerProps {
     onRetry?: () => void;
     // (undocumented)
     retryLabel?: string;
-    state?: Exclude<LoadMoreTriggerState, 'custom'> | LoadMoreTriggerStateAlias;
+    // (undocumented)
+    state?: Exclude<LoadMoreTriggerState, 'custom'>;
     // (undocumented)
     variant?: LoadMoreTriggerVariant;
 }
@@ -2752,7 +2732,6 @@ export function ResizableHandle(input: ResizableHandleProps): React$1.ReactEleme
 // @public (undocumented)
 export type ResizableHandleProps = React$1.ComponentProps<typeof ResizablePrimitive.Separator> & {
     variant?: ResizableVariant;
-    withHandle?: boolean;
 };
 
 // @public (undocumented)
@@ -2922,7 +2901,7 @@ export interface SelectPopupProps extends Select_2.Popup.Props {
     scrollUpIcon?: React$1.ReactNode;
     // (undocumented)
     sideOffset?: Select_2.Positioner.Props['sideOffset'];
-    tone?: MenuTone | MenuToneAlias;
+    tone?: MenuTone;
 }
 
 // @public (undocumented)
@@ -3051,17 +3030,13 @@ export function SidebarFooter(input: React$1.ComponentProps<'div'>): React$1.Rea
 export function SidebarGroup(input: React$1.ComponentProps<'div'>): React$1.ReactElement;
 
 // @public (undocumented)
-export function SidebarGroupAction(input: useRender.ComponentProps<'button'> & React$1.ComponentProps<'button'> & {
-    asChild?: boolean;
-}): React$1.ReactElement;
+export function SidebarGroupAction(input: useRender.ComponentProps<'button'> & React$1.ComponentProps<'button'>): React$1.ReactElement;
 
 // @public (undocumented)
 export function SidebarGroupContent(input: React$1.ComponentProps<'div'>): React$1.ReactElement;
 
 // @public (undocumented)
-export function SidebarGroupLabel(input: useRender.ComponentProps<'div'> & React$1.ComponentProps<'div'> & {
-    asChild?: boolean;
-}): React$1.ReactElement;
+export function SidebarGroupLabel(input: useRender.ComponentProps<'div'> & React$1.ComponentProps<'div'>): React$1.ReactElement;
 
 // @public (undocumented)
 export function SidebarHeader(input: React$1.ComponentProps<'div'>): React$1.ReactElement;
@@ -3077,7 +3052,6 @@ export function SidebarMenu(input: React$1.ComponentProps<'ul'>): React$1.ReactE
 
 // @public (undocumented)
 export function SidebarMenuAction(input: useRender.ComponentProps<'button'> & React$1.ComponentProps<'button'> & {
-    asChild?: boolean;
     showOnHover?: boolean;
 }): React$1.ReactElement;
 
@@ -3089,10 +3063,9 @@ export function SidebarMenuButton(input: SidebarMenuButtonProps): React$1.ReactE
 
 // @public (undocumented)
 export type SidebarMenuButtonProps = useRender.ComponentProps<'button'> & React$1.ComponentProps<'button'> & {
-    asChild?: boolean;
     isActive?: boolean;
     variant?: SidebarMenuButtonVariant;
-    size?: SidebarMenuButtonSize | SidebarMenuButtonSizeAlias;
+    size?: SidebarMenuButtonSize;
     tone?: SidebarMenuButtonTone;
     tooltip?: string | React$1.ComponentProps<typeof TooltipPopup>;
 };
@@ -3105,7 +3078,7 @@ export function SidebarMenuRow(input: SidebarMenuRowProps): React$1.ReactElement
 
 // @public (undocumented)
 export type SidebarMenuRowProps = React$1.ComponentProps<'div'> & {
-    size?: SidebarMenuButtonSize | SidebarMenuButtonSizeAlias;
+    size?: SidebarMenuButtonSize;
 };
 
 // @public (undocumented)
@@ -3121,7 +3094,6 @@ export function SidebarMenuSubButton(input: SidebarMenuSubButtonProps): React$1.
 
 // @public (undocumented)
 export type SidebarMenuSubButtonProps = useRender.ComponentProps<'a'> & React$1.ComponentProps<'a'> & {
-    asChild?: boolean;
     size?: SidebarMenuSubButtonSize;
     isActive?: boolean;
     tone?: SidebarMenuButtonTone;
@@ -3425,7 +3397,7 @@ export type TableHeadProps = Omit<React$1.ComponentProps<'th'>, 'align'> & {
 
 // @public (undocumented)
 export type TableProps = React$1.ComponentProps<'table'> & {
-    size?: TableSize | TableSizeAlias;
+    size?: TableSize;
     tone?: TableTone;
     variant?: TableVariant;
     sort?: TableSort | null;
@@ -3460,7 +3432,8 @@ export function TabsList(input: TabsListProps): React$1.ReactElement;
 // @public (undocumented)
 export interface TabsListProps extends Tabs_2.List.Props {
     activateOnFocus?: boolean;
-    size?: TabsSize | TabsSizeAlias;
+    // (undocumented)
+    size?: TabsSize;
     // (undocumented)
     variant?: TabsVariant;
 }
@@ -3483,7 +3456,8 @@ export { TabsTab as TabsTrigger }
 
 // @public (undocumented)
 export interface TabsTabProps extends Tabs_2.Tab.Props {
-    size?: TabsSize | TabsSizeAlias;
+    // (undocumented)
+    size?: TabsSize;
 }
 
 // @public (undocumented)
@@ -3506,8 +3480,6 @@ export function TextTicker(input: TextTickerProps): React$1.JSX.Element;
 
 // @public (undocumented)
 export interface TextTickerProps extends Omit<ComponentProps<'span'>, 'children'> {
-    // @deprecated (undocumented)
-    animationType?: 'marquee';
     autoPlay?: boolean | 'once';
     // (undocumented)
     children: ReactNode;

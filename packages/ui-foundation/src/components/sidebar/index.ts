@@ -2,7 +2,6 @@
 export {
   sidebarCollapsibles,
   sidebarContract,
-  sidebarMenuButtonSizeAliases,
   sidebarMenuButtonSizes,
   sidebarMenuButtonTones,
   sidebarMenuButtonVariants,
@@ -17,7 +16,6 @@ export type {
   SidebarCollapsible,
   SidebarContract,
   SidebarMenuButtonSize,
-  SidebarMenuButtonSizeAlias,
   SidebarMenuButtonTone,
   SidebarMenuButtonVariant,
   SidebarMenuSubButtonSize,

@@ -77,12 +77,6 @@ export type BadgeSlot = (typeof badgeSlots)[number]
 export type BadgeState = (typeof badgeStates)[number]
 export type BadgeVisualArchetype = (typeof badgeVisualArchetypes)[number]
 
-/** Earlier names of BadgeState values, each mapped to the value that replaced it. Kept until a breaking release; components that take the value as a prop still accept them. */
-export const badgeStateAliases = { resting: 'rest' } as const satisfies Record<string, BadgeState>
-
-/** @deprecated An earlier name of a value of BadgeState; use the value badgeStateAliases maps it to. */
-export type BadgeStateAlias = keyof typeof badgeStateAliases
-
 export interface BadgeContract {
   defaultSize: BadgeSize
   defaultVariant: BadgeVariant

@@ -61,20 +61,6 @@ export function loadImageDimensions(src: string): Promise<{
 // @public
 export const MDX_FIGURE_LIGHTBOX_GALLERY_ID = "atom63-mdx-figures";
 
-// @public
-export function PhotoSwipeGallery(input: PhotoSwipeGalleryProps): React$1.JSX.Element;
-
-// @public @deprecated (undocumented)
-export type PhotoSwipeGalleryProps = {
-    children: React.ReactNode;
-    className?: string;
-    galleryId?: string;
-    images?: PhotoSwipeImageData[];
-};
-
-// @public @deprecated (undocumented)
-export function PhotoSwipeImage(input: PhotoSwipeImageProps): React$1.JSX.Element;
-
 // @public (undocumented)
 export type PhotoSwipeImageData = {
     alt?: string;
@@ -84,29 +70,8 @@ export type PhotoSwipeImageData = {
     width: number;
 };
 
-// @public @deprecated (undocumented)
-export type PhotoSwipeImageProps = {
-    alt: string;
-    caption?: string;
-    children?: React.ReactNode;
-    className?: string;
-    galleryId?: string;
-    height?: number;
-    index: number;
-    noCursor?: boolean;
-    src: string;
-    width?: number;
-};
-
 // @public
 export function resolveLightboxTrigger(target: Element): HTMLElement | null;
-
-// @public @deprecated (undocumented)
-export function usePhotoSwipe(_images: PhotoSwipeImageData[]): {
-    openPhotoSwipe: () => void;
-    closePhotoSwipe: () => void;
-    photoSwipe: null;
-};
 
 // (No @packageDocumentation comment for this package)
 

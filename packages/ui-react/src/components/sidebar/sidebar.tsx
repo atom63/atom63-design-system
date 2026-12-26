@@ -3,7 +3,6 @@
 import {
   type SidebarCollapsible,
   type SidebarMenuButtonSize,
-  type SidebarMenuButtonSizeAlias,
   type SidebarMenuButtonTone,
   type SidebarMenuButtonVariant,
   type SidebarMenuSubButtonSize,
@@ -37,8 +36,8 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '../tooltip'
  * persistence, the Cmd/Ctrl-B keyboard shortcut, and the mobile Sheet drawer.
  *
  * Chrome is restyled from Tailwind/shadcn utilities to `.a63-Sidebar-*` recipe
- * classes reading --a63-* tokens (see sidebar.css). The prod shadcn slot helper
- * (asChild) is preserved via a resolveRender shim over Base UI's native `render`.
+ * classes reading --a63-* tokens (see sidebar.css). A part draws as
+ * another element through Base UI's `render`.
  */
 
 const SIDEBAR_COOKIE_NAME = 'sidebar_state'
@@ -76,26 +75,10 @@ function isEditableTarget(target: EventTarget | null): boolean {
   )
 }
 
-function resolveRender(
-  asChild: boolean | undefined,
-  render: useRender.ComponentProps<'button'>['render'],
-  children: React.ReactNode
-): useRender.ComponentProps<'button'>['render'] {
-  if (render) {
-    return render
-  }
-  if (asChild && React.isValidElement(children)) {
-    return children
-  }
-  return undefined
-}
-
 /* The children a part passes to useRender. Base UI hands a component's children
    to its render element, so a childless render element (or a render function)
-   gets them. A render element that brings its own children keeps them, and with
-   asChild the children already are the element. */
+   gets them. A render element that brings its own children keeps them. */
 function renderChildren(
-  asChild: boolean | undefined,
   render: useRender.ComponentProps<'button'>['render'],
   children: React.ReactNode
 ): React.ReactNode {
@@ -104,9 +87,6 @@ function renderChildren(
       return render.props.children == null ? children : undefined
     }
     return children
-  }
-  if (asChild && React.isValidElement(children)) {
-    return undefined
   }
   return children
 }
@@ -488,17 +468,10 @@ function SidebarGroup({ className, ...props }: React.ComponentProps<'div'>): Rea
 
 function SidebarGroupLabel({
   className,
-  asChild = false,
-  render: renderProp,
+  render,
   children,
   ...props
-}: useRender.ComponentProps<'div'> &
-  React.ComponentProps<'div'> & {
-    /** @deprecated Pass the element as `render` instead. */
-    asChild?: boolean
-  }): React.ReactElement {
-  const render = resolveRender(asChild, renderProp, children)
-
+}: useRender.ComponentProps<'div'> & React.ComponentProps<'div'>): React.ReactElement {
   return useRender({
     defaultTagName: 'div',
     props: mergeProps<'div'>(
@@ -506,7 +479,7 @@ function SidebarGroupLabel({
         className: cn('a63-Sidebar-group-label', className),
         'data-sidebar': 'group-label',
         'data-slot': 'sidebar-group-label',
-        children: renderChildren(asChild, renderProp, children),
+        children: renderChildren(render, children),
       } as React.ComponentProps<'div'>,
       props
     ),
@@ -520,17 +493,10 @@ function SidebarGroupLabel({
 
 function SidebarGroupAction({
   className,
-  asChild = false,
-  render: renderProp,
+  render,
   children,
   ...props
-}: useRender.ComponentProps<'button'> &
-  React.ComponentProps<'button'> & {
-    /** @deprecated Pass the element as `render` instead. */
-    asChild?: boolean
-  }): React.ReactElement {
-  const render = resolveRender(asChild, renderProp, children)
-
+}: useRender.ComponentProps<'button'> & React.ComponentProps<'button'>): React.ReactElement {
   return useRender({
     defaultTagName: 'button',
     props: mergeProps<'button'>(
@@ -538,7 +504,7 @@ function SidebarGroupAction({
         className: cn('a63-Sidebar-group-action', className),
         'data-sidebar': 'group-action',
         'data-slot': 'sidebar-group-action',
-        children: renderChildren(asChild, renderProp, children),
+        children: renderChildren(render, children),
         type: 'button',
       } as React.ComponentProps<'button'>,
       props
@@ -589,11 +555,9 @@ function SidebarMenuItem({ className, ...props }: React.ComponentProps<'li'>): R
 
 export type SidebarMenuButtonProps = useRender.ComponentProps<'button'> &
   React.ComponentProps<'button'> & {
-    /** @deprecated Pass the element as `render` instead. */
-    asChild?: boolean
     isActive?: boolean
     variant?: SidebarMenuButtonVariant
-    size?: SidebarMenuButtonSize | SidebarMenuButtonSizeAlias
+    size?: SidebarMenuButtonSize
     /**
      * How the active state (`isActive`) is coloured. `neutral` (the default) is the
      * hover plate with primary text; `accent` is a light primary wash with accent text.
@@ -603,8 +567,7 @@ export type SidebarMenuButtonProps = useRender.ComponentProps<'button'> &
   }
 
 function SidebarMenuButton({
-  asChild = false,
-  render: renderProp,
+  render,
   children,
   isActive = false,
   variant = sidebarContract.defaultMenuButtonVariant,
@@ -615,8 +578,6 @@ function SidebarMenuButton({
   ...props
 }: SidebarMenuButtonProps): React.ReactElement {
   const { isMobile, state } = useSidebar()
-  const resolvedRender = resolveRender(asChild, renderProp, children)
-
   const button = useRender({
     defaultTagName: 'button',
     props: mergeProps<'button'>(
@@ -625,16 +586,16 @@ function SidebarMenuButton({
         className: cn('a63-Sidebar-menu-button', className),
         'data-active': isActive,
         'data-sidebar': 'menu-button',
-        'data-size': size === 'default' ? 'md' : size,
+        'data-size': size,
         'data-slot': 'sidebar-menu-button',
         'data-tone': tone,
         'data-variant': variant,
-        children: renderChildren(asChild, renderProp, children),
+        children: renderChildren(render, children),
         type: 'button',
       } as React.ComponentProps<'button'>,
       props
     ),
-    render: resolvedRender,
+    render,
     state: {
       slot: 'sidebar-menu-button',
       sidebar: 'menu-button',
@@ -670,7 +631,7 @@ function SidebarMenuButton({
 }
 
 export type SidebarMenuRowProps = React.ComponentProps<'div'> & {
-  size?: SidebarMenuButtonSize | SidebarMenuButtonSizeAlias
+  size?: SidebarMenuButtonSize
 }
 
 /**
@@ -689,7 +650,7 @@ function SidebarMenuRow({
     <div
       className={cn('a63-Sidebar-menu-row', className)}
       data-sidebar="menu-row"
-      data-size={size === 'default' ? 'md' : size}
+      data-size={size}
       data-slot="sidebar-menu-row"
       {...props}
     />
@@ -698,19 +659,14 @@ function SidebarMenuRow({
 
 function SidebarMenuAction({
   className,
-  asChild = false,
-  render: renderProp,
+  render,
   children,
   showOnHover = false,
   ...props
 }: useRender.ComponentProps<'button'> &
   React.ComponentProps<'button'> & {
-    /** @deprecated Pass the element as `render` instead. */
-    asChild?: boolean
     showOnHover?: boolean
   }): React.ReactElement {
-  const render = resolveRender(asChild, renderProp, children)
-
   return useRender({
     defaultTagName: 'button',
     props: mergeProps<'button'>(
@@ -722,7 +678,7 @@ function SidebarMenuAction({
         ),
         'data-sidebar': 'menu-action',
         'data-slot': 'sidebar-menu-action',
-        children: renderChildren(asChild, renderProp, children),
+        children: renderChildren(render, children),
         type: 'button',
       } as React.ComponentProps<'button'>,
       props
@@ -812,8 +768,6 @@ function SidebarMenuSubItem({
 
 export type SidebarMenuSubButtonProps = useRender.ComponentProps<'a'> &
   React.ComponentProps<'a'> & {
-    /** @deprecated Pass the element as `render` instead. */
-    asChild?: boolean
     size?: SidebarMenuSubButtonSize
     isActive?: boolean
     /**
@@ -824,8 +778,7 @@ export type SidebarMenuSubButtonProps = useRender.ComponentProps<'a'> &
   }
 
 function SidebarMenuSubButton({
-  asChild = false,
-  render: renderProp,
+  render,
   children,
   size = sidebarContract.defaultMenuSubButtonSize,
   isActive = false,
@@ -833,8 +786,6 @@ function SidebarMenuSubButton({
   className,
   ...props
 }: SidebarMenuSubButtonProps): React.ReactElement {
-  const render = resolveRender(asChild, renderProp, children)
-
   return useRender({
     defaultTagName: 'a',
     props: mergeProps<'a'>(
@@ -846,7 +797,7 @@ function SidebarMenuSubButton({
         'data-size': size,
         'data-slot': 'sidebar-menu-sub-button',
         'data-tone': tone,
-        children: renderChildren(asChild, renderProp, children),
+        children: renderChildren(render, children),
       } as React.ComponentProps<'a'>,
       props
     ),

@@ -186,10 +186,7 @@
       ],
       "slots": ["badge", "badge-dot"],
       "states": {
-        "values": ["rest", "interactive", "disabled", "focus-visible"],
-        "deprecatedAliases": {
-          "resting": "rest"
-        }
+        "values": ["rest", "interactive", "disabled", "focus-visible"]
       },
       "visualArchetypes": ["marker"]
     },

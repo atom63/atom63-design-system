@@ -165,20 +165,10 @@ export const alertDialogContract: {
 // @public (undocumented)
 export type AlertDialogSize = (typeof alertDialogSizes)[number];
 
-// Warning: (ae-forgotten-export) The symbol "alertDialogSizeAliases" needs to be exported by the entry point index.d.ts
-//
-// @public @deprecated (undocumented)
-export type AlertDialogSizeAlias = keyof typeof alertDialogSizeAliases;
-
 // Warning: (ae-forgotten-export) The symbol "alertDialogVariants" needs to be exported by the entry point index.d.ts
 //
 // @public (undocumented)
 export type AlertDialogVariant = (typeof alertDialogVariants)[number];
-
-// Warning: (ae-forgotten-export) The symbol "alertDialogVariantAliases" needs to be exported by the entry point index.d.ts
-//
-// @public @deprecated (undocumented)
-export type AlertDialogVariantAlias = keyof typeof alertDialogVariantAliases;
 
 // Warning: (ae-forgotten-export) The symbol "alertVariants" needs to be exported by the entry point index.d.ts
 //
@@ -330,11 +320,6 @@ export const autocompleteContract: {
 // @public (undocumented)
 export type AutocompleteSize = (typeof autocompleteSizes)[number];
 
-// Warning: (ae-forgotten-export) The symbol "autocompleteSizeAliases" needs to be exported by the entry point index.d.ts
-//
-// @public @deprecated (undocumented)
-export type AutocompleteSizeAlias = keyof typeof autocompleteSizeAliases;
-
 // @public (undocumented)
 export const avatarContract: {
     defaultShape: "circle";
@@ -368,11 +353,6 @@ export type AvatarShape = (typeof avatarShapes)[number];
 //
 // @public (undocumented)
 export type AvatarSize = (typeof avatarSizes)[number];
-
-// Warning: (ae-forgotten-export) The symbol "avatarSizeAliases" needs to be exported by the entry point index.d.ts
-//
-// @public @deprecated (undocumented)
-export type AvatarSizeAlias = keyof typeof avatarSizeAliases;
 
 // @public
 export type AxisCategory = 'platform' | 'appearance' | 'ergonomics' | 'system';
@@ -477,11 +457,6 @@ export type ButtonGroupOrientation = (typeof buttonGroupOrientations)[number];
 // @public (undocumented)
 export type ButtonGroupSize = (typeof buttonGroupSizes)[number];
 
-// Warning: (ae-forgotten-export) The symbol "buttonGroupSizeAliases" needs to be exported by the entry point index.d.ts
-//
-// @public @deprecated (undocumented)
-export type ButtonGroupSizeAlias = keyof typeof buttonGroupSizeAliases;
-
 // Warning: (ae-forgotten-export) The symbol "buttonShapes" needs to be exported by the entry point index.d.ts
 //
 // @public (undocumented)
@@ -528,7 +503,7 @@ export const cardContract: {
     lineClamps: readonly [1, 2, 3];
     labelTones: readonly ["neutral", "muted"];
     titleSizes: readonly ["md", "lg"];
-    slots: readonly ["card", "card-header", "card-label", "card-media", "card-media-overlay", "card-media-overlay-image", "card-media-overlay-scrim", "card-media-overlay-top-end", "card-media-overlay-top-right", "card-media-overlay-bottom", "card-media-overlay-icon-button", "card-content", "card-title", "card-description", "card-tags", "card-footer", "card-action", "card-cursor-label"];
+    slots: readonly ["card", "card-header", "card-label", "card-media", "card-media-overlay", "card-media-overlay-image", "card-media-overlay-scrim", "card-media-overlay-top-end", "card-media-overlay-bottom", "card-media-overlay-icon-button", "card-content", "card-title", "card-description", "card-tags", "card-footer", "card-action", "card-cursor-label"];
     states: readonly ["rest", "hover", "pressed", "focus-visible", "interactive", "cursor-active"];
     visualArchetypes: readonly ["surface"];
     footerVariants: readonly ["default", "bare"];
@@ -1610,11 +1585,6 @@ export type DialogMobilePlacement = (typeof dialogMobilePlacements)[number];
 // @public (undocumented)
 export type DialogSize = (typeof dialogSizes)[number];
 
-// Warning: (ae-forgotten-export) The symbol "dialogSizeAliases" needs to be exported by the entry point index.d.ts
-//
-// @public @deprecated (undocumented)
-export type DialogSizeAlias = keyof typeof dialogSizeAliases;
-
 // @public (undocumented)
 export const drawerContract: {
     accessibility: {
@@ -1961,11 +1931,6 @@ export type ItemMediaVariant = (typeof itemMediaVariants)[number];
 // @public (undocumented)
 export type ItemSize = (typeof itemSizes)[number];
 
-// Warning: (ae-forgotten-export) The symbol "itemSizeAliases" needs to be exported by the entry point index.d.ts
-//
-// @public @deprecated (undocumented)
-export type ItemSizeAlias = keyof typeof itemSizeAliases;
-
 // Warning: (ae-forgotten-export) The symbol "itemTones" needs to be exported by the entry point index.d.ts
 //
 // @public (undocumented)
@@ -2038,14 +2003,6 @@ export const loadMoreTriggerContract: {
 //
 // @public (undocumented)
 export type LoadMoreTriggerState = (typeof loadMoreTriggerStates)[number];
-
-// @public @deprecated (undocumented)
-export type LoadMoreTriggerStateAlias = keyof typeof loadMoreTriggerStateAliases;
-
-// @public
-export const loadMoreTriggerStateAliases: {
-    readonly idle: "rest";
-};
 
 // Warning: (ae-forgotten-export) The symbol "loadMoreTriggerVariants" needs to be exported by the entry point index.d.ts
 //
@@ -2350,14 +2307,6 @@ export const menuContract: {
 //
 // @public (undocumented)
 export type MenuTone = (typeof menuTones)[number];
-
-// @public @deprecated (undocumented)
-export type MenuToneAlias = keyof typeof menuToneAliases;
-
-// @public
-export const menuToneAliases: {
-    readonly primary: "accent";
-};
 
 // @public (undocumented)
 export const messageContract: {
@@ -3156,11 +3105,6 @@ export const sidebarContract: {
 // @public (undocumented)
 export type SidebarMenuButtonSize = (typeof sidebarMenuButtonSizes)[number];
 
-// Warning: (ae-forgotten-export) The symbol "sidebarMenuButtonSizeAliases" needs to be exported by the entry point index.d.ts
-//
-// @public @deprecated (undocumented)
-export type SidebarMenuButtonSizeAlias = keyof typeof sidebarMenuButtonSizeAliases;
-
 // Warning: (ae-forgotten-export) The symbol "sidebarMenuButtonTones" needs to be exported by the entry point index.d.ts
 //
 // @public (undocumented)
@@ -3400,11 +3344,6 @@ export type TableEmphasisLevel = (typeof tableEmphasisLevels)[number];
 // @public (undocumented)
 export type TableSize = (typeof tableSizes)[number];
 
-// Warning: (ae-forgotten-export) The symbol "tableSizeAliases" needs to be exported by the entry point index.d.ts
-//
-// @public @deprecated (undocumented)
-export type TableSizeAlias = keyof typeof tableSizeAliases;
-
 // Warning: (ae-forgotten-export) The symbol "tableStickyEdges" needs to be exported by the entry point index.d.ts
 //
 // @public (undocumented)
@@ -3442,11 +3381,6 @@ export const tabsContract: {
 //
 // @public (undocumented)
 export type TabsSize = (typeof tabsSizes)[number];
-
-// Warning: (ae-forgotten-export) The symbol "tabsSizeAliases" needs to be exported by the entry point index.d.ts
-//
-// @public @deprecated (undocumented)
-export type TabsSizeAlias = keyof typeof tabsSizeAliases;
 
 // Warning: (ae-forgotten-export) The symbol "tabsVariants" needs to be exported by the entry point index.d.ts
 //

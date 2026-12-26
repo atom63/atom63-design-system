@@ -1,11 +1,6 @@
 'use client'
 
-import {
-  type TabsSize,
-  type TabsSizeAlias,
-  type TabsVariant,
-  tabsContract,
-} from '@atom63/ui-foundation'
+import { type TabsSize, type TabsVariant, tabsContract } from '@atom63/ui-foundation'
 import { Tabs as TabsPrimitive } from '@base-ui/react/tabs'
 import * as React from 'react'
 
@@ -35,8 +30,7 @@ export interface TabsListProps extends TabsPrimitive.List.Props {
    * @default true
    */
   activateOnFocus?: boolean
-  /** `'default'` is a deprecated alias of `'md'`. */
-  size?: TabsSize | TabsSizeAlias
+  size?: TabsSize
   variant?: TabsVariant
 }
 
@@ -44,11 +38,10 @@ export function TabsList({
   activateOnFocus = true,
   children,
   className,
-  size: sizeProp = tabsContract.defaultSize,
+  size = tabsContract.defaultSize,
   variant = tabsContract.defaultVariant,
   ...props
 }: TabsListProps): React.ReactElement {
-  const size = sizeProp === 'default' ? 'md' : sizeProp
   return (
     // The scroller scrolls a long row of tabs, so the list itself need not clip (tabs.css).
     <div className="a63-Tabs-scroller" data-slot="tabs-scroller">
@@ -72,13 +65,12 @@ export function TabsList({
 }
 
 export interface TabsTabProps extends TabsPrimitive.Tab.Props {
-  /** `'default'` is a deprecated alias of `'md'`. */
-  size?: TabsSize | TabsSizeAlias
+  size?: TabsSize
 }
 
 export function TabsTab({ className, size, ...props }: TabsTabProps): React.ReactElement {
   const contextSize = React.useContext(TabsSizeContext)
-  const resolvedSize = size === 'default' ? 'md' : (size ?? contextSize)
+  const resolvedSize = size ?? contextSize
   return (
     <TabsPrimitive.Tab
       className={cn('a63-Tabs-tab', className)}

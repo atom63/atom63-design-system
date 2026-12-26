@@ -59,19 +59,15 @@ export function ResizablePanel({ ...props }: ResizablePanelProps): React.ReactEl
 export type ResizableHandleProps = React.ComponentProps<typeof ResizablePrimitive.Separator> & {
   /** `line` draws the separator alone; `grip` adds a grip chip. Defaults to `line`. */
   variant?: ResizableVariant
-  /** @deprecated Use `variant="grip"`. */
-  withHandle?: boolean
 }
 
 export function ResizableHandle({
   'aria-label': ariaLabel = 'Resize panels',
-  variant,
-  withHandle,
+  variant = 'line',
   className,
   ...props
 }: ResizableHandleProps): React.ReactElement {
   const orientation = useContext(ResizableOrientationContext)
-  const resolvedVariant = variant ?? (withHandle ? 'grip' : 'line')
 
   return (
     <ResizablePrimitive.Separator
@@ -79,10 +75,10 @@ export function ResizableHandle({
       className={cn('a63-Resizable-handle', className)}
       data-panel-group-direction={orientation}
       data-slot="resizable-handle"
-      data-variant={resolvedVariant}
+      data-variant={variant}
       {...props}
     >
-      {resolvedVariant === 'grip' && (
+      {variant === 'grip' && (
         <div className="a63-Resizable-handle-grip" data-slot="resizable-handle-grip">
           <svg
             aria-hidden="true"

@@ -46,7 +46,6 @@ import {
   CardMediaOverlayImage,
   CardMediaOverlayScrim,
   CardMediaOverlayTopEnd,
-  CardMediaOverlayTopRight,
   CardTags,
   CardTitle,
   Checkbox,
@@ -449,7 +448,6 @@ function FullCardSpecimen() {
   )
 }
 
-/* The second card pins its badge with the older name of the corner, which still ships. */
 function MediaCardSpecimen() {
   return (
     <Stack>
@@ -467,16 +465,6 @@ function MediaCardSpecimen() {
           <CardMediaOverlayBottom>
             <CardTitle className="text-(color:--a63-on-media-foreground)">Hills at dusk</CardTitle>
           </CardMediaOverlayBottom>
-        </CardMediaOverlay>
-      </Card>
-      <Card variant="overlay">
-        <CardMediaOverlay aspectRatio="16/9">
-          <CardMediaOverlayImage>
-            <img alt="" className="size-full object-cover" src={PICTURE} />
-          </CardMediaOverlayImage>
-          <CardMediaOverlayTopRight>
-            <Badge>New</Badge>
-          </CardMediaOverlayTopRight>
         </CardMediaOverlay>
       </Card>
     </Stack>

@@ -15,7 +15,6 @@ export {
   GridCrosshair,
   GridGuides,
   GridRule,
-  gridChromeStyle,
   useGridChrome,
 } from './grid'
 export type {

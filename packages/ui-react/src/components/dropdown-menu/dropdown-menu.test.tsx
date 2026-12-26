@@ -64,12 +64,11 @@ describe('DropdownMenu', () => {
     render(
       <DropdownMenu defaultOpen>
         <DropdownMenuTrigger>Open</DropdownMenuTrigger>
-        <DropdownMenuContent tone="primary">
+        <DropdownMenuContent tone="accent">
           <DropdownMenuItem>Copy</DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
     )
-    // `primary` is the earlier name of `accent`.
     expect(document.querySelector('[data-slot="dropdown-menu-content"]')).toHaveAttribute(
       'data-tone',
       'accent'

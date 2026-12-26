@@ -6,28 +6,34 @@ import type { CSSProperties } from 'react'
 import { chromium, type Browser } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import type { WidgetSize } from '../types'
-import { insetStyle, type WidgetInsetMode, widgetInsetClass } from './widget-inset'
 import {
-  typeStyle,
+  WIDGET_BODY_GAP,
+  WIDGET_BODY_INSET,
+  type WidgetInsetMode,
+  widgetInsetClass,
+} from './widget-inset'
+import {
   WIDGET_TYPE_RAMP,
+  WIDGET_TYPE_ROLE_FLOOR,
   type WidgetTypeRampRole,
-  widgetClampRelief,
   widgetClampReliefClass,
   widgetTypeClass,
+  widgetTypeDesignPx,
 } from './widget-type'
-import { wuStyle } from './widget-unit-style'
+import { wu, wuClamp } from './widget-unit-style'
+import { WIDGET_TYPE_FLOOR } from './widget-units'
 
 /**
- * The class API (#543) replaces the style helpers one to one, so every class
- * must compute to what its helper's inline style computed. This renders each
- * pair in Chromium and compares the computed values, at the canonical unit, at
+ * Every class must compute to what the ramps say. This writes each ramp entry
+ * and each unit utility out as plain declarations, renders them beside the
+ * class in Chromium and compares the computed values, at the canonical unit, at
  * a small unit that brings the type floors into play, and with no unit at all
  * (the 1px fallback).
  */
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const unitsCss = readFileSync(path.join(here, 'widget-units.css'), 'utf8')
-// The default font's weights, which the classes and the helpers both read.
+// The default font's weights, which the classes and the ramps both read.
 const fontCss = readFileSync(path.join(here, '../../../styles/src/tokens/font.css'), 'utf8')
 const tailwindCss = readFileSync(path.join(here, '../tailwind.css'), 'utf8')
 
@@ -70,38 +76,81 @@ function expandUtility(name: string, value: number, modifier?: number): string {
     .join('; ')
 }
 
-/** Each `wuStyle` helper and the utility that replaces it. */
-const WU_PAIRS: Array<{ helper: CSSProperties; utility: string; label: string }> = [
-  { label: 'p', helper: wuStyle.p(12), utility: expandUtility('p-wu', 12) },
-  { label: 'px', helper: wuStyle.px(16), utility: expandUtility('px-wu', 16) },
-  { label: 'py', helper: wuStyle.py(14), utility: expandUtility('py-wu', 14) },
-  { label: 'pt', helper: wuStyle.pt(40), utility: expandUtility('pt-wu', 40) },
-  { label: 'pb', helper: wuStyle.pb(20), utility: expandUtility('pb-wu', 20) },
-  { label: 'gap', helper: wuStyle.gap(6), utility: expandUtility('gap-wu', 6) },
-  { label: 'gapX', helper: wuStyle.gapX(10), utility: expandUtility('gap-x-wu', 10) },
-  { label: 'gapY', helper: wuStyle.gapY(11), utility: expandUtility('gap-y-wu', 11) },
-  { label: 'm', helper: wuStyle.m(2), utility: expandUtility('m-wu', 2) },
-  { label: 'mt', helper: wuStyle.mt(12), utility: expandUtility('mt-wu', 12) },
-  { label: 'mb', helper: wuStyle.mb(4), utility: expandUtility('mb-wu', 4) },
-  { label: 'ml', helper: wuStyle.ml(3), utility: expandUtility('ms-wu', 3) },
-  { label: 'mr', helper: wuStyle.mr(3), utility: expandUtility('me-wu', 3) },
-  { label: 'mx', helper: wuStyle.mx(8), utility: expandUtility('mx-wu', 8) },
-  { label: 'my', helper: wuStyle.my(8), utility: expandUtility('my-wu', 8) },
-  { label: 'size', helper: wuStyle.size(14), utility: expandUtility('size-wu', 14) },
-  { label: 'h', helper: wuStyle.h(40), utility: expandUtility('h-wu', 40) },
-  { label: 'w', helper: wuStyle.w(80), utility: expandUtility('w-wu', 80) },
-  { label: 'text', helper: wuStyle.text(20), utility: expandUtility('text-wu', 20) },
+interface UtilityCase {
+  utility: string
+  value: number
+  modifier?: number
+  /** The declaration the utility stands for, in this left-to-right page. */
+  declares: string
+}
+
+/** Every utility of the Tailwind entry, with the declaration it stands for. */
+const UTILITY_CASES: UtilityCase[] = [
+  { utility: 'p-wu', value: 12, declares: `padding: ${wu(12)}` },
+  { utility: 'px-wu', value: 16, declares: `padding-inline: ${wu(16)}` },
+  { utility: 'py-wu', value: 14, declares: `padding-block: ${wu(14)}` },
+  { utility: 'ps-wu', value: 9, declares: `padding-inline-start: ${wu(9)}` },
+  { utility: 'pe-wu', value: 7, declares: `padding-inline-end: ${wu(7)}` },
+  { utility: 'pt-wu', value: 40, declares: `padding-top: ${wu(40)}` },
+  { utility: 'pb-wu', value: 20, declares: `padding-bottom: ${wu(20)}` },
+  { utility: 'gap-wu', value: 6, declares: `gap: ${wu(6)}` },
+  { utility: 'gap-x-wu', value: 10, declares: `column-gap: ${wu(10)}` },
+  { utility: 'gap-y-wu', value: 11, declares: `row-gap: ${wu(11)}` },
+  { utility: 'm-wu', value: 2, declares: `margin: ${wu(2)}` },
+  { utility: 'mx-wu', value: 8, declares: `margin-inline: ${wu(8)}` },
+  { utility: 'my-wu', value: 8, declares: `margin-block: ${wu(8)}` },
+  { utility: 'ms-wu', value: 3, declares: `margin-left: ${wu(3)}` },
+  { utility: 'me-wu', value: 3, declares: `margin-right: ${wu(3)}` },
+  { utility: 'mt-wu', value: 12, declares: `margin-top: ${wu(12)}` },
+  { utility: 'mb-wu', value: 4, declares: `margin-bottom: ${wu(4)}` },
+  { utility: 'h-wu', value: 40, declares: `height: ${wu(40)}` },
+  { utility: 'w-wu', value: 80, declares: `width: ${wu(80)}` },
+  { utility: 'text-wu', value: 20, declares: `font-size: ${wu(20)}` },
+  { utility: 'rounded-wu', value: 8, declares: `border-radius: ${wu(8)}` },
+  { utility: 'size-wu', value: 14, declares: `width: ${wu(14)}; height: ${wu(14)}` },
   {
-    label: 'textMin',
-    helper: wuStyle.textMin(14, 12),
-    utility: expandUtility('text-wu', 14, 12),
+    utility: 'text-wu',
+    value: 14,
+    modifier: 12,
+    declares: `font-size: ${wuClamp(14, 12)}`,
   },
-  { label: 'rounded', helper: wuStyle.rounded(8), utility: expandUtility('rounded-wu', 8) },
 ]
+
+/** What a ramp role declares at a footprint: its design px over its floor, and its own voice. */
+function rampStyle(role: WidgetTypeRampRole, size: WidgetSize): CSSProperties {
+  const recipe: {
+    weight: number
+    weightVar?: string
+    floorPx?: number
+    leading?: number
+    trackingEm?: number
+    transform?: 'uppercase'
+  } = WIDGET_TYPE_RAMP[role]
+  const floorPx = recipe.floorPx ?? WIDGET_TYPE_FLOOR[WIDGET_TYPE_ROLE_FLOOR[role]]
+  const designPx = widgetTypeDesignPx(role, size)
+  return {
+    fontSize: floorPx > 0 ? wuClamp(designPx, floorPx) : wu(designPx),
+    fontWeight: recipe.weightVar ? `var(${recipe.weightVar}, ${recipe.weight})` : recipe.weight,
+    ...(recipe.leading == null ? {} : { lineHeight: recipe.leading }),
+    ...(recipe.trackingEm == null ? {} : { letterSpacing: `${recipe.trackingEm}em` }),
+    ...(recipe.transform == null ? {} : { textTransform: recipe.transform }),
+  }
+}
+
+/** What an inset declares: the footprint's padding, on top only for a face, and the stack gap. */
+function rampInset(size: WidgetSize, mode: WidgetInsetMode, gap: boolean): CSSProperties {
+  const inset = wu(WIDGET_BODY_INSET[size])
+  return {
+    paddingInline: inset,
+    paddingBottom: inset,
+    ...(mode === 'face' ? { paddingTop: inset } : {}),
+    ...(gap ? { gap: wu(WIDGET_BODY_GAP[size]) } : {}),
+  }
+}
 
 interface Probe {
   id: string
-  old: string
+  declares: string
   className?: string
   utility?: string
 }
@@ -110,7 +159,7 @@ const probes: Probe[] = [
   ...ROLES.flatMap(role =>
     SIZES.map(size => ({
       id: `type ${role} ${size}`,
-      old: toCss(typeStyle(role, size)),
+      declares: toCss(rampStyle(role, size)),
       className: widgetTypeClass(role, size),
     }))
   ),
@@ -118,20 +167,26 @@ const probes: Probe[] = [
     MODES.flatMap(mode =>
       [true, false].map(gap => ({
         id: `inset ${size} ${mode} gap:${gap}`,
-        old: toCss(insetStyle(size, mode, { gap })),
+        declares: toCss(rampInset(size, mode, gap)),
         className: widgetInsetClass(size, mode, { gap }),
       }))
     )
   ),
-  ...(['text', 'emoji'] as const).map(content => ({
+  // The font's declared descent, and the deeper ink of an emoji.
+  ...(
+    [
+      ['text', '0.24em'],
+      ['emoji', '0.55em'],
+    ] as const
+  ).map(([content, relief]) => ({
     id: `clamp relief ${content}`,
-    old: toCss(widgetClampRelief(content)),
+    declares: `padding-bottom: ${relief}; margin-bottom: -${relief}`,
     className: widgetClampReliefClass(content),
   })),
-  ...WU_PAIRS.map(({ helper, label, utility }) => ({
-    id: `wuStyle.${label}`,
-    old: toCss(helper),
-    utility,
+  ...UTILITY_CASES.map(({ declares, modifier, utility, value }) => ({
+    id: `${utility}-${value}${modifier == null ? '' : `/${modifier}`}`,
+    declares,
+    utility: expandUtility(utility, value, modifier),
   })),
 ]
 
@@ -159,10 +214,10 @@ const PROPERTIES = [
 function documentHtml(unit: string | null): string {
   const cells = probes
     .map(
-      ({ className, id, old, utility }, index) => `
+      ({ className, declares, id, utility }, index) => `
     <div class="cell" data-id="${id}">
-      <div data-side="old" style="${old}">Ag</div>
-      <div data-side="new" ${className ? `class="${className}"` : ''} ${utility ? `data-utility="${index}"` : ''}>Ag</div>
+      <div data-side="declared" style="${declares}">Ag</div>
+      <div data-side="class" ${className ? `class="${className}"` : ''} ${utility ? `data-utility="${index}"` : ''}>Ag</div>
     </div>`
     )
     .join('')
@@ -202,12 +257,13 @@ describe('widget unit classes', () => {
     await browser?.close()
   })
 
-  it('has a utility for every wuStyle helper', () => {
-    expect(WU_PAIRS.map(pair => pair.label).sort()).toEqual(Object.keys(wuStyle).sort())
+  it('covers every utility of the Tailwind entry', () => {
+    const covered = new Set(UTILITY_CASES.map(({ utility }) => utility))
+    expect([...covered].sort()).toEqual([...utilities.keys()].sort())
   })
 
   for (const [name, unit] of Object.entries(UNITS)) {
-    it(`compute what the style helpers computed (${name} unit)`, async () => {
+    it(`compute what the ramps declare (${name} unit)`, async () => {
       const page = await browser.newPage()
       await page.setContent(documentHtml(unit), { waitUntil: 'domcontentloaded' })
       const rows = await page.evaluate(properties => {
@@ -220,14 +276,14 @@ describe('widget unit classes', () => {
               properties.map(property => [property, style.getPropertyValue(property)])
             )
           }
-          return { id: cell.dataset.id, old: read('old'), next: read('new') }
+          return { id: cell.dataset.id, declared: read('declared'), drawn: read('class') }
         })
       }, PROPERTIES)
       await page.close()
 
       expect(rows).toHaveLength(probes.length)
       for (const row of rows) {
-        expect(row.next, row.id).toEqual(row.old)
+        expect(row.drawn, row.id).toEqual(row.declared)
       }
     })
   }

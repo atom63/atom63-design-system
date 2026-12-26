@@ -7,7 +7,6 @@ import {
   type ItemMediaHue,
   type ItemMediaVariant,
   type ItemSize,
-  type ItemSizeAlias,
   type ItemTone,
   type ItemVariant,
   itemContract,
@@ -119,8 +118,7 @@ export function ItemSeparator({ className, ...props }: ItemSeparatorProps): Reac
 
 export type ItemProps = useRender.ComponentProps<'div'> & {
   variant?: ItemVariant
-  /** `'default'` is a deprecated alias of `'md'`. */
-  size?: ItemSize | ItemSizeAlias
+  size?: ItemSize
   /**
    * How a selected or current row (`aria-current`, `data-selected`) is coloured.
    * `neutral` (the default) is a muted fill with primary text; `accent` is a light
@@ -139,13 +137,12 @@ export type ItemProps = useRender.ComponentProps<'div'> & {
 export function Item({
   className,
   variant = itemContract.defaultVariant,
-  size: sizeProp = itemContract.defaultSize,
+  size = itemContract.defaultSize,
   tone = itemContract.defaultTone,
   unread = false,
   render,
   ...props
 }: ItemProps): React.ReactElement {
-  const size = sizeProp === 'default' ? 'md' : sizeProp
   const inGroup = useContext(ItemGroupContext)
   const element = useRender({
     defaultTagName: 'div',

@@ -2,7 +2,6 @@
 
 import {
   type MenuTone,
-  type MenuToneAlias,
   type SelectSize,
   type SelectVariant,
   selectContract,
@@ -12,7 +11,7 @@ import { Check, ChevronDown, ChevronUp } from 'lucide-react'
 import type * as React from 'react'
 
 import { cn } from '../../lib/cn'
-import { menuToneAttribute, resolveMenuTone } from '../../lib/menu-tone'
+import { menuToneAttribute } from '../../lib/menu-tone'
 import { useOpenChangeOnce } from '../../lib/open-change-once'
 import { usePortalContainer } from '../portal-container'
 
@@ -137,7 +136,7 @@ export interface SelectPopupProps extends SelectPrimitive.Popup.Props {
   scrollUpIcon?: React.ReactNode
   scrollDownIcon?: React.ReactNode
   /** The highlight tone of the rows: `neutral` (default) or `accent`. */
-  tone?: MenuTone | MenuToneAlias
+  tone?: MenuTone
 }
 
 export function SelectPopup({
@@ -195,7 +194,7 @@ export function SelectPopup({
           <div
             className="a63-Select-surface a63-Menu-popup"
             data-slot="select-surface"
-            data-tone={menuToneAttribute(resolveMenuTone(tone, 'neutral'))}
+            data-tone={menuToneAttribute(tone ?? 'neutral')}
           >
             <SelectPrimitive.List
               className={cn('a63-Select-list', listClassName)}

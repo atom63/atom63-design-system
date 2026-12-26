@@ -1,5 +1,5 @@
 import { Button } from '@atom63/ui-react'
-import { widgetInsetStyle, widgetTypeStyle, type WidgetSize } from '@atom63/widgets'
+import { widgetInsetClass, widgetTypeClass, type WidgetSize } from '@atom63/widgets'
 import { WidgetCardHeader, WidgetCardTitle } from '@atom63/widgets/primitives'
 import {
   WidgetHostedShell,
@@ -37,8 +37,8 @@ function Listening({ size }: { size: WidgetSize }) {
       }
       size={size}
     >
-      <div style={{ ...widgetInsetStyle(size, 'body'), display: 'flex', flex: 1 }}>
-        <span style={{ ...MUTED, ...widgetTypeStyle('body', size), alignSelf: 'flex-end' }}>
+      <div className={widgetInsetClass(size, 'body')} style={{ display: 'flex', flex: 1 }}>
+        <span className={widgetTypeClass('body', size)} style={{ ...MUTED, alignSelf: 'flex-end' }}>
           {layout.body}
         </span>
       </div>

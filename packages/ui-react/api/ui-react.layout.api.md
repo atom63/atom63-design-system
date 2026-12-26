@@ -143,15 +143,8 @@ export interface GridChromeProps extends Omit<ComponentPropsWithoutRef<'div'>, '
 // @public (undocumented)
 export type GridChromeStyle = CSSProperties & GridChromeCssVars;
 
-// @public @deprecated
-export function gridChromeStyle(input: {
-    lineStyle: GridChromeLineStyle;
-    style?: GridChromeStyle;
-    tone: GridChromeTone;
-}): GridChromeStyle;
-
-// @public
-export type GridChromeTone = 'subtle' | 'neutral' | 'strong' | 'default';
+// @public (undocumented)
+export type GridChromeTone = 'subtle' | 'neutral' | 'strong';
 
 // @public
 export function GridCrosshair(input: Omit<ComponentPropsWithoutRef<'svg'>, 'children' | 'viewBox'>): React_2.JSX.Element;
@@ -232,7 +225,7 @@ export function Section(input: SectionProps): React_2.JSX.Element;
 export function SectionHeader(input: SectionHeaderProps): React_2.JSX.Element;
 
 // @public
-export type SectionHeaderAlign = 'start' | 'center' | 'end' | 'left' | 'right';
+export type SectionHeaderAlign = 'start' | 'center' | 'end';
 
 // @public (undocumented)
 export type SectionHeaderLevel = 1 | 2 | 3 | 4 | 5 | 6;
@@ -271,7 +264,7 @@ export function useGridChrome(): GridChromeContextValue | null;
 
 // Warnings were encountered during analysis:
 //
-// dist/layout/index.d.ts:362:5 - (ae-forgotten-export) The symbol "AppViewResizeSide" needs to be exported by the entry point index.d.ts
+// dist/layout/index.d.ts:348:5 - (ae-forgotten-export) The symbol "AppViewResizeSide" needs to be exported by the entry point index.d.ts
 
 // (No @packageDocumentation comment for this package)
 

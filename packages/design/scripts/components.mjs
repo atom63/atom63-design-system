@@ -4,7 +4,7 @@
  * look. `completenessProblems()` is `pnpm check:completeness`: it fails where the two disagree with
  * each other, with the component's contract, with the web binding and stylesheet, or with the tests
  * they name. `crossRendererProjection()` prints the contract's `crossRenderer` block from the spec,
- * which `pnpm generate:design` writes into packages/ui-foundation.
+ * which `generate:contracts` writes into packages/ui-foundation.
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'

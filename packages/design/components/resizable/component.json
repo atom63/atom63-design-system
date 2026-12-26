@@ -108,11 +108,6 @@
           "renderer": "react",
           "file": "packages/ui-react/src/components/resizable/resizable.test.tsx",
           "name": "draws the contract variants: line by default, grip with variant=\"grip\""
-        },
-        {
-          "renderer": "react",
-          "file": "packages/ui-react/src/components/resizable/resizable.test.tsx",
-          "name": "renders the grip only when withHandle is set"
         }
       ]
     }
@@ -137,10 +132,7 @@
       "orientations": ["horizontal", "vertical"],
       "variants": ["line", "grip"],
       "states": {
-        "values": ["rest", "hover", "focus-visible", "dragging", "disabled"],
-        "deprecatedAliases": {
-          "idle": "rest"
-        }
+        "values": ["rest", "hover", "focus-visible", "dragging", "disabled"]
       },
       "slots": [
         "resizable-panel-group",
