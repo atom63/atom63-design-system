@@ -15,6 +15,8 @@ Linux). Checked with real clicks and keys on the built Storybook, side by side w
 - Dialog and AlertDialog closing, and the keyboard pattern tests (`a11y` project): 280 pass, 2 expected failures.
 
 One bug turned up, older than those pull requests: a card-sized ArtPlate cut off long text in WebKit. It is fixed.
+The fix also lets the card fill a taller row, so in a LayeredScene taller than the card's shape the picture reaches the foot
+of the scene; before, it stopped short in every browser, and the theme review baseline had recorded that.
 
 ui-react's browser tests now run in Firefox and WebKit too (`pnpm --filter @atom63/ui-react test:cross-browser`), nightly and
 before a release, in the `cross-browser` job. Until now that job only rendered stories.

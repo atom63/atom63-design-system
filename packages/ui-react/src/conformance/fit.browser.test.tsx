@@ -21,6 +21,7 @@ import { AppView } from '../components/app-view'
 import { ArtPlate } from '../components/art-plate'
 import { Field, FieldLabel } from '../components/field'
 import { Input } from '../components/input'
+import { LayeredScene, LayeredSceneContent, LayeredScenePlate } from '../components/layered-scene'
 import { MediaTile } from '../components/media-tile'
 import { PageTitle } from '../components/page-title'
 import { MediaLightbox } from '../media/media-lightbox'
@@ -72,6 +73,27 @@ afterEach(() => {
 
 beforeEach(async () => {
   await page.viewport(1280, 900)
+})
+
+it('a card-sized plate fills a LayeredScene that is taller than its shape', () => {
+  const { container } = render(
+    <UIProvider>
+      <div style={{ width: 240 }}>
+        <LayeredScene>
+          <LayeredScenePlate alt="" size="card" src="" />
+          <LayeredSceneContent>
+            <div style={{ height: 500 }} />
+          </LayeredSceneContent>
+        </LayeredScene>
+      </div>
+    </UIProvider>
+  )
+  const scene = part(container, '.a63-LayeredScene').getBoundingClientRect()
+  expect(scene.height).toBeGreaterThanOrEqual(500)
+  expect(part(container, '.a63-ArtPlate').getBoundingClientRect().height).toBeCloseTo(
+    scene.height,
+    0
+  )
 })
 
 describe.each(themes)('in %s', theme => {
