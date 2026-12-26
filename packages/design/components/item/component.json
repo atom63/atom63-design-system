@@ -200,10 +200,7 @@
     "lists": {
       "variants": ["default", "outline", "muted"],
       "sizes": {
-        "values": ["md", "sm", "xs"],
-        "deprecatedAliases": {
-          "default": "md"
-        }
+        "values": ["md", "sm", "xs"]
       },
       "tones": ["neutral", "accent", "destructive"],
       "mediaVariants": ["default", "icon", "image"],
@@ -246,10 +243,7 @@
         "item-separator"
       ],
       "states": {
-        "values": ["rest", "hover", "focus-visible", "selected", "current"],
-        "deprecatedAliases": {
-          "focus": "focus-visible"
-        }
+        "values": ["rest", "hover", "focus-visible", "selected", "current"]
       },
       "visualArchetypes": ["surface"]
     },

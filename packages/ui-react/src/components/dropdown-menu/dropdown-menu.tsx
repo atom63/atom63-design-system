@@ -5,12 +5,11 @@ import {
   type DropdownMenuItemVariant,
   dropdownMenuContract,
   type MenuTone,
-  type MenuToneAlias,
 } from '@atom63/ui-foundation'
 import * as React from 'react'
 
 import { cn } from '../../lib/cn'
-import { MenuToneContext, menuToneAttribute, resolveMenuTone } from '../../lib/menu-tone'
+import { MenuToneContext, menuToneAttribute } from '../../lib/menu-tone'
 import { useOpenChangeOnce } from '../../lib/open-change-once'
 import { usePortalContainer } from '../portal-container'
 
@@ -113,7 +112,7 @@ export interface DropdownMenuContentProps extends DropdownMenuPrimitive.Popup.Pr
   side?: DropdownMenuPrimitive.Positioner.Props['side']
   sideOffset?: DropdownMenuPrimitive.Positioner.Props['sideOffset']
   /** The highlight tone of the rows: `neutral` (default) or `accent`. A submenu takes its parent's tone unless it sets its own. */
-  tone?: MenuTone | MenuToneAlias
+  tone?: MenuTone
 }
 
 export function DropdownMenuContent({
@@ -130,7 +129,8 @@ export function DropdownMenuContent({
   ...props
 }: DropdownMenuContentProps): React.ReactElement {
   const contextPortalContainer = usePortalContainer()
-  const resolvedTone = resolveMenuTone(tone, React.useContext(MenuToneContext))
+  const inheritedTone = React.useContext(MenuToneContext)
+  const resolvedTone = tone ?? inheritedTone
   const container = portalContainer ?? portalProps?.container ?? contextPortalContainer
 
   return (
@@ -322,7 +322,7 @@ export interface DropdownMenuSubContentProps extends DropdownMenuPrimitive.Popup
   alignOffset?: DropdownMenuPrimitive.Positioner.Props['alignOffset']
   sideOffset?: DropdownMenuPrimitive.Positioner.Props['sideOffset']
   /** The highlight tone of the rows: `neutral` (default) or `accent`. A submenu takes its parent's tone unless it sets its own. */
-  tone?: MenuTone | MenuToneAlias
+  tone?: MenuTone
 }
 
 export function DropdownMenuSubContent({
@@ -336,7 +336,8 @@ export function DropdownMenuSubContent({
   ...props
 }: DropdownMenuSubContentProps): React.ReactElement {
   const contextPortalContainer = usePortalContainer()
-  const resolvedTone = resolveMenuTone(tone, React.useContext(MenuToneContext))
+  const inheritedTone = React.useContext(MenuToneContext)
+  const resolvedTone = tone ?? inheritedTone
   const container = portalContainer ?? portalProps?.container ?? contextPortalContainer
 
   return (

@@ -1,11 +1,11 @@
 'use client'
 
 import { ContextMenu as ContextMenuPrimitive } from '@base-ui/react/context-menu'
-import type { MenuTone, MenuToneAlias } from '@atom63/ui-foundation'
+import type { MenuTone } from '@atom63/ui-foundation'
 import * as React from 'react'
 
 import { cn } from '../../lib/cn'
-import { MenuToneContext, menuToneAttribute, resolveMenuTone } from '../../lib/menu-tone'
+import { MenuToneContext, menuToneAttribute } from '../../lib/menu-tone'
 import { usePortalContainer } from '../portal-container'
 
 /*
@@ -131,7 +131,7 @@ export interface ContextMenuContentProps extends ContextMenuPrimitive.Popup.Prop
   side?: ContextMenuPrimitive.Positioner.Props['side']
   sideOffset?: ContextMenuPrimitive.Positioner.Props['sideOffset']
   /** The highlight tone of the rows: `neutral` (default) or `accent`. A submenu takes its parent's tone unless it sets its own. */
-  tone?: MenuTone | MenuToneAlias
+  tone?: MenuTone
 }
 
 export function ContextMenuContent({
@@ -146,7 +146,8 @@ export function ContextMenuContent({
   tone,
   ...props
 }: ContextMenuContentProps): React.ReactElement {
-  const resolvedTone = resolveMenuTone(tone, React.useContext(MenuToneContext))
+  const inheritedTone = React.useContext(MenuToneContext)
+  const resolvedTone = tone ?? inheritedTone
   const triggerRef = React.useContext(ContextMenuTriggerElementContext)
   return (
     <ContextMenuPortal {...portalProps}>
@@ -228,7 +229,7 @@ export interface ContextMenuSubContentProps extends ContextMenuPrimitive.Popup.P
   portalProps?: ContextMenuPrimitive.Portal.Props
   sideOffset?: ContextMenuPrimitive.Positioner.Props['sideOffset']
   /** The highlight tone of the rows: `neutral` (default) or `accent`. A submenu takes its parent's tone unless it sets its own. */
-  tone?: MenuTone | MenuToneAlias
+  tone?: MenuTone
 }
 
 export function ContextMenuSubContent({
@@ -239,7 +240,8 @@ export function ContextMenuSubContent({
   tone,
   ...props
 }: ContextMenuSubContentProps): React.ReactElement {
-  const resolvedTone = resolveMenuTone(tone, React.useContext(MenuToneContext))
+  const inheritedTone = React.useContext(MenuToneContext)
+  const resolvedTone = tone ?? inheritedTone
   return (
     <ContextMenuPortal {...portalProps}>
       <ContextMenuPrimitive.Positioner

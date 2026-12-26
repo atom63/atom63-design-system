@@ -53,8 +53,5 @@ export const WIDGET_TYPE_FLOOR = {
 /** Floor buckets used by the type ramp. Prefer `WidgetTypeRampRole` for authoring. */
 export type WidgetTypeFloorRole = keyof typeof WIDGET_TYPE_FLOOR
 
-/** @deprecated Use `WidgetTypeFloorRole` or `WidgetTypeRampRole`. */
-export type WidgetTypeRole = WidgetTypeFloorRole
-
 // No accessor function: consumers index `WIDGET_UNIT_SPAN[size]` directly.
 // A one-line wrapper would add public surface that enforces nothing.

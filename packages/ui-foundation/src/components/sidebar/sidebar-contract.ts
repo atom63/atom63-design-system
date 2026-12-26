@@ -76,15 +76,6 @@ export type SidebarState = (typeof sidebarStates)[number]
 export type SidebarSlot = (typeof sidebarSlots)[number]
 export type SidebarVisualArchetype = (typeof sidebarVisualArchetypes)[number]
 
-/** Earlier names of SidebarMenuButtonSize values, each mapped to the value that replaced it. Kept until a breaking release; components that take the value as a prop still accept them. */
-export const sidebarMenuButtonSizeAliases = { default: 'md' } as const satisfies Record<
-  string,
-  SidebarMenuButtonSize
->
-
-/** @deprecated An earlier name of a value of SidebarMenuButtonSize; use the value sidebarMenuButtonSizeAliases maps it to. */
-export type SidebarMenuButtonSizeAlias = keyof typeof sidebarMenuButtonSizeAliases
-
 export interface SidebarContract {
   defaultSide: SidebarSide
   defaultVariant: SidebarVariant

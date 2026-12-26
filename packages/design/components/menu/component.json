@@ -186,10 +186,7 @@
     "maturity": "stable",
     "lists": {
       "tones": {
-        "values": ["neutral", "accent"],
-        "deprecatedAliases": {
-          "primary": "accent"
-        }
+        "values": ["neutral", "accent"]
       },
       "itemVariants": ["default", "destructive"],
       "states": ["rest", "highlighted", "disabled", "selected", "submenu-open"],

@@ -108,7 +108,6 @@ export {
   CardMediaOverlayImage,
   CardMediaOverlayScrim,
   CardMediaOverlayTopEnd,
-  CardMediaOverlayTopRight,
   CardTags,
   CardTitle,
   cardLinkClassName,
@@ -308,7 +307,7 @@ export {
   DrawerTrigger,
 } from './components/drawer'
 export type {
-  DrawerAsChildProps,
+  DrawerRenderProps,
   DrawerCloseProps,
   DrawerContentProps,
   DrawerRootProps,

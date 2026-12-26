@@ -59,7 +59,7 @@
   "outcomes": {
     "draws-or-shows-the-check": {
       "kind": "shared",
-      "description": "It animates by default and is static with the static variant (or the deprecated animate={false}).",
+      "description": "It animates by default and is static with the static variant.",
       "tests": [
         {
           "renderer": "react",
@@ -70,11 +70,6 @@
           "renderer": "react",
           "file": "packages/ui-react/src/components/animated-check/animated-check.test.tsx",
           "name": "takes the contract variant: animated by default, static with variant=\"static\""
-        },
-        {
-          "renderer": "react",
-          "file": "packages/ui-react/src/components/animated-check/animated-check.test.tsx",
-          "name": "still renders a static check for the deprecated animate={false}"
         }
       ]
     },

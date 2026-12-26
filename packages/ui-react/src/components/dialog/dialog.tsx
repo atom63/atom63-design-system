@@ -3,12 +3,7 @@
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog'
 import { mergeProps } from '@base-ui/react/merge-props'
 import { useRender } from '@base-ui/react/use-render'
-import type {
-  DialogFooterVariant,
-  DialogMobilePlacement,
-  DialogSize,
-  DialogSizeAlias,
-} from '@atom63/ui-foundation'
+import type { DialogFooterVariant, DialogMobilePlacement, DialogSize } from '@atom63/ui-foundation'
 import * as React from 'react'
 
 import { cn } from '../../lib/cn'
@@ -26,7 +21,7 @@ import { usePortalContainer } from '../portal-container'
  * Viewport/Popup/Header/Footer/Title/Description/Panel) + the same aliases
  * (DialogOverlay = Backdrop, DialogContent = Popup) and the DialogCreateHandle
  * re-export. Popup keeps the `showCloseButton`/`mobilePlacement`/
- * `bottomStickOnMobile`/`closeProps`/`portalProps` props; Footer keeps its
+ * `closeProps`/`portalProps` props; Footer keeps its
  * `variant`, Panel its `scrollFade`. The prod trigger slot helper
  * (splitTriggerSlotProps/asChild) is replaced by Base UI's native `render`
  * prop; the ScrollArea wrapper in DialogPanel is replaced by a plain scrollable
@@ -125,19 +120,17 @@ export function DialogPopup({
   className,
   children,
   showCloseButton = true,
-  bottomStickOnMobile = true,
-  mobilePlacement,
+  mobilePlacement = 'bottom',
   size = 'md',
   closeProps,
   portalProps,
   ...props
 }: DialogPrimitive.Popup.Props & {
   showCloseButton?: boolean
+  /** Where the popup sits on a phone: on the bottom edge (the default) or centred. */
   mobilePlacement?: DialogMobilePlacement
-  /** The popup width. `'default'` is a deprecated alias of `'md'`. */
-  size?: DialogSize | DialogSizeAlias
-  /** @deprecated Use `mobilePlacement="bottom"` or `"center"` instead. */
-  bottomStickOnMobile?: boolean
+  /** The popup width. */
+  size?: DialogSize
   /**
    * Props for the built-in close button. Its accessible name defaults to the
    * English "Close"; pass a localized one as `closeProps={{ 'aria-label': … }}`.
@@ -147,20 +140,18 @@ export function DialogPopup({
 }): React.ReactElement {
   const labels = useUILabels()
   const modal = React.useContext(DialogModalContext)
-  const resolvedMobilePlacement = mobilePlacement ?? (bottomStickOnMobile ? 'bottom' : 'center')
-  const stickToBottomOnMobile = resolvedMobilePlacement === 'bottom'
 
   return (
     <DialogPortal {...portalProps}>
       <DialogBackdrop />
-      <DialogViewport data-mobile-placement={resolvedMobilePlacement}>
+      <DialogViewport data-mobile-placement={mobilePlacement}>
         <DialogPrimitive.Popup
           aria-modal={modal === false ? undefined : true}
           className={cn('a63-Dialog-popup', className)}
-          data-mobile-placement={resolvedMobilePlacement}
-          data-size={size === 'default' ? 'md' : size}
+          data-mobile-placement={mobilePlacement}
+          data-size={size}
           data-slot="dialog-popup"
-          data-stick-bottom={stickToBottomOnMobile ? '' : undefined}
+          data-stick-bottom={mobilePlacement === 'bottom' ? '' : undefined}
           {...props}
         >
           {children}

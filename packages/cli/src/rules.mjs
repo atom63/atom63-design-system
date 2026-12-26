@@ -107,7 +107,7 @@ export const rules = [
   },
   {
     id: 'as-child-spreads-props',
-    rule: 'A component you pass with `asChild` (or as `render`) must spread the props it receives onto the element it renders and forward its ref.',
+    rule: 'A component you pass as `render` must spread the props it receives onto the element it renders and forward its ref.',
     why: 'The part merges its class, data attributes and ref into that element; a wrapper that drops them renders unstyled.',
     unchecked:
       'the component passed is your own code, and whether it spreads the props it receives shows only when it renders.',

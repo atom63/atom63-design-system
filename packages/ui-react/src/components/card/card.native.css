@@ -151,8 +151,7 @@
   pointer-events: none;
 }
 
-.a63-Card-media-overlay-top-end,
-.a63-Card-media-overlay-top-right {
+.a63-Card-media-overlay-top-end {
   position: absolute;
   top: 0.75rem;
   inset-inline-end: 0.75rem;

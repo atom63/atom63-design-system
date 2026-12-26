@@ -24,11 +24,6 @@ describe('Avatar', () => {
     expect(container.querySelector('.a63-Avatar')).toHaveAttribute('data-size', 'lg')
   })
 
-  it('accepts the deprecated size name default as md', () => {
-    const { container } = render(<Avatar size="default" />)
-    expect(container.querySelector('.a63-Avatar')).toHaveAttribute('data-size', 'md')
-  })
-
   it('renders a fallback (image src is unresolved in jsdom)', () => {
     const { container } = render(
       <Avatar>
@@ -91,17 +86,16 @@ describe('Avatar', () => {
     const el = () => container.querySelector('[data-slot="avatar"]')
     expect(el()).toHaveAttribute('data-shape', 'circle')
     expect(el()).not.toHaveAttribute('data-ring')
-    rerender(<Avatar ring shape="square" />)
+    rerender(<Avatar ring="unseen" shape="square" />)
     expect(el()).toHaveAttribute('data-shape', 'square')
     expect(el()).toHaveAttribute('data-ring')
   })
 
-  it('marks the ring: true and unseen alike, and seen apart', () => {
-    const ring = (value: boolean | 'unseen' | 'seen') =>
+  it('marks an unseen ring apart from a seen one', () => {
+    const ring = (value: false | 'unseen' | 'seen') =>
       render(<Avatar ring={value} />)
         .container.querySelector('[data-slot="avatar"]')
         ?.getAttribute('data-ring')
-    expect(ring(true)).toBe('unseen')
     expect(ring('unseen')).toBe('unseen')
     expect(ring('seen')).toBe('seen')
     expect(ring(false)).toBeNull()

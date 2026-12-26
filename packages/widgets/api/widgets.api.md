@@ -185,12 +185,6 @@ export const WIDGET_UNIT_SPAN: Record<WidgetSize, WidgetUnitSpan>;
 // @public
 export function widgetChromeIconClass(): string;
 
-// @public @deprecated
-export function widgetChromeIconStyle(): CSSProperties;
-
-// @public @deprecated
-export function widgetClampRelief(content?: 'emoji' | 'text'): CSSProperties;
-
 // @public
 export function widgetClampReliefClass(content?: 'emoji' | 'text'): string;
 
@@ -232,9 +226,6 @@ export type WidgetInsetMode =
 
 // @public
 export function widgetInsetPx(size: WidgetSize): number;
-
-// @public @deprecated
-export function widgetInsetStyle(size: WidgetSize, mode?: WidgetInsetMode, options?: WidgetInsetStyleOptions): CSSProperties;
 
 // @public (undocumented)
 export interface WidgetInsetStyleOptions {
@@ -305,38 +296,16 @@ export interface WidgetSizeStyleOptions {
 }
 
 // @public
-export function widgetTypeClass(role: WidgetTypeRampRoleInput, size?: WidgetSize): string;
+export function widgetTypeClass(role: WidgetTypeRampRole, size?: WidgetSize): string;
 
 // @public
-export function widgetTypeDesignPx(role: WidgetTypeRampRoleInput, size?: WidgetSize): number;
+export function widgetTypeDesignPx(role: WidgetTypeRampRole, size?: WidgetSize): number;
 
 // @public
 export type WidgetTypeFloorRole = keyof typeof WIDGET_TYPE_FLOOR;
 
 // @public (undocumented)
 export type WidgetTypeRampRole = keyof typeof WIDGET_TYPE_ROLE_FLOOR;
-
-// @public
-export type WidgetTypeRampRoleInput = WidgetTypeRampRole | 'displayCompact';
-
-// @public @deprecated (undocumented)
-export type WidgetTypeRole = WidgetTypeFloorRole;
-
-// @public
-export function widgetTypeRole(role: WidgetTypeRampRoleInput): WidgetTypeRampRole;
-
-// @public @deprecated
-export function widgetTypeStyle(role: WidgetTypeRampRoleInput, size?: WidgetSize, options?: WidgetTypeStyleOptions): CSSProperties;
-
-// @public (undocumented)
-export interface WidgetTypeStyleOptions {
-    designPx?: number;
-    // (undocumented)
-    leading?: number;
-    // (undocumented)
-    trackingEm?: number;
-    weight?: number;
-}
 
 // @public
 export interface WidgetUnitSpan {
@@ -382,36 +351,6 @@ export function wu(designPx: number): string;
 
 // @public
 export function wuClamp(designPx: number, minPx?: number, maxPx?: number): string;
-
-// Warning: (ae-forgotten-export) The symbol "Style" needs to be exported by the entry point index.d.ts
-//
-// @public @deprecated
-export function wuMerge(...parts: Array<Style | undefined | null | false>): Style;
-
-// @public @deprecated
-export const wuStyle: {
-    readonly p: (n: number) => Style;
-    readonly px: (n: number) => Style;
-    readonly py: (n: number) => Style;
-    readonly pt: (n: number) => Style;
-    readonly pb: (n: number) => Style;
-    readonly gap: (n: number) => Style;
-    readonly gapX: (n: number) => Style;
-    readonly gapY: (n: number) => Style;
-    readonly m: (n: number) => Style;
-    readonly mt: (n: number) => Style;
-    readonly mb: (n: number) => Style;
-    readonly ml: (n: number) => Style;
-    readonly mr: (n: number) => Style;
-    readonly mx: (n: number) => Style;
-    readonly my: (n: number) => Style;
-    readonly size: (n: number) => Style;
-    readonly h: (n: number) => Style;
-    readonly w: (n: number) => Style;
-    readonly text: (n: number) => Style;
-    readonly textMin: (n: number, minPx: number) => Style;
-    readonly rounded: (n: number) => Style;
-};
 
 // (No @packageDocumentation comment for this package)
 

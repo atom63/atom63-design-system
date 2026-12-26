@@ -52,7 +52,7 @@ describe('Breadcrumb', () => {
     expect(page).not.toHaveAttribute('aria-disabled')
   })
 
-  it('BreadcrumbLink render prop swaps the element (asChild-equivalent)', () => {
+  it('BreadcrumbLink render prop swaps the element', () => {
     const { container } = render(
       <BreadcrumbLink render={<button type="button" />}>Back</BreadcrumbLink>
     )

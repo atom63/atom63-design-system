@@ -5,8 +5,8 @@
  * packages/design/components/<slug>/recipe.json with a web binding and native
  * structure; `pnpm generate:design` prints its stylesheet (never hand-written). Its spec, which holds
  * the foundation contract in its `contract` block, is written to
- * packages/design/components/<slug>/component.json; the contract JSON and its
- * TypeScript are generated from it.
+ * packages/design/components/<slug>/component.json; the TypeScript contract is
+ * generated from it.
  *
  * Usage:
  *   pnpm ds:new <slug> --archetype <id> --category <id> --summary <text>
@@ -223,8 +223,8 @@ const run = (command, args) => {
 // The recipe prints <slug>.css first: Prettier's Tailwind plugin resolves recipes.css, which imports it.
 run('node', ['packages/design/scripts/generate.mjs'])
 run('pnpm', ['exec', 'prettier', '--write', ...edits.keys(), ...created.keys()])
-// The spec writes the contract JSON and the recipe writes <slug>.css (never hand-written: ADR 0010,
-// `check:single-source`); the generated TypeScript contracts follow them.
+// The recipe writes <slug>.css (never hand-written: ADR 0010,
+// `check:single-source`); the spec's `contract` block writes the TypeScript contract.
 run('node', ['packages/design/scripts/generate.mjs'])
 run('node', ['scripts/generate-component-contracts.mjs'])
 

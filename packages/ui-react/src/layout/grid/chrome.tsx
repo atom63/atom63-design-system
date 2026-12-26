@@ -73,7 +73,7 @@ export function GridChrome({
         className={cn('a63-GridChrome', className)}
         data-line-style={lineStyle}
         data-slot="grid-chrome"
-        data-tone={tone === 'default' ? 'neutral' : tone}
+        data-tone={tone}
         style={style}
         {...props}
       >

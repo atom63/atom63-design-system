@@ -1,4 +1,4 @@
-import { widgetInsetStyle, widgetTypeStyle, type WidgetSize } from '@atom63/widgets'
+import { widgetInsetClass, widgetTypeClass, type WidgetSize } from '@atom63/widgets'
 import { WidgetSurface } from '@atom63/widgets/primitives'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
@@ -8,16 +8,18 @@ import { FILL, MUTED, SingleWidget, WidgetFrame, WidgetTile } from '../stories/w
 function Filler({ label, size }: { label: string; size: WidgetSize }) {
   return (
     <div
+      className={widgetInsetClass(size, 'face')}
       style={{
-        ...widgetInsetStyle(size, 'face'),
         display: 'flex',
         flex: 1,
         flexDirection: 'column',
         justifyContent: 'space-between',
       }}
     >
-      <span style={{ ...MUTED, ...widgetTypeStyle('chrome') }}>{label}</span>
-      <span style={widgetTypeStyle('display', size)}>2:26</span>
+      <span className={widgetTypeClass('chrome')} style={MUTED}>
+        {label}
+      </span>
+      <span className={widgetTypeClass('display', size)}>2:26</span>
     </div>
   )
 }

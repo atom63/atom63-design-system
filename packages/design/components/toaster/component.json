@@ -231,10 +231,7 @@
       "variants": ["default", "inverse"],
       "states": ["visible", "dismissing", "reduced-motion"],
       "tones": {
-        "values": ["neutral", "info", "success", "warning", "error", "loading"],
-        "deprecatedAliases": {
-          "default": "neutral"
-        }
+        "values": ["neutral", "info", "success", "warning", "error", "loading"]
       },
       "slots": ["toaster", "toast", "toast-icon", "toast-message"],
       "visualArchetypes": ["surface"],

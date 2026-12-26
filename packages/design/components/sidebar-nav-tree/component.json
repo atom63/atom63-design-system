@@ -185,10 +185,7 @@
     "maturity": "stable",
     "lists": {
       "states": {
-        "values": ["rest", "hover", "current", "expanded", "collapsed", "focus-visible"],
-        "deprecatedAliases": {
-          "active": "current"
-        }
+        "values": ["rest", "hover", "current", "expanded", "collapsed", "focus-visible"]
       },
       "tones": ["neutral", "accent"],
       "slots": {

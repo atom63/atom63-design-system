@@ -105,7 +105,7 @@ export const registry = defineInformRegistry([
 |-------|---------|
 | `id` | Stable identity and the dismissal key. `defineInformRegistry` rejects duplicates. |
 | `surface` | `banner`, `dialog`, `corner-flyout` or `spotlight`. |
-| `severity` | `info`, `success`, `warning` or `error`. `info` is neutral; the others color the title and, on the banner, the border. `danger` still works as an alias of `error` and is deprecated. |
+| `severity` | `info`, `success`, `warning` or `error`. `info` is neutral; the others color the title and, on the banner, the border. |
 | `priority` | Higher wins. Ties break by declaration order. |
 | `dismiss` | `none` renders no dismiss control and never persists; `session` lasts until the tab closes; `persistent` survives it. |
 | `version` | Bump it to show a message again to visitors who dismissed the previous revision. The dismissal key is `id:version`. |

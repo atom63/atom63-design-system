@@ -2,7 +2,6 @@
 export {
   sidebarNavTreeContract,
   sidebarNavTreeSlots,
-  sidebarNavTreeStateAliases,
   sidebarNavTreeStates,
   sidebarNavTreeTones,
   sidebarNavTreeVisualArchetypes,
@@ -11,7 +10,6 @@ export type {
   SidebarNavTreeContract,
   SidebarNavTreeSlot,
   SidebarNavTreeState,
-  SidebarNavTreeStateAlias,
   SidebarNavTreeTone,
   SidebarNavTreeVisualArchetype,
 } from './sidebar-nav-tree-contract'

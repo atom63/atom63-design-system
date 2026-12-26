@@ -21,16 +21,6 @@ interface WidgetCardProps extends React.HTMLAttributes<HTMLDivElement> {
  */
 
 /**
- * @deprecated Prefer `widgetInsetClass(size, 'body')`. Kept as a thin alias so
- * existing call sites can migrate without a flag day.
- */
-export const WIDGET_BODY_INSET_CLASS: Record<WidgetSize, string> = {
-  small: '',
-  medium: '',
-  large: '',
-}
-
-/**
  * Widget Card - Base container for widgets
  * Uses design system tokens for consistent styling.
  * Direct-child spacing follows the widget footprint: compact for one-row

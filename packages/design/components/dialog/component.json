@@ -273,10 +273,7 @@
     "maturity": "stable",
     "lists": {
       "sizes": {
-        "values": ["sm", "md", "lg"],
-        "deprecatedAliases": {
-          "default": "md"
-        }
+        "values": ["sm", "md", "lg"]
       },
       "mobilePlacements": ["bottom", "center"],
       "footerVariants": ["default", "bare"],

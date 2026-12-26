@@ -1,8 +1,8 @@
 /*
  * WidgetCard's structure: the layout of the header, content, blocks, title and
- * text rows. Horizontal insets and type sizes are inline styles authored in
- * design px (`widgetInsetStyle`, `widgetTypeStyle`), because they resolve
- * against the host's `--widget-u`. The rhythm (the gaps and the header height,
+ * text rows. Horizontal insets and type sizes are the widget-unit classes
+ * (`widgetInsetClass`, `widgetTypeClass`), which resolve against the host's
+ * `--widget-u`. The rhythm (the gaps and the header height,
  * by footprint) and the quiet title colour are the recipe's
  * (packages/design/components/widget-card).
  */

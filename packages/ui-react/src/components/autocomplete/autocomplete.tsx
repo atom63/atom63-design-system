@@ -2,18 +2,16 @@
 
 import {
   type AutocompleteSize,
-  type AutocompleteSizeAlias,
   type InputVariant,
   inputContract,
   type MenuTone,
-  type MenuToneAlias,
 } from '@atom63/ui-foundation'
 import { Autocomplete as AutocompletePrimitive } from '@base-ui/react/autocomplete'
 import type * as React from 'react'
 
 import { cn } from '../../lib/cn'
 import { useUILabels } from '../../labels'
-import { menuToneAttribute, resolveMenuTone } from '../../lib/menu-tone'
+import { menuToneAttribute } from '../../lib/menu-tone'
 import { InputGroupButton } from '../input/input-group'
 import { usePortalContainer } from '../portal-container'
 import { ScrollArea } from '../scroll-area/scroll-area'
@@ -67,9 +65,8 @@ export interface AutocompleteInputProps extends Omit<AutocompletePrimitive.Input
   showTrigger?: boolean
   showClear?: boolean
   startAddon?: React.ReactNode
-  /** A contract size, or a number for the native character width. `'default'` is a deprecated
-   *  alias of `'md'`. */
-  size?: AutocompleteSize | AutocompleteSizeAlias | number
+  /** A contract size, or a number for the native character width. */
+  size?: AutocompleteSize | number
   /** Field chrome, as on Input: `default` for a form field, `filled` for a search or filter
    *  field on a page, `plain` for a field inside a menu, popover or command palette. */
   variant?: InputVariant
@@ -101,7 +98,7 @@ export function AutocompleteInput({
   ...props
 }: AutocompleteInputProps): React.ReactElement {
   const labels = useUILabels()
-  const sizeValue = size === undefined || size === 'default' ? inputContract.defaultSize : size
+  const sizeValue = size ?? inputContract.defaultSize
   // A number is the native <input size> (a width in characters); the field keeps the default
   // step, as Input does with a numeric size.
   const dataSize = typeof sizeValue === 'number' ? inputContract.defaultSize : sizeValue
@@ -180,7 +177,7 @@ export interface AutocompletePopupProps extends AutocompletePrimitive.Popup.Prop
   anchor?: AutocompletePrimitive.Positioner.Props['anchor']
   portalProps?: AutocompletePrimitive.Portal.Props
   /** The highlight tone of the rows: `neutral` (default) or `accent`. */
-  tone?: MenuTone | MenuToneAlias
+  tone?: MenuTone
 }
 
 export function AutocompletePopup({
@@ -212,7 +209,7 @@ export function AutocompletePopup({
       >
         <span
           className="a63-Autocomplete-surface a63-Menu-popup"
-          data-tone={menuToneAttribute(resolveMenuTone(tone, 'neutral'))}
+          data-tone={menuToneAttribute(tone ?? 'neutral')}
         >
           <AutocompletePrimitive.Popup
             className={cn('a63-Autocomplete-popup', className)}

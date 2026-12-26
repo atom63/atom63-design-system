@@ -38,24 +38,6 @@ export type AlertDialogState = (typeof alertDialogStates)[number]
 export type AlertDialogSlot = (typeof alertDialogSlots)[number]
 export type AlertDialogVisualArchetype = (typeof alertDialogVisualArchetypes)[number]
 
-/** Earlier names of AlertDialogVariant values, each mapped to the value that replaced it. Kept until a breaking release; components that take the value as a prop still accept them. */
-export const alertDialogVariantAliases = { destructive: 'error' } as const satisfies Record<
-  string,
-  AlertDialogVariant
->
-
-/** @deprecated An earlier name of a value of AlertDialogVariant; use the value alertDialogVariantAliases maps it to. */
-export type AlertDialogVariantAlias = keyof typeof alertDialogVariantAliases
-
-/** Earlier names of AlertDialogSize values, each mapped to the value that replaced it. Kept until a breaking release; components that take the value as a prop still accept them. */
-export const alertDialogSizeAliases = { default: 'md' } as const satisfies Record<
-  string,
-  AlertDialogSize
->
-
-/** @deprecated An earlier name of a value of AlertDialogSize; use the value alertDialogSizeAliases maps it to. */
-export type AlertDialogSizeAlias = keyof typeof alertDialogSizeAliases
-
 export interface AlertDialogContract {
   /** The WAI-ARIA APG pattern the component implements. */
   accessibility: A11yPatternBinding

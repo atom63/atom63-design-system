@@ -4,7 +4,6 @@ export {
   fieldLegendVariants,
   fieldOrientations,
   fieldSlots,
-  fieldStateAliases,
   fieldStates,
   fieldVisualArchetypes,
 } from './field-contract'
@@ -14,6 +13,5 @@ export type {
   FieldOrientation,
   FieldSlot,
   FieldState,
-  FieldStateAlias,
   FieldVisualArchetype,
 } from './field-contract'

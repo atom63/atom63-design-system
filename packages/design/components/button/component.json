@@ -334,10 +334,7 @@
       "tones": ["neutral", "muted"],
       "edges": ["start", "end", "both"],
       "states": {
-        "values": ["rest", "hover", "pressed", "focus-visible", "disabled", "loading"],
-        "deprecatedAliases": {
-          "focusVisible": "focus-visible"
-        }
+        "values": ["rest", "hover", "pressed", "focus-visible", "disabled", "loading"]
       },
       "slots": ["button", "button-label", "button-spinner", "button-indicator"],
       "tokenSlots": [

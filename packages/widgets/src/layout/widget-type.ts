@@ -1,7 +1,5 @@
-import type { CSSProperties } from 'react'
 import type { WidgetSize } from '../types'
-import { WIDGET_TYPE_FLOOR, type WidgetTypeFloorRole } from './widget-units'
-import { wu, wuClamp } from './widget-unit-style'
+import type { WidgetTypeFloorRole } from './widget-units'
 import { WIDGET_CHROME_ICON_VALUES, WIDGET_TYPE_RAMP_VALUES } from './widget-ramps.generated'
 
 /**
@@ -37,14 +35,6 @@ export const WIDGET_TYPE_ROLE_FLOOR = {
 
 export type WidgetTypeRampRole = keyof typeof WIDGET_TYPE_ROLE_FLOOR
 
-/** A ramp role as callers may still write it: `displayCompact` is the deprecated name of `display-compact`. */
-export type WidgetTypeRampRoleInput = WidgetTypeRampRole | 'displayCompact'
-
-/** The canonical name of a ramp role (`displayCompact` → `display-compact`). */
-export function widgetTypeRole(role: WidgetTypeRampRoleInput): WidgetTypeRampRole {
-  return role === 'displayCompact' ? 'display-compact' : role
-}
-
 type SteppedDesignPx = Record<WidgetSize, number>
 
 interface WidgetTypeRecipe {
@@ -71,7 +61,7 @@ interface WidgetTypeRecipe {
 /**
  * Derived from the live widget inventory (Location place/temp/clock, Behance
  * stats, Open Source title, Instagram handle, WidgetCardTitle chrome).
- * Prefer `widgetTypeStyle(role, size)` over local SIZE maps or Tailwind
+ * Prefer `widgetTypeClass(role, size)` over local SIZE maps or Tailwind
  * `text-*` for content type.
  *
  * ## Read this before changing a design-px value
@@ -146,7 +136,7 @@ interface WidgetTypeRecipe {
  */
 export const WIDGET_TYPE_RAMP = {
   // The values come from the widget-type recipe in packages/design, which also prints
-  // widget-units.css, so the classes and these inline styles cannot drift apart. Every role
+  // widget-units.css, so the classes and these values cannot drift apart. Every role
   // carries a unitless `leading`: @atom63/styles sets `body` to a FIXED 23px line height (#241),
   // and a 12.5px widget row inheriting it would sit on a 1.84x line instead of 1.5x.
   ...WIDGET_TYPE_RAMP_VALUES,
@@ -158,25 +148,13 @@ export const WIDGET_TYPE_RAMP = {
   },
 } as const satisfies Record<WidgetTypeRampRole, WidgetTypeRecipe>
 
-export interface WidgetTypeStyleOptions {
-  /** Override design-px when a composition needs a one-off step. Prefer ramp. */
-  designPx?: number
-  /** Override weight (e.g. weather display uses extralight). */
-  weight?: number
-  leading?: number
-  trackingEm?: number
-}
-
 function resolveDesignPx(designPx: number | SteppedDesignPx, size: WidgetSize): number {
   return typeof designPx === 'number' ? designPx : designPx[size]
 }
 
 /** Design-px target for a ramp role at a footprint. */
-export function widgetTypeDesignPx(
-  role: WidgetTypeRampRoleInput,
-  size: WidgetSize = 'medium'
-): number {
-  return resolveDesignPx(WIDGET_TYPE_RAMP[widgetTypeRole(role)].designPx, size)
+export function widgetTypeDesignPx(role: WidgetTypeRampRole, size: WidgetSize = 'medium'): number {
+  return resolveDesignPx(WIDGET_TYPE_RAMP[role].designPx, size)
 }
 
 /**
@@ -189,65 +167,8 @@ export function widgetTypeDesignPx(
  * <h3 className={cn(widgetTypeClass('title', size), 'line-clamp-2')}>{title}</h3>
  * <span className={cn(widgetTypeClass('label'), 'font-semibold')}>{count}</span>
  */
-export function widgetTypeClass(
-  role: WidgetTypeRampRoleInput,
-  size: WidgetSize = 'medium'
-): string {
-  return `a63-WidgetType a63-WidgetType-${widgetTypeRole(role)} a63-WidgetType-${size}`
-}
-
-/**
- * Inline type styles for a ramp role.
- *
- * Returns `fontSize` (wu + floor), `fontWeight`, and chrome extras when present.
- * Pair with Tailwind only for color / truncation / layout — not for size.
- *
- * @deprecated A `style` prop fails `atom63/no-inline-style`. Use
- * `widgetTypeClass(role, size)`, or `<WidgetText variant={role}>`, and override
- * a weight or leading with a utility (`font-medium`, `leading-none`).
- */
-export function widgetTypeStyle(
-  role: WidgetTypeRampRoleInput,
-  size: WidgetSize = 'medium',
-  options?: WidgetTypeStyleOptions
-): CSSProperties {
-  return typeStyle(role, size, options)
-}
-
-/** `widgetTypeStyle` without the deprecation, for the package's own components. */
-export function typeStyle(
-  roleInput: WidgetTypeRampRoleInput,
-  size: WidgetSize = 'medium',
-  options?: WidgetTypeStyleOptions
-): CSSProperties {
-  const role = widgetTypeRole(roleInput)
-  // Narrow `as const` recipes omit optional fields; widen to the recipe shape.
-  const recipe: WidgetTypeRecipe = WIDGET_TYPE_RAMP[role]
-  const floorRole = WIDGET_TYPE_ROLE_FLOOR[role]
-  const floorPx = recipe.floorPx ?? WIDGET_TYPE_FLOOR[floorRole]
-  const designPx = options?.designPx ?? resolveDesignPx(recipe.designPx, size)
-  const weight =
-    options?.weight ??
-    (recipe.weightVar ? `var(${recipe.weightVar}, ${recipe.weight})` : recipe.weight)
-  const trackingEm = options?.trackingEm ?? recipe.trackingEm
-  const leading = options?.leading ?? recipe.leading
-
-  const style: CSSProperties = {
-    fontSize: floorPx > 0 ? wuClamp(designPx, floorPx) : wu(designPx),
-    fontWeight: weight,
-  }
-
-  if (trackingEm != null) {
-    style.letterSpacing = `${trackingEm}em`
-  }
-  if (recipe.transform) {
-    style.textTransform = recipe.transform
-  }
-  if (leading != null) {
-    style.lineHeight = leading
-  }
-
-  return style
+export function widgetTypeClass(role: WidgetTypeRampRole, size: WidgetSize = 'medium'): string {
+  return `a63-WidgetType a63-WidgetType-${role} a63-WidgetType-${size}`
 }
 
 /**
@@ -259,38 +180,8 @@ export function widgetChromeIconClass(): string {
 }
 
 /**
- * Leading icon box for `WidgetCardTitle` — sized from the chrome recipe so the
- * glyph tracks the quiet header label.
- *
- * @deprecated A `style` prop fails `atom63/no-inline-style`. Use `widgetChromeIconClass()`.
- */
-export function widgetChromeIconStyle(): CSSProperties {
-  const recipe: WidgetTypeRecipe = WIDGET_TYPE_RAMP.chrome
-  const designPx = recipe.iconDesignPx ?? resolveDesignPx(recipe.designPx, 'medium')
-  const floorPx = recipe.iconFloorPx ?? recipe.floorPx ?? WIDGET_TYPE_FLOOR.label
-  return {
-    width: floorPx > 0 ? wuClamp(designPx, floorPx) : wu(designPx),
-    height: floorPx > 0 ? wuClamp(designPx, floorPx) : wu(designPx),
-  }
-}
-
-/**
- * Class names for the descender relief `widgetClampRelief()` describes, so text
- * that carries `line-clamp-*` or `truncate` keeps whole glyphs without a
- * `style` prop.
- *
- * @example
- * <span className={cn('line-clamp-4', widgetClampReliefClass())}>{title}</span>
- * <dt className={cn('truncate', widgetClampReliefClass('emoji'))}>{label}</dt>
- */
-export function widgetClampReliefClass(content: 'emoji' | 'text' = 'text'): string {
-  return content === 'emoji'
-    ? 'a63-WidgetClampRelief a63-WidgetClampRelief-emoji'
-    : 'a63-WidgetClampRelief'
-}
-
-/**
- * Descender relief for text that also carries `line-clamp-*`.
+ * Class names for descender relief, so text that carries `line-clamp-*` or
+ * `truncate` keeps whole glyphs.
  *
  * `line-clamp` implies `overflow: hidden`, and the clip box is exactly
  * `line-height × lines`. Any ramp role authored with tight leading therefore
@@ -312,16 +203,11 @@ export function widgetClampReliefClass(content: 'emoji' | 'text' = 'text'): stri
  * stat row still shaved 3px off a cat's chin at `leading: 1`.
  *
  * @example
- * <span className="line-clamp-4" style={widgetClampRelief()}>{title}</span>
- * <dt className="truncate" style={widgetClampRelief('emoji')}>{label}</dt>
- *
- * @deprecated A `style` prop fails `atom63/no-inline-style`. Use
- * `widgetClampReliefClass(content)`.
+ * <span className={cn('line-clamp-4', widgetClampReliefClass())}>{title}</span>
+ * <dt className={cn('truncate', widgetClampReliefClass('emoji'))}>{label}</dt>
  */
-export function widgetClampRelief(content: 'emoji' | 'text' = 'text'): CSSProperties {
-  const relief = content === 'emoji' ? '0.55em' : '0.24em'
-  return {
-    paddingBottom: relief,
-    marginBottom: `-${relief}`,
-  }
+export function widgetClampReliefClass(content: 'emoji' | 'text' = 'text'): string {
+  return content === 'emoji'
+    ? 'a63-WidgetClampRelief a63-WidgetClampRelief-emoji'
+    : 'a63-WidgetClampRelief'
 }

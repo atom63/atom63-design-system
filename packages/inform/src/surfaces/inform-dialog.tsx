@@ -14,7 +14,6 @@ import { InformMedia } from './media-slot'
 import { resolveInformIcon } from './severity-icon'
 import { InformActions } from './inform-actions'
 import type { InformSurfaceProps } from './types'
-import { informSeverity } from '../core/types'
 
 export type InformDialogProps = InformSurfaceProps & {
   open: boolean
@@ -34,10 +33,9 @@ export function InformDialog({
   media,
   onDismiss,
   open,
-  severity: severityInput = 'info',
+  severity = 'info',
   title,
 }: InformDialogProps): ReactElement {
-  const severity = informSeverity(severityInput)
   const resolvedIcon = resolveInformIcon(icon, severity)
 
   return (

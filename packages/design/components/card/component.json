@@ -66,10 +66,6 @@
       "role": "Controls at the top-end corner of the media.",
       "presence": "optional"
     },
-    "media-overlay-top-right": {
-      "role": "Controls at the top-right corner of the media, for a corner that does not mirror.",
-      "presence": "optional"
-    },
     "media-overlay-bottom": {
       "role": "Text along the bottom of the media.",
       "presence": "optional"
@@ -289,7 +285,6 @@
         "card-media-overlay-image",
         "card-media-overlay-scrim",
         "card-media-overlay-top-end",
-        "card-media-overlay-top-right",
         "card-media-overlay-bottom",
         "card-media-overlay-icon-button",
         "card-content",

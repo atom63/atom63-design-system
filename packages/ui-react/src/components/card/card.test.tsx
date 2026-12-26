@@ -12,7 +12,6 @@ import {
   CardMediaOverlayIconButton,
   CardMediaOverlayScrim,
   CardMediaOverlayTopEnd,
-  CardMediaOverlayTopRight,
   CardTitle,
 } from './card'
 import { useCardCursor } from './use-card-cursor'
@@ -152,17 +151,15 @@ describe('Card', () => {
     expect(iconButton).toHaveAttribute('data-size', 'icon-sm')
   })
 
-  it('pins CardMediaOverlayTopEnd, and the deprecated TopRight, to the inline end', () => {
+  it('pins CardMediaOverlayTopEnd to the inline end', () => {
     const { container } = render(
       <CardMediaOverlay>
         <CardMediaOverlayTopEnd />
-        <CardMediaOverlayTopRight />
       </CardMediaOverlay>
     )
     expect(container.querySelector('[data-slot="card-media-overlay-top-end"]')).toHaveClass(
       'a63-Card-media-overlay-top-end'
     )
-    expect(container.querySelector('[data-slot="card-media-overlay-top-right"]')).not.toBeNull()
   })
 
   it('defaults CardTitle to 2-line and CardDescription to 3-line clamp', () => {

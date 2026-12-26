@@ -121,10 +121,7 @@
     "lists": {
       "slots": ["form-item", "form-label", "form-description", "form-message"],
       "states": {
-        "values": ["rest", "invalid"],
-        "deprecatedAliases": {
-          "default": "rest"
-        }
+        "values": ["rest", "invalid"]
       },
       "visualArchetypes": ["field"]
     },

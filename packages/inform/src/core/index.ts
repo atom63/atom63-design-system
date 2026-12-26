@@ -4,7 +4,6 @@ export {
   INFORM_BLOCKING_SURFACES,
   INFORM_FLYOUT_STACK_LIMIT,
   INFORM_SURFACES,
-  informSeverity,
   resolveContent,
 } from './types'
 export type {
@@ -16,7 +15,6 @@ export type {
   InformRegistry,
   InformResolution,
   InformSeverity,
-  InformSeverityInput,
   InformSurface,
 } from './types'
 export {

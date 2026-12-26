@@ -6,7 +6,7 @@ export type { GridGuidesColumns, GridGuidesProps } from './guides'
 export { GRID_HAIRLINE_CENTER_PX, GRID_HAIRLINE_PX } from './hairline'
 export { GridRule } from './rule'
 export type { GridRuleProps } from './rule'
-export { GRID_CHROME_VARS, gridChromeStyle } from './style'
+export { GRID_CHROME_VARS } from './style'
 export type {
   GridChromeCssVars,
   GridChromeLineStyle,

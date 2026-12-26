@@ -40,15 +40,6 @@ export type ToggleSlot = (typeof toggleSlots)[number]
 export type ToggleTokenSlot = (typeof toggleTokenSlots)[number]
 export type ToggleVisualArchetype = (typeof toggleVisualArchetypes)[number]
 
-/** Earlier names of ToggleState values, each mapped to the value that replaced it. Kept until a breaking release; components that take the value as a prop still accept them. */
-export const toggleStateAliases = { focus: 'focus-visible' } as const satisfies Record<
-  string,
-  ToggleState
->
-
-/** @deprecated An earlier name of a value of ToggleState; use the value toggleStateAliases maps it to. */
-export type ToggleStateAlias = keyof typeof toggleStateAliases
-
 export interface ToggleContract {
   defaultSize: ToggleSize
   defaultTone: ToggleTone

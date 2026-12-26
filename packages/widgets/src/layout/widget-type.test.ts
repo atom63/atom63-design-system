@@ -4,9 +4,7 @@ import {
   widgetTypeClass,
   WIDGET_TYPE_RAMP,
   WIDGET_TYPE_ROLE_FLOOR,
-  widgetChromeIconStyle,
   widgetTypeDesignPx,
-  widgetTypeStyle,
 } from './widget-type'
 
 describe('WIDGET_TYPE_RAMP', () => {
@@ -19,7 +17,7 @@ describe('WIDGET_TYPE_RAMP', () => {
 
   it('keeps chrome quieter than content labels via design-px 14 / floor 10', () => {
     expect(widgetTypeDesignPx('chrome')).toBe(14)
-    expect(String(widgetTypeStyle('chrome').fontSize)).toContain('max(10px')
+    expect(WIDGET_TYPE_RAMP.chrome.floorPx).toBe(10)
   })
 
   // The unit is always 188/256, so a role whose design-px resolves below its
@@ -59,22 +57,17 @@ describe('WIDGET_TYPE_RAMP', () => {
   // own unitless leading inherits that, so every role must carry one.
   it('gives every ramp role its own unitless leading', () => {
     for (const role of Object.keys(WIDGET_TYPE_RAMP) as Array<keyof typeof WIDGET_TYPE_RAMP>) {
-      const { lineHeight } = widgetTypeStyle(role)
-      expect(lineHeight, role).toBeTypeOf('number')
-      expect(lineHeight as number, role).toBeGreaterThanOrEqual(0.8)
-      expect(lineHeight as number, role).toBeLessThanOrEqual(1.6)
+      const { leading } = WIDGET_TYPE_RAMP[role]
+      expect(leading, role).toBeGreaterThanOrEqual(0.8)
+      expect(leading, role).toBeLessThanOrEqual(1.6)
     }
     for (const role of ['label', 'body', 'name', 'title', 'stat'] as const) {
-      expect(widgetTypeStyle(role).lineHeight, role).toBe(1.5)
+      expect(WIDGET_TYPE_RAMP[role].leading, role).toBe(1.5)
     }
-  })
-
-  it('lets a call site override the role leading', () => {
-    expect(widgetTypeStyle('body', 'small', { leading: 1 }).lineHeight).toBe(1)
   })
 
   it('gives the display-serif headline room for a second line', () => {
-    expect(widgetTypeStyle('headline', 'small').lineHeight).toBe(1.18)
+    expect(WIDGET_TYPE_RAMP.headline.leading).toBe(1.18)
   })
 
   it('anchors the hand-authored display figures', () => {
@@ -84,9 +77,6 @@ describe('WIDGET_TYPE_RAMP', () => {
     expect(widgetTypeDesignPx('display', 'medium')).toBe(44)
     expect(widgetTypeDesignPx('display', 'large')).toBe(64)
     expect(widgetTypeDesignPx('display-compact', 'medium')).toBe(34)
-    // The deprecated name still resolves.
-    expect(widgetTypeDesignPx('displayCompact', 'medium')).toBe(34)
-    expect(widgetTypeClass('displayCompact')).toContain('a63-WidgetType-display-compact')
   })
 
   // Footprint columns are a curve against a FLAT body, not three free values.
@@ -110,30 +100,25 @@ describe('WIDGET_TYPE_RAMP', () => {
     }
   })
 
-  it('emits floored calc() for label/body and unfloored wu for display', () => {
-    const label = widgetTypeStyle('label', 'small')
-    const display = widgetTypeStyle('display', 'large')
-
-    expect(String(label.fontSize)).toContain('max(11px')
-    expect(String(display.fontSize)).toBe('calc(64 * var(--widget-u, 1px))')
-    expect(display.fontWeight).toBe('var(--font-weight-semibold, 600)')
+  it('floors label at 11px and leaves the display figures unfloored', () => {
+    expect(WIDGET_TYPE_FLOOR[WIDGET_TYPE_ROLE_FLOOR.label]).toBe(11)
+    expect(WIDGET_TYPE_FLOOR[WIDGET_TYPE_ROLE_FLOOR.display]).toBe(0)
+    expect(WIDGET_TYPE_RAMP.display.weightVar).toBe('--font-weight-semibold')
   })
 
-  it('applies chrome uppercase + tracking extras', () => {
-    const chrome = widgetTypeStyle('chrome')
-    expect(chrome.textTransform).toBe('uppercase')
-    expect(chrome.letterSpacing).toBe('0.025em')
-    expect(chrome.fontWeight).toBe('var(--font-weight-medium, 500)')
+  it('sets chrome in tracked, medium-weight capitals', () => {
+    expect(WIDGET_TYPE_RAMP.chrome.transform).toBe('uppercase')
+    expect(WIDGET_TYPE_RAMP.chrome.trackingEm).toBe(0.025)
+    expect(WIDGET_TYPE_RAMP.chrome.weightVar).toBe('--font-weight-medium')
   })
 
-  it('sizes the chrome leading icon just above the label floor', () => {
-    const icon = widgetChromeIconStyle()
-    expect(String(icon.width)).toContain('max(11px')
-    expect(String(icon.height)).toContain('max(11px')
+  it('floors the chrome leading icon at the label floor', () => {
+    expect(WIDGET_TYPE_RAMP.chrome.iconFloorPx).toBe(11)
   })
 
-  it('allows weight override for soft display figures', () => {
-    const soft = widgetTypeStyle('display', 'small', { weight: 200 })
-    expect(soft.fontWeight).toBe(200)
+  it('names the role and the footprint in the class', () => {
+    expect(widgetTypeClass('display-compact', 'large')).toBe(
+      'a63-WidgetType a63-WidgetType-display-compact a63-WidgetType-large'
+    )
   })
 })

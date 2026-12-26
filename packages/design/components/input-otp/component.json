@@ -169,10 +169,7 @@
     "exportPrefix": "inputOTP",
     "lists": {
       "states": {
-        "values": ["rest", "current", "disabled", "invalid"],
-        "deprecatedAliases": {
-          "active": "current"
-        }
+        "values": ["rest", "current", "disabled", "invalid"]
       },
       "slots": ["input-otp", "input-otp-group", "input-otp-slot", "input-otp-separator"],
       "visualArchetypes": ["field"]

@@ -203,10 +203,7 @@
         "values": ["default", "filled", "plain"]
       },
       "states": {
-        "values": ["rest", "hover", "focus-visible", "disabled", "invalid"],
-        "deprecatedAliases": {
-          "focus": "focus-visible"
-        }
+        "values": ["rest", "hover", "focus-visible", "disabled", "invalid"]
       },
       "slots": {
         "description": "Two-part anatomy (mirrors Base UI / production @atom63/ui input): a control wrapper owns the chrome, the inner input is the transparent text field.",

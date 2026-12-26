@@ -39,27 +39,16 @@ export type {
 export { animatedCheckContract } from './components/animated-check'
 export type { AnimatedCheckVariant } from './components/animated-check'
 export { avatarContract } from './components/avatar'
-export type {
-  AvatarHue,
-  AvatarRing,
-  AvatarShape,
-  AvatarSize,
-  AvatarSizeAlias,
-} from './components/avatar'
+export type { AvatarHue, AvatarRing, AvatarShape, AvatarSize } from './components/avatar'
 export { breadcrumbContract } from './components/breadcrumb'
 export { collapsibleContract } from './components/collapsible'
 export { accordionContract } from './components/accordion'
 export { autocompleteContract } from './components/autocomplete'
-export type { AutocompleteSize, AutocompleteSizeAlias } from './components/autocomplete'
+export type { AutocompleteSize } from './components/autocomplete'
 export { alertContract } from './components/alert/alert-contract'
 export type { AlertVariant } from './components/alert/alert-contract'
 export { alertDialogContract } from './components/alert-dialog'
-export type {
-  AlertDialogSize,
-  AlertDialogSizeAlias,
-  AlertDialogVariant,
-  AlertDialogVariantAlias,
-} from './components/alert-dialog'
+export type { AlertDialogSize, AlertDialogVariant } from './components/alert-dialog'
 export { amountContract } from './components/amount/amount-contract'
 export type { AmountFraction, AmountSize } from './components/amount/amount-contract'
 export { appViewContract } from './components/app-view/app-view-contract'
@@ -83,7 +72,6 @@ export { buttonGroupContract } from './components/button-group/button-group-cont
 export type {
   ButtonGroupOrientation,
   ButtonGroupSize,
-  ButtonGroupSizeAlias,
 } from './components/button-group/button-group-contract'
 export { buttonContract } from './components/button/button-contract'
 export type {
@@ -141,12 +129,7 @@ export type { CopyButtonSize, CopyButtonVariant } from './components/copy-button
 export { connectedPanelContract } from './components/connected-panel'
 export type { ConnectedPanelAlign, ConnectedPanelVariant } from './components/connected-panel'
 export { dialogContract } from './components/dialog'
-export type {
-  DialogFooterVariant,
-  DialogMobilePlacement,
-  DialogSize,
-  DialogSizeAlias,
-} from './components/dialog'
+export type { DialogFooterVariant, DialogMobilePlacement, DialogSize } from './components/dialog'
 export { destinationLinkContract } from './components/destination-link'
 export type { DestinationKind, DestinationLinkTone } from './components/destination-link'
 export { drawerContract } from './components/drawer'
@@ -193,7 +176,6 @@ export type {
   ItemMediaHue,
   ItemMediaVariant,
   ItemSize,
-  ItemSizeAlias,
   ItemTone,
   ItemVariant,
 } from './components/item/item-contract'
@@ -205,13 +187,9 @@ export type {
   LayeredScenePlacement,
   LayeredSceneWidth,
 } from './components/layered-scene/layered-scene-contract'
-export {
-  loadMoreTriggerContract,
-  loadMoreTriggerStateAliases,
-} from './components/load-more-trigger/load-more-trigger-contract'
+export { loadMoreTriggerContract } from './components/load-more-trigger/load-more-trigger-contract'
 export type {
   LoadMoreTriggerState,
-  LoadMoreTriggerStateAlias,
   LoadMoreTriggerVariant,
 } from './components/load-more-trigger/load-more-trigger-contract'
 export { loadingRegionContract } from './components/loading-region/loading-region-contract'
@@ -223,8 +201,8 @@ export type {
   MediaTileSize,
   MediaTileTone,
 } from './components/media-tile/media-tile-contract'
-export { menuContract, menuToneAliases } from './components/menu/menu-contract'
-export type { MenuTone, MenuToneAlias } from './components/menu/menu-contract'
+export { menuContract } from './components/menu/menu-contract'
+export type { MenuTone } from './components/menu/menu-contract'
 export { menubarContract } from './components/menubar/menubar-contract'
 export { messageContract } from './components/message/message-contract'
 export type {
@@ -289,7 +267,6 @@ export type { SkeletonShape } from './components/skeleton'
 export type { SidebarNavTreeTone } from './components/sidebar-nav-tree'
 export type {
   SidebarCollapsible,
-  SidebarMenuButtonSizeAlias,
   SidebarMenuButtonSize,
   SidebarMenuButtonTone,
   SidebarMenuButtonVariant,
@@ -315,7 +292,6 @@ export type {
   TableAlign,
   TableEmphasisLevel,
   TableSize,
-  TableSizeAlias,
   TableStickyEdge,
   TableTone,
   TableVariant,
@@ -326,7 +302,7 @@ export { textTickerContract } from './components/text-ticker'
 export type { TextTickerVariant } from './components/text-ticker'
 export { textareaContract } from './components/textarea'
 export type { TextareaSize, TextareaVariant } from './components/textarea'
-export type { TabsSize, TabsSizeAlias, TabsVariant } from './components/tabs'
+export type { TabsSize, TabsVariant } from './components/tabs'
 export { tabBarContract } from './components/tab-bar/tab-bar-contract'
 export type { TabBarTone } from './components/tab-bar/tab-bar-contract'
 export { toggleGroupContract } from './components/toggle-group/toggle-group-contract'

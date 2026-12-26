@@ -189,10 +189,7 @@
     "maturity": "stable",
     "lists": {
       "states": {
-        "values": ["empty", "query", "focus-visible", "disabled"],
-        "deprecatedAliases": {
-          "focus": "focus-visible"
-        }
+        "values": ["empty", "query", "focus-visible", "disabled"]
       },
       "slots": [
         "search-field",

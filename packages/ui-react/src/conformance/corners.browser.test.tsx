@@ -40,7 +40,7 @@ describe.each(themes)('in %s', theme => {
         const { getByRole, getByTestId } = render(
           <UIProvider theme={theme}>
             <Dialog open>
-              <DialogContent bottomStickOnMobile={stick}>
+              <DialogContent mobilePlacement={stick ? 'bottom' : 'center'}>
                 <DialogTitle>Rename</DialogTitle>
                 <DialogFooter data-testid="footer">actions</DialogFooter>
               </DialogContent>

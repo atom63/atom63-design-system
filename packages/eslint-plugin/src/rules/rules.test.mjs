@@ -4,6 +4,7 @@ import { RuleTester } from 'eslint'
 import tseslint from 'typescript-eslint'
 
 import plugin from '../index.mjs'
+import { createNoDeprecatedValue } from './no-deprecated-value.mjs'
 
 RuleTester.describe = describe
 RuleTester.it = it
@@ -235,7 +236,13 @@ run('internal-primitive', {
   ],
 })
 
-run('no-deprecated-value', {
+/* No contract lists a deprecated alias today, so the rule is tested over a map of its own. */
+const noDeprecatedValue = createNoDeprecatedValue({
+  AlertDialogContent: { variant: { destructive: 'error' } },
+  DialogPopup: { size: { default: 'md' } },
+  TabsList: { size: { default: 'md' } },
+})
+tester.run('no-deprecated-value', noDeprecatedValue, {
   valid: [
     { code: `${ui}export const A = () => <DialogPopup size="md" />` },
     { code: 'export const A = () => <DialogPopup size="default" />' },

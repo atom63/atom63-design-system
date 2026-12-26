@@ -55,12 +55,6 @@ export type AvatarHue = (typeof avatarHues)[number]
 export type AvatarSlot = (typeof avatarSlots)[number]
 export type AvatarVisualArchetype = (typeof avatarVisualArchetypes)[number]
 
-/** Earlier names of AvatarSize values, each mapped to the value that replaced it. Kept until a breaking release; components that take the value as a prop still accept them. */
-export const avatarSizeAliases = { default: 'md' } as const satisfies Record<string, AvatarSize>
-
-/** @deprecated An earlier name of a value of AvatarSize; use the value avatarSizeAliases maps it to. */
-export type AvatarSizeAlias = keyof typeof avatarSizeAliases
-
 export interface AvatarContract {
   defaultShape: AvatarShape
   defaultSize: AvatarSize

@@ -22,15 +22,6 @@ export type SearchFieldState = (typeof searchFieldStates)[number]
 export type SearchFieldSlot = (typeof searchFieldSlots)[number]
 export type SearchFieldVisualArchetype = (typeof searchFieldVisualArchetypes)[number]
 
-/** Earlier names of SearchFieldState values, each mapped to the value that replaced it. Kept until a breaking release; components that take the value as a prop still accept them. */
-export const searchFieldStateAliases = { focus: 'focus-visible' } as const satisfies Record<
-  string,
-  SearchFieldState
->
-
-/** @deprecated An earlier name of a value of SearchFieldState; use the value searchFieldStateAliases maps it to. */
-export type SearchFieldStateAlias = keyof typeof searchFieldStateAliases
-
 export interface SearchFieldContract {
   defaultVariant: InputVariant
   slots: readonly SearchFieldSlot[]

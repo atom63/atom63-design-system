@@ -1,4 +1,4 @@
-import { widgetInsetStyle, widgetTypeStyle, type WidgetSize } from '@atom63/widgets'
+import { widgetInsetClass, widgetTypeClass, type WidgetSize } from '@atom63/widgets'
 import {
   WidgetBlock,
   WidgetBlockContent,
@@ -90,13 +90,15 @@ export const HeaderSlots: Story = {
             <WidgetCardTitle icon={<MapPin aria-hidden />}>Location</WidgetCardTitle>
           </WidgetCardHeaderLeft>
           <WidgetCardHeaderRight>
-            <span style={{ ...MUTED, ...widgetTypeStyle('label') }}>Now</span>
+            <span className={widgetTypeClass('label')} style={MUTED}>
+              Now
+            </span>
           </WidgetCardHeaderRight>
         </WidgetCardHeader>
         <WidgetCardContent>
           <WidgetCardTextGroup>
-            <span style={widgetTypeStyle('headline', 'medium')}>Lisbon</span>
-            <span style={{ ...MUTED, ...widgetTypeStyle('body', 'medium') }}>
+            <span className={widgetTypeClass('headline', 'medium')}>Lisbon</span>
+            <span className={widgetTypeClass('body', 'medium')} style={MUTED}>
               Clear, 24 degrees
             </span>
           </WidgetCardTextGroup>
@@ -111,17 +113,19 @@ export const Blocks: Story = {
   render: () => (
     <SingleWidget size="large">
       <WidgetCard size="large" style={FILL}>
-        <WidgetBlock style={widgetInsetStyle('large', 'face')}>
+        <WidgetBlock className={widgetInsetClass('large', 'face')}>
           <WidgetBlockHeader>
-            <span style={widgetTypeStyle('title', 'large')}>Reading list</span>
+            <span className={widgetTypeClass('title', 'large')}>Reading list</span>
           </WidgetBlockHeader>
           <WidgetBlockContent>
-            <span style={{ ...MUTED, ...widgetTypeStyle('body', 'large') }}>
+            <span className={widgetTypeClass('body', 'large')} style={MUTED}>
               The block content grows to fill the space between the header and the footer.
             </span>
           </WidgetBlockContent>
           <WidgetBlockFooter>
-            <span style={{ ...MUTED, ...widgetTypeStyle('label', 'large') }}>3 of 12</span>
+            <span className={widgetTypeClass('label', 'large')} style={MUTED}>
+              3 of 12
+            </span>
           </WidgetBlockFooter>
         </WidgetBlock>
       </WidgetCard>
@@ -134,7 +138,7 @@ export const Shell: Story = {
   render: () => (
     <SingleWidget size="medium">
       <WidgetShell icon={<Activity aria-hidden />} size="medium" style={FILL} title="Activity">
-        <span style={widgetTypeStyle('body', 'medium')}>Shell content</span>
+        <span className={widgetTypeClass('body', 'medium')}>Shell content</span>
       </WidgetShell>
     </SingleWidget>
   ),

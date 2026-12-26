@@ -129,21 +129,7 @@
     "lists": {
       "orientations": ["horizontal", "vertical"],
       "sizes": {
-        "values": [
-          "xs",
-          "sm",
-          "md",
-          "lg",
-          "xl",
-          "icon-xs",
-          "icon-sm",
-          "icon",
-          "icon-lg",
-          "icon-xl"
-        ],
-        "deprecatedAliases": {
-          "default": "md"
-        }
+        "values": ["xs", "sm", "md", "lg", "xl", "icon-xs", "icon-sm", "icon", "icon-lg", "icon-xl"]
       },
       "slots": ["button-group", "button-group-text", "button-group-separator"],
       "states": ["rest", "focus-within"],

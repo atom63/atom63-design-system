@@ -198,10 +198,7 @@
       "layouts": ["scroll", "wrap"],
       "options": ["mask", "chevrons", "draggable", "column-aligned"],
       "states": {
-        "values": ["rest", "can-scroll-start", "can-scroll-end", "dragging", "disabled"],
-        "deprecatedAliases": {
-          "idle": "rest"
-        }
+        "values": ["rest", "can-scroll-start", "can-scroll-end", "dragging", "disabled"]
       },
       "slots": [
         "scrollable-list",

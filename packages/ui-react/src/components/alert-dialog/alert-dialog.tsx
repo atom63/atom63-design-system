@@ -1,11 +1,6 @@
 'use client'
 
-import type {
-  AlertDialogSize,
-  AlertDialogSizeAlias,
-  AlertDialogVariant,
-  AlertDialogVariantAlias,
-} from '@atom63/ui-foundation'
+import type { AlertDialogSize, AlertDialogVariant } from '@atom63/ui-foundation'
 import { AlertDialog as AlertDialogPrimitive } from '@base-ui/react/alert-dialog'
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog'
 import * as React from 'react'
@@ -23,7 +18,7 @@ import { Button, type ButtonProps } from '../button'
  * Faithful to prod @atom63/ui: same parts (Root/Portal/Trigger/Backdrop/
  * Viewport/Popup/Header/Footer/Media/Title/Description/Close/Action/Cancel) +
  * aliases (AlertDialogOverlay = Backdrop, AlertDialogContent = Popup) and the
- * AlertDialogCreateHandle re-export. Popup keeps its `size` (deprecated),
+ * AlertDialogCreateHandle re-export. Popup keeps its `size`,
  * `variant`, `bottomStickOnMobile`, `portalProps` props; Footer its `variant`.
  * The prod trigger slot helper (splitTriggerSlotProps/asChild) is replaced by
  * Base UI's native `render` prop, and the prod Action/Cancel `<Button asChild>`
@@ -138,13 +133,10 @@ export function AlertDialogPopup({
   /** Stick to the bottom edge on a phone. Defaults to true, and to false in a `container`. */
   bottomStickOnMobile?: boolean
   portalProps?: AlertDialogPrimitive.Portal.Props
-  /**
-   * @deprecated Use `className` (e.g. `max-w-sm`) instead. Kept for existing call sites;
-   * `'default'` is the earlier name of `'md'`.
-   */
-  size?: AlertDialogSize | AlertDialogSizeAlias
-  /** The tone of the media chip. `'destructive'` is a deprecated alias of `'error'`. */
-  variant?: AlertDialogVariant | AlertDialogVariantAlias
+  /** The popup width. */
+  size?: AlertDialogSize
+  /** The tone of the media chip. */
+  variant?: AlertDialogVariant
 }): React.ReactElement {
   const contained = React.use(AlertDialogContainerContext) !== null
   const stickBottom = bottomStickOnMobile ?? !contained
@@ -160,11 +152,11 @@ export function AlertDialogPopup({
           aria-modal={contained ? undefined : true}
           className={cn('a63-AlertDialog-popup', className)}
           data-contained={contained ? '' : undefined}
-          data-size={size === 'default' ? 'md' : size}
+          data-size={size}
           data-slot="alert-dialog-popup"
           data-stick-bottom={stickBottom ? '' : undefined}
           role="alertdialog"
-          data-variant={variant === 'destructive' ? 'error' : variant}
+          data-variant={variant}
           {...props}
         />
       </AlertDialogViewport>

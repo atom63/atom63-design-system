@@ -1,6 +1,6 @@
 {
   "$schema": "../../schema/widget-unit-utilities.schema.json",
-  "description": "Each utility takes a design-px count on the 256 widget canvas and multiplies it by the unit a host publishes on the tile, falling back to 1px as `wu()` does. They replace the `wuStyle` helpers, whose `style` prop fails `atom63/no-inline-style`: `wuStyle.gap(6)` is `gap-wu-6`, `wuStyle.size(14)` is `size-wu-14` and `wuStyle.textMin(14, 12)` is `text-wu-14/12`, the modifier a floor in CSS px. Margins and paddings come in logical forms only (`ps-`, `pe-`, `ms-`, `me-`), with no `ml` or `mr`.",
+  "description": "Each utility takes a design-px count on the 256 widget canvas and multiplies it by the unit a host publishes on the tile, falling back to 1px as `wu()` does. `gap-wu-6` is a gap of 6 design px and `size-wu-14` a 14 design px square; `text-wu-14/12` takes a floor in CSS px as its modifier. Margins and paddings come in logical forms only (`ps-`, `pe-`, `ms-`, `me-`), with no `ml` or `mr`.",
   "unit": {
     "property": "--widget-u",
     "fallback": "1px"

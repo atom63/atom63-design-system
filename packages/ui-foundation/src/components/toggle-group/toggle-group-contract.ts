@@ -52,15 +52,6 @@ export type ToggleGroupSlot = (typeof toggleGroupSlots)[number]
 export type ToggleGroupTokenSlot = (typeof toggleGroupTokenSlots)[number]
 export type ToggleGroupVisualArchetype = (typeof toggleGroupVisualArchetypes)[number]
 
-/** Earlier names of ToggleGroupState values, each mapped to the value that replaced it. Kept until a breaking release; components that take the value as a prop still accept them. */
-export const toggleGroupStateAliases = { focus: 'focus-visible' } as const satisfies Record<
-  string,
-  ToggleGroupState
->
-
-/** @deprecated An earlier name of a value of ToggleGroupState; use the value toggleGroupStateAliases maps it to. */
-export type ToggleGroupStateAlias = keyof typeof toggleGroupStateAliases
-
 export interface ToggleGroupContract {
   defaultVariant: ToggleGroupVariant
   defaultOrientation: ToggleGroupOrientation

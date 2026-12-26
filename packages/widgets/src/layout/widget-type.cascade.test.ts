@@ -2,11 +2,10 @@
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import type { CSSProperties } from 'react'
 import { chromium, type Browser } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import type { WidgetSize } from '../types'
-import { WIDGET_TYPE_RAMP, type WidgetTypeRampRole, widgetTypeStyle } from './widget-type'
+import { WIDGET_TYPE_RAMP, type WidgetTypeRampRole, widgetTypeClass } from './widget-type'
 
 /**
  * `@atom63/styles` gives `body` the body text role with a FIXED line height
@@ -26,31 +25,27 @@ const typeCss = [
   read('type-roles.css'),
   read('foundation/typography.native.css'),
 ].join('\n')
+const unitsCss = readFileSync(path.join(here, 'widget-units.css'), 'utf8')
 
 const ROLES = Object.keys(WIDGET_TYPE_RAMP) as WidgetTypeRampRole[]
 const SIZES: WidgetSize[] = ['small', 'medium', 'large']
 
-function toCss(style: CSSProperties): string {
-  return Object.entries(style)
-    .map(([key, value]) => `${key.replace(/[A-Z]/g, c => `-${c.toLowerCase()}`)}: ${value}`)
-    .join('; ')
-}
-
 const probes = ROLES.flatMap(role =>
-  SIZES.map(size => ({ role, size, style: toCss(widgetTypeStyle(role, size)) }))
+  SIZES.map(size => ({ role, size, className: widgetTypeClass(role, size) }))
 )
 
 const documentHtml = `<!doctype html>
 <html>
   <head>
     <style>${typeCss}</style>
+    <style>${unitsCss}</style>
     <style>:root { --widget-u: calc(188px / 256); }</style>
   </head>
   <body>
     ${probes
       .map(
-        ({ role, size, style }) => `
-      <div data-probe="${role}:${size}" style="${style}"><span>Los Angeles, CA</span></div>`
+        ({ className, role, size }) => `
+      <div data-probe="${role}:${size}" class="${className}"><span>Los Angeles, CA</span></div>`
       )
       .join('')}
   </body>

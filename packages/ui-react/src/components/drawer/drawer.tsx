@@ -14,10 +14,8 @@ import { usePortalContainer } from '../portal-container'
  * rooted in the same Base UI primitive family as Dialog/Popover/Sheet.
  */
 
-export type DrawerAsChildProps = {
-  /** Merges trigger props onto the single child element (Radix-compatible).
-   *  @deprecated Pass the element as `render` instead. */
-  asChild?: boolean
+export type DrawerRenderProps = {
+  /** The element to draw the part as; the part merges its props into it. */
   render?: ReactElement
   children?: ReactNode
 }
@@ -76,7 +74,6 @@ function composeDrawerSlot(render: ReactElement | undefined, children: ReactNode
 }
 
 function resolveTriggerRender(
-  asChild: boolean | undefined,
   render: ReactElement | undefined,
   children: ReactNode
 ): { render?: ReactElement; children?: ReactNode } {
@@ -86,9 +83,6 @@ function resolveTriggerRender(
       render: isValidElement(composedRender) ? composedRender : render,
       children: undefined,
     }
-  }
-  if (asChild && isValidElement(children)) {
-    return { render: children as ReactElement, children: undefined }
   }
   return { render: undefined, children }
 }
@@ -127,15 +121,14 @@ export function Drawer({
   )
 }
 
-export type DrawerTriggerProps = DrawerPrimitive.Trigger.Props & DrawerAsChildProps
+export type DrawerTriggerProps = DrawerPrimitive.Trigger.Props & DrawerRenderProps
 
 export function DrawerTrigger({
-  asChild,
   render,
   children,
   ...props
 }: DrawerTriggerProps): React.ReactElement {
-  const slot = resolveTriggerRender(asChild, render, children)
+  const slot = resolveTriggerRender(render, children)
   return (
     <DrawerPrimitive.Trigger data-slot="drawer-trigger" render={slot.render} {...props}>
       {slot.children}
@@ -155,15 +148,10 @@ export function DrawerPortal(props: DrawerPrimitive.Portal.Props): React.ReactEl
   )
 }
 
-export type DrawerCloseProps = DrawerPrimitive.Close.Props & DrawerAsChildProps
+export type DrawerCloseProps = DrawerPrimitive.Close.Props & DrawerRenderProps
 
-export function DrawerClose({
-  asChild,
-  render,
-  children,
-  ...props
-}: DrawerCloseProps): React.ReactElement {
-  const slot = resolveTriggerRender(asChild, render, children)
+export function DrawerClose({ render, children, ...props }: DrawerCloseProps): React.ReactElement {
+  const slot = resolveTriggerRender(render, children)
   return (
     <DrawerPrimitive.Close data-slot="drawer-close" render={slot.render} {...props}>
       {slot.children}

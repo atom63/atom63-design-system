@@ -54,17 +54,6 @@ describe('Dialog', () => {
     expect(document.querySelector('[data-slot="dialog-footer"]')).not.toBeNull()
   })
 
-  it('accepts the deprecated size name default as md', () => {
-    render(
-      <Dialog defaultOpen>
-        <DialogPopup size="default">
-          <DialogTitle>Title</DialogTitle>
-        </DialogPopup>
-      </Dialog>
-    )
-    expect(document.querySelector('[data-slot="dialog-popup"]')).toHaveAttribute('data-size', 'md')
-  })
-
   it('renders a default close button', () => {
     render(<Example />)
     expect(document.querySelector('[data-slot="dialog-close-button"]')).not.toBeNull()

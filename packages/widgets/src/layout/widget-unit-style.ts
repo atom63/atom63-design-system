@@ -1,13 +1,11 @@
-import type { CSSProperties } from 'react'
-
 /**
- * Inline-style helpers for authoring widget content in DESIGN px against
+ * Lengths for authoring widget content in DESIGN px against
  * `--widget-u`, the design unit `widgetSizeStyle()` publishes on every tile.
  *
  * These live here because the package owns `--widget-u`; a host defining its
  * own readers for a package-owned custom property is the inversion this fixes.
- * Prefer them over Tailwind arbitrary classes: dynamic class strings are never
- * seen by the Tailwind scanner.
+ * For a value known when you write it, use the widget-unit utilities instead
+ * (`gap-wu-6`, `text-wu-14/12`, from `@atom63/widgets/tailwind.css`).
  *
  * ## What design px does NOT do
  *
@@ -27,7 +25,7 @@ import type { CSSProperties } from 'react'
 
 /**
  * Length from a design-px value.
- * Use in inline `style` (not Tailwind class strings — scanners never see dynamic classes).
+ * Use it for a value computed at run time.
  *
  * Falls back to `1px` — design px == CSS px — when no host published a unit.
  * Without the fallback the `calc()` is INVALID and the browser drops the whole
@@ -57,57 +55,4 @@ export function wuClamp(designPx: number, minPx?: number, maxPx?: number): strin
     return `min(${mid}, ${maxPx}px)`
   }
   return mid
-}
-
-type Style = CSSProperties
-
-/**
- * Inline-style helpers for design-px space / type / size.
- *
- * Prefer these over Tailwind arbitrary classes — dynamic class strings are not
- * detected by the Tailwind scanner.
- *
- * @deprecated A `style` prop fails `atom63/no-inline-style`. Import
- * `@atom63/widgets/tailwind.css` and use the widget-unit utilities, which take
- * the same design-px count: `wuStyle.gap(6)` is `gap-wu-6`, `wuStyle.px(16)` is
- * `px-wu-16`, `wuStyle.textMin(14, 12)` is `text-wu-14/12`.
- */
-export const wuStyle = {
-  p: (n: number): Style => ({ padding: wu(n) }),
-  px: (n: number): Style => ({ paddingInline: wu(n) }),
-  py: (n: number): Style => ({ paddingBlock: wu(n) }),
-  pt: (n: number): Style => ({ paddingTop: wu(n) }),
-  pb: (n: number): Style => ({ paddingBottom: wu(n) }),
-  gap: (n: number): Style => ({ gap: wu(n) }),
-  gapX: (n: number): Style => ({ columnGap: wu(n) }),
-  gapY: (n: number): Style => ({ rowGap: wu(n) }),
-  m: (n: number): Style => ({ margin: wu(n) }),
-  mt: (n: number): Style => ({ marginTop: wu(n) }),
-  mb: (n: number): Style => ({ marginBottom: wu(n) }),
-  ml: (n: number): Style => ({ marginLeft: wu(n) }),
-  mr: (n: number): Style => ({ marginRight: wu(n) }),
-  mx: (n: number): Style => ({ marginInline: wu(n) }),
-  my: (n: number): Style => ({ marginBlock: wu(n) }),
-  size: (n: number): Style => ({ width: wu(n), height: wu(n) }),
-  h: (n: number): Style => ({ height: wu(n) }),
-  w: (n: number): Style => ({ width: wu(n) }),
-  text: (n: number): Style => ({ fontSize: wu(n) }),
-  textMin: (n: number, minPx: number): Style => ({
-    fontSize: wuClamp(n, minPx),
-  }),
-  rounded: (n: number): Style => ({ borderRadius: wu(n) }),
-} as const
-
-/**
- * Merge style objects (later wins).
- *
- * @deprecated Only `wuStyle` and the other style helpers need merging; with
- * the class helpers and the widget-unit utilities, join classes with `cn()`.
- */
-export function wuMerge(...parts: Array<Style | undefined | null | false>): Style {
-  const merged: Style = {}
-  for (const part of parts) {
-    if (part) Object.assign(merged, part)
-  }
-  return merged
 }

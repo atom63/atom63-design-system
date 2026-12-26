@@ -32,11 +32,6 @@ describe('ButtonGroup', () => {
     expect(el).toHaveAttribute('data-size', 'icon-sm')
   })
 
-  it('accepts the deprecated size name default as md', () => {
-    const { container } = render(<ButtonGroup size="default" />)
-    expect(container.querySelector('.a63-ButtonGroup')).toHaveAttribute('data-size', 'md')
-  })
-
   it('renders a text cell and a separator', () => {
     const { container } = render(
       <ButtonGroup>

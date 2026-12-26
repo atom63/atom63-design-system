@@ -6,7 +6,6 @@ import { InformIconSlot } from './icon-slot'
 import { resolveInformIcon } from './severity-icon'
 import { InformActions } from './inform-actions'
 import type { InformSurfaceProps } from './types'
-import { informSeverity } from '../core/types'
 
 /**
  * In-flow, non-interrupting notice. Stays in document flow so it scrolls away
@@ -28,10 +27,9 @@ export function InformBanner({
   dismissLabel,
   dismissable = false,
   onDismiss,
-  severity: severityInput = 'info',
+  severity = 'info',
   title,
 }: InformSurfaceProps): ReactElement {
-  const severity = informSeverity(severityInput)
   const resolvedIcon = resolveInformIcon(icon, severity)
 
   return (

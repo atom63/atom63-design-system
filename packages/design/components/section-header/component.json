@@ -80,7 +80,7 @@
         {
           "renderer": "react",
           "file": "packages/ui-react/src/layout/section-header.test.tsx",
-          "name": "marks its variant and alignment, mapping left and right to start and end"
+          "name": "marks its variant and alignment, start and end"
         }
       ]
     }

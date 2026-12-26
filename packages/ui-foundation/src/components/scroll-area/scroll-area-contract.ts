@@ -22,15 +22,6 @@ export type ScrollAreaState = (typeof scrollAreaStates)[number]
 export type ScrollAreaSlot = (typeof scrollAreaSlots)[number]
 export type ScrollAreaVisualArchetype = (typeof scrollAreaVisualArchetypes)[number]
 
-/** Earlier names of ScrollAreaState values, each mapped to the value that replaced it. Kept until a breaking release; components that take the value as a prop still accept them. */
-export const scrollAreaStateAliases = { hovering: 'hover', idle: 'rest' } as const satisfies Record<
-  string,
-  ScrollAreaState
->
-
-/** @deprecated An earlier name of a value of ScrollAreaState; use the value scrollAreaStateAliases maps it to. */
-export type ScrollAreaStateAlias = keyof typeof scrollAreaStateAliases
-
 export interface ScrollAreaContract {
   defaultOrientation: ScrollAreaOrientation
   orientations: readonly ScrollAreaOrientation[]

@@ -231,10 +231,7 @@
       "sizes": ["sm", "md", "lg"],
       "tones": ["neutral", "accent", "subtle"],
       "states": {
-        "values": ["off", "on", "rest", "hover", "pressed", "disabled", "focus-visible"],
-        "deprecatedAliases": {
-          "focus": "focus-visible"
-        }
+        "values": ["off", "on", "rest", "hover", "pressed", "disabled", "focus-visible"]
       },
       "slots": ["toggle", "toggle-content"],
       "tokenSlots": [

@@ -268,10 +268,7 @@
     "lists": {
       "iconVariants": ["chevron", "plus-minus"],
       "states": {
-        "values": ["closed", "hover", "open", "focus-visible", "disabled"],
-        "deprecatedAliases": {
-          "focusVisible": "focus-visible"
-        }
+        "values": ["closed", "hover", "open", "focus-visible", "disabled"]
       },
       "slots": [
         "accordion",

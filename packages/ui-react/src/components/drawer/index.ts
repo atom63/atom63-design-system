@@ -13,7 +13,7 @@ export {
   DrawerTrigger,
 } from './drawer'
 export type {
-  DrawerAsChildProps,
+  DrawerRenderProps,
   DrawerCloseProps,
   DrawerContentProps,
   DrawerRootProps,

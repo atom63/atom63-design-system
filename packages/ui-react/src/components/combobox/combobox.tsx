@@ -5,13 +5,12 @@ import {
   type InputVariant,
   inputContract,
   type MenuTone,
-  type MenuToneAlias,
 } from '@atom63/ui-foundation'
 import { Combobox as ComboboxPrimitive } from '@base-ui/react/combobox'
 import type * as React from 'react'
 
 import { cn } from '../../lib/cn'
-import { menuToneAttribute, resolveMenuTone } from '../../lib/menu-tone'
+import { menuToneAttribute } from '../../lib/menu-tone'
 import { useUILabels } from '../../labels'
 import { Badge } from '../badge/badge'
 import { InputGroupButton } from '../input/input-group'
@@ -322,7 +321,7 @@ export interface ComboboxPopupProps extends ComboboxPrimitive.Popup.Props {
   anchor?: ComboboxPrimitive.Positioner.Props['anchor']
   portalProps?: ComboboxPrimitive.Portal.Props
   /** The highlight tone of the rows: `neutral` (default) or `accent`. */
-  tone?: MenuTone | MenuToneAlias
+  tone?: MenuTone
 }
 
 export function ComboboxPopup({
@@ -355,7 +354,7 @@ export function ComboboxPopup({
         <span
           className="a63-Autocomplete-surface a63-Menu-popup"
           data-slot="combobox-surface"
-          data-tone={menuToneAttribute(resolveMenuTone(tone, 'neutral'))}
+          data-tone={menuToneAttribute(tone ?? 'neutral')}
         >
           <ComboboxPrimitive.Popup
             className={cn('a63-Autocomplete-popup', className)}

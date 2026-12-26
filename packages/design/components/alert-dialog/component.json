@@ -269,17 +269,11 @@
     "maturity": "stable",
     "lists": {
       "variants": {
-        "values": ["default", "error", "info", "success", "warning"],
-        "deprecatedAliases": {
-          "destructive": "error"
-        }
+        "values": ["default", "error", "info", "success", "warning"]
       },
       "footerVariants": ["default", "bare"],
       "sizes": {
-        "values": ["md", "sm"],
-        "deprecatedAliases": {
-          "default": "md"
-        }
+        "values": ["md", "sm"]
       },
       "states": ["closed", "open", "starting", "ending"],
       "slots": [

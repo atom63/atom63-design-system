@@ -198,20 +198,6 @@ export function CardMediaOverlayTopEnd({
   return useRender({ defaultTagName: 'div', props: mergeProps<'div'>(defaultProps, props), render })
 }
 
-/** @deprecated Use `CardMediaOverlayTopEnd`: it pins to the inline end, which is the left
- *  under `dir="rtl"`. */
-export function CardMediaOverlayTopRight({
-  className,
-  render,
-  ...props
-}: useRender.ComponentProps<'div'>): React.ReactElement {
-  const defaultProps = {
-    className: cn('a63-Card-media-overlay-top-right', className),
-    'data-slot': 'card-media-overlay-top-right',
-  }
-  return useRender({ defaultTagName: 'div', props: mergeProps<'div'>(defaultProps, props), render })
-}
-
 export function CardMediaOverlayBottom({
   className,
   render,

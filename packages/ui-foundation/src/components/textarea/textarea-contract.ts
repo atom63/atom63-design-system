@@ -32,15 +32,6 @@ export type TextareaSlot = (typeof textareaSlots)[number]
 export type TextareaTokenSlot = (typeof textareaTokenSlots)[number]
 export type TextareaVisualArchetype = (typeof textareaVisualArchetypes)[number]
 
-/** Earlier names of TextareaState values, each mapped to the value that replaced it. Kept until a breaking release; components that take the value as a prop still accept them. */
-export const textareaStateAliases = { focus: 'focus-visible' } as const satisfies Record<
-  string,
-  TextareaState
->
-
-/** @deprecated An earlier name of a value of TextareaState; use the value textareaStateAliases maps it to. */
-export type TextareaStateAlias = keyof typeof textareaStateAliases
-
 export interface TextareaContract {
   defaultSize: TextareaSize
   defaultVariant: TextareaVariant
