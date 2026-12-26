@@ -351,7 +351,7 @@
       "In a rounded panel you draw yourself, pass nested so the card’s corner stays inside the panel’s; in a Dialog, Sheet, Drawer, Popover or FramePanel it does so by itself.",
       "Pin an action over media with CardMediaOverlayTopEnd and CardMediaOverlayIconButton, a real overlay Button that needs an aria-label."
     ],
-    "related": ["item", "frame", "preview-card"]
+    "related": ["item", "frame", "hover-card"]
   },
   "carousel": {
     "summary": "Carousel coordinates an Embla viewport, slides, controls, and shared carousel state.",
@@ -972,7 +972,7 @@
   },
   "hover-card": {
     "summary": "Hover Card reveals contextual preview content from a hover- or focusable trigger.",
-    "when": "A preview of a person or an object, for people with a pointer.",
+    "when": "A preview of a person, an object or the page behind a link, for people with a pointer.",
     "whenNot": [
       {
         "case": "A short name for a control",
@@ -981,16 +981,12 @@
       {
         "case": "Content people act on",
         "use": "popover"
-      },
-      {
-        "case": "A preview of a link's page",
-        "use": "preview-card"
       }
     ],
     "guidance": [
       "Keep essential information outside the card because hover is not available in every input mode."
     ],
-    "related": ["preview-card", "tooltip", "popover"]
+    "related": ["tooltip", "popover", "card"]
   },
   "image": {
     "summary": "Image is the system's picture: it reserves its box from the aspect ratio, shows a Skeleton while it loads, reveals the picture, draws a hairline edge just inside it, and stands a muted placeholder in for a missing or failed picture.",
@@ -2086,24 +2082,6 @@
     "guidance": ["It does not manage focus."],
     "related": ["popover", "dialog", "tooltip"]
   },
-  "preview-card": {
-    "summary": "Preview Card presents a rich linked-resource preview from a hover- or focusable trigger.",
-    "when": "A look at the page behind a link, before opening it.",
-    "whenNot": [
-      {
-        "case": "Details of a person",
-        "use": "hover-card"
-      },
-      {
-        "case": "Content people act on",
-        "use": "popover"
-      }
-    ],
-    "guidance": [
-      "Treat it as enhancement and keep the destination understandable without opening the preview."
-    ],
-    "related": ["hover-card", "card", "popover"]
-  },
   "progress": {
     "summary": "Progress composes labelled determinate or indeterminate task progress.",
     "when": "Work whose length is known: an upload, an export, a course.",
@@ -2819,16 +2797,12 @@
         "use": "popover"
       },
       {
-        "case": "A preview of a person or an object",
+        "case": "A preview of a person, an object or a link's page",
         "use": "hover-card"
       },
       {
         "case": "Help for a field",
         "use": "field"
-      },
-      {
-        "case": "A preview of a link's page",
-        "use": "preview-card"
       }
     ],
     "guidance": ["Keep the trigger labelled on its own: touch shows no tooltip."],

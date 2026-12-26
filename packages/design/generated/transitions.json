@@ -1238,21 +1238,6 @@
       }
     },
     {
-      "id": "preview-card/dismiss/0/open",
-      "component": "preview-card",
-      "behavior": "dismiss",
-      "on": {
-        "key": "Escape",
-        "part": "trigger"
-      },
-      "state": "open",
-      "expect": {
-        "state": "closed",
-        "emits": "open-change",
-        "focus": "stays"
-      }
-    },
-    {
       "id": "radio/choose/0/unchecked",
       "component": "radio",
       "behavior": "choose",

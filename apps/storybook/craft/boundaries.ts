@@ -51,7 +51,6 @@ const FLOATING = [
   'context-menu-content',
   'select-popup',
   'hover-card-content',
-  'preview-card-content',
 ]
 const slotSelector = (slots: readonly string[]) =>
   slots.map(slot => `[data-slot="${slot}"]`).join(', ')

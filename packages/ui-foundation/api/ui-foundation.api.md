@@ -6741,41 +6741,6 @@ export const portalContainerTargets: readonly ["element", "shadow-root", "null",
 export const portalContainerVisualArchetypes: readonly [];
 
 // @public (undocumented)
-export interface PreviewCardContract {
-    // (undocumented)
-    slots: readonly PreviewCardSlot[];
-    // (undocumented)
-    states: readonly PreviewCardState[];
-    // (undocumented)
-    visualArchetypes: readonly PreviewCardVisualArchetype[];
-}
-
-// @public (undocumented)
-export const previewCardContract: {
-    slots: readonly ["preview-card", "preview-card-trigger", "preview-card-portal", "preview-card-positioner", "preview-card-content"];
-    states: readonly ["closed", "open", "starting", "ending"];
-    visualArchetypes: readonly ["trigger", "overlay", "surface"];
-};
-
-// @public (undocumented)
-export type PreviewCardSlot = (typeof previewCardSlots)[number];
-
-// @public (undocumented)
-export const previewCardSlots: readonly ["preview-card", "preview-card-trigger", "preview-card-portal", "preview-card-positioner", "preview-card-content"];
-
-// @public (undocumented)
-export type PreviewCardState = (typeof previewCardStates)[number];
-
-// @public (undocumented)
-export const previewCardStates: readonly ["closed", "open", "starting", "ending"];
-
-// @public (undocumented)
-export type PreviewCardVisualArchetype = (typeof previewCardVisualArchetypes)[number];
-
-// @public (undocumented)
-export const previewCardVisualArchetypes: readonly ["trigger", "overlay", "surface"];
-
-// @public (undocumented)
 export interface ProgressContract {
     // (undocumented)
     defaultTone: ProgressTone;

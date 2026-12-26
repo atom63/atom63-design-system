@@ -359,14 +359,7 @@
 }
 
 /* Inside a popover, hover card or preview card: the md corner, tighter than the lg corner around it, in every variant. */
-.a63-Card:is(
-  :is(
-      [data-slot='popover-content'],
-      [data-slot='hover-card-content'],
-      [data-slot='preview-card-content']
-    )
-    *
-) {
+.a63-Card:is(:is([data-slot='popover-content'], [data-slot='hover-card-content']) *) {
   --card-radius: var(--radius-md);
 }
 
