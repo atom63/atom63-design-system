@@ -67,7 +67,7 @@ batch):
    spinner
 3. Text and form (10): input, textarea, input-otp, search-field, autocomplete, select, field, form,
    label, amount
-4. Overlays (10): dialog, alert-dialog, drawer, sheet, popover, hover-card, preview-card, tooltip,
+4. Overlays (9): dialog, alert-dialog, drawer, sheet, popover, hover-card, tooltip,
    toaster, portal-container
 5. Menus and navigation (9): menu, dropdown-menu, context-menu, menubar, command,
    navigation-menu, breadcrumb, pagination, tabs

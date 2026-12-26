@@ -140,7 +140,7 @@ import { PaginationLinkSize } from '@atom63/ui-foundation';
 import { PointerInput } from '@atom63/ui-foundation';
 import { Popover as Popover_2 } from '@base-ui/react/popover';
 import { PopoverWidth } from '@atom63/ui-foundation';
-import { PreviewCard as PreviewCard_2 } from '@base-ui/react/preview-card';
+import { PreviewCard } from '@base-ui/react/preview-card';
 import { ProgressiveBlurPosition } from '@atom63/ui-foundation';
 import { Progress as ProgressPrimitive } from '@base-ui/react/progress';
 import { ProgressTone } from '@atom63/ui-foundation';
@@ -1983,21 +1983,21 @@ export function getCachedColor(imageUrl: string, sampleRegion?: ColorSampleRegio
 export function getReactRendererConformance(contractId: CrossRendererContractId): ReactRendererConformanceEvidence | undefined;
 
 // @public (undocumented)
-export function HoverCard(props: PreviewCard_2.Root.Props): React$1.ReactElement;
+export function HoverCard(props: PreviewCard.Root.Props): React$1.ReactElement;
 
 // @public (undocumented)
 export function HoverCardContent(input: HoverCardContentProps): React$1.ReactElement;
 
 // @public (undocumented)
-export type HoverCardContentProps = PreviewCard_2.Popup.Props & {
-    align?: PreviewCard_2.Positioner.Props['align'];
-    portalContainer?: PreviewCard_2.Portal.Props['container'];
-    side?: PreviewCard_2.Positioner.Props['side'];
-    sideOffset?: PreviewCard_2.Positioner.Props['sideOffset'];
+export type HoverCardContentProps = PreviewCard.Popup.Props & {
+    align?: PreviewCard.Positioner.Props['align'];
+    portalContainer?: PreviewCard.Portal.Props['container'];
+    side?: PreviewCard.Positioner.Props['side'];
+    sideOffset?: PreviewCard.Positioner.Props['sideOffset'];
 };
 
 // @public (undocumented)
-export function HoverCardTrigger(input: PreviewCard_2.Trigger.Props): React$1.ReactElement;
+export function HoverCardTrigger(input: PreviewCard.Trigger.Props): React$1.ReactElement;
 
 // @public (undocumented)
 export function Input(input: InputProps): React$1.ReactElement;
@@ -2625,27 +2625,6 @@ export interface PortalContainerProviderProps {
     // (undocumented)
     container: PortalContainer;
 }
-
-// @public (undocumented)
-export function PreviewCard(props: PreviewCard_2.Root.Props): React$1.ReactElement;
-
-// @public (undocumented)
-export function PreviewCardPopup(input: PreviewCardPopupProps): React$1.ReactElement;
-
-// @public (undocumented)
-export interface PreviewCardPopupProps extends PreviewCard_2.Popup.Props {
-    // (undocumented)
-    align?: PreviewCard_2.Positioner.Props['align'];
-    // (undocumented)
-    portalContainer?: PreviewCard_2.Portal.Props['container'];
-    // (undocumented)
-    side?: PreviewCard_2.Positioner.Props['side'];
-    // (undocumented)
-    sideOffset?: PreviewCard_2.Positioner.Props['sideOffset'];
-}
-
-// @public (undocumented)
-export function PreviewCardTrigger(input: PreviewCard_2.Trigger.Props): React$1.ReactElement;
 
 // @public (undocumented)
 export function Progress(input: ProgressProps): React$1.ReactElement;

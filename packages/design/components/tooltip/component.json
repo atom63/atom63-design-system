@@ -11,16 +11,12 @@
         "use": "popover"
       },
       {
-        "case": "A preview of a person or an object",
+        "case": "A preview of a person, an object or a link's page",
         "use": "hover-card"
       },
       {
         "case": "Help for a field",
         "use": "field"
-      },
-      {
-        "case": "A preview of a link's page",
-        "use": "preview-card"
       }
     ],
     "guidance": ["Keep the trigger labelled on its own: touch shows no tooltip."],

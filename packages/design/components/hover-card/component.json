@@ -4,7 +4,7 @@
   "intent": "Preview what a link or mention points to, in a card that opens while the link is hovered or focused, so the reader can decide whether to follow it.",
   "usage": {
     "summary": "Hover Card reveals contextual preview content from a hover- or focusable trigger.",
-    "when": "A preview of a person or an object, for people with a pointer.",
+    "when": "A preview of a person, an object or the page behind a link, for people with a pointer.",
     "whenNot": [
       {
         "case": "A short name for a control",
@@ -13,16 +13,12 @@
       {
         "case": "Content people act on",
         "use": "popover"
-      },
-      {
-        "case": "A preview of a link's page",
-        "use": "preview-card"
       }
     ],
     "guidance": [
       "Keep essential information outside the card because hover is not available in every input mode."
     ],
-    "related": ["preview-card", "tooltip", "popover"]
+    "related": ["tooltip", "popover", "card"]
   },
   "anatomy": {
     "root": {

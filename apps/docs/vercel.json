@@ -569,6 +569,16 @@
       "statusCode": 301
     },
     {
+      "source": "/components/preview-card",
+      "destination": "/components/hover-card",
+      "statusCode": 301
+    },
+    {
+      "source": "/components/preview-card.md",
+      "destination": "/components/hover-card.md",
+      "statusCode": 301
+    },
+    {
       "source": "/themes/appearance-ui",
       "destination": "/docs/appearance-ui",
       "statusCode": 301

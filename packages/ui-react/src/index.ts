@@ -571,8 +571,6 @@ export {
 export type { PopoverContentProps } from './components/popover'
 export { PortalContainerProvider, usePortalContainer } from './components/portal-container'
 export type { PortalContainer, PortalContainerProviderProps } from './components/portal-container'
-export { PreviewCard, PreviewCardPopup, PreviewCardTrigger } from './components/preview-card'
-export type { PreviewCardPopupProps } from './components/preview-card'
 export {
   Progress,
   ProgressIndicator,

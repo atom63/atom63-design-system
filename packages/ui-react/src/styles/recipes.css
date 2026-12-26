@@ -64,7 +64,6 @@
 @import '../components/menubar/menubar.css' layer(components);
 @import '../components/navigation-menu/navigation-menu.css' layer(components);
 @import '../components/panel-setting-button/panel-setting-button.css' layer(components);
-@import '../components/preview-card/preview-card.css' layer(components);
 @import '../components/resizable/resizable.css' layer(components);
 @import '../components/sidebar/sidebar.css' layer(components);
 @import '../components/sidebar-nav-tree/sidebar-nav-tree.css' layer(components);

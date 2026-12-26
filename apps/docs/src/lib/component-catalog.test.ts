@@ -278,11 +278,6 @@ describe('component public exports', () => {
       'HoverCardContent',
       'HoverCardTrigger',
     ])
-    expect(componentExportSurface('preview-card', uiReactIndexSource).values).toEqual([
-      'PreviewCard',
-      'PreviewCardPopup',
-      'PreviewCardTrigger',
-    ])
     expect(componentExportSurface('tabs', uiReactIndexSource).values).toEqual(
       expect.arrayContaining(['TabsContent', 'TabsPanel', 'TabsTab', 'TabsTrigger'])
     )
