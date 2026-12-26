@@ -261,10 +261,11 @@ pnpm check:api-report            # after building the packages
 pnpm check:package-correctness   # publint and arethetypeswrong on the packed packages
 ```
 
-A change that should not change how Button looks (a refactor of `button.css`, a token rename, a
-recipe moved into `packages/design`) is proved with `pnpm compare:computed --base origin/main`. It
-renders every variant, size, shape, tone and state in every theme and mode against both trees in
-Chromium and lists each computed style that differs. CI does not run it.
+A change that should not change how a component looks (a token rename, a refactor of its recipe) is
+proved by its golden cells and the visual baselines, both in CI. The cells
+(`packages/design/generated/<name>.cells.json`) hold the computed value of every property the recipe
+sets, per look, and `packages/styles/src/recipe-cells/<name>.browser.test.ts` draws them in Chromium: a
+diff in the cells after `pnpm generate:design` is a change in the drawing.
 
 ## Changesets
 
