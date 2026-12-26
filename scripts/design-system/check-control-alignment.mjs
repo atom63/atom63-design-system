@@ -137,7 +137,7 @@ const targets = [
    * height on touch.
    *
    * That is deliberate, not a backlog item. Our own measurement of shipping iOS
-   * apps (docs/design-system/web-ios-token-parity.md) finds compact controls at
+   * apps finds compact controls at
    * 31.5pt sitting INSIDE a 44pt tappable row, and Apple's own segmented control
    * is 32pt — so a blanket 44 here would be wrong. Tabs and segments stay on the
    * rendered ramp.

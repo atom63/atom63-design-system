@@ -239,20 +239,6 @@ export function labelFromSlug(slug: string): string {
   return slugToLabel(slug)
 }
 
-export function parsePageSection(slug: string): PageSection | null {
-  if (slug === 'home') {
-    return null
-  }
-
-  for (const [prefix, section] of SECTION_PREFIXES) {
-    if (slug.startsWith(prefix)) {
-      return section
-    }
-  }
-
-  return null
-}
-
 /** Which area a page sits in: the area whose sidebar lists it. */
 export function areaForSlug(slug: string): DocAreaId {
   for (const area of DOC_AREA_IDS) {

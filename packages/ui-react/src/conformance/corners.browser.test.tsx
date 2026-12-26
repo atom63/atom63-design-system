@@ -58,7 +58,7 @@ describe.each(themes)('in %s', theme => {
         const { getByRole, getByTestId } = render(
           <UIProvider theme={theme}>
             <AlertDialog open>
-              <AlertDialogContent bottomStickOnMobile={stick}>
+              <AlertDialogContent mobilePlacement={stick ? 'bottom' : 'center'}>
                 <AlertDialogTitle>Delete?</AlertDialogTitle>
                 <AlertDialogFooter data-testid="footer">actions</AlertDialogFooter>
               </AlertDialogContent>

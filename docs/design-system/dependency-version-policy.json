@@ -86,7 +86,6 @@
     },
     "@atom63/mdx": {
       "@atom63/styles": "workspace-beta-internal; exact-published-before-stable",
-      "@base-ui/react": "pin-exact-through-beta",
       "@mdx-js/mdx": "compatible-range-ok",
       "@mdx-js/react": "compatible-range-ok",
       "beautiful-mermaid": "monitor-minor-compatible-range",

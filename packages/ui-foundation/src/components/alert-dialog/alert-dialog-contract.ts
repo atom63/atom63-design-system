@@ -6,6 +6,7 @@ import type { A11yPatternBinding } from '../../a11y/types'
 import type { VisualArchetypeId } from '../../visual-archetypes'
 
 export const alertDialogVariants = ['default', 'error', 'info', 'success', 'warning'] as const
+export const alertDialogMobilePlacements = ['bottom', 'center'] as const
 export const alertDialogFooterVariants = ['default', 'bare'] as const
 export const alertDialogSizes = ['md', 'sm'] as const
 export const alertDialogStates = ['closed', 'open', 'starting', 'ending'] as const
@@ -32,6 +33,7 @@ export const alertDialogVisualArchetypes = [
 ] as const satisfies readonly VisualArchetypeId[]
 
 export type AlertDialogVariant = (typeof alertDialogVariants)[number]
+export type AlertDialogMobilePlacement = (typeof alertDialogMobilePlacements)[number]
 export type AlertDialogFooterVariant = (typeof alertDialogFooterVariants)[number]
 export type AlertDialogSize = (typeof alertDialogSizes)[number]
 export type AlertDialogState = (typeof alertDialogStates)[number]
@@ -42,9 +44,11 @@ export interface AlertDialogContract {
   /** The WAI-ARIA APG pattern the component implements. */
   accessibility: A11yPatternBinding
   defaultFooterVariant: AlertDialogFooterVariant
+  defaultMobilePlacement: AlertDialogMobilePlacement
   defaultSize: AlertDialogSize
   defaultVariant: AlertDialogVariant
   footerVariants: readonly AlertDialogFooterVariant[]
+  mobilePlacements: readonly AlertDialogMobilePlacement[]
   sizes: readonly AlertDialogSize[]
   slots: readonly AlertDialogSlot[]
   states: readonly AlertDialogState[]
@@ -55,9 +59,11 @@ export interface AlertDialogContract {
 export const alertDialogContract = {
   accessibility: { pattern: 'alertdialog' },
   defaultFooterVariant: 'default',
+  defaultMobilePlacement: 'bottom',
   defaultSize: 'md',
   defaultVariant: 'default',
   footerVariants: alertDialogFooterVariants,
+  mobilePlacements: alertDialogMobilePlacements,
   sizes: alertDialogSizes,
   slots: alertDialogSlots,
   states: alertDialogStates,

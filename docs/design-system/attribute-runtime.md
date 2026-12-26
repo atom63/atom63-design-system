@@ -2,8 +2,7 @@
 
 Canonical personalization paint is stamped by `applyPersonalization` /
 `PersonalizationController` as **`data-a63-*`** (and `--a63-surface-tint`).
-Other attributes exist as **bridges** for OS63-local CSS or Storybook preview
-chrome. Do not invent a third theme id.
+Other attributes exist as **bridges** for OS63-local CSS; OS63 lives in [atom63-vite](https://github.com/atom63/atom63-vite), so its paths below are in that repository. Do not invent a third theme id.
 
 | Attribute | Status | Who sets it | Who reads it | Notes |
 | --- | --- | --- | --- | --- |
@@ -13,7 +12,6 @@ chrome. Do not invent a third theme id.
 | `data-a63-brand` / `surface` / `radius` / `font` / `type-scale` / `icon-theme` | **Canonical** | `applyPersonalization` | Matching token files under `packages/styles` | See [personalization-axes.md](./personalization-axes.md) |
 | `data-os63-ui-theme` | **Bridge (live)** | `apps/os63` `root-attributes`, Storybook, `packages/os63` desktop scope | `apps/os63/src/styles/index.css` Tailwind variants + Sonner toast skins | Same theme ids as `data-a63-theme`; OS63-local only |
 | `data-os63-system` | **Bridge (live)** | Same as above | OS63 Tailwind variants + constraint store observer | Parallel to `data-a63-os` until OS63 CSS migrates |
-| `data-product-theme` | **Storybook only** | Storybook toolbar effect | `apps/storybook/.storybook/theme-previews.css` | Toolbar may use `default` (= modern); not a runtime app attr |
 | `data-ui-theme` | **Dead** | — | Archived `archive/styles-skins/*` only | Do not stamp. Material theming is `[data-a63-theme]` |
 
 ## Rules
@@ -32,5 +30,5 @@ it stamps only the axes explicitly supplied and lets the rest inherit.
 ## Related
 
 - [personalization-axes.md](./personalization-axes.md)
-- [../architecture/os63-theme-architecture.md](../architecture/os63-theme-architecture.md)
+- `docs/architecture/os63-theme-architecture.md` in [atom63-vite](https://github.com/atom63/atom63-vite)
 - `packages/ui-foundation/src/axes.ts` (SSOT for axis ids/values)

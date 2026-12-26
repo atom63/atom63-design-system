@@ -57,6 +57,5 @@ Both values sit where near-white and near-black give about the same contrast, so
 
 ## Related
 
-- [Personalization architecture](../../../../docs/architecture/personalization.md)
-- [USAGE.md](../../../../USAGE.md) — consumer import and Appearance mounting
-- [Theme module reorg design](../../../../docs/superpowers/specs/2026-07-21-ui-react-theme-module-reorg-design.md)
+- [Personalization axes](../../../../docs/design-system/personalization-axes.md): which axis owns which attributes
+- [Attribute runtime](../../../../docs/design-system/attribute-runtime.md): who stamps which attributes

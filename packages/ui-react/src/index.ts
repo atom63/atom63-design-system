@@ -788,6 +788,7 @@ export {
   TINT_MAX_LUMINANCE,
 } from './lib/extract-color'
 export type { ColorSampleRegion, ExtractColorOptions, ExtractedColor } from './lib/extract-color'
+export { cn } from './lib/cn'
 export { UIProvider, useUIEnvironment } from './provider'
 export { defaultUILabels, useUILabels } from './labels'
 export type { UILabels } from './labels'

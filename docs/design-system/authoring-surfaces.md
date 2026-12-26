@@ -136,4 +136,4 @@ Do not mint a contract because a token “might be reusable.” Prefer extending
 - [`theme-authoring.md`](./theme-authoring.md) — theme file guardrails
 - [`personalization-axes.md`](./personalization-axes.md) — which axis owns which tokens
 - [`ui-react-component-review.md`](./ui-react-component-review.md) — recipe/contract review checklist
-- `apps/design-system` → Foundation → Designing in code — live semantic cheat sheet
+- `apps/docs` → Foundation → Designing in code — live semantic cheat sheet

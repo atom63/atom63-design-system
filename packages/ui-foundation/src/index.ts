@@ -48,7 +48,11 @@ export type { AutocompleteSize } from './components/autocomplete'
 export { alertContract } from './components/alert/alert-contract'
 export type { AlertVariant } from './components/alert/alert-contract'
 export { alertDialogContract } from './components/alert-dialog'
-export type { AlertDialogSize, AlertDialogVariant } from './components/alert-dialog'
+export type {
+  AlertDialogMobilePlacement,
+  AlertDialogSize,
+  AlertDialogVariant,
+} from './components/alert-dialog'
 export { amountContract } from './components/amount/amount-contract'
 export type { AmountFraction, AmountSize } from './components/amount/amount-contract'
 export { appViewContract } from './components/app-view/app-view-contract'

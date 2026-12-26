@@ -38,7 +38,6 @@ pnpm check:theme-authoring                          # theme overrides stay withi
 pnpm check:package-surface                          # published entry points and exports
 pnpm check:package-correctness                      # publint and attw on the packed tarballs
 pnpm --filter @atom63/ui-foundation check:contracts # contract JSON → generated TS and cross-renderer metadata
-pnpm --filter @atom63/ui-ios check:swift-tokens     # token sources → generated Swift tokens
 pnpm check:agent-index                              # the CLI's generated index matches the sources
 ```
 

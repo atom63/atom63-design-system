@@ -13,7 +13,3 @@ export async function loadDocSource(slug: string): Promise<string | null> {
   const sources = await loadSources()
   return sources[slug] ?? null
 }
-
-export async function loadAllDocSources(): Promise<Record<string, string>> {
-  return await loadSources()
-}

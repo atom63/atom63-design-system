@@ -141,6 +141,7 @@
       "maturity": "stable",
       "axes": [
         { "name": "footerVariants", "values": ["default", "bare"], "default": "default" },
+        { "name": "mobilePlacements", "values": ["bottom", "center"], "default": "bottom" },
         { "name": "sizes", "values": ["md", "sm"], "default": "md" },
         {
           "name": "variants",
@@ -177,10 +178,11 @@
         ]
       },
       "intent": {
-        "description": "What an alert dialog is, independent of any platform: the tone of the consequence it asks about, its width step and its footer chrome.",
+        "description": "What an alert dialog is, independent of any platform: the tone of the consequence it asks about, its width step, where it sits on a narrow screen and its footer chrome.",
         "axes": {
           "tone": ["neutral", "error", "info", "success", "warning"],
           "size": ["md", "sm"],
+          "mobilePlacement": ["bottom", "center"],
           "footer": ["default", "bare"]
         },
         "platforms": {
@@ -200,6 +202,14 @@
               "size": {
                 "list": "sizes",
                 "map": { "md": { "size": "md" }, "sm": { "size": "sm" } },
+                "extensions": {}
+              },
+              "mobilePlacement": {
+                "list": "mobilePlacements",
+                "map": {
+                  "bottom": { "mobilePlacement": "bottom" },
+                  "center": { "mobilePlacement": "center" }
+                },
                 "extensions": {}
               },
               "footerVariant": {

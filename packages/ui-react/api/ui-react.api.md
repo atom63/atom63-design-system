@@ -5,6 +5,7 @@
 ```ts
 
 import { Accordion as Accordion_2 } from '@base-ui/react/accordion';
+import { AlertDialogMobilePlacement } from '@atom63/ui-foundation';
 import { AlertDialog as AlertDialogPrimitive } from '@base-ui/react/alert-dialog';
 import { AlertDialogSize } from '@atom63/ui-foundation';
 import { AlertDialogVariant } from '@atom63/ui-foundation';
@@ -52,6 +53,7 @@ import { Checkbox as Checkbox_2 } from '@base-ui/react/checkbox';
 import { CheckboxGroup as CheckboxGroup_2 } from '@base-ui/react/checkbox-group';
 import { CheckboxIndicator } from '@atom63/ui-foundation';
 import { CheckboxSize } from '@atom63/ui-foundation';
+import { ClassValue } from 'clsx';
 import { Collapsible as Collapsible_2 } from '@base-ui/react/collapsible';
 import { Combobox as ComboboxPrimitive } from '@base-ui/react/combobox';
 import { ComboboxSize } from '@atom63/ui-foundation';
@@ -290,7 +292,7 @@ export function AlertDialogMedia(input: React$1.ComponentProps<'div'>): React$1.
 
 // @public (undocumented)
 function AlertDialogPopup(input: AlertDialogPrimitive.Popup.Props & {
-    bottomStickOnMobile?: boolean;
+    mobilePlacement?: AlertDialogMobilePlacement;
     portalProps?: AlertDialogPrimitive.Portal.Props;
     size?: AlertDialogSize;
     variant?: AlertDialogVariant;
@@ -998,6 +1000,9 @@ export type CheckboxProps = Omit<Checkbox_2.Root.Props, 'className'> & {
     indicator?: CheckboxIndicator;
     size?: CheckboxSize;
 };
+
+// @public
+export function cn(...inputs: ClassValue[]): string;
 
 // @public (undocumented)
 export function Collapsible(input: CollapsibleProps): React$1.ReactElement;

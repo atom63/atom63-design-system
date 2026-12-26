@@ -104,8 +104,8 @@
     /* Row block padding. Rows (Item today; Menu/Command rows are the intended
           next tenants) take their height from content + this padding, floored by the
           control ramp, so a single-line row lands on ~44pt and a two-line row on
-          ~59pt. Those targets come from our own measurement of shipping iOS apps
-          (docs/design-system/web-ios-token-parity.md) — Apple publishes no iOS row
+          ~59pt. Those targets come from our own measurement of shipping iOS apps:
+          Apple publishes no iOS row
           height, so do not cite UIKit cell metrics for them. It lives here rather
           than in the recipe
           because the design-language axis has to retune it (contracts/environment.css)
