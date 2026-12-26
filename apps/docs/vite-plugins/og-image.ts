@@ -9,7 +9,7 @@ import {
   SYMBOL_SVG,
   WORDMARK_SVG,
   type SvgData,
-} from '../../../packages/brand/src/logo/primitives'
+} from '../../../packages/logo/src/primitives'
 
 export const OG_WIDTH = 1200
 export const OG_HEIGHT = 630

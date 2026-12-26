@@ -18,7 +18,7 @@
     "test:invariants": "vitest run --project=invariants"
   },
   "dependencies": {
-    "@atom63/brand": "workspace:*",
+    "@atom63/logo": "workspace:*",
     "@atom63/inform": "workspace:*",
     "@atom63/mdx": "workspace:*",
     "@atom63/styles": "workspace:*",

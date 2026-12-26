@@ -81,7 +81,7 @@ batch):
 10. iOS only: AtomActionBar, AtomAppBar, AtomListRow, AtomListSection, AtomSectionHeader,
     AtomSelectionRow, AtomValueRow, AtomTabRow, AtomPageDots, AtomChip, AtomNotice,
     AtomSyncStatusView, AtomContentStateView, AtomWidget
-11. Other packages' surfaces: `@atom63/mdx`, `@atom63/inform`, `@atom63/widgets`, `@atom63/brand`
+11. Other packages' surfaces: `@atom63/mdx`, `@atom63/inform`, `@atom63/widgets`, `@atom63/logo`
 
 ## Layer 4: layout and composition
 

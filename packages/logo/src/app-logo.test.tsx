@@ -2,7 +2,6 @@ import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { axe } from 'vitest-axe'
 
-import { Atom63Logo } from '../atom63-logo'
 import { AppLogo } from './app-logo'
 import { SYMBOL_SMALL_SVG, SYMBOL_SVG } from './primitives'
 
@@ -83,17 +82,8 @@ describe('AppLogo', () => {
       <div>
         <AppLogo variant="horizontal" />
         <AppLogo variant="symbol" />
-        <Atom63Logo />
       </div>
     )
     expect(await axe(container)).toHaveNoViolations()
-  })
-})
-
-describe('Atom63Logo', () => {
-  it('keeps its aspect ratio and takes a custom name', () => {
-    render(<Atom63Logo height={48} title="Home" />)
-    const logo = screen.getByRole('img', { name: 'Home' })
-    expect(logo).toHaveAttribute('width', '40')
   })
 })

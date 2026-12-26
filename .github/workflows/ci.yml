@@ -252,8 +252,8 @@ jobs:
 
       - name: Typecheck and test brand
         run: |
-          pnpm --filter @atom63/brand typecheck
-          pnpm --filter @atom63/brand test
+          pnpm --filter @atom63/logo typecheck
+          pnpm --filter @atom63/logo test
       - name: Typecheck and test inform
         run: |
           pnpm --filter @atom63/inform typecheck

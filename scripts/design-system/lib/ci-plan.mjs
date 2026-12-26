@@ -45,7 +45,7 @@ const DOCS_SITE = /^apps\/docs\//
 const BENCHMARKS = /^benchmarks\//
 /** Read by Storybook and the unit tests only. The token tests load no story and no React test. */
 const REACT_TESTS =
-  /^packages\/(ui-react|mdx|inform|agent|widgets|brand|templates)\/.+\.(stories|test)\.tsx?$/
+  /^packages\/(ui-react|mdx|inform|agent|widgets|logo|templates)\/.+\.(stories|test)\.tsx?$/
 
 const STORY_BLIND = [...RECORDS, ADRS, DOCS_SITE, BENCHMARKS, TOOL_PACKAGES]
 const PACKAGE_BLIND = [...RECORDS, ADRS, BENCHMARKS, /^apps\/(?!docs\/package\.json$)/]

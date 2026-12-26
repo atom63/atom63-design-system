@@ -14,7 +14,7 @@ const systemPackages = ['@atom63/ui-react', '@atom63/mdx', '@atom63/styles']
 const page = `
 import { Button, Dialog } from '@atom63/ui-react'
 import * as Menu from '@atom63/ui-react/menu'
-import { Logo } from '@atom63/brand'
+import { Logo } from '@atom63/logo'
 import { Sheet } from '@/components/ui/sheet'
 import { toast } from 'sonner'
 import * as RadixPopover from '@radix-ui/react-popover'
@@ -95,7 +95,7 @@ describe('analyseSource', () => {
 
   it('reports a file without system imports', () => {
     const plain = analyseSource(
-      `import { Logo } from '@atom63/brand'\nexport const A = () => <Logo />`,
+      `import { Logo } from '@atom63/logo'\nexport const A = () => <Logo />`,
       'a.tsx',
       {
         systemPackages,

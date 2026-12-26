@@ -1,4 +1,4 @@
-import { AppLogo, Atom63Logo } from '@atom63/brand'
+import { AppLogo } from '@atom63/logo'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
@@ -30,7 +30,6 @@ export const Variants: Story = {
           <AppLogo {...args} colored={colored} variant="vertical" />
           <AppLogo {...args} colored={colored} variant="symbol" />
           <AppLogo {...args} colored={colored} variant="wordmark" />
-          <Atom63Logo height={args.height} />
         </div>
       ))}
       <div style={{ alignItems: 'center', display: 'flex', gap: '1.5rem' }}>

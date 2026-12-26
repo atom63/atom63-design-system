@@ -15,7 +15,7 @@ ownership.
 - `@atom63/ui-foundation` — typed component contracts + personalization axes SSOT.
 - `@atom63/ui-react` — React renderer, recipes, appearance UI; theme state via `/theme`.
 - `@atom63/mdx` — portable MDX prose and content blocks.
-- `@atom63/brand` — brand marks and SEO helpers.
+- `@atom63/logo` — the ATOM63 logo (private, not published).
 - `@atom63/inform` — the inform pattern: message registry, arbiter and surfaces.
 - `@atom63/agent` — the headless agent (chat) runtime and its React hooks.
 - `@atom63/widgets` — the widget foundation: units, card and surface, states, hosted shell.

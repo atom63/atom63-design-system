@@ -167,12 +167,12 @@ importers:
       '@atom63/agent':
         specifier: workspace:*
         version: link:../../packages/agent
-      '@atom63/brand':
-        specifier: workspace:*
-        version: link:../../packages/brand
       '@atom63/inform':
         specifier: workspace:*
         version: link:../../packages/inform
+      '@atom63/logo':
+        specifier: workspace:*
+        version: link:../../packages/logo
       '@atom63/mdx':
         specifier: workspace:*
         version: link:../../packages/mdx
@@ -297,12 +297,12 @@ importers:
 
   apps/storybook:
     dependencies:
-      '@atom63/brand':
-        specifier: workspace:*
-        version: link:../../packages/brand
       '@atom63/inform':
         specifier: workspace:*
         version: link:../../packages/inform
+      '@atom63/logo':
+        specifier: workspace:*
+        version: link:../../packages/logo
       '@atom63/mdx':
         specifier: workspace:*
         version: link:../../packages/mdx
@@ -517,66 +517,6 @@ importers:
         specifier: 'catalog:'
         version: 5.1.2(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.0.1)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.108.2)(tsx@4.23.15)(yaml@2.9.1))
 
-  packages/brand:
-    devDependencies:
-      '@atom63/eslint-config':
-        specifier: workspace:*
-        version: link:../../config/eslint-config
-      '@atom63/tsconfig':
-        specifier: workspace:*
-        version: link:../../config/tsconfig
-      '@storybook/react-vite':
-        specifier: ^10.6.8
-        version: 10.6.9(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rollup@4.68.7)(storybook@10.6.9(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.108.2)(tsx@4.23.15)(yaml@2.9.1))
-      '@testing-library/jest-dom':
-        specifier: 'catalog:'
-        version: 8.0.0(@testing-library/dom@10.4.2)(vitest@5.1.2)
-      '@testing-library/react':
-        specifier: 'catalog:'
-        version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@types/node':
-        specifier: ^26.6.11
-        version: 26.6.11
-      '@types/react':
-        specifier: 19.3.3
-        version: 19.3.3
-      '@types/react-dom':
-        specifier: 19.3.0
-        version: 19.3.0(@types/react@19.3.3)
-      '@vitejs/plugin-react':
-        specifier: 'catalog:'
-        version: 6.3.1(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.108.2)(tsx@4.23.15)(yaml@2.9.1))
-      axe-core:
-        specifier: ^4.14.0
-        version: 4.14.1
-      eslint:
-        specifier: 10.16.0
-        version: 10.16.0(jiti@2.7.0)
-      jsdom:
-        specifier: 'catalog:'
-        version: 31.0.1
-      react:
-        specifier: 19.3.1
-        version: 19.3.1
-      react-dom:
-        specifier: 19.3.1
-        version: 19.3.1(react@19.3.1)
-      storybook:
-        specifier: ^10.6.8
-        version: 10.6.9(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1)
-      tsup:
-        specifier: ^9.0.0
-        version: 9.0.0(@microsoft/api-extractor@7.60.2(@types/node@26.6.11))(jiti@2.7.0)(postcss@8.5.34)(tsx@4.23.15)(typescript@6.0.3)(yaml@2.9.1)
-      typescript:
-        specifier: 'catalog:'
-        version: 6.0.3
-      vitest:
-        specifier: 'catalog:'
-        version: 5.1.2(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.0.1)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.108.2)(tsx@4.23.15)(yaml@2.9.1))
-      vitest-axe:
-        specifier: ^0.1.0
-        version: 0.1.0(vitest@5.1.2)
-
   packages/cli:
     dependencies:
       '@modelcontextprotocol/server':
@@ -646,6 +586,66 @@ importers:
       '@testing-library/user-event':
         specifier: 'catalog:'
         version: 14.6.14(@testing-library/dom@10.4.2)
+      '@types/node':
+        specifier: ^26.6.11
+        version: 26.6.11
+      '@types/react':
+        specifier: 19.3.3
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: 19.3.0
+        version: 19.3.0(@types/react@19.3.3)
+      '@vitejs/plugin-react':
+        specifier: 'catalog:'
+        version: 6.3.1(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.108.2)(tsx@4.23.15)(yaml@2.9.1))
+      axe-core:
+        specifier: ^4.14.0
+        version: 4.14.1
+      eslint:
+        specifier: 10.16.0
+        version: 10.16.0(jiti@2.7.0)
+      jsdom:
+        specifier: 'catalog:'
+        version: 31.0.1
+      react:
+        specifier: 19.3.1
+        version: 19.3.1
+      react-dom:
+        specifier: 19.3.1
+        version: 19.3.1(react@19.3.1)
+      storybook:
+        specifier: ^10.6.8
+        version: 10.6.9(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1)
+      tsup:
+        specifier: ^9.0.0
+        version: 9.0.0(@microsoft/api-extractor@7.60.2(@types/node@26.6.11))(jiti@2.7.0)(postcss@8.5.34)(tsx@4.23.15)(typescript@6.0.3)(yaml@2.9.1)
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.2(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.0.1)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.108.2)(tsx@4.23.15)(yaml@2.9.1))
+      vitest-axe:
+        specifier: ^0.1.0
+        version: 0.1.0(vitest@5.1.2)
+
+  packages/logo:
+    devDependencies:
+      '@atom63/eslint-config':
+        specifier: workspace:*
+        version: link:../../config/eslint-config
+      '@atom63/tsconfig':
+        specifier: workspace:*
+        version: link:../../config/tsconfig
+      '@storybook/react-vite':
+        specifier: ^10.6.8
+        version: 10.6.9(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rollup@4.68.7)(storybook@10.6.9(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.108.2)(tsx@4.23.15)(yaml@2.9.1))
+      '@testing-library/jest-dom':
+        specifier: 'catalog:'
+        version: 8.0.0(@testing-library/dom@10.4.2)(vitest@5.1.2)
+      '@testing-library/react':
+        specifier: 'catalog:'
+        version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@types/node':
         specifier: ^26.6.11
         version: 26.6.11
