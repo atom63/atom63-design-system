@@ -48,7 +48,8 @@ function ThemePane({
     <UIProvider
       aria-label={`${group.title} in ${label}`}
       // The docs route check leaves examples to Storybook, which audits each component on its own.
-      className="doc-example-shell grid w-[calc(100%-2rem)] shrink-0 snap-start grid-cols-1 content-start gap-y-section rounded-lg bg-background p-inset font-(family-name:--a63-font-app) text-foreground @3xl:w-auto @3xl:grid-rows-subgrid"
+      // The article around it breaks a long word anywhere; a component decides that for itself.
+      className="doc-example-shell grid w-[calc(100%-2rem)] shrink-0 snap-start grid-cols-1 content-start gap-y-section rounded-lg bg-background p-inset font-(family-name:--a63-font-app) wrap-normal text-foreground @3xl:w-auto @3xl:grid-rows-subgrid"
       mode={mode}
       role="group"
       style={{ gridRow: `span ${group.specimens.length + 1}` }}
@@ -174,7 +175,7 @@ export function ThemeReview() {
 
   return (
     <div className="not-prose not-mdx flex flex-col gap-section pt-group" data-mdx-width="bleed">
-      <div className="flex flex-wrap gap-item bg-background py-item xl:sticky xl:top-0 xl:z-10">
+      <div className="flex flex-wrap gap-item bg-background py-item xl:sticky xl:top-0 xl:z-sticky">
         <SegmentedControl
           aria-label="Components"
           items={SET_ITEMS}

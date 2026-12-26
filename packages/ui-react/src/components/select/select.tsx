@@ -139,7 +139,7 @@ export interface SelectPopupProps extends SelectPrimitive.Popup.Props {
   tone?: MenuTone
 }
 
-export function SelectPopup({
+export function SelectContent({
   children,
   className,
   listClassName,
@@ -278,6 +278,3 @@ export function SelectGroupLabel({
     />
   )
 }
-
-/** Alias matching prod's `SelectContent` import name. */
-export const SelectContent = SelectPopup

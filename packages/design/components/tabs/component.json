@@ -242,7 +242,7 @@
   },
   "contract": {
     "maturity": "stable",
-    "description": "Faithful to prod @atom63/ui tabs.tsx: the TabsList carries a `variant` (default = a filled pill track, underline = an underline indicator, attached = borderless folder tabs) and a `size` ramp. TabsTab also takes the size so items scale with the list.",
+    "description": "Faithful to prod @atom63/ui tabs.tsx: the TabsList carries a `variant` (default = a filled pill track, underline = an underline indicator, attached = borderless folder tabs) and a `size` ramp. TabsTrigger also takes the size so items scale with the list.",
     "lists": {
       "variants": ["default", "underline", "attached"],
       "sizes": {
@@ -261,9 +261,9 @@
           "reason": "TabsList is the tablist the tabs live in; without it there is nothing to switch panels with."
         },
         {
-          "part": "TabsTab",
+          "part": "TabsTrigger",
           "within": "TabsList",
-          "reason": "A TabsList with no TabsTab is an empty tablist."
+          "reason": "A TabsList with no TabsTrigger is an empty tablist."
         }
       ]
     },

@@ -27,7 +27,7 @@ export interface TooltipPopupProps extends TooltipPrimitive.Popup.Props {
   sideOffset?: TooltipPrimitive.Positioner.Props['sideOffset']
 }
 
-export function TooltipPopup({
+export function TooltipContent({
   align = 'center',
   anchor,
   children,
@@ -64,5 +64,5 @@ export function TooltipPopup({
   )
 }
 
-export { TooltipPrimitive, TooltipPopup as TooltipContent }
+export { TooltipPrimitive }
 export type TooltipContentProps = TooltipPopupProps

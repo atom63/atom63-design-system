@@ -17,15 +17,8 @@ import { usePortalContainer } from '../portal-container'
  * backdrop scrim + stacking read the --z-layer-scrim / --z-layer-modal
  * foundation, and entrance motion reads --a63-control-feedback-*. See dialog.css.
  *
- * Faithful to prod @atom63/ui: same parts (Root/Portal/Trigger/Close/Backdrop/
- * Viewport/Popup/Header/Footer/Title/Description/Panel) + the same aliases
- * (DialogOverlay = Backdrop, DialogContent = Popup) and the DialogCreateHandle
- * re-export. Popup keeps the `showCloseButton`/`mobilePlacement`/
- * `closeProps`/`portalProps` props; Footer keeps its
- * `variant`, Panel its `scrollFade`. The prod trigger slot helper
- * (splitTriggerSlotProps/asChild) is replaced by Base UI's native `render`
- * prop; the ScrollArea wrapper in DialogPanel is replaced by a plain scrollable
- * element (ScrollArea is not part of this DS).
+ * The parts are named Content and Overlay, as in the other overlays; the CSS classes and data
+ * slots keep Base UI's popup and backdrop.
  */
 
 export const DialogCreateHandle: typeof DialogPrimitive.createHandle = DialogPrimitive.createHandle
@@ -76,7 +69,7 @@ export function DialogClose(props: DialogPrimitive.Close.Props): React.ReactElem
   return <DialogPrimitive.Close data-slot="dialog-close" {...props} />
 }
 
-export function DialogBackdrop({
+export function DialogOverlay({
   className,
   ...props
 }: DialogPrimitive.Backdrop.Props): React.ReactElement {
@@ -116,7 +109,7 @@ function CloseIcon() {
   )
 }
 
-export function DialogPopup({
+export function DialogContent({
   className,
   children,
   showCloseButton = true,
@@ -143,7 +136,7 @@ export function DialogPopup({
 
   return (
     <DialogPortal {...portalProps}>
-      <DialogBackdrop />
+      <DialogOverlay />
       <DialogViewport data-mobile-placement={mobilePlacement}>
         <DialogPrimitive.Popup
           aria-modal={modal === false ? undefined : true}
@@ -255,5 +248,5 @@ export function DialogPanel({
   })
 }
 
-export { DialogPopup as DialogContent, DialogBackdrop as DialogOverlay, DialogPrimitive }
+export { DialogPrimitive }
 export type { DialogFooterVariant, DialogMobilePlacement, DialogSize }

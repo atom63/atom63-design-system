@@ -25,7 +25,18 @@ describe('@atom63/ui-react public barrel', () => {
     expect(api.Select).toBeDefined()
     expect(api.SelectTrigger).toBeTypeOf('function')
     expect(api.SelectValue).toBeTypeOf('function')
-    expect(api.SelectPopup).toBeTypeOf('function')
+    expect(api.SelectContent).toBeTypeOf('function')
     expect(api.SelectItem).toBeTypeOf('function')
+  })
+
+  it('exports each part under one name', () => {
+    const names = new Map<unknown, string[]>()
+    for (const [name, value] of Object.entries(api)) {
+      if (typeof value !== 'function' || !/^[A-Z][a-z]/.test(name)) continue
+      // A handle is Base UI's own function: the command palette opens as a dialog.
+      if (name.endsWith('CreateHandle')) continue
+      names.set(value, [...(names.get(value) ?? []), name])
+    }
+    expect([...names.values()].filter(same => same.length > 1)).toEqual([])
   })
 })

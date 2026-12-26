@@ -141,7 +141,7 @@ import { ProgressValueTone } from '@atom63/ui-foundation';
 import { PropertyRowOrientation } from '@atom63/ui-foundation';
 import { PropertyRowSize } from '@atom63/ui-foundation';
 import { ProseSize } from '@atom63/ui-foundation';
-import { Radio as Radio_2 } from '@base-ui/react/radio';
+import { Radio } from '@base-ui/react/radio';
 import { RadioGroup as RadioGroup_2 } from '@base-ui/react/radio-group';
 import { RadioIndicator } from '@atom63/ui-foundation';
 import { RadioSize } from '@atom63/ui-foundation';
@@ -263,15 +263,18 @@ export function AlertDialog<Payload = unknown>(input: AlertDialogProps<Payload>)
 export function AlertDialogAction(input: AlertDialogPrimitive.Close.Props & Pick<ButtonProps, 'variant' | 'size'>): React$1.ReactElement;
 
 // @public (undocumented)
-function AlertDialogBackdrop(input: AlertDialogPrimitive.Backdrop.Props): React$1.ReactElement;
-export { AlertDialogBackdrop }
-export { AlertDialogBackdrop as AlertDialogOverlay }
-
-// @public (undocumented)
 export function AlertDialogCancel(input: AlertDialogPrimitive.Close.Props & Pick<ButtonProps, 'variant' | 'size'>): React$1.ReactElement;
 
 // @public (undocumented)
 export function AlertDialogClose(props: AlertDialogPrimitive.Close.Props): React$1.ReactElement;
+
+// @public (undocumented)
+export function AlertDialogContent(input: AlertDialogPrimitive.Popup.Props & {
+    mobilePlacement?: AlertDialogMobilePlacement;
+    portalProps?: AlertDialogPrimitive.Portal.Props;
+    size?: AlertDialogSize;
+    variant?: AlertDialogVariant;
+}): React$1.ReactElement;
 
 // @public (undocumented)
 export const AlertDialogCreateHandle: typeof AlertDialogPrimitive.createHandle;
@@ -291,14 +294,7 @@ export function AlertDialogHeader(input: React$1.ComponentProps<'div'>): React$1
 export function AlertDialogMedia(input: React$1.ComponentProps<'div'>): React$1.ReactElement;
 
 // @public (undocumented)
-function AlertDialogPopup(input: AlertDialogPrimitive.Popup.Props & {
-    mobilePlacement?: AlertDialogMobilePlacement;
-    portalProps?: AlertDialogPrimitive.Portal.Props;
-    size?: AlertDialogSize;
-    variant?: AlertDialogVariant;
-}): React$1.ReactElement;
-export { AlertDialogPopup as AlertDialogContent }
-export { AlertDialogPopup }
+export function AlertDialogOverlay(input: AlertDialogPrimitive.Backdrop.Props): React$1.ReactElement;
 
 // @public (undocumented)
 export function AlertDialogPortal(props: AlertDialogPrimitive.Portal.Props): React$1.ReactElement;
@@ -1448,12 +1444,16 @@ export { Dialog_2 as DialogPrimitive }
 export { Dialog_2 as SheetPrimitive }
 
 // @public (undocumented)
-function DialogBackdrop(input: Dialog_2.Backdrop.Props): React$1.ReactElement;
-export { DialogBackdrop }
-export { DialogBackdrop as DialogOverlay }
+export function DialogClose(props: Dialog_2.Close.Props): React$1.ReactElement;
 
 // @public (undocumented)
-export function DialogClose(props: Dialog_2.Close.Props): React$1.ReactElement;
+export function DialogContent(input: Dialog_2.Popup.Props & {
+    showCloseButton?: boolean;
+    mobilePlacement?: DialogMobilePlacement;
+    size?: DialogSize;
+    closeProps?: Dialog_2.Close.Props;
+    portalProps?: Dialog_2.Portal.Props;
+}): React$1.ReactElement;
 
 // @public (undocumented)
 export const DialogCreateHandle: typeof Dialog_2.createHandle;
@@ -1474,20 +1474,12 @@ export function DialogHeader(input: useRender.ComponentProps<'div'>): React$1.Re
 export { DialogMobilePlacement }
 
 // @public (undocumented)
+export function DialogOverlay(input: Dialog_2.Backdrop.Props): React$1.ReactElement;
+
+// @public (undocumented)
 export function DialogPanel(input: useRender.ComponentProps<'div'> & {
     scrollFade?: boolean;
 }): React$1.ReactElement;
-
-// @public (undocumented)
-function DialogPopup(input: Dialog_2.Popup.Props & {
-    showCloseButton?: boolean;
-    mobilePlacement?: DialogMobilePlacement;
-    size?: DialogSize;
-    closeProps?: Dialog_2.Close.Props;
-    portalProps?: Dialog_2.Portal.Props;
-}): React$1.ReactElement;
-export { DialogPopup as DialogContent }
-export { DialogPopup }
 
 // @public (undocumented)
 export function DialogPortal(props: Dialog_2.Portal.Props): React$1.ReactElement;
@@ -2678,12 +2670,10 @@ export type ProseProps = useRender.ComponentProps<'div'> & {
 };
 
 // @public (undocumented)
-function Radio(input: RadioProps): React$1.ReactElement;
-export { Radio }
-export { Radio as RadioGroupItem }
+export function RadioGroup(input: RadioGroupProps): React$1.ReactElement;
 
 // @public (undocumented)
-export function RadioGroup(input: RadioGroupProps): React$1.ReactElement;
+export function RadioGroupItem(input: RadioProps): React$1.ReactElement;
 
 // @public (undocumented)
 export type RadioGroupProps = Omit<RadioGroup_2.Props, 'className'> & {
@@ -2691,7 +2681,7 @@ export type RadioGroupProps = Omit<RadioGroup_2.Props, 'className'> & {
 };
 
 // @public (undocumented)
-export type RadioProps = Omit<Radio_2.Root.Props, 'className'> & {
+export type RadioProps = Omit<Radio.Root.Props, 'className'> & {
     className?: string;
     indicator?: RadioIndicator;
     size?: RadioSize;
@@ -2873,8 +2863,8 @@ export interface SegmentedControlProps extends Omit<RadioGroup_2.Props<string>, 
 // @public
 export function Select<Value, Multiple extends boolean | undefined = false>(props: Select_2.Root.Props<Value, Multiple>): React$1.ReactElement;
 
-// @public
-export const SelectContent: typeof SelectPopup;
+// @public (undocumented)
+export function SelectContent(input: SelectPopupProps): React$1.ReactElement;
 
 // @public (undocumented)
 export function SelectGroup(props: Select_2.Group.Props): React$1.ReactElement;
@@ -2889,9 +2879,6 @@ export function SelectItem(input: SelectItemProps): React$1.ReactElement;
 export interface SelectItemProps extends Select_2.Item.Props {
     indicatorIcon?: React$1.ReactNode;
 }
-
-// @public (undocumented)
-export function SelectPopup(input: SelectPopupProps): React$1.ReactElement;
 
 // @public (undocumented)
 export interface SelectPopupProps extends Select_2.Popup.Props {
@@ -2944,12 +2931,10 @@ export type SeparatorProps = SeparatorPrimitive.Props & {
 export function Sheet(input: Dialog_2.Root.Props): React$1.JSX.Element;
 
 // @public (undocumented)
-function SheetBackdrop(input: Dialog_2.Backdrop.Props): React$1.ReactElement;
-export { SheetBackdrop }
-export { SheetBackdrop as SheetOverlay }
+export function SheetClose(input: Dialog_2.Close.Props): React$1.ReactElement;
 
 // @public (undocumented)
-export function SheetClose(input: Dialog_2.Close.Props): React$1.ReactElement;
+export function SheetContent(input: SheetPopupProps): React$1.ReactElement;
 
 // @public (undocumented)
 export function SheetDescription(input: Dialog_2.Description.Props): React$1.ReactElement;
@@ -2966,17 +2951,15 @@ export type SheetFooterProps = useRender.ComponentProps<'div'> & {
 export function SheetHeader(input: useRender.ComponentProps<'div'>): React$1.ReactElement;
 
 // @public (undocumented)
+export function SheetOverlay(input: Dialog_2.Backdrop.Props): React$1.ReactElement;
+
+// @public (undocumented)
 export function SheetPanel(input: SheetPanelProps): React$1.ReactElement;
 
 // @public (undocumented)
 export type SheetPanelProps = useRender.ComponentProps<'div'> & {
     scrollFade?: boolean;
 };
-
-// @public (undocumented)
-function SheetPopup(input: SheetPopupProps): React$1.ReactElement;
-export { SheetPopup as SheetContent }
-export { SheetPopup }
 
 // @public (undocumented)
 export type SheetPopupProps = Dialog_2.Popup.Props & {
@@ -3072,7 +3055,7 @@ export type SidebarMenuButtonProps = useRender.ComponentProps<'button'> & React$
     variant?: SidebarMenuButtonVariant;
     size?: SidebarMenuButtonSize;
     tone?: SidebarMenuButtonTone;
-    tooltip?: string | React$1.ComponentProps<typeof TooltipPopup>;
+    tooltip?: string | React$1.ComponentProps<typeof TooltipContent>;
 };
 
 // @public (undocumented)
@@ -3195,7 +3178,7 @@ export type SidebarProps = React$1.ComponentProps<'div'> & {
     side?: SidebarSide;
     variant?: SidebarVariant;
     collapsible?: SidebarCollapsible;
-    dir?: React$1.ComponentProps<typeof SheetPopup>['dir'];
+    dir?: React$1.ComponentProps<typeof SheetContent>['dir'];
     mobileTitle?: string;
     mobileDescription?: string;
 };
@@ -3432,6 +3415,9 @@ export type TableSortDirection = 'ascending' | 'descending';
 export function Tabs(input: Tabs_2.Root.Props): React$1.ReactElement;
 
 // @public (undocumented)
+export function TabsContent(input: TabsPanelProps): React$1.ReactElement;
+
+// @public (undocumented)
 export function TabsList(input: TabsListProps): React$1.ReactElement;
 
 // @public (undocumented)
@@ -3444,26 +3430,19 @@ export interface TabsListProps extends Tabs_2.List.Props {
 }
 
 // @public (undocumented)
-function TabsPanel(input: TabsPanelProps): React$1.ReactElement;
-export { TabsPanel as TabsContent }
-export { TabsPanel }
-
-// @public (undocumented)
 export interface TabsPanelProps extends Tabs_2.Panel.Props {
     // (undocumented)
     animated?: boolean;
 }
 
 // @public (undocumented)
-function TabsTab(input: TabsTabProps): React$1.ReactElement;
-export { TabsTab }
-export { TabsTab as TabsTrigger }
-
-// @public (undocumented)
 export interface TabsTabProps extends Tabs_2.Tab.Props {
     // (undocumented)
     size?: TabsSize;
 }
+
+// @public (undocumented)
+export function TabsTrigger(input: TabsTabProps): React$1.ReactElement;
 
 // @public (undocumented)
 export function Textarea(input: TextareaProps): React$1.ReactElement;
@@ -3592,15 +3571,13 @@ export function ToolbarSeparator(input: ToolbarPrimitive.Separator.Props): React
 export const Tooltip: typeof TooltipPrimitive.Root;
 
 // @public (undocumented)
+export function TooltipContent(input: TooltipPopupProps): React__default.ReactElement;
+
+// @public (undocumented)
 export type TooltipContentProps = TooltipPopupProps;
 
 // @public (undocumented)
 export const TooltipCreateHandle: typeof TooltipPrimitive.createHandle;
-
-// @public (undocumented)
-function TooltipPopup(input: TooltipPopupProps): React__default.ReactElement;
-export { TooltipPopup as TooltipContent }
-export { TooltipPopup }
 
 // @public (undocumented)
 export interface TooltipPopupProps extends TooltipPrimitive.Popup.Props {

@@ -32,9 +32,9 @@ export type RadioProps = Omit<RadioPrimitive.Root.Props, 'className'> & {
  * Radio — the selection archetype (single-choice). `Radio.Root` is the circular
  * box, `Radio.Indicator` the accent fill + centered dot. Checked fills with the
  * shared --a63-selection-accent (brand primary). Base UI stamps data-checked /
- * data-unchecked / data-disabled. Exported also as `RadioGroupItem`.
+ * data-unchecked / data-disabled.
  */
-export function Radio({
+export function RadioGroupItem({
   className,
   indicator = radioContract.defaultIndicator,
   size = radioContract.defaultSize,
@@ -53,4 +53,4 @@ export function Radio({
   )
 }
 
-export { Radio as RadioGroupItem, RadioPrimitive }
+export { RadioPrimitive }

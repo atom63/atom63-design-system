@@ -7,7 +7,7 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogMedia,
-  AlertDialogPopup,
+  AlertDialogContent,
   AlertDialogTitle,
   AlertDialogTrigger,
   Button,
@@ -93,7 +93,7 @@ function OverlayStage({
 /*
  * One alert dialog popup, open on load inside a stage, for the matrix stories.
  * An alert dialog is always modal, and two open modal dialogs each hide the
- * other from assistive tech, so these cells mount the same AlertDialogPopup
+ * other from assistive tech, so these cells mount the same AlertDialogContent
  * under a non-modal Dialog root (the alert dialog root is a Dialog root with
  * `modal` forced on). The Confirm story shows the real modal alert dialog.
  */
@@ -110,7 +110,7 @@ function StagedAlert({
       <OverlayStage>
         {container => (
           <Dialog defaultOpen modal={false}>
-            <AlertDialogPopup initialFocus={false} portalProps={{ container }} variant={variant}>
+            <AlertDialogContent initialFocus={false} portalProps={{ container }} variant={variant}>
               <AlertDialogHeader>
                 <AlertDialogMedia>
                   <VariantIcon variant={variant} />
@@ -126,7 +126,7 @@ function StagedAlert({
                   Continue
                 </AlertDialogAction>
               </AlertDialogFooter>
-            </AlertDialogPopup>
+            </AlertDialogContent>
           </Dialog>
         )}
       </OverlayStage>
@@ -138,7 +138,7 @@ export const Playground: Story = {
   render: () => (
     <AlertDialog>
       <AlertDialogTrigger render={<Button variant="outline">Delete project</Button>} />
-      <AlertDialogPopup variant="error">
+      <AlertDialogContent variant="error">
         <AlertDialogHeader>
           <AlertDialogMedia>
             <VariantIcon variant="error" />
@@ -152,7 +152,7 @@ export const Playground: Story = {
           <AlertDialogCancel>Cancel</AlertDialogCancel>
           <AlertDialogAction variant="destructive">Delete</AlertDialogAction>
         </AlertDialogFooter>
-      </AlertDialogPopup>
+      </AlertDialogContent>
     </AlertDialog>
   ),
 }
@@ -160,7 +160,7 @@ export const Playground: Story = {
 export const Confirm: Story = {
   render: () => (
     <AlertDialog defaultOpen>
-      <AlertDialogPopup size="sm">
+      <AlertDialogContent size="sm">
         <AlertDialogHeader>
           <AlertDialogMedia>
             <VariantIcon variant="default" />
@@ -172,7 +172,7 @@ export const Confirm: Story = {
           <AlertDialogCancel>Not yet</AlertDialogCancel>
           <AlertDialogAction variant="primary">Publish</AlertDialogAction>
         </AlertDialogFooter>
-      </AlertDialogPopup>
+      </AlertDialogContent>
     </AlertDialog>
   ),
 }
@@ -265,7 +265,7 @@ function ContainedPanel() {
       >
         <span style={{ color: 'var(--a63-text-secondary)', fontSize: 12 }}>Chat panel</span>
         <AlertDialog container={panelRef} defaultOpen>
-          <AlertDialogPopup initialFocus={false} size="sm">
+          <AlertDialogContent initialFocus={false} size="sm">
             <AlertDialogHeader>
               <AlertDialogTitle>Clear chat history?</AlertDialogTitle>
               <AlertDialogDescription>
@@ -276,7 +276,7 @@ function ContainedPanel() {
               <AlertDialogCancel variant="outline">Cancel</AlertDialogCancel>
               <AlertDialogAction variant="destructive">Clear</AlertDialogAction>
             </AlertDialogFooter>
-          </AlertDialogPopup>
+          </AlertDialogContent>
         </AlertDialog>
       </div>
     </div>

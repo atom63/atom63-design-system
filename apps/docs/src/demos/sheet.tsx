@@ -13,7 +13,7 @@ import {
   SheetFooter,
   SheetHeader,
   SheetPanel,
-  SheetPopup,
+  SheetContent,
   SheetTitle,
   SheetTrigger,
 } from '@atom63/ui-react'
@@ -26,7 +26,7 @@ export default function SheetDemo(props: ComponentProps<typeof Sheet>) {
   return (
     <Sheet {...props}>
       <SheetTrigger render={<Button variant="outline">Filter invoices</Button>} />
-      <SheetPopup>
+      <SheetContent>
         <SheetHeader>
           <SheetTitle>Filter invoices</SheetTitle>
           <SheetDescription>128 invoices since January</SheetDescription>
@@ -50,7 +50,7 @@ export default function SheetDemo(props: ComponentProps<typeof Sheet>) {
           <SheetClose render={<Button variant="ghost">Clear</Button>} />
           <SheetClose render={<Button variant="primary">Show 9 invoices</Button>} />
         </SheetFooter>
-      </SheetPopup>
+      </SheetContent>
     </Sheet>
   )
 }

@@ -145,7 +145,7 @@ export const visualArchetypes = {
       'Frame',
       'Alert',
       'ConnectedPanel',
-      'DialogPopup',
+      'DialogContent',
       'DrawerContent',
       'Empty',
       'Table',

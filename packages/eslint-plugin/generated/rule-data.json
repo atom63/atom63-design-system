@@ -7290,7 +7290,6 @@
         "AlertDialogTitle"
       ],
       "within": [
-        "AlertDialogPopup",
         "AlertDialogContent"
       ],
       "reason": "AlertDialogTitle names the alert dialog: without it a screen reader announces an alert with no name."
@@ -7300,7 +7299,6 @@
         "DialogTitle"
       ],
       "within": [
-        "DialogPopup",
         "DialogContent"
       ],
       "reason": "DialogTitle names the dialog: without it a screen reader announces a dialog with no name."
@@ -7334,20 +7332,18 @@
     },
     {
       "part": [
-        "SelectPopup",
         "SelectContent"
       ],
       "within": [
         "Select"
       ],
-      "reason": "SelectPopup holds the options; a Select without one opens nothing."
+      "reason": "SelectContent holds the options; a Select without one opens nothing."
     },
     {
       "part": [
         "SheetTitle"
       ],
       "within": [
-        "SheetPopup",
         "SheetContent"
       ],
       "reason": "SheetTitle names the sheet: without it a screen reader announces a dialog with no name."
@@ -7363,13 +7359,12 @@
     },
     {
       "part": [
-        "TabsTab",
         "TabsTrigger"
       ],
       "within": [
         "TabsList"
       ],
-      "reason": "A TabsList with no TabsTab is an empty tablist."
+      "reason": "A TabsList with no TabsTrigger is an empty tablist."
     }
   ],
   "scopedParts": [
@@ -7405,7 +7400,6 @@
         "AlertDialogHeader"
       ],
       "within": [
-        "AlertDialogPopup",
         "AlertDialogContent"
       ],
       "rootClass": "a63-AlertDialog-popup"
@@ -7415,7 +7409,6 @@
         "AlertDialogMedia"
       ],
       "within": [
-        "AlertDialogPopup",
         "AlertDialogContent"
       ],
       "rootClass": "a63-AlertDialog-popup"
@@ -7425,7 +7418,6 @@
         "AlertDialogTitle"
       ],
       "within": [
-        "AlertDialogPopup",
         "AlertDialogContent"
       ],
       "rootClass": "a63-AlertDialog-popup"
@@ -7435,7 +7427,6 @@
         "AlertDialogDescription"
       ],
       "within": [
-        "AlertDialogPopup",
         "AlertDialogContent"
       ],
       "rootClass": "a63-AlertDialog-popup"
@@ -7445,7 +7436,6 @@
         "AlertDialogFooter"
       ],
       "within": [
-        "AlertDialogPopup",
         "AlertDialogContent"
       ],
       "rootClass": "a63-AlertDialog-popup"
@@ -7653,7 +7643,6 @@
         "DialogHeader"
       ],
       "within": [
-        "DialogPopup",
         "DialogContent"
       ],
       "rootClass": "a63-Dialog-popup"
@@ -7663,7 +7652,6 @@
         "DialogTitle"
       ],
       "within": [
-        "DialogPopup",
         "DialogContent"
       ],
       "rootClass": "a63-Dialog-popup"
@@ -7673,7 +7661,6 @@
         "DialogDescription"
       ],
       "within": [
-        "DialogPopup",
         "DialogContent"
       ],
       "rootClass": "a63-Dialog-popup"
@@ -7683,7 +7670,6 @@
         "DialogPanel"
       ],
       "within": [
-        "DialogPopup",
         "DialogContent"
       ],
       "rootClass": "a63-Dialog-popup"
@@ -7693,7 +7679,6 @@
         "DialogFooter"
       ],
       "within": [
-        "DialogPopup",
         "DialogContent"
       ],
       "rootClass": "a63-Dialog-popup"
@@ -7852,7 +7837,6 @@
     },
     {
       "part": [
-        "TabsTab",
         "TabsTrigger"
       ],
       "within": [

@@ -16,9 +16,9 @@ import { ReactElement } from 'react';
 import { ReactNode } from 'react';
 import { RefObject } from 'react';
 import { Tabs as Tabs_2 } from '@atom63/ui-react';
+import { TabsContent } from '@atom63/ui-react';
 import { TabsList } from '@atom63/ui-react';
-import { TabsPanel } from '@atom63/ui-react';
-import { TabsTab } from '@atom63/ui-react';
+import { TabsTrigger } from '@atom63/ui-react';
 
 // @public
 export function Accordion(input: AccordionProps): React_2.JSX.Element;
@@ -617,9 +617,9 @@ export namespace Tabs {
     var // (undocumented)
     List: typeof TabsList;
     var // (undocumented)
-    Tab: typeof TabsTab;
+    Tab: typeof TabsTrigger;
     var // (undocumented)
-    Panel: typeof TabsPanel;
+    Panel: typeof TabsContent;
 }
 
 // @public (undocumented)
@@ -682,12 +682,12 @@ export type VideoBlockProps = {
 
 // Warnings were encountered during analysis:
 //
-// dist/video-block-RpQXRHDe.d.ts:137:5 - (ae-forgotten-export) The symbol "CalloutType" needs to be exported by the entry point index.d.ts
-// dist/video-block-RpQXRHDe.d.ts:164:5 - (ae-forgotten-export) The symbol "aspectRatioClasses" needs to be exported by the entry point index.d.ts
-// dist/video-block-RpQXRHDe.d.ts:173:5 - (ae-forgotten-export) The symbol "MediaSpacing" needs to be exported by the entry point index.d.ts
-// dist/video-block-RpQXRHDe.d.ts:233:5 - (ae-forgotten-export) The symbol "CodeBlockVariant" needs to be exported by the entry point index.d.ts
-// dist/video-block-RpQXRHDe.d.ts:255:5 - (ae-forgotten-export) The symbol "MdxFrameItemTone" needs to be exported by the entry point index.d.ts
-// dist/video-block-RpQXRHDe.d.ts:574:5 - (ae-forgotten-export) The symbol "fitClasses" needs to be exported by the entry point index.d.ts
+// dist/video-block-CQ-aea44.d.ts:137:5 - (ae-forgotten-export) The symbol "CalloutType" needs to be exported by the entry point index.d.ts
+// dist/video-block-CQ-aea44.d.ts:164:5 - (ae-forgotten-export) The symbol "aspectRatioClasses" needs to be exported by the entry point index.d.ts
+// dist/video-block-CQ-aea44.d.ts:173:5 - (ae-forgotten-export) The symbol "MediaSpacing" needs to be exported by the entry point index.d.ts
+// dist/video-block-CQ-aea44.d.ts:233:5 - (ae-forgotten-export) The symbol "CodeBlockVariant" needs to be exported by the entry point index.d.ts
+// dist/video-block-CQ-aea44.d.ts:255:5 - (ae-forgotten-export) The symbol "MdxFrameItemTone" needs to be exported by the entry point index.d.ts
+// dist/video-block-CQ-aea44.d.ts:574:5 - (ae-forgotten-export) The symbol "fitClasses" needs to be exported by the entry point index.d.ts
 
 // (No @packageDocumentation comment for this package)
 

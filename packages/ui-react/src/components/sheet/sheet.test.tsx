@@ -27,7 +27,7 @@ describe('Sheet', () => {
     expect(title).toHaveTextContent('Navigation')
   })
 
-  it('reflects the given side (SheetContent alias === SheetPopup)', () => {
+  it('reflects the given side', () => {
     render(
       <Sheet open>
         <SheetContent side="left">

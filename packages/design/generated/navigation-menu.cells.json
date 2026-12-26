@@ -8,6 +8,7 @@
     "--a63-control-font-size-sm": "13px",
     "--a63-control-font-weight": "500",
     "--a63-control-height-sm": "28px",
+    "--a63-control-icon-size-sm": "14px",
     "--a63-control-min-size": "24px",
     "--a63-control-padding-inline-sm": "10px",
     "--a63-control-radius": ["10px","10px","8px","8px","10px","10px","0px","0px","0px","0px"],
@@ -42,6 +43,10 @@
         "property:line-height": "1",
         "property:min-height": "28px",
         "property:padding-inline": "10px"
+      },
+      "trigger-icon": {
+        "property:height": "14px",
+        "property:width": "14px"
       },
       "content": {
         "property:padding": "4px"
@@ -105,28 +110,28 @@
       "trigger": {
         "property:background-color": ["oklch(0.9551 0 none)","oklch(0.252 0 none)","oklch(0.9567 0.0145 259.35)","oklch(0.254 0.0207 259.35)","oklch(0.97 0 none)","oklch(0.2685 0 none)","oklch(0.9067 0 none)","oklch(0.4017 0 none)","oklch(0.959 0.0251 218.18)","oklch(0.2326 0.0392 257.28)"]
       },
+      "trigger-icon": {
+        "property:rotate": "180deg"
+      },
       "content": {
         "property:opacity": "0"
       },
       "popup": {
         "property:opacity": "0"
-      },
-      "trigger-icon": {
-        "property:rotate": "180deg"
       }
     },
     "ending+open": {
       "trigger": {
         "property:background-color": ["oklch(0.9551 0 none)","oklch(0.252 0 none)","oklch(0.9567 0.0145 259.35)","oklch(0.254 0.0207 259.35)","oklch(0.97 0 none)","oklch(0.2685 0 none)","oklch(0.9067 0 none)","oklch(0.4017 0 none)","oklch(0.959 0.0251 218.18)","oklch(0.2326 0.0392 257.28)"]
       },
+      "trigger-icon": {
+        "property:rotate": "180deg"
+      },
       "content": {
         "property:opacity": "0"
       },
       "popup": {
         "property:opacity": "0"
-      },
-      "trigger-icon": {
-        "property:rotate": "180deg"
       }
     },
     "disabled": {

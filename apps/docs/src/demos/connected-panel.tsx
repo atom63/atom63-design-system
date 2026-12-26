@@ -7,7 +7,7 @@ import {
   ConnectedPanelTitle,
   ConnectedPanelTrigger,
   Label,
-  Radio,
+  RadioGroupItem,
   RadioGroup,
 } from '@atom63/ui-react'
 import { ArrowDownUp } from 'lucide-react'
@@ -43,7 +43,7 @@ export default function ConnectedPanelDemo() {
             >
               {ORDERS.map(({ id, label }) => (
                 <div className="flex items-center gap-item" key={id}>
-                  <Radio id={`sort-${id}`} value={id} />
+                  <RadioGroupItem id={`sort-${id}`} value={id} />
                   <Label htmlFor={`sort-${id}`}>{label}</Label>
                 </div>
               ))}
