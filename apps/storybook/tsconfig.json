@@ -14,7 +14,7 @@
     "vitest.config.ts",
     "../../packages/ui-react/src/**/*.stories.tsx",
     "../../packages/mdx/src/**/*.stories.tsx",
-    "../../packages/brand/src/**/*.stories.tsx",
+    "../../packages/logo/src/**/*.stories.tsx",
     "../../packages/inform/src/**/*.stories.tsx",
     "../../packages/widgets/src/**/*.stories.tsx",
     "../../packages/templates/src/**/*.stories.tsx"

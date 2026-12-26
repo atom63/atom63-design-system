@@ -1,5 +1,5 @@
 {
-  "name": "@atom63/brand",
+  "name": "@atom63/logo",
   "version": "0.3.0-beta.0",
   "private": true,
   "description": "The ATOM63 logo components, for this repo's docs site and Storybook (not published)",
@@ -7,9 +7,9 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/atom63/atom63-design-system.git",
-    "directory": "packages/brand"
+    "directory": "packages/logo"
   },
-  "homepage": "https://github.com/atom63/atom63-design-system/tree/main/packages/brand#readme",
+  "homepage": "https://github.com/atom63/atom63-design-system/tree/main/packages/logo#readme",
   "bugs": {
     "url": "https://github.com/atom63/atom63-design-system/issues"
   },

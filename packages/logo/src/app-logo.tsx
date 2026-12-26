@@ -1,16 +1,17 @@
 import type { CSSProperties } from 'react'
 
-import { LOCKUP, SYMBOL_SVG, WORDMARK_SVG } from './primitives'
+import {
+  LOCKUP,
+  SYMBOL_SMALL_BELOW,
+  SYMBOL_SMALL_SVG,
+  SYMBOL_SVG,
+  WORDMARK_SVG,
+  type SvgData,
+} from './primitives'
 
-const SYMBOL_ASPECT = 100 / 100
-const WORDMARK_ASPECT = 280 / 40
-
-function LogoSymbol() {
-  return <path d={SYMBOL_SVG.path} fill="currentColor" />
-}
-
-function LogoWordmark() {
-  return <path d={WORDMARK_SVG.path} fill="currentColor" />
+function aspect({ viewBox }: SvgData) {
+  const [, , width = 1, height = 1] = viewBox.split(' ').map(Number)
+  return width / height
 }
 
 interface PartProps {
@@ -26,46 +27,43 @@ const UNCLIPPED = { overflow: 'visible' } as const
 const partA11y = (decorative?: boolean) =>
   decorative ? ({ 'aria-hidden': true } as const) : ({ role: 'img' } as const)
 
-function SymbolSvg({ className, decorative, size, style }: PartProps & { size: number }) {
+function Drawing({
+  className,
+  data,
+  decorative,
+  height,
+  style,
+}: PartProps & { data: SvgData; height: number }) {
   return (
     <svg
       className={className}
       {...partA11y(decorative)}
       style={{ ...UNCLIPPED, ...style }}
       fill="none"
-      height={size}
-      viewBox={SYMBOL_SVG.viewBox}
-      width={size * SYMBOL_ASPECT}
+      height={height}
+      viewBox={data.viewBox}
+      width={height * aspect(data)}
       xmlns="http://www.w3.org/2000/svg"
     >
       {decorative ? null : <title>ATOM63</title>}
-      <LogoSymbol />
+      <path d={data.path} fill="currentColor" fillRule={data.fillRule} />
     </svg>
   )
 }
 
-function WordmarkSvg({ className, decorative, height }: PartProps & { height: number }) {
-  return (
-    <svg
-      className={className}
-      {...partA11y(decorative)}
-      fill="none"
-      height={height}
-      style={UNCLIPPED}
-      viewBox={WORDMARK_SVG.viewBox}
-      width={height * WORDMARK_ASPECT}
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      {decorative ? null : <title>ATOM63</title>}
-      <LogoWordmark />
-    </svg>
-  )
+function SymbolSvg(props: PartProps & { height: number }) {
+  const data = props.height < SYMBOL_SMALL_BELOW ? SYMBOL_SMALL_SVG : SYMBOL_SVG
+  return <Drawing {...props} data={data} />
+}
+
+function WordmarkSvg(props: PartProps & { height: number }) {
+  return <Drawing {...props} data={WORDMARK_SVG} />
 }
 
 export interface AppLogoProps {
   className?: string
   colored?: boolean
-  /** The symbol's height in px; the wordmark and gap scale from it. */
+  /** The symbol's height in px; the wordmark and gap scale from it. Under 32 it draws the small symbol. */
   height?: number
   variant?: 'horizontal' | 'symbol' | 'vertical' | 'wordmark'
 }
@@ -92,7 +90,7 @@ export function AppLogo({
             gap: height * LOCKUP.horizontal.gap,
           }}
         >
-          <SymbolSvg decorative size={height} style={symbolStyle} />
+          <SymbolSvg decorative height={height} style={symbolStyle} />
           <WordmarkSvg decorative height={height * LOCKUP.horizontal.wordmarkHeight} />
         </div>
       )
@@ -110,13 +108,13 @@ export function AppLogo({
             gap: height * LOCKUP.vertical.gap,
           }}
         >
-          <SymbolSvg decorative size={height} style={symbolStyle} />
+          <SymbolSvg decorative height={height} style={symbolStyle} />
           <WordmarkSvg decorative height={height * LOCKUP.vertical.wordmarkHeight} />
         </div>
       )
 
     case 'symbol':
-      return <SymbolSvg className={className} size={height} style={symbolStyle} />
+      return <SymbolSvg className={className} height={height} style={symbolStyle} />
 
     case 'wordmark':
       return <WordmarkSvg className={className} height={height} />
