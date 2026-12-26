@@ -1,5 +1,17 @@
 # @atom63/create
 
+## 0.1.0-beta.34
+
+### Patch Changes
+
+- [#1044](https://github.com/atom63/atom63-design-system/pull/1044) [`91b6d87`](https://github.com/atom63/atom63-design-system/commit/91b6d873691de63177de553ad8c2ed70d15b26c0) Thanks [@atom63](https://github.com/atom63)! - `cn` is public and knows the design system's own utilities. A plain `twMerge` reads `text-footnote` or `text-wu-14/12` as a colour, so merging it with `text-muted-foreground` dropped the size or the colour without a warning, and it kept both `p-4` and `p-inset`. This happened inside every component that merges a `className`. The type roles, the spacing steps, `rounded-pill`, the `z-*`, `shadow-elevation-*`, `duration-*` and `ease-*` utilities and the widget units now merge as what they are.
+  
+  In an app, replace a local `twMerge(clsx(inputs))` with `export { cn } from '@atom63/ui-react'`. New projects from `@atom63/create` do.
+  
+  The prebuilt `utilities.css` no longer carries classes only the package's own tests name (`px-4`, `text-secondary`, `bg-transparent` and three more).
+- Updated dependencies [[`b9d5578`](https://github.com/atom63/atom63-design-system/commit/b9d55787da7ccfe81048677d9d4cffdd7f3e4193), [`b0c09f1`](https://github.com/atom63/atom63-design-system/commit/b0c09f13f793233677bfbba743898605b132dd1d), [`6c3aede`](https://github.com/atom63/atom63-design-system/commit/6c3aede1a6fc9890664fd3fa6879e91b81f62be9)]:
+  - @atom63/cli@0.1.0-beta.42
+
 ## 0.1.0-beta.33
 
 ### Patch Changes

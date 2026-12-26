@@ -1,5 +1,11 @@
 # @atom63/styles
 
+## 0.1.0-beta.51
+
+### Patch Changes
+
+- [#1044](https://github.com/atom63/atom63-design-system/pull/1044) [`91b6d87`](https://github.com/atom63/atom63-design-system/commit/91b6d873691de63177de553ad8c2ed70d15b26c0) Thanks [@atom63](https://github.com/atom63)! - `@atom63/mdx` no longer lists `@base-ui/react` as a dependency; it never imported it. Token descriptions no longer point at a document that left the repository.
+
 ## 0.1.0-beta.50
 
 ### Minor Changes
