@@ -6,7 +6,7 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogMedia,
-  AlertDialogPopup,
+  AlertDialogContent,
   AlertDialogTitle,
   Button,
   Dialog,
@@ -24,7 +24,7 @@ function OpenAlert({ close, height }: { close?: boolean; height: number }) {
   return (
     <OpenStage height={height}>
       <Dialog modal={false} open>
-        <AlertDialogPopup initialFocus={false} variant="error">
+        <AlertDialogContent initialFocus={false} variant="error">
           <AlertDialogHeader>
             <AlertDialogMedia>
               <Trash2 aria-hidden />
@@ -44,7 +44,7 @@ function OpenAlert({ close, height }: { close?: boolean; height: number }) {
             <AlertDialogCancel>Keep it</AlertDialogCancel>
             <AlertDialogAction variant="destructive">Delete</AlertDialogAction>
           </AlertDialogFooter>
-        </AlertDialogPopup>
+        </AlertDialogContent>
       </Dialog>
     </OpenStage>
   )

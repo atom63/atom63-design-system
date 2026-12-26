@@ -3,7 +3,7 @@ import {
   Button,
   Tooltip,
   TooltipCreateHandle,
-  TooltipPopup,
+  TooltipContent,
   TooltipProvider,
   TooltipTrigger,
   UIProvider,
@@ -33,7 +33,7 @@ export const Playground: Story = {
   render: () => (
     <Tooltip>
       <TooltipTrigger render={<Button variant="outline">Hover or focus</Button>} />
-      <TooltipPopup>Supplementary information</TooltipPopup>
+      <TooltipContent>Supplementary information</TooltipContent>
     </Tooltip>
   ),
 }
@@ -44,9 +44,9 @@ export const Sides: Story = {
       {tooltipContract.sides.map(side => (
         <Tooltip key={side}>
           <TooltipTrigger render={<Button variant="outline">{side}</Button>} />
-          <TooltipPopup side={side} sideOffset={8}>
+          <TooltipContent side={side} sideOffset={8}>
             Tooltip on {side}
-          </TooltipPopup>
+          </TooltipContent>
         </Tooltip>
       ))}
     </>
@@ -74,7 +74,7 @@ export const SharedTooltip: Story = {
         render={<Button variant="outline">Save</Button>}
       />
       <Tooltip handle={sharedTooltip}>
-        {({ payload }) => <TooltipPopup>{payload?.label}</TooltipPopup>}
+        {({ payload }) => <TooltipContent>{payload?.label}</TooltipContent>}
       </Tooltip>
     </>
   ),
@@ -104,14 +104,14 @@ function AnchorAndPortalExample() {
       <span ref={setAnchor}>Custom anchor</span>
       <Tooltip defaultOpen>
         <TooltipTrigger render={<Button variant="outline">Trigger</Button>} />
-        <TooltipPopup
+        <TooltipContent
           anchor={anchor}
           portalProps={{ container: portal }}
           side="bottom"
           sideOffset={8}
         >
           Positioned from the label
-        </TooltipPopup>
+        </TooltipContent>
       </Tooltip>
     </div>
   )
@@ -143,9 +143,9 @@ function ThemeCell({ theme, mode }: { theme: (typeof themes)[number]; mode: 'lig
         </span>
         <Tooltip defaultOpen>
           <TooltipTrigger render={<Button variant="outline">Details</Button>} />
-          <TooltipPopup portalProps={{ container: node }} side="right">
+          <TooltipContent portalProps={{ container: node }} side="right">
             Supplementary information
-          </TooltipPopup>
+          </TooltipContent>
         </Tooltip>
       </div>
     </UIProvider>
@@ -184,9 +184,9 @@ function OpenTooltipCell({ label }: { label: string }) {
       <span style={{ color: 'var(--a63-text-secondary)', fontSize: 12 }}>{label}</span>
       <Tooltip defaultOpen>
         <TooltipTrigger render={<Button variant="outline">Details</Button>} />
-        <TooltipPopup portalProps={{ container: node }} side="bottom" sideOffset={8}>
+        <TooltipContent portalProps={{ container: node }} side="bottom" sideOffset={8}>
           Supplementary information
-        </TooltipPopup>
+        </TooltipContent>
       </Tooltip>
     </div>
   )

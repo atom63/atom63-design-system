@@ -7,7 +7,7 @@ import {
   DialogFooter,
   DialogHeader,
   DialogPanel,
-  DialogPopup,
+  DialogContent,
   DialogTitle,
   DialogTrigger,
   UIProvider,
@@ -72,7 +72,7 @@ function RenameDialog({
   return (
     <Dialog defaultOpen={open !== undefined} modal={open === 'inline' ? false : undefined}>
       {open ? null : <DialogTrigger render={<Button variant="outline">{triggerLabel}</Button>} />}
-      <DialogPopup
+      <DialogContent
         closeProps={closeLabel ? { 'aria-label': closeLabel } : undefined}
         initialFocus={open === 'inline' ? false : undefined}
         portalProps={{ container: portalContainerRef }}
@@ -89,7 +89,7 @@ function RenameDialog({
           <DialogClose render={<Button variant="ghost">{cancelLabel}</Button>} />
           <DialogClose render={<Button variant="primary">{saveLabel}</Button>} />
         </DialogFooter>
-      </DialogPopup>
+      </DialogContent>
     </Dialog>
   )
 }
@@ -187,7 +187,7 @@ export const Sizes: Story = {
 export const BareFooter: Story = {
   render: () => (
     <Dialog defaultOpen>
-      <DialogPopup mobilePlacement="center">
+      <DialogContent mobilePlacement="center">
         <DialogHeader>
           <DialogTitle>Centered on mobile</DialogTitle>
           <DialogDescription>This popup stays centered at every breakpoint.</DialogDescription>
@@ -195,7 +195,7 @@ export const BareFooter: Story = {
         <DialogFooter variant="bare">
           <DialogClose render={<Button variant="primary">Got it</Button>} />
         </DialogFooter>
-      </DialogPopup>
+      </DialogContent>
     </Dialog>
   ),
 }

@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/recipe.schema.json",
   "component": "navigation-menu",
-  "description": "How NavigationMenu looks: each title a small control in the primary text, with no fill until it is hovered, focused or open, when it takes the muted fill; a disabled title at half strength; the chevron turns while its panel is open. The shared popup is the overlay plate (its surface, edge, gloss, texture, frost and shadow, rounded at the overlay radius); each panel is padded by space-1 and fades in and out. A link is a small control row in the primary text, its icon space-2 from its label, muted when hovered and on the selected plate when it is the current page. Focus draws the control ring inside the title or the link, as the row and the panel clip an outer one. The web renderer prints it as the rules of navigation-menu.css; navigation-menu.native.css holds the layout (the row and its scroll, the touch-target pad, the positioner and the popup's size, the panel's slide from the side it was reached from, the popup's scale as it enters and leaves, the viewport's clip and its scroll on a phone, the link's icon size, the arrow), the transitions, forced colours and reduced motion.",
+  "description": "How NavigationMenu looks: each title a small control in the primary text, with no fill until it is hovered, focused or open, when it takes the muted fill; a disabled title at half strength; its chevron is the sm control icon and turns while its panel is open. The shared popup is the overlay plate (its surface, edge, gloss, texture, frost and shadow, rounded at the overlay radius); each panel is padded by space-1 and fades in and out. A link is a small control row in the primary text, its icon space-2 from its label, muted when hovered and on the selected plate when it is the current page. Focus draws the control ring inside the title or the link, as the row and the panel clip an outer one. The web renderer prints it as the rules of navigation-menu.css; navigation-menu.native.css holds the layout (the row and its scroll, the touch-target pad, the positioner and the popup's size, the panel's slide from the side it was reached from, the popup's scale as it enters and leaves, the viewport's clip and its scroll on a phone, the link's icon size, the arrow), the transitions, forced colours and reduced motion.",
   "axes": [],
   "rules": [
     {
@@ -119,6 +119,19 @@
       },
       "properties": {
         "opacity": 0.5
+      }
+    },
+    {
+      "description": "The chevron: the sm control icon, as the title is a small control.",
+      "part": "trigger-icon",
+      "when": {},
+      "properties": {
+        "width": {
+          "var": "--a63-control-icon-size-sm"
+        },
+        "height": {
+          "var": "--a63-control-icon-size-sm"
+        }
       }
     },
     {

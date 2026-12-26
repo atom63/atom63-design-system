@@ -50,7 +50,7 @@ import {
   Dialog,
   DialogDescription,
   DialogHeader,
-  DialogPopup,
+  DialogContent,
   DialogTitle,
   Drawer,
   DrawerContent,
@@ -87,7 +87,7 @@ import {
   SelectGroup,
   SelectGroupLabel,
   SelectItem,
-  SelectPopup,
+  SelectContent,
   SelectSeparator,
   SelectTrigger,
   SelectValue,
@@ -281,7 +281,7 @@ function SelectScreen() {
         <SelectTrigger aria-label="Branch">
           <SelectValue />
         </SelectTrigger>
-        <SelectPopup>
+        <SelectContent>
           {CITIES.map((group, index) => (
             <SelectGroup key={group.region}>
               {index > 0 ? <SelectSeparator /> : null}
@@ -293,7 +293,7 @@ function SelectScreen() {
               ))}
             </SelectGroup>
           ))}
-        </SelectPopup>
+        </SelectContent>
       </Select>
     </div>
   )
@@ -425,12 +425,12 @@ export const themeScreens: readonly ThemeScreen[] = [
     label: 'Dialog on a phone',
     Screen: () => (
       <Dialog open>
-        <DialogPopup>
+        <DialogContent>
           <DialogHeader>
             <DialogTitle>Rename project</DialogTitle>
             <DialogDescription>Give this project a new name.</DialogDescription>
           </DialogHeader>
-        </DialogPopup>
+        </DialogContent>
       </Dialog>
     ),
   },

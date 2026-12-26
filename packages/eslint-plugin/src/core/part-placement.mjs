@@ -3,7 +3,7 @@ import ts from 'typescript'
 /**
  * Design-system parts placed outside the root their styles hang from, in one TSX
  * file: an `AlertDialogHeader` inside a hand-built Base UI popup instead of an
- * `AlertDialogPopup`, a `CardHeader` inside a `DialogPopup`. A recipe styles a
+ * `AlertDialogContent`, a `CardHeader` inside a `DialogContent`. A recipe styles a
  * part only as a descendant of its root's class (`.a63-AlertDialog-popup
  * .a63-AlertDialog-header`), so a part composed anywhere else renders unstyled,
  * and nothing fails until someone looks. The scoped parts come from each

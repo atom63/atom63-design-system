@@ -1,4 +1,4 @@
-import { Label, Radio, RadioGroup } from '@atom63/ui-react'
+import { Label, RadioGroupItem, RadioGroup } from '@atom63/ui-react'
 
 const DELIVERY = [
   { arrives: 'Tuesday to Thursday', label: 'Standard', price: 'Free', value: 'standard' },
@@ -11,7 +11,7 @@ export default function RadioDemo() {
     <RadioGroup aria-label="Delivery" className="w-full max-w-xs gap-group" defaultValue="express">
       {DELIVERY.map(({ arrives, label, price, value }) => (
         <Label className="items-start" key={value}>
-          <Radio value={value} />
+          <RadioGroupItem value={value} />
           <span className="grid flex-1 grid-cols-1 gap-tight">
             {label}
             <span className="font-normal text-muted-foreground">{arrives}</span>

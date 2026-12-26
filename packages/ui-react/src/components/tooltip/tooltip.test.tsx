@@ -6,7 +6,7 @@ import { PortalContainerProvider } from '../portal-container'
 import {
   Tooltip,
   TooltipCreateHandle,
-  TooltipPopup,
+  TooltipContent,
   TooltipProvider,
   TooltipTrigger,
 } from './tooltip'
@@ -16,7 +16,7 @@ function Example() {
     <TooltipProvider delay={0}>
       <Tooltip>
         <TooltipTrigger>Hover me</TooltipTrigger>
-        <TooltipPopup>Helpful hint</TooltipPopup>
+        <TooltipContent>Helpful hint</TooltipContent>
       </Tooltip>
     </TooltipProvider>
   )
@@ -59,7 +59,7 @@ describe('Tooltip', () => {
       <TooltipProvider>
         <Tooltip>
           <TooltipTrigger render={<a href="/docs">Docs</a>} />
-          <TooltipPopup>Read the docs</TooltipPopup>
+          <TooltipContent>Read the docs</TooltipContent>
         </Tooltip>
       </TooltipProvider>
     )
@@ -88,7 +88,7 @@ describe('Tooltip', () => {
       <TooltipProvider delay={0}>
         <Tooltip>
           <TooltipTrigger>Hover me</TooltipTrigger>
-          <TooltipPopup portalProps={{ container: host }}>Helpful hint</TooltipPopup>
+          <TooltipContent portalProps={{ container: host }}>Helpful hint</TooltipContent>
         </Tooltip>
       </TooltipProvider>
     )
@@ -111,7 +111,7 @@ describe('Tooltip', () => {
         <TooltipProvider delay={0}>
           <Tooltip>
             <TooltipTrigger>Hover me</TooltipTrigger>
-            <TooltipPopup>Helpful hint</TooltipPopup>
+            <TooltipContent>Helpful hint</TooltipContent>
           </Tooltip>
         </TooltipProvider>
       </PortalContainerProvider>
@@ -138,7 +138,7 @@ describe('Tooltip', () => {
           Second
         </TooltipTrigger>
         <Tooltip handle={handle}>
-          {({ payload }) => <TooltipPopup>{payload?.label}</TooltipPopup>}
+          {({ payload }) => <TooltipContent>{payload?.label}</TooltipContent>}
         </Tooltip>
       </TooltipProvider>
     )

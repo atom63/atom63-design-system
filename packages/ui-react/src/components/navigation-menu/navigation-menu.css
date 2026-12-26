@@ -296,6 +296,12 @@
   opacity: 0.5;
 }
 
+/* The chevron: the sm control icon, as the title is a small control. */
+.a63-NavigationMenu-trigger .a63-NavigationMenu-trigger-icon {
+  width: var(--a63-control-icon-size-sm);
+  height: var(--a63-control-icon-size-sm);
+}
+
 /* The chevron turns while its panel is open. */
 .a63-NavigationMenu-trigger[data-popup-open] .a63-NavigationMenu-trigger-icon {
   rotate: 180deg;

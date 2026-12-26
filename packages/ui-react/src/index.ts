@@ -10,7 +10,7 @@ export type { AlertProps } from './components/alert'
 export {
   AlertDialog,
   AlertDialogAction,
-  AlertDialogBackdrop,
+  AlertDialogOverlay,
   AlertDialogCancel,
   AlertDialogClose,
   AlertDialogContent,
@@ -19,8 +19,6 @@ export {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogMedia,
-  AlertDialogOverlay,
-  AlertDialogPopup,
   AlertDialogPortal,
   AlertDialogPrimitive,
   AlertDialogTitle,
@@ -273,16 +271,14 @@ export { CopyButton, CopyButtonFeedback } from './components/copy-button'
 export type { CopyButtonFeedbackProps, CopyButtonProps } from './components/copy-button'
 export {
   Dialog,
-  DialogBackdrop,
+  DialogOverlay,
   DialogClose,
   DialogContent,
   DialogCreateHandle,
   DialogDescription,
   DialogFooter,
   DialogHeader,
-  DialogOverlay,
   DialogPanel,
-  DialogPopup,
   DialogPortal,
   DialogPrimitive,
   DialogTitle,
@@ -585,7 +581,7 @@ export { PropertyRow } from './components/property-row'
 export type { PropertyRowProps } from './components/property-row'
 export { Prose } from './components/prose'
 export type { ProseProps } from './components/prose'
-export { Radio, RadioGroup, RadioGroupItem } from './components/radio'
+export { RadioGroup, RadioGroupItem } from './components/radio'
 export type { RadioGroupProps, RadioProps } from './components/radio'
 export { Rating } from './components/rating'
 export type { RatingProps } from './components/rating'
@@ -610,7 +606,6 @@ export {
   SelectGroup,
   SelectGroupLabel,
   SelectItem,
-  SelectPopup,
   SelectSeparator,
   SelectTrigger,
   SelectValue,
@@ -621,15 +616,13 @@ export { Separator, SeparatorPrimitive } from './components/separator'
 export type { SeparatorProps } from './components/separator'
 export {
   Sheet,
-  SheetBackdrop,
+  SheetOverlay,
   SheetClose,
   SheetContent,
   SheetDescription,
   SheetFooter,
   SheetHeader,
-  SheetOverlay,
   SheetPanel,
-  SheetPopup,
   SheetPortal,
   SheetPrimitive,
   SheetTitle,
@@ -729,7 +722,7 @@ export type {
   TableSort,
   TableSortDirection,
 } from './components/table'
-export { Tabs, TabsContent, TabsList, TabsPanel, TabsTab, TabsTrigger } from './components/tabs'
+export { Tabs, TabsContent, TabsList, TabsTrigger } from './components/tabs'
 export type { TabsListProps, TabsPanelProps, TabsTabProps } from './components/tabs'
 export { TextTicker } from './components/text-ticker'
 export type { TextTickerProps } from './components/text-ticker'
@@ -760,7 +753,6 @@ export {
   Tooltip,
   TooltipContent,
   TooltipCreateHandle,
-  TooltipPopup,
   TooltipPrimitive,
   TooltipProvider,
   TooltipTrigger,

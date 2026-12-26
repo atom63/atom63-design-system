@@ -3,17 +3,17 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 
-import { Tabs, TabsList, TabsPanel, TabsTab } from './tabs'
+import { Tabs, TabsList, TabsContent, TabsTrigger } from './tabs'
 
 function Example(props: { onValueChange?: (v: string) => void }) {
   return (
     <Tabs defaultValue="one" onValueChange={props.onValueChange}>
       <TabsList>
-        <TabsTab value="one">One</TabsTab>
-        <TabsTab value="two">Two</TabsTab>
+        <TabsTrigger value="one">One</TabsTrigger>
+        <TabsTrigger value="two">Two</TabsTrigger>
       </TabsList>
-      <TabsPanel value="one">Panel one</TabsPanel>
-      <TabsPanel value="two">Panel two</TabsPanel>
+      <TabsContent value="one">Panel one</TabsContent>
+      <TabsContent value="two">Panel two</TabsContent>
     </Tabs>
   )
 }
@@ -34,7 +34,7 @@ describe('Tabs', () => {
     const { container } = render(
       <Tabs defaultValue="one">
         <TabsList variant="attached">
-          <TabsTab value="one">One</TabsTab>
+          <TabsTrigger value="one">One</TabsTrigger>
         </TabsList>
       </Tabs>
     )
@@ -54,7 +54,7 @@ describe('Tabs', () => {
     const { container } = render(
       <Tabs defaultValue="one">
         <TabsList size="lg">
-          <TabsTab value="one">One</TabsTab>
+          <TabsTrigger value="one">One</TabsTrigger>
         </TabsList>
       </Tabs>
     )
@@ -72,8 +72,8 @@ describe('Tabs', () => {
     render(
       <Tabs defaultValue="one">
         <TabsList activateOnFocus={false}>
-          <TabsTab value="one">One</TabsTab>
-          <TabsTab value="two">Two</TabsTab>
+          <TabsTrigger value="one">One</TabsTrigger>
+          <TabsTrigger value="two">Two</TabsTrigger>
         </TabsList>
       </Tabs>
     )

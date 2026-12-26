@@ -1,5 +1,5 @@
 import { tabsContract, type TabsSize, type TabsVariant, themes } from '@atom63/ui-foundation'
-import { Tabs, TabsList, TabsPanel, TabsTab, UIProvider } from '@atom63/ui-react'
+import { Tabs, TabsList, TabsContent, TabsTrigger, UIProvider } from '@atom63/ui-react'
 import '@atom63/ui-react/styles.css'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import type { ComponentProps } from 'react'
@@ -23,19 +23,19 @@ export const Playground: StoryObj<Meta<TabsPlaygroundArgs>> = {
   render: ({ size, variant, ...args }) => (
     <Tabs defaultValue="overview" {...args}>
       <TabsList aria-label="Product details" size={size} variant={variant}>
-        <TabsTab value="overview">Overview</TabsTab>
-        <TabsTab value="specs">Specs</TabsTab>
-        <TabsTab value="reviews">Reviews</TabsTab>
+        <TabsTrigger value="overview">Overview</TabsTrigger>
+        <TabsTrigger value="specs">Specs</TabsTrigger>
+        <TabsTrigger value="reviews">Reviews</TabsTrigger>
       </TabsList>
-      <TabsPanel style={PANEL_STYLE} value="overview">
+      <TabsContent style={PANEL_STYLE} value="overview">
         Overview content
-      </TabsPanel>
-      <TabsPanel style={PANEL_STYLE} value="specs">
+      </TabsContent>
+      <TabsContent style={PANEL_STYLE} value="specs">
         Specs content
-      </TabsPanel>
-      <TabsPanel style={PANEL_STYLE} value="reviews">
+      </TabsContent>
+      <TabsContent style={PANEL_STYLE} value="reviews">
         Reviews content
-      </TabsPanel>
+      </TabsContent>
     </Tabs>
   ),
 }
@@ -50,9 +50,9 @@ export const Variants: Story = {
           </p>
           <Tabs defaultValue="one">
             <TabsList variant={variant}>
-              <TabsTab value="one">First</TabsTab>
-              <TabsTab value="two">Second</TabsTab>
-              <TabsTab value="three">Third</TabsTab>
+              <TabsTrigger value="one">First</TabsTrigger>
+              <TabsTrigger value="two">Second</TabsTrigger>
+              <TabsTrigger value="three">Third</TabsTrigger>
             </TabsList>
           </Tabs>
         </div>
@@ -70,19 +70,19 @@ export const Vertical: Story = {
       {(['default', 'underline'] as const).map(variant => (
         <Tabs defaultValue="overview" key={variant} orientation="vertical">
           <TabsList aria-label={`Settings (${variant})`} variant={variant}>
-            <TabsTab value="overview">Overview</TabsTab>
-            <TabsTab value="specs">Specs</TabsTab>
-            <TabsTab value="reviews">Reviews</TabsTab>
+            <TabsTrigger value="overview">Overview</TabsTrigger>
+            <TabsTrigger value="specs">Specs</TabsTrigger>
+            <TabsTrigger value="reviews">Reviews</TabsTrigger>
           </TabsList>
-          <TabsPanel style={VERTICAL_PANEL_STYLE} value="overview">
+          <TabsContent style={VERTICAL_PANEL_STYLE} value="overview">
             Overview content
-          </TabsPanel>
-          <TabsPanel style={VERTICAL_PANEL_STYLE} value="specs">
+          </TabsContent>
+          <TabsContent style={VERTICAL_PANEL_STYLE} value="specs">
             Specs content
-          </TabsPanel>
-          <TabsPanel style={VERTICAL_PANEL_STYLE} value="reviews">
+          </TabsContent>
+          <TabsContent style={VERTICAL_PANEL_STYLE} value="reviews">
             Reviews content
-          </TabsPanel>
+          </TabsContent>
         </Tabs>
       ))}
     </div>
@@ -126,15 +126,15 @@ export const Attached: Story = {
   render: () => (
     <Tabs defaultValue="overview" style={{ maxWidth: 460 }}>
       <TabsList variant="attached">
-        <TabsTab value="overview">Overview</TabsTab>
-        <TabsTab value="specs">Specs</TabsTab>
-        <TabsTab value="reviews">Reviews</TabsTab>
+        <TabsTrigger value="overview">Overview</TabsTrigger>
+        <TabsTrigger value="specs">Specs</TabsTrigger>
+        <TabsTrigger value="reviews">Reviews</TabsTrigger>
       </TabsList>
-      <TabsPanel value="overview">
+      <TabsContent value="overview">
         The active tab connects into this card panel — one continuous folder shape.
-      </TabsPanel>
-      <TabsPanel value="specs">Specs content.</TabsPanel>
-      <TabsPanel value="reviews">Reviews content.</TabsPanel>
+      </TabsContent>
+      <TabsContent value="specs">Specs content.</TabsContent>
+      <TabsContent value="reviews">Reviews content.</TabsContent>
     </Tabs>
   ),
 }
@@ -145,8 +145,8 @@ export const Sizes: Story = {
       {tabsContract.sizes.map(size => (
         <Tabs defaultValue="one" key={size}>
           <TabsList size={size}>
-            <TabsTab value="one">List</TabsTab>
-            <TabsTab value="two">Grid</TabsTab>
+            <TabsTrigger value="one">List</TabsTrigger>
+            <TabsTrigger value="two">Grid</TabsTrigger>
           </TabsList>
         </Tabs>
       ))}
@@ -161,10 +161,10 @@ export const MobileOverflow: Story = {
       <div style={{ maxWidth: 320, width: 'min(100%, calc(100vw - 2rem))' }}>
         <Tabs defaultValue="overview">
           <TabsList>
-            <TabsTab value="overview">Project overview</TabsTab>
-            <TabsTab value="activity">Recent activity</TabsTab>
-            <TabsTab value="permissions">Access permissions</TabsTab>
-            <TabsTab value="integrations">Connected integrations</TabsTab>
+            <TabsTrigger value="overview">Project overview</TabsTrigger>
+            <TabsTrigger value="activity">Recent activity</TabsTrigger>
+            <TabsTrigger value="permissions">Access permissions</TabsTrigger>
+            <TabsTrigger value="integrations">Connected integrations</TabsTrigger>
           </TabsList>
         </Tabs>
       </div>
@@ -195,20 +195,20 @@ export const Themes: Story = {
               </span>
               <Tabs defaultValue="one">
                 <TabsList variant="default">
-                  <TabsTab value="one">First</TabsTab>
-                  <TabsTab value="two">Second</TabsTab>
+                  <TabsTrigger value="one">First</TabsTrigger>
+                  <TabsTrigger value="two">Second</TabsTrigger>
                 </TabsList>
               </Tabs>
               <Tabs defaultValue="one">
                 <TabsList variant="underline">
-                  <TabsTab value="one">First</TabsTab>
-                  <TabsTab value="two">Second</TabsTab>
+                  <TabsTrigger value="one">First</TabsTrigger>
+                  <TabsTrigger value="two">Second</TabsTrigger>
                 </TabsList>
               </Tabs>
               <Tabs defaultValue="two" orientation="vertical">
                 <TabsList variant="default">
-                  <TabsTab value="one">First</TabsTab>
-                  <TabsTab value="two">Second</TabsTab>
+                  <TabsTrigger value="one">First</TabsTrigger>
+                  <TabsTrigger value="two">Second</TabsTrigger>
                 </TabsList>
               </Tabs>
             </div>
@@ -250,8 +250,8 @@ function EndpointTabs({ label }: { label: string }) {
       <span style={{ color: 'var(--a63-text-secondary)', fontSize: 12 }}>{label}</span>
       <Tabs defaultValue="one">
         <TabsList>
-          <TabsTab value="one">First</TabsTab>
-          <TabsTab value="two">Second</TabsTab>
+          <TabsTrigger value="one">First</TabsTrigger>
+          <TabsTrigger value="two">Second</TabsTrigger>
         </TabsList>
       </Tabs>
     </div>

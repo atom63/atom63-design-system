@@ -298,7 +298,7 @@
       "requiredParts": [
         {
           "part": "AlertDialogTitle",
-          "within": "AlertDialogPopup",
+          "within": "AlertDialogContent",
           "reason": "AlertDialogTitle names the alert dialog: without it a screen reader announces an alert with no name."
         }
       ]

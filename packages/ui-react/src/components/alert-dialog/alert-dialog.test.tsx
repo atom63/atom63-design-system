@@ -10,7 +10,7 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogMedia,
-  AlertDialogPopup,
+  AlertDialogContent,
   AlertDialogTitle,
   AlertDialogTrigger,
 } from './alert-dialog'
@@ -19,7 +19,7 @@ function Example() {
   return (
     <AlertDialog defaultOpen>
       <AlertDialogTrigger>Delete</AlertDialogTrigger>
-      <AlertDialogPopup variant="error">
+      <AlertDialogContent variant="error">
         <AlertDialogHeader>
           <AlertDialogMedia>!</AlertDialogMedia>
           <AlertDialogTitle>Are you sure?</AlertDialogTitle>
@@ -29,7 +29,7 @@ function Example() {
           <AlertDialogCancel>Cancel</AlertDialogCancel>
           <AlertDialogAction variant="destructive">Delete</AlertDialogAction>
         </AlertDialogFooter>
-      </AlertDialogPopup>
+      </AlertDialogContent>
     </AlertDialog>
   )
 }
@@ -70,7 +70,7 @@ describe('AlertDialog', () => {
       return (
         <div data-testid="region" ref={containerRef}>
           <AlertDialog container={containerRef} defaultOpen>
-            <AlertDialogPopup>
+            <AlertDialogContent>
               <AlertDialogHeader>
                 <AlertDialogTitle>Clear the chat?</AlertDialogTitle>
                 <AlertDialogDescription>This removes every message.</AlertDialogDescription>
@@ -79,7 +79,7 @@ describe('AlertDialog', () => {
                 <AlertDialogCancel>Cancel</AlertDialogCancel>
                 <AlertDialogAction onClick={onAction}>Clear</AlertDialogAction>
               </AlertDialogFooter>
-            </AlertDialogPopup>
+            </AlertDialogContent>
           </AlertDialog>
         </div>
       )

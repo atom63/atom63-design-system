@@ -8,7 +8,7 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogMedia,
-  AlertDialogPopup,
+  AlertDialogContent,
   AlertDialogTitle,
   AlertDialogTrigger,
   AlertIcon,
@@ -72,7 +72,7 @@ import {
   Dialog,
   DialogHeader,
   DialogPanel,
-  DialogPopup,
+  DialogContent,
   DialogTitle,
   DialogTrigger,
   Drawer,
@@ -607,12 +607,12 @@ function DialogPanelSpecimen() {
   return (
     <OverlayStage height={240}>
       <Dialog modal={false} open>
-        <DialogPopup initialFocus={false} mobilePlacement="center">
+        <DialogContent initialFocus={false} mobilePlacement="center">
           <DialogHeader>
             <DialogTitle>Release notes</DialogTitle>
           </DialogHeader>
           <DialogPanel>The scrolling part of a dialog, between its header and footer.</DialogPanel>
-        </DialogPopup>
+        </DialogContent>
       </Dialog>
     </OverlayStage>
   )
@@ -622,7 +622,7 @@ function AlertDialogMediaSpecimen() {
   return (
     <OverlayStage height={340}>
       <Dialog modal={false} open>
-        <AlertDialogPopup initialFocus={false} variant="warning">
+        <AlertDialogContent initialFocus={false} variant="warning">
           <AlertDialogHeader>
             <AlertDialogMedia>
               <TriangleAlert aria-hidden />
@@ -633,7 +633,7 @@ function AlertDialogMediaSpecimen() {
           <AlertDialogFooter>
             <AlertDialogClose render={<Button variant="outline">Stay</Button>} />
           </AlertDialogFooter>
-        </AlertDialogPopup>
+        </AlertDialogContent>
       </Dialog>
     </OverlayStage>
   )

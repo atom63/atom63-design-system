@@ -19,14 +19,8 @@ import { Button, type ButtonProps } from '../button'
  * is dismiss-guarded (no outside-press / Escape close) and its Action/Cancel
  * are the two footer buttons.
  *
- * Faithful to prod @atom63/ui: same parts (Root/Portal/Trigger/Backdrop/
- * Viewport/Popup/Header/Footer/Media/Title/Description/Close/Action/Cancel) +
- * aliases (AlertDialogOverlay = Backdrop, AlertDialogContent = Popup) and the
- * AlertDialogCreateHandle re-export. Popup keeps its `size`,
- * `variant`, `mobilePlacement`, `portalProps` props; Footer its `variant`.
- * The prod trigger slot helper (splitTriggerSlotProps/asChild) is replaced by
- * Base UI's native `render` prop, and the prod Action/Cancel `<Button asChild>`
- * wrapper is replaced by `render={<Button …/>}`.
+ * The parts are named Content and Overlay, as in the other overlays; the CSS classes and data
+ * slots keep Base UI's popup and backdrop.
  */
 
 export const AlertDialogCreateHandle: typeof AlertDialogPrimitive.createHandle =
@@ -44,7 +38,7 @@ export type AlertDialogProps<Payload = unknown> = AlertDialogPrimitive.Root.Prop
    * `isolation: isolate`), focus stays trapped in the popup, and the page keeps its scroll
    * and stays in reach, so the popup does not claim `aria-modal`. Use it for a confirmation
    * that belongs to one region, such as a chat panel, instead of composing parts inside
-   * another popup: the parts are styled only inside `AlertDialogPopup`.
+   * another popup: the parts are styled only inside `AlertDialogContent`.
    */
   container?: AlertDialogPrimitive.Portal.Props['container']
 }
@@ -96,7 +90,7 @@ export function AlertDialogTrigger({
   )
 }
 
-export function AlertDialogBackdrop({
+export function AlertDialogOverlay({
   className,
   ...props
 }: AlertDialogPrimitive.Backdrop.Props): React.ReactElement {
@@ -126,7 +120,7 @@ export function AlertDialogViewport({
   )
 }
 
-export function AlertDialogPopup({
+export function AlertDialogContent({
   className,
   mobilePlacement,
   portalProps,
@@ -146,7 +140,7 @@ export function AlertDialogPopup({
   const stickBottom = (mobilePlacement ?? (contained ? 'center' : 'bottom')) === 'bottom'
   return (
     <AlertDialogPortal {...portalProps}>
-      <AlertDialogBackdrop />
+      <AlertDialogOverlay />
       <AlertDialogViewport data-stick-bottom={stickBottom ? '' : undefined}>
         {/* A page alert dialog is modal; Base UI hides the page with aria-hidden but
             does not set aria-modal, which the APG requires. A contained one leaves
@@ -274,8 +268,4 @@ export function AlertDialogCancel({
   )
 }
 
-export {
-  AlertDialogPopup as AlertDialogContent,
-  AlertDialogBackdrop as AlertDialogOverlay,
-  AlertDialogPrimitive,
-}
+export { AlertDialogPrimitive }

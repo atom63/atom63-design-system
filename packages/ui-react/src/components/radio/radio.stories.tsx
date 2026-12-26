@@ -6,7 +6,7 @@ import {
   FieldLabel,
   FieldTitle,
   Label,
-  Radio,
+  RadioGroupItem,
   RadioGroup,
   UIProvider,
 } from '@atom63/ui-react'
@@ -39,7 +39,12 @@ export const Playground: StoryObj<Meta<RadioPlaygroundArgs>> = {
     <RadioGroup aria-label="View" defaultValue="grid" {...args}>
       {OPTIONS.map(o => (
         <div key={o.value} style={{ alignItems: 'center', display: 'flex', gap: 8 }}>
-          <Radio id={`radio-${o.value}`} indicator={indicator} size={size} value={o.value} />
+          <RadioGroupItem
+            id={`radio-${o.value}`}
+            indicator={indicator}
+            size={size}
+            value={o.value}
+          />
           <Label
             htmlFor={`radio-${o.value}`}
             style={{ color: 'var(--a63-text-primary)', cursor: 'pointer', fontSize: 14 }}
@@ -76,7 +81,7 @@ export const ChoiceCards: Story = {
               <FieldTitle>{option.label}</FieldTitle>
               <FieldDescription>{option.count}</FieldDescription>
             </FieldContent>
-            <Radio id={`summary-${option.value}`} value={option.value} />
+            <RadioGroupItem id={`summary-${option.value}`} value={option.value} />
           </Field>
         </FieldLabel>
       ))}
@@ -100,7 +105,7 @@ export const SummaryTiles: Story = {
               <FieldTitle>{option.label}</FieldTitle>
               <FieldDescription>{option.count}</FieldDescription>
             </FieldContent>
-            <Radio id={`tile-${option.value}`} indicator="hidden" value={option.value} />
+            <RadioGroupItem id={`tile-${option.value}`} indicator="hidden" value={option.value} />
           </Field>
         </FieldLabel>
       ))}
@@ -112,15 +117,19 @@ export const States: Story = {
   render: () => (
     <div style={{ alignItems: 'center', display: 'flex', gap: 16 }}>
       <RadioGroup defaultValue="on" style={{ flexDirection: 'row', gap: 16 }}>
-        <Radio aria-label="Example radio option" value="off" />
-        <Radio aria-label="Example radio option" value="on" />
+        <RadioGroupItem aria-label="Example radio option" value="off" />
+        <RadioGroupItem aria-label="Example radio option" value="on" />
       </RadioGroup>
       <RadioGroup defaultValue="disabled-on" style={{ flexDirection: 'row', gap: 16 }}>
-        <Radio aria-label="Example radio option, disabled" disabled value="disabled-off" />
-        <Radio aria-label="Example radio option, disabled" disabled value="disabled-on" />
+        <RadioGroupItem aria-label="Example radio option, disabled" disabled value="disabled-off" />
+        <RadioGroupItem aria-label="Example radio option, disabled" disabled value="disabled-on" />
       </RadioGroup>
       <RadioGroup>
-        <Radio aria-label="Example radio option, invalid" aria-invalid="true" value="invalid" />
+        <RadioGroupItem
+          aria-label="Example radio option, invalid"
+          aria-invalid="true"
+          value="invalid"
+        />
       </RadioGroup>
     </div>
   ),
@@ -146,7 +155,7 @@ export const Sizes: Story = {
   render: () => (
     <RadioGroup defaultValue="a" style={{ flexDirection: 'row', gap: 16 }}>
       {radioContract.sizes.map(size => (
-        <Radio aria-label="Example radio option" key={size} size={size} value={size} />
+        <RadioGroupItem aria-label="Example radio option" key={size} size={size} value={size} />
       ))}
     </RadioGroup>
   ),
@@ -180,9 +189,9 @@ export const Themes: Story = {
                 {theme} / {mode}
               </span>
               <RadioGroup defaultValue="on" style={{ flexDirection: 'row', gap: 12 }}>
-                <Radio aria-label="Example radio option" value="off" />
-                <Radio aria-label="Example radio option" value="on" />
-                <Radio aria-label="Example radio option, disabled" disabled value="dis" />
+                <RadioGroupItem aria-label="Example radio option" value="off" />
+                <RadioGroupItem aria-label="Example radio option" value="on" />
+                <RadioGroupItem aria-label="Example radio option, disabled" disabled value="dis" />
               </RadioGroup>
             </div>
           </UIProvider>
@@ -230,9 +239,9 @@ function EndpointRadios({ label }: { label: string }) {
     >
       <span style={{ color: 'var(--a63-text-secondary)', fontSize: 12, width: 112 }}>{label}</span>
       <RadioGroup defaultValue="on" style={{ flexDirection: 'row', gap: 12 }}>
-        <Radio aria-label="Example radio option" value="off" />
-        <Radio aria-label="Example radio option" value="on" />
-        <Radio aria-label="Example radio option, disabled" disabled value="disabled" />
+        <RadioGroupItem aria-label="Example radio option" value="off" />
+        <RadioGroupItem aria-label="Example radio option" value="on" />
+        <RadioGroupItem aria-label="Example radio option, disabled" disabled value="disabled" />
       </RadioGroup>
     </div>
   )

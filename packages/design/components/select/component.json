@@ -412,9 +412,9 @@
           "reason": "SelectTrigger is the control that shows the value and opens the list; a Select without one cannot be used."
         },
         {
-          "part": "SelectPopup",
+          "part": "SelectContent",
           "within": "Select",
-          "reason": "SelectPopup holds the options; a Select without one opens nothing."
+          "reason": "SelectContent holds the options; a Select without one opens nothing."
         }
       ]
     },

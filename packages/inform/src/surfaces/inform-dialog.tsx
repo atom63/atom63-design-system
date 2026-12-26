@@ -3,7 +3,7 @@ import {
   DialogDescription,
   DialogFooter,
   DialogHeader,
-  DialogPopup,
+  DialogContent,
   DialogTitle,
 } from '@atom63/ui-react'
 import type { ReactElement } from 'react'
@@ -22,7 +22,7 @@ export type InformDialogProps = InformSurfaceProps & {
 /**
  * Blocking notice. Focus trapping, Escape, scroll locking, and background
  * inerting come from the Base UI dialog underneath — do not reimplement them.
- * `DialogPopup` already renders its own portal, backdrop, and close button.
+ * `DialogContent` already renders its own portal, backdrop, and close button.
  */
 export function InformDialog({
   actions,
@@ -48,7 +48,7 @@ export function InformDialog({
       }}
       open={open}
     >
-      <DialogPopup
+      <DialogContent
         className={cn('a63-InformDialog', className)}
         data-severity={severity}
         showCloseButton={dismissable}
@@ -84,7 +84,7 @@ export function InformDialog({
             <InformActions actions={actions} />
           </DialogFooter>
         )}
-      </DialogPopup>
+      </DialogContent>
     </Dialog>
   )
 }

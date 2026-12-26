@@ -1,13 +1,13 @@
 import { render } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 
-import { Radio, RadioGroup, RadioGroupItem } from './radio'
+import { RadioGroupItem, RadioGroup } from './radio'
 
 describe('RadioGroup', () => {
   it('renders the group wrapper', () => {
     const { container } = render(
       <RadioGroup>
-        <Radio value="a" />
+        <RadioGroupItem value="a" />
       </RadioGroup>
     )
     const group = container.querySelector('.a63-RadioGroup')
@@ -18,8 +18,8 @@ describe('RadioGroup', () => {
   it('renders a radio with default size + role, and checks the selected value', () => {
     const { container } = render(
       <RadioGroup defaultValue="b">
-        <Radio value="a" />
-        <Radio value="b" />
+        <RadioGroupItem value="a" />
+        <RadioGroupItem value="b" />
       </RadioGroup>
     )
     const radios = container.querySelectorAll('.a63-Radio')
@@ -34,7 +34,7 @@ describe('RadioGroup', () => {
   it('applies size + disabled', () => {
     const { container } = render(
       <RadioGroup>
-        <Radio disabled size="sm" value="a" />
+        <RadioGroupItem disabled size="sm" value="a" />
       </RadioGroup>
     )
     const radio = container.querySelector('.a63-Radio')
@@ -45,22 +45,18 @@ describe('RadioGroup', () => {
   it('forwards invalid state to the interactive radio', () => {
     const { container } = render(
       <RadioGroup>
-        <Radio aria-invalid="true" value="a" />
+        <RadioGroupItem aria-invalid="true" value="a" />
       </RadioGroup>
     )
 
     expect(container.querySelector('.a63-Radio')).toHaveAttribute('aria-invalid', 'true')
   })
 
-  it('RadioGroupItem is the Radio alias', () => {
-    expect(RadioGroupItem).toBe(Radio)
-  })
-
   it('shows its indicator by default and can hide it while staying a radio', () => {
     const { getAllByRole } = render(
       <RadioGroup aria-label="Pick">
-        <Radio aria-label="Shown" value="a" />
-        <Radio aria-label="Hidden" indicator="hidden" value="b" />
+        <RadioGroupItem aria-label="Shown" value="a" />
+        <RadioGroupItem aria-label="Hidden" indicator="hidden" value="b" />
       </RadioGroup>
     )
     const [shown, hidden] = getAllByRole('radio')

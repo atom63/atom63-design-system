@@ -24,7 +24,7 @@ import {
   AlertDialogAction,
   AlertDialogCancel,
   AlertDialogDescription,
-  AlertDialogPopup,
+  AlertDialogContent,
   AlertDialogTitle,
   AlertDialogTrigger,
 } from '../components/alert-dialog'
@@ -37,7 +37,7 @@ import {
   Dialog,
   DialogClose,
   DialogDescription,
-  DialogPopup,
+  DialogContent,
   DialogTitle,
   DialogTrigger,
 } from '../components/dialog'
@@ -53,17 +53,17 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '../components/dropdown-menu'
-import { Radio, RadioGroup } from '../components/radio'
+import { RadioGroupItem, RadioGroup } from '../components/radio'
 import { PageTitle, PageTitleBack } from '../components/page-title'
 import { Progress } from '../components/progress'
 import { SearchField } from '../components/search-field'
 import { SegmentedControl } from '../components/segmented-control'
-import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from '../components/select'
+import { Select, SelectItem, SelectContent, SelectTrigger, SelectValue } from '../components/select'
 import { Skeleton } from '../components/skeleton'
 import { Slider } from '../components/slider'
 import { Switch } from '../components/switch'
 import { TabBar } from '../components/tab-bar'
-import { Tabs, TabsList, TabsPanel, TabsTab } from '../components/tabs'
+import { Tabs, TabsList, TabsContent, TabsTrigger } from '../components/tabs'
 import { Textarea } from '../components/textarea'
 import { Toaster } from '../components/toaster'
 import { Toggle } from '../components/toggle'
@@ -836,11 +836,11 @@ describe('React renderer conformance', () => {
     render(
       <Dialog>
         <DialogTrigger>Open project settings</DialogTrigger>
-        <DialogPopup>
+        <DialogContent>
           <DialogTitle>Project settings</DialogTitle>
           <DialogDescription>Update project defaults.</DialogDescription>
           <DialogClose>Done</DialogClose>
-        </DialogPopup>
+        </DialogContent>
       </Dialog>
     )
 
@@ -864,14 +864,14 @@ describe('React renderer conformance', () => {
     render(
       <AlertDialog>
         <AlertDialogTrigger>Delete project</AlertDialogTrigger>
-        <AlertDialogPopup>
+        <AlertDialogContent>
           <AlertDialogTitle>Delete project?</AlertDialogTitle>
           <AlertDialogDescription>This action cannot be undone.</AlertDialogDescription>
           <AlertDialogCancel>Cancel</AlertDialogCancel>
           <AlertDialogAction onClick={onConfirm} variant="destructive">
             Delete
           </AlertDialogAction>
-        </AlertDialogPopup>
+        </AlertDialogContent>
       </AlertDialog>
     )
 
@@ -993,13 +993,13 @@ describe('React renderer conformance', () => {
         <SelectTrigger aria-label="Project status">
           <SelectValue />
         </SelectTrigger>
-        <SelectPopup>
+        <SelectContent>
           <SelectItem value="all">All projects</SelectItem>
           <SelectItem value="active">Active projects</SelectItem>
           <SelectItem disabled value="archived">
             Archived projects
           </SelectItem>
-        </SelectPopup>
+        </SelectContent>
       </Select>
     )
 
@@ -1051,9 +1051,9 @@ describe('React renderer conformance', () => {
         defaultValue="private"
         onValueChange={onValueChange}
       >
-        <Radio aria-label="Private" value="private" />
-        <Radio aria-label="Shared" value="shared" />
-        <Radio aria-label="Public" disabled value="public" />
+        <RadioGroupItem aria-label="Private" value="private" />
+        <RadioGroupItem aria-label="Shared" value="shared" />
+        <RadioGroupItem aria-label="Public" disabled value="public" />
       </RadioGroup>
     )
 
@@ -1212,11 +1212,11 @@ describe('React renderer conformance', () => {
     render(
       <Tabs defaultValue="overview" onValueChange={onValueChange}>
         <TabsList>
-          <TabsTab value="overview">Overview</TabsTab>
-          <TabsTab value="activity">Activity</TabsTab>
+          <TabsTrigger value="overview">Overview</TabsTrigger>
+          <TabsTrigger value="activity">Activity</TabsTrigger>
         </TabsList>
-        <TabsPanel value="overview">Overview content</TabsPanel>
-        <TabsPanel value="activity">Activity content</TabsPanel>
+        <TabsContent value="overview">Overview content</TabsContent>
+        <TabsContent value="activity">Activity content</TabsContent>
       </Tabs>
     )
 

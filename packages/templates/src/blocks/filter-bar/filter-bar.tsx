@@ -5,7 +5,7 @@ import {
   Input,
   Select,
   SelectItem,
-  SelectPopup,
+  SelectContent,
   SelectTrigger,
   SelectValue,
 } from '@atom63/ui-react'
@@ -96,13 +96,13 @@ export function FilterBar({
           <SelectTrigger aria-labelledby={filterLabelId}>
             <SelectValue />
           </SelectTrigger>
-          <SelectPopup>
+          <SelectContent>
             {filterOptions.map(option => (
               <SelectItem key={option.value} value={option.value}>
                 {option.label}
               </SelectItem>
             ))}
-          </SelectPopup>
+          </SelectContent>
         </Select>
       </Field>
       {showClear ? (

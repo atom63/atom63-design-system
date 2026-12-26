@@ -3,7 +3,7 @@ import {
   SelectGroup,
   SelectGroupLabel,
   SelectItem,
-  SelectPopup,
+  SelectContent,
   SelectSeparator,
   SelectTrigger,
   type SelectTriggerProps,
@@ -48,7 +48,7 @@ function Open({
           <SelectTrigger aria-label="Currency">
             <SelectValue placeholder="Pick a currency" />
           </SelectTrigger>
-          <SelectPopup alignItemWithTrigger={false}>
+          <SelectContent alignItemWithTrigger={false}>
             {CURRENCIES.map(({ label, value }) => (
               <SelectItem
                 disabled={state === 'disabled' && value === 'eur'}
@@ -59,7 +59,7 @@ function Open({
                 {label}
               </SelectItem>
             ))}
-          </SelectPopup>
+          </SelectContent>
         </Select>
       </div>
     </OpenStage>
@@ -74,7 +74,7 @@ export const figures: ComponentFigures = {
           <SelectTrigger aria-label="Currency">
             <SelectValue />
           </SelectTrigger>
-          <SelectPopup alignItemWithTrigger={false}>
+          <SelectContent alignItemWithTrigger={false}>
             <SelectGroup>
               <SelectGroupLabel>Recent</SelectGroupLabel>
               <SelectItem value="usd">US dollar</SelectItem>
@@ -85,7 +85,7 @@ export const figures: ComponentFigures = {
               <SelectGroupLabel>Asia</SelectGroupLabel>
               <SelectItem value="jpy">Japanese yen</SelectItem>
             </SelectGroup>
-          </SelectPopup>
+          </SelectContent>
         </Select>
       </div>
     </OpenStage>

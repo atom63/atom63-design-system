@@ -4,7 +4,6 @@ export {
   SelectGroup,
   SelectGroupLabel,
   SelectItem,
-  SelectPopup,
   SelectSeparator,
   SelectTrigger,
   SelectValue,

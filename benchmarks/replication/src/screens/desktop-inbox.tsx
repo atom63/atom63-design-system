@@ -16,7 +16,7 @@ import {
   Separator,
   Tabs,
   TabsList,
-  TabsTab,
+  TabsTrigger,
   Textarea,
   UIProvider,
 } from '@atom63/ui-react'
@@ -127,9 +127,9 @@ function ListPane() {
         <SearchField aria-label="Search conversations" placeholder="Search" variant="filled" />
         <Tabs defaultValue="all">
           <TabsList size="sm" variant="underline">
-            <TabsTab value="all">All</TabsTab>
-            <TabsTab value="unread">Unread</TabsTab>
-            <TabsTab value="assigned">Assigned to me</TabsTab>
+            <TabsTrigger value="all">All</TabsTrigger>
+            <TabsTrigger value="unread">Unread</TabsTrigger>
+            <TabsTrigger value="assigned">Assigned to me</TabsTrigger>
           </TabsList>
         </Tabs>
       </div>

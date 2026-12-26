@@ -172,7 +172,7 @@
         "requiredParts": [
           {
             "part": "AlertDialogTitle",
-            "within": "AlertDialogPopup",
+            "within": "AlertDialogContent",
             "reason": "AlertDialogTitle names the alert dialog: without it a screen reader announces an alert with no name."
           }
         ]
@@ -1770,7 +1770,7 @@
         "requiredParts": [
           {
             "part": "DialogTitle",
-            "within": "DialogPopup",
+            "within": "DialogContent",
             "reason": "DialogTitle names the dialog: without it a screen reader announces a dialog with no name."
           }
         ]
@@ -3547,7 +3547,7 @@
       },
       "crossRenderer": {
         "foundationAxis": "states",
-        "reactRenderer": "RadioGroup / Radio",
+        "reactRenderer": "RadioGroup / RadioGroupItem",
         "intent": "Choose exactly one value from a visible set of mutually exclusive options.",
         "requiredStates": ["unchecked", "checked", "disabled"],
         "sharedOutcomes": [
@@ -3851,9 +3851,9 @@
             "reason": "SelectTrigger is the control that shows the value and opens the list; a Select without one cannot be used."
           },
           {
-            "part": "SelectPopup",
+            "part": "SelectContent",
             "within": "Select",
-            "reason": "SelectPopup holds the options; a Select without one opens nothing."
+            "reason": "SelectContent holds the options; a Select without one opens nothing."
           }
         ]
       },
@@ -3963,7 +3963,7 @@
         "requiredParts": [
           {
             "part": "SheetTitle",
-            "within": "SheetPopup",
+            "within": "SheetContent",
             "reason": "SheetTitle names the sheet: without it a screen reader announces a dialog with no name."
           }
         ]
@@ -4406,7 +4406,7 @@
       "source": "packages/design/components/tabs/component.json",
       "exportName": "tabsContract",
       "maturity": "stable",
-      "description": "Faithful to prod @atom63/ui tabs.tsx: the TabsList carries a `variant` (default = a filled pill track, underline = an underline indicator, attached = borderless folder tabs) and a `size` ramp. TabsTab also takes the size so items scale with the list.",
+      "description": "Faithful to prod @atom63/ui tabs.tsx: the TabsList carries a `variant` (default = a filled pill track, underline = an underline indicator, attached = borderless folder tabs) and a `size` ramp. TabsTrigger also takes the size so items scale with the list.",
       "axes": [
         {
           "name": "variants",
@@ -4429,9 +4429,9 @@
             "reason": "TabsList is the tablist the tabs live in; without it there is nothing to switch panels with."
           },
           {
-            "part": "TabsTab",
+            "part": "TabsTrigger",
             "within": "TabsList",
-            "reason": "A TabsList with no TabsTab is an empty tablist."
+            "reason": "A TabsList with no TabsTrigger is an empty tablist."
           }
         ]
       },

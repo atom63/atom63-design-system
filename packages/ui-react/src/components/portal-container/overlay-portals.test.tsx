@@ -2,7 +2,7 @@ import { render, waitFor } from '@testing-library/react'
 import type * as React from 'react'
 import { afterEach, describe, expect, it } from 'vitest'
 
-import { AlertDialog, AlertDialogPopup, AlertDialogTitle } from '../alert-dialog/alert-dialog'
+import { AlertDialog, AlertDialogContent, AlertDialogTitle } from '../alert-dialog/alert-dialog'
 import { Autocomplete, AutocompleteInput, AutocompletePopup } from '../autocomplete/autocomplete'
 import { CommandDialog, CommandDialogPopup } from '../command/command'
 import {
@@ -11,7 +11,7 @@ import {
   ContextMenuItem,
   ContextMenuTrigger,
 } from '../context-menu/context-menu'
-import { Dialog, DialogPopup, DialogTitle } from '../dialog/dialog'
+import { Dialog, DialogContent, DialogTitle } from '../dialog/dialog'
 import { Drawer, DrawerContent, DrawerTitle } from '../drawer/drawer'
 import {
   NavigationMenu,
@@ -35,17 +35,17 @@ const overlays: [string, React.ReactElement][] = [
   [
     'Dialog',
     <Dialog key="dialog" open>
-      <DialogPopup>
+      <DialogContent>
         <DialogTitle>Portalled overlay</DialogTitle>
-      </DialogPopup>
+      </DialogContent>
     </Dialog>,
   ],
   [
     'AlertDialog',
     <AlertDialog key="alert-dialog" open>
-      <AlertDialogPopup>
+      <AlertDialogContent>
         <AlertDialogTitle>Portalled overlay</AlertDialogTitle>
-      </AlertDialogPopup>
+      </AlertDialogContent>
     </AlertDialog>,
   ],
   [

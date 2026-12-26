@@ -2,7 +2,6 @@ export {
   Tooltip,
   TooltipContent,
   TooltipCreateHandle,
-  TooltipPopup,
   TooltipPrimitive,
   TooltipProvider,
   TooltipTrigger,

@@ -21,7 +21,7 @@ import {
   Dialog,
   DialogHeader,
   DialogPanel,
-  DialogPopup,
+  DialogContent,
   DialogTitle,
   Input,
   Kbd,
@@ -227,7 +227,7 @@ function OverlayCard({ title = 'Full-bleed media card' }: { title?: string }) {
 export const InsideDialog: Story = {
   render: () => (
     <Dialog defaultOpen>
-      <DialogPopup size="sm">
+      <DialogContent size="sm">
         <DialogHeader>
           <DialogTitle>Choose a plan</DialogTitle>
         </DialogHeader>
@@ -241,7 +241,7 @@ export const InsideDialog: Story = {
             </Card>
           ))}
         </DialogPanel>
-      </DialogPopup>
+      </DialogContent>
     </Dialog>
   ),
 }

@@ -467,7 +467,7 @@ export const crossRendererContracts = [
     "id": "radio",
     "foundationContract": "radio",
     "foundationAxis": "states",
-    "reactRenderer": "RadioGroup / Radio",
+    "reactRenderer": "RadioGroup / RadioGroupItem",
     "intent": "Choose exactly one value from a visible set of mutually exclusive options.",
     "requiredStates": [
       "unchecked",

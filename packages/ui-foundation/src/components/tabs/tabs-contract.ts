@@ -7,7 +7,7 @@ import type { VisualArchetypeId } from '../../visual-archetypes'
 
 // Faithful to prod @atom63/ui tabs.tsx: the TabsList carries a `variant` (default = a filled pill
 // track, underline = an underline indicator, attached = borderless folder tabs) and a `size` ramp.
-// TabsTab also takes the size so items scale with the list.
+// TabsTrigger also takes the size so items scale with the list.
 
 export const tabsVariants = ['default', 'underline', 'attached'] as const
 export const tabsSizes = ['xs', 'sm', 'md', 'lg'] as const

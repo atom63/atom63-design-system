@@ -205,14 +205,16 @@ const componentDefinitions: Record<string, ComponentDefinition> = {
   'progressive-blur': { usageExports: ['ProgressiveBlur'] },
   'property-row': { usageExports: ['PropertyRow'] },
   prose: { usageExports: ['Prose'] },
-  radio: { usageExports: ['Radio', 'RadioGroup', 'RadioGroupItem'] },
+  radio: { usageExports: ['RadioGroup', 'RadioGroupItem'] },
   rating: { usageExports: ['Rating'] },
   resizable: { usageExports: ['ResizablePanelGroup', 'ResizablePanel', 'ResizableHandle'] },
   'scroll-area': { usageExports: ['ScrollArea', 'ScrollBar'] },
   'scrollable-list': { usageExports: ['ScrollableList'] },
   'search-field': { usageExports: ['SearchField'] },
   'segmented-control': { usageExports: ['SegmentedControl'] },
-  select: { usageExports: ['Select', 'SelectTrigger', 'SelectValue', 'SelectPopup', 'SelectItem'] },
+  select: {
+    usageExports: ['Select', 'SelectTrigger', 'SelectValue', 'SelectContent', 'SelectItem'],
+  },
   separator: { usageExports: ['Separator'] },
   sheet: { usageExports: ['Sheet', 'SheetTrigger', 'SheetContent'] },
   sidebar: {
@@ -238,7 +240,7 @@ const componentDefinitions: Record<string, ComponentDefinition> = {
   table: {
     usageExports: ['Table', 'TableHeader', 'TableBody', 'TableRow', 'TableHead', 'TableCell'],
   },
-  tabs: { usageExports: ['Tabs', 'TabsList', 'TabsTab', 'TabsPanel'] },
+  tabs: { usageExports: ['Tabs', 'TabsList', 'TabsTrigger', 'TabsContent'] },
   'text-ticker': { usageExports: ['TextTicker'] },
   textarea: { usageExports: ['Textarea'] },
   toaster: { additionalValueExports: ['toast'], usageExports: ['Toaster', 'toast'] },

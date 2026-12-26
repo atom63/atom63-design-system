@@ -5,7 +5,7 @@ import {
   PropertyRow,
   Select,
   SelectItem,
-  SelectPopup,
+  SelectContent,
   SelectTrigger,
   SelectValue,
   Slider,
@@ -70,10 +70,10 @@ export const Inspector: Story = {
           <SelectTrigger id="property-row-mode" size="sm">
             <SelectValue />
           </SelectTrigger>
-          <SelectPopup>
+          <SelectContent>
             <SelectItem value="coverage">Coverage</SelectItem>
             <SelectItem value="outline">Outline</SelectItem>
-          </SelectPopup>
+          </SelectContent>
         </Select>
       </PropertyRow>
       <PropertyRow label="Seed" labelFor="property-row-seed" orientation="horizontal">

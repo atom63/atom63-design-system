@@ -12,7 +12,7 @@ const TabsSizeContext = React.createContext<TabsSize>(tabsContract.defaultSize)
  * Tabs — a single-select tab set with a sliding active indicator (Base UI Tabs).
  * Faithful to prod @atom63/ui: the TabsList carries `variant`
  * (default = a filled pill track, underline = an underline bar, attached =
- * borderless folder tabs) + a `size` ramp, and TabsTab takes the same `size`.
+ * borderless folder tabs) + a `size` ramp, and TabsTrigger takes the same `size`.
  * The default/attached indicator is a raised pill (--a63-surface-overlay +
  * --a63-control-shadow); the underline indicator is the brand accent bar. All
  * fills read theme-overridden semantics, so the 4 themes restyle it for free.
@@ -68,7 +68,7 @@ export interface TabsTabProps extends TabsPrimitive.Tab.Props {
   size?: TabsSize
 }
 
-export function TabsTab({ className, size, ...props }: TabsTabProps): React.ReactElement {
+export function TabsTrigger({ className, size, ...props }: TabsTabProps): React.ReactElement {
   const contextSize = React.useContext(TabsSizeContext)
   const resolvedSize = size ?? contextSize
   return (
@@ -85,7 +85,7 @@ export interface TabsPanelProps extends TabsPrimitive.Panel.Props {
   animated?: boolean
 }
 
-export function TabsPanel({
+export function TabsContent({
   animated = false,
   className,
   ...props
@@ -99,6 +99,3 @@ export function TabsPanel({
     />
   )
 }
-
-// Prod aliases: TabsContent === TabsPanel, TabsTrigger === TabsTab.
-export { TabsPanel as TabsContent, TabsTab as TabsTrigger }

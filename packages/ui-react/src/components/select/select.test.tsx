@@ -8,7 +8,7 @@ import {
   SelectGroup,
   SelectGroupLabel,
   SelectItem,
-  SelectPopup,
+  SelectContent,
   SelectSeparator,
   SelectTrigger,
   SelectValue,
@@ -94,13 +94,13 @@ describe('Select', () => {
         <SelectTrigger>
           <SelectValue />
         </SelectTrigger>
-        <SelectPopup>
+        <SelectContent>
           {ITEMS.map(i => (
             <SelectItem key={i.value} value={i.value}>
               {i.label}
             </SelectItem>
           ))}
-        </SelectPopup>
+        </SelectContent>
       </Select>
     )
     const video = await screen.findByRole('option', { name: 'Video' })
@@ -126,9 +126,9 @@ describe('Select', () => {
         <SelectTrigger>
           <SelectValue />
         </SelectTrigger>
-        <SelectPopup className="popup-class" listClassName="list-class">
+        <SelectContent className="popup-class" listClassName="list-class">
           <SelectItem value="all">All</SelectItem>
-        </SelectPopup>
+        </SelectContent>
       </Select>
     )
 
@@ -145,7 +145,7 @@ describe('Select', () => {
         <SelectTrigger aria-label="Type">
           <SelectValue />
         </SelectTrigger>
-        <SelectPopup>
+        <SelectContent>
           <SelectGroup>
             <SelectGroupLabel>First</SelectGroupLabel>
             <SelectItem value="all">All</SelectItem>
@@ -155,7 +155,7 @@ describe('Select', () => {
             <SelectGroupLabel>Second</SelectGroupLabel>
             <SelectItem value="video">Video</SelectItem>
           </SelectGroup>
-        </SelectPopup>
+        </SelectContent>
       </Select>
     )
     const listbox = await screen.findByRole('listbox')
@@ -176,13 +176,13 @@ describe('Select', () => {
         <SelectTrigger aria-label="Type">
           <SelectValue />
         </SelectTrigger>
-        <SelectPopup>
+        <SelectContent>
           {ITEMS.map(i => (
             <SelectItem key={i.value} value={i.value}>
               {i.label}
             </SelectItem>
           ))}
-        </SelectPopup>
+        </SelectContent>
       </Select>
     )
     const trigger = screen.getByRole('combobox', { name: 'Type' })

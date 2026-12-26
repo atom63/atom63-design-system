@@ -2,7 +2,7 @@ import {
   Button,
   Kbd,
   Tooltip,
-  TooltipPopup,
+  TooltipContent,
   TooltipProvider,
   TooltipTrigger,
 } from '@atom63/ui-react'
@@ -21,12 +21,12 @@ function Tool({ icon, keys, label, ...props }: ToolProps) {
           </Button>
         }
       />
-      <TooltipPopup>
+      <TooltipContent>
         <span className="flex items-center gap-item">
           {label}
           <Kbd>{keys}</Kbd>
         </span>
-      </TooltipPopup>
+      </TooltipContent>
     </Tooltip>
   )
 }

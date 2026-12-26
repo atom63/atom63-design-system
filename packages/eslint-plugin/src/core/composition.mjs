@@ -2,7 +2,7 @@ import ts from 'typescript'
 
 /**
  * Compositions that leave out a part their component's contract requires, in
- * one TSX file: a `<DialogPopup>` from `@atom63/*` with no `DialogTitle`
+ * one TSX file: a `<DialogContent>` from `@atom63/*` with no `DialogTitle`
  * inside it, a `<Tabs>` with no `TabsList`. The required parts come from each
  * contract's `composition.requiredParts`, with every name's aliases.
  *

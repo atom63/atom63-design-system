@@ -169,7 +169,7 @@
         {
           "renderer": "react",
           "file": "packages/ui-react/src/components/sheet/sheet.test.tsx",
-          "name": "reflects the given side (SheetContent alias === SheetPopup)"
+          "name": "reflects the given side"
         }
       ]
     },
@@ -260,7 +260,7 @@
       "requiredParts": [
         {
           "part": "SheetTitle",
-          "within": "SheetPopup",
+          "within": "SheetContent",
           "reason": "SheetTitle names the sheet: without it a screen reader announces a dialog with no name."
         }
       ]

@@ -6,7 +6,7 @@ import {
   DialogFooter,
   DialogHeader,
   DialogPanel,
-  DialogPopup,
+  DialogContent,
   DialogTitle,
   DialogTrigger,
   Field,
@@ -20,7 +20,7 @@ export default function DialogDemo(props: ComponentProps<typeof Dialog>) {
   return (
     <Dialog {...props}>
       <DialogTrigger render={<Button variant="outline">Rename project</Button>} />
-      <DialogPopup>
+      <DialogContent>
         <DialogHeader>
           <DialogTitle>Rename project</DialogTitle>
           <DialogDescription>Everyone in the workspace sees the new name.</DialogDescription>
@@ -35,7 +35,7 @@ export default function DialogDemo(props: ComponentProps<typeof Dialog>) {
           <DialogClose render={<Button variant="ghost">Cancel</Button>} />
           <DialogClose render={<Button variant="primary">Save</Button>} />
         </DialogFooter>
-      </DialogPopup>
+      </DialogContent>
     </Dialog>
   )
 }

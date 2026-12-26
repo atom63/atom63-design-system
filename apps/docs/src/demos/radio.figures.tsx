@@ -1,4 +1,4 @@
-import { Label, Radio, RadioGroup } from '@atom63/ui-react'
+import { Label, RadioGroupItem, RadioGroup } from '@atom63/ui-react'
 import type { ComponentFigures } from '../components/figures/figure-types'
 
 function Option({
@@ -13,7 +13,7 @@ function Option({
   return (
     <RadioGroup aria-label="Delivery" defaultValue={checked ? 'express' : undefined}>
       <Label>
-        <Radio aria-invalid={invalid} disabled={disabled} value="express" />
+        <RadioGroupItem aria-invalid={invalid} disabled={disabled} value="express" />
         Express
       </Label>
     </RadioGroup>
@@ -24,11 +24,11 @@ export const figures: ComponentFigures = {
   anatomy: (
     <RadioGroup aria-label="Delivery" defaultValue="standard">
       <Label>
-        <Radio value="standard" />
+        <RadioGroupItem value="standard" />
         Standard
       </Label>
       <Label>
-        <Radio value="express" />
+        <RadioGroupItem value="express" />
         Express
       </Label>
     </RadioGroup>

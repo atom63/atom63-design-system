@@ -115,7 +115,7 @@ export function SheetClose({
   return <SheetPrimitive.Close className={className} data-slot="sheet-close" {...props} />
 }
 
-export function SheetBackdrop({
+export function SheetOverlay({
   className,
   ...props
 }: SheetPrimitive.Backdrop.Props): React.ReactElement {
@@ -162,7 +162,7 @@ export type SheetPopupProps = SheetPrimitive.Popup.Props & {
   portalProps?: SheetPrimitive.Portal.Props
 }
 
-export function SheetPopup({
+export function SheetContent({
   className,
   children,
   showCloseButton = true,
@@ -176,7 +176,7 @@ export function SheetPopup({
   const modal = React.useContext(SheetModalContext)
   return (
     <SheetPortal {...portalProps}>
-      <SheetBackdrop />
+      <SheetOverlay />
       <SheetViewport side={side} variant={variant}>
         <SheetPrimitive.Popup
           aria-modal={modal === false ? undefined : true}
@@ -298,4 +298,4 @@ export function SheetPanel({
   )
 }
 
-export { SheetPopup as SheetContent, SheetBackdrop as SheetOverlay, SheetPrimitive }
+export { SheetPrimitive }

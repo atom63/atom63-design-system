@@ -1,4 +1,9 @@
-/* ImageCompare: what the recipe does not draw. The grip's plate eases between rest, hover and press. */
+/* ImageCompare: what the recipe does not draw. The grip's plate eases between rest, hover and press.
+   The stage keeps the order of its labels and handle to itself, so they pass under a page's sticky bar. */
+.mdx-image-compare-stage {
+  isolation: isolate;
+}
+
 .mdx-image-compare-handle-knob {
   transition: background-color var(--a63-motion-control-feedback-duration)
     var(--a63-control-feedback-ease);

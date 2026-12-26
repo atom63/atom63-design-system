@@ -13,8 +13,8 @@ import {
   SegmentedControl,
   Tabs,
   TabsList,
-  TabsPanel,
-  TabsTab,
+  TabsContent,
+  TabsTrigger,
 } from '@atom63/ui-react'
 import { THEME_OPTIONS } from '@atom63/ui-react/theme'
 import { ArrowUpRight, ChevronDown } from 'lucide-react'
@@ -170,8 +170,8 @@ function TemplateShowcase({ entry }: { entry: TemplateEntry }) {
       <Tabs onValueChange={value => setTab(String(value))} value={tab}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <TabsList aria-label={`${entry.title} view`}>
-            <TabsTab value="preview">Preview</TabsTab>
-            <TabsTab value="code">Code</TabsTab>
+            <TabsTrigger value="preview">Preview</TabsTrigger>
+            <TabsTrigger value="code">Code</TabsTrigger>
           </TabsList>
           <div className="flex flex-wrap items-center gap-2">
             {tab === 'preview' ? (
@@ -206,7 +206,7 @@ function TemplateShowcase({ entry }: { entry: TemplateEntry }) {
             </Button>
           </div>
         </div>
-        <TabsPanel value="preview">
+        <TabsContent value="preview">
           <div className="flex justify-center overflow-hidden rounded-xl bg-muted p-2">
             <iframe
               className={clsx(
@@ -223,8 +223,8 @@ function TemplateShowcase({ entry }: { entry: TemplateEntry }) {
               title={`${entry.title} preview`}
             />
           </div>
-        </TabsPanel>
-        <TabsPanel value="code">
+        </TabsContent>
+        <TabsContent value="code">
           {source === null ? (
             <p className="m-0 p-4 text-sm text-muted-foreground" role="status">
               Loading the source…
@@ -232,7 +232,7 @@ function TemplateShowcase({ entry }: { entry: TemplateEntry }) {
           ) : (
             <CodeBlock code={source} lang="tsx" maxHeight="max-h-[40rem]" />
           )}
-        </TabsPanel>
+        </TabsContent>
       </Tabs>
       <div className="flex max-w-full flex-wrap items-center gap-2">
         <div className="flex max-w-full items-center gap-2 rounded-lg bg-muted py-1 ps-3 pe-1 font-mono text-xs text-muted-foreground">

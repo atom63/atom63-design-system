@@ -1,7 +1,7 @@
 export {
   AlertDialog,
   AlertDialogAction,
-  AlertDialogBackdrop,
+  AlertDialogOverlay,
   AlertDialogCancel,
   AlertDialogClose,
   AlertDialogContent,
@@ -10,8 +10,6 @@ export {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogMedia,
-  AlertDialogOverlay,
-  AlertDialogPopup,
   AlertDialogPortal,
   AlertDialogPrimitive,
   AlertDialogTitle,

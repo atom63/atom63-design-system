@@ -30,7 +30,7 @@ import {
   Slider,
   Tabs,
   TabsList,
-  TabsTab,
+  TabsTrigger,
   Textarea,
 } from '@atom63/ui-react'
 import { AppView } from '@atom63/ui-react/layout'
@@ -65,7 +65,7 @@ const controls = h(
   }),
   h(Slider, { 'aria-label': 'Volume', defaultValue: 40 }),
   h(Progress, { 'aria-label': 'Upload', value: 60 }),
-  h(Tabs, { defaultValue: 'a' }, h(TabsList, null, h(TabsTab, { value: 'a' }, 'A'))),
+  h(Tabs, { defaultValue: 'a' }, h(TabsList, null, h(TabsTrigger, { value: 'a' }, 'A'))),
   h(Input, { 'aria-label': 'Name', variant: 'filled' }),
   h(Textarea, { 'aria-label': 'Note', variant: 'filled' }),
   h(Button, { variant: 'secondary' }, 'Reset'),

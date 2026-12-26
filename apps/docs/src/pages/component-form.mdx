@@ -18,7 +18,7 @@ import {
   Input,
   Select,
   SelectItem,
-  SelectPopup,
+  SelectContent,
   SelectTrigger,
   SelectValue,
 } from '@atom63/ui-react'
@@ -68,13 +68,13 @@ export function SignupForm() {
                     <SelectValue placeholder="Choose a plan" />
                   </SelectTrigger>
                 </FormControl>
-                <SelectPopup>
+                <SelectContent>
                   {plans.map(plan => (
                     <SelectItem key={plan.value} value={plan.value}>
                       {plan.label}
                     </SelectItem>
                   ))}
-                </SelectPopup>
+                </SelectContent>
               </Select>
               <FormMessage />
             </FormItem>

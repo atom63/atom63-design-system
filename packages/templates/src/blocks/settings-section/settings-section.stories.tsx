@@ -5,7 +5,7 @@ import {
   KbdGroup,
   Select,
   SelectItem,
-  SelectPopup,
+  SelectContent,
   SelectTrigger,
   SelectValue,
   UIProvider,
@@ -122,13 +122,13 @@ function AnyControlDemo() {
               <SelectTrigger aria-describedby={descriptionId} aria-labelledby={labelId}>
                 <SelectValue />
               </SelectTrigger>
-              <SelectPopup>
+              <SelectContent>
                 {currencies.map(item => (
                   <SelectItem key={item.value} value={item.value}>
                     {item.label}
                   </SelectItem>
                 ))}
-              </SelectPopup>
+              </SelectContent>
             </Select>
           )}
         </SettingsRow>
