@@ -96,7 +96,9 @@ evidence, repeat samples, and do not use one score as a release gate.
 gates, DS leverage, visual scores with the judge's evidence, and token use, time and turns. The briefs
 and the builder prompt are at the end. Raw results (every measure, the judge's full reply and Codex
 JSONL usage events) are in `docs/design-system/audits/vibe/vibe-<date>.json`, and JPEG thumbnails of
-the first screen of each page in `docs/design-system/audits/vibe/<date>/`.
+the first screen of each page in `docs/design-system/audits/vibe/<date>/`. Git ignores that folder: commit
+the report, and put any finding worth keeping in it. The raw results of the reports up to 2026-11-22 are
+in Git history, where those reports link to them.
 
 Build, typecheck, axe and screenshot completeness are qualification gates. Token use, craft findings,
 system-component share and literal values are reported separately as design-system leverage and do
