@@ -535,7 +535,9 @@ function drawBoard(sheet, board, packed, palette) {
   // The board shows its look through the variables' modes: switch them to see another look.
   vars.modes.clear()
   const [theme, brand, mode] = board.look.split('/')
-  const wanted = { theme, brand, semantics: mode === 'dark' ? 'Dark' : 'Light' }
+  // Corners follow the theme, as in the cells: Retro and Terminal are square by default.
+  const semantics = mode === 'dark' ? 'Dark' : 'Light'
+  const wanted = { theme, brand, semantics, radius: 'theme' }
   for (const c of vars.collections.values()) {
     const m = wanted[c.name] && c.modes.find(x => x.name === wanted[c.name])
     if (!m) continue
