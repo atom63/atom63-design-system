@@ -32,7 +32,7 @@ export const Variants: Story = {
           <AppLogo {...args} colored={colored} variant="wordmark" />
         </div>
       ))}
-      <div style={{ alignItems: 'center', display: 'flex', gap: '1.5rem' }}>
+      <div style={{ alignItems: 'center', display: 'flex', flexWrap: 'wrap', gap: '1.5rem' }}>
         {[16, 24, 31, 32, 48, 96].map(height => (
           <AppLogo height={height} key={height} variant="symbol" />
         ))}
