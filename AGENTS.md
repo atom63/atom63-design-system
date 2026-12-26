@@ -12,7 +12,7 @@ version for coding agents.
 | `packages/ui-foundation` | `@atom63/ui-foundation`: the component contracts generated from `packages/design` (`src/components/<name>/<name>-contract.ts`) and the cross-renderer contracts |
 | `packages/ui-react` | `@atom63/ui-react`: React components, recipes (`<name>.css`), stories and tests |
 | `packages/mdx` | `@atom63/mdx`: MDX prose components and blocks |
-| `packages/brand` | `@atom63/brand`: the ATOM63 logo components |
+| `packages/logo` | `@atom63/logo`: the ATOM63 logo components |
 | `packages/inform` | `@atom63/inform`: the inform pattern (message registry, arbiter, and the banner, dialog, corner flyout and spotlight surfaces) |
 | `packages/agent` | `@atom63/agent`: the headless agent (chat) runtime and its React hooks, with no UI |
 | `packages/widgets` | `@atom63/widgets`: the widget foundation (units and scale, the widget card and surface, the loading, empty and error states, and the hosted shell) |

@@ -35,7 +35,7 @@ const baselinePath = path.join(root, 'docs/design-system/audits/craft-baseline.j
 const sourceRoots = [
   'packages/ui-react/src',
   'packages/mdx/src',
-  'packages/brand/src',
+  'packages/logo/src',
   'packages/inform/src',
   'packages/agent/src',
   'packages/widgets/src',
