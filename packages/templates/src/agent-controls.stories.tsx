@@ -63,7 +63,7 @@ function scriptedTransport(controls: AgentControls): AgentTransport {
       yield { runId, type: 'response-start' }
 
       if (continuesMessageId) {
-        const call = last?.parts.findLast(part => part.type === 'tool')
+        const call = last?.parts.filter(part => part.type === 'tool').at(-1)
         if (call?.type !== 'tool' || !call.approval) return
         const { toolCallId } = call
         let reply = 'Okay, I left it unsaved.'
