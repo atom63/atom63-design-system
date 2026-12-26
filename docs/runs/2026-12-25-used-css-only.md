@@ -53,7 +53,26 @@ themes. The coordinator gave the go-ahead, in line with YZ's standing instructio
 
 ## Open
 
-- App adoption after the next beta: atom63-creative (modern only), then atom63.io, OS63 and tools with `themes` left out
-  wherever people can pick a theme.
 - About 150 KB more (6 KB gzipped) sits in `@supports (color: color-mix(…))` fallbacks in the built CSS. Left alone: it
   changes what an old browser gets, for little on the wire.
+- The plugin could leave the whole stylesheet out of a build with no server part, so an app with a service worker does
+  not have to filter its precache.
+
+## App adoption (2026-12-26)
+
+Main stylesheet, gzipped, before and after:
+
+| App | Themes kept | Before | After | Pull request |
+| --- | --- | --- | --- | --- |
+| Creative board | modern | 131 KB | 79 KB | atom63-creative #454 |
+| Tools | modern | 129 KB | 69 KB | atom63/tools #33 |
+| OS63 | all four | 166 KB | 128 KB | atom63-vite #699 |
+| atom63.io | all four | 168 KB | 143 KB | atom63-vite #699 |
+
+atom63-learn is paused and not done.
+
+- **A service worker precaches both stylesheets.** OS63's precache grew from 7,021 to 8,362 KiB until a Workbox
+  `manifestTransforms` step (`apps/os63/vite-plugins/precache-used-css.ts`) dropped the stylesheet no page or chunk names.
+- **To compare two stylesheets, freeze the page first.** Clocks, wallpapers and widgets change between two loads. Save the
+  rendered DOM without its scripts, load that, swap the stylesheet in place, wait for its fonts, then compare. No computed
+  value differed in Tools, OS63 or atom63.io; screenshots differed by at most 4 levels of 255 in a few pixels, which is raster noise.
