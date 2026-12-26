@@ -380,7 +380,7 @@ import {
   type CarouselApi,
   type DialogSize,
 } from '@atom63/ui-react'
-import { buttonContract, type ButtonContract } from '@atom63/ui-foundation'
+import { buttonContract, type ButtonVariant } from '@atom63/ui-foundation'
 import { Calendar } from '@atom63/ui-react/calendar'
 import { Chart } from '@atom63/ui-react/chart'
 import { Container, type ContainerProps } from '@atom63/ui-react/layout'
@@ -400,7 +400,7 @@ import { StrictMode } from 'react'
 
 import { createRoot } from 'react-dom/client'
 
-const foundationContract: ButtonContract = buttonContract
+const foundationVariant: ButtonVariant = buttonContract.defaultVariant
 const publicApiReferences = {
   Autocomplete,
   Calendar,
@@ -426,7 +426,7 @@ type PublicApiTypes = [CarouselApi, ContainerProps, DialogSize, ImageProps, Ligh
 type PreviewApiTypes = [ReactRendererConformanceEvidence, ReactVerifiedContractId]
 const publicApiTypes: PublicApiTypes | undefined = undefined
 const previewApiTypes: PreviewApiTypes | undefined = undefined
-void foundationContract
+void foundationVariant
 void publicApiReferences
 void publicApiTypes
 void previewApiTypes

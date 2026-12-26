@@ -1,9 +1,4 @@
-import {
-  copyButtonContract,
-  copyButtonSizePairs,
-  copyButtonSizes,
-  themes,
-} from '@atom63/ui-foundation'
+import { copyButtonContract, themes } from '@atom63/ui-foundation'
 import { CopyButton, UIProvider, Toaster } from '@atom63/ui-react'
 import '@atom63/ui-react/styles.css'
 import type { Meta, StoryObj } from '@storybook/react-vite'
@@ -13,7 +8,7 @@ const meta = {
   component: CopyButton,
   argTypes: {
     variant: { control: 'inline-radio', options: ['ghost', 'outline', 'secondary'] },
-    size: { control: 'select', options: copyButtonSizes },
+    size: { control: 'select', options: copyButtonContract.sizes },
   },
   args: { value: 'npm i @atom63/ui-react', label: 'Command' },
   // the system's Toaster so the success/error toast is visible in the canvas.
@@ -67,7 +62,7 @@ export const WithLabel: Story = {
 export const Sizes: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 8 }}>
-      {copyButtonSizePairs.map(pair => (
+      {copyButtonContract.sizePairs.map(pair => (
         <div
           key={pair.icon}
           style={{ alignItems: 'center', display: 'flex', gap: 12, minHeight: 48 }}

@@ -78,22 +78,31 @@
     "visualArchetypes": ["marker"]
   },
   "contract": {
-    "defaultVariant": "default",
     "defaultSize": "md",
-    "variants": {
-      "$ref": "#/lists/variants"
+    "defaultVariant": "default",
+    "dotColors": {
+      "$ref": "#/lists/dotColors"
+    },
+    "paletteVariants": {
+      "$ref": "#/lists/paletteVariants"
+    },
+    "semanticVariants": {
+      "$ref": "#/lists/semanticVariants"
     },
     "sizes": {
       "$ref": "#/lists/sizes"
     },
-    "dotColors": {
-      "$ref": "#/lists/dotColors"
-    },
     "slots": {
       "$ref": "#/lists/slots"
     },
+    "solidVariants": {
+      "$ref": "#/lists/solidVariants"
+    },
     "states": {
       "$ref": "#/lists/states"
+    },
+    "variants": {
+      "$ref": "#/lists/variants"
     },
     "visualArchetypes": {
       "$ref": "#/lists/visualArchetypes"

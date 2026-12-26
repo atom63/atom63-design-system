@@ -1,9 +1,4 @@
-import {
-  selectContract,
-  type SelectSize,
-  selectSizes,
-  type SelectVariant,
-} from '@atom63/ui-foundation'
+import { selectContract, type SelectSize, type SelectVariant } from '@atom63/ui-foundation'
 import {
   Select,
   SelectContent,
@@ -36,7 +31,7 @@ function Demo({
   portalContainer,
   variant,
 }: {
-  size?: (typeof selectSizes)[number]
+  size?: (typeof selectContract.sizes)[number]
   disabled?: boolean
   invalid?: boolean
   variant?: SelectVariant
@@ -83,7 +78,7 @@ export const Playground: StoryObj<Meta<{ size?: SelectSize; variant?: SelectVari
 export const Sizes: Story = {
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'start' }}>
-      {selectSizes.map(size => (
+      {selectContract.sizes.map(size => (
         <Demo key={size} size={size} />
       ))}
     </div>
@@ -95,7 +90,7 @@ export const Sizes: Story = {
 export const Ghost: Story = {
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'start' }}>
-      {selectSizes.map(size => (
+      {selectContract.sizes.map(size => (
         <Demo key={size} size={size} variant="ghost" />
       ))}
     </div>
@@ -111,7 +106,7 @@ export const Disabled: Story = {
 export const Invalid: Story = {
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'start' }}>
-      {selectSizes.map(size => (
+      {selectContract.sizes.map(size => (
         <Demo invalid key={size} size={size} />
       ))}
     </div>

@@ -242,22 +242,11 @@ export function specSource(
 `
 }
 
+/** The two names a component adds to the root: its contract, and the types its props use (foundation-root.test.mjs). */
 export function foundationExportBlock({ camel, pascal, slug }) {
   const path = `./components/${slug}/${slug}-contract`
-  return `export {
-  ${camel}Contract,
-  ${camel}Sizes,
-  ${camel}Slots,
-  ${camel}States,
-  ${camel}VisualArchetypes,
-} from '${path}'
-export type {
-  ${pascal}Contract,
-  ${pascal}Size,
-  ${pascal}Slot,
-  ${pascal}State,
-  ${pascal}VisualArchetype,
-} from '${path}'
+  return `export { ${camel}Contract } from '${path}'
+export type { ${pascal}Size } from '${path}'
 `
 }
 
@@ -421,7 +410,7 @@ export function addReactCells(source, { pascal, slug }) {
 }
 
 export function storyFile({ camel, pascal }) {
-  return `import { ${camel}Sizes, themes } from '@atom63/ui-foundation'
+  return `import { ${camel}Contract, themes } from '@atom63/ui-foundation'
 import { ${pascal}, UIProvider } from '@atom63/ui-react'
 import '@atom63/ui-react/styles.css'
 import type { Meta, StoryObj } from '@storybook/react-vite'
@@ -430,7 +419,7 @@ const meta = {
   title: 'UI React/${pascal}',
   component: ${pascal},
   argTypes: {
-    size: { control: 'inline-radio', options: ${camel}Sizes },
+    size: { control: 'inline-radio', options: ${camel}Contract.sizes },
   },
   args: { children: '${pascal}', size: 'md' },
 } satisfies Meta<typeof ${pascal}>
@@ -443,7 +432,7 @@ export const Playground: Story = {}
 export const Sizes: Story = {
   render: () => (
     <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-      {${camel}Sizes.map(size => (
+      {${camel}Contract.sizes.map(size => (
         <${pascal} key={size} size={size}>
           {size}
         </${pascal}>

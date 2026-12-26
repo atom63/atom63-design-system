@@ -1,4 +1,4 @@
-import { propertyRowOrientations, propertyRowSizes, themes } from '@atom63/ui-foundation'
+import { propertyRowContract, themes } from '@atom63/ui-foundation'
 import {
   Button,
   NumberField,
@@ -20,8 +20,8 @@ const meta = {
   title: 'UI React/PropertyRow',
   component: PropertyRow,
   argTypes: {
-    orientation: { control: 'inline-radio', options: propertyRowOrientations },
-    size: { control: 'inline-radio', options: propertyRowSizes },
+    orientation: { control: 'inline-radio', options: propertyRowContract.orientations },
+    size: { control: 'inline-radio', options: propertyRowContract.sizes },
   },
   args: { label: 'Detail', orientation: 'vertical', size: 'md' },
 } satisfies Meta<typeof PropertyRow>
@@ -101,7 +101,7 @@ export const Inspector: Story = {
 export const Sizes: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 16, inlineSize: '18rem' }}>
-      {propertyRowSizes.map(size => (
+      {propertyRowContract.sizes.map(size => (
         <PropertyRow key={size} label={`Density (${size})`} size={size} value="0.40">
           <Slider aria-label={`Density (${size})`} defaultValue={0.4} max={1} min={0} step={0.01} />
         </PropertyRow>

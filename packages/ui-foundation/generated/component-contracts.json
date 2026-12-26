@@ -541,6 +541,67 @@
       "description": "Solid/surface + semantic sets are faithful to prod @atom63/ui badge.tsx. Palette hues back category/tag colors via the `--a63-badge-*` contract in @atom63/styles (which references foundation --color-* primitives). `dot` adds a leading dot, in the text color or one of the palette hues (dotColors), so a label can carry a category color on any variant.",
       "axes": [
         {
+          "name": "dotColors",
+          "values": [
+            "red",
+            "orange",
+            "amber",
+            "yellow",
+            "lime",
+            "green",
+            "emerald",
+            "teal",
+            "cyan",
+            "sky",
+            "blue",
+            "indigo",
+            "violet",
+            "purple",
+            "fuchsia",
+            "pink",
+            "rose",
+            "neutral"
+          ]
+        },
+        {
+          "name": "paletteVariants",
+          "values": [
+            "red",
+            "orange",
+            "amber",
+            "yellow",
+            "lime",
+            "green",
+            "emerald",
+            "teal",
+            "cyan",
+            "sky",
+            "blue",
+            "indigo",
+            "violet",
+            "purple",
+            "fuchsia",
+            "pink",
+            "rose",
+            "neutral"
+          ]
+        },
+        { "name": "semanticVariants", "values": ["error", "info", "success", "warning"] },
+        { "name": "sizes", "values": ["sm", "md", "lg"], "default": "md" },
+        {
+          "name": "solidVariants",
+          "values": [
+            "default",
+            "primary",
+            "secondary",
+            "destructive",
+            "outline",
+            "glass",
+            "muted",
+            "accent"
+          ]
+        },
+        {
           "name": "variants",
           "values": [
             "default",
@@ -575,30 +636,6 @@
             "neutral"
           ],
           "default": "default"
-        },
-        { "name": "sizes", "values": ["sm", "md", "lg"], "default": "md" },
-        {
-          "name": "dotColors",
-          "values": [
-            "red",
-            "orange",
-            "amber",
-            "yellow",
-            "lime",
-            "green",
-            "emerald",
-            "teal",
-            "cyan",
-            "sky",
-            "blue",
-            "indigo",
-            "violet",
-            "purple",
-            "fuchsia",
-            "pink",
-            "rose",
-            "neutral"
-          ]
         }
       ],
       "slots": ["badge", "badge-dot"],
@@ -791,6 +828,23 @@
       "axes": [
         { "name": "edges", "values": ["start", "end", "both"] },
         { "name": "shapes", "values": ["default", "round"], "default": "default" },
+        {
+          "name": "sizes",
+          "values": [
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl",
+            "tile",
+            "icon-xs",
+            "icon-sm",
+            "icon",
+            "icon-lg",
+            "icon-xl"
+          ],
+          "default": "md"
+        },
         { "name": "tones", "values": ["neutral", "muted"], "default": "neutral" },
         {
           "name": "variants",
@@ -809,23 +863,6 @@
             "glass"
           ],
           "default": "default"
-        },
-        {
-          "name": "sizes",
-          "values": [
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl",
-            "tile",
-            "icon-xs",
-            "icon-sm",
-            "icon",
-            "icon-lg",
-            "icon-xl"
-          ],
-          "default": "md"
         }
       ],
       "slots": ["button", "button-label", "button-spinner", "button-indicator"],

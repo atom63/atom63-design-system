@@ -84,23 +84,29 @@ export const badgeStateAliases = { resting: 'rest' } as const satisfies Record<s
 export type BadgeStateAlias = keyof typeof badgeStateAliases
 
 export interface BadgeContract {
-  defaultVariant: BadgeVariant
   defaultSize: BadgeSize
-  variants: readonly BadgeVariant[]
-  sizes: readonly BadgeSize[]
+  defaultVariant: BadgeVariant
   dotColors: readonly BadgeDotColor[]
+  paletteVariants: typeof badgePaletteVariants
+  semanticVariants: typeof badgeSemanticVariants
+  sizes: readonly BadgeSize[]
   slots: readonly BadgeSlot[]
+  solidVariants: typeof badgeSolidVariants
   states: readonly BadgeState[]
+  variants: readonly BadgeVariant[]
   visualArchetypes: readonly BadgeVisualArchetype[]
 }
 
 export const badgeContract = {
-  defaultVariant: 'default',
   defaultSize: 'md',
-  variants: badgeVariants,
-  sizes: badgeSizes,
+  defaultVariant: 'default',
   dotColors: badgeDotColors,
+  paletteVariants: badgePaletteVariants,
+  semanticVariants: badgeSemanticVariants,
+  sizes: badgeSizes,
   slots: badgeSlots,
+  solidVariants: badgeSolidVariants,
   states: badgeStates,
+  variants: badgeVariants,
   visualArchetypes: badgeVisualArchetypes,
 } satisfies BadgeContract

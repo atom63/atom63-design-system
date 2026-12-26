@@ -68,6 +68,9 @@
     "shapes": {
       "$ref": "#/lists/shapes"
     },
+    "sizes": {
+      "$ref": "#/lists/sizes"
+    },
     "slots": {
       "$ref": "#/lists/slots"
     },

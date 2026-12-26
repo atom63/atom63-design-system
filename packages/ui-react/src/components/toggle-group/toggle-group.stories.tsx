@@ -1,9 +1,8 @@
 import {
   themes,
+  toggleContract,
   toggleGroupContract,
   type ToggleGroupVariant,
-  toggleSizes,
-  toggleTones,
 } from '@atom63/ui-foundation'
 import { ToggleGroup, ToggleGroupItem, ToggleGroupSeparator, UIProvider } from '@atom63/ui-react'
 import '@atom63/ui-react/styles.css'
@@ -20,8 +19,8 @@ function Demo({
 }: {
   multiple?: boolean
   orientation?: 'horizontal' | 'vertical'
-  size?: (typeof toggleSizes)[number]
-  tone?: (typeof toggleTones)[number]
+  size?: (typeof toggleContract.sizes)[number]
+  tone?: (typeof toggleContract.tones)[number]
   variant?: ToggleGroupVariant
 }) {
   const [value, setValue] = useState<string[]>(['left'])
@@ -46,8 +45,8 @@ const meta = {
   title: 'UI React/ToggleGroup',
   component: ToggleGroup,
   argTypes: {
-    size: { control: 'inline-radio', options: toggleSizes },
-    tone: { control: 'inline-radio', options: toggleTones },
+    size: { control: 'inline-radio', options: toggleContract.sizes },
+    tone: { control: 'inline-radio', options: toggleContract.tones },
     multiple: { control: 'boolean' },
   },
   args: { multiple: false, size: 'md', tone: 'neutral' },
@@ -154,7 +153,7 @@ export const WithSeparator: Story = {
 export const Sizes: Story = {
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'center' }}>
-      {toggleSizes.map(size => (
+      {toggleContract.sizes.map(size => (
         <Demo key={size} size={size} />
       ))}
     </div>
@@ -171,7 +170,7 @@ export const Tones: Story = {
 }
 
 /* Pills: separate capsules with a gap, for a filter row. */
-function PillsDemo({ tone }: { tone?: (typeof toggleTones)[number] }) {
+function PillsDemo({ tone }: { tone?: (typeof toggleContract.tones)[number] }) {
   const [value, setValue] = useState<string[]>(['playlists'])
   return (
     <ToggleGroup
@@ -210,7 +209,7 @@ export const Pills: Story = {
 
 /* Ghost: quiet toolbar filters. The items are plain text; only the selected one
    gets the soft selection fill (an inbox's All / Read / Unread). */
-function GhostDemo({ tone }: { tone?: (typeof toggleTones)[number] }) {
+function GhostDemo({ tone }: { tone?: (typeof toggleContract.tones)[number] }) {
   const [value, setValue] = useState<string[]>(['all'])
   return (
     <ToggleGroup

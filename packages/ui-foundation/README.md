@@ -1,82 +1,45 @@
 # @atom63/ui-foundation
 
-## What this package is
-
-Platform-neutral TypeScript contracts for renderer authors and Atom63 design-system
-maintainers. This package describes component variants, sizes, states, slots,
-token slots, and personalization axes. It is not a UI runtime and renders
-nothing by itself; React application authors should normally start with
-`@atom63/ui-react`.
-
-Built by You Zhang through Hermes Agent
+Platform-neutral TypeScript contracts for people who write a renderer of the Atom63 design system.
+It describes each component's variants, sizes, states, slots and token slots, the accessibility
+patterns they follow, and the personalization axes. It renders nothing: to build an app, start with
+[`@atom63/ui-react`](https://www.npmjs.com/package/@atom63/ui-react).
 
 ## Install
-
-The package name is `@atom63/ui-foundation`. Public npm availability is not
-promised yet: the currently verified paths are a workspace dependency or a
-locally packed tarball. Public publishing requires YZ approval and confirmation
-of the npm organization policy.
-
-After an approved public release, install by package name:
 
 ```sh
 pnpm add @atom63/ui-foundation
 ```
 
-Until then, use the workspace dependency:
+There is one entry point, with no provider, setup, DOM or CSS.
 
-```json
-{
-  "dependencies": {
-    "@atom63/ui-foundation": "workspace:*"
-  }
-}
-```
+## Read a contract
 
-For a non-workspace consumer, pack the package and install the generated
-`atom63-ui-foundation-*.tgz` file by path.
-
-## Minimum setup
-
-Import contracts from the package root. No provider, initialization, or DOM
-setup is required.
-
-## First contract usage
+Each component has one contract, and every list it declares is a field of that contract.
 
 ```ts
-import { buttonContract, type ButtonContract } from '@atom63/ui-foundation'
+import { buttonContract, type ButtonVariant } from '@atom63/ui-foundation'
 
-const contract: ButtonContract = buttonContract
+const variant: ButtonVariant = buttonContract.defaultVariant
 
-export const rendererDefaults = {
-  size: contract.defaultSize,
-  variant: contract.defaultVariant,
+for (const size of buttonContract.sizes) {
+  // Draw the button at every size the system promises.
 }
 ```
 
-Use the exported readonly contract data to keep another renderer or design tool
-aligned with Atom63. Do not mutate it or treat it as rendered component code.
+For a type the package does not name, index the contract: `(typeof buttonContract.states)[number]`.
 
-## CSS imports
+## What the root exports
 
-None. This package has no runtime side effects and ships TypeScript/JavaScript
-contract data only. Use `@atom63/styles` for executable CSS.
+- `<component>Contract` for every component.
+- The value types that the props of a published package use, such as `ButtonVariant`.
+- The environment: `themes`, `modes`, `brands` and the other axes, `personalizationAxes`,
+  `defaultUIEnvironment` and `UIEnvironment`.
+- `getA11yPattern` and the types of an accessibility pattern.
+- `crossRendererContracts` and `getCrossRendererContract`, the contracts every renderer is held to.
 
-## Theming
+`scripts/design-system/lib/foundation-root.test.mjs` keeps the list to these.
 
-Themes are implemented by `@atom63/styles`. This package defines the shared
-personalization-axis vocabulary, including theme and mode metadata, for code
-that builds or validates renderers.
-
-## Stable vs preview
-
-The production consumption path is verified by `pnpm check:ds-pack-smoke`
-against packed tarballs. Public publishing still requires YZ approval and npm
-organization policy. Some contracts may remain preview while cross-renderer API
-hardening continues; an exported contract is not automatically a stable public
-commitment.
-
-## Docs
-
-- [Design system handbook](../../docs/design-system/README.md)
-- [Cross-renderer contracts](../../docs/design-system/cross-renderer-contracts.md)
+The contracts are generated from the component specs in
+[`packages/design`](https://github.com/atom63/atom63-design-system/tree/main/packages/design); each
+one's `maturity` says whether it is stable or a preview.

@@ -1,10 +1,4 @@
-import {
-  artPlateSafeAreas,
-  artPlateSizes,
-  artPlateTones,
-  artPlateVeils,
-  themes,
-} from '@atom63/ui-foundation'
+import { artPlateContract, themes } from '@atom63/ui-foundation'
 import { ArtPlate, Button, UIProvider } from '@atom63/ui-react'
 import '@atom63/ui-react/styles.css'
 import type { Meta, StoryObj } from '@storybook/react-vite'
@@ -17,10 +11,10 @@ const meta = {
   component: ArtPlate,
   parameters: { layout: 'fullscreen' },
   argTypes: {
-    safeArea: { control: 'inline-radio', options: artPlateSafeAreas },
-    size: { control: 'inline-radio', options: artPlateSizes },
-    tone: { control: 'inline-radio', options: artPlateTones },
-    veil: { control: 'inline-radio', options: artPlateVeils },
+    safeArea: { control: 'inline-radio', options: artPlateContract.safeAreas },
+    size: { control: 'inline-radio', options: artPlateContract.sizes },
+    tone: { control: 'inline-radio', options: artPlateContract.tones },
+    veil: { control: 'inline-radio', options: artPlateContract.veils },
   },
   args: {
     alt: '',
@@ -77,7 +71,7 @@ export const Viewport: Story = {
 export const SafeAreas: Story = {
   render: args => (
     <div style={{ display: 'grid', gap: 'var(--a63-space-4)' }}>
-      {artPlateSafeAreas.map(safeArea => (
+      {artPlateContract.safeAreas.map(safeArea => (
         <ArtPlate key={safeArea} {...args} safeArea={safeArea}>
           <p style={{ margin: 0 }}>safeArea=&quot;{safeArea}&quot;</p>
         </ArtPlate>

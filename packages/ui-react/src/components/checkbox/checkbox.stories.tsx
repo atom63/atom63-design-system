@@ -1,4 +1,4 @@
-import { checkboxContract, checkboxSizes, themes } from '@atom63/ui-foundation'
+import { checkboxContract, themes } from '@atom63/ui-foundation'
 import {
   Checkbox,
   CheckboxGroup,
@@ -17,7 +17,7 @@ const meta = {
   title: 'UI React/Checkbox',
   component: Checkbox,
   argTypes: {
-    size: { control: 'inline-radio', options: checkboxSizes },
+    size: { control: 'inline-radio', options: checkboxContract.sizes },
   },
   args: { size: 'md', 'aria-label': 'Example checkbox' },
 } satisfies Meta<typeof Checkbox>
@@ -44,7 +44,7 @@ export const States: Story = {
 export const Sizes: Story = {
   render: () => (
     <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
-      {checkboxSizes.map(size => (
+      {checkboxContract.sizes.map(size => (
         <Checkbox aria-label="Example checkbox, checked" defaultChecked key={size} size={size} />
       ))}
     </div>

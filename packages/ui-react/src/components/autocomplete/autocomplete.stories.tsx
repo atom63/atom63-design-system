@@ -1,8 +1,8 @@
 import {
   autocompleteContract,
   type AutocompleteSize,
+  inputContract,
   type InputVariant,
-  inputVariants,
   themes,
 } from '@atom63/ui-foundation'
 import {
@@ -126,7 +126,7 @@ export const Playground: StoryObj<Meta<{ size?: AutocompleteSize; variant?: Inpu
 export const Variants: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--a63-spacing-group)' }}>
-      {inputVariants.map(variant => (
+      {inputContract.variants.map(variant => (
         <Demo key={variant} variant={variant} />
       ))}
     </div>

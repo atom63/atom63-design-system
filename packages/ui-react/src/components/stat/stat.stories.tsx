@@ -1,4 +1,4 @@
-import { statTones, themes } from '@atom63/ui-foundation'
+import { statContract, themes } from '@atom63/ui-foundation'
 import { Card, Stat, UIProvider } from '@atom63/ui-react'
 import '@atom63/ui-react/styles.css'
 import type { Meta, StoryObj } from '@storybook/react-vite'
@@ -22,7 +22,7 @@ export const Playground: Story = {}
 export const Tones: Story = {
   render: args => (
     <div style={{ display: 'grid', gap: 16, gridTemplateColumns: 'repeat(3, minmax(0, 1fr))' }}>
-      {statTones.map(tone => (
+      {statContract.tones.map(tone => (
         <Card key={tone} padding="md">
           <Stat
             {...args}

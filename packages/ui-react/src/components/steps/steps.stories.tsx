@@ -1,4 +1,4 @@
-import { stepsTones, stepsVariants, themes } from '@atom63/ui-foundation'
+import { stepsContract, themes } from '@atom63/ui-foundation'
 import { Steps, type StepsItem, UIProvider } from '@atom63/ui-react'
 import '@atom63/ui-react/styles.css'
 import type { Meta, StoryObj } from '@storybook/react-vite'
@@ -15,8 +15,8 @@ const meta = {
   title: 'UI React/Steps',
   component: Steps,
   argTypes: {
-    tone: { control: 'inline-radio', options: stepsTones },
-    variant: { control: 'inline-radio', options: stepsVariants },
+    tone: { control: 'inline-radio', options: stepsContract.tones },
+    variant: { control: 'inline-radio', options: stepsContract.variants },
   },
   args: { steps: phases, tone: 'neutral', variant: 'segments' },
   parameters: { layout: 'padded' },

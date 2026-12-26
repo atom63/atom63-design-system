@@ -1,9 +1,4 @@
-import {
-  feedbackStateContract,
-  feedbackStateKinds,
-  feedbackStateSizes,
-  themes,
-} from '@atom63/ui-foundation'
+import { feedbackStateContract, themes } from '@atom63/ui-foundation'
 import { FeedbackState, UIProvider } from '@atom63/ui-react'
 import '@atom63/ui-react/styles.css'
 import type { Meta, StoryObj } from '@storybook/react-vite'
@@ -12,8 +7,8 @@ const meta = {
   title: 'UI React/FeedbackState',
   component: FeedbackState,
   argTypes: {
-    state: { control: 'inline-radio', options: feedbackStateKinds },
-    size: { control: 'inline-radio', options: feedbackStateSizes },
+    state: { control: 'inline-radio', options: feedbackStateContract.kinds },
+    size: { control: 'inline-radio', options: feedbackStateContract.sizes },
     showIcon: { control: 'boolean' },
   },
   args: { size: 'panel', state: 'empty', showIcon: true },
@@ -28,7 +23,7 @@ export const Playground: Story = {}
 export const States: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 16, gridTemplateColumns: 'repeat(2, 1fr)' }}>
-      {feedbackStateKinds.map(state => (
+      {feedbackStateContract.kinds.map(state => (
         <div
           key={state}
           style={{ background: 'var(--a63-surface-panel)', borderRadius: 12, padding: 8 }}

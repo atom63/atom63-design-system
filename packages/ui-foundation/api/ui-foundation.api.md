@@ -121,21 +121,6 @@ export interface A11yTreeNode {
 export type A11yTreeState = 'checked' | 'disabled' | 'expanded' | 'pressed' | 'selected';
 
 // @public (undocumented)
-export interface AccordionContract {
-    accessibility: A11yPatternBinding;
-    // (undocumented)
-    defaultIconVariant: AccordionIconVariant;
-    // (undocumented)
-    iconVariants: readonly AccordionIconVariant[];
-    // (undocumented)
-    slots: readonly AccordionSlot[];
-    // (undocumented)
-    states: readonly AccordionState[];
-    // (undocumented)
-    visualArchetypes: readonly AccordionVisualArchetype[];
-}
-
-// @public (undocumented)
 export const accordionContract: {
     accessibility: {
         pattern: "accordion";
@@ -152,82 +137,12 @@ export const accordionContract: {
 };
 
 // @public (undocumented)
-export type AccordionIconVariant = (typeof accordionIconVariants)[number];
-
-// @public (undocumented)
-export const accordionIconVariants: readonly ["chevron", "plus-minus"];
-
-// @public
-export const accordionPattern: A11yPatternContract;
-
-// @public (undocumented)
-export type AccordionSlot = (typeof accordionSlots)[number];
-
-// @public (undocumented)
-export const accordionSlots: readonly ["accordion", "accordion-item", "accordion-trigger", "accordion-indicator", "accordion-content", "accordion-content-inner"];
-
-// @public (undocumented)
-export type AccordionState = (typeof accordionStates)[number];
-
-// @public @deprecated (undocumented)
-export type AccordionStateAlias = keyof typeof accordionStateAliases;
-
-// @public
-export const accordionStateAliases: {
-    readonly focusVisible: "focus-visible";
-};
-
-// @public (undocumented)
-export const accordionStates: readonly ["closed", "hover", "open", "focus-visible", "disabled"];
-
-// @public (undocumented)
-export type AccordionVisualArchetype = (typeof accordionVisualArchetypes)[number];
-
-// @public (undocumented)
-export const accordionVisualArchetypes: readonly ["surface", "trigger"];
-
-// @public (undocumented)
-export interface AlertContract {
-    // (undocumented)
-    defaultVariant: AlertVariant;
-    // (undocumented)
-    slots: readonly AlertSlot[];
-    // (undocumented)
-    variants: readonly AlertVariant[];
-    // (undocumented)
-    visualArchetypes: readonly AlertVisualArchetype[];
-}
-
-// @public (undocumented)
 export const alertContract: {
     defaultVariant: "default";
     variants: readonly ["default", "error", "info", "success", "warning"];
     slots: readonly ["alert", "alert-icon", "alert-title", "alert-description", "alert-action"];
     visualArchetypes: readonly ["surface"];
 };
-
-// @public (undocumented)
-export interface AlertDialogContract {
-    accessibility: A11yPatternBinding;
-    // (undocumented)
-    defaultFooterVariant: AlertDialogFooterVariant;
-    // (undocumented)
-    defaultSize: AlertDialogSize;
-    // (undocumented)
-    defaultVariant: AlertDialogVariant;
-    // (undocumented)
-    footerVariants: readonly AlertDialogFooterVariant[];
-    // (undocumented)
-    sizes: readonly AlertDialogSize[];
-    // (undocumented)
-    slots: readonly AlertDialogSlot[];
-    // (undocumented)
-    states: readonly AlertDialogState[];
-    // (undocumented)
-    variants: readonly AlertDialogVariant[];
-    // (undocumented)
-    visualArchetypes: readonly AlertDialogVisualArchetype[];
-}
 
 // @public (undocumented)
 export const alertDialogContract: {
@@ -245,96 +160,30 @@ export const alertDialogContract: {
     visualArchetypes: readonly ["overlay", "surface", "trigger", "action"];
 };
 
-// @public (undocumented)
-export type AlertDialogFooterVariant = (typeof alertDialogFooterVariants)[number];
-
-// @public (undocumented)
-export const alertDialogFooterVariants: readonly ["default", "bare"];
-
-// @public
-export const alertDialogPattern: A11yPatternContract;
-
+// Warning: (ae-forgotten-export) The symbol "alertDialogSizes" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type AlertDialogSize = (typeof alertDialogSizes)[number];
 
+// Warning: (ae-forgotten-export) The symbol "alertDialogSizeAliases" needs to be exported by the entry point index.d.ts
+//
 // @public @deprecated (undocumented)
 export type AlertDialogSizeAlias = keyof typeof alertDialogSizeAliases;
 
-// @public
-export const alertDialogSizeAliases: {
-    readonly default: "md";
-};
-
-// @public (undocumented)
-export const alertDialogSizes: readonly ["md", "sm"];
-
-// @public (undocumented)
-export type AlertDialogSlot = (typeof alertDialogSlots)[number];
-
-// @public (undocumented)
-export const alertDialogSlots: readonly ["alert-dialog-portal", "alert-dialog-trigger", "alert-dialog-backdrop", "alert-dialog-viewport", "alert-dialog-popup", "alert-dialog-header", "alert-dialog-footer", "alert-dialog-media", "alert-dialog-title", "alert-dialog-description", "alert-dialog-close", "alert-dialog-action", "alert-dialog-cancel"];
-
-// @public (undocumented)
-export type AlertDialogState = (typeof alertDialogStates)[number];
-
-// @public (undocumented)
-export const alertDialogStates: readonly ["closed", "open", "starting", "ending"];
-
+// Warning: (ae-forgotten-export) The symbol "alertDialogVariants" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type AlertDialogVariant = (typeof alertDialogVariants)[number];
 
+// Warning: (ae-forgotten-export) The symbol "alertDialogVariantAliases" needs to be exported by the entry point index.d.ts
+//
 // @public @deprecated (undocumented)
 export type AlertDialogVariantAlias = keyof typeof alertDialogVariantAliases;
 
-// @public
-export const alertDialogVariantAliases: {
-    readonly destructive: "error";
-};
-
-// @public (undocumented)
-export const alertDialogVariants: readonly ["default", "error", "info", "success", "warning"];
-
-// @public (undocumented)
-export type AlertDialogVisualArchetype = (typeof alertDialogVisualArchetypes)[number];
-
-// @public (undocumented)
-export const alertDialogVisualArchetypes: readonly ["overlay", "surface", "trigger", "action"];
-
-// @public (undocumented)
-export type AlertSlot = (typeof alertSlots)[number];
-
-// @public (undocumented)
-export const alertSlots: readonly ["alert", "alert-icon", "alert-title", "alert-description", "alert-action"];
-
+// Warning: (ae-forgotten-export) The symbol "alertVariants" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type AlertVariant = (typeof alertVariants)[number];
-
-// @public (undocumented)
-export const alertVariants: readonly ["default", "error", "info", "success", "warning"];
-
-// @public (undocumented)
-export type AlertVisualArchetype = (typeof alertVisualArchetypes)[number];
-
-// @public (undocumented)
-export const alertVisualArchetypes: readonly ["surface"];
-
-// @public (undocumented)
-export interface AmountContract {
-    // (undocumented)
-    defaultFraction: AmountFraction;
-    // (undocumented)
-    defaultSize: AmountSize;
-    // (undocumented)
-    fractions: readonly AmountFraction[];
-    // (undocumented)
-    sizes: readonly AmountSize[];
-    // (undocumented)
-    slots: readonly AmountSlot[];
-    // (undocumented)
-    states: readonly AmountState[];
-    // (undocumented)
-    visualArchetypes: readonly AmountVisualArchetype[];
-}
 
 // @public (undocumented)
 export const amountContract: {
@@ -347,49 +196,15 @@ export const amountContract: {
     visualArchetypes: readonly ["surface"];
 };
 
+// Warning: (ae-forgotten-export) The symbol "amountFractions" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type AmountFraction = (typeof amountFractions)[number];
 
-// @public (undocumented)
-export const amountFractions: readonly ["raised", "baseline"];
-
+// Warning: (ae-forgotten-export) The symbol "amountSizes" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type AmountSize = (typeof amountSizes)[number];
-
-// @public (undocumented)
-export const amountSizes: readonly ["md", "lg"];
-
-// @public (undocumented)
-export type AmountSlot = (typeof amountSlots)[number];
-
-// @public (undocumented)
-export const amountSlots: readonly ["amount", "amount-fraction"];
-
-// @public (undocumented)
-export type AmountState = (typeof amountStates)[number];
-
-// @public (undocumented)
-export const amountStates: readonly ["rest"];
-
-// @public (undocumented)
-export type AmountVisualArchetype = (typeof amountVisualArchetypes)[number];
-
-// @public (undocumented)
-export const amountVisualArchetypes: readonly ["surface"];
-
-// @public (undocumented)
-export interface AnimatedCheckContract {
-    // (undocumented)
-    defaultVariant: AnimatedCheckVariant;
-    // (undocumented)
-    slots: readonly AnimatedCheckSlot[];
-    // (undocumented)
-    states: readonly AnimatedCheckState[];
-    // (undocumented)
-    variants: readonly AnimatedCheckVariant[];
-    // (undocumented)
-    visualArchetypes: readonly AnimatedCheckVisualArchetype[];
-}
 
 // @public (undocumented)
 export const animatedCheckContract: {
@@ -400,75 +215,16 @@ export const animatedCheckContract: {
     visualArchetypes: readonly [];
 };
 
-// @public (undocumented)
-export type AnimatedCheckSlot = (typeof animatedCheckSlots)[number];
-
-// @public (undocumented)
-export const animatedCheckSlots: readonly ["animated-check", "animated-check-path"];
-
-// @public (undocumented)
-export type AnimatedCheckState = (typeof animatedCheckStates)[number];
-
-// @public (undocumented)
-export const animatedCheckStates: readonly ["mounting", "drawn", "reduced-motion"];
-
+// Warning: (ae-forgotten-export) The symbol "animatedCheckVariants" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type AnimatedCheckVariant = (typeof animatedCheckVariants)[number];
-
-// @public (undocumented)
-export const animatedCheckVariants: readonly ["animated", "static"];
-
-// @public (undocumented)
-export type AnimatedCheckVisualArchetype = (typeof animatedCheckVisualArchetypes)[number];
-
-// @public (undocumented)
-export const animatedCheckVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export interface AppearanceMenuContract {
-    // (undocumented)
-    slots: readonly AppearanceMenuSlot[];
-    // (undocumented)
-    visualArchetypes: readonly AppearanceMenuVisualArchetype[];
-}
 
 // @public (undocumented)
 export const appearanceMenuContract: {
     slots: readonly ["appearance-menu-popover", "appearance-menu-trigger"];
     visualArchetypes: readonly [];
 };
-
-// @public (undocumented)
-export type AppearanceMenuSlot = (typeof appearanceMenuSlots)[number];
-
-// @public (undocumented)
-export const appearanceMenuSlots: readonly ["appearance-menu-popover", "appearance-menu-trigger"];
-
-// @public (undocumented)
-export type AppearanceMenuVisualArchetype = (typeof appearanceMenuVisualArchetypes)[number];
-
-// @public (undocumented)
-export const appearanceMenuVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export interface AppearancePanelContract {
-    // (undocumented)
-    defaultFont: AppearancePanelFont;
-    // (undocumented)
-    defaultRadius: AppearancePanelRadii;
-    // (undocumented)
-    defaultTypeScale: AppearancePanelTypeScale;
-    // (undocumented)
-    fonts: readonly AppearancePanelFont[];
-    // (undocumented)
-    radii: readonly AppearancePanelRadii[];
-    // (undocumented)
-    slots: readonly AppearancePanelSlot[];
-    // (undocumented)
-    typeScales: readonly AppearancePanelTypeScale[];
-    // (undocumented)
-    visualArchetypes: readonly AppearancePanelVisualArchetype[];
-}
 
 // @public (undocumented)
 export const appearancePanelContract: {
@@ -482,75 +238,15 @@ export const appearancePanelContract: {
     visualArchetypes: readonly [];
 };
 
-// @public (undocumented)
-export type AppearancePanelFont = (typeof appearancePanelFonts)[number];
-
-// @public (undocumented)
-export const appearancePanelFonts: readonly ["theme", "sans", "serif", "mono", "pixel"];
-
-// @public (undocumented)
-export type AppearancePanelRadii = (typeof appearancePanelRadii)[number];
-
-// @public (undocumented)
-export const appearancePanelRadii: readonly ["theme", "none", "subtle", "default", "round"];
-
-// @public (undocumented)
-export type AppearancePanelSlot = (typeof appearancePanelSlots)[number];
-
-// @public (undocumented)
-export const appearancePanelSlots: readonly ["appearance-panel", "appearance-section", "appearance-section-value", "appearance-mode-preview", "appearance-font-preview", "appearance-type-scale-preview", "appearance-radius-preview", "appearance-theme-preview"];
-
-// @public (undocumented)
-export type AppearancePanelTypeScale = (typeof appearancePanelTypeScales)[number];
-
-// @public (undocumented)
-export const appearancePanelTypeScales: readonly ["compact", "normal", "comfortable", "large"];
-
-// @public (undocumented)
-export type AppearancePanelVisualArchetype = (typeof appearancePanelVisualArchetypes)[number];
-
-// @public (undocumented)
-export const appearancePanelVisualArchetypes: readonly [];
-
+// Warning: (ae-forgotten-export) The symbol "appViewBarDividers" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type AppViewBarDivider = (typeof appViewBarDividers)[number];
 
-// @public (undocumented)
-export const appViewBarDividers: readonly ["visible", "hidden"];
-
+// Warning: (ae-forgotten-export) The symbol "appViewChromes" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type AppViewChrome = (typeof appViewChromes)[number];
-
-// @public (undocumented)
-export const appViewChromes: readonly ["inset", "flush"];
-
-// @public (undocumented)
-export interface AppViewContract {
-    // (undocumented)
-    barDividers: readonly AppViewBarDivider[];
-    // (undocumented)
-    chromes: readonly AppViewChrome[];
-    // (undocumented)
-    defaultBarDividers: AppViewBarDivider;
-    // (undocumented)
-    defaultChrome: AppViewChrome;
-    // (undocumented)
-    defaultLayout: AppViewLayout;
-    // (undocumented)
-    defaultScroll: AppViewScroll;
-    // (undocumented)
-    defaultTopBarSpan: AppViewTopBarSpan;
-    // (undocumented)
-    layouts: readonly AppViewLayout[];
-    // (undocumented)
-    scrolls: readonly AppViewScroll[];
-    // (undocumented)
-    slots: readonly AppViewSlot[];
-    // (undocumented)
-    topBarSpans: readonly AppViewTopBarSpan[];
-    // (undocumented)
-    visualArchetypes: readonly AppViewVisualArchetype[];
-}
 
 // @public (undocumented)
 export const appViewContract: {
@@ -568,61 +264,20 @@ export const appViewContract: {
     visualArchetypes: readonly ["surface"];
 };
 
+// Warning: (ae-forgotten-export) The symbol "appViewLayouts" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type AppViewLayout = (typeof appViewLayouts)[number];
 
-// @public (undocumented)
-export const appViewLayouts: readonly ["window", "phone"];
-
+// Warning: (ae-forgotten-export) The symbol "appViewScrolls" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type AppViewScroll = (typeof appViewScrolls)[number];
 
-// @public (undocumented)
-export const appViewScrolls: readonly ["region", "document"];
-
-// @public (undocumented)
-export type AppViewSlot = (typeof appViewSlots)[number];
-
-// @public (undocumented)
-export const appViewSlots: readonly ["app-view", "app-view-top-bar", "app-view-body", "app-view-rail", "app-view-panel", "app-view-content", "app-view-main", "app-view-overlay", "app-view-aside", "app-view-resize-handle", "app-view-bottom-bar", "app-view-tab-bar"];
-
+// Warning: (ae-forgotten-export) The symbol "appViewTopBarSpans" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type AppViewTopBarSpan = (typeof appViewTopBarSpans)[number];
-
-// @public (undocumented)
-export const appViewTopBarSpans: readonly ["window", "main"];
-
-// @public (undocumented)
-export type AppViewVisualArchetype = (typeof appViewVisualArchetypes)[number];
-
-// @public (undocumented)
-export const appViewVisualArchetypes: readonly ["surface"];
-
-// @public (undocumented)
-export interface ArtPlateContract {
-    // (undocumented)
-    defaultSafeArea: ArtPlateSafeArea;
-    // (undocumented)
-    defaultSize: ArtPlateSize;
-    // (undocumented)
-    defaultTone: ArtPlateTone;
-    // (undocumented)
-    defaultVeil: ArtPlateVeil;
-    // (undocumented)
-    safeAreas: readonly ArtPlateSafeArea[];
-    // (undocumented)
-    sizes: readonly ArtPlateSize[];
-    // (undocumented)
-    slots: readonly ArtPlateSlot[];
-    // (undocumented)
-    states: readonly ArtPlateState[];
-    // (undocumented)
-    tones: readonly ArtPlateTone[];
-    // (undocumented)
-    veils: readonly ArtPlateVeil[];
-    // (undocumented)
-    visualArchetypes: readonly ArtPlateVisualArchetype[];
-}
 
 // @public (undocumented)
 export const artPlateContract: {
@@ -639,65 +294,25 @@ export const artPlateContract: {
     visualArchetypes: readonly ["surface"];
 };
 
+// Warning: (ae-forgotten-export) The symbol "artPlateSafeAreas" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type ArtPlateSafeArea = (typeof artPlateSafeAreas)[number];
 
-// @public (undocumented)
-export const artPlateSafeAreas: readonly ["top", "bottom", "center", "start", "end"];
-
+// Warning: (ae-forgotten-export) The symbol "artPlateSizes" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type ArtPlateSize = (typeof artPlateSizes)[number];
 
-// @public (undocumented)
-export const artPlateSizes: readonly ["viewport", "band", "card"];
-
-// @public (undocumented)
-export type ArtPlateSlot = (typeof artPlateSlots)[number];
-
-// @public (undocumented)
-export const artPlateSlots: readonly ["art-plate", "art-plate-image", "art-plate-content"];
-
-// @public (undocumented)
-export type ArtPlateState = (typeof artPlateStates)[number];
-
-// @public (undocumented)
-export const artPlateStates: readonly ["rest"];
-
+// Warning: (ae-forgotten-export) The symbol "artPlateTones" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type ArtPlateTone = (typeof artPlateTones)[number];
 
-// @public (undocumented)
-export const artPlateTones: readonly ["page", "media"];
-
+// Warning: (ae-forgotten-export) The symbol "artPlateVeils" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type ArtPlateVeil = (typeof artPlateVeils)[number];
-
-// @public (undocumented)
-export const artPlateVeils: readonly ["none", "soft", "strong"];
-
-// @public (undocumented)
-export type ArtPlateVisualArchetype = (typeof artPlateVisualArchetypes)[number];
-
-// @public (undocumented)
-export const artPlateVisualArchetypes: readonly ["surface"];
-
-// @public (undocumented)
-export interface AutocompleteContract {
-    // (undocumented)
-    defaultSize: AutocompleteSize;
-    // (undocumented)
-    defaultVariant: InputVariant;
-    // (undocumented)
-    sizes: readonly AutocompleteSize[];
-    // (undocumented)
-    slots: readonly AutocompleteSlot[];
-    // (undocumented)
-    states: readonly AutocompleteState[];
-    // (undocumented)
-    variants: readonly InputVariant[];
-    // (undocumented)
-    visualArchetypes: readonly AutocompleteVisualArchetype[];
-}
 
 // @public (undocumented)
 export const autocompleteContract: {
@@ -710,67 +325,15 @@ export const autocompleteContract: {
     visualArchetypes: readonly ["field", "trigger", "overlay", "menu"];
 };
 
+// Warning: (ae-forgotten-export) The symbol "autocompleteSizes" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type AutocompleteSize = (typeof autocompleteSizes)[number];
 
+// Warning: (ae-forgotten-export) The symbol "autocompleteSizeAliases" needs to be exported by the entry point index.d.ts
+//
 // @public @deprecated (undocumented)
 export type AutocompleteSizeAlias = keyof typeof autocompleteSizeAliases;
-
-// @public
-export const autocompleteSizeAliases: {
-    readonly default: "md";
-};
-
-// @public (undocumented)
-export const autocompleteSizes: readonly ["sm", "md", "lg"];
-
-// @public (undocumented)
-export type AutocompleteSlot = (typeof autocompleteSlots)[number];
-
-// @public (undocumented)
-export const autocompleteSlots: readonly ["autocomplete-input-group", "autocomplete-start-addon", "autocomplete-input", "autocomplete-trigger", "autocomplete-icon", "autocomplete-clear", "autocomplete-positioner", "autocomplete-surface", "autocomplete-popup", "autocomplete-list", "autocomplete-item", "autocomplete-separator", "autocomplete-group", "autocomplete-group-label", "autocomplete-empty", "autocomplete-row", "autocomplete-value", "autocomplete-status", "autocomplete-collection"];
-
-// @public (undocumented)
-export type AutocompleteState = (typeof autocompleteStates)[number];
-
-// @public (undocumented)
-export const autocompleteStates: readonly ["closed", "open", "highlighted", "hover", "focus-visible", "disabled", "empty", "loading", "invalid"];
-
-// @public (undocumented)
-export type AutocompleteVisualArchetype = (typeof autocompleteVisualArchetypes)[number];
-
-// @public (undocumented)
-export const autocompleteVisualArchetypes: readonly ["field", "trigger", "overlay", "menu"];
-
-// @public (undocumented)
-export type AvatarComposition = (typeof avatarCompositions)[number];
-
-// @public (undocumented)
-export const avatarCompositions: readonly ["standalone", "badge", "group"];
-
-// @public (undocumented)
-export interface AvatarContract {
-    // (undocumented)
-    compositions: readonly AvatarComposition[];
-    // (undocumented)
-    defaultShape: AvatarShape;
-    // (undocumented)
-    defaultSize: AvatarSize;
-    // (undocumented)
-    hues: readonly AvatarHue[];
-    // (undocumented)
-    rings: readonly AvatarRing[];
-    // (undocumented)
-    shapes: readonly AvatarShape[];
-    // (undocumented)
-    sizes: readonly AvatarSize[];
-    // (undocumented)
-    slots: readonly AvatarSlot[];
-    // (undocumented)
-    states: readonly AvatarState[];
-    // (undocumented)
-    visualArchetypes: readonly AvatarVisualArchetype[];
-}
 
 // @public (undocumented)
 export const avatarContract: {
@@ -786,55 +349,30 @@ export const avatarContract: {
     visualArchetypes: readonly ["marker"];
 };
 
+// Warning: (ae-forgotten-export) The symbol "avatarHues" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type AvatarHue = (typeof avatarHues)[number];
 
-// @public (undocumented)
-export const avatarHues: readonly ["red", "orange", "amber", "yellow", "lime", "green", "emerald", "teal", "cyan", "sky", "blue", "indigo", "violet", "purple", "fuchsia", "pink", "rose", "neutral"];
-
+// Warning: (ae-forgotten-export) The symbol "avatarRings" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type AvatarRing = (typeof avatarRings)[number];
 
-// @public (undocumented)
-export const avatarRings: readonly ["unseen", "seen"];
-
+// Warning: (ae-forgotten-export) The symbol "avatarShapes" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type AvatarShape = (typeof avatarShapes)[number];
 
-// @public (undocumented)
-export const avatarShapes: readonly ["circle", "square"];
-
+// Warning: (ae-forgotten-export) The symbol "avatarSizes" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type AvatarSize = (typeof avatarSizes)[number];
 
+// Warning: (ae-forgotten-export) The symbol "avatarSizeAliases" needs to be exported by the entry point index.d.ts
+//
 // @public @deprecated (undocumented)
 export type AvatarSizeAlias = keyof typeof avatarSizeAliases;
-
-// @public
-export const avatarSizeAliases: {
-    readonly default: "md";
-};
-
-// @public (undocumented)
-export const avatarSizes: readonly ["xs", "sm", "md", "lg"];
-
-// @public (undocumented)
-export type AvatarSlot = (typeof avatarSlots)[number];
-
-// @public (undocumented)
-export const avatarSlots: readonly ["avatar", "avatar-image", "avatar-fallback", "avatar-badge", "avatar-group", "avatar-group-count"];
-
-// @public (undocumented)
-export type AvatarState = (typeof avatarStates)[number];
-
-// @public (undocumented)
-export const avatarStates: readonly ["loading", "loaded", "fallback"];
-
-// @public (undocumented)
-export type AvatarVisualArchetype = (typeof avatarVisualArchetypes)[number];
-
-// @public (undocumented)
-export const avatarVisualArchetypes: readonly ["marker"];
 
 // @public
 export type AxisCategory = 'platform' | 'appearance' | 'ergonomics' | 'system';
@@ -853,113 +391,40 @@ export interface AxisTokenOwnership {
 }
 
 // @public (undocumented)
-export interface BadgeContract {
-    // (undocumented)
-    defaultSize: BadgeSize;
-    // (undocumented)
-    defaultVariant: BadgeVariant;
-    // (undocumented)
-    dotColors: readonly BadgeDotColor[];
-    // (undocumented)
-    sizes: readonly BadgeSize[];
-    // (undocumented)
-    slots: readonly BadgeSlot[];
-    // (undocumented)
-    states: readonly BadgeState[];
-    // (undocumented)
-    variants: readonly BadgeVariant[];
-    // (undocumented)
-    visualArchetypes: readonly BadgeVisualArchetype[];
-}
-
-// @public (undocumented)
 export const badgeContract: {
-    defaultVariant: "default";
     defaultSize: "md";
-    variants: readonly ["default", "primary", "secondary", "destructive", "outline", "glass", "muted", "accent", "error", "info", "success", "warning", "red", "orange", "amber", "yellow", "lime", "green", "emerald", "teal", "cyan", "sky", "blue", "indigo", "violet", "purple", "fuchsia", "pink", "rose", "neutral"];
-    sizes: readonly ["sm", "md", "lg"];
+    defaultVariant: "default";
     dotColors: readonly ["red", "orange", "amber", "yellow", "lime", "green", "emerald", "teal", "cyan", "sky", "blue", "indigo", "violet", "purple", "fuchsia", "pink", "rose", "neutral"];
+    paletteVariants: readonly ["red", "orange", "amber", "yellow", "lime", "green", "emerald", "teal", "cyan", "sky", "blue", "indigo", "violet", "purple", "fuchsia", "pink", "rose", "neutral"];
+    semanticVariants: readonly ["error", "info", "success", "warning"];
+    sizes: readonly ["sm", "md", "lg"];
     slots: readonly ["badge", "badge-dot"];
+    solidVariants: readonly ["default", "primary", "secondary", "destructive", "outline", "glass", "muted", "accent"];
     states: readonly ["rest", "interactive", "disabled", "focus-visible"];
+    variants: readonly ["default", "primary", "secondary", "destructive", "outline", "glass", "muted", "accent", "error", "info", "success", "warning", "red", "orange", "amber", "yellow", "lime", "green", "emerald", "teal", "cyan", "sky", "blue", "indigo", "violet", "purple", "fuchsia", "pink", "rose", "neutral"];
     visualArchetypes: readonly ["marker"];
 };
 
+// Warning: (ae-forgotten-export) The symbol "badgeDotColors" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type BadgeDotColor = (typeof badgeDotColors)[number];
 
-// @public (undocumented)
-export const badgeDotColors: readonly ["red", "orange", "amber", "yellow", "lime", "green", "emerald", "teal", "cyan", "sky", "blue", "indigo", "violet", "purple", "fuchsia", "pink", "rose", "neutral"];
-
-// @public (undocumented)
-export const badgePaletteVariants: readonly ["red", "orange", "amber", "yellow", "lime", "green", "emerald", "teal", "cyan", "sky", "blue", "indigo", "violet", "purple", "fuchsia", "pink", "rose", "neutral"];
-
-// @public (undocumented)
-export const badgeSemanticVariants: readonly ["error", "info", "success", "warning"];
-
+// Warning: (ae-forgotten-export) The symbol "badgeSizes" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type BadgeSize = (typeof badgeSizes)[number];
 
-// @public (undocumented)
-export const badgeSizes: readonly ["sm", "md", "lg"];
-
-// @public (undocumented)
-export type BadgeSlot = (typeof badgeSlots)[number];
-
-// @public (undocumented)
-export const badgeSlots: readonly ["badge", "badge-dot"];
-
-// @public (undocumented)
-export const badgeSolidVariants: readonly ["default", "primary", "secondary", "destructive", "outline", "glass", "muted", "accent"];
-
-// @public (undocumented)
-export type BadgeState = (typeof badgeStates)[number];
-
-// @public @deprecated (undocumented)
-export type BadgeStateAlias = keyof typeof badgeStateAliases;
-
-// @public
-export const badgeStateAliases: {
-    readonly resting: "rest";
-};
-
-// @public (undocumented)
-export const badgeStates: readonly ["rest", "interactive", "disabled", "focus-visible"];
-
+// Warning: (ae-forgotten-export) The symbol "badgeVariants" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type BadgeVariant = (typeof badgeVariants)[number];
-
-// @public (undocumented)
-export const badgeVariants: readonly ["default", "primary", "secondary", "destructive", "outline", "glass", "muted", "accent", "error", "info", "success", "warning", "red", "orange", "amber", "yellow", "lime", "green", "emerald", "teal", "cyan", "sky", "blue", "indigo", "violet", "purple", "fuchsia", "pink", "rose", "neutral"];
-
-// @public (undocumented)
-export type BadgeVisualArchetype = (typeof badgeVisualArchetypes)[number];
-
-// @public (undocumented)
-export const badgeVisualArchetypes: readonly ["marker"];
 
 // @public (undocumented)
 export type Brand = (typeof brands)[number];
 
 // @public (undocumented)
 export const brands: readonly ["auto", "blue", "orange", "green", "pink", "violet", "rose"];
-
-// @public (undocumented)
-export type BreadcrumbComposition = (typeof breadcrumbCompositions)[number];
-
-// @public (undocumented)
-export const breadcrumbCompositions: readonly ["full", "collapsed", "custom-separator"];
-
-// @public (undocumented)
-export interface BreadcrumbContract {
-    // (undocumented)
-    compositions: readonly BreadcrumbComposition[];
-    // (undocumented)
-    slots: readonly BreadcrumbSlot[];
-    // (undocumented)
-    states: readonly BreadcrumbState[];
-    // (undocumented)
-    visualArchetypes: readonly BreadcrumbVisualArchetype[];
-}
 
 // @public (undocumented)
 export const breadcrumbContract: {
@@ -970,60 +435,6 @@ export const breadcrumbContract: {
 };
 
 // @public (undocumented)
-export type BreadcrumbSlot = (typeof breadcrumbSlots)[number];
-
-// @public (undocumented)
-export const breadcrumbSlots: readonly ["breadcrumb", "breadcrumb-list", "breadcrumb-item", "breadcrumb-link", "breadcrumb-page", "breadcrumb-separator", "breadcrumb-ellipsis"];
-
-// @public (undocumented)
-export type BreadcrumbState = (typeof breadcrumbStates)[number];
-
-// @public @deprecated (undocumented)
-export type BreadcrumbStateAlias = keyof typeof breadcrumbStateAliases;
-
-// @public
-export const breadcrumbStateAliases: {
-    readonly focus: "focus-visible";
-};
-
-// @public (undocumented)
-export const breadcrumbStates: readonly ["rest", "hover", "focus-visible", "current"];
-
-// @public (undocumented)
-export type BreadcrumbVisualArchetype = (typeof breadcrumbVisualArchetypes)[number];
-
-// @public (undocumented)
-export const breadcrumbVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export interface ButtonContract {
-    // (undocumented)
-    defaultShape: ButtonShape;
-    // (undocumented)
-    defaultSize: ButtonSize;
-    // (undocumented)
-    defaultTone: ButtonTone;
-    // (undocumented)
-    defaultVariant: ButtonVariant;
-    // (undocumented)
-    edges: readonly ButtonEdge[];
-    // (undocumented)
-    shapes: readonly ButtonShape[];
-    // (undocumented)
-    slots: readonly ButtonSlot[];
-    // (undocumented)
-    states: readonly ButtonState[];
-    // (undocumented)
-    tokenSlots: readonly ButtonTokenSlot[];
-    // (undocumented)
-    tones: readonly ButtonTone[];
-    // (undocumented)
-    variants: readonly ButtonVariant[];
-    // (undocumented)
-    visualArchetypes: readonly ButtonVisualArchetype[];
-}
-
-// @public (undocumented)
 export const buttonContract: {
     defaultShape: "default";
     defaultSize: "md";
@@ -1031,6 +442,7 @@ export const buttonContract: {
     defaultVariant: "default";
     edges: readonly ["start", "end", "both"];
     shapes: readonly ["default", "round"];
+    sizes: readonly ["xs", "sm", "md", "lg", "xl", "tile", "icon-xs", "icon-sm", "icon", "icon-lg", "icon-xl"];
     slots: readonly ["button", "button-label", "button-spinner", "button-indicator"];
     states: readonly ["rest", "hover", "pressed", "focus-visible", "disabled", "loading"];
     tokenSlots: readonly ["button.background", "button.foreground", "button.border.color", "button.border.width", "button.radius", "button.shadow", "button.focusRing", "button.height", "button.paddingInline", "button.gap", "button.iconSize", "button.motion.press"];
@@ -1039,29 +451,10 @@ export const buttonContract: {
     visualArchetypes: readonly ["action"];
 };
 
+// Warning: (ae-forgotten-export) The symbol "buttonEdges" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type ButtonEdge = (typeof buttonEdges)[number];
-
-// @public (undocumented)
-export const buttonEdges: readonly ["start", "end", "both"];
-
-// @public (undocumented)
-export interface ButtonGroupContract {
-    // (undocumented)
-    defaultOrientation: ButtonGroupOrientation;
-    // (undocumented)
-    defaultSize: ButtonGroupSize;
-    // (undocumented)
-    orientations: readonly ButtonGroupOrientation[];
-    // (undocumented)
-    sizes: readonly ButtonGroupSize[];
-    // (undocumented)
-    slots: readonly ButtonGroupSlot[];
-    // (undocumented)
-    states: readonly ButtonGroupState[];
-    // (undocumented)
-    visualArchetypes: readonly ButtonGroupVisualArchetype[];
-}
 
 // @public (undocumented)
 export const buttonGroupContract: {
@@ -1074,113 +467,40 @@ export const buttonGroupContract: {
     visualArchetypes: readonly ["action", "segment"];
 };
 
+// Warning: (ae-forgotten-export) The symbol "buttonGroupOrientations" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type ButtonGroupOrientation = (typeof buttonGroupOrientations)[number];
 
-// @public (undocumented)
-export const buttonGroupOrientations: readonly ["horizontal", "vertical"];
-
+// Warning: (ae-forgotten-export) The symbol "buttonGroupSizes" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type ButtonGroupSize = (typeof buttonGroupSizes)[number];
 
+// Warning: (ae-forgotten-export) The symbol "buttonGroupSizeAliases" needs to be exported by the entry point index.d.ts
+//
 // @public @deprecated (undocumented)
 export type ButtonGroupSizeAlias = keyof typeof buttonGroupSizeAliases;
 
-// @public
-export const buttonGroupSizeAliases: {
-    readonly default: "md";
-};
-
-// @public (undocumented)
-export const buttonGroupSizes: readonly ["xs", "sm", "md", "lg", "xl", "icon-xs", "icon-sm", "icon", "icon-lg", "icon-xl"];
-
-// @public (undocumented)
-export type ButtonGroupSlot = (typeof buttonGroupSlots)[number];
-
-// @public (undocumented)
-export const buttonGroupSlots: readonly ["button-group", "button-group-text", "button-group-separator"];
-
-// @public (undocumented)
-export type ButtonGroupState = (typeof buttonGroupStates)[number];
-
-// @public (undocumented)
-export const buttonGroupStates: readonly ["rest", "focus-within"];
-
-// @public (undocumented)
-export type ButtonGroupVisualArchetype = (typeof buttonGroupVisualArchetypes)[number];
-
-// @public (undocumented)
-export const buttonGroupVisualArchetypes: readonly ["action", "segment"];
-
+// Warning: (ae-forgotten-export) The symbol "buttonShapes" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type ButtonShape = (typeof buttonShapes)[number];
 
-// @public (undocumented)
-export const buttonShapes: readonly ["default", "round"];
-
+// Warning: (ae-forgotten-export) The symbol "buttonSizes" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type ButtonSize = (typeof buttonSizes)[number];
 
-// @public (undocumented)
-export const buttonSizes: readonly ["xs", "sm", "md", "lg", "xl", "tile", "icon-xs", "icon-sm", "icon", "icon-lg", "icon-xl"];
-
-// @public (undocumented)
-export type ButtonSlot = (typeof buttonSlots)[number];
-
-// @public (undocumented)
-export const buttonSlots: readonly ["button", "button-label", "button-spinner", "button-indicator"];
-
-// @public (undocumented)
-export type ButtonState = (typeof buttonStates)[number];
-
-// @public @deprecated (undocumented)
-export type ButtonStateAlias = keyof typeof buttonStateAliases;
-
-// @public
-export const buttonStateAliases: {
-    readonly focusVisible: "focus-visible";
-};
-
-// @public (undocumented)
-export const buttonStates: readonly ["rest", "hover", "pressed", "focus-visible", "disabled", "loading"];
-
-// @public (undocumented)
-export type ButtonTokenSlot = (typeof buttonTokenSlots)[number];
-
-// @public (undocumented)
-export const buttonTokenSlots: readonly ["button.background", "button.foreground", "button.border.color", "button.border.width", "button.radius", "button.shadow", "button.focusRing", "button.height", "button.paddingInline", "button.gap", "button.iconSize", "button.motion.press"];
-
+// Warning: (ae-forgotten-export) The symbol "buttonTones" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type ButtonTone = (typeof buttonTones)[number];
 
-// @public (undocumented)
-export const buttonTones: readonly ["neutral", "muted"];
-
+// Warning: (ae-forgotten-export) The symbol "buttonVariants" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type ButtonVariant = (typeof buttonVariants)[number];
-
-// @public (undocumented)
-export const buttonVariants: readonly ["default", "primary", "secondary", "raised", "destructive", "destructive-outline", "outline", "dashed", "ghost", "link", "overlay", "glass"];
-
-// @public (undocumented)
-export type ButtonVisualArchetype = (typeof buttonVisualArchetypes)[number];
-
-// @public (undocumented)
-export const buttonVisualArchetypes: readonly ["action"];
-
-// @public (undocumented)
-export interface CalendarContract {
-    // (undocumented)
-    defaultSelectionMode: CalendarSelectionMode;
-    // (undocumented)
-    selectionModes: readonly CalendarSelectionMode[];
-    // (undocumented)
-    slots: readonly CalendarSlot[];
-    // (undocumented)
-    states: readonly CalendarState[];
-    // (undocumented)
-    visualArchetypes: readonly CalendarVisualArchetype[];
-}
 
 // @public (undocumented)
 export const calendarContract: {
@@ -1191,67 +511,10 @@ export const calendarContract: {
     visualArchetypes: readonly ["surface", "action", "choice"];
 };
 
-// @public (undocumented)
-export type CalendarSelectionMode = (typeof calendarSelectionModes)[number];
-
-// @public (undocumented)
-export const calendarSelectionModes: readonly ["single", "multiple", "range"];
-
-// @public (undocumented)
-export type CalendarSlot = (typeof calendarSlots)[number];
-
-// @public (undocumented)
-export const calendarSlots: readonly ["calendar", "calendar-months", "calendar-month", "calendar-month-caption", "calendar-caption-label", "calendar-nav", "calendar-nav-button", "calendar-chevron", "calendar-dropdowns", "calendar-dropdown-root", "calendar-dropdown", "calendar-weekday", "calendar-week-number", "calendar-day", "calendar-day-button"];
-
-// @public (undocumented)
-export type CalendarState = (typeof calendarStates)[number];
-
-// @public (undocumented)
-export const calendarStates: readonly ["rest", "hover", "focus-visible", "today", "selected", "range-start", "range-middle", "range-end", "outside", "disabled"];
-
-// @public (undocumented)
-export type CalendarVisualArchetype = (typeof calendarVisualArchetypes)[number];
-
-// @public (undocumented)
-export const calendarVisualArchetypes: readonly ["surface", "action", "choice"];
-
+// Warning: (ae-forgotten-export) The symbol "cardContentPaddings" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type CardContentPadding = (typeof cardContentPaddings)[number];
-
-// @public (undocumented)
-export const cardContentPaddings: readonly ["none", "xs", "sm", "md", "lg"];
-
-// @public (undocumented)
-export interface CardContract {
-    // (undocumented)
-    contentPaddings: readonly CardContentPadding[];
-    // (undocumented)
-    defaultFooterVariant: CardFooterVariant;
-    // (undocumented)
-    defaultLabelTone: CardLabelTone;
-    // (undocumented)
-    defaultTitleSize: CardTitleSize;
-    // (undocumented)
-    defaultVariant: CardVariant;
-    // (undocumented)
-    footerVariants: readonly CardFooterVariant[];
-    // (undocumented)
-    labelTones: readonly CardLabelTone[];
-    // (undocumented)
-    lineClamps: readonly CardLineClamp[];
-    // (undocumented)
-    paddings: readonly CardPadding[];
-    // (undocumented)
-    slots: readonly CardSlot[];
-    // (undocumented)
-    states: readonly CardState[];
-    // (undocumented)
-    titleSizes: readonly CardTitleSize[];
-    // (undocumented)
-    variants: readonly CardVariant[];
-    // (undocumented)
-    visualArchetypes: readonly CardVisualArchetype[];
-}
 
 // @public (undocumented)
 export const cardContract: {
@@ -1271,81 +534,35 @@ export const cardContract: {
     footerVariants: readonly ["default", "bare"];
 };
 
+// Warning: (ae-forgotten-export) The symbol "cardFooterVariants" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type CardFooterVariant = (typeof cardFooterVariants)[number];
 
-// @public (undocumented)
-export const cardFooterVariants: readonly ["default", "bare"];
-
+// Warning: (ae-forgotten-export) The symbol "cardLabelTones" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type CardLabelTone = (typeof cardLabelTones)[number];
 
-// @public (undocumented)
-export const cardLabelTones: readonly ["neutral", "muted"];
-
+// Warning: (ae-forgotten-export) The symbol "cardLineClamps" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type CardLineClamp = (typeof cardLineClamps)[number];
 
-// @public (undocumented)
-export const cardLineClamps: readonly [1, 2, 3];
-
+// Warning: (ae-forgotten-export) The symbol "cardPaddings" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type CardPadding = (typeof cardPaddings)[number];
 
-// @public (undocumented)
-export const cardPaddings: readonly ["none", "sm", "md", "lg"];
-
-// @public (undocumented)
-export type CardSlot = (typeof cardSlots)[number];
-
-// @public (undocumented)
-export const cardSlots: readonly ["card", "card-header", "card-label", "card-media", "card-media-overlay", "card-media-overlay-image", "card-media-overlay-scrim", "card-media-overlay-top-end", "card-media-overlay-top-right", "card-media-overlay-bottom", "card-media-overlay-icon-button", "card-content", "card-title", "card-description", "card-tags", "card-footer", "card-action", "card-cursor-label"];
-
-// @public (undocumented)
-export type CardState = (typeof cardStates)[number];
-
-// @public (undocumented)
-export const cardStates: readonly ["rest", "hover", "pressed", "focus-visible", "interactive", "cursor-active"];
-
+// Warning: (ae-forgotten-export) The symbol "cardTitleSizes" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type CardTitleSize = (typeof cardTitleSizes)[number];
 
-// @public (undocumented)
-export const cardTitleSizes: readonly ["md", "lg"];
-
+// Warning: (ae-forgotten-export) The symbol "cardVariants" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type CardVariant = (typeof cardVariants)[number];
-
-// @public (undocumented)
-export const cardVariants: readonly ["default", "filled", "elevated", "ghost", "interactive", "overlay"];
-
-// @public (undocumented)
-export type CardVisualArchetype = (typeof cardVisualArchetypes)[number];
-
-// @public (undocumented)
-export const cardVisualArchetypes: readonly ["surface"];
-
-// @public (undocumented)
-export interface CarouselContract {
-    // (undocumented)
-    defaultDotShape: CarouselDotShape;
-    // (undocumented)
-    defaultDotTone: CarouselDotTone;
-    // (undocumented)
-    defaultOrientation: CarouselOrientation;
-    // (undocumented)
-    dotShapes: readonly CarouselDotShape[];
-    // (undocumented)
-    dotTones: readonly CarouselDotTone[];
-    // (undocumented)
-    orientations: readonly CarouselOrientation[];
-    // (undocumented)
-    slots: readonly CarouselSlot[];
-    // (undocumented)
-    states: readonly CarouselState[];
-    // (undocumented)
-    visualArchetypes: readonly CarouselVisualArchetype[];
-}
 
 // @public (undocumented)
 export const carouselContract: {
@@ -1360,71 +577,20 @@ export const carouselContract: {
     visualArchetypes: readonly ["surface", "overlay", "action"];
 };
 
+// Warning: (ae-forgotten-export) The symbol "carouselDotShapes" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type CarouselDotShape = (typeof carouselDotShapes)[number];
 
-// @public (undocumented)
-export const carouselDotShapes: readonly ["dot", "pill"];
-
+// Warning: (ae-forgotten-export) The symbol "carouselDotTones" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type CarouselDotTone = (typeof carouselDotTones)[number];
 
-// @public (undocumented)
-export const carouselDotTones: readonly ["neutral", "accent", "on-media"];
-
-// @public (undocumented)
-export type CarouselOrientation = (typeof carouselOrientations)[number];
-
-// @public (undocumented)
-export const carouselOrientations: readonly ["horizontal", "vertical"];
-
-// @public (undocumented)
-export type CarouselSlot = (typeof carouselSlots)[number];
-
-// @public (undocumented)
-export const carouselSlots: readonly ["carousel", "carousel-content", "carousel-item", "carousel-previous", "carousel-next", "carousel-cursor", "carousel-dots", "carousel-dot"];
-
-// @public (undocumented)
-export type CarouselState = (typeof carouselStates)[number];
-
-// @public (undocumented)
-export const carouselStates: readonly ["rest", "hover", "focus-visible", "disabled", "current", "cursor-active", "can-scroll"];
-
-// @public (undocumented)
-export type CarouselVisualArchetype = (typeof carouselVisualArchetypes)[number];
-
-// @public (undocumented)
-export const carouselVisualArchetypes: readonly ["surface", "overlay", "action"];
-
+// Warning: (ae-forgotten-export) The symbol "chartColors" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type ChartColor = (typeof chartColors)[number];
-
-// @public (undocumented)
-export const chartColors: readonly [1, 2, 3, 4, 5];
-
-// @public (undocumented)
-export interface ChartContract {
-    // (undocumented)
-    colors: readonly ChartColor[];
-    // (undocumented)
-    defaultLayout: ChartLayout;
-    // (undocumented)
-    defaultSize: ChartSize;
-    // (undocumented)
-    defaultType: ChartType;
-    // (undocumented)
-    layouts: readonly ChartLayout[];
-    // (undocumented)
-    sizes: readonly ChartSize[];
-    // (undocumented)
-    slots: readonly ChartSlot[];
-    // (undocumented)
-    states: readonly ChartState[];
-    // (undocumented)
-    types: readonly ChartType[];
-    // (undocumented)
-    visualArchetypes: readonly ChartVisualArchetype[];
-}
 
 // @public (undocumented)
 export const chartContract: {
@@ -1440,53 +606,20 @@ export const chartContract: {
     visualArchetypes: readonly ["surface"];
 };
 
+// Warning: (ae-forgotten-export) The symbol "chartLayouts" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type ChartLayout = (typeof chartLayouts)[number];
 
-// @public (undocumented)
-export const chartLayouts: readonly ["grouped", "stacked"];
-
+// Warning: (ae-forgotten-export) The symbol "chartSizes" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type ChartSize = (typeof chartSizes)[number];
 
-// @public (undocumented)
-export const chartSizes: readonly ["sm", "md"];
-
-// @public (undocumented)
-export type ChartSlot = (typeof chartSlots)[number];
-
-// @public (undocumented)
-export const chartSlots: readonly ["chart", "chart-legend", "chart-plot", "chart-y-axis", "chart-x-axis", "chart-tooltip", "chart-table", "chart-table-toggle", "chart-empty"];
-
-// @public (undocumented)
-export type ChartState = (typeof chartStates)[number];
-
-// @public (undocumented)
-export const chartStates: readonly ["rest", "current", "focus-visible", "empty"];
-
+// Warning: (ae-forgotten-export) The symbol "chartTypes" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type ChartType = (typeof chartTypes)[number];
-
-// @public (undocumented)
-export const chartTypes: readonly ["line", "area", "bar"];
-
-// @public (undocumented)
-export type ChartVisualArchetype = (typeof chartVisualArchetypes)[number];
-
-// @public (undocumented)
-export const chartVisualArchetypes: readonly ["surface"];
-
-// @public (undocumented)
-export interface ChatApprovalContract {
-    // (undocumented)
-    slots: readonly ChatApprovalSlot[];
-    // (undocumented)
-    states: readonly ChatApprovalState[];
-    // (undocumented)
-    statuses: readonly ChatApprovalStatus[];
-    // (undocumented)
-    visualArchetypes: readonly ChatApprovalVisualArchetype[];
-}
 
 // @public (undocumented)
 export const chatApprovalContract: {
@@ -1496,39 +629,10 @@ export const chatApprovalContract: {
     visualArchetypes: readonly ["surface"];
 };
 
-// @public (undocumented)
-export type ChatApprovalSlot = (typeof chatApprovalSlots)[number];
-
-// @public (undocumented)
-export const chatApprovalSlots: readonly ["chat-approval", "chat-approval-icon", "chat-approval-title", "chat-approval-description", "chat-approval-actions", "chat-approval-result"];
-
-// @public (undocumented)
-export type ChatApprovalState = (typeof chatApprovalStates)[number];
-
-// @public (undocumented)
-export const chatApprovalStates: readonly ["requested", "allowed", "denied"];
-
+// Warning: (ae-forgotten-export) The symbol "chatApprovalStatuses" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type ChatApprovalStatus = (typeof chatApprovalStatuses)[number];
-
-// @public (undocumented)
-export const chatApprovalStatuses: readonly ["requested", "allowed", "denied"];
-
-// @public (undocumented)
-export type ChatApprovalVisualArchetype = (typeof chatApprovalVisualArchetypes)[number];
-
-// @public (undocumented)
-export const chatApprovalVisualArchetypes: readonly ["surface"];
-
-// @public (undocumented)
-export interface ChatAttachmentContract {
-    // (undocumented)
-    slots: readonly ChatAttachmentSlot[];
-    // (undocumented)
-    states: readonly ChatAttachmentState[];
-    // (undocumented)
-    visualArchetypes: readonly ChatAttachmentVisualArchetype[];
-}
 
 // @public (undocumented)
 export const chatAttachmentContract: {
@@ -1536,40 +640,6 @@ export const chatAttachmentContract: {
     states: readonly ["rest", "busy"];
     visualArchetypes: readonly ["surface"];
 };
-
-// @public (undocumented)
-export type ChatAttachmentSlot = (typeof chatAttachmentSlots)[number];
-
-// @public (undocumented)
-export const chatAttachmentSlots: readonly ["chat-attachments", "chat-attachment", "chat-attachment-preview", "chat-attachment-name", "chat-attachment-description", "chat-attachment-remove"];
-
-// @public (undocumented)
-export type ChatAttachmentState = (typeof chatAttachmentStates)[number];
-
-// @public (undocumented)
-export const chatAttachmentStates: readonly ["rest", "busy"];
-
-// @public (undocumented)
-export type ChatAttachmentVisualArchetype = (typeof chatAttachmentVisualArchetypes)[number];
-
-// @public (undocumented)
-export const chatAttachmentVisualArchetypes: readonly ["surface"];
-
-// @public (undocumented)
-export interface ChatComposerContract {
-    // (undocumented)
-    defaultLayout: ChatComposerLayout;
-    // (undocumented)
-    layouts: readonly ChatComposerLayout[];
-    // (undocumented)
-    slots: readonly ChatComposerSlot[];
-    // (undocumented)
-    states: readonly ChatComposerState[];
-    // (undocumented)
-    statuses: readonly ChatComposerStatus[];
-    // (undocumented)
-    visualArchetypes: readonly ChatComposerVisualArchetype[];
-}
 
 // @public (undocumented)
 export const chatComposerContract: {
@@ -1581,45 +651,15 @@ export const chatComposerContract: {
     visualArchetypes: readonly ["field"];
 };
 
+// Warning: (ae-forgotten-export) The symbol "chatComposerLayouts" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type ChatComposerLayout = (typeof chatComposerLayouts)[number];
 
-// @public (undocumented)
-export const chatComposerLayouts: readonly ["inline", "stacked"];
-
-// @public (undocumented)
-export type ChatComposerSlot = (typeof chatComposerSlots)[number];
-
-// @public (undocumented)
-export const chatComposerSlots: readonly ["chat-composer", "chat-composer-field", "chat-composer-attach", "chat-composer-actions", "chat-composer-submit", "chat-composer-footnote"];
-
-// @public (undocumented)
-export type ChatComposerState = (typeof chatComposerStates)[number];
-
-// @public (undocumented)
-export const chatComposerStates: readonly ["rest", "multiline", "focus-visible", "disabled", "streaming"];
-
+// Warning: (ae-forgotten-export) The symbol "chatComposerStatuses" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type ChatComposerStatus = (typeof chatComposerStatuses)[number];
-
-// @public (undocumented)
-export const chatComposerStatuses: readonly ["idle", "submitted", "streaming"];
-
-// @public (undocumented)
-export type ChatComposerVisualArchetype = (typeof chatComposerVisualArchetypes)[number];
-
-// @public (undocumented)
-export const chatComposerVisualArchetypes: readonly ["field"];
-
-// @public (undocumented)
-export interface ChatConversationContract {
-    // (undocumented)
-    slots: readonly ChatConversationSlot[];
-    // (undocumented)
-    states: readonly ChatConversationState[];
-    // (undocumented)
-    visualArchetypes: readonly ChatConversationVisualArchetype[];
-}
 
 // @public (undocumented)
 export const chatConversationContract: {
@@ -1628,45 +668,10 @@ export const chatConversationContract: {
     visualArchetypes: readonly ["surface"];
 };
 
-// @public (undocumented)
-export type ChatConversationSlot = (typeof chatConversationSlots)[number];
-
-// @public (undocumented)
-export const chatConversationSlots: readonly ["chat-conversation", "chat-conversation-viewport", "chat-conversation-content", "chat-conversation-jump"];
-
-// @public (undocumented)
-export type ChatConversationState = (typeof chatConversationStates)[number];
-
-// @public (undocumented)
-export const chatConversationStates: readonly ["following", "scrolled-up", "reduced-motion"];
-
-// @public (undocumented)
-export type ChatConversationVisualArchetype = (typeof chatConversationVisualArchetypes)[number];
-
-// @public (undocumented)
-export const chatConversationVisualArchetypes: readonly ["surface"];
-
+// Warning: (ae-forgotten-export) The symbol "chatMessageAppearances" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type ChatMessageAppearance = (typeof chatMessageAppearances)[number];
-
-// @public (undocumented)
-export const chatMessageAppearances: readonly ["plain", "bubble"];
-
-// @public (undocumented)
-export interface ChatMessageContract {
-    // (undocumented)
-    appearances: readonly ChatMessageAppearance[];
-    // (undocumented)
-    defaultAppearance: ChatMessageAppearance;
-    // (undocumented)
-    roles: readonly ChatMessageRole[];
-    // (undocumented)
-    slots: readonly ChatMessageSlot[];
-    // (undocumented)
-    states: readonly ChatMessageState[];
-    // (undocumented)
-    visualArchetypes: readonly ChatMessageVisualArchetype[];
-}
 
 // @public (undocumented)
 export const chatMessageContract: {
@@ -1678,39 +683,10 @@ export const chatMessageContract: {
     visualArchetypes: readonly ["surface"];
 };
 
+// Warning: (ae-forgotten-export) The symbol "chatMessageRoles" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type ChatMessageRole = (typeof chatMessageRoles)[number];
-
-// @public (undocumented)
-export const chatMessageRoles: readonly ["user", "assistant"];
-
-// @public (undocumented)
-export type ChatMessageSlot = (typeof chatMessageSlots)[number];
-
-// @public (undocumented)
-export const chatMessageSlots: readonly ["chat-message-list", "chat-message", "chat-message-avatar", "chat-message-body", "chat-message-attachments", "chat-message-content", "chat-message-error", "chat-message-actions"];
-
-// @public (undocumented)
-export type ChatMessageState = (typeof chatMessageStates)[number];
-
-// @public (undocumented)
-export const chatMessageStates: readonly ["rest", "streaming", "error"];
-
-// @public (undocumented)
-export type ChatMessageVisualArchetype = (typeof chatMessageVisualArchetypes)[number];
-
-// @public (undocumented)
-export const chatMessageVisualArchetypes: readonly ["surface"];
-
-// @public (undocumented)
-export interface ChatSourcesContract {
-    // (undocumented)
-    slots: readonly ChatSourcesSlot[];
-    // (undocumented)
-    states: readonly ChatSourcesState[];
-    // (undocumented)
-    visualArchetypes: readonly ChatSourcesVisualArchetype[];
-}
 
 // @public (undocumented)
 export const chatSourcesContract: {
@@ -1720,36 +696,6 @@ export const chatSourcesContract: {
 };
 
 // @public (undocumented)
-export type ChatSourcesSlot = (typeof chatSourcesSlots)[number];
-
-// @public (undocumented)
-export const chatSourcesSlots: readonly ["chat-sources", "chat-sources-trigger", "chat-sources-content", "chat-source", "chat-source-icon", "chat-source-description"];
-
-// @public (undocumented)
-export type ChatSourcesState = (typeof chatSourcesStates)[number];
-
-// @public (undocumented)
-export const chatSourcesStates: readonly ["closed", "hover", "open", "focus-visible"];
-
-// @public (undocumented)
-export type ChatSourcesVisualArchetype = (typeof chatSourcesVisualArchetypes)[number];
-
-// @public (undocumented)
-export const chatSourcesVisualArchetypes: readonly ["surface"];
-
-// @public (undocumented)
-export interface ChatStepsContract {
-    // (undocumented)
-    slots: readonly ChatStepsSlot[];
-    // (undocumented)
-    states: readonly ChatStepsState[];
-    // (undocumented)
-    statuses: readonly ChatStepStatus[];
-    // (undocumented)
-    visualArchetypes: readonly ChatStepsVisualArchetype[];
-}
-
-// @public (undocumented)
 export const chatStepsContract: {
     statuses: readonly ["pending", "running", "complete", "error"];
     slots: readonly ["chat-steps", "chat-steps-trigger", "chat-steps-content", "chat-step", "chat-step-icon", "chat-step-description"];
@@ -1757,39 +703,10 @@ export const chatStepsContract: {
     visualArchetypes: readonly ["surface"];
 };
 
-// @public (undocumented)
-export type ChatStepsSlot = (typeof chatStepsSlots)[number];
-
-// @public (undocumented)
-export const chatStepsSlots: readonly ["chat-steps", "chat-steps-trigger", "chat-steps-content", "chat-step", "chat-step-icon", "chat-step-description"];
-
-// @public (undocumented)
-export type ChatStepsState = (typeof chatStepsStates)[number];
-
-// @public (undocumented)
-export const chatStepsStates: readonly ["closed", "hover", "open", "focus-visible"];
-
-// @public (undocumented)
-export const chatStepsStatuses: readonly ["pending", "running", "complete", "error"];
-
+// Warning: (ae-forgotten-export) The symbol "chatStepsStatuses" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type ChatStepStatus = (typeof chatStepsStatuses)[number];
-
-// @public (undocumented)
-export type ChatStepsVisualArchetype = (typeof chatStepsVisualArchetypes)[number];
-
-// @public (undocumented)
-export const chatStepsVisualArchetypes: readonly ["surface"];
-
-// @public (undocumented)
-export interface ChatSuggestionsContract {
-    // (undocumented)
-    slots: readonly ChatSuggestionsSlot[];
-    // (undocumented)
-    states: readonly ChatSuggestionsState[];
-    // (undocumented)
-    visualArchetypes: readonly ChatSuggestionsVisualArchetype[];
-}
 
 // @public (undocumented)
 export const chatSuggestionsContract: {
@@ -1799,76 +716,11 @@ export const chatSuggestionsContract: {
 };
 
 // @public (undocumented)
-export type ChatSuggestionsSlot = (typeof chatSuggestionsSlots)[number];
-
-// @public (undocumented)
-export const chatSuggestionsSlots: readonly ["chat-suggestions", "chat-suggestion"];
-
-// @public (undocumented)
-export type ChatSuggestionsState = (typeof chatSuggestionsStates)[number];
-
-// @public (undocumented)
-export const chatSuggestionsStates: readonly ["rest", "hover", "focus-visible", "disabled"];
-
-// @public (undocumented)
-export type ChatSuggestionsVisualArchetype = (typeof chatSuggestionsVisualArchetypes)[number];
-
-// @public (undocumented)
-export const chatSuggestionsVisualArchetypes: readonly ["action"];
-
-// @public (undocumented)
-export interface ChatTypingIndicatorContract {
-    // (undocumented)
-    slots: readonly ChatTypingIndicatorSlot[];
-    // (undocumented)
-    states: readonly ChatTypingIndicatorState[];
-    // (undocumented)
-    visualArchetypes: readonly ChatTypingIndicatorVisualArchetype[];
-}
-
-// @public (undocumented)
 export const chatTypingIndicatorContract: {
     slots: readonly ["chat-typing-indicator", "chat-typing-indicator-dot"];
     states: readonly ["rest"];
     visualArchetypes: readonly ["marker"];
 };
-
-// @public (undocumented)
-export type ChatTypingIndicatorSlot = (typeof chatTypingIndicatorSlots)[number];
-
-// @public (undocumented)
-export const chatTypingIndicatorSlots: readonly ["chat-typing-indicator", "chat-typing-indicator-dot"];
-
-// @public (undocumented)
-export type ChatTypingIndicatorState = (typeof chatTypingIndicatorStates)[number];
-
-// @public (undocumented)
-export const chatTypingIndicatorStates: readonly ["rest"];
-
-// @public (undocumented)
-export type ChatTypingIndicatorVisualArchetype = (typeof chatTypingIndicatorVisualArchetypes)[number];
-
-// @public (undocumented)
-export const chatTypingIndicatorVisualArchetypes: readonly ["marker"];
-
-// @public (undocumented)
-export interface CheckboxContract {
-    accessibility: A11yPatternBinding;
-    // (undocumented)
-    defaultIndicator: CheckboxIndicator;
-    // (undocumented)
-    defaultSize: CheckboxSize;
-    // (undocumented)
-    indicators: readonly CheckboxIndicator[];
-    // (undocumented)
-    sizes: readonly CheckboxSize[];
-    // (undocumented)
-    slots: readonly CheckboxSlot[];
-    // (undocumented)
-    states: readonly CheckboxState[];
-    // (undocumented)
-    visualArchetypes: readonly CheckboxVisualArchetype[];
-}
 
 // @public (undocumented)
 export const checkboxContract: {
@@ -1884,48 +736,15 @@ export const checkboxContract: {
     indicators: readonly ["visible", "hidden"];
 };
 
+// Warning: (ae-forgotten-export) The symbol "checkboxIndicators" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type CheckboxIndicator = (typeof checkboxIndicators)[number];
 
-// @public (undocumented)
-export const checkboxIndicators: readonly ["visible", "hidden"];
-
-// @public
-export const checkboxPattern: A11yPatternContract;
-
+// Warning: (ae-forgotten-export) The symbol "checkboxSizes" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type CheckboxSize = (typeof checkboxSizes)[number];
-
-// @public (undocumented)
-export const checkboxSizes: readonly ["sm", "md"];
-
-// @public (undocumented)
-export type CheckboxSlot = (typeof checkboxSlots)[number];
-
-// @public (undocumented)
-export const checkboxSlots: readonly ["checkbox-group", "checkbox", "checkbox-indicator"];
-
-// @public (undocumented)
-export type CheckboxState = (typeof checkboxStates)[number];
-
-// @public (undocumented)
-export const checkboxStates: readonly ["unchecked", "checked", "indeterminate", "focus-visible", "disabled", "invalid"];
-
-// @public (undocumented)
-export type CheckboxVisualArchetype = (typeof checkboxVisualArchetypes)[number];
-
-// @public (undocumented)
-export const checkboxVisualArchetypes: readonly ["choice"];
-
-// @public (undocumented)
-export interface CollapsibleContract {
-    // (undocumented)
-    slots: readonly CollapsibleSlot[];
-    // (undocumented)
-    states: readonly CollapsibleState[];
-    // (undocumented)
-    visualArchetypes: readonly CollapsibleVisualArchetype[];
-}
 
 // @public (undocumented)
 export const collapsibleContract: {
@@ -1935,66 +754,10 @@ export const collapsibleContract: {
 };
 
 // @public (undocumented)
-export type CollapsibleSlot = (typeof collapsibleSlots)[number];
-
-// @public (undocumented)
-export const collapsibleSlots: readonly ["collapsible", "collapsible-trigger", "collapsible-indicator", "collapsible-content"];
-
-// @public (undocumented)
-export type CollapsibleState = (typeof collapsibleStates)[number];
-
-// @public (undocumented)
-export const collapsibleStates: readonly ["closed", "open", "starting", "ending", "disabled"];
-
-// @public (undocumented)
-export type CollapsibleVisualArchetype = (typeof collapsibleVisualArchetypes)[number];
-
-// @public (undocumented)
-export const collapsibleVisualArchetypes: readonly ["trigger"];
-
-// @public (undocumented)
-export interface ColorSliderContract {
-    // (undocumented)
-    slots: readonly ColorSliderSlot[];
-    // (undocumented)
-    visualArchetypes: readonly ColorSliderVisualArchetype[];
-}
-
-// @public (undocumented)
 export const colorSliderContract: {
     slots: readonly ["color-slider"];
     visualArchetypes: readonly [];
 };
-
-// @public (undocumented)
-export type ColorSliderSlot = (typeof colorSliderSlots)[number];
-
-// @public (undocumented)
-export const colorSliderSlots: readonly ["color-slider"];
-
-// @public (undocumented)
-export type ColorSliderVisualArchetype = (typeof colorSliderVisualArchetypes)[number];
-
-// @public (undocumented)
-export const colorSliderVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export interface ComboboxContract {
-    // (undocumented)
-    defaultSize: ComboboxSize;
-    // (undocumented)
-    defaultVariant: InputVariant;
-    // (undocumented)
-    sizes: readonly ComboboxSize[];
-    // (undocumented)
-    slots: readonly ComboboxSlot[];
-    // (undocumented)
-    states: readonly ComboboxState[];
-    // (undocumented)
-    variants: readonly InputVariant[];
-    // (undocumented)
-    visualArchetypes: readonly ComboboxVisualArchetype[];
-}
 
 // @public (undocumented)
 export const comboboxContract: {
@@ -2007,42 +770,10 @@ export const comboboxContract: {
     visualArchetypes: readonly ["field", "trigger", "overlay", "menu"];
 };
 
-// @public
-export const comboboxSelectOnlyPattern: A11yPatternContract;
-
+// Warning: (ae-forgotten-export) The symbol "comboboxSizes" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type ComboboxSize = (typeof comboboxSizes)[number];
-
-// @public (undocumented)
-export const comboboxSizes: readonly ["sm", "md", "lg"];
-
-// @public (undocumented)
-export type ComboboxSlot = (typeof comboboxSlots)[number];
-
-// @public (undocumented)
-export const comboboxSlots: readonly ["combobox-input-group", "combobox-input", "combobox-trigger", "combobox-icon", "combobox-clear", "combobox-chips", "combobox-chip", "combobox-chip-remove", "combobox-positioner", "combobox-surface", "combobox-popup", "combobox-list", "combobox-item", "combobox-item-indicator", "combobox-group", "combobox-group-label", "combobox-separator", "combobox-empty"];
-
-// @public (undocumented)
-export type ComboboxState = (typeof comboboxStates)[number];
-
-// @public (undocumented)
-export const comboboxStates: readonly ["closed", "open", "highlighted", "selected", "focus-visible", "hover", "disabled", "empty", "invalid"];
-
-// @public (undocumented)
-export type ComboboxVisualArchetype = (typeof comboboxVisualArchetypes)[number];
-
-// @public (undocumented)
-export const comboboxVisualArchetypes: readonly ["field", "trigger", "overlay", "menu"];
-
-// @public (undocumented)
-export interface CommandContract {
-    // (undocumented)
-    slots: readonly CommandSlot[];
-    // (undocumented)
-    states: readonly CommandState[];
-    // (undocumented)
-    visualArchetypes: readonly CommandVisualArchetype[];
-}
 
 // @public (undocumented)
 export const commandContract: {
@@ -2051,47 +782,10 @@ export const commandContract: {
     visualArchetypes: readonly ["overlay", "surface", "field", "menu"];
 };
 
-// @public (undocumented)
-export type CommandSlot = (typeof commandSlots)[number];
-
-// @public (undocumented)
-export const commandSlots: readonly ["command", "command-dialog-trigger", "command-dialog-backdrop", "command-dialog-viewport", "command-dialog-popup", "command-input-wrapper", "command-input", "command-input-end", "command-panel", "command-list", "command-empty", "command-group", "command-group-label", "command-collection", "command-item", "command-separator", "command-shortcut", "command-footer"];
-
-// @public (undocumented)
-export type CommandState = (typeof commandStates)[number];
-
-// @public (undocumented)
-export const commandStates: readonly ["closed", "open", "empty", "highlighted", "disabled", "focus-visible"];
-
-// @public (undocumented)
-export type CommandVisualArchetype = (typeof commandVisualArchetypes)[number];
-
-// @public (undocumented)
-export const commandVisualArchetypes: readonly ["overlay", "surface", "field", "menu"];
-
+// Warning: (ae-forgotten-export) The symbol "connectedPanelAligns" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type ConnectedPanelAlign = (typeof connectedPanelAligns)[number];
-
-// @public (undocumented)
-export const connectedPanelAligns: readonly ["start", "center", "end"];
-
-// @public (undocumented)
-export interface ConnectedPanelContract {
-    // (undocumented)
-    aligns: readonly ConnectedPanelAlign[];
-    // (undocumented)
-    defaultAlign: ConnectedPanelAlign;
-    // (undocumented)
-    defaultVariant: ConnectedPanelVariant;
-    // (undocumented)
-    slots: readonly ConnectedPanelSlot[];
-    // (undocumented)
-    states: readonly ConnectedPanelState[];
-    // (undocumented)
-    variants: readonly ConnectedPanelVariant[];
-    // (undocumented)
-    visualArchetypes: readonly ConnectedPanelVisualArchetype[];
-}
 
 // @public (undocumented)
 export const connectedPanelContract: {
@@ -2104,39 +798,10 @@ export const connectedPanelContract: {
     visualArchetypes: readonly ["trigger", "surface"];
 };
 
-// @public (undocumented)
-export type ConnectedPanelSlot = (typeof connectedPanelSlots)[number];
-
-// @public (undocumented)
-export const connectedPanelSlots: readonly ["connected-panel", "connected-panel-anchor", "connected-panel-trigger", "connected-panel-trigger-icon", "connected-panel-trigger-text", "connected-panel-trigger-label", "connected-panel-trigger-summary", "connected-panel-trigger-chevron", "connected-panel-content", "connected-panel-content-clip", "connected-panel-content-inner", "connected-panel-header", "connected-panel-title", "connected-panel-description", "connected-panel-body", "connected-panel-footer"];
-
-// @public (undocumented)
-export type ConnectedPanelState = (typeof connectedPanelStates)[number];
-
-// @public (undocumented)
-export const connectedPanelStates: readonly ["closed", "open", "hover", "focus-visible", "disabled"];
-
+// Warning: (ae-forgotten-export) The symbol "connectedPanelVariants" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type ConnectedPanelVariant = (typeof connectedPanelVariants)[number];
-
-// @public (undocumented)
-export const connectedPanelVariants: readonly ["default", "button-group"];
-
-// @public (undocumented)
-export type ConnectedPanelVisualArchetype = (typeof connectedPanelVisualArchetypes)[number];
-
-// @public (undocumented)
-export const connectedPanelVisualArchetypes: readonly ["trigger", "surface"];
-
-// @public (undocumented)
-export interface ContextMenuContract {
-    // (undocumented)
-    slots: readonly ContextMenuSlot[];
-    // (undocumented)
-    states: readonly ContextMenuState[];
-    // (undocumented)
-    visualArchetypes: readonly ContextMenuVisualArchetype[];
-}
 
 // @public (undocumented)
 export const contextMenuContract: {
@@ -2144,44 +809,6 @@ export const contextMenuContract: {
     states: readonly ["closed", "open", "highlighted", "disabled", "checked", "unchecked", "submenu-open", "destructive"];
     visualArchetypes: readonly ["menu", "overlay"];
 };
-
-// @public (undocumented)
-export type ContextMenuSlot = (typeof contextMenuSlots)[number];
-
-// @public (undocumented)
-export const contextMenuSlots: readonly ["context-menu", "context-menu-trigger", "context-menu-group", "context-menu-portal", "context-menu-positioner", "context-menu-content", "context-menu-item", "context-menu-sub", "context-menu-sub-trigger", "context-menu-sub-positioner", "context-menu-sub-content", "context-menu-checkbox-item", "context-menu-radio-group", "context-menu-radio-item", "context-menu-item-indicator", "context-menu-label", "context-menu-separator", "context-menu-shortcut"];
-
-// @public (undocumented)
-export type ContextMenuState = (typeof contextMenuStates)[number];
-
-// @public (undocumented)
-export const contextMenuStates: readonly ["closed", "open", "highlighted", "disabled", "checked", "unchecked", "submenu-open", "destructive"];
-
-// @public (undocumented)
-export type ContextMenuVisualArchetype = (typeof contextMenuVisualArchetypes)[number];
-
-// @public (undocumented)
-export const contextMenuVisualArchetypes: readonly ["menu", "overlay"];
-
-// @public (undocumented)
-export interface CopyButtonContract {
-    // (undocumented)
-    defaultIconSize: CopyButtonSize;
-    // (undocumented)
-    defaultLabelSize: CopyButtonSize;
-    // (undocumented)
-    sizePairs: typeof copyButtonSizePairs;
-    // (undocumented)
-    sizes: readonly CopyButtonSize[];
-    // (undocumented)
-    slots: readonly CopyButtonSlot[];
-    // (undocumented)
-    states: readonly CopyButtonState[];
-    // (undocumented)
-    variants: readonly CopyButtonVariant[];
-    // (undocumented)
-    visualArchetypes: readonly CopyButtonVisualArchetype[];
-}
 
 // @public (undocumented)
 export const copyButtonContract: {
@@ -2210,53 +837,15 @@ export const copyButtonContract: {
     visualArchetypes: readonly ["action"];
 };
 
+// Warning: (ae-forgotten-export) The symbol "copyButtonSizes" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type CopyButtonSize = (typeof copyButtonSizes)[number];
 
-// @public (undocumented)
-export const copyButtonSizePairs: readonly [{
-    readonly icon: "icon-xs";
-    readonly label: "xs";
-}, {
-    readonly icon: "icon-sm";
-    readonly label: "sm";
-}, {
-    readonly icon: "icon";
-    readonly label: "md";
-}, {
-    readonly icon: "icon-lg";
-    readonly label: "lg";
-}, {
-    readonly icon: "icon-xl";
-    readonly label: "xl";
-}];
-
-// @public (undocumented)
-export const copyButtonSizes: ("icon-lg" | "icon-sm" | "icon-xl" | "icon-xs" | "icon" | "lg" | "md" | "sm" | "xl" | "xs")[];
-
-// @public (undocumented)
-export type CopyButtonSlot = (typeof copyButtonSlots)[number];
-
-// @public (undocumented)
-export const copyButtonSlots: readonly ["button", "button-label", "copy-button-swap", "copy-button-item", "animated-check"];
-
-// @public (undocumented)
-export type CopyButtonState = (typeof copyButtonStates)[number];
-
-// @public (undocumented)
-export const copyButtonStates: readonly ["rest", "hover", "pressed", "focus-visible", "copied"];
-
+// Warning: (ae-forgotten-export) The symbol "copyButtonVariants" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type CopyButtonVariant = (typeof copyButtonVariants)[number];
-
-// @public (undocumented)
-export const copyButtonVariants: readonly ["ghost", "outline", "secondary"];
-
-// @public (undocumented)
-export type CopyButtonVisualArchetype = (typeof copyButtonVisualArchetypes)[number];
-
-// @public (undocumented)
-export const copyButtonVisualArchetypes: readonly ["action"];
 
 // @public (undocumented)
 export interface CrossRendererComponentContract {
@@ -2927,24 +1516,6 @@ export interface CrossRendererPlatformAdaptations {
 export type CrossRendererSemanticTone = 'neutral' | 'info' | 'success' | 'warning' | 'error';
 
 // @public (undocumented)
-export interface DatePickerContract {
-    // (undocumented)
-    defaultMode: DatePickerMode;
-    // (undocumented)
-    defaultSize: DatePickerSize;
-    // (undocumented)
-    modes: readonly DatePickerMode[];
-    // (undocumented)
-    sizes: readonly DatePickerSize[];
-    // (undocumented)
-    slots: readonly DatePickerSlot[];
-    // (undocumented)
-    states: readonly DatePickerState[];
-    // (undocumented)
-    visualArchetypes: readonly DatePickerVisualArchetype[];
-}
-
-// @public (undocumented)
 export const datePickerContract: {
     defaultSize: "md";
     defaultMode: "single";
@@ -2955,35 +1526,10 @@ export const datePickerContract: {
     visualArchetypes: readonly ["field", "trigger", "overlay"];
 };
 
-// @public (undocumented)
-export type DatePickerMode = (typeof datePickerModes)[number];
-
-// @public (undocumented)
-export const datePickerModes: readonly ["single", "range"];
-
+// Warning: (ae-forgotten-export) The symbol "datePickerSizes" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type DatePickerSize = (typeof datePickerSizes)[number];
-
-// @public (undocumented)
-export const datePickerSizes: readonly ["sm", "md", "lg"];
-
-// @public (undocumented)
-export type DatePickerSlot = (typeof datePickerSlots)[number];
-
-// @public (undocumented)
-export const datePickerSlots: readonly ["date-picker-trigger", "date-picker-value", "date-picker-icon", "date-picker-popup", "date-picker-calendar"];
-
-// @public (undocumented)
-export type DatePickerState = (typeof datePickerStates)[number];
-
-// @public (undocumented)
-export const datePickerStates: readonly ["closed", "placeholder", "open", "hover", "focus-visible", "disabled", "invalid"];
-
-// @public (undocumented)
-export type DatePickerVisualArchetype = (typeof datePickerVisualArchetypes)[number];
-
-// @public (undocumented)
-export const datePickerVisualArchetypes: readonly ["field", "trigger", "overlay"];
 
 // @public
 export const defaultThemeId = "modern";
@@ -3011,33 +1557,10 @@ export type DesignLanguage = (typeof designLanguages)[number];
 // @public (undocumented)
 export const designLanguages: readonly ["web", "ios"];
 
+// Warning: (ae-forgotten-export) The symbol "destinationKinds" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type DestinationKind = (typeof destinationKinds)[number];
-
-// @public (undocumented)
-export const destinationKinds: readonly ["internal", "external"];
-
-// @public (undocumented)
-export interface DestinationLinkContract {
-    // (undocumented)
-    defaultTone: DestinationLinkTone;
-    // Warning: (ae-forgotten-export) The symbol "DestinationLinkVariant" needs to be exported by the entry point index.d.ts
-    //
-    // (undocumented)
-    defaultVariant: DestinationLinkVariant;
-    // (undocumented)
-    kinds: readonly DestinationKind[];
-    // (undocumented)
-    slots: readonly DestinationLinkSlot[];
-    // (undocumented)
-    states: readonly DestinationLinkState[];
-    // (undocumented)
-    tones: readonly DestinationLinkTone[];
-    // (undocumented)
-    variants: readonly DestinationLinkVariant[];
-    // (undocumented)
-    visualArchetypes: readonly DestinationLinkVisualArchetype[];
-}
 
 // @public (undocumented)
 export const destinationLinkContract: {
@@ -3051,52 +1574,10 @@ export const destinationLinkContract: {
     visualArchetypes: readonly ["action"];
 };
 
-// @public (undocumented)
-export type DestinationLinkSlot = (typeof destinationLinkSlots)[number];
-
-// @public (undocumented)
-export const destinationLinkSlots: readonly ["destination-link", "destination-indicator"];
-
-// @public (undocumented)
-export type DestinationLinkState = (typeof destinationLinkStates)[number];
-
-// @public (undocumented)
-export const destinationLinkStates: readonly ["rest", "hover", "focus-visible"];
-
+// Warning: (ae-forgotten-export) The symbol "destinationLinkTones" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type DestinationLinkTone = (typeof destinationLinkTones)[number];
-
-// @public (undocumented)
-export const destinationLinkTones: readonly ["neutral", "muted"];
-
-// @public (undocumented)
-export type DestinationLinkVisualArchetype = (typeof destinationLinkVisualArchetypes)[number];
-
-// @public (undocumented)
-export const destinationLinkVisualArchetypes: readonly ["action"];
-
-// @public (undocumented)
-export interface DialogContract {
-    accessibility: A11yPatternBinding;
-    // (undocumented)
-    defaultFooterVariant: DialogFooterVariant;
-    // (undocumented)
-    defaultMobilePlacement: DialogMobilePlacement;
-    // (undocumented)
-    defaultSize: DialogSize;
-    // (undocumented)
-    footerVariants: readonly DialogFooterVariant[];
-    // (undocumented)
-    mobilePlacements: readonly DialogMobilePlacement[];
-    // (undocumented)
-    sizes: readonly DialogSize[];
-    // (undocumented)
-    slots: readonly DialogSlot[];
-    // (undocumented)
-    states: readonly DialogState[];
-    // (undocumented)
-    visualArchetypes: readonly DialogVisualArchetype[];
-}
 
 // @public (undocumented)
 export const dialogContract: {
@@ -3114,71 +1595,25 @@ export const dialogContract: {
     visualArchetypes: readonly ["overlay", "surface", "trigger", "action"];
 };
 
+// Warning: (ae-forgotten-export) The symbol "dialogFooterVariants" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type DialogFooterVariant = (typeof dialogFooterVariants)[number];
 
-// @public (undocumented)
-export const dialogFooterVariants: readonly ["default", "bare"];
-
+// Warning: (ae-forgotten-export) The symbol "dialogMobilePlacements" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type DialogMobilePlacement = (typeof dialogMobilePlacements)[number];
 
-// @public (undocumented)
-export const dialogMobilePlacements: readonly ["bottom", "center"];
-
-// @public
-export const dialogModalPattern: A11yPatternContract;
-
+// Warning: (ae-forgotten-export) The symbol "dialogSizes" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type DialogSize = (typeof dialogSizes)[number];
 
+// Warning: (ae-forgotten-export) The symbol "dialogSizeAliases" needs to be exported by the entry point index.d.ts
+//
 // @public @deprecated (undocumented)
 export type DialogSizeAlias = keyof typeof dialogSizeAliases;
-
-// @public
-export const dialogSizeAliases: {
-    readonly default: "md";
-};
-
-// @public (undocumented)
-export const dialogSizes: readonly ["sm", "md", "lg"];
-
-// @public (undocumented)
-export type DialogSlot = (typeof dialogSlots)[number];
-
-// @public (undocumented)
-export const dialogSlots: readonly ["dialog-portal", "dialog-trigger", "dialog-backdrop", "dialog-viewport", "dialog-popup", "dialog-close", "dialog-close-button", "dialog-header", "dialog-title", "dialog-description", "dialog-panel", "dialog-footer"];
-
-// @public (undocumented)
-export type DialogState = (typeof dialogStates)[number];
-
-// @public (undocumented)
-export const dialogStates: readonly ["closed", "open", "hover", "pressed", "starting", "ending", "focus-visible"];
-
-// @public (undocumented)
-export type DialogVisualArchetype = (typeof dialogVisualArchetypes)[number];
-
-// @public (undocumented)
-export const dialogVisualArchetypes: readonly ["overlay", "surface", "trigger", "action"];
-
-// @public (undocumented)
-export interface DrawerContract {
-    accessibility: A11yPatternBinding;
-    // (undocumented)
-    defaultDirection: DrawerDirection;
-    // (undocumented)
-    defaultFooterVariant: DrawerFooterVariant;
-    // (undocumented)
-    directions: readonly DrawerDirection[];
-    // (undocumented)
-    footerVariants: readonly DrawerFooterVariant[];
-    // (undocumented)
-    slots: readonly DrawerSlot[];
-    // (undocumented)
-    states: readonly DrawerState[];
-    // (undocumented)
-    visualArchetypes: readonly DrawerVisualArchetype[];
-}
 
 // @public (undocumented)
 export const drawerContract: {
@@ -3194,52 +1629,15 @@ export const drawerContract: {
     visualArchetypes: readonly ["overlay", "surface", "trigger", "action"];
 };
 
+// Warning: (ae-forgotten-export) The symbol "drawerDirections" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type DrawerDirection = (typeof drawerDirections)[number];
 
-// @public (undocumented)
-export const drawerDirections: readonly ["top", "bottom", "left", "right"];
-
+// Warning: (ae-forgotten-export) The symbol "drawerFooterVariants" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type DrawerFooterVariant = (typeof drawerFooterVariants)[number];
-
-// @public (undocumented)
-export const drawerFooterVariants: readonly ["default", "bare"];
-
-// @public (undocumented)
-export type DrawerSlot = (typeof drawerSlots)[number];
-
-// @public (undocumented)
-export const drawerSlots: readonly ["drawer", "drawer-trigger", "drawer-portal", "drawer-overlay", "drawer-content", "drawer-handle", "drawer-header", "drawer-title", "drawer-description", "drawer-body", "drawer-footer", "drawer-close"];
-
-// @public (undocumented)
-export type DrawerState = (typeof drawerStates)[number];
-
-// @public (undocumented)
-export const drawerStates: readonly ["closed", "open", "dragging", "snapped"];
-
-// @public (undocumented)
-export type DrawerVisualArchetype = (typeof drawerVisualArchetypes)[number];
-
-// @public (undocumented)
-export const drawerVisualArchetypes: readonly ["overlay", "surface", "trigger", "action"];
-
-// @public (undocumented)
-export interface DropdownMenuContract {
-    accessibility: A11yPatternBinding;
-    // (undocumented)
-    defaultItemVariant: DropdownMenuItemVariant;
-    // (undocumented)
-    itemVariants: readonly DropdownMenuItemVariant[];
-    // (undocumented)
-    slots: readonly DropdownMenuSlot[];
-    // (undocumented)
-    states: readonly DropdownMenuState[];
-    // (undocumented)
-    tones: readonly MenuTone[];
-    // (undocumented)
-    visualArchetypes: readonly DropdownMenuVisualArchetype[];
-}
 
 // @public (undocumented)
 export const dropdownMenuContract: {
@@ -3257,43 +1655,10 @@ export const dropdownMenuContract: {
     visualArchetypes: readonly ["menu", "overlay", "trigger", "action", "choice"];
 };
 
+// Warning: (ae-forgotten-export) The symbol "dropdownMenuItemVariants" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type DropdownMenuItemVariant = (typeof dropdownMenuItemVariants)[number];
-
-// @public (undocumented)
-export const dropdownMenuItemVariants: readonly ["default", "destructive"];
-
-// @public (undocumented)
-export type DropdownMenuSlot = (typeof dropdownMenuSlots)[number];
-
-// @public (undocumented)
-export const dropdownMenuSlots: readonly ["dropdown-menu", "dropdown-menu-trigger", "dropdown-menu-group", "dropdown-menu-portal", "dropdown-menu-positioner", "dropdown-menu-content", "dropdown-menu-item", "dropdown-menu-checkbox-item", "dropdown-menu-radio-group", "dropdown-menu-radio-item", "dropdown-menu-item-indicator", "dropdown-menu-label", "dropdown-menu-separator", "dropdown-menu-shortcut", "dropdown-menu-sub", "dropdown-menu-sub-trigger", "dropdown-menu-sub-positioner", "dropdown-menu-sub-content"];
-
-// @public (undocumented)
-export type DropdownMenuState = (typeof dropdownMenuStates)[number];
-
-// @public (undocumented)
-export const dropdownMenuStates: readonly ["closed", "open", "highlighted", "disabled", "checked", "unchecked", "submenu-open", "destructive"];
-
-// @public (undocumented)
-export type DropdownMenuVisualArchetype = (typeof dropdownMenuVisualArchetypes)[number];
-
-// @public (undocumented)
-export const dropdownMenuVisualArchetypes: readonly ["menu", "overlay", "trigger", "action", "choice"];
-
-// @public (undocumented)
-export interface EmptyContract {
-    // (undocumented)
-    defaultMediaVariant: EmptyMediaVariant;
-    // (undocumented)
-    mediaVariants: readonly EmptyMediaVariant[];
-    // (undocumented)
-    slots: readonly EmptySlot[];
-    // (undocumented)
-    states: readonly EmptyState[];
-    // (undocumented)
-    visualArchetypes: readonly EmptyVisualArchetype[];
-}
 
 // @public (undocumented)
 export const emptyContract: {
@@ -3304,47 +1669,10 @@ export const emptyContract: {
     visualArchetypes: readonly ["surface", "action"];
 };
 
+// Warning: (ae-forgotten-export) The symbol "emptyMediaVariants" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type EmptyMediaVariant = (typeof emptyMediaVariants)[number];
-
-// @public (undocumented)
-export const emptyMediaVariants: readonly ["default", "icon"];
-
-// @public (undocumented)
-export type EmptySlot = (typeof emptySlots)[number];
-
-// @public (undocumented)
-export const emptySlots: readonly ["empty", "empty-header", "empty-icon", "empty-title", "empty-description", "empty-content", "empty-error-detail", "empty-error-toggle", "empty-error-box", "empty-error-text", "empty-error-copy"];
-
-// @public (undocumented)
-export type EmptyState = (typeof emptyStates)[number];
-
-// @public (undocumented)
-export const emptyStates: readonly ["empty", "error", "collapsed", "expanded"];
-
-// @public (undocumented)
-export type EmptyVisualArchetype = (typeof emptyVisualArchetypes)[number];
-
-// @public (undocumented)
-export const emptyVisualArchetypes: readonly ["surface", "action"];
-
-// @public (undocumented)
-export interface FeedbackStateContract {
-    // (undocumented)
-    defaultKind: FeedbackStateKind;
-    // (undocumented)
-    defaultSize: FeedbackStateSize;
-    // (undocumented)
-    kinds: readonly FeedbackStateKind[];
-    // (undocumented)
-    sizes: readonly FeedbackStateSize[];
-    // (undocumented)
-    slots: readonly FeedbackStateSlot[];
-    // (undocumented)
-    states: readonly FeedbackStateState[];
-    // (undocumented)
-    visualArchetypes: readonly FeedbackStateVisualArchetype[];
-}
 
 // @public (undocumented)
 export const feedbackStateContract: {
@@ -3357,53 +1685,15 @@ export const feedbackStateContract: {
     visualArchetypes: readonly ["action"];
 };
 
+// Warning: (ae-forgotten-export) The symbol "feedbackStateKinds" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type FeedbackStateKind = (typeof feedbackStateKinds)[number];
 
-// @public (undocumented)
-export const feedbackStateKinds: readonly ["empty", "error", "loading", "not-found", "no-results", "offline", "stale"];
-
+// Warning: (ae-forgotten-export) The symbol "feedbackStateSizes" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type FeedbackStateSize = (typeof feedbackStateSizes)[number];
-
-// @public (undocumented)
-export const feedbackStateSizes: readonly ["inline", "panel", "page", "widget"];
-
-// @public (undocumented)
-export type FeedbackStateSlot = (typeof feedbackStateSlots)[number];
-
-// @public (undocumented)
-export const feedbackStateSlots: readonly ["feedback-state", "feedback-state-header", "feedback-state-media", "feedback-state-title", "feedback-state-description", "feedback-state-detail", "feedback-state-content"];
-
-// @public (undocumented)
-export type FeedbackStateState = (typeof feedbackStateStates)[number];
-
-// @public (undocumented)
-export const feedbackStateStates: readonly ["empty", "error", "loading", "not-found", "no-results", "offline", "stale"];
-
-// @public (undocumented)
-export type FeedbackStateVisualArchetype = (typeof feedbackStateVisualArchetypes)[number];
-
-// @public (undocumented)
-export const feedbackStateVisualArchetypes: readonly ["action"];
-
-// @public (undocumented)
-export interface FieldContract {
-    // (undocumented)
-    defaultLegendVariant: FieldLegendVariant;
-    // (undocumented)
-    defaultOrientation: FieldOrientation;
-    // (undocumented)
-    legendVariants: readonly FieldLegendVariant[];
-    // (undocumented)
-    orientations: readonly FieldOrientation[];
-    // (undocumented)
-    slots: readonly FieldSlot[];
-    // (undocumented)
-    states: readonly FieldState[];
-    // (undocumented)
-    visualArchetypes: readonly FieldVisualArchetype[];
-}
 
 // @public (undocumented)
 export const fieldContract: {
@@ -3416,57 +1706,15 @@ export const fieldContract: {
     visualArchetypes: readonly ["field", "choice"];
 };
 
+// Warning: (ae-forgotten-export) The symbol "fieldLegendVariants" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type FieldLegendVariant = (typeof fieldLegendVariants)[number];
 
-// @public (undocumented)
-export const fieldLegendVariants: readonly ["legend", "label"];
-
+// Warning: (ae-forgotten-export) The symbol "fieldOrientations" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type FieldOrientation = (typeof fieldOrientations)[number];
-
-// @public (undocumented)
-export const fieldOrientations: readonly ["vertical", "horizontal", "responsive"];
-
-// @public (undocumented)
-export type FieldSlot = (typeof fieldSlots)[number];
-
-// @public (undocumented)
-export const fieldSlots: readonly ["field-set", "field-legend", "field-group", "field", "field-content", "field-label", "field-title", "field-description", "field-separator", "field-separator-content", "field-error"];
-
-// @public (undocumented)
-export type FieldState = (typeof fieldStates)[number];
-
-// @public @deprecated (undocumented)
-export type FieldStateAlias = keyof typeof fieldStateAliases;
-
-// @public
-export const fieldStateAliases: {
-    readonly default: "rest";
-};
-
-// @public (undocumented)
-export const fieldStates: readonly ["rest", "invalid", "disabled"];
-
-// @public (undocumented)
-export type FieldVisualArchetype = (typeof fieldVisualArchetypes)[number];
-
-// @public (undocumented)
-export const fieldVisualArchetypes: readonly ["field", "choice"];
-
-// @public (undocumented)
-export interface FileDropzoneContract {
-    // (undocumented)
-    defaultOrientation: FileDropzoneOrientation;
-    // (undocumented)
-    orientations: readonly FileDropzoneOrientation[];
-    // (undocumented)
-    slots: readonly FileDropzoneSlot[];
-    // (undocumented)
-    states: readonly FileDropzoneState[];
-    // (undocumented)
-    visualArchetypes: readonly FileDropzoneVisualArchetype[];
-}
 
 // @public (undocumented)
 export const fileDropzoneContract: {
@@ -3477,29 +1725,10 @@ export const fileDropzoneContract: {
     visualArchetypes: readonly ["field"];
 };
 
+// Warning: (ae-forgotten-export) The symbol "fileDropzoneOrientations" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type FileDropzoneOrientation = (typeof fileDropzoneOrientations)[number];
-
-// @public (undocumented)
-export const fileDropzoneOrientations: readonly ["vertical", "horizontal"];
-
-// @public (undocumented)
-export type FileDropzoneSlot = (typeof fileDropzoneSlots)[number];
-
-// @public (undocumented)
-export const fileDropzoneSlots: readonly ["file-dropzone", "file-dropzone-icon", "file-dropzone-label", "file-dropzone-description", "file-dropzone-input"];
-
-// @public (undocumented)
-export type FileDropzoneState = (typeof fileDropzoneStates)[number];
-
-// @public (undocumented)
-export const fileDropzoneStates: readonly ["rest", "hover", "focus-visible", "dragging", "busy", "invalid", "disabled"];
-
-// @public (undocumented)
-export type FileDropzoneVisualArchetype = (typeof fileDropzoneVisualArchetypes)[number];
-
-// @public (undocumented)
-export const fileDropzoneVisualArchetypes: readonly ["field"];
 
 // @public (undocumented)
 export type FontFamily = (typeof fonts)[number];
@@ -3508,77 +1737,16 @@ export type FontFamily = (typeof fonts)[number];
 export const fonts: readonly ["theme", "sans", "serif", "mono", "pixel"];
 
 // @public (undocumented)
-export interface FormContract {
-    // (undocumented)
-    slots: readonly FormSlot[];
-    // (undocumented)
-    states: readonly FormState[];
-    // (undocumented)
-    visualArchetypes: readonly FormVisualArchetype[];
-}
-
-// @public (undocumented)
 export const formContract: {
     slots: readonly ["form-item", "form-label", "form-description", "form-message"];
     states: readonly ["rest", "invalid"];
     visualArchetypes: readonly ["field"];
 };
 
-// @public (undocumented)
-export type FormSlot = (typeof formSlots)[number];
-
-// @public (undocumented)
-export const formSlots: readonly ["form-item", "form-label", "form-description", "form-message"];
-
-// @public (undocumented)
-export type FormState = (typeof formStates)[number];
-
-// @public @deprecated (undocumented)
-export type FormStateAlias = keyof typeof formStateAliases;
-
-// @public
-export const formStateAliases: {
-    readonly default: "rest";
-};
-
-// @public (undocumented)
-export const formStates: readonly ["rest", "invalid"];
-
-// @public (undocumented)
-export type FormVisualArchetype = (typeof formVisualArchetypes)[number];
-
-// @public (undocumented)
-export const formVisualArchetypes: readonly ["field"];
-
+// Warning: (ae-forgotten-export) The symbol "frameBorders" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type FrameBorder = (typeof frameBorders)[number];
-
-// @public (undocumented)
-export const frameBorders: readonly ["off", "subtle", "strong"];
-
-// @public (undocumented)
-export interface FrameContract {
-    // (undocumented)
-    borders: readonly FrameBorder[];
-    // (undocumented)
-    defaultBorder: FrameBorder;
-    // (undocumented)
-    defaultVariant: FrameVariant;
-    // (undocumented)
-    panelSurfaces: readonly FramePanelSurface[];
-    // (undocumented)
-    presets: typeof framePresets;
-    // (undocumented)
-    slots: readonly FrameSlot[];
-    // (undocumented)
-    states: readonly FrameState[];
-    // (undocumented)
-    trays: readonly FrameTray[];
-    // (undocumented)
-    variants: readonly FrameVariant[];
-    // (undocumented)
-    visualArchetypes: readonly FrameVisualArchetype[];
-}
 
 // @public (undocumented)
 export const frameContract: {
@@ -3603,83 +1771,26 @@ export const frameContract: {
     };
 };
 
+// Warning: (ae-forgotten-export) The symbol "framePanelSurfaces" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type FramePanelSurface = (typeof framePanelSurfaces)[number];
 
-// @public (undocumented)
-export const framePanelSurfaces: readonly ["background", "card", "muted", "none"];
-
-// @public
-export const framePresets: {
-    'muted-background': {
-        tray: "muted";
-        panel: "background";
-    };
-    'muted-card': {
-        tray: "muted";
-        panel: "card";
-    };
-};
-
-// @public (undocumented)
-export type FrameSlot = (typeof frameSlots)[number];
-
-// @public (undocumented)
-export const frameSlots: readonly ["frame", "frame-panel", "frame-panel-header", "frame-panel-title", "frame-panel-description", "frame-panel-footer"];
-
-// @public (undocumented)
-export type FrameState = (typeof frameStates)[number];
-
-// @public @deprecated (undocumented)
-export type FrameStateAlias = keyof typeof frameStateAliases;
-
-// @public
-export const frameStateAliases: {
-    readonly default: "rest";
-};
-
-// @public (undocumented)
-export const frameStates: readonly ["rest", "border-off", "border-subtle", "border-strong"];
-
+// Warning: (ae-forgotten-export) The symbol "frameTrays" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type FrameTray = (typeof frameTrays)[number];
 
-// @public (undocumented)
-export const frameTrays: readonly ["muted", "card", "background"];
-
+// Warning: (ae-forgotten-export) The symbol "frameVariants" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type FrameVariant = (typeof frameVariants)[number];
-
-// @public (undocumented)
-export const frameVariants: readonly ["muted-background", "muted-card"];
-
-// @public (undocumented)
-export type FrameVisualArchetype = (typeof frameVisualArchetypes)[number];
-
-// @public (undocumented)
-export const frameVisualArchetypes: readonly ["surface"];
 
 // @public
 export function getA11yPattern(id: A11yPatternId): A11yPatternContract;
 
 // @public (undocumented)
 export function getCrossRendererContract<Id extends CrossRendererContractId>(id: Id): CrossRendererContractById<Id>;
-
-// @public (undocumented)
-export interface GridChromeContract {
-    // (undocumented)
-    defaultLineStyle: GridChromeLineStyle;
-    // (undocumented)
-    defaultTone: GridChromeTone;
-    // (undocumented)
-    lineStyles: readonly GridChromeLineStyle[];
-    // (undocumented)
-    slots: readonly GridChromeSlot[];
-    // (undocumented)
-    tones: readonly GridChromeTone[];
-    // (undocumented)
-    visualArchetypes: readonly GridChromeVisualArchetype[];
-}
 
 // @public (undocumented)
 export const gridChromeContract: {
@@ -3692,63 +1803,11 @@ export const gridChromeContract: {
 };
 
 // @public (undocumented)
-export type GridChromeLineStyle = (typeof gridChromeLineStyles)[number];
-
-// @public (undocumented)
-export const gridChromeLineStyles: readonly ["dashed", "solid"];
-
-// @public (undocumented)
-export type GridChromeSlot = (typeof gridChromeSlots)[number];
-
-// @public (undocumented)
-export const gridChromeSlots: readonly ["grid-chrome", "grid-chrome-rails-root", "grid-chrome-rails", "grid-rule", "grid-rule-line", "grid-rule-crosshairs", "grid-crosshair", "grid-guides", "grid-guide"];
-
-// @public (undocumented)
-export type GridChromeTone = (typeof gridChromeTones)[number];
-
-// @public (undocumented)
-export const gridChromeTones: readonly ["subtle", "neutral", "strong"];
-
-// @public (undocumented)
-export type GridChromeVisualArchetype = (typeof gridChromeVisualArchetypes)[number];
-
-// @public (undocumented)
-export const gridChromeVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export interface HoverCardContract {
-    // (undocumented)
-    slots: readonly HoverCardSlot[];
-    // (undocumented)
-    states: readonly HoverCardState[];
-    // (undocumented)
-    visualArchetypes: readonly HoverCardVisualArchetype[];
-}
-
-// @public (undocumented)
 export const hoverCardContract: {
     slots: readonly ["hover-card", "hover-card-trigger", "hover-card-portal", "hover-card-positioner", "hover-card-content"];
     states: readonly ["closed", "open", "starting", "ending"];
     visualArchetypes: readonly ["overlay", "surface", "trigger"];
 };
-
-// @public (undocumented)
-export type HoverCardSlot = (typeof hoverCardSlots)[number];
-
-// @public (undocumented)
-export const hoverCardSlots: readonly ["hover-card", "hover-card-trigger", "hover-card-portal", "hover-card-positioner", "hover-card-content"];
-
-// @public (undocumented)
-export type HoverCardState = (typeof hoverCardStates)[number];
-
-// @public (undocumented)
-export const hoverCardStates: readonly ["closed", "open", "starting", "ending"];
-
-// @public (undocumented)
-export type HoverCardVisualArchetype = (typeof hoverCardVisualArchetypes)[number];
-
-// @public (undocumented)
-export const hoverCardVisualArchetypes: readonly ["overlay", "surface", "trigger"];
 
 // @public (undocumented)
 export type IconTheme = (typeof iconThemes)[number];
@@ -3757,42 +1816,10 @@ export type IconTheme = (typeof iconThemes)[number];
 export const iconThemes: readonly ["realistic", "color", "neutral", "primary"];
 
 // @public (undocumented)
-export interface ImageContract {
-    // (undocumented)
-    slots: readonly ImageSlot[];
-    // (undocumented)
-    visualArchetypes: readonly ImageVisualArchetype[];
-}
-
-// @public (undocumented)
 export const imageContract: {
     slots: readonly ["image"];
     visualArchetypes: readonly [];
 };
-
-// @public (undocumented)
-export type ImageSlot = (typeof imageSlots)[number];
-
-// @public (undocumented)
-export const imageSlots: readonly ["image"];
-
-// @public (undocumented)
-export type ImageVisualArchetype = (typeof imageVisualArchetypes)[number];
-
-// @public (undocumented)
-export const imageVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export interface InformBannerContract {
-    // (undocumented)
-    defaultSeverity: InformBannerSeverity;
-    // (undocumented)
-    severities: readonly InformBannerSeverity[];
-    // (undocumented)
-    slots: readonly InformBannerSlot[];
-    // (undocumented)
-    visualArchetypes: readonly InformBannerVisualArchetype[];
-}
 
 // @public (undocumented)
 export const informBannerContract: {
@@ -3801,38 +1828,6 @@ export const informBannerContract: {
     slots: readonly ["inform-banner", "inform-icon"];
     visualArchetypes: readonly [];
 };
-
-// @public (undocumented)
-export const informBannerSeverities: readonly ["info", "success", "warning", "error"];
-
-// @public (undocumented)
-export type InformBannerSeverity = (typeof informBannerSeverities)[number];
-
-// @public (undocumented)
-export type InformBannerSlot = (typeof informBannerSlots)[number];
-
-// @public (undocumented)
-export const informBannerSlots: readonly ["inform-banner", "inform-icon"];
-
-// @public (undocumented)
-export type InformBannerVisualArchetype = (typeof informBannerVisualArchetypes)[number];
-
-// @public (undocumented)
-export const informBannerVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export interface InformContract {
-    // (undocumented)
-    defaultSeverity: InformSeverity;
-    // (undocumented)
-    severities: readonly InformSeverity[];
-    // (undocumented)
-    slots: readonly InformSlot[];
-    // (undocumented)
-    states: readonly InformState[];
-    // (undocumented)
-    visualArchetypes: readonly InformVisualArchetype[];
-}
 
 // @public (undocumented)
 export const informContract: {
@@ -3844,20 +1839,6 @@ export const informContract: {
 };
 
 // @public (undocumented)
-export interface InformCornerFlyoutContract {
-    // (undocumented)
-    defaultSeverity: InformCornerFlyoutSeverity;
-    // (undocumented)
-    severities: readonly InformCornerFlyoutSeverity[];
-    // (undocumented)
-    slots: readonly InformCornerFlyoutSlot[];
-    // (undocumented)
-    states: readonly InformCornerFlyoutState[];
-    // (undocumented)
-    visualArchetypes: readonly InformCornerFlyoutVisualArchetype[];
-}
-
-// @public (undocumented)
 export const informCornerFlyoutContract: {
     defaultSeverity: "info";
     severities: readonly ["info", "success", "warning", "error"];
@@ -3865,42 +1846,6 @@ export const informCornerFlyoutContract: {
     states: readonly ["rest", "entered", "leaving"];
     visualArchetypes: readonly [];
 };
-
-// @public (undocumented)
-export const informCornerFlyoutSeverities: readonly ["info", "success", "warning", "error"];
-
-// @public (undocumented)
-export type InformCornerFlyoutSeverity = (typeof informCornerFlyoutSeverities)[number];
-
-// @public (undocumented)
-export type InformCornerFlyoutSlot = (typeof informCornerFlyoutSlots)[number];
-
-// @public (undocumented)
-export const informCornerFlyoutSlots: readonly ["inform-icon", "inform-thumbnail"];
-
-// @public (undocumented)
-export type InformCornerFlyoutState = (typeof informCornerFlyoutStates)[number];
-
-// @public (undocumented)
-export const informCornerFlyoutStates: readonly ["rest", "entered", "leaving"];
-
-// @public (undocumented)
-export type InformCornerFlyoutVisualArchetype = (typeof informCornerFlyoutVisualArchetypes)[number];
-
-// @public (undocumented)
-export const informCornerFlyoutVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export interface InformDialogContract {
-    // (undocumented)
-    defaultSeverity: InformDialogSeverity;
-    // (undocumented)
-    severities: readonly InformDialogSeverity[];
-    // (undocumented)
-    slots: readonly InformDialogSlot[];
-    // (undocumented)
-    visualArchetypes: readonly InformDialogVisualArchetype[];
-}
 
 // @public (undocumented)
 export const informDialogContract: {
@@ -3911,50 +1856,6 @@ export const informDialogContract: {
 };
 
 // @public (undocumented)
-export const informDialogSeverities: readonly ["info", "success", "warning", "error"];
-
-// @public (undocumented)
-export type InformDialogSeverity = (typeof informDialogSeverities)[number];
-
-// @public (undocumented)
-export type InformDialogSlot = (typeof informDialogSlots)[number];
-
-// @public (undocumented)
-export const informDialogSlots: readonly ["inform-icon", "inform-media"];
-
-// @public (undocumented)
-export type InformDialogVisualArchetype = (typeof informDialogVisualArchetypes)[number];
-
-// @public (undocumented)
-export const informDialogVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export const informSeverities: readonly ["info", "success", "warning", "error"];
-
-// @public (undocumented)
-export type InformSeverity = (typeof informSeverities)[number];
-
-// @public (undocumented)
-export type InformSlot = (typeof informSlots)[number];
-
-// @public (undocumented)
-export const informSlots: readonly ["inform-icon", "inform-thumbnail", "inform-media"];
-
-// @public (undocumented)
-export interface InformSpotlightContract {
-    // (undocumented)
-    defaultSeverity: InformSpotlightSeverity;
-    // (undocumented)
-    severities: readonly InformSpotlightSeverity[];
-    // (undocumented)
-    slots: readonly InformSpotlightSlot[];
-    // (undocumented)
-    states: readonly InformSpotlightState[];
-    // (undocumented)
-    visualArchetypes: readonly InformSpotlightVisualArchetype[];
-}
-
-// @public (undocumented)
 export const informSpotlightContract: {
     defaultSeverity: "info";
     severities: readonly ["info", "success", "warning", "error"];
@@ -3962,62 +1863,6 @@ export const informSpotlightContract: {
     states: readonly ["rest", "focus-visible"];
     visualArchetypes: readonly [];
 };
-
-// @public (undocumented)
-export const informSpotlightSeverities: readonly ["info", "success", "warning", "error"];
-
-// @public (undocumented)
-export type InformSpotlightSeverity = (typeof informSpotlightSeverities)[number];
-
-// @public (undocumented)
-export type InformSpotlightSlot = (typeof informSpotlightSlots)[number];
-
-// @public (undocumented)
-export const informSpotlightSlots: readonly ["inform-icon"];
-
-// @public (undocumented)
-export type InformSpotlightState = (typeof informSpotlightStates)[number];
-
-// @public (undocumented)
-export const informSpotlightStates: readonly ["rest", "focus-visible"];
-
-// @public (undocumented)
-export type InformSpotlightVisualArchetype = (typeof informSpotlightVisualArchetypes)[number];
-
-// @public (undocumented)
-export const informSpotlightVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export type InformState = (typeof informStates)[number];
-
-// @public (undocumented)
-export const informStates: readonly ["rest", "hover", "focus-visible"];
-
-// @public (undocumented)
-export type InformVisualArchetype = (typeof informVisualArchetypes)[number];
-
-// @public (undocumented)
-export const informVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export interface InputContract {
-    // (undocumented)
-    defaultSize: InputSize;
-    // (undocumented)
-    defaultVariant: InputVariant;
-    // (undocumented)
-    sizes: readonly InputSize[];
-    // (undocumented)
-    slots: readonly InputSlot[];
-    // (undocumented)
-    states: readonly InputState[];
-    // (undocumented)
-    tokenSlots: readonly InputTokenSlot[];
-    // (undocumented)
-    variants: readonly InputVariant[];
-    // (undocumented)
-    visualArchetypes: readonly InputVisualArchetype[];
-}
 
 // @public (undocumented)
 export const inputContract: {
@@ -4031,23 +1876,10 @@ export const inputContract: {
     visualArchetypes: readonly ["field"];
 };
 
+// Warning: (ae-forgotten-export) The symbol "inputGroupAligns" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type InputGroupAlign = (typeof inputGroupAligns)[number];
-
-// @public (undocumented)
-export const inputGroupAligns: readonly ["inline-start", "inline-end", "block-start", "block-end"];
-
-// @public (undocumented)
-export interface InputGroupContract {
-    // (undocumented)
-    aligns: readonly InputGroupAlign[];
-    // (undocumented)
-    slots: readonly InputGroupSlot[];
-    // (undocumented)
-    variants: readonly InputVariant[];
-    // (undocumented)
-    visualArchetypes: readonly InputGroupVisualArchetype[];
-}
 
 // @public (undocumented)
 export const inputGroupContract: {
@@ -4058,28 +1890,6 @@ export const inputGroupContract: {
 };
 
 // @public (undocumented)
-export type InputGroupSlot = (typeof inputGroupSlots)[number];
-
-// @public (undocumented)
-export const inputGroupSlots: readonly ["input-group", "input-group-addon", "input-group-button", "input-group-text"];
-
-// @public (undocumented)
-export type InputGroupVisualArchetype = (typeof inputGroupVisualArchetypes)[number];
-
-// @public (undocumented)
-export const inputGroupVisualArchetypes: readonly ["field"];
-
-// @public (undocumented)
-export interface InputOTPContract {
-    // (undocumented)
-    slots: readonly InputOTPSlot[];
-    // (undocumented)
-    states: readonly InputOTPState[];
-    // (undocumented)
-    visualArchetypes: readonly InputOTPVisualArchetype[];
-}
-
-// @public (undocumented)
 export const inputOTPContract: {
     slots: readonly ["input-otp", "input-otp-group", "input-otp-slot", "input-otp-separator"];
     states: readonly ["rest", "current", "disabled", "invalid"];
@@ -4087,117 +1897,17 @@ export const inputOTPContract: {
 };
 
 // @public (undocumented)
-export type InputOTPSlot = (typeof inputOTPSlots)[number];
-
-// @public (undocumented)
-export const inputOTPSlots: readonly ["input-otp", "input-otp-group", "input-otp-slot", "input-otp-separator"];
-
-// @public (undocumented)
-export type InputOTPState = (typeof inputOTPStates)[number];
-
-// @public @deprecated (undocumented)
-export type InputOTPStateAlias = keyof typeof inputOTPStateAliases;
-
-// @public
-export const inputOTPStateAliases: {
-    readonly active: "current";
-};
-
-// @public (undocumented)
-export const inputOTPStates: readonly ["rest", "current", "disabled", "invalid"];
-
-// @public (undocumented)
-export type InputOTPVisualArchetype = (typeof inputOTPVisualArchetypes)[number];
-
-// @public (undocumented)
-export const inputOTPVisualArchetypes: readonly ["field"];
-
-// @public (undocumented)
 export const inputs: readonly ["touch", "pointer", "keyboard"];
 
+// Warning: (ae-forgotten-export) The symbol "inputSizes" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type InputSize = (typeof inputSizes)[number];
 
-// @public (undocumented)
-export const inputSizes: readonly ["sm", "md", "lg"];
-
-// @public (undocumented)
-export type InputSlot = (typeof inputSlots)[number];
-
-// @public (undocumented)
-export const inputSlots: readonly ["input-control", "input"];
-
-// @public (undocumented)
-export type InputState = (typeof inputStates)[number];
-
-// @public @deprecated (undocumented)
-export type InputStateAlias = keyof typeof inputStateAliases;
-
-// @public
-export const inputStateAliases: {
-    readonly focus: "focus-visible";
-};
-
-// @public (undocumented)
-export const inputStates: readonly ["rest", "hover", "focus-visible", "disabled", "invalid"];
-
-// @public (undocumented)
-export type InputTokenSlot = (typeof inputTokenSlots)[number];
-
-// @public (undocumented)
-export const inputTokenSlots: readonly ["field.background", "field.border", "field.radius", "field.shadow", "field.focusRing", "field.focusBorder", "field.height", "field.paddingInline", "field.fontSize"];
-
+// Warning: (ae-forgotten-export) The symbol "inputVariants" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type InputVariant = (typeof inputVariants)[number];
-
-// @public (undocumented)
-export const inputVariants: readonly ["default", "filled", "plain"];
-
-// @public (undocumented)
-export type InputVisualArchetype = (typeof inputVisualArchetypes)[number];
-
-// @public (undocumented)
-export const inputVisualArchetypes: readonly ["field"];
-
-// @public (undocumented)
-export interface ItemContract {
-    // (undocumented)
-    defaultGroupSurface: ItemGroupSurface;
-    // (undocumented)
-    defaultGroupVariant: ItemGroupVariant;
-    // (undocumented)
-    defaultMediaAspect: ItemMediaAspect;
-    // (undocumented)
-    defaultMediaVariant: ItemMediaVariant;
-    // (undocumented)
-    defaultSize: ItemSize;
-    // (undocumented)
-    defaultTone: ItemTone;
-    // (undocumented)
-    defaultVariant: ItemVariant;
-    // (undocumented)
-    groupSurfaces: readonly ItemGroupSurface[];
-    // (undocumented)
-    groupVariants: readonly ItemGroupVariant[];
-    // (undocumented)
-    mediaAspects: readonly ItemMediaAspect[];
-    // (undocumented)
-    mediaHues: readonly ItemMediaHue[];
-    // (undocumented)
-    mediaVariants: readonly ItemMediaVariant[];
-    // (undocumented)
-    sizes: readonly ItemSize[];
-    // (undocumented)
-    slots: readonly ItemSlot[];
-    // (undocumented)
-    states: readonly ItemState[];
-    // (undocumented)
-    tones: readonly ItemTone[];
-    // (undocumented)
-    variants: readonly ItemVariant[];
-    // (undocumented)
-    visualArchetypes: readonly ItemVisualArchetype[];
-}
 
 // @public (undocumented)
 export const itemContract: {
@@ -4221,101 +1931,50 @@ export const itemContract: {
     tones: readonly ["neutral", "accent", "destructive"];
 };
 
+// Warning: (ae-forgotten-export) The symbol "itemGroupSurfaces" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type ItemGroupSurface = (typeof itemGroupSurfaces)[number];
 
-// @public (undocumented)
-export const itemGroupSurfaces: readonly ["card", "muted"];
-
+// Warning: (ae-forgotten-export) The symbol "itemGroupVariants" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type ItemGroupVariant = (typeof itemGroupVariants)[number];
 
-// @public (undocumented)
-export const itemGroupVariants: readonly ["default", "inset"];
-
+// Warning: (ae-forgotten-export) The symbol "itemMediaAspects" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type ItemMediaAspect = (typeof itemMediaAspects)[number];
 
-// @public (undocumented)
-export const itemMediaAspects: readonly ["square", "portrait", "landscape"];
-
+// Warning: (ae-forgotten-export) The symbol "itemMediaHues" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type ItemMediaHue = (typeof itemMediaHues)[number];
 
-// @public (undocumented)
-export const itemMediaHues: readonly ["red", "orange", "amber", "yellow", "lime", "green", "emerald", "teal", "cyan", "sky", "blue", "indigo", "violet", "purple", "fuchsia", "pink", "rose", "neutral"];
-
+// Warning: (ae-forgotten-export) The symbol "itemMediaVariants" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type ItemMediaVariant = (typeof itemMediaVariants)[number];
 
-// @public (undocumented)
-export const itemMediaVariants: readonly ["default", "icon", "image"];
-
+// Warning: (ae-forgotten-export) The symbol "itemSizes" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type ItemSize = (typeof itemSizes)[number];
 
+// Warning: (ae-forgotten-export) The symbol "itemSizeAliases" needs to be exported by the entry point index.d.ts
+//
 // @public @deprecated (undocumented)
 export type ItemSizeAlias = keyof typeof itemSizeAliases;
 
-// @public
-export const itemSizeAliases: {
-    readonly default: "md";
-};
-
-// @public (undocumented)
-export const itemSizes: readonly ["md", "sm", "xs"];
-
-// @public (undocumented)
-export type ItemSlot = (typeof itemSlots)[number];
-
-// @public (undocumented)
-export const itemSlots: readonly ["item-group", "item-group-label", "item-group-description", "item", "item-media", "item-content", "item-title", "item-meta", "item-description", "item-actions", "item-header", "item-footer", "item-separator"];
-
-// @public (undocumented)
-export type ItemState = (typeof itemStates)[number];
-
-// @public @deprecated (undocumented)
-export type ItemStateAlias = keyof typeof itemStateAliases;
-
-// @public
-export const itemStateAliases: {
-    readonly focus: "focus-visible";
-};
-
-// @public (undocumented)
-export const itemStates: readonly ["rest", "hover", "focus-visible", "selected", "current"];
-
+// Warning: (ae-forgotten-export) The symbol "itemTones" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type ItemTone = (typeof itemTones)[number];
 
-// @public (undocumented)
-export const itemTones: readonly ["neutral", "accent", "destructive"];
-
+// Warning: (ae-forgotten-export) The symbol "itemVariants" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type ItemVariant = (typeof itemVariants)[number];
-
-// @public (undocumented)
-export const itemVariants: readonly ["default", "outline", "muted"];
-
-// @public (undocumented)
-export type ItemVisualArchetype = (typeof itemVisualArchetypes)[number];
-
-// @public (undocumented)
-export const itemVisualArchetypes: readonly ["surface"];
-
-// @public (undocumented)
-export interface KbdContract {
-    // (undocumented)
-    defaultSize: KbdSize;
-    // (undocumented)
-    sizes: readonly KbdSize[];
-    // (undocumented)
-    slots: readonly KbdSlot[];
-    // (undocumented)
-    states: readonly KbdState[];
-    // (undocumented)
-    visualArchetypes: readonly KbdVisualArchetype[];
-}
 
 // @public (undocumented)
 export const kbdContract: {
@@ -4326,39 +1985,10 @@ export const kbdContract: {
     visualArchetypes: readonly ["marker"];
 };
 
+// Warning: (ae-forgotten-export) The symbol "kbdSizes" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type KbdSize = (typeof kbdSizes)[number];
-
-// @public (undocumented)
-export const kbdSizes: readonly ["sm", "md"];
-
-// @public (undocumented)
-export type KbdSlot = (typeof kbdSlots)[number];
-
-// @public (undocumented)
-export const kbdSlots: readonly ["kbd", "kbd-group"];
-
-// @public (undocumented)
-export type KbdState = (typeof kbdStates)[number];
-
-// @public (undocumented)
-export const kbdStates: readonly ["rest"];
-
-// @public (undocumented)
-export type KbdVisualArchetype = (typeof kbdVisualArchetypes)[number];
-
-// @public (undocumented)
-export const kbdVisualArchetypes: readonly ["marker"];
-
-// @public (undocumented)
-export interface LabelContract {
-    // (undocumented)
-    slots: readonly LabelSlot[];
-    // (undocumented)
-    states: readonly LabelState[];
-    // (undocumented)
-    visualArchetypes: readonly LabelVisualArchetype[];
-}
 
 // @public (undocumented)
 export const labelContract: {
@@ -4366,42 +1996,6 @@ export const labelContract: {
     states: readonly ["rest", "disabled", "invalid"];
     visualArchetypes: readonly ["field"];
 };
-
-// @public (undocumented)
-export type LabelSlot = (typeof labelSlots)[number];
-
-// @public (undocumented)
-export const labelSlots: readonly ["label"];
-
-// @public (undocumented)
-export type LabelState = (typeof labelStates)[number];
-
-// @public (undocumented)
-export const labelStates: readonly ["rest", "disabled", "invalid"];
-
-// @public (undocumented)
-export type LabelVisualArchetype = (typeof labelVisualArchetypes)[number];
-
-// @public (undocumented)
-export const labelVisualArchetypes: readonly ["field"];
-
-// @public (undocumented)
-export interface LayeredSceneContract {
-    // (undocumented)
-    defaultPlacement: LayeredScenePlacement;
-    // (undocumented)
-    defaultWidth: LayeredSceneWidth;
-    // (undocumented)
-    placements: readonly LayeredScenePlacement[];
-    // (undocumented)
-    slots: readonly LayeredSceneSlot[];
-    // (undocumented)
-    states: readonly LayeredSceneState[];
-    // (undocumented)
-    visualArchetypes: readonly LayeredSceneVisualArchetype[];
-    // (undocumented)
-    widths: readonly LayeredSceneWidth[];
-}
 
 // @public (undocumented)
 export const layeredSceneContract: {
@@ -4414,45 +2008,15 @@ export const layeredSceneContract: {
     visualArchetypes: readonly ["surface"];
 };
 
+// Warning: (ae-forgotten-export) The symbol "layeredScenePlacements" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type LayeredScenePlacement = (typeof layeredScenePlacements)[number];
 
-// @public (undocumented)
-export const layeredScenePlacements: readonly ["center-bottom", "end-bottom", "start-bottom"];
-
-// @public (undocumented)
-export type LayeredSceneSlot = (typeof layeredSceneSlots)[number];
-
-// @public (undocumented)
-export const layeredSceneSlots: readonly ["layered-scene", "layered-scene-content", "layered-scene-stage", "layered-scene-foreground"];
-
-// @public (undocumented)
-export type LayeredSceneState = (typeof layeredSceneStates)[number];
-
-// @public (undocumented)
-export const layeredSceneStates: readonly ["rest"];
-
-// @public (undocumented)
-export type LayeredSceneVisualArchetype = (typeof layeredSceneVisualArchetypes)[number];
-
-// @public (undocumented)
-export const layeredSceneVisualArchetypes: readonly ["surface"];
-
+// Warning: (ae-forgotten-export) The symbol "layeredSceneWidths" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type LayeredSceneWidth = (typeof layeredSceneWidths)[number];
-
-// @public (undocumented)
-export const layeredSceneWidths: readonly ["wide", "half"];
-
-// @public (undocumented)
-export interface LoadingRegionContract {
-    // (undocumented)
-    slots: readonly LoadingRegionSlot[];
-    // (undocumented)
-    states: readonly LoadingRegionState[];
-    // (undocumented)
-    visualArchetypes: readonly LoadingRegionVisualArchetype[];
-}
 
 // @public (undocumented)
 export const loadingRegionContract: {
@@ -4460,38 +2024,6 @@ export const loadingRegionContract: {
     states: readonly ["loading", "ready"];
     visualArchetypes: readonly [];
 };
-
-// @public (undocumented)
-export type LoadingRegionSlot = (typeof loadingRegionSlots)[number];
-
-// @public (undocumented)
-export const loadingRegionSlots: readonly ["loading-region"];
-
-// @public (undocumented)
-export type LoadingRegionState = (typeof loadingRegionStates)[number];
-
-// @public (undocumented)
-export const loadingRegionStates: readonly ["loading", "ready"];
-
-// @public (undocumented)
-export type LoadingRegionVisualArchetype = (typeof loadingRegionVisualArchetypes)[number];
-
-// @public (undocumented)
-export const loadingRegionVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export interface LoadMoreTriggerContract {
-    // (undocumented)
-    defaultVariant: LoadMoreTriggerVariant;
-    // (undocumented)
-    slots: readonly LoadMoreTriggerSlot[];
-    // (undocumented)
-    states: readonly LoadMoreTriggerState[];
-    // (undocumented)
-    variants: readonly LoadMoreTriggerVariant[];
-    // (undocumented)
-    visualArchetypes: readonly LoadMoreTriggerVisualArchetype[];
-}
 
 // @public (undocumented)
 export const loadMoreTriggerContract: {
@@ -4502,12 +2034,8 @@ export const loadMoreTriggerContract: {
     visualArchetypes: readonly ["surface", "action"];
 };
 
-// @public (undocumented)
-export type LoadMoreTriggerSlot = (typeof loadMoreTriggerSlots)[number];
-
-// @public (undocumented)
-export const loadMoreTriggerSlots: readonly ["load-more-trigger", "load-more-trigger-message", "load-more-trigger-icon", "load-more-trigger-spinner", "load-more-trigger-action"];
-
+// Warning: (ae-forgotten-export) The symbol "loadMoreTriggerStates" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type LoadMoreTriggerState = (typeof loadMoreTriggerStates)[number];
 
@@ -4519,36 +2047,10 @@ export const loadMoreTriggerStateAliases: {
     readonly idle: "rest";
 };
 
-// @public (undocumented)
-export const loadMoreTriggerStates: readonly ["rest", "loading", "failed", "exhausted", "hidden", "custom"];
-
+// Warning: (ae-forgotten-export) The symbol "loadMoreTriggerVariants" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type LoadMoreTriggerVariant = (typeof loadMoreTriggerVariants)[number];
-
-// @public (undocumented)
-export const loadMoreTriggerVariants: readonly ["default", "minimal", "prominent"];
-
-// @public (undocumented)
-export type LoadMoreTriggerVisualArchetype = (typeof loadMoreTriggerVisualArchetypes)[number];
-
-// @public (undocumented)
-export const loadMoreTriggerVisualArchetypes: readonly ["surface", "action"];
-
-// @public (undocumented)
-export interface MarqueeContract {
-    // (undocumented)
-    defaultGap: string;
-    // (undocumented)
-    defaultRepeat: number;
-    // (undocumented)
-    orientations: readonly MarqueeOrientation[];
-    // (undocumented)
-    slots: readonly MarqueeSlot[];
-    // (undocumented)
-    states: readonly MarqueeState[];
-    // (undocumented)
-    visualArchetypes: readonly VisualArchetypeId[];
-}
 
 // @public (undocumented)
 export const marqueeContract: {
@@ -4561,77 +2063,12 @@ export const marqueeContract: {
 };
 
 // @public (undocumented)
-export type MarqueeOrientation = (typeof marqueeOrientations)[number];
-
-// @public (undocumented)
-export const marqueeOrientations: readonly ["horizontal", "vertical"];
-
-// @public (undocumented)
-export type MarqueeSlot = (typeof marqueeSlots)[number];
-
-// @public (undocumented)
-export const marqueeSlots: readonly ["marquee", "marquee-track"];
-
-// @public (undocumented)
-export type MarqueeState = (typeof marqueeStates)[number];
-
-// @public (undocumented)
-export const marqueeStates: readonly ["running", "paused", "hover-paused", "reduced-motion"];
-
-// @public (undocumented)
-export const marqueeVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export interface MdxCalloutContract {
-    // (undocumented)
-    defaultTone: MdxCalloutTone;
-    // (undocumented)
-    slots: readonly MdxCalloutSlot[];
-    // (undocumented)
-    tones: readonly MdxCalloutTone[];
-    // (undocumented)
-    visualArchetypes: readonly MdxCalloutVisualArchetype[];
-}
-
-// @public (undocumented)
 export const mdxCalloutContract: {
     defaultTone: "info";
     tones: readonly ["info", "warning", "error", "success"];
     slots: readonly ["icon", "title", "body", "actions"];
     visualArchetypes: readonly [];
 };
-
-// @public (undocumented)
-export type MdxCalloutSlot = (typeof mdxCalloutSlots)[number];
-
-// @public (undocumented)
-export const mdxCalloutSlots: readonly ["icon", "title", "body", "actions"];
-
-// @public (undocumented)
-export type MdxCalloutTone = (typeof mdxCalloutTones)[number];
-
-// @public (undocumented)
-export const mdxCalloutTones: readonly ["info", "warning", "error", "success"];
-
-// @public (undocumented)
-export type MdxCalloutVisualArchetype = (typeof mdxCalloutVisualArchetypes)[number];
-
-// @public (undocumented)
-export const mdxCalloutVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export interface MdxCodeBlockContract {
-    // (undocumented)
-    defaultVariant: MdxCodeBlockVariant;
-    // (undocumented)
-    slots: readonly MdxCodeBlockSlot[];
-    // (undocumented)
-    states: readonly MdxCodeBlockState[];
-    // (undocumented)
-    variants: readonly MdxCodeBlockVariant[];
-    // (undocumented)
-    visualArchetypes: readonly MdxCodeBlockVisualArchetype[];
-}
 
 // @public (undocumented)
 export const mdxCodeBlockContract: {
@@ -4643,92 +2080,16 @@ export const mdxCodeBlockContract: {
 };
 
 // @public (undocumented)
-export type MdxCodeBlockSlot = (typeof mdxCodeBlockSlots)[number];
-
-// @public (undocumented)
-export const mdxCodeBlockSlots: readonly ["mdx-code-block"];
-
-// @public (undocumented)
-export type MdxCodeBlockState = (typeof mdxCodeBlockStates)[number];
-
-// @public (undocumented)
-export const mdxCodeBlockStates: readonly ["focus-visible", "hover", "rest"];
-
-// @public (undocumented)
-export type MdxCodeBlockVariant = (typeof mdxCodeBlockVariants)[number];
-
-// @public (undocumented)
-export const mdxCodeBlockVariants: readonly ["article", "embedded"];
-
-// @public (undocumented)
-export type MdxCodeBlockVisualArchetype = (typeof mdxCodeBlockVisualArchetypes)[number];
-
-// @public (undocumented)
-export const mdxCodeBlockVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export interface MdxColorSwatchContract {
-    // (undocumented)
-    slots: readonly MdxColorSwatchSlot[];
-    // (undocumented)
-    visualArchetypes: readonly MdxColorSwatchVisualArchetype[];
-}
-
-// @public (undocumented)
 export const mdxColorSwatchContract: {
     slots: readonly ["mdx-color-swatch"];
     visualArchetypes: readonly [];
 };
 
 // @public (undocumented)
-export type MdxColorSwatchSlot = (typeof mdxColorSwatchSlots)[number];
-
-// @public (undocumented)
-export const mdxColorSwatchSlots: readonly ["mdx-color-swatch"];
-
-// @public (undocumented)
-export type MdxColorSwatchVisualArchetype = (typeof mdxColorSwatchVisualArchetypes)[number];
-
-// @public (undocumented)
-export const mdxColorSwatchVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export interface MdxCompareContract {
-    // (undocumented)
-    slots: readonly MdxCompareSlot[];
-    // (undocumented)
-    visualArchetypes: readonly MdxCompareVisualArchetype[];
-}
-
-// @public (undocumented)
 export const mdxCompareContract: {
     slots: readonly ["mdx-compare-items"];
     visualArchetypes: readonly [];
 };
-
-// @public (undocumented)
-export type MdxCompareSlot = (typeof mdxCompareSlots)[number];
-
-// @public (undocumented)
-export const mdxCompareSlots: readonly ["mdx-compare-items"];
-
-// @public (undocumented)
-export type MdxCompareVisualArchetype = (typeof mdxCompareVisualArchetypes)[number];
-
-// @public (undocumented)
-export const mdxCompareVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export interface MdxComparisonPairContract {
-    // (undocumented)
-    defaultSide: MdxComparisonPairSide;
-    // (undocumented)
-    sides: readonly MdxComparisonPairSide[];
-    // (undocumented)
-    slots: readonly MdxComparisonPairSlot[];
-    // (undocumented)
-    visualArchetypes: readonly MdxComparisonPairVisualArchetype[];
-}
 
 // @public (undocumented)
 export const mdxComparisonPairContract: {
@@ -4739,65 +2100,11 @@ export const mdxComparisonPairContract: {
 };
 
 // @public (undocumented)
-export type MdxComparisonPairSide = (typeof mdxComparisonPairSides)[number];
-
-// @public (undocumented)
-export const mdxComparisonPairSides: readonly ["before", "after"];
-
-// @public (undocumented)
-export type MdxComparisonPairSlot = (typeof mdxComparisonPairSlots)[number];
-
-// @public (undocumented)
-export const mdxComparisonPairSlots: readonly ["mdx-comparison-pair"];
-
-// @public (undocumented)
-export type MdxComparisonPairVisualArchetype = (typeof mdxComparisonPairVisualArchetypes)[number];
-
-// @public (undocumented)
-export const mdxComparisonPairVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export interface MdxCreditsContract {
-    // (undocumented)
-    slots: readonly MdxCreditsSlot[];
-    // (undocumented)
-    states: readonly MdxCreditsState[];
-    // (undocumented)
-    visualArchetypes: readonly MdxCreditsVisualArchetype[];
-}
-
-// @public (undocumented)
 export const mdxCreditsContract: {
     states: readonly ["pressed", "hover", "rest"];
     slots: readonly ["mdx-credits"];
     visualArchetypes: readonly [];
 };
-
-// @public (undocumented)
-export type MdxCreditsSlot = (typeof mdxCreditsSlots)[number];
-
-// @public (undocumented)
-export const mdxCreditsSlots: readonly ["mdx-credits"];
-
-// @public (undocumented)
-export type MdxCreditsState = (typeof mdxCreditsStates)[number];
-
-// @public (undocumented)
-export const mdxCreditsStates: readonly ["pressed", "hover", "rest"];
-
-// @public (undocumented)
-export type MdxCreditsVisualArchetype = (typeof mdxCreditsVisualArchetypes)[number];
-
-// @public (undocumented)
-export const mdxCreditsVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export interface MdxDemoStageContract {
-    // (undocumented)
-    slots: readonly MdxDemoStageSlot[];
-    // (undocumented)
-    visualArchetypes: readonly MdxDemoStageVisualArchetype[];
-}
 
 // @public (undocumented)
 export const mdxDemoStageContract: {
@@ -4806,52 +2113,10 @@ export const mdxDemoStageContract: {
 };
 
 // @public (undocumented)
-export type MdxDemoStageSlot = (typeof mdxDemoStageSlots)[number];
-
-// @public (undocumented)
-export const mdxDemoStageSlots: readonly ["mdx-demo-stage"];
-
-// @public (undocumented)
-export type MdxDemoStageVisualArchetype = (typeof mdxDemoStageVisualArchetypes)[number];
-
-// @public (undocumented)
-export const mdxDemoStageVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export interface MdxDocExampleContract {
-    // (undocumented)
-    slots: readonly MdxDocExampleSlot[];
-    // (undocumented)
-    visualArchetypes: readonly MdxDocExampleVisualArchetype[];
-}
-
-// @public (undocumented)
 export const mdxDocExampleContract: {
     slots: readonly ["mdx-doc-example"];
     visualArchetypes: readonly [];
 };
-
-// @public (undocumented)
-export type MdxDocExampleSlot = (typeof mdxDocExampleSlots)[number];
-
-// @public (undocumented)
-export const mdxDocExampleSlots: readonly ["mdx-doc-example"];
-
-// @public (undocumented)
-export type MdxDocExampleVisualArchetype = (typeof mdxDocExampleVisualArchetypes)[number];
-
-// @public (undocumented)
-export const mdxDocExampleVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export interface MdxEditorContract {
-    // (undocumented)
-    slots: readonly MdxEditorSlot[];
-    // (undocumented)
-    states: readonly MdxEditorState[];
-    // (undocumented)
-    visualArchetypes: readonly MdxEditorVisualArchetype[];
-}
 
 // @public (undocumented)
 export const mdxEditorContract: {
@@ -4859,48 +2124,6 @@ export const mdxEditorContract: {
     slots: readonly ["mdx-editor"];
     visualArchetypes: readonly [];
 };
-
-// @public (undocumented)
-export type MdxEditorSlot = (typeof mdxEditorSlots)[number];
-
-// @public (undocumented)
-export const mdxEditorSlots: readonly ["mdx-editor"];
-
-// @public (undocumented)
-export type MdxEditorState = (typeof mdxEditorStates)[number];
-
-// @public (undocumented)
-export const mdxEditorStates: readonly ["focus-visible", "rest"];
-
-// @public (undocumented)
-export type MdxEditorVisualArchetype = (typeof mdxEditorVisualArchetypes)[number];
-
-// @public (undocumented)
-export const mdxEditorVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export type MdxExampleAlign = (typeof mdxExampleAligns)[number];
-
-// @public (undocumented)
-export const mdxExampleAligns: readonly ["center", "start"];
-
-// @public (undocumented)
-export interface MdxExampleContract {
-    // (undocumented)
-    aligns: readonly MdxExampleAlign[];
-    // (undocumented)
-    defaultAlign: MdxExampleAlign;
-    // (undocumented)
-    defaultPlacement: MdxExamplePlacement;
-    // (undocumented)
-    placements: readonly MdxExamplePlacement[];
-    // (undocumented)
-    slots: readonly MdxExampleSlot[];
-    // (undocumented)
-    states: readonly MdxExampleState[];
-    // (undocumented)
-    visualArchetypes: readonly MdxExampleVisualArchetype[];
-}
 
 // @public (undocumented)
 export const mdxExampleContract: {
@@ -4914,58 +2137,10 @@ export const mdxExampleContract: {
 };
 
 // @public (undocumented)
-export type MdxExamplePlacement = (typeof mdxExamplePlacements)[number];
-
-// @public (undocumented)
-export const mdxExamplePlacements: readonly ["standalone", "embedded"];
-
-// @public (undocumented)
-export type MdxExampleSlot = (typeof mdxExampleSlots)[number];
-
-// @public (undocumented)
-export const mdxExampleSlots: readonly ["mdx-example"];
-
-// @public (undocumented)
-export type MdxExampleState = (typeof mdxExampleStates)[number];
-
-// @public (undocumented)
-export const mdxExampleStates: readonly ["rest"];
-
-// @public (undocumented)
-export type MdxExampleVisualArchetype = (typeof mdxExampleVisualArchetypes)[number];
-
-// @public (undocumented)
-export const mdxExampleVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export interface MdxFrameContract {
-    // (undocumented)
-    slots: readonly MdxFrameSlot[];
-    // (undocumented)
-    visualArchetypes: readonly MdxFrameVisualArchetype[];
-}
-
-// @public (undocumented)
 export const mdxFrameContract: {
     slots: readonly [];
     visualArchetypes: readonly [];
 };
-
-// @public (undocumented)
-export interface MdxFrameItemContract {
-    // (undocumented)
-    defaultTone: MdxFrameItemTone;
-    // (undocumented)
-    slots: readonly MdxFrameItemSlot[];
-    // Warning: (ae-forgotten-export) The symbol "MdxFrameItemState" needs to be exported by the entry point index.d.ts
-    //
-    // (undocumented)
-    states: readonly MdxFrameItemState[];
-    // (undocumented)
-    tones: readonly MdxFrameItemTone[];
-    // (undocumented)
-    visualArchetypes: readonly MdxFrameItemVisualArchetype[];
-}
 
 // @public (undocumented)
 export const mdxFrameItemContract: {
@@ -4977,50 +2152,6 @@ export const mdxFrameItemContract: {
 };
 
 // @public (undocumented)
-export type MdxFrameItemSlot = (typeof mdxFrameItemSlots)[number];
-
-// @public (undocumented)
-export const mdxFrameItemSlots: readonly ["mdx-frame-item-heading", "mdx-frame-item-title", "mdx-frame-item-body"];
-
-// @public (undocumented)
-export type MdxFrameItemTone = (typeof mdxFrameItemTones)[number];
-
-// @public (undocumented)
-export const mdxFrameItemTones: readonly ["neutral", "negative", "positive", "warning"];
-
-// @public (undocumented)
-export type MdxFrameItemVisualArchetype = (typeof mdxFrameItemVisualArchetypes)[number];
-
-// @public (undocumented)
-export const mdxFrameItemVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export type MdxFrameSlot = (typeof mdxFrameSlots)[number];
-
-// @public (undocumented)
-export const mdxFrameSlots: readonly [];
-
-// @public (undocumented)
-export type MdxFrameVisualArchetype = (typeof mdxFrameVisualArchetypes)[number];
-
-// @public (undocumented)
-export const mdxFrameVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export interface MdxImageCompareContract {
-    // (undocumented)
-    defaultOrientation: MdxImageCompareOrientation;
-    // (undocumented)
-    orientations: readonly MdxImageCompareOrientation[];
-    // (undocumented)
-    slots: readonly MdxImageCompareSlot[];
-    // (undocumented)
-    states: readonly MdxImageCompareState[];
-    // (undocumented)
-    visualArchetypes: readonly MdxImageCompareVisualArchetype[];
-}
-
-// @public (undocumented)
 export const mdxImageCompareContract: {
     defaultOrientation: "horizontal";
     orientations: readonly ["horizontal", "vertical"];
@@ -5030,64 +2161,10 @@ export const mdxImageCompareContract: {
 };
 
 // @public (undocumented)
-export type MdxImageCompareOrientation = (typeof mdxImageCompareOrientations)[number];
-
-// @public (undocumented)
-export const mdxImageCompareOrientations: readonly ["horizontal", "vertical"];
-
-// @public (undocumented)
-export type MdxImageCompareSlot = (typeof mdxImageCompareSlots)[number];
-
-// @public (undocumented)
-export const mdxImageCompareSlots: readonly ["mdx-image-compare"];
-
-// @public (undocumented)
-export type MdxImageCompareState = (typeof mdxImageCompareStates)[number];
-
-// @public (undocumented)
-export const mdxImageCompareStates: readonly ["focus-visible", "hover", "pressed", "rest"];
-
-// @public (undocumented)
-export type MdxImageCompareVisualArchetype = (typeof mdxImageCompareVisualArchetypes)[number];
-
-// @public (undocumented)
-export const mdxImageCompareVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export interface MdxKeyIdeaContract {
-    // (undocumented)
-    slots: readonly MdxKeyIdeaSlot[];
-    // (undocumented)
-    visualArchetypes: readonly MdxKeyIdeaVisualArchetype[];
-}
-
-// @public (undocumented)
 export const mdxKeyIdeaContract: {
     slots: readonly ["mdx-key-idea-body"];
     visualArchetypes: readonly [];
 };
-
-// @public (undocumented)
-export type MdxKeyIdeaSlot = (typeof mdxKeyIdeaSlots)[number];
-
-// @public (undocumented)
-export const mdxKeyIdeaSlots: readonly ["mdx-key-idea-body"];
-
-// @public (undocumented)
-export type MdxKeyIdeaVisualArchetype = (typeof mdxKeyIdeaVisualArchetypes)[number];
-
-// @public (undocumented)
-export const mdxKeyIdeaVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export interface MdxLayerStackContract {
-    // (undocumented)
-    slots: readonly MdxLayerStackSlot[];
-    // (undocumented)
-    states: readonly MdxLayerStackState[];
-    // (undocumented)
-    visualArchetypes: readonly MdxLayerStackVisualArchetype[];
-}
 
 // @public (undocumented)
 export const mdxLayerStackContract: {
@@ -5095,38 +2172,6 @@ export const mdxLayerStackContract: {
     slots: readonly ["mdx-layer-stack"];
     visualArchetypes: readonly [];
 };
-
-// @public (undocumented)
-export type MdxLayerStackSlot = (typeof mdxLayerStackSlots)[number];
-
-// @public (undocumented)
-export const mdxLayerStackSlots: readonly ["mdx-layer-stack"];
-
-// @public (undocumented)
-export type MdxLayerStackState = (typeof mdxLayerStackStates)[number];
-
-// @public (undocumented)
-export const mdxLayerStackStates: readonly ["hover", "rest"];
-
-// @public (undocumented)
-export type MdxLayerStackVisualArchetype = (typeof mdxLayerStackVisualArchetypes)[number];
-
-// @public (undocumented)
-export const mdxLayerStackVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export interface MdxLayoutContract {
-    // (undocumented)
-    defaultGap: MdxLayoutGap;
-    // (undocumented)
-    gaps: readonly MdxLayoutGap[];
-    // (undocumented)
-    slots: readonly MdxLayoutSlot[];
-    // (undocumented)
-    states: readonly MdxLayoutState[];
-    // (undocumented)
-    visualArchetypes: readonly MdxLayoutVisualArchetype[];
-}
 
 // @public (undocumented)
 export const mdxLayoutContract: {
@@ -5138,40 +2183,6 @@ export const mdxLayoutContract: {
 };
 
 // @public (undocumented)
-export type MdxLayoutGap = (typeof mdxLayoutGaps)[number];
-
-// @public (undocumented)
-export const mdxLayoutGaps: readonly ["sm", "md", "lg"];
-
-// @public (undocumented)
-export type MdxLayoutSlot = (typeof mdxLayoutSlots)[number];
-
-// @public (undocumented)
-export const mdxLayoutSlots: readonly ["mdx-layout"];
-
-// @public (undocumented)
-export type MdxLayoutState = (typeof mdxLayoutStates)[number];
-
-// @public (undocumented)
-export const mdxLayoutStates: readonly ["rest"];
-
-// @public (undocumented)
-export type MdxLayoutVisualArchetype = (typeof mdxLayoutVisualArchetypes)[number];
-
-// @public (undocumented)
-export const mdxLayoutVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export interface MdxMediaContract {
-    // (undocumented)
-    slots: readonly MdxMediaSlot[];
-    // (undocumented)
-    states: readonly MdxMediaState[];
-    // (undocumented)
-    visualArchetypes: readonly MdxMediaVisualArchetype[];
-}
-
-// @public (undocumented)
 export const mdxMediaContract: {
     states: readonly ["focus-visible", "hover", "no-hover", "rest"];
     slots: readonly ["mdx-media"];
@@ -5179,58 +2190,10 @@ export const mdxMediaContract: {
 };
 
 // @public (undocumented)
-export interface MdxMediaPlaceholderContract {
-    // (undocumented)
-    slots: readonly MdxMediaPlaceholderSlot[];
-    // (undocumented)
-    visualArchetypes: readonly MdxMediaPlaceholderVisualArchetype[];
-}
-
-// @public (undocumented)
 export const mdxMediaPlaceholderContract: {
     slots: readonly ["mdx-media-placeholder"];
     visualArchetypes: readonly [];
 };
-
-// @public (undocumented)
-export type MdxMediaPlaceholderSlot = (typeof mdxMediaPlaceholderSlots)[number];
-
-// @public (undocumented)
-export const mdxMediaPlaceholderSlots: readonly ["mdx-media-placeholder"];
-
-// @public (undocumented)
-export type MdxMediaPlaceholderVisualArchetype = (typeof mdxMediaPlaceholderVisualArchetypes)[number];
-
-// @public (undocumented)
-export const mdxMediaPlaceholderVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export type MdxMediaSlot = (typeof mdxMediaSlots)[number];
-
-// @public (undocumented)
-export const mdxMediaSlots: readonly ["mdx-media"];
-
-// @public (undocumented)
-export type MdxMediaState = (typeof mdxMediaStates)[number];
-
-// @public (undocumented)
-export const mdxMediaStates: readonly ["focus-visible", "hover", "no-hover", "rest"];
-
-// @public (undocumented)
-export type MdxMediaVisualArchetype = (typeof mdxMediaVisualArchetypes)[number];
-
-// @public (undocumented)
-export const mdxMediaVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export interface MdxMermaidContract {
-    // (undocumented)
-    slots: readonly MdxMermaidSlot[];
-    // (undocumented)
-    states: readonly MdxMermaidState[];
-    // (undocumented)
-    visualArchetypes: readonly MdxMermaidVisualArchetype[];
-}
 
 // @public (undocumented)
 export const mdxMermaidContract: {
@@ -5240,58 +2203,10 @@ export const mdxMermaidContract: {
 };
 
 // @public (undocumented)
-export type MdxMermaidSlot = (typeof mdxMermaidSlots)[number];
-
-// @public (undocumented)
-export const mdxMermaidSlots: readonly ["mdx-mermaid"];
-
-// @public (undocumented)
-export type MdxMermaidState = (typeof mdxMermaidStates)[number];
-
-// @public (undocumented)
-export const mdxMermaidStates: readonly ["focus-visible", "rest"];
-
-// @public (undocumented)
-export type MdxMermaidVisualArchetype = (typeof mdxMermaidVisualArchetypes)[number];
-
-// @public (undocumented)
-export const mdxMermaidVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export interface MdxPageMetaContract {
-    // (undocumented)
-    slots: readonly MdxPageMetaSlot[];
-    // (undocumented)
-    visualArchetypes: readonly MdxPageMetaVisualArchetype[];
-}
-
-// @public (undocumented)
 export const mdxPageMetaContract: {
     slots: readonly ["mdx-page-meta"];
     visualArchetypes: readonly [];
 };
-
-// @public (undocumented)
-export type MdxPageMetaSlot = (typeof mdxPageMetaSlots)[number];
-
-// @public (undocumented)
-export const mdxPageMetaSlots: readonly ["mdx-page-meta"];
-
-// @public (undocumented)
-export type MdxPageMetaVisualArchetype = (typeof mdxPageMetaVisualArchetypes)[number];
-
-// @public (undocumented)
-export const mdxPageMetaVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export interface MdxPageSkeletonContract {
-    // (undocumented)
-    slots: readonly MdxPageSkeletonSlot[];
-    // (undocumented)
-    states: readonly MdxPageSkeletonState[];
-    // (undocumented)
-    visualArchetypes: readonly MdxPageSkeletonVisualArchetype[];
-}
 
 // @public (undocumented)
 export const mdxPageSkeletonContract: {
@@ -5299,42 +2214,6 @@ export const mdxPageSkeletonContract: {
     slots: readonly ["mdx-page-skeleton"];
     visualArchetypes: readonly [];
 };
-
-// @public (undocumented)
-export type MdxPageSkeletonSlot = (typeof mdxPageSkeletonSlots)[number];
-
-// @public (undocumented)
-export const mdxPageSkeletonSlots: readonly ["mdx-page-skeleton"];
-
-// @public (undocumented)
-export type MdxPageSkeletonState = (typeof mdxPageSkeletonStates)[number];
-
-// @public (undocumented)
-export const mdxPageSkeletonStates: readonly ["rest"];
-
-// @public (undocumented)
-export type MdxPageSkeletonVisualArchetype = (typeof mdxPageSkeletonVisualArchetypes)[number];
-
-// @public (undocumented)
-export const mdxPageSkeletonVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export interface MdxPageTocContract {
-    // (undocumented)
-    defaultDepth: MdxPageTocDepth;
-    // (undocumented)
-    defaultLayout: MdxPageTocLayout;
-    // (undocumented)
-    depths: readonly MdxPageTocDepth[];
-    // (undocumented)
-    layouts: readonly MdxPageTocLayout[];
-    // (undocumented)
-    slots: readonly MdxPageTocSlot[];
-    // (undocumented)
-    states: readonly MdxPageTocState[];
-    // (undocumented)
-    visualArchetypes: readonly MdxPageTocVisualArchetype[];
-}
 
 // @public (undocumented)
 export const mdxPageTocContract: {
@@ -5348,52 +2227,6 @@ export const mdxPageTocContract: {
 };
 
 // @public (undocumented)
-export type MdxPageTocDepth = (typeof mdxPageTocDepths)[number];
-
-// @public (undocumented)
-export const mdxPageTocDepths: readonly ["2", "3"];
-
-// @public (undocumented)
-export type MdxPageTocLayout = (typeof mdxPageTocLayouts)[number];
-
-// @public (undocumented)
-export const mdxPageTocLayouts: readonly ["rail", "list"];
-
-// @public (undocumented)
-export type MdxPageTocSlot = (typeof mdxPageTocSlots)[number];
-
-// @public (undocumented)
-export const mdxPageTocSlots: readonly ["mdx-page-toc"];
-
-// @public (undocumented)
-export type MdxPageTocState = (typeof mdxPageTocStates)[number];
-
-// @public (undocumented)
-export const mdxPageTocStates: readonly ["current", "focus-visible", "hover", "rest"];
-
-// @public (undocumented)
-export type MdxPageTocVisualArchetype = (typeof mdxPageTocVisualArchetypes)[number];
-
-// @public (undocumented)
-export const mdxPageTocVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export interface MdxProseContract {
-    // Warning: (ae-forgotten-export) The symbol "MdxProseVariant" needs to be exported by the entry point index.d.ts
-    //
-    // (undocumented)
-    defaultVariant: MdxProseVariant;
-    // (undocumented)
-    slots: readonly MdxProseSlot[];
-    // (undocumented)
-    states: readonly MdxProseState[];
-    // (undocumented)
-    variants: readonly MdxProseVariant[];
-    // (undocumented)
-    visualArchetypes: readonly MdxProseVisualArchetype[];
-}
-
-// @public (undocumented)
 export const mdxProseContract: {
     defaultVariant: "article";
     variants: readonly ["article", "narrow", "docs"];
@@ -5403,65 +2236,11 @@ export const mdxProseContract: {
 };
 
 // @public (undocumented)
-export type MdxProseSlot = (typeof mdxProseSlots)[number];
-
-// @public (undocumented)
-export const mdxProseSlots: readonly ["mdx"];
-
-// @public (undocumented)
-export type MdxProseState = (typeof mdxProseStates)[number];
-
-// @public (undocumented)
-export const mdxProseStates: readonly ["hover", "rest"];
-
-// @public (undocumented)
-export type MdxProseVisualArchetype = (typeof mdxProseVisualArchetypes)[number];
-
-// @public (undocumented)
-export const mdxProseVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export interface MdxResourceListContract {
-    // (undocumented)
-    slots: readonly MdxResourceListSlot[];
-    // (undocumented)
-    states: readonly MdxResourceListState[];
-    // (undocumented)
-    visualArchetypes: readonly MdxResourceListVisualArchetype[];
-}
-
-// @public (undocumented)
 export const mdxResourceListContract: {
     states: readonly ["rest", "hover", "focus-visible"];
     slots: readonly ["mdx-resource-list-row"];
     visualArchetypes: readonly [];
 };
-
-// @public (undocumented)
-export type MdxResourceListSlot = (typeof mdxResourceListSlots)[number];
-
-// @public (undocumented)
-export const mdxResourceListSlots: readonly ["mdx-resource-list-row"];
-
-// @public (undocumented)
-export type MdxResourceListState = (typeof mdxResourceListStates)[number];
-
-// @public (undocumented)
-export const mdxResourceListStates: readonly ["rest", "hover", "focus-visible"];
-
-// @public (undocumented)
-export type MdxResourceListVisualArchetype = (typeof mdxResourceListVisualArchetypes)[number];
-
-// @public (undocumented)
-export const mdxResourceListVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export interface MdxScrollStageContract {
-    // (undocumented)
-    slots: readonly MdxScrollStageSlot[];
-    // (undocumented)
-    visualArchetypes: readonly MdxScrollStageVisualArchetype[];
-}
 
 // @public (undocumented)
 export const mdxScrollStageContract: {
@@ -5470,54 +2249,10 @@ export const mdxScrollStageContract: {
 };
 
 // @public (undocumented)
-export type MdxScrollStageSlot = (typeof mdxScrollStageSlots)[number];
-
-// @public (undocumented)
-export const mdxScrollStageSlots: readonly ["mdx-scroll-stage"];
-
-// @public (undocumented)
-export type MdxScrollStageVisualArchetype = (typeof mdxScrollStageVisualArchetypes)[number];
-
-// @public (undocumented)
-export const mdxScrollStageVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export interface MdxSequenceContract {
-    // (undocumented)
-    slots: readonly MdxSequenceSlot[];
-    // (undocumented)
-    visualArchetypes: readonly MdxSequenceVisualArchetype[];
-}
-
-// @public (undocumented)
 export const mdxSequenceContract: {
     slots: readonly ["mdx-sequence-title", "mdx-sequence-text", "mdx-sequence-spine"];
     visualArchetypes: readonly [];
 };
-
-// @public (undocumented)
-export type MdxSequenceSlot = (typeof mdxSequenceSlots)[number];
-
-// @public (undocumented)
-export const mdxSequenceSlots: readonly ["mdx-sequence-title", "mdx-sequence-text", "mdx-sequence-spine"];
-
-// @public (undocumented)
-export type MdxSequenceVisualArchetype = (typeof mdxSequenceVisualArchetypes)[number];
-
-// @public (undocumented)
-export const mdxSequenceVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export interface MdxStatCardContract {
-    // (undocumented)
-    defaultTrend: MdxStatCardTrend;
-    // (undocumented)
-    slots: readonly MdxStatCardSlot[];
-    // (undocumented)
-    trends: readonly MdxStatCardTrend[];
-    // (undocumented)
-    visualArchetypes: readonly MdxStatCardVisualArchetype[];
-}
 
 // @public (undocumented)
 export const mdxStatCardContract: {
@@ -5528,56 +2263,10 @@ export const mdxStatCardContract: {
 };
 
 // @public (undocumented)
-export type MdxStatCardSlot = (typeof mdxStatCardSlots)[number];
-
-// @public (undocumented)
-export const mdxStatCardSlots: readonly ["mdx-stat-card-label", "mdx-stat-card-value", "mdx-stat-card-change"];
-
-// @public (undocumented)
-export type MdxStatCardTrend = (typeof mdxStatCardTrends)[number];
-
-// @public (undocumented)
-export const mdxStatCardTrends: readonly ["neutral", "up", "down"];
-
-// @public (undocumented)
-export type MdxStatCardVisualArchetype = (typeof mdxStatCardVisualArchetypes)[number];
-
-// @public (undocumented)
-export const mdxStatCardVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export interface MdxStepsContract {
-    // (undocumented)
-    slots: readonly MdxStepsSlot[];
-    // (undocumented)
-    visualArchetypes: readonly MdxStepsVisualArchetype[];
-}
-
-// @public (undocumented)
 export const mdxStepsContract: {
     slots: readonly ["mdx-steps-number"];
     visualArchetypes: readonly [];
 };
-
-// @public (undocumented)
-export type MdxStepsSlot = (typeof mdxStepsSlots)[number];
-
-// @public (undocumented)
-export const mdxStepsSlots: readonly ["mdx-steps-number"];
-
-// @public (undocumented)
-export type MdxStepsVisualArchetype = (typeof mdxStepsVisualArchetypes)[number];
-
-// @public (undocumented)
-export const mdxStepsVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export interface MdxTechnicalFrameContract {
-    // (undocumented)
-    slots: readonly MdxTechnicalFrameSlot[];
-    // (undocumented)
-    visualArchetypes: readonly MdxTechnicalFrameVisualArchetype[];
-}
 
 // @public (undocumented)
 export const mdxTechnicalFrameContract: {
@@ -5586,50 +2275,10 @@ export const mdxTechnicalFrameContract: {
 };
 
 // @public (undocumented)
-export type MdxTechnicalFrameSlot = (typeof mdxTechnicalFrameSlots)[number];
-
-// @public (undocumented)
-export const mdxTechnicalFrameSlots: readonly [];
-
-// @public (undocumented)
-export type MdxTechnicalFrameVisualArchetype = (typeof mdxTechnicalFrameVisualArchetypes)[number];
-
-// @public (undocumented)
-export const mdxTechnicalFrameVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export interface MdxTimelineContract {
-    // (undocumented)
-    slots: readonly MdxTimelineSlot[];
-    // (undocumented)
-    visualArchetypes: readonly MdxTimelineVisualArchetype[];
-}
-
-// @public (undocumented)
 export const mdxTimelineContract: {
     slots: readonly ["mdx-timeline-date", "mdx-timeline-dot"];
     visualArchetypes: readonly [];
 };
-
-// @public (undocumented)
-export type MdxTimelineSlot = (typeof mdxTimelineSlots)[number];
-
-// @public (undocumented)
-export const mdxTimelineSlots: readonly ["mdx-timeline-date", "mdx-timeline-dot"];
-
-// @public (undocumented)
-export type MdxTimelineVisualArchetype = (typeof mdxTimelineVisualArchetypes)[number];
-
-// @public (undocumented)
-export const mdxTimelineVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export interface MdxVideoContract {
-    // (undocumented)
-    slots: readonly MdxVideoSlot[];
-    // (undocumented)
-    visualArchetypes: readonly MdxVideoVisualArchetype[];
-}
 
 // @public (undocumented)
 export const mdxVideoContract: {
@@ -5638,83 +2287,16 @@ export const mdxVideoContract: {
 };
 
 // @public (undocumented)
-export type MdxVideoSlot = (typeof mdxVideoSlots)[number];
-
-// @public (undocumented)
-export const mdxVideoSlots: readonly ["mdx-video-stage"];
-
-// @public (undocumented)
-export type MdxVideoVisualArchetype = (typeof mdxVideoVisualArchetypes)[number];
-
-// @public (undocumented)
-export const mdxVideoVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export interface MediaLightboxContract {
-    // (undocumented)
-    slots: readonly MediaLightboxSlot[];
-    // (undocumented)
-    states: readonly MediaLightboxState[];
-    // (undocumented)
-    visualArchetypes: readonly MediaLightboxVisualArchetype[];
-}
-
-// @public (undocumented)
 export const mediaLightboxContract: {
     slots: readonly ["media-lightbox", "media-lightbox-toolbar", "media-lightbox-actions", "media-lightbox-backdrop", "media-lightbox-strip", "media-lightbox-thumbnails", "media-lightbox-error", "media-lightbox-retry"];
     states: readonly ["rest", "hover", "selected", "focus-visible", "disabled", "paging"];
     visualArchetypes: readonly [];
 };
 
-// @public (undocumented)
-export type MediaLightboxSlot = (typeof mediaLightboxSlots)[number];
-
-// @public (undocumented)
-export const mediaLightboxSlots: readonly ["media-lightbox", "media-lightbox-toolbar", "media-lightbox-actions", "media-lightbox-backdrop", "media-lightbox-strip", "media-lightbox-thumbnails", "media-lightbox-error", "media-lightbox-retry"];
-
-// @public (undocumented)
-export type MediaLightboxState = (typeof mediaLightboxStates)[number];
-
-// @public (undocumented)
-export const mediaLightboxStates: readonly ["rest", "hover", "selected", "focus-visible", "disabled", "paging"];
-
-// @public (undocumented)
-export type MediaLightboxVisualArchetype = (typeof mediaLightboxVisualArchetypes)[number];
-
-// @public (undocumented)
-export const mediaLightboxVisualArchetypes: readonly [];
-
+// Warning: (ae-forgotten-export) The symbol "mediaTileCaptions" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type MediaTileCaption = (typeof mediaTileCaptions)[number];
-
-// @public (undocumented)
-export const mediaTileCaptions: readonly ["visible", "hidden"];
-
-// @public (undocumented)
-export interface MediaTileContract {
-    // (undocumented)
-    captions: readonly MediaTileCaption[];
-    // (undocumented)
-    defaultCaption: MediaTileCaption;
-    // (undocumented)
-    defaultIndicator: MediaTileIndicator;
-    // (undocumented)
-    defaultSize: MediaTileSize;
-    // (undocumented)
-    defaultTone: MediaTileTone;
-    // (undocumented)
-    indicators: readonly MediaTileIndicator[];
-    // (undocumented)
-    sizes: readonly MediaTileSize[];
-    // (undocumented)
-    slots: readonly MediaTileSlot[];
-    // (undocumented)
-    states: readonly MediaTileState[];
-    // (undocumented)
-    tones: readonly MediaTileTone[];
-    // (undocumented)
-    visualArchetypes: readonly MediaTileVisualArchetype[];
-}
 
 // @public (undocumented)
 export const mediaTileContract: {
@@ -5731,51 +2313,20 @@ export const mediaTileContract: {
     tones: readonly ["neutral", "accent"];
 };
 
+// Warning: (ae-forgotten-export) The symbol "mediaTileIndicators" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type MediaTileIndicator = (typeof mediaTileIndicators)[number];
 
-// @public (undocumented)
-export const mediaTileIndicators: readonly ["none", "check"];
-
+// Warning: (ae-forgotten-export) The symbol "mediaTileSizes" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type MediaTileSize = (typeof mediaTileSizes)[number];
 
-// @public (undocumented)
-export const mediaTileSizes: readonly ["sm", "md"];
-
-// @public (undocumented)
-export type MediaTileSlot = (typeof mediaTileSlots)[number];
-
-// @public (undocumented)
-export const mediaTileSlots: readonly ["media-tile", "media-tile-button", "media-tile-media", "media-tile-check", "media-tile-corner", "media-tile-caption", "media-tile-label", "media-tile-description", "media-tile-actions"];
-
-// @public (undocumented)
-export type MediaTileState = (typeof mediaTileStates)[number];
-
-// @public (undocumented)
-export const mediaTileStates: readonly ["rest", "hover", "focus-visible", "pressed", "muted", "disabled"];
-
+// Warning: (ae-forgotten-export) The symbol "mediaTileTones" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type MediaTileTone = (typeof mediaTileTones)[number];
-
-// @public (undocumented)
-export const mediaTileTones: readonly ["neutral", "accent"];
-
-// @public (undocumented)
-export type MediaTileVisualArchetype = (typeof mediaTileVisualArchetypes)[number];
-
-// @public (undocumented)
-export const mediaTileVisualArchetypes: readonly ["toggle"];
-
-// @public (undocumented)
-export interface MenubarContract {
-    // (undocumented)
-    slots: readonly MenubarSlot[];
-    // (undocumented)
-    states: readonly MenubarState[];
-    // (undocumented)
-    visualArchetypes: readonly MenubarVisualArchetype[];
-}
 
 // @public (undocumented)
 export const menubarContract: {
@@ -5783,45 +2334,6 @@ export const menubarContract: {
     states: readonly ["closed", "open", "hover", "focus-visible", "highlighted", "disabled", "selected"];
     visualArchetypes: readonly ["surface", "trigger", "menu", "overlay"];
 };
-
-// @public (undocumented)
-export type MenubarSlot = (typeof menubarSlots)[number];
-
-// @public (undocumented)
-export const menubarSlots: readonly ["menubar", "menubar-menu", "menubar-group", "menubar-portal", "menubar-trigger", "menubar-content", "menubar-item", "menubar-checkbox-item", "menubar-radio-group", "menubar-radio-item", "menubar-item-indicator", "menubar-label", "menubar-separator", "menubar-shortcut", "menubar-sub", "menubar-sub-trigger", "menubar-sub-content"];
-
-// @public (undocumented)
-export type MenubarState = (typeof menubarStates)[number];
-
-// @public (undocumented)
-export const menubarStates: readonly ["closed", "open", "hover", "focus-visible", "highlighted", "disabled", "selected"];
-
-// @public (undocumented)
-export type MenubarVisualArchetype = (typeof menubarVisualArchetypes)[number];
-
-// @public (undocumented)
-export const menubarVisualArchetypes: readonly ["surface", "trigger", "menu", "overlay"];
-
-// @public
-export const menuButtonPattern: A11yPatternContract;
-
-// @public (undocumented)
-export interface MenuContract {
-    // (undocumented)
-    defaultItemVariant: MenuItemVariant;
-    // (undocumented)
-    defaultTone: MenuTone;
-    // (undocumented)
-    itemVariants: readonly MenuItemVariant[];
-    // (undocumented)
-    slots: readonly MenuSlot[];
-    // (undocumented)
-    states: readonly MenuState[];
-    // (undocumented)
-    tones: readonly MenuTone[];
-    // (undocumented)
-    visualArchetypes: readonly MenuVisualArchetype[];
-}
 
 // @public (undocumented)
 export const menuContract: {
@@ -5834,24 +2346,8 @@ export const menuContract: {
     visualArchetypes: readonly ["menu", "overlay"];
 };
 
-// @public (undocumented)
-export type MenuItemVariant = (typeof menuItemVariants)[number];
-
-// @public (undocumented)
-export const menuItemVariants: readonly ["default", "destructive"];
-
-// @public (undocumented)
-export type MenuSlot = (typeof menuSlots)[number];
-
-// @public (undocumented)
-export const menuSlots: readonly ["menu-positioner", "menu-popup", "menu-item", "menu-item-indicator", "menu-sub-trigger", "menu-label", "menu-separator", "menu-shortcut"];
-
-// @public (undocumented)
-export type MenuState = (typeof menuStates)[number];
-
-// @public (undocumented)
-export const menuStates: readonly ["rest", "highlighted", "disabled", "selected", "submenu-open"];
-
+// Warning: (ae-forgotten-export) The symbol "menuTones" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type MenuTone = (typeof menuTones)[number];
 
@@ -5862,35 +2358,6 @@ export type MenuToneAlias = keyof typeof menuToneAliases;
 export const menuToneAliases: {
     readonly primary: "accent";
 };
-
-// @public (undocumented)
-export const menuTones: readonly ["neutral", "accent"];
-
-// @public (undocumented)
-export type MenuVisualArchetype = (typeof menuVisualArchetypes)[number];
-
-// @public (undocumented)
-export const menuVisualArchetypes: readonly ["menu", "overlay"];
-
-// @public (undocumented)
-export interface MessageContract {
-    // (undocumented)
-    defaultDirection: MessageDirection;
-    // (undocumented)
-    defaultPosition: MessagePosition;
-    // (undocumented)
-    deliveryStates: readonly MessageDeliveryState[];
-    // (undocumented)
-    directions: readonly MessageDirection[];
-    // (undocumented)
-    positions: readonly MessagePosition[];
-    // (undocumented)
-    slots: readonly MessageSlot[];
-    // (undocumented)
-    states: readonly MessageState[];
-    // (undocumented)
-    visualArchetypes: readonly MessageVisualArchetype[];
-}
 
 // @public (undocumented)
 export const messageContract: {
@@ -5904,59 +2371,20 @@ export const messageContract: {
     visualArchetypes: readonly ["surface"];
 };
 
+// Warning: (ae-forgotten-export) The symbol "messageDeliveryStates" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type MessageDeliveryState = (typeof messageDeliveryStates)[number];
 
-// @public (undocumented)
-export const messageDeliveryStates: readonly ["sending", "sent", "delivered", "read", "failed"];
-
+// Warning: (ae-forgotten-export) The symbol "messageDirections" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type MessageDirection = (typeof messageDirections)[number];
 
-// @public (undocumented)
-export const messageDirections: readonly ["incoming", "outgoing"];
-
+// Warning: (ae-forgotten-export) The symbol "messagePositions" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type MessagePosition = (typeof messagePositions)[number];
-
-// @public (undocumented)
-export const messagePositions: readonly ["single", "first", "middle", "last"];
-
-// @public (undocumented)
-export type MessageSlot = (typeof messageSlots)[number];
-
-// @public (undocumented)
-export const messageSlots: readonly ["message-list", "message", "message-avatar", "message-bubble", "message-media", "message-content", "message-meta", "message-status", "message-event"];
-
-// @public (undocumented)
-export type MessageState = (typeof messageStates)[number];
-
-// @public (undocumented)
-export const messageStates: readonly ["rest"];
-
-// @public (undocumented)
-export type MessageVisualArchetype = (typeof messageVisualArchetypes)[number];
-
-// @public (undocumented)
-export const messageVisualArchetypes: readonly ["surface"];
-
-// @public (undocumented)
-export interface MeterContract {
-    // (undocumented)
-    defaultTone: MeterTone;
-    // (undocumented)
-    defaultValueTone: MeterValueTone;
-    // (undocumented)
-    slots: readonly MeterSlot[];
-    // (undocumented)
-    states: readonly MeterState[];
-    // (undocumented)
-    tones: readonly MeterTone[];
-    // (undocumented)
-    valueTones: readonly MeterValueTone[];
-    // (undocumented)
-    visualArchetypes: readonly MeterVisualArchetype[];
-}
 
 // @public (undocumented)
 export const meterContract: {
@@ -5969,35 +2397,15 @@ export const meterContract: {
     valueTones: readonly ["neutral", "muted"];
 };
 
-// @public (undocumented)
-export type MeterSlot = (typeof meterSlots)[number];
-
-// @public (undocumented)
-export const meterSlots: readonly ["meter", "meter-label", "meter-track", "meter-indicator", "meter-value"];
-
-// @public (undocumented)
-export type MeterState = (typeof meterStates)[number];
-
-// @public (undocumented)
-export const meterStates: readonly ["measured"];
-
+// Warning: (ae-forgotten-export) The symbol "meterTones" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type MeterTone = (typeof meterTones)[number];
 
-// @public (undocumented)
-export const meterTones: readonly ["accent", "neutral"];
-
+// Warning: (ae-forgotten-export) The symbol "meterValueTones" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type MeterValueTone = (typeof meterValueTones)[number];
-
-// @public (undocumented)
-export const meterValueTones: readonly ["neutral", "muted"];
-
-// @public (undocumented)
-export type MeterVisualArchetype = (typeof meterVisualArchetypes)[number];
-
-// @public (undocumented)
-export const meterVisualArchetypes: readonly ["range"];
 
 // @public (undocumented)
 export type Mode = (typeof modes)[number];
@@ -6006,61 +2414,11 @@ export type Mode = (typeof modes)[number];
 export const modes: readonly ["light", "dark", "system"];
 
 // @public (undocumented)
-export interface NavigationMenuContract {
-    // (undocumented)
-    slots: readonly NavigationMenuSlot[];
-    // (undocumented)
-    states: readonly NavigationMenuState[];
-    // (undocumented)
-    visualArchetypes: readonly NavigationMenuVisualArchetype[];
-}
-
-// @public (undocumented)
 export const navigationMenuContract: {
     slots: readonly ["navigation-menu", "navigation-menu-list", "navigation-menu-item", "navigation-menu-trigger", "navigation-menu-content", "navigation-menu-portal", "navigation-menu-positioner", "navigation-menu-popup", "navigation-menu-viewport", "navigation-menu-link", "navigation-menu-indicator"];
     states: readonly ["closed", "open", "current", "disabled", "starting", "ending", "hover", "focus-visible"];
     visualArchetypes: readonly ["trigger", "overlay", "surface"];
 };
-
-// @public (undocumented)
-export type NavigationMenuSlot = (typeof navigationMenuSlots)[number];
-
-// @public (undocumented)
-export const navigationMenuSlots: readonly ["navigation-menu", "navigation-menu-list", "navigation-menu-item", "navigation-menu-trigger", "navigation-menu-content", "navigation-menu-portal", "navigation-menu-positioner", "navigation-menu-popup", "navigation-menu-viewport", "navigation-menu-link", "navigation-menu-indicator"];
-
-// @public (undocumented)
-export type NavigationMenuState = (typeof navigationMenuStates)[number];
-
-// @public @deprecated (undocumented)
-export type NavigationMenuStateAlias = keyof typeof navigationMenuStateAliases;
-
-// @public
-export const navigationMenuStateAliases: {
-    readonly active: "current";
-};
-
-// @public (undocumented)
-export const navigationMenuStates: readonly ["closed", "open", "current", "disabled", "starting", "ending", "hover", "focus-visible"];
-
-// @public (undocumented)
-export type NavigationMenuVisualArchetype = (typeof navigationMenuVisualArchetypes)[number];
-
-// @public (undocumented)
-export const navigationMenuVisualArchetypes: readonly ["trigger", "overlay", "surface"];
-
-// @public (undocumented)
-export interface NumberFieldContract {
-    // (undocumented)
-    defaultSize: NumberFieldSize;
-    // (undocumented)
-    sizes: readonly NumberFieldSize[];
-    // (undocumented)
-    slots: readonly NumberFieldSlot[];
-    // (undocumented)
-    states: readonly NumberFieldState[];
-    // (undocumented)
-    visualArchetypes: readonly NumberFieldVisualArchetype[];
-}
 
 // @public (undocumented)
 export const numberFieldContract: {
@@ -6071,63 +2429,16 @@ export const numberFieldContract: {
     visualArchetypes: readonly ["field"];
 };
 
+// Warning: (ae-forgotten-export) The symbol "numberFieldSizes" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type NumberFieldSize = (typeof numberFieldSizes)[number];
-
-// @public (undocumented)
-export const numberFieldSizes: readonly ["sm", "md"];
-
-// @public (undocumented)
-export type NumberFieldSlot = (typeof numberFieldSlots)[number];
-
-// @public (undocumented)
-export const numberFieldSlots: readonly ["number-field"];
-
-// @public (undocumented)
-export type NumberFieldState = (typeof numberFieldStates)[number];
-
-// @public (undocumented)
-export const numberFieldStates: readonly ["rest"];
-
-// @public (undocumented)
-export type NumberFieldVisualArchetype = (typeof numberFieldVisualArchetypes)[number];
-
-// @public (undocumented)
-export const numberFieldVisualArchetypes: readonly ["field"];
 
 // @public (undocumented)
 export type OsSystem = (typeof osSystems)[number];
 
 // @public (undocumented)
 export const osSystems: readonly ["macos", "windows"];
-
-// @public (undocumented)
-export interface PageLayoutContract {
-    // (undocumented)
-    defaultGap: PageLayoutGap;
-    // (undocumented)
-    defaultPadding: PageLayoutPadding;
-    // (undocumented)
-    defaultSectionGap: PageLayoutSectionGap;
-    // (undocumented)
-    defaultSpacing: PageLayoutSpacing;
-    // (undocumented)
-    defaultTop: PageLayoutTop;
-    // (undocumented)
-    gaps: readonly PageLayoutGap[];
-    // (undocumented)
-    paddings: readonly PageLayoutPadding[];
-    // (undocumented)
-    sectionGaps: readonly PageLayoutSectionGap[];
-    // (undocumented)
-    slots: readonly PageLayoutSlot[];
-    // (undocumented)
-    spacings: readonly PageLayoutSpacing[];
-    // (undocumented)
-    tops: readonly PageLayoutTop[];
-    // (undocumented)
-    visualArchetypes: readonly PageLayoutVisualArchetype[];
-}
 
 // @public (undocumented)
 export const pageLayoutContract: {
@@ -6146,95 +2457,11 @@ export const pageLayoutContract: {
 };
 
 // @public (undocumented)
-export type PageLayoutGap = (typeof pageLayoutGaps)[number];
-
-// @public (undocumented)
-export const pageLayoutGaps: readonly ["0", "2", "4", "6", "8", "10", "12"];
-
-// @public (undocumented)
-export type PageLayoutPadding = (typeof pageLayoutPaddings)[number];
-
-// @public (undocumented)
-export const pageLayoutPaddings: readonly ["all", "x", "none"];
-
-// @public (undocumented)
-export type PageLayoutSectionGap = (typeof pageLayoutSectionGaps)[number];
-
-// @public (undocumented)
-export const pageLayoutSectionGaps: readonly ["on", "off"];
-
-// @public (undocumented)
-export type PageLayoutSlot = (typeof pageLayoutSlots)[number];
-
-// @public (undocumented)
-export const pageLayoutSlots: readonly ["page", "container", "section", "reader-layout", "reader-layout-content", "reader-layout-aside"];
-
-// @public (undocumented)
-export type PageLayoutSpacing = (typeof pageLayoutSpacings)[number];
-
-// @public (undocumented)
-export const pageLayoutSpacings: readonly ["tight", "default", "loose", "generous", "spacious"];
-
-// @public (undocumented)
-export type PageLayoutTop = (typeof pageLayoutTops)[number];
-
-// @public (undocumented)
-export const pageLayoutTops: readonly ["flush", "spaced"];
-
-// @public (undocumented)
-export type PageLayoutVisualArchetype = (typeof pageLayoutVisualArchetypes)[number];
-
-// @public (undocumented)
-export const pageLayoutVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export interface PageSkeletonContract {
-    // (undocumented)
-    slots: readonly PageSkeletonSlot[];
-    // (undocumented)
-    states: readonly PageSkeletonState[];
-    // (undocumented)
-    visualArchetypes: readonly PageSkeletonVisualArchetype[];
-}
-
-// @public (undocumented)
 export const pageSkeletonContract: {
     states: readonly ["rest"];
     slots: readonly ["page-skeleton"];
     visualArchetypes: readonly [];
 };
-
-// @public (undocumented)
-export type PageSkeletonSlot = (typeof pageSkeletonSlots)[number];
-
-// @public (undocumented)
-export const pageSkeletonSlots: readonly ["page-skeleton"];
-
-// @public (undocumented)
-export type PageSkeletonState = (typeof pageSkeletonStates)[number];
-
-// @public (undocumented)
-export const pageSkeletonStates: readonly ["rest"];
-
-// @public (undocumented)
-export type PageSkeletonVisualArchetype = (typeof pageSkeletonVisualArchetypes)[number];
-
-// @public (undocumented)
-export const pageSkeletonVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export interface PageTitleContract {
-    // (undocumented)
-    defaultDisplay: PageTitleDisplay;
-    // (undocumented)
-    displays: readonly PageTitleDisplay[];
-    // (undocumented)
-    slots: readonly PageTitleSlot[];
-    // (undocumented)
-    states: readonly PageTitleState[];
-    // (undocumented)
-    visualArchetypes: readonly PageTitleVisualArchetype[];
-}
 
 // @public (undocumented)
 export const pageTitleContract: {
@@ -6245,43 +2472,10 @@ export const pageTitleContract: {
     visualArchetypes: readonly ["surface"];
 };
 
+// Warning: (ae-forgotten-export) The symbol "pageTitleDisplays" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type PageTitleDisplay = (typeof pageTitleDisplays)[number];
-
-// @public (undocumented)
-export const pageTitleDisplays: readonly ["large", "inline"];
-
-// @public (undocumented)
-export type PageTitleSlot = (typeof pageTitleSlots)[number];
-
-// @public (undocumented)
-export const pageTitleSlots: readonly ["page-title", "page-title-bar", "page-title-leading", "page-title-bar-title", "page-title-trailing", "page-title-large", "page-title-heading", "page-title-meta", "page-title-back"];
-
-// @public (undocumented)
-export type PageTitleState = (typeof pageTitleStates)[number];
-
-// @public (undocumented)
-export const pageTitleStates: readonly ["rest", "collapsed"];
-
-// @public (undocumented)
-export type PageTitleVisualArchetype = (typeof pageTitleVisualArchetypes)[number];
-
-// @public (undocumented)
-export const pageTitleVisualArchetypes: readonly ["surface"];
-
-// @public (undocumented)
-export interface PaginationContract {
-    // (undocumented)
-    defaultLinkSize: PaginationLinkSize;
-    // (undocumented)
-    linkSizes: readonly PaginationLinkSize[];
-    // (undocumented)
-    slots: readonly PaginationSlot[];
-    // (undocumented)
-    states: readonly PaginationState[];
-    // (undocumented)
-    visualArchetypes: readonly PaginationVisualArchetype[];
-}
 
 // @public (undocumented)
 export const paginationContract: {
@@ -6292,29 +2486,10 @@ export const paginationContract: {
     visualArchetypes: readonly ["action"];
 };
 
+// Warning: (ae-forgotten-export) The symbol "paginationLinkSizes" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type PaginationLinkSize = (typeof paginationLinkSizes)[number];
-
-// @public (undocumented)
-export const paginationLinkSizes: readonly ["xs", "sm", "md", "icon-xs", "icon-sm", "icon"];
-
-// @public (undocumented)
-export type PaginationSlot = (typeof paginationSlots)[number];
-
-// @public (undocumented)
-export const paginationSlots: readonly ["pagination", "pagination-content", "pagination-item", "pagination-link", "pagination-ellipsis"];
-
-// @public (undocumented)
-export type PaginationState = (typeof paginationStates)[number];
-
-// @public (undocumented)
-export const paginationStates: readonly ["rest", "current", "disabled"];
-
-// @public (undocumented)
-export type PaginationVisualArchetype = (typeof paginationVisualArchetypes)[number];
-
-// @public (undocumented)
-export const paginationVisualArchetypes: readonly ["action"];
 
 // @public (undocumented)
 export type PanelMaterial = (typeof panels)[number];
@@ -6323,39 +2498,11 @@ export type PanelMaterial = (typeof panels)[number];
 export const panels: readonly ["solid", "translucent"];
 
 // @public (undocumented)
-export interface PanelSettingButtonContract {
-    // (undocumented)
-    slots: readonly PanelSettingButtonSlot[];
-    // (undocumented)
-    states: readonly PanelSettingButtonState[];
-    // (undocumented)
-    visualArchetypes: readonly PanelSettingButtonVisualArchetype[];
-}
-
-// @public (undocumented)
 export const panelSettingButtonContract: {
     slots: readonly ["panel-setting-button", "panel-setting-button-label"];
     states: readonly ["off", "on", "disabled", "focus-visible"];
     visualArchetypes: readonly ["toggle", "surface"];
 };
-
-// @public (undocumented)
-export type PanelSettingButtonSlot = (typeof panelSettingButtonSlots)[number];
-
-// @public (undocumented)
-export const panelSettingButtonSlots: readonly ["panel-setting-button", "panel-setting-button-label"];
-
-// @public (undocumented)
-export type PanelSettingButtonState = (typeof panelSettingButtonStates)[number];
-
-// @public (undocumented)
-export const panelSettingButtonStates: readonly ["off", "on", "disabled", "focus-visible"];
-
-// @public (undocumented)
-export type PanelSettingButtonVisualArchetype = (typeof panelSettingButtonVisualArchetypes)[number];
-
-// @public (undocumented)
-export const panelSettingButtonVisualArchetypes: readonly ["toggle", "surface"];
 
 // @public (undocumented)
 export const personalizationAxes: {
@@ -6662,20 +2809,6 @@ export interface PersonalizationAxis {
 export type PointerInput = (typeof inputs)[number];
 
 // @public (undocumented)
-export interface PopoverContract {
-    // (undocumented)
-    defaultWidth: PopoverWidth;
-    // (undocumented)
-    slots: readonly PopoverSlot[];
-    // (undocumented)
-    states: readonly PopoverState[];
-    // (undocumented)
-    visualArchetypes: readonly PopoverVisualArchetype[];
-    // (undocumented)
-    widths: readonly PopoverWidth[];
-}
-
-// @public (undocumented)
 export const popoverContract: {
     defaultWidth: "reading";
     widths: readonly ["reading", "content"];
@@ -6684,39 +2817,10 @@ export const popoverContract: {
     visualArchetypes: readonly ["trigger", "overlay", "surface", "action"];
 };
 
-// @public (undocumented)
-export type PopoverSlot = (typeof popoverSlots)[number];
-
-// @public (undocumented)
-export const popoverSlots: readonly ["popover", "popover-trigger", "popover-anchor", "popover-portal", "popover-positioner", "popover-content", "popover-close", "popover-header", "popover-title", "popover-description"];
-
-// @public (undocumented)
-export type PopoverState = (typeof popoverStates)[number];
-
-// @public (undocumented)
-export const popoverStates: readonly ["closed", "open", "starting", "ending"];
-
-// @public (undocumented)
-export type PopoverVisualArchetype = (typeof popoverVisualArchetypes)[number];
-
-// @public (undocumented)
-export const popoverVisualArchetypes: readonly ["trigger", "overlay", "surface", "action"];
-
+// Warning: (ae-forgotten-export) The symbol "popoverWidths" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type PopoverWidth = (typeof popoverWidths)[number];
-
-// @public (undocumented)
-export const popoverWidths: readonly ["reading", "content"];
-
-// @public (undocumented)
-export interface PortalContainerContract {
-    // (undocumented)
-    states: readonly PortalContainerState[];
-    // (undocumented)
-    targets: readonly PortalContainerTarget[];
-    // (undocumented)
-    visualArchetypes: readonly VisualArchetypeId[];
-}
 
 // @public (undocumented)
 export const portalContainerContract: {
@@ -6724,39 +2828,6 @@ export const portalContainerContract: {
     targets: readonly ["element", "shadow-root", "null", "undefined"];
     visualArchetypes: readonly [];
 };
-
-// @public (undocumented)
-export type PortalContainerState = (typeof portalContainerStates)[number];
-
-// @public (undocumented)
-export const portalContainerStates: readonly ["unprovided", "pending", "resolved"];
-
-// @public (undocumented)
-export type PortalContainerTarget = (typeof portalContainerTargets)[number];
-
-// @public (undocumented)
-export const portalContainerTargets: readonly ["element", "shadow-root", "null", "undefined"];
-
-// @public (undocumented)
-export const portalContainerVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export interface ProgressContract {
-    // (undocumented)
-    defaultTone: ProgressTone;
-    // (undocumented)
-    defaultValueTone: ProgressValueTone;
-    // (undocumented)
-    slots: readonly ProgressSlot[];
-    // (undocumented)
-    states: readonly ProgressState[];
-    // (undocumented)
-    tones: readonly ProgressTone[];
-    // (undocumented)
-    valueTones: readonly ProgressValueTone[];
-    // (undocumented)
-    visualArchetypes: readonly ProgressVisualArchetype[];
-}
 
 // @public (undocumented)
 export const progressContract: {
@@ -6770,22 +2841,6 @@ export const progressContract: {
 };
 
 // @public (undocumented)
-export interface ProgressiveBlurContract {
-    // (undocumented)
-    defaultHeight: string;
-    // (undocumented)
-    defaultPosition: ProgressiveBlurPosition;
-    // (undocumented)
-    positions: readonly ProgressiveBlurPosition[];
-    // (undocumented)
-    slots: readonly ProgressiveBlurSlot[];
-    // (undocumented)
-    states: readonly ProgressiveBlurState[];
-    // (undocumented)
-    visualArchetypes: readonly VisualArchetypeId[];
-}
-
-// @public (undocumented)
 export const progressiveBlurContract: {
     defaultPosition: "bottom";
     defaultHeight: string;
@@ -6795,74 +2850,20 @@ export const progressiveBlurContract: {
     visualArchetypes: readonly [];
 };
 
+// Warning: (ae-forgotten-export) The symbol "progressiveBlurPositions" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type ProgressiveBlurPosition = (typeof progressiveBlurPositions)[number];
 
-// @public (undocumented)
-export const progressiveBlurPositions: readonly ["bottom", "top", "both"];
-
-// @public (undocumented)
-export type ProgressiveBlurSlot = (typeof progressiveBlurSlots)[number];
-
-// @public (undocumented)
-export const progressiveBlurSlots: readonly ["progressive-blur"];
-
-// @public (undocumented)
-export type ProgressiveBlurState = (typeof progressiveBlurStates)[number];
-
-// @public (undocumented)
-export const progressiveBlurStates: readonly ["rest"];
-
-// @public (undocumented)
-export const progressiveBlurVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export type ProgressSlot = (typeof progressSlots)[number];
-
-// @public (undocumented)
-export const progressSlots: readonly ["progress", "progress-label", "progress-track", "progress-indicator", "progress-value"];
-
-// @public (undocumented)
-export type ProgressState = (typeof progressStates)[number];
-
-// @public (undocumented)
-export const progressStates: readonly ["indeterminate", "progressing", "complete"];
-
+// Warning: (ae-forgotten-export) The symbol "progressTones" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type ProgressTone = (typeof progressTones)[number];
 
-// @public (undocumented)
-export const progressTones: readonly ["accent", "neutral"];
-
+// Warning: (ae-forgotten-export) The symbol "progressValueTones" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type ProgressValueTone = (typeof progressValueTones)[number];
-
-// @public (undocumented)
-export const progressValueTones: readonly ["neutral", "muted"];
-
-// @public (undocumented)
-export type ProgressVisualArchetype = (typeof progressVisualArchetypes)[number];
-
-// @public (undocumented)
-export const progressVisualArchetypes: readonly ["range"];
-
-// @public (undocumented)
-export interface PropertyRowContract {
-    // (undocumented)
-    defaultOrientation: PropertyRowOrientation;
-    // (undocumented)
-    defaultSize: PropertyRowSize;
-    // (undocumented)
-    orientations: readonly PropertyRowOrientation[];
-    // (undocumented)
-    sizes: readonly PropertyRowSize[];
-    // (undocumented)
-    slots: readonly PropertyRowSlot[];
-    // (undocumented)
-    states: readonly PropertyRowState[];
-    // (undocumented)
-    visualArchetypes: readonly PropertyRowVisualArchetype[];
-}
 
 // @public (undocumented)
 export const propertyRowContract: {
@@ -6875,49 +2876,15 @@ export const propertyRowContract: {
     visualArchetypes: readonly ["field"];
 };
 
+// Warning: (ae-forgotten-export) The symbol "propertyRowOrientations" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type PropertyRowOrientation = (typeof propertyRowOrientations)[number];
 
-// @public (undocumented)
-export const propertyRowOrientations: readonly ["vertical", "horizontal"];
-
+// Warning: (ae-forgotten-export) The symbol "propertyRowSizes" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type PropertyRowSize = (typeof propertyRowSizes)[number];
-
-// @public (undocumented)
-export const propertyRowSizes: readonly ["sm", "md"];
-
-// @public (undocumented)
-export type PropertyRowSlot = (typeof propertyRowSlots)[number];
-
-// @public (undocumented)
-export const propertyRowSlots: readonly ["property-row", "property-row-header", "property-row-label", "property-row-value", "property-row-actions", "property-row-control"];
-
-// @public (undocumented)
-export type PropertyRowState = (typeof propertyRowStates)[number];
-
-// @public (undocumented)
-export const propertyRowStates: readonly ["rest", "disabled"];
-
-// @public (undocumented)
-export type PropertyRowVisualArchetype = (typeof propertyRowVisualArchetypes)[number];
-
-// @public (undocumented)
-export const propertyRowVisualArchetypes: readonly ["field"];
-
-// @public (undocumented)
-export interface ProseContract {
-    // (undocumented)
-    defaultSize: ProseSize;
-    // (undocumented)
-    sizes: readonly ProseSize[];
-    // (undocumented)
-    slots: readonly ProseSlot[];
-    // (undocumented)
-    states: readonly ProseState[];
-    // (undocumented)
-    visualArchetypes: readonly ProseVisualArchetype[];
-}
 
 // @public (undocumented)
 export const proseContract: {
@@ -6928,51 +2895,13 @@ export const proseContract: {
     visualArchetypes: readonly ["surface"];
 };
 
+// Warning: (ae-forgotten-export) The symbol "proseSizes" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type ProseSize = (typeof proseSizes)[number];
 
 // @public (undocumented)
-export const proseSizes: readonly ["sm", "md", "lg"];
-
-// @public (undocumented)
-export type ProseSlot = (typeof proseSlots)[number];
-
-// @public (undocumented)
-export const proseSlots: readonly ["prose"];
-
-// @public (undocumented)
-export type ProseState = (typeof proseStates)[number];
-
-// @public (undocumented)
-export const proseStates: readonly ["rest", "hover", "focus-visible"];
-
-// @public (undocumented)
-export type ProseVisualArchetype = (typeof proseVisualArchetypes)[number];
-
-// @public (undocumented)
-export const proseVisualArchetypes: readonly ["surface"];
-
-// @public (undocumented)
 export const radii: readonly ["theme", "none", "subtle", "default", "round"];
-
-// @public (undocumented)
-export interface RadioContract {
-    accessibility: A11yPatternBinding;
-    // (undocumented)
-    defaultIndicator: RadioIndicator;
-    // (undocumented)
-    defaultSize: RadioSize;
-    // (undocumented)
-    indicators: readonly RadioIndicator[];
-    // (undocumented)
-    sizes: readonly RadioSize[];
-    // (undocumented)
-    slots: readonly RadioSlot[];
-    // (undocumented)
-    states: readonly RadioState[];
-    // (undocumented)
-    visualArchetypes: readonly RadioVisualArchetype[];
-}
 
 // @public (undocumented)
 export const radioContract: {
@@ -6988,55 +2917,18 @@ export const radioContract: {
     indicators: readonly ["visible", "hidden"];
 };
 
+// Warning: (ae-forgotten-export) The symbol "radioIndicators" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type RadioIndicator = (typeof radioIndicators)[number];
 
-// @public (undocumented)
-export const radioIndicators: readonly ["visible", "hidden"];
-
-// @public
-export const radioPattern: A11yPatternContract;
-
+// Warning: (ae-forgotten-export) The symbol "radioSizes" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type RadioSize = (typeof radioSizes)[number];
 
 // @public (undocumented)
-export const radioSizes: readonly ["sm", "md"];
-
-// @public (undocumented)
-export type RadioSlot = (typeof radioSlots)[number];
-
-// @public (undocumented)
-export const radioSlots: readonly ["radio-group", "radio", "radio-indicator"];
-
-// @public (undocumented)
-export type RadioState = (typeof radioStates)[number];
-
-// @public (undocumented)
-export const radioStates: readonly ["unchecked", "checked", "focus-visible", "disabled", "invalid"];
-
-// @public (undocumented)
-export type RadioVisualArchetype = (typeof radioVisualArchetypes)[number];
-
-// @public (undocumented)
-export const radioVisualArchetypes: readonly ["choice"];
-
-// @public (undocumented)
 export type RadiusScale = (typeof radii)[number];
-
-// @public (undocumented)
-export interface RatingContract {
-    // (undocumented)
-    defaultSize: RatingSize;
-    // (undocumented)
-    sizes: readonly RatingSize[];
-    // (undocumented)
-    slots: readonly RatingSlot[];
-    // (undocumented)
-    states: readonly RatingState[];
-    // (undocumented)
-    visualArchetypes: readonly RatingVisualArchetype[];
-}
 
 // @public (undocumented)
 export const ratingContract: {
@@ -7047,45 +2939,10 @@ export const ratingContract: {
     visualArchetypes: readonly ["choice"];
 };
 
+// Warning: (ae-forgotten-export) The symbol "ratingSizes" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type RatingSize = (typeof ratingSizes)[number];
-
-// @public (undocumented)
-export const ratingSizes: readonly ["sm", "md"];
-
-// @public (undocumented)
-export type RatingSlot = (typeof ratingSlots)[number];
-
-// @public (undocumented)
-export const ratingSlots: readonly ["rating", "rating-item", "rating-icon"];
-
-// @public (undocumented)
-export type RatingState = (typeof ratingStates)[number];
-
-// @public (undocumented)
-export const ratingStates: readonly ["rest", "hover", "focus-visible", "checked", "disabled", "read-only"];
-
-// @public (undocumented)
-export type RatingVisualArchetype = (typeof ratingVisualArchetypes)[number];
-
-// @public (undocumented)
-export const ratingVisualArchetypes: readonly ["choice"];
-
-// @public (undocumented)
-export interface ResizableContract {
-    // (undocumented)
-    defaultOrientation: ResizableOrientation;
-    // (undocumented)
-    orientations: readonly ResizableOrientation[];
-    // (undocumented)
-    slots: readonly ResizableSlot[];
-    // (undocumented)
-    states: readonly ResizableState[];
-    // (undocumented)
-    variants: readonly ResizableVariant[];
-    // (undocumented)
-    visualArchetypes: readonly ResizableVisualArchetype[];
-}
 
 // @public (undocumented)
 export const resizableContract: {
@@ -7097,43 +2954,10 @@ export const resizableContract: {
     visualArchetypes: readonly [];
 };
 
-// @public (undocumented)
-export type ResizableOrientation = (typeof resizableOrientations)[number];
-
-// @public (undocumented)
-export const resizableOrientations: readonly ["horizontal", "vertical"];
-
-// @public (undocumented)
-export type ResizableSlot = (typeof resizableSlots)[number];
-
-// @public (undocumented)
-export const resizableSlots: readonly ["resizable-panel-group", "resizable-panel", "resizable-handle", "resizable-handle-grip"];
-
-// @public (undocumented)
-export type ResizableState = (typeof resizableStates)[number];
-
-// @public @deprecated (undocumented)
-export type ResizableStateAlias = keyof typeof resizableStateAliases;
-
-// @public
-export const resizableStateAliases: {
-    readonly idle: "rest";
-};
-
-// @public (undocumented)
-export const resizableStates: readonly ["rest", "hover", "focus-visible", "dragging", "disabled"];
-
+// Warning: (ae-forgotten-export) The symbol "resizableVariants" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type ResizableVariant = (typeof resizableVariants)[number];
-
-// @public (undocumented)
-export const resizableVariants: readonly ["line", "grip"];
-
-// @public (undocumented)
-export type ResizableVisualArchetype = (typeof resizableVisualArchetypes)[number];
-
-// @public (undocumented)
-export const resizableVisualArchetypes: readonly [];
 
 // @public
 export function resolveFrameChrome(input: {
@@ -7148,22 +2972,6 @@ export function resolveFrameChrome(input: {
 };
 
 // @public (undocumented)
-export interface ScrollableListContract {
-    // (undocumented)
-    defaultLayout: ScrollableListLayout;
-    // (undocumented)
-    layouts: readonly ScrollableListLayout[];
-    // (undocumented)
-    options: readonly ScrollableListOption[];
-    // (undocumented)
-    slots: readonly ScrollableListSlot[];
-    // (undocumented)
-    states: readonly ScrollableListState[];
-    // (undocumented)
-    visualArchetypes: readonly ScrollableListVisualArchetype[];
-}
-
-// @public (undocumented)
 export const scrollableListContract: {
     defaultLayout: "scroll";
     layouts: readonly ["scroll", "wrap"];
@@ -7172,60 +2980,6 @@ export const scrollableListContract: {
     slots: readonly ["scrollable-list", "scrollable-list-frame", "scrollable-list-content", "scrollable-list-control"];
     visualArchetypes: readonly ["action", "range"];
 };
-
-// @public (undocumented)
-export type ScrollableListLayout = (typeof scrollableListLayouts)[number];
-
-// @public (undocumented)
-export const scrollableListLayouts: readonly ["scroll", "wrap"];
-
-// @public (undocumented)
-export type ScrollableListOption = (typeof scrollableListOptions)[number];
-
-// @public (undocumented)
-export const scrollableListOptions: readonly ["mask", "chevrons", "draggable", "column-aligned"];
-
-// @public (undocumented)
-export type ScrollableListSlot = (typeof scrollableListSlots)[number];
-
-// @public (undocumented)
-export const scrollableListSlots: readonly ["scrollable-list", "scrollable-list-frame", "scrollable-list-content", "scrollable-list-control"];
-
-// @public (undocumented)
-export type ScrollableListState = (typeof scrollableListStates)[number];
-
-// @public @deprecated (undocumented)
-export type ScrollableListStateAlias = keyof typeof scrollableListStateAliases;
-
-// @public
-export const scrollableListStateAliases: {
-    readonly idle: "rest";
-};
-
-// @public (undocumented)
-export const scrollableListStates: readonly ["rest", "can-scroll-start", "can-scroll-end", "dragging", "disabled"];
-
-// @public (undocumented)
-export type ScrollableListVisualArchetype = (typeof scrollableListVisualArchetypes)[number];
-
-// @public (undocumented)
-export const scrollableListVisualArchetypes: readonly ["action", "range"];
-
-// @public (undocumented)
-export interface ScrollAreaContract {
-    // (undocumented)
-    defaultOrientation: ScrollAreaOrientation;
-    // (undocumented)
-    options: readonly ScrollAreaOption[];
-    // (undocumented)
-    orientations: readonly ScrollAreaOrientation[];
-    // (undocumented)
-    slots: readonly ScrollAreaSlot[];
-    // (undocumented)
-    states: readonly ScrollAreaState[];
-    // (undocumented)
-    visualArchetypes: readonly ScrollAreaVisualArchetype[];
-}
 
 // @public (undocumented)
 export const scrollAreaContract: {
@@ -7237,58 +2991,10 @@ export const scrollAreaContract: {
     visualArchetypes: readonly ["range"];
 };
 
-// @public (undocumented)
-export type ScrollAreaOption = (typeof scrollAreaOptions)[number];
-
-// @public (undocumented)
-export const scrollAreaOptions: readonly ["scroll-fade", "scrollbar-gutter", "show-on-hover"];
-
+// Warning: (ae-forgotten-export) The symbol "scrollAreaOrientations" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type ScrollAreaOrientation = (typeof scrollAreaOrientations)[number];
-
-// @public (undocumented)
-export const scrollAreaOrientations: readonly ["vertical", "horizontal", "both"];
-
-// @public (undocumented)
-export type ScrollAreaSlot = (typeof scrollAreaSlots)[number];
-
-// @public (undocumented)
-export const scrollAreaSlots: readonly ["scroll-area", "scroll-area-viewport", "scroll-area-scrollbar", "scroll-area-thumb", "scroll-area-corner"];
-
-// @public (undocumented)
-export type ScrollAreaState = (typeof scrollAreaStates)[number];
-
-// @public @deprecated (undocumented)
-export type ScrollAreaStateAlias = keyof typeof scrollAreaStateAliases;
-
-// @public
-export const scrollAreaStateAliases: {
-    readonly hovering: "hover";
-    readonly idle: "rest";
-};
-
-// @public (undocumented)
-export const scrollAreaStates: readonly ["rest", "hover", "scrolling", "focus-visible"];
-
-// @public (undocumented)
-export type ScrollAreaVisualArchetype = (typeof scrollAreaVisualArchetypes)[number];
-
-// @public (undocumented)
-export const scrollAreaVisualArchetypes: readonly ["range"];
-
-// @public (undocumented)
-export interface SearchFieldContract {
-    // (undocumented)
-    defaultVariant: InputVariant;
-    // (undocumented)
-    slots: readonly SearchFieldSlot[];
-    // (undocumented)
-    states: readonly SearchFieldState[];
-    // (undocumented)
-    variants: readonly InputVariant[];
-    // (undocumented)
-    visualArchetypes: readonly SearchFieldVisualArchetype[];
-}
 
 // @public (undocumented)
 export const searchFieldContract: {
@@ -7299,53 +3005,10 @@ export const searchFieldContract: {
     visualArchetypes: readonly ["field", "action"];
 };
 
-// @public (undocumented)
-export type SearchFieldSlot = (typeof searchFieldSlots)[number];
-
-// @public (undocumented)
-export const searchFieldSlots: readonly ["search-field", "search-field-icon", "input", "search-field-clear", "search-field-end"];
-
+// Warning: (ae-forgotten-export) The symbol "searchFieldStates" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type SearchFieldState = (typeof searchFieldStates)[number];
-
-// @public @deprecated (undocumented)
-export type SearchFieldStateAlias = keyof typeof searchFieldStateAliases;
-
-// @public
-export const searchFieldStateAliases: {
-    readonly focus: "focus-visible";
-};
-
-// @public (undocumented)
-export const searchFieldStates: readonly ["empty", "query", "focus-visible", "disabled"];
-
-// @public (undocumented)
-export type SearchFieldVisualArchetype = (typeof searchFieldVisualArchetypes)[number];
-
-// @public (undocumented)
-export const searchFieldVisualArchetypes: readonly ["field", "action"];
-
-// @public (undocumented)
-export type SectionHeaderAlign = (typeof sectionHeaderAligns)[number];
-
-// @public (undocumented)
-export const sectionHeaderAligns: readonly ["start", "center", "end"];
-
-// @public (undocumented)
-export interface SectionHeaderContract {
-    // (undocumented)
-    aligns: readonly SectionHeaderAlign[];
-    // (undocumented)
-    defaultAlign: SectionHeaderAlign;
-    // (undocumented)
-    defaultVariant: SectionHeaderVariant;
-    // (undocumented)
-    slots: readonly SectionHeaderSlot[];
-    // (undocumented)
-    variants: readonly SectionHeaderVariant[];
-    // (undocumented)
-    visualArchetypes: readonly SectionHeaderVisualArchetype[];
-}
 
 // @public (undocumented)
 export const sectionHeaderContract: {
@@ -7356,46 +3019,6 @@ export const sectionHeaderContract: {
     slots: readonly ["section-header", "section-header-title", "section-header-description"];
     visualArchetypes: readonly [];
 };
-
-// @public (undocumented)
-export type SectionHeaderSlot = (typeof sectionHeaderSlots)[number];
-
-// @public (undocumented)
-export const sectionHeaderSlots: readonly ["section-header", "section-header-title", "section-header-description"];
-
-// @public (undocumented)
-export type SectionHeaderVariant = (typeof sectionHeaderVariants)[number];
-
-// @public (undocumented)
-export const sectionHeaderVariants: readonly ["display", "primary", "secondary", "muted", "subtle", "label"];
-
-// @public (undocumented)
-export type SectionHeaderVisualArchetype = (typeof sectionHeaderVisualArchetypes)[number];
-
-// @public (undocumented)
-export const sectionHeaderVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export interface SegmentedControlContract {
-    // (undocumented)
-    defaultSize: SegmentedControlSize;
-    // (undocumented)
-    defaultTone: SegmentedControlTone;
-    // (undocumented)
-    defaultVariant: SegmentedControlVariant;
-    // (undocumented)
-    sizes: readonly SegmentedControlSize[];
-    // (undocumented)
-    slots: readonly SegmentedControlSlot[];
-    // (undocumented)
-    states: readonly SegmentedControlState[];
-    // (undocumented)
-    tones: readonly SegmentedControlTone[];
-    // (undocumented)
-    variants: readonly SegmentedControlVariant[];
-    // (undocumented)
-    visualArchetypes: readonly SegmentedControlVisualArchetype[];
-}
 
 // @public (undocumented)
 export const segmentedControlContract: {
@@ -7410,62 +3033,20 @@ export const segmentedControlContract: {
     visualArchetypes: readonly ["segment"];
 };
 
+// Warning: (ae-forgotten-export) The symbol "segmentedControlSizes" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type SegmentedControlSize = (typeof segmentedControlSizes)[number];
 
-// @public (undocumented)
-export const segmentedControlSizes: readonly ["sm", "md", "lg"];
-
-// @public (undocumented)
-export type SegmentedControlSlot = (typeof segmentedControlSlots)[number];
-
-// @public (undocumented)
-export const segmentedControlSlots: readonly ["segmented-control", "segmented-control-track", "segmented-control-item", "segmented-control-icon", "segmented-control-label", "segmented-control-indicator"];
-
-// @public (undocumented)
-export type SegmentedControlState = (typeof segmentedControlStates)[number];
-
-// @public (undocumented)
-export const segmentedControlStates: readonly ["rest", "hover", "selected", "disabled", "focus-visible"];
-
+// Warning: (ae-forgotten-export) The symbol "segmentedControlTones" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type SegmentedControlTone = (typeof segmentedControlTones)[number];
 
-// @public (undocumented)
-export const segmentedControlTones: readonly ["neutral", "accent"];
-
+// Warning: (ae-forgotten-export) The symbol "segmentedControlVariants" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type SegmentedControlVariant = (typeof segmentedControlVariants)[number];
-
-// @public (undocumented)
-export const segmentedControlVariants: readonly ["icon", "label"];
-
-// @public (undocumented)
-export type SegmentedControlVisualArchetype = (typeof segmentedControlVisualArchetypes)[number];
-
-// @public (undocumented)
-export const segmentedControlVisualArchetypes: readonly ["segment"];
-
-// @public (undocumented)
-export interface SelectContract {
-    accessibility: A11yPatternBinding;
-    // (undocumented)
-    defaultSize: SelectSize;
-    // (undocumented)
-    defaultVariant: SelectVariant;
-    // (undocumented)
-    sizes: readonly SelectSize[];
-    // (undocumented)
-    slots: readonly SelectSlot[];
-    // (undocumented)
-    states: readonly SelectState[];
-    // (undocumented)
-    tokenSlots: readonly SelectTokenSlot[];
-    // (undocumented)
-    variants: readonly SelectVariant[];
-    // (undocumented)
-    visualArchetypes: readonly SelectVisualArchetype[];
-}
 
 // @public (undocumented)
 export const selectContract: {
@@ -7486,67 +3067,15 @@ export const selectContract: {
     visualArchetypes: readonly ["field", "trigger", "overlay", "menu"];
 };
 
-// @public (undocumented)
-export type SelectionTokenSlot = (typeof selectionTokenSlots)[number];
-
-// @public (undocumented)
-export const selectionTokenSlots: readonly ["selection.accent", "selection.accentForeground", "selection.trackOff", "selection.border", "selection.thumb", "selection.focusRing"];
-
+// Warning: (ae-forgotten-export) The symbol "selectSizes" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type SelectSize = (typeof selectSizes)[number];
 
-// @public (undocumented)
-export const selectSizes: readonly ["sm", "md", "lg"];
-
-// @public (undocumented)
-export type SelectSlot = (typeof selectSlots)[number];
-
-// @public (undocumented)
-export const selectSlots: readonly ["select-trigger", "select-value", "select-icon", "select-positioner", "select-popup", "select-surface", "select-list", "select-scroll-up-arrow", "select-scroll-down-arrow", "select-item", "select-item-indicator", "select-item-text", "select-group", "select-group-label", "select-separator"];
-
-// @public (undocumented)
-export type SelectState = (typeof selectStates)[number];
-
-// @public (undocumented)
-export const selectStates: readonly ["closed", "hover", "open", "placeholder", "focus-visible", "disabled", "highlighted-item", "selected-item", "disabled-item", "invalid"];
-
-// @public (undocumented)
-export type SelectTokenSlot = (typeof selectTokenSlots)[number];
-
-// @public (undocumented)
-export const selectTokenSlots: readonly ["field.background", "field.border", "field.radius", "field.shadow", "field.focusRing", "field.focusBorder", "field.height", "field.paddingInline", "field.fontSize", "field.iconSize", "field.gap"];
-
+// Warning: (ae-forgotten-export) The symbol "selectVariants" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type SelectVariant = (typeof selectVariants)[number];
-
-// @public (undocumented)
-export const selectVariants: readonly ["default", "ghost"];
-
-// @public (undocumented)
-export type SelectVisualArchetype = (typeof selectVisualArchetypes)[number];
-
-// @public (undocumented)
-export const selectVisualArchetypes: readonly ["field", "trigger", "overlay", "menu"];
-
-// @public (undocumented)
-export interface SeparatorContract {
-    // (undocumented)
-    defaultMode: SeparatorMode;
-    // (undocumented)
-    defaultOrientation: SeparatorOrientation;
-    // (undocumented)
-    defaultVariant: SeparatorVariant;
-    // (undocumented)
-    modes: readonly SeparatorMode[];
-    // (undocumented)
-    orientations: readonly SeparatorOrientation[];
-    // (undocumented)
-    slots: readonly SeparatorSlot[];
-    // (undocumented)
-    variants: readonly SeparatorVariant[];
-    // (undocumented)
-    visualArchetypes: readonly SeparatorVisualArchetype[];
-}
 
 // @public (undocumented)
 export const separatorContract: {
@@ -7560,58 +3089,10 @@ export const separatorContract: {
     visualArchetypes: readonly [];
 };
 
-// @public (undocumented)
-export type SeparatorMode = (typeof separatorModes)[number];
-
-// @public (undocumented)
-export const separatorModes: readonly ["decorative", "semantic"];
-
-// @public (undocumented)
-export type SeparatorOrientation = (typeof separatorOrientations)[number];
-
-// @public (undocumented)
-export const separatorOrientations: readonly ["horizontal", "vertical"];
-
-// @public (undocumented)
-export type SeparatorSlot = (typeof separatorSlots)[number];
-
-// @public (undocumented)
-export const separatorSlots: readonly ["separator"];
-
+// Warning: (ae-forgotten-export) The symbol "separatorVariants" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type SeparatorVariant = (typeof separatorVariants)[number];
-
-// @public (undocumented)
-export const separatorVariants: readonly ["default", "gradient"];
-
-// @public (undocumented)
-export type SeparatorVisualArchetype = (typeof separatorVisualArchetypes)[number];
-
-// @public (undocumented)
-export const separatorVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export interface SheetContract {
-    accessibility: A11yPatternBinding;
-    // (undocumented)
-    defaultFooterVariant: SheetFooterVariant;
-    // (undocumented)
-    defaultSide: SheetSide;
-    // (undocumented)
-    defaultVariant: SheetVariant;
-    // (undocumented)
-    footerVariants: readonly SheetFooterVariant[];
-    // (undocumented)
-    sides: readonly SheetSide[];
-    // (undocumented)
-    slots: readonly SheetSlot[];
-    // (undocumented)
-    states: readonly SheetState[];
-    // (undocumented)
-    variants: readonly SheetVariant[];
-    // (undocumented)
-    visualArchetypes: readonly SheetVisualArchetype[];
-}
 
 // @public (undocumented)
 export const sheetContract: {
@@ -7629,85 +3110,25 @@ export const sheetContract: {
     visualArchetypes: readonly ["overlay", "surface", "trigger", "action"];
 };
 
+// Warning: (ae-forgotten-export) The symbol "sheetFooterVariants" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type SheetFooterVariant = (typeof sheetFooterVariants)[number];
 
-// @public (undocumented)
-export const sheetFooterVariants: readonly ["default", "bare"];
-
+// Warning: (ae-forgotten-export) The symbol "sheetSides" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type SheetSide = (typeof sheetSides)[number];
 
-// @public (undocumented)
-export const sheetSides: readonly ["right", "left", "top", "bottom", "inline-start", "inline-end"];
-
-// @public (undocumented)
-export type SheetSlot = (typeof sheetSlots)[number];
-
-// @public (undocumented)
-export const sheetSlots: readonly ["sheet", "sheet-portal", "sheet-trigger", "sheet-backdrop", "sheet-viewport", "sheet-popup", "sheet-close", "sheet-close-button", "sheet-header", "sheet-title", "sheet-description", "sheet-panel", "sheet-footer"];
-
-// @public (undocumented)
-export type SheetState = (typeof sheetStates)[number];
-
-// @public (undocumented)
-export const sheetStates: readonly ["closed", "open", "starting", "ending", "focus-visible"];
-
+// Warning: (ae-forgotten-export) The symbol "sheetVariants" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type SheetVariant = (typeof sheetVariants)[number];
 
-// @public (undocumented)
-export const sheetVariants: readonly ["default", "inset"];
-
-// @public (undocumented)
-export type SheetVisualArchetype = (typeof sheetVisualArchetypes)[number];
-
-// @public (undocumented)
-export const sheetVisualArchetypes: readonly ["overlay", "surface", "trigger", "action"];
-
+// Warning: (ae-forgotten-export) The symbol "sidebarCollapsibles" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type SidebarCollapsible = (typeof sidebarCollapsibles)[number];
-
-// @public (undocumented)
-export const sidebarCollapsibles: readonly ["offcanvas", "icon", "none"];
-
-// @public (undocumented)
-export interface SidebarContract {
-    // (undocumented)
-    collapsibles: readonly SidebarCollapsible[];
-    // (undocumented)
-    defaultCollapsible: SidebarCollapsible;
-    // (undocumented)
-    defaultMenuButtonSize: SidebarMenuButtonSize;
-    // (undocumented)
-    defaultMenuButtonTone: SidebarMenuButtonTone;
-    // (undocumented)
-    defaultMenuButtonVariant: SidebarMenuButtonVariant;
-    // (undocumented)
-    defaultMenuSubButtonSize: SidebarMenuSubButtonSize;
-    // (undocumented)
-    defaultSide: SidebarSide;
-    // (undocumented)
-    defaultVariant: SidebarVariant;
-    // (undocumented)
-    menuButtonSizes: readonly SidebarMenuButtonSize[];
-    // (undocumented)
-    menuButtonTones: readonly SidebarMenuButtonTone[];
-    // (undocumented)
-    menuButtonVariants: readonly SidebarMenuButtonVariant[];
-    // (undocumented)
-    menuSubButtonSizes: readonly SidebarMenuSubButtonSize[];
-    // (undocumented)
-    sides: readonly SidebarSide[];
-    // (undocumented)
-    slots: readonly SidebarSlot[];
-    // (undocumented)
-    states: readonly SidebarState[];
-    // (undocumented)
-    variants: readonly SidebarVariant[];
-    // (undocumented)
-    visualArchetypes: readonly SidebarVisualArchetype[];
-}
 
 // @public (undocumented)
 export const sidebarContract: {
@@ -7730,51 +3151,30 @@ export const sidebarContract: {
     menuButtonTones: readonly ["neutral", "accent"];
 };
 
+// Warning: (ae-forgotten-export) The symbol "sidebarMenuButtonSizes" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type SidebarMenuButtonSize = (typeof sidebarMenuButtonSizes)[number];
 
+// Warning: (ae-forgotten-export) The symbol "sidebarMenuButtonSizeAliases" needs to be exported by the entry point index.d.ts
+//
 // @public @deprecated (undocumented)
 export type SidebarMenuButtonSizeAlias = keyof typeof sidebarMenuButtonSizeAliases;
 
-// @public
-export const sidebarMenuButtonSizeAliases: {
-    readonly default: "md";
-};
-
-// @public (undocumented)
-export const sidebarMenuButtonSizes: readonly ["sm", "md", "lg"];
-
+// Warning: (ae-forgotten-export) The symbol "sidebarMenuButtonTones" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type SidebarMenuButtonTone = (typeof sidebarMenuButtonTones)[number];
 
-// @public (undocumented)
-export const sidebarMenuButtonTones: readonly ["neutral", "accent"];
-
+// Warning: (ae-forgotten-export) The symbol "sidebarMenuButtonVariants" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type SidebarMenuButtonVariant = (typeof sidebarMenuButtonVariants)[number];
 
-// @public (undocumented)
-export const sidebarMenuButtonVariants: readonly ["default", "outline"];
-
+// Warning: (ae-forgotten-export) The symbol "sidebarMenuSubButtonSizes" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type SidebarMenuSubButtonSize = (typeof sidebarMenuSubButtonSizes)[number];
-
-// @public (undocumented)
-export const sidebarMenuSubButtonSizes: readonly ["sm", "md"];
-
-// @public (undocumented)
-export interface SidebarNavTreeContract {
-    // (undocumented)
-    defaultTone: SidebarNavTreeTone;
-    // (undocumented)
-    slots: readonly SidebarNavTreeSlot[];
-    // (undocumented)
-    states: readonly SidebarNavTreeState[];
-    // (undocumented)
-    tones: readonly SidebarNavTreeTone[];
-    // (undocumented)
-    visualArchetypes: readonly SidebarNavTreeVisualArchetype[];
-}
 
 // @public (undocumented)
 export const sidebarNavTreeContract: {
@@ -7785,81 +3185,25 @@ export const sidebarNavTreeContract: {
     tones: readonly ["neutral", "accent"];
 };
 
-// @public (undocumented)
-export type SidebarNavTreeSlot = (typeof sidebarNavTreeSlots)[number];
-
-// @public (undocumented)
-export const sidebarNavTreeSlots: readonly ["sidebar-group", "sidebar-group-label", "sidebar-group-content", "sidebar-menu", "sidebar-menu-item", "sidebar-menu-button", "collapsible-trigger", "sidebar-menu-sub", "sidebar-menu-sub-item", "sidebar-menu-sub-button"];
-
-// @public (undocumented)
-export type SidebarNavTreeState = (typeof sidebarNavTreeStates)[number];
-
-// @public @deprecated (undocumented)
-export type SidebarNavTreeStateAlias = keyof typeof sidebarNavTreeStateAliases;
-
-// @public
-export const sidebarNavTreeStateAliases: {
-    readonly active: "current";
-};
-
-// @public (undocumented)
-export const sidebarNavTreeStates: readonly ["rest", "hover", "current", "expanded", "collapsed", "focus-visible"];
-
+// Warning: (ae-forgotten-export) The symbol "sidebarNavTreeTones" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type SidebarNavTreeTone = (typeof sidebarNavTreeTones)[number];
 
-// @public (undocumented)
-export const sidebarNavTreeTones: readonly ["neutral", "accent"];
-
-// @public (undocumented)
-export type SidebarNavTreeVisualArchetype = (typeof sidebarNavTreeVisualArchetypes)[number];
-
-// @public (undocumented)
-export const sidebarNavTreeVisualArchetypes: readonly ["action", "trigger"];
-
+// Warning: (ae-forgotten-export) The symbol "sidebarSides" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type SidebarSide = (typeof sidebarSides)[number];
 
-// @public (undocumented)
-export const sidebarSides: readonly ["left", "right"];
-
-// @public (undocumented)
-export type SidebarSlot = (typeof sidebarSlots)[number];
-
-// @public (undocumented)
-export const sidebarSlots: readonly ["sidebar-wrapper", "sidebar", "sidebar-gap", "sidebar-container", "sidebar-inner", "sidebar-trigger", "sidebar-rail", "sidebar-inset", "sidebar-input", "sidebar-header", "sidebar-footer", "sidebar-separator", "sidebar-content", "sidebar-group", "sidebar-group-label", "sidebar-group-action", "sidebar-group-content", "sidebar-menu", "sidebar-menu-item", "sidebar-menu-button", "sidebar-menu-row", "sidebar-menu-action", "sidebar-menu-badge", "sidebar-menu-skeleton", "sidebar-menu-sub", "sidebar-menu-sub-item", "sidebar-menu-sub-button"];
-
+// Warning: (ae-forgotten-export) The symbol "sidebarStates" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type SidebarState = (typeof sidebarStates)[number];
 
-// @public (undocumented)
-export const sidebarStates: readonly ["expanded", "collapsed", "hover", "pressed", "open", "focus-visible", "disabled", "current"];
-
+// Warning: (ae-forgotten-export) The symbol "sidebarVariants" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type SidebarVariant = (typeof sidebarVariants)[number];
-
-// @public (undocumented)
-export const sidebarVariants: readonly ["sidebar", "floating", "inset", "plain"];
-
-// @public (undocumented)
-export type SidebarVisualArchetype = (typeof sidebarVisualArchetypes)[number];
-
-// @public (undocumented)
-export const sidebarVisualArchetypes: readonly ["surface", "action", "field", "trigger"];
-
-// @public (undocumented)
-export interface SkeletonContract {
-    // (undocumented)
-    defaultShape: SkeletonShape;
-    // (undocumented)
-    shapes: readonly SkeletonShape[];
-    // (undocumented)
-    slots: readonly SkeletonSlot[];
-    // (undocumented)
-    states: readonly SkeletonState[];
-    // (undocumented)
-    visualArchetypes: readonly SkeletonVisualArchetype[];
-}
 
 // @public (undocumented)
 export const skeletonContract: {
@@ -7870,49 +3214,10 @@ export const skeletonContract: {
     visualArchetypes: readonly [];
 };
 
+// Warning: (ae-forgotten-export) The symbol "skeletonShapes" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type SkeletonShape = (typeof skeletonShapes)[number];
-
-// @public (undocumented)
-export const skeletonShapes: readonly ["block", "text", "circle"];
-
-// @public (undocumented)
-export type SkeletonSlot = (typeof skeletonSlots)[number];
-
-// @public (undocumented)
-export const skeletonSlots: readonly ["skeleton"];
-
-// @public (undocumented)
-export type SkeletonState = (typeof skeletonStates)[number];
-
-// @public (undocumented)
-export const skeletonStates: readonly ["loading", "reduced-motion"];
-
-// @public (undocumented)
-export type SkeletonVisualArchetype = (typeof skeletonVisualArchetypes)[number];
-
-// @public (undocumented)
-export const skeletonVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export interface SliderContract {
-    // (undocumented)
-    defaultOrientation: SliderOrientation;
-    // (undocumented)
-    defaultTone: SliderTone;
-    // (undocumented)
-    modes: readonly SliderMode[];
-    // (undocumented)
-    orientations: readonly SliderOrientation[];
-    // (undocumented)
-    slots: readonly SliderSlot[];
-    // (undocumented)
-    states: readonly SliderState[];
-    // (undocumented)
-    tones: readonly SliderTone[];
-    // (undocumented)
-    visualArchetypes: readonly SliderVisualArchetype[];
-}
 
 // @public (undocumented)
 export const sliderContract: {
@@ -7926,51 +3231,10 @@ export const sliderContract: {
     tones: readonly ["accent", "neutral"];
 };
 
-// @public (undocumented)
-export type SliderMode = (typeof sliderModes)[number];
-
-// @public (undocumented)
-export const sliderModes: readonly ["single", "range"];
-
-// @public (undocumented)
-export type SliderOrientation = (typeof sliderOrientations)[number];
-
-// @public (undocumented)
-export const sliderOrientations: readonly ["horizontal", "vertical"];
-
-// @public (undocumented)
-export type SliderSlot = (typeof sliderSlots)[number];
-
-// @public (undocumented)
-export const sliderSlots: readonly ["slider", "slider-value", "slider-control", "slider-track", "slider-indicator", "slider-thumb"];
-
-// @public (undocumented)
-export type SliderState = (typeof sliderStates)[number];
-
-// @public (undocumented)
-export const sliderStates: readonly ["rest", "focus-visible", "dragging", "disabled"];
-
+// Warning: (ae-forgotten-export) The symbol "sliderTones" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type SliderTone = (typeof sliderTones)[number];
-
-// @public (undocumented)
-export const sliderTones: readonly ["accent", "neutral"];
-
-// @public (undocumented)
-export type SliderVisualArchetype = (typeof sliderVisualArchetypes)[number];
-
-// @public (undocumented)
-export const sliderVisualArchetypes: readonly ["range"];
-
-// @public (undocumented)
-export interface SpinnerContract {
-    // (undocumented)
-    slots: readonly SpinnerSlot[];
-    // (undocumented)
-    states: readonly SpinnerState[];
-    // (undocumented)
-    visualArchetypes: readonly SpinnerVisualArchetype[];
-}
 
 // @public (undocumented)
 export const spinnerContract: {
@@ -7979,59 +3243,15 @@ export const spinnerContract: {
     visualArchetypes: readonly [];
 };
 
-// @public (undocumented)
-export type SpinnerSlot = (typeof spinnerSlots)[number];
-
-// @public (undocumented)
-export const spinnerSlots: readonly ["spinner"];
-
-// @public (undocumented)
-export type SpinnerState = (typeof spinnerStates)[number];
-
-// @public (undocumented)
-export const spinnerStates: readonly ["loading", "reduced-motion"];
-
-// @public (undocumented)
-export type SpinnerVisualArchetype = (typeof spinnerVisualArchetypes)[number];
-
-// @public (undocumented)
-export const spinnerVisualArchetypes: readonly [];
-
+// Warning: (ae-forgotten-export) The symbol "spotAspects" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type SpotAspect = (typeof spotAspects)[number];
 
-// @public (undocumented)
-export const spotAspects: readonly ["square", "wide"];
-
+// Warning: (ae-forgotten-export) The symbol "spotCompositions" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type SpotComposition = (typeof spotCompositions)[number];
-
-// @public (undocumented)
-export const spotCompositions: readonly ["orbit", "stack", "scatter"];
-
-// @public (undocumented)
-export interface SpotContract {
-    // (undocumented)
-    aspects: readonly SpotAspect[];
-    // (undocumented)
-    compositions: readonly SpotComposition[];
-    // (undocumented)
-    defaultAspect: SpotAspect;
-    // (undocumented)
-    defaultComposition: SpotComposition;
-    // (undocumented)
-    defaultPlate: SpotPlate;
-    // (undocumented)
-    hues: readonly SpotHue[];
-    // (undocumented)
-    plates: readonly SpotPlate[];
-    // (undocumented)
-    slots: readonly SpotSlot[];
-    // (undocumented)
-    states: readonly SpotState[];
-    // (undocumented)
-    visualArchetypes: readonly SpotVisualArchetype[];
-}
 
 // @public (undocumented)
 export const spotContract: {
@@ -8047,51 +3267,15 @@ export const spotContract: {
     visualArchetypes: readonly ["surface"];
 };
 
+// Warning: (ae-forgotten-export) The symbol "spotHues" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type SpotHue = (typeof spotHues)[number];
 
-// @public (undocumented)
-export const spotHues: readonly ["red", "orange", "amber", "yellow", "lime", "green", "emerald", "teal", "cyan", "sky", "blue", "indigo", "violet", "purple", "fuchsia", "pink", "rose", "neutral"];
-
+// Warning: (ae-forgotten-export) The symbol "spotPlates" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type SpotPlate = (typeof spotPlates)[number];
-
-// @public (undocumented)
-export const spotPlates: readonly ["muted", "none"];
-
-// @public (undocumented)
-export type SpotSlot = (typeof spotSlots)[number];
-
-// @public (undocumented)
-export const spotSlots: readonly ["spot", "spot-shape", "spot-mark"];
-
-// @public (undocumented)
-export type SpotState = (typeof spotStates)[number];
-
-// @public (undocumented)
-export const spotStates: readonly ["rest"];
-
-// @public (undocumented)
-export type SpotVisualArchetype = (typeof spotVisualArchetypes)[number];
-
-// @public (undocumented)
-export const spotVisualArchetypes: readonly ["surface"];
-
-// @public (undocumented)
-export interface StatContract {
-    // (undocumented)
-    defaultTone: StatTone;
-    // (undocumented)
-    directions: readonly StatDirection[];
-    // (undocumented)
-    slots: readonly StatSlot[];
-    // (undocumented)
-    states: readonly StatState[];
-    // (undocumented)
-    tones: readonly StatTone[];
-    // (undocumented)
-    visualArchetypes: readonly StatVisualArchetype[];
-}
 
 // @public (undocumented)
 export const statContract: {
@@ -8103,55 +3287,15 @@ export const statContract: {
     visualArchetypes: readonly ["surface"];
 };
 
+// Warning: (ae-forgotten-export) The symbol "statDirections" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type StatDirection = (typeof statDirections)[number];
 
-// @public (undocumented)
-export const statDirections: readonly ["up", "down"];
-
-// @public (undocumented)
-export type StatSlot = (typeof statSlots)[number];
-
-// @public (undocumented)
-export const statSlots: readonly ["stat", "stat-label", "stat-value", "stat-change", "stat-comparison"];
-
-// @public (undocumented)
-export type StatState = (typeof statStates)[number];
-
-// @public (undocumented)
-export const statStates: readonly ["rest"];
-
+// Warning: (ae-forgotten-export) The symbol "statTones" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type StatTone = (typeof statTones)[number];
-
-// @public (undocumented)
-export const statTones: readonly ["neutral", "positive", "negative"];
-
-// @public (undocumented)
-export type StatVisualArchetype = (typeof statVisualArchetypes)[number];
-
-// @public (undocumented)
-export const statVisualArchetypes: readonly ["surface"];
-
-// @public (undocumented)
-export interface StepsContract {
-    // (undocumented)
-    defaultTone: StepsTone;
-    // (undocumented)
-    defaultVariant: StepsVariant;
-    // (undocumented)
-    slots: readonly StepsSlot[];
-    // (undocumented)
-    states: readonly StepsState[];
-    // (undocumented)
-    stepStates: readonly StepState[];
-    // (undocumented)
-    tones: readonly StepsTone[];
-    // (undocumented)
-    variants: readonly StepsVariant[];
-    // (undocumented)
-    visualArchetypes: readonly StepsVisualArchetype[];
-}
 
 // @public (undocumented)
 export const stepsContract: {
@@ -8165,41 +3309,20 @@ export const stepsContract: {
     visualArchetypes: readonly ["marker"];
 };
 
-// @public (undocumented)
-export type StepsSlot = (typeof stepsSlots)[number];
-
-// @public (undocumented)
-export const stepsSlots: readonly ["steps", "steps-item", "steps-segment", "steps-marker", "steps-label"];
-
-// @public (undocumented)
-export type StepsState = (typeof stepsStates)[number];
-
-// @public (undocumented)
-export const stepsStates: readonly ["rest"];
-
-// @public (undocumented)
-export const stepsStepStates: readonly ["done", "current", "todo"];
-
+// Warning: (ae-forgotten-export) The symbol "stepsStepStates" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type StepState = (typeof stepsStepStates)[number];
 
+// Warning: (ae-forgotten-export) The symbol "stepsTones" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type StepsTone = (typeof stepsTones)[number];
 
-// @public (undocumented)
-export const stepsTones: readonly ["neutral", "accent"];
-
+// Warning: (ae-forgotten-export) The symbol "stepsVariants" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type StepsVariant = (typeof stepsVariants)[number];
-
-// @public (undocumented)
-export const stepsVariants: readonly ["segments", "labelled"];
-
-// @public (undocumented)
-export type StepsVisualArchetype = (typeof stepsVisualArchetypes)[number];
-
-// @public (undocumented)
-export const stepsVisualArchetypes: readonly ["marker"];
 
 // @public (undocumented)
 export type Surface = (typeof surfaces)[number];
@@ -8208,56 +3331,11 @@ export type Surface = (typeof surfaces)[number];
 export const surfaces: readonly ["gray", "mauve", "slate", "sage", "olive", "sand"];
 
 // @public (undocumented)
-export interface SwatchTokenControlContract {
-    // (undocumented)
-    slots: readonly SwatchTokenControlSlot[];
-    // (undocumented)
-    states: readonly SwatchTokenControlState[];
-    // (undocumented)
-    visualArchetypes: readonly SwatchTokenControlVisualArchetype[];
-}
-
-// @public (undocumented)
 export const swatchTokenControlContract: {
     slots: readonly ["swatch-token-control", "swatch-option", "swatch", "swatch-plate"];
     states: readonly ["focus-visible", "selected", "hover", "rest"];
     visualArchetypes: readonly [];
 };
-
-// @public (undocumented)
-export type SwatchTokenControlSlot = (typeof swatchTokenControlSlots)[number];
-
-// @public (undocumented)
-export const swatchTokenControlSlots: readonly ["swatch-token-control", "swatch-option", "swatch", "swatch-plate"];
-
-// @public (undocumented)
-export type SwatchTokenControlState = (typeof swatchTokenControlStates)[number];
-
-// @public (undocumented)
-export const swatchTokenControlStates: readonly ["focus-visible", "selected", "hover", "rest"];
-
-// @public (undocumented)
-export type SwatchTokenControlVisualArchetype = (typeof swatchTokenControlVisualArchetypes)[number];
-
-// @public (undocumented)
-export const swatchTokenControlVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export interface SwitchContract {
-    accessibility: A11yPatternBinding;
-    // (undocumented)
-    defaultSize: SwitchSize;
-    // (undocumented)
-    sizes: readonly SwitchSize[];
-    // (undocumented)
-    slots: readonly SwitchSlot[];
-    // (undocumented)
-    states: readonly SwitchState[];
-    // (undocumented)
-    tokenSlots: readonly SelectionTokenSlot[];
-    // (undocumented)
-    visualArchetypes: readonly SwitchVisualArchetype[];
-}
 
 // @public (undocumented)
 export const switchContract: {
@@ -8272,46 +3350,10 @@ export const switchContract: {
     visualArchetypes: readonly ["choice"];
 };
 
-// @public
-export const switchPattern: A11yPatternContract;
-
+// Warning: (ae-forgotten-export) The symbol "switchSizes" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type SwitchSize = (typeof switchSizes)[number];
-
-// @public (undocumented)
-export const switchSizes: readonly ["sm", "md"];
-
-// @public (undocumented)
-export type SwitchSlot = (typeof switchSlots)[number];
-
-// @public (undocumented)
-export const switchSlots: readonly ["switch", "switch-thumb"];
-
-// @public (undocumented)
-export type SwitchState = (typeof switchStates)[number];
-
-// @public (undocumented)
-export const switchStates: readonly ["off", "on", "hover", "pressed", "focus-visible", "disabled"];
-
-// @public (undocumented)
-export type SwitchVisualArchetype = (typeof switchVisualArchetypes)[number];
-
-// @public (undocumented)
-export const switchVisualArchetypes: readonly ["choice"];
-
-// @public (undocumented)
-export interface TabBarContract {
-    // (undocumented)
-    defaultTone: TabBarTone;
-    // (undocumented)
-    slots: readonly TabBarSlot[];
-    // (undocumented)
-    states: readonly TabBarState[];
-    // (undocumented)
-    tones: readonly TabBarTone[];
-    // (undocumented)
-    visualArchetypes: readonly TabBarVisualArchetype[];
-}
 
 // @public (undocumented)
 export const tabBarContract: {
@@ -8322,63 +3364,15 @@ export const tabBarContract: {
     visualArchetypes: readonly ["segment"];
 };
 
-// @public (undocumented)
-export type TabBarSlot = (typeof tabBarSlots)[number];
-
-// @public (undocumented)
-export const tabBarSlots: readonly ["tab-bar", "tab-bar-list", "tab-bar-item", "tab-bar-icon", "tab-bar-badge", "tab-bar-label"];
-
-// @public (undocumented)
-export type TabBarState = (typeof tabBarStates)[number];
-
-// @public (undocumented)
-export const tabBarStates: readonly ["rest", "hover", "current", "focus-visible"];
-
+// Warning: (ae-forgotten-export) The symbol "tabBarTones" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type TabBarTone = (typeof tabBarTones)[number];
 
-// @public (undocumented)
-export const tabBarTones: readonly ["neutral", "accent"];
-
-// @public (undocumented)
-export type TabBarVisualArchetype = (typeof tabBarVisualArchetypes)[number];
-
-// @public (undocumented)
-export const tabBarVisualArchetypes: readonly ["segment"];
-
+// Warning: (ae-forgotten-export) The symbol "tableAligns" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type TableAlign = (typeof tableAligns)[number];
-
-// @public (undocumented)
-export const tableAligns: readonly ["start", "end"];
-
-// @public (undocumented)
-export interface TableContract {
-    // (undocumented)
-    aligns: readonly TableAlign[];
-    // (undocumented)
-    defaultSize: TableSize;
-    // (undocumented)
-    defaultTone: TableTone;
-    // (undocumented)
-    defaultVariant: TableVariant;
-    // (undocumented)
-    emphasisLevels: readonly TableEmphasisLevel[];
-    // (undocumented)
-    sizes: readonly TableSize[];
-    // (undocumented)
-    slots: readonly TableSlot[];
-    // (undocumented)
-    states: readonly TableState[];
-    // (undocumented)
-    stickyEdges: readonly TableStickyEdge[];
-    // (undocumented)
-    tones: readonly TableTone[];
-    // (undocumented)
-    variants: readonly TableVariant[];
-    // (undocumented)
-    visualArchetypes: readonly TableVisualArchetype[];
-}
 
 // @public (undocumented)
 export const tableContract: {
@@ -8396,82 +3390,35 @@ export const tableContract: {
     tones: readonly ["neutral", "accent"];
 };
 
+// Warning: (ae-forgotten-export) The symbol "tableEmphasisLevels" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type TableEmphasisLevel = (typeof tableEmphasisLevels)[number];
 
-// @public (undocumented)
-export const tableEmphasisLevels: readonly ["strong", "muted"];
-
+// Warning: (ae-forgotten-export) The symbol "tableSizes" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type TableSize = (typeof tableSizes)[number];
 
+// Warning: (ae-forgotten-export) The symbol "tableSizeAliases" needs to be exported by the entry point index.d.ts
+//
 // @public @deprecated (undocumented)
 export type TableSizeAlias = keyof typeof tableSizeAliases;
 
-// @public
-export const tableSizeAliases: {
-    readonly default: "md";
-};
-
-// @public (undocumented)
-export const tableSizes: readonly ["md", "sm"];
-
-// @public (undocumented)
-export type TableSlot = (typeof tableSlots)[number];
-
-// @public (undocumented)
-export const tableSlots: readonly ["table-container", "table", "table-header", "table-body", "table-footer", "table-row", "table-head", "table-cell", "table-caption", "table-sort-button"];
-
-// @public (undocumented)
-export type TableState = (typeof tableStates)[number];
-
-// @public (undocumented)
-export const tableStates: readonly ["rest", "row-hover", "row-selected", "sort-ascending", "sort-descending"];
-
+// Warning: (ae-forgotten-export) The symbol "tableStickyEdges" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type TableStickyEdge = (typeof tableStickyEdges)[number];
 
-// @public (undocumented)
-export const tableStickyEdges: readonly ["start", "end"];
-
+// Warning: (ae-forgotten-export) The symbol "tableTones" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type TableTone = (typeof tableTones)[number];
 
-// @public (undocumented)
-export const tableTones: readonly ["neutral", "accent"];
-
+// Warning: (ae-forgotten-export) The symbol "tableVariants" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type TableVariant = (typeof tableVariants)[number];
-
-// @public (undocumented)
-export const tableVariants: readonly ["default", "plain"];
-
-// @public (undocumented)
-export type TableVisualArchetype = (typeof tableVisualArchetypes)[number];
-
-// @public (undocumented)
-export const tableVisualArchetypes: readonly ["surface"];
-
-// @public (undocumented)
-export interface TabsContract {
-    accessibility: A11yPatternBinding;
-    // (undocumented)
-    defaultSize: TabsSize;
-    // (undocumented)
-    defaultVariant: TabsVariant;
-    // (undocumented)
-    orientations: readonly TabsOrientation[];
-    // (undocumented)
-    sizes: readonly TabsSize[];
-    // (undocumented)
-    slots: readonly TabsSlot[];
-    // (undocumented)
-    states: readonly TabsState[];
-    // (undocumented)
-    variants: readonly TabsVariant[];
-    // (undocumented)
-    visualArchetypes: readonly TabsVisualArchetype[];
-}
 
 // @public (undocumented)
 export const tabsContract: {
@@ -8491,72 +3438,20 @@ export const tabsContract: {
     visualArchetypes: readonly ["segment", "surface"];
 };
 
-// @public (undocumented)
-export type TabsOrientation = (typeof tabsOrientations)[number];
-
-// @public (undocumented)
-export const tabsOrientations: readonly ["horizontal", "vertical"];
-
-// @public
-export const tabsPattern: A11yPatternContract;
-
+// Warning: (ae-forgotten-export) The symbol "tabsSizes" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type TabsSize = (typeof tabsSizes)[number];
 
+// Warning: (ae-forgotten-export) The symbol "tabsSizeAliases" needs to be exported by the entry point index.d.ts
+//
 // @public @deprecated (undocumented)
 export type TabsSizeAlias = keyof typeof tabsSizeAliases;
 
-// @public
-export const tabsSizeAliases: {
-    readonly default: "md";
-};
-
-// @public (undocumented)
-export const tabsSizes: readonly ["xs", "sm", "md", "lg"];
-
-// @public (undocumented)
-export type TabsSlot = (typeof tabsSlots)[number];
-
-// @public (undocumented)
-export const tabsSlots: readonly ["tabs", "tabs-list", "tabs-tab", "tab-indicator", "tabs-content"];
-
-// @public (undocumented)
-export type TabsState = (typeof tabsStates)[number];
-
-// @public (undocumented)
-export const tabsStates: readonly ["rest", "hover", "selected", "focus-visible", "disabled"];
-
+// Warning: (ae-forgotten-export) The symbol "tabsVariants" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type TabsVariant = (typeof tabsVariants)[number];
-
-// @public (undocumented)
-export const tabsVariants: readonly ["default", "underline", "attached"];
-
-// @public (undocumented)
-export type TabsVisualArchetype = (typeof tabsVisualArchetypes)[number];
-
-// @public (undocumented)
-export const tabsVisualArchetypes: readonly ["segment", "surface"];
-
-// @public (undocumented)
-export interface TextareaContract {
-    // (undocumented)
-    defaultSize: TextareaSize;
-    // (undocumented)
-    defaultVariant: TextareaVariant;
-    // (undocumented)
-    sizes: readonly TextareaSize[];
-    // (undocumented)
-    slots: readonly TextareaSlot[];
-    // (undocumented)
-    states: readonly TextareaState[];
-    // (undocumented)
-    tokenSlots: readonly TextareaTokenSlot[];
-    // (undocumented)
-    variants: readonly TextareaVariant[];
-    // (undocumented)
-    visualArchetypes: readonly TextareaVisualArchetype[];
-}
 
 // @public (undocumented)
 export const textareaContract: {
@@ -8570,63 +3465,15 @@ export const textareaContract: {
     visualArchetypes: readonly ["field"];
 };
 
+// Warning: (ae-forgotten-export) The symbol "textareaSizes" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type TextareaSize = (typeof textareaSizes)[number];
 
-// @public (undocumented)
-export const textareaSizes: readonly ["sm", "md", "lg"];
-
-// @public (undocumented)
-export type TextareaSlot = (typeof textareaSlots)[number];
-
-// @public (undocumented)
-export const textareaSlots: readonly ["textarea-control", "textarea"];
-
-// @public (undocumented)
-export type TextareaState = (typeof textareaStates)[number];
-
-// @public @deprecated (undocumented)
-export type TextareaStateAlias = keyof typeof textareaStateAliases;
-
-// @public
-export const textareaStateAliases: {
-    readonly focus: "focus-visible";
-};
-
-// @public (undocumented)
-export const textareaStates: readonly ["rest", "hover", "focus-visible", "disabled", "invalid"];
-
-// @public (undocumented)
-export type TextareaTokenSlot = (typeof textareaTokenSlots)[number];
-
-// @public (undocumented)
-export const textareaTokenSlots: readonly ["field.background", "field.border", "field.radius", "field.shadow", "field.focusRing", "field.focusBorder", "field.paddingInline", "field.paddingBlock", "field.fontSize", "field.minHeight"];
-
+// Warning: (ae-forgotten-export) The symbol "textareaVariants" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type TextareaVariant = (typeof textareaVariants)[number];
-
-// @public (undocumented)
-export const textareaVariants: readonly ["default", "filled", "plain"];
-
-// @public (undocumented)
-export type TextareaVisualArchetype = (typeof textareaVisualArchetypes)[number];
-
-// @public (undocumented)
-export const textareaVisualArchetypes: readonly ["field"];
-
-// @public (undocumented)
-export interface TextTickerContract {
-    // (undocumented)
-    defaultVariant: TextTickerVariant;
-    // (undocumented)
-    slots: readonly TextTickerSlot[];
-    // (undocumented)
-    states: readonly TextTickerState[];
-    // (undocumented)
-    variants: readonly TextTickerVariant[];
-    // (undocumented)
-    visualArchetypes: readonly TextTickerVisualArchetype[];
-}
 
 // @public (undocumented)
 export const textTickerContract: {
@@ -8637,29 +3484,10 @@ export const textTickerContract: {
     visualArchetypes: readonly [];
 };
 
-// @public (undocumented)
-export type TextTickerSlot = (typeof textTickerSlots)[number];
-
-// @public (undocumented)
-export const textTickerSlots: readonly ["text-ticker", "text-ticker-content", "text-ticker-marquee"];
-
-// @public (undocumented)
-export type TextTickerState = (typeof textTickerStates)[number];
-
-// @public (undocumented)
-export const textTickerStates: readonly ["fits", "overflowing", "hover", "focus-within", "autoplay", "reduced-motion"];
-
+// Warning: (ae-forgotten-export) The symbol "textTickerVariants" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type TextTickerVariant = (typeof textTickerVariants)[number];
-
-// @public (undocumented)
-export const textTickerVariants: readonly ["truncate", "marquee"];
-
-// @public (undocumented)
-export type TextTickerVisualArchetype = (typeof textTickerVisualArchetypes)[number];
-
-// @public (undocumented)
-export const textTickerVisualArchetypes: readonly [];
 
 // @public (undocumented)
 export type Theme = (typeof themes)[number];
@@ -8849,26 +3677,6 @@ export const themeRegistry: readonly [{
 export const themes: readonly ["modern", "aqua", "retro", "terminal"];
 
 // @public (undocumented)
-export interface ToasterContract {
-    // (undocumented)
-    defaultVariant: ToasterVariant;
-    // (undocumented)
-    slots: readonly ToasterSlot[];
-    // (undocumented)
-    states: readonly ToasterState[];
-    // Warning: (ae-forgotten-export) The symbol "ToasterTint" needs to be exported by the entry point index.d.ts
-    //
-    // (undocumented)
-    tints: readonly ToasterTint[];
-    // (undocumented)
-    tones: readonly ToasterTone[];
-    // (undocumented)
-    variants: readonly ToasterVariant[];
-    // (undocumented)
-    visualArchetypes: readonly ToasterVisualArchetype[];
-}
-
-// @public (undocumented)
 export const toasterContract: {
     defaultVariant: "default";
     variants: readonly ["default", "inverse"];
@@ -8879,63 +3687,10 @@ export const toasterContract: {
     tints: readonly ["none", "status"];
 };
 
-// @public (undocumented)
-export type ToasterSlot = (typeof toasterSlots)[number];
-
-// @public (undocumented)
-export const toasterSlots: readonly ["toaster", "toast", "toast-icon", "toast-message"];
-
-// @public (undocumented)
-export type ToasterState = (typeof toasterStates)[number];
-
-// @public (undocumented)
-export const toasterStates: readonly ["visible", "dismissing", "reduced-motion"];
-
-// @public (undocumented)
-export type ToasterTone = (typeof toasterTones)[number];
-
-// @public @deprecated (undocumented)
-export type ToasterToneAlias = keyof typeof toasterToneAliases;
-
-// @public
-export const toasterToneAliases: {
-    readonly default: "neutral";
-};
-
-// @public (undocumented)
-export const toasterTones: readonly ["neutral", "info", "success", "warning", "error", "loading"];
-
+// Warning: (ae-forgotten-export) The symbol "toasterVariants" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type ToasterVariant = (typeof toasterVariants)[number];
-
-// @public (undocumented)
-export const toasterVariants: readonly ["default", "inverse"];
-
-// @public (undocumented)
-export type ToasterVisualArchetype = (typeof toasterVisualArchetypes)[number];
-
-// @public (undocumented)
-export const toasterVisualArchetypes: readonly ["surface"];
-
-// @public (undocumented)
-export interface ToggleContract {
-    // (undocumented)
-    defaultSize: ToggleSize;
-    // (undocumented)
-    defaultTone: ToggleTone;
-    // (undocumented)
-    sizes: readonly ToggleSize[];
-    // (undocumented)
-    slots: readonly ToggleSlot[];
-    // (undocumented)
-    states: readonly ToggleState[];
-    // (undocumented)
-    tokenSlots: readonly ToggleTokenSlot[];
-    // (undocumented)
-    tones: readonly ToggleTone[];
-    // (undocumented)
-    visualArchetypes: readonly ToggleVisualArchetype[];
-}
 
 // @public (undocumented)
 export const toggleContract: {
@@ -8948,38 +3703,6 @@ export const toggleContract: {
     tones: readonly ["neutral", "accent", "subtle"];
     visualArchetypes: readonly ["toggle"];
 };
-
-// @public (undocumented)
-export interface ToggleGroupContract {
-    // (undocumented)
-    defaultOrientation: ToggleGroupOrientation;
-    // (undocumented)
-    defaultSelectionMode: ToggleGroupSelectionMode;
-    // (undocumented)
-    defaultSize: ToggleSize;
-    // (undocumented)
-    defaultTone: ToggleTone;
-    // (undocumented)
-    defaultVariant: ToggleGroupVariant;
-    // (undocumented)
-    orientations: readonly ToggleGroupOrientation[];
-    // (undocumented)
-    selectionModes: readonly ToggleGroupSelectionMode[];
-    // (undocumented)
-    sizes: readonly ToggleSize[];
-    // (undocumented)
-    slots: readonly ToggleGroupSlot[];
-    // (undocumented)
-    states: readonly ToggleGroupState[];
-    // (undocumented)
-    tokenSlots: readonly ToggleGroupTokenSlot[];
-    // (undocumented)
-    tones: readonly ToggleTone[];
-    // (undocumented)
-    variants: readonly ToggleGroupVariant[];
-    // (undocumented)
-    visualArchetypes: readonly ToggleGroupVisualArchetype[];
-}
 
 // @public (undocumented)
 export const toggleGroupContract: {
@@ -8999,116 +3722,23 @@ export const toggleGroupContract: {
     visualArchetypes: readonly ["toggle", "segment"];
 };
 
-// @public (undocumented)
-export type ToggleGroupOrientation = (typeof toggleGroupOrientations)[number];
-
-// @public (undocumented)
-export const toggleGroupOrientations: readonly ["horizontal", "vertical"];
-
-// @public (undocumented)
-export type ToggleGroupSelectionMode = (typeof toggleGroupSelectionModes)[number];
-
-// @public (undocumented)
-export const toggleGroupSelectionModes: readonly ["single", "multiple"];
-
-// @public (undocumented)
-export type ToggleGroupSlot = (typeof toggleGroupSlots)[number];
-
-// @public (undocumented)
-export const toggleGroupSlots: readonly ["toggle-group", "toggle-group-item", "toggle-group-separator"];
-
-// @public (undocumented)
-export type ToggleGroupState = (typeof toggleGroupStates)[number];
-
-// @public @deprecated (undocumented)
-export type ToggleGroupStateAlias = keyof typeof toggleGroupStateAliases;
-
-// @public
-export const toggleGroupStateAliases: {
-    readonly focus: "focus-visible";
-};
-
-// @public (undocumented)
-export const toggleGroupStates: readonly ["rest", "hover", "focus-visible", "selected", "disabled"];
-
-// @public (undocumented)
-export type ToggleGroupTokenSlot = (typeof toggleGroupTokenSlots)[number];
-
-// @public (undocumented)
-export const toggleGroupTokenSlots: readonly ["segment.gap", "segment.radius", "segment.background", "segment.gloss", "segment.trackBorder", "segment.seam", "segment.selectedBackground", "segment.selectedForeground", "segment.selectedGloss", "segment.selectedShadow", "segment.primaryBackground", "segment.primaryForeground", "segment.primaryShadow"];
-
+// Warning: (ae-forgotten-export) The symbol "toggleGroupVariants" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type ToggleGroupVariant = (typeof toggleGroupVariants)[number];
 
-// @public (undocumented)
-export const toggleGroupVariants: readonly ["segmented", "pills", "ghost"];
-
-// @public (undocumented)
-export type ToggleGroupVisualArchetype = (typeof toggleGroupVisualArchetypes)[number];
-
-// @public (undocumented)
-export const toggleGroupVisualArchetypes: readonly ["toggle", "segment"];
-
+// Warning: (ae-forgotten-export) The symbol "toggleSizes" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type ToggleSize = (typeof toggleSizes)[number];
 
-// @public (undocumented)
-export const toggleSizes: readonly ["sm", "md", "lg"];
-
-// @public (undocumented)
-export type ToggleSlot = (typeof toggleSlots)[number];
-
-// @public (undocumented)
-export const toggleSlots: readonly ["toggle", "toggle-content"];
-
-// @public (undocumented)
-export type ToggleState = (typeof toggleStates)[number];
-
-// @public @deprecated (undocumented)
-export type ToggleStateAlias = keyof typeof toggleStateAliases;
-
-// @public
-export const toggleStateAliases: {
-    readonly focus: "focus-visible";
-};
-
-// @public (undocumented)
-export const toggleStates: readonly ["off", "on", "rest", "hover", "pressed", "disabled", "focus-visible"];
-
-// @public (undocumented)
-export type ToggleTokenSlot = (typeof toggleTokenSlots)[number];
-
-// @public (undocumented)
-export const toggleTokenSlots: readonly ["toggle.background", "toggle.foreground", "toggle.hoverBackground", "toggle.onBackground", "toggle.onForeground", "toggle.primaryBackground", "toggle.primaryForeground", "toggle.borderWidth", "toggle.radius", "toggle.gloss", "toggle.shadow", "toggle.shadowActive", "toggle.textShadow"];
-
+// Warning: (ae-forgotten-export) The symbol "toggleTones" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type ToggleTone = (typeof toggleTones)[number];
 
-// @public (undocumented)
-export const toggleTones: readonly ["neutral", "accent", "subtle"];
-
-// @public (undocumented)
-export type ToggleVisualArchetype = (typeof toggleVisualArchetypes)[number];
-
-// @public (undocumented)
-export const toggleVisualArchetypes: readonly ["toggle"];
-
 // @public
 export type TokenStatus = 'built' | 'partial' | 'planned';
-
-// @public (undocumented)
-export interface ToolbarContract {
-    // (undocumented)
-    defaultOrientation: ToolbarOrientation;
-    // (undocumented)
-    orientations: readonly ToolbarOrientation[];
-    // (undocumented)
-    slots: readonly ToolbarSlot[];
-    // (undocumented)
-    states: readonly ToolbarState[];
-    // (undocumented)
-    visualArchetypes: readonly ToolbarVisualArchetype[];
-}
 
 // @public (undocumented)
 export const toolbarContract: {
@@ -9119,55 +3749,10 @@ export const toolbarContract: {
     visualArchetypes: readonly ["action"];
 };
 
+// Warning: (ae-forgotten-export) The symbol "toolbarOrientations" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
 export type ToolbarOrientation = (typeof toolbarOrientations)[number];
-
-// @public (undocumented)
-export const toolbarOrientations: readonly ["horizontal", "vertical"];
-
-// @public (undocumented)
-export type ToolbarSlot = (typeof toolbarSlots)[number];
-
-// @public (undocumented)
-export const toolbarSlots: readonly ["toolbar", "toolbar-group", "toolbar-separator"];
-
-// @public (undocumented)
-export type ToolbarState = (typeof toolbarStates)[number];
-
-// @public (undocumented)
-export const toolbarStates: readonly ["rest", "focus-visible", "disabled"];
-
-// @public (undocumented)
-export type ToolbarVisualArchetype = (typeof toolbarVisualArchetypes)[number];
-
-// @public (undocumented)
-export const toolbarVisualArchetypes: readonly ["action"];
-
-// @public (undocumented)
-export type TooltipAlignment = (typeof tooltipAlignments)[number];
-
-// @public (undocumented)
-export const tooltipAlignments: readonly ["start", "center", "end"];
-
-// @public (undocumented)
-export interface TooltipContract {
-    // (undocumented)
-    alignments: readonly TooltipAlignment[];
-    // (undocumented)
-    defaultAlignment: TooltipAlignment;
-    // (undocumented)
-    defaultSide: TooltipSide;
-    // (undocumented)
-    sides: readonly TooltipSide[];
-    // (undocumented)
-    slots: readonly TooltipSlot[];
-    // (undocumented)
-    states: readonly TooltipState[];
-    // (undocumented)
-    tokenSlots: readonly TooltipTokenSlot[];
-    // (undocumented)
-    visualArchetypes: readonly TooltipVisualArchetype[];
-}
 
 // @public (undocumented)
 export const tooltipContract: {
@@ -9180,36 +3765,6 @@ export const tooltipContract: {
     tokenSlots: readonly ["overlay.background", "overlay.border", "overlay.radius", "overlay.gloss", "overlay.texture", "overlay.backdrop", "overlay.shadow", "overlay.innerShadow"];
     visualArchetypes: readonly ["overlay"];
 };
-
-// @public (undocumented)
-export type TooltipSide = (typeof tooltipSides)[number];
-
-// @public (undocumented)
-export const tooltipSides: readonly ["top", "right", "bottom", "left"];
-
-// @public (undocumented)
-export type TooltipSlot = (typeof tooltipSlots)[number];
-
-// @public (undocumented)
-export const tooltipSlots: readonly ["tooltip-trigger", "tooltip-positioner", "tooltip-popup", "tooltip-viewport"];
-
-// @public (undocumented)
-export type TooltipState = (typeof tooltipStates)[number];
-
-// @public (undocumented)
-export const tooltipStates: readonly ["closed", "open", "starting", "ending", "instant"];
-
-// @public (undocumented)
-export type TooltipTokenSlot = (typeof tooltipTokenSlots)[number];
-
-// @public (undocumented)
-export const tooltipTokenSlots: readonly ["overlay.background", "overlay.border", "overlay.radius", "overlay.gloss", "overlay.texture", "overlay.backdrop", "overlay.shadow", "overlay.innerShadow"];
-
-// @public (undocumented)
-export type TooltipVisualArchetype = (typeof tooltipVisualArchetypes)[number];
-
-// @public (undocumented)
-export const tooltipVisualArchetypes: readonly ["overlay"];
 
 // @public (undocumented)
 export type TypeScale = (typeof typeScales)[number];
@@ -9236,45 +3791,15 @@ export interface UIEnvironment {
 }
 
 // @public (undocumented)
-export interface UiProviderContract {
-    // (undocumented)
-    visualArchetypes: readonly UiProviderVisualArchetype[];
-}
-
-// @public (undocumented)
 export const uiProviderContract: {
     visualArchetypes: readonly [];
 };
-
-// @public (undocumented)
-export type UiProviderVisualArchetype = (typeof uiProviderVisualArchetypes)[number];
-
-// @public (undocumented)
-export const uiProviderVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export interface VideoContract {
-    // (undocumented)
-    slots: readonly VideoSlot[];
-    // (undocumented)
-    visualArchetypes: readonly VideoVisualArchetype[];
-}
 
 // @public (undocumented)
 export const videoContract: {
     slots: readonly ["video"];
     visualArchetypes: readonly [];
 };
-
-// @public (undocumented)
-export interface VideoDialogContract {
-    // (undocumented)
-    slots: readonly VideoDialogSlot[];
-    // (undocumented)
-    states: readonly VideoDialogState[];
-    // (undocumented)
-    visualArchetypes: readonly VideoDialogVisualArchetype[];
-}
 
 // @public (undocumented)
 export const videoDialogContract: {
@@ -9284,69 +3809,11 @@ export const videoDialogContract: {
 };
 
 // @public (undocumented)
-export type VideoDialogSlot = (typeof videoDialogSlots)[number];
-
-// @public (undocumented)
-export const videoDialogSlots: readonly ["video-dialog"];
-
-// @public (undocumented)
-export type VideoDialogState = (typeof videoDialogStates)[number];
-
-// @public (undocumented)
-export const videoDialogStates: readonly ["starting", "ending", "rest"];
-
-// @public (undocumented)
-export type VideoDialogVisualArchetype = (typeof videoDialogVisualArchetypes)[number];
-
-// @public (undocumented)
-export const videoDialogVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export interface VideoModalContract {
-    // (undocumented)
-    slots: readonly VideoModalSlot[];
-    // (undocumented)
-    states: readonly VideoModalState[];
-    // (undocumented)
-    visualArchetypes: readonly VideoModalVisualArchetype[];
-}
-
-// @public (undocumented)
 export const videoModalContract: {
     states: readonly ["focus-visible", "hover", "rest"];
     slots: readonly ["video-modal"];
     visualArchetypes: readonly [];
 };
-
-// @public (undocumented)
-export type VideoModalSlot = (typeof videoModalSlots)[number];
-
-// @public (undocumented)
-export const videoModalSlots: readonly ["video-modal"];
-
-// @public (undocumented)
-export type VideoModalState = (typeof videoModalStates)[number];
-
-// @public (undocumented)
-export const videoModalStates: readonly ["focus-visible", "hover", "rest"];
-
-// @public (undocumented)
-export type VideoModalVisualArchetype = (typeof videoModalVisualArchetypes)[number];
-
-// @public (undocumented)
-export const videoModalVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export type VideoSlot = (typeof videoSlots)[number];
-
-// @public (undocumented)
-export const videoSlots: readonly ["video"];
-
-// @public (undocumented)
-export type VideoVisualArchetype = (typeof videoVisualArchetypes)[number];
-
-// @public (undocumented)
-export const videoVisualArchetypes: readonly [];
 
 // @public (undocumented)
 export interface VisualArchetype {
@@ -9450,53 +3917,11 @@ export const visualArchetypes: {
 };
 
 // @public (undocumented)
-export interface VisualChoiceControlContract {
-    // (undocumented)
-    slots: readonly VisualChoiceControlSlot[];
-    // (undocumented)
-    states: readonly VisualChoiceControlState[];
-    // (undocumented)
-    visualArchetypes: readonly VisualChoiceControlVisualArchetype[];
-}
-
-// @public (undocumented)
 export const visualChoiceControlContract: {
     slots: readonly ["visual-choice-control", "visual-choice-option", "visual-choice-plate"];
     states: readonly ["selected", "focus-visible", "pressed", "hover", "rest"];
     visualArchetypes: readonly [];
 };
-
-// @public (undocumented)
-export type VisualChoiceControlSlot = (typeof visualChoiceControlSlots)[number];
-
-// @public (undocumented)
-export const visualChoiceControlSlots: readonly ["visual-choice-control", "visual-choice-option", "visual-choice-plate"];
-
-// @public (undocumented)
-export type VisualChoiceControlState = (typeof visualChoiceControlStates)[number];
-
-// @public (undocumented)
-export const visualChoiceControlStates: readonly ["selected", "focus-visible", "pressed", "hover", "rest"];
-
-// @public (undocumented)
-export type VisualChoiceControlVisualArchetype = (typeof visualChoiceControlVisualArchetypes)[number];
-
-// @public (undocumented)
-export const visualChoiceControlVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export interface WidgetAvatarContract {
-    // (undocumented)
-    defaultSize: WidgetAvatarSize;
-    // (undocumented)
-    sizes: readonly WidgetAvatarSize[];
-    // (undocumented)
-    slots: readonly WidgetAvatarSlot[];
-    // (undocumented)
-    states: readonly WidgetAvatarState[];
-    // (undocumented)
-    visualArchetypes: readonly WidgetAvatarVisualArchetype[];
-}
 
 // @public (undocumented)
 export const widgetAvatarContract: {
@@ -9508,42 +3933,6 @@ export const widgetAvatarContract: {
 };
 
 // @public (undocumented)
-export type WidgetAvatarSize = (typeof widgetAvatarSizes)[number];
-
-// @public (undocumented)
-export const widgetAvatarSizes: readonly ["sm", "md", "lg", "xl"];
-
-// @public (undocumented)
-export type WidgetAvatarSlot = (typeof widgetAvatarSlots)[number];
-
-// @public (undocumented)
-export const widgetAvatarSlots: readonly ["widget-avatar", "widget-avatar-status"];
-
-// @public (undocumented)
-export type WidgetAvatarState = (typeof widgetAvatarStates)[number];
-
-// @public (undocumented)
-export const widgetAvatarStates: readonly ["rest", "hover", "focus-visible", "busy", "outlined"];
-
-// @public (undocumented)
-export type WidgetAvatarVisualArchetype = (typeof widgetAvatarVisualArchetypes)[number];
-
-// @public (undocumented)
-export const widgetAvatarVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export interface WidgetCardContract {
-    // (undocumented)
-    defaultSize: WidgetCardSize;
-    // (undocumented)
-    sizes: readonly WidgetCardSize[];
-    // (undocumented)
-    slots: readonly WidgetCardSlot[];
-    // (undocumented)
-    visualArchetypes: readonly WidgetCardVisualArchetype[];
-}
-
-// @public (undocumented)
 export const widgetCardContract: {
     defaultSize: "medium";
     sizes: readonly ["small", "medium", "large"];
@@ -9552,56 +3941,10 @@ export const widgetCardContract: {
 };
 
 // @public (undocumented)
-export type WidgetCardSize = (typeof widgetCardSizes)[number];
-
-// @public (undocumented)
-export const widgetCardSizes: readonly ["small", "medium", "large"];
-
-// @public (undocumented)
-export type WidgetCardSlot = (typeof widgetCardSlots)[number];
-
-// @public (undocumented)
-export const widgetCardSlots: readonly ["widget-card", "widget-card-header", "widget-card-title"];
-
-// @public (undocumented)
-export type WidgetCardVisualArchetype = (typeof widgetCardVisualArchetypes)[number];
-
-// @public (undocumented)
-export const widgetCardVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export interface WidgetGridContract {
-    // (undocumented)
-    slots: readonly WidgetGridSlot[];
-    // (undocumented)
-    visualArchetypes: readonly WidgetGridVisualArchetype[];
-}
-
-// @public (undocumented)
 export const widgetGridContract: {
     slots: readonly ["widget-grid", "widget-grid-tracks"];
     visualArchetypes: readonly [];
 };
-
-// @public (undocumented)
-export type WidgetGridSlot = (typeof widgetGridSlots)[number];
-
-// @public (undocumented)
-export const widgetGridSlots: readonly ["widget-grid", "widget-grid-tracks"];
-
-// @public (undocumented)
-export type WidgetGridVisualArchetype = (typeof widgetGridVisualArchetypes)[number];
-
-// @public (undocumented)
-export const widgetGridVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export interface WidgetHostedShellContract {
-    // (undocumented)
-    slots: readonly WidgetHostedShellSlot[];
-    // (undocumented)
-    visualArchetypes: readonly WidgetHostedShellVisualArchetype[];
-}
 
 // @public (undocumented)
 export const widgetHostedShellContract: {
@@ -9610,58 +3953,10 @@ export const widgetHostedShellContract: {
 };
 
 // @public (undocumented)
-export type WidgetHostedShellSlot = (typeof widgetHostedShellSlots)[number];
-
-// @public (undocumented)
-export const widgetHostedShellSlots: readonly [];
-
-// @public (undocumented)
-export type WidgetHostedShellVisualArchetype = (typeof widgetHostedShellVisualArchetypes)[number];
-
-// @public (undocumented)
-export const widgetHostedShellVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export interface WidgetImageContract {
-    // (undocumented)
-    slots: readonly WidgetImageSlot[];
-    // (undocumented)
-    visualArchetypes: readonly WidgetImageVisualArchetype[];
-}
-
-// @public (undocumented)
 export const widgetImageContract: {
     slots: readonly ["widget-image"];
     visualArchetypes: readonly [];
 };
-
-// @public (undocumented)
-export type WidgetImageSlot = (typeof widgetImageSlots)[number];
-
-// @public (undocumented)
-export const widgetImageSlots: readonly ["widget-image"];
-
-// @public (undocumented)
-export type WidgetImageVisualArchetype = (typeof widgetImageVisualArchetypes)[number];
-
-// @public (undocumented)
-export const widgetImageVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export interface WidgetStateFeedbackContract {
-    // (undocumented)
-    defaultDensity: WidgetStateFeedbackDensity;
-    // (undocumented)
-    defaultKind: WidgetStateFeedbackKind;
-    // (undocumented)
-    densities: readonly WidgetStateFeedbackDensity[];
-    // (undocumented)
-    kinds: readonly WidgetStateFeedbackKind[];
-    // (undocumented)
-    slots: readonly WidgetStateFeedbackSlot[];
-    // (undocumented)
-    visualArchetypes: readonly WidgetStateFeedbackVisualArchetype[];
-}
 
 // @public (undocumented)
 export const widgetStateFeedbackContract: {
@@ -9674,66 +3969,10 @@ export const widgetStateFeedbackContract: {
 };
 
 // @public (undocumented)
-export const widgetStateFeedbackDensities: readonly ["compact", "large"];
-
-// @public (undocumented)
-export type WidgetStateFeedbackDensity = (typeof widgetStateFeedbackDensities)[number];
-
-// @public (undocumented)
-export type WidgetStateFeedbackKind = (typeof widgetStateFeedbackKinds)[number];
-
-// @public (undocumented)
-export const widgetStateFeedbackKinds: readonly ["loading", "empty", "error"];
-
-// @public (undocumented)
-export type WidgetStateFeedbackSlot = (typeof widgetStateFeedbackSlots)[number];
-
-// @public (undocumented)
-export const widgetStateFeedbackSlots: readonly ["widget-state-feedback", "widget-state-actions"];
-
-// @public (undocumented)
-export type WidgetStateFeedbackVisualArchetype = (typeof widgetStateFeedbackVisualArchetypes)[number];
-
-// @public (undocumented)
-export const widgetStateFeedbackVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export interface WidgetSurfaceContract {
-    // (undocumented)
-    slots: readonly WidgetSurfaceSlot[];
-    // (undocumented)
-    visualArchetypes: readonly WidgetSurfaceVisualArchetype[];
-}
-
-// @public (undocumented)
 export const widgetSurfaceContract: {
     slots: readonly [];
     visualArchetypes: readonly [];
 };
-
-// @public (undocumented)
-export type WidgetSurfaceSlot = (typeof widgetSurfaceSlots)[number];
-
-// @public (undocumented)
-export const widgetSurfaceSlots: readonly [];
-
-// @public (undocumented)
-export type WidgetSurfaceVisualArchetype = (typeof widgetSurfaceVisualArchetypes)[number];
-
-// @public (undocumented)
-export const widgetSurfaceVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export interface WidgetTextContract {
-    // (undocumented)
-    defaultTone: WidgetTextTone;
-    // (undocumented)
-    slots: readonly WidgetTextSlot[];
-    // (undocumented)
-    tones: readonly WidgetTextTone[];
-    // (undocumented)
-    visualArchetypes: readonly WidgetTextVisualArchetype[];
-}
 
 // @public (undocumented)
 export const widgetTextContract: {
@@ -9744,40 +3983,6 @@ export const widgetTextContract: {
 };
 
 // @public (undocumented)
-export type WidgetTextSlot = (typeof widgetTextSlots)[number];
-
-// @public (undocumented)
-export const widgetTextSlots: readonly ["widget-text"];
-
-// @public (undocumented)
-export type WidgetTextTone = (typeof widgetTextTones)[number];
-
-// @public (undocumented)
-export const widgetTextTones: readonly ["neutral", "muted"];
-
-// @public (undocumented)
-export type WidgetTextVisualArchetype = (typeof widgetTextVisualArchetypes)[number];
-
-// @public (undocumented)
-export const widgetTextVisualArchetypes: readonly [];
-
-// @public (undocumented)
-export interface WidgetTypeContract {
-    // (undocumented)
-    defaultRole: WidgetTypeRole;
-    // (undocumented)
-    defaultSize: WidgetTypeSize;
-    // (undocumented)
-    roles: readonly WidgetTypeRole[];
-    // (undocumented)
-    sizes: readonly WidgetTypeSize[];
-    // (undocumented)
-    slots: readonly WidgetTypeSlot[];
-    // (undocumented)
-    visualArchetypes: readonly WidgetTypeVisualArchetype[];
-}
-
-// @public (undocumented)
 export const widgetTypeContract: {
     defaultRole: "body";
     defaultSize: "medium";
@@ -9786,30 +3991,6 @@ export const widgetTypeContract: {
     slots: readonly [];
     visualArchetypes: readonly [];
 };
-
-// @public (undocumented)
-export type WidgetTypeRole = (typeof widgetTypeRoles)[number];
-
-// @public (undocumented)
-export const widgetTypeRoles: readonly ["chrome", "label", "body", "name", "title", "headline", "stat", "display", "display-compact"];
-
-// @public (undocumented)
-export type WidgetTypeSize = (typeof widgetTypeSizes)[number];
-
-// @public (undocumented)
-export const widgetTypeSizes: readonly ["small", "medium", "large"];
-
-// @public (undocumented)
-export type WidgetTypeSlot = (typeof widgetTypeSlots)[number];
-
-// @public (undocumented)
-export const widgetTypeSlots: readonly [];
-
-// @public (undocumented)
-export type WidgetTypeVisualArchetype = (typeof widgetTypeVisualArchetypes)[number];
-
-// @public (undocumented)
-export const widgetTypeVisualArchetypes: readonly [];
 
 // (No @packageDocumentation comment for this package)
 

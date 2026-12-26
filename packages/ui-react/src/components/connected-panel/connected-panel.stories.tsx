@@ -1,9 +1,7 @@
 import {
   type ConnectedPanelAlign,
-  type ConnectedPanelVariant,
-  connectedPanelAligns,
   connectedPanelContract,
-  connectedPanelVariants,
+  type ConnectedPanelVariant,
   themes,
 } from '@atom63/ui-foundation'
 import {
@@ -27,8 +25,8 @@ const meta = {
   title: 'UI React/ConnectedPanel',
   component: ConnectedPanel,
   argTypes: {
-    align: { control: 'inline-radio', options: connectedPanelAligns },
-    variant: { control: 'inline-radio', options: connectedPanelVariants },
+    align: { control: 'inline-radio', options: connectedPanelContract.aligns },
+    variant: { control: 'inline-radio', options: connectedPanelContract.variants },
   },
   // Required prop; every story renders its own panel content.
   args: { children: null },
@@ -139,7 +137,7 @@ export const ButtonGroupTrigger: Story = {
 export const Aligns: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 24, gridTemplateColumns: 'minmax(0, 1fr)' }}>
-      {connectedPanelAligns.map(align => (
+      {connectedPanelContract.aligns.map(align => (
         <div key={align} style={{ display: 'grid', gap: 8, gridTemplateColumns: 'minmax(0, 1fr)' }}>
           <span style={{ fontSize: 12, color: 'var(--a63-text-secondary)' }}>align={align}</span>
           <Demo align={align} />

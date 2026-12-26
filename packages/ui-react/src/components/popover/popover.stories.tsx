@@ -1,4 +1,4 @@
-import { type PopoverWidth, popoverContract, popoverWidths, themes } from '@atom63/ui-foundation'
+import { popoverContract, type PopoverWidth, themes } from '@atom63/ui-foundation'
 import {
   Button,
   Popover,
@@ -33,7 +33,7 @@ type Story = StoryObj<typeof meta>
 
 export const Playground: StoryObj<Meta<{ width?: PopoverWidth }>> = {
   args: { width: popoverContract.defaultWidth },
-  argTypes: { width: { control: 'inline-radio', options: popoverWidths } },
+  argTypes: { width: { control: 'inline-radio', options: popoverContract.widths } },
   render: ({ width }) => (
     <Popover>
       <PopoverTrigger render={<Button variant="outline">Open popover</Button>} />

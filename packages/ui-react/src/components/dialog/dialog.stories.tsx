@@ -1,4 +1,4 @@
-import { dialogContract, dialogSizes, themes } from '@atom63/ui-foundation'
+import { dialogContract, themes } from '@atom63/ui-foundation'
 import {
   Button,
   Dialog,
@@ -65,7 +65,7 @@ function RenameDialog({
   panel?: ReactNode
   portalContainerRef?: RefObject<HTMLDivElement | null>
   saveLabel?: string
-  size?: (typeof dialogSizes)[number]
+  size?: (typeof dialogContract.sizes)[number]
   title?: string
   triggerLabel?: string
 }) {
@@ -172,7 +172,7 @@ export const OpenPhone: Story = {
 export const Sizes: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 12, inlineSize: '100%' }}>
-      {dialogSizes.map(size => (
+      {dialogContract.sizes.map(size => (
         <div key={size} style={cellStyle}>
           <span style={{ fontSize: 12, color: 'var(--a63-text-secondary)' }}>{size}</span>
           <OverlayStage>

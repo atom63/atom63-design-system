@@ -662,9 +662,12 @@ describe('example', () => {
     assert.ok(data.code.trimEnd().endsWith('}'))
     assert.doesNotMatch(data.code, /export const (?!Sizes)/)
     assert.match(data.imports, /from '@atom63\/ui-react'/)
-    // Multi-line imports come back whole, not cut after `import {`.
-    assert.match(data.imports, /^import \{\n[\s\S]*?^\} from '@atom63\/ui-foundation'$/m)
     assert.match(data.imports, /^import '@atom63\/ui-react\/styles.css'$/m)
+  })
+
+  it('returns a multi-line import whole, not cut after `import {`', () => {
+    const { imports } = example(index, 'field').data
+    assert.match(imports, /^import \{\n[^}]*?^\} from '@atom63\/ui-react'$/m)
   })
 
   it('includes the local helpers a story uses, and nothing else', () => {

@@ -1,4 +1,4 @@
-import { drawerContract, drawerDirections, themes } from '@atom63/ui-foundation'
+import { drawerContract, themes } from '@atom63/ui-foundation'
 import {
   Button,
   Drawer,
@@ -20,7 +20,7 @@ const meta = {
   title: 'UI React/Drawer',
   component: Drawer,
   argTypes: {
-    direction: { control: 'inline-radio', options: drawerDirections },
+    direction: { control: 'inline-radio', options: drawerContract.directions },
   },
   args: { direction: 'bottom' },
 } satisfies Meta<typeof Drawer>
@@ -227,7 +227,7 @@ export const PersistentSheet: Story = {
 export const Directions: Story = {
   render: () => (
     <div style={{ display: 'flex', gap: 12 }}>
-      {drawerDirections.map(direction => (
+      {drawerContract.directions.map(direction => (
         <Drawer direction={direction} key={direction}>
           <DrawerTrigger render={<Button variant="secondary">{direction}</Button>} />
           <DrawerContent>

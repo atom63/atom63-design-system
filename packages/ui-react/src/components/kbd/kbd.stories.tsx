@@ -1,4 +1,4 @@
-import { kbdContract, kbdSizes, themes } from '@atom63/ui-foundation'
+import { kbdContract, themes } from '@atom63/ui-foundation'
 import { Kbd, KbdGroup, UIProvider } from '@atom63/ui-react'
 import '@atom63/ui-react/styles.css'
 import type { Meta, StoryObj } from '@storybook/react-vite'
@@ -7,7 +7,7 @@ const meta = {
   title: 'UI React/Kbd',
   component: Kbd,
   argTypes: {
-    size: { control: 'inline-radio', options: kbdSizes },
+    size: { control: 'inline-radio', options: kbdContract.sizes },
   },
   args: { children: 'K', size: 'md' },
 } satisfies Meta<typeof Kbd>
@@ -20,7 +20,7 @@ export const Playground: Story = {}
 export const Sizes: Story = {
   render: () => (
     <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-      {kbdSizes.map(size => (
+      {kbdContract.sizes.map(size => (
         <Kbd key={size} size={size}>
           {size === 'sm' ? 'S' : 'M'}
         </Kbd>

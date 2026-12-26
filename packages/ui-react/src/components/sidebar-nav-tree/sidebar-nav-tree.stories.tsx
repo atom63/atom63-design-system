@@ -1,9 +1,4 @@
-import {
-  type SidebarNavTreeTone,
-  sidebarNavTreeContract,
-  sidebarNavTreeTones,
-  themes,
-} from '@atom63/ui-foundation'
+import { sidebarNavTreeContract, type SidebarNavTreeTone, themes } from '@atom63/ui-foundation'
 import {
   Sidebar,
   SidebarContent,
@@ -255,7 +250,7 @@ function CompactTree() {
 export const Tones: Story = {
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 24 }}>
-      {sidebarNavTreeTones.map(tone => (
+      {sidebarNavTreeContract.tones.map(tone => (
         <div key={tone} style={{ width: 260 }}>
           <Tree tone={tone} />
         </div>

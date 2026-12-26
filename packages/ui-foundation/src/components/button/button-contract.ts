@@ -91,6 +91,7 @@ export interface ButtonContract {
   defaultVariant: ButtonVariant
   edges: readonly ButtonEdge[]
   shapes: readonly ButtonShape[]
+  sizes: readonly ButtonSize[]
   slots: readonly ButtonSlot[]
   states: readonly ButtonState[]
   tokenSlots: readonly ButtonTokenSlot[]
@@ -106,6 +107,7 @@ export const buttonContract = {
   defaultVariant: 'default',
   edges: buttonEdges,
   shapes: buttonShapes,
+  sizes: buttonSizes,
   slots: buttonSlots,
   states: buttonStates,
   tokenSlots: buttonTokenSlots,

@@ -1,4 +1,4 @@
-import { amountFractions, amountSizes, themes } from '@atom63/ui-foundation'
+import { amountContract, themes } from '@atom63/ui-foundation'
 import { Amount, UIProvider } from '@atom63/ui-react'
 import '@atom63/ui-react/styles.css'
 import type { Meta, StoryObj } from '@storybook/react-vite'
@@ -7,8 +7,8 @@ const meta = {
   title: 'UI React/Amount',
   component: Amount,
   argTypes: {
-    fraction: { control: 'inline-radio', options: amountFractions },
-    size: { control: 'inline-radio', options: amountSizes },
+    fraction: { control: 'inline-radio', options: amountContract.fractions },
+    size: { control: 'inline-radio', options: amountContract.sizes },
   },
   args: { currency: 'USD', fraction: 'raised', locale: 'en-US', size: 'md', value: 13.25 },
 } satisfies Meta<typeof Amount>
@@ -21,7 +21,7 @@ export const Playground: Story = {}
 export const Sizes: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 12, justifyItems: 'start' }}>
-      {amountSizes.map(size => (
+      {amountContract.sizes.map(size => (
         <Amount currency="USD" key={size} locale="en-US" size={size} value={2480.5} />
       ))}
       <Amount currency="USD" locale="en-US" size="lg" strong value={2480.5} />
@@ -34,7 +34,7 @@ export const Sizes: Story = {
 export const Fractions: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 12, justifyItems: 'start' }}>
-      {amountFractions.map(fraction => (
+      {amountContract.fractions.map(fraction => (
         <div key={fraction} style={{ display: 'flex', flexWrap: 'wrap', gap: 24 }}>
           <Amount
             currency="USD"

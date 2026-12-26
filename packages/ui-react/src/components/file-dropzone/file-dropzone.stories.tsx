@@ -1,4 +1,4 @@
-import { fileDropzoneOrientations, themes } from '@atom63/ui-foundation'
+import { fileDropzoneContract, themes } from '@atom63/ui-foundation'
 import { FileDropzone, UIProvider } from '@atom63/ui-react'
 import '@atom63/ui-react/styles.css'
 import type { Meta, StoryObj } from '@storybook/react-vite'
@@ -9,7 +9,7 @@ const meta = {
   title: 'UI React/FileDropzone',
   component: FileDropzone,
   argTypes: {
-    orientation: { control: 'inline-radio', options: fileDropzoneOrientations },
+    orientation: { control: 'inline-radio', options: fileDropzoneContract.orientations },
     multiple: { control: 'boolean' },
     disabled: { control: 'boolean' },
     busy: { control: 'boolean' },
@@ -62,7 +62,7 @@ export const Playground: Story = {
 export const Orientations: Story = {
   render: args => (
     <div style={{ display: 'grid', gap: 16 }}>
-      {fileDropzoneOrientations.map(orientation => (
+      {fileDropzoneContract.orientations.map(orientation => (
         <FileDropzone key={orientation} {...args} orientation={orientation} />
       ))}
     </div>

@@ -1,10 +1,4 @@
-import {
-  inputContract,
-  inputGroupContract,
-  inputSizes,
-  inputVariants,
-  themes,
-} from '@atom63/ui-foundation'
+import { inputContract, inputGroupContract, themes } from '@atom63/ui-foundation'
 import { Search, X } from 'lucide-react'
 import {
   Input,
@@ -26,11 +20,11 @@ const meta = {
   argTypes: {
     size: {
       control: 'select',
-      options: inputSizes,
+      options: inputContract.sizes,
     },
     variant: {
       control: 'select',
-      options: inputVariants,
+      options: inputContract.variants,
     },
     invalid: { control: 'boolean' },
     disabled: { control: 'boolean' },
@@ -128,7 +122,7 @@ export const Sizes: Story = {
   render: () => (
     <EnvironmentShell>
       <div style={{ display: 'grid', gap: '0.75rem' }}>
-        {inputSizes.map(size => (
+        {inputContract.sizes.map(size => (
           <Input
             aria-label="Example text field"
             defaultValue={size}
@@ -234,7 +228,7 @@ export const WebTouch: Story = {
       {(['pointer', 'touch'] as const).map(input => (
         <UIProvider designLanguage="web" input={input} key={input} mode="light">
           <PreviewCard label={`web / light / ${input}`}>
-            {inputSizes.map(size => (
+            {inputContract.sizes.map(size => (
               <Input
                 aria-label={`Example text field, ${size}`}
                 defaultValue={size}

@@ -1,4 +1,4 @@
-import { meterContract, type MeterValueTone, meterTones, themes } from '@atom63/ui-foundation'
+import { meterContract, type MeterValueTone, themes } from '@atom63/ui-foundation'
 import {
   Meter,
   MeterIndicator,
@@ -96,7 +96,7 @@ export const Levels: Story = {
 export const Tones: Story = {
   render: () => (
     <div style={column}>
-      {meterTones.map(tone => (
+      {meterContract.tones.map(tone => (
         <Meter aria-label={`${tone} tone`} key={tone} tone={tone} value={60} />
       ))}
     </div>

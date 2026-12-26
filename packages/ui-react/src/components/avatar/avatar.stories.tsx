@@ -1,4 +1,4 @@
-import { avatarContract, avatarSizes, themes } from '@atom63/ui-foundation'
+import { avatarContract, themes } from '@atom63/ui-foundation'
 import {
   Avatar,
   AvatarBadge,
@@ -17,7 +17,7 @@ const meta = {
   title: 'UI React/Avatar',
   component: Avatar,
   args: { size: 'md' },
-  argTypes: { size: { control: 'inline-radio', options: avatarSizes } },
+  argTypes: { size: { control: 'inline-radio', options: avatarContract.sizes } },
 } satisfies Meta<typeof Avatar>
 
 export default meta
@@ -62,7 +62,7 @@ export const Sizes: Story = {
 export const IconFallback: Story = {
   render: () => (
     <div style={{ alignItems: 'center', display: 'flex', gap: 16 }}>
-      {avatarSizes.map(size => (
+      {avatarContract.sizes.map(size => (
         <Avatar key={size} size={size}>
           <AvatarFallback>
             <Sparkles aria-hidden />

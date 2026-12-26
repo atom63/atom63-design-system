@@ -1,10 +1,4 @@
-import {
-  inputVariants,
-  textareaContract,
-  textareaSizes,
-  textareaVariants,
-  themes,
-} from '@atom63/ui-foundation'
+import { inputContract, textareaContract, themes } from '@atom63/ui-foundation'
 import { Input, Textarea, UIProvider } from '@atom63/ui-react'
 import '@atom63/ui-react/styles.css'
 import type { Meta, StoryObj } from '@storybook/react-vite'
@@ -25,8 +19,8 @@ const meta = {
     disabled: { control: 'boolean' },
     invalid: { control: 'boolean' },
     shadow: { control: 'boolean' },
-    size: { control: 'select', options: textareaSizes },
-    variant: { control: 'select', options: textareaVariants },
+    size: { control: 'select', options: textareaContract.sizes },
+    variant: { control: 'select', options: textareaContract.variants },
   },
 } satisfies Meta<typeof Textarea>
 
@@ -164,7 +158,7 @@ export const Unstyled: Story = {
 export const SizesAndStates: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: '0.75rem', maxWidth: 360 }}>
-      {textareaSizes.map(size => (
+      {textareaContract.sizes.map(size => (
         <Textarea
           aria-label="Example text area"
           defaultValue={`${size} textarea`}
@@ -191,7 +185,7 @@ export const Variants: Story = {
     <div
       style={{ display: 'grid', gap: '1rem', gridTemplateColumns: 'repeat(3, minmax(0, 14rem))' }}
     >
-      {textareaVariants.map(variant => (
+      {textareaContract.variants.map(variant => (
         <PreviewCard key={variant} label={variant}>
           <Input aria-label={`Title, ${variant}`} placeholder="Title" variant={variant} />
           <Textarea aria-label={`Notes, ${variant}`} placeholder="Notes" variant={variant} />
@@ -206,9 +200,9 @@ export const Variants: Story = {
     </div>
   ),
   play: async ({ canvasElement }) => {
-    if (textareaVariants.join() !== inputVariants.join())
+    if (textareaContract.variants.join() !== inputContract.variants.join())
       throw new Error('Textarea and Input variants differ')
-    for (const variant of textareaVariants) {
+    for (const variant of textareaContract.variants) {
       const input = canvasElement.querySelector(
         `[data-slot="input-control"][data-variant="${variant}"]`
       )

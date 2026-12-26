@@ -1,11 +1,4 @@
-import {
-  tabsContract,
-  type TabsSize,
-  tabsSizes,
-  type TabsVariant,
-  tabsVariants,
-  themes,
-} from '@atom63/ui-foundation'
+import { tabsContract, type TabsSize, type TabsVariant, themes } from '@atom63/ui-foundation'
 import { Tabs, TabsList, TabsPanel, TabsTab, UIProvider } from '@atom63/ui-react'
 import '@atom63/ui-react/styles.css'
 import type { Meta, StoryObj } from '@storybook/react-vite'
@@ -50,7 +43,7 @@ export const Playground: StoryObj<Meta<TabsPlaygroundArgs>> = {
 export const Variants: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 24 }}>
-      {tabsVariants.map(variant => (
+      {tabsContract.variants.map(variant => (
         <div key={variant}>
           <p style={{ color: 'var(--a63-text-secondary)', fontSize: 12, marginBottom: 8 }}>
             {variant}
@@ -149,7 +142,7 @@ export const Attached: Story = {
 export const Sizes: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 16 }}>
-      {tabsSizes.map(size => (
+      {tabsContract.sizes.map(size => (
         <Tabs defaultValue="one" key={size}>
           <TabsList size={size}>
             <TabsTab value="one">List</TabsTab>

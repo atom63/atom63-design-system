@@ -1,4 +1,4 @@
-import { spotAspects, spotCompositions, spotHues, spotPlates, themes } from '@atom63/ui-foundation'
+import { spotContract, themes } from '@atom63/ui-foundation'
 import { Spot, UIProvider } from '@atom63/ui-react'
 import '@atom63/ui-react/styles.css'
 import type { Meta, StoryObj } from '@storybook/react-vite'
@@ -8,10 +8,10 @@ const meta = {
   title: 'UI React/Spot',
   component: Spot,
   argTypes: {
-    aspect: { control: 'inline-radio', options: spotAspects },
-    composition: { control: 'inline-radio', options: spotCompositions },
-    plate: { control: 'inline-radio', options: spotPlates },
-    hues: { control: 'check', options: spotHues },
+    aspect: { control: 'inline-radio', options: spotContract.aspects },
+    composition: { control: 'inline-radio', options: spotContract.compositions },
+    plate: { control: 'inline-radio', options: spotContract.plates },
+    hues: { control: 'check', options: spotContract.hues },
   },
   args: { aspect: 'square', composition: 'orbit', plate: 'muted' },
 } satisfies Meta<typeof Spot>

@@ -1,4 +1,4 @@
-import { ratingContract, ratingSizes, themes } from '@atom63/ui-foundation'
+import { ratingContract, themes } from '@atom63/ui-foundation'
 import { Rating, UIProvider } from '@atom63/ui-react'
 import '@atom63/ui-react/styles.css'
 import type { Meta, StoryObj } from '@storybook/react-vite'
@@ -9,7 +9,7 @@ const meta = {
   title: 'UI React/Rating',
   component: Rating,
   argTypes: {
-    size: { control: 'inline-radio', options: ratingSizes },
+    size: { control: 'inline-radio', options: ratingContract.sizes },
   },
   args: { size: 'md', value: 4.5 },
 } satisfies Meta<typeof Rating>
@@ -49,7 +49,7 @@ export const ForcedColors: Story = {
 export const Sizes: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 12 }}>
-      {ratingSizes.map(size => (
+      {ratingContract.sizes.map(size => (
         <Rating key={size} size={size} value={3.5} />
       ))}
     </div>
