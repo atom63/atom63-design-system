@@ -298,7 +298,7 @@
       "requiredParts": [
         {
           "part": "DialogTitle",
-          "within": "DialogPopup",
+          "within": "DialogContent",
           "reason": "DialogTitle names the dialog: without it a screen reader announces a dialog with no name."
         }
       ]

@@ -1,4 +1,4 @@
-import { Button, Tooltip, TooltipPopup, TooltipTrigger } from '@atom63/ui-react'
+import { Button, Tooltip, TooltipContent, TooltipTrigger } from '@atom63/ui-react'
 import { Link } from 'lucide-react'
 import { OpenStage } from '../components/figures/demo'
 import type { ComponentFigures } from '../components/figures/figure-types'
@@ -13,7 +13,7 @@ function AddLink({ open }: { open?: boolean }) {
           </Button>
         }
       />
-      <TooltipPopup>Add a link</TooltipPopup>
+      <TooltipContent>Add a link</TooltipContent>
     </Tooltip>
   )
 }

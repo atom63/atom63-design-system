@@ -1,4 +1,4 @@
-import { Sheet, SheetDescription, SheetHeader, SheetPopup, SheetTitle } from '@atom63/ui-react'
+import { Sheet, SheetDescription, SheetHeader, SheetContent, SheetTitle } from '@atom63/ui-react'
 import { OpenStage } from '../components/figures/demo'
 import type { ComponentFigures } from '../components/figures/figure-types'
 import SheetDemo from './sheet'
@@ -10,7 +10,7 @@ function Panel({ focused }: { focused?: boolean }) {
   return (
     <OpenStage height={240}>
       <Sheet modal={false} open>
-        <SheetPopup
+        <SheetContent
           className="w-60"
           initialFocus={false}
           closeProps={focused ? FOCUS_CLOSE : undefined}
@@ -19,7 +19,7 @@ function Panel({ focused }: { focused?: boolean }) {
             <SheetTitle>Invoice 1042</SheetTitle>
             <SheetDescription>Sent on June 9</SheetDescription>
           </SheetHeader>
-        </SheetPopup>
+        </SheetContent>
       </Sheet>
     </OpenStage>
   )

@@ -5,7 +5,6 @@ import {
   SelectGroup,
   SelectGroupLabel,
   SelectItem,
-  SelectPopup,
   SelectSeparator,
   SelectTrigger,
   SelectValue,
@@ -50,13 +49,13 @@ function Demo({
         >
           <SelectValue />
         </SelectTrigger>
-        <SelectPopup portalContainer={portalContainer}>
+        <SelectContent portalContainer={portalContainer}>
           {ITEMS.map(i => (
             <SelectItem key={i.value} value={i.value}>
               {i.label}
             </SelectItem>
           ))}
-        </SelectPopup>
+        </SelectContent>
       </Select>
     </div>
   )
@@ -121,9 +120,8 @@ const GROUPED = [
 ]
 
 /**
- * Grouped items with labels + a separator, rendered via the `SelectContent`
- * alias (identical to `SelectPopup`). Exercises `SelectGroup`,
- * `SelectGroupLabel`, and `SelectSeparator`. Opens on load so the visual and
+ * Grouped items with labels + a separator, with `SelectGroup`, `SelectGroupLabel`
+ * and `SelectSeparator`. Opens on load so the visual and
  * axe runs capture the popup and its selected item.
  */
 export const Grouped: Story = {
@@ -193,13 +191,13 @@ export const Scrollable: Story = {
             <SelectTrigger aria-label="Example select">
               <SelectValue />
             </SelectTrigger>
-            <SelectPopup>
+            <SelectContent>
               {LONG.map(i => (
                 <SelectItem key={i.value} value={i.value}>
                   {i.label}
                 </SelectItem>
               ))}
-            </SelectPopup>
+            </SelectContent>
           </Select>
         </div>
       )
@@ -230,13 +228,13 @@ export const States: Story = {
             >
               <SelectValue placeholder="Choose a type" />
             </SelectTrigger>
-            <SelectPopup>
+            <SelectContent>
               {ITEMS.map(i => (
                 <SelectItem key={i.value} value={i.value}>
                   {i.label}
                 </SelectItem>
               ))}
-            </SelectPopup>
+            </SelectContent>
           </Select>
         </div>
       ))}
@@ -258,13 +256,13 @@ export const DisabledItem: Story = {
         <SelectTrigger aria-label="Example select">
           <SelectValue />
         </SelectTrigger>
-        <SelectPopup>
+        <SelectContent>
           {ITEMS.map(i => (
             <SelectItem disabled={i.value === 'video'} key={i.value} value={i.value}>
               {i.label}
             </SelectItem>
           ))}
-        </SelectPopup>
+        </SelectContent>
       </Select>
     </div>
   ),
@@ -304,13 +302,13 @@ function LongOptionsDemo({ dir, items }: { dir?: 'rtl'; items: typeof LONG_OPTIO
           <SelectTrigger aria-label={dir ? 'التكرار' : 'Repeat'}>
             <SelectValue />
           </SelectTrigger>
-          <SelectPopup portalContainer={host}>
+          <SelectContent portalContainer={host}>
             {items.map(i => (
               <SelectItem key={i.value} value={i.value}>
                 {i.label}
               </SelectItem>
             ))}
-          </SelectPopup>
+          </SelectContent>
         </Select>
       ) : null}
     </div>
@@ -336,13 +334,13 @@ function OpenLongList() {
           <SelectTrigger aria-label="Example select">
             <SelectValue />
           </SelectTrigger>
-          <SelectPopup portalContainer={host}>
+          <SelectContent portalContainer={host}>
             {LONG.map(i => (
               <SelectItem key={i.value} value={i.value}>
                 {i.label}
               </SelectItem>
             ))}
-          </SelectPopup>
+          </SelectContent>
         </Select>
       ) : null}
     </div>

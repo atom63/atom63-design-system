@@ -11,7 +11,7 @@ import {
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
-  AlertDialogPopup,
+  AlertDialogContent,
   AlertDialogTitle,
   AlertIcon,
   AlertTitle,
@@ -61,7 +61,7 @@ import {
   DialogDescription,
   DialogFooter,
   DialogHeader,
-  DialogPopup,
+  DialogContent,
   DialogTitle,
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -128,14 +128,14 @@ import {
   PopoverTrigger,
   Progress,
   Prose,
-  Radio,
+  RadioGroupItem,
   RadioGroup,
   Rating,
   SearchField,
   SegmentedControl,
   Select,
   SelectItem,
-  SelectPopup,
+  SelectContent,
   SelectTrigger,
   SelectValue,
   Separator,
@@ -154,7 +154,7 @@ import {
   TableRow,
   Tabs,
   TabsList,
-  TabsTab,
+  TabsTrigger,
   Textarea,
   Toaster,
   Toggle,
@@ -164,7 +164,7 @@ import {
   ToolbarButton,
   ToolbarSeparator,
   Tooltip,
-  TooltipPopup,
+  TooltipContent,
   TooltipTrigger,
   toast,
 } from '@atom63/ui-react'
@@ -321,13 +321,13 @@ function PickerSpecimen() {
         <SelectTrigger aria-label="Currency">
           <SelectValue />
         </SelectTrigger>
-        <SelectPopup>
+        <SelectContent>
           {CURRENCIES.map(item => (
             <SelectItem key={item.value} value={item.value}>
               {item.label}
             </SelectItem>
           ))}
-        </SelectPopup>
+        </SelectContent>
       </Select>
       <Combobox defaultValue="Lisbon" items={['Lisbon', 'Tokyo']}>
         <ComboboxInput aria-label="City" showClear />
@@ -378,7 +378,7 @@ function ChoiceSpecimen() {
       <RadioGroup aria-label="View" className="flex flex-wrap gap-group" defaultValue="grid">
         {['grid', 'list'].map(value => (
           <div className="flex items-center gap-item" key={value}>
-            <Radio id={`${id}-${value}`} value={value} />
+            <RadioGroupItem id={`${id}-${value}`} value={value} />
             <Label className="capitalize" htmlFor={`${id}-${value}`}>
               {value}
             </Label>
@@ -434,9 +434,9 @@ function TabsSpecimen() {
       {(['default', 'underline', 'attached'] as const).map(variant => (
         <Tabs defaultValue="overview" key={variant}>
           <TabsList aria-label={`Project, ${variant}`} variant={variant}>
-            <TabsTab value="overview">Overview</TabsTab>
-            <TabsTab value="activity">Activity</TabsTab>
-            <TabsTab value="files">Files</TabsTab>
+            <TabsTrigger value="overview">Overview</TabsTrigger>
+            <TabsTrigger value="activity">Activity</TabsTrigger>
+            <TabsTrigger value="files">Files</TabsTrigger>
           </TabsList>
         </Tabs>
       ))}
@@ -521,7 +521,7 @@ function DialogSpecimen() {
   return (
     <OverlayStage height={300}>
       <Dialog modal={false} open>
-        <DialogPopup initialFocus={false} mobilePlacement="center">
+        <DialogContent initialFocus={false} mobilePlacement="center">
           <DialogHeader>
             <DialogTitle>Rename project</DialogTitle>
             <DialogDescription>Give this project a new name.</DialogDescription>
@@ -530,7 +530,7 @@ function DialogSpecimen() {
             <DialogClose render={<Button variant="ghost">Cancel</Button>} />
             <DialogClose render={<Button variant="primary">Save</Button>} />
           </DialogFooter>
-        </DialogPopup>
+        </DialogContent>
       </Dialog>
     </OverlayStage>
   )
@@ -540,7 +540,7 @@ function AlertDialogSpecimen() {
   return (
     <OverlayStage height={300}>
       <Dialog modal={false} open>
-        <AlertDialogPopup initialFocus={false} variant="error">
+        <AlertDialogContent initialFocus={false} variant="error">
           <AlertDialogHeader>
             <AlertDialogTitle>Delete this project?</AlertDialogTitle>
             <AlertDialogDescription>All of its files go with it.</AlertDialogDescription>
@@ -549,7 +549,7 @@ function AlertDialogSpecimen() {
             <AlertDialogCancel>Cancel</AlertDialogCancel>
             <AlertDialogAction variant="destructive">Delete</AlertDialogAction>
           </AlertDialogFooter>
-        </AlertDialogPopup>
+        </AlertDialogContent>
       </Dialog>
     </OverlayStage>
   )
@@ -582,9 +582,9 @@ function TooltipSpecimen() {
     <OverlayStage height={80}>
       <Tooltip open>
         <TooltipTrigger render={<Button variant="outline">Details</Button>} />
-        <TooltipPopup align="start" side="bottom">
+        <TooltipContent align="start" side="bottom">
           Opens the project
-        </TooltipPopup>
+        </TooltipContent>
       </Tooltip>
     </OverlayStage>
   )

@@ -79,7 +79,7 @@
                 "pattern": "^[A-Z][A-Za-z0-9]*$"
               },
               "within": {
-                "description": "The export it must appear inside (DialogPopup). Aliases exported for either name (DialogContent) count as the same part.",
+                "description": "The export it must appear inside (DialogContent). Aliases exported for either name (DialogContent) count as the same part.",
                 "type": "string",
                 "pattern": "^[A-Z][A-Za-z0-9]*$"
               },

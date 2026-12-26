@@ -1,5 +1,5 @@
 import { CodeBlock } from '@atom63/mdx/blocks'
-import { Atom63Theme, Button, Tabs, TabsList, TabsPanel, TabsTab } from '@atom63/ui-react'
+import { Atom63Theme, Button, Tabs, TabsList, TabsContent, TabsTrigger } from '@atom63/ui-react'
 import {
   AppearancePanel,
   type AppearanceSectionId,
@@ -152,15 +152,15 @@ export function ThemeBuilder() {
       </div>
       <Tabs defaultValue="html">
         <TabsList aria-label="Setup">
-          <TabsTab value="html">HTML attributes</TabsTab>
-          <TabsTab value="react">React controller</TabsTab>
+          <TabsTrigger value="html">HTML attributes</TabsTrigger>
+          <TabsTrigger value="react">React controller</TabsTrigger>
         </TabsList>
-        <TabsPanel value="html">
+        <TabsContent value="html">
           <CodeBlock code={htmlSnippet(state)} lang="html" />
-        </TabsPanel>
-        <TabsPanel value="react">
+        </TabsContent>
+        <TabsContent value="react">
           <CodeBlock code={reactSnippet(state)} lang="tsx" />
-        </TabsPanel>
+        </TabsContent>
       </Tabs>
     </div>
   )

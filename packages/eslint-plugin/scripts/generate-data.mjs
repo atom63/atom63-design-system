@@ -72,8 +72,8 @@ const conventionalProps = { sizes: 'size', variants: 'variant' }
 const contracts = [...loadContractSources(repo).values()]
   .filter(source => source.folder === 'components')
   .map(source => source.doc)
-/* `export { DialogPopup as DialogContent }` and `export const SelectContent = SelectPopup`
-   in ui-react: each name with its aliases. */
+/* `export { Part as OtherName }` and `export const OtherName = Part` in ui-react: each name with
+   its aliases. ui-react's index.test.ts allows none today. */
 const uiReact = path.join(repo, 'packages/ui-react/src/components')
 const exported = new Set()
 const aliasesOf = new Map()

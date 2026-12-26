@@ -281,7 +281,7 @@
     },
     "crossRenderer": {
       "foundationAxis": "states",
-      "reactRenderer": "RadioGroup / Radio",
+      "reactRenderer": "RadioGroup / RadioGroupItem",
       "platformAdaptations": {
         "react": [
           "Uses radiogroup and radio semantics with circular indicators and keyboard movement."

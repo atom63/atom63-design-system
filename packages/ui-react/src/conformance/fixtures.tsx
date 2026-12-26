@@ -16,7 +16,7 @@ import {
   AlertDialog,
   AlertDialogAction,
   AlertDialogCancel,
-  AlertDialogPopup,
+  AlertDialogContent,
   AlertDialogTitle,
   AlertDialogTrigger,
 } from '../components/alert-dialog'
@@ -83,10 +83,16 @@ import {
   PopoverTrigger,
 } from '../components/popover'
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from '../components/sheet'
-import { Tooltip, TooltipPopup, TooltipProvider, TooltipTrigger } from '../components/tooltip'
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../components/tooltip'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '../components/collapsible'
 import { Input } from '../components/input'
-import { Dialog, DialogClose, DialogPopup, DialogTitle, DialogTrigger } from '../components/dialog'
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogTitle,
+  DialogTrigger,
+} from '../components/dialog'
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -94,12 +100,12 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '../components/dropdown-menu'
-import { Radio, RadioGroup } from '../components/radio'
+import { RadioGroupItem, RadioGroup } from '../components/radio'
 import { SegmentedControl } from '../components/segmented-control'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/select'
 import { Slider } from '../components/slider'
 import { Switch } from '../components/switch'
-import { Tabs, TabsList, TabsPanel, TabsTab } from '../components/tabs'
+import { Tabs, TabsList, TabsContent, TabsTrigger } from '../components/tabs'
 import { Textarea } from '../components/textarea'
 import { Toaster } from '../components/toaster'
 import { Toggle } from '../components/toggle'
@@ -203,11 +209,11 @@ export const fixtures: Record<string, Fixture> = {
     render(
       <AlertDialog onOpenChange={emitted}>
         <AlertDialogTrigger>Delete file</AlertDialogTrigger>
-        <AlertDialogPopup>
+        <AlertDialogContent>
           <AlertDialogTitle>Delete this file?</AlertDialogTitle>
           <AlertDialogCancel>Keep</AlertDialogCancel>
           <AlertDialogAction onClick={actions}>Delete</AlertDialogAction>
-        </AlertDialogPopup>
+        </AlertDialogContent>
       </AlertDialog>
     )
     const trigger = screen.getByRole('button', { name: 'Delete file' })
@@ -292,10 +298,10 @@ export const fixtures: Record<string, Fixture> = {
     render(
       <Dialog onOpenChange={emitted}>
         <DialogTrigger>Open settings</DialogTrigger>
-        <DialogPopup>
+        <DialogContent>
           <DialogTitle>Settings</DialogTitle>
           <DialogClose>Done</DialogClose>
-        </DialogPopup>
+        </DialogContent>
       </Dialog>
     )
     const trigger = screen.getByRole('button', { name: 'Open settings' })
@@ -339,13 +345,13 @@ fixtures.tabs = state => {
   render(
     <Tabs defaultValue="general" onValueChange={emitted}>
       <TabsList>
-        <TabsTab value="general">General</TabsTab>
-        <TabsTab disabled={state === 'disabled'} value="privacy">
+        <TabsTrigger value="general">General</TabsTrigger>
+        <TabsTrigger disabled={state === 'disabled'} value="privacy">
           Privacy
-        </TabsTab>
+        </TabsTrigger>
       </TabsList>
-      <TabsPanel value="general">General settings</TabsPanel>
-      <TabsPanel value="privacy">Privacy settings</TabsPanel>
+      <TabsContent value="general">General settings</TabsContent>
+      <TabsContent value="privacy">Privacy settings</TabsContent>
     </Tabs>
   )
   const first = screen.getByRole('tab', { name: 'General' })
@@ -391,8 +397,8 @@ fixtures.radio = singleChoice(
   { option: 'root', group: 'group' },
   ({ disabled, value, emitted }) => (
     <RadioGroup aria-label="Size" defaultValue={value} onValueChange={emitted}>
-      <Radio aria-label="Small" value="a" />
-      <Radio aria-label="Large" disabled={disabled} value="b" />
+      <RadioGroupItem aria-label="Small" value="a" />
+      <RadioGroupItem aria-label="Large" disabled={disabled} value="b" />
     </RadioGroup>
   )
 )
@@ -884,7 +890,7 @@ fixtures.tooltip = hint('tooltip', emitted => (
   <TooltipProvider delay={0}>
     <Tooltip defaultOpen onOpenChange={emitted}>
       <TooltipTrigger>@atom63</TooltipTrigger>
-      <TooltipPopup>Design engineer</TooltipPopup>
+      <TooltipContent>Design engineer</TooltipContent>
     </Tooltip>
   </TooltipProvider>
 ))

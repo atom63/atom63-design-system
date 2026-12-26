@@ -8,7 +8,7 @@ import {
   DialogFooter,
   DialogHeader,
   DialogPanel,
-  DialogPopup,
+  DialogContent,
   DialogTitle,
   DialogTrigger,
 } from './dialog'
@@ -17,7 +17,7 @@ function Example() {
   return (
     <Dialog defaultOpen>
       <DialogTrigger>Open</DialogTrigger>
-      <DialogPopup>
+      <DialogContent>
         <DialogHeader>
           <DialogTitle>Title</DialogTitle>
           <DialogDescription>Description</DialogDescription>
@@ -26,7 +26,7 @@ function Example() {
         <DialogFooter>
           <DialogClose>Cancel</DialogClose>
         </DialogFooter>
-      </DialogPopup>
+      </DialogContent>
     </Dialog>
   )
 }
@@ -62,9 +62,9 @@ describe('Dialog', () => {
   it('lets closeProps replace the close icon', () => {
     render(
       <Dialog defaultOpen>
-        <DialogPopup closeProps={{ children: <span data-testid="custom-close">×</span> }}>
+        <DialogContent closeProps={{ children: <span data-testid="custom-close">×</span> }}>
           <DialogTitle>Title</DialogTitle>
-        </DialogPopup>
+        </DialogContent>
       </Dialog>
     )
     const close = document.querySelector('[data-slot="dialog-close-button"]')
@@ -87,9 +87,9 @@ describe('Dialog', () => {
   it('marks a focus-trapping dialog with aria-modal', async () => {
     render(
       <Dialog defaultOpen modal="trap-focus">
-        <DialogPopup>
+        <DialogContent>
           <DialogTitle>Title</DialogTitle>
-        </DialogPopup>
+        </DialogContent>
       </Dialog>
     )
     expect(await screen.findByRole('dialog')).toHaveAttribute('aria-modal', 'true')
@@ -98,9 +98,9 @@ describe('Dialog', () => {
   it('leaves aria-modal off a non-modal dialog', async () => {
     render(
       <Dialog defaultOpen modal={false}>
-        <DialogPopup>
+        <DialogContent>
           <DialogTitle>Title</DialogTitle>
-        </DialogPopup>
+        </DialogContent>
       </Dialog>
     )
     expect(await screen.findByRole('dialog')).not.toHaveAttribute('aria-modal')

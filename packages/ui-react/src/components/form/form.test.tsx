@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from 'vitest'
 
 import { Checkbox } from '../checkbox'
 import { Input } from '../input'
-import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from '../select'
+import { Select, SelectItem, SelectContent, SelectTrigger, SelectValue } from '../select'
 import { Textarea } from '../textarea'
 import {
   Form,
@@ -164,13 +164,13 @@ function ComposedForm({ error }: { error?: boolean }) {
                     <SelectValue />
                   </SelectTrigger>
                 </FormControl>
-                <SelectPopup>
+                <SelectContent>
                   {items.map(item => (
                     <SelectItem key={item.value} value={item.value}>
                       {item.label}
                     </SelectItem>
                   ))}
-                </SelectPopup>
+                </SelectContent>
               </Select>
               <FormDescription>Billed monthly.</FormDescription>
               <FormMessage />
@@ -286,13 +286,13 @@ function SignupForm({ onValid }: { onValid: (values: SignupValues) => void }) {
                     <SelectValue placeholder="Choose a plan" />
                   </SelectTrigger>
                 </FormControl>
-                <SelectPopup>
+                <SelectContent>
                   {PLANS.map(plan => (
                     <SelectItem key={plan.value} value={plan.value}>
                       {plan.label}
                     </SelectItem>
                   ))}
-                </SelectPopup>
+                </SelectContent>
               </Select>
               <FormMessage />
             </FormItem>

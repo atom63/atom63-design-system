@@ -16,7 +16,7 @@ import {
   SelectValue,
   Tabs,
   TabsList,
-  TabsTab,
+  TabsTrigger,
   Toggle,
   UIProvider,
 } from '@atom63/ui-react'
@@ -95,8 +95,8 @@ function ControlRow({ step }: { step: (typeof STEPS)[number] }) {
       <SegmentedControl items={SEGMENTS} onValueChange={() => {}} size={step.shared} value="a" />
       <Tabs defaultValue="a">
         <TabsList size={step.shared}>
-          <TabsTab value="a">Tab</TabsTab>
-          <TabsTab value="b">Tab</TabsTab>
+          <TabsTrigger value="a">Tab</TabsTrigger>
+          <TabsTrigger value="b">Tab</TabsTrigger>
         </TabsList>
       </Tabs>
     </div>

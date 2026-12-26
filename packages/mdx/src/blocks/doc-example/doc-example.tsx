@@ -1,6 +1,6 @@
 'use client'
 
-import { CopyButton, Tabs, TabsList, TabsPanel, TabsTab } from '@atom63/ui-react'
+import { CopyButton, Tabs, TabsList, TabsContent, TabsTrigger } from '@atom63/ui-react'
 import { clsx } from 'clsx'
 import { type ReactNode, useState } from 'react'
 import { ExampleContainer } from '../../example-container'
@@ -120,20 +120,20 @@ export function DocExample({
               aria-label={titleString ? `${titleString} example view` : 'Component example view'}
               size="sm"
             >
-              <TabsTab value="preview">{previewLabel}</TabsTab>
-              <TabsTab value="code">{codeLabel}</TabsTab>
+              <TabsTrigger value="preview">{previewLabel}</TabsTrigger>
+              <TabsTrigger value="code">{codeLabel}</TabsTrigger>
             </TabsList>
           }
           panelClassName="overflow-hidden p-0"
         >
-          <TabsPanel className="doc-example-preview mdx-doc-example-preview" value="preview">
+          <TabsContent className="doc-example-preview mdx-doc-example-preview" value="preview">
             <ExampleContainer align={align} embedded wide={wide}>
               {previewContent}
             </ExampleContainer>
-          </TabsPanel>
-          <TabsPanel className="doc-example-code" value="code">
+          </TabsContent>
+          <TabsContent className="doc-example-code" value="code">
             {codeContent}
-          </TabsPanel>
+          </TabsContent>
         </TechnicalFrame>
       </Tabs>
     </figure>

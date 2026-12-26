@@ -1113,7 +1113,7 @@ export const crossRendererContracts: readonly [{
     readonly id: "radio";
     readonly foundationContract: "radio";
     readonly foundationAxis: "states";
-    readonly reactRenderer: "RadioGroup / Radio";
+    readonly reactRenderer: "RadioGroup / RadioGroupItem";
     readonly intent: "Choose exactly one value from a visible set of mutually exclusive options.";
     readonly requiredStates: readonly ["unchecked", "checked", "disabled"];
     readonly sharedOutcomes: readonly ["exactly-one-option-may-be-selected", "activation-moves-selection-to-the-chosen-option", "disabled-option-prevents-selection"];
@@ -3852,7 +3852,7 @@ export const visualArchetypes: {
         readonly id: "surface";
         readonly label: "Static content surfaces";
         readonly description: "In-flow containers and content surfaces that do not inherently manipulate state.";
-        readonly components: readonly ["Card", "Frame", "Alert", "ConnectedPanel", "DialogPopup", "DrawerContent", "Empty", "Table", "List", "Toaster", "ChatMessage", "ChatSteps", "Amount", "AppView", "Message", "ArtPlate", "LayeredScene", "Chart", "Stat", "Spot", "Prose", "PageTitle", "ChatConversation", "ChatApproval", "ChatSources", "ChatAttachment"];
+        readonly components: readonly ["Card", "Frame", "Alert", "ConnectedPanel", "DialogContent", "DrawerContent", "Empty", "Table", "List", "Toaster", "ChatMessage", "ChatSteps", "Amount", "AppView", "Message", "ArtPlate", "LayeredScene", "Chart", "Stat", "Spot", "Prose", "PageTitle", "ChatConversation", "ChatApproval", "ChatSources", "ChatAttachment"];
         readonly contracts: readonly ["surface"];
     };
 };

@@ -1,15 +1,15 @@
-import { Tabs, TabsList, TabsPanel, TabsTab } from '@atom63/ui-react'
+import { Tabs, TabsList, TabsContent, TabsTrigger } from '@atom63/ui-react'
 import type { ComponentFigures } from '../components/figures/figure-types'
 
 function Set({ disabled, value = 'day' }: { disabled?: boolean; value?: string }) {
   return (
     <Tabs defaultValue={value}>
       <TabsList aria-label="Calendar">
-        <TabsTab value="day">Day</TabsTab>
-        <TabsTab data-figure-target="" disabled={disabled} value="week">
+        <TabsTrigger value="day">Day</TabsTrigger>
+        <TabsTrigger data-figure-target="" disabled={disabled} value="week">
           Week
-        </TabsTab>
-        <TabsTab value="month">Month</TabsTab>
+        </TabsTrigger>
+        <TabsTrigger value="month">Month</TabsTrigger>
       </TabsList>
     </Tabs>
   )
@@ -19,13 +19,13 @@ export const figures: ComponentFigures = {
   anatomy: (
     <Tabs className="w-full max-w-xs" defaultValue="details">
       <TabsList aria-label="Booking">
-        <TabsTab value="details">Details</TabsTab>
-        <TabsTab value="guests">Guests</TabsTab>
-        <TabsTab value="receipt">Receipt</TabsTab>
+        <TabsTrigger value="details">Details</TabsTrigger>
+        <TabsTrigger value="guests">Guests</TabsTrigger>
+        <TabsTrigger value="receipt">Receipt</TabsTrigger>
       </TabsList>
-      <TabsPanel className="pt-group text-sm text-muted-foreground" value="details">
+      <TabsContent className="pt-group text-sm text-muted-foreground" value="details">
         Two nights at Casa Verde, with breakfast. Check in from 3 pm on Friday.
-      </TabsPanel>
+      </TabsContent>
     </Tabs>
   ),
   base: <Set />,

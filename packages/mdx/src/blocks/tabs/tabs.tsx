@@ -1,6 +1,6 @@
 'use client'
 
-import { TabsList, TabsPanel, TabsTab, Tabs as UITabs } from '@atom63/ui-react'
+import { TabsList, TabsContent, TabsTrigger, Tabs as UITabs } from '@atom63/ui-react'
 import { clsx } from 'clsx'
 import type { ComponentProps } from 'react'
 import { mdxStyles } from '../../mdx-styles'
@@ -20,7 +20,7 @@ function Tabs({ className, ...props }: TabsProps) {
 }
 
 Tabs.List = TabsList
-Tabs.Tab = TabsTab
-Tabs.Panel = TabsPanel
+Tabs.Tab = TabsTrigger
+Tabs.Panel = TabsContent
 
 export { Tabs }

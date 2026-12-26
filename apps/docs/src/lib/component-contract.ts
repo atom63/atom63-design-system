@@ -33,7 +33,7 @@ export type AccessibilityPatternDoc = {
   source: string
 }
 
-/** A part that must appear inside another (`DialogTitle` inside `DialogPopup`). */
+/** A part that must appear inside another (`DialogTitle` inside `DialogContent`). */
 export type RequiredPart = { part: string; reason: string; within: string }
 
 export type ComponentContractDoc = {

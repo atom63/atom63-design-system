@@ -6,7 +6,7 @@ import {
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
-  AlertDialogPopup,
+  AlertDialogContent,
   AlertDialogTitle,
   Button,
   ChatComposer,
@@ -99,7 +99,7 @@ export function AgentDemo() {
         }}
         open={chrome.clearConfirmationOpen}
       >
-        <AlertDialogPopup size="sm">
+        <AlertDialogContent size="sm">
           <AlertDialogHeader>
             <AlertDialogTitle>{chrome.labels.clearTitle}</AlertDialogTitle>
             <AlertDialogDescription>{chrome.labels.clearDescription}</AlertDialogDescription>
@@ -110,7 +110,7 @@ export function AgentDemo() {
               {chrome.labels.clearConfirm}
             </AlertDialogAction>
           </AlertDialogFooter>
-        </AlertDialogPopup>
+        </AlertDialogContent>
       </AlertDialog>
     </div>
   )

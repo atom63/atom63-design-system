@@ -5,7 +5,7 @@ import {
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
-  AlertDialogPopup,
+  AlertDialogContent,
   AlertDialogTitle,
   AlertDialogTrigger,
   Button,
@@ -28,7 +28,7 @@ export default function AlertDialogDemo() {
       <CardFooter className="justify-end">
         <AlertDialog>
           <AlertDialogTrigger render={<Button variant="destructive">Delete workspace</Button>} />
-          <AlertDialogPopup>
+          <AlertDialogContent>
             <AlertDialogHeader>
               <AlertDialogTitle>Delete Harbor Studio?</AlertDialogTitle>
               <AlertDialogDescription>
@@ -39,7 +39,7 @@ export default function AlertDialogDemo() {
               <AlertDialogCancel>Keep it</AlertDialogCancel>
               <AlertDialogAction variant="destructive">Delete workspace</AlertDialogAction>
             </AlertDialogFooter>
-          </AlertDialogPopup>
+          </AlertDialogContent>
         </AlertDialog>
       </CardFooter>
     </Card>

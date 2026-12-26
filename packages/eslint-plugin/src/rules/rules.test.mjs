@@ -17,7 +17,7 @@ const tester = new RuleTester({
 })
 const run = (name, tests) => tester.run(name, plugin.rules[name], tests)
 const ui =
-  "import { AlertDialogAction, AlertDialogCancel, AlertDialogContent, Button, Card, Dialog, DialogPopup, Tabs, TabsList } from '@atom63/ui-react'\n"
+  "import { AlertDialogAction, AlertDialogCancel, AlertDialogContent, Button, Card, Dialog, DialogContent, Tabs, TabsList } from '@atom63/ui-react'\n"
 
 run('no-raw-control', {
   valid: [
@@ -239,25 +239,25 @@ run('internal-primitive', {
 /* No contract lists a deprecated alias today, so the rule is tested over a map of its own. */
 const noDeprecatedValue = createNoDeprecatedValue({
   AlertDialogContent: { variant: { destructive: 'error' } },
-  DialogPopup: { size: { default: 'md' } },
+  DialogContent: { size: { default: 'md' } },
   TabsList: { size: { default: 'md' } },
 })
 tester.run('no-deprecated-value', noDeprecatedValue, {
   valid: [
-    { code: `${ui}export const A = () => <DialogPopup size="md" />` },
-    { code: 'export const A = () => <DialogPopup size="default" />' },
+    { code: `${ui}export const A = () => <DialogContent size="md" />` },
+    { code: 'export const A = () => <DialogContent size="default" />' },
     // AlertDialogAction takes Button's variants; the popup's alias is not its own (#698).
     { code: `${ui}export const A = () => <AlertDialogAction variant="destructive" />` },
     { code: `${ui}export const A = () => <AlertDialogCancel size="default" />` },
   ],
   invalid: [
     {
-      code: `${ui}export const A = () => <DialogPopup size="default" />`,
-      output: `${ui}export const A = () => <DialogPopup size="md" />`,
+      code: `${ui}export const A = () => <DialogContent size="default" />`,
+      output: `${ui}export const A = () => <DialogContent size="md" />`,
       errors: [
         {
           messageId: 'finding',
-          data: { prop: 'size', value: 'default', replacement: 'md', component: 'DialogPopup' },
+          data: { prop: 'size', value: 'default', replacement: 'md', component: 'DialogContent' },
         },
       ],
     },
@@ -337,22 +337,22 @@ run('icon-button-label', {
 run('complete-composition', {
   valid: [
     {
-      code: `${ui}export const A = () => <DialogPopup><DialogTitle>Rename</DialogTitle></DialogPopup>`.replace(
-        'DialogPopup, Tabs',
-        'DialogPopup, DialogTitle, Tabs'
+      code: `${ui}export const A = () => <DialogContent><DialogTitle>Rename</DialogTitle></DialogContent>`.replace(
+        'DialogContent, Tabs',
+        'DialogContent, DialogTitle, Tabs'
       ),
     },
-    { code: `${ui}export const A = ({ children }) => <DialogPopup>{children}</DialogPopup>` },
-    { code: `${ui}export const A = () => <DialogPopup><MyHeader /></DialogPopup>` },
-    { code: `${ui}export const A = (p) => <DialogPopup {...p} />` },
-    { code: `export const A = () => <DialogPopup><p>Hi</p></DialogPopup>` },
+    { code: `${ui}export const A = ({ children }) => <DialogContent>{children}</DialogContent>` },
+    { code: `${ui}export const A = () => <DialogContent><MyHeader /></DialogContent>` },
+    { code: `${ui}export const A = (p) => <DialogContent {...p} />` },
+    { code: `export const A = () => <DialogContent><p>Hi</p></DialogContent>` },
     {
       code: `import { TabsList, TabsTrigger } from '@atom63/ui-react'\nexport const A = ({ tabs }) => <TabsList>{tabs.map(t => <TabsTrigger key={t} value={t}>{t}</TabsTrigger>)}</TabsList>`,
     },
   ],
   invalid: [
     {
-      code: `${ui}export const A = () => <DialogPopup>\n<p>Hi</p>\n</DialogPopup>`,
+      code: `${ui}export const A = () => <DialogContent>\n<p>Hi</p>\n</DialogContent>`,
       errors: [{ messageId: 'finding', line: 2 }],
     },
     {
@@ -369,7 +369,7 @@ run('complete-composition', {
 run('part-within-root', {
   valid: [
     {
-      code: `import { AlertDialogPopup, AlertDialogHeader, AlertDialogTitle } from '@atom63/ui-react'\nexport const A = () => <AlertDialogPopup><div><AlertDialogHeader><AlertDialogTitle>Clear?</AlertDialogTitle></AlertDialogHeader></div></AlertDialogPopup>`,
+      code: `import { AlertDialogContent, AlertDialogHeader, AlertDialogTitle } from '@atom63/ui-react'\nexport const A = () => <AlertDialogContent><div><AlertDialogHeader><AlertDialogTitle>Clear?</AlertDialogTitle></AlertDialogHeader></div></AlertDialogContent>`,
     },
     {
       code: `import { AlertDialogContent, AlertDialogFooter } from '@atom63/ui-react'\nexport const A = () => <AlertDialogContent><AlertDialogFooter /></AlertDialogContent>`,
@@ -406,16 +406,19 @@ run('part-within-root', {
           line: 5,
           data: {
             part: 'AlertDialogHeader',
-            within: 'AlertDialogPopup',
+            within: 'AlertDialogContent',
             host: 'DialogPrimitive.Popup',
           },
         },
       ],
     },
     {
-      code: `import { DialogPopup, CardTitle as Title } from '@atom63/ui-react'\nexport const A = () => <DialogPopup><Title /></DialogPopup>`,
+      code: `import { DialogContent, CardTitle as Title } from '@atom63/ui-react'\nexport const A = () => <DialogContent><Title /></DialogContent>`,
       errors: [
-        { messageId: 'finding', data: { part: 'CardTitle', within: 'Card', host: 'DialogPopup' } },
+        {
+          messageId: 'finding',
+          data: { part: 'CardTitle', within: 'Card', host: 'DialogContent' },
+        },
       ],
     },
   ],

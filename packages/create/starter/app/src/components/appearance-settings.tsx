@@ -1,5 +1,5 @@
 import { type Theme, themes } from '@atom63/ui-foundation'
-import { type Atom63ThemeMode, Label, Radio, RadioGroup } from '@atom63/ui-react'
+import { type Atom63ThemeMode, Label, RadioGroupItem, RadioGroup } from '@atom63/ui-react'
 import { useId } from 'react'
 
 import { SettingsSection } from '../templates/blocks/settings-section/settings-section'
@@ -42,7 +42,7 @@ function ChoiceRow({
       >
         {options.map(option => (
           <div className="flex items-center gap-2" key={option.value}>
-            <Radio id={`${optionId}-${option.value}`} value={option.value} />
+            <RadioGroupItem id={`${optionId}-${option.value}`} value={option.value} />
             <Label htmlFor={`${optionId}-${option.value}`}>{option.label}</Label>
           </div>
         ))}
