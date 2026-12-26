@@ -8,7 +8,7 @@ import {
   Input,
   Select,
   SelectItem,
-  SelectPopup,
+  SelectContent,
   SelectTrigger,
   SelectValue,
   Switch,
@@ -197,13 +197,13 @@ function ProjectSettings() {
               <SelectTrigger aria-describedby={descriptionId} aria-labelledby={labelId}>
                 <SelectValue />
               </SelectTrigger>
-              <SelectPopup>
+              <SelectContent>
                 {visibilities.map(item => (
                   <SelectItem key={item.value} value={item.value}>
                     {item.label}
                   </SelectItem>
                 ))}
-              </SelectPopup>
+              </SelectContent>
             </Select>
           )}
         </SettingsRow>

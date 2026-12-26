@@ -5,7 +5,7 @@ import {
   Label,
   Select,
   SelectItem,
-  SelectPopup,
+  SelectContent,
   SelectTrigger,
   SelectValue,
   Switch,
@@ -57,13 +57,13 @@ function Form({ onChange, onSave, refuseAgent = false }: FormProps) {
         <SelectTrigger aria-labelledby="visibility">
           <SelectValue />
         </SelectTrigger>
-        <SelectPopup>
+        <SelectContent>
           {OPTIONS.map(option => (
             <SelectItem key={option.value} value={option.value}>
               {option.label}
             </SelectItem>
           ))}
-        </SelectPopup>
+        </SelectContent>
       </Select>
       <Label htmlFor="digest">Weekly digest</Label>
       <Switch
@@ -332,12 +332,12 @@ it('offers only the options a person could choose, and reads a placeholder as no
       <SelectTrigger aria-label="Role">
         <SelectValue placeholder="Choose one" />
       </SelectTrigger>
-      <SelectPopup>
+      <SelectContent>
         <SelectItem value="Member">Member</SelectItem>
         <SelectItem disabled value="Owner">
           Owner
         </SelectItem>
-      </SelectPopup>
+      </SelectContent>
     </Select>
   )
   const controls = controlsOf(container)

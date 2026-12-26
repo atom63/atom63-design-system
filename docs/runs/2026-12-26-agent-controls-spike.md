@@ -30,4 +30,3 @@ approved it ("可以做"). It is a draft pull request: YZ decides after trying t
 - A Select with several values is not supported, and one with a `name` whose list was opened and closed cannot list
   its options.
 - `ChatApproval` in `ChatPanel` has no place for a description, such as the values about to be saved.
-- The part renames in #1045 touch the names this story and its tests import.
