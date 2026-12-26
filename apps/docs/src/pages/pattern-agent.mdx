@@ -127,6 +127,7 @@ pnpm add @atom63/agent
 | Entry point | Contents |
 |-------------|----------|
 | `@atom63/agent` | `createAgentRuntime`, `createAgentStore`, `getMessageText`, `AgentTransportError`, and the message, transport and state types. No React. |
+| `@atom63/agent/controls` | `createAgentControls` and `isAgentEvent`: read and operate the controls on the page. See [Operating the page](#operating-the-page). No React. |
 | `@atom63/agent/react` | `useOwnedAgentRuntime`, `useAgentChromeController` and `DEFAULT_AGENT_CHROME_LABELS`. React is an optional peer, needed only here. |
 
 <ExampleContainer align="left">
@@ -283,6 +284,32 @@ export const cannedTransport: AgentTransport = {
 ```
 
 A real transport reads a server-sent event stream from your model proxy the same way, and maps HTTP failures to codes: 401 to `unauthorized`, 429 to `rate-limited`, a dropped connection to `network`.
+
+## Operating the page
+
+`createAgentControls(getRoot)` lets an agent read and change the Input, Select, Switch and Button controls inside one region of the page. It finds a control by its accessible name and acts through the same events a person causes, so the app's own `onValueChange`, `onCheckedChange` and `onClick` run.
+
+```ts
+import { createAgentControls } from '@atom63/agent/controls'
+
+const controls = createAgentControls(() => document.querySelector('#settings'))
+
+controls.read() // each control's ref, name, kind and value
+await controls.act({ action: 'set', control: 'Visibility', value: 'Only me' })
+await controls.act({ action: 'press', control: 'Save changes' })
+```
+
+Give `read` and `act` to the model as tools. `act` resolves with a `status`: `done`, `failed` with an `error` the model can act on (an option that does not exist lists the ones that do), or `needs-approval`.
+
+| Attribute | On a control, or anything around it |
+|-----------|-------------------------------------|
+| `data-agent-confirm="Save the changes"` | `act` stops and returns `needs-approval` with this sentence and an `approvalId`. |
+| `data-agent-hidden` | The agent does not see the control. |
+| `data-agent-secret` | The agent sees the control but not its value. Password fields are secret already. |
+
+Show the request with `ChatApproval`, and when the person allows it call `act` again with the same step and `{ approvalId }`. The approval must come from the person's answer, never from the model. It is good for one run of that step, and only while the region still reads as it did when the person was asked; otherwise `act` asks again.
+
+`isAgentEvent(event)` tells the agent's changes from the person's, for a "changed by the assistant" note or to refuse one. A Select that takes several values is not supported yet.
 
 ## In React
 

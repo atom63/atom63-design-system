@@ -59,6 +59,7 @@ const entryDocs = {
   '@atom63/inform/updates': 'pattern-inform',
   '@atom63/inform/vite': 'pattern-inform',
   '@atom63/agent': 'pattern-agent',
+  '@atom63/agent/controls': 'pattern-agent',
   '@atom63/agent/react': 'pattern-agent',
   '@atom63/widgets': 'pattern-widgets',
   '@atom63/widgets/primitives': 'pattern-widgets',
