@@ -11,10 +11,11 @@ Key decisions and their trade-offs: [architecture decision records](./adr/README
 
 ## What this system is
 
-Seven packages are published on the npm `beta` tag:
+Eleven packages are published on the npm `beta` tag:
 
 | Package | Role |
 | --- | --- |
+| `@atom63/design` | The design point of view as data: tokens, component specs, recipes, policies and the craft rubric |
 | `@atom63/styles` | CSS: shared scales, semantic roles, contracts, themes, OS chrome styles, adapters |
 | `@atom63/ui-foundation` | TypeScript contracts + personalization axis SSOT (`axes.ts`) |
 | `@atom63/ui-react` | React renderer, recipes, layout/media/theme subpaths, and appearance UI |
@@ -22,6 +23,9 @@ Seven packages are published on the npm `beta` tag:
 | `@atom63/inform` | The inform pattern: message registry, arbiter and surfaces |
 | `@atom63/agent` | The headless agent (chat) runtime and its React hooks |
 | `@atom63/widgets` | The widget foundation: units, card, surface, states and hosted shell |
+| `@atom63/cli` | The `atom63` CLI and MCP server that answer questions about the system |
+| `@atom63/create` | The project starters |
+| `@atom63/eslint-plugin` | The lint and craft rules a consumer runs |
 
 Product apps, such as the ones in `atom63-vite`, install these from npm rather than from this workspace.
 
@@ -47,7 +51,7 @@ Full policy: [authoring-surfaces.md](./authoring-surfaces.md) ← **canonical fo
 2. [roadmap.md](./roadmap.md) — direction, phases and what is done; [roadmap-next.md](./roadmap-next.md) for the next phase
 3. [authoring-surfaces.md](./authoring-surfaces.md) — where to edit
 4. Design-system site: Architecture → Overview, then Foundation → Designing in code
-5. [cross-renderer-contracts.md](./cross-renderer-contracts.md) for React/SwiftUI parity
+5. [cross-renderer-contracts.md](./cross-renderer-contracts.md) for how renderers share one contract
 6. [theme-authoring.md](./theme-authoring.md) if you touch skins
 7. [personalization-axes.md](./personalization-axes.md) if you touch `data-a63-*`
 8. [package-governance.md](./package-governance.md) + [ui-react-component-review.md](./ui-react-component-review.md) when shipping components
@@ -91,7 +95,6 @@ Never both in one Atom63 app. No check enforces this; review it when an app adds
 ```bash
 pnpm check:control-alignment                        # same size rung => same rendered height, and real touch targets, in a browser
 pnpm --filter @atom63/ui-foundation check:contracts # contract JSON → generated TS and cross-renderer metadata
-pnpm --filter @atom63/ui-ios check:swift-tokens     # token sources → generated Swift tokens
 pnpm check:theme-authoring                          # theme overrides stay within the authoring rules
 pnpm check:craft                                    # tokens, logical directions, focus rings, no mode branches
 pnpm --filter @atom63/styles test
@@ -115,12 +118,12 @@ Deferred shared-scale debt in contracts: [foundation-value-drift.md](./foundatio
 | [personalization-axes.md](./personalization-axes.md) | `data-a63-*` ownership |
 | [foundation-value-drift.md](./foundation-value-drift.md) | Known contract drift backlog |
 | [attribute-runtime.md](./attribute-runtime.md) | Who stamps which attributes |
-| [cross-renderer-contracts.md](./cross-renderer-contracts.md) | React/SwiftUI parity levels and authoring flow |
+| [cross-renderer-contracts.md](./cross-renderer-contracts.md) | Parity levels between renderers and the authoring flow |
 | [ui-react-component-review.md](./ui-react-component-review.md) | Component PR checklist |
 | [package-governance.md](./package-governance.md) | Package boundaries |
 | [dependency-version-policy.json](./dependency-version-policy.json) | Machine-readable React peer, runtime dependency, type-visible dependency, and stable semver policy |
 | [roadmap.md](./roadmap.md) | Direction for phases A–E, decisions D1–D5 and progress |
-| [token-single-source.md](./token-single-source.md) | Phase B design: DTCG as the only token source, CSS-native values, themes in Figma and iOS |
+| [token-single-source.md](./token-single-source.md) | Phase B design: DTCG as the only token source, CSS-native values and themes |
 | [token-optimization-plan.md](./token-optimization-plan.md) | Token architecture plan under ADR 0009: a public token tier, seed-colour brands, token slots on every contract, consumer guardrails and dogfood cleanup (T1–T6) |
 | [release-automation.md](./release-automation.md) | GitHub Actions beta release workflow and npm trusted publishing setup notes |
 | [starter-app-plan.md](./starter-app-plan.md) | The `app` kind of `@atom63/create`: a product app built from the page templates, which replaced `examples/product-shell` |

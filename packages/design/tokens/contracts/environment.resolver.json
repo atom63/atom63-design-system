@@ -35,7 +35,7 @@
                       "value": 1.5,
                       "unit": "rem"
                     },
-                    "$description": "Two numbers, deliberately separate (decision 2026-12-14: visual size follows the design language,\n   input only adds hit area):\n   - min-size   = RENDERED geometry floor, set by the design language: 24px on the web (WCAG 2.5.8),\n                  32px in the iOS language and on the phone form factor, whatever the pointer.\n   - min-target = INTERACTION floor, set by the input: 44px on touch (Apple HIG). Recipes realise it\n                  as an invisible hit area (a ::before/::after or a cancelled bleed), never as height.\n   Flooring rendered height with min-target collapses the size ramp on every phone.\n   See docs/design-system/web-ios-token-parity.md."
+                    "$description": "Two numbers, deliberately separate (decision 2026-12-14: visual size follows the design language,\n   input only adds hit area):\n   - min-size   = RENDERED geometry floor, set by the design language: 24px on the web (WCAG 2.5.8),\n                  32px in the iOS language and on the phone form factor, whatever the pointer.\n   - min-target = INTERACTION floor, set by the input: 44px on touch (Apple HIG). Recipes realise it\n                  as an invisible hit area (a ::before/::after or a cancelled bleed), never as height.\n   Flooring rendered height with min-target collapses the size ramp on every phone."
                   },
                   "lg": {
                     "$type": "dimension",
@@ -66,7 +66,7 @@
                 "size": {
                   "$type": "dimension",
                   "$value": "{a63.control.min.size}",
-                  "$description": "Rendered floor for a full-width ROW (menu, select, list, sidebar row), set by the design\n   language: equal to min-size on the web, 44px in the iOS language and on the phone form factor\n   (Apple HIG; shipping iOS rows measure 42.4-44.1pt, docs/design-system/web-ios-token-parity.md).\n   Touch does not change it: a row's touch target is --a63-row-min-target, reached by extending\n   its hit area into the gap between rows."
+                  "$description": "Rendered floor for a full-width ROW (menu, select, list, sidebar row), set by the design\n   language: equal to min-size on the web, 44px in the iOS language and on the phone form factor\n   (Apple HIG; shipping iOS rows measure 42.4-44.1pt).\n   Touch does not change it: a row's touch target is --a63-row-min-target, reached by extending\n   its hit area into the gap between rows."
                 },
                 "target": {
                   "$type": "dimension",

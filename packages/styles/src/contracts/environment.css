@@ -56,8 +56,7 @@
                          32px in the iOS language and on the phone form factor, whatever the pointer.
           - min-target = INTERACTION floor, set by the input: 44px on touch (Apple HIG). Recipes realise it
                          as an invisible hit area (a ::before/::after or a cancelled bleed), never as height.
-          Flooring rendered height with min-target collapses the size ramp on every phone.
-          See docs/design-system/web-ios-token-parity.md. */
+          Flooring rendered height with min-target collapses the size ramp on every phone. */
     --a63-control-min-size: 1.5rem;
     --a63-control-min-size-lg: var(--a63-control-min-size);
     --a63-control-min-size-xl: var(--a63-control-min-size);
@@ -65,7 +64,7 @@
     --a63-control-min-target-lg: var(--a63-control-min-target);
     /* Rendered floor for a full-width ROW (menu, select, list, sidebar row), set by the design
           language: equal to min-size on the web, 44px in the iOS language and on the phone form factor
-          (Apple HIG; shipping iOS rows measure 42.4-44.1pt, docs/design-system/web-ios-token-parity.md).
+          (Apple HIG; shipping iOS rows measure 42.4-44.1pt).
           Touch does not change it: a row's touch target is --a63-row-min-target, reached by extending
           its hit area into the gap between rows. */
     --a63-row-min-size: var(--a63-control-min-size);

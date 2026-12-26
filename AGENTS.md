@@ -115,8 +115,7 @@ version for coding agents.
 - **Check a premise before calling something unused or wrong.** "No `var()` reference in web code" is not
   "unused": grep the tests, the token's `$description`, the compat files and the published consumers first.
 - **Known traps:** a `ui-react` module that ends up in a `'use client'` chunk must be listed as server-safe in
-  `scripts/design-system/lib/use-client.mjs`; `examples/portfolio` is generated from
-  `packages/create/starter` (`pnpm generate:example:portfolio`); spring values come from
+  `scripts/design-system/lib/use-client.mjs`; spring values come from
   `packages/design/tokens/motion/springs.json`; `pnpm ds:new` writes the lint rule data and the agent
   index once, so after a later contract, component or story change rerun `pnpm --filter @atom63/eslint-plugin generate:data` and
   `pnpm --filter @atom63/cli generate:index`, the second always before `pnpm build:registry`.

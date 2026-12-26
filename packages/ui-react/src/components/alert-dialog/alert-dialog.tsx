@@ -1,6 +1,10 @@
 'use client'
 
-import type { AlertDialogSize, AlertDialogVariant } from '@atom63/ui-foundation'
+import type {
+  AlertDialogMobilePlacement,
+  AlertDialogSize,
+  AlertDialogVariant,
+} from '@atom63/ui-foundation'
 import { AlertDialog as AlertDialogPrimitive } from '@base-ui/react/alert-dialog'
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog'
 import * as React from 'react'
@@ -19,7 +23,7 @@ import { Button, type ButtonProps } from '../button'
  * Viewport/Popup/Header/Footer/Media/Title/Description/Close/Action/Cancel) +
  * aliases (AlertDialogOverlay = Backdrop, AlertDialogContent = Popup) and the
  * AlertDialogCreateHandle re-export. Popup keeps its `size`,
- * `variant`, `bottomStickOnMobile`, `portalProps` props; Footer its `variant`.
+ * `variant`, `mobilePlacement`, `portalProps` props; Footer its `variant`.
  * The prod trigger slot helper (splitTriggerSlotProps/asChild) is replaced by
  * Base UI's native `render` prop, and the prod Action/Cancel `<Button asChild>`
  * wrapper is replaced by `render={<Button …/>}`.
@@ -124,14 +128,14 @@ export function AlertDialogViewport({
 
 export function AlertDialogPopup({
   className,
-  bottomStickOnMobile,
+  mobilePlacement,
   portalProps,
   size = 'md',
   variant = 'default',
   ...props
 }: AlertDialogPrimitive.Popup.Props & {
-  /** Stick to the bottom edge on a phone. Defaults to true, and to false in a `container`. */
-  bottomStickOnMobile?: boolean
+  /** Where the popup sits on a phone: on the bottom edge (the default) or centred (the default in a `container`). */
+  mobilePlacement?: AlertDialogMobilePlacement
   portalProps?: AlertDialogPrimitive.Portal.Props
   /** The popup width. */
   size?: AlertDialogSize
@@ -139,7 +143,7 @@ export function AlertDialogPopup({
   variant?: AlertDialogVariant
 }): React.ReactElement {
   const contained = React.use(AlertDialogContainerContext) !== null
-  const stickBottom = bottomStickOnMobile ?? !contained
+  const stickBottom = (mobilePlacement ?? (contained ? 'center' : 'bottom')) === 'bottom'
   return (
     <AlertDialogPortal {...portalProps}>
       <AlertDialogBackdrop />

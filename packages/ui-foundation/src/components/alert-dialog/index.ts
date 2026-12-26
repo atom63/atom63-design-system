@@ -2,6 +2,7 @@
 export {
   alertDialogContract,
   alertDialogFooterVariants,
+  alertDialogMobilePlacements,
   alertDialogSizes,
   alertDialogSlots,
   alertDialogStates,
@@ -11,6 +12,7 @@ export {
 export type {
   AlertDialogContract,
   AlertDialogFooterVariant,
+  AlertDialogMobilePlacement,
   AlertDialogSize,
   AlertDialogSlot,
   AlertDialogState,

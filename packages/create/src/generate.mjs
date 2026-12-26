@@ -68,11 +68,9 @@ const layerPackages = {
       '@atom63/ui-react',
       '@tanstack/react-router',
       'class-variance-authority',
-      'clsx',
       'lucide-react',
       'react',
       'react-dom',
-      'tailwind-merge',
     ],
     devDependencies: [
       '@atom63/cli',

@@ -1,5 +1,5 @@
 import { type ComponentType, type LazyExoticComponent, lazy } from 'react'
-import type { DocAreaId, PageSection } from './doc-taxonomy'
+import type { DocAreaId } from './doc-taxonomy'
 import {
   areaSectionSlugs,
   DOC_AREA_DEFAULTS,
@@ -19,7 +19,7 @@ type MdxModule = { default: ComponentType }
 const pageModules = import.meta.glob<MdxModule>('../pages/*.mdx')
 const authoredPageSlugs = new Set(Object.keys(pageModules).map(slugFromPath))
 
-export type { DocAreaId, PageSection }
+export type { DocAreaId }
 export {
   areaForSlug,
   DOC_AREA_DEFAULTS,

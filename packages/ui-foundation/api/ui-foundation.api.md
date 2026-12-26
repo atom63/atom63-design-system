@@ -150,15 +150,22 @@ export const alertDialogContract: {
         pattern: "alertdialog";
     };
     defaultFooterVariant: "default";
+    defaultMobilePlacement: "bottom";
     defaultSize: "md";
     defaultVariant: "default";
     footerVariants: readonly ["default", "bare"];
+    mobilePlacements: readonly ["bottom", "center"];
     sizes: readonly ["md", "sm"];
     slots: readonly ["alert-dialog-portal", "alert-dialog-trigger", "alert-dialog-backdrop", "alert-dialog-viewport", "alert-dialog-popup", "alert-dialog-header", "alert-dialog-footer", "alert-dialog-media", "alert-dialog-title", "alert-dialog-description", "alert-dialog-close", "alert-dialog-action", "alert-dialog-cancel"];
     states: readonly ["closed", "open", "starting", "ending"];
     variants: readonly ["default", "error", "info", "success", "warning"];
     visualArchetypes: readonly ["overlay", "surface", "trigger", "action"];
 };
+
+// Warning: (ae-forgotten-export) The symbol "alertDialogMobilePlacements" needs to be exported by the entry point index.d.ts
+//
+// @public (undocumented)
+export type AlertDialogMobilePlacement = (typeof alertDialogMobilePlacements)[number];
 
 // Warning: (ae-forgotten-export) The symbol "alertDialogSizes" needs to be exported by the entry point index.d.ts
 //

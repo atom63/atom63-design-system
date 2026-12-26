@@ -344,7 +344,7 @@
           "xs": {
             "$type": "dimension",
             "$value": "{a63.space.2}",
-            "$description": "Row block padding. Rows (Item today; Menu/Command rows are the intended\n   next tenants) take their height from content + this padding, floored by the\n   control ramp, so a single-line row lands on ~44pt and a two-line row on\n   ~59pt. Those targets come from our own measurement of shipping iOS apps\n   (docs/design-system/web-ios-token-parity.md) — Apple publishes no iOS row\n   height, so do not cite UIKit cell metrics for them. It lives here rather\n   than in the recipe\n   because the design-language axis has to retune it (contracts/environment.css)\n   and axes own tokens; recipes only read them.",
+            "$description": "Row block padding. Rows (Item today; Menu/Command rows are the intended\n   next tenants) take their height from content + this padding, floored by the\n   control ramp, so a single-line row lands on ~44pt and a two-line row on\n   ~59pt. Those targets come from our own measurement of shipping iOS apps:\n   Apple publishes no iOS row\n   height, so do not cite UIKit cell metrics for them. It lives here rather\n   than in the recipe\n   because the design-language axis has to retune it (contracts/environment.css)\n   and axes own tokens; recipes only read them.",
             "$extensions": {
               "io.atom63.derive": {
                 "fn": "round",

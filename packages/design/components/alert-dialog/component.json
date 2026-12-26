@@ -271,6 +271,7 @@
       "variants": {
         "values": ["default", "error", "info", "success", "warning"]
       },
+      "mobilePlacements": ["bottom", "center"],
       "footerVariants": ["default", "bare"],
       "sizes": {
         "values": ["md", "sm"]
@@ -307,10 +308,14 @@
         "pattern": "alertdialog"
       },
       "defaultFooterVariant": "default",
+      "defaultMobilePlacement": "bottom",
       "defaultSize": "md",
       "defaultVariant": "default",
       "footerVariants": {
         "$ref": "#/lists/footerVariants"
+      },
+      "mobilePlacements": {
+        "$ref": "#/lists/mobilePlacements"
       },
       "sizes": {
         "$ref": "#/lists/sizes"
@@ -329,10 +334,11 @@
       }
     },
     "intent": {
-      "description": "What an alert dialog is, independent of any platform: the tone of the consequence it asks about, its width step and its footer chrome.",
+      "description": "What an alert dialog is, independent of any platform: the tone of the consequence it asks about, its width step, where it sits on a narrow screen and its footer chrome.",
       "axes": {
         "tone": ["neutral", "error", "info", "success", "warning"],
         "size": ["md", "sm"],
+        "mobilePlacement": ["bottom", "center"],
         "footer": ["default", "bare"]
       },
       "platforms": {
@@ -367,6 +373,18 @@
                 },
                 "sm": {
                   "size": "sm"
+                }
+              },
+              "extensions": {}
+            },
+            "mobilePlacement": {
+              "list": "mobilePlacements",
+              "map": {
+                "bottom": {
+                  "mobilePlacement": "bottom"
+                },
+                "center": {
+                  "mobilePlacement": "center"
                 }
               },
               "extensions": {}

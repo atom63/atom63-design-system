@@ -54,7 +54,3 @@ export async function writeAuditJson(relativePath, value) {
   await writeFile(outputPath, content)
   return outputPath
 }
-
-export function uniqueSorted(values) {
-  return [...new Set(values)].sort((a, b) => a.localeCompare(b))
-}
