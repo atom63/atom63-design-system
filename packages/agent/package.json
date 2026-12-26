@@ -34,6 +34,11 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
+    "./controls": {
+      "@atom63/source": "./src/controls/index.ts",
+      "types": "./dist/controls/index.d.ts",
+      "import": "./dist/controls/index.js"
+    },
     "./react": {
       "@atom63/source": "./src/react/index.ts",
       "types": "./dist/react/index.d.ts",
@@ -66,6 +71,7 @@
   "devDependencies": {
     "@atom63/eslint-config": "workspace:*",
     "@atom63/tsconfig": "workspace:*",
+    "@atom63/ui-react": "workspace:*",
     "@testing-library/react": "catalog:",
     "@types/node": "^26.6.11",
     "@types/react": "catalog:",

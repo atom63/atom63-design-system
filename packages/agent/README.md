@@ -9,6 +9,8 @@ pnpm add @atom63/agent
 
 - `@atom63/agent` — `createAgentRuntime`, `createAgentStore`, `getMessageText`,
   `AgentTransportError` and the message, transport and state types. No React.
+- `@atom63/agent/controls` — `createAgentControls` and `isAgentEvent`: read and operate the design
+  system's controls on the page. No React.
 - `@atom63/agent/react` — `useOwnedAgentRuntime`, `useAgentChromeController` and
   `DEFAULT_AGENT_CHROME_LABELS`. Needs React 19.
 
