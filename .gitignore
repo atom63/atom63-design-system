@@ -82,6 +82,9 @@ apps/storybook/a11y/__screenshots__/
 # Third-party reference screenshots for research; never committed
 docs/research/art-landing/shots/
 
+# Raw results and thumbnails of a vibe run; the report beside them is committed.
+docs/design-system/audits/vibe/
+
 # Agent worktrees and shots
 /.claude/worktrees/
 /renders/

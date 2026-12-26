@@ -14,7 +14,7 @@
  * axe, the system-component share, literal colors), has a blinded `codex exec`
  * visual judge score the anonymous screenshots against the reference target, and
  * writes docs/design-system/audits/vibe-<date>.md with the raw JSON and
- * thumbnails in docs/design-system/audits/vibe/.
+ * thumbnails in docs/design-system/audits/vibe/, which Git ignores.
  *
  * Needs the design system packages built (dist is packed), the network for
  * third-party dependencies, Playwright's Chromium, and a logged-in `codex`.
