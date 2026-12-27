@@ -2,7 +2,7 @@
   "$schema": "../../schema/recipe.schema.json",
   "component": "chat-message",
   "description": "How a ChatMessage looks for each role and appearance: where a value is drawn straight onto a part, that property, and the slots it sets for the rest. The surface archetype: the person’s turn is a bubble on the muted surface (it carries the brand tint through --a63-surface-tint), with a transparent edge that forced colors paint; the assistant’s is plain text by default, or a bubble on the panel surface with a subtle border. Text reads the base type step, the error the small step in the danger text, the actions the secondary text. The web renderer prints it as the rules of chat-message.css; chat-message.native.css holds the layout (the turn on its side, the body column, the bubble’s width), the error icon and the list.",
-  "axes": ["role", "appearance"],
+  "axes": ["size", "role", "appearance"],
   "axisDefaults": {
     "role": "assistant"
   },
@@ -34,6 +34,32 @@
         },
         "line-height": {
           "var": "--typography-base-line-height"
+        }
+      }
+    },
+    {
+      "description": "size=\"sm\", for a side panel: the small type step, and the bubble padded one step less.",
+      "part": "root",
+      "when": {
+        "size": "sm"
+      },
+      "slots": {
+        "bubble-padding-block": {
+          "var": "--a63-space-1_5"
+        },
+        "bubble-padding-inline": {
+          "var": "--a63-space-3"
+        }
+      },
+      "properties": {
+        "gap": {
+          "var": "--a63-space-2"
+        },
+        "font-size": {
+          "var": "--typography-sm-font-size"
+        },
+        "line-height": {
+          "var": "--typography-sm-line-height"
         }
       }
     },
@@ -171,6 +197,56 @@
         },
         "padding-inline": {
           "var": "--a63-space-1"
+        }
+      }
+    },
+    {
+      "description": "The quote: a rule in the input border at its start, in the secondary text one step down, a tight step above the words.",
+      "part": "quote",
+      "when": {},
+      "properties": {
+        "margin-block-end": {
+          "var": "--a63-space-1"
+        },
+        "padding-inline-start": {
+          "var": "--a63-space-2"
+        },
+        "border-inline-start": {
+          "seq": [
+            {
+              "var": "--a63-space-0_5"
+            },
+            {
+              "keyword": "solid"
+            },
+            {
+              "var": "--a63-border-input"
+            }
+          ]
+        },
+        "color": {
+          "var": "--a63-text-secondary"
+        },
+        "font-size": {
+          "var": "--typography-sm-font-size"
+        },
+        "line-height": {
+          "var": "--typography-sm-line-height"
+        }
+      }
+    },
+    {
+      "description": "size=\"sm\": the quote at the extra-small type step.",
+      "part": "quote",
+      "when": {
+        "size": "sm"
+      },
+      "properties": {
+        "font-size": {
+          "var": "--typography-xs-font-size"
+        },
+        "line-height": {
+          "var": "--typography-xs-line-height"
         }
       }
     }

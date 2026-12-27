@@ -136,6 +136,23 @@ export const Bubble: Story = {
 }
 
 /* Long words and long user text wrap inside the bubble instead of widening it. */
+/* A question about a passage the reader selected: the passage leads, cut to two lines. */
+export const Quoted: Story = {
+  render: () => (
+    <ChatMessageList aria-label="Conversation">
+      <ChatMessage
+        from="user"
+        quote="Answer the press first, then the result. A button that waits for the network before it moves feels broken, however fast the network is that day."
+      >
+        Why does that matter?
+      </ChatMessage>
+      <ChatMessage from="assistant">
+        Because the reader judges the press, not the request behind it.
+      </ChatMessage>
+    </ChatMessageList>
+  ),
+}
+
 export const LongContent: Story = {
   render: () => (
     <ChatMessageList aria-label="Conversation">

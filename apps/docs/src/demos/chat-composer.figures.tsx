@@ -25,6 +25,9 @@ function Composer(props: ChatComposerProps) {
 }
 
 export const figures: ComponentFigures = {
+  anatomy: (
+    <Composer onQuoteRemove={() => {}} quote="Half Dome needs a permit from May to October." />
+  ),
   base: <Composer />,
   parts: {
     attach: '[data-slot="chat-composer-attach"]',

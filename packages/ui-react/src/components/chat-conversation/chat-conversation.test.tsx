@@ -42,6 +42,17 @@ function viewportOf(container: HTMLElement): HTMLElement {
 }
 
 describe('ChatConversation', () => {
+  it('stays at the newest turn when the viewport gets shorter, as under a keyboard', () => {
+    const { container } = render(<ChatConversation>Turns</ChatConversation>)
+    const viewport = viewportOf(container)
+    geometry(viewport, { client: 700, scroll: 1000 })
+    act(() => resize?.())
+    viewport.scrollTop = 300
+    geometry(viewport, { client: 400, scroll: 1000 })
+    act(() => resize?.())
+    expect(viewport.scrollTop).toBe(1000)
+  })
+
   it('follows new content at the bottom and hides the jump button', () => {
     const { container } = render(<ChatConversation>Turns</ChatConversation>)
     const root = container.querySelector('[data-slot="chat-conversation"]')

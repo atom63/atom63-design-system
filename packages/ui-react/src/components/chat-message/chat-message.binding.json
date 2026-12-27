@@ -10,10 +10,12 @@
     "body": " .a63-ChatMessage-body",
     "attachments": " .a63-ChatMessage-attachments",
     "content": " .a63-ChatMessage-content",
+    "quote": " .a63-ChatMessage-quote",
     "error": " .a63-ChatMessage-error",
     "actions": " .a63-ChatMessage-actions"
   },
   "axes": {
+    "size": "data-size",
     "role": "data-role",
     "appearance": "data-appearance"
   },

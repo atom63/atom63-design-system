@@ -9,10 +9,12 @@ import type { VisualArchetypeId } from '../../visual-archetypes'
 // that grows into a block when the text wraps; the stacked layout keeps the controls in a row under
 // the field. While a reply is submitted or streaming the send button becomes a stop button.
 
+export const chatComposerSizes = ['sm', 'md'] as const
 export const chatComposerStatuses = ['idle', 'submitted', 'streaming'] as const
 export const chatComposerLayouts = ['inline', 'stacked'] as const
 export const chatComposerSlots = [
   'chat-composer',
+  'chat-composer-quote',
   'chat-composer-field',
   'chat-composer-attach',
   'chat-composer-actions',
@@ -30,6 +32,7 @@ export const chatComposerVisualArchetypes = [
   'field',
 ] as const satisfies readonly VisualArchetypeId[]
 
+export type ChatComposerSize = (typeof chatComposerSizes)[number]
 export type ChatComposerStatus = (typeof chatComposerStatuses)[number]
 export type ChatComposerLayout = (typeof chatComposerLayouts)[number]
 export type ChatComposerSlot = (typeof chatComposerSlots)[number]
@@ -37,6 +40,8 @@ export type ChatComposerState = (typeof chatComposerStates)[number]
 export type ChatComposerVisualArchetype = (typeof chatComposerVisualArchetypes)[number]
 
 export interface ChatComposerContract {
+  defaultSize: ChatComposerSize
+  sizes: readonly ChatComposerSize[]
   statuses: readonly ChatComposerStatus[]
   defaultLayout: ChatComposerLayout
   layouts: readonly ChatComposerLayout[]
@@ -46,6 +51,8 @@ export interface ChatComposerContract {
 }
 
 export const chatComposerContract = {
+  defaultSize: 'md',
+  sizes: chatComposerSizes,
   statuses: chatComposerStatuses,
   defaultLayout: 'inline',
   layouts: chatComposerLayouts,

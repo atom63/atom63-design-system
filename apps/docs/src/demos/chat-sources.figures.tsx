@@ -21,5 +21,15 @@ export const figures: ComponentFigures = {
   ),
   base: <Sources />,
   stateLayout: 'pair',
-  states: { open: <Sources open /> },
+  states: {
+    open: <Sources open />,
+    single: (
+      <ChatSources className="w-full" label="Used 1 source">
+        <ChatSource
+          href="https://www.nps.gov/yose/planyourvisit/hdpermits.htm"
+          title="Half Dome permits"
+        />
+      </ChatSources>
+    ),
+  },
 }

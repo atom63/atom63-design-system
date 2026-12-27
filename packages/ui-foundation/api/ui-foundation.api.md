@@ -605,11 +605,18 @@ export type ChartType = (typeof chartTypes)[number];
 
 // @public (undocumented)
 export const chatApprovalContract: {
+    defaultSize: "md";
+    sizes: readonly ["sm", "md"];
     statuses: readonly ["requested", "allowed", "denied"];
     slots: readonly ["chat-approval", "chat-approval-icon", "chat-approval-title", "chat-approval-description", "chat-approval-actions", "chat-approval-result"];
     states: readonly ["requested", "allowed", "denied"];
     visualArchetypes: readonly ["surface"];
 };
+
+// Warning: (ae-forgotten-export) The symbol "chatApprovalSizes" needs to be exported by the entry point index.d.ts
+//
+// @public (undocumented)
+export type ChatApprovalSize = (typeof chatApprovalSizes)[number];
 
 // Warning: (ae-forgotten-export) The symbol "chatApprovalStatuses" needs to be exported by the entry point index.d.ts
 //
@@ -624,11 +631,34 @@ export const chatAttachmentContract: {
 };
 
 // @public (undocumented)
+export const chatChangeContract: {
+    defaultSize: "md";
+    defaultStatus: "applied";
+    sizes: readonly ["sm", "md"];
+    statuses: readonly ["applied", "undone"];
+    slots: readonly ["chat-change", "chat-change-media", "chat-change-trigger", "chat-change-title", "chat-change-actions", "chat-change-compare", "chat-change-undo", "chat-change-content", "chat-change-detail"];
+    states: readonly ["rest", "open", "undone", "comparing", "focus-visible"];
+    visualArchetypes: readonly ["marker"];
+};
+
+// Warning: (ae-forgotten-export) The symbol "chatChangeSizes" needs to be exported by the entry point index.d.ts
+//
+// @public (undocumented)
+export type ChatChangeSize = (typeof chatChangeSizes)[number];
+
+// Warning: (ae-forgotten-export) The symbol "chatChangeStatuses" needs to be exported by the entry point index.d.ts
+//
+// @public (undocumented)
+export type ChatChangeStatus = (typeof chatChangeStatuses)[number];
+
+// @public (undocumented)
 export const chatComposerContract: {
+    defaultSize: "md";
+    sizes: readonly ["sm", "md"];
     statuses: readonly ["idle", "submitted", "streaming"];
     defaultLayout: "inline";
     layouts: readonly ["inline", "stacked"];
-    slots: readonly ["chat-composer", "chat-composer-field", "chat-composer-attach", "chat-composer-actions", "chat-composer-submit", "chat-composer-footnote"];
+    slots: readonly ["chat-composer", "chat-composer-quote", "chat-composer-field", "chat-composer-attach", "chat-composer-actions", "chat-composer-submit", "chat-composer-footnote"];
     states: readonly ["rest", "multiline", "focus-visible", "disabled", "streaming"];
     visualArchetypes: readonly ["field"];
 };
@@ -637,6 +667,11 @@ export const chatComposerContract: {
 //
 // @public (undocumented)
 export type ChatComposerLayout = (typeof chatComposerLayouts)[number];
+
+// Warning: (ae-forgotten-export) The symbol "chatComposerSizes" needs to be exported by the entry point index.d.ts
+//
+// @public (undocumented)
+export type ChatComposerSize = (typeof chatComposerSizes)[number];
 
 // Warning: (ae-forgotten-export) The symbol "chatComposerStatuses" needs to be exported by the entry point index.d.ts
 //
@@ -657,10 +692,12 @@ export type ChatMessageAppearance = (typeof chatMessageAppearances)[number];
 
 // @public (undocumented)
 export const chatMessageContract: {
+    defaultSize: "md";
+    sizes: readonly ["sm", "md"];
     roles: readonly ["user", "assistant"];
     defaultAppearance: "plain";
     appearances: readonly ["plain", "bubble"];
-    slots: readonly ["chat-message-list", "chat-message", "chat-message-avatar", "chat-message-body", "chat-message-attachments", "chat-message-content", "chat-message-error", "chat-message-actions"];
+    slots: readonly ["chat-message-list", "chat-message", "chat-message-avatar", "chat-message-body", "chat-message-attachments", "chat-message-content", "chat-message-quote", "chat-message-error", "chat-message-actions"];
     states: readonly ["rest", "streaming", "error"];
     visualArchetypes: readonly ["surface"];
 };
@@ -670,12 +707,24 @@ export const chatMessageContract: {
 // @public (undocumented)
 export type ChatMessageRole = (typeof chatMessageRoles)[number];
 
+// Warning: (ae-forgotten-export) The symbol "chatMessageSizes" needs to be exported by the entry point index.d.ts
+//
+// @public (undocumented)
+export type ChatMessageSize = (typeof chatMessageSizes)[number];
+
 // @public (undocumented)
 export const chatSourcesContract: {
+    defaultSize: "md";
+    sizes: readonly ["sm", "md"];
     slots: readonly ["chat-sources", "chat-sources-trigger", "chat-sources-content", "chat-source", "chat-source-icon", "chat-source-description"];
-    states: readonly ["closed", "hover", "open", "focus-visible"];
+    states: readonly ["closed", "hover", "open", "focus-visible", "single"];
     visualArchetypes: readonly ["surface"];
 };
+
+// Warning: (ae-forgotten-export) The symbol "chatSourcesSizes" needs to be exported by the entry point index.d.ts
+//
+// @public (undocumented)
+export type ChatSourcesSize = (typeof chatSourcesSizes)[number];
 
 // @public (undocumented)
 export const chatStatusContract: {
@@ -700,11 +749,18 @@ export type ChatStatusStatus = (typeof chatStatusStatuses)[number];
 
 // @public (undocumented)
 export const chatStepsContract: {
+    defaultSize: "md";
+    sizes: readonly ["sm", "md"];
     statuses: readonly ["pending", "running", "complete", "error"];
     slots: readonly ["chat-steps", "chat-steps-trigger", "chat-steps-content", "chat-step", "chat-step-icon", "chat-step-description"];
     states: readonly ["closed", "hover", "open", "focus-visible"];
     visualArchetypes: readonly ["surface"];
 };
+
+// Warning: (ae-forgotten-export) The symbol "chatStepsSizes" needs to be exported by the entry point index.d.ts
+//
+// @public (undocumented)
+export type ChatStepsSize = (typeof chatStepsSizes)[number];
 
 // Warning: (ae-forgotten-export) The symbol "chatStepsStatuses" needs to be exported by the entry point index.d.ts
 //
@@ -713,10 +769,17 @@ export type ChatStepStatus = (typeof chatStepsStatuses)[number];
 
 // @public (undocumented)
 export const chatSuggestionsContract: {
+    defaultSize: "md";
+    sizes: readonly ["sm", "md"];
     slots: readonly ["chat-suggestions", "chat-suggestion"];
     states: readonly ["rest", "hover", "focus-visible", "disabled"];
     visualArchetypes: readonly ["action"];
 };
+
+// Warning: (ae-forgotten-export) The symbol "chatSuggestionsSizes" needs to be exported by the entry point index.d.ts
+//
+// @public (undocumented)
+export type ChatSuggestionsSize = (typeof chatSuggestionsSizes)[number];
 
 // @public (undocumented)
 export const chatTypingIndicatorContract: {
@@ -3985,7 +4048,7 @@ export const visualArchetypes: {
         readonly id: "marker";
         readonly label: "Markers and keycaps";
         readonly description: "Compact presentational labels, statuses, and keyboard hints.";
-        readonly components: readonly ["Avatar", "Badge", "Kbd", "ChatTypingIndicator", "Steps", "ChatStatus"];
+        readonly components: readonly ["Avatar", "Badge", "Kbd", "ChatTypingIndicator", "Steps", "ChatStatus", "ChatChange"];
         readonly contracts: readonly ["marker"];
     };
     readonly trigger: {

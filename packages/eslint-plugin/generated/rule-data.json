@@ -340,6 +340,8 @@
     "--a63-if-os-windows",
     "--a63-inset-group-radius",
     "--a63-inset-row-min-size",
+    "--a63-keyboard-offset",
+    "--a63-keyboard-size",
     "--a63-layer-chrome",
     "--a63-layer-max",
     "--a63-layer-modal",
@@ -7605,6 +7607,15 @@
         "Card"
       ],
       "rootClass": "a63-Card"
+    },
+    {
+      "part": [
+        "ChatChangeDetail"
+      ],
+      "within": [
+        "ChatChange"
+      ],
+      "rootClass": "a63-ChatChange"
     },
     {
       "part": [

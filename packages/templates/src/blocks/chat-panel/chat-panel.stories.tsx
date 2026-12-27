@@ -84,6 +84,12 @@ export const Phone: Story = {
   ),
 }
 
+/* One type step down throughout, for a panel in a dense tool. */
+export const Compact: Story = {
+  args: { ...args, size: 'sm' },
+  render: props => beside(<ChatPanel {...props} />),
+}
+
 /* No messages yet: the start screen with a greeting and suggestion chips. */
 export const StartScreen: Story = {
   args: { ...args, messages: [] },

@@ -11,7 +11,8 @@
  * chat-message.css from the two. Edit structure here and values there; never edit
  * chat-message.css. Layout is logical: the user's turn sits on the trailing side and mirrors in
  * right-to-left scripts. ChatMessageList stays here whole: it is the transcript around the turns,
- * not a turn.
+ * not a turn. A turn that arrives
+ * after the list has mounted fades and rises in, with one 8px step; with reduced motion it appears.
  */
 
 .a63-ChatMessageList {
@@ -19,6 +20,11 @@
   flex-direction: column;
   gap: var(--a63-space-6);
   min-width: 0;
+}
+
+/* The small transcript: one step less between turns. */
+.a63-ChatMessageList[data-size='sm'] {
+  gap: var(--a63-space-5);
 }
 
 .a63-ChatMessage {
@@ -62,6 +68,16 @@
   white-space: pre-wrap;
 }
 
+/* Two lines say which passage it is; the whole of it is where it came from. */
+.a63-ChatMessage-quote {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-inline: 0;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
 .a63-ChatMessage-content > :first-child {
   margin-block-start: 0;
 }
@@ -100,6 +116,22 @@
   align-items: center;
 }
 
+/* Only a turn that arrives in a list already on the page has data-entering, so only it starts here. */
+@media (prefers-reduced-motion: no-preference) {
+  .a63-ChatMessageList .a63-ChatMessage {
+    transition:
+      opacity var(--a63-motion-duration-normal) var(--a63-motion-ease-standard),
+      translate var(--a63-motion-duration-normal) var(--a63-motion-ease-standard);
+  }
+
+  @starting-style {
+    .a63-ChatMessage[data-entering] {
+      opacity: 0;
+      translate: 0 var(--a63-space-2);
+    }
+  }
+}
+
 /* ── Recipe: packages/design/components/chat-message/recipe.json ── */
 
 /* The turn: the bubble’s radius and padding, a group step to the avatar, the base type step in primary text. */
@@ -111,6 +143,15 @@
   color: var(--a63-text-primary);
   font-size: var(--typography-base-font-size);
   line-height: var(--typography-base-line-height);
+}
+
+/* size="sm", for a side panel: the small type step, and the bubble padded one step less. */
+.a63-ChatMessage[data-size='sm'] {
+  --chat-message-bubble-padding-block: var(--a63-space-1_5);
+  --chat-message-bubble-padding-inline: var(--a63-space-3);
+  gap: var(--a63-space-2);
+  font-size: var(--typography-sm-font-size);
+  line-height: var(--typography-sm-line-height);
 }
 
 /* The body: a tight step between the content, the error and the actions. */
@@ -160,4 +201,20 @@
   gap: var(--a63-space-1);
   color: var(--a63-text-secondary);
   padding-inline: var(--a63-space-1);
+}
+
+/* The quote: a rule in the input border at its start, in the secondary text one step down, a tight step above the words. */
+.a63-ChatMessage .a63-ChatMessage-quote {
+  margin-block-end: var(--a63-space-1);
+  padding-inline-start: var(--a63-space-2);
+  border-inline-start: var(--a63-space-0_5) solid var(--a63-border-input);
+  color: var(--a63-text-secondary);
+  font-size: var(--typography-sm-font-size);
+  line-height: var(--typography-sm-line-height);
+}
+
+/* size="sm": the quote at the extra-small type step. */
+.a63-ChatMessage[data-size='sm'] .a63-ChatMessage-quote {
+  font-size: var(--typography-xs-font-size);
+  line-height: var(--typography-xs-line-height);
 }

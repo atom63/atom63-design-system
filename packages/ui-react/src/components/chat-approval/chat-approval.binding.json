@@ -15,7 +15,9 @@
     "result": " .a63-ChatApproval-result",
     "result-icon": " .a63-ChatApproval-result-icon"
   },
-  "axes": {},
+  "axes": {
+    "size": "data-size"
+  },
   "states": {
     "requested": ["[data-status='requested']"],
     "allowed": ["[data-status='allowed']"],

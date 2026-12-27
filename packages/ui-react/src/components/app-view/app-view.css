@@ -461,3 +461,32 @@
   inset-block-end: calc(var(--a63-space-4) + var(--a63-app-view-bottom-size, 0px));
   z-index: var(--a63-layer-sticky);
 }
+
+/*
+ * The on-screen keyboard is up (data-keyboard, set by useKeyboardInset on a phone). The keyboard
+ * covers the page without resizing it, so the view ends at its top edge and follows the page as
+ * the browser pushes it up. The home indicator is under the keyboard and the tab bar steps aside.
+ */
+.a63-AppView[data-keyboard] {
+  --app-view-inset-bottom: 0px;
+}
+
+.a63-AppView[data-keyboard][data-scroll='region'] {
+  block-size: calc(100dvh - var(--a63-keyboard-size, 0px));
+  translate: 0 var(--a63-keyboard-offset, 0px);
+}
+
+.a63-AppView[data-keyboard] > [data-slot='app-view-tab-bar'] {
+  display: none;
+}
+
+.a63-AppView[data-keyboard][data-scroll='document'] > [data-slot='app-view-bottom-bar'] {
+  inset-block-end: calc(var(--a63-keyboard-size, 0px) - var(--a63-keyboard-offset, 0px));
+}
+
+.a63-AppView[data-keyboard][data-scroll='document'] [data-slot='app-view-overlay'] {
+  inset-block-end: calc(
+    var(--a63-space-4) + var(--a63-app-view-bottom-size, 0px) + var(--a63-keyboard-size, 0px) -
+      var(--a63-keyboard-offset, 0px)
+  );
+}

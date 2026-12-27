@@ -18,6 +18,56 @@
   margin: 0;
 }
 
+/* The quote is a tab on the field: narrower than it, and joined to its top edge. */
+.a63-ChatComposer-quote {
+  display: flex;
+  align-items: center;
+  min-inline-size: 0;
+  margin-block-end: calc(-1 * var(--a63-space-2));
+  margin-inline: var(--a63-space-5);
+}
+
+.a63-ChatComposer-quote > svg {
+  flex: none;
+  inline-size: var(--a63-control-icon-size-xs);
+  block-size: var(--a63-control-icon-size-xs);
+}
+
+.a63-ChatComposer-quote > blockquote {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .a63-ChatComposer-quote {
+    animation: a63-chat-composer-quote-enter var(--a63-motion-duration-normal)
+      var(--a63-motion-ease-standard);
+  }
+
+  .a63-ChatComposer-quote[data-leaving] {
+    animation: a63-chat-composer-quote-exit var(--a63-motion-duration-fast)
+      var(--a63-motion-ease-standard) forwards;
+  }
+}
+
+@keyframes a63-chat-composer-quote-enter {
+  from {
+    opacity: 0;
+    translate: 0 var(--a63-space-2);
+  }
+}
+
+@keyframes a63-chat-composer-quote-exit {
+  to {
+    opacity: 0;
+    translate: 0 var(--a63-space-2);
+  }
+}
+
 .a63-ChatComposer .a63-ChatComposer-group {
   --field-radius: var(--chat-composer-group-radius);
 
@@ -35,7 +85,7 @@
 
 .a63-ChatComposer .a63-ChatComposer-group .a63-ChatComposer-field {
   grid-area: field;
-  min-height: calc(1lh + 2 * var(--a63-space-1_5));
+  min-height: calc(1lh + 2 * var(--chat-composer-field-padding-block));
   max-height: 40vh;
   overflow-y: auto;
 }
@@ -70,6 +120,50 @@
   --button-foreground: var(--chat-composer-submit-empty-foreground);
 
   opacity: var(--chat-composer-submit-empty-opacity);
+}
+
+/* The button's icons share one cell, so the old one leaves as the new one arrives. */
+.a63-ChatComposer-glyph {
+  display: grid;
+  grid-template-columns: auto;
+  place-items: center;
+}
+
+.a63-ChatComposer-glyph > span {
+  display: flex;
+  grid-area: 1 / 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .a63-ChatComposer-glyph > [data-entering] {
+    animation: a63-chat-composer-glyph-enter var(--a63-motion-duration-normal)
+      var(--a63-motion-ease-standard);
+  }
+
+  .a63-ChatComposer-glyph > [data-leaving] {
+    animation: a63-chat-composer-glyph-exit var(--a63-motion-duration-fast)
+      var(--a63-motion-ease-standard) forwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a63-ChatComposer-glyph > [data-leaving] {
+    display: none;
+  }
+}
+
+@keyframes a63-chat-composer-glyph-enter {
+  from {
+    opacity: 0;
+    scale: 0.5;
+  }
+}
+
+@keyframes a63-chat-composer-glyph-exit {
+  to {
+    opacity: 0;
+    scale: 0.5;
+  }
 }
 
 /* @recipe: the generated recipe rules go here. */

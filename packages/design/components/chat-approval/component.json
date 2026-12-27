@@ -144,6 +144,7 @@
     "maturity": "preview",
     "description": "Asks the person to allow or deny one action an assistant wants to take, then shows their answer in its place.",
     "lists": {
+      "sizes": ["sm", "md"],
       "statuses": {
         "values": ["requested", "allowed", "denied"],
         "typeName": "ChatApprovalStatus"
@@ -160,6 +161,10 @@
       "visualArchetypes": ["surface"]
     },
     "contract": {
+      "defaultSize": "md",
+      "sizes": {
+        "$ref": "#/lists/sizes"
+      },
       "statuses": {
         "$ref": "#/lists/statuses"
       },

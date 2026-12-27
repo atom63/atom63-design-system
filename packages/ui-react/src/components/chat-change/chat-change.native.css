@@ -1,0 +1,156 @@
+/*
+ * ChatChange structure, on Collapsible: the row (the thumbnail, the sentence in the free width, the
+ * actions at the end), the details under the sentence, the line through an undone sentence and the
+ * visually hidden words. The recipe (the type, the spacing, the thumbnail and each status's
+ * colours) is design data in packages/design/components/chat-change/recipe.json;
+ * `pnpm generate:design` writes chat-change.css from the two. Edit structure here and values there;
+ * never edit chat-change.css. The line through the sentence is always there, transparent until the
+ * change is undone, so it can fade; with reduced motion it appears.
+ */
+
+.a63-ChatChange {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.a63-ChatChange-header {
+  display: flex;
+  align-items: center;
+  min-inline-size: 0;
+}
+
+.a63-ChatChange-media {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.a63-ChatChange-media > :is(img, svg, video, canvas) {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.a63-ChatChange-sentence {
+  display: flex;
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+.a63-ChatChange-trigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  max-inline-size: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+}
+
+/* Touch target: the row is as tall as its text; on touch it answers 44px tall. */
+.a63-ChatChange-trigger::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 50%;
+  min-height: var(--a63-control-min-target);
+  translate: 0 -50%;
+}
+
+.a63-ChatChange-trigger .a63-Collapsible-indicator {
+  inline-size: var(--chat-change-icon-size);
+  block-size: var(--chat-change-icon-size);
+  color: var(--a63-text-secondary);
+}
+
+.a63-ChatChange-title {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  text-decoration: line-through transparent;
+  transition:
+    color var(--a63-motion-duration-fast) var(--a63-motion-ease-standard),
+    text-decoration-color var(--a63-motion-duration-fast) var(--a63-motion-ease-standard);
+}
+
+.a63-ChatChange[data-status='undone']:not([data-comparing]) .a63-ChatChange-title {
+  text-decoration-color: currentColor;
+}
+
+/* The last icon's ink, not its box, ends on the line the details' values end on. */
+.a63-ChatChange-actions {
+  display: flex;
+  flex: none;
+  margin-inline-end: calc(-1 * var(--a63-space-1_5));
+}
+
+/* A held button: no text selection and no long-press menu on touch. */
+.a63-ChatChange-compare {
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.a63-ChatChange-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding-inline: 0;
+  list-style: none;
+}
+
+/* The details start where the sentence starts. */
+.a63-ChatChange[data-media] .a63-ChatChange-list {
+  padding-inline-start: calc(var(--chat-change-media-size) + var(--chat-change-gap));
+}
+
+.a63-ChatChangeDetail {
+  display: flex;
+  justify-content: space-between;
+}
+
+.a63-ChatChangeDetail-label {
+  min-inline-size: 0;
+}
+
+.a63-ChatChangeDetail-values {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  font-variant-numeric: tabular-nums;
+}
+
+.a63-ChatChangeDetail-values > svg {
+  flex: none;
+  inline-size: 1em;
+  block-size: 1em;
+}
+
+.a63-ChatChangeDetail-values > svg:dir(rtl) {
+  scale: -1 1;
+}
+
+.a63-ChatChange-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a63-ChatChange-title {
+    transition: none;
+  }
+}
+
+/* @recipe: the generated recipe rules go here. */

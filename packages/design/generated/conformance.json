@@ -189,7 +189,8 @@
           "renders-the-regions-given": "tested",
           "names-the-regions": "tested",
           "fits-a-phone": "tested",
-          "owns-the-bottom-inset": "tested"
+          "owns-the-bottom-inset": "tested",
+          "stays-above-the-keyboard": "tested"
         }
       },
       "rune": {
@@ -205,7 +206,8 @@
           "renders-the-regions-given": "untested",
           "names-the-regions": "untested",
           "fits-a-phone": "untested",
-          "owns-the-bottom-inset": "untested"
+          "owns-the-bottom-inset": "untested",
+          "stays-above-the-keyboard": "untested"
         }
       }
     },
@@ -693,6 +695,43 @@
         }
       }
     },
+    "chat-change": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/chat-change.browser.test.ts › ChatChange golden cells match Chromium"
+        },
+        "outcomes": {
+          "names-the-change": "tested",
+          "details-fold-under-the-sentence": "tested",
+          "parts-render-only-when-given": "tested",
+          "takes-the-transcript-size": "tested",
+          "undo-becomes-redo": "tested",
+          "hold-shows-how-it-was": "tested",
+          "comparing-ends-when-the-hold-is-lost": "tested",
+          "a-virtual-press-toggles": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing"
+        },
+        "outcomes": {
+          "names-the-change": "untested",
+          "details-fold-under-the-sentence": "untested",
+          "parts-render-only-when-given": "untested",
+          "takes-the-transcript-size": "untested",
+          "undo-becomes-redo": "untested",
+          "hold-shows-how-it-was": "untested",
+          "comparing-ends-when-the-hold-is-lost": "untested",
+          "a-virtual-press-toggles": "untested"
+        }
+      }
+    },
     "chat-composer": {
       "react": {
         "role": "product",
@@ -714,14 +753,16 @@
           "escape-stops": "tested",
           "stop-never-sends": "tested",
           "disabled-takes-no-input": "tested",
-          "enter-key-is-labelled-send": "tested"
+          "enter-key-is-labelled-send": "tested",
+          "icons-swap-in-place": "tested",
+          "quotes-what-is-asked-about": "tested"
         }
       },
       "rune": {
         "role": "conformance",
         "required": false,
         "cells": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-design/tests/golden.rs › every_recipe_reaches_its_golden_cells",
           "commit": "bea3cac",
           "values": 1300
@@ -739,7 +780,9 @@
           "escape-stops": "untested",
           "stop-never-sends": "untested",
           "disabled-takes-no-input": "untested",
-          "enter-key-is-labelled-send": "untested"
+          "enter-key-is-labelled-send": "untested",
+          "icons-swap-in-place": "untested",
+          "quotes-what-is-asked-about": "untested"
         }
       }
     },
@@ -787,14 +830,17 @@
           "failure-is-explained": "tested",
           "names-the-speaker": "tested",
           "streaming-reply-is-busy": "tested",
-          "attachments-lead-the-turn": "tested"
+          "attachments-lead-the-turn": "tested",
+          "new-turns-enter": "tested",
+          "transcript-sets-the-size": "tested",
+          "a-quote-leads-the-words": "tested"
         }
       },
       "rune": {
         "role": "conformance",
         "required": false,
         "cells": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-design/tests/golden.rs › every_recipe_reaches_its_golden_cells",
           "commit": "bea3cac",
           "values": 1620
@@ -805,7 +851,10 @@
           "failure-is-explained": "untested",
           "names-the-speaker": "untested",
           "streaming-reply-is-busy": "untested",
-          "attachments-lead-the-turn": "untested"
+          "attachments-lead-the-turn": "untested",
+          "new-turns-enter": "untested",
+          "transcript-sets-the-size": "untested",
+          "a-quote-leads-the-words": "untested"
         }
       }
     },
@@ -820,7 +869,8 @@
         "outcomes": {
           "sources-fold-under-a-disclosure": "tested",
           "a-linked-source-shows-its-host": "tested",
-          "a-document-is-text": "tested"
+          "a-document-is-text": "tested",
+          "one-source-needs-no-fold": "tested"
         }
       },
       "rune": {
@@ -832,7 +882,8 @@
         "outcomes": {
           "sources-fold-under-a-disclosure": "untested",
           "a-linked-source-shows-its-host": "untested",
-          "a-document-is-text": "untested"
+          "a-document-is-text": "untested",
+          "one-source-needs-no-fold": "untested"
         }
       }
     },
@@ -891,7 +942,7 @@
         "role": "conformance",
         "required": false,
         "cells": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-design/tests/golden.rs › every_recipe_reaches_its_golden_cells",
           "commit": "bea3cac",
           "values": 3150
@@ -915,14 +966,15 @@
           "picking-hands-over-the-prompt": "tested",
           "empty-renders-nothing": "tested",
           "disabled-suggestions-cannot-be-picked": "tested",
-          "group-is-named": "tested"
+          "group-is-named": "tested",
+          "leaves-when-closed": "tested"
         }
       },
       "rune": {
         "role": "conformance",
         "required": false,
         "cells": {
-          "status": "passed",
+          "status": "stale",
           "check": "atom63/atom63-rust: crates/atom63-design/tests/golden.rs › every_recipe_reaches_its_golden_cells",
           "commit": "bea3cac",
           "values": 40
@@ -931,7 +983,8 @@
           "picking-hands-over-the-prompt": "untested",
           "empty-renders-nothing": "untested",
           "disabled-suggestions-cannot-be-picked": "untested",
-          "group-is-named": "untested"
+          "group-is-named": "untested",
+          "leaves-when-closed": "untested"
         }
       }
     },

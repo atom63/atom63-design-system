@@ -24,7 +24,8 @@ function reducedMotion(): boolean {
  * Content that grows in place (a reply streaming in) fires no scroll event, so
  * the hook watches the size of the container's first child: when it grows and
  * the reader was at the bottom, the container jumps to the bottom at once (a
- * smooth scroll would lag behind the tokens). Once the reader scrolls up it
+ * smooth scroll would lag behind the tokens). It does the same when the container
+ * itself gets shorter, as a phone's keyboard or a taller composer makes it. Once the reader scrolls up it
  * stops following until they scroll back down or call `scrollToLatest`. The
  * container starts at the bottom, before the first paint.
  */
@@ -35,6 +36,7 @@ export function useChatAutoScroll(
   // Read by the observer without re-subscribing on every change.
   const followingRef = React.useRef(true)
   const heightRef = React.useRef(0)
+  const clientHeightRef = React.useRef(0)
 
   const follow = React.useCallback((next: boolean) => {
     followingRef.current = next
@@ -79,13 +81,17 @@ export function useChatAutoScroll(
     if (!element || !content || typeof ResizeObserver === 'undefined') return
     const observer = new ResizeObserver(() => {
       const height = element.scrollHeight
-      if (height > heightRef.current && followingRef.current) {
+      const shorter = element.clientHeight < clientHeightRef.current
+      if ((height > heightRef.current || shorter) && followingRef.current) {
         element.scrollTop = height
       }
       heightRef.current = height
+      clientHeightRef.current = element.clientHeight
     })
     observer.observe(content)
+    observer.observe(element)
     heightRef.current = element.scrollHeight
+    clientHeightRef.current = element.clientHeight
     return () => observer.disconnect()
   }, [containerRef])
 

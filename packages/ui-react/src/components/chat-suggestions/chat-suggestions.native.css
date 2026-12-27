@@ -13,4 +13,19 @@
   min-width: 0;
 }
 
+/* Leaving, once the conversation starts: a short fade, then the row unmounts. */
+@media (prefers-reduced-motion: no-preference) {
+  .a63-ChatSuggestions[data-closing] {
+    animation: a63-chat-suggestions-exit var(--a63-motion-duration-fast)
+      var(--a63-motion-ease-standard) forwards;
+  }
+}
+
+@keyframes a63-chat-suggestions-exit {
+  to {
+    opacity: 0;
+    translate: 0 var(--a63-space-1);
+  }
+}
+
 /* @recipe: the generated recipe rules go here. */

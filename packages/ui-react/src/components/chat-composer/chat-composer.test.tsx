@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 
 import { ChatComposer } from './chat-composer'
@@ -237,5 +237,25 @@ describe('ChatComposer layout', () => {
     fireEvent.change(field, { target: { value: 'Draft' } })
     fireEvent.keyDown(field, { key: 'ArrowUp' })
     expect(field).toHaveValue('Draft')
+  })
+
+  it('shows a quote and hands its removal to the host', async () => {
+    const onQuoteRemove = vi.fn()
+    const { rerender } = render(
+      <ChatComposer onQuoteRemove={onQuoteRemove} quote="Answer the press first." />
+    )
+    expect(screen.getByText('Answer the press first.').tagName).toBe('BLOCKQUOTE')
+    expect(screen.getByRole('textbox')).toHaveAccessibleDescription('Answer the press first.')
+    fireEvent.click(screen.getByRole('button', { name: 'Remove quote' }))
+    expect(onQuoteRemove).toHaveBeenCalledOnce()
+    expect(screen.getByRole('textbox')).toHaveFocus()
+
+    rerender(<ChatComposer />)
+    await waitFor(() => expect(screen.queryByText('Answer the press first.')).toBeNull())
+  })
+
+  it('gives a quote no remove button when the host cannot remove it', () => {
+    render(<ChatComposer quote="Answer the press first." />)
+    expect(screen.queryByRole('button', { name: 'Remove quote' })).toBeNull()
   })
 })

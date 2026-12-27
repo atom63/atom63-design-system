@@ -31,6 +31,8 @@ import {
   CardHeader,
   CardTitle,
   ChatApproval,
+  ChatChange,
+  ChatChangeDetail,
   ChatAttachment,
   ChatAttachments,
   ChatComposer,
@@ -920,9 +922,13 @@ function AgentWorkSpecimen() {
         <ChatStep status="complete">Searched transactions</ChatStep>
         <ChatStep status="running">Drafting a budget</ChatStep>
       </ChatSteps>
-      <ChatSources defaultOpen label="Used 1 source">
+      <ChatSources defaultOpen label="Used 2 sources">
         <ChatSource href="https://system.atom63.io/docs/colors" title="Colors" />
+        <ChatSource href="https://system.atom63.io/docs/themes" title="Themes" />
       </ChatSources>
+      <ChatChange defaultOpen onUndo={() => {}} title="Raised the restaurant budget">
+        <ChatChangeDetail from="240" label="November" to="300" />
+      </ChatChange>
       <ChatStatus>Checking contrast</ChatStatus>
       <ChatStatus
         action={
@@ -1157,8 +1163,8 @@ const groups: readonly ThemeSpecimenGroup[] = [
         Specimen: ConversationSpecimen,
       },
       {
-        covers: ['chat-steps', 'chat-sources', 'chat-status', 'chat-approval'],
-        label: 'Steps, sources, status, approval',
+        covers: ['chat-steps', 'chat-sources', 'chat-change', 'chat-status', 'chat-approval'],
+        label: 'Steps, sources, change, status, approval',
         Specimen: AgentWorkSpecimen,
       },
       { covers: ['message'], label: 'Message', Specimen: MessageSpecimen },

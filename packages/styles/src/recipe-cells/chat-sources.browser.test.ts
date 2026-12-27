@@ -26,6 +26,8 @@ const element = (
 async function draw(id: string): Promise<Drawn> {
   const probes: Record<string, HTMLElement> = {}
   const root = element('div', 'a63-ChatSources', probes, 'root')
+  const [size, state] = id.split('/')
+  root.dataset.size = size
   const trigger = element('button', 'a63-ChatSources-trigger', probes, 'trigger')
   const triggerIcon = element('span', 'a63-ChatSources-icon', probes, 'trigger-icon')
   trigger.prepend(triggerIcon)
@@ -42,8 +44,8 @@ async function draw(id: string): Promise<Drawn> {
   content.append(row)
   root.append(trigger, content)
   host.replaceChildren(root)
-  if (id === 'hover') await force([trigger, source], ['hover'])
-  if (id === 'focus-visible') await force([trigger, source], ['focus', 'focus-visible'])
+  if (state === 'hover') await force([trigger, source], ['hover'])
+  if (state === 'focus-visible') await force([trigger, source], ['focus', 'focus-visible'])
   return {
     elements: {
       root,

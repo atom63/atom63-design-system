@@ -1,0 +1,273 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "chat-change",
+  "intent": "Say what an assistant changed in the person's work, in one row they can check and take back: a thumbnail, a sentence, the values behind it, how it looked before, and undo.",
+  "usage": {
+    "summary": "ChatChange records one change an assistant made: a thumbnail, one sentence, the values behind it, a button that shows how it was, and undo or redo.",
+    "when": "An assistant changed the person's work and the change can be taken back.",
+    "whenNot": [
+      {
+        "case": "An action that cannot be undone, such as publishing",
+        "use": "chat-approval"
+      },
+      {
+        "case": "The steps behind a reply",
+        "use": "chat-steps"
+      },
+      {
+        "case": "What the assistant is doing now",
+        "use": "chat-status"
+      }
+    ],
+    "guidance": [
+      "Make the change, then show it here; ask first, with ChatApproval, only before what cannot be undone.",
+      "Name what changed with its values, such as \"Title from 60 to 110, and 2 more\", and put the rest in ChatChangeDetail rows.",
+      "Show the change on the work itself while `onCompareChange` says true, not in the thumbnail only.",
+      "Keep the row after an undo, so the person can redo it."
+    ],
+    "related": ["chat-approval", "chat-steps", "chat-status"]
+  },
+  "anatomy": {
+    "root": {
+      "role": "One change, a group named by its sentence.",
+      "presence": "always"
+    },
+    "header": {
+      "role": "The row of the thumbnail, the sentence and the actions.",
+      "presence": "always"
+    },
+    "media": {
+      "role": "A small picture of the work after the change, hidden from assistive technology.",
+      "presence": "optional"
+    },
+    "trigger": {
+      "role": "The sentence as the button that unfolds the details, when there are any.",
+      "presence": "optional"
+    },
+    "title": {
+      "role": "What changed, led by \"Undone\" for screen readers once it is undone; while comparing, it says that this is how it was.",
+      "presence": "always"
+    },
+    "actions": {
+      "role": "The button that shows how it was, and undo or redo.",
+      "presence": "optional"
+    },
+    "content": {
+      "role": "The details, a list.",
+      "presence": "state",
+      "states": ["open"]
+    },
+    "detail": {
+      "role": "One value that changed: its name, what it was and what it is.",
+      "presence": "optional"
+    },
+    "values": {
+      "role": "What a detail was and what it is, with an arrow read as \"to\".",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["focus-visible", "comparing", "undone", "open", "rest"],
+    "values": {
+      "rest": {
+        "description": "The change is in place, its details folded.",
+        "drawn": "base",
+        "required": true
+      },
+      "open": {
+        "description": "The details show under the sentence.",
+        "drawn": "structure"
+      },
+      "undone": {
+        "description": "The change was taken back: a line through the sentence, and redo in undo's place.",
+        "drawn": "structure",
+        "required": true
+      },
+      "comparing": {
+        "description": "The person holds the compare button and looks at how it was.",
+        "drawn": "recipe"
+      },
+      "focus-visible": {
+        "description": "The sentence has keyboard focus, shown by the focus ring outside it.",
+        "drawn": "recipe"
+      }
+    }
+  },
+  "behavior": {
+    "record": {
+      "description": "The sentence names the change; its details fold under it.",
+      "states": ["rest", "open", "focus-visible"],
+      "outcomes": [
+        "names-the-change",
+        "details-fold-under-the-sentence",
+        "parts-render-only-when-given",
+        "takes-the-transcript-size"
+      ]
+    },
+    "undo": {
+      "description": "Undo and redo call the host, which changes the work and passes the new status back; the button keeps focus.",
+      "states": ["undone"],
+      "outcomes": ["undo-becomes-redo"]
+    },
+    "compare": {
+      "description": "Holding the compare button shows how it was, with a pointer, Space or Enter, and letting go shows it as it is. A press from assistive technology, which cannot hold, turns it on and off.",
+      "states": ["comparing"],
+      "outcomes": [
+        "hold-shows-how-it-was",
+        "comparing-ends-when-the-hold-is-lost",
+        "a-virtual-press-toggles"
+      ]
+    }
+  },
+  "outcomes": {
+    "names-the-change": {
+      "kind": "accessibility",
+      "description": "The row is a group named by its sentence.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-change/chat-change.test.tsx",
+          "name": "is a group named by its sentence"
+        }
+      ]
+    },
+    "details-fold-under-the-sentence": {
+      "kind": "shared",
+      "description": "With details the sentence is a button that unfolds them; without, it is text.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-change/chat-change.test.tsx",
+          "name": "unfolds the details under the sentence"
+        }
+      ]
+    },
+    "parts-render-only-when-given": {
+      "kind": "shared",
+      "description": "The thumbnail, compare and undo appear only when the host passes them.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-change/chat-change.test.tsx",
+          "name": "renders the thumbnail and the buttons only when given"
+        }
+      ]
+    },
+    "takes-the-transcript-size": {
+      "kind": "shared",
+      "description": "It takes the transcript's size unless given its own.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-change/chat-change.test.tsx",
+          "name": "takes the size of the transcript around it"
+        }
+      ]
+    },
+    "undo-becomes-redo": {
+      "kind": "shared",
+      "description": "Undo and redo are one button, described by the sentence, and an undone change says so in words.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-change/chat-change.test.tsx",
+          "name": "turns undo into redo in the same button"
+        }
+      ]
+    },
+    "hold-shows-how-it-was": {
+      "kind": "shared",
+      "description": "A pointer, Space or Enter held on the compare button shows how it was until it is let go.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-change/chat-change.test.tsx",
+          "name": "shows how it was while the button is held"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-change/chat-change.test.tsx",
+          "name": "shows how it was while the button is held"
+        }
+      ]
+    },
+    "comparing-ends-when-the-hold-is-lost": {
+      "kind": "shared",
+      "description": "Losing the pointer or focus, undoing, or unmounting ends the comparison.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-change/chat-change.test.tsx",
+          "name": "stops comparing when the hold is lost"
+        }
+      ]
+    },
+    "a-virtual-press-toggles": {
+      "kind": "accessibility",
+      "description": "A click with no pointer behind it, as a screen reader sends, toggles the comparison.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-change/chat-change.test.tsx",
+          "name": "toggles on a press that cannot hold"
+        }
+      ]
+    }
+  },
+  "motion": {
+    "undone-settle": {
+      "description": "The line through an undone sentence fades in and out with its colour.",
+      "states": ["undone"],
+      "duration": {
+        "ref": "a63.motion.duration.fast"
+      },
+      "easing": {
+        "ref": "a63.motion.ease.standard"
+      },
+      "reducedMotion": "static"
+    }
+  },
+  "contract": {
+    "maturity": "preview",
+    "description": "One change an assistant made to the person's work, in one row: a thumbnail, a sentence that unfolds its details, a button that shows how it was while held, and undo or redo.",
+    "lists": {
+      "sizes": ["sm", "md"],
+      "statuses": {
+        "values": ["applied", "undone"],
+        "typeName": "ChatChangeStatus"
+      },
+      "slots": [
+        "chat-change",
+        "chat-change-media",
+        "chat-change-trigger",
+        "chat-change-title",
+        "chat-change-actions",
+        "chat-change-compare",
+        "chat-change-undo",
+        "chat-change-content",
+        "chat-change-detail"
+      ],
+      "states": ["rest", "open", "undone", "comparing", "focus-visible"],
+      "visualArchetypes": ["marker"]
+    },
+    "contract": {
+      "defaultSize": "md",
+      "defaultStatus": "applied",
+      "sizes": {
+        "$ref": "#/lists/sizes"
+      },
+      "statuses": {
+        "$ref": "#/lists/statuses"
+      },
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "states": {
+        "$ref": "#/lists/states"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
+    }
+  }
+}

@@ -20,7 +20,9 @@ function draw(id: string): Promise<Drawn> {
   const root = document.createElement('div')
   root.className = 'a63-ChatApproval'
   root.dataset.slot = 'chat-approval'
-  if (id !== 'rest') root.dataset.status = id
+  const [size, status] = id.split('/')
+  root.dataset.size = size
+  if (status !== 'rest') root.dataset.status = status
   const elements: Record<string, HTMLElement> = { root }
   const probes: Record<string, HTMLElement> = { root: document.createElement('i') }
   root.append(probes.root)
