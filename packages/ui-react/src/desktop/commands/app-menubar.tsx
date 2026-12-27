@@ -21,7 +21,13 @@ import * as React from 'react'
 import type { AppCommand, AppMenu, AppMenuItem } from './commands'
 import { isCommandAvailable } from './commands'
 
-function CommandItem({ command }: { command: AppCommand }): React.ReactElement {
+function CommandItem({
+  command,
+  inset,
+}: {
+  command: AppCommand
+  inset: boolean
+}): React.ReactElement {
   const { checked, keys, label, run } = command
   const disabled = !isCommandAvailable(command)
   const content = (
@@ -31,7 +37,7 @@ function CommandItem({ command }: { command: AppCommand }): React.ReactElement {
     </>
   )
   return checked === undefined ? (
-    <DropdownMenuItem disabled={disabled} onClick={run}>
+    <DropdownMenuItem disabled={disabled} inset={inset} onClick={run}>
       {content}
     </DropdownMenuItem>
   ) : (
@@ -56,15 +62,19 @@ export interface AppMenuItemsProps {
  * whole menu bar into one menu, as on a narrow screen.
  */
 export function AppMenuItems({ items }: AppMenuItemsProps): React.ReactElement {
+  // One row that can be checked gives the whole menu a column for the mark, so the names line up.
+  const inset = items.some(
+    item => item !== 'separator' && !('items' in item) && item.checked !== undefined
+  )
   return (
     <>
       {items.map((item, index) => {
         // Separators have no name of their own; their place is what they are.
         if (item === 'separator') return <DropdownMenuSeparator key={`separator-${index}`} />
-        if (!('items' in item)) return <CommandItem command={item} key={item.id} />
+        if (!('items' in item)) return <CommandItem command={item} inset={inset} key={item.id} />
         return (
           <DropdownMenuSub key={item.id}>
-            <DropdownMenuSubTrigger>{item.label}</DropdownMenuSubTrigger>
+            <DropdownMenuSubTrigger inset={inset}>{item.label}</DropdownMenuSubTrigger>
             <DropdownMenuSubContent>
               <AppMenuItems items={item.items} />
             </DropdownMenuSubContent>

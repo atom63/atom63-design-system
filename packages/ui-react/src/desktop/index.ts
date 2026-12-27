@@ -4,5 +4,13 @@ export { isCommandAvailable, listAppCommands } from './commands/commands'
 export type { AppCommand, AppMenu, AppMenuItem, ListedAppCommand } from './commands/commands'
 export { useAppShortcuts } from './commands/use-app-shortcuts'
 export type { AppShortcutOptions } from './commands/use-app-shortcuts'
+export { useListSelection } from './selection/use-list-selection'
+export type {
+  ListSelection,
+  ListSelectionItem,
+  ListSelectionItemProps,
+  ListSelectionListProps,
+  ListSelectionOptions,
+} from './selection/use-list-selection'
 export { Window, WindowBody, WindowMenubar, WindowTitleBar } from './window/window'
 export type { WindowMenubarProps, WindowProps, WindowTitleBarProps } from './window/window'

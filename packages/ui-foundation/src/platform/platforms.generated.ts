@@ -29,6 +29,10 @@ export const platformConventions: Readonly<Record<OsSystem, PlatformConvention>>
     menuBar: {
       place: 'screen',
     },
+    list: {
+      focus: 'selected',
+      shiftClickInGrid: 'add',
+    },
     shortcut: {
       mod: 'Meta',
       separator: '',
@@ -116,6 +120,10 @@ export const platformConventions: Readonly<Record<OsSystem, PlatformConvention>>
     },
     menuBar: {
       place: 'window',
+    },
+    list: {
+      focus: 'apart',
+      shiftClickInGrid: 'range',
     },
     shortcut: {
       mod: 'Ctrl',
