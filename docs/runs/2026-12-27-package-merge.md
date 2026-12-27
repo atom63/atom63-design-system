@@ -22,6 +22,9 @@ YZ, 2026-12-27: 「有什么是可以合并+减少的」, on the logo: 「logo�
 - Tailwind reads every scanned file as class names and theme variables, tests and comments included. The moved files
   put 98 lines nobody needs into `utilities.css`, and a `--shadow-sm` in a test's CSS string gave one swatch of the
   Shadow Scale story a shadow. Both scans now leave those files out.
+- The golden cell tests in `packages/styles` import another package's CSS by relative path, which a search for
+  `packages/<name>` does not find. One import that does not resolve makes every cell after it wait 30 seconds, so the
+  `styles` job ran into its 20 minute limit and was cancelled instead of naming the file.
 - An entry kept out of the root still counts in the all-files size check, but not in the per-import ones.
 - The registry smoke test cannot import a new entry before the release that adds it. The packed smoke test covers the
   three until then.

@@ -2,9 +2,9 @@
 // Chromium; see ./cells.ts.
 import { describe } from 'vitest'
 
-import '../../../widgets/src/layout/widget-units.css'
+import '../../../ui-react/src/widgets/layout/widget-units.css'
 import table from '../../../design/generated/widget-type.cells.json'
-import binding from '../../../widgets/src/layout/widget-units.binding.json'
+import binding from '../../../ui-react/src/widgets/layout/widget-units.binding.json'
 import { checkCells, host, type Drawn } from './cells'
 
 /**

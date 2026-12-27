@@ -2,9 +2,9 @@
 // Chromium; see ./cells.ts.
 import { describe } from 'vitest'
 
-import '../../../widgets/src/primitives/widget-surface.css'
+import '../../../ui-react/src/widgets/primitives/widget-surface.css'
 import table from '../../../design/generated/widget-surface.cells.json'
-import binding from '../../../widgets/src/primitives/widget-surface.binding.json'
+import binding from '../../../ui-react/src/widgets/primitives/widget-surface.binding.json'
 import { checkCells, host, type Drawn } from './cells'
 
 /** WidgetSurface as the web binding draws a cell: the rim shell around the face, whose ::before is the material. */

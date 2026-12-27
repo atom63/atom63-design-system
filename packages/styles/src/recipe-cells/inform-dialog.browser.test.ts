@@ -3,9 +3,9 @@
 import { describe } from 'vitest'
 
 import '../../../ui-react/src/components/dialog/dialog.css'
-import '../../../inform/src/surfaces/inform-dialog.css'
+import '../../../ui-react/src/inform/surfaces/inform-dialog.css'
 import table from '../../../design/generated/inform-dialog.cells.json'
-import binding from '../../../inform/src/surfaces/inform-dialog.binding.json'
+import binding from '../../../ui-react/src/inform/surfaces/inform-dialog.binding.json'
 import { checkCells, host, type Drawn } from './cells'
 
 /** The dialog popup with its glyph row and text block. */

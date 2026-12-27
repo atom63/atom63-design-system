@@ -3,9 +3,9 @@
 import { describe } from 'vitest'
 
 import '../../../ui-react/src/components/dialog/dialog.css'
-import '../../../inform/src/surfaces/inform-parts.css'
+import '../../../ui-react/src/inform/surfaces/inform-parts.css'
 import table from '../../../design/generated/inform.cells.json'
-import binding from '../../../inform/src/surfaces/inform-parts.binding.json'
+import binding from '../../../ui-react/src/inform/surfaces/inform-parts.binding.json'
 import { checkCells, force, host, type Drawn } from './cells'
 
 const element = (tag: string, className: string): HTMLElement => {

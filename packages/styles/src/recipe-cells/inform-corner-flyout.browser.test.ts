@@ -2,9 +2,9 @@
 // against Chromium; see ./cells.ts.
 import { describe } from 'vitest'
 
-import '../../../inform/src/surfaces/inform-corner-flyout.css'
+import '../../../ui-react/src/inform/surfaces/inform-corner-flyout.css'
 import table from '../../../design/generated/inform-corner-flyout.cells.json'
-import binding from '../../../inform/src/surfaces/inform-corner-flyout.binding.json'
+import binding from '../../../ui-react/src/inform/surfaces/inform-corner-flyout.binding.json'
 import { checkCells, host, type Drawn } from './cells'
 
 /**
