@@ -102,7 +102,7 @@
     "stop": {
       "description": "While a reply streams, the send button becomes stop, Escape stops too, and Enter does not send.",
       "states": ["streaming"],
-      "outcomes": ["streaming-offers-stop", "escape-stops"]
+      "outcomes": ["streaming-offers-stop", "escape-stops", "stop-never-sends"]
     },
     "disable": {
       "description": "A disabled composer takes no input but still renders its slots.",
@@ -124,12 +124,22 @@
     },
     "ime-composition-is-respected": {
       "kind": "shared",
-      "description": "Enter that confirms an input method composition does not send.",
+      "description": "A key the input method takes (Enter to pick a word, Escape to cancel it) neither sends nor stops, in Safari too.",
       "tests": [
         {
           "renderer": "react",
           "file": "packages/ui-react/src/components/chat-composer/chat-composer.test.tsx",
           "name": "does not send while an input method is composing"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-composer/chat-composer.test.tsx",
+          "name": "does not send the Enter that picks a word in Safari"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-composer/chat-composer.test.tsx",
+          "name": "leaves Escape to the input method while it is composing"
         }
       ]
     },
@@ -223,6 +233,27 @@
           "renderer": "react",
           "file": "packages/ui-react/src/components/chat-composer/chat-composer.test.tsx",
           "name": "stops a streaming reply on Escape"
+        }
+      ]
+    },
+    "stop-never-sends": {
+      "kind": "shared",
+      "description": "The press that stops a reply never sends the draft or starts voice mode, even when it is a double click or a held key.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-composer/chat-composer.browser.test.tsx",
+          "name": "does not send the draft on a click, and the next press does"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-composer/chat-composer.browser.test.tsx",
+          "name": "does not send the draft on a double click"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-composer/chat-composer.browser.test.tsx",
+          "name": "does not start voice mode on a double click over an empty field"
         }
       ]
     },
