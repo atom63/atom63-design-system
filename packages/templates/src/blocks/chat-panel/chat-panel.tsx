@@ -11,20 +11,21 @@ import {
   ChatMessageList,
   ChatSource,
   ChatSources,
+  ChatStatus,
   ChatStep,
   ChatSteps,
   ChatTypingIndicator,
   CopyButton,
 } from '@atom63/ui-react'
 import { Plus, Sparkles, SquarePen, ThumbsDown, ThumbsUp, X } from 'lucide-react'
-import { type ReactNode, useEffect, useRef } from 'react'
+import { type ReactNode, useEffect, useRef, useState } from 'react'
 
 export const template = {
   id: 'chat-panel',
   kind: 'block',
   title: 'Chat panel',
   description:
-    'An AI assistant beside the product: a side panel with a header, the transcript (user bubbles with their attachments, plain assistant replies with thinking and tool steps, approval requests, sources, typing dots and copy and feedback actions), a start screen with suggestion chips when the conversation is empty, and the composer with send and stop and the AI disclaimer. `ChatThread` is the same conversation without the panel, for a full page. Wire it to `@atom63/agent` or any runtime through props.',
+    'An AI assistant beside the product: a side panel with a header, the transcript (user bubbles with their attachments, plain assistant replies with thinking and tool steps, approval requests, sources, typing dots and copy and feedback actions, and a line with a way on when a reply stopped or failed), a start screen with suggestion chips when the conversation is empty, and the composer with send and stop and the AI disclaimer. `ChatThread` is the same conversation without the panel, for a full page. Wire it to `@atom63/agent` or any runtime through props.',
   category: 'ai',
   tags: [
     'chat',
@@ -88,6 +89,13 @@ export type ChatPanelPart =
 type ToolPart = Extract<ChatPanelPart, { type: 'tool' }>
 
 export interface ChatPanelMessage {
+  /**
+   * What the assistant is doing now, such as "Reading the settings page". While the reply streams
+   * it shows as a ChatStatus, in place of the typing dots.
+   */
+  activity?: string
+  /** Why the reply failed, such as `AgentMessage.error.message`. Shown under what had arrived. */
+  error?: string
   from: 'assistant' | 'user'
   id: string
   /**
@@ -96,8 +104,14 @@ export interface ChatPanelMessage {
    * `steps` do.
    */
   parts?: readonly ChatPanelPart[]
+  /** False when asking again cannot help, such as `AgentMessage.error.retryable`. Defaults to true. */
+  retryable?: boolean
+  /** When the work began, in epoch milliseconds: `activity` counts the seconds from it. */
+  startedAt?: number
   /** Tool or thinking steps shown above an assistant reply, when the message has no `parts`. */
   steps?: readonly ChatPanelStep[]
+  /** True when the person stopped the reply, such as an `AgentMessage` whose status is `stopped`. */
+  stopped?: boolean
   /** True while the reply is still arriving. */
   streaming?: boolean
   /** The message's text, when it has no `parts`; with parts, the text parts joined. */
@@ -119,14 +133,23 @@ export interface ChatThreadProps {
   layout?: 'page' | 'panel'
   messages: readonly ChatPanelMessage[]
   /**
+   * A line over the composer for what stands in the way of the next message, such as a `blocked`
+   * ChatStatus that says when the limit resets or offers to sign in.
+   */
+  notice?: ReactNode
+  /**
    * Answers a tool call that asked for approval, such as `runtime.respondToApproval({
    * approvalId, approved })`. Without it, approval requests show without their buttons.
    */
   onApproval?: (approvalId: string, approved: boolean) => void
   /** Adds thumbs up and down to finished replies. */
   onFeedback?: (messageId: string, value: 'down' | 'up') => void
+  /** Asks again for the last reply, when it failed or was stopped, such as `runtime.retry(id)`. */
+  onRetry?: (messageId: string) => void
   /** Draws a `data` part, such as a chart or a card the product owns. */
   renderData?: (part: Extract<ChatPanelPart, { type: 'data' }>) => ReactNode
+  /** What an approval request will change: the files, the recipient, the amount. */
+  toolDetail?: (part: ToolPart) => ReactNode
   /** The words for a tool call, such as "Searched October transactions"; the tool's name by default. */
   toolLabel?: (part: ToolPart) => string
   onSend: (text: string) => void
@@ -216,11 +239,13 @@ function Parts({
   message,
   onApproval,
   renderData,
+  toolDetail,
   toolLabel = part => humanize(part.toolName),
 }: {
   message: ChatPanelMessage & { parts: readonly ChatPanelPart[] }
   onApproval?: ChatThreadProps['onApproval']
   renderData?: ChatThreadProps['renderData']
+  toolDetail?: ChatThreadProps['toolDetail']
   toolLabel?: ChatThreadProps['toolLabel']
 }) {
   const groups = groupParts(message.parts)
@@ -305,7 +330,9 @@ function Parts({
                         : 'denied'
                   }
                   title={`${toolLabel(part)}?`}
-                />
+                >
+                  {toolDetail?.(part)}
+                </ChatApproval>
               )
             })}
           </div>
@@ -332,22 +359,36 @@ function Parts({
 }
 
 function Reply({
+  announceEnd,
   avatar,
   message,
   onApproval,
   onFeedback,
+  onRetry,
   renderData,
+  toolDetail,
   toolLabel,
 }: {
+  /** Whether a screen reader hears that the reply stopped or failed: only when it just did. */
+  announceEnd: boolean
   avatar: boolean
   message: ChatPanelMessage
   onApproval?: ChatThreadProps['onApproval']
   onFeedback?: ChatThreadProps['onFeedback']
+  /** Given for the last reply only: an older one cannot be asked again in its place. */
+  onRetry?: ChatThreadProps['onRetry']
   renderData?: ChatThreadProps['renderData']
+  toolDetail?: ChatThreadProps['toolDetail']
   toolLabel?: ChatThreadProps['toolLabel']
 }) {
   const running = message.steps?.some(step => step.status === 'running') ?? false
   const done = !message.streaming && message.text !== ''
+  const retry =
+    onRetry && message.retryable !== false && (message.error || message.stopped) ? (
+      <Button onClick={() => onRetry(message.id)} size="sm" variant="outline">
+        Try again
+      </Button>
+    ) : undefined
   return (
     <ChatMessage
       actions={
@@ -389,9 +430,12 @@ function Reply({
             message={{ ...message, parts: message.parts }}
             onApproval={onApproval}
             renderData={renderData}
+            toolDetail={toolDetail}
             toolLabel={toolLabel}
           />
-          {message.streaming && message.parts.length === 0 ? <ChatTypingIndicator /> : null}
+          {message.streaming && !message.activity && message.parts.length === 0 ? (
+            <ChatTypingIndicator />
+          ) : null}
         </>
       ) : null}
       {!message.parts && message.steps?.length ? (
@@ -406,11 +450,23 @@ function Reply({
           ))}
         </ChatSteps>
       ) : null}
-      {message.parts ? null : message.text === '' && message.streaming ? (
+      {message.parts ? null : message.text === '' && message.streaming && !message.activity ? (
         <ChatTypingIndicator />
-      ) : (
+      ) : message.text ? (
         <p className="whitespace-pre-wrap">{message.text}</p>
-      )}
+      ) : null}
+      {message.streaming && message.activity ? (
+        <ChatStatus startedAt={message.startedAt}>{message.activity}</ChatStatus>
+      ) : null}
+      {message.error ? (
+        <ChatStatus action={retry} announce={announceEnd} status="error">
+          {message.error}
+        </ChatStatus>
+      ) : message.stopped ? (
+        <ChatStatus action={retry} announce={announceEnd} status="stopped">
+          You stopped this reply
+        </ChatStatus>
+      ) : null}
     </ChatMessage>
   )
 }
@@ -421,8 +477,10 @@ function Reply({
  * scrolls to the newest turn as turns arrive. It holds no conversation state:
  * the host passes the messages and status and handles send and stop, from
  * `@atom63/agent` (map each AgentMessage to { id, from: role, parts, text:
- * getMessageText(message), streaming: status === 'streaming' }, and answer
- * approvals with `onApproval`) or any other runtime.
+ * getMessageText(message), streaming: status === 'streaming', stopped: status
+ * === 'stopped', error: message.error?.message, retryable:
+ * message.error?.retryable }, answer approvals with
+ * `onApproval` and ask again with `onRetry`) or any other runtime.
  */
 export function ChatThread({
   attach,
@@ -430,27 +488,35 @@ export function ChatThread({
   greeting = 'How can I help?',
   layout = 'panel',
   messages,
+  notice,
   onApproval,
   onFeedback,
+  onRetry,
   onSend,
   onStop,
   placeholder = 'Ask anything',
   renderData,
   status = 'idle',
   suggestions = [],
+  toolDetail,
   toolLabel,
 }: ChatThreadProps) {
   const scroller = useRef<HTMLDivElement>(null)
   const last = messages.at(-1)
   const lastText = last?.text.length ?? 0
+  const lastEnded = Boolean(last?.stopped || last?.error)
+  // Replies that had already ended when the conversation opened: old news, not announced.
+  const [endedBefore] = useState(
+    () => new Set(messages.filter(entry => entry.stopped || entry.error).map(entry => entry.id))
+  )
 
   useEffect(() => {
     const element = scroller.current
     if (element) element.scrollTop = element.scrollHeight
-  }, [messages.length, lastText])
+  }, [messages.length, lastEnded, lastText])
 
   const column = layout === 'page' ? 'mx-auto w-full max-w-3xl' : 'w-full'
-  const composer = (
+  const field = (
     <ChatComposer
       attach={
         attach ?? (
@@ -471,6 +537,14 @@ export function ChatThread({
       placeholder={placeholder}
       status={status}
     />
+  )
+  const composer = notice ? (
+    <div className="gap-item flex flex-col">
+      {notice}
+      {field}
+    </div>
+  ) : (
+    field
   )
 
   if (messages.length === 0) {
@@ -524,12 +598,15 @@ export function ChatThread({
               </ChatMessage>
             ) : (
               <Reply
+                announceEnd={message === last && !endedBefore.has(message.id)}
                 avatar={layout === 'panel'}
                 key={message.id}
                 message={message}
                 onApproval={onApproval}
                 onFeedback={onFeedback}
+                onRetry={message === last ? onRetry : undefined}
                 renderData={renderData}
+                toolDetail={toolDetail}
                 toolLabel={toolLabel}
               />
             )

@@ -113,6 +113,7 @@ const componentDefinitions: Record<string, ComponentDefinition> = {
   'chat-conversation': { usageExports: ['ChatConversation', 'useChatAutoScroll'] },
   'chat-message': { usageExports: ['ChatMessageList', 'ChatMessage'] },
   'chat-sources': { usageExports: ['ChatSources', 'ChatSource'] },
+  'chat-status': { usageExports: ['ChatStatus'] },
   'chat-steps': { usageExports: ['ChatSteps', 'ChatStep'] },
   'chat-suggestions': { usageExports: ['ChatSuggestions'] },
   'chat-typing-indicator': { usageExports: ['ChatTypingIndicator'] },
@@ -415,6 +416,7 @@ export const componentCatalogGroups = [
     id: 'feedback-and-utilities',
     items: components('feedback-and-utilities', [
       'animated-check',
+      'chat-status',
       'chat-typing-indicator',
       'kbd',
       'load-more-trigger',

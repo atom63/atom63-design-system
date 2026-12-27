@@ -1,0 +1,18 @@
+{
+  "$comment": "How the web renderer draws ChatStatus's recipe (packages/design/components/chat-status/recipe.json): the root class, each part's selector, the attribute of each axis and the custom-property prefix of the slots. `pnpm generate:design` reads it to write chat-status.css.",
+  "recipe": "packages/design/components/chat-status/recipe.json",
+  "native": "chat-status.native.css",
+  "output": "chat-status.css",
+  "root": ".a63-ChatStatus",
+  "slotPrefix": "--chat-status-",
+  "parts": {
+    "root": "",
+    "icon": " .a63-ChatStatus-icon",
+    "elapsed": " .a63-ChatStatus-elapsed"
+  },
+  "axes": {
+    "size": "data-size",
+    "status": "data-status"
+  },
+  "states": {}
+}

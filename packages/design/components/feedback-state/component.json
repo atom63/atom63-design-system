@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/component.schema.json",
   "component": "feedback-state",
-  "intent": "Fill a view that has nothing to show yet, or cannot show it, with what happened and what to do next: empty, loading, error, not found, no results, offline or stale.",
+  "intent": "Fill a view that has nothing to show yet, or cannot show it, with what happened and what to do next: empty, loading, error, not found, no results, offline, stale, signed out or a limit used up.",
   "usage": {
     "summary": "Feedback State packages common empty, error, and no-results messages with actions.",
     "when": "A table, a list or another data region that moves between loading, empty, error and no results.",
@@ -24,7 +24,7 @@
       }
     ],
     "guidance": [
-      "Use FeedbackState for the state of a data region (a table, a list): set state to loading, empty, error, not-found, no-results, offline or stale, and it supplies the icon and copy and announces each change (an error as an alert).",
+      "Use FeedbackState for the state of a data region (a table, a list): set state to loading, empty, error, not-found, no-results, offline, stale, signed-out or limit, and it supplies the icon and copy and announces each change (an error as an alert).",
       "Keep the root mounted while the region loads.",
       "With state error and an Error, the friendly description stays and error.message shows as a smaller detail line under it.",
       "To localize, pass labels.titles and labels.descriptions (per kind) and labels.noResults."
@@ -63,7 +63,17 @@
     }
   },
   "states": {
-    "precedence": ["error", "offline", "stale", "not-found", "no-results", "loading", "empty"],
+    "precedence": [
+      "error",
+      "offline",
+      "stale",
+      "signed-out",
+      "limit",
+      "not-found",
+      "no-results",
+      "loading",
+      "empty"
+    ],
     "values": {
       "empty": {
         "description": "Nothing here yet.",
@@ -95,13 +105,31 @@
       "stale": {
         "description": "What shows may be out of date.",
         "drawn": "structure"
+      },
+      "signed-out": {
+        "description": "The region needs an account; its action signs the person in.",
+        "drawn": "structure"
+      },
+      "limit": {
+        "description": "A limit is used up; the description says when it resets.",
+        "drawn": "structure"
       }
     }
   },
   "behavior": {
     "inform": {
       "description": "It titles and describes the state from its built-in copy (all replaceable), keeps one polite status region across states, and announces an error with a fresh alert.",
-      "states": ["empty", "loading", "error", "not-found", "no-results", "offline", "stale"],
+      "states": [
+        "empty",
+        "loading",
+        "error",
+        "not-found",
+        "no-results",
+        "offline",
+        "stale",
+        "signed-out",
+        "limit"
+      ],
       "outcomes": ["announces-each-state", "says-what-happened", "offers-a-next-step"]
     }
   },
@@ -165,6 +193,11 @@
           "renderer": "react",
           "file": "packages/ui-react/src/components/feedback-state/feedback-state.test.tsx",
           "name": "renders offline and stale repository intent"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/feedback-state/feedback-state.test.tsx",
+          "name": "says when an account or a reset stands in the way"
         }
       ]
     },
@@ -203,7 +236,17 @@
     "maturity": "stable",
     "description": "FeedbackState is a status pattern hosted by another surface. Its optional actions consume the action contract; the status media carries semantic tone.",
     "lists": {
-      "kinds": ["empty", "error", "loading", "not-found", "no-results", "offline", "stale"],
+      "kinds": [
+        "empty",
+        "error",
+        "loading",
+        "not-found",
+        "no-results",
+        "offline",
+        "stale",
+        "signed-out",
+        "limit"
+      ],
       "sizes": ["inline", "panel", "page", "widget"],
       "slots": [
         "feedback-state",
@@ -216,7 +259,17 @@
       ],
       "states": {
         "description": "The state a FeedbackState shows, set by its state prop: the same values as kinds.",
-        "values": ["empty", "error", "loading", "not-found", "no-results", "offline", "stale"]
+        "values": [
+          "empty",
+          "error",
+          "loading",
+          "not-found",
+          "no-results",
+          "offline",
+          "stale",
+          "signed-out",
+          "limit"
+        ]
       },
       "visualArchetypes": ["action"]
     },

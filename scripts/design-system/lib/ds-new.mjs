@@ -258,7 +258,6 @@ export type { ${pascal}Props } from './components/${slug}'
 
 export function componentFile({ camel, pascal, slug }) {
   return `import { type ${pascal}Size, ${camel}Contract } from '@atom63/ui-foundation'
-import { readFileSync } from 'node:fs'
 import type * as React from 'react'
 
 import { cn } from '../../lib/cn'

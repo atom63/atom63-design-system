@@ -18,6 +18,8 @@ export interface UILabels {
   copied: string
   /** CopyButton's name. */
   copy: string
+  /** The time ChatStatus counts, from whole seconds: "8s", "1m 04s". */
+  elapsed: (seconds: number) => string
   /** ChatConversation's button that scrolls back to the newest turn. */
   jumpToLatest: string
   /** Spinner's name. */
@@ -72,6 +74,10 @@ export const defaultUILabels: UILabels = {
   close: 'Close',
   copied: 'Copied to clipboard',
   copy: 'Copy',
+  elapsed: seconds =>
+    seconds < 60
+      ? `${seconds}s`
+      : `${Math.floor(seconds / 60)}m ${String(seconds % 60).padStart(2, '0')}s`,
   jumpToLatest: 'Jump to latest',
   loading: 'Loading',
   morePages: 'More pages',

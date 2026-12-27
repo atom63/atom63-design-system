@@ -40,5 +40,19 @@ export const figures: ComponentFigures = {
     stale: (
       <Recipes description="Last updated at 9:12." state="stale" title="Showing saved recipes" />
     ),
+    'signed-out': (
+      <Recipes
+        description="Sign in to see your recipes."
+        state="signed-out"
+        title="You’re signed out"
+      />
+    ),
+    limit: (
+      <Recipes
+        description="Import more after 9:00 tomorrow."
+        state="limit"
+        title="Daily imports used"
+      />
+    ),
   },
 }

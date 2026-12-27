@@ -38,6 +38,7 @@ import {
   ChatMessageList,
   ChatSource,
   ChatSources,
+  ChatStatus,
   ChatStep,
   ChatSteps,
   ChatSuggestions,
@@ -922,6 +923,17 @@ function AgentWorkSpecimen() {
       <ChatSources defaultOpen label="Used 1 source">
         <ChatSource href="https://system.atom63.io/docs/colors" title="Colors" />
       </ChatSources>
+      <ChatStatus>Checking contrast</ChatStatus>
+      <ChatStatus
+        action={
+          <Button size="sm" variant="outline">
+            Try again
+          </Button>
+        }
+        status="error"
+      >
+        The connection dropped
+      </ChatStatus>
       <ChatApproval icon={<Trash2 />} status="requested" title="Delete 3 drafts?">
         <p>This can’t be undone.</p>
       </ChatApproval>
@@ -1145,8 +1157,8 @@ const groups: readonly ThemeSpecimenGroup[] = [
         Specimen: ConversationSpecimen,
       },
       {
-        covers: ['chat-steps', 'chat-sources', 'chat-approval'],
-        label: 'Steps, sources, approval',
+        covers: ['chat-steps', 'chat-sources', 'chat-status', 'chat-approval'],
+        label: 'Steps, sources, status, approval',
         Specimen: AgentWorkSpecimen,
       },
       { covers: ['message'], label: 'Message', Specimen: MessageSpecimen },

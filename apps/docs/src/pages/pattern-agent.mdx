@@ -12,6 +12,7 @@ import {
   ChatComposer,
   ChatMessage,
   ChatMessageList,
+  ChatStatus,
   ChatTypingIndicator,
 } from '@atom63/ui-react'
 import { AgentTransportError, createAgentRuntime, getMessageText } from '@atom63/agent'
@@ -66,7 +67,8 @@ export function AgentDemo() {
           message.role === 'system' ? null : (
             <ChatMessage
               actions={
-                message.status === 'error' && message.error?.retryable ? (
+                message === state.messages.at(-1) &&
+                (message.status === 'stopped' || message.error?.retryable) ? (
                   <Button onClick={() => void runtime.retry(message.id)} size="xs" tone="muted" variant="ghost">
                     Retry
                   </Button>
@@ -77,9 +79,8 @@ export function AgentDemo() {
               key={message.id}
               streaming={message.status === 'streaming'}
             >
-              {message.status === 'error'
-                ? getMessageText(message)
-                : getMessageText(message) || <ChatTypingIndicator />}
+              {getMessageText(message) || (message.status === 'streaming' ? <ChatTypingIndicator /> : null)}
+              {message.status === 'stopped' && <ChatStatus status="stopped">You stopped this reply</ChatStatus>}
             </ChatMessage>
           )
         )}
@@ -136,7 +137,7 @@ pnpm add @atom63/agent
   </div>
 </ExampleContainer>
 
-The demo runs on a fake transport that streams a canned reply. Type a message containing "fail" to see a failed run: ChatMessage's `error` prop shows the reason under the reply, and its actions row offers the retry. The transcript and the field are the chat components from `@atom63/ui-react` (ChatMessageList, ChatMessage, ChatTypingIndicator and ChatComposer); they take plain props, so `@atom63/ui-react` does not depend on the runtime. The chat-panel block and the chat-page template (`atom63 template chat-panel`) build a whole assistant surface from them.
+The demo runs on a fake transport that streams a canned reply. Type a message containing "fail" to see a failed run: ChatMessage's `error` prop shows the reason under the reply, and its actions row offers the retry. Stop a reply and a ChatStatus line says so under what had arrived. The transcript and the field are the chat components from `@atom63/ui-react` (ChatMessageList, ChatMessage, ChatTypingIndicator, ChatStatus and ChatComposer); they take plain props, so `@atom63/ui-react` does not depend on the runtime. The chat-panel block and the chat-page template (`atom63 template chat-panel`) build a whole assistant surface from them.
 
 ## The runtime
 
@@ -182,7 +183,7 @@ The runtime has `send`, `retry`, `respondToApproval`, `stop`, `clear`, `setDraft
 
 ### Messages and parts
 
-`state.messages` is the transcript. Each `AgentMessage` has an `id`, a `role` (`user`, `assistant` or `system`), a `createdAt` ISO timestamp, a `status` (`complete`, `streaming` or `error`), an optional `error`, and `parts`, in the order they streamed. Read the answer text with `getMessageText(message)`, which joins the text parts.
+`state.messages` is the transcript. Each `AgentMessage` has an `id`, a `role` (`user`, `assistant` or `system`), a `createdAt` ISO timestamp, a `status` (`complete`, `streaming`, `stopped` or `error`), an optional `error`, and `parts`, in the order they streamed. Read the answer text with `getMessageText(message)`, which joins the text parts.
 
 | Part | Shape | Draw it with |
 |------|-------|--------------|
@@ -195,7 +196,7 @@ The runtime has `send`, `retry`, `respondToApproval`, `stop`, `clear`, `setDraft
 
 A tool call moves through `input-streaming` (its raw input in `inputText`), `input-available` (parsed `input`), then `output-available` or `output-error`. A call that needs the person's say goes to `approval-requested`, then `approval-responded` when they answer, then `output-available` if they allowed it or `output-denied` if they did not. An event that would move a call backwards, or that names a call the message does not hold, is ignored.
 
-A run appends the user message, then an empty assistant message with the `streaming` status that each event grows. On `finish` the assistant message becomes `complete` and any streaming reasoning becomes `done`. A failed run marks it `error` and attaches the error. Failed messages are never sent back to the transport as history.
+A run appends the user message, then an empty assistant message with the `streaming` status that each event grows. On `finish` the assistant message becomes `complete` and any streaming reasoning becomes `done`. A failed run marks it `error` and attaches the error. A stopped run marks it `stopped` and keeps the parts that had arrived, or none, and a tool call still on its way ends as `output-error`: show a `ChatStatus` with `status="stopped"` in it, and offer `retry`. Failed messages, and stopped ones with nothing in them, are never sent back to the transport as history.
 
 ### Approvals
 
@@ -210,7 +211,7 @@ Errors reach the host as an `AgentPublicError`: a `code`, a `message` safe to sh
 | `network` | The request never reached the model or the connection dropped. |
 | `timeout` | The model did not answer in time. |
 | `rate-limited` | Too many requests; try again shortly. |
-| `quota-exceeded` | The account or visitor is out of budget. |
+| `quota-exceeded` | The account or visitor is out of budget. Set `resetsAt` (an ISO time) when the server says when the limit resets, here and for `rate-limited`. |
 | `unauthorized` | Missing or rejected credentials. |
 | `invalid-request` | The server rejected the request as malformed. |
 | `invalid-response` | The stream ended without `finish`, or finished with nothing to show. The runtime raises this one itself. |
@@ -224,10 +225,10 @@ Errors reach the host as an `AgentPublicError`: a `code`, a `message` safe to sh
 | Outcome | When | `messageId` |
 |---------|------|-------------|
 | `completed` | The transport sent `finish` after some content: text, reasoning, a tool call or any other part. | The assistant message. |
-| `aborted` | `stop`, `clear` or `dispose` ended the run. | The assistant message if it had content, which is kept as `complete`; otherwise it is removed and there is none. |
+| `aborted` | `stop`, `clear` or `dispose` ended the run. | The assistant message, kept as `stopped` with what had arrived. After `clear` there is no message left. |
 | `failed` | The transport threw or the stream was invalid. `error` holds the public error. | The failed assistant message. |
 
-`retry(messageId)` re-runs the newest message when it is a failed assistant answer: it removes that message and runs the user message before it again. Retrying an older failure throws `invalid-state`.
+`retry(messageId)` re-runs the newest message when it is an assistant answer that failed or was stopped: it removes that message and runs the user message before it again. Retrying an older one throws `invalid-state`.
 
 ## The transport contract
 

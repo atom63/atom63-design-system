@@ -1,7 +1,9 @@
 import { AgentTransportError, createAgentRuntime, getMessageText } from '@atom63/agent'
 import type { AgentTransport } from '@atom63/agent'
 import { useOwnedAgentRuntime } from '@atom63/agent/react'
+import { Button, ChatStatus } from '@atom63/ui-react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { Gauge } from 'lucide-react'
 import { useSyncExternalStore } from 'react'
 
 import {
@@ -108,6 +110,26 @@ export const Streaming: Story = {
   render: props => beside(<ChatPanel {...props} />),
 }
 
+/* The same moment for a host that knows what the assistant is doing: the line says it, in place
+   of the dots. No start time here, so the baseline holds still. */
+export const Activity: Story = {
+  args: {
+    ...args,
+    messages: [
+      ...messages,
+      {
+        activity: 'Checking the November budget',
+        from: 'assistant',
+        id: 'm4',
+        streaming: true,
+        text: '',
+      },
+    ],
+    status: 'streaming',
+  },
+  render: props => beside(<ChatPanel {...props} />),
+}
+
 /* A small gradient picture as a data URL, so the stories need no network. */
 const chart =
   'data:image/svg+xml,' +
@@ -201,6 +223,8 @@ const agentArgs = {
   ...args,
   messages: agentMessages,
   onApproval: noop,
+  toolDetail: (part: { toolName: string }) =>
+    part.toolName === 'createBudget' ? 'You get a warning at 240 and at 300.' : undefined,
   toolLabel: (part: { toolName: string }) => toolLabels[part.toolName] ?? part.toolName,
 }
 
@@ -243,6 +267,40 @@ export const Themes: Story = {
       </div>
     </ThemeMatrix>
   ),
+}
+
+/* Two replies that ended early: one the person stopped, and the last one, which failed and can be
+   asked again; over the composer, the limit that stands in the way of the next message. */
+export const EndedEarly: Story = {
+  args: {
+    ...args,
+    messages: [
+      { from: 'user', id: 'e1', text: 'Plan a budget for the rest of the year.' },
+      {
+        from: 'assistant',
+        id: 'e2',
+        stopped: true,
+        text: 'Start with the fixed costs: rent, insurance and',
+      },
+      { from: 'user', id: 'e3', text: 'Only for November.' },
+      { error: 'The connection dropped', from: 'assistant', id: 'e4', text: '' },
+    ],
+    notice: (
+      <ChatStatus
+        action={
+          <Button size="sm" variant="outline">
+            Upgrade
+          </Button>
+        }
+        icon={<Gauge />}
+        status="blocked"
+      >
+        Daily limit used, resets at 9:00
+      </ChatStatus>
+    ),
+    onRetry: noop,
+  },
+  render: props => beside(<ChatPanel {...props} />),
 }
 
 const pause = () => new Promise(resolve => setTimeout(resolve, 60))
@@ -322,7 +380,7 @@ const cannedTransport: AgentTransport = {
 /*
  * The panel driven by @atom63/agent. The block does not import the runtime;
  * this host maps the runtime's state onto the panel's props: each message to
- * { id, from, text, streaming }, and the runtime status to the composer's.
+ * { id, from, parts, text, streaming, stopped, error }, and the runtime status to the composer's.
  */
 function AgentChatPanel() {
   const runtime = useOwnedAgentRuntime(() =>
@@ -336,12 +394,12 @@ function AgentChatPanel() {
           {
             from: message.role,
             id: message.id,
-            parts: message.status === 'error' ? undefined : message.parts,
+            error: message.error?.message,
+            parts: message.parts,
+            retryable: message.error?.retryable,
+            stopped: message.status === 'stopped',
             streaming: message.status === 'streaming',
-            text:
-              message.status === 'error'
-                ? (message.error?.message ?? 'Something went wrong.')
-                : getMessageText(message),
+            text: getMessageText(message),
           },
         ]
   )
@@ -354,6 +412,7 @@ function AgentChatPanel() {
         void runtime.respondToApproval({ approvalId, approved })
       }
       onNewChat={() => runtime.clear()}
+      onRetry={id => void runtime.retry(id)}
       onSend={text => void runtime.send({ text })}
       onStop={() => runtime.stop()}
       status={status}

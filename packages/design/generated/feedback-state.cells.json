@@ -92,6 +92,8 @@
     },
     "inline/no-results": {},
     "inline/not-found": {},
+    "inline/limit": {},
+    "inline/signed-out": {},
     "inline/stale": {},
     "inline/offline": {},
     "inline/error": {
@@ -117,6 +119,8 @@
     },
     "panel/no-results": {},
     "panel/not-found": {},
+    "panel/limit": {},
+    "panel/signed-out": {},
     "panel/stale": {},
     "panel/offline": {},
     "panel/error": {
@@ -148,6 +152,8 @@
     },
     "page/no-results": {},
     "page/not-found": {},
+    "page/limit": {},
+    "page/signed-out": {},
     "page/stale": {},
     "page/offline": {},
     "page/error": {
@@ -179,6 +185,8 @@
     },
     "widget/no-results": {},
     "widget/not-found": {},
+    "widget/limit": {},
+    "widget/signed-out": {},
     "widget/stale": {},
     "widget/offline": {},
     "widget/error": {

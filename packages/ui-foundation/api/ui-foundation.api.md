@@ -678,6 +678,27 @@ export const chatSourcesContract: {
 };
 
 // @public (undocumented)
+export const chatStatusContract: {
+    defaultSize: "md";
+    defaultStatus: "working";
+    sizes: readonly ["sm", "md"];
+    statuses: readonly ["working", "waiting", "stopped", "error", "blocked"];
+    slots: readonly ["chat-status", "chat-status-icon", "chat-status-label", "chat-status-elapsed", "chat-status-action"];
+    states: readonly ["rest", "reduced-motion"];
+    visualArchetypes: readonly ["marker"];
+};
+
+// Warning: (ae-forgotten-export) The symbol "chatStatusSizes" needs to be exported by the entry point index.d.ts
+//
+// @public (undocumented)
+export type ChatStatusSize = (typeof chatStatusSizes)[number];
+
+// Warning: (ae-forgotten-export) The symbol "chatStatusStatuses" needs to be exported by the entry point index.d.ts
+//
+// @public (undocumented)
+export type ChatStatusStatus = (typeof chatStatusStatuses)[number];
+
+// @public (undocumented)
 export const chatStepsContract: {
     statuses: readonly ["pending", "running", "complete", "error"];
     slots: readonly ["chat-steps", "chat-steps-trigger", "chat-steps-content", "chat-step", "chat-step-icon", "chat-step-description"];
@@ -1655,10 +1676,10 @@ export type EmptyMediaVariant = (typeof emptyMediaVariants)[number];
 export const feedbackStateContract: {
     defaultKind: "empty";
     defaultSize: "panel";
-    kinds: readonly ["empty", "error", "loading", "not-found", "no-results", "offline", "stale"];
+    kinds: readonly ["empty", "error", "loading", "not-found", "no-results", "offline", "stale", "signed-out", "limit"];
     sizes: readonly ["inline", "panel", "page", "widget"];
     slots: readonly ["feedback-state", "feedback-state-header", "feedback-state-media", "feedback-state-title", "feedback-state-description", "feedback-state-detail", "feedback-state-content"];
-    states: readonly ["empty", "error", "loading", "not-found", "no-results", "offline", "stale"];
+    states: readonly ["empty", "error", "loading", "not-found", "no-results", "offline", "stale", "signed-out", "limit"];
     visualArchetypes: readonly ["action"];
 };
 
@@ -3964,7 +3985,7 @@ export const visualArchetypes: {
         readonly id: "marker";
         readonly label: "Markers and keycaps";
         readonly description: "Compact presentational labels, statuses, and keyboard hints.";
-        readonly components: readonly ["Avatar", "Badge", "Kbd", "ChatTypingIndicator", "Steps"];
+        readonly components: readonly ["Avatar", "Badge", "Kbd", "ChatTypingIndicator", "Steps", "ChatStatus"];
         readonly contracts: readonly ["marker"];
     };
     readonly trigger: {

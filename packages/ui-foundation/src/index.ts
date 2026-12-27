@@ -120,6 +120,11 @@ export type {
   ChatMessageRole,
 } from './components/chat-message/chat-message-contract'
 export { chatSourcesContract } from './components/chat-sources/chat-sources-contract'
+export { chatStatusContract } from './components/chat-status/chat-status-contract'
+export type {
+  ChatStatusSize,
+  ChatStatusStatus,
+} from './components/chat-status/chat-status-contract'
 export { chatStepsContract } from './components/chat-steps/chat-steps-contract'
 export type { ChatStepStatus } from './components/chat-steps/chat-steps-contract'
 export { chatSuggestionsContract } from './components/chat-suggestions/chat-suggestions-contract'

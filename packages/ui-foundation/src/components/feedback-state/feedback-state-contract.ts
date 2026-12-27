@@ -15,6 +15,8 @@ export const feedbackStateKinds = [
   'no-results',
   'offline',
   'stale',
+  'signed-out',
+  'limit',
 ] as const
 export const feedbackStateSizes = ['inline', 'panel', 'page', 'widget'] as const
 export const feedbackStateSlots = [
@@ -35,6 +37,8 @@ export const feedbackStateStates = [
   'no-results',
   'offline',
   'stale',
+  'signed-out',
+  'limit',
 ] as const
 export const feedbackStateVisualArchetypes = [
   'action',

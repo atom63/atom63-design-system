@@ -16,6 +16,8 @@
       }
     ],
     "guidance": [
+      "Ask only before what cannot be taken back: exporting, publishing, sending, paying, deleting for good. A change the person can undo needs no question: make it, and let them undo it.",
+      "One answer covers one action. Ask again for the next one, even when it looks the same.",
       "Render one inside the assistant reply for each tool call in `approval-requested` (@atom63/agent).",
       "Allow and Deny only call `onAllow` and `onDeny`: record the answer with `runtime.respondToApproval` and pass the new `status` back, and the result takes the buttons' place.",
       "Say what will change in the children: the files, the recipient, the amount."

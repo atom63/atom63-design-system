@@ -1,0 +1,118 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "chat-status",
+  "description": "How ChatStatus looks at each size and status: the marker archetype, a bare line in the secondary text. The words sit an item step from the icon, the time and the action, in the small type step (extra-small at sm); the time reads one step down. While working, the words carry a sheen that runs from the secondary to the primary text. A line that waits for the person reads in the primary text; a failure in the danger text, its icon in the danger status. The web renderer prints it as the rules of chat-status.css; chat-status.native.css holds the layout, the words' swap and the sheen's movement.",
+  "axes": ["size", "status"],
+  "axisLists": {
+    "status": "statuses"
+  },
+  "rules": [
+    {
+      "description": "The line: the control's height, an item step between its parts, the small type step in secondary text.",
+      "part": "root",
+      "when": {},
+      "slots": {
+        "icon-size": {
+          "var": "--a63-control-icon-size-sm"
+        },
+        "sheen": {
+          "var": "--a63-text-primary"
+        }
+      },
+      "properties": {
+        "gap": {
+          "var": "--a63-space-2"
+        },
+        "min-block-size": {
+          "var": "--a63-control-min-size"
+        },
+        "color": {
+          "var": "--a63-text-secondary"
+        },
+        "font-size": {
+          "var": "--typography-sm-font-size"
+        },
+        "line-height": {
+          "var": "--typography-sm-line-height"
+        }
+      }
+    },
+    {
+      "description": "size=\"sm\": the extra-small type step, a small step between the parts.",
+      "part": "root",
+      "when": {
+        "size": "sm"
+      },
+      "properties": {
+        "gap": {
+          "var": "--a63-space-1_5"
+        },
+        "font-size": {
+          "var": "--typography-xs-font-size"
+        },
+        "line-height": {
+          "var": "--typography-xs-line-height"
+        }
+      }
+    },
+    {
+      "description": "Waiting for the person: the primary text, so it stands out from the lines that need nothing.",
+      "part": "root",
+      "when": {
+        "status": "waiting"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "A failure: the danger text.",
+      "part": "root",
+      "when": {
+        "status": "error"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-text-danger"
+        }
+      }
+    },
+    {
+      "description": "The icon: the small control icon size.",
+      "part": "icon",
+      "when": {},
+      "properties": {
+        "inline-size": {
+          "ref": "chat-status.icon-size"
+        },
+        "block-size": {
+          "ref": "chat-status.icon-size"
+        }
+      }
+    },
+    {
+      "description": "A failure's icon takes the danger status.",
+      "part": "icon",
+      "when": {
+        "status": "error"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-status-danger"
+        }
+      }
+    },
+    {
+      "description": "The time: the extra-small type step.",
+      "part": "elapsed",
+      "when": {},
+      "properties": {
+        "font-size": {
+          "var": "--typography-xs-font-size"
+        }
+      }
+    }
+  ]
+}

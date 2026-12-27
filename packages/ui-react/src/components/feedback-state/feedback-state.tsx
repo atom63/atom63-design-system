@@ -3,7 +3,17 @@ import {
   type FeedbackStateSize,
   feedbackStateContract,
 } from '@atom63/ui-foundation'
-import { AlertTriangle, Clock, FileSearch, Inbox, RefreshCw, SearchX, WifiOff } from 'lucide-react'
+import {
+  AlertTriangle,
+  Clock,
+  FileSearch,
+  Gauge,
+  Inbox,
+  LogIn,
+  RefreshCw,
+  SearchX,
+  WifiOff,
+} from 'lucide-react'
 import type * as React from 'react'
 
 import { cn } from '../../lib/cn'
@@ -17,7 +27,9 @@ const feedbackIcons = {
   alertTriangle: AlertTriangle,
   clock: Clock,
   fileSearch: FileSearch,
+  gauge: Gauge,
   inbox: Inbox,
+  logIn: LogIn,
   refreshCw: RefreshCw,
   searchX: SearchX,
   spinner: Spinner,
@@ -111,6 +123,16 @@ const stateConfig = {
     icon: 'clock',
     defaultTitle: 'Showing saved content',
     defaultDescription: 'This content may be out of date',
+  },
+  'signed-out': {
+    icon: 'logIn',
+    defaultTitle: 'You are signed out',
+    defaultDescription: 'Sign in to continue',
+  },
+  limit: {
+    icon: 'gauge',
+    defaultTitle: 'Limit reached',
+    defaultDescription: 'You can continue when your limit resets',
   },
 } as const satisfies Record<
   FeedbackStateKind,
