@@ -12,6 +12,7 @@ import { useRender } from '@base-ui/react/use-render'
 import { X } from 'lucide-react'
 import * as React from 'react'
 
+import { useActionOrder } from '../../lib/action-order'
 import { cn } from '../../lib/cn'
 import { useUILabels } from '../../labels'
 import { Button } from '../button'
@@ -225,23 +226,31 @@ export type SheetFooterProps = useRender.ComponentProps<'div'> & {
   variant?: FoundationSheetFooterVariant
 }
 
+/**
+ * The actions, written with Cancel first and the main action last. With `os="windows"` on
+ * `UIProvider` the main action leads and Cancel closes the row; text and layout elements keep their
+ * place.
+ */
 export function SheetFooter({
+  children,
   className,
   variant = sheetContract.defaultFooterVariant,
   render,
   ...props
 }: SheetFooterProps): React.ReactElement {
+  const actions = useActionOrder(children)
   const defaultProps = {
     className: cn('a63-Sheet-footer', className),
     'data-slot': 'sheet-footer',
     // The footer's own fill is a muted wash; `bare` has none.
     'data-a63-ground': variant === 'bare' ? undefined : 'muted',
+    'data-action-order': actions.order,
     'data-variant': variant,
   }
 
   return useRender({
     defaultTagName: 'div',
-    props: mergeProps<'div'>(defaultProps, props),
+    props: mergeProps<'div'>(defaultProps, props, { children: actions.children }),
     render,
   })
 }

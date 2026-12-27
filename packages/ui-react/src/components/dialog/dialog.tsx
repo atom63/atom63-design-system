@@ -6,6 +6,7 @@ import { useRender } from '@base-ui/react/use-render'
 import type { DialogFooterVariant, DialogMobilePlacement, DialogSize } from '@atom63/ui-foundation'
 import * as React from 'react'
 
+import { useActionOrder } from '../../lib/action-order'
 import { cn } from '../../lib/cn'
 import { useUILabels } from '../../labels'
 import { usePortalContainer } from '../portal-container'
@@ -180,7 +181,13 @@ export function DialogHeader({
   })
 }
 
+/**
+ * The actions, written with Cancel first and the main action last. With `os="windows"` on
+ * `UIProvider` the main action leads and Cancel closes the row; text and layout elements keep their
+ * place.
+ */
 export function DialogFooter({
+  children,
   className,
   variant = 'default',
   render,
@@ -188,16 +195,18 @@ export function DialogFooter({
 }: useRender.ComponentProps<'div'> & {
   variant?: DialogFooterVariant
 }): React.ReactElement {
+  const actions = useActionOrder(children)
   const defaultProps = {
     className: cn('a63-Dialog-footer', className),
     'data-slot': 'dialog-footer',
     // The footer's own fill is a muted wash; `bare` has none.
     'data-a63-ground': variant === 'bare' ? undefined : 'muted',
+    'data-action-order': actions.order,
     'data-variant': variant,
   }
   return useRender({
     defaultTagName: 'div',
-    props: mergeProps<'div'>(defaultProps, props),
+    props: mergeProps<'div'>(defaultProps, props, { children: actions.children }),
     render,
   })
 }

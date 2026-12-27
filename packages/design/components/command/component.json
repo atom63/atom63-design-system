@@ -20,7 +20,8 @@
       }
     ],
     "guidance": [
-      "Group actions by intent, expose empty results, and keep shortcuts supplementary to labels."
+      "Group actions by intent, expose empty results, and keep shortcuts supplementary to labels.",
+      "Give the shortcut as `keys` (`Mod+C`, or `platformCommands.rename`), and it is written for the chosen system and the person's keyboard. Answer the same `keys` with `useShortcut`."
     ],
     "related": ["autocomplete", "dialog", "kbd"]
   },

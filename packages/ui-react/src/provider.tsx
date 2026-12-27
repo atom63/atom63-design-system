@@ -1,11 +1,11 @@
 'use client'
 
 import {
-  defaultUIEnvironment,
   type Brand,
   type Density,
   type DesignLanguage,
   type Mode,
+  type OsSystem,
   type PointerInput,
   type Surface,
   type Theme,
@@ -17,10 +17,9 @@ import { useRender } from '@base-ui/react/use-render'
 import * as React from 'react'
 
 import type { FormFactor } from './atom63-theme'
+import { UIEnvironmentContext } from './environment-context'
 import { type UILabels, UILabelsContext } from './labels'
 import { cn } from './lib/cn'
-
-const UIEnvironmentContext = React.createContext<UIEnvironment>(defaultUIEnvironment)
 
 const DARK_QUERY = '(prefers-color-scheme: dark)'
 
@@ -80,6 +79,7 @@ export function UIProvider({
   input,
   labels,
   mode,
+  os,
   render,
   surface,
   theme,
@@ -99,10 +99,11 @@ export function UIProvider({
         designLanguage: designLanguage ?? parent.designLanguage,
         input: input ?? parent.input,
         mode: mode ?? parent.mode,
+        os: os ?? parent.os,
         surface: surface ?? parent.surface,
         theme: theme ?? parent.theme,
       }) satisfies UIEnvironment,
-    [brand, density, designLanguage, input, mode, parent, surface, theme]
+    [brand, density, designLanguage, input, mode, os, parent, surface, theme]
   )
   const parentLabels = React.useContext(UILabelsContext)
   const mergedLabels = React.useMemo(
@@ -119,6 +120,7 @@ export function UIProvider({
     ...(designLanguage !== undefined && { 'data-a63-design-language': designLanguage }),
     ...(input !== undefined && { 'data-a63-input': input }),
     ...(mode !== undefined && { 'data-a63-mode': resolvedMode }),
+    ...(os !== undefined && { 'data-a63-os': os }),
     ...(surface !== undefined && { 'data-a63-surface': surface }),
     ...(theme !== undefined && { 'data-a63-theme': theme }),
     ...(dir !== undefined && { dir }),
@@ -148,4 +150,14 @@ export function useUIEnvironment() {
   return React.useContext(UIEnvironmentContext)
 }
 
-export type { Brand, Density, DesignLanguage, Mode, PointerInput, Surface, Theme, UIEnvironment }
+export type {
+  Brand,
+  Density,
+  DesignLanguage,
+  Mode,
+  OsSystem,
+  PointerInput,
+  Surface,
+  Theme,
+  UIEnvironment,
+}

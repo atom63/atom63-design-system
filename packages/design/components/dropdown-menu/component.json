@@ -20,7 +20,8 @@
       }
     ],
     "guidance": [
-      "Write action labels as commands and use checkbox or radio items only for persistent choices."
+      "Write action labels as commands and use checkbox or radio items only for persistent choices.",
+      "Give the shortcut as `keys` (`Mod+C`, or `platformCommands.rename`), and it is written for the chosen system and the person's keyboard. Answer the same `keys` with `useShortcut`."
     ],
     "related": ["context-menu", "menubar", "button"]
   },

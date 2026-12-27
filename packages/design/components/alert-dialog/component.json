@@ -17,7 +17,8 @@
     ],
     "guidance": [
       "Name the action on its button (Delete project), not OK or Yes.",
-      "Give focus first to the choice that does no harm."
+      "Give focus first to the choice that does no harm.",
+      "Write the footer with Cancel first and the main action last. With a system chosen (`UIProvider os`), the actions take that system's order."
     ],
     "related": ["dialog", "sheet", "drawer"]
   },
@@ -120,7 +121,8 @@
         "consequential-action-requires-explicit-confirmation",
         "exposes-alert-dialog-title",
         "exposes-consequence-description",
-        "identifies-cancel-and-confirm-actions"
+        "identifies-cancel-and-confirm-actions",
+        "orders-actions-by-system"
       ],
       "transitions": [
         {
@@ -247,6 +249,17 @@
           "renderer": "react",
           "file": "packages/ui-react/src/conformance/renderer-conformance.test.tsx",
           "name": "verifies alert dialog cancel and confirm outcomes are explicit and singular"
+        }
+      ]
+    },
+    "orders-actions-by-system": {
+      "kind": "shared",
+      "description": "The footer's actions follow the chosen system, on screen and in the document: main action last on macOS, first on Windows.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/lib/action-order.test.tsx",
+          "name": "follows the system chosen in the personalization settings"
         }
       ]
     }
