@@ -1,7 +1,7 @@
 import { createAgentRuntime, getMessageText } from '@atom63/agent'
 import type { AgentTransport } from '@atom63/agent'
-import { createAgentControls, isAgentEvent } from '@atom63/agent/controls'
-import type { AgentControls, AgentControlStep } from '@atom63/agent/controls'
+import { createAgentControls, isAgentEvent } from '@atom63/agent/page-controls'
+import type { AgentControls, AgentControlStep } from '@atom63/agent/page-controls'
 import { useOwnedAgentRuntime } from '@atom63/agent/react'
 import {
   Button,
@@ -21,8 +21,8 @@ import { SettingsRow, SettingsSection } from './blocks/settings-section/settings
 import { ChatPanel } from './blocks/chat-panel/chat-panel'
 
 /*
- * A spike: an assistant that operates the settings form beside it through
- * `@atom63/agent/controls`. No model runs. The replies and the choice of steps
+ * An assistant that operates the settings form beside it through
+ * `@atom63/agent/page-controls`. No model runs. The replies and the choice of steps
  * are scripted below; every step is a real call that reads or changes the
  * form's own controls, and saving waits for the person.
  */
@@ -312,7 +312,7 @@ const meta = {
   title: 'Templates/Blocks/Chat panel/Agent controls',
   component: AgentControlsDemo,
   parameters: pageParameters,
-  // A spike holds no visual baseline.
+  // The chat panel's own stories hold its look; these check what the assistant does.
   tags: ['no-visual'],
 } satisfies Meta<typeof AgentControlsDemo>
 

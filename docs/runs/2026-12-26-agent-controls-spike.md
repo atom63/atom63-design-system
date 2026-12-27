@@ -1,12 +1,12 @@
-# Thread 2026-12-26: an agent that operates the page's controls (spike)
+# Thread 2026-12-26: an agent that operates the page's controls
 
 A project thread. YZ shared a post launching Tahoe UI ("研究下这个"), a React design system built on Vercel's UI SDK,
 whose agent sets the values of the controls on the page. The thread proposed a spike on our own controls and YZ
-approved it ("可以做"). It is a draft pull request: YZ decides after trying the demo whether it goes into the system.
+approved it ("可以做"). After a trial with real models YZ chose to merge it as beta ("合并，标成 beta"), #1046.
 
 ## Outcome
 
-- `@atom63/agent/controls`: `createAgentControls(getRoot)` gives a host `read()` and `act(step)` for Input, Select,
+- `@atom63/agent/page-controls`: `createAgentControls(getRoot)` gives a host `read()` and `act(step)` for Input, Select,
   Switch and Button in one region. It finds a control by its accessible name and acts through DOM events, so the
   app's own handlers run and no component changed.
 - `data-agent-confirm` on a control makes `act` ask first. The approval holds for one run of that step, and only while
@@ -14,6 +14,8 @@ approved it ("可以做"). It is a draft pull request: YZ decides after trying t
   control or its value from the agent.
 - The story "Templates / Blocks / Chat panel / Agent controls": a settings form beside `ChatPanel`. The conversation is
   scripted; the control calls are real.
+- The entry point was `./controls` while it was a spike. It became `./page-controls` before the merge, so nobody takes it
+  for UI components.
 
 ## With a real model
 
@@ -39,7 +41,7 @@ ran once per model, and the model was a subagent calling the two tools through a
 
 ## Open
 
-- YZ's decision: into the system, or closed.
+- No app uses it yet; the entry point stays beta until one does.
 - No Firefox or WebKit run.
 - `ChatPanel` has no place for a failed reply's message, and draws a corrected guess as an error.
 - A Select with several values is not supported, and one with a `name` whose list was opened and closed cannot list

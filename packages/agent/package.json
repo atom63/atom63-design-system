@@ -34,10 +34,10 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
-    "./controls": {
-      "@atom63/source": "./src/controls/index.ts",
-      "types": "./dist/controls/index.d.ts",
-      "import": "./dist/controls/index.js"
+    "./page-controls": {
+      "@atom63/source": "./src/page-controls/index.ts",
+      "types": "./dist/page-controls/index.d.ts",
+      "import": "./dist/page-controls/index.js"
     },
     "./react": {
       "@atom63/source": "./src/react/index.ts",

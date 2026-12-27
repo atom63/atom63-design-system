@@ -127,7 +127,7 @@ pnpm add @atom63/agent
 | Entry point | Contents |
 |-------------|----------|
 | `@atom63/agent` | `createAgentRuntime`, `createAgentStore`, `getMessageText`, `AgentTransportError`, and the message, transport and state types. No React. |
-| `@atom63/agent/controls` | `createAgentControls` and `isAgentEvent`: read and operate the controls on the page. See [Operating the page](#operating-the-page). No React. |
+| `@atom63/agent/page-controls` | `createAgentControls` and `isAgentEvent`: read and operate the controls on the page. See [Operating the page](#operating-the-page). No React. |
 | `@atom63/agent/react` | `useOwnedAgentRuntime`, `useAgentChromeController` and `DEFAULT_AGENT_CHROME_LABELS`. React is an optional peer, needed only here. |
 
 <ExampleContainer align="left">
@@ -290,7 +290,7 @@ A real transport reads a server-sent event stream from your model proxy the same
 `createAgentControls(getRoot)` lets an agent read and change the Input, Select, Switch and Button controls inside one region of the page. It finds a control by its accessible name and acts through the same events a person causes, so the app's own `onValueChange`, `onCheckedChange` and `onClick` run.
 
 ```ts
-import { createAgentControls } from '@atom63/agent/controls'
+import { createAgentControls } from '@atom63/agent/page-controls'
 
 const controls = createAgentControls(() => document.querySelector('#settings'))
 

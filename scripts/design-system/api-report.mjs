@@ -66,7 +66,7 @@ const packages = {
   },
   'packages/agent': {
     agent: 'dist/index.d.ts',
-    'agent.controls': 'dist/controls/index.d.ts',
+    'agent.page-controls': 'dist/page-controls/index.d.ts',
     'agent.react': 'dist/react/index.d.ts',
   },
   'packages/widgets': {

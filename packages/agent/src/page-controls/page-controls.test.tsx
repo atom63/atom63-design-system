@@ -14,7 +14,7 @@ import { cleanup, render, screen } from '@testing-library/react'
 import { useState } from 'react'
 import { afterEach, expect, it, vi } from 'vitest'
 
-import { createAgentControls, isAgentEvent } from './controls'
+import { createAgentControls, isAgentEvent } from './page-controls'
 
 afterEach(cleanup)
 

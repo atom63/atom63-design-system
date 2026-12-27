@@ -799,10 +799,10 @@
           "types": "./dist/index.d.ts",
           "import": "./dist/index.js"
         },
-        "./controls": {
-          "@atom63/source": "./src/controls/index.ts",
-          "types": "./dist/controls/index.d.ts",
-          "import": "./dist/controls/index.js"
+        "./page-controls": {
+          "@atom63/source": "./src/page-controls/index.ts",
+          "types": "./dist/page-controls/index.d.ts",
+          "import": "./dist/page-controls/index.js"
         },
         "./react": {
           "@atom63/source": "./src/react/index.ts",
@@ -811,7 +811,7 @@
         },
         "./package.json": "./package.json"
       },
-      "exportKeys": [".", "./controls", "./package.json", "./react"],
+      "exportKeys": [".", "./package.json", "./page-controls", "./react"],
       "files": ["dist"],
       "sideEffects": false,
       "peerDependencies": {
@@ -830,7 +830,7 @@
       "publishAccess": "public",
       "exportTiers": {
         ".": "beta",
-        "./controls": "beta",
+        "./page-controls": "beta",
         "./react": "beta",
         "./package.json": "stable"
       }

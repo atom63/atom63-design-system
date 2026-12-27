@@ -1,8 +1,8 @@
-export { createAgentControls, isAgentEvent } from './controls'
+export { createAgentControls, isAgentEvent } from './page-controls'
 export type {
   AgentControl,
   AgentControlKind,
   AgentControlResult,
   AgentControls,
   AgentControlStep,
-} from './controls'
+} from './page-controls'
