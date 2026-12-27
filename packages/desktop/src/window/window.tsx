@@ -1,6 +1,6 @@
 'use client'
 
-import type { WindowAction, WindowConvention } from '@atom63/ui-foundation'
+import type { PlatformConvention, WindowAction, WindowConvention } from '@atom63/ui-foundation'
 import { platformConventions } from '@atom63/ui-foundation'
 import {
   ContextMenu,
@@ -12,6 +12,7 @@ import {
 } from '@atom63/ui-react'
 import * as React from 'react'
 
+import { AppMenubar, type AppMenubarProps } from '../commands/app-menubar'
 import { cn } from '../lib/cn'
 
 type WindowIconName = WindowAction | 'restore'
@@ -19,6 +20,7 @@ type WindowIconName = WindowAction | 'restore'
 interface WindowContextValue {
   readonly convention: WindowConvention
   readonly maximized: boolean
+  readonly menuBar: PlatformConvention['menuBar']
   readonly titleId: string
 }
 
@@ -48,11 +50,11 @@ export function Window({
   ...props
 }: WindowProps): React.ReactElement {
   const { os } = useUIEnvironment()
-  const convention = platformConventions[os ?? 'macos'].window
+  const { menuBar, window: convention } = platformConventions[os ?? 'macos']
   const titleId = React.useId()
   const context = React.useMemo(
-    () => ({ convention, maximized, titleId }),
-    [convention, maximized, titleId]
+    () => ({ convention, maximized, menuBar, titleId }),
+    [convention, maximized, menuBar, titleId]
   )
   return (
     <WindowContext.Provider value={context}>
@@ -236,6 +238,28 @@ export function WindowTitleBar({
         )}
       </ContextMenuContent>
     </ContextMenu>
+  )
+}
+
+export interface WindowMenubarProps extends AppMenubarProps {
+  /** A class for the strip the menus sit in. */
+  className?: string
+}
+
+/**
+ * The app's menus, in the window under its title bar on a system that keeps them there. Where the
+ * system keeps them at the top of the screen it draws nothing, and the desktop draws an `AppMenubar`.
+ */
+export function WindowMenubar({
+  className,
+  ...props
+}: WindowMenubarProps): React.ReactElement | null {
+  const { menuBar } = useWindowContext('WindowMenubar')
+  if (menuBar.place !== 'window' || props.menus.length === 0) return null
+  return (
+    <div className={cn('a63-Window-menu-bar', className)} data-slot="window-menu-bar">
+      <AppMenubar {...props} />
+    </div>
   )
 }
 

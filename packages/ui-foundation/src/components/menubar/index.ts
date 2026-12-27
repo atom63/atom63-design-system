@@ -3,11 +3,13 @@ export {
   menubarContract,
   menubarSlots,
   menubarStates,
+  menubarVariants,
   menubarVisualArchetypes,
 } from './menubar-contract'
 export type {
   MenubarContract,
   MenubarSlot,
   MenubarState,
+  MenubarVariant,
   MenubarVisualArchetype,
 } from './menubar-contract'

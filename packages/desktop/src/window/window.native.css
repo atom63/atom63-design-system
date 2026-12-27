@@ -88,6 +88,11 @@
   transition: opacity var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
 }
 
+.a63-Window-menu-bar {
+  flex: none;
+  min-width: 0;
+}
+
 .a63-Window-body {
   flex: 1;
   min-height: 0;

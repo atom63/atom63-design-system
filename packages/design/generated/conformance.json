@@ -5250,7 +5250,10 @@
           "maximize-becomes-restore": "tested",
           "double-click-maximizes": "tested",
           "title-bar-menu-follows-the-system": "tested",
-          "named-by-its-title": "tested"
+          "named-by-its-title": "tested",
+          "menus-follow-the-system": "tested",
+          "a-shown-shortcut-is-answered": "tested",
+          "keys-stay-with-the-focus": "tested"
         }
       },
       "rune": {
@@ -5265,7 +5268,10 @@
           "maximize-becomes-restore": "untested",
           "double-click-maximizes": "untested",
           "title-bar-menu-follows-the-system": "untested",
-          "named-by-its-title": "untested"
+          "named-by-its-title": "untested",
+          "menus-follow-the-system": "untested",
+          "a-shown-shortcut-is-answered": "untested",
+          "keys-stay-with-the-focus": "untested"
         }
       }
     }

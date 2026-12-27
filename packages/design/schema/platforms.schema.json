@@ -90,7 +90,7 @@
     "platform": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["dialog", "window", "shortcut", "sources"],
+      "required": ["dialog", "window", "menuBar", "shortcut", "sources"],
       "properties": {
         "dialog": {
           "type": "object",
@@ -164,6 +164,17 @@
                   "minLength": 1
                 }
               }
+            }
+          }
+        },
+        "menuBar": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["place"],
+          "properties": {
+            "place": {
+              "description": "Where an app's menus sit. screen: one bar at the top of the screen, for the app in front. window: a bar in each window, under its title bar.",
+              "enum": ["screen", "window"]
             }
           }
         },

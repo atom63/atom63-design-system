@@ -1,4 +1,4 @@
-# macOS and Windows habits, steps 1 and 2 (2026-12-27)
+# macOS and Windows habits, steps 1 to 3 (2026-12-27)
 
 YZ, 2026-12-26: 「另外我们的ds是冲着能做到OS scale的产品去的OS63就是最直接的试点，包括mac和win两套系统的喜欢逻辑，但是感觉这块的cover还很弱」, and on the plan: 「现在就做mac和win的作为第一阶梯」.
 
@@ -19,6 +19,10 @@ YZ, 2026-12-26: 「另外我们的ds是冲着能做到OS scale的产品去的OS6
   is the theme's. A window behind another loses its colour and sits lower.
 - **atom63-vite #708** also draws OS63's windows with it. Checked in both modes on a local build: drag, maximize and
   restore, minimize from the front and from behind, the title bar menu.
+- **This pull request**: an app's commands are defined once in `@atom63/desktop` (`AppMenu`, `AppCommand`). The menus draw
+  them, `useAppShortcuts` answers their keys and `listAppCommands` hands them to a command palette. Where the menus sit is
+  a new habit in `platforms.json` (`menuBar.place`): the top of the screen on macOS, each window on Windows. Menubar gained
+  `variant="ghost"`. YZ chose to release steps 1 to 3 together: 「等第三步做完再发」 (card).
 
 ## What broke, and the gotchas
 
@@ -35,6 +39,12 @@ YZ, 2026-12-26: 「另外我们的ds是冲着能做到OS scale的产品去的OS6
 - A media rule kept in `window.native.css` needs the recipe rule's full selector, or the recipe wins and the lights' signs
   stay hidden on touch and in forced colors.
 - `@atom63/mdx` of the last beta imports tab names that #1045 removed, so an app bumps every `@atom63/*` package together.
+- A command that is `disabled` keeps its key and one with no `run` gives it to the browser. Without the first, Back with no
+  history leaves the page; without the second, a greyed-out Copy stops people copying text.
+- A command's shortcut works in a text field only when the field has no use for the key, so ⌘S saves while renaming and
+  ⌘Z undoes the typing.
+- The listener is attached once and reads the latest menus from a ref: attaching it again on every change would put it
+  behind the desktop's own handlers, and the order decides who takes a key.
 
 ## Open
 
@@ -45,5 +55,6 @@ YZ, 2026-12-26: 「另外我们的ds是冲着能做到OS scale的产品去的OS6
 - Windows were not checked on a touch screen, nor OS63's window overview.
 - The first publish of `@atom63/desktop` waits for YZ: a new package's first version is published by hand
   (`pnpm release:bootstrap packages/desktop`), after `private` is removed and the release lists name it.
-- Next, in order (an agent's plan, approved as the first tier): one definition that draws and answers an app's commands;
-  list multi-select. Dock and taskbar wait for a second consumer.
+- Alt does not open the menus on Windows, and their letters are not underlined.
+- An agent cannot list or run an app's commands yet; `listAppCommands` has what it would need.
+- Next (an agent's plan, approved as the first tier): list multi-select. Dock and taskbar wait for a second consumer.

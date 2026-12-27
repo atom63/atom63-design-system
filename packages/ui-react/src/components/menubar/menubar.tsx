@@ -1,5 +1,6 @@
 'use client'
 
+import { menubarContract, type MenubarVariant } from '@atom63/ui-foundation'
 import { Menu as MenuPrimitive } from '@base-ui/react/menu'
 import { Menubar as MenubarPrimitive } from '@base-ui/react/menubar'
 import { Check } from 'lucide-react'
@@ -40,11 +41,28 @@ import {
  * `render` prop (DS convention). Indicators use the shared icon registry.
  */
 
-export function Menubar({ className, ...props }: MenubarPrimitive.Props): React.ReactElement {
+export interface MenubarProps extends MenubarPrimitive.Props {
+  /**
+   * `outline` draws the bar's own surface and border. `ghost` draws none, for a bar on a surface
+   * that already is one: a desktop's menu bar, a window. @default 'outline'
+   */
+  variant?: MenubarVariant
+}
+
+export function Menubar({
+  className,
+  variant = menubarContract.defaultVariant,
+  ...props
+}: MenubarProps): React.ReactElement {
   return (
     // The scroller scrolls a long bar, so the bar itself need not clip (menubar.css).
     <div className="a63-Menubar-scroller" data-slot="menubar-scroller">
-      <MenubarPrimitive className={cn('a63-Menubar', className)} data-slot="menubar" {...props} />
+      <MenubarPrimitive
+        className={cn('a63-Menubar', className)}
+        data-slot="menubar"
+        data-variant={variant}
+        {...props}
+      />
     </div>
   )
 }

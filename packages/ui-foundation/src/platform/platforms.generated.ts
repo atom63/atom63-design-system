@@ -26,6 +26,9 @@ export const platformConventions: Readonly<Record<OsSystem, PlatformConvention>>
         restore: 'Restore',
       },
     },
+    menuBar: {
+      place: 'screen',
+    },
     shortcut: {
       mod: 'Meta',
       separator: '',
@@ -110,6 +113,9 @@ export const platformConventions: Readonly<Record<OsSystem, PlatformConvention>>
         maximize: 'Maximize',
         restore: 'Restore',
       },
+    },
+    menuBar: {
+      place: 'window',
     },
     shortcut: {
       mod: 'Ctrl',
