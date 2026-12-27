@@ -378,7 +378,9 @@ function AgentControlsDemo() {
               void runtime.send({ text })
             }}
             onStop={() => runtime.stop()}
-            status={working ? state.status : 'idle'}
+            status={
+              state.status === 'submitted' || state.status === 'streaming' ? state.status : 'idle'
+            }
             suggestions={[
               'Rename it to Atlas and save',
               'Make it private and send me the weekly digest',
