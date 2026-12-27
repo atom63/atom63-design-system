@@ -4,12 +4,7 @@ import path from 'node:path'
 import { Resvg } from '@resvg/resvg-js'
 import satori from 'satori'
 
-import {
-  LOCKUP,
-  SYMBOL_SVG,
-  WORDMARK_SVG,
-  type SvgData,
-} from '../../../packages/logo/src/primitives'
+import { HORIZONTAL } from '../src/lib/brand-logo.generated'
 
 export const OG_WIDTH = 1200
 export const OG_HEIGHT = 630
@@ -48,35 +43,22 @@ function h(
   return { type, props: { ...props, style, children } }
 }
 
-function svgDataUri({ path: d, viewBox, fillRule }: SvgData, color: string) {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}"><path fill="${color}" fill-rule="${fillRule}" d="${d}"/></svg>`
-  return `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`
-}
+/** The symbol's height on the card. A multiple of ten keeps the logo's parts on whole pixels. */
+const LOGO_HEIGHT = 50
 
-/** The symbol's height on the card. A multiple of five keeps the logo's parts on whole pixels. */
-const LOGO_HEIGHT = 45
-
-/** `AppLogo`'s horizontal logo, which satori cannot render from the component. */
+/** The horizontal logo as one image: satori draws no inline SVG. */
 function logo(): Node {
-  const wordmarkHeight = LOGO_HEIGHT * LOCKUP.horizontal.wordmarkHeight
-  const [, , boxWidth = 1, boxHeight = 1] = WORDMARK_SVG.viewBox.split(' ').map(Number)
-  const wordmarkWidth = (wordmarkHeight * boxWidth) / boxHeight
-  return h(
-    'div',
-    { display: 'flex', alignItems: 'center', gap: LOGO_HEIGHT * LOCKUP.horizontal.gap },
-    [
-      h('img', { width: LOGO_HEIGHT, height: LOGO_HEIGHT }, undefined, {
-        src: svgDataUri(SYMBOL_SVG, COLORS.text),
-        width: LOGO_HEIGHT,
-        height: LOGO_HEIGHT,
-      }),
-      h('img', { width: wordmarkWidth, height: wordmarkHeight }, undefined, {
-        src: svgDataUri(WORDMARK_SVG, COLORS.text),
-        width: wordmarkWidth,
-        height: wordmarkHeight,
-      }),
-    ]
+  const [, , boxWidth = 1, boxHeight = 1] = HORIZONTAL.viewBox.split(' ').map(Number)
+  const width = (LOGO_HEIGHT * boxWidth) / boxHeight
+  const paths = HORIZONTAL.paths.map(
+    ({ d, transform = '' }) => `<path fill-rule="evenodd" transform="${transform}" d="${d}"/>`
   )
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${HORIZONTAL.viewBox}" fill="${COLORS.text}">${paths.join('')}</svg>`
+  return h('img', { width, height: LOGO_HEIGHT }, undefined, {
+    src: `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`,
+    width,
+    height: LOGO_HEIGHT,
+  })
 }
 
 /** Cuts text to `length` characters at a word boundary. */
