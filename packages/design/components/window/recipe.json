@@ -428,23 +428,39 @@
       }
     },
     {
-      "description": "A caption cell: its sign on the bar. A theme that draws a title bar’s buttons raised sets their size, fill and edge.",
+      "description": "A caption cell: its sign on the bar. A theme that draws a title bar’s buttons raised sets their size, fill and edge; three of them side by side are never under 24px, so each can be hit.",
       "part": "control",
       "when": {
         "controlStyle": "caption"
       },
       "properties": {
         "width": {
-          "var": "--a63-dialog-close-size",
-          "fallback": {
-            "var": "--a63-os-window-action-width"
-          }
+          "fn": "max",
+          "args": [
+            {
+              "dim": [1.5, "rem"]
+            },
+            {
+              "var": "--a63-dialog-close-size",
+              "fallback": {
+                "var": "--a63-os-window-action-width"
+              }
+            }
+          ]
         },
         "height": {
-          "var": "--a63-dialog-close-size",
-          "fallback": {
-            "var": "--a63-os-window-action-height"
-          }
+          "fn": "max",
+          "args": [
+            {
+              "dim": [1.5, "rem"]
+            },
+            {
+              "var": "--a63-dialog-close-size",
+              "fallback": {
+                "var": "--a63-os-window-action-height"
+              }
+            }
+          ]
         },
         "color": {
           "var": "--a63-dialog-close-label",

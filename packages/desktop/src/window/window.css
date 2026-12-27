@@ -235,10 +235,10 @@
   filter: brightness(0.85);
 }
 
-/* A caption cell: its sign on the bar. A theme that draws a title bar’s buttons raised sets their size, fill and edge. */
+/* A caption cell: its sign on the bar. A theme that draws a title bar’s buttons raised sets their size, fill and edge; three of them side by side are never under 24px, so each can be hit. */
 .a63-Window[data-control-style='caption'] .a63-Window-controls .a63-Window-control {
-  width: var(--a63-dialog-close-size, var(--a63-os-window-action-width));
-  height: var(--a63-dialog-close-size, var(--a63-os-window-action-height));
+  width: max(1.5rem, var(--a63-dialog-close-size, var(--a63-os-window-action-width)));
+  height: max(1.5rem, var(--a63-dialog-close-size, var(--a63-os-window-action-height)));
   color: var(--a63-dialog-close-label, var(--a63-os-caption-foreground));
   background-color: var(--a63-dialog-close-background, transparent);
   box-shadow: var(--a63-dialog-close-shadow, none);

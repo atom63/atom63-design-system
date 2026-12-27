@@ -173,7 +173,7 @@
         "property:border-radius": null,
         "property:box-shadow": ["none","none","none","none","none","none","inset 1px 1px 0px 0px oklch(1 0 none), inset -1px -1px 0px 0px oklch(0.2435 0 none), inset 2px 2px 0px 0px oklch(1 0 none / 0.5), inset -2px -2px 0px 0px oklch(0 0 none / 0.33)","inset 1px 1px 0px 0px oklch(1 0 none / 0.38), inset -1px -1px 0px 0px oklch(0 0 none), inset 2px 2px 0px 0px oklch(1 0 none / 0.12), inset -2px -2px 0px 0px oklch(0 0 none / 0.36)","none","none"],
         "property:color": ["oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.5551 0 none)","oklch(0.7101 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.9823 0.0114 213.1)","oklch(0.1505 0.028 264.05)"],
-        "property:width": ["46px","46px","46px","46px","46px","46px","18px","18px","20px","20px"]
+        "property:width": ["46px","46px","46px","46px","46px","46px","24px","24px","24px","24px"]
       },
       "light": {
         "property:border-radius": null
