@@ -929,6 +929,11 @@
                   },
                   "$description": "The title is the caption bar of a window."
                 },
+                "height": {
+                  "$type": "dimension",
+                  "$value": { "value": 1.75, "unit": "rem" },
+                  "$description": "The height of a window’s title bar."
+                },
                 "padding": {
                   "$type": "dimension",
                   "$value": {

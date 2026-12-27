@@ -42,7 +42,7 @@
 
 /* ── Title bar: caption side flush, title left-aligned ───────────────────── */
 
-[data-a63-os='windows'] [data-slot='window-title-bar'] {
+[data-a63-os='windows'] [data-slot='window-title-bar'][data-control-side='right'] {
   padding-inline-end: 0;
 }
 

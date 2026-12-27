@@ -1,0 +1,38 @@
+{
+  "$comment": "How the web renderer draws Window's recipe (packages/design/components/window/recipe.json): the control style the system sets is an attribute of the root, as are inactive and maximized; the pointer over the group of controls lights all of them, over one control only that cell. `pnpm generate:design` reads it to write window.css.",
+  "recipe": "packages/design/components/window/recipe.json",
+  "native": "window.native.css",
+  "output": "window.css",
+  "root": ".a63-Window",
+  "slotPrefix": "--window-",
+  "parts": {
+    "root": "",
+    "title-bar": " .a63-Window-title-bar",
+    "title": " .a63-Window-title",
+    "controls": " .a63-Window-controls",
+    "control": { "in": "controls", "selector": " .a63-Window-control" },
+    "close": { "in": "controls", "selector": " .a63-Window-control[data-action='close']" },
+    "minimize": { "in": "controls", "selector": " .a63-Window-control[data-action='minimize']" },
+    "maximize": { "in": "controls", "selector": " .a63-Window-control[data-action='maximize']" },
+    "light": { "in": "controls", "selector": " .a63-Window-light" },
+    "glyph": { "in": "controls", "selector": " .a63-Window-glyph" }
+  },
+  "axes": { "controlStyle": "data-control-style" },
+  "states": {
+    "inactive": ["[data-inactive]"],
+    "maximized": ["[data-maximized]"],
+    "hover": [
+      { "part": "controls", "selectors": [":hover"], "media": "(hover: hover)" },
+      { "part": "control", "selectors": [":hover"], "media": "(hover: hover)" },
+      { "part": "close", "selectors": [":hover"], "media": "(hover: hover)" }
+    ],
+    "pressed": [
+      { "part": "control", "selectors": [":active"] },
+      { "part": "close", "selectors": [":active"] }
+    ],
+    "focus-visible": [
+      { "part": "controls", "selectors": [":has(:focus-visible)"] },
+      { "part": "control", "selectors": [":focus-visible"] }
+    ]
+  }
+}

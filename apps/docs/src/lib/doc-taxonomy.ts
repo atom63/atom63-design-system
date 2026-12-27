@@ -124,6 +124,7 @@ export const DOC_AREA_SECTIONS: Record<DocAreaId, readonly DocSectionSpec[]> = {
         'pattern-inform',
         'pattern-agent',
         'pattern-widgets',
+        'pattern-desktop',
         'pattern-media',
         'pattern-mdx',
         'pattern-mdx-blocks',

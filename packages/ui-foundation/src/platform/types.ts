@@ -16,11 +16,29 @@ export interface ShortcutConvention {
   readonly keys: Readonly<Record<string, KeyLabel>>
 }
 
+export type WindowAction = 'close' | 'minimize' | 'maximize'
+
+export interface WindowConvention {
+  readonly controls: {
+    /** The end of the title bar the controls sit at. */
+    readonly side: 'start' | 'end'
+    /** The controls from the start of their group to its end. */
+    readonly order: readonly WindowAction[]
+    /** `traffic`: round lights whose signs show under the pointer. `caption`: signs in cells as tall as the bar. */
+    readonly style: 'traffic' | 'caption'
+  }
+  readonly title: 'center' | 'start'
+  /** Whether the secondary click on the title bar opens the window's own menu. */
+  readonly titleBarMenu: boolean
+  readonly labels: Readonly<Record<WindowAction | 'restore', string>>
+}
+
 /** How one value of the `os` axis behaves (packages/design/policies/platforms.json). */
 export interface PlatformConvention {
   readonly dialog: {
     /** `action-last`: Cancel, then the main action. `action-first`: the main action leads. */
     readonly actionOrder: 'action-last' | 'action-first'
   }
+  readonly window: WindowConvention
   readonly shortcut: ShortcutConvention
 }

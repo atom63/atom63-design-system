@@ -291,6 +291,7 @@
     "--a63-dialog-caption-background",
     "--a63-dialog-caption-font-weight",
     "--a63-dialog-caption-gloss",
+    "--a63-dialog-caption-height",
     "--a63-dialog-caption-inset",
     "--a63-dialog-caption-label",
     "--a63-dialog-caption-line-height",
@@ -2781,6 +2782,9 @@
       "tier": "internal"
     },
     "--a63-dialog-caption-gloss": {
+      "tier": "internal"
+    },
+    "--a63-dialog-caption-height": {
       "tier": "internal"
     },
     "--a63-dialog-caption-inset": {

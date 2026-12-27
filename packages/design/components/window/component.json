@@ -1,0 +1,266 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "window",
+  "intent": "Hold one app or document on a desktop, under a title bar whose controls sit and behave as the chosen system’s do.",
+  "usage": {
+    "summary": "Window is the frame of an app on a desktop: a title bar with the controls of macOS or Windows, and a body.",
+    "when": "An app that manages several windows, each of which can be moved, minimized or filled.",
+    "whenNot": [
+      {
+        "case": "A question or a short task over the page",
+        "use": "dialog"
+      },
+      {
+        "case": "A settings panel or tool beside the content",
+        "use": "sheet"
+      },
+      {
+        "case": "A framed group of panels in the page",
+        "use": "frame"
+      }
+    ],
+    "guidance": [
+      "Set `active` on the front window only, so people see which one takes the keyboard.",
+      "Leave out the handler of a control the window does not support; its control is not drawn.",
+      "Your window manager owns position, size and stacking; Window draws the frame."
+    ],
+    "related": ["dialog", "frame", "menubar"]
+  },
+  "anatomy": {
+    "root": {
+      "role": "The window: a region named by its title.",
+      "presence": "always"
+    },
+    "title-bar": {
+      "role": "The bar to drag the window by, with its controls and title.",
+      "presence": "always"
+    },
+    "title": {
+      "role": "The name of the app or document.",
+      "presence": "always"
+    },
+    "controls": {
+      "role": "The window’s controls, at the end and in the order the system puts them.",
+      "presence": "optional"
+    },
+    "control": {
+      "role": "Close, minimize or maximize; the last restores a window that fills the screen.",
+      "presence": "optional"
+    },
+    "close": {
+      "role": "The control that closes the window: the red light, or the last cell.",
+      "presence": "optional"
+    },
+    "minimize": {
+      "role": "The control that puts the window away: the yellow light, or the first cell.",
+      "presence": "optional"
+    },
+    "maximize": {
+      "role": "The control that fills the screen or restores the window: the green light, or the middle cell.",
+      "presence": "optional"
+    },
+    "light": {
+      "role": "The mark a control draws on macOS; on Windows it draws nothing of its own.",
+      "presence": "optional"
+    },
+    "glyph": {
+      "role": "The sign of a control.",
+      "presence": "optional"
+    },
+    "menu": {
+      "role": "The window’s own menu, opened with the secondary click on the title bar where the system has one.",
+      "presence": "optional"
+    },
+    "body": {
+      "role": "The app or document; it scrolls.",
+      "presence": "always"
+    }
+  },
+  "states": {
+    "precedence": ["focus-visible", "pressed", "hover", "maximized", "inactive", "front"],
+    "values": {
+      "front": {
+        "description": "The front window: full colour and the highest lift.",
+        "drawn": "base",
+        "required": true
+      },
+      "inactive": {
+        "description": "Another window is in front: the title and controls go quiet and the window sits lower.",
+        "drawn": "recipe",
+        "required": true
+      },
+      "maximized": {
+        "description": "The window fills the screen, with no corners, edge or shadow.",
+        "drawn": "recipe"
+      },
+      "hover": {
+        "description": "The pointer is over the controls: the lights show their signs, a caption cell takes a fill.",
+        "drawn": "recipe"
+      },
+      "pressed": {
+        "description": "A control is held down.",
+        "drawn": "recipe"
+      },
+      "focus-visible": {
+        "description": "A control has keyboard focus and draws the control ring inside its edge.",
+        "drawn": "recipe",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "controls": {
+      "description": "Each control runs its handler; the maximize control is named Restore while the window fills the screen. Side, order and names come from the system. The title names the window.",
+      "states": ["front", "inactive", "maximized"],
+      "outcomes": [
+        "named-by-its-title",
+        "controls-follow-the-system",
+        "controls-run-their-action",
+        "maximize-becomes-restore"
+      ]
+    },
+    "double-click": {
+      "description": "Double-clicking the title bar maximizes or restores the window; on a control it does not.",
+      "states": ["front", "maximized"],
+      "outcomes": ["double-click-maximizes"]
+    },
+    "menu": {
+      "description": "Where the system has a window menu, the secondary click on the title bar opens Restore, Minimize, Maximize and Close. Move and Size are not in it, since the window manager owns position and size.",
+      "states": ["front"],
+      "outcomes": ["title-bar-menu-follows-the-system"]
+    }
+  },
+  "outcomes": {
+    "controls-follow-the-system": {
+      "kind": "shared",
+      "description": "The controls sit at the start, close first, on macOS, and at the end, close last, on Windows, in the order Tab reaches them.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/desktop/src/window/window.test.tsx",
+          "name": "puts the controls where macOS has them"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/desktop/src/window/window.test.tsx",
+          "name": "puts the controls where Windows has them"
+        }
+      ]
+    },
+    "controls-run-their-action": {
+      "kind": "shared",
+      "description": "A control runs its action once: the click does not reach the window behind it, and no control in the bar starts a drag.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/desktop/src/window/window.test.tsx",
+          "name": "runs a control once without starting a drag"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/desktop/src/window/window.test.tsx",
+          "name": "keeps the click of a control or menu item from the window"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/desktop/src/window/window.test.tsx",
+          "name": "leaves the presses of extra controls out of the bar handlers"
+        }
+      ]
+    },
+    "maximize-becomes-restore": {
+      "kind": "accessibility",
+      "description": "The maximize control is named for what it does now.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/desktop/src/window/window.test.tsx",
+          "name": "names the maximize control Restore when the window is maximized"
+        }
+      ]
+    },
+    "double-click-maximizes": {
+      "kind": "shared",
+      "description": "Double-clicking the title bar toggles maximize; double-clicking a control does not.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/desktop/src/window/window.test.tsx",
+          "name": "maximizes on a double click of the bar, not of a control"
+        }
+      ]
+    },
+    "title-bar-menu-follows-the-system": {
+      "kind": "shared",
+      "description": "The secondary click opens the window menu on Windows and nothing on macOS.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/desktop/src/window/window.test.tsx",
+          "name": "opens the window menu on Windows"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/desktop/src/window/window.test.tsx",
+          "name": "has no window menu on macOS"
+        }
+      ]
+    },
+    "named-by-its-title": {
+      "kind": "accessibility",
+      "description": "The window is a region named by its title, with no accessibility violations.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/desktop/src/window/window.test.tsx",
+          "name": "is a region named by its title"
+        }
+      ]
+    }
+  },
+  "motion": {
+    "control-feedback": {
+      "description": "A control eases its fill and a light its sign as the pointer comes and goes.",
+      "states": ["hover"],
+      "duration": {
+        "ref": "a63.motion.control.feedback.duration"
+      },
+      "easing": {
+        "ref": "a63.control.feedback.ease"
+      },
+      "direction": "none",
+      "reducedMotion": "none"
+    }
+  },
+  "contract": {
+    "maturity": "preview",
+    "description": "The window of @atom63/desktop: a title bar, the system’s controls and a body.",
+    "lists": {
+      "controlStyles": ["traffic", "caption"],
+      "states": ["front", "inactive", "maximized", "hover", "pressed", "focus-visible"],
+      "slots": [
+        "window",
+        "window-title-bar",
+        "window-title",
+        "window-controls",
+        "window-control",
+        "window-body"
+      ],
+      "visualArchetypes": ["surface"]
+    },
+    "contract": {
+      "controlStyles": {
+        "$ref": "#/lists/controlStyles"
+      },
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "states": {
+        "$ref": "#/lists/states"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
+    }
+  }
+}

@@ -11,6 +11,21 @@ export const platformConventions: Readonly<Record<OsSystem, PlatformConvention>>
     dialog: {
       actionOrder: 'action-last',
     },
+    window: {
+      controls: {
+        side: 'start',
+        order: ['close', 'minimize', 'maximize'],
+        style: 'traffic',
+      },
+      title: 'center',
+      titleBarMenu: false,
+      labels: {
+        close: 'Close',
+        minimize: 'Minimize',
+        maximize: 'Zoom',
+        restore: 'Restore',
+      },
+    },
     shortcut: {
       mod: 'Meta',
       separator: '',
@@ -80,6 +95,21 @@ export const platformConventions: Readonly<Record<OsSystem, PlatformConvention>>
   windows: {
     dialog: {
       actionOrder: 'action-first',
+    },
+    window: {
+      controls: {
+        side: 'end',
+        order: ['minimize', 'maximize', 'close'],
+        style: 'caption',
+      },
+      title: 'start',
+      titleBarMenu: true,
+      labels: {
+        close: 'Close',
+        minimize: 'Minimize',
+        maximize: 'Maximize',
+        restore: 'Restore',
+      },
     },
     shortcut: {
       mod: 'Ctrl',

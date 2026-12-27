@@ -5,6 +5,21 @@
       "dialog": {
         "actionOrder": "action-last"
       },
+      "window": {
+        "controls": {
+          "side": "start",
+          "order": ["close", "minimize", "maximize"],
+          "style": "traffic"
+        },
+        "title": "center",
+        "titleBarMenu": false,
+        "labels": {
+          "close": "Close",
+          "minimize": "Minimize",
+          "maximize": "Zoom",
+          "restore": "Restore"
+        }
+      },
       "shortcut": {
         "mod": "Meta",
         "separator": "",
@@ -72,12 +87,28 @@
       },
       "sources": [
         "https://developer.apple.com/design/human-interface-guidelines/alerts",
-        "https://support.apple.com/en-us/102650"
+        "https://support.apple.com/en-us/102650",
+        "https://developer.apple.com/design/human-interface-guidelines/windows"
       ]
     },
     "windows": {
       "dialog": {
         "actionOrder": "action-first"
+      },
+      "window": {
+        "controls": {
+          "side": "end",
+          "order": ["minimize", "maximize", "close"],
+          "style": "caption"
+        },
+        "title": "start",
+        "titleBarMenu": true,
+        "labels": {
+          "close": "Close",
+          "minimize": "Minimize",
+          "maximize": "Maximize",
+          "restore": "Restore"
+        }
       },
       "shortcut": {
         "mod": "Ctrl",
@@ -146,7 +177,8 @@
       },
       "sources": [
         "https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/dialogs-and-flyouts/dialogs",
-        "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec"
+        "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
+        "https://learn.microsoft.com/en-us/windows/apps/design/basics/titlebar-design"
       ]
     }
   },

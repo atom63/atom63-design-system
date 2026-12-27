@@ -342,7 +342,12 @@ export {
 export { platformCommands, platformConventions } from './platform/platforms.generated'
 export { resolveShortcut } from './platform/shortcut'
 export type { ResolvedShortcut, ShortcutEvent, ShortcutKeys } from './platform/shortcut'
-export type { KeyboardKind, PlatformConvention } from './platform/types'
+export type {
+  KeyboardKind,
+  PlatformConvention,
+  WindowAction,
+  WindowConvention,
+} from './platform/types'
 export type {
   Brand,
   Density,

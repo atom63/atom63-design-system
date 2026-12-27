@@ -5182,6 +5182,39 @@
           "classes-match-the-ramps": "untested"
         }
       }
+    },
+    "window": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/window.browser.test.ts › Window golden cells match Chromium"
+        },
+        "outcomes": {
+          "controls-follow-the-system": "tested",
+          "controls-run-their-action": "tested",
+          "maximize-becomes-restore": "tested",
+          "double-click-maximizes": "tested",
+          "title-bar-menu-follows-the-system": "tested",
+          "named-by-its-title": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing"
+        },
+        "outcomes": {
+          "controls-follow-the-system": "untested",
+          "controls-run-their-action": "untested",
+          "maximize-becomes-restore": "untested",
+          "double-click-maximizes": "untested",
+          "title-bar-menu-follows-the-system": "untested",
+          "named-by-its-title": "untested"
+        }
+      }
     }
   }
 }
