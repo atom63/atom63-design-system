@@ -71,6 +71,7 @@ const componentDefinitions: Record<string, ComponentDefinition> = {
   accordion: {
     usageExports: ['Accordion', 'AccordionItem', 'AccordionTrigger', 'AccordionContent'],
   },
+  'agent-region': { usageExports: ['AgentRegion'] },
   alert: { usageExports: ['Alert', 'AlertTitle', 'AlertDescription'] },
   'alert-dialog': {
     usageExports: ['AlertDialog', 'AlertDialogTrigger', 'AlertDialogContent', 'AlertDialogAction'],
@@ -416,6 +417,7 @@ export const componentCatalogGroups = [
     description: 'Progress, motion, loading, keyboard notation, and layout helpers.',
     id: 'feedback-and-utilities',
     items: components('feedback-and-utilities', [
+      'agent-region',
       'animated-check',
       'chat-change',
       'chat-status',

@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "agent-region",
+  "description": "How AgentRegion looks: nothing of its own around the content, and a marker over the element the agent is on. The marker is an outline in the orange category colour, never the focus ring's, a tight step clear of the element, with a label in the colour's subtle pair. agent-region.native.css holds the marker's place, its travel from one element to the next and its fades.",
+  "axes": [],
+  "rules": [
+    {
+      "description": "The marker: a two-pixel outline in the orange category colour, a tight step outside its target.",
+      "part": "marker",
+      "when": {},
+      "slots": {
+        "gap": {
+          "var": "--a63-space-1"
+        }
+      },
+      "properties": {
+        "border-width": {
+          "var": "--a63-space-0_5"
+        },
+        "border-style": {
+          "keyword": "solid"
+        },
+        "border-color": {
+          "var": "--a63-category-orange"
+        }
+      }
+    },
+    {
+      "description": "The label: the extra-small type step in the colour's subtle foreground, with a small radius. Its fill, the colour's subtle one over the page's surface, is in agent-region.native.css.",
+      "part": "label",
+      "when": {},
+      "properties": {
+        "padding-inline": {
+          "var": "--a63-space-1_5"
+        },
+        "border-radius": {
+          "var": "--radius-sm"
+        },
+        "color": {
+          "var": "--a63-category-orange-subtle-foreground"
+        },
+        "font-size": {
+          "var": "--typography-xs-font-size"
+        },
+        "line-height": {
+          "var": "--typography-xs-line-height"
+        },
+        "font-weight": {
+          "var": "--typography-xs-font-weight"
+        }
+      }
+    }
+  ]
+}

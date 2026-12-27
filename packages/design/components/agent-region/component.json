@@ -1,0 +1,207 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "agent-region",
+  "intent": "Show the person which element an agent is changing, and let them take over by touching the page.",
+  "usage": {
+    "summary": "AgentRegion wraps the part of a page an agent works in, outlines the control it is on, and tells the host when the person steps in.",
+    "when": "An agent changes controls or elements the person can see and could be changing too.",
+    "whenNot": [
+      {
+        "case": "Work the person cannot see on the page",
+        "use": "chat-status"
+      },
+      {
+        "case": "A record of a change that is done",
+        "use": "chat-change"
+      }
+    ],
+    "guidance": [
+      "Pass the element the agent is on as `target` before it changes anything, hold there for a moment so the person sees where, then make the change.",
+      "Stop the agent in `onTakeOver` and say so in a ChatStatus with a button that lets it go on. Pass it only while the agent works.",
+      "Bring an element that is out of sight into view before the agent changes it; the region never scrolls the page itself."
+    ],
+    "related": ["chat-status", "chat-change", "chat-approval"]
+  },
+  "anatomy": {
+    "root": {
+      "role": "The part of the page the agent works in, around the host's content.",
+      "presence": "always"
+    },
+    "marker": {
+      "role": "The outline around the element the agent is on. Assistive technology skips it; a ChatStatus says the same in words.",
+      "presence": "optional"
+    },
+    "label": {
+      "role": "Who is at work, on the outline's top edge.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["working", "rest"],
+    "values": {
+      "rest": {
+        "description": "No agent is on an element: only the content shows.",
+        "drawn": "base",
+        "required": true
+      },
+      "working": {
+        "description": "The agent is on an element: the marker is around it.",
+        "drawn": "structure",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "mark": {
+      "description": "The marker goes to the target and stays on it.",
+      "states": ["rest", "working"],
+      "outcomes": ["marks-the-target", "follows-the-target", "marker-leaves", "marker-is-a-picture"]
+    },
+    "yield": {
+      "description": "The person steps in and the host hears it.",
+      "states": ["rest", "working"],
+      "outcomes": [
+        "a-press-or-a-key-takes-over",
+        "looking-does-not-take-over",
+        "agent-events-do-not-take-over"
+      ]
+    }
+  },
+  "outcomes": {
+    "marks-the-target": {
+      "kind": "shared",
+      "description": "The marker sits around the target, a tight step clear of it, in either writing direction.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/agent-region/agent-region.browser.test.tsx",
+          "name": "sits around its target in both directions"
+        }
+      ]
+    },
+    "follows-the-target": {
+      "kind": "shared",
+      "description": "The marker travels to the next target and stays on one that moves or scrolls.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/agent-region/agent-region.browser.test.tsx",
+          "name": "travels to the next target and stays on one that moves"
+        }
+      ]
+    },
+    "marker-leaves": {
+      "kind": "shared",
+      "description": "Without a target the marker fades out, then unmounts.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/agent-region/agent-region.browser.test.tsx",
+          "name": "fades out and unmounts without a target"
+        }
+      ]
+    },
+    "marker-is-a-picture": {
+      "kind": "accessibility",
+      "description": "The marker is hidden from assistive technology and takes no press.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/agent-region/agent-region.test.tsx",
+          "name": "hides the marker from assistive technology"
+        }
+      ]
+    },
+    "a-press-or-a-key-takes-over": {
+      "kind": "shared",
+      "description": "A press, a key, or text and clicks that assistive technology sends in the region, a popup it opened included, call onTakeOver.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/agent-region/agent-region.browser.test.tsx",
+          "name": "takes over on a press and on a key"
+        }
+      ]
+    },
+    "looking-does-not-take-over": {
+      "kind": "shared",
+      "description": "Tab, the modifier keys, the page keys and a copy do not call onTakeOver.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/agent-region/agent-region.browser.test.tsx",
+          "name": "does not take over on Tab or a modifier key"
+        }
+      ]
+    },
+    "agent-events-do-not-take-over": {
+      "kind": "shared",
+      "description": "An event a script made does not call onTakeOver.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/agent-region/agent-region.test.tsx",
+          "name": "ignores the events a script sends"
+        }
+      ]
+    }
+  },
+  "motion": {
+    "enter": {
+      "description": "The marker fades in around the first element.",
+      "states": ["working"],
+      "duration": {
+        "ref": "a63.motion.duration.normal"
+      },
+      "easing": {
+        "ref": "a63.motion.ease.standard"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
+    },
+    "travel": {
+      "description": "The marker moves and resizes from one element to the next.",
+      "states": ["working"],
+      "duration": {
+        "ref": "a63.motion.duration.normal"
+      },
+      "easing": {
+        "ref": "a63.motion.ease.standard"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
+    },
+    "exit": {
+      "description": "The marker fades out, shorter than it came in.",
+      "states": ["rest"],
+      "duration": {
+        "ref": "a63.motion.duration.fast"
+      },
+      "easing": {
+        "ref": "a63.motion.ease.standard"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
+    }
+  },
+  "contract": {
+    "maturity": "preview",
+    "description": "The part of a page an agent works in. A marker in its own colour goes to the element the agent is on, and a press or a key from the person tells the host to stop the agent.",
+    "lists": {
+      "slots": ["agent-region", "agent-region-marker", "agent-region-label"],
+      "states": ["rest", "working"],
+      "visualArchetypes": ["marker"]
+    },
+    "contract": {
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "states": {
+        "$ref": "#/lists/states"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
+    }
+  }
+}

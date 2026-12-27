@@ -16,6 +16,7 @@ import { template as settingsPage } from './pages/settings-page/settings-page'
 import { template as signInPage } from './pages/sign-in-page/sign-in-page'
 import { template as activityList } from './blocks/activity-list/activity-list'
 import { template as appShell } from './blocks/app-shell/app-shell'
+import { template as askElsewhere } from './blocks/ask-elsewhere/ask-elsewhere'
 import { template as authCard } from './blocks/auth-card/auth-card'
 import { template as chatPanel } from './blocks/chat-panel/chat-panel'
 import { template as dataTableSection } from './blocks/data-table-section/data-table-section'
@@ -26,6 +27,7 @@ import { template as filterChips } from './blocks/filter-chips/filter-chips'
 import { template as gettingStartedChecklist } from './blocks/getting-started-checklist/getting-started-checklist'
 import { template as mediaDecision } from './blocks/media-decision/media-decision'
 import { template as pageHeader } from './blocks/page-header/page-header'
+import { template as promptCard } from './blocks/prompt-card/prompt-card'
 import { template as settingsSection } from './blocks/settings-section/settings-section'
 import { template as statRow } from './blocks/stat-row/stat-row'
 import { template as tabBar } from './blocks/tab-bar/tab-bar'
@@ -59,6 +61,7 @@ export const templateCatalog: readonly TemplateEntry[] = [
   signInPage,
   activityList,
   appShell,
+  askElsewhere,
   authCard,
   chatPanel,
   dataTableSection,
@@ -69,6 +72,7 @@ export const templateCatalog: readonly TemplateEntry[] = [
   gettingStartedChecklist,
   mediaDecision,
   pageHeader,
+  promptCard,
   settingsSection,
   statRow,
   tabBar,

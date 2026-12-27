@@ -312,6 +312,26 @@ Give `read` and `act` to the model as tools. The model knows the page only by wh
 
 Show the request with `ChatApproval`, and when the person allows it call `act` again with the same step and `{ approvalId }`. The approval must come from the person's answer, never from the model. It is good for one run of that step, and only while the region still reads as it did when the person was asked; otherwise `act` asks again.
 
+Show the person where the agent is, and let them step in. `onStep` runs before each step touches its control: point an `AgentRegion` at the element, wait a moment, and return `false` once the person has taken over.
+
+```tsx
+const controls = createAgentControls(getRoot, {
+  onStep: async (_step, element) => {
+    if (takenOver.current) return false
+    element.scrollIntoView({ block: 'nearest' })
+    setTarget(element)
+    await new Promise(resolve => setTimeout(resolve, 600))
+    return !takenOver.current
+  },
+})
+
+<AgentRegion onTakeOver={working ? takeOver : undefined} target={target}>
+  {settings}
+</AgentRegion>
+```
+
+`onTakeOver` fires when the person presses, types, dictates or pastes in the region, never for the agent's own events. Stop the run there, keep what the person changed, and say so in a `ChatStatus` with a button that lets the agent go on.
+
 `isAgentEvent(event)` tells the agent's changes from the person's, for a "changed by the assistant" note or to refuse one. A Select that takes several values is not supported yet.
 
 ## In React

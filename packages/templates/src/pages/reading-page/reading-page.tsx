@@ -1,6 +1,9 @@
-import { Separator } from '@atom63/ui-react'
+import { Separator, Toaster } from '@atom63/ui-react'
 import { Container, Page, ReaderLayout, Section } from '@atom63/ui-react/layout'
 import type { MouseEvent } from 'react'
+
+import { AskElsewhere } from '../../blocks/ask-elsewhere/ask-elsewhere'
+import { PromptCard } from '../../blocks/prompt-card/prompt-card'
 
 export const template = {
   id: 'reading-page',
@@ -32,6 +35,8 @@ export const template = {
 export interface ReadingSection {
   body: readonly string[]
   id: string
+  /** A prompt the reader can take away, at the end of the section. */
+  prompt?: { text: string; title: string }
   title: string
 }
 
@@ -58,6 +63,10 @@ const sampleSections: readonly ReadingSection[] = [
       'If the due date passes before it is paid, the invoice is marked overdue and Tally sends one polite reminder.',
     ],
     id: 'sending',
+    prompt: {
+      text: 'Write a short, polite reminder for an invoice that is seven days overdue. Name the invoice number and the amount, link to the payment page, and offer to help if something is wrong with it.',
+      title: 'Write your own reminder',
+    },
     title: 'Sending and reminders',
   },
   {
@@ -73,6 +82,22 @@ export interface ReadingPageProps {
   /** The article's sections; each one gets a heading and a link in the rail. */
   sections?: readonly ReadingSection[]
 }
+
+/* The article as Markdown, for a reader who takes it to an assistant. */
+const asMarkdown = (title: string, lede: string, sections: readonly ReadingSection[]) =>
+  [
+    `# ${title}`,
+    lede,
+    ...sections.flatMap(({ body, prompt, title: heading }) => [
+      `## ${heading}`,
+      ...body,
+      ...(prompt ? [`### ${prompt.title}`, prompt.text] : []),
+    ]),
+  ].join('\n\n')
+
+const articleTitle = 'How invoicing works'
+const articleLede =
+  'From the first draft to the day it is paid: what happens to an invoice, and what you can do at each step.'
 
 /*
  * The rail scrolls to the heading itself instead of following the `#id`
@@ -121,15 +146,17 @@ export function ReadingPage({ sections = sampleSections }: ReadingPageProps) {
             <header className="gap-group flex flex-col">
               <p className="text-muted-foreground text-sm font-medium">Guides</p>
               <h1 className="font-heading text-foreground text-4xl font-semibold tracking-tight">
-                How invoicing works
+                {articleTitle}
               </h1>
               <p className="text-muted-foreground max-w-2xl text-lg leading-relaxed">
-                From the first draft to the day it is paid: what happens to an invoice, and what you
-                can do at each step.
+                {articleLede}
               </p>
-              <p className="text-muted-foreground text-sm">
-                Updated 12 September 2026 · 4 min read
-              </p>
+              <div className="gap-item flex flex-wrap items-center justify-between">
+                <p className="text-muted-foreground text-sm">
+                  Updated 12 September 2026 · 4 min read
+                </p>
+                <AskElsewhere text={asMarkdown(articleTitle, articleLede, sections)} />
+              </div>
             </header>
             <Separator />
             {sections.map(section => (
@@ -146,11 +173,16 @@ export function ReadingPage({ sections = sampleSections }: ReadingPageProps) {
                     {paragraph}
                   </p>
                 ))}
+                {section.prompt ? (
+                  <PromptCard prompt={section.prompt.text} title={section.prompt.title} />
+                ) : null}
               </section>
             ))}
           </ReaderLayout>
         </Section>
       </Container>
+      {/* Says what was copied. Leave it out in an app that already has one. */}
+      <Toaster />
     </Page>
   )
 }

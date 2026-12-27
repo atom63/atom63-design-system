@@ -10,7 +10,7 @@ YZ, 2026-12-27: 「有什么是可以合并+减少的」, on the logo: 「logo�
   `/desktop` of `@atom63/ui-react`, each with its own stylesheet (`inform.css`, `widgets.css`, `desktop.css`). npm gets
   9 packages instead of 11.
 - An app that imports none of the three ships none of their code: a bundle of everything the root exports holds none of
-  their class names. The published total went from under 140 kB to 165 kB gzip, and the budget followed it to 167.
+  their class names. The published total went from 140 kB to 167 kB gzip, and the budget followed it to 168.
 - Kept apart, and why: `styles` and `design` are sources that Rune also reads; `mdx` carries Shiki and Mermaid; `agent`
   has no UI; `eslint-plugin`, `cli` and `create` are used alone; `templates` is private and has two readers.
 - **atom63-vite**: a draft pull request moves its imports. It waits for the next beta.

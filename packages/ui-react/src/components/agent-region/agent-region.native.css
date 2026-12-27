@@ -1,0 +1,78 @@
+/*
+ * AgentRegion structure: a box around the host's content, and the marker over it, which takes no
+ * press. agent-region.tsx writes the target's place, size and corner on the marker as custom
+ * properties, in the region's own coordinates, so it scrolls with the content. The outline's width,
+ * gap and colour and the label's look are design data in
+ * packages/design/components/agent-region/recipe.json; `pnpm generate:design` writes
+ * agent-region.css from the two. Edit structure here and values there; never edit agent-region.css.
+ */
+
+.a63-AgentRegion {
+  position: relative;
+  isolation: isolate;
+}
+
+.a63-AgentRegion-marker {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: calc(-1 * var(--agent-region-gap));
+  inset-inline-start: calc(-1 * var(--agent-region-gap));
+  box-sizing: border-box;
+  inline-size: calc(var(--agent-region-width, 0px) + 2 * var(--agent-region-gap));
+  block-size: calc(var(--agent-region-height, 0px) + 2 * var(--agent-region-gap));
+  border-radius: calc(var(--agent-region-target-radius, 0px) + var(--agent-region-gap));
+  translate: var(--agent-region-x, 0) var(--agent-region-y, 0);
+  pointer-events: none;
+}
+
+/*
+ * The label stands on the outline, clear of the element, so it hides none of a small control. It is at the end, where a field's own
+ * label and text rarely are, and grows towards the start, so a control at the page's edge keeps it
+ * in view. The colour's subtle fill lets what is under it through, so the page's surface is under it.
+ */
+.a63-AgentRegion-label {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: var(--agent-region-gap);
+  translate: 0 -100%;
+  background-color: var(--a63-surface-page);
+  background-image: linear-gradient(
+    var(--a63-category-orange-subtle),
+    var(--a63-category-orange-subtle)
+  );
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .a63-AgentRegion-marker {
+    animation: a63-agent-region-enter var(--a63-motion-duration-normal)
+      var(--a63-motion-ease-standard);
+  }
+
+  .a63-AgentRegion-marker[data-travelling] {
+    transition:
+      translate var(--a63-motion-duration-normal) var(--a63-motion-ease-standard),
+      inline-size var(--a63-motion-duration-normal) var(--a63-motion-ease-standard),
+      block-size var(--a63-motion-duration-normal) var(--a63-motion-ease-standard),
+      border-radius var(--a63-motion-duration-normal) var(--a63-motion-ease-standard);
+  }
+
+  .a63-AgentRegion-marker[data-leaving] {
+    animation: a63-agent-region-exit var(--a63-motion-duration-fast) var(--a63-motion-ease-standard)
+      forwards;
+  }
+}
+
+@keyframes a63-agent-region-enter {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes a63-agent-region-exit {
+  to {
+    opacity: 0;
+  }
+}
+
+/* @recipe: the generated recipe rules go here. */

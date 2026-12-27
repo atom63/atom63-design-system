@@ -61,6 +61,10 @@ const FIXED: Readonly<Record<string, Readonly<Record<string, Exception>>>> = {
     '.mdx-credits-label': { seenIn: 'MDX', why: 'film credits are set in the serif in every font' },
   },
   radius: {
+    '.a63-AgentRegion-marker': {
+      seenIn: 'Components',
+      why: "copies its target's corner on the next frame, after this check has read it",
+    },
     '.a63-AppearancePreview-corner': {
       seenIn: 'Panels',
       why: 'shows what each radius option looks like',

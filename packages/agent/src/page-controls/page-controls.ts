@@ -49,6 +49,18 @@ export interface AgentControls {
   read(): AgentControl[]
 }
 
+export interface AgentControlsOptions {
+  /**
+   * Called before a step touches its control, and before a person is asked about one. Show where the
+   * agent is, such as on an AgentRegion from `@atom63/ui-react`, and return a promise to hold the step
+   * until the person has seen it. Return `false` to leave the step undone, such as when they took over.
+   */
+  onStep?: (
+    step: AgentControlStep,
+    element: HTMLElement
+  ) => boolean | void | Promise<boolean | void>
+}
+
 interface Approval {
   element: HTMLElement
   /** What every control in the region held when the person was asked. */
@@ -80,7 +92,10 @@ export function isAgentEvent(event: Event): boolean {
 }
 
 /** `getRoot` returns the region the agent may operate; everything outside it stays out of reach. */
-export function createAgentControls(getRoot: () => HTMLElement | null): AgentControls {
+export function createAgentControls(
+  getRoot: () => HTMLElement | null,
+  { onStep }: AgentControlsOptions = {}
+): AgentControls {
   const refs = new WeakMap<HTMLElement, string>()
   const approvals = new Map<string, Approval>()
   /** Fields once seen as secret stay secret, so "show password" does not reveal them to the agent. */
@@ -152,6 +167,17 @@ export function createAgentControls(getRoot: () => HTMLElement | null): AgentCon
     }
     if (step.action === 'set' && (kind === 'switch') !== (typeof step.value === 'boolean')) {
       return failed(`"${name}" takes ${kind === 'switch' ? 'true or false' : 'text'}.`)
+    }
+
+    if (onStep) {
+      // A list takes a moment to render: ask for it now, so nothing waits between the answer and the change.
+      if (kind === 'select' && !listOf(element)) await renderList(element)
+      const goOn = await onStep(step, element)
+      if (goOn === false) return failed('The person took over, so this step did not run.')
+      // The page may have changed while the person looked.
+      if (!elements().includes(element) || isDisabled(element)) {
+        return failed(`"${name}" is no longer available.`)
+      }
     }
 
     const message = approvalOf(element)
@@ -328,6 +354,17 @@ async function settles(done: () => boolean): Promise<boolean> {
   return false
 }
 
+/**
+ * A closed select has no list until something asks for it. A value no option can have makes Base UI
+ * render the list and change nothing.
+ */
+async function renderList(trigger: HTMLElement): Promise<void> {
+  const input = formInputOf(trigger)
+  if (!input) return
+  type(input, '\u0000')
+  await settles(() => listOf(trigger) !== null)
+}
+
 /** Sets a value and says what went wrong, if anything did. */
 async function set(
   element: HTMLElement,
@@ -346,12 +383,7 @@ async function set(
     if (holds()) return undefined
     press(input)
   } else if (kind === 'select') {
-    // A closed select has no list until something asks for it. A value no option can have makes
-    // Base UI render the list and change nothing.
-    if (!listOf(element)) {
-      type(input, '\u0000')
-      await settles(() => listOf(element) !== null)
-    }
+    if (!listOf(element)) await renderList(element)
     if (listOf(element)?.getAttribute('aria-multiselectable') === 'true')
       return 'takes several values, which an agent cannot set yet.'
     const options = optionsOf(element).map(textOf)

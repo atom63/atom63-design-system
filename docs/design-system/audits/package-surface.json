@@ -370,6 +370,7 @@
           "import": "./dist/preview/index.js"
         },
         "./recipes.css": "./src/styles/recipes.css",
+        "./recipes/agent-region.css": "./src/components/agent-region/agent-region.css",
         "./recipes/amount.css": "./src/components/amount/amount.css",
         "./recipes/app-view.css": "./src/components/app-view/app-view.css",
         "./recipes/art-plate.css": "./src/components/art-plate/art-plate.css",
@@ -533,6 +534,7 @@
         "./preview",
         "./recipes.css",
         "./recipes/accordion.css",
+        "./recipes/agent-region.css",
         "./recipes/alert-dialog.css",
         "./recipes/alert.css",
         "./recipes/amount.css",
