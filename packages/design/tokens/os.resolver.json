@@ -467,6 +467,13 @@
                       }
                     }
                   }
+                },
+                "selection-box": {
+                  "color": {
+                    "$type": "color",
+                    "$value": "{a63.text.accent}",
+                    "$description": "The edge and tint of the box dragged around items to select them. Only Windows draws it in the accent; elsewhere its reader falls back to a grey."
+                  }
                 }
               }
             }

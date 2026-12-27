@@ -4098,6 +4098,37 @@
         }
       }
     },
+    "selection-box": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/selection-box.browser.test.ts › SelectionBox golden cells match Chromium"
+        },
+        "outcomes": {
+          "box-selects-what-it-touches": "tested",
+          "box-keeps-the-selection-with-a-key": "tested",
+          "box-scrolls-the-list": "tested",
+          "escape-brings-the-selection-back": "tested",
+          "box-is-hidden-from-assistive-technology": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing"
+        },
+        "outcomes": {
+          "box-selects-what-it-touches": "untested",
+          "box-keeps-the-selection-with-a-key": "untested",
+          "box-scrolls-the-list": "untested",
+          "escape-brings-the-selection-back": "untested",
+          "box-is-hidden-from-assistive-technology": "untested"
+        }
+      }
+    },
     "separator": {
       "react": {
         "role": "product",

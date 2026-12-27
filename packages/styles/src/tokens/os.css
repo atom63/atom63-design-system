@@ -76,6 +76,8 @@
     --a63-os-caption-close-foreground: var(--a63-action-danger-foreground);
     --a63-os-caption-close-pressed-background: var(--a63-action-danger-hover);
     --a63-os-caption-close-pressed-shadow: none;
+    /* The edge and tint of the box dragged around items to select them. Only Windows draws it in the accent; elsewhere its reader falls back to a grey. */
+    --a63-os-selection-box-color: var(--a63-text-accent);
     --a63-if-os-windows: ;
   }
 
@@ -117,5 +119,6 @@
     --a63-os-caption-close-foreground: var(--a63-if-os-windows) var(--a63-action-danger-foreground);
     --a63-os-caption-close-pressed-background: var(--a63-if-os-windows)
       var(--a63-action-danger-hover);
+    --a63-os-selection-box-color: var(--a63-if-os-windows) var(--a63-text-accent);
   }
 }

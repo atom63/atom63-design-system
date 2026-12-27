@@ -1,0 +1,21 @@
+/*
+ * SelectionBox structure: where the box is. The recipe
+ * (packages/design/components/selection-box/recipe.json, printed below the marker) paints it;
+ * `pnpm generate:design` writes selection-box.css from the two. Edit structure here and values there;
+ * never edit selection-box.css.
+ *
+ * The list measures the box from the top left corner of its content whichever way the text runs, so
+ * the box starts there and is moved, never placed from the inline start.
+ */
+
+.a63-SelectionBox {
+  position: absolute;
+  inset: 0 auto auto 0;
+  box-sizing: border-box;
+  inline-size: var(--selection-box-width);
+  block-size: var(--selection-box-height);
+  translate: var(--selection-box-x) var(--selection-box-y);
+  pointer-events: none;
+}
+
+/* @recipe: the generated recipe rules go here. */

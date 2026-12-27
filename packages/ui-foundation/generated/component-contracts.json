@@ -3962,6 +3962,17 @@
         }
       }
     },
+    "selection-box": {
+      "source": "packages/design/components/selection-box/component.json",
+      "exportName": "selectionBoxContract",
+      "maturity": "preview",
+      "description": "The box dragged around items, of @atom63/ui-react/desktop.",
+      "axes": [],
+      "slots": ["selection-box"],
+      "states": ["dragging"],
+      "tokenSlots": [],
+      "visualArchetypes": []
+    },
     "separator": {
       "source": "packages/design/components/separator/component.json",
       "exportName": "separatorContract",
