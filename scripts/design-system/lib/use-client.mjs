@@ -26,6 +26,7 @@ export const serverSafeByPackage = {
   '@atom63/ui-react': [
     'src/lib/component-motion/image.generated.ts',
     'src/lib/component-motion/media-lightbox.generated.ts',
+    'src/media/hooks/use-reduced-motion.ts',
     'src/media/media-lightbox/direction.ts',
     'src/media/media-lightbox/labels.ts',
     'src/media/media-lightbox/motion.ts',

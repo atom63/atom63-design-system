@@ -160,22 +160,6 @@
       "segmented-control"
     ]
   },
-  "art-plate": {
-    "summary": "Art Plate shows a full-bleed picture that owns its crop and keeps a safe area for headline and product UI.",
-    "when": "A landing hero, a section band or a portfolio cover where the picture leads and content sits in a calm part of it.",
-    "whenNot": [
-      {
-        "case": "Product UI floating on the picture",
-        "use": "layered-scene"
-      },
-      {
-        "case": "A picture that is content in itself",
-        "use": "image"
-      }
-    ],
-    "guidance": ["Keep text in the calm part of the picture and check its contrast in both modes."],
-    "related": ["card", "frame", "progressive-blur"]
-  },
   "autocomplete": {
     "summary": "Autocomplete combines text entry with a filtered, keyboard-navigable collection.",
     "when": "A text field that suggests values as people type, where their own text is also a valid answer.",
@@ -1300,22 +1284,6 @@
     ],
     "guidance": ["Connect htmlFor to the control id; placeholder text is not a label."],
     "related": ["field", "input", "checkbox"]
-  },
-  "layered-scene": {
-    "summary": "Layered Scene stacks a plate, a stage of product UI and an inert foreground cut-out so the interface sits inside the picture.",
-    "when": "A landing or portfolio hero where live product UI floats on artwork and part of the scene passes in front of it.",
-    "whenNot": [
-      {
-        "case": "A picture with content in its calm part",
-        "use": "art-plate"
-      },
-      {
-        "case": "A plain product shot",
-        "use": "image"
-      }
-    ],
-    "guidance": ["Keep the UI readable: only its edge goes behind the scene."],
-    "related": ["art-plate", "frame", "card"]
   },
   "load-more-trigger": {
     "summary": "Load More Trigger is an observable sentinel row for incremental collection loading.",
@@ -2575,22 +2543,6 @@
     ],
     "guidance": ["Say what is loading, in its label or beside it."],
     "related": ["progress", "skeleton", "loading-region", "load-more-trigger"]
-  },
-  "spot": {
-    "summary": "Spot draws a small geometric illustration from the category palette for onboarding, empty and first-run screens.",
-    "when": "A friendly picture on a screen that has no artwork: an onboarding step, an empty state, a feature intro.",
-    "whenNot": [
-      {
-        "case": "A picture you have",
-        "use": "image"
-      },
-      {
-        "case": "A whole hero",
-        "use": "art-plate"
-      }
-    ],
-    "guidance": ["Use one for each message."],
-    "related": ["empty", "art-plate", "item"]
   },
   "stat": {
     "summary": "Stat is a key figure on a dashboard: a label, a value in a large tabular figure, and an optional change against an earlier period.",

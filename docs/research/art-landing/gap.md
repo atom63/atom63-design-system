@@ -1,5 +1,8 @@
 # Art-landing gap analysis
 
+> History. `ArtPlate` and `LayeredScene`, built from this analysis, were removed on 2026-12-27: no template or
+> app used them.
+
 Compares [teardown.md](./teardown.md) with Atom63 as it is on `main` (f6e5415e). Docs only; no
 code is written until YZ confirms the priorities and the open decisions at the end.
 

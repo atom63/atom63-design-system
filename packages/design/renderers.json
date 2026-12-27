@@ -299,10 +299,6 @@
           "file": "packages/styles/src/recipe-cells/chat-sources.browser.test.ts",
           "name": "ChatSources golden cells match Chromium"
         },
-        "art-plate": {
-          "file": "packages/styles/src/recipe-cells/art-plate.browser.test.ts",
-          "name": "ArtPlate golden cells match Chromium"
-        },
         "connected-panel": {
           "file": "packages/styles/src/recipe-cells/connected-panel.browser.test.ts",
           "name": "ConnectedPanel golden cells match Chromium"
@@ -351,10 +347,6 @@
           "file": "packages/styles/src/recipe-cells/drawer.browser.test.ts",
           "name": "Drawer golden cells match Chromium"
         },
-        "layered-scene": {
-          "file": "packages/styles/src/recipe-cells/layered-scene.browser.test.ts",
-          "name": "LayeredScene golden cells match Chromium"
-        },
         "button-group": {
           "file": "packages/styles/src/recipe-cells/button-group.browser.test.ts",
           "name": "ButtonGroup golden cells match Chromium"
@@ -370,10 +362,6 @@
         "media-tile": {
           "file": "packages/styles/src/recipe-cells/media-tile.browser.test.ts",
           "name": "MediaTile golden cells match Chromium"
-        },
-        "spot": {
-          "file": "packages/styles/src/recipe-cells/spot.browser.test.ts",
-          "name": "Spot golden cells match Chromium"
         },
         "window": {
           "file": "packages/styles/src/recipe-cells/window.browser.test.ts",

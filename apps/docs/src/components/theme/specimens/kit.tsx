@@ -72,8 +72,3 @@ export const PICTURE_MUTED = `data:image/svg+xml;utf8,${encodeURIComponent(
     .replaceAll('#6d7f9c', '#808080')
     .replaceAll('#35506b', '#505050')
 )}`
-
-/** The front hill alone on a clear ground, for a layer that stands before the content. */
-export const PICTURE_FRONT = `data:image/svg+xml;utf8,${encodeURIComponent(
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540"><path d="M0 500 260 450 520 505 760 460 960 510V540H0Z" fill="#35506b"/></svg>'
-)}`

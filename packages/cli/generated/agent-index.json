@@ -17,7 +17,6 @@
      "appViewContract",
      "appearanceMenuContract",
      "appearancePanelContract",
-     "artPlateContract",
      "autocompleteContract",
      "avatarContract",
      "badgeContract",
@@ -83,7 +82,6 @@
      "itemContract",
      "kbdContract",
      "labelContract",
-     "layeredSceneContract",
      "loadMoreTriggerContract",
      "loadingRegionContract",
      "marqueeContract",
@@ -162,7 +160,6 @@
      "skeletonContract",
      "sliderContract",
      "spinnerContract",
-     "spotContract",
      "statContract",
      "stepsContract",
      "surfaces",
@@ -242,7 +239,6 @@
      "AlertTitle",
      "Amount",
      "AnimatedCheck",
-     "ArtPlate",
      "Atom63Theme",
      "Autocomplete",
      "AutocompleteClear",
@@ -493,11 +489,6 @@
      "Kbd",
      "KbdGroup",
      "Label",
-     "LayeredScene",
-     "LayeredSceneContent",
-     "LayeredSceneForeground",
-     "LayeredScenePlate",
-     "LayeredSceneStage",
      "LoadMoreTrigger",
      "LoadingRegion",
      "Marquee",
@@ -633,7 +624,6 @@
      "Slider",
      "SliderValue",
      "Spinner",
-     "Spot",
      "Stat",
      "Steps",
      "Switch",
@@ -8922,122 +8912,6 @@
    "contract": {
     "archetypes": [
      {
-      "description": "In-flow containers and content surfaces that do not inherently manipulate state.",
-      "id": "surface",
-      "label": "Static content surfaces"
-     }
-    ],
-    "axes": [
-     {
-      "name": "sizes",
-      "values": [
-       "viewport",
-       "band",
-       "card"
-      ],
-      "default": "viewport"
-     },
-     {
-      "name": "safeAreas",
-      "values": [
-       "top",
-       "bottom",
-       "center",
-       "start",
-       "end"
-      ],
-      "default": "top"
-     },
-     {
-      "name": "tones",
-      "values": [
-       "page",
-       "media"
-      ],
-      "default": "page"
-     },
-     {
-      "name": "veils",
-      "values": [
-       "none",
-       "soft",
-       "strong"
-      ],
-      "default": "none"
-     }
-    ],
-    "exportName": "artPlateContract",
-    "requiredParts": [],
-    "slots": [
-     "art-plate",
-     "art-plate-image",
-     "art-plate-content"
-    ],
-    "source": "packages/design/components/art-plate/component.json",
-    "states": [
-     "rest"
-    ],
-    "tokenSlots": []
-   },
-   "exports": {
-    "types": [
-     "ArtPlateFocus",
-     "ArtPlateProps"
-    ],
-    "values": [
-     "ArtPlate"
-    ]
-   },
-   "group": {
-    "id": "content-and-surfaces",
-    "title": "Content and surfaces"
-   },
-   "guidance": [
-    "Keep text in the calm part of the picture and check its contrast in both modes."
-   ],
-   "importPath": "@atom63/ui-react",
-   "label": "Art Plate",
-   "markdown": "# Art Plate\n\nArt Plate shows a full-bleed picture that owns its crop and keeps a safe area for headline and product UI.\n\n**Status:** Preview\n\n## When to use\n\nA landing hero, a section band or a portfolio cover where the picture leads and content sits in a calm part of it.\n\n| Not for | Use instead |\n| --- | --- |\n| Product UI floating on the picture | [Layered Scene](/components/layered-scene) |\n| A picture that is content in itself | [Image](/docs/media) |\n\n## Guidance\n\n- Keep text in the calm part of the picture and check its contrast in both modes.\n\n## Usage\n\n```tsx\nimport { ArtPlate } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `ArtPlate`\n\n**Types:** `ArtPlateFocus`, `ArtPlateProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/design/components/art-plate/component.json` (`artPlateContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `sizes` | `viewport`, `band`, `card` | `viewport` |\n| `safeAreas` | `top`, `bottom`, `center`, `start`, `end` | `top` |\n| `tones` | `page`, `media` | `page` |\n| `veils` | `none`, `soft`, `strong` | `none` |\n\n**Slots:** `art-plate`, `art-plate-image`, `art-plate-content`\n\n**States:** `rest`\n\n**Visual archetype:** Static content surfaces — In-flow containers and content surfaces that do not inherently manipulate state.\n\n## Related components\n\n- [Card](/components/card)\n- [Frame](/components/frame)\n- [Progressive Blur](/components/progressive-blur)\n",
-   "related": [
-    "card",
-    "frame",
-    "progressive-blur"
-   ],
-   "route": "/components/art-plate",
-   "slug": "art-plate",
-   "status": "preview",
-   "stories": {
-    "file": "packages/ui-react/src/components/art-plate/art-plate.stories.tsx",
-    "names": [
-     "Playground",
-     "Viewport",
-     "SafeAreas",
-     "Card",
-     "Themes"
-    ],
-    "source": "import { artPlateContract, themes } from '@atom63/ui-foundation'\nimport { ArtPlate, Button, UIProvider } from '@atom63/ui-react'\nimport '@atom63/ui-react/styles.css'\nimport type { Meta, StoryObj } from '@storybook/react-vite'\n\n// Remote pictures are pinned to one placeholder in the visual and craft runs.\nconst PLATE = 'https://picsum.photos/id/1018/1920/1080'\n\nconst meta = {\n  title: 'UI React/ArtPlate',\n  component: ArtPlate,\n  parameters: { layout: 'fullscreen' },\n  argTypes: {\n    safeArea: { control: 'inline-radio', options: artPlateContract.safeAreas },\n    size: { control: 'inline-radio', options: artPlateContract.sizes },\n    tone: { control: 'inline-radio', options: artPlateContract.tones },\n    veil: { control: 'inline-radio', options: artPlateContract.veils },\n  },\n  args: {\n    alt: '',\n    focus: { x: 0.5, y: 0.7 },\n    safeArea: 'top',\n    size: 'band',\n    src: PLATE,\n    tone: 'media',\n    veil: 'soft',\n  },\n} satisfies Meta<typeof ArtPlate>\n\nexport default meta\ntype Story = StoryObj<typeof meta>\n\nfunction HeroCopy() {\n  return (\n    <div style={{ display: 'grid', gap: 'var(--a63-space-4)', maxInlineSize: '36rem' }}>\n      <h1\n        style={{\n          margin: 0,\n          fontSize: 'var(--a63-type-display-large-font-size)',\n          lineHeight: 'var(--a63-type-display-large-line-height)',\n        }}\n      >\n        Render at the speed of thought\n      </h1>\n      <p style={{ margin: 0 }}>A motion timeline that renders in the browser.</p>\n      <div style={{ display: 'flex', gap: 'var(--a63-space-2)' }}>\n        <Button>Start free</Button>\n        <Button variant=\"outline\">Read the docs</Button>\n      </div>\n    </div>\n  )\n}\n\nexport const Playground: Story = {\n  render: args => (\n    <ArtPlate {...args}>\n      <HeroCopy />\n    </ArtPlate>\n  ),\n}\n\nexport const Viewport: Story = {\n  args: { priority: true, size: 'viewport', safeArea: 'center' },\n  render: args => (\n    <ArtPlate {...args}>\n      <HeroCopy />\n    </ArtPlate>\n  ),\n}\n\nexport const SafeAreas: Story = {\n  render: args => (\n    <div style={{ display: 'grid', gap: 'var(--a63-space-4)' }}>\n      {artPlateContract.safeAreas.map(safeArea => (\n        <ArtPlate key={safeArea} {...args} safeArea={safeArea}>\n          <p style={{ margin: 0 }}>safeArea=&quot;{safeArea}&quot;</p>\n        </ArtPlate>\n      ))}\n    </div>\n  ),\n}\n\nexport const Card: Story = {\n  args: { size: 'card', safeArea: 'bottom', veil: 'strong' },\n  render: args => (\n    <div style={{ padding: 'var(--a63-space-6)' }}>\n      <ArtPlate {...args}>\n        <p style={{ margin: 0 }}>Ship your next render tonight.</p>\n      </ArtPlate>\n    </div>\n  ),\n}\n\nexport const Themes: Story = {\n  tags: ['no-visual'],\n  render: () => (\n    <div style={{ display: 'grid', gap: 'var(--a63-space-3)' }}>\n      {themes.map(theme =>\n        (['light', 'dark'] as const).map(mode => (\n          <UIProvider key={`${theme}-${mode}`} mode={mode} theme={theme}>\n            <div style={{ background: 'var(--a63-surface-page)', padding: 'var(--a63-space-3)' }}>\n              <ArtPlate alt=\"\" safeArea=\"start\" size=\"card\" src={PLATE} tone=\"page\" veil=\"strong\">\n                <p style={{ margin: 0 }}>\n                  {theme} / {mode}\n                </p>\n              </ArtPlate>\n            </div>\n          </UIProvider>\n        ))\n      )}\n    </div>\n  ),\n}\n"
-   },
-   "summary": "Art Plate shows a full-bleed picture that owns its crop and keeps a safe area for headline and product UI.",
-   "usage": "A landing hero, a section band or a portfolio cover where the picture leads and content sits in a calm part of it.",
-   "usageExports": [
-    "ArtPlate"
-   ],
-   "whenNot": [
-    {
-     "case": "Product UI floating on the picture",
-     "use": "layered-scene"
-    },
-    {
-     "case": "A picture that is content in itself",
-     "use": "image"
-    }
-   ]
-  },
-  {
-   "axisGuidance": null,
-   "contract": {
-    "archetypes": [
-     {
       "description": "Compact presentational labels, statuses, and keyboard hints.",
       "id": "marker",
       "label": "Markers and keycaps"
@@ -11558,110 +11432,6 @@
     ],
     "axes": [
      {
-      "name": "placements",
-      "values": [
-       "center-bottom",
-       "end-bottom",
-       "start-bottom"
-      ],
-      "default": "center-bottom"
-     },
-     {
-      "name": "widths",
-      "values": [
-       "wide",
-       "half"
-      ],
-      "default": "wide"
-     }
-    ],
-    "exportName": "layeredSceneContract",
-    "requiredParts": [],
-    "slots": [
-     "layered-scene",
-     "layered-scene-content",
-     "layered-scene-stage",
-     "layered-scene-foreground"
-    ],
-    "source": "packages/design/components/layered-scene/component.json",
-    "states": [
-     "rest"
-    ],
-    "tokenSlots": []
-   },
-   "exports": {
-    "types": [
-     "LayeredSceneForegroundProps",
-     "LayeredScenePlateProps",
-     "LayeredSceneProps"
-    ],
-    "values": [
-     "LayeredScene",
-     "LayeredSceneContent",
-     "LayeredSceneForeground",
-     "LayeredScenePlate",
-     "LayeredSceneStage"
-    ]
-   },
-   "group": {
-    "id": "content-and-surfaces",
-    "title": "Content and surfaces"
-   },
-   "guidance": [
-    "Keep the UI readable: only its edge goes behind the scene."
-   ],
-   "importPath": "@atom63/ui-react",
-   "label": "Layered Scene",
-   "markdown": "# Layered Scene\n\nLayered Scene stacks a plate, a stage of product UI and an inert foreground cut-out so the interface sits inside the picture.\n\n**Status:** Preview\n\n## When to use\n\nA landing or portfolio hero where live product UI floats on artwork and part of the scene passes in front of it.\n\n| Not for | Use instead |\n| --- | --- |\n| A picture with content in its calm part | [Art Plate](/components/art-plate) |\n| A plain product shot | [Image](/docs/media) |\n\n## Guidance\n\n- Keep the UI readable: only its edge goes behind the scene.\n\n## Usage\n\n```tsx\nimport { LayeredScene, LayeredScenePlate, LayeredSceneContent, LayeredSceneStage, LayeredSceneForeground } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `LayeredScene`, `LayeredSceneContent`, `LayeredSceneForeground`, `LayeredScenePlate`, `LayeredSceneStage`\n\n**Types:** `LayeredSceneForegroundProps`, `LayeredScenePlateProps`, `LayeredSceneProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/design/components/layered-scene/component.json` (`layeredSceneContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `placements` | `center-bottom`, `end-bottom`, `start-bottom` | `center-bottom` |\n| `widths` | `wide`, `half` | `wide` |\n\n**Slots:** `layered-scene`, `layered-scene-content`, `layered-scene-stage`, `layered-scene-foreground`\n\n**States:** `rest`\n\n**Visual archetype:** Static content surfaces — In-flow containers and content surfaces that do not inherently manipulate state.\n\n## Related components\n\n- [Art Plate](/components/art-plate)\n- [Frame](/components/frame)\n- [Card](/components/card)\n",
-   "related": [
-    "art-plate",
-    "frame",
-    "card"
-   ],
-   "route": "/components/layered-scene",
-   "slug": "layered-scene",
-   "status": "preview",
-   "stories": {
-    "file": "packages/ui-react/src/components/layered-scene/layered-scene.stories.tsx",
-    "names": [
-     "Playground",
-     "EndPlacement",
-     "WithoutForeground"
-    ],
-    "source": "import { layeredSceneContract } from '@atom63/ui-foundation'\nimport {\n  Badge,\n  Button,\n  Frame,\n  FrameDescription,\n  FrameHeader,\n  FramePanel,\n  FrameTitle,\n  LayeredScene,\n  LayeredSceneContent,\n  LayeredSceneForeground,\n  LayeredScenePlate,\n  LayeredSceneStage,\n} from '@atom63/ui-react'\nimport '@atom63/ui-react/styles.css'\nimport type { Meta, StoryObj } from '@storybook/react-vite'\n\n// Remote pictures are pinned to one placeholder in the visual and craft runs.\nconst PLATE = 'https://picsum.photos/id/1018/1920/1080'\nconst FOCUS = { x: 0.5, y: 0.7 }\n\n// A stand-in cut-out: a ridge across the bottom eighth of the plate, transparent\n// above it. A real scene uses a cut-out of its own plate.\nconst RIDGE =\n  'data:image/svg+xml,' +\n  encodeURIComponent(\n    '<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\" preserveAspectRatio=\"xMidYMid slice\"><path fill-opacity=\"0.9\" d=\"M0 1000 L180 960 L360 990 L560 945 L760 985 L980 950 L1180 990 L1400 955 L1620 985 L1920 960 L1920 1080 L0 1080 Z\"/></svg>'\n  )\n\nconst meta = {\n  title: 'UI React/LayeredScene',\n  component: LayeredScene,\n  parameters: { layout: 'fullscreen' },\n  argTypes: {\n    placement: { control: 'inline-radio', options: layeredSceneContract.placements },\n    width: { control: 'inline-radio', options: layeredSceneContract.widths },\n  },\n  args: { placement: 'center-bottom', width: 'wide' },\n} satisfies Meta<typeof LayeredScene>\n\nexport default meta\ntype Story = StoryObj<typeof meta>\n\nfunction ProductWindow() {\n  return (\n    <Frame>\n      <FrameHeader>\n        <FrameTitle>Render queue</FrameTitle>\n        <FrameDescription>3 jobs running on 4 workers</FrameDescription>\n      </FrameHeader>\n      <FramePanel>\n        <div style={{ display: 'grid', gap: 'var(--a63-space-2)' }}>\n          <span>title-sequence.mov · 72%</span>\n          <span>logo-sting.mov · 40%</span>\n          <span>lower-thirds.mov · queued</span>\n        </div>\n        {/* Empty room at the bottom of the window: the only part the cut-out may cover. */}\n        <div style={{ blockSize: 'var(--spacing-24)' }} />\n      </FramePanel>\n    </Frame>\n  )\n}\n\nfunction Copy() {\n  return (\n    <>\n      <Badge variant=\"secondary\">Browser-native rendering</Badge>\n      <h1\n        style={{\n          margin: 0,\n          fontSize: 'var(--a63-type-display-large-font-size)',\n          lineHeight: 'var(--a63-type-display-large-line-height)',\n          maxInlineSize: '18ch',\n        }}\n      >\n        Render at the speed of thought\n      </h1>\n      <p style={{ margin: 0 }}>A motion timeline that renders in the browser.</p>\n      <div style={{ display: 'flex', gap: 'var(--a63-space-2)' }}>\n        <Button>Start free</Button>\n        <Button variant=\"outline\">Take a tour</Button>\n      </div>\n    </>\n  )\n}\n\nexport const Playground: Story = {\n  render: args => (\n    <LayeredScene {...args}>\n      <LayeredScenePlate alt=\"\" focus={FOCUS} priority src={PLATE} />\n      <LayeredSceneContent>\n        <Copy />\n      </LayeredSceneContent>\n      <LayeredSceneStage>\n        <ProductWindow />\n      </LayeredSceneStage>\n      <LayeredSceneForeground focus={FOCUS} priority src={RIDGE} />\n    </LayeredScene>\n  ),\n}\n\nexport const EndPlacement: Story = {\n  args: { placement: 'end-bottom', width: 'half' },\n  render: Playground.render,\n}\n\nexport const WithoutForeground: Story = {\n  render: args => (\n    <LayeredScene {...args}>\n      <LayeredScenePlate alt=\"\" focus={FOCUS} src={PLATE} />\n      <LayeredSceneContent>\n        <Copy />\n      </LayeredSceneContent>\n      <LayeredSceneStage>\n        <ProductWindow />\n      </LayeredSceneStage>\n    </LayeredScene>\n  ),\n}\n"
-   },
-   "summary": "Layered Scene stacks a plate, a stage of product UI and an inert foreground cut-out so the interface sits inside the picture.",
-   "usage": "A landing or portfolio hero where live product UI floats on artwork and part of the scene passes in front of it.",
-   "usageExports": [
-    "LayeredScene",
-    "LayeredScenePlate",
-    "LayeredSceneContent",
-    "LayeredSceneStage",
-    "LayeredSceneForeground"
-   ],
-   "whenNot": [
-    {
-     "case": "A picture with content in its calm part",
-     "use": "art-plate"
-    },
-    {
-     "case": "A plain product shot",
-     "use": "image"
-    }
-   ]
-  },
-  {
-   "axisGuidance": null,
-   "contract": {
-    "archetypes": [
-     {
-      "description": "In-flow containers and content surfaces that do not inherently manipulate state.",
-      "id": "surface",
-      "label": "Static content surfaces"
-     }
-    ],
-    "axes": [
-     {
       "name": "directions",
       "values": [
        "incoming",
@@ -12190,133 +11960,6 @@
     {
      "case": "A line people drag",
      "use": "resizable"
-    }
-   ]
-  },
-  {
-   "axisGuidance": null,
-   "contract": {
-    "archetypes": [
-     {
-      "description": "In-flow containers and content surfaces that do not inherently manipulate state.",
-      "id": "surface",
-      "label": "Static content surfaces"
-     }
-    ],
-    "axes": [
-     {
-      "name": "compositions",
-      "values": [
-       "orbit",
-       "stack",
-       "scatter"
-      ],
-      "default": "orbit"
-     },
-     {
-      "name": "aspects",
-      "values": [
-       "square",
-       "wide"
-      ],
-      "default": "square"
-     },
-     {
-      "name": "plates",
-      "values": [
-       "muted",
-       "none"
-      ],
-      "default": "muted"
-     },
-     {
-      "name": "hues",
-      "values": [
-       "red",
-       "orange",
-       "amber",
-       "yellow",
-       "lime",
-       "green",
-       "emerald",
-       "teal",
-       "cyan",
-       "sky",
-       "blue",
-       "indigo",
-       "violet",
-       "purple",
-       "fuchsia",
-       "pink",
-       "rose",
-       "neutral"
-      ]
-     }
-    ],
-    "exportName": "spotContract",
-    "requiredParts": [],
-    "slots": [
-     "spot",
-     "spot-shape",
-     "spot-mark"
-    ],
-    "source": "packages/design/components/spot/component.json",
-    "states": [
-     "rest"
-    ],
-    "tokenSlots": []
-   },
-   "exports": {
-    "types": [
-     "SpotHue",
-     "SpotProps"
-    ],
-    "values": [
-     "Spot"
-    ]
-   },
-   "group": {
-    "id": "content-and-surfaces",
-    "title": "Content and surfaces"
-   },
-   "guidance": [
-    "Use one for each message."
-   ],
-   "importPath": "@atom63/ui-react",
-   "label": "Spot",
-   "markdown": "# Spot\n\nSpot draws a small geometric illustration from the category palette for onboarding, empty and first-run screens.\n\n**Status:** Preview\n\n## When to use\n\nA friendly picture on a screen that has no artwork: an onboarding step, an empty state, a feature intro.\n\n| Not for | Use instead |\n| --- | --- |\n| A picture you have | [Image](/docs/media) |\n| A whole hero | [Art Plate](/components/art-plate) |\n\n## Guidance\n\n- Use one for each message.\n\n## Usage\n\n```tsx\nimport { Spot } from '@atom63/ui-react'\n```\n\n## API surface\n\n**Values:** `Spot`\n\n**Types:** `SpotHue`, `SpotProps`\n\nTypeScript remains the source of truth for complete prop contracts.\n\n## Contract\n\nSource: `packages/design/components/spot/component.json` (`spotContract` in `@atom63/ui-foundation`).\n\n| Axis | Values | Default |\n| --- | --- | --- |\n| `compositions` | `orbit`, `stack`, `scatter` | `orbit` |\n| `aspects` | `square`, `wide` | `square` |\n| `plates` | `muted`, `none` | `muted` |\n| `hues` | `red`, `orange`, `amber`, `yellow`, `lime`, `green`, `emerald`, `teal`, `cyan`, `sky`, `blue`, `indigo`, `violet`, `purple`, `fuchsia`, `pink`, `rose`, `neutral` | — |\n\n**Slots:** `spot`, `spot-shape`, `spot-mark`\n\n**States:** `rest`\n\n**Visual archetype:** Static content surfaces — In-flow containers and content surfaces that do not inherently manipulate state.\n\n## Related components\n\n- [Empty](/components/empty)\n- [Art Plate](/components/art-plate)\n- [Item](/components/item)\n",
-   "related": [
-    "empty",
-    "art-plate",
-    "item"
-   ],
-   "route": "/components/spot",
-   "slug": "spot",
-   "status": "preview",
-   "stories": {
-    "file": "packages/ui-react/src/components/spot/spot.stories.tsx",
-    "names": [
-     "Playground",
-     "Compositions",
-     "WithMark",
-     "Wide",
-     "Themes"
-    ],
-    "source": "import { spotContract, themes } from '@atom63/ui-foundation'\nimport { Spot, UIProvider } from '@atom63/ui-react'\nimport '@atom63/ui-react/styles.css'\nimport type { Meta, StoryObj } from '@storybook/react-vite'\nimport { Receipt } from 'lucide-react'\n\nconst meta = {\n  title: 'UI React/Spot',\n  component: Spot,\n  argTypes: {\n    aspect: { control: 'inline-radio', options: spotContract.aspects },\n    composition: { control: 'inline-radio', options: spotContract.compositions },\n    plate: { control: 'inline-radio', options: spotContract.plates },\n    hues: { control: 'check', options: spotContract.hues },\n  },\n  args: { aspect: 'square', composition: 'orbit', plate: 'muted' },\n} satisfies Meta<typeof Spot>\n\nexport default meta\ntype Story = StoryObj<typeof meta>\n\n/* A single spot at a card's illustration width. Stories that lay out several\n   spots set their own width instead. */\nconst cardWidth: NonNullable<Story['decorators']> = [\n  Story => (\n    <div style={{ inlineSize: 280, maxInlineSize: '100%' }}>\n      <Story />\n    </div>\n  ),\n]\n\nexport const Playground: Story = { decorators: cardWidth }\n\nexport const Compositions: Story = {\n  decorators: [\n    Story => (\n      <div style={{ inlineSize: 640, maxInlineSize: '100%' }}>\n        <Story />\n      </div>\n    ),\n  ],\n  render: () => (\n    <div style={{ display: 'grid', gap: 16, gridTemplateColumns: 'repeat(3, 1fr)' }}>\n      <Spot composition=\"orbit\" hues={['sky', 'amber', 'violet']} />\n      <Spot composition=\"stack\" hues={['green', 'pink', 'blue']} />\n      <Spot composition=\"scatter\" hues={['orange', 'teal', 'indigo']} />\n    </div>\n  ),\n}\n\nexport const WithMark: Story = {\n  decorators: cardWidth,\n  render: args => (\n    <Spot {...args}>\n      <Receipt aria-hidden />\n    </Spot>\n  ),\n}\n\nexport const Wide: Story = {\n  args: { aspect: 'wide', composition: 'scatter', hues: ['emerald', 'yellow', 'fuchsia'] },\n  decorators: [\n    Story => (\n      <div style={{ inlineSize: 480, maxInlineSize: '100%' }}>\n        <Story />\n      </div>\n    ),\n  ],\n}\n\nexport const Themes: Story = {\n  tags: ['no-visual'],\n  render: () => (\n    <div\n      style={{\n        display: 'grid',\n        gap: 12,\n        gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))',\n        inlineSize: 676,\n        maxInlineSize: '100%',\n      }}\n    >\n      {themes.map(theme =>\n        (['light', 'dark'] as const).map(mode => (\n          <UIProvider key={`${theme}-${mode}`} mode={mode} theme={theme}>\n            <div style={{ background: 'var(--a63-surface-page)', padding: '0.75rem' }}>\n              <Spot />\n            </div>\n          </UIProvider>\n        ))\n      )}\n    </div>\n  ),\n}\n"
-   },
-   "summary": "Spot draws a small geometric illustration from the category palette for onboarding, empty and first-run screens.",
-   "usage": "A friendly picture on a screen that has no artwork: an onboarding step, an empty state, a feature intro.",
-   "usageExports": [
-    "Spot"
-   ],
-   "whenNot": [
-    {
-     "case": "A picture you have",
-     "use": "image"
-    },
-    {
-     "case": "A whole hero",
-     "use": "art-plate"
     }
    ]
   },
@@ -14741,7 +14384,7 @@
   {
    "area": "docs",
    "label": "Typography",
-   "markdown": "# Typography\n\nThe type system targets dense information interfaces rather than marketing pages. Body text starts at 15px—between compact 14px UI conventions and the browser's 16px default—to balance information density with sustained reading.\n\n## Design intent\n\nI wanted a scale that serves three very different surfaces from the same tokens: portfolio pages with expressive display type, documentation with dense readable prose, and app panels with compact controls. The solution is one responsive scale plus an independent `--typography-scale` multiplier that any subtree can adjust.\n\nThe shipped scale is deliberately not fluid. It uses viewport breakpoints for pages and `data-window-size` overrides for OS windows, so a constrained window can use its own size band even on a wide viewport. The separate `data-a63-type-scale` axis adjusts the whole ramp for user preference.\n\n## Font families\n\n| CSS variable | Tailwind | Stack |\n|--------------|----------|-------|\n| `--font-family-sans` | `font-sans` | Geist, system UI |\n| `--font-family-serif` | `font-serif` | Brawler, Georgia |\n| `--font-family-mono` | `font-mono` | Geist Mono, monospace |\n\nI chose Geist because it's optimized for interfaces — generous x-height, clear at small sizes, and a mono companion that shares the same metrics. Brawler is reserved for rare editorial moments in the portfolio; the system defaults to sans, unless the theme names a face of its own.\n\nAqua does: it asks for Lucida Grande, which macOS includes, then Go, by the same designers. Import `@atom63/styles/fonts/go` in an app that offers Aqua, or other systems fall back to their own UI font. The files load only while Aqua is on. A font the user picks still wins.\n\n## How the scale works\n\nSeventeen steps from `2xs` (11px) to `11xl` (56px), with `md` (14px) between `sm` (13px) and `base` (15px) for interface text. Up to `9xl` (39px at mobile, 49px at `768px+`) the scale grows at `640px` and `768px`, and `[data-window-size='xs'|'sm'|'md'|'lg'|'xl']` applies the same bands inside OS windows; the two display steps, `10xl` (40px) and `11xl` (56px), stay the same at every width.\n\n## Mental model\n\nTypography has three separate jobs:\n\n| Job | What it controls | Examples |\n|-----|------------------|----------|\n| Reading | Long-form comfort | Prose, docs, descriptions |\n| Hierarchy | Relative importance | Page titles, section headers, labels |\n| Density | How much interface fits | Sidebars, tables, controls, OS windows |\n\nDo not solve all three with one heading scale. A docs page, a compact sidebar, and a portfolio hero need different hierarchy even when they share the same tokens.\n\n### Line-height strategy\n\nBody text (`xs` through `lg`) uses a ~1.5× ratio for comfortable reading. Display sizes (`xl` and above) compress to ~1.25× — tighter line-height at large sizes prevents headings from floating away from their content.\n\n### The scale multiplier\n\n`--typography-scale` defaults to `1`. The shipped `data-a63-type-scale` values map to `0.9` (`compact`), `1` (`normal`), `1.1` (`comfortable`), and `1.2` (`large`). OS window width is handled separately by `data-window-size`; the multiplier is a personalization control, not the window breakpoint mechanism.\n\n## Decisions worth knowing\n\n### 15px base, not 16px\n\nMost systems use 16px because browsers default to it. I chose 15px after testing information-dense layouts — docs tables, prop references, sidebar navigation. At 16px, content felt loose and wasted space. At 14px, extended reading got fatiguing. 15px is the sweet spot for my use cases: dense enough for tool interfaces, comfortable enough for documentation prose.\n\nHeadings (`h1` to `h6`) balance their lines (`text-wrap: balance`), so a two-line title never ends on a single word, and paragraphs, list items, definitions, quotes and captions avoid a one-word last line (`text-wrap: pretty`). Both rules have zero specificity, so `text-wrap` utilities and components override them. `Table` sets tabular figures, so numbers in a column line up; elsewhere use `tabular-nums` where figures stack or change in place, such as a stat or a timer.\n\nText without a size class takes the body role too, not the browser's 16px. `@atom63/styles` sets `--a63-type-body-font-size` and `--a63-type-body-line-height` (15/23) on `body` and on a phone scope (17/22 there), and the `@atom63/ui-react` reset sets them on `Atom63Theme` and `UIProvider`. `html` keeps the browser size, so `1rem` stays 16px and every rem-based token is unchanged. Set a size class or a text role where text should be smaller, such as `text-sm` in a dense table.\n\n### Breakpoints over fluid\n\nFluid typography (`clamp()`) assumes the viewport is the right proxy for text size. In the OS metaphor, multiple windows have arbitrary widths on one screen. Breakpoint jumps plus `data-window-size` attributes let window content follow its container band instead of the outer viewport.\n\n### No heading-element-to-scale mapping in CSS\n\nI don't automatically map `h1` to `9xl` or `h2` to `8xl` in the base tokens. Different surfaces need different heading scales — a docs `h2` should be smaller than a portfolio `h2`. The MDX variants handle heading sizing per context, and the raw scale stays available for explicit use via `text-*` utilities.\n\n### Visual hierarchy and semantics are separate\n\nA semantic `h2` does not always need to look like the second-largest text on the page. The `SectionHeader` pattern follows this rule: `variant` controls visual scale, while `level` can control document outline. That keeps accessibility and visual rhythm from fighting each other.\n\n## Text roles\n\nText roles name what text is for, after the Apple HIG text styles, so one intent works on every platform. Each role picks a step of the scale on the web and a `Font.TextStyle` (with Dynamic Type) on iOS. The source is `packages/design/tokens/type-roles.resolver.json`; each role has `--a63-type-<role>-font-size`, `-line-height`, `-font-weight` and `-font-weight-strong`, and the Tailwind utilities `text-<role>` and `text-<role>-strong` set all three at once.\n\n| Role | Web step | iOS text style |\n|------|----------|----------------|\n| `display-hero` | fluid, `10xl` (40px) to 72px, weight 600 | none (web only; iOS uses `display-large`) |\n| `display-large` | `11xl`, weight 600 | 56pt, scaled like `largeTitle` |\n| `display` | `10xl`, weight 600 | 40pt, scaled like `largeTitle` |\n| `large-title` | `6xl` | `largeTitle` |\n| `title-1` | `5xl` | `title` |\n| `title-2` | `3xl` | `title2` |\n| `title-3` | `2xl` | `title3` |\n| `headline` | `base`, weight 600 | `headline` |\n| `body` | `base` | `body` |\n| `prose` | `lg` | `body` |\n| `callout` | `md` | `callout` |\n| `subhead` | `sm` | `subheadline` |\n| `footnote` | `xs` | `footnote` |\n| `caption-1` | `xs` | `caption` |\n| `caption-2` | `2xs` | `caption2` |\n\n`-strong` is the emphasized weight: bold for the display roles, `large-title`, `title-1` and `title-2`, semibold for the rest. `-medium` is 500 on every role (`--a63-type-<role>-font-weight-medium`, the utility `text-<role>-medium`), the weight of interface labels: buttons, tabs, field labels and list titles. The system's own components read the same `--font-weight-medium`. The font axis can move every weight: under `data-a63-font=\"pixel\"`, normal is 800 and the heavier steps are 900, because that face draws its strokes as thin dots.\n\nEvery role also carries its tracking, `--a63-type-<role>-letter-spacing`, and the `text-<role>` utilities set it with the size, so a `tracking-*` utility is only needed to depart from it. It follows the Geist type system the face ships with: labels and running text, `caption-2` up to `prose`, at 0; headings tightening as they grow, −0.01em at `headline`, −0.015em at `title-3`, −0.02em at `title-2`, −0.025em at `title-1` and −0.03em at `large-title`, where the display roles take over. On iOS the text styles keep San Francisco's own tracking. The display roles are for balances, prices and hero headlines; iOS has no larger text style, so `AtomDisplayRole` draws them at the web size and scales it with Dynamic Type like `largeTitle`. For an amount such as `$13.25`, use `Amount` from `@atom63/ui-react` (`<Amount value={13.25} currency=\"USD\" />`, `size=\"lg\"` for `display-large`): it formats the value for the locale with `Intl.NumberFormat`, draws the fraction at half size and raised with tabular figures, and reads as one label. `fraction=\"baseline\"` keeps the half-size fraction on the baseline of the integer digits instead, as some banking apps draw a balance; `raised` is the default. Without the component, put the whole number in one `text-display tabular-nums` span and wrap the fraction in `amount-fraction`, which sets it at half size and raises it, or in `amount-fraction-baseline`, which sets it at half size on the baseline. On iOS, `AtomAmountText(13.25, currencyCode: \"USD\", role: .display)` formats the amount for the locale, draws the fraction the same way with monospaced digits and reads as one VoiceOver label, and `fraction: .baseline` keeps it on the baseline; `.atomDisplayFont()` sets a display role on any other text. Web sizes follow web conventions (body is 15px; iOS body is 17pt); the role is what stays the same. Size steps are fine while exploring; settled UI should use roles.\n\n`body` is the default for running text in an interface; `prose` is for long-form reading (lesson and article paragraphs and lists), one step larger on the web, as reading columns usually are, and the same as `body` on a phone, where 17px is already the reading size. `callout` is 14px interface text between `subhead` and `body`: buttons, sidebar and navigation items, control labels and meta lines, the size most web product libraries default to. It keeps Apple's order, where callout (16pt) sits between subheadline (15pt) and body (17pt).\n\n`display-hero` is for one marketing headline per page, such as a landing hero over an `ArtPlate`. It grows with the viewport from the `10xl` step on phones to 72px on wide screens (`clamp()`), with a line height of 1.05 times its size. The display roles track tighter still (−0.03em for `display`, −0.04em for `display-large`, −0.045em for `display-hero`). Headlines take their face from `--a63-font-display`, which defaults to `--a63-font-app`; set it to `var(--font-family-serif)` on a page or a section for serif headlines over sans UI, and loosen the tracking towards −0.025em for the serif.\n\n## Phone screens\n\nThe web scale is set for pages and desktop apps: body is 15px and compact control labels are 12–13px. A phone app screen reads at the iOS sizes instead, so `[data-a63-form-factor=\"phone\"]` gives a subtree the type steps and control sizing of a phone. `AppView layout=\"phone\"` (from `@atom63/ui-react/layout`) stamps it on the screen, along with the phone layout, where `<main>` becomes the scroll container. For phone sizes without that layout, so the document keeps scrolling, pass `formFactor=\"phone\"` to `Atom63Theme` or `UIProvider`. Overlays such as Dialog, Drawer and Toaster render in a portal outside that element, so a phone-only app also sets `data-a63-form-factor=\"phone\"` on `<html>`. Viewport width does not apply it, so a docs page or a marketing page on a phone keeps the web sizes.\n\n| Role | Web, under 640px | Phone (`data-a63-form-factor=\"phone\"`) | iOS text style |\n|------|------------------|-----------------------------------------|----------------|\n| `prose` | 16px (17px from 640px) | 17px | `body` 17pt |\n| `body`, `headline` | 15px | 17px | `body` 17pt |\n| `callout` | 14px | 16px | `callout` 16pt |\n| `subhead` | 13px | 15px | `subheadline` 15pt |\n| `footnote`, `caption-1` | 12px | 13px | `footnote` 13pt |\n| `caption-2` | 11px | 11px | `caption2` 11pt |\n| `title-3` | 19px | 20px | `title3` 20pt |\n| `title-2` | 21px | 22px | `title2` 22pt |\n| `title-1` | 26px | 28px | `title` 28pt |\n| `large-title` | 28px | 34px | `largeTitle` 34pt |\n| `display`, `display-large` | 40px, 56px | 40px, 56px | `AtomDisplayRole` |\n\nThe scope sets the steps themselves (`text-sm` is 15px and `text-base` 17px inside it), redeclares the text roles, and sizes controls the iOS way: heights of 36, 40, 44, 48 and 52px, and every standard control label (buttons, rows, fields, menus) at body size, with `xs` at footnote size for badges, shortcuts and initials. A Switch takes the iOS 26 shape: a pill knob 1.6 times as wide as it is tall (`--a63-switch-thumb-aspect`) on a track of about 63 by 28px. A grouped list (`ItemGroup variant=\"inset\"`) takes the iOS 26 Settings rows: its default and `sm` rows, static or interactive, are at least 52px tall (`--a63-inset-row-min-size`), so a 17px label sits in about 15px of space above and below, and the card has the `2xl` corner, 18px at defaults (`--a63-inset-group-radius`). Outside the phone scope neither variable is declared, and the group keeps its control-height rows and `--radius-lg` corner. The secondary line under a title or label (an Item, Field or Form description, a Frame or ConnectedPanel description) reads `--a63-control-font-size-secondary`, which the phone scope sets to subhead size (15px) so it stays below its 17px title; elsewhere it falls back to the control `sm` size. The type scale preference still multiplies the phone steps. Inside a phone screen, keep rows and labels on the component defaults or the text roles; shrinking them with `text-sm` or `text-xs` brings back the desktop sizes.\n\n## Usage guidance\n\n| Surface | Typical range | Scale multiplier |\n|---------|---------------|------------------|\n| Portfolio hero | `4xl`–`9xl` | Usually `normal`; user preference still applies |\n| Documentation prose | `sm`–`xl` | `1` |\n| App panels / OS windows | `xs`–`lg` | Window-size band + active type-scale axis |\n| Code blocks | `sm` mono | `1` |\n\n## Anti-patterns\n\n```tsx\n// Avoid: viewport-sized type inside a constrained panel.\n<aside className=\"w-80\">\n  <h2 className=\"text-5xl\">Settings</h2>\n</aside>\n```\n\nThe panel is narrow even if the viewport is wide. The text should respond to the container's role, not the browser width.\n\n```tsx\n// Prefer: choose a scale for the surface.\n<aside className=\"w-80\">\n  <h2 className=\"text-lg font-semibold\">Settings</h2>\n</aside>\n```\n\n## Review checklist\n\nWhen reviewing typography, ask:\n\n1. Is this text sized for its container, not only the viewport?\n2. Does the hierarchy still work if the content wraps?\n3. Is the line-height comfortable for the amount of reading?\n4. Are semantic heading levels valid independent of visual size?\n5. Is display type reserved for display moments?\n\n## In the vocabulary\n\nThe [Atom63 Learn vocabulary](https://learn.atom63.io/vocabulary) shows these ideas as a live demo, with the words to give an agent: [Text Roles](https://learn.atom63.io/vocabulary/text-roles), [Tabular Numbers](https://learn.atom63.io/vocabulary/tabular-numbers) and [Balanced Wrap](https://learn.atom63.io/vocabulary/text-balance).",
+   "markdown": "# Typography\n\nThe type system targets dense information interfaces rather than marketing pages. Body text starts at 15px—between compact 14px UI conventions and the browser's 16px default—to balance information density with sustained reading.\n\n## Design intent\n\nI wanted a scale that serves three very different surfaces from the same tokens: portfolio pages with expressive display type, documentation with dense readable prose, and app panels with compact controls. The solution is one responsive scale plus an independent `--typography-scale` multiplier that any subtree can adjust.\n\nThe shipped scale is deliberately not fluid. It uses viewport breakpoints for pages and `data-window-size` overrides for OS windows, so a constrained window can use its own size band even on a wide viewport. The separate `data-a63-type-scale` axis adjusts the whole ramp for user preference.\n\n## Font families\n\n| CSS variable | Tailwind | Stack |\n|--------------|----------|-------|\n| `--font-family-sans` | `font-sans` | Geist, system UI |\n| `--font-family-serif` | `font-serif` | Brawler, Georgia |\n| `--font-family-mono` | `font-mono` | Geist Mono, monospace |\n\nI chose Geist because it's optimized for interfaces — generous x-height, clear at small sizes, and a mono companion that shares the same metrics. Brawler is reserved for rare editorial moments in the portfolio; the system defaults to sans, unless the theme names a face of its own.\n\nAqua does: it asks for Lucida Grande, which macOS includes, then Go, by the same designers. Import `@atom63/styles/fonts/go` in an app that offers Aqua, or other systems fall back to their own UI font. The files load only while Aqua is on. A font the user picks still wins.\n\n## How the scale works\n\nSeventeen steps from `2xs` (11px) to `11xl` (56px), with `md` (14px) between `sm` (13px) and `base` (15px) for interface text. Up to `9xl` (39px at mobile, 49px at `768px+`) the scale grows at `640px` and `768px`, and `[data-window-size='xs'|'sm'|'md'|'lg'|'xl']` applies the same bands inside OS windows; the two display steps, `10xl` (40px) and `11xl` (56px), stay the same at every width.\n\n## Mental model\n\nTypography has three separate jobs:\n\n| Job | What it controls | Examples |\n|-----|------------------|----------|\n| Reading | Long-form comfort | Prose, docs, descriptions |\n| Hierarchy | Relative importance | Page titles, section headers, labels |\n| Density | How much interface fits | Sidebars, tables, controls, OS windows |\n\nDo not solve all three with one heading scale. A docs page, a compact sidebar, and a portfolio hero need different hierarchy even when they share the same tokens.\n\n### Line-height strategy\n\nBody text (`xs` through `lg`) uses a ~1.5× ratio for comfortable reading. Display sizes (`xl` and above) compress to ~1.25× — tighter line-height at large sizes prevents headings from floating away from their content.\n\n### The scale multiplier\n\n`--typography-scale` defaults to `1`. The shipped `data-a63-type-scale` values map to `0.9` (`compact`), `1` (`normal`), `1.1` (`comfortable`), and `1.2` (`large`). OS window width is handled separately by `data-window-size`; the multiplier is a personalization control, not the window breakpoint mechanism.\n\n## Decisions worth knowing\n\n### 15px base, not 16px\n\nMost systems use 16px because browsers default to it. I chose 15px after testing information-dense layouts — docs tables, prop references, sidebar navigation. At 16px, content felt loose and wasted space. At 14px, extended reading got fatiguing. 15px is the sweet spot for my use cases: dense enough for tool interfaces, comfortable enough for documentation prose.\n\nHeadings (`h1` to `h6`) balance their lines (`text-wrap: balance`), so a two-line title never ends on a single word, and paragraphs, list items, definitions, quotes and captions avoid a one-word last line (`text-wrap: pretty`). Both rules have zero specificity, so `text-wrap` utilities and components override them. `Table` sets tabular figures, so numbers in a column line up; elsewhere use `tabular-nums` where figures stack or change in place, such as a stat or a timer.\n\nText without a size class takes the body role too, not the browser's 16px. `@atom63/styles` sets `--a63-type-body-font-size` and `--a63-type-body-line-height` (15/23) on `body` and on a phone scope (17/22 there), and the `@atom63/ui-react` reset sets them on `Atom63Theme` and `UIProvider`. `html` keeps the browser size, so `1rem` stays 16px and every rem-based token is unchanged. Set a size class or a text role where text should be smaller, such as `text-sm` in a dense table.\n\n### Breakpoints over fluid\n\nFluid typography (`clamp()`) assumes the viewport is the right proxy for text size. In the OS metaphor, multiple windows have arbitrary widths on one screen. Breakpoint jumps plus `data-window-size` attributes let window content follow its container band instead of the outer viewport.\n\n### No heading-element-to-scale mapping in CSS\n\nI don't automatically map `h1` to `9xl` or `h2` to `8xl` in the base tokens. Different surfaces need different heading scales — a docs `h2` should be smaller than a portfolio `h2`. The MDX variants handle heading sizing per context, and the raw scale stays available for explicit use via `text-*` utilities.\n\n### Visual hierarchy and semantics are separate\n\nA semantic `h2` does not always need to look like the second-largest text on the page. The `SectionHeader` pattern follows this rule: `variant` controls visual scale, while `level` can control document outline. That keeps accessibility and visual rhythm from fighting each other.\n\n## Text roles\n\nText roles name what text is for, after the Apple HIG text styles, so one intent works on every platform. Each role picks a step of the scale on the web and a `Font.TextStyle` (with Dynamic Type) on iOS. The source is `packages/design/tokens/type-roles.resolver.json`; each role has `--a63-type-<role>-font-size`, `-line-height`, `-font-weight` and `-font-weight-strong`, and the Tailwind utilities `text-<role>` and `text-<role>-strong` set all three at once.\n\n| Role | Web step | iOS text style |\n|------|----------|----------------|\n| `display-hero` | fluid, `10xl` (40px) to 72px, weight 600 | none (web only; iOS uses `display-large`) |\n| `display-large` | `11xl`, weight 600 | 56pt, scaled like `largeTitle` |\n| `display` | `10xl`, weight 600 | 40pt, scaled like `largeTitle` |\n| `large-title` | `6xl` | `largeTitle` |\n| `title-1` | `5xl` | `title` |\n| `title-2` | `3xl` | `title2` |\n| `title-3` | `2xl` | `title3` |\n| `headline` | `base`, weight 600 | `headline` |\n| `body` | `base` | `body` |\n| `prose` | `lg` | `body` |\n| `callout` | `md` | `callout` |\n| `subhead` | `sm` | `subheadline` |\n| `footnote` | `xs` | `footnote` |\n| `caption-1` | `xs` | `caption` |\n| `caption-2` | `2xs` | `caption2` |\n\n`-strong` is the emphasized weight: bold for the display roles, `large-title`, `title-1` and `title-2`, semibold for the rest. `-medium` is 500 on every role (`--a63-type-<role>-font-weight-medium`, the utility `text-<role>-medium`), the weight of interface labels: buttons, tabs, field labels and list titles. The system's own components read the same `--font-weight-medium`. The font axis can move every weight: under `data-a63-font=\"pixel\"`, normal is 800 and the heavier steps are 900, because that face draws its strokes as thin dots.\n\nEvery role also carries its tracking, `--a63-type-<role>-letter-spacing`, and the `text-<role>` utilities set it with the size, so a `tracking-*` utility is only needed to depart from it. It follows the Geist type system the face ships with: labels and running text, `caption-2` up to `prose`, at 0; headings tightening as they grow, −0.01em at `headline`, −0.015em at `title-3`, −0.02em at `title-2`, −0.025em at `title-1` and −0.03em at `large-title`, where the display roles take over. On iOS the text styles keep San Francisco's own tracking. The display roles are for balances, prices and hero headlines; iOS has no larger text style, so `AtomDisplayRole` draws them at the web size and scales it with Dynamic Type like `largeTitle`. For an amount such as `$13.25`, use `Amount` from `@atom63/ui-react` (`<Amount value={13.25} currency=\"USD\" />`, `size=\"lg\"` for `display-large`): it formats the value for the locale with `Intl.NumberFormat`, draws the fraction at half size and raised with tabular figures, and reads as one label. `fraction=\"baseline\"` keeps the half-size fraction on the baseline of the integer digits instead, as some banking apps draw a balance; `raised` is the default. Without the component, put the whole number in one `text-display tabular-nums` span and wrap the fraction in `amount-fraction`, which sets it at half size and raises it, or in `amount-fraction-baseline`, which sets it at half size on the baseline. On iOS, `AtomAmountText(13.25, currencyCode: \"USD\", role: .display)` formats the amount for the locale, draws the fraction the same way with monospaced digits and reads as one VoiceOver label, and `fraction: .baseline` keeps it on the baseline; `.atomDisplayFont()` sets a display role on any other text. Web sizes follow web conventions (body is 15px; iOS body is 17pt); the role is what stays the same. Size steps are fine while exploring; settled UI should use roles.\n\n`body` is the default for running text in an interface; `prose` is for long-form reading (lesson and article paragraphs and lists), one step larger on the web, as reading columns usually are, and the same as `body` on a phone, where 17px is already the reading size. `callout` is 14px interface text between `subhead` and `body`: buttons, sidebar and navigation items, control labels and meta lines, the size most web product libraries default to. It keeps Apple's order, where callout (16pt) sits between subheadline (15pt) and body (17pt).\n\n`display-hero` is for one marketing headline per page, such as a landing hero. It grows with the viewport from the `10xl` step on phones to 72px on wide screens (`clamp()`), with a line height of 1.05 times its size. The display roles track tighter still (−0.03em for `display`, −0.04em for `display-large`, −0.045em for `display-hero`). Headlines take their face from `--a63-font-display`, which defaults to `--a63-font-app`; set it to `var(--font-family-serif)` on a page or a section for serif headlines over sans UI, and loosen the tracking towards −0.025em for the serif.\n\n## Phone screens\n\nThe web scale is set for pages and desktop apps: body is 15px and compact control labels are 12–13px. A phone app screen reads at the iOS sizes instead, so `[data-a63-form-factor=\"phone\"]` gives a subtree the type steps and control sizing of a phone. `AppView layout=\"phone\"` (from `@atom63/ui-react/layout`) stamps it on the screen, along with the phone layout, where `<main>` becomes the scroll container. For phone sizes without that layout, so the document keeps scrolling, pass `formFactor=\"phone\"` to `Atom63Theme` or `UIProvider`. Overlays such as Dialog, Drawer and Toaster render in a portal outside that element, so a phone-only app also sets `data-a63-form-factor=\"phone\"` on `<html>`. Viewport width does not apply it, so a docs page or a marketing page on a phone keeps the web sizes.\n\n| Role | Web, under 640px | Phone (`data-a63-form-factor=\"phone\"`) | iOS text style |\n|------|------------------|-----------------------------------------|----------------|\n| `prose` | 16px (17px from 640px) | 17px | `body` 17pt |\n| `body`, `headline` | 15px | 17px | `body` 17pt |\n| `callout` | 14px | 16px | `callout` 16pt |\n| `subhead` | 13px | 15px | `subheadline` 15pt |\n| `footnote`, `caption-1` | 12px | 13px | `footnote` 13pt |\n| `caption-2` | 11px | 11px | `caption2` 11pt |\n| `title-3` | 19px | 20px | `title3` 20pt |\n| `title-2` | 21px | 22px | `title2` 22pt |\n| `title-1` | 26px | 28px | `title` 28pt |\n| `large-title` | 28px | 34px | `largeTitle` 34pt |\n| `display`, `display-large` | 40px, 56px | 40px, 56px | `AtomDisplayRole` |\n\nThe scope sets the steps themselves (`text-sm` is 15px and `text-base` 17px inside it), redeclares the text roles, and sizes controls the iOS way: heights of 36, 40, 44, 48 and 52px, and every standard control label (buttons, rows, fields, menus) at body size, with `xs` at footnote size for badges, shortcuts and initials. A Switch takes the iOS 26 shape: a pill knob 1.6 times as wide as it is tall (`--a63-switch-thumb-aspect`) on a track of about 63 by 28px. A grouped list (`ItemGroup variant=\"inset\"`) takes the iOS 26 Settings rows: its default and `sm` rows, static or interactive, are at least 52px tall (`--a63-inset-row-min-size`), so a 17px label sits in about 15px of space above and below, and the card has the `2xl` corner, 18px at defaults (`--a63-inset-group-radius`). Outside the phone scope neither variable is declared, and the group keeps its control-height rows and `--radius-lg` corner. The secondary line under a title or label (an Item, Field or Form description, a Frame or ConnectedPanel description) reads `--a63-control-font-size-secondary`, which the phone scope sets to subhead size (15px) so it stays below its 17px title; elsewhere it falls back to the control `sm` size. The type scale preference still multiplies the phone steps. Inside a phone screen, keep rows and labels on the component defaults or the text roles; shrinking them with `text-sm` or `text-xs` brings back the desktop sizes.\n\n## Usage guidance\n\n| Surface | Typical range | Scale multiplier |\n|---------|---------------|------------------|\n| Portfolio hero | `4xl`–`9xl` | Usually `normal`; user preference still applies |\n| Documentation prose | `sm`–`xl` | `1` |\n| App panels / OS windows | `xs`–`lg` | Window-size band + active type-scale axis |\n| Code blocks | `sm` mono | `1` |\n\n## Anti-patterns\n\n```tsx\n// Avoid: viewport-sized type inside a constrained panel.\n<aside className=\"w-80\">\n  <h2 className=\"text-5xl\">Settings</h2>\n</aside>\n```\n\nThe panel is narrow even if the viewport is wide. The text should respond to the container's role, not the browser width.\n\n```tsx\n// Prefer: choose a scale for the surface.\n<aside className=\"w-80\">\n  <h2 className=\"text-lg font-semibold\">Settings</h2>\n</aside>\n```\n\n## Review checklist\n\nWhen reviewing typography, ask:\n\n1. Is this text sized for its container, not only the viewport?\n2. Does the hierarchy still work if the content wraps?\n3. Is the line-height comfortable for the amount of reading?\n4. Are semantic heading levels valid independent of visual size?\n5. Is display type reserved for display moments?\n\n## In the vocabulary\n\nThe [Atom63 Learn vocabulary](https://learn.atom63.io/vocabulary) shows these ideas as a live demo, with the words to give an agent: [Text Roles](https://learn.atom63.io/vocabulary/text-roles), [Tabular Numbers](https://learn.atom63.io/vocabulary/tabular-numbers) and [Balanced Wrap](https://learn.atom63.io/vocabulary/text-balance).",
    "route": "/docs/typography",
    "slug": "foundation-typography"
   },

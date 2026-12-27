@@ -1,22 +1,14 @@
 import {
-  ArtPlate,
   Badge,
-  Button,
   Carousel,
   CarouselContent,
   CarouselDots,
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
-  LayeredScene,
-  LayeredSceneContent,
-  LayeredSceneForeground,
-  LayeredScenePlate,
-  LayeredSceneStage,
   Marquee,
   MediaTile,
   ProgressiveBlur,
-  Spot,
   TextTicker,
 } from '@atom63/ui-react'
 import {
@@ -26,8 +18,7 @@ import {
   VideoModal,
   VideoThumbnail,
 } from '@atom63/ui-react/media'
-import { Sun } from 'lucide-react'
-import { PICTURE, PICTURE_FRONT, PICTURE_MUTED, Stack, type ThemeSpecimenGroup } from './kit'
+import { PICTURE, PICTURE_MUTED, Stack, type ThemeSpecimenGroup } from './kit'
 
 function ImageSpecimen() {
   return (
@@ -68,22 +59,6 @@ function CarouselSpecimen() {
       <CarouselNext />
       <CarouselDots />
     </Carousel>
-  )
-}
-
-function SceneSpecimen() {
-  return (
-    <LayeredScene>
-      <LayeredScenePlate alt="" priority size="card" src={PICTURE} />
-      <LayeredSceneContent>
-        <p className="m-0 text-lg font-semibold">Render in the browser</p>
-        <Button size="sm">Start free</Button>
-      </LayeredSceneContent>
-      <LayeredSceneStage>
-        <div className="h-24 rounded-lg bg-card" />
-      </LayeredSceneStage>
-      <LayeredSceneForeground showOnPhone src={PICTURE_FRONT} />
-    </LayeredScene>
   )
 }
 
@@ -161,25 +136,6 @@ const groups: readonly ThemeSpecimenGroup[] = [
     id: 'artwork',
     title: 'Artwork and moving text',
     specimens: [
-      {
-        covers: ['art-plate'],
-        label: 'Art plate',
-        Specimen: () => (
-          <ArtPlate alt="" safeArea="start" size="card" src={PICTURE} tone="page" veil="strong">
-            <p className="m-0">Text over a picture</p>
-          </ArtPlate>
-        ),
-      },
-      { covers: ['layered-scene'], label: 'Layered scene', Specimen: SceneSpecimen },
-      {
-        covers: ['spot'],
-        label: 'Spot',
-        Specimen: () => (
-          <Spot aspect="wide">
-            <Sun />
-          </Spot>
-        ),
-      },
       { covers: ['progressive-blur'], label: 'Progressive blur', Specimen: BlurSpecimen },
       {
         covers: ['marquee', 'text-ticker'],
