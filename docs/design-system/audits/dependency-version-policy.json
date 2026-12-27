@@ -22,14 +22,14 @@
   "packages": [
     {
       "name": "@atom63/design",
-      "version": "0.1.0-beta.14",
+      "version": "0.1.0-beta.15",
       "dir": "packages/design",
       "peerDependencies": {},
       "dependencies": {}
     },
     {
       "name": "@atom63/styles",
-      "version": "0.1.0-beta.51",
+      "version": "0.1.0-beta.52",
       "dir": "packages/styles",
       "peerDependencies": { "vite": "^8.0.0" },
       "dependencies": {
@@ -40,14 +40,14 @@
     },
     {
       "name": "@atom63/ui-foundation",
-      "version": "0.2.0-beta.45",
+      "version": "0.2.0-beta.46",
       "dir": "packages/ui-foundation",
       "peerDependencies": {},
       "dependencies": {}
     },
     {
       "name": "@atom63/ui-react",
-      "version": "0.2.0-beta.67",
+      "version": "0.2.0-beta.68",
       "dir": "packages/ui-react",
       "peerDependencies": {
         "react": "^19.2.0",
@@ -71,7 +71,7 @@
     },
     {
       "name": "@atom63/mdx",
-      "version": "0.4.0-beta.55",
+      "version": "0.4.0-beta.56",
       "dir": "packages/mdx",
       "peerDependencies": {
         "@atom63/ui-react": "workspace:^0.2.0-beta.29",
@@ -101,7 +101,7 @@
     },
     {
       "name": "@atom63/cli",
-      "version": "0.1.0-beta.42",
+      "version": "0.1.0-beta.43",
       "dir": "packages/cli",
       "peerDependencies": {},
       "dependencies": {
@@ -111,7 +111,7 @@
     },
     {
       "name": "@atom63/create",
-      "version": "0.1.0-beta.34",
+      "version": "0.1.0-beta.35",
       "dir": "packages/create",
       "peerDependencies": {},
       "dependencies": { "@atom63/cli": "workspace:*" }

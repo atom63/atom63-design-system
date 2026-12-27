@@ -1,5 +1,11 @@
 # @atom63/styles
 
+## 0.1.0-beta.52
+
+### Patch Changes
+
+- [#1066](https://github.com/atom63/atom63-design-system/pull/1066) [`56d04f6`](https://github.com/atom63/atom63-design-system/commit/56d04f601f5209376e36a60985913a2237ec1d7d) Thanks [@atom63](https://github.com/atom63)! - `atom63Styles()` from `@atom63/styles/vite` also writes the theme rules so a browser matches them faster. A style change on a window of 1,800 elements takes 14 ms instead of 100 ms in OS63, and its stylesheet is a fifth smaller. The styles themselves are the same.
+
 ## 0.1.0-beta.51
 
 ### Patch Changes
