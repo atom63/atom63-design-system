@@ -215,7 +215,9 @@ const distDirectory = path.join(workspaceRoot, 'packages/ui-react/dist')
 // The habits of the chosen system (`os`) take it from 133.5 to 134.9, so it moves to 136: the
 // footer that puts its actions in the system's order, the shortcut drawn and answered from one
 // definition, and the context both read. The conventions themselves are data in ui-foundation.
-const gzipBudgetBytes = 136 * 1024
+// ChatStatus (the words' swap, the seconds it counts and an icon per status) and FeedbackState's two
+// new states take it to 136.4, so it moves to 137.
+const gzipBudgetBytes = 137 * 1024
 const files = (await readdir(distDirectory, { recursive: true }))
   .filter(file => file.endsWith('.js'))
   .sort()
