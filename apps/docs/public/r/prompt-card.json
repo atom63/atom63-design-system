@@ -1,0 +1,37 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "prompt-card",
+  "type": "registry:block",
+  "title": "Prompt card",
+  "description": "A prompt a reader can take away: its name, the full text as written, a copy button, and a menu that opens it in the assistant they already use.",
+  "dependencies": [
+    "@atom63/ui-react"
+  ],
+  "registryDependencies": [
+    "https://system.atom63.io/r/ask-elsewhere.json"
+  ],
+  "files": [
+    {
+      "path": "templates/blocks/prompt-card/prompt-card.tsx",
+      "type": "registry:component",
+      "target": "@components/atom63/blocks/prompt-card/prompt-card.tsx",
+      "content": "import { Card, CardAction, CardContent, CardHeader, CardTitle, CopyButton } from '@atom63/ui-react'\n\nimport { AskElsewhere } from '../ask-elsewhere/ask-elsewhere'\n\nexport const template = {\n  id: 'prompt-card',\n  kind: 'block',\n  title: 'Prompt card',\n  description:\n    'A prompt a reader can take away: its name, the full text as written, a copy button, and a menu that opens it in the assistant they already use.',\n  category: 'chat',\n  tags: ['prompt', 'copy prompt', 'prompt library', 'ask ai', 'article', 'lesson', 'snippet'],\n  readiness: 'draft',\n} as const\n\nexport interface PromptCardProps {\n  /** Heading level for the title, one below the heading the card sits under. */\n  headingLevel?: 2 | 3 | 4\n  /** The prompt, exactly as it is copied. Line breaks are kept. */\n  prompt: string\n  title: string\n}\n\nexport function PromptCard({ headingLevel = 3, prompt, title }: PromptCardProps) {\n  return (\n    <Card>\n      <CardHeader>\n        <CardTitle aria-level={headingLevel} lineClamp={3} role=\"heading\">\n          {title}\n        </CardTitle>\n        <CardAction>\n          <div className=\"gap-tight flex items-center\">\n            <CopyButton label=\"Copy prompt\" value={prompt} />\n            <AskElsewhere text={prompt} />\n          </div>\n        </CardAction>\n      </CardHeader>\n      <CardContent>\n        <p className=\"bg-muted text-foreground rounded-md p-3 text-sm leading-relaxed break-words whitespace-pre-wrap\">\n          {prompt}\n        </p>\n      </CardContent>\n    </Card>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "chat"
+  ],
+  "meta": {
+    "readiness": "draft",
+    "tags": [
+      "prompt",
+      "copy prompt",
+      "prompt library",
+      "ask ai",
+      "article",
+      "lesson",
+      "snippet"
+    ]
+  },
+  "docs": "Needs the Atom63 token stack and recipes in your CSS, as an @atom63/create app sets up: https://system.atom63.io/blocks"
+}

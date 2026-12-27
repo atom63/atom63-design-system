@@ -355,7 +355,10 @@
       "dependencies": [
         "@atom63/ui-react"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://system.atom63.io/r/ask-elsewhere.json",
+        "https://system.atom63.io/r/prompt-card.json"
+      ],
       "categories": [
         "layout"
       ],
@@ -534,6 +537,42 @@
           "path": "templates/blocks/app-shell/app-shell.tsx",
           "type": "registry:component",
           "target": "@components/atom63/blocks/app-shell/app-shell.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "ask-elsewhere",
+      "type": "registry:block",
+      "title": "Ask elsewhere",
+      "description": "A menu that takes a prompt or a page to the assistant a person already uses: copy the full text, or open Claude or ChatGPT with it filled in. Text too long for a link is copied first, and the assistant opens ready for a paste. It says what it copied in a toast, so the app needs a `Toaster`.",
+      "dependencies": [
+        "@atom63/ui-react",
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "chat"
+      ],
+      "meta": {
+        "readiness": "draft",
+        "tags": [
+          "open in claude",
+          "open in chatgpt",
+          "copy page",
+          "copy as markdown",
+          "ask ai",
+          "prompt",
+          "context",
+          "share"
+        ]
+      },
+      "docs": "Needs the Atom63 token stack and recipes in your CSS, as an @atom63/create app sets up: https://system.atom63.io/blocks",
+      "files": [
+        {
+          "path": "templates/blocks/ask-elsewhere/ask-elsewhere.tsx",
+          "type": "registry:component",
+          "target": "@components/atom63/blocks/ask-elsewhere/ask-elsewhere.tsx"
         }
       ]
     },
@@ -881,6 +920,42 @@
           "path": "templates/blocks/page-header/page-header.tsx",
           "type": "registry:component",
           "target": "@components/atom63/blocks/page-header/page-header.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "prompt-card",
+      "type": "registry:block",
+      "title": "Prompt card",
+      "description": "A prompt a reader can take away: its name, the full text as written, a copy button, and a menu that opens it in the assistant they already use.",
+      "dependencies": [
+        "@atom63/ui-react"
+      ],
+      "registryDependencies": [
+        "https://system.atom63.io/r/ask-elsewhere.json"
+      ],
+      "categories": [
+        "chat"
+      ],
+      "meta": {
+        "readiness": "draft",
+        "tags": [
+          "prompt",
+          "copy prompt",
+          "prompt library",
+          "ask ai",
+          "article",
+          "lesson",
+          "snippet"
+        ]
+      },
+      "docs": "Needs the Atom63 token stack and recipes in your CSS, as an @atom63/create app sets up: https://system.atom63.io/blocks",
+      "files": [
+        {
+          "path": "templates/blocks/prompt-card/prompt-card.tsx",
+          "type": "registry:component",
+          "target": "@components/atom63/blocks/prompt-card/prompt-card.tsx"
         }
       ]
     },

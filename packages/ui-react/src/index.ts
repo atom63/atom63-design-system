@@ -5,6 +5,8 @@ export {
   AccordionTrigger,
 } from './components/accordion'
 export type { AccordionProps, AccordionTriggerProps } from './components/accordion'
+export { AgentRegion } from './components/agent-region'
+export type { AgentRegionProps } from './components/agent-region'
 export { Alert, AlertAction, AlertDescription, AlertIcon, AlertTitle } from './components/alert'
 export type { AlertProps } from './components/alert'
 export {

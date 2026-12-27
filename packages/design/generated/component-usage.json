@@ -15,6 +15,26 @@
     "guidance": ["Name each section so it makes sense while closed."],
     "related": ["collapsible", "tabs"]
   },
+  "agent-region": {
+    "summary": "AgentRegion wraps the part of a page an agent works in, outlines the control it is on, and tells the host when the person steps in.",
+    "when": "An agent changes controls or elements the person can see and could be changing too.",
+    "whenNot": [
+      {
+        "case": "Work the person cannot see on the page",
+        "use": "chat-status"
+      },
+      {
+        "case": "A record of a change that is done",
+        "use": "chat-change"
+      }
+    ],
+    "guidance": [
+      "Pass the element the agent is on as `target` before it changes anything, hold there for a moment so the person sees where, then make the change.",
+      "Stop the agent in `onTakeOver` and say so in a ChatStatus with a button that lets it go on. Pass it only while the agent works.",
+      "Bring an element that is out of sight into view before the agent changes it; the region never scrolls the page itself."
+    ],
+    "related": ["chat-status", "chat-change", "chat-approval"]
+  },
   "alert": {
     "summary": "Alert presents persistent inline feedback with optional icon, action, and description.",
     "when": "A message that belongs to this page and should stay after the event that caused it.",

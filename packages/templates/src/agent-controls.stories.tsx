@@ -4,7 +4,9 @@ import { createAgentControls, isAgentEvent } from '@atom63/agent/page-controls'
 import type { AgentControls, AgentControlStep } from '@atom63/agent/page-controls'
 import { useOwnedAgentRuntime } from '@atom63/agent/react'
 import {
+  AgentRegion,
   Button,
+  ChatStatus,
   Input,
   Select,
   SelectItem,
@@ -14,6 +16,7 @@ import {
   Switch,
 } from '@atom63/ui-react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { Hand } from 'lucide-react'
 import { useRef, useState, useSyncExternalStore } from 'react'
 
 import { pageParameters, phoneGlobals } from './story-matrix'
@@ -24,7 +27,8 @@ import { ChatPanel } from './blocks/chat-panel/chat-panel'
  * An assistant that operates the settings form beside it through
  * `@atom63/agent/page-controls`. No model runs. The replies and the choice of steps
  * are scripted below; every step is a real call that reads or changes the
- * form's own controls, and saving waits for the person.
+ * form's own controls, and saving waits for the person. A marker goes to each
+ * control before it changes; press or type in the form, and the assistant stops.
  */
 
 const visibilities = [
@@ -56,7 +60,10 @@ const pause = (ms = 450) => new Promise(resolve => setTimeout(resolve, ms))
 
 /* Runs the plan through the controls and reports each step as a tool call. A
    guarded step ends the run with a request; the answer starts the next one. */
-function scriptedTransport(controls: AgentControls): AgentTransport {
+function scriptedTransport(
+  controls: AgentControls,
+  isPersons: (control: string) => boolean
+): AgentTransport {
   return {
     async *stream({ continuesMessageId, messages, runId }, { signal }) {
       const last = messages.at(-1)
@@ -100,7 +107,8 @@ function scriptedTransport(controls: AgentControls): AgentTransport {
       }
       yield { output: controls.read(), runId, toolCallId: read, type: 'tool-output-available' }
 
-      const steps = planSteps(last?.content ?? '')
+      // What the person changed themselves stays as they left it.
+      const steps = planSteps(last?.content ?? '').filter(step => !isPersons(step.control))
       let reply =
         steps.length > 0
           ? 'Done. Nothing is saved yet.'
@@ -150,7 +158,14 @@ function toolLabel({ input, toolName }: { input?: unknown; toolName: string }): 
   return `Set ${step.control} to ${value}`
 }
 
-function ProjectSettings() {
+const controlNames: Record<Field, string> = {
+  digest: 'Weekly digest',
+  drafts: 'Show drafts',
+  name: 'Project name',
+  visibility: 'Visibility',
+}
+
+function ProjectSettings({ onPersonChange }: { onPersonChange: (control: string) => void }) {
   const [settings, setSettings] = useState<Settings>(saved)
   const [byAgent, setByAgent] = useState<readonly Field[]>([])
   const [status, setStatus] = useState('')
@@ -162,6 +177,7 @@ function ProjectSettings() {
       ...(isAgentEvent(event) ? [field] : []),
     ])
     setStatus('Unsaved changes')
+    if (!isAgentEvent(event)) onPersonChange(controlNames[field])
   }
   const describe = (field: Field, text: string) =>
     byAgent.includes(field) ? 'Changed by the assistant' : text
@@ -255,19 +271,57 @@ function ProjectSettings() {
 }
 
 function AgentControlsDemo() {
-  const form = useRef<HTMLElement>(null)
-  const runtime = useOwnedAgentRuntime(() =>
-    createAgentRuntime({
+  const form = useRef<HTMLDivElement>(null)
+  const [target, setTarget] = useState<Element | null>(null)
+  const [tookOver, setTookOver] = useState(false)
+  /* The controls the person changed since they last asked for something. */
+  const persons = useRef(new Set<string>())
+  const runtime = useOwnedAgentRuntime(() => {
+    const transport = scriptedTransport(
+      createAgentControls(() => form.current, {
+        onStep: async (_, element) => {
+          element.scrollIntoView({ block: 'nearest' })
+          setTarget(element)
+          await pause()
+          return runtime.getState().status !== 'idle'
+        },
+      }),
+      control => persons.current.has(control)
+    )
+    return createAgentRuntime({
       getSystemPrompt: () => 'You are a demo.',
-      transport: scriptedTransport(createAgentControls(() => form.current)),
+      transport: {
+        stream(request, context) {
+          // The last run's control is not where this one is.
+          setTarget(null)
+          return transport.stream(request, context)
+        },
+      },
     })
-  )
+  })
   const state = useSyncExternalStore(runtime.subscribe, runtime.getState)
+  const working = state.status === 'submitted' || state.status === 'streaming'
+  const last = state.messages.at(-1)
   return (
     <div className="bg-background text-foreground @container">
       <div className="flex flex-col @3xl:h-dvh @3xl:flex-row">
-        <main className="p-section min-w-0 flex-1 overflow-y-auto" ref={form}>
-          <ProjectSettings />
+        <main className="p-section min-w-0 flex-1 overflow-y-auto">
+          <AgentRegion
+            onTakeOver={
+              working
+                ? () => {
+                    runtime.stop()
+                    setTookOver(true)
+                  }
+                : undefined
+            }
+            ref={form}
+            className="outline-none"
+            tabIndex={-1}
+            target={working ? target : null}
+          >
+            <ProjectSettings onPersonChange={control => persons.current.add(control)} />
+          </AgentRegion>
         </main>
         <div className="border-border h-[32rem] w-full border-t @3xl:h-auto @3xl:max-w-sm @3xl:border-s @3xl:border-t-0">
           <ChatPanel
@@ -281,7 +335,7 @@ function AgentControlsDemo() {
                       from: message.role,
                       id: message.id,
                       parts: message.parts,
-                      stopped: message.status === 'stopped',
+                      stopped: message.status === 'stopped' && !(tookOver && message === last),
                       streaming: message.status === 'streaming',
                       text: getMessageText(message),
                     },
@@ -290,12 +344,41 @@ function AgentControlsDemo() {
             onApproval={(approvalId, approved) =>
               void runtime.respondToApproval({ approvalId, approved })
             }
-            onNewChat={() => runtime.clear()}
-            onSend={text => void runtime.send({ text })}
-            onStop={() => runtime.stop()}
-            status={
-              state.status === 'submitted' || state.status === 'streaming' ? state.status : 'idle'
+            notice={
+              tookOver && last ? (
+                <ChatStatus
+                  action={
+                    <Button
+                      onClick={() => {
+                        // This button leaves with the notice, so focus goes to the form.
+                        form.current?.focus()
+                        setTookOver(false)
+                        void runtime.retry(last.id)
+                      }}
+                      size="sm"
+                      variant="outline"
+                    >
+                      Let it go on
+                    </Button>
+                  }
+                  icon={<Hand />}
+                  status="stopped"
+                >
+                  You took over
+                </ChatStatus>
+              ) : undefined
             }
+            onNewChat={() => {
+              setTookOver(false)
+              runtime.clear()
+            }}
+            onSend={text => {
+              persons.current.clear()
+              setTookOver(false)
+              void runtime.send({ text })
+            }}
+            onStop={() => runtime.stop()}
+            status={working ? state.status : 'idle'}
             suggestions={[
               'Rename it to Atlas and save',
               'Make it private and send me the weekly digest',

@@ -408,3 +408,42 @@ it('reads what describes a control, so an agent knows what a switch does', () =>
     name: 'Show drafts',
   })
 })
+
+const nameField = <Input aria-label="Name" defaultValue="Apollo" />
+const rename = { action: 'set', control: 'Name', value: 'Atlas' } as const
+
+it('holds a step for `onStep` until the host has shown where the agent is', async () => {
+  const { container } = render(nameField)
+  let show = () => {}
+  const onStep = vi.fn(() => new Promise<void>(resolve => (show = resolve)))
+  const controls = createAgentControls(() => container, { onStep })
+  const act = controls.act(rename)
+  expect(onStep).toHaveBeenCalledWith(rename, screen.getByRole('textbox'))
+  expect(controls.read()[0]?.value).toBe('Apollo')
+  show()
+  expect((await act).status).toBe('done')
+  expect(controls.read()[0]?.value).toBe('Atlas')
+})
+
+it('changes a select straight after `onStep`, with no gap for the person to act in', async () => {
+  const { container } = render(<Form onChange={() => {}} onSave={() => {}} />)
+  const controls = createAgentControls(() => container, {
+    onStep: () => {
+      expect(document.querySelectorAll('[role="option"]').length).toBeGreaterThan(0)
+    },
+  })
+  const result = await controls.act({ action: 'set', control: 'Visibility', value: 'Only me' })
+  expect(result.status).toBe('done')
+})
+
+it('leaves a step undone when the person took over, or the control went away', async () => {
+  const { container, rerender } = render(nameField)
+  const controls = createAgentControls(() => container, { onStep: () => false })
+  expect((await controls.act(rename)).status).toBe('failed')
+  expect(controls.read()[0]?.value).toBe('Apollo')
+
+  const gone = await createAgentControls(() => container, {
+    onStep: () => rerender(<p>Closed</p>),
+  }).act(rename)
+  expect(gone).toMatchObject({ error: expect.stringContaining('no longer') as string })
+})

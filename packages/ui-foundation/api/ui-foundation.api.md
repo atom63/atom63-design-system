@@ -137,6 +137,13 @@ export const accordionContract: {
 };
 
 // @public (undocumented)
+export const agentRegionContract: {
+    slots: readonly ["agent-region", "agent-region-marker", "agent-region-label"];
+    states: readonly ["rest", "working"];
+    visualArchetypes: readonly ["marker"];
+};
+
+// @public (undocumented)
 export const alertContract: {
     defaultVariant: "default";
     variants: readonly ["default", "error", "info", "success", "warning"];
@@ -4048,7 +4055,7 @@ export const visualArchetypes: {
         readonly id: "marker";
         readonly label: "Markers and keycaps";
         readonly description: "Compact presentational labels, statuses, and keyboard hints.";
-        readonly components: readonly ["Avatar", "Badge", "Kbd", "ChatTypingIndicator", "Steps", "ChatStatus", "ChatChange"];
+        readonly components: readonly ["Avatar", "Badge", "Kbd", "ChatTypingIndicator", "Steps", "ChatStatus", "ChatChange", "AgentRegion"];
         readonly contracts: readonly ["marker"];
     };
     readonly trigger: {

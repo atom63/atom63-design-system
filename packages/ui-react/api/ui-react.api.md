@@ -260,6 +260,16 @@ export interface AccordionTriggerProps extends Accordion_2.Trigger.Props {
     icon?: 'chevron' | 'plus-minus';
 }
 
+// @public (undocumented)
+export function AgentRegion(input: AgentRegionProps): React$1.ReactElement;
+
+// @public (undocumented)
+export type AgentRegionProps = React$1.ComponentProps<'div'> & {
+    label?: React$1.ReactNode;
+    onTakeOver?: (event: Event) => void;
+    target?: Element | null;
+};
+
 // @public
 export function Alert(input: AlertProps): React$1.ReactElement;
 
@@ -3686,6 +3696,7 @@ export { UIEnvironment }
 
 // @public
 export interface UILabels {
+    agent: string;
     clear: string;
     clearSearch: string;
     close: string;
