@@ -29,9 +29,12 @@ const OLD_AREA_PREFIXES: Array<[string, OldArea]> = [
   ['theme-', 'themes'],
 ]
 
-/** Short addresses whose page later moved or merged into another, with the page each one opens. */
+/** Short addresses whose page later moved, merged into another or went away, with the page each one opens. */
 const MOVED_SHORT_ADDRESSES: Record<string, string> = {
+  '/components/art-plate': 'component-overview',
+  '/components/layered-scene': 'component-overview',
   '/components/preview-card': 'component-hover-card',
+  '/components/spot': 'component-overview',
   '/themes/appearance-ui': 'architecture-appearance-ui',
   '/themes/extending': 'theme-extending',
   '/themes/overview': 'theme-overview',

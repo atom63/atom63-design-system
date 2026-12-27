@@ -300,31 +300,6 @@
         }
       }
     },
-    "art-plate": {
-      "react": {
-        "role": "product",
-        "required": true,
-        "cells": {
-          "status": "checked",
-          "check": "packages/styles/src/recipe-cells/art-plate.browser.test.ts › ArtPlate golden cells match Chromium"
-        },
-        "outcomes": {
-          "loads-the-right-source": "tested",
-          "keeps-the-focal-point": "tested"
-        }
-      },
-      "rune": {
-        "role": "conformance",
-        "required": false,
-        "cells": {
-          "status": "missing"
-        },
-        "outcomes": {
-          "loads-the-right-source": "untested",
-          "keeps-the-focal-point": "untested"
-        }
-      }
-    },
     "autocomplete": {
       "react": {
         "role": "product",
@@ -2163,31 +2138,6 @@
         "outcomes": {
           "is-a-native-label": "untested",
           "names-its-control": "untested"
-        }
-      }
-    },
-    "layered-scene": {
-      "react": {
-        "role": "product",
-        "required": true,
-        "cells": {
-          "status": "checked",
-          "check": "packages/styles/src/recipe-cells/layered-scene.browser.test.ts › LayeredScene golden cells match Chromium"
-        },
-        "outcomes": {
-          "stacks-the-layers": "tested",
-          "foreground-is-decorative": "tested"
-        }
-      },
-      "rune": {
-        "role": "conformance",
-        "required": false,
-        "cells": {
-          "status": "missing"
-        },
-        "outcomes": {
-          "stacks-the-layers": "untested",
-          "foreground-is-decorative": "untested"
         }
       }
     },
@@ -4369,31 +4319,6 @@
         "required": false,
         "outcomes": {
           "is-a-named-status": "untested"
-        }
-      }
-    },
-    "spot": {
-      "react": {
-        "role": "product",
-        "required": true,
-        "cells": {
-          "status": "checked",
-          "check": "packages/styles/src/recipe-cells/spot.browser.test.ts › Spot golden cells match Chromium"
-        },
-        "outcomes": {
-          "maps-hues-onto-shapes": "tested",
-          "shapes-are-decorative": "tested"
-        }
-      },
-      "rune": {
-        "role": "conformance",
-        "required": false,
-        "cells": {
-          "status": "missing"
-        },
-        "outcomes": {
-          "maps-hues-onto-shapes": "untested",
-          "shapes-are-decorative": "untested"
         }
       }
     },

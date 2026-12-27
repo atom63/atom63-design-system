@@ -18,12 +18,10 @@ import {
   AlertDialogTitle,
 } from '../components/alert-dialog'
 import { AppView } from '../components/app-view'
-import { ArtPlate } from '../components/art-plate'
 import { Badge } from '../components/badge'
 import { Button } from '../components/button'
 import { Field, FieldLabel } from '../components/field'
 import { Input } from '../components/input'
-import { LayeredScene, LayeredSceneContent, LayeredScenePlate } from '../components/layered-scene'
 import { MediaTile } from '../components/media-tile'
 import { PageTitle } from '../components/page-title'
 import { Select, SelectTrigger, SelectValue } from '../components/select'
@@ -93,27 +91,6 @@ beforeEach(async () => {
   await page.viewport(1280, 900)
 })
 
-it('a card-sized plate fills a LayeredScene that is taller than its shape', () => {
-  const { container } = render(
-    <UIProvider>
-      <div style={{ width: 240 }}>
-        <LayeredScene>
-          <LayeredScenePlate alt="" size="card" src="" />
-          <LayeredSceneContent>
-            <div style={{ height: 500 }} />
-          </LayeredSceneContent>
-        </LayeredScene>
-      </div>
-    </UIProvider>
-  )
-  const scene = part(container, '.a63-LayeredScene').getBoundingClientRect()
-  expect(scene.height).toBeGreaterThanOrEqual(500)
-  expect(part(container, '.a63-ArtPlate').getBoundingClientRect().height).toBeCloseTo(
-    scene.height,
-    0
-  )
-})
-
 describe.each(themes)('in %s', theme => {
   // 266px is a phone-sized settings pane, 320px a popover.
   it.each([266, 320])('the appearance panel shows every name whole at %ipx', width => {
@@ -156,38 +133,6 @@ describe.each(themes)('in %s', theme => {
       expect(cut).toEqual([])
     }
   )
-
-  it('a card-sized ArtPlate in a narrow column holds all its text', () => {
-    const { container } = render(
-      <UIProvider theme={theme}>
-        <div style={{ width: 240 }}>
-          <ArtPlate alt="" safeArea="start" size="card" src="">
-            <p>Text over a picture that takes a good few lines to say what it has to say</p>
-          </ArtPlate>
-        </div>
-      </UIProvider>
-    )
-    const plate = part(container, '.a63-ArtPlate').getBoundingClientRect()
-    const text = part(container, 'p').getBoundingClientRect()
-    expect(text.bottom).toBeLessThanOrEqual(plate.bottom)
-    expect(text.right).toBeLessThanOrEqual(plate.right)
-    expect(text.width).toBeGreaterThan(plate.width / 2)
-  })
-
-  it('a card-sized ArtPlate with little text keeps its shape', () => {
-    const { container } = render(
-      <UIProvider theme={theme}>
-        <div style={{ width: 320 }}>
-          <ArtPlate alt="" size="card" src="">
-            <p>Short</p>
-          </ArtPlate>
-        </div>
-      </UIProvider>
-    )
-    const plate = part(container, '.a63-ArtPlate').getBoundingClientRect()
-    const shape = window.innerWidth < 768 ? 5 / 4 : 9 / 16
-    expect(plate.height).toBeCloseTo(plate.width * shape, 0)
-  })
 
   it('an AlertDialog title and its media never overlap', () => {
     // The dialog is drawn in a portal on the body, past the provider's own scope.

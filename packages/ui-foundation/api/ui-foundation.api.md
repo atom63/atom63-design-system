@@ -284,41 +284,6 @@ export type AppViewScroll = (typeof appViewScrolls)[number];
 export type AppViewTopBarSpan = (typeof appViewTopBarSpans)[number];
 
 // @public (undocumented)
-export const artPlateContract: {
-    defaultSize: "viewport";
-    defaultSafeArea: "top";
-    defaultTone: "page";
-    defaultVeil: "none";
-    sizes: readonly ["viewport", "band", "card"];
-    safeAreas: readonly ["top", "bottom", "center", "start", "end"];
-    tones: readonly ["page", "media"];
-    veils: readonly ["none", "soft", "strong"];
-    slots: readonly ["art-plate", "art-plate-image", "art-plate-content"];
-    states: readonly ["rest"];
-    visualArchetypes: readonly ["surface"];
-};
-
-// Warning: (ae-forgotten-export) The symbol "artPlateSafeAreas" needs to be exported by the entry point index.d.ts
-//
-// @public (undocumented)
-export type ArtPlateSafeArea = (typeof artPlateSafeAreas)[number];
-
-// Warning: (ae-forgotten-export) The symbol "artPlateSizes" needs to be exported by the entry point index.d.ts
-//
-// @public (undocumented)
-export type ArtPlateSize = (typeof artPlateSizes)[number];
-
-// Warning: (ae-forgotten-export) The symbol "artPlateTones" needs to be exported by the entry point index.d.ts
-//
-// @public (undocumented)
-export type ArtPlateTone = (typeof artPlateTones)[number];
-
-// Warning: (ae-forgotten-export) The symbol "artPlateVeils" needs to be exported by the entry point index.d.ts
-//
-// @public (undocumented)
-export type ArtPlateVeil = (typeof artPlateVeils)[number];
-
-// @public (undocumented)
 export const autocompleteContract: {
     defaultSize: "md";
     defaultVariant: "default";
@@ -2064,27 +2029,6 @@ export const labelContract: {
 };
 
 // @public (undocumented)
-export const layeredSceneContract: {
-    defaultPlacement: "center-bottom";
-    defaultWidth: "wide";
-    placements: readonly ["center-bottom", "end-bottom", "start-bottom"];
-    widths: readonly ["wide", "half"];
-    slots: readonly ["layered-scene", "layered-scene-content", "layered-scene-stage", "layered-scene-foreground"];
-    states: readonly ["rest"];
-    visualArchetypes: readonly ["surface"];
-};
-
-// Warning: (ae-forgotten-export) The symbol "layeredScenePlacements" needs to be exported by the entry point index.d.ts
-//
-// @public (undocumented)
-export type LayeredScenePlacement = (typeof layeredScenePlacements)[number];
-
-// Warning: (ae-forgotten-export) The symbol "layeredSceneWidths" needs to be exported by the entry point index.d.ts
-//
-// @public (undocumented)
-export type LayeredSceneWidth = (typeof layeredSceneWidths)[number];
-
-// @public (undocumented)
 export const loadingRegionContract: {
     slots: readonly ["loading-region"];
     states: readonly ["loading", "ready"];
@@ -3435,40 +3379,6 @@ export const spinnerContract: {
     visualArchetypes: readonly [];
 };
 
-// Warning: (ae-forgotten-export) The symbol "spotAspects" needs to be exported by the entry point index.d.ts
-//
-// @public (undocumented)
-export type SpotAspect = (typeof spotAspects)[number];
-
-// Warning: (ae-forgotten-export) The symbol "spotCompositions" needs to be exported by the entry point index.d.ts
-//
-// @public (undocumented)
-export type SpotComposition = (typeof spotCompositions)[number];
-
-// @public (undocumented)
-export const spotContract: {
-    defaultComposition: "orbit";
-    compositions: readonly ["orbit", "stack", "scatter"];
-    defaultAspect: "square";
-    aspects: readonly ["square", "wide"];
-    defaultPlate: "muted";
-    plates: readonly ["muted", "none"];
-    hues: readonly ["red", "orange", "amber", "yellow", "lime", "green", "emerald", "teal", "cyan", "sky", "blue", "indigo", "violet", "purple", "fuchsia", "pink", "rose", "neutral"];
-    slots: readonly ["spot", "spot-shape", "spot-mark"];
-    states: readonly ["rest"];
-    visualArchetypes: readonly ["surface"];
-};
-
-// Warning: (ae-forgotten-export) The symbol "spotHues" needs to be exported by the entry point index.d.ts
-//
-// @public (undocumented)
-export type SpotHue = (typeof spotHues)[number];
-
-// Warning: (ae-forgotten-export) The symbol "spotPlates" needs to be exported by the entry point index.d.ts
-//
-// @public (undocumented)
-export type SpotPlate = (typeof spotPlates)[number];
-
 // @public (undocumented)
 export const statContract: {
     directions: readonly ["up", "down"];
@@ -4094,7 +4004,7 @@ export const visualArchetypes: {
         readonly id: "surface";
         readonly label: "Static content surfaces";
         readonly description: "In-flow containers and content surfaces that do not inherently manipulate state.";
-        readonly components: readonly ["Card", "Frame", "Alert", "ConnectedPanel", "DialogContent", "DrawerContent", "Empty", "Table", "List", "Toaster", "ChatMessage", "ChatSteps", "Amount", "AppView", "Message", "ArtPlate", "LayeredScene", "Chart", "Stat", "Spot", "Prose", "PageTitle", "ChatConversation", "ChatApproval", "ChatSources", "ChatAttachment"];
+        readonly components: readonly ["Card", "Frame", "Alert", "ConnectedPanel", "DialogContent", "DrawerContent", "Empty", "Table", "List", "Toaster", "ChatMessage", "ChatSteps", "Amount", "AppView", "Message", "Chart", "Stat", "Prose", "PageTitle", "ChatConversation", "ChatApproval", "ChatSources", "ChatAttachment"];
         readonly contracts: readonly ["surface"];
     };
 };

@@ -13,10 +13,6 @@ import { AlertVariant } from '@atom63/ui-foundation';
 import { AmountFraction } from '@atom63/ui-foundation';
 import { AmountSize } from '@atom63/ui-foundation';
 import { AnimatedCheckVariant } from '@atom63/ui-foundation';
-import { ArtPlateSafeArea } from '@atom63/ui-foundation';
-import { ArtPlateSize } from '@atom63/ui-foundation';
-import { ArtPlateTone } from '@atom63/ui-foundation';
-import { ArtPlateVeil } from '@atom63/ui-foundation';
 import { Autocomplete as AutocompletePrimitive } from '@base-ui/react/autocomplete';
 import { AutocompleteSize } from '@atom63/ui-foundation';
 import { AvatarHue } from '@atom63/ui-foundation';
@@ -116,8 +112,6 @@ import { ItemTone } from '@atom63/ui-foundation';
 import { ItemVariant } from '@atom63/ui-foundation';
 import { KbdSize } from '@atom63/ui-foundation';
 import { KeyboardKind } from '@atom63/ui-foundation';
-import { LayeredScenePlacement } from '@atom63/ui-foundation';
-import { LayeredSceneWidth } from '@atom63/ui-foundation';
 import { LoadMoreTriggerState } from '@atom63/ui-foundation';
 import { LoadMoreTriggerVariant } from '@atom63/ui-foundation';
 import * as lucide_react from 'lucide-react';
@@ -194,10 +188,6 @@ import { SidebarVariant } from '@atom63/ui-foundation';
 import { SkeletonShape } from '@atom63/ui-foundation';
 import { Slider as Slider_2 } from '@base-ui/react/slider';
 import { SliderTone } from '@atom63/ui-foundation';
-import { SpotAspect } from '@atom63/ui-foundation';
-import { SpotComposition } from '@atom63/ui-foundation';
-import { SpotHue } from '@atom63/ui-foundation';
-import { SpotPlate } from '@atom63/ui-foundation';
 import { StatDirection } from '@atom63/ui-foundation';
 import { StatTone } from '@atom63/ui-foundation';
 import { StepState } from '@atom63/ui-foundation';
@@ -371,35 +361,6 @@ export function AnimatedCheck(input: AnimatedCheckProps): React$1.ReactElement;
 export interface AnimatedCheckProps extends Omit<React$1.ComponentProps<'svg'>, 'animate' | 'children'> {
     variant?: AnimatedCheckVariant;
 }
-
-// @public
-export function ArtPlate(input: ArtPlateProps): React$1.ReactElement;
-
-// @public
-export interface ArtPlateFocus {
-    // (undocumented)
-    x: number;
-    // (undocumented)
-    y: number;
-}
-
-// @public (undocumented)
-export type ArtPlateProps = Omit<React$1.ComponentProps<'div'>, 'children'> & {
-    alt: string;
-    children?: React$1.ReactNode;
-    focus?: ArtPlateFocus;
-    focusMobile?: ArtPlateFocus;
-    parallax?: boolean;
-    priority?: boolean;
-    safeArea?: ArtPlateSafeArea;
-    size?: ArtPlateSize;
-    sizes?: string;
-    src: string;
-    srcSet?: string;
-    srcMobile?: string;
-    tone?: ArtPlateTone;
-    veil?: ArtPlateVeil;
-};
 
 // @public (undocumented)
 export const ATOM63_FLYOUT_TRANSITION: {
@@ -2239,41 +2200,6 @@ export function Label(input: LabelProps): React$1.ReactElement;
 export type LabelProps = React$1.ComponentProps<'label'>;
 
 // @public
-export function LayeredScene(input: LayeredSceneProps): React$1.ReactElement;
-
-// @public
-export function LayeredSceneContent(input: React$1.ComponentProps<'div'>): React$1.ReactElement;
-
-// @public
-export function LayeredSceneForeground(input: LayeredSceneForegroundProps): React$1.ReactElement;
-
-// @public (undocumented)
-export type LayeredSceneForegroundProps = Omit<React$1.ComponentProps<'div'>, 'aria-hidden' | 'children'> & {
-    focus?: ArtPlateFocus;
-    focusMobile?: ArtPlateFocus;
-    priority?: boolean;
-    showOnPhone?: boolean;
-    sizes?: string;
-    src: string;
-    srcSet?: string;
-};
-
-// @public
-export function LayeredScenePlate(input: LayeredScenePlateProps): React$1.ReactElement;
-
-// @public (undocumented)
-export type LayeredScenePlateProps = Omit<ArtPlateProps, 'children'>;
-
-// @public (undocumented)
-export type LayeredSceneProps = React$1.ComponentProps<'div'> & {
-    placement?: LayeredScenePlacement;
-    width?: LayeredSceneWidth;
-};
-
-// @public
-export function LayeredSceneStage(input: React$1.ComponentProps<'div'>): React$1.ReactElement;
-
-// @public
 export function loadAndExtractColor(imageUrl: string, options?: ExtractColorOptions & {
     crossOrigin?: string;
 }): Promise<ExtractedColor>;
@@ -3342,19 +3268,6 @@ export function SliderValue(input: Slider_2.Value.Props): React$1.ReactElement;
 
 // @public (undocumented)
 export function Spinner(input: React$1.ComponentProps<'svg'>): React$1.ReactElement;
-
-// @public
-export function Spot(input: SpotProps): React$1.ReactElement;
-
-export { SpotHue }
-
-// @public (undocumented)
-export type SpotProps = React$1.ComponentProps<'div'> & {
-    composition?: SpotComposition;
-    aspect?: SpotAspect;
-    plate?: SpotPlate;
-    hues?: readonly SpotHue[];
-};
 
 // @public (undocumented)
 export function Stat(input: StatProps): React$1.ReactElement;

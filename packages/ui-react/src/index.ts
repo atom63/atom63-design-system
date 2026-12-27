@@ -32,8 +32,6 @@ export { Amount } from './components/amount'
 export type { AmountProps } from './components/amount'
 export { AnimatedCheck } from './components/animated-check'
 export type { AnimatedCheckProps } from './components/animated-check'
-export { ArtPlate } from './components/art-plate'
-export type { ArtPlateFocus, ArtPlateProps } from './components/art-plate'
 export {
   Autocomplete,
   AutocompleteClear,
@@ -462,18 +460,6 @@ export { Kbd, KbdGroup } from './components/kbd'
 export type { KbdGroupProps, KbdProps } from './components/kbd'
 export { Label } from './components/label'
 export type { LabelProps } from './components/label'
-export {
-  LayeredScene,
-  LayeredSceneContent,
-  LayeredSceneForeground,
-  LayeredScenePlate,
-  LayeredSceneStage,
-} from './components/layered-scene'
-export type {
-  LayeredSceneForegroundProps,
-  LayeredScenePlateProps,
-  LayeredSceneProps,
-} from './components/layered-scene'
 export { LoadMoreTrigger } from './components/load-more-trigger'
 export type {
   LoadMoreTriggerProps,
@@ -700,8 +686,6 @@ export type {
 export { Skeleton, type SkeletonProps } from './components/skeleton'
 export { Slider, SliderValue, type SliderProps, type SliderRootProps } from './components/slider'
 export { Spinner } from './components/spinner'
-export { Spot } from './components/spot'
-export type { SpotHue, SpotProps } from './components/spot'
 export { Stat } from './components/stat'
 export type { StatChange, StatProps } from './components/stat'
 export { Steps } from './components/steps'

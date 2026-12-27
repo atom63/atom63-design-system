@@ -64,13 +64,6 @@ export type {
   AppViewScroll,
   AppViewTopBarSpan,
 } from './components/app-view/app-view-contract'
-export { artPlateContract } from './components/art-plate/art-plate-contract'
-export type {
-  ArtPlateSafeArea,
-  ArtPlateSize,
-  ArtPlateTone,
-  ArtPlateVeil,
-} from './components/art-plate/art-plate-contract'
 export { badgeContract } from './components/badge/badge-contract'
 export type { BadgeDotColor, BadgeSize, BadgeVariant } from './components/badge/badge-contract'
 export { buttonGroupContract } from './components/button-group/button-group-contract'
@@ -204,11 +197,6 @@ export type {
 export { kbdContract } from './components/kbd/kbd-contract'
 export type { KbdSize } from './components/kbd/kbd-contract'
 export { labelContract } from './components/label/label-contract'
-export { layeredSceneContract } from './components/layered-scene/layered-scene-contract'
-export type {
-  LayeredScenePlacement,
-  LayeredSceneWidth,
-} from './components/layered-scene/layered-scene-contract'
 export { loadMoreTriggerContract } from './components/load-more-trigger/load-more-trigger-contract'
 export type {
   LoadMoreTriggerState,
@@ -298,13 +286,6 @@ export type {
   SidebarState,
   SidebarVariant,
 } from './components/sidebar/sidebar-contract'
-export { spotContract } from './components/spot/spot-contract'
-export type {
-  SpotAspect,
-  SpotComposition,
-  SpotHue,
-  SpotPlate,
-} from './components/spot/spot-contract'
 export { statContract } from './components/stat/stat-contract'
 export type { StatDirection, StatTone } from './components/stat/stat-contract'
 export { stepsContract } from './components/steps/steps-contract'
