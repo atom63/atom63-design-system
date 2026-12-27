@@ -1,6 +1,6 @@
 import { act, cleanup, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { cdp, userEvent } from 'vitest/browser'
+import { cdp, server, userEvent } from 'vitest/browser'
 
 import '../../styles/index.css'
 import { Input } from '../input'
@@ -96,7 +96,8 @@ describe('AgentRegion take over', () => {
     expect(onTakeOver).toHaveBeenCalledTimes(2)
   })
 
-  it('takes over on text that no key put in', async () => {
+  // Only the DevTools protocol can put text in without a key, and only Chromium speaks it.
+  it.runIf(server.browser === 'chromium')('takes over on text that no key put in', async () => {
     const onTakeOver = vi.fn()
     render(
       <AgentRegion onTakeOver={onTakeOver}>
