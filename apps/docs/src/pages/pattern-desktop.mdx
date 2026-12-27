@@ -2,6 +2,7 @@ import { useState } from 'react'
 import {
   AppMenubar,
   useAppShortcuts,
+  useListSelection,
   Window,
   WindowBody,
   WindowMenubar,
@@ -97,6 +98,34 @@ export function CommandsApp({ name, screen }) {
   )
 }
 
+export const pictures = ['Beach', 'Birthday', 'Bridge', 'Garden', 'Harbour', 'Kitchen', 'Market', 'Skyline'].map(
+  label => ({ id: label, label })
+)
+
+export function SelectionDemo({ name }) {
+  const { getItemProps, listProps, selectedIds } = useListSelection({ items: pictures, layout: 'grid' })
+  return (
+    <div className="grid w-full grid-cols-1 gap-item">
+      <div
+        {...listProps}
+        aria-label={name}
+        className="grid grid-cols-[repeat(auto-fill,minmax(6rem,1fr))] gap-item rounded-lg border border-border-subtle p-inset select-none"
+      >
+        {pictures.map(({ id, label }) => (
+          <div
+            key={id}
+            {...getItemProps(id)}
+            className="cursor-default rounded-md p-item text-center text-sm outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring aria-selected:bg-selected aria-selected:text-selected-foreground"
+          >
+            {label}
+          </div>
+        ))}
+      </div>
+      <p className="text-sm text-muted-foreground" role="status">{`${selectedIds.size} selected`}</p>
+    </div>
+  )
+}
+
 # Desktop
 
 `@atom63/ui-react/desktop` holds the parts an app needs when it manages windows of its own. `Window` is the frame of an app, and its commands are defined once for the menus, the shortcuts and a command palette. Both have the habits of macOS or Windows. It is a beta entry with a stylesheet of its own, `@atom63/ui-react/desktop.css`.
@@ -171,6 +200,57 @@ return (
 - The hook marks a key it takes with `preventDefault` and skips one already marked, so a desktop's own handlers check `defaultPrevented`.
 - The browser keeps some keys for itself, such as closing a tab. The menus do not show those.
 - Alt does not open the menus on Windows yet, and their letters are not underlined.
+
+## Selecting several items
+
+`useListSelection` gives a list of files, photos or rows the selection of the chosen system, with the pointer and the keyboard. It draws nothing: the app draws the items and what a selected one looks like.
+
+<ExampleContainer align="left">
+  <UIProvider className="grid w-full grid-cols-1" os="macos">
+    <SelectionDemo name="Photos" />
+  </UIProvider>
+</ExampleContainer>
+
+<ExampleContainer align="left">
+  <UIProvider className="grid w-full grid-cols-1" os="windows">
+    <SelectionDemo name="Pictures" />
+  </UIProvider>
+</ExampleContainer>
+
+| Habit | macOS | Windows |
+|-------|-------|---------|
+| Click with ⌘ or Ctrl | Adds or removes one item | Adds or removes one item |
+| Click with Shift in a list, or Shift and an arrow | Selects the range from the first item | Selects the range from the first item |
+| Click with Shift in a grid | Adds or removes one item | Selects the range from the first item |
+| Ctrl and an arrow | Not used | Moves the focus and leaves the selection |
+| Space | The app's, for a preview | Selects the item; with Ctrl, adds or removes it |
+| Open | ⌘↓ | Enter |
+| Typing a name | Goes to the item | Goes to the item |
+
+```tsx
+const { getItemProps, listProps, selectedIds } = useListSelection({
+  items: files, // { id, label }, in the order they are drawn
+  layout: 'grid', // the default is 'list'
+  onOpen: ids => open(ids),
+})
+
+return (
+  <div {...listProps} aria-label="Files">
+    {files.map(file => (
+      <div key={file.id} {...getItemProps(file.id)} className="… aria-selected:bg-selected">
+        {file.label}
+      </div>
+    ))}
+  </div>
+)
+```
+
+- The keyboard in front of the person decides between ⌘ and Ctrl for a click, because Ctrl and a click are the secondary click on a Mac.
+- Spread the props on plain elements, not on a `<button>`, whose own Space and Enter would answer twice.
+- The app owns Rename and Delete, and reads `selectedIds` for them. An item that is not in the list is never in `selectedIds`, and the next choice drops it.
+- Pass `selectedIds` and `onSelectedIdsChange` to keep the selection yourself.
+- Put `listProps` on the whole pane, so a press below the last item clears the selection. A menu or a dialog opened from an item keeps it.
+- Dragging a box around items is not there yet.
 
 ## What the app keeps
 

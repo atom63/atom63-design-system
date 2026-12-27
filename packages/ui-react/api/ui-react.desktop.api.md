@@ -71,8 +71,79 @@ export interface ListedAppCommand extends AppCommand {
     path: readonly string[];
 }
 
+// @public (undocumented)
+export interface ListSelection {
+    // (undocumented)
+    clear: () => void;
+    getItemProps: (id: string) => ListSelectionItemProps;
+    listProps: ListSelectionListProps;
+    // (undocumented)
+    selectAll: () => void;
+    // (undocumented)
+    selectedIds: ReadonlySet<string>;
+}
+
+// @public (undocumented)
+export interface ListSelectionItem {
+    // (undocumented)
+    readonly id: string;
+    readonly label: string;
+}
+
+// @public (undocumented)
+export interface ListSelectionItemProps {
+    // (undocumented)
+    'aria-selected': boolean;
+    // (undocumented)
+    onClick: React_2.MouseEventHandler;
+    // (undocumented)
+    onContextMenu: React_2.MouseEventHandler;
+    // (undocumented)
+    onDoubleClick: React_2.MouseEventHandler;
+    // (undocumented)
+    onMouseDown: React_2.MouseEventHandler;
+    // (undocumented)
+    ref: (node: HTMLElement | null) => void;
+    // (undocumented)
+    role: 'option';
+    // (undocumented)
+    tabIndex: 0 | -1;
+}
+
+// @public (undocumented)
+export interface ListSelectionListProps {
+    // (undocumented)
+    'aria-multiselectable': true;
+    // (undocumented)
+    onBlur: React_2.FocusEventHandler;
+    // (undocumented)
+    onFocus: React_2.FocusEventHandler;
+    // (undocumented)
+    onKeyDown: React_2.KeyboardEventHandler;
+    // (undocumented)
+    onMouseDown: React_2.MouseEventHandler;
+    // (undocumented)
+    role: 'listbox';
+}
+
+// @public (undocumented)
+export interface ListSelectionOptions {
+    // (undocumented)
+    defaultSelectedIds?: ReadonlySet<string>;
+    items: readonly ListSelectionItem[];
+    layout?: 'list' | 'grid';
+    onOpen?: (ids: ReadonlySet<string>) => void;
+    // (undocumented)
+    onSelectedIdsChange?: (ids: ReadonlySet<string>) => void;
+    // (undocumented)
+    selectedIds?: ReadonlySet<string>;
+}
+
 // @public
 export function useAppShortcuts(menus: readonly AppMenu[], input?: AppShortcutOptions): void;
+
+// @public
+export function useListSelection(input: ListSelectionOptions): ListSelection;
 
 // @public
 function Window_2(input: WindowProps): React_2.ReactElement;

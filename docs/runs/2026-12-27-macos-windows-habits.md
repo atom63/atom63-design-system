@@ -60,8 +60,6 @@ YZ, 2026-12-26: 「另外我们的ds是冲着能做到OS scale的产品去的OS6
 
 ## Open
 
-- Only OS63's Finder defines its commands. The other apps have the new window but no menus.
-- With the Windows system on a Mac keyboard, Ctrl+A selects all and ⌘A does not; it took both before.
 - `InformDialog` and Drawer footers do not follow the system yet: InformDialog wraps its actions in one element, and
   Drawer stacks them.
 - Microsoft's pages could not be opened again from the cloud while writing the data; the plan's research read them.
@@ -71,4 +69,6 @@ YZ, 2026-12-26: 「另外我们的ds是冲着能做到OS scale的产品去的OS6
   Nothing tests it.
 - Alt does not open the menus on Windows, and their letters are not underlined.
 - An agent cannot list or run an app's commands yet; `listAppCommands` has what it would need.
-- Next (an agent's plan, approved as the first tier): list multi-select. Dock and taskbar wait for a second consumer.
+- Dock and taskbar wait for a second consumer.
+- The menus of the other OS63 apps, Command on a Mac with the Windows system, and list multi-select followed in
+  [step 4](./2026-12-27-list-selection.md).

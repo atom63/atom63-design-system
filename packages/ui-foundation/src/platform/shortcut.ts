@@ -57,6 +57,8 @@ const same = (a: Set<Modifier>, b: Set<Modifier>): boolean =>
 function matchesKey(key: string, event: ShortcutEvent): boolean {
   const pressed = event.key === ' ' ? 'Space' : event.key
   if (pressed.toLowerCase() === key.toLowerCase()) return true
+  // Plus shares its key with equals, and zooming in is pressed without Shift.
+  if (key === '+') return pressed === '=' && event.code === 'Equal'
   // Option types another character, a non-Latin layout has no Latin letters and Shift turns a
   // digit into its symbol, so letters and digits fall back to the key's place.
   if (/^[a-z]$/i.test(key))
@@ -82,6 +84,9 @@ export function resolveShortcut(
   const style: ShortcutConvention =
     platformConventions[keyboard === 'apple' ? system : native].shortcut
   const { key, modifiers } = parse(written, style.mod)
+  // Windows writes Ctrl on every keyboard. On Apple's, the hand still goes to Command, and Windows
+  // gives it no meaning there, so it answers as well. A shortcut written with `Ctrl` stays Ctrl.
+  const alsoCommand = keyboard === 'apple' && style.mod === 'Ctrl' && written.includes('Mod')
 
   const keys: KeyLabel[] = [
     ...style.modifierOrder.filter(id => modifiers.has(id)).map(id => style.modifiers[id]),
@@ -101,10 +106,11 @@ export function resolveShortcut(
       if (keyboard === 'pc' && event.getModifierState?.('AltGraph')) return false
       // A symbol is written as typed (`?`), so the Shift that types it does not count.
       const symbol = /^[^a-z0-9]$/i.test(key)
+      const command = alsoCommand && event.metaKey && !event.ctrlKey
       return (
-        event.ctrlKey === modifiers.has('Ctrl') &&
+        (command ||
+          (event.ctrlKey === modifiers.has('Ctrl') && event.metaKey === modifiers.has('Meta'))) &&
         event.altKey === modifiers.has('Alt') &&
-        event.metaKey === modifiers.has('Meta') &&
         (event.shiftKey === modifiers.has('Shift') || (symbol && event.shiftKey)) &&
         matchesKey(key, event)
       )

@@ -44,5 +44,14 @@ export interface PlatformConvention {
     /** `screen`: one bar at the top of the screen, for the app in front. `window`: a bar in each window. */
     readonly place: 'screen' | 'window'
   }
+  readonly list: {
+    /**
+     * `selected`: the focus sits on the selection. `apart`: Ctrl and an arrow move the focus alone,
+     * and Space selects the item it is on.
+     */
+    readonly focus: 'selected' | 'apart'
+    /** Shift and a click among icons in rows: one item more, or everything from the first item. */
+    readonly shiftClickInGrid: 'add' | 'range'
+  }
   readonly shortcut: ShortcutConvention
 }

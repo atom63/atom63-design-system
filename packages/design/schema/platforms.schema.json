@@ -90,7 +90,7 @@
     "platform": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["dialog", "window", "menuBar", "shortcut", "sources"],
+      "required": ["dialog", "window", "menuBar", "list", "shortcut", "sources"],
       "properties": {
         "dialog": {
           "type": "object",
@@ -175,6 +175,21 @@
             "place": {
               "description": "Where an app's menus sit. screen: one bar at the top of the screen, for the app in front. window: a bar in each window, under its title bar.",
               "enum": ["screen", "window"]
+            }
+          }
+        },
+        "list": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["focus", "shiftClickInGrid"],
+          "properties": {
+            "focus": {
+              "description": "How the keyboard goes through a list that takes several items. selected: the focus sits on the selection, and Space is the app's. apart: Ctrl and an arrow move the focus alone, and Space selects the item it is on.",
+              "enum": ["selected", "apart"]
+            },
+            "shiftClickInGrid": {
+              "description": "What Shift and a click do among icons in rows. add: one item more, as Finder's icon view. range: everything from the first item. In a list both systems take the range.",
+              "enum": ["add", "range"]
             }
           }
         },

@@ -23,6 +23,10 @@
       "menuBar": {
         "place": "screen"
       },
+      "list": {
+        "focus": "selected",
+        "shiftClickInGrid": "add"
+      },
       "shortcut": {
         "mod": "Meta",
         "separator": "",
@@ -92,7 +96,9 @@
         "https://developer.apple.com/design/human-interface-guidelines/alerts",
         "https://support.apple.com/en-us/102650",
         "https://developer.apple.com/design/human-interface-guidelines/windows",
-        "https://developer.apple.com/design/human-interface-guidelines/the-menu-bar"
+        "https://developer.apple.com/design/human-interface-guidelines/the-menu-bar",
+        "https://support.apple.com/guide/mac-help/select-items-mchlp1378/mac",
+        "https://forums.macrumors.com/threads/whatever-happened-to-shift-click-to-select-multiple-items-not-individual.2417834"
       ]
     },
     "windows": {
@@ -116,6 +122,10 @@
       },
       "menuBar": {
         "place": "window"
+      },
+      "list": {
+        "focus": "apart",
+        "shiftClickInGrid": "range"
       },
       "shortcut": {
         "mod": "Ctrl",
@@ -186,7 +196,8 @@
         "https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/dialogs-and-flyouts/dialogs",
         "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
         "https://learn.microsoft.com/en-us/windows/apps/design/basics/titlebar-design",
-        "https://learn.microsoft.com/en-us/windows/apps/design/controls/menus"
+        "https://learn.microsoft.com/en-us/windows/apps/design/controls/menus",
+        "https://learn.microsoft.com/en-us/previous-versions/windows/desktop/dnacc/guidelines-for-keyboard-user-interface-design"
       ]
     }
   },

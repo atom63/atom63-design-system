@@ -225,7 +225,9 @@ const distDirectory = path.join(workspaceRoot, 'packages/ui-react/dist')
 // The inform, widgets and desktop packages became entries of this one (`./inform`, `./widgets`,
 // `./desktop`). Their published files moved here from tarballs of their own and take it to 167.1, so
 // it moves to 168. The root imports none of them: the per-import budgets below have not moved.
-const gzipBudgetBytes = 168 * 1024
+// `useListSelection` in `./desktop` (ranges, the grid's arrows, typing a name and the focus of each
+// system) takes it to 169.7, so it moves to 171. The root does not import it.
+const gzipBudgetBytes = 171 * 1024
 const files = (await readdir(distDirectory, { recursive: true }))
   .filter(file => file.endsWith('.js'))
   .sort()
