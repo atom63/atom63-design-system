@@ -1,5 +1,93 @@
 # @atom63/ui-react
 
+## 0.2.0-beta.67
+
+### Minor Changes
+
+- [#1055](https://github.com/atom63/atom63-design-system/pull/1055) [`75555f7`](https://github.com/atom63/atom63-design-system/commit/75555f708ceebb36278285636442cab768d3a062) Thanks [@atom63](https://github.com/atom63)! - Add AgentRegion. AgentRegion wraps the part of a page an agent works in, outlines the control it is on, and tells the host when the person steps in. New label key: `agent`.
+
+- [#1053](https://github.com/atom63/atom63-design-system/pull/1053) [`9c1a7af`](https://github.com/atom63/atom63-design-system/commit/9c1a7af48cd09031f3f555032c8b3289db1d0d40) Thanks [@atom63](https://github.com/atom63)! - Add `ChatChange` and `ChatChangeDetail`: one row for a change an assistant already made, with a thumbnail, a sentence that unfolds the values behind it, a button that shows how the work was while it is held (`onCompareChange`), and undo or redo in one button. The host changes the work and passes `status` back.
+
+- [#1052](https://github.com/atom63/atom63-design-system/pull/1052) [`c12dae3`](https://github.com/atom63/atom63-design-system/commit/c12dae3c9c5370b38444a9330ff72b1180d5c4a5) Thanks [@atom63](https://github.com/atom63)! - Add `ChatStatus`, one line that says where an assistant's work stands: what it is doing, with a slow sheen and the seconds from `startedAt`, or why it is waiting, stopped, failed or blocked (a limit used up, signed out), with room for one action. Set `announce={false}` for the rows of a list. `UILabels` gains `elapsed`, and `FeedbackState` gains the `signed-out` and `limit` states. ChatApproval's guidance now says to ask only before what cannot be undone.
+
+- [#1044](https://github.com/atom63/atom63-design-system/pull/1044) [`91b6d87`](https://github.com/atom63/atom63-design-system/commit/91b6d873691de63177de553ad8c2ed70d15b26c0) Thanks [@atom63](https://github.com/atom63)! - AlertDialog places itself on a phone with `mobilePlacement`, as Dialog does. Migration: `bottomStickOnMobile` is `mobilePlacement="bottom"` and `bottomStickOnMobile={false}` is `mobilePlacement="center"`. The default has not changed: the bottom edge, and centred in a `container`.
+
+- [#1054](https://github.com/atom63/atom63-design-system/pull/1054) [`4837e2b`](https://github.com/atom63/atom63-design-system/commit/4837e2bed371e14b431506fa115c143bd0834b4c) Thanks [@atom63](https://github.com/atom63)! - Menubar takes `variant="ghost"`, with no box of its own, for a bar that sits on a desktop's menu bar or in a window. `useShortcutResolver` resolves shortcuts one at a time, for a list of commands whose length changes, and `useKeyboard` says whether the person has Apple's keyboard or a PC's. `platformConventions` says where each system keeps an app's menus: at the top of the screen or in the window.
+  
+  `@atom63/ui-react/desktop` draws and answers an app's commands from one definition: `WindowMenubar`, `AppMenubar`, `AppMenuItems`, `useAppShortcuts` and `listAppCommands`.
+
+- [#1053](https://github.com/atom63/atom63-design-system/pull/1053) [`9c1a7af`](https://github.com/atom63/atom63-design-system/commit/9c1a7af48cd09031f3f555032c8b3289db1d0d40) Thanks [@atom63](https://github.com/atom63)! - Chat components take `size="sm"`, one type step down for a side panel: set it once on `ChatMessageList` and the messages, steps, sources, approvals and statuses in it follow; `ChatComposer` and `ChatSuggestions` take their own. A turn that arrives fades and rises in, `ChatSuggestions` takes `open` and fades out before it unmounts, and the composer's send, stop and voice icons swap in one cell. With reduced motion each changes at once.
+
+- [#1053](https://github.com/atom63/atom63-design-system/pull/1053) [`9c1a7af`](https://github.com/atom63/atom63-design-system/commit/9c1a7af48cd09031f3f555032c8b3289db1d0d40) Thanks [@atom63](https://github.com/atom63)! - `ChatComposer` and `ChatMessage` take a `quote`: the text the reader selected to ask about. The composer shows it on the field with a remove button (`onQuoteRemove`), and the message shows it above its words. `ChatSources` with a single `ChatSource` shows it on one line with nothing to unfold. On a phone, `AppView layout="phone"` ends above the on-screen keyboard and puts its tab bar away while it is up, so a docked composer stays in sight; `useKeyboardInset` does the same for a view of your own.
+
+- [#1059](https://github.com/atom63/atom63-design-system/pull/1059) [`36c5ef5`](https://github.com/atom63/atom63-design-system/commit/36c5ef575b66341d3891e83e846483575f57dcb1) Thanks [@atom63](https://github.com/atom63)! - ChatSteps takes `running`: a slow sheen crosses its label while the steps run. ChatComposer's send and stop button is as tall as its row, so it sits evenly in the pill, and the text starts closer to the attach button; pass `size="icon"` buttons to `attach` and `actions` at `md`. The chat panel and the portfolio starter no longer draw a sparkles icon for the assistant.
+
+- [#1044](https://github.com/atom63/atom63-design-system/pull/1044) [`91b6d87`](https://github.com/atom63/atom63-design-system/commit/91b6d873691de63177de553ad8c2ed70d15b26c0) Thanks [@atom63](https://github.com/atom63)! - `cn` is public and knows the design system's own utilities. A plain `twMerge` reads `text-footnote` or `text-wu-14/12` as a colour, so merging it with `text-muted-foreground` dropped the size or the colour without a warning, and it kept both `p-4` and `p-inset`. This happened inside every component that merges a `className`. The type roles, the spacing steps, `rounded-pill`, the `z-*`, `shadow-elevation-*`, `duration-*` and `ease-*` utilities and the widget units now merge as what they are.
+  
+  In an app, replace a local `twMerge(clsx(inputs))` with `export { cn } from '@atom63/ui-react'`. New projects from `@atom63/create` do.
+  
+  The prebuilt `utilities.css` no longer carries classes only the package's own tests name (`px-4`, `text-secondary`, `bg-transparent` and three more).
+
+- [#1040](https://github.com/atom63/atom63-design-system/pull/1040) [`b9d5578`](https://github.com/atom63/atom63-design-system/commit/b9d55787da7ccfe81048677d9d4cffdd7f3e4193) Thanks [@atom63](https://github.com/atom63)! - Merges PreviewCard into HoverCard. Both drew the same Base UI primitive with the same surface, so `PreviewCard`, `PreviewCardTrigger`, `PreviewCardPopup`, `previewCardContract` and `recipes/preview-card.css` are gone.
+  
+  Migration: use `HoverCard`, `HoverCardTrigger` and `HoverCardContent`; the props are the same. `PreviewCardPopup` set its parts 8px apart in a column, so give `HoverCardContent` `className="grid gap-item"` where you relied on that.
+
+- [#1045](https://github.com/atom63/atom63-design-system/pull/1045) [`b0c09f1`](https://github.com/atom63/atom63-design-system/commit/b0c09f13f793233677bfbba743898605b132dd1d) Thanks [@atom63](https://github.com/atom63)! - Each part has one name. Eleven parts were exported twice; the names that match the rest of the system (`PopoverContent`, `DrawerOverlay`) and shadcn/ui stay, and the others are gone. They were the same functions, so renaming is the whole migration, and it works on the version you have:
+  
+  - `DialogPopup`, `AlertDialogPopup`, `SheetPopup`, `SelectPopup` and `TooltipPopup` are `DialogContent`, `AlertDialogContent`, `SheetContent`, `SelectContent` and `TooltipContent`.
+  - `DialogBackdrop`, `AlertDialogBackdrop` and `SheetBackdrop` are `DialogOverlay`, `AlertDialogOverlay` and `SheetOverlay`.
+  - `TabsTab` is `TabsTrigger`, `TabsPanel` is `TabsContent` and `Radio` is `RadioGroupItem`.
+  
+  CSS classes and `data-slot` values have not changed.
+
+- [#1057](https://github.com/atom63/atom63-design-system/pull/1057) [`e7a6d77`](https://github.com/atom63/atom63-design-system/commit/e7a6d776581493b810d8040776b17fc4ebe7a92f) Thanks [@atom63](https://github.com/atom63)! - The inform and widget packages are now entries of `@atom63/ui-react`, next to a new `./desktop` (an app's window and commands). `@atom63/inform` and `@atom63/widgets` get no more releases. All three entries are beta and stay out of the root, so an app that does not import them does not ship them.
+  
+  To move, rename the imports; every entry keeps its name and exports, but for `cn`:
+  
+  - `@atom63/inform` is `@atom63/ui-react/inform`, with `/react`, `/surfaces`, `/updates` and `/vite` after it. `@atom63/inform/styles.css` is `@atom63/ui-react/inform.css`.
+  - `@atom63/widgets` is `@atom63/ui-react/widgets`, with `/primitives`, `/state` and `/runtime` after it. `@atom63/widgets/styles.css` is `@atom63/ui-react/widgets.css`, and `@atom63/widgets/tailwind.css` is `@atom63/ui-react/widgets/tailwind.css`.
+  - `cn` and `ClassValue` are gone from the widgets entry: use `cn` from `@atom63/ui-react`.
+  
+  Remove `@atom63/inform` and `@atom63/widgets` from `package.json`. Their components now say `'use client'`, so a server component can render them.
+
+- [#1047](https://github.com/atom63/atom63-design-system/pull/1047) [`2e721fe`](https://github.com/atom63/atom63-design-system/commit/2e721fe0d7173808ac33d127a3fff89dbcb28850) Thanks [@atom63](https://github.com/atom63)! - Components follow the habits of the system chosen with `os`, in any theme. `UIProvider` takes `os`, and the personalization controller passes on the one the person picked.
+  
+  - The actions in AlertDialog, Dialog and Sheet footers take the system's order: main action last on macOS, first on Windows. Tab order follows, and an alert dialog still starts focus on Cancel. Write footers with Cancel first.
+  - `KbdGroup` and the menus' and command palette's shortcut parts take `keys` (`Mod+K`, or `platformCommands.rename`) and write them for the system and the keyboard. `useShortcut` answers the same keys.
+  
+  Without `os`, nothing changes. An app that uses the personalization controller already has an `os`: with `windows` chosen, its dialogs now lead with the main action.
+
+- [#1042](https://github.com/atom63/atom63-design-system/pull/1042) [`6c3aede`](https://github.com/atom63/atom63-design-system/commit/6c3aede1a6fc9890664fd3fa6879e91b81f62be9) Thanks [@atom63](https://github.com/atom63)! - Remove every deprecated name before 1.0. Each has had a replacement for several betas. `atom63/no-deprecated-value` fixes the old sizes and values, but reads its list from the contracts, so it no longer knows them in this version: run `eslint --fix` with the version you have before you upgrade. The old names:
+  
+  - Sizes: `size="default"` is `size="md"` on AlertDialog, Autocomplete, Avatar, ButtonGroup, Dialog, Item, Sidebar's menu button and row, Table and Tabs. AlertDialog's `size` itself is no longer deprecated.
+  - Values: AlertDialog `variant="destructive"` is `"error"`; a menu's `tone="primary"` is `"accent"`; LoadMoreTrigger `state="idle"` is `"rest"`; Avatar `ring={true}` is `ring="unseen"`; GridChrome `tone="default"` is `"neutral"`; SectionHeader `align="left"` and `"right"` are `"start"` and `"end"`.
+  - Props: `asChild` on BreadcrumbLink, DrawerTrigger, DrawerClose and the Sidebar parts is `render`; Dialog `bottomStickOnMobile` is `mobilePlacement` (`"bottom"`, the default, or `"center"`); ResizableHandle `withHandle` is `variant="grip"`; AnimatedCheck `animate={false}` is `variant="static"`; TextTicker `animationType="marquee"` is `variant="marquee"`.
+  - Exports: `CardMediaOverlayTopRight` is `CardMediaOverlayTopEnd`; `gridChromeStyle` is gone (GridChrome draws its own `tone` and `lineStyle`); the type `DrawerAsChildProps` is `DrawerRenderProps`; the `*Alias` types and alias maps of `@atom63/ui-foundation` are gone.
+
+- [#1042](https://github.com/atom63/atom63-design-system/pull/1042) [`6c3aede`](https://github.com/atom63/atom63-design-system/commit/6c3aede1a6fc9890664fd3fa6879e91b81f62be9) Thanks [@atom63](https://github.com/atom63)! - Remove the deprecated names of the widgets, MDX and inform:
+  
+  - widgets: the style helpers give way to the class helpers and the widget-unit utilities. `widgetTypeStyle` is `widgetTypeClass`, `widgetInsetStyle` is `widgetInsetClass`, `widgetClampRelief` is `widgetClampReliefClass`, `widgetChromeIconStyle` is `widgetChromeIconClass`, and `wuStyle.gap(6)` is `gap-wu-6` from `@atom63/ui-react/widgets/tailwind.css`. `wuMerge`, `WIDGET_BODY_INSET_CLASS`, `widgetTypeRole` and the types `WidgetTypeRole`, `WidgetTypeRampRoleInput`, `WidgetTypeStyleOptions` and `WidgetTextToneInput` are gone. The ramp role `displayCompact` is `display-compact`, and WidgetText `tone="default"` is `"neutral"`.
+  - mdx: `PhotoSwipeGallery`, `PhotoSwipeImage` and `usePhotoSwipe` give way to `FigureLightboxHost`, mounted once, and `FigureLightboxTrigger`. The type `PhotoSwipeImageData` stays.
+  - inform: the severity `danger` is `error`; `informSeverity` and `InformSeverityInput` are gone.
+
+### Patch Changes
+
+- [#1036](https://github.com/atom63/atom63-design-system/pull/1036) [`29868cc`](https://github.com/atom63/atom63-design-system/commit/29868cc7640d3a42130609e9da6e7a4001dc7947) Thanks [@atom63](https://github.com/atom63)! - A card-sized ArtPlate grows with its text in Safari. The card's shape was an `aspect-ratio` on the clipped plate, which Safari
+  does not let grow, so text longer than the shape was cut off at the bottom.
+  
+  In every browser the card now also fills a taller row, as other cards do. In a LayeredScene taller than the card's shape, the
+  picture used to stop short of the scene's foot; it now reaches it.
+
+- [#1049](https://github.com/atom63/atom63-design-system/pull/1049) [`48c71d1`](https://github.com/atom63/atom63-design-system/commit/48c71d1dfb2491c5207439eee2575170564e6e9d) Thanks [@atom63](https://github.com/atom63)! - ChatComposer: the Enter that picks a word in a Chinese, Japanese or Korean input method no longer sends in Safari, and pressing stop no longer sends the draft (or starts voice mode) when the host goes back to idle in the same press.
+
+- [#1037](https://github.com/atom63/atom63-design-system/pull/1037) [`9a2237a`](https://github.com/atom63/atom63-design-system/commit/9a2237adab320163fbfd64b369c9dab6343e320f) Thanks [@atom63](https://github.com/atom63)! - The names in the appearance panel's Mode and Theme cards and the value in a Select show their descenders whole. Both were cut to
+  a one-em line, so the tail of the g in "Light" was missing, most of all in the serif face. Nothing changes size.
+
+- [#1045](https://github.com/atom63/atom63-design-system/pull/1045) [`b0c09f1`](https://github.com/atom63/atom63-design-system/commit/b0c09f13f793233677bfbba743898605b132dd1d) Thanks [@atom63](https://github.com/atom63)! - NavigationMenu's chevron takes the small control icon size. No rule sized it, so it was drawn at the icon library's 24px beside 14px text.
+- Updated dependencies [[`75555f7`](https://github.com/atom63/atom63-design-system/commit/75555f708ceebb36278285636442cab768d3a062), [`9c1a7af`](https://github.com/atom63/atom63-design-system/commit/9c1a7af48cd09031f3f555032c8b3289db1d0d40), [`c12dae3`](https://github.com/atom63/atom63-design-system/commit/c12dae3c9c5370b38444a9330ff72b1180d5c4a5), [`91b6d87`](https://github.com/atom63/atom63-design-system/commit/91b6d873691de63177de553ad8c2ed70d15b26c0), [`4837e2b`](https://github.com/atom63/atom63-design-system/commit/4837e2bed371e14b431506fa115c143bd0834b4c), [`9c1a7af`](https://github.com/atom63/atom63-design-system/commit/9c1a7af48cd09031f3f555032c8b3289db1d0d40), [`9c1a7af`](https://github.com/atom63/atom63-design-system/commit/9c1a7af48cd09031f3f555032c8b3289db1d0d40), [`36c5ef5`](https://github.com/atom63/atom63-design-system/commit/36c5ef575b66341d3891e83e846483575f57dcb1), [`91b6d87`](https://github.com/atom63/atom63-design-system/commit/91b6d873691de63177de553ad8c2ed70d15b26c0), [`b9d5578`](https://github.com/atom63/atom63-design-system/commit/b9d55787da7ccfe81048677d9d4cffdd7f3e4193), [`f83a277`](https://github.com/atom63/atom63-design-system/commit/f83a277a1d74ceb013ce08b6c5be8ba5b6fa0bb1), [`2e721fe`](https://github.com/atom63/atom63-design-system/commit/2e721fe0d7173808ac33d127a3fff89dbcb28850), [`6c3aede`](https://github.com/atom63/atom63-design-system/commit/6c3aede1a6fc9890664fd3fa6879e91b81f62be9), [`f375883`](https://github.com/atom63/atom63-design-system/commit/f37588304dede4e40b14bb0855649432eff7c5ea)]:
+  - @atom63/ui-foundation@0.2.0-beta.45
+  - @atom63/styles@0.1.0-beta.51
+
 ## 0.2.0-beta.66
 
 ### Minor Changes
