@@ -14,10 +14,15 @@ three in a row ("三批连着做").
 - The pull request with this record: `AgentRegion` marks the control an agent is on and calls `onTakeOver` when the
   person steps in, `onStep` in `@atom63/agent/page-controls` feeds it, and the blocks `prompt-card` and `ask-elsewhere`
   let a reader copy a prompt or a page, or open it in Claude or ChatGPT.
+- The pull request after YZ's comments on the takeover screenshot: no sparkles icon for the assistant anywhere, an even
+  inset around the composer's Stop button, the text closer to the plus, and a sheen on ChatSteps' label while steps run.
 
 ## Decisions
 
 - YZ, 2026-12-27, on which batches to build (card): "三批连着做".
+- YZ, 2026-12-27, on the sparkles avatar: "不要用这种很cheap的icon". The thread's reading: no stock AI icon, so replies are
+  plain text without an avatar; `assistant-icons.test.mjs` fails on a new one.
+- YZ, 2026-12-27, on the composer: "这个spacing奇怪" (plus to placeholder) and "pr and py not looking good" (Stop).
 - The thread's own, open to change: a change that can be undone is made and shown (`ChatChange`), and only what cannot
   be undone is asked about (`ChatApproval`). A picker between several versions, a toolbar on selected text and a
   word-by-word reveal stay in the products until a second one needs them.
