@@ -47,7 +47,7 @@ Figma or iOS, the bullets here win.
   `nested-outline` findings. Open: atom63-rust re-syncs the cells that change made stale.
 - **Holistic review (2026-12-14):** findings and the order of the next work are in [`plan-2026-12-review.md`](./plan-2026-12-review.md); YZ's answers are in `DECISIONS.md`.
 - **macOS and Windows habits (2026-12-27):** steps 1 to 3 of the first tier are merged (#1047, #1050, #1054): dialog
-  action order, shortcuts, the window frame and an app's menus (`@atom63/desktop`) follow the `os` axis. Record and what is next:
+  action order, shortcuts, the window frame and an app's menus (`@atom63/ui-react/desktop`) follow the `os` axis. Record and what is next:
   [`docs/runs/2026-12-27-macos-windows-habits.md`](../runs/2026-12-27-macos-windows-habits.md).
 - **Open:** lead-harness run outcomes and open questions are in "Outcomes and open questions" at the end.
 

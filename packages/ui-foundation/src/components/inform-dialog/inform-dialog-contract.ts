@@ -4,7 +4,8 @@
 
 import type { VisualArchetypeId } from '../../visual-archetypes'
 
-// The blocking surface of @atom63/inform: a Dialog that carries the message beside its glyph.
+// The blocking surface of @atom63/ui-react/inform: a Dialog that carries the message beside its
+// glyph.
 
 export const informDialogSeverities = ['info', 'success', 'warning', 'error'] as const
 export const informDialogSlots = ['inform-icon', 'inform-media'] as const

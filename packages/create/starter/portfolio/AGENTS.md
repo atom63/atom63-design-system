@@ -1,6 +1,6 @@
 This portfolio is built on the Atom63 design system. Components come from `@atom63/ui-react`,
 tokens from `@atom63/styles`, long-form content from `@atom63/mdx`, the assistant from
-`@atom63/agent` and the widgets from `@atom63/widgets`.
+`@atom63/agent` and the widgets from `@atom63/ui-react/widgets`.
 
 ## Project
 

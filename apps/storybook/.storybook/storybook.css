@@ -8,10 +8,10 @@
 @import '@atom63/styles/fonts/go';
 @import '@atom63/ui-react/recipes.css';
 @import '@atom63/mdx/styles/a63.css';
-@import '@atom63/inform/styles.css';
-@import '@atom63/desktop/styles.css';
-@import '@atom63/widgets/styles.css';
-@import '@atom63/widgets/tailwind.css';
+@import '@atom63/ui-react/inform.css';
+@import '@atom63/ui-react/desktop.css';
+@import '@atom63/ui-react/widgets.css';
+@import '@atom63/ui-react/widgets/tailwind.css';
 
 /* Generate the Tailwind classes that components and stories use. */
 @source '../../../packages/ui-react/src/**/*.{ts,tsx}';

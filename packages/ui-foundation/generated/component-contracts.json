@@ -2316,7 +2316,7 @@
       "source": "packages/design/components/inform/component.json",
       "exportName": "informContract",
       "maturity": "stable",
-      "description": "The parts every @atom63/inform surface shares, and the tone its title takes from the surface's severity.",
+      "description": "The parts every @atom63/ui-react/inform surface shares, and the tone its title takes from the surface's severity.",
       "axes": [
         {
           "name": "severities",
@@ -2333,7 +2333,7 @@
       "source": "packages/design/components/inform-banner/component.json",
       "exportName": "informBannerContract",
       "maturity": "stable",
-      "description": "The in-flow surface of @atom63/inform: a bordered row whose edge takes the severity's colour, info staying neutral.",
+      "description": "The in-flow surface of @atom63/ui-react/inform: a bordered row whose edge takes the severity's colour, info staying neutral.",
       "axes": [
         {
           "name": "severities",
@@ -2350,7 +2350,7 @@
       "source": "packages/design/components/inform-corner-flyout/component.json",
       "exportName": "informCornerFlyoutContract",
       "maturity": "stable",
-      "description": "The persistent corner surface of @atom63/inform: a card on the overlay surface, stacked in one corner.",
+      "description": "The persistent corner surface of @atom63/ui-react/inform: a card on the overlay surface, stacked in one corner.",
       "axes": [
         {
           "name": "severities",
@@ -2367,7 +2367,7 @@
       "source": "packages/design/components/inform-dialog/component.json",
       "exportName": "informDialogContract",
       "maturity": "stable",
-      "description": "The blocking surface of @atom63/inform: a Dialog that carries the message beside its glyph.",
+      "description": "The blocking surface of @atom63/ui-react/inform: a Dialog that carries the message beside its glyph.",
       "axes": [
         {
           "name": "severities",
@@ -2384,7 +2384,7 @@
       "source": "packages/design/components/inform-spotlight/component.json",
       "exportName": "informSpotlightContract",
       "maturity": "stable",
-      "description": "The guiding surface of @atom63/inform: a cutout in the scrim over an anchor and a bubble beside it.",
+      "description": "The guiding surface of @atom63/ui-react/inform: a cutout in the scrim over an anchor and a bubble beside it.",
       "axes": [
         {
           "name": "severities",
@@ -5080,7 +5080,7 @@
       "source": "packages/design/components/window/component.json",
       "exportName": "windowContract",
       "maturity": "preview",
-      "description": "The window of @atom63/desktop: a title bar, the system’s controls, the app’s menus and a body.",
+      "description": "The window of @atom63/ui-react/desktop: a title bar, the system’s controls, the app’s menus and a body.",
       "axes": [{ "name": "controlStyles", "values": ["traffic", "caption"] }],
       "slots": [
         "window",

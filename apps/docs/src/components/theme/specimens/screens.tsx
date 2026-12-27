@@ -3,7 +3,7 @@ import {
   InformDialog,
   InformFlyoutStack,
   InformSpotlight,
-} from '@atom63/inform/surfaces'
+} from '@atom63/ui-react/inform/surfaces'
 import { MdxPageSkeleton } from '@atom63/mdx/blocks'
 import {
   Autocomplete,

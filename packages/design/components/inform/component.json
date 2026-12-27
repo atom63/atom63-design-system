@@ -3,7 +3,7 @@
   "component": "inform",
   "intent": "Give every inform surface the same parts: line-sized gutters for the glyph and the dismiss control, a text block whose title speaks in the severity's tone, an action strip and a media plate.",
   "usage": {
-    "summary": "The parts @atom63/inform's surfaces share. The banner, corner flyout, dialog and spotlight compose them, so a notice reads the same wherever it appears.",
+    "summary": "The parts @atom63/ui-react/inform's surfaces share. The banner, corner flyout, dialog and spotlight compose them, so a notice reads the same wherever it appears.",
     "when": "Building a message surface of your own on the inform registry.",
     "whenNot": [
       {
@@ -114,12 +114,12 @@
       "tests": [
         {
           "renderer": "react",
-          "file": "packages/inform/src/surfaces/inform-banner.test.tsx",
+          "file": "packages/ui-react/src/inform/surfaces/inform-banner.test.tsx",
           "name": "exposes the dismiss control to the keyboard"
         },
         {
           "renderer": "react",
-          "file": "packages/inform/src/styles.test.ts",
+          "file": "packages/ui-react/src/inform/styles.test.ts",
           "name": "draws focus rings on :focus-visible only"
         }
       ]
@@ -130,7 +130,7 @@
       "tests": [
         {
           "renderer": "react",
-          "file": "packages/inform/src/surfaces/inform-banner.test.tsx",
+          "file": "packages/ui-react/src/inform/surfaces/inform-banner.test.tsx",
           "name": "keeps a 24px touch target without growing the control box"
         }
       ]
@@ -141,12 +141,12 @@
       "tests": [
         {
           "renderer": "react",
-          "file": "packages/inform/src/surfaces/inform-banner.test.tsx",
+          "file": "packages/ui-react/src/inform/surfaces/inform-banner.test.tsx",
           "name": "sizes both gutter slots to one line of text"
         },
         {
           "renderer": "react",
-          "file": "packages/inform/src/surfaces/inform-banner.test.tsx",
+          "file": "packages/ui-react/src/inform/surfaces/inform-banner.test.tsx",
           "name": "keeps its gutters on the first line for a multi-line message"
         }
       ]
@@ -168,7 +168,7 @@
   },
   "contract": {
     "maturity": "stable",
-    "description": "The parts every @atom63/inform surface shares, and the tone its title takes from the surface's severity.",
+    "description": "The parts every @atom63/ui-react/inform surface shares, and the tone its title takes from the surface's severity.",
     "lists": {
       "severities": ["info", "success", "warning", "error"],
       "slots": ["inform-icon", "inform-thumbnail", "inform-media"],

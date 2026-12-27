@@ -35,7 +35,6 @@ const packages = {
   '@atom63/ui-react': 'packages/ui-react',
   '@atom63/mdx': 'packages/mdx',
   '@atom63/agent': 'packages/agent',
-  '@atom63/widgets': 'packages/widgets',
   '@atom63/eslint-plugin': 'packages/eslint-plugin',
   '@atom63/cli': 'packages/cli',
 }

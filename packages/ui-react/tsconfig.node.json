@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    // The inform and widget tests read their stylesheets with node:fs.
+    "types": ["node"]
+  },
+  "include": ["test", "src/test/setup.ts", "src/inform", "src/widgets"],
+  "exclude": ["**/*.stories.tsx"]
+}

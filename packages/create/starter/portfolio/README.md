@@ -85,7 +85,7 @@ export const transport: AgentTransport = {
 
 A mini app is a `<MiniApp>` in `src/modules/dock/dock.tsx`: a dock button that opens a small
 window. A widget is a `<Tile>` in `src/modules/widgets/widget-board.tsx`, built on the
-[`@atom63/widgets`](https://system.atom63.io/docs/widgets) card.
+[`@atom63/ui-react/widgets`](https://system.atom63.io/docs/widgets) card.
 
 ## The creative layer
 

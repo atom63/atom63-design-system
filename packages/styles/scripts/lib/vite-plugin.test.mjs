@@ -89,7 +89,7 @@ describe('pruneCss', () => {
 it('every component class in a stylesheet is named whole in the source, where the plugin looks', async () => {
   const styled = new Map()
   const named = new Set()
-  for (const name of ['ui-react', 'inform', 'widgets', 'mdx']) {
+  for (const name of ['ui-react', 'mdx']) {
     const source = path.join(packages, name, 'src')
     for (const file of await readdir(source, { recursive: true })) {
       const isCss = file.endsWith('.css')

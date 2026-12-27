@@ -44,6 +44,38 @@
       "types": "./dist/chart/index.d.ts",
       "import": "./dist/chart/index.js"
     },
+    "./desktop": {
+      "@atom63/source": "./src/desktop/index.ts",
+      "types": "./dist/desktop/index.d.ts",
+      "import": "./dist/desktop/index.js"
+    },
+    "./desktop.css": "./src/desktop/styles.css",
+    "./inform": {
+      "@atom63/source": "./src/inform/index.ts",
+      "types": "./dist/inform/index.d.ts",
+      "import": "./dist/inform/index.js"
+    },
+    "./inform/react": {
+      "@atom63/source": "./src/inform/react/index.ts",
+      "types": "./dist/inform/react/index.d.ts",
+      "import": "./dist/inform/react/index.js"
+    },
+    "./inform/surfaces": {
+      "@atom63/source": "./src/inform/surfaces/index.ts",
+      "types": "./dist/inform/surfaces/index.d.ts",
+      "import": "./dist/inform/surfaces/index.js"
+    },
+    "./inform/updates": {
+      "@atom63/source": "./src/inform/updates/index.ts",
+      "types": "./dist/inform/updates/index.d.ts",
+      "import": "./dist/inform/updates/index.js"
+    },
+    "./inform/vite": {
+      "@atom63/source": "./src/inform/vite/index.ts",
+      "types": "./dist/inform/vite/index.d.ts",
+      "import": "./dist/inform/vite/index.js"
+    },
+    "./inform.css": "./src/inform/styles.css",
     "./layout": {
       "@atom63/source": "./src/layout/index.ts",
       "types": "./dist/layout/index.d.ts",
@@ -185,6 +217,28 @@
       "types": "./dist/theme/appearance/appearance-menu.d.ts",
       "import": "./dist/theme/appearance/appearance-menu.js"
     },
+    "./widgets": {
+      "@atom63/source": "./src/widgets/index.ts",
+      "types": "./dist/widgets/index.d.ts",
+      "import": "./dist/widgets/index.js"
+    },
+    "./widgets/primitives": {
+      "@atom63/source": "./src/widgets/primitives/index.ts",
+      "types": "./dist/widgets/primitives/index.d.ts",
+      "import": "./dist/widgets/primitives/index.js"
+    },
+    "./widgets/runtime": {
+      "@atom63/source": "./src/widgets/runtime/index.ts",
+      "types": "./dist/widgets/runtime/index.d.ts",
+      "import": "./dist/widgets/runtime/index.js"
+    },
+    "./widgets/state": {
+      "@atom63/source": "./src/widgets/state/index.ts",
+      "types": "./dist/widgets/state/index.d.ts",
+      "import": "./dist/widgets/state/index.js"
+    },
+    "./widgets.css": "./src/widgets/styles.css",
+    "./widgets/tailwind.css": "./src/widgets/tailwind.css",
     "./package.json": "./package.json"
   },
   "sideEffects": [
@@ -199,9 +253,9 @@
   "scripts": {
     "build": "tsup && node ../../scripts/design-system/preserve-use-client.mjs",
     "dev": "tsup --watch",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
     "lint": "eslint . --cache --max-warnings 11",
-    "test": "vitest run",
+    "test": "vitest run && vitest run --config vitest.cascade.config.ts",
     "test:watch": "vitest",
     "test:browser": "vitest run --config vitest.browser.config.ts --project=chromium",
     "test:cross-browser": "vitest run --config vitest.browser.config.ts --project=firefox --project=webkit",
@@ -237,11 +291,13 @@
     "@testing-library/jest-dom": "catalog:",
     "@testing-library/react": "catalog:",
     "@testing-library/user-event": "catalog:",
+    "@types/node": "^26.6.11",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "@vitejs/plugin-react": "catalog:",
     "@vitest/browser": "5.1.2",
     "@vitest/browser-playwright": "5.1.2",
+    "axe-core": "^4.14.0",
     "eslint": "10.16.0",
     "eslint-plugin-jsx-a11y": "6.10.2",
     "eslint-plugin-react-compiler": "19.1.0-rc.2",
@@ -255,6 +311,7 @@
     "tsup": "^9.0.0",
     "typescript": "catalog:",
     "typescript-eslint": "8.74.0",
-    "vitest": "catalog:"
+    "vitest": "catalog:",
+    "vitest-axe": "^0.1.0"
   }
 }

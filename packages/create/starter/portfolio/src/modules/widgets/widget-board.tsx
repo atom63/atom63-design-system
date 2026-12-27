@@ -1,4 +1,4 @@
-import { type WidgetSize, WidgetGrid, WidgetViewport } from '@atom63/widgets'
+import { type WidgetSize, WidgetGrid, WidgetViewport } from '@atom63/ui-react/widgets'
 import {
   WidgetCard,
   WidgetCardContent,
@@ -6,7 +6,7 @@ import {
   WidgetCardHeaderLeft,
   WidgetCardTitle,
   WidgetText,
-} from '@atom63/widgets/primitives'
+} from '@atom63/ui-react/widgets/primitives'
 import { SectionHeader } from '@atom63/ui-react/layout'
 import { Link } from '@tanstack/react-router'
 import { BriefcaseBusiness, Clock, PenLine } from 'lucide-react'
@@ -64,7 +64,7 @@ function useColumns(): number {
 }
 
 /**
- * A board of small widgets built on @atom63/widgets: the time where you are,
+ * A board of small widgets built on @atom63/ui-react/widgets: the time where you are,
  * what you do now and your latest post. Add a tile by composing a WidgetCard.
  */
 export function WidgetBoard() {

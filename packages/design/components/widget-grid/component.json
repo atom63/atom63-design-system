@@ -52,7 +52,7 @@
       "tests": [
         {
           "renderer": "react",
-          "file": "packages/widgets/src/layout/widget-grid.test.tsx",
+          "file": "packages/ui-react/src/widgets/layout/widget-grid.test.tsx",
           "name": "publishes the track count and gutter to its tiles"
         }
       ]

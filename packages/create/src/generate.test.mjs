@@ -153,7 +153,6 @@ describe('planProject', () => {
       portfolioManifest.dependencies['@atom63/agent'],
       resolveVersions()['@atom63/agent']
     )
-    assert.ok(portfolioManifest.dependencies['@atom63/widgets'])
     assert.ok(portfolioManifest.dependencies['@atom63/mdx'])
     assert.match(portfolio.get('README.md'), /## Modules/)
     assert.match(portfolio.get('README.md'), /## The creative layer/)

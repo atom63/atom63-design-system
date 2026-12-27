@@ -2,7 +2,7 @@
  * Prints component recipes (ADR 0010, Phase 3) as CSS for the web renderer. A recipe in
  * `components/<name>/recipe.json` is design data: ordered rules that set slot values and part
  * properties by axis value and state. The component's web binding (`<name>.binding.json` beside
- * the stylesheet it writes, in ui-react, inform, widgets or mdx) says how the web draws them: the root class, each part's selector, the
+ * the stylesheet it writes, in ui-react or mdx) says how the web draws them: the root class, each part's selector, the
  * attribute of each axis and the selectors of each state. Its `native` file is the structure
  * that paints the slots (layout, pseudo-elements, keyframes); the recipe rules go where it
  * says `@recipe`.
@@ -21,9 +21,9 @@ const root = path.resolve(designDir, '../..')
 
 /**
  * The packages that render components on the web and may hold recipe bindings: ui-react's
- * components, and the packages built on it (inform's surfaces, widgets' cards, mdx's blocks).
+ * components (inform's surfaces and widgets' cards among them), and mdx's blocks.
  */
-export const webPackages = ['ui-react', 'inform', 'widgets', 'desktop', 'mdx']
+export const webPackages = ['ui-react', 'mdx']
 
 const bindingsUnder = dir =>
   existsSync(path.join(root, dir))

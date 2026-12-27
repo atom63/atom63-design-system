@@ -56,7 +56,7 @@
       "tests": [
         {
           "renderer": "react",
-          "file": "packages/widgets/src/primitives/widget-surface.test.tsx",
+          "file": "packages/ui-react/src/widgets/primitives/widget-surface.test.tsx",
           "name": "applies the themed widget chrome on the face"
         }
       ]
@@ -67,7 +67,7 @@
       "tests": [
         {
           "renderer": "react",
-          "file": "packages/widgets/src/primitives/widget-surface.test.tsx",
+          "file": "packages/ui-react/src/widgets/primitives/widget-surface.test.tsx",
           "name": "wraps the face in a rim shell carrying the rim border and drop shadow"
         }
       ]
@@ -78,7 +78,7 @@
       "tests": [
         {
           "renderer": "react",
-          "file": "packages/widgets/src/primitives/widget-surface.test.tsx",
+          "file": "packages/ui-react/src/widgets/primitives/widget-surface.test.tsx",
           "name": "routes consumer className to the face, not the shell"
         }
       ]

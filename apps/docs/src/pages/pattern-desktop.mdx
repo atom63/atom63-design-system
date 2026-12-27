@@ -6,7 +6,7 @@ import {
   WindowBody,
   WindowMenubar,
   WindowTitleBar,
-} from '@atom63/desktop'
+} from '@atom63/ui-react/desktop'
 import { platformCommands, UIProvider } from '@atom63/ui-react'
 import { ExampleContainer } from '@atom63/mdx/blocks'
 
@@ -99,7 +99,7 @@ export function CommandsApp({ name, screen }) {
 
 # Desktop
 
-`@atom63/desktop` holds the parts an app needs when it manages windows of its own. `Window` is the frame of an app, and its commands are defined once for the menus, the shortcuts and a command palette. Both have the habits of macOS or Windows. It is not published yet.
+`@atom63/ui-react/desktop` holds the parts an app needs when it manages windows of its own. `Window` is the frame of an app, and its commands are defined once for the menus, the shortcuts and a command palette. Both have the habits of macOS or Windows. It is a beta entry with a stylesheet of its own, `@atom63/ui-react/desktop.css`.
 
 ## Two systems, any theme
 

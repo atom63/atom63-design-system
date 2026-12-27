@@ -4,8 +4,8 @@
 
 import type { VisualArchetypeId } from '../../visual-archetypes'
 
-// The in-flow surface of @atom63/inform: a bordered row whose edge takes the severity's colour, info
-// staying neutral.
+// The in-flow surface of @atom63/ui-react/inform: a bordered row whose edge takes the severity's
+// colour, info staying neutral.
 
 export const informBannerSeverities = ['info', 'success', 'warning', 'error'] as const
 export const informBannerSlots = ['inform-banner', 'inform-icon'] as const

@@ -76,12 +76,12 @@
       "tests": [
         {
           "renderer": "react",
-          "file": "packages/inform/src/surfaces/inform-corner-flyout.test.tsx",
+          "file": "packages/ui-react/src/inform/surfaces/inform-corner-flyout.test.tsx",
           "name": "renders a polite status region when open"
         },
         {
           "renderer": "react",
-          "file": "packages/inform/src/surfaces/inform-corner-flyout.test.tsx",
+          "file": "packages/ui-react/src/inform/surfaces/inform-corner-flyout.test.tsx",
           "name": "does not steal focus when it opens"
         }
       ]
@@ -92,17 +92,17 @@
       "tests": [
         {
           "renderer": "react",
-          "file": "packages/inform/src/surfaces/inform-corner-flyout.test.tsx",
+          "file": "packages/ui-react/src/inform/surfaces/inform-corner-flyout.test.tsx",
           "name": "animates out before reporting the dismissal"
         },
         {
           "renderer": "react",
-          "file": "packages/inform/src/surfaces/inform-corner-flyout.test.tsx",
+          "file": "packages/ui-react/src/inform/surfaces/inform-corner-flyout.test.tsx",
           "name": "ignores a second dismiss while it is already leaving"
         },
         {
           "renderer": "react",
-          "file": "packages/inform/src/surfaces/inform-corner-flyout.test.tsx",
+          "file": "packages/ui-react/src/inform/surfaces/inform-corner-flyout.test.tsx",
           "name": "dismisses immediately when motion is reduced"
         }
       ]
@@ -124,7 +124,7 @@
   },
   "contract": {
     "maturity": "stable",
-    "description": "The persistent corner surface of @atom63/inform: a card on the overlay surface, stacked in one corner.",
+    "description": "The persistent corner surface of @atom63/ui-react/inform: a card on the overlay surface, stacked in one corner.",
     "lists": {
       "severities": ["info", "success", "warning", "error"],
       "slots": ["inform-icon", "inform-thumbnail"],

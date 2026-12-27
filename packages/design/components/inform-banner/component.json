@@ -74,7 +74,7 @@
       "tests": [
         {
           "renderer": "react",
-          "file": "packages/inform/src/surfaces/inform-banner.test.tsx",
+          "file": "packages/ui-react/src/inform/surfaces/inform-banner.test.tsx",
           "name": "renders the body inside a polite status region"
         }
       ]
@@ -85,12 +85,12 @@
       "tests": [
         {
           "renderer": "react",
-          "file": "packages/inform/src/surfaces/inform-banner.test.tsx",
+          "file": "packages/ui-react/src/inform/surfaces/inform-banner.test.tsx",
           "name": "marks the severity on the element for styling hooks"
         },
         {
           "renderer": "react",
-          "file": "packages/inform/src/surfaces/inform-banner.test.tsx",
+          "file": "packages/ui-react/src/inform/surfaces/inform-banner.test.tsx",
           "name": "gives each severity a distinct default glyph"
         }
       ]
@@ -101,12 +101,12 @@
       "tests": [
         {
           "renderer": "react",
-          "file": "packages/inform/src/surfaces/inform-banner.test.tsx",
+          "file": "packages/ui-react/src/inform/surfaces/inform-banner.test.tsx",
           "name": "exposes the dismiss control to the keyboard"
         },
         {
           "renderer": "react",
-          "file": "packages/inform/src/surfaces/inform-banner.test.tsx",
+          "file": "packages/ui-react/src/inform/surfaces/inform-banner.test.tsx",
           "name": "calls onDismiss when the dismiss control is activated"
         }
       ]
@@ -115,7 +115,7 @@
   "motion": "none",
   "contract": {
     "maturity": "stable",
-    "description": "The in-flow surface of @atom63/inform: a bordered row whose edge takes the severity's colour, info staying neutral.",
+    "description": "The in-flow surface of @atom63/ui-react/inform: a bordered row whose edge takes the severity's colour, info staying neutral.",
     "lists": {
       "severities": ["info", "success", "warning", "error"],
       "slots": ["inform-banner", "inform-icon"],

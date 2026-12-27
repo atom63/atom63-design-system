@@ -242,7 +242,7 @@ describe('generateSteps', () => {
     const reported = [...table.matchAll(/'packages\/([\w-]+)': \{([^}]*)\}/g)]
       .filter(([, , entries]) => entries.includes("'dist/"))
       .map(match => match[1])
-    assert.ok(reported.includes('widgets'), 'found no package table in api-report.mjs')
+    assert.ok(reported.includes('ui-react'), 'found no package table in api-report.mjs')
     const report = lines.indexOf('api:report')
     for (const name of reported) {
       const at = lines.indexOf(`--filter @atom63/${name} build`)

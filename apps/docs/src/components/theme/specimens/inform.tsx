@@ -1,4 +1,4 @@
-import { InformBanner, InformCornerFlyout } from '@atom63/inform/surfaces'
+import { InformBanner, InformCornerFlyout } from '@atom63/ui-react/inform/surfaces'
 import { PICTURE, Stack, type ThemeSpecimenGroup } from './kit'
 
 const ACTIONS = [

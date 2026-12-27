@@ -722,6 +722,96 @@
     "sections": {}
    },
    {
+    "module": "@atom63/ui-react/desktop",
+    "docs": "pattern-desktop",
+    "values": [
+     "AppMenuItems",
+     "AppMenubar",
+     "Window",
+     "WindowBody",
+     "WindowMenubar",
+     "WindowTitleBar",
+     "isCommandAvailable",
+     "listAppCommands",
+     "useAppShortcuts"
+    ],
+    "sections": {}
+   },
+   {
+    "module": "@atom63/ui-react/inform",
+    "docs": "pattern-inform",
+    "values": [
+     "EMPTY_INFORM_RESOLUTION",
+     "INFORM_BLOCKING_SURFACES",
+     "INFORM_DISMISSAL_STORAGE_KEY",
+     "INFORM_FLYOUT_STACK_LIMIT",
+     "INFORM_SURFACES",
+     "createInformStore",
+     "createMemoryDismissalStore",
+     "createWebDismissalStore",
+     "defineInformRegistry",
+     "dismissalKey",
+     "resolveContent",
+     "resolveInform"
+    ],
+    "sections": {}
+   },
+   {
+    "module": "@atom63/ui-react/inform/react",
+    "docs": "pattern-inform",
+    "values": [
+     "APP_UPDATE_TOAST_ID",
+     "InformOutlet",
+     "InformProvider",
+     "useAppUpdate",
+     "useInform",
+     "useInformContext"
+    ],
+    "sections": {}
+   },
+   {
+    "module": "@atom63/ui-react/inform/surfaces",
+    "docs": "pattern-inform",
+    "values": [
+     "InformActions",
+     "InformBanner",
+     "InformCornerFlyout",
+     "InformDialog",
+     "InformDismissButton",
+     "InformFlyoutStack",
+     "InformIconSlot",
+     "InformMedia",
+     "InformSpotlight",
+     "InformThumbnail",
+     "SLOT_SIZE_CLASS",
+     "useAnchorRect"
+    ],
+    "sections": {}
+   },
+   {
+    "module": "@atom63/ui-react/inform/updates",
+    "docs": "pattern-inform",
+    "values": [
+     "BUILD_MANIFEST_PATH",
+     "STALE_RELOAD_COOLDOWN_MS",
+     "UPDATE_CHECK_INTERVAL_MS",
+     "fetchLiveBuildId",
+     "installStaleChunkReload",
+     "shouldReloadForStaleChunk",
+     "watchForUpdates"
+    ],
+    "sections": {}
+   },
+   {
+    "module": "@atom63/ui-react/inform/vite",
+    "docs": "pattern-inform",
+    "values": [
+     "buildManifest",
+     "defaultBuildId"
+    ],
+    "sections": {}
+   },
+   {
     "module": "@atom63/ui-react/layout",
     "docs": "pattern-layout",
     "values": [
@@ -891,6 +981,105 @@
     "values": [
      "AppearanceMenu",
      "AppearanceMenuTrigger"
+    ],
+    "sections": {}
+   },
+   {
+    "module": "@atom63/ui-react/widgets",
+    "docs": "pattern-widgets",
+    "values": [
+     "WIDGET_BODY_GAP",
+     "WIDGET_BODY_INSET",
+     "WIDGET_CANONICAL_CELL_PX",
+     "WIDGET_DENSITY_SCALE",
+     "WIDGET_MAX_PRESENTATION_SCALE",
+     "WIDGET_TYPE_FLOOR",
+     "WIDGET_TYPE_RAMP",
+     "WIDGET_TYPE_ROLE_FLOOR",
+     "WIDGET_UNIT_BASE_PX",
+     "WIDGET_UNIT_SPAN",
+     "WidgetGrid",
+     "WidgetImage",
+     "WidgetLinkProvider",
+     "WidgetSizeProvider",
+     "WidgetViewport",
+     "resolveDestination",
+     "resolveDestinationKind",
+     "useWidgetDestination",
+     "useWidgetLink",
+     "useWidgetSize",
+     "widgetChromeIconClass",
+     "widgetClampReliefClass",
+     "widgetInsetClass",
+     "widgetInsetPx",
+     "widgetPresentationStyle",
+     "widgetSizeStyle",
+     "widgetTypeClass",
+     "widgetTypeDesignPx",
+     "widgetUnitStyle",
+     "withWidgetViewport",
+     "wu",
+     "wuClamp"
+    ],
+    "sections": {}
+   },
+   {
+    "module": "@atom63/ui-react/widgets/primitives",
+    "docs": "pattern-widgets",
+    "values": [
+     "WIDGET_CARD_SURFACE_CLASS",
+     "WIDGET_RIM_SHELL_CLASS",
+     "WidgetAvatar",
+     "WidgetBlock",
+     "WidgetBlockContent",
+     "WidgetBlockFooter",
+     "WidgetBlockHeader",
+     "WidgetCard",
+     "WidgetCardContent",
+     "WidgetCardHeader",
+     "WidgetCardHeaderLeft",
+     "WidgetCardHeaderRight",
+     "WidgetCardRow",
+     "WidgetCardTextGroup",
+     "WidgetCardTitle",
+     "WidgetShell",
+     "WidgetSurface",
+     "WidgetSurfaceSizeProvider",
+     "WidgetText",
+     "useWidgetSurfaceSize"
+    ],
+    "sections": {}
+   },
+   {
+    "module": "@atom63/ui-react/widgets/runtime",
+    "docs": "pattern-widgets",
+    "values": [
+     "WIDGET_HOST_CROSSFADE_BLUR",
+     "WIDGET_HOST_SIZE_TRANSITION_DURATION",
+     "WIDGET_HOST_SIZE_TRANSITION_EASE",
+     "WidgetContentFallback",
+     "WidgetHostContentTransition",
+     "WidgetHostErrorFallback",
+     "WidgetHostLoadingShell",
+     "WidgetHostOptionalHeader",
+     "WidgetHostTitleTransition",
+     "WidgetHostedShell",
+     "getWidgetHostCrossfadeMotion",
+     "getWidgetHostSlideFadeMotion",
+     "shouldReduceWidgetHostMotion",
+     "widgetHostSizeMotionTransition"
+    ],
+    "sections": {}
+   },
+   {
+    "module": "@atom63/ui-react/widgets/state",
+    "docs": "pattern-widgets",
+    "values": [
+     "DEFAULT_WIDGET_ERROR_LABELS",
+     "WidgetStateFeedback",
+     "getWidgetErrorDescription",
+     "resolveWidgetFeedbackState",
+     "widgetStateCopy"
     ],
     "sections": {}
    },
@@ -1100,80 +1289,6 @@
     "sections": {}
    },
    {
-    "module": "@atom63/inform",
-    "docs": "pattern-inform",
-    "values": [
-     "EMPTY_INFORM_RESOLUTION",
-     "INFORM_BLOCKING_SURFACES",
-     "INFORM_DISMISSAL_STORAGE_KEY",
-     "INFORM_FLYOUT_STACK_LIMIT",
-     "INFORM_SURFACES",
-     "createInformStore",
-     "createMemoryDismissalStore",
-     "createWebDismissalStore",
-     "defineInformRegistry",
-     "dismissalKey",
-     "resolveContent",
-     "resolveInform"
-    ],
-    "sections": {}
-   },
-   {
-    "module": "@atom63/inform/react",
-    "docs": "pattern-inform",
-    "values": [
-     "APP_UPDATE_TOAST_ID",
-     "InformOutlet",
-     "InformProvider",
-     "useAppUpdate",
-     "useInform",
-     "useInformContext"
-    ],
-    "sections": {}
-   },
-   {
-    "module": "@atom63/inform/updates",
-    "docs": "pattern-inform",
-    "values": [
-     "BUILD_MANIFEST_PATH",
-     "STALE_RELOAD_COOLDOWN_MS",
-     "UPDATE_CHECK_INTERVAL_MS",
-     "fetchLiveBuildId",
-     "installStaleChunkReload",
-     "shouldReloadForStaleChunk",
-     "watchForUpdates"
-    ],
-    "sections": {}
-   },
-   {
-    "module": "@atom63/inform/vite",
-    "docs": "pattern-inform",
-    "values": [
-     "buildManifest",
-     "defaultBuildId"
-    ],
-    "sections": {}
-   },
-   {
-    "module": "@atom63/inform/surfaces",
-    "docs": "pattern-inform",
-    "values": [
-     "InformActions",
-     "InformBanner",
-     "InformCornerFlyout",
-     "InformDialog",
-     "InformDismissButton",
-     "InformFlyoutStack",
-     "InformIconSlot",
-     "InformMedia",
-     "InformSpotlight",
-     "InformThumbnail",
-     "SLOT_SIZE_CLASS",
-     "useAnchorRect"
-    ],
-    "sections": {}
-   },
-   {
     "module": "@atom63/agent",
     "docs": "pattern-agent",
     "values": [
@@ -1203,106 +1318,6 @@
      "DEFAULT_AGENT_CHROME_LABELS",
      "useAgentChromeController",
      "useOwnedAgentRuntime"
-    ],
-    "sections": {}
-   },
-   {
-    "module": "@atom63/widgets",
-    "docs": "pattern-widgets",
-    "values": [
-     "WIDGET_BODY_GAP",
-     "WIDGET_BODY_INSET",
-     "WIDGET_CANONICAL_CELL_PX",
-     "WIDGET_DENSITY_SCALE",
-     "WIDGET_MAX_PRESENTATION_SCALE",
-     "WIDGET_TYPE_FLOOR",
-     "WIDGET_TYPE_RAMP",
-     "WIDGET_TYPE_ROLE_FLOOR",
-     "WIDGET_UNIT_BASE_PX",
-     "WIDGET_UNIT_SPAN",
-     "WidgetGrid",
-     "WidgetImage",
-     "WidgetLinkProvider",
-     "WidgetSizeProvider",
-     "WidgetViewport",
-     "cn",
-     "resolveDestination",
-     "resolveDestinationKind",
-     "useWidgetDestination",
-     "useWidgetLink",
-     "useWidgetSize",
-     "widgetChromeIconClass",
-     "widgetClampReliefClass",
-     "widgetInsetClass",
-     "widgetInsetPx",
-     "widgetPresentationStyle",
-     "widgetSizeStyle",
-     "widgetTypeClass",
-     "widgetTypeDesignPx",
-     "widgetUnitStyle",
-     "withWidgetViewport",
-     "wu",
-     "wuClamp"
-    ],
-    "sections": {}
-   },
-   {
-    "module": "@atom63/widgets/primitives",
-    "docs": "pattern-widgets",
-    "values": [
-     "WIDGET_CARD_SURFACE_CLASS",
-     "WIDGET_RIM_SHELL_CLASS",
-     "WidgetAvatar",
-     "WidgetBlock",
-     "WidgetBlockContent",
-     "WidgetBlockFooter",
-     "WidgetBlockHeader",
-     "WidgetCard",
-     "WidgetCardContent",
-     "WidgetCardHeader",
-     "WidgetCardHeaderLeft",
-     "WidgetCardHeaderRight",
-     "WidgetCardRow",
-     "WidgetCardTextGroup",
-     "WidgetCardTitle",
-     "WidgetShell",
-     "WidgetSurface",
-     "WidgetSurfaceSizeProvider",
-     "WidgetText",
-     "useWidgetSurfaceSize"
-    ],
-    "sections": {}
-   },
-   {
-    "module": "@atom63/widgets/state",
-    "docs": "pattern-widgets",
-    "values": [
-     "DEFAULT_WIDGET_ERROR_LABELS",
-     "WidgetStateFeedback",
-     "getWidgetErrorDescription",
-     "resolveWidgetFeedbackState",
-     "widgetStateCopy"
-    ],
-    "sections": {}
-   },
-   {
-    "module": "@atom63/widgets/runtime",
-    "docs": "pattern-widgets",
-    "values": [
-     "WIDGET_HOST_CROSSFADE_BLUR",
-     "WIDGET_HOST_SIZE_TRANSITION_DURATION",
-     "WIDGET_HOST_SIZE_TRANSITION_EASE",
-     "WidgetContentFallback",
-     "WidgetHostContentTransition",
-     "WidgetHostErrorFallback",
-     "WidgetHostLoadingShell",
-     "WidgetHostOptionalHeader",
-     "WidgetHostTitleTransition",
-     "WidgetHostedShell",
-     "getWidgetHostCrossfadeMotion",
-     "getWidgetHostSlideFadeMotion",
-     "shouldReduceWidgetHostMotion",
-     "widgetHostSizeMotionTransition"
     ],
     "sections": {}
    }
@@ -14668,14 +14683,14 @@
   {
    "area": "docs",
    "label": "Desktop",
-   "markdown": "# Desktop\n\n`@atom63/desktop` holds the parts an app needs when it manages windows of its own. `Window` is the frame of an app, and its commands are defined once for the menus, the shortcuts and a command palette. Both have the habits of macOS or Windows. It is not published yet.\n\n## Two systems, any theme\n\nThe system and the theme are separate choices. `UIProvider os` decides how a window behaves; the theme decides how it looks. Aqua can carry Windows habits, and Retro can carry those of a Mac.\n\n| Habit | macOS | Windows |\n|-------|-------|---------|\n| Controls | At the start: close, minimize, zoom | At the end: minimize, maximize, close |\n| Signs | Shown while the pointer is over the lights | Always shown |\n| Title | Centred on the window | At the start |\n| Secondary click on the title bar | Nothing of its own | Opens Restore, Minimize, Maximize and Close |\n| Menus | At the top of the screen, for the front app | In each window, under the title bar |\n| Behind another window | Grey lights, quiet title, lower shadow | Quiet signs and title, lower shadow |\n\nDouble-clicking the title bar fills or restores the window on both. These habits are data (`platformConventions` in `@atom63/ui-foundation`), so a component never asks which system it is on.\n\n## Commands, defined once\n\nAn app says what it can do in one list of menus. The menu item, the shortcut and the row in a command palette all come from the same command, so a shortcut a menu shows is one the app answers.\n\n```tsx\nconst menus: AppMenu[] = [\n  {\n    id: 'go',\n    label: 'Go',\n    items: [\n      { id: 'back', label: 'Back', keys: platformCommands.back, run: back, disabled: !canGoBack },\n      { id: 'forward', label: 'Forward', keys: platformCommands.forward, run: forward },\n    ],\n  },\n]\n\nuseAppShortcuts(menus, { enabled: isFront })\n\nreturn (\n  <Window active={isFront}>\n    <WindowTitleBar title=\"Files\" />\n    <WindowMenubar menus={menus} />\n    <WindowBody>…</WindowBody>\n  </Window>\n)\n```\n\n- `WindowMenubar` draws nothing on macOS. There the desktop draws one `AppMenubar` with the front app's menus.\n- `AppMenuItems` draws the rows inside a DropdownMenu. Pass it the menus themselves to fold the whole bar into one menu on a narrow screen.\n- `listAppCommands(menus).filter(isCommandAvailable)` is the list for a command palette, each command with the menus it is in.\n- A `disabled` command keeps its key, so Back with no history does not leave the page. A command without `run` leaves its key to the browser, so Copy still copies the selected text.\n- A key stays with a text field that would use it, an open menu and a modal dialog.\n- The hook marks a key it takes with `preventDefault` and skips one already marked, so a desktop's own handlers check `defaultPrevented`.\n- The browser keeps some keys for itself, such as closing a tab. The menus do not show those.\n- Alt does not open the menus on Windows yet, and their letters are not underlined.\n\n## What the app keeps\n\n`Window` draws the frame. The app owns position, size, stacking and dragging:\n\n```tsx\n<UIProvider os={os}>\n  <Window active={id === frontId} maximized={maximized} style={{ inlineSize: width, translate }}>\n    <WindowTitleBar\n      onClose={close}\n      onMaximize={toggleMaximized}\n      onMinimize={minimize}\n      onPointerDown={startDrag}\n      title=\"Notes\"\n    />\n    <WindowBody>…</WindowBody>\n  </Window>\n</UIProvider>\n```\n\n- Set `active` on the front window only.\n- A control is drawn only when it has a handler.\n- A press on a control, the window's or one you pass as `children`, never reaches the title bar's own handlers, so it does not start a drag.\n- A click on one of the window's controls does not reach the window, so minimizing one does not also bring it to the front.\n- The menu on Windows has no Move or Size yet: they need the window manager.\n- `labels` translates the controls' names, and `icons` replaces their signs.",
+   "markdown": "# Desktop\n\n`@atom63/ui-react/desktop` holds the parts an app needs when it manages windows of its own. `Window` is the frame of an app, and its commands are defined once for the menus, the shortcuts and a command palette. Both have the habits of macOS or Windows. It is a beta entry with a stylesheet of its own, `@atom63/ui-react/desktop.css`.\n\n## Two systems, any theme\n\nThe system and the theme are separate choices. `UIProvider os` decides how a window behaves; the theme decides how it looks. Aqua can carry Windows habits, and Retro can carry those of a Mac.\n\n| Habit | macOS | Windows |\n|-------|-------|---------|\n| Controls | At the start: close, minimize, zoom | At the end: minimize, maximize, close |\n| Signs | Shown while the pointer is over the lights | Always shown |\n| Title | Centred on the window | At the start |\n| Secondary click on the title bar | Nothing of its own | Opens Restore, Minimize, Maximize and Close |\n| Menus | At the top of the screen, for the front app | In each window, under the title bar |\n| Behind another window | Grey lights, quiet title, lower shadow | Quiet signs and title, lower shadow |\n\nDouble-clicking the title bar fills or restores the window on both. These habits are data (`platformConventions` in `@atom63/ui-foundation`), so a component never asks which system it is on.\n\n## Commands, defined once\n\nAn app says what it can do in one list of menus. The menu item, the shortcut and the row in a command palette all come from the same command, so a shortcut a menu shows is one the app answers.\n\n```tsx\nconst menus: AppMenu[] = [\n  {\n    id: 'go',\n    label: 'Go',\n    items: [\n      { id: 'back', label: 'Back', keys: platformCommands.back, run: back, disabled: !canGoBack },\n      { id: 'forward', label: 'Forward', keys: platformCommands.forward, run: forward },\n    ],\n  },\n]\n\nuseAppShortcuts(menus, { enabled: isFront })\n\nreturn (\n  <Window active={isFront}>\n    <WindowTitleBar title=\"Files\" />\n    <WindowMenubar menus={menus} />\n    <WindowBody>…</WindowBody>\n  </Window>\n)\n```\n\n- `WindowMenubar` draws nothing on macOS. There the desktop draws one `AppMenubar` with the front app's menus.\n- `AppMenuItems` draws the rows inside a DropdownMenu. Pass it the menus themselves to fold the whole bar into one menu on a narrow screen.\n- `listAppCommands(menus).filter(isCommandAvailable)` is the list for a command palette, each command with the menus it is in.\n- A `disabled` command keeps its key, so Back with no history does not leave the page. A command without `run` leaves its key to the browser, so Copy still copies the selected text.\n- A key stays with a text field that would use it, an open menu and a modal dialog.\n- The hook marks a key it takes with `preventDefault` and skips one already marked, so a desktop's own handlers check `defaultPrevented`.\n- The browser keeps some keys for itself, such as closing a tab. The menus do not show those.\n- Alt does not open the menus on Windows yet, and their letters are not underlined.\n\n## What the app keeps\n\n`Window` draws the frame. The app owns position, size, stacking and dragging:\n\n```tsx\n<UIProvider os={os}>\n  <Window active={id === frontId} maximized={maximized} style={{ inlineSize: width, translate }}>\n    <WindowTitleBar\n      onClose={close}\n      onMaximize={toggleMaximized}\n      onMinimize={minimize}\n      onPointerDown={startDrag}\n      title=\"Notes\"\n    />\n    <WindowBody>…</WindowBody>\n  </Window>\n</UIProvider>\n```\n\n- Set `active` on the front window only.\n- A control is drawn only when it has a handler.\n- A press on a control, the window's or one you pass as `children`, never reaches the title bar's own handlers, so it does not start a drag.\n- A click on one of the window's controls does not reach the window, so minimizing one does not also bring it to the front.\n- The menu on Windows has no Move or Size yet: they need the window manager.\n- `labels` translates the controls' names, and `icons` replaces their signs.",
    "route": "/docs/desktop",
    "slug": "pattern-desktop"
   },
   {
    "area": "docs",
    "label": "Inform",
-   "markdown": "# Inform\n\n`@atom63/inform` is the pattern for telling a visitor something or guiding them to a control. It has one message model, one arbiter that decides what shows, and four surfaces: a banner, a dialog, a corner flyout and a spotlight.\n\n```bash\npnpm add @atom63/inform @atom63/ui-react react-hook-form\n```\n\n`@atom63/ui-react` is a peer dependency: the app installs one copy and the surfaces render with it. `react-hook-form` is a required peer of `@atom63/ui-react`.\n\n```css\n@import '@atom63/styles';\n@import '@atom63/ui-react/recipes.css';\n@import '@atom63/inform/styles.css';\n```\n\nThe package ships its own stylesheet and needs no Tailwind. Every color, space, radius, shadow and duration reads an `--a63-*` token, so the surfaces follow the theme, brand, mode and density.\n\n| Entry point | Contents |\n|-------------|----------|\n| `@atom63/inform` | Message types, `defineInformRegistry`, `resolveInform`, `createInformStore` and the dismissal stores. No React. |\n| `@atom63/inform/react` | `InformProvider`, `InformOutlet`, `useInform`, `useInformContext`, `useAppUpdate`. |\n| `@atom63/inform/surfaces` | The four surfaces, `InformFlyoutStack`, and the icon, media and dismiss slots. Controlled, usable without the runtime. |\n| `@atom63/inform/updates` | `watchForUpdates`, `fetchLiveBuildId` and `installStaleChunkReload`: the new-version watcher. No React. |\n| `@atom63/inform/vite` | `buildManifest`, the Vite plugin that stamps each build with an id. |\n\n## The message model\n\nMessages are data in a registry, not call sites. Each one names the surface it uses, a severity, a priority, its content and how it is dismissed:\n\n```tsx\nimport { defineInformRegistry } from '@atom63/inform'\n\nexport const registry = defineInformRegistry([\n  {\n    id: 'maintenance',\n    surface: 'banner',\n    severity: 'warning',\n    priority: 10,\n    dismiss: 'session',\n    endsAt: '2026-10-01T00:00:00Z',\n    content: { title: 'Scheduled maintenance', body: 'Saving is paused from 02:00 to 03:00 UTC.' },\n  },\n  {\n    id: 'command-menu',\n    surface: 'spotlight',\n    anchor: '#command-menu-trigger',\n    severity: 'info',\n    priority: 0,\n    dismiss: 'persistent',\n    when: ctx => ctx.pathname === '/',\n    content: ctx => ({ title: 'Command menu', body: copy[ctx.locale].commandMenu }),\n  },\n])\n```\n\n| Field | Meaning |\n|-------|---------|\n| `id` | Stable identity and the dismissal key. `defineInformRegistry` rejects duplicates. |\n| `surface` | `banner`, `dialog`, `corner-flyout` or `spotlight`. |\n| `severity` | `info`, `success`, `warning` or `error`. `info` is neutral; the others color the title and, on the banner, the border. |\n| `priority` | Higher wins. Ties break by declaration order. |\n| `dismiss` | `none` renders no dismiss control and never persists; `session` lasts until the tab closes; `persistent` survives it. |\n| `version` | Bump it to show a message again to visitors who dismissed the previous revision. The dismissal key is `id:version`. |\n| `startsAt`, `endsAt`, `when` | A time window and a predicate over the context (`pathname`, `locale`, `now`). |\n| `anchor` | A CSS selector. Required on a spotlight and rejected on every other surface. |\n| `content` | `title`, `body`, `actions`, and an optional `icon` and `media`, or a function of the context that returns them. Pass copy that is already localized. |\n\n## The arbiter\n\n`resolveInform` decides what each surface shows. It is a pure function of the registry, the context and the dismissals, so it is tested without a DOM:\n\n1. **Filter.** A message drops out when it has been dismissed, is outside its time window, fails its `when` predicate, or is a spotlight whose anchor is not on the page.\n2. **Rank** the rest per surface by priority, then declaration order.\n3. **Exclude.** The dialog and the spotlight are blocking, and at most one of them shows; the dialog wins. While either is open the corner flyouts wait, and they come back when it closes. The banner is in the page flow and never takes part.\n4. **Stack.** The banner, dialog and spotlight show one message each. The corner flyout shows up to three (`INFORM_FLYOUT_STACK_LIMIT`), and the rest queue until a visible card is dismissed.\n\nThe React layer wraps this in a store. Mount the provider once, and put outlets where the surfaces belong:\n\n```tsx\nimport { InformOutlet, InformProvider } from '@atom63/inform/react'\n\n<InformProvider context={{ pathname, locale, now: new Date() }} registry={registry}>\n  <InformOutlet surfaces={['banner']} />\n  <App />\n  <InformOutlet flyoutOffset=\"5rem\" surfaces={['dialog', 'corner-flyout', 'spotlight']} />\n</InformProvider>\n```\n\nThe provider reads the dismissal storage after mount, never during render, so a dismissed message does not flash for a frame. Pass `dismissals={createMemoryDismissalStore()}` in tests and stories.\n\n## The surfaces\n\nEvery surface is controlled: it renders what it is given and reports a dismissal through `onDismiss`. The outlet is one consumer of them; you can render any of them directly.\n\n### Banner\n\nAn in-flow notice that scrolls away with the page. It announces itself as a polite `status` and never takes focus. Use it for a standing notice that concerns the whole page: maintenance, a beta warning, a policy change.\n\nThe leading icon and the dismiss control each sit in a slot exactly one line tall, so they line up with the first line of text whether the message is one line or four. The dismiss control keeps a 24px touch target without growing its box. A banner ignores `media`.\n\n### Dialog\n\nA blocking notice built on the ui-react `Dialog`, so focus trapping, Escape, scroll locking and background inerting come from the primitive. Use it when the visitor has to read something before continuing. It can show full-width `media` above the text, at a fixed aspect ratio so a late image load shifts nothing.\n\n### Corner flyout\n\nA persistent card in a screen corner. Unlike a toast it has an identity in the registry, holds rich content and actions, and waits to be dismissed instead of expiring. It announces itself as a polite `status` and never takes focus. Use the `toaster` for transient feedback about something the visitor just did; use a flyout for something they are meant to act on.\n\n`InformFlyoutStack` places the cards in one corner (`placement`, `offset`). Collapsed, the front card shows in full and up to two peek out behind it; hovering or focusing the stack expands it. A card slides out before it reports its dismissal, and the next queued message takes its place. With `media`, the card shows a fixed square thumbnail in place of the severity icon, so its height stays predictable in the stack.\n\n### Spotlight\n\nA blocking guide step: a scrim with a cutout over one control and a bubble that explains it. The bubble flips above the control when there is no room below and stays inside the viewport. The spotlight traps focus, closes on Escape, restores focus on close and locks page scroll. Use it sparingly, for one control at a time; it is not a multi-step tour.\n\nA spotlight whose anchor is missing or has no size is skipped, never drawn over nothing.\n\n## Choosing a surface\n\n| Situation | Surface |\n|-----------|---------|\n| Something about the whole page, safe to ignore for now | Banner |\n| The visitor must read it before continuing | Dialog |\n| Something to act on later, without interrupting | Corner flyout |\n| Explaining one control where it sits | Spotlight |\n| Feedback about an action the visitor just took | Not inform: use the `toaster` |\n\nSeverity must be carried by the words, not only the color or the icon: the icons are decorative and hidden from assistive technology.\n\n## Deploy updates\n\nA tab stays open across deploys. Tell its reader when a newer version is live, and let them choose when to refresh: never reload a page someone is reading without their consent.\n\n`buildManifest()` stamps each build with an id: the commit on Vercel or GitHub, so redeploying one commit does not prompt anyone, and the build time elsewhere. It defines `import.meta.env.A63_BUILD_ID` for the client and writes `/build-manifest.json`; serve that file with `Cache-Control: max-age=0, must-revalidate`.\n\n```ts\n// vite.config.ts\nimport { buildManifest } from '@atom63/inform/vite'\n\nexport default defineConfig({ plugins: [react(), buildManifest()] })\n```\n\n`useAppUpdate` checks shortly after load, every five minutes while the tab is visible and again when the tab is shown, and shows one toast with a Refresh action that stays until the reader refreshes or dismisses it. A failed or malformed check never counts as an update. Pass `title`, `description` and `actionLabel` to change the words, or `onUpdate` to present it your own way.\n\n```tsx\nimport { useAppUpdate } from '@atom63/inform/react'\nimport { installStaleChunkReload } from '@atom63/inform/updates'\n\ninstallStaleChunkReload()\n\nfunction App() {\n  useAppUpdate({ buildId: import.meta.env.A63_BUILD_ID, enabled: import.meta.env.PROD })\n  // …\n}\n```\n\n`installStaleChunkReload()` covers the one case where reloading without asking is right: a tab opened before a deploy asks for a lazy chunk the new deploy no longer has, and Vite reports `vite:preloadError`. It reloads once, then waits ten seconds before it would again, so a chunk that is really broken reaches the error page instead of looping.\n\nWhile that reload is on its way, a held import resolves to `undefined`. Reading a page from it throws and paints the error page until the reload lands, so let a lazy page wait instead:\n\n```tsx\nconst Page = lazy(async () => (await import('./page')) ?? new Promise(() => {}))\n```\n\n| Situation | What to do |\n|-----------|------------|\n| A newer deploy is live | The `useAppUpdate` toast; the reader refreshes when ready |\n| A lazy chunk of the old deploy is gone | `installStaleChunkReload` reloads once |\n| An app with its own boot or prefetch presentation | `watchForUpdates` with your own `onUpdate` |",
+   "markdown": "# Inform\n\n`@atom63/ui-react/inform` is the pattern for telling a visitor something or guiding them to a control. It has one message model, one arbiter that decides what shows, and four surfaces: a banner, a dialog, a corner flyout and a spotlight.\n\n```bash\npnpm add @atom63/ui-react react-hook-form\n```\n\nIt is a beta entry of `@atom63/ui-react`, with a stylesheet of its own. `react-hook-form` is a required peer of `@atom63/ui-react`.\n\n```css\n@import '@atom63/styles';\n@import '@atom63/ui-react/recipes.css';\n@import '@atom63/ui-react/inform.css';\n```\n\nThe package ships its own stylesheet and needs no Tailwind. Every color, space, radius, shadow and duration reads an `--a63-*` token, so the surfaces follow the theme, brand, mode and density.\n\n| Entry point | Contents |\n|-------------|----------|\n| `@atom63/ui-react/inform` | Message types, `defineInformRegistry`, `resolveInform`, `createInformStore` and the dismissal stores. No React. |\n| `@atom63/ui-react/inform/react` | `InformProvider`, `InformOutlet`, `useInform`, `useInformContext`, `useAppUpdate`. |\n| `@atom63/ui-react/inform/surfaces` | The four surfaces, `InformFlyoutStack`, and the icon, media and dismiss slots. Controlled, usable without the runtime. |\n| `@atom63/ui-react/inform/updates` | `watchForUpdates`, `fetchLiveBuildId` and `installStaleChunkReload`: the new-version watcher. No React. |\n| `@atom63/ui-react/inform/vite` | `buildManifest`, the Vite plugin that stamps each build with an id. |\n\n## The message model\n\nMessages are data in a registry, not call sites. Each one names the surface it uses, a severity, a priority, its content and how it is dismissed:\n\n```tsx\nimport { defineInformRegistry } from '@atom63/ui-react/inform'\n\nexport const registry = defineInformRegistry([\n  {\n    id: 'maintenance',\n    surface: 'banner',\n    severity: 'warning',\n    priority: 10,\n    dismiss: 'session',\n    endsAt: '2026-10-01T00:00:00Z',\n    content: { title: 'Scheduled maintenance', body: 'Saving is paused from 02:00 to 03:00 UTC.' },\n  },\n  {\n    id: 'command-menu',\n    surface: 'spotlight',\n    anchor: '#command-menu-trigger',\n    severity: 'info',\n    priority: 0,\n    dismiss: 'persistent',\n    when: ctx => ctx.pathname === '/',\n    content: ctx => ({ title: 'Command menu', body: copy[ctx.locale].commandMenu }),\n  },\n])\n```\n\n| Field | Meaning |\n|-------|---------|\n| `id` | Stable identity and the dismissal key. `defineInformRegistry` rejects duplicates. |\n| `surface` | `banner`, `dialog`, `corner-flyout` or `spotlight`. |\n| `severity` | `info`, `success`, `warning` or `error`. `info` is neutral; the others color the title and, on the banner, the border. |\n| `priority` | Higher wins. Ties break by declaration order. |\n| `dismiss` | `none` renders no dismiss control and never persists; `session` lasts until the tab closes; `persistent` survives it. |\n| `version` | Bump it to show a message again to visitors who dismissed the previous revision. The dismissal key is `id:version`. |\n| `startsAt`, `endsAt`, `when` | A time window and a predicate over the context (`pathname`, `locale`, `now`). |\n| `anchor` | A CSS selector. Required on a spotlight and rejected on every other surface. |\n| `content` | `title`, `body`, `actions`, and an optional `icon` and `media`, or a function of the context that returns them. Pass copy that is already localized. |\n\n## The arbiter\n\n`resolveInform` decides what each surface shows. It is a pure function of the registry, the context and the dismissals, so it is tested without a DOM:\n\n1. **Filter.** A message drops out when it has been dismissed, is outside its time window, fails its `when` predicate, or is a spotlight whose anchor is not on the page.\n2. **Rank** the rest per surface by priority, then declaration order.\n3. **Exclude.** The dialog and the spotlight are blocking, and at most one of them shows; the dialog wins. While either is open the corner flyouts wait, and they come back when it closes. The banner is in the page flow and never takes part.\n4. **Stack.** The banner, dialog and spotlight show one message each. The corner flyout shows up to three (`INFORM_FLYOUT_STACK_LIMIT`), and the rest queue until a visible card is dismissed.\n\nThe React layer wraps this in a store. Mount the provider once, and put outlets where the surfaces belong:\n\n```tsx\nimport { InformOutlet, InformProvider } from '@atom63/ui-react/inform/react'\n\n<InformProvider context={{ pathname, locale, now: new Date() }} registry={registry}>\n  <InformOutlet surfaces={['banner']} />\n  <App />\n  <InformOutlet flyoutOffset=\"5rem\" surfaces={['dialog', 'corner-flyout', 'spotlight']} />\n</InformProvider>\n```\n\nThe provider reads the dismissal storage after mount, never during render, so a dismissed message does not flash for a frame. Pass `dismissals={createMemoryDismissalStore()}` in tests and stories.\n\n## The surfaces\n\nEvery surface is controlled: it renders what it is given and reports a dismissal through `onDismiss`. The outlet is one consumer of them; you can render any of them directly.\n\n### Banner\n\nAn in-flow notice that scrolls away with the page. It announces itself as a polite `status` and never takes focus. Use it for a standing notice that concerns the whole page: maintenance, a beta warning, a policy change.\n\nThe leading icon and the dismiss control each sit in a slot exactly one line tall, so they line up with the first line of text whether the message is one line or four. The dismiss control keeps a 24px touch target without growing its box. A banner ignores `media`.\n\n### Dialog\n\nA blocking notice built on the ui-react `Dialog`, so focus trapping, Escape, scroll locking and background inerting come from the primitive. Use it when the visitor has to read something before continuing. It can show full-width `media` above the text, at a fixed aspect ratio so a late image load shifts nothing.\n\n### Corner flyout\n\nA persistent card in a screen corner. Unlike a toast it has an identity in the registry, holds rich content and actions, and waits to be dismissed instead of expiring. It announces itself as a polite `status` and never takes focus. Use the `toaster` for transient feedback about something the visitor just did; use a flyout for something they are meant to act on.\n\n`InformFlyoutStack` places the cards in one corner (`placement`, `offset`). Collapsed, the front card shows in full and up to two peek out behind it; hovering or focusing the stack expands it. A card slides out before it reports its dismissal, and the next queued message takes its place. With `media`, the card shows a fixed square thumbnail in place of the severity icon, so its height stays predictable in the stack.\n\n### Spotlight\n\nA blocking guide step: a scrim with a cutout over one control and a bubble that explains it. The bubble flips above the control when there is no room below and stays inside the viewport. The spotlight traps focus, closes on Escape, restores focus on close and locks page scroll. Use it sparingly, for one control at a time; it is not a multi-step tour.\n\nA spotlight whose anchor is missing or has no size is skipped, never drawn over nothing.\n\n## Choosing a surface\n\n| Situation | Surface |\n|-----------|---------|\n| Something about the whole page, safe to ignore for now | Banner |\n| The visitor must read it before continuing | Dialog |\n| Something to act on later, without interrupting | Corner flyout |\n| Explaining one control where it sits | Spotlight |\n| Feedback about an action the visitor just took | Not inform: use the `toaster` |\n\nSeverity must be carried by the words, not only the color or the icon: the icons are decorative and hidden from assistive technology.\n\n## Deploy updates\n\nA tab stays open across deploys. Tell its reader when a newer version is live, and let them choose when to refresh: never reload a page someone is reading without their consent.\n\n`buildManifest()` stamps each build with an id: the commit on Vercel or GitHub, so redeploying one commit does not prompt anyone, and the build time elsewhere. It defines `import.meta.env.A63_BUILD_ID` for the client and writes `/build-manifest.json`; serve that file with `Cache-Control: max-age=0, must-revalidate`.\n\n```ts\n// vite.config.ts\nimport { buildManifest } from '@atom63/ui-react/inform/vite'\n\nexport default defineConfig({ plugins: [react(), buildManifest()] })\n```\n\n`useAppUpdate` checks shortly after load, every five minutes while the tab is visible and again when the tab is shown, and shows one toast with a Refresh action that stays until the reader refreshes or dismisses it. A failed or malformed check never counts as an update. Pass `title`, `description` and `actionLabel` to change the words, or `onUpdate` to present it your own way.\n\n```tsx\nimport { useAppUpdate } from '@atom63/ui-react/inform/react'\nimport { installStaleChunkReload } from '@atom63/ui-react/inform/updates'\n\ninstallStaleChunkReload()\n\nfunction App() {\n  useAppUpdate({ buildId: import.meta.env.A63_BUILD_ID, enabled: import.meta.env.PROD })\n  // …\n}\n```\n\n`installStaleChunkReload()` covers the one case where reloading without asking is right: a tab opened before a deploy asks for a lazy chunk the new deploy no longer has, and Vite reports `vite:preloadError`. It reloads once, then waits ten seconds before it would again, so a chunk that is really broken reaches the error page instead of looping.\n\nWhile that reload is on its way, a held import resolves to `undefined`. Reading a page from it throws and paints the error page until the reload lands, so let a lazy page wait instead:\n\n```tsx\nconst Page = lazy(async () => (await import('./page')) ?? new Promise(() => {}))\n```\n\n| Situation | What to do |\n|-----------|------------|\n| A newer deploy is live | The `useAppUpdate` toast; the reader refreshes when ready |\n| A lazy chunk of the old deploy is gone | `installStaleChunkReload` reloads once |\n| An app with its own boot or prefetch presentation | `watchForUpdates` with your own `onUpdate` |",
    "route": "/docs/inform",
    "slug": "pattern-inform"
   },
@@ -14731,7 +14746,7 @@
   {
    "area": "docs",
    "label": "Widgets",
-   "markdown": "# Widgets\n\n`@atom63/widgets` is the foundation for widgets: small, persistent cards that live on a desktop, a board of tiles or an agent's reply. It has the unit model that sizes and scales them, the card and surface they are drawn on, the loading, empty and error states, and the hosted shell that keeps a widget's chrome still while its content changes size. The widgets themselves (weather, listening, a clock) are built by each app on top of it.\n\n```bash\npnpm add @atom63/widgets @atom63/ui-react react-hook-form\n```\n\n`@atom63/ui-react` is a peer dependency: the app installs one copy and the widgets render with it. `react-hook-form` is a required peer of `@atom63/ui-react`.\n\n```css\n@import '@atom63/styles';\n@import '@atom63/ui-react/recipes.css';\n@import '@atom63/widgets/styles.css';\n```\n\nThe package ships its own stylesheet and needs no Tailwind. The classes sit in the `components` layer, so a consumer's utility classes still override them.\n\n| Entry point | Contents |\n|-------------|----------|\n| `@atom63/widgets` | Units, scale, type ramp and insets; `WidgetGrid`, `WidgetViewport`; `WidgetImage`; the link and destination helpers; `WidgetSize`. |\n| `@atom63/widgets/primitives` | `WidgetSurface`, `WidgetCard` and its parts, `WidgetShell`, `WidgetBlock`, `WidgetAvatar`, and the surface class constants. |\n| `@atom63/widgets/state` | `WidgetStateFeedback`, `widgetStateCopy`, `resolveWidgetFeedbackState` and the shared state props. |\n| `@atom63/widgets/runtime` | `WidgetHostedShell`, the title and content transitions, the loading shell, the error fallback and the transition settings. |\n\n## Units and sizes\n\nA widget comes in three footprints, measured in widget units. One unit is one cell of the host's grid.\n\n| Size | Span | Use |\n|------|------|-----|\n| `small` | 1×1 | One figure or one item. |\n| `medium` | 2×1 | The same content with room for a second column. |\n| `large` | 2×2 | The full composition. |\n\nEvery widget is authored on a 256 design-px canvas per unit and presented at a canonical 188px cell. `WidgetViewport` publishes `--widget-u`, the length of one design px in the host, and scales the whole canvas to the host's cell: down for narrow cells, and up to 137.5% (`WIDGET_MAX_PRESENTATION_SCALE`). Author lengths, type and padding in design px, so one dial moves the whole composition. Type roles have CSS-px floors, so labels stay legible when the canvas scales down.\n\n## Authoring in widget units\n\nWidget content takes its units from classes, not a `style` prop, so it passes `atom63/no-inline-style`:\n\n- `widgetTypeClass(role, size)` sets a type ramp role (`label`, `body`, `title`, `display`…) at a footprint: its size in widget units with the role's floor, weight, leading, tracking and case. `<WidgetText variant={role}>` renders text with it.\n- `widgetInsetClass(size, mode)` pads a body with the footprint's inset and gap: `face` on all sides of a chrome-less face, `body` on the sides and bottom under a `WidgetCardHeader`. Pass `{ gap: false }` to leave the gap out.\n- `widgetClampReliefClass()` gives text that carries `line-clamp-*` or `truncate` room for its descenders.\n- `@atom63/widgets/tailwind.css` adds Tailwind utilities that take a design-px count: `p-wu-16`, `px-wu-*`, `pt-wu-*`, `ps-wu-*`, `gap-wu-6`, `gap-x-wu-*`, `m-wu-*`, `mt-wu-*`, `ms-wu-*`, `size-wu-14`, `w-wu-*`, `h-wu-*`, `rounded-wu-*` and `text-wu-20`, with `text-wu-14/12` for a size floored at 12 CSS px. Import it after Tailwind.\n\n```css\n@import 'tailwindcss';\n@import '@atom63/widgets/tailwind.css';\n```\n\n```tsx\nimport { cn, widgetInsetClass, widgetTypeClass } from '@atom63/widgets'\n\n<div className={cn('flex flex-col', widgetInsetClass(size, 'face'))}>\n  <span className={widgetTypeClass('display', size)}>42</span>\n  <span className={cn(widgetTypeClass('label', size), 'font-semibold')}>commits this week</span>\n  <div className=\"flex gap-wu-6 pt-wu-4\">…</div>\n</div>\n```\n\nThe classes sit in the `components` layer, so a utility in the same `className` overrides one property: `font-medium` or `leading-none` on a type role, `pb-0` or `gap-2` on an inset.\n\n`wu()` and `wuClamp()` return a CSS length, for a value that is computed at run time. `widgetSizeStyle`, `widgetUnitStyle` and `widgetPresentationStyle` are host geometry that `WidgetGrid` and `WidgetViewport` apply, computed from the host's cell.\n\n`WidgetGrid` owns the tracks and the gap, and publishes both, so each tile can divide them out of its cell. Tracks are fixed, not responsive: every size keeps its shape at every width. A host that places tiles on its own grid wraps each one in a `WidgetViewport` and passes `cellPx` when it knows the cell, which keeps the scale still while it animates a tile between sizes.\n\n```tsx\nimport { WidgetGrid, WidgetViewport } from '@atom63/widgets'\n\n<WidgetGrid columns={2} gap={8}>\n  <WidgetViewport size=\"small\"><Clock size=\"small\" /></WidgetViewport>\n  <WidgetViewport size=\"medium\"><Weather size=\"medium\" /></WidgetViewport>\n</WidgetGrid>\n```\n\nA host that renders one widget on its own, such as a chat reply, wraps the component with `withWidgetViewport` at its registry boundary.\n\n## Contract tokens\n\nThe surface reads the widget contract from `@atom63/styles`. A theme or a widget kind restyles every widget by setting these tokens, never by overriding the classes.\n\n| Tokens | Role |\n|--------|------|\n| `--a63-widget-rim-*` | The rim between the tile edge and the face: `width`, `color`, `image` and `border-color`. It is a border, so a per-side color mitres around the corner at any radius. |\n| `--a63-widget-radius` | The outer radius. The face uses it less the rim width, so the curves stay concentric. |\n| `--a63-widget-background-*`, `--a63-widget-backdrop` | The face material (`color`, `image`, `blend` and the backdrop filter), drawn on a layer behind the content. Defaults compose the overlay surface. |\n| `--a63-widget-foreground` | Text color on the face. |\n| `--a63-widget-border-*` | An optional hairline on the face (`width`, `style`, `color`). None by default: the rim is the edge. |\n| `--a63-widget-shadow` | The drop shadow, cast from the rim. None at rest; themes and states (drag, focus) raise it. |\n| `--a63-widget-media-shadow` | Prints and stacked cards resting on a face, with a `-raised` step. |\n\n## Card and surface\n\n`WidgetSurface` is the sized surface: an outer shell that carries the rim and the shadow, and an inner face that carries the material. `size` is a signal (a `data-widget-surface-size` attribute and a context), not dimensions; the box comes from the tile. A `className` is split between the two boxes: sizing classes (`w-80`, `size-full`) go to the shell, flex-item and overflow classes go to both, and everything else stays on the face.\n\n`WidgetCard` is the surface with the card rhythm, and composes a header, a title and content. The header and content take their inline padding from the footprint's inset.\n\n```tsx\nimport {\n  WidgetCard,\n  WidgetCardContent,\n  WidgetCardHeader,\n  WidgetCardTitle,\n} from '@atom63/widgets/primitives'\n\n<WidgetCard size={size}>\n  <WidgetCardHeader>\n    <WidgetCardTitle icon={<Activity aria-hidden />}>Activity</WidgetCardTitle>\n  </WidgetCardHeader>\n  <WidgetCardContent>…</WidgetCardContent>\n</WidgetCard>\n```\n\n`WidgetShell` writes the same card in one call. `WidgetBlock` stacks an optional header, a growing body and a pinned footer inside it. `WIDGET_RIM_SHELL_CLASS` and `WIDGET_CARD_SURFACE_CLASS` name the two stylesheet classes, for a host that draws its own surface, such as a drag placeholder.\n\n## States\n\n`WidgetStateFeedback` is the one way a widget reports that it is loading, empty or failed. It pads itself and draws no border, so it looks the same wherever it is mounted. The 1×1 and 2×1 footprints share one compact density, because they differ in width, not height. On the error state, the retry button and a details disclosure replace the description, so technical detail never crowds the tile. Loading and empty announce themselves as a `status`, errors as an `alert`.\n\n    {['loading', 'empty', 'error'].map(state => (\n    ))}\n\n```tsx\nimport {\n  resolveWidgetFeedbackState,\n  WidgetStateFeedback,\n  widgetStateCopy,\n} from '@atom63/widgets/state'\n\nconst COPY = widgetStateCopy({\n  empty: 'No weather data yet',\n  error: 'Unable to load weather',\n  loading: 'Loading weather',\n})\n\nconst state = resolveWidgetFeedbackState({ error, isLoading, isEmpty: !data })\nif (state) {\n  return <WidgetStateFeedback copy={COPY(state, error)} onRetry={refetch} state={state} />\n}\n```\n\n`resolveWidgetFeedbackState` puts an error before loading, so a failed refresh never sits behind a spinner, and only reports empty once the data has settled.\n\n## The hosted shell\n\nWhen a host resizes a widget, the chrome should stay put and only the content should change. `WidgetHostedShell` keeps one `WidgetCard` mounted and crossfades the body between the layouts of each footprint, keyed by `contentKey`. `WidgetHostTitleTransition` does the same for the header title, and `WidgetHostOptionalHeader` collapses a header row that only some sizes have. The outgoing layer keeps its width and blurs out, so copy does not visibly rewrap while the tile grows. Everything uses `widgetHostSizeMotionTransition`, which a host also uses for the tile's own bounds; reduced motion swaps without animating.\n\nTwo shells cover the time before a widget renders: `WidgetHostLoadingShell` while its module loads, and `WidgetHostErrorFallback` when it fails to load or crashes. Both take the footprint they stand in for, so the chrome matches the widget that replaces them.\n\n## Live example\n\nPick a size. The tile changes footprint, the card stays mounted, and the title and body crossfade to the layout for that size.\n\n```tsx\nimport { WidgetHostedShell, WidgetHostTitleTransition } from '@atom63/widgets/runtime'\n\n<WidgetHostedShell\n  contentKey={layout.key}\n  header={\n    <WidgetCardHeader>\n      <WidgetHostTitleTransition contentKey={layout.key}>\n        <WidgetCardTitle icon={<Music aria-hidden />}>{layout.title}</WidgetCardTitle>\n      </WidgetHostTitleTransition>\n    </WidgetCardHeader>\n  }\n  size={size}\n>\n  <Body layout={layout} />\n</WidgetHostedShell>\n```\n\nThe body must supply its own inset (`WidgetCardContent`, or `widgetInsetClass(size, 'body')`), unless the shell has a `footer`, in which case it pads the body and pins the footer below it.",
+   "markdown": "# Widgets\n\n`@atom63/ui-react/widgets` is the foundation for widgets: small, persistent cards that live on a desktop, a board of tiles or an agent's reply. It has the unit model that sizes and scales them, the card and surface they are drawn on, the loading, empty and error states, and the hosted shell that keeps a widget's chrome still while its content changes size. The widgets themselves (weather, listening, a clock) are built by each app on top of it.\n\n```bash\npnpm add @atom63/ui-react react-hook-form\n```\n\nIt is a beta entry of `@atom63/ui-react`, with a stylesheet of its own. `react-hook-form` is a required peer of `@atom63/ui-react`.\n\n```css\n@import '@atom63/styles';\n@import '@atom63/ui-react/recipes.css';\n@import '@atom63/ui-react/widgets.css';\n```\n\nThe stylesheet needs no Tailwind. The classes sit in the `components` layer, so a consumer's utility classes still override them.\n\n| Entry point | Contents |\n|-------------|----------|\n| `@atom63/ui-react/widgets` | Units, scale, type ramp and insets; `WidgetGrid`, `WidgetViewport`; `WidgetImage`; the link and destination helpers; `WidgetSize`. |\n| `@atom63/ui-react/widgets/primitives` | `WidgetSurface`, `WidgetCard` and its parts, `WidgetShell`, `WidgetBlock`, `WidgetAvatar`, and the surface class constants. |\n| `@atom63/ui-react/widgets/state` | `WidgetStateFeedback`, `widgetStateCopy`, `resolveWidgetFeedbackState` and the shared state props. |\n| `@atom63/ui-react/widgets/runtime` | `WidgetHostedShell`, the title and content transitions, the loading shell, the error fallback and the transition settings. |\n\n## Units and sizes\n\nA widget comes in three footprints, measured in widget units. One unit is one cell of the host's grid.\n\n| Size | Span | Use |\n|------|------|-----|\n| `small` | 1×1 | One figure or one item. |\n| `medium` | 2×1 | The same content with room for a second column. |\n| `large` | 2×2 | The full composition. |\n\nEvery widget is authored on a 256 design-px canvas per unit and presented at a canonical 188px cell. `WidgetViewport` publishes `--widget-u`, the length of one design px in the host, and scales the whole canvas to the host's cell: down for narrow cells, and up to 137.5% (`WIDGET_MAX_PRESENTATION_SCALE`). Author lengths, type and padding in design px, so one dial moves the whole composition. Type roles have CSS-px floors, so labels stay legible when the canvas scales down.\n\n## Authoring in widget units\n\nWidget content takes its units from classes, not a `style` prop, so it passes `atom63/no-inline-style`:\n\n- `widgetTypeClass(role, size)` sets a type ramp role (`label`, `body`, `title`, `display`…) at a footprint: its size in widget units with the role's floor, weight, leading, tracking and case. `<WidgetText variant={role}>` renders text with it.\n- `widgetInsetClass(size, mode)` pads a body with the footprint's inset and gap: `face` on all sides of a chrome-less face, `body` on the sides and bottom under a `WidgetCardHeader`. Pass `{ gap: false }` to leave the gap out.\n- `widgetClampReliefClass()` gives text that carries `line-clamp-*` or `truncate` room for its descenders.\n- `@atom63/ui-react/widgets/tailwind.css` adds Tailwind utilities that take a design-px count: `p-wu-16`, `px-wu-*`, `pt-wu-*`, `ps-wu-*`, `gap-wu-6`, `gap-x-wu-*`, `m-wu-*`, `mt-wu-*`, `ms-wu-*`, `size-wu-14`, `w-wu-*`, `h-wu-*`, `rounded-wu-*` and `text-wu-20`, with `text-wu-14/12` for a size floored at 12 CSS px. Import it after Tailwind.\n\n```css\n@import 'tailwindcss';\n@import '@atom63/ui-react/widgets/tailwind.css';\n```\n\n```tsx\nimport { cn } from '@atom63/ui-react'\nimport { widgetInsetClass, widgetTypeClass } from '@atom63/ui-react/widgets'\n\n<div className={cn('flex flex-col', widgetInsetClass(size, 'face'))}>\n  <span className={widgetTypeClass('display', size)}>42</span>\n  <span className={cn(widgetTypeClass('label', size), 'font-semibold')}>commits this week</span>\n  <div className=\"flex gap-wu-6 pt-wu-4\">…</div>\n</div>\n```\n\nThe classes sit in the `components` layer, so a utility in the same `className` overrides one property: `font-medium` or `leading-none` on a type role, `pb-0` or `gap-2` on an inset.\n\n`wu()` and `wuClamp()` return a CSS length, for a value that is computed at run time. `widgetSizeStyle`, `widgetUnitStyle` and `widgetPresentationStyle` are host geometry that `WidgetGrid` and `WidgetViewport` apply, computed from the host's cell.\n\n`WidgetGrid` owns the tracks and the gap, and publishes both, so each tile can divide them out of its cell. Tracks are fixed, not responsive: every size keeps its shape at every width. A host that places tiles on its own grid wraps each one in a `WidgetViewport` and passes `cellPx` when it knows the cell, which keeps the scale still while it animates a tile between sizes.\n\n```tsx\nimport { WidgetGrid, WidgetViewport } from '@atom63/ui-react/widgets'\n\n<WidgetGrid columns={2} gap={8}>\n  <WidgetViewport size=\"small\"><Clock size=\"small\" /></WidgetViewport>\n  <WidgetViewport size=\"medium\"><Weather size=\"medium\" /></WidgetViewport>\n</WidgetGrid>\n```\n\nA host that renders one widget on its own, such as a chat reply, wraps the component with `withWidgetViewport` at its registry boundary.\n\n## Contract tokens\n\nThe surface reads the widget contract from `@atom63/styles`. A theme or a widget kind restyles every widget by setting these tokens, never by overriding the classes.\n\n| Tokens | Role |\n|--------|------|\n| `--a63-widget-rim-*` | The rim between the tile edge and the face: `width`, `color`, `image` and `border-color`. It is a border, so a per-side color mitres around the corner at any radius. |\n| `--a63-widget-radius` | The outer radius. The face uses it less the rim width, so the curves stay concentric. |\n| `--a63-widget-background-*`, `--a63-widget-backdrop` | The face material (`color`, `image`, `blend` and the backdrop filter), drawn on a layer behind the content. Defaults compose the overlay surface. |\n| `--a63-widget-foreground` | Text color on the face. |\n| `--a63-widget-border-*` | An optional hairline on the face (`width`, `style`, `color`). None by default: the rim is the edge. |\n| `--a63-widget-shadow` | The drop shadow, cast from the rim. None at rest; themes and states (drag, focus) raise it. |\n| `--a63-widget-media-shadow` | Prints and stacked cards resting on a face, with a `-raised` step. |\n\n## Card and surface\n\n`WidgetSurface` is the sized surface: an outer shell that carries the rim and the shadow, and an inner face that carries the material. `size` is a signal (a `data-widget-surface-size` attribute and a context), not dimensions; the box comes from the tile. A `className` is split between the two boxes: sizing classes (`w-80`, `size-full`) go to the shell, flex-item and overflow classes go to both, and everything else stays on the face.\n\n`WidgetCard` is the surface with the card rhythm, and composes a header, a title and content. The header and content take their inline padding from the footprint's inset.\n\n```tsx\nimport {\n  WidgetCard,\n  WidgetCardContent,\n  WidgetCardHeader,\n  WidgetCardTitle,\n} from '@atom63/ui-react/widgets/primitives'\n\n<WidgetCard size={size}>\n  <WidgetCardHeader>\n    <WidgetCardTitle icon={<Activity aria-hidden />}>Activity</WidgetCardTitle>\n  </WidgetCardHeader>\n  <WidgetCardContent>…</WidgetCardContent>\n</WidgetCard>\n```\n\n`WidgetShell` writes the same card in one call. `WidgetBlock` stacks an optional header, a growing body and a pinned footer inside it. `WIDGET_RIM_SHELL_CLASS` and `WIDGET_CARD_SURFACE_CLASS` name the two stylesheet classes, for a host that draws its own surface, such as a drag placeholder.\n\n## States\n\n`WidgetStateFeedback` is the one way a widget reports that it is loading, empty or failed. It pads itself and draws no border, so it looks the same wherever it is mounted. The 1×1 and 2×1 footprints share one compact density, because they differ in width, not height. On the error state, the retry button and a details disclosure replace the description, so technical detail never crowds the tile. Loading and empty announce themselves as a `status`, errors as an `alert`.\n\n    {['loading', 'empty', 'error'].map(state => (\n    ))}\n\n```tsx\nimport {\n  resolveWidgetFeedbackState,\n  WidgetStateFeedback,\n  widgetStateCopy,\n} from '@atom63/ui-react/widgets/state'\n\nconst COPY = widgetStateCopy({\n  empty: 'No weather data yet',\n  error: 'Unable to load weather',\n  loading: 'Loading weather',\n})\n\nconst state = resolveWidgetFeedbackState({ error, isLoading, isEmpty: !data })\nif (state) {\n  return <WidgetStateFeedback copy={COPY(state, error)} onRetry={refetch} state={state} />\n}\n```\n\n`resolveWidgetFeedbackState` puts an error before loading, so a failed refresh never sits behind a spinner, and only reports empty once the data has settled.\n\n## The hosted shell\n\nWhen a host resizes a widget, the chrome should stay put and only the content should change. `WidgetHostedShell` keeps one `WidgetCard` mounted and crossfades the body between the layouts of each footprint, keyed by `contentKey`. `WidgetHostTitleTransition` does the same for the header title, and `WidgetHostOptionalHeader` collapses a header row that only some sizes have. The outgoing layer keeps its width and blurs out, so copy does not visibly rewrap while the tile grows. Everything uses `widgetHostSizeMotionTransition`, which a host also uses for the tile's own bounds; reduced motion swaps without animating.\n\nTwo shells cover the time before a widget renders: `WidgetHostLoadingShell` while its module loads, and `WidgetHostErrorFallback` when it fails to load or crashes. Both take the footprint they stand in for, so the chrome matches the widget that replaces them.\n\n## Live example\n\nPick a size. The tile changes footprint, the card stays mounted, and the title and body crossfade to the layout for that size.\n\n```tsx\nimport { WidgetHostedShell, WidgetHostTitleTransition } from '@atom63/ui-react/widgets/runtime'\n\n<WidgetHostedShell\n  contentKey={layout.key}\n  header={\n    <WidgetCardHeader>\n      <WidgetHostTitleTransition contentKey={layout.key}>\n        <WidgetCardTitle icon={<Music aria-hidden />}>{layout.title}</WidgetCardTitle>\n      </WidgetHostTitleTransition>\n    </WidgetCardHeader>\n  }\n  size={size}\n>\n  <Body layout={layout} />\n</WidgetHostedShell>\n```\n\nThe body must supply its own inset (`WidgetCardContent`, or `widgetInsetClass(size, 'body')`), unless the shell has a `footer`, in which case it pads the body and pins the footer below it.",
    "route": "/docs/widgets",
    "slug": "pattern-widgets"
   },
@@ -14752,7 +14767,7 @@
   {
    "area": "docs",
    "label": "Installation",
-   "markdown": "# Installation\n\nAtom63 runs in any app on React 19.2 or later. Pick the guide for your stack, or start a new project from the starter. The packages are published on npm under the `beta` tag.\n\n## Pick a guide\n\n| Stack | Guide |\n| --- | --- |\n| A new Vite app, or an existing one | [Vite](/docs/installation-vite) |\n| A Next.js app with the App Router | [Next.js](/docs/installation-nextjs) |\n| Any other React app | The steps below |\n\n## Start from the starter\n\n`@atom63/create` writes a Vite app with the packages, Tailwind CSS, the shadcn bridge, an `AGENTS.md` and sample pages already wired:\n\n```bash\npnpm dlx @atom63/create@beta my-app --kind app\n```\n\n`--kind` picks what the sample pages are: `site` (a landing page and a blog, the default), `docs`, `app` (a product app built from the [page templates](/blocks)) or `portfolio`. The [Vite guide](/docs/installation-vite) walks through what it sets up.\n\n## Add Atom63 to any React app\n\nThese four steps work in any bundler that handles CSS imports.\n\n### 1. Install the packages\n\n```bash\npnpm add @atom63/styles@beta @atom63/ui-react@beta react-hook-form\n```\n\n`@atom63/ui-react` needs React 19.2 or later and `react-hook-form` 7. Install `react-hook-form` even if the app has no forms: it is a peer dependency, so `Form` and the app's own `useForm` share one copy.\n\n### 2. Load the stylesheet\n\nImport the React stylesheet once, in the app's entry file, then give the page its background, text color and font from tokens:\n\n```tsx\nimport '@atom63/ui-react/styles.css'\nimport './app.css'\n```\n\n```css\n/* app.css */\nbody {\n  margin: 0;\n  background-color: var(--a63-surface-page);\n  color: var(--a63-text-primary);\n  font-family: var(--a63-font-app);\n  font-weight: var(--font-weight-normal);\n}\n```\n\n`styles.css` holds the tokens, the reset and every component recipe. It styles components, not your page, so the `body` rule is yours. In a Vite app, a plugin [ships only the CSS you use](/docs/installation-vite#6-ship-only-the-css-you-use).\n\n### 3. Set the mode and theme on html\n\nPut the mode class and the theme attribute on the `<html>` element:\n\n```html\n<html lang=\"en\" class=\"light\" data-a63-theme=\"modern\"></html>\n```\n\nEvery token reads them, so components follow without checking the mode themselves. They belong on `<html>` rather than on a wrapper inside the app because dialogs, menus and toasts render at the end of `<body>`: an ancestor they share with the page is the only place both read. `theme` is one of `modern`, `aqua`, `retro` or `terminal`.\n\nTo let people switch between light, dark and the system setting, and to keep the page from flashing the wrong mode on load, follow [Dark mode](/docs/dark-mode).\n\n### 4. Render a component\n\nComponents come from the package root:\n\n```tsx\nimport { Badge, Button, Card, CardContent, CardHeader, CardTitle, Input } from '@atom63/ui-react'\n\nexport function InviteCard() {\n  return (\n    <Card>\n      <CardHeader>\n        <Badge>Beta</Badge>\n        <CardTitle>Invite a collaborator</CardTitle>\n      </CardHeader>\n      <CardContent>\n        <Input aria-label=\"Email address\" placeholder=\"you@example.com\" type=\"email\" />\n        <Button type=\"button\" variant=\"primary\">\n          Send invite\n        </Button>\n      </CardContent>\n    </Card>\n  )\n}\n```\n\nA few families have their own entry point so the root stays light: `Calendar` from `@atom63/ui-react/calendar`, the media components from `@atom63/ui-react/media`, and the appearance controls from `@atom63/ui-react/theme`. Each [component page](/components) shows its import line.\n\n## Optional packages\n\nThe other packages take `@atom63/ui-react` as a peer, so they render with the same copy:\n\n| Package | Add it for |\n| --- | --- |\n| `@atom63/mdx` | MDX prose components and blocks for docs and content sites |\n| `@atom63/inform` | Banners, dialogs, corner flyouts and spotlights driven by one message registry |\n| `@atom63/agent` | The headless chat runtime and its React hooks |\n| `@atom63/widgets` | Widget cards, units, and their loading, empty and error states |\n| `@atom63/cli` | The `atom63` command and MCP server for coding agents ([CLI and MCP](/docs/cli)) |\n\n## With Tailwind CSS\n\nAtom63 needs no Tailwind, but it maps Tailwind v4 utilities onto its tokens when you use both. Replace the single stylesheet import with this stack in the app's CSS entry:\n\n```css\n@import 'tailwindcss';\n\n/* Tokens, then the Tailwind theme that maps utilities onto them:\n   bg-background, text-muted-foreground, rounded-lg and the rest. */\n@import '@atom63/styles';\n@import '@atom63/styles/tailwind';\n\n/* Component recipes. */\n@import '@atom63/ui-react/reset.css';\n@import '@atom63/ui-react/recipes.css';\n\n/* Generate the utility classes the Atom63 components use. */\n@source '../node_modules/@atom63/ui-react/dist';\n\n/* The mode is a class on html, so dark: follows it, not the OS. */\n@custom-variant dark (&:is(.dark *));\n```\n\nPoint `@source` at `node_modules` relative to this CSS file. Then style your own markup with token-backed utilities (`bg-background`, `text-muted-foreground`, `border-border`) rather than palette colors, so it follows the theme and mode too.\n\nIf the app also uses shadcn/ui components, add `@import '@atom63/styles/compat/shadcn';` after the Tailwind import. It points shadcn's variables at the Atom63 tokens, so those components take the same colors, radius and modes.\n\n## Next steps\n\n- [Browse the components](/components): a live preview, the code and the contract for each.\n- [For AI agents](/docs/ai-agents): let a coding agent query the system before it writes UI.\n- [Foundations](/docs/foundations): the color, type, surface and motion decisions behind the tokens.\n- [Changelog](/docs/changelog): what changed in each beta.",
+   "markdown": "# Installation\n\nAtom63 runs in any app on React 19.2 or later. Pick the guide for your stack, or start a new project from the starter. The packages are published on npm under the `beta` tag.\n\n## Pick a guide\n\n| Stack | Guide |\n| --- | --- |\n| A new Vite app, or an existing one | [Vite](/docs/installation-vite) |\n| A Next.js app with the App Router | [Next.js](/docs/installation-nextjs) |\n| Any other React app | The steps below |\n\n## Start from the starter\n\n`@atom63/create` writes a Vite app with the packages, Tailwind CSS, the shadcn bridge, an `AGENTS.md` and sample pages already wired:\n\n```bash\npnpm dlx @atom63/create@beta my-app --kind app\n```\n\n`--kind` picks what the sample pages are: `site` (a landing page and a blog, the default), `docs`, `app` (a product app built from the [page templates](/blocks)) or `portfolio`. The [Vite guide](/docs/installation-vite) walks through what it sets up.\n\n## Add Atom63 to any React app\n\nThese four steps work in any bundler that handles CSS imports.\n\n### 1. Install the packages\n\n```bash\npnpm add @atom63/styles@beta @atom63/ui-react@beta react-hook-form\n```\n\n`@atom63/ui-react` needs React 19.2 or later and `react-hook-form` 7. Install `react-hook-form` even if the app has no forms: it is a peer dependency, so `Form` and the app's own `useForm` share one copy.\n\n### 2. Load the stylesheet\n\nImport the React stylesheet once, in the app's entry file, then give the page its background, text color and font from tokens:\n\n```tsx\nimport '@atom63/ui-react/styles.css'\nimport './app.css'\n```\n\n```css\n/* app.css */\nbody {\n  margin: 0;\n  background-color: var(--a63-surface-page);\n  color: var(--a63-text-primary);\n  font-family: var(--a63-font-app);\n  font-weight: var(--font-weight-normal);\n}\n```\n\n`styles.css` holds the tokens, the reset and every component recipe. It styles components, not your page, so the `body` rule is yours. In a Vite app, a plugin [ships only the CSS you use](/docs/installation-vite#6-ship-only-the-css-you-use).\n\n### 3. Set the mode and theme on html\n\nPut the mode class and the theme attribute on the `<html>` element:\n\n```html\n<html lang=\"en\" class=\"light\" data-a63-theme=\"modern\"></html>\n```\n\nEvery token reads them, so components follow without checking the mode themselves. They belong on `<html>` rather than on a wrapper inside the app because dialogs, menus and toasts render at the end of `<body>`: an ancestor they share with the page is the only place both read. `theme` is one of `modern`, `aqua`, `retro` or `terminal`.\n\nTo let people switch between light, dark and the system setting, and to keep the page from flashing the wrong mode on load, follow [Dark mode](/docs/dark-mode).\n\n### 4. Render a component\n\nComponents come from the package root:\n\n```tsx\nimport { Badge, Button, Card, CardContent, CardHeader, CardTitle, Input } from '@atom63/ui-react'\n\nexport function InviteCard() {\n  return (\n    <Card>\n      <CardHeader>\n        <Badge>Beta</Badge>\n        <CardTitle>Invite a collaborator</CardTitle>\n      </CardHeader>\n      <CardContent>\n        <Input aria-label=\"Email address\" placeholder=\"you@example.com\" type=\"email\" />\n        <Button type=\"button\" variant=\"primary\">\n          Send invite\n        </Button>\n      </CardContent>\n    </Card>\n  )\n}\n```\n\nA few families have their own entry point so the root stays light: `Calendar` from `@atom63/ui-react/calendar`, the media components from `@atom63/ui-react/media`, and the appearance controls from `@atom63/ui-react/theme`. So do three patterns, still beta, each with a stylesheet to import: [messages](/docs/inform) (`@atom63/ui-react/inform`), [widgets](/docs/widgets) (`@atom63/ui-react/widgets`) and [app windows](/docs/desktop) (`@atom63/ui-react/desktop`). Each [component page](/components) shows its import line.\n\n## Optional packages\n\nThe other packages take `@atom63/ui-react` as a peer, so they render with the same copy:\n\n| Package | Add it for |\n| --- | --- |\n| `@atom63/mdx` | MDX prose components and blocks for docs and content sites |\n| `@atom63/agent` | The headless chat runtime and its React hooks |\n| `@atom63/cli` | The `atom63` command and MCP server for coding agents ([CLI and MCP](/docs/cli)) |\n\n## With Tailwind CSS\n\nAtom63 needs no Tailwind, but it maps Tailwind v4 utilities onto its tokens when you use both. Replace the single stylesheet import with this stack in the app's CSS entry:\n\n```css\n@import 'tailwindcss';\n\n/* Tokens, then the Tailwind theme that maps utilities onto them:\n   bg-background, text-muted-foreground, rounded-lg and the rest. */\n@import '@atom63/styles';\n@import '@atom63/styles/tailwind';\n\n/* Component recipes. */\n@import '@atom63/ui-react/reset.css';\n@import '@atom63/ui-react/recipes.css';\n\n/* Generate the utility classes the Atom63 components use. */\n@source '../node_modules/@atom63/ui-react/dist';\n\n/* The mode is a class on html, so dark: follows it, not the OS. */\n@custom-variant dark (&:is(.dark *));\n```\n\nPoint `@source` at `node_modules` relative to this CSS file. Then style your own markup with token-backed utilities (`bg-background`, `text-muted-foreground`, `border-border`) rather than palette colors, so it follows the theme and mode too.\n\nIf the app also uses shadcn/ui components, add `@import '@atom63/styles/compat/shadcn';` after the Tailwind import. It points shadcn's variables at the Atom63 tokens, so those components take the same colors, radius and modes.\n\n## Next steps\n\n- [Browse the components](/components): a live preview, the code and the contract for each.\n- [For AI agents](/docs/ai-agents): let a coding agent query the system before it writes UI.\n- [Foundations](/docs/foundations): the color, type, surface and motion decisions behind the tokens.\n- [Changelog](/docs/changelog): what changed in each beta.",
    "route": "/docs/installation",
    "slug": "start-installation"
   },
@@ -14801,7 +14816,7 @@
   {
    "area": "themes",
    "label": "Theme review",
-   "markdown": "# Theme review\n\nEvery theme on one page: every component of `@atom63/ui-react`, `@atom63/mdx`, `@atom63/widgets` and `@atom63/inform`, drawn live from the packages, side by side. On a phone, swipe a group to move from theme to theme. The tabs pick a set: components, their parts, panels, media, MDX, widgets, messages, and the ones that need a whole window. Controls work, so hover, focus and press them to see their states.\n\nEach theme shows its own corners: Retro and Terminal are square, as they are in OS63. To try a brand, surface or font on one theme, use the [theme builder](/themes).",
+   "markdown": "# Theme review\n\nEvery theme on one page: every component of `@atom63/ui-react` (its widgets, messages and windows included) and `@atom63/mdx`, drawn live from the packages, side by side. On a phone, swipe a group to move from theme to theme. The tabs pick a set: components, their parts, panels, media, MDX, widgets, messages, and the ones that need a whole window. Controls work, so hover, focus and press them to see their states.\n\nEach theme shows its own corners: Retro and Terminal are square, as they are in OS63. To try a brand, surface or font on one theme, use the [theme builder](/themes).",
    "route": "/themes/review",
    "slug": "theme-review"
   },

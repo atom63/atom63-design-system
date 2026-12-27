@@ -18,12 +18,7 @@ const f = (pkg, script) => `pnpm --filter ${pkg} ${script}`
 const steps = [
   ['changeset', 'pnpm changeset status --since=origin/main'],
   ['static checks', 'pnpm check:static'],
-  [
-    'build',
-    ['ui-foundation', 'ui-react', 'mdx', 'inform', 'agent', 'widgets', 'desktop'].map(p =>
-      f(`@atom63/${p}`, 'build')
-    ),
-  ],
+  ['build', ['ui-foundation', 'ui-react', 'mdx', 'agent'].map(p => f(`@atom63/${p}`, 'build'))],
   [
     'api reports, package correctness, size, root deps',
     [
@@ -44,10 +39,8 @@ const steps = [
       f('@atom63/ui-react', 'test:browser'),
       f('@atom63/mdx', 'typecheck'),
       f('@atom63/mdx', 'test'),
-      ...['inform', 'agent', 'widgets', 'desktop'].flatMap(p => [
-        f(`@atom63/${p}`, 'typecheck'),
-        f(`@atom63/${p}`, 'test'),
-      ]),
+      f('@atom63/agent', 'typecheck'),
+      f('@atom63/agent', 'test'),
       f('@atom63/templates', 'typecheck'),
       f('@atom63/storybook', 'typecheck'),
       f('@atom63/storybook', 'test:ssr'),

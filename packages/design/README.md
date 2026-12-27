@@ -20,7 +20,7 @@ generator in `scripts/` stays in the repository.
 | `policies/viewports.json` | `schema/viewports.schema.json` | the media query of each viewport step a recipe rule names (`when.viewport`), read by `scripts/recipes.mjs`; `scripts/policies.test.mjs` holds the type scale's `@media` steps and Tailwind's `--breakpoint-*` to the same widths |
 | `components/button/recipe.json` | `schema/recipe.schema.json` | `packages/ui-react/src/components/button/button.css`, through `button.binding.json` |
 | `components/<name>/component.json` (all 98) | `schema/component.schema.json` | `packages/ui-foundation/src/components/<name>/<name>-contract.ts` and `generated/component-contracts.json` from its `contract` block, and the cross-renderer contracts with the rest projected from the spec (`pnpm --filter @atom63/ui-foundation generate:contracts`); `generated/transitions.json` from its transitions; `generated/component-usage.json` from its `usage` |
-| `motion/component-motion.json` | `schema/component-motion.schema.json` | the springs and tweens components run in JavaScript (Motion), one module per package: `packages/ui-react/src/lib/component-motion.generated.ts`, and the same in `@atom63/mdx` and `@atom63/widgets`; a value a motion token holds is referenced as the token |
+| `motion/component-motion.json` | `schema/component-motion.schema.json` | the springs and tweens components run in JavaScript (Motion), one module per package: `packages/ui-react/src/lib/component-motion.generated.ts`, and the same in `@atom63/mdx`; a value a motion token holds is referenced as the token |
 | `tokens/**` | the DTCG and resolver schemas the styles build checks | `@atom63/styles`' CSS and manifest, built from these files where they are (`scripts/token-sources.mjs` maps each to the path styles serves it at); `pnpm --filter @atom63/styles generate:tokens` copies into `packages/styles/src/` only the stylesheets and the exported JSON the package publishes |
 | `tokens/themes/<id>/theme.json` | `schema/theme.schema.json` (its signature checked against `policies/theme-levers.json`, `schema/theme-levers.schema.json`) | the theme registry: `themes/index.css`, the `./themes/<id>` exports and value tables of `@atom63/styles`, `themeRegistry` in `@atom63/ui-foundation` and the Figma plugin's sources (a theme folder's resolver and native CSS are copied flat, `themes/<id>.resolver.json`) |
 | `contracts/**` | `contracts/schema/component-intent.schema.json` | the shared lists' TypeScript in `packages/ui-foundation/src/components`, the schema every `contract` block is checked against, and the catalog order of the cross-renderer contracts |
@@ -62,8 +62,7 @@ caller, such as `expanded`).
 
 A renderer draws a recipe through its binding. The web binding
 (`packages/ui-react/src/components/<name>/<name>.binding.json`, or `<name>.binding.json` beside
-the stylesheet it writes in inform, widgets, desktop or mdx, as `packages/inform/src/surfaces/` holds
-InformBanner's) gives the root class, each part's
+the stylesheet it writes, as `packages/ui-react/src/inform/surfaces/` holds InformBanner's) gives the root class, each part's
 selector, the attribute of each axis and the selectors of each state (on the root, or on a part
 with `{ "part", "selectors" }`, as Slider's thumb takes its focus and drag), and names the native
 stylesheet (`<name>.native.css`): the structure that paints the slots (layout, pseudo-elements,
