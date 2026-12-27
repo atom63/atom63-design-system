@@ -15,6 +15,11 @@ export {
   type AppShellNavItem,
   type AppShellProps,
 } from './blocks/app-shell/app-shell'
+export {
+  AskElsewhere,
+  type AskElsewhereProps,
+  type Assistant,
+} from './blocks/ask-elsewhere/ask-elsewhere'
 export { AuthCard, type AuthCardProps } from './blocks/auth-card/auth-card'
 export {
   ChatPanel,
@@ -58,6 +63,7 @@ export {
   type MediaDecisionProps,
 } from './blocks/media-decision/media-decision'
 export { PageHeader, type PageHeaderProps } from './blocks/page-header/page-header'
+export { PromptCard, type PromptCardProps } from './blocks/prompt-card/prompt-card'
 export {
   SettingsRow,
   type SettingsRowIds,

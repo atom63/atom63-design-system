@@ -81,6 +81,17 @@
         }
       }
     },
+    "agent-region": {
+      "source": "packages/design/components/agent-region/component.json",
+      "exportName": "agentRegionContract",
+      "maturity": "preview",
+      "description": "The part of a page an agent works in. A marker in its own colour goes to the element the agent is on, and a press or a key from the person tells the host to stop the agent.",
+      "axes": [],
+      "slots": ["agent-region", "agent-region-marker", "agent-region-label"],
+      "states": ["rest", "working"],
+      "tokenSlots": [],
+      "visualArchetypes": ["marker"]
+    },
     "alert": {
       "source": "packages/design/components/alert/component.json",
       "exportName": "alertContract",

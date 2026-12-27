@@ -1,0 +1,37 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ask-elsewhere",
+  "type": "registry:block",
+  "title": "Ask elsewhere",
+  "description": "A menu that takes a prompt or a page to the assistant a person already uses: copy the full text, or open Claude or ChatGPT with it filled in. Text too long for a link is copied first, and the assistant opens ready for a paste. It says what it copied in a toast, so the app needs a `Toaster`.",
+  "dependencies": [
+    "@atom63/ui-react",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "templates/blocks/ask-elsewhere/ask-elsewhere.tsx",
+      "type": "registry:component",
+      "target": "@components/atom63/blocks/ask-elsewhere/ask-elsewhere.tsx",
+      "content": "import {\n  Button,\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuItem,\n  DropdownMenuTrigger,\n  toast,\n} from '@atom63/ui-react'\nimport { ArrowUpRight, ChevronDown, Copy } from 'lucide-react'\n\nexport const template = {\n  id: 'ask-elsewhere',\n  kind: 'block',\n  title: 'Ask elsewhere',\n  description:\n    'A menu that takes a prompt or a page to the assistant a person already uses: copy the full text, or open Claude or ChatGPT with it filled in. Text too long for a link is copied first, and the assistant opens ready for a paste. It says what it copied in a toast, so the app needs a `Toaster`.',\n  category: 'chat',\n  tags: [\n    'open in claude',\n    'open in chatgpt',\n    'copy page',\n    'copy as markdown',\n    'ask ai',\n    'prompt',\n    'context',\n    'share',\n  ],\n  readiness: 'draft',\n} as const\n\nexport interface Assistant {\n  /** The new-chat page. The text goes in its `q` parameter. */\n  href: string\n  name: string\n}\n\n/*\n * Both sites fill the message box from `q` and wait for the person to send it.\n * Neither documents it for the web, and ChatGPT sends at once for someone who\n * is signed out, so check them again before relying on more than that.\n */\nconst defaultAssistants: readonly Assistant[] = [\n  { href: 'https://claude.ai/new', name: 'Claude' },\n  { href: 'https://chatgpt.com/', name: 'ChatGPT' },\n]\n\n/* The longest link to hand over. Servers start refusing an address at about 8,000 characters. */\nconst longestLink = 6000\n\nconst linkWith = (assistant: Assistant, text: string) =>\n  `${assistant.href}?q=${encodeURIComponent(text)}`\n\nasync function copy(text: string, done: string) {\n  try {\n    await navigator.clipboard.writeText(text)\n    toast.success(done)\n  } catch {\n    toast.error('Could not copy the text')\n  }\n}\n\nexport interface AskElsewhereProps {\n  /** Where the text can go. Claude and ChatGPT by default. */\n  assistants?: readonly Assistant[]\n  /** The trigger's text. */\n  label?: string\n  /** What the person takes along: a prompt, or a page as Markdown. */\n  text: string\n}\n\nexport function AskElsewhere({\n  assistants = defaultAssistants,\n  label = 'Ask elsewhere',\n  text,\n}: AskElsewhereProps) {\n  return (\n    <DropdownMenu>\n      <DropdownMenuTrigger render={<Button size=\"sm\" variant=\"outline\" />}>\n        {label}\n        <ChevronDown aria-hidden />\n      </DropdownMenuTrigger>\n      <DropdownMenuContent align=\"end\">\n        <DropdownMenuItem onClick={() => void copy(text, 'Copied')}>\n          <Copy aria-hidden />\n          Copy full text\n        </DropdownMenuItem>\n        {assistants.map(assistant => {\n          const link = linkWith(assistant, text)\n          const fits = link.length <= longestLink\n          return (\n            <DropdownMenuItem\n              key={assistant.name}\n              onClick={\n                fits ? undefined : () => void copy(text, `Copied. Paste it into ${assistant.name}`)\n              }\n              render={\n                <a href={fits ? link : assistant.href} rel=\"noopener noreferrer\" target=\"_blank\">\n                  <ArrowUpRight aria-hidden />\n                  {fits ? `Ask in ${assistant.name}` : `Copy and open ${assistant.name}`}\n                </a>\n              }\n            />\n          )\n        })}\n      </DropdownMenuContent>\n    </DropdownMenu>\n  )\n}\n"
+    }
+  ],
+  "categories": [
+    "chat"
+  ],
+  "meta": {
+    "readiness": "draft",
+    "tags": [
+      "open in claude",
+      "open in chatgpt",
+      "copy page",
+      "copy as markdown",
+      "ask ai",
+      "prompt",
+      "context",
+      "share"
+    ]
+  },
+  "docs": "Needs the Atom63 token stack and recipes in your CSS, as an @atom63/create app sets up: https://system.atom63.io/blocks"
+}

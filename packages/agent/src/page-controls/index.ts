@@ -5,4 +5,5 @@ export type {
   AgentControlResult,
   AgentControls,
   AgentControlStep,
+  AgentControlsOptions,
 } from './page-controls'

@@ -101,6 +101,7 @@ export const visualArchetypes = {
       'Steps',
       'ChatStatus',
       'ChatChange',
+      'AgentRegion',
     ],
     contracts: ['marker'],
   },

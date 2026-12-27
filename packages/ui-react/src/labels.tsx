@@ -8,6 +8,8 @@ import * as React from 'react'
  * a component's own prop (`label`, `aria-label`, `children`) still wins over these.
  */
 export interface UILabels {
+  /** Who works in an AgentRegion, on its marker. */
+  agent: string
   /** Autocomplete's clear button. */
   clear: string
   /** SearchField's clear button. */
@@ -83,6 +85,7 @@ export interface UILabels {
 }
 
 export const defaultUILabels: UILabels = {
+  agent: 'Assistant',
   clear: 'Clear',
   clearSearch: 'Clear search',
   close: 'Close',

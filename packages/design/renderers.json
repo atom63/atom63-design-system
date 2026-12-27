@@ -622,6 +622,10 @@
         "appearance-menu": {
           "file": "packages/styles/src/recipe-cells/appearance-menu.browser.test.ts",
           "name": "AppearanceMenu golden cells match Chromium"
+        },
+        "agent-region": {
+          "file": "packages/styles/src/recipe-cells/agent-region.browser.test.ts",
+          "name": "AgentRegion golden cells match Chromium"
         }
       },
       "transitions": {

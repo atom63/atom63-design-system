@@ -4,6 +4,7 @@ import {
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
+  AgentRegion,
   Alert,
   AlertDescription,
   AlertDialogAction,
@@ -947,6 +948,18 @@ function AgentWorkSpecimen() {
   )
 }
 
+function AgentRegionSpecimen() {
+  const [target, setTarget] = useState<HTMLInputElement | null>(null)
+  return (
+    <AgentRegion target={target}>
+      <Stack>
+        <Input aria-label="Project name" defaultValue="Atlas" ref={setTarget} />
+        <ChatStatus>Changing the project name</ChatStatus>
+      </Stack>
+    </AgentRegion>
+  )
+}
+
 function MessageSpecimen() {
   return (
     <MessageList aria-label="Messages with Ada">
@@ -1167,6 +1180,7 @@ const groups: readonly ThemeSpecimenGroup[] = [
         label: 'Steps, sources, change, status, approval',
         Specimen: AgentWorkSpecimen,
       },
+      { covers: ['agent-region'], label: 'Agent region', Specimen: AgentRegionSpecimen },
       { covers: ['message'], label: 'Message', Specimen: MessageSpecimen },
     ],
   },

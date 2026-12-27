@@ -45,6 +45,11 @@ export interface AgentControls {
     read(): AgentControl[];
 }
 
+// @public (undocumented)
+export interface AgentControlsOptions {
+    onStep?: (step: AgentControlStep, element: HTMLElement) => boolean | void | Promise<boolean | void>;
+}
+
 // @public
 export type AgentControlStep = {
     action: 'press';
@@ -56,7 +61,7 @@ export type AgentControlStep = {
 };
 
 // @public
-export function createAgentControls(getRoot: () => HTMLElement | null): AgentControls;
+export function createAgentControls(getRoot: () => HTMLElement | null, input?: AgentControlsOptions): AgentControls;
 
 // @public
 export function isAgentEvent(event: Event): boolean;
