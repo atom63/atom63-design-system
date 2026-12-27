@@ -52,6 +52,8 @@ export interface PlatformConvention {
     readonly focus: 'selected' | 'apart'
     /** Shift and a click among icons in rows: one item more, or everything from the first item. */
     readonly shiftClickInGrid: 'add' | 'range'
+    /** Home, End, Page Up and Page Down: they move the view alone, or go to an item as the arrows do. */
+    readonly pageKeys: 'scroll' | 'move'
   }
   readonly shortcut: ShortcutConvention
 }

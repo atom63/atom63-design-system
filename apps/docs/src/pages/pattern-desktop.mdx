@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import {
   AppMenubar,
+  SelectionBox,
   useAppShortcuts,
   useListSelection,
   Window,
@@ -103,13 +104,16 @@ export const pictures = ['Beach', 'Birthday', 'Bridge', 'Garden', 'Harbour', 'Ki
 )
 
 export function SelectionDemo({ name }) {
-  const { getItemProps, listProps, selectedIds } = useListSelection({ items: pictures, layout: 'grid' })
+  const { getItemProps, listProps, selectedIds, selectionBox } = useListSelection({
+    items: pictures,
+    layout: 'grid',
+  })
   return (
     <div className="grid w-full grid-cols-1 gap-item">
       <div
         {...listProps}
         aria-label={name}
-        className="grid grid-cols-[repeat(auto-fill,minmax(6rem,1fr))] gap-item rounded-lg border border-border-subtle p-inset select-none"
+        className="relative grid grid-cols-[repeat(auto-fill,minmax(6rem,1fr))] gap-item rounded-lg border border-border-subtle p-inset select-none"
       >
         {pictures.map(({ id, label }) => (
           <div
@@ -120,6 +124,7 @@ export function SelectionDemo({ name }) {
             {label}
           </div>
         ))}
+        <SelectionBox box={selectionBox} />
       </div>
       <p className="text-sm text-muted-foreground" role="status">{`${selectedIds.size} selected`}</p>
     </div>
@@ -223,24 +228,27 @@ return (
 | Click with Shift in a list, or Shift and an arrow | Selects the range from the first item | Selects the range from the first item |
 | Click with Shift in a grid | Adds or removes one item | Selects the range from the first item |
 | Ctrl and an arrow | Not used | Moves the focus and leaves the selection |
+| Drag from blank space | Selects what the box touches; Shift adds, ⌘ flips each item | Selects what the box touches; Shift adds, Ctrl flips each item |
+| Home, End, Page Up, Page Down | Scroll and leave the selection | Go to an item; Shift takes the range |
 | Space | The app's, for a preview | Selects the item; with Ctrl, adds or removes it |
 | Open | ⌘↓ | Enter |
 | Typing a name | Goes to the item | Goes to the item |
 
 ```tsx
-const { getItemProps, listProps, selectedIds } = useListSelection({
+const { getItemProps, listProps, selectedIds, selectionBox } = useListSelection({
   items: files, // { id, label }, in the order they are drawn
   layout: 'grid', // the default is 'list'
   onOpen: ids => open(ids),
 })
 
 return (
-  <div {...listProps} aria-label="Files">
+  <div {...listProps} aria-label="Files" className="relative …">
     {files.map(file => (
       <div key={file.id} {...getItemProps(file.id)} className="… aria-selected:bg-selected">
         {file.label}
       </div>
     ))}
+    <SelectionBox box={selectionBox} />
   </div>
 )
 ```
@@ -250,7 +258,9 @@ return (
 - The app owns Rename and Delete, and reads `selectedIds` for them. An item that is not in the list is never in `selectedIds`, and the next choice drops it.
 - Pass `selectedIds` and `onSelectedIdsChange` to keep the selection yourself.
 - Put `listProps` on the whole pane, so a press below the last item clears the selection. A menu or a dialog opened from an item keeps it.
-- Dragging a box around items is not there yet.
+- Draw `SelectionBox` last in that element, and give the element `relative`. A drag that starts on an item belongs to the item, so leave some space around rows that fill the width. At the edge of the view the drag scrolls the list, and Escape brings the selection back.
+- Where the list scrolls and the focus ring is drawn outside an item, give the items a `scroll-margin` as wide as the ring, such as `scroll-m-1`, so the edge of the view does not cut it.
+- A list that draws only the rows in view keeps what the box touched as it scrolls. The arrows and the page keys reach only the rows that are drawn.
 
 ## What the app keeps
 

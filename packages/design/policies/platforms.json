@@ -25,7 +25,8 @@
       },
       "list": {
         "focus": "selected",
-        "shiftClickInGrid": "add"
+        "shiftClickInGrid": "add",
+        "pageKeys": "scroll"
       },
       "shortcut": {
         "mod": "Meta",
@@ -98,7 +99,10 @@
         "https://developer.apple.com/design/human-interface-guidelines/windows",
         "https://developer.apple.com/design/human-interface-guidelines/the-menu-bar",
         "https://support.apple.com/guide/mac-help/select-items-mchlp1378/mac",
-        "https://forums.macrumors.com/threads/whatever-happened-to-shift-click-to-select-multiple-items-not-individual.2417834"
+        "https://forums.macrumors.com/threads/whatever-happened-to-shift-click-to-select-multiple-items-not-individual.2417834",
+        "https://forums.macrumors.com/threads/finder-why-doesnt-paging-move-focus-of-selected-item-in-list.770809/",
+        "https://forums.macrumors.com/threads/shortcut-to-top-of-list-in-finder-window.1465689",
+        "https://macmost.com/10-ways-to-select-multiple-files-on-your-mac.html"
       ]
     },
     "windows": {
@@ -125,7 +129,8 @@
       },
       "list": {
         "focus": "apart",
-        "shiftClickInGrid": "range"
+        "shiftClickInGrid": "range",
+        "pageKeys": "move"
       },
       "shortcut": {
         "mod": "Ctrl",
@@ -197,7 +202,8 @@
         "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
         "https://learn.microsoft.com/en-us/windows/apps/design/basics/titlebar-design",
         "https://learn.microsoft.com/en-us/windows/apps/design/controls/menus",
-        "https://learn.microsoft.com/en-us/previous-versions/windows/desktop/dnacc/guidelines-for-keyboard-user-interface-design"
+        "https://learn.microsoft.com/en-us/previous-versions/windows/desktop/dnacc/guidelines-for-keyboard-user-interface-design",
+        "https://learn.microsoft.com/en-us/previous-versions/ms997481(v=msdn.10)"
       ]
     }
   },

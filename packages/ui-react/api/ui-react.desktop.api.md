@@ -81,6 +81,7 @@ export interface ListSelection {
     selectAll: () => void;
     // (undocumented)
     selectedIds: ReadonlySet<string>;
+    selectionBox: SelectionBoxRect | null;
 }
 
 // @public (undocumented)
@@ -121,7 +122,7 @@ export interface ListSelectionListProps {
     // (undocumented)
     onKeyDown: React_2.KeyboardEventHandler;
     // (undocumented)
-    onMouseDown: React_2.MouseEventHandler;
+    onMouseDown: React_2.MouseEventHandler<HTMLElement>;
     // (undocumented)
     role: 'listbox';
 }
@@ -137,6 +138,26 @@ export interface ListSelectionOptions {
     onSelectedIdsChange?: (ids: ReadonlySet<string>) => void;
     // (undocumented)
     selectedIds?: ReadonlySet<string>;
+}
+
+// @public
+export function SelectionBox(input: SelectionBoxProps): React_2.ReactElement | null;
+
+// @public (undocumented)
+export interface SelectionBoxProps extends Omit<React_2.ComponentProps<'div'>, 'children'> {
+    box: SelectionBoxRect | null;
+}
+
+// @public
+export interface SelectionBoxRect {
+    // (undocumented)
+    readonly height: number;
+    // (undocumented)
+    readonly width: number;
+    // (undocumented)
+    readonly x: number;
+    // (undocumented)
+    readonly y: number;
 }
 
 // @public

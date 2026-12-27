@@ -181,7 +181,7 @@
         "list": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["focus", "shiftClickInGrid"],
+          "required": ["focus", "shiftClickInGrid", "pageKeys"],
           "properties": {
             "focus": {
               "description": "How the keyboard goes through a list that takes several items. selected: the focus sits on the selection, and Space is the app's. apart: Ctrl and an arrow move the focus alone, and Space selects the item it is on.",
@@ -190,6 +190,10 @@
             "shiftClickInGrid": {
               "description": "What Shift and a click do among icons in rows. add: one item more, as Finder's icon view. range: everything from the first item. In a list both systems take the range.",
               "enum": ["add", "range"]
+            },
+            "pageKeys": {
+              "description": "What Home, End, Page Up and Page Down do in a list. scroll: they move the view and leave the selection, as in Finder. move: they go to an item, as the arrows do.",
+              "enum": ["scroll", "move"]
             }
           }
         },

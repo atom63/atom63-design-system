@@ -5,7 +5,8 @@ import * as React from 'react'
 
 import { UIEnvironmentContext } from '../../environment-context'
 import { useKeyboard, useShortcut } from '../../hooks/use-shortcut'
-import { nearestInRow, searchLabels } from './list-geometry'
+import { nearestInRow, pageAway, scrollerOf, searchLabels, viewOf } from './list-geometry'
+import { type SelectionBoxRect, useBoxDrag } from './use-box-drag'
 
 export interface ListSelectionItem {
   readonly id: string
@@ -31,7 +32,7 @@ export interface ListSelectionListProps {
   onBlur: React.FocusEventHandler
   onFocus: React.FocusEventHandler
   onKeyDown: React.KeyboardEventHandler
-  onMouseDown: React.MouseEventHandler
+  onMouseDown: React.MouseEventHandler<HTMLElement>
 }
 
 export interface ListSelectionItemProps {
@@ -51,6 +52,8 @@ export interface ListSelection {
   listProps: ListSelectionListProps
   /** Spread on each item's element. */
   getItemProps: (id: string) => ListSelectionItemProps
+  /** The box being dragged around items, or null. Pass it to `SelectionBox`, drawn last in the list. */
+  selectionBox: SelectionBoxRect | null
   selectAll: () => void
   clear: () => void
 }
@@ -74,12 +77,9 @@ function isOwn({ currentTarget, target }: React.MouseEvent): boolean {
 
 /** Whether a press is on the scrollbar of the element under the pointer, which reports it as its own. */
 function isOnScrollbar({ clientX, clientY, target }: React.MouseEvent): boolean {
-  const { clientHeight, clientLeft, clientTop, clientWidth } = target as Element
-  if (clientWidth === 0) return false
-  const box = (target as Element).getBoundingClientRect()
-  const x = clientX - box.left - clientLeft
-  const y = clientY - box.top - clientTop
-  return x < 0 || y < 0 || x > clientWidth || y > clientHeight
+  if ((target as Element).clientWidth === 0) return false
+  const { bottom, left, right, top } = viewOf(target as Element)
+  return clientX < left || clientY < top || clientX > right || clientY > bottom
 }
 
 /**
@@ -110,6 +110,8 @@ export function useListSelection({
   // The item a press already dealt with, so the click that ends it does nothing more.
   const pressed = React.useRef<string | null>(null)
   const typed = React.useRef({ text: '', at: 0 })
+  // The selection a dragged box started from, and whether the box flips what it touches.
+  const sweepFrom = React.useRef({ before: NOTHING, kept: NOTHING, isToggle: false })
 
   // An item that left the list is not selected: a command must never act on what cannot be seen.
   const givenIds = controlledIds ?? ownIds
@@ -138,10 +140,12 @@ export function useListSelection({
     const node = activeId === null ? undefined : nodes.current.get(activeId)
     const { activeElement } = document
     if (!hasFocus.current || !node || node === activeElement) return
-    const isAstray =
-      activeElement === document.body ||
-      [...nodes.current.values()].some(other => other === activeElement)
-    if (isAstray) node.focus({ preventScroll: true })
+    const isLost = activeElement === document.body
+    const isLeftBehind = [...nodes.current.values()].some(other => other === activeElement)
+    if (!isLost && !isLeftBehind) return
+    // The ring goes along with the focus: drawn for the keyboard, not while a box is dragged.
+    const focusVisible = isLost ? undefined : activeElement?.matches(':focus-visible')
+    node.focus({ focusVisible, preventScroll: true })
   })
 
   const commit = (ids: ReadonlySet<string>): void => {
@@ -175,6 +179,28 @@ export function useListSelection({
     commit(NOTHING)
   }
 
+  const boxDrag = useBoxDrag({
+    nodes,
+    onSweep: ids => {
+      const { isToggle, kept } = sweepFrom.current
+      const indexes = items.flatMap((item, index) => (ids.has(item.id) ? [index] : []))
+      const first = indexes[0] ?? 0
+      const last = indexes.at(-1) ?? -1
+      // A fast scroll can pass rows that a long list never drew. The box went over them too.
+      const touched =
+        layout === 'list' ? items.slice(first, last + 1) : items.filter(item => ids.has(item.id))
+      const next = new Set(kept)
+      for (const { id } of touched) if (!next.delete(id) || !isToggle) next.add(id)
+      commit(next)
+    },
+    onEnd: (from, to) => {
+      // Shift and the arrows go on from the end the pointer reached.
+      setAnchor(from)
+      setActive(to ?? activeId)
+    },
+    onCancel: () => commit(sweepFrom.current.before),
+  })
+
   // On an Apple keyboard Ctrl and a click are the secondary click, so Command adds to a selection
   // there whichever system is chosen.
   const hasCommandKey = (event: React.MouseEvent): boolean =>
@@ -190,17 +216,35 @@ export function useListSelection({
     else selectOnly(id)
   }
 
+  /** Focuses an item and scrolls no further than it takes to see it; the focus alone would centre it. */
+  const reveal = (id: string): void => {
+    const node = nodes.current.get(id)
+    if (!node) return
+    node.focus({ preventScroll: true })
+    // jsdom, which an app's own tests may run in, has no scrollIntoView.
+    if (typeof node.scrollIntoView === 'function')
+      node.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+  }
+
   const moveTo = (id: string, event: React.KeyboardEvent): void => {
     event.preventDefault()
     const alone = focusLeaves && (event.ctrlKey || event.metaKey)
     if (event.shiftKey) extend(id, alone, activeId ?? id)
     else if (!alone) selectOnly(id)
     setActive(id)
-    nodes.current.get(id)?.focus()
+    reveal(id)
   }
 
   const target = (event: React.KeyboardEvent, from: number): string | undefined => {
     const { key } = event
+    // Left to the browser, which scrolls the list.
+    if (habits.pageKeys === 'scroll' && !key.startsWith('Arrow')) return undefined
+    const boxesOf = (): (DOMRect | undefined)[] =>
+      items.map(item => nodes.current.get(item.id)?.getBoundingClientRect())
+    if (key === 'PageUp' || key === 'PageDown') {
+      const view = viewOf(scrollerOf(event.currentTarget, 'y'))
+      return items[pageAway(boxesOf(), from, key === 'PageDown' ? 1 : -1, view)]?.id
+    }
     if (key === 'Home') return items[0]?.id
     if (key === 'End') return items.at(-1)?.id
     const isVertical = key === 'ArrowUp' || key === 'ArrowDown'
@@ -208,8 +252,7 @@ export function useListSelection({
     const isRtl = !isVertical && getComputedStyle(event.currentTarget).direction === 'rtl'
     const step = key === 'ArrowDown' || key === (isRtl ? 'ArrowLeft' : 'ArrowRight') ? 1 : -1
     if (isVertical && layout === 'grid') {
-      const boxes = items.map(item => nodes.current.get(item.id)?.getBoundingClientRect())
-      return items[nearestInRow(boxes, from, step)]?.id
+      return items[nearestInRow(boxesOf(), from, step)]?.id
     }
     return items[Math.min(Math.max(from + step, 0), items.length - 1)]?.id
   }
@@ -248,7 +291,7 @@ export function useListSelection({
       if (found) {
         selectOnly(found.id)
         setActive(found.id)
-        nodes.current.get(found.id)?.focus()
+        reveal(found.id)
       }
       return
     }
@@ -262,6 +305,7 @@ export function useListSelection({
 
   return {
     selectedIds,
+    selectionBox: boxDrag.box,
     selectAll,
     clear,
     listProps: {
@@ -278,11 +322,24 @@ export function useListSelection({
       onKeyDown,
       onMouseDown: event => {
         if (event.button === 1 || !isOwn(event) || isOnScrollbar(event)) return
+        // Another button, while a box is dragged.
+        if (boxDrag.isPressed && event.button !== 0) return event.preventDefault()
         if ([...nodes.current.values()].some(node => node.contains(event.target as Node))) return
         // The press would take the focus off the list, and the arrows with it.
         event.preventDefault()
-        if (activeId !== null) nodes.current.get(activeId)?.focus({ preventScroll: true })
-        if (!event.shiftKey && !hasCommandKey(event)) clear()
+        // The pointer put it there, so no ring is drawn until a key is used.
+        const node = activeId === null ? undefined : nodes.current.get(activeId)
+        node?.focus({ focusVisible: false, preventScroll: true })
+        const isToggle = hasCommandKey(event)
+        const isKept = event.shiftKey || isToggle
+        sweepFrom.current = {
+          before: selectedIds,
+          kept: isKept ? selectedIds : NOTHING,
+          isToggle,
+        }
+        if (!isKept) clear()
+        const isSecondary = event.button !== 0 || (keyboard === 'apple' && event.ctrlKey)
+        if (!isSecondary) boxDrag.start(event)
       },
     },
     getItemProps: id => ({

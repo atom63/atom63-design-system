@@ -2,6 +2,7 @@ import {
   type AppMenu,
   AppMenubar,
   AppMenuItems,
+  SelectionBox,
   Window,
   WindowBody,
   WindowMenubar,
@@ -63,12 +64,29 @@ function AppMenusSpecimen() {
   )
 }
 
+function SelectionBoxSpecimen() {
+  return (
+    <Stack>
+      {osSystems.map(os => (
+        <UIProvider key={os} os={os}>
+          <div className="relative grid grid-cols-2 gap-item p-inset text-center text-sm">
+            <span className="rounded-md bg-selected p-item text-selected-foreground">Beach</span>
+            <span className="p-item">Bridge</span>
+            <SelectionBox box={{ height: 48, width: 96, x: 8, y: 8 }} />
+          </div>
+        </UIProvider>
+      ))}
+    </Stack>
+  )
+}
+
 const groups: readonly ThemeSpecimenGroup[] = [
   {
     id: 'desktop',
     title: 'Windows',
     specimens: [
       { covers: ['window'], label: 'Window', Specimen: WindowSpecimen },
+      { covers: ['selection-box'], label: 'Selection box', Specimen: SelectionBoxSpecimen },
       { covers: ['menubar'], label: 'App menus', Specimen: AppMenusSpecimen },
     ],
   },

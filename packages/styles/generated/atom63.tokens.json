@@ -68,8 +68,8 @@
   ],
   "summary": {
     "sourceFiles": 63,
-    "declarations": 4425,
-    "uniqueCssVariables": 1694,
+    "declarations": 4427,
+    "uniqueCssVariables": 1695,
     "publicCssVariables": 237
   },
   "publicTier": {
@@ -22904,6 +22904,32 @@
       "layer": "semantic",
       "lifecycle": "preview",
       "tier": "internal",
+      "scope": "[data-a63-os='windows']"
+    },
+    {
+      "name": "a63-os-selection-box-color",
+      "cssVar": "--a63-os-selection-box-color",
+      "type": "color",
+      "value": "var(--a63-if-os-windows) var(--a63-text-accent)",
+      "sourceFile": "packages/styles/src/tokens/os.css",
+      "source": "packages/design/tokens/os.resolver.json#/$extensions/io.atom63.css/gate",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-if-os-windows", "--a63-text-accent"],
+      "scope": "[data-a63-os], [data-a63-theme], [data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]"
+    },
+    {
+      "name": "a63-os-selection-box-color",
+      "cssVar": "--a63-os-selection-box-color",
+      "type": "color",
+      "value": "var(--a63-text-accent)",
+      "sourceFile": "packages/styles/src/tokens/os.css",
+      "source": "packages/design/tokens/os.resolver.json#/modifiers/os/contexts/windows",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-text-accent"],
       "scope": "[data-a63-os='windows']"
     },
     {

@@ -1,6 +1,6 @@
 import { osSystems } from '@atom63/ui-foundation'
 import { UIProvider } from '@atom63/ui-react'
-import { useListSelection } from '@atom63/ui-react/desktop'
+import { SelectionBox, useListSelection } from '@atom63/ui-react/desktop'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import type { ReactElement } from 'react'
 
@@ -25,7 +25,7 @@ const pictures = [
 const atStart = new Set(['Birthday', 'Bridge', 'Harbour'])
 
 function Pictures({ layout, name }: { layout: 'grid' | 'list'; name: string }): ReactElement {
-  const { getItemProps, listProps } = useListSelection({
+  const { getItemProps, listProps, selectionBox } = useListSelection({
     defaultSelectedIds: atStart,
     items: pictures,
     layout,
@@ -36,8 +36,8 @@ function Pictures({ layout, name }: { layout: 'grid' | 'list'; name: string }): 
       aria-label={name}
       className={
         layout === 'grid'
-          ? 'border-border-subtle grid grid-cols-[repeat(auto-fill,minmax(6rem,1fr))] gap-item rounded-lg border p-inset select-none'
-          : 'border-border-subtle grid grid-cols-1 gap-tight rounded-lg border p-item select-none'
+          ? 'border-border-subtle relative grid grid-cols-[repeat(auto-fill,minmax(6rem,1fr))] gap-item rounded-lg border p-inset select-none'
+          : 'border-border-subtle relative grid grid-cols-1 gap-tight rounded-lg border p-item select-none'
       }
     >
       {pictures.map(({ id, label }) => (
@@ -52,6 +52,7 @@ function Pictures({ layout, name }: { layout: 'grid' | 'list'; name: string }): 
           {label}
         </div>
       ))}
+      <SelectionBox box={selectionBox} />
     </div>
   )
 }
@@ -77,5 +78,32 @@ export const List: Story = {
         <Pictures layout="list" name="Pictures" />
       </div>
     </UIProvider>
+  ),
+}
+
+const dragged = { height: 84, width: 220, x: 8, y: 8 }
+
+/** The box while it is dragged, in the colour of each system. */
+export const DraggedBox: Story = {
+  render: () => (
+    <div className="grid w-[min(28rem,100vw-2rem)] grid-cols-1 gap-section">
+      {osSystems.map(os => (
+        <UIProvider key={os} os={os}>
+          <div className="border-border-subtle relative grid h-28 grid-cols-3 gap-item rounded-lg border p-inset text-center text-sm">
+            {pictures.slice(0, 3).map(({ id, label }, index) => (
+              <div
+                key={id}
+                className={
+                  index < 2 ? 'rounded-md bg-selected py-3 text-selected-foreground' : 'py-3'
+                }
+              >
+                {label}
+              </div>
+            ))}
+            <SelectionBox box={dragged} />
+          </div>
+        </UIProvider>
+      ))}
+    </div>
   ),
 }

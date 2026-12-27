@@ -1,0 +1,141 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "selection-box",
+  "intent": "Show which items a drag over a list is selecting, from the press to the pointer.",
+  "usage": {
+    "summary": "SelectionBox is the box dragged around items of a list or a grid to select them.",
+    "when": "A list with `useListSelection` whose items a person selects with a mouse or a trackpad.",
+    "whenNot": [
+      {
+        "case": "One value out of a few",
+        "use": "select"
+      },
+      {
+        "case": "Items picked one at a time in a form",
+        "use": "checkbox"
+      }
+    ],
+    "guidance": [
+      "Draw it last inside the element that takes `listProps`, and give that element `relative`.",
+      "Put `listProps` on the whole pane, so a drag can start in the space beside and below the items.",
+      "Leave some space around rows that fill the width: a drag that starts on an item belongs to the item."
+    ],
+    "related": ["window", "checkbox"]
+  },
+  "anatomy": {
+    "root": {
+      "role": "The box from where the press was to where the pointer is.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["dragging"],
+    "values": {
+      "dragging": {
+        "description": "The button is held down and the box is drawn; without a drag there is no box.",
+        "drawn": "base",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "select": {
+      "description": "The items the box touches are selected while it changes. Shift adds them to the selection; Command or Ctrl flips them.",
+      "states": ["dragging"],
+      "outcomes": ["box-selects-what-it-touches", "box-keeps-the-selection-with-a-key"]
+    },
+    "scroll": {
+      "description": "At the edge of the view the list scrolls, and the box stays with its content.",
+      "states": ["dragging"],
+      "outcomes": ["box-scrolls-the-list"]
+    },
+    "cancel": {
+      "description": "Escape ends the drag and brings back the selection from before it.",
+      "states": ["dragging"],
+      "outcomes": ["escape-brings-the-selection-back"]
+    },
+    "hidden": {
+      "description": "Assistive technology reads the selected items, not the box, which takes no pointer events.",
+      "states": ["dragging"],
+      "outcomes": ["box-is-hidden-from-assistive-technology"]
+    }
+  },
+  "outcomes": {
+    "box-selects-what-it-touches": {
+      "kind": "shared",
+      "description": "A drag from blank space selects the items it touches, and lets go of those it leaves.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/desktop/selection/selection-box.browser.test.tsx",
+          "name": "selects what the box touches and lets go of what it leaves"
+        }
+      ]
+    },
+    "box-keeps-the-selection-with-a-key": {
+      "kind": "shared",
+      "description": "With Shift the items are added; with Command or Ctrl each is flipped from what it was.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/desktop/selection/selection-box.browser.test.tsx",
+          "name": "adds with Shift and flips with Ctrl"
+        }
+      ]
+    },
+    "box-scrolls-the-list": {
+      "kind": "shared",
+      "description": "A pointer past the edge scrolls the list, and the box still starts at the press.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/desktop/selection/selection-box.browser.test.tsx",
+          "name": "scrolls at the edge and keeps the start of the box on the content"
+        }
+      ]
+    },
+    "escape-brings-the-selection-back": {
+      "kind": "accessibility",
+      "description": "Escape ends the drag, brings the selection back and closes nothing around the list.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/desktop/selection/selection-box.browser.test.tsx",
+          "name": "brings the selection back with Escape"
+        }
+      ]
+    },
+    "box-is-hidden-from-assistive-technology": {
+      "kind": "accessibility",
+      "description": "The box is not in the accessibility tree and the list keeps only options.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/desktop/selection/selection-box.browser.test.tsx",
+          "name": "keeps the box out of the accessibility tree"
+        }
+      ]
+    }
+  },
+  "motion": "none",
+  "contract": {
+    "maturity": "preview",
+    "description": "The box dragged around items, of @atom63/ui-react/desktop.",
+    "lists": {
+      "slots": ["selection-box"],
+      "states": ["dragging"],
+      "visualArchetypes": []
+    },
+    "contract": {
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "states": {
+        "$ref": "#/lists/states"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
+    }
+  }
+}

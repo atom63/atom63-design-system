@@ -470,6 +470,7 @@
     "--a63-os-launcher-item-size",
     "--a63-os-launcher-taskbar-padding-block",
     "--a63-os-launcher-taskbar-padding-inline",
+    "--a63-os-selection-box-color",
     "--a63-os-window-action-gap",
     "--a63-os-window-action-height",
     "--a63-os-window-action-icon-size",
@@ -3334,6 +3335,9 @@
       "tier": "internal"
     },
     "--a63-os-launcher-taskbar-padding-inline": {
+      "tier": "internal"
+    },
+    "--a63-os-selection-box-color": {
       "tier": "internal"
     },
     "--a63-os-window-action-gap": {

@@ -1,5 +1,5 @@
 import type { OsSystem } from '@atom63/ui-foundation'
-import { fireEvent, render, screen, within } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { type ReactElement, type ReactNode, useState } from 'react'
 import { createPortal } from 'react-dom'
@@ -7,7 +7,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 
 import { UIProvider } from '../../provider'
-import { nearestInRow, searchLabels } from './list-geometry'
+import { nearestInRow, pageAway, searchLabels } from './list-geometry'
 import { type ListSelectionOptions, useListSelection } from './use-list-selection'
 
 const names = ['Albums', 'Books', 'Budget', 'Notes', 'Photos', 'Work']
@@ -85,10 +85,7 @@ describe.each<OsSystem>(['macos', 'windows'])('a list on %s', os => {
     expect(selected()).toEqual(['Budget', 'Notes', 'Photos'])
     await user.keyboard('{ArrowUp}{ArrowUp}{ArrowUp}')
     expect(selected()).toEqual(['Books', 'Budget'])
-    await user.keyboard('{End}{/Shift}')
-    expect(selected()).toEqual(['Budget', 'Notes', 'Photos', 'Work'])
-    await user.keyboard('{Home}')
-    expect(selected()).toEqual(['Albums'])
+    await user.keyboard('{/Shift}')
   })
 
   it('keeps several selected while one of them is pressed, so they can be dragged', () => {
@@ -290,6 +287,21 @@ describe('the habits that differ', () => {
     }
   })
 
+  it('goes to the first and the last item with Home and End on Windows, and leaves them on macOS', async () => {
+    const user = userEvent.setup()
+    show('windows')
+    await user.click(item('Budget'))
+    await user.keyboard('{Shift>}{End}{/Shift}')
+    expect(selected()).toEqual(['Budget', 'Notes', 'Photos', 'Work'])
+    await user.keyboard('{Home}')
+    expect(selected()).toEqual(['Albums'])
+    cleanup()
+    show('macos')
+    await user.click(item('Budget'))
+    await user.keyboard('{End}{Shift>}{Home}{/Shift}')
+    expect(selected()).toEqual(['Budget'])
+  })
+
   it('moves the focus alone with Ctrl on Windows, and Space selects there', async () => {
     const user = userEvent.setup()
     show('windows')
@@ -370,6 +382,17 @@ describe('a grid', () => {
     expect(nearestInRow(boxes, 4, -1)).toBe(1)
     expect(nearestInRow(boxes, 3, 1)).toBe(3)
     expect(nearestInRow(boxes, 1, -1)).toBe(1)
+  })
+
+  it('goes a page to the last whole row in view, and from there a view on', () => {
+    const rows = Array.from({ length: 10 }, (_, row) => [box(0, row), box(1, row)]).flat()
+    const view = { bottom: 390, top: 0 }
+    expect(pageAway(rows, 1, 1, view)).toBe(7)
+    expect(pageAway(rows, 7, 1, view)).toBe(13)
+    expect(pageAway(rows, 13, -1, { bottom: 690, top: 300 })).toBe(7)
+    expect(pageAway(rows, 18, 1, view)).toBe(18)
+    expect(pageAway(rows, 0, -1, view)).toBe(0)
+    expect(pageAway(rows, 0, 1, { bottom: 50, top: 0 })).toBe(2)
   })
 
   it('goes along the row with Left and Right, mirrored where the text runs right to left', async () => {

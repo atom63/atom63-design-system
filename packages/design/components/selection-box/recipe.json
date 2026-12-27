@@ -1,0 +1,51 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "selection-box",
+  "description": "How the box dragged around items looks: an edge in the os colour (grey on macOS, the accent on Windows) over a soft fill of it. The web renderer prints it as the rules of selection-box.css; selection-box.native.css holds its place.",
+  "axes": [],
+  "rules": [
+    {
+      "description": "A thin edge over a soft fill of the same colour, so the items show through.",
+      "when": {},
+      "properties": {
+        "border-width": {
+          "var": "--a63-control-border-width"
+        },
+        "border-style": {
+          "keyword": "solid"
+        },
+        "border-color": {
+          "ref": "selection-box.color"
+        },
+        "background-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "ref": "selection-box.color"
+                },
+                "weight": {
+                  "var": "--a63-mix-tone-fill"
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "slots": {
+        "color": {
+          "var": "--a63-os-selection-box-color",
+          "fallback": {
+            "var": "--a63-text-secondary"
+          }
+        }
+      }
+    }
+  ]
+}

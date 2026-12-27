@@ -227,7 +227,9 @@ const distDirectory = path.join(workspaceRoot, 'packages/ui-react/dist')
 // it moves to 168. The root imports none of them: the per-import budgets below have not moved.
 // `useListSelection` in `./desktop` (ranges, the grid's arrows, typing a name and the focus of each
 // system) takes it to 169.7, so it moves to 171. The root does not import it.
-const gzipBudgetBytes = 171 * 1024
+// `SelectionBox` and the drag behind it (scrolling at the edge, scaled windows, long lists) and the page
+// keys take it to about 172, so it moves to 174. The root does not import them.
+const gzipBudgetBytes = 174 * 1024
 const files = (await readdir(distDirectory, { recursive: true }))
   .filter(file => file.endsWith('.js'))
   .sort()

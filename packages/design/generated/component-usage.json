@@ -2391,6 +2391,26 @@
     "guidance": ["Label it like any other field."],
     "related": ["autocomplete", "radio", "dropdown-menu"]
   },
+  "selection-box": {
+    "summary": "SelectionBox is the box dragged around items of a list or a grid to select them.",
+    "when": "A list with `useListSelection` whose items a person selects with a mouse or a trackpad.",
+    "whenNot": [
+      {
+        "case": "One value out of a few",
+        "use": "select"
+      },
+      {
+        "case": "Items picked one at a time in a form",
+        "use": "checkbox"
+      }
+    ],
+    "guidance": [
+      "Draw it last inside the element that takes `listProps`, and give that element `relative`.",
+      "Put `listProps` on the whole pane, so a drag can start in the space beside and below the items.",
+      "Leave some space around rows that fill the width: a drag that starts on an item belongs to the item."
+    ],
+    "related": ["window", "checkbox"]
+  },
   "separator": {
     "summary": "Separator draws visual or semantic division in horizontal and vertical layouts.",
     "when": "A line between groups that space alone does not part.",
