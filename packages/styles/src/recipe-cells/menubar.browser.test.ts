@@ -11,22 +11,24 @@ import { checkCells, force, host, type Drawn } from './cells'
  * or forced into hover or keyboard focus. The menus' own states are DropdownMenu's cells.
  */
 async function draw(id: string): Promise<Drawn> {
+  const [variant, state] = id.split('/')
   const scroller = document.createElement('div')
   scroller.className = 'a63-Menubar-scroller'
   const root = document.createElement('div')
   root.className = 'a63-Menubar'
+  root.dataset.variant = variant
   root.setAttribute('role', 'menubar')
   const trigger = document.createElement('button')
   trigger.type = 'button'
   trigger.className = 'a63-Menubar-trigger'
   trigger.textContent = 'File'
-  if (id === 'open') trigger.dataset.popupOpen = ''
+  if (state === 'open') trigger.dataset.popupOpen = ''
   const probe = document.createElement('i')
   root.append(trigger, probe)
   scroller.append(root)
   host.replaceChildren(scroller)
-  if (id === 'hover') await force(trigger, ['hover'])
-  if (id === 'focus-visible') await force(trigger, ['focus', 'focus-visible'])
+  if (state === 'hover') await force(trigger, ['hover'])
+  if (state === 'focus-visible') await force(trigger, ['focus', 'focus-visible'])
   return { elements: { root, trigger }, probes: { root: probe } }
 }
 

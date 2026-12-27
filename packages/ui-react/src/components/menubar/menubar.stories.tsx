@@ -36,9 +36,12 @@ type Story = StoryObj<typeof meta>
 
 type PortalContainer = ComponentProps<typeof MenubarContent>['portalContainer']
 
-function Demo({ portalContainer }: { portalContainer?: PortalContainer }) {
+function Demo({
+  portalContainer,
+  variant,
+}: Pick<ComponentProps<typeof Menubar>, 'variant'> & { portalContainer?: PortalContainer }) {
   return (
-    <Menubar>
+    <Menubar variant={variant}>
       <MenubarMenu>
         <MenubarTrigger>File</MenubarTrigger>
         <MenubarContent portalContainer={portalContainer}>
@@ -83,7 +86,7 @@ function Demo({ portalContainer }: { portalContainer?: PortalContainer }) {
 }
 
 export const Playground: Story = {
-  render: () => <Demo />,
+  render: ({ variant }) => <Demo variant={variant} />,
 }
 
 export const Themes: Story = {

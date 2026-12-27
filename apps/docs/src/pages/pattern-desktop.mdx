@@ -30,7 +30,7 @@ export function WindowDemo({ os, back, front }) {
   )
 }
 
-export function CommandsApp({ screen }) {
+export function CommandsApp({ name, screen }) {
   const [history, setHistory] = useState({ at: 0, last: 0 })
   const [sidebar, setSidebar] = useState(true)
   const [focused, setFocused] = useState(false)
@@ -84,7 +84,7 @@ export function CommandsApp({ screen }) {
     >
       {screen && <AppMenubar menus={menus} />}
       <Window className="h-48">
-        <WindowTitleBar onClose={() => undefined} onMinimize={() => undefined} title={`Folder ${history.at + 1}`} />
+        <WindowTitleBar onClose={() => undefined} onMinimize={() => undefined} title={`${name} ${history.at + 1}`} />
         <WindowMenubar menus={menus} />
         <WindowBody className="flex text-sm">
           {sidebar && <div className="border-e border-border-subtle p-inset">Sidebar</div>}
@@ -130,13 +130,13 @@ An app says what it can do in one list of menus. The menu item, the shortcut and
 
 <ExampleContainer align="left">
   <UIProvider className="grid w-full grid-cols-1" os="macos">
-    <CommandsApp screen />
+    <CommandsApp name="Photos" screen />
   </UIProvider>
 </ExampleContainer>
 
 <ExampleContainer align="left">
   <UIProvider className="grid w-full grid-cols-1" os="windows">
-    <CommandsApp />
+    <CommandsApp name="Pictures" />
   </UIProvider>
 </ExampleContainer>
 
