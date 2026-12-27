@@ -504,7 +504,11 @@ export {
   MenubarSubTrigger,
   MenubarTrigger,
 } from './components/menubar'
-export type { MenubarCheckboxItemProps, MenubarRadioItemProps } from './components/menubar'
+export type {
+  MenubarCheckboxItemProps,
+  MenubarProps,
+  MenubarRadioItemProps,
+} from './components/menubar'
 export { Message, MessageEvent, MessageList } from './components/message'
 export type { MessageEventProps, MessageListProps, MessageProps } from './components/message'
 export {
@@ -776,7 +780,7 @@ export type { ShortcutTextProps } from './lib/shortcut-text'
 export { platformCommands } from '@atom63/ui-foundation'
 export type { ShortcutKeys } from '@atom63/ui-foundation'
 export { useKeyboardInset } from './hooks/use-keyboard-inset'
-export { useShortcut } from './hooks/use-shortcut'
+export { useKeyboard, useShortcut, useShortcutResolver } from './hooks/use-shortcut'
 export { useExtractColor } from './hooks/use-extract-color'
 export type { UseExtractColorOptions, UseExtractColorReturn } from './hooks/use-extract-color'
 export {

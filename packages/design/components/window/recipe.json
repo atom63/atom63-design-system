@@ -227,6 +227,19 @@
       }
     },
     {
+      "description": "The bar of the app’s menus: half a step in from the start, so the first menu’s name lines up with the title.",
+      "part": "menu-bar",
+      "when": {},
+      "properties": {
+        "padding-inline": {
+          "var": "--a63-space-2"
+        },
+        "padding-block-end": {
+          "var": "--a63-space-1"
+        }
+      }
+    },
+    {
       "description": "The controls: the gap the system sets between them.",
       "part": "controls",
       "when": {},

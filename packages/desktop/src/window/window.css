@@ -93,6 +93,11 @@
   transition: opacity var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
 }
 
+.a63-Window-menu-bar {
+  flex: none;
+  min-width: 0;
+}
+
 .a63-Window-body {
   flex: 1;
   min-height: 0;
@@ -158,6 +163,12 @@
   font-size: var(--typography-sm-font-size);
   font-weight: var(--a63-dialog-caption-font-weight, var(--font-weight-medium));
   line-height: 1.375;
+}
+
+/* The bar of the app’s menus: half a step in from the start, so the first menu’s name lines up with the title. */
+.a63-Window .a63-Window-menu-bar {
+  padding-inline: var(--a63-space-2);
+  padding-block-end: var(--a63-space-1);
 }
 
 /* The controls: the gap the system sets between them. */

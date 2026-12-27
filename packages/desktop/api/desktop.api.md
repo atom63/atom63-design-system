@@ -4,8 +4,72 @@
 
 ```ts
 
+import { MenubarProps } from '@atom63/ui-react';
 import * as React_2 from 'react';
+import { ShortcutKeys } from '@atom63/ui-foundation';
 import { WindowAction } from '@atom63/ui-foundation';
+
+// @public
+export interface AppCommand {
+    checked?: boolean;
+    disabled?: boolean;
+    // (undocumented)
+    id: string;
+    keys?: ShortcutKeys;
+    // (undocumented)
+    label: string;
+    run?: () => void;
+}
+
+// @public
+export interface AppMenu {
+    // (undocumented)
+    id: string;
+    // (undocumented)
+    items: readonly AppMenuItem[];
+    // (undocumented)
+    label: string;
+}
+
+// @public
+export function AppMenubar(input: AppMenubarProps): React_2.ReactElement;
+
+// @public (undocumented)
+export interface AppMenubarProps extends Omit<MenubarProps, 'children'> {
+    // (undocumented)
+    menus: readonly AppMenu[];
+}
+
+// @public (undocumented)
+export type AppMenuItem = AppCommand | AppMenu | 'separator';
+
+// @public
+export function AppMenuItems(input: AppMenuItemsProps): React_2.ReactElement;
+
+// @public (undocumented)
+export interface AppMenuItemsProps {
+    items: readonly AppMenuItem[];
+}
+
+// @public (undocumented)
+export interface AppShortcutOptions {
+    enabled?: boolean;
+}
+
+// @public
+export function isCommandAvailable(command: AppCommand): boolean;
+
+// @public
+export function listAppCommands(menus: readonly AppMenu[]): ListedAppCommand[];
+
+// @public
+export interface ListedAppCommand extends AppCommand {
+    // (undocumented)
+    path: readonly string[];
+}
+
+// @public
+export function useAppShortcuts(menus: readonly AppMenu[], input?: AppShortcutOptions): void;
 
 // @public
 function Window_2(input: WindowProps): React_2.ReactElement;
@@ -13,6 +77,14 @@ export { Window_2 as Window }
 
 // @public
 export function WindowBody(input: React_2.ComponentProps<'div'>): React_2.ReactElement;
+
+// @public
+export function WindowMenubar(input: WindowMenubarProps): React_2.ReactElement | null;
+
+// @public (undocumented)
+export interface WindowMenubarProps extends AppMenubarProps {
+    className?: string;
+}
 
 // @public (undocumented)
 export interface WindowProps extends React_2.ComponentProps<'section'> {

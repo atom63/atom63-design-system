@@ -146,7 +146,7 @@ import type { OsSystem } from '../environment'
 import type { KeyboardKind, PlatformConvention } from './types'
 
 /** How each value of the \`os\` axis behaves. Components read these, never the system's name. */
-export const platformConventions: Readonly<Record<OsSystem, PlatformConvention>> = ${literal(Object.fromEntries(Object.entries(platforms).map(([id, { dialog, window, shortcut }]) => [id, { dialog, window, shortcut }])))}
+export const platformConventions: Readonly<Record<OsSystem, PlatformConvention>> = ${literal(Object.fromEntries(Object.entries(platforms).map(([id, { dialog, window, menuBar, shortcut }]) => [id, { dialog, window, menuBar, shortcut }])))}
 
 /** The keys of the commands every app shares, per platform; null where the platform has none. */
 export const platformCommands = ${literal(commands)} as const
