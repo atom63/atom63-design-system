@@ -2,6 +2,10 @@ import { chatMessageContract } from '@atom63/ui-foundation'
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 
+import { ChatApproval } from '../chat-approval'
+import { ChatSources } from '../chat-sources'
+import { ChatStatus } from '../chat-status'
+import { ChatSteps } from '../chat-steps'
 import { ChatMessage, ChatMessageList } from './chat-message'
 
 describe('ChatMessage', () => {
@@ -16,6 +20,19 @@ describe('ChatMessage', () => {
     expect(screen.getByRole('article', { name: 'You' })).toHaveTextContent('Hello')
     expect(screen.getByRole('article', { name: 'Assistant' })).toHaveTextContent(
       'Hi, how can I help?'
+    )
+  })
+
+  it('draws a quote above the words', () => {
+    render(
+      <ChatMessage from="user" quote="Answer the press first.">
+        Why does that matter?
+      </ChatMessage>
+    )
+    const quote = screen.getByText('Answer the press first.')
+    expect(quote.tagName).toBe('BLOCKQUOTE')
+    expect(screen.getByRole('article')).toHaveTextContent(
+      'Answer the press first.Why does that matter?'
     )
   })
 
@@ -102,5 +119,39 @@ describe('ChatMessage', () => {
     expect(body?.firstElementChild).toBe(attachments)
     expect(content).not.toContainElement(attachments as HTMLElement)
     expect(attachments).toHaveTextContent('chart.png')
+  })
+})
+
+describe('ChatMessageList size', () => {
+  it('gives its size to every chat component in it', () => {
+    const { container } = render(
+      <ChatMessageList aria-label="Conversation" size="sm">
+        <ChatMessage from="assistant">
+          <ChatSteps label="Used 2 tools" />
+          <ChatSources label="Used 1 source" />
+          <ChatApproval title="Delete 3 drafts?" />
+          <ChatStatus>Reading</ChatStatus>
+        </ChatMessage>
+        <ChatMessage from="user" size="md">
+          Hello
+        </ChatMessage>
+      </ChatMessageList>
+    )
+    const size = (slot: string) =>
+      [...container.querySelectorAll(`[data-slot="${slot}"]`)].map(element =>
+        element.getAttribute('data-size')
+      )
+    expect(size('chat-message')).toEqual(['sm', 'md'])
+    for (const slot of ['chat-steps', 'chat-sources', 'chat-approval', 'chat-status']) {
+      expect(size(slot)).toEqual(['sm'])
+    }
+  })
+
+  it('is md on its own', () => {
+    render(<ChatMessage from="user">Hello</ChatMessage>)
+    expect(screen.getByRole('article')).toHaveAttribute(
+      'data-size',
+      chatMessageContract.defaultSize
+    )
   })
 })

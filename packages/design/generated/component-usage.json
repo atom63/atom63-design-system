@@ -460,6 +460,31 @@
     ],
     "related": ["chat-composer", "chat-message", "file-dropzone"]
   },
+  "chat-change": {
+    "summary": "ChatChange records one change an assistant made: a thumbnail, one sentence, the values behind it, a button that shows how it was, and undo or redo.",
+    "when": "An assistant changed the person's work and the change can be taken back.",
+    "whenNot": [
+      {
+        "case": "An action that cannot be undone, such as publishing",
+        "use": "chat-approval"
+      },
+      {
+        "case": "The steps behind a reply",
+        "use": "chat-steps"
+      },
+      {
+        "case": "What the assistant is doing now",
+        "use": "chat-status"
+      }
+    ],
+    "guidance": [
+      "Make the change, then show it here; ask first, with ChatApproval, only before what cannot be undone.",
+      "Name what changed with its values, such as \"Title from 60 to 110, and 2 more\", and put the rest in ChatChangeDetail rows.",
+      "Show the change on the work itself while `onCompareChange` says true, not in the thumbnail only.",
+      "Keep the row after an undo, so the person can redo it."
+    ],
+    "related": ["chat-approval", "chat-steps", "chat-status"]
+  },
   "chat-composer": {
     "summary": "ChatComposer is the message field of an assistant chat: by default one pill row with the attach slot, a growing textarea, the actions and a solid send button that turns into stop while a reply streams.",
     "when": "The place to write to an assistant, at the bottom of a chat.",
@@ -478,7 +503,9 @@
       "The footnote holds the AI disclaimer.",
       "Keep the default inline layout (it grows into a block when the text wraps); use layout=\"stacked\" when several actions need their own row.",
       "Pass onVoice for a voice button while the field is empty.",
-      "Pass the last user message as recallValue so Up arrow brings it back to edit; Escape stops a streaming reply."
+      "Pass the last user message as recallValue so Up arrow brings it back to edit; Escape stops a streaming reply.",
+      "In a narrow side panel pass `size=\"sm\"`, the size of the ChatMessageList above it. On touch the text stays at 16px, so the browser does not zoom into the field.",
+      "To ask about selected text, pass it as `quote`; send it with the message and show it on the ChatMessage with the same prop."
     ],
     "related": ["textarea", "input", "button"]
   },
@@ -513,7 +540,8 @@
     ],
     "guidance": [
       "Render each turn of an assistant conversation inside a list about 48rem wide; put copy and feedback buttons in its actions slot.",
-      "Render markdown replies at the full column width: the narrow MDX variant caps prose at 36rem."
+      "Render markdown replies at the full column width: the narrow MDX variant caps prose at 36rem.",
+      "Set `size=\"sm\"` on the ChatMessageList of a narrow side panel in a dense tool: the messages, steps, sources, approvals and statuses in it follow. Give the ChatComposer and ChatSuggestions beside it the same size. Keep `md` on phones and on a page that is the conversation."
     ],
     "related": ["avatar", "copy-button", "card"]
   },
@@ -597,7 +625,8 @@
       }
     ],
     "guidance": [
-      "Show three or four short prompts while the conversation is empty and hide them once it starts; each press sends its prompt as the reader's message."
+      "Show three or four short prompts while the conversation is empty and hide them once it starts; each press sends its prompt as the reader's message.",
+      "Once the conversation starts, pass `open={false}` instead of dropping the component, so the prompts leave before the space closes."
     ],
     "related": ["chat-composer", "chat-message", "button"]
   },

@@ -109,6 +109,7 @@ const componentDefinitions: Record<string, ComponentDefinition> = {
   chart: { importPath: '@atom63/ui-react/chart', usageExports: ['Chart'] },
   'chat-approval': { usageExports: ['ChatApproval'] },
   'chat-attachment': { usageExports: ['ChatAttachments', 'ChatAttachment'] },
+  'chat-change': { usageExports: ['ChatChange', 'ChatChangeDetail'] },
   'chat-composer': { usageExports: ['ChatComposer'] },
   'chat-conversation': { usageExports: ['ChatConversation', 'useChatAutoScroll'] },
   'chat-message': { usageExports: ['ChatMessageList', 'ChatMessage'] },
@@ -416,6 +417,7 @@ export const componentCatalogGroups = [
     id: 'feedback-and-utilities',
     items: components('feedback-and-utilities', [
       'animated-check',
+      'chat-change',
       'chat-status',
       'chat-typing-indicator',
       'kbd',

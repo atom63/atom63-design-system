@@ -1274,7 +1274,10 @@
       "exportName": "chatApprovalContract",
       "maturity": "preview",
       "description": "Asks the person to allow or deny one action an assistant wants to take, then shows their answer in its place.",
-      "axes": [{ "name": "statuses", "values": ["requested", "allowed", "denied"] }],
+      "axes": [
+        { "name": "sizes", "values": ["sm", "md"], "default": "md" },
+        { "name": "statuses", "values": ["requested", "allowed", "denied"] }
+      ],
       "slots": [
         "chat-approval",
         "chat-approval-icon",
@@ -1305,17 +1308,44 @@
       "tokenSlots": [],
       "visualArchetypes": ["surface"]
     },
+    "chat-change": {
+      "source": "packages/design/components/chat-change/component.json",
+      "exportName": "chatChangeContract",
+      "maturity": "preview",
+      "description": "One change an assistant made to the person's work, in one row: a thumbnail, a sentence that unfolds its details, a button that shows how it was while held, and undo or redo.",
+      "axes": [
+        { "name": "sizes", "values": ["sm", "md"], "default": "md" },
+        { "name": "statuses", "values": ["applied", "undone"] },
+        { "name": "statuss", "values": ["applied", "undone"], "default": "applied" }
+      ],
+      "slots": [
+        "chat-change",
+        "chat-change-media",
+        "chat-change-trigger",
+        "chat-change-title",
+        "chat-change-actions",
+        "chat-change-compare",
+        "chat-change-undo",
+        "chat-change-content",
+        "chat-change-detail"
+      ],
+      "states": ["rest", "open", "undone", "comparing", "focus-visible"],
+      "tokenSlots": [],
+      "visualArchetypes": ["marker"]
+    },
     "chat-composer": {
       "source": "packages/design/components/chat-composer/component.json",
       "exportName": "chatComposerContract",
       "maturity": "preview",
       "description": "The message field of an assistant chat: a rounded field with a growing textarea, an attach slot and a trailing send button. The inline layout is one pill row (attach, field, actions and send) that grows into a block when the text wraps; the stacked layout keeps the controls in a row under the field. While a reply is submitted or streaming the send button becomes a stop button.",
       "axes": [
+        { "name": "sizes", "values": ["sm", "md"], "default": "md" },
         { "name": "statuses", "values": ["idle", "submitted", "streaming"] },
         { "name": "layouts", "values": ["inline", "stacked"], "default": "inline" }
       ],
       "slots": [
         "chat-composer",
+        "chat-composer-quote",
         "chat-composer-field",
         "chat-composer-attach",
         "chat-composer-actions",
@@ -1348,6 +1378,7 @@
       "maturity": "preview",
       "description": "One turn of an assistant conversation. The user's turn is a tinted bubble on the trailing side; the assistant's is plain text by default or a bubble. ChatMessageList is the transcript: a log region that holds the turns.",
       "axes": [
+        { "name": "sizes", "values": ["sm", "md"], "default": "md" },
         { "name": "roles", "values": ["user", "assistant"] },
         { "name": "appearances", "values": ["plain", "bubble"], "default": "plain" }
       ],
@@ -1358,6 +1389,7 @@
         "chat-message-body",
         "chat-message-attachments",
         "chat-message-content",
+        "chat-message-quote",
         "chat-message-error",
         "chat-message-actions"
       ],
@@ -1370,7 +1402,7 @@
       "exportName": "chatSourcesContract",
       "maturity": "preview",
       "description": "The pages and documents an assistant reply drew on, in a collapsible list under the reply. Each ChatSource is a link with its host under its title, or text for a document.",
-      "axes": [],
+      "axes": [{ "name": "sizes", "values": ["sm", "md"], "default": "md" }],
       "slots": [
         "chat-sources",
         "chat-sources-trigger",
@@ -1379,7 +1411,7 @@
         "chat-source-icon",
         "chat-source-description"
       ],
-      "states": ["closed", "hover", "open", "focus-visible"],
+      "states": ["closed", "hover", "open", "focus-visible", "single"],
       "tokenSlots": [],
       "visualArchetypes": ["surface"]
     },
@@ -1413,7 +1445,10 @@
       "exportName": "chatStepsContract",
       "maturity": "preview",
       "description": "The tool calls and thinking steps behind an assistant reply, in a collapsible group. Each ChatStep shows a status icon with a text status for screen readers.",
-      "axes": [{ "name": "statuses", "values": ["pending", "running", "complete", "error"] }],
+      "axes": [
+        { "name": "sizes", "values": ["sm", "md"], "default": "md" },
+        { "name": "statuses", "values": ["pending", "running", "complete", "error"] }
+      ],
       "slots": [
         "chat-steps",
         "chat-steps-trigger",
@@ -1431,7 +1466,7 @@
       "exportName": "chatSuggestionsContract",
       "maturity": "preview",
       "description": "A few prompts the reader can send with one press, shown in an empty conversation above the ChatComposer. Each is an outline pill; they wrap onto more rows in a narrow column.",
-      "axes": [],
+      "axes": [{ "name": "sizes", "values": ["sm", "md"], "default": "md" }],
       "slots": ["chat-suggestions", "chat-suggestion"],
       "states": ["rest", "hover", "focus-visible", "disabled"],
       "tokenSlots": [],

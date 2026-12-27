@@ -1,9 +1,10 @@
 'use client'
 
-import type { ChatApprovalStatus } from '@atom63/ui-foundation'
+import type { ChatApprovalSize, ChatApprovalStatus } from '@atom63/ui-foundation'
 import { Ban, CircleCheck, ShieldQuestion } from 'lucide-react'
 import * as React from 'react'
 
+import { useChatSize } from '../../lib/chat-size'
 import { cn } from '../../lib/cn'
 import { Button } from '../button'
 
@@ -22,6 +23,8 @@ export type ChatApprovalProps = Omit<React.ComponentProps<'div'>, 'title'> & {
   onDeny?: () => void
   /** The answer's words. Defaults to "Allowed" or "Denied". */
   resultLabel?: React.ReactNode
+  /** `sm` is one type step down, for a side panel. Defaults to the ChatMessageList's size around it, else `md`. */
+  size?: ChatApprovalSize
   /** Where the request is. Defaults to requested. */
   status?: ChatApprovalStatus
   /** What the assistant wants to do, as a question: "Delete 3 drafts?". */
@@ -52,10 +55,13 @@ export function ChatApproval({
   onAllow,
   onDeny,
   resultLabel,
+  size,
   status = 'requested',
   title,
   ...props
 }: ChatApprovalProps): React.ReactElement {
+  const resolvedSize = useChatSize(size)
+  const buttonSize = resolvedSize === 'sm' ? 'xs' : 'sm'
   const titleId = React.useId()
   const rootRef = React.useRef<HTMLDivElement>(null)
   const resultRef = React.useRef<HTMLParagraphElement>(null)
@@ -78,6 +84,7 @@ export function ChatApproval({
     <div
       aria-labelledby={titleId}
       className={cn('a63-ChatApproval', className)}
+      data-size={resolvedSize}
       data-slot="chat-approval"
       data-status={status}
       ref={rootRef}
@@ -113,10 +120,10 @@ export function ChatApproval({
               actionFocused.current = true
             }}
           >
-            <Button onClick={onDeny} size="sm" tone="muted" type="button" variant="ghost">
+            <Button onClick={onDeny} size={buttonSize} tone="muted" type="button" variant="ghost">
               {denyLabel}
             </Button>
-            <Button onClick={onAllow} size="sm" type="button" variant="default">
+            <Button onClick={onAllow} size={buttonSize} type="button" variant="default">
               {allowLabel}
             </Button>
           </div>

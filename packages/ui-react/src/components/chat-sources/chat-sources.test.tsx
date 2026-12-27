@@ -8,6 +8,7 @@ describe('ChatSources', () => {
     render(
       <ChatSources label="Used 2 sources">
         <ChatSource href="https://example.com/a" title="A" />
+        <ChatSource href="https://example.com/b" title="B" />
       </ChatSources>
     )
     const trigger = screen.getByRole('button', { name: 'Used 2 sources' })
@@ -44,5 +45,16 @@ describe('ChatSources', () => {
     )
     expect(screen.queryByRole('link')).toBeNull()
     expect(screen.getByRole('listitem')).toHaveTextContent('Q3 reportPDF, 12 pages')
+  })
+
+  it('shows a single source by itself, with nothing to unfold', () => {
+    render(
+      <ChatSources label="Used 1 source">
+        {[<ChatSource href="https://example.com/a" key="a" title="Press feedback" />]}
+      </ChatSources>
+    )
+    expect(screen.queryByRole('button')).toBeNull()
+    expect(screen.getByRole('list', { name: 'Used 1 source' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /Press feedback/ })).toHaveTextContent('example.com')
   })
 })

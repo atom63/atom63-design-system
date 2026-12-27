@@ -8,6 +8,8 @@
   "parts": {
     "root": ""
   },
-  "axes": {},
+  "axes": {
+    "size": "data-size"
+  },
   "states": {}
 }

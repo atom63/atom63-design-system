@@ -120,6 +120,12 @@
   line-height: var(--typography-sm-line-height);
 }
 
+/* size="sm", for a side panel: the extra-small type step. */
+.a63-ChatSteps[data-size='sm'] {
+  font-size: var(--typography-xs-font-size);
+  line-height: var(--typography-xs-line-height);
+}
+
 /* The trigger: a quiet text button at the control's height, a small step between its icon, label and chevron, in a medium weight. */
 .a63-ChatSteps .a63-ChatSteps-trigger {
   gap: var(--a63-space-1_5);

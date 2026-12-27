@@ -20,7 +20,9 @@
       "The footnote holds the AI disclaimer.",
       "Keep the default inline layout (it grows into a block when the text wraps); use layout=\"stacked\" when several actions need their own row.",
       "Pass onVoice for a voice button while the field is empty.",
-      "Pass the last user message as recallValue so Up arrow brings it back to edit; Escape stops a streaming reply."
+      "Pass the last user message as recallValue so Up arrow brings it back to edit; Escape stops a streaming reply.",
+      "In a narrow side panel pass `size=\"sm\"`, the size of the ChatMessageList above it. On touch the text stays at 16px, so the browser does not zoom into the field.",
+      "To ask about selected text, pass it as `quote`; send it with the message and show it on the ChatMessage with the same prop."
     ],
     "related": ["textarea", "input", "button"]
   },
@@ -28,6 +30,10 @@
     "root": {
       "role": "The composer: one inline row, or a block once the text breaks a line.",
       "presence": "always"
+    },
+    "quote": {
+      "role": "The text the reader asks about, over the field on one line, with a button that takes it off.",
+      "presence": "optional"
     },
     "group": {
       "role": "The InputGroup that draws the field's chrome (border, recessed shadow, focus ring) and lays out the field, the attach control and the actions.",
@@ -96,13 +102,19 @@
         "touch-enter-adds-a-line",
         "up-recalls-the-last-prompt",
         "empty-field-offers-voice",
-        "enter-key-is-labelled-send"
+        "enter-key-is-labelled-send",
+        "quotes-what-is-asked-about"
       ]
     },
     "stop": {
       "description": "While a reply streams, the send button becomes stop, Escape stops too, and Enter does not send.",
       "states": ["streaming"],
-      "outcomes": ["streaming-offers-stop", "escape-stops", "stop-never-sends"]
+      "outcomes": [
+        "streaming-offers-stop",
+        "escape-stops",
+        "stop-never-sends",
+        "icons-swap-in-place"
+      ]
     },
     "disable": {
       "description": "A disabled composer takes no input but still renders its slots.",
@@ -278,13 +290,83 @@
           "name": "marks the Enter key as send while Enter sends, and honours submitOnEnter"
         }
       ]
+    },
+    "icons-swap-in-place": {
+      "kind": "shared",
+      "description": "When the button changes, the old icon leaves in the same cell as the new one arrives, then unmounts.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-composer/chat-composer.browser.test.tsx",
+          "name": "swaps the send and stop icons in one cell"
+        }
+      ]
+    },
+    "quotes-what-is-asked-about": {
+      "kind": "shared",
+      "description": "The quote shows over the field; removing it tells the host and returns focus to the field.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-composer/chat-composer.test.tsx",
+          "name": "shows a quote and hands its removal to the host"
+        }
+      ]
     }
   },
-  "motion": "none",
+  "motion": {
+    "icon-enter": {
+      "description": "The button’s new icon fades in and grows as the button turns from send to stop or voice, and back.",
+      "states": ["streaming"],
+      "duration": {
+        "ref": "a63.motion.duration.normal"
+      },
+      "easing": {
+        "ref": "a63.motion.ease.standard"
+      },
+      "reducedMotion": "static"
+    },
+    "icon-exit": {
+      "description": "The old icon fades out and shrinks in the same cell, shorter than the new one comes in.",
+      "states": ["streaming"],
+      "duration": {
+        "ref": "a63.motion.duration.fast"
+      },
+      "easing": {
+        "ref": "a63.motion.ease.standard"
+      },
+      "reducedMotion": "static"
+    },
+    "quote-enter": {
+      "description": "The quote fades in and rises from behind the field.",
+      "states": ["rest"],
+      "duration": {
+        "ref": "a63.motion.duration.normal"
+      },
+      "easing": {
+        "ref": "a63.motion.ease.standard"
+      },
+      "direction": "up",
+      "reducedMotion": "static"
+    },
+    "quote-exit": {
+      "description": "The quote fades out and sinks behind the field, shorter than it came in.",
+      "states": ["rest"],
+      "duration": {
+        "ref": "a63.motion.duration.fast"
+      },
+      "easing": {
+        "ref": "a63.motion.ease.standard"
+      },
+      "direction": "down",
+      "reducedMotion": "static"
+    }
+  },
   "contract": {
     "maturity": "preview",
     "description": "The message field of an assistant chat: a rounded field with a growing textarea, an attach slot and a trailing send button. The inline layout is one pill row (attach, field, actions and send) that grows into a block when the text wraps; the stacked layout keeps the controls in a row under the field. While a reply is submitted or streaming the send button becomes a stop button.",
     "lists": {
+      "sizes": ["sm", "md"],
       "statuses": {
         "values": ["idle", "submitted", "streaming"],
         "typeName": "ChatComposerStatus"
@@ -292,6 +374,7 @@
       "layouts": ["inline", "stacked"],
       "slots": [
         "chat-composer",
+        "chat-composer-quote",
         "chat-composer-field",
         "chat-composer-attach",
         "chat-composer-actions",
@@ -302,6 +385,10 @@
       "visualArchetypes": ["field"]
     },
     "contract": {
+      "defaultSize": "md",
+      "sizes": {
+        "$ref": "#/lists/sizes"
+      },
       "statuses": {
         "$ref": "#/lists/statuses"
       },

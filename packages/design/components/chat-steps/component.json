@@ -129,6 +129,7 @@
     "maturity": "preview",
     "description": "The tool calls and thinking steps behind an assistant reply, in a collapsible group. Each ChatStep shows a status icon with a text status for screen readers.",
     "lists": {
+      "sizes": ["sm", "md"],
       "statuses": {
         "values": ["pending", "running", "complete", "error"],
         "typeName": "ChatStepStatus"
@@ -145,6 +146,10 @@
       "visualArchetypes": ["surface"]
     },
     "contract": {
+      "defaultSize": "md",
+      "sizes": {
+        "$ref": "#/lists/sizes"
+      },
       "statuses": {
         "$ref": "#/lists/statuses"
       },

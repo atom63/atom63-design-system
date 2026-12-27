@@ -7,13 +7,18 @@
   "slotPrefix": "--chat-composer-",
   "parts": {
     "root": "",
+    "quote": " .a63-ChatComposer-quote",
     "group": " .a63-ChatComposer-group",
-    "field": { "in": "group", "selector": " .a63-ChatComposer-field" },
+    "field": {
+      "in": "group",
+      "selector": " .a63-ChatComposer-field"
+    },
     "attach": " .a63-ChatComposer-attach",
     "actions": " .a63-ChatComposer-actions",
     "footnote": " .a63-ChatComposer-footnote"
   },
   "axes": {
+    "size": "data-size",
     "layout": "data-layout"
   },
   "states": {

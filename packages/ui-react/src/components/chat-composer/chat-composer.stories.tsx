@@ -1,5 +1,5 @@
 import { chatComposerContract } from '@atom63/ui-foundation'
-import { Button, ChatComposer, UIProvider } from '@atom63/ui-react'
+import { Button, ChatComposer, type ChatComposerProps, UIProvider } from '@atom63/ui-react'
 import '@atom63/ui-react/styles.css'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Mic, Plus } from 'lucide-react'
@@ -72,6 +72,37 @@ export const WithText: Story = {
    composer with several actions such as a model picker. */
 export const Stacked: Story = {
   args: { actions: mic, attach, layout: 'stacked' },
+}
+
+const QUOTE = 'Answer the press first, then the result. A button that waits feels broken.'
+
+function QuotingComposer(args: ChatComposerProps) {
+  const [quote, setQuote] = useState<string | undefined>(QUOTE)
+  return (
+    <div style={{ display: 'grid', gap: 12 }}>
+      <Button
+        disabled={quote !== undefined}
+        onClick={() => setQuote(QUOTE)}
+        size="sm"
+        style={{ justifySelf: 'start' }}
+        variant="outline"
+      >
+        Ask about the selection
+      </Button>
+      <ChatComposer
+        {...args}
+        onQuoteRemove={() => setQuote(undefined)}
+        onSubmit={() => setQuote(undefined)}
+        quote={quote}
+      />
+    </div>
+  )
+}
+
+/* The reader selected a passage to ask about: it sits on the field until it is sent or removed. */
+export const Quote: Story = {
+  args: { attach, placeholder: 'Ask about this passage' },
+  render: args => <QuotingComposer {...args} />,
 }
 
 export const Disabled: Story = {

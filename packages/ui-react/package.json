@@ -71,6 +71,7 @@
     "./recipes/chart.css": "./src/components/chart/chart.css",
     "./recipes/chat-approval.css": "./src/components/chat-approval/chat-approval.css",
     "./recipes/chat-attachment.css": "./src/components/chat-attachment/chat-attachment.css",
+    "./recipes/chat-change.css": "./src/components/chat-change/chat-change.css",
     "./recipes/chat-composer.css": "./src/components/chat-composer/chat-composer.css",
     "./recipes/chat-conversation.css": "./src/components/chat-conversation/chat-conversation.css",
     "./recipes/chat-message.css": "./src/components/chat-message/chat-message.css",

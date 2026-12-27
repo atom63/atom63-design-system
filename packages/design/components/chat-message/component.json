@@ -17,7 +17,8 @@
     ],
     "guidance": [
       "Render each turn of an assistant conversation inside a list about 48rem wide; put copy and feedback buttons in its actions slot.",
-      "Render markdown replies at the full column width: the narrow MDX variant caps prose at 36rem."
+      "Render markdown replies at the full column width: the narrow MDX variant caps prose at 36rem.",
+      "Set `size=\"sm\"` on the ChatMessageList of a narrow side panel in a dense tool: the messages, steps, sources, approvals and statuses in it follow. Give the ChatComposer and ChatSuggestions beside it the same size. Keep `md` on phones and on a page that is the conversation."
     ],
     "related": ["avatar", "copy-button", "card"]
   },
@@ -45,6 +46,10 @@
     "content": {
       "role": "The turn’s text or rendered markdown, in a bubble or plain.",
       "presence": "always"
+    },
+    "quote": {
+      "role": "The text the turn asks about, above its words, cut to two lines.",
+      "presence": "optional"
     },
     "error": {
       "role": "Why a reply failed, under its content.",
@@ -84,7 +89,10 @@
         "role-sets-side-and-appearance",
         "optional-parts-render-only-when-given",
         "names-the-speaker",
-        "attachments-lead-the-turn"
+        "attachments-lead-the-turn",
+        "new-turns-enter",
+        "transcript-sets-the-size",
+        "a-quote-leads-the-words"
       ]
     },
     "stream": {
@@ -164,13 +172,60 @@
           "name": "draws attachments before the content, outside the bubble"
         }
       ]
+    },
+    "new-turns-enter": {
+      "kind": "shared",
+      "description": "A turn that arrives fades and rises in; the turns the transcript opened with do not.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-message/chat-message.browser.test.tsx",
+          "name": "animates a turn that arrives, and not the ones it opened with"
+        }
+      ]
+    },
+    "transcript-sets-the-size": {
+      "kind": "shared",
+      "description": "The transcript’s size reaches every chat component in it, and one can still take its own.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-message/chat-message.test.tsx",
+          "name": "gives its size to every chat component in it"
+        }
+      ]
+    },
+    "a-quote-leads-the-words": {
+      "kind": "shared",
+      "description": "A quote is a blockquote above the turn’s words, inside its bubble.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-message/chat-message.test.tsx",
+          "name": "draws a quote above the words"
+        }
+      ]
     }
   },
-  "motion": "none",
+  "motion": {
+    "turn-enter": {
+      "description": "A turn that arrives after the transcript mounted fades in and rises into place.",
+      "states": ["rest"],
+      "duration": {
+        "ref": "a63.motion.duration.normal"
+      },
+      "easing": {
+        "ref": "a63.motion.ease.standard"
+      },
+      "direction": "up",
+      "reducedMotion": "static"
+    }
+  },
   "contract": {
     "maturity": "preview",
     "description": "One turn of an assistant conversation. The user's turn is a tinted bubble on the trailing side; the assistant's is plain text by default or a bubble. ChatMessageList is the transcript: a log region that holds the turns.",
     "lists": {
+      "sizes": ["sm", "md"],
       "roles": ["user", "assistant"],
       "appearances": ["plain", "bubble"],
       "slots": [
@@ -180,6 +235,7 @@
         "chat-message-body",
         "chat-message-attachments",
         "chat-message-content",
+        "chat-message-quote",
         "chat-message-error",
         "chat-message-actions"
       ],
@@ -187,6 +243,10 @@
       "visualArchetypes": ["surface"]
     },
     "contract": {
+      "defaultSize": "md",
+      "sizes": {
+        "$ref": "#/lists/sizes"
+      },
       "roles": {
         "$ref": "#/lists/roles"
       },

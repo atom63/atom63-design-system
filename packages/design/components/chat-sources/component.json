@@ -27,8 +27,8 @@
       "presence": "always"
     },
     "trigger": {
-      "role": "The button that folds and unfolds the list, with its expanded state; its label counts the sources.",
-      "presence": "always"
+      "role": "The button that folds and unfolds the list, with its expanded state; its label counts the sources. A single source has none.",
+      "presence": "optional"
     },
     "trigger-icon": {
       "role": "The trigger's own icon, when one is given, and the indicator that turns as the list folds, both hidden from assistive technology.",
@@ -57,7 +57,7 @@
     }
   },
   "states": {
-    "precedence": ["focus-visible", "open", "hover", "closed"],
+    "precedence": ["focus-visible", "open", "hover", "single", "closed"],
     "values": {
       "closed": {
         "description": "The sources are folded under the trigger.",
@@ -76,6 +76,10 @@
       "focus-visible": {
         "description": "The trigger or a linked source has keyboard focus, shown by the focus ring outside it.",
         "drawn": "recipe"
+      },
+      "single": {
+        "description": "There is one source: it shows by itself, its host beside its title, with no trigger.",
+        "drawn": "structure"
       }
     }
   },
@@ -87,8 +91,12 @@
     },
     "cite": {
       "description": "A source with a URL is one link with its host under the title; one without is text.",
-      "states": ["open"],
-      "outcomes": ["a-linked-source-shows-its-host", "a-document-is-text"]
+      "states": ["open", "single"],
+      "outcomes": [
+        "a-linked-source-shows-its-host",
+        "a-document-is-text",
+        "one-source-needs-no-fold"
+      ]
     }
   },
   "outcomes": {
@@ -124,6 +132,17 @@
           "name": "renders a document with no link"
         }
       ]
+    },
+    "one-source-needs-no-fold": {
+      "kind": "shared",
+      "description": "A single source shows by itself, in a list named by the label.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-sources/chat-sources.test.tsx",
+          "name": "shows a single source by itself, with nothing to unfold"
+        }
+      ]
     }
   },
   "motion": "none",
@@ -131,6 +150,7 @@
     "maturity": "preview",
     "description": "The pages and documents an assistant reply drew on, in a collapsible list under the reply. Each ChatSource is a link with its host under its title, or text for a document.",
     "lists": {
+      "sizes": ["sm", "md"],
       "slots": [
         "chat-sources",
         "chat-sources-trigger",
@@ -139,10 +159,14 @@
         "chat-source-icon",
         "chat-source-description"
       ],
-      "states": ["closed", "hover", "open", "focus-visible"],
+      "states": ["closed", "hover", "open", "focus-visible", "single"],
       "visualArchetypes": ["surface"]
     },
     "contract": {
+      "defaultSize": "md",
+      "sizes": {
+        "$ref": "#/lists/sizes"
+      },
       "slots": {
         "$ref": "#/lists/slots"
       },

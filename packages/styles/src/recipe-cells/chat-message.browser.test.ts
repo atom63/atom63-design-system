@@ -5,9 +5,9 @@ import table from '../../../design/generated/chat-message.cells.json'
 import binding from '../../../ui-react/src/components/chat-message/chat-message.binding.json'
 import { checkCells, host, type Drawn } from './cells'
 
-/** A ChatMessage as the web binding draws a cell: role, appearance and state are attributes on the root. */
+/** A ChatMessage as the web binding draws a cell: size, role, appearance and state are attributes on the root. */
 function draw(id: string): Promise<Drawn> {
-  const [role, appearance, state] = id.split('/')
+  const [size, role, appearance, state] = id.split('/')
   const part = (name: string) => {
     const element = document.createElement('div')
     element.className = `a63-ChatMessage${name ? `-${name}` : ''}`
@@ -15,13 +15,16 @@ function draw(id: string): Promise<Drawn> {
     return element
   }
   const root = part('')
+  root.dataset.size = size
   root.dataset.role = role
   root.dataset.appearance = appearance
   root.dataset.state = state
   const body = part('body')
   const attachments = part('attachments')
   const content = part('content')
-  content.textContent = 'Here is the summary you asked for.'
+  const quote = part('quote')
+  quote.textContent = 'The summary'
+  content.append(quote, 'Here is the summary you asked for.')
   const error = part('error')
   error.textContent = 'The reply stopped early.'
   const actions = part('actions')
@@ -32,7 +35,7 @@ function draw(id: string): Promise<Drawn> {
   actions.append(probe)
   host.replaceChildren(root)
   return Promise.resolve({
-    elements: { root, body, attachments, content, error, actions },
+    elements: { root, body, attachments, content, quote, error, actions },
     probes: { root: probe },
   })
 }

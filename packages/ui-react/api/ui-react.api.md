@@ -43,14 +43,22 @@ import { CardTitleSize } from '@atom63/ui-foundation';
 import { CardVariant } from '@atom63/ui-foundation';
 import { CarouselDotShape } from '@atom63/ui-foundation';
 import { CarouselDotTone } from '@atom63/ui-foundation';
+import { ChatApprovalSize } from '@atom63/ui-foundation';
 import { ChatApprovalStatus } from '@atom63/ui-foundation';
+import { ChatChangeSize } from '@atom63/ui-foundation';
+import { ChatChangeStatus } from '@atom63/ui-foundation';
 import { ChatComposerLayout } from '@atom63/ui-foundation';
+import { ChatComposerSize } from '@atom63/ui-foundation';
 import { ChatComposerStatus } from '@atom63/ui-foundation';
 import { ChatMessageAppearance } from '@atom63/ui-foundation';
 import { ChatMessageRole } from '@atom63/ui-foundation';
+import { ChatMessageSize } from '@atom63/ui-foundation';
+import { ChatSourcesSize } from '@atom63/ui-foundation';
 import { ChatStatusSize } from '@atom63/ui-foundation';
 import { ChatStatusStatus } from '@atom63/ui-foundation';
+import { ChatStepsSize } from '@atom63/ui-foundation';
 import { ChatStepStatus } from '@atom63/ui-foundation';
+import { ChatSuggestionsSize } from '@atom63/ui-foundation';
 import { Checkbox as Checkbox_2 } from '@base-ui/react/checkbox';
 import { CheckboxGroup as CheckboxGroup_2 } from '@base-ui/react/checkbox-group';
 import { CheckboxIndicator } from '@atom63/ui-foundation';
@@ -831,6 +839,7 @@ export type ChatApprovalProps = Omit<React$1.ComponentProps<'div'>, 'title'> & {
     onAllow?: () => void;
     onDeny?: () => void;
     resultLabel?: React$1.ReactNode;
+    size?: ChatApprovalSize;
     status?: ChatApprovalStatus;
     title: React$1.ReactNode;
 };
@@ -863,6 +872,33 @@ export interface ChatAutoScroll {
 }
 
 // @public (undocumented)
+export function ChatChange(input: ChatChangeProps): React$1.ReactElement;
+
+// @public (undocumented)
+export function ChatChangeDetail(input: ChatChangeDetailProps): React$1.ReactElement;
+
+// @public (undocumented)
+export type ChatChangeDetailProps = Omit<React$1.ComponentProps<'li'>, 'children'> & {
+    from?: React$1.ReactNode;
+    label: React$1.ReactNode;
+    to: React$1.ReactNode;
+};
+
+// @public (undocumented)
+export type ChatChangeProps = Omit<CollapsibleProps, 'children' | 'className' | 'title'> & {
+    children?: React$1.ReactNode;
+    className?: string;
+    compareIcon?: React$1.ReactNode;
+    media?: React$1.ReactNode;
+    onCompareChange?: (comparing: boolean) => void;
+    onRedo?: () => void;
+    onUndo?: () => void;
+    size?: ChatChangeSize;
+    status?: ChatChangeStatus;
+    title: string;
+};
+
+// @public (undocumented)
 export function ChatComposer(input: ChatComposerProps): React$1.ReactElement;
 
 // @public (undocumented)
@@ -878,10 +914,13 @@ export type ChatComposerProps = Omit<React$1.ComponentProps<'form'>, 'children' 
     onStop?: () => void;
     onVoice?: () => void;
     onSubmit?: (value: string) => void;
+    onQuoteRemove?: () => void;
     placeholder?: string;
+    quote?: string;
     recallValue?: string;
     sendIcon?: React$1.ReactNode;
     sendLabel?: string;
+    size?: ChatComposerSize;
     status?: ChatComposerStatus;
     stopIcon?: React$1.ReactNode;
     stopLabel?: string;
@@ -909,7 +948,9 @@ export function ChatMessage(input: ChatMessageProps): React$1.ReactElement;
 export function ChatMessageList(input: ChatMessageListProps): React$1.ReactElement;
 
 // @public (undocumented)
-export type ChatMessageListProps = React$1.ComponentProps<'div'>;
+export type ChatMessageListProps = React$1.ComponentProps<'div'> & {
+    size?: ChatMessageSize;
+};
 
 // @public (undocumented)
 export type ChatMessageProps = React$1.ComponentProps<'article'> & {
@@ -921,6 +962,8 @@ export type ChatMessageProps = React$1.ComponentProps<'article'> & {
     error?: React$1.ReactNode;
     errorIcon?: React$1.ReactNode;
     label?: string;
+    quote?: string;
+    size?: ChatMessageSize;
     streaming?: boolean;
 };
 
@@ -944,6 +987,7 @@ export type ChatSourcesProps = Omit<CollapsibleProps, 'children' | 'className'> 
     className?: string;
     icon?: React$1.ReactNode;
     label: React$1.ReactNode;
+    size?: ChatSourcesSize;
 };
 
 // @public (undocumented)
@@ -980,6 +1024,7 @@ export type ChatStepsProps = Omit<CollapsibleProps, 'children' | 'className'> & 
     className?: string;
     icon?: React$1.ReactNode;
     label: React$1.ReactNode;
+    size?: ChatStepsSize;
 };
 
 // @public (undocumented)
@@ -989,6 +1034,8 @@ export function ChatSuggestions(input: ChatSuggestionsProps): React$1.ReactEleme
 export type ChatSuggestionsProps = Omit<React$1.ComponentProps<'div'>, 'onSelect'> & {
     disabled?: boolean;
     onSelect: (suggestion: string) => void;
+    open?: boolean;
+    size?: ChatSuggestionsSize;
     suggestions: readonly string[];
 };
 
@@ -3649,9 +3696,11 @@ export interface UILabels {
     clear: string;
     clearSearch: string;
     close: string;
+    compare: string;
     copied: string;
     copy: string;
     elapsed: (seconds: number) => string;
+    howItWas: string;
     jumpToLatest: string;
     loading: string;
     morePages: string;
@@ -3664,6 +3713,8 @@ export interface UILabels {
     previousPage: string;
     previousPageShort: string;
     previousSlide: string;
+    redo: string;
+    removeQuote: string;
     removeValue: (label?: string) => string;
     searchCommands: string;
     showOptions: string;
@@ -3675,6 +3726,9 @@ export interface UILabels {
     stepOf: (index: number, count: number) => string;
     suggestions: string;
     toggleSidebar: string;
+    undo: string;
+    undone: string;
+    valueTo: string;
 }
 
 // @public (undocumented)
@@ -3755,6 +3809,11 @@ export const useFormField: () => {
 
 // @public
 export function useKeyboard(): KeyboardKind;
+
+// @public
+export function useKeyboardInset(ref: React$1.RefObject<HTMLElement | null>, input?: {
+    enabled?: boolean;
+}): void;
 
 // @public (undocumented)
 export function usePortalContainer(): PortalContainer;

@@ -217,7 +217,10 @@ const distDirectory = path.join(workspaceRoot, 'packages/ui-react/dist')
 // definition, and the context both read. The conventions themselves are data in ui-foundation.
 // ChatStatus (the words' swap, the seconds it counts and an icon per status) and FeedbackState's two
 // new states take it to 136.4, so it moves to 137.
-const gzipBudgetBytes = 137 * 1024
+// The chat components' `sm` size and the composer's icon swap take it to 137.6, so it moves to 138.
+// ChatChange (the row, its details and the hold that shows how it was), the composer's quote and
+// the phone keyboard's inset take it to 138.9, so it moves to 140.
+const gzipBudgetBytes = 140 * 1024
 const files = (await readdir(distDirectory, { recursive: true }))
   .filter(file => file.endsWith('.js'))
   .sort()

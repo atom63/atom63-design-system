@@ -55,6 +55,18 @@ export const UnderAnswer: Story = {
   ),
 }
 
+/* One source has nothing to fold: it shows by itself, on one line. */
+export const Single: Story = {
+  render: () => (
+    <ChatMessage from="assistant">
+      <p>Answer the press at once, even when the work takes longer.</p>
+      <ChatSources label="Used 1 source">
+        <ChatSource href="https://system.atom63.io/docs/motion" title="Motion" />
+      </ChatSources>
+    </ChatMessage>
+  ),
+}
+
 export const RightToLeft: Story = {
   render: () => (
     <div dir="rtl" lang="ar">

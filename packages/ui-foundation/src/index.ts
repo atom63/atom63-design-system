@@ -106,11 +106,20 @@ export type {
   ChartType,
 } from './components/chart/chart-contract'
 export { chatApprovalContract } from './components/chat-approval/chat-approval-contract'
-export type { ChatApprovalStatus } from './components/chat-approval/chat-approval-contract'
+export type {
+  ChatApprovalSize,
+  ChatApprovalStatus,
+} from './components/chat-approval/chat-approval-contract'
 export { chatAttachmentContract } from './components/chat-attachment/chat-attachment-contract'
+export { chatChangeContract } from './components/chat-change/chat-change-contract'
+export type {
+  ChatChangeSize,
+  ChatChangeStatus,
+} from './components/chat-change/chat-change-contract'
 export { chatComposerContract } from './components/chat-composer/chat-composer-contract'
 export type {
   ChatComposerLayout,
+  ChatComposerSize,
   ChatComposerStatus,
 } from './components/chat-composer/chat-composer-contract'
 export { chatConversationContract } from './components/chat-conversation/chat-conversation-contract'
@@ -118,16 +127,19 @@ export { chatMessageContract } from './components/chat-message/chat-message-cont
 export type {
   ChatMessageAppearance,
   ChatMessageRole,
+  ChatMessageSize,
 } from './components/chat-message/chat-message-contract'
 export { chatSourcesContract } from './components/chat-sources/chat-sources-contract'
+export type { ChatSourcesSize } from './components/chat-sources/chat-sources-contract'
 export { chatStatusContract } from './components/chat-status/chat-status-contract'
 export type {
   ChatStatusSize,
   ChatStatusStatus,
 } from './components/chat-status/chat-status-contract'
 export { chatStepsContract } from './components/chat-steps/chat-steps-contract'
-export type { ChatStepStatus } from './components/chat-steps/chat-steps-contract'
+export type { ChatStepsSize, ChatStepStatus } from './components/chat-steps/chat-steps-contract'
 export { chatSuggestionsContract } from './components/chat-suggestions/chat-suggestions-contract'
+export type { ChatSuggestionsSize } from './components/chat-suggestions/chat-suggestions-contract'
 export { chatTypingIndicatorContract } from './components/chat-typing-indicator/chat-typing-indicator-contract'
 export { checkboxContract } from './components/checkbox/checkbox-contract'
 export type { CheckboxIndicator, CheckboxSize } from './components/checkbox/checkbox-contract'

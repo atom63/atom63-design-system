@@ -95,11 +95,16 @@ run('no-raw-value', {
     {
       code: 'export const A = () => <div className="grid-cols-[auto_minmax(0,1fr)] aspect-[4/3]" />',
     },
+    { code: 'export const A = () => <div className="transition-[flex-grow]" />' },
   ],
   invalid: [
     {
       code: 'export const A = () => <div className="p-[12px]" />',
       errors: [{ messageId: 'finding', data: { token: 'p-[12px]' } }],
+    },
+    {
+      code: 'export const A = () => <div className="transition-[width_200ms]" />',
+      errors: [{ messageId: 'finding', data: { token: 'transition-[width_200ms]' } }],
     },
     {
       code: 'export const A = () => <div className="grid-cols-[12rem_1fr]" />',

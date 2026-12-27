@@ -7,6 +7,7 @@ import type { VisualArchetypeId } from '../../visual-archetypes'
 // The tool calls and thinking steps behind an assistant reply, in a collapsible group. Each ChatStep
 // shows a status icon with a text status for screen readers.
 
+export const chatStepsSizes = ['sm', 'md'] as const
 export const chatStepsStatuses = ['pending', 'running', 'complete', 'error'] as const
 export const chatStepsSlots = [
   'chat-steps',
@@ -19,12 +20,15 @@ export const chatStepsSlots = [
 export const chatStepsStates = ['closed', 'hover', 'open', 'focus-visible'] as const
 export const chatStepsVisualArchetypes = ['surface'] as const satisfies readonly VisualArchetypeId[]
 
+export type ChatStepsSize = (typeof chatStepsSizes)[number]
 export type ChatStepStatus = (typeof chatStepsStatuses)[number]
 export type ChatStepsSlot = (typeof chatStepsSlots)[number]
 export type ChatStepsState = (typeof chatStepsStates)[number]
 export type ChatStepsVisualArchetype = (typeof chatStepsVisualArchetypes)[number]
 
 export interface ChatStepsContract {
+  defaultSize: ChatStepsSize
+  sizes: readonly ChatStepsSize[]
   statuses: readonly ChatStepStatus[]
   slots: readonly ChatStepsSlot[]
   states: readonly ChatStepsState[]
@@ -32,6 +36,8 @@ export interface ChatStepsContract {
 }
 
 export const chatStepsContract = {
+  defaultSize: 'md',
+  sizes: chatStepsSizes,
   statuses: chatStepsStatuses,
   slots: chatStepsSlots,
   states: chatStepsStates,
