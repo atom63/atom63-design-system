@@ -6,10 +6,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { ChatComposer, type ChatComposerProps } from './chat-composer'
 
 /* A host that goes back to idle in the press that stops, so stop becomes send under the reader. */
-function StoppingHost({
-  onStop,
-  ...props
-}: Omit<ChatComposerProps, 'status'>): React.ReactElement {
+function StoppingHost({ onStop, ...props }: Omit<ChatComposerProps, 'status'>): React.ReactElement {
   const [status, setStatus] = React.useState<'idle' | 'streaming'>('streaming')
   return (
     <ChatComposer
