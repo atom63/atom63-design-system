@@ -247,12 +247,7 @@ const FILLS = colorVars
 
 /* Recipe pairs: a rule that sets a foreground and a background from tokens. */
 const recipeFiles = import.meta.glob(
-  [
-    '../../../ui-react/src/**/*.css',
-    '../../../inform/src/**/*.css',
-    '../../../widgets/src/**/*.css',
-    '../../../mdx/src/**/*.css',
-  ],
+  ['../../../ui-react/src/**/*.css', '../../../mdx/src/**/*.css'],
   { query: '?raw', import: 'default', eager: true }
 ) as Record<string, string>
 

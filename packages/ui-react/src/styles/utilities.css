@@ -193,18 +193,6 @@
   .mx-auto {
     margin-inline: auto;
   }
-  .line-clamp-2 {
-    overflow: hidden;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-  }
-  .line-clamp-4 {
-    overflow: hidden;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 4;
-  }
   .block {
     display: block;
   }
@@ -237,9 +225,6 @@
   }
   .table-row {
     display: table-row;
-  }
-  .aspect-\[2\/1\] {
-    aspect-ratio: 2/1;
   }
   .aspect-\[2\/3\] {
     aspect-ratio: 2/3;
@@ -305,9 +290,6 @@
   .w-3\/4 {
     width: calc(3 / 4 * 100%);
   }
-  .w-80 {
-    width: calc(var(--spacing) * 80);
-  }
   .w-full {
     width: 100%;
   }
@@ -337,9 +319,6 @@
   }
   .grow {
     flex-grow: 1;
-  }
-  .origin-center {
-    transform-origin: center;
   }
   .-translate-y-1\/2 {
     --tw-translate-y: calc(calc(1 / 2 * 100%) * -1);
@@ -416,12 +395,6 @@
   .justify-start {
     justify-content: flex-start;
   }
-  .gap-2 {
-    gap: calc(var(--spacing) * 2);
-  }
-  .gap-3 {
-    gap: calc(var(--spacing) * 3);
-  }
   .truncate {
     overflow: hidden;
     text-overflow: ellipsis;
@@ -433,25 +406,15 @@
   .overflow-hidden {
     overflow: hidden;
   }
-  .overflow-visible {
-    overflow: visible;
-  }
   .overflow-x-auto {
     overflow-x: auto;
   }
   .rounded {
     border-radius: var(--radius);
   }
-  .rounded-none {
-    border-radius: 0;
-  }
   .border {
     border-style: var(--tw-border-style);
     border-width: 1px;
-  }
-  .border-0 {
-    border-style: var(--tw-border-style);
-    border-width: 0px;
   }
   .border-x {
     border-inline-style: var(--tw-border-style);
@@ -463,29 +426,11 @@
   .bg-card {
     background-color: var(--a63-surface-panel);
   }
-  .bg-transparent {
-    background-color: transparent;
-  }
   .object-contain {
     object-fit: contain;
   }
   .object-cover {
     object-fit: cover;
-  }
-  .p-3\.5 {
-    padding: calc(var(--spacing) * 3.5);
-  }
-  .p-4 {
-    padding: calc(var(--spacing) * 4);
-  }
-  .px-3 {
-    padding-inline: calc(var(--spacing) * 3);
-  }
-  .px-4 {
-    padding-inline: calc(var(--spacing) * 4);
-  }
-  .pb-0 {
-    padding-bottom: 0px;
   }
   .pl-9 {
     padding-left: calc(var(--spacing) * 9);
@@ -506,31 +451,8 @@
     line-height: 0;
     vertical-align: baseline;
   }
-  .leading-none {
-    --tw-leading: 1;
-    line-height: 1;
-  }
-  .font-medium {
-    --tw-font-weight: var(--font-weight-medium);
-    font-weight: var(--font-weight-medium);
-  }
-  .font-semibold {
-    --tw-font-weight: var(--font-weight-semibold);
-    font-weight: var(--font-weight-semibold);
-  }
   .whitespace-nowrap {
     white-space: nowrap;
-  }
-  .text-on-media-muted {
-    color: var(--a63-on-media-muted-foreground);
-    mix-blend-mode: var(--a63-on-media-muted-blend);
-  }
-  .text-weather-muted {
-    color: var(--a63-weather-muted-foreground);
-    mix-blend-mode: var(--a63-weather-muted-blend);
-  }
-  .uppercase {
-    text-transform: uppercase;
   }
   .tabular-nums {
     --tw-numeric-spacing: tabular-nums;
@@ -589,10 +511,6 @@
   }
   .running {
     animation-play-state: running;
-  }
-  .before\:hidden::before {
-    content: var(--tw-content);
-    display: none;
   }
   @media (width >= 40rem) {
     .sm\:justify-center {
@@ -774,14 +692,6 @@
   syntax: "*";
   inherits: false;
   initial-value: solid;
-}
-@property --tw-leading {
-  syntax: "*";
-  inherits: false;
-}
-@property --tw-font-weight {
-  syntax: "*";
-  inherits: false;
 }
 @property --tw-ordinal {
   syntax: "*";
@@ -966,11 +876,6 @@
   syntax: "*";
   inherits: false;
 }
-@property --tw-content {
-  syntax: "*";
-  initial-value: "";
-  inherits: false;
-}
 @keyframes spin {
   to {
     transform: rotate(360deg);
@@ -992,8 +897,6 @@
       --tw-pinch-zoom: initial;
       --tw-scroll-snap-strictness: proximity;
       --tw-border-style: solid;
-      --tw-leading: initial;
-      --tw-font-weight: initial;
       --tw-ordinal: initial;
       --tw-slashed-zero: initial;
       --tw-numeric-figure: initial;
@@ -1037,7 +940,6 @@
       --tw-backdrop-saturate: initial;
       --tw-backdrop-sepia: initial;
       --tw-ease: initial;
-      --tw-content: "";
       --tw-animation-delay: 0s;
       --tw-animation-direction: normal;
       --tw-animation-duration: initial;

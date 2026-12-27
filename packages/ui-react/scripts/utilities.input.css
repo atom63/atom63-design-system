@@ -19,4 +19,9 @@
 @source not '../src/lib/cn.ts';
 @source not '../src/**/*.stories.tsx';
 @source not '../src/test';
+/* The pattern entries carry their whole look in their own stylesheets (inform.css, widgets.css,
+   desktop.css), so an app that imports none of them gets no rules for them here. */
+@source not '../src/inform';
+@source not '../src/widgets';
+@source not '../src/desktop';
 @source not '../src/styles/utilities.css';

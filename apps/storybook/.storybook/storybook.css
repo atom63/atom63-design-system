@@ -15,6 +15,8 @@
 
 /* Generate the Tailwind classes that components and stories use. */
 @source '../../../packages/ui-react/src/**/*.{ts,tsx}';
+/* Cascade tests declare theme variables in CSS strings, which Tailwind would read as uses of them. */
+@source not '../../../packages/ui-react/src/**/*.cascade.test.ts';
 @source '../../../packages/templates/src/**/*.{ts,tsx}';
 @source '../stories/**/*.{ts,tsx}';
 
