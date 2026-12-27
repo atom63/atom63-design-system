@@ -116,8 +116,8 @@ Until `atom63 plate palette` exists (gap.md P0-3), do it by hand:
 Write the list first and get YZ's nod before building. The default skeleton, from the teardown:
 
 1. Nav
-2. Hero — LayeredScene: `hero.webp`, headline, one-line subhead, two buttons, live product window,
-   optional `hero-fg.webp`, a row of partner marks on the bottom edge
+2. Hero — one grid cell shared by `hero.webp`, headline, one-line subhead, two buttons, live
+   product window, optional `hero-fg.webp`, a row of partner marks on the bottom edge
 3. Capabilities — two image cards at 1:2 (`s-close`, plus a crop of `hero` or `s-band`)
 4. Split — tabs, short copy, two or three figures | `s-vertical`
 5. Three features — three small cards with UI chips
@@ -133,9 +133,13 @@ Drop sections the product cannot fill honestly. Do not add new section types wit
 
 - Start from `atom63 build "<the page in your own words>"`, then `atom63 component <slug>` for each
   part.
-- Allowed parts: `Page`, `Container`, `Section`, `SectionHeader`, `ArtPlate`, `LayeredScene`,
-  `Card` (with `CardMedia*` overlays), `Frame`, `Button`, `Badge`, `Tabs`, `SegmentedControl`,
-  `Accordion`, `Table`, `Marquee`, `Kbd`, the widgets. Ask before adding a component.
+- Allowed parts: `Page`, `Container`, `Section`, `SectionHeader`, `Image` (`srcSet`, and
+  `sources` for the phone crop), `Card` (with `CardMedia*` overlays), `Frame`, `Button`, `Badge`,
+  `Tabs`, `SegmentedControl`, `Accordion`, `Table`, `Marquee`, `Kbd`, the widgets. Ask before adding a component.
+- The hero is the page's own layout: the system has no hero component (`ArtPlate` and `LayeredScene`
+  were removed on 2026-12-27, since every product designs its own). Stack the plate, the copy, the
+  product window and the cut-out in one grid cell; give the cut-out `aria-hidden` and
+  `pointer-events-none`.
 - Colours, spacing, radius, shadow, motion: `--a63-*` tokens only. No literal values, no one-off
   magic numbers; if a value is missing, it is a gap to report, not a number to type.
 - Headlines: the display roles; serif through `--a63-font-display` (Brawler) when the style asks

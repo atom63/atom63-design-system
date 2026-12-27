@@ -30,7 +30,6 @@ const FIXED: Readonly<Record<string, Readonly<Record<string, Exception>>>> = {
     },
   },
   density: {
-    '.a63-ArtPlate-content': { seenIn: 'Media', why: 'the picture is composed around this margin' },
     '.a63-Command-viewport': {
       seenIn: 'Full screen',
       why: 'how far down the page the palette opens, not a gap inside it',
@@ -42,10 +41,6 @@ const FIXED: Readonly<Record<string, Readonly<Record<string, Exception>>>> = {
     '.a63-Drawer-viewport': {
       seenIn: 'Panels',
       why: 'the strip of page left above the drawer, not a gap inside it',
-    },
-    '.a63-LayeredScene-content': {
-      seenIn: 'Media',
-      why: 'the scene is composed around this margin',
     },
     '.a63-Menubar-scroller, .a63-Tabs-scroller': {
       seenIn: 'Components',

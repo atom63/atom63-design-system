@@ -397,26 +397,6 @@
       "tokenSlots": [],
       "visualArchetypes": []
     },
-    "art-plate": {
-      "source": "packages/design/components/art-plate/component.json",
-      "exportName": "artPlateContract",
-      "maturity": "preview",
-      "description": "A full-bleed picture that owns its crop: a responsive image (art-directed phone source, focal point per breakpoint) behind a content region placed in the picture's calm area. For a landing hero, a section band or a portfolio cover; not for inline figures (use Image) or cards (use Card media). Parallax is CSS scroll-driven, transform only, and off under reduced motion. Preview until its stable evidence is recorded.",
-      "axes": [
-        { "name": "sizes", "values": ["viewport", "band", "card"], "default": "viewport" },
-        {
-          "name": "safeAreas",
-          "values": ["top", "bottom", "center", "start", "end"],
-          "default": "top"
-        },
-        { "name": "tones", "values": ["page", "media"], "default": "page" },
-        { "name": "veils", "values": ["none", "soft", "strong"], "default": "none" }
-      ],
-      "slots": ["art-plate", "art-plate-image", "art-plate-content"],
-      "states": ["rest"],
-      "tokenSlots": [],
-      "visualArchetypes": ["surface"]
-    },
     "autocomplete": {
       "source": "packages/design/components/autocomplete/component.json",
       "exportName": "autocompleteContract",
@@ -2621,29 +2601,6 @@
       "tokenSlots": [],
       "visualArchetypes": ["field"]
     },
-    "layered-scene": {
-      "source": "packages/design/components/layered-scene/component.json",
-      "exportName": "layeredSceneContract",
-      "maturity": "preview",
-      "description": "Three fixed layers in one box: the plate at the back (an ArtPlate), the copy and a stage of live product UI in the middle, and an optional foreground cut-out of the plate at the front. The scene is a two-row grid: the copy takes the first row and the stage the second, at the bottom, so the stage never covers the headline and the plate grows when the content needs more room. The foreground is aria-hidden, takes no pointer events and covers the same box as the plate, so the cut-out lines up when it gets the plate's focal points; it is hidden below the medium breakpoint unless asked. Layers use the in-context z band (--z-layer-below, --z-layer-default, --z-layer-raised). Keep text and controls out from under the cut-out; scripts/design-system/lib/foreground-occlusion.mjs checks it. Preview until its stable evidence is recorded.",
-      "axes": [
-        {
-          "name": "placements",
-          "values": ["center-bottom", "end-bottom", "start-bottom"],
-          "default": "center-bottom"
-        },
-        { "name": "widths", "values": ["wide", "half"], "default": "wide" }
-      ],
-      "slots": [
-        "layered-scene",
-        "layered-scene-content",
-        "layered-scene-stage",
-        "layered-scene-foreground"
-      ],
-      "states": ["rest"],
-      "tokenSlots": [],
-      "visualArchetypes": ["surface"]
-    },
     "load-more-trigger": {
       "source": "packages/design/components/load-more-trigger/component.json",
       "exportName": "loadMoreTriggerContract",
@@ -4268,44 +4225,6 @@
       "states": ["loading", "reduced-motion"],
       "tokenSlots": [],
       "visualArchetypes": []
-    },
-    "spot": {
-      "source": "packages/design/components/spot/component.json",
-      "exportName": "spotContract",
-      "maturity": "preview",
-      "description": "A small geometric illustration drawn from the category palette, for onboarding steps, empty states and feature intros that have no artwork. It is decorative: the shapes are hidden from assistive technology, and an optional centred mark (an icon or a glyph) is the only content.",
-      "axes": [
-        { "name": "compositions", "values": ["orbit", "stack", "scatter"], "default": "orbit" },
-        { "name": "aspects", "values": ["square", "wide"], "default": "square" },
-        { "name": "plates", "values": ["muted", "none"], "default": "muted" },
-        {
-          "name": "hues",
-          "values": [
-            "red",
-            "orange",
-            "amber",
-            "yellow",
-            "lime",
-            "green",
-            "emerald",
-            "teal",
-            "cyan",
-            "sky",
-            "blue",
-            "indigo",
-            "violet",
-            "purple",
-            "fuchsia",
-            "pink",
-            "rose",
-            "neutral"
-          ]
-        }
-      ],
-      "slots": ["spot", "spot-shape", "spot-mark"],
-      "states": ["rest"],
-      "tokenSlots": [],
-      "visualArchetypes": ["surface"]
     },
     "stat": {
       "source": "packages/design/components/stat/component.json",
