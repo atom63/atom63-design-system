@@ -9,6 +9,7 @@ import {
 import * as React from 'react'
 
 import { cn } from '../../lib/cn'
+import { type ShortcutTextProps, useShortcutText } from '../../lib/shortcut-text'
 import { MenuToneContext, menuToneAttribute } from '../../lib/menu-tone'
 import { useOpenChangeOnce } from '../../lib/open-change-once'
 import { usePortalContainer } from '../portal-container'
@@ -275,15 +276,21 @@ export function DropdownMenuSeparator({
 }
 
 export function DropdownMenuShortcut({
+  children,
   className,
+  keys,
   ...props
-}: React.ComponentProps<'span'>): React.ReactElement {
+}: React.ComponentProps<'span'> & ShortcutTextProps): React.ReactElement | null {
+  const content = useShortcutText(keys, children)
+  if (keys !== undefined && content === null) return null
   return (
     <span
       className={cn('a63-Menu-shortcut', className)}
       data-slot="dropdown-menu-shortcut"
       {...props}
-    />
+    >
+      {content}
+    </span>
   )
 }
 

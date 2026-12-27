@@ -54,7 +54,8 @@ export const crossRendererContracts = [
     "sharedOutcomes": [
       "opening-presents-a-modal-context",
       "background-interaction-is-blocked-while-open",
-      "dismissal-returns-to-the-originating-context"
+      "dismissal-returns-to-the-originating-context",
+      "orders-actions-by-system"
     ],
     "accessibilityOutcomes": [
       "exposes-modal-title",
@@ -87,7 +88,8 @@ export const crossRendererContracts = [
     "sharedOutcomes": [
       "consequential-action-requires-explicit-confirmation",
       "cancel-dismisses-without-performing-the-action",
-      "confirmation-performs-the-action-once-and-dismisses"
+      "confirmation-performs-the-action-once-and-dismisses",
+      "orders-actions-by-system"
     ],
     "accessibilityOutcomes": [
       "exposes-alert-dialog-title",

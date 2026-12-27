@@ -21,7 +21,8 @@
     ],
     "guidance": [
       "side=\"inline-start\" and side=\"inline-end\" follow the text direction (a navigation sheet opens from the reading start in right-to-left pages too); left and right stay physical screen edges.",
-      "The built-in close button is named \"Close\" in English; pass a localized name as closeProps={{ 'aria-label': … }}."
+      "The built-in close button is named \"Close\" in English; pass a localized name as closeProps={{ 'aria-label': … }}.",
+      "Write the footer with Cancel first and the main action last. With a system chosen (`UIProvider os`), the actions take that system's order."
     ],
     "related": ["dialog", "drawer", "alert-dialog"]
   },
@@ -117,7 +118,12 @@
     "open": {
       "description": "Pressing the trigger slides the panel in from its side and moves focus into it; a modal sheet marks itself modal.",
       "states": ["closed", "starting", "open", "focus-visible"],
-      "outcomes": ["opens-from-its-side", "opening-moves-focus-in", "is-modal-unless-asked-not-to"],
+      "outcomes": [
+        "opens-from-its-side",
+        "opening-moves-focus-in",
+        "is-modal-unless-asked-not-to",
+        "orders-actions-by-system"
+      ],
       "transitions": [
         {
           "on": {
@@ -214,6 +220,17 @@
           "renderer": "react",
           "file": "packages/ui-react/src/components/sheet/sheet.test.tsx",
           "name": "closes from its close button"
+        }
+      ]
+    },
+    "orders-actions-by-system": {
+      "kind": "shared",
+      "description": "The footer's actions follow the chosen system, on screen and in the document: main action last on macOS, first on Windows.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/lib/action-order.test.tsx",
+          "name": "orders a sheet footer the same way"
         }
       ]
     }

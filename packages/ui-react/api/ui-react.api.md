@@ -130,6 +130,7 @@ import { NumberFieldSize } from '@atom63/ui-foundation';
 import { OTPInput } from 'input-otp';
 import { PageTitleDisplay } from '@atom63/ui-foundation';
 import { PaginationLinkSize } from '@atom63/ui-foundation';
+import { platformCommands } from '@atom63/ui-foundation';
 import { PointerInput } from '@atom63/ui-foundation';
 import { Popover as Popover_2 } from '@base-ui/react/popover';
 import { PopoverWidth } from '@atom63/ui-foundation';
@@ -154,6 +155,7 @@ import { ReactNode } from 'react';
 import { RefObject } from 'react';
 import * as ResizablePrimitive from 'react-resizable-panels';
 import { ResizableVariant } from '@atom63/ui-foundation';
+import { ResolvedShortcut } from '@atom63/ui-foundation';
 import { ScrollArea as ScrollArea_2 } from '@base-ui/react/scroll-area';
 import { ScrollAreaOrientation } from '@atom63/ui-foundation';
 import { SegmentedControlSize } from '@atom63/ui-foundation';
@@ -167,6 +169,7 @@ import { SeparatorVariant } from '@atom63/ui-foundation';
 import { SheetFooterVariant } from '@atom63/ui-foundation';
 import { SheetSide as SheetSide_2 } from '@atom63/ui-foundation';
 import { SheetVariant as SheetVariant_2 } from '@atom63/ui-foundation';
+import { ShortcutKeys } from '@atom63/ui-foundation';
 import { SidebarCollapsible } from '@atom63/ui-foundation';
 import { SidebarMenuButtonSize } from '@atom63/ui-foundation';
 import { SidebarMenuButtonTone } from '@atom63/ui-foundation';
@@ -282,7 +285,7 @@ export const AlertDialogCreateHandle: typeof AlertDialogPrimitive.createHandle;
 // @public (undocumented)
 export function AlertDialogDescription(input: AlertDialogPrimitive.Description.Props): React$1.ReactElement;
 
-// @public (undocumented)
+// @public
 export function AlertDialogFooter(input: React$1.ComponentProps<'div'> & {
     variant?: 'default' | 'bare';
 }): React$1.ReactElement;
@@ -1202,7 +1205,7 @@ export function CommandPanel(input: React$1.ComponentProps<'div'>): React$1.Reac
 export function CommandSeparator(input: React$1.ComponentProps<typeof AutocompletePrimitive.Separator>): React$1.ReactElement;
 
 // @public (undocumented)
-export function CommandShortcut(input: React$1.ComponentProps<'kbd'>): React$1.ReactElement;
+export function CommandShortcut(input: React$1.ComponentProps<'kbd'> & ShortcutTextProps): React$1.ReactElement | null;
 
 // @public (undocumented)
 export function ConnectedPanel(input: ConnectedPanelProps): React$1.ReactElement;
@@ -1348,7 +1351,7 @@ export interface ContextMenuRadioItemProps extends ContextMenu_2.RadioItem.Props
 export function ContextMenuSeparator(input: ContextMenu_2.Separator.Props): React$1.ReactElement;
 
 // @public (undocumented)
-export function ContextMenuShortcut(input: React$1.ComponentProps<'span'>): React$1.ReactElement;
+export function ContextMenuShortcut(input: React$1.ComponentProps<'span'> & ShortcutTextProps): React$1.ReactElement | null;
 
 // @public (undocumented)
 export function ContextMenuSub(props: ContextMenu_2.SubmenuRoot.Props): React$1.ReactElement;
@@ -1461,7 +1464,7 @@ export const DialogCreateHandle: typeof Dialog_2.createHandle;
 // @public (undocumented)
 export function DialogDescription(input: Dialog_2.Description.Props): React$1.ReactElement;
 
-// @public (undocumented)
+// @public
 export function DialogFooter(input: useRender.ComponentProps<'div'> & {
     variant?: DialogFooterVariant;
 }): React$1.ReactElement;
@@ -1632,7 +1635,7 @@ export interface DropdownMenuRadioItemProps extends Menu.RadioItem.Props {
 export function DropdownMenuSeparator(input: Menu.Separator.Props): React$1.ReactElement;
 
 // @public (undocumented)
-export function DropdownMenuShortcut(input: React$1.ComponentProps<'span'>): React$1.ReactElement;
+export function DropdownMenuShortcut(input: React$1.ComponentProps<'span'> & ShortcutTextProps): React$1.ReactElement | null;
 
 // @public (undocumented)
 export function DropdownMenuSub(props: Menu.SubmenuRoot.Props): React$1.ReactElement;
@@ -2140,7 +2143,13 @@ export type ItemTitleProps = useRender.ComponentProps<'div'>;
 export function Kbd(input: KbdProps): React$1.ReactElement;
 
 // @public (undocumented)
-export function KbdGroup(input: React$1.ComponentProps<'div'>): React$1.ReactElement;
+export function KbdGroup(input: KbdGroupProps): React$1.ReactElement | null;
+
+// @public (undocumented)
+export type KbdGroupProps = React$1.ComponentProps<'div'> & {
+    keys?: ShortcutKeys;
+    size?: KbdSize;
+};
 
 // @public (undocumented)
 export type KbdProps = React$1.ComponentProps<'kbd'> & {
@@ -2541,6 +2550,8 @@ export interface PanelSettingButtonProps extends Omit<ButtonProps, 'children' | 
     label: string;
 }
 
+export { platformCommands }
+
 export { PointerInput }
 
 // @public (undocumented)
@@ -2939,7 +2950,7 @@ export function SheetContent(input: SheetPopupProps): React$1.ReactElement;
 // @public (undocumented)
 export function SheetDescription(input: Dialog_2.Description.Props): React$1.ReactElement;
 
-// @public (undocumented)
+// @public
 export function SheetFooter(input: SheetFooterProps): React$1.ReactElement;
 
 // @public (undocumented)
@@ -2993,6 +3004,13 @@ export type SheetViewportProps = Dialog_2.Viewport.Props & {
     side?: SheetSide;
     variant?: SheetVariant;
 };
+
+export { ShortcutKeys }
+
+// @public (undocumented)
+export interface ShortcutTextProps {
+    keys?: ShortcutKeys;
+}
 
 // @public (undocumented)
 export function Sidebar(input: SidebarProps): React$1.ReactElement;
@@ -3713,6 +3731,9 @@ export const useFormField: () => {
 
 // @public (undocumented)
 export function usePortalContainer(): PortalContainer;
+
+// @public
+export function useShortcut(keys: ShortcutKeys | undefined): ResolvedShortcut | null;
 
 // @public (undocumented)
 export function useSidebar(): SidebarContextProps;

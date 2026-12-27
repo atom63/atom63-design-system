@@ -1,18 +1,9 @@
 import { Kbd, KbdGroup } from '@atom63/ui-react'
-import { ArrowBigUp, Command } from 'lucide-react'
 
 const SHORTCUTS = [
-  { keys: [<Command aria-label="Command" key="mod" />, 'K'], label: 'Search everything' },
-  {
-    keys: [
-      <Command aria-label="Command" key="mod" />,
-      <ArrowBigUp aria-label="Shift" key="shift" />,
-      'N',
-    ],
-    label: 'New project',
-  },
-  { keys: ['G', 'I'], label: 'Go to inbox' },
-  { keys: ['Esc'], label: 'Close the panel' },
+  { keys: 'Mod+K', label: 'Search everything' },
+  { keys: 'Shift+Mod+P', label: 'Preview the page' },
+  { keys: 'Escape', label: 'Close the panel' },
 ]
 
 export default function KbdDemo() {
@@ -22,14 +13,19 @@ export default function KbdDemo() {
         <div className="flex items-center justify-between gap-group" key={label}>
           <dt>{label}</dt>
           <dd className="m-0">
-            <KbdGroup>
-              {keys.map((key, index) => (
-                <Kbd key={index}>{key}</Kbd>
-              ))}
-            </KbdGroup>
+            <KbdGroup keys={keys} />
           </dd>
         </div>
       ))}
+      <div className="flex items-center justify-between gap-group">
+        <dt>Go to inbox</dt>
+        <dd className="m-0">
+          <KbdGroup>
+            <Kbd>G</Kbd>
+            <Kbd>I</Kbd>
+          </KbdGroup>
+        </dd>
+      </div>
     </dl>
   )
 }

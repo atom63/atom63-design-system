@@ -136,6 +136,25 @@ export const PRIMARY_BUDGET = ${literal(budget('single-primary'))}
 `
     },
   },
+  {
+    source: 'policies/platforms.json',
+    schema: 'schema/platforms.schema.json',
+    output: 'packages/ui-foundation/src/platform/platforms.generated.ts',
+    render: ({ platforms, commands, reserved }) => `${banner('policies/platforms.json')}
+
+import type { OsSystem } from '../environment'
+import type { KeyboardKind, PlatformConvention } from './types'
+
+/** How each value of the \`os\` axis behaves. Components read these, never the system's name. */
+export const platformConventions: Readonly<Record<OsSystem, PlatformConvention>> = ${literal(Object.fromEntries(Object.entries(platforms).map(([id, { dialog, shortcut }]) => [id, { dialog, shortcut }])))}
+
+/** The keys of the commands every app shares, per platform; null where the platform has none. */
+export const platformCommands = ${literal(commands)} as const
+
+/** The shortcuts the browser or the system takes before a page sees them, by keyboard. */
+export const reservedShortcuts: Readonly<Record<KeyboardKind, readonly string[]>> = ${literal(reserved)}
+`,
+  },
   // The --a63-* layer for a shadcn host without the foundation, over the manifest.
   {
     source: compatBridgeSource,

@@ -61,7 +61,7 @@ export const personalizationAxes = {
     id: 'designLanguage',
     label: 'Design language',
     description:
-      'Platform interaction conventions: component sizing, proportions, and interaction feedback. Owns NEITHER color nor shape (those are appearance).',
+      "Control sizing, proportions and press feedback. Owns NEITHER color nor shape (those are appearance), nor a system's habits (those are `os`).",
     category: 'platform',
     mechanism: 'attribute',
     attribute: 'data-a63-design-language',
@@ -341,7 +341,7 @@ export const personalizationAxes = {
     id: 'os',
     label: 'OS',
     description:
-      'OS/device chrome frame structure: window controls, launcher geometry. Peer of theme (paint) — not a visual skin. Distinct from designLanguage (interaction proportions).',
+      'The system whose habits the product follows: the order of dialog actions, shortcuts, and the frame of windows and the launcher. Peer of theme (paint), not a visual skin: any theme goes with any system. Distinct from designLanguage (control sizing and press feedback) and input (the pointer).',
     category: 'system',
     mechanism: 'attribute',
     attribute: 'data-a63-os',
@@ -349,6 +349,12 @@ export const personalizationAxes = {
     default: 'macos',
     runtime: true,
     owns: [
+      {
+        group: 'platform conventions',
+        tokens: '(platformConventions and platformCommands, read by components through UIProvider)',
+        status: 'built',
+        note: 'dialog action order and shortcuts, from packages/design/policies/platforms.json',
+      },
       {
         group: 'window + launcher structure',
         tokens: '--a63-os-window-*, --a63-os-launcher-* (+ --os-* compat aliases)',

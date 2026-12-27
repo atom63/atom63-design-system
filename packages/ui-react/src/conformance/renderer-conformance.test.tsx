@@ -75,7 +75,8 @@ import {
 } from './renderer-conformance'
 
 // The evidence this file verifies, kept by hand: a contract that adds a required state or outcome
-// fails here until a test below covers it and the entry is updated. The published
+// fails here until a test below covers it (`orders-actions-by-system`: lib/action-order.test.tsx) and
+// the entry is updated. The published
 // `reactRendererConformance` is derived from the contracts and must equal this list.
 const verifiedEvidence = [
   {
@@ -107,6 +108,7 @@ const verifiedEvidence = [
       'opening-presents-a-modal-context',
       'background-interaction-is-blocked-while-open',
       'dismissal-returns-to-the-originating-context',
+      'orders-actions-by-system',
     ],
     verifiedAccessibilityOutcomes: [
       'exposes-modal-title',
@@ -122,6 +124,7 @@ const verifiedEvidence = [
       'consequential-action-requires-explicit-confirmation',
       'cancel-dismisses-without-performing-the-action',
       'confirmation-performs-the-action-once-and-dismisses',
+      'orders-actions-by-system',
     ],
     verifiedAccessibilityOutcomes: [
       'exposes-alert-dialog-title',

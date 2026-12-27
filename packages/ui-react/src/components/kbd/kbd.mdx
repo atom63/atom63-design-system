@@ -13,6 +13,10 @@ A presentational keyboard-key cap, plus `KbdGroup` to lay out a sequence (e.g. �
 - `Kbd` → `<kbd class="a63-Kbd" data-slot="kbd" data-size>`.
 - `KbdGroup` → `<div class="a63-KbdGroup" data-slot="kbd-group">` with inline-flex layout.
 
+## Shortcuts by system
+
+`<KbdGroup keys="Mod+K" />` draws one cap a key for the system chosen with `UIProvider os` and the person's keyboard: ⌘ K or Ctrl K. It draws nothing for a shortcut the browser keeps. Answer the same `keys` with `useShortcut`.
+
 ## Contract
 
 - **Sizes:** `sm` `md` (default `md`).

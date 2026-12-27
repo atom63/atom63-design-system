@@ -5,8 +5,8 @@ import { personalizationAxes } from './axes'
  * types, and defaults derive from the personalization-axes SSOT (axes.ts).
  *
  * UIProvider stamps a subset of axes (designLanguage, mode, theme, brand, input,
- * density, surface). The remaining runtime axes (surfaceTint, typeScale, radius,
- * panel, font, os, iconTheme) are stamped by PersonalizationController /
+ * density, os, surface). The remaining runtime axes (surfaceTint, typeScale, radius,
+ * panel, font, iconTheme) and os are stamped by PersonalizationController /
  * applyPersonalization — see personalizationAxes.*.runtime.
  */
 
@@ -45,6 +45,11 @@ export interface UIEnvironment {
   designLanguage: DesignLanguage
   input: PointerInput
   mode: Mode
+  /**
+   * The system whose habits components follow (dialog action order, shortcuts). Unset, a dialog's
+   * actions keep the order they are written in and shortcuts follow the person's keyboard.
+   */
+  os?: OsSystem
   surface: Surface
   theme: Theme
 }

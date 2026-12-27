@@ -94,8 +94,13 @@
     width: 100%;
   }
 }
+/* Written main action first (Windows), the stack already starts with it. */
+.a63-AlertDialog-footer[data-action-order='action-first'] {
+  flex-direction: column;
+}
 @media (min-width: 640px) {
-  .a63-AlertDialog-footer {
+  .a63-AlertDialog-footer,
+  .a63-AlertDialog-footer[data-action-order='action-first'] {
     flex-direction: row;
     justify-content: flex-end;
   }
