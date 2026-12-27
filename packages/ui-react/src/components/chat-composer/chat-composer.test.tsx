@@ -25,6 +25,27 @@ describe('ChatComposer', () => {
     expect(onSubmit).not.toHaveBeenCalled()
   })
 
+  // Safari ends the composition before it reports the Enter that picked the word: `isComposing` is
+  // already false there, and only the key code still says that the input method took the key.
+  it('does not send the Enter that picks a word in Safari', () => {
+    const onSubmit = vi.fn()
+    render(<ChatComposer defaultValue="こんにちは" onSubmit={onSubmit} />)
+    const field = screen.getByRole('textbox')
+    fireEvent.keyDown(field, { isComposing: false, key: 'Enter', keyCode: 229 })
+    expect(onSubmit).not.toHaveBeenCalled()
+    fireEvent.keyDown(field, { key: 'Enter', keyCode: 13 })
+    expect(onSubmit).toHaveBeenCalledOnce()
+  })
+
+  it('leaves Escape to the input method while it is composing', () => {
+    const onStop = vi.fn()
+    render(<ChatComposer defaultValue="こんにちは" onStop={onStop} status="streaming" />)
+    const field = screen.getByRole('textbox')
+    fireEvent.keyDown(field, { isComposing: true, key: 'Escape' })
+    fireEvent.keyDown(field, { isComposing: false, key: 'Escape', keyCode: 229 })
+    expect(onStop).not.toHaveBeenCalled()
+  })
+
   it('enables the send button only when there is text', () => {
     const onSubmit = vi.fn()
     render(<ChatComposer onSubmit={onSubmit} />)

@@ -113,6 +113,27 @@ function wraps(field: HTMLTextAreaElement): boolean {
 }
 
 /*
+ * True while an input method owns the key. Safari ends the composition before it reports the Enter
+ * that picked the word, so `isComposing` is already false there and only the key code 229 tells.
+ */
+function isComposing(event: React.KeyboardEvent): boolean {
+  return event.nativeEvent.isComposing || event.keyCode === 229
+}
+
+/*
+ * Stop, voice and send are one button, so it keeps focus as it changes. The press that stopped a
+ * reply can go on over send: the second click of a double click, or a held Enter. These drop it.
+ */
+const freshPressOnly = {
+  onClick: (event: React.MouseEvent) => {
+    if (event.detail > 1) event.preventDefault()
+  },
+  onKeyDown: (event: React.KeyboardEvent) => {
+    if (event.key === 'Enter' && event.repeat) event.preventDefault()
+  },
+}
+
+/*
  * The message field at the bottom of a chat: a rounded field with a textarea
  * that grows with its text, the attach slot on the leading side and the
  * actions and send button on the trailing side. Inline, they share one pill
@@ -217,7 +238,7 @@ export function ChatComposer({
           onChange={event => setValue(event.currentTarget.value)}
           onKeyDown={event => {
             onKeyDown?.(event)
-            if (event.defaultPrevented) return
+            if (event.defaultPrevented || isComposing(event)) return
             if (event.key === 'Escape' && busy && onStop) {
               event.preventDefault()
               onStop()
@@ -233,7 +254,7 @@ export function ChatComposer({
               return
             }
             if (!submitOnEnter) return
-            if (event.key !== 'Enter' || event.shiftKey || event.nativeEvent.isComposing) return
+            if (event.key !== 'Enter' || event.shiftKey) return
             event.preventDefault()
             send()
           }}
@@ -261,7 +282,12 @@ export function ChatComposer({
               className="a63-ChatComposer-submit"
               data-slot="chat-composer-submit"
               disabled={disabled}
-              onClick={onStop}
+              onClick={event => {
+                // Going idle in this click makes the button a submit button before the browser acts
+                // on the click, which would send the draft.
+                event.preventDefault()
+                onStop?.()
+              }}
               shape="round"
               size="icon-sm"
               variant="default"
@@ -274,7 +300,10 @@ export function ChatComposer({
               className="a63-ChatComposer-submit"
               data-slot="chat-composer-submit"
               disabled={disabled}
-              onClick={onVoice}
+              {...freshPressOnly}
+              onClick={event => {
+                if (event.detail <= 1) onVoice()
+              }}
               shape="round"
               size="icon-sm"
               variant="default"
@@ -291,6 +320,7 @@ export function ChatComposer({
               size="icon-sm"
               type="submit"
               variant="default"
+              {...freshPressOnly}
             >
               {sendIcon ?? <ArrowUp aria-hidden />}
             </Button>
