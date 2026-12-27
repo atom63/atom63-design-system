@@ -16,7 +16,8 @@
       }
     ],
     "guidance": [
-      "Show three or four short prompts while the conversation is empty and hide them once it starts; each press sends its prompt as the reader's message."
+      "Show three or four short prompts while the conversation is empty and hide them once it starts; each press sends its prompt as the reader's message.",
+      "Once the conversation starts, pass `open={false}` instead of dropping the component, so the prompts leave before the space closes."
     ],
     "related": ["chat-composer", "chat-message", "button"]
   },
@@ -58,7 +59,12 @@
     "suggest": {
       "description": "Picking a suggestion hands its prompt to the host; with none, nothing renders.",
       "states": ["rest", "hover", "focus-visible"],
-      "outcomes": ["picking-hands-over-the-prompt", "empty-renders-nothing", "group-is-named"]
+      "outcomes": [
+        "picking-hands-over-the-prompt",
+        "empty-renders-nothing",
+        "group-is-named",
+        "leaves-when-closed"
+      ]
     },
     "disable": {
       "description": "Disabled suggestions cannot be picked.",
@@ -115,18 +121,47 @@
           "name": "takes a name of the host"
         }
       ]
+    },
+    "leaves-when-closed": {
+      "kind": "shared",
+      "description": "With `open` off the suggestions fade out, take no press while they do, then unmount.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-suggestions/chat-suggestions.browser.test.tsx",
+          "name": "fades out and unmounts when it closes"
+        }
+      ]
     }
   },
-  "motion": "none",
+  "motion": {
+    "exit": {
+      "description": "The suggestions fade out and sink once the conversation starts.",
+      "states": ["rest"],
+      "duration": {
+        "ref": "a63.motion.duration.fast"
+      },
+      "easing": {
+        "ref": "a63.motion.ease.standard"
+      },
+      "direction": "down",
+      "reducedMotion": "static"
+    }
+  },
   "contract": {
     "maturity": "preview",
     "description": "A few prompts the reader can send with one press, shown in an empty conversation above the ChatComposer. Each is an outline pill; they wrap onto more rows in a narrow column.",
     "lists": {
+      "sizes": ["sm", "md"],
       "slots": ["chat-suggestions", "chat-suggestion"],
       "states": ["rest", "hover", "focus-visible", "disabled"],
       "visualArchetypes": ["action"]
     },
     "contract": {
+      "defaultSize": "md",
+      "sizes": {
+        "$ref": "#/lists/sizes"
+      },
       "slots": {
         "$ref": "#/lists/slots"
       },

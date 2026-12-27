@@ -2,13 +2,18 @@
 
 import {
   type ChatComposerLayout,
+  type ChatComposerSize,
   type ChatComposerStatus,
   chatComposerContract,
 } from '@atom63/ui-foundation'
-import { ArrowUp, AudioLines, Square } from 'lucide-react'
+import { ArrowUp, AudioLines, Quote, Square, X } from 'lucide-react'
 import * as React from 'react'
 
+import { afterAnimations } from '../../lib/after-animations'
+import { useChatSize } from '../../lib/chat-size'
 import { cn } from '../../lib/cn'
+import { useExit } from '../../lib/use-exit'
+import { useUILabels } from '../../labels'
 import { Button } from '../button'
 import {
   InputGroup,
@@ -54,7 +59,14 @@ export type ChatComposerProps = Omit<
    * Enter. When the composer owns its value it clears the field after.
    */
   onSubmit?: (value: string) => void
+  /** Called when the reader takes the quote off. Without it the quote has no remove button. */
+  onQuoteRemove?: () => void
   placeholder?: string
+  /**
+   * Text the reader selected to ask about, shown over the field until it is sent or removed. Send
+   * it with the message, then clear it.
+   */
+  quote?: string
   /**
    * The text Up arrow brings back into an empty field, usually the reader's last message, so
    * they can edit it and send it again.
@@ -64,6 +76,8 @@ export type ChatComposerProps = Omit<
   sendIcon?: React.ReactNode
   /** The send button's accessible name. Defaults to "Send message". */
   sendLabel?: string
+  /** `sm` is a shorter field one type step down, for a side panel; keep `md` on phones. Defaults to `md`. */
+  size?: ChatComposerSize
   /** `submitted` or `streaming` turns the send button into a stop button. Defaults to idle. */
   status?: ChatComposerStatus
   /** Replaces the stop icon (a square). */
@@ -133,6 +147,57 @@ const freshPressOnly = {
   },
 }
 
+type GlyphName = 'send' | 'stop' | 'voice'
+
+/*
+ * The icon of the one button that sends, stops and starts voice. When the button changes, the old
+ * icon shrinks away as the new one grows in, in one cell, so the button is never empty. The first
+ * icon does not animate; with reduced motion the icons swap at once.
+ */
+function Glyph({
+  children,
+  name,
+}: {
+  children: React.ReactNode
+  name: GlyphName
+}): React.ReactElement {
+  const leavingRef = React.useRef<HTMLSpanElement>(null)
+  const [icons, setIcons] = React.useState<{
+    icon: React.ReactNode
+    leaving: { icon: React.ReactNode; name: GlyphName } | null
+    name: GlyphName
+    swapped: boolean
+  }>({ icon: children, leaving: null, name, swapped: false })
+  if (icons.name !== name) {
+    setIcons({
+      icon: children,
+      leaving: { icon: icons.icon, name: icons.name },
+      name,
+      swapped: true,
+    })
+  }
+  const leaving = icons.leaving?.name
+  React.useLayoutEffect(
+    () =>
+      leaving
+        ? afterAnimations(leavingRef.current, () => setIcons(now => ({ ...now, leaving: null })))
+        : undefined,
+    [leaving, name]
+  )
+  return (
+    <span className="a63-ChatComposer-glyph">
+      {icons.leaving ? (
+        <span data-leaving="" key={icons.leaving.name} ref={leavingRef}>
+          {icons.leaving.icon}
+        </span>
+      ) : null}
+      <span data-entering={icons.swapped ? '' : undefined} key={name}>
+        {children}
+      </span>
+    </span>
+  )
+}
+
 /*
  * The message field at the bottom of a chat: a rounded field with a textarea
  * that grows with its text, the attach slot on the leading side and the
@@ -160,11 +225,14 @@ export function ChatComposer({
   onStop,
   onVoice,
   onSubmit,
+  onQuoteRemove,
   onValueChange,
   placeholder,
+  quote,
   recallValue,
   sendIcon,
   sendLabel = 'Send message',
+  size,
   status = 'idle',
   stopIcon,
   stopLabel = 'Stop response',
@@ -175,6 +243,10 @@ export function ChatComposer({
   voiceLabel = 'Start voice mode',
   ...props
 }: ChatComposerProps): React.ReactElement {
+  const labels = useUILabels()
+  const resolvedSize = useChatSize(size)
+  const quoteId = React.useId()
+  const quoted = useExit<string, HTMLDivElement>(quote || null)
   const coarse = useCoarsePointer()
   const submitOnEnter = submitOnEnterProp ?? !coarse
   const [ownValue, setOwnValue] = React.useState(defaultValue)
@@ -218,6 +290,7 @@ export function ChatComposer({
       data-disabled={disabled ? '' : undefined}
       data-layout={layout}
       data-multiline={multiline ? '' : undefined}
+      data-size={resolvedSize}
       data-slot="chat-composer"
       data-status={status}
       onSubmit={event => {
@@ -226,13 +299,49 @@ export function ChatComposer({
       }}
       {...props}
     >
-      <InputGroup className="a63-ChatComposer-group" disabled={disabled} ref={groupRef}>
+      {quoted.shown ? (
+        <div
+          className="a63-ChatComposer-quote"
+          data-leaving={quoted.leaving ? '' : undefined}
+          data-slot="chat-composer-quote"
+          inert={quoted.leaving}
+          ref={quoted.ref}
+        >
+          <Quote aria-hidden />
+          <blockquote id={quoteId}>{quoted.shown}</blockquote>
+          {onQuoteRemove ? (
+            <Button
+              aria-label={labels.removeQuote}
+              onClick={() => {
+                onQuoteRemove()
+                groupRef.current?.querySelector('textarea')?.focus()
+              }}
+              size="icon-xs"
+              tone="muted"
+              variant="ghost"
+            >
+              <X aria-hidden />
+            </Button>
+          ) : null}
+        </div>
+      ) : null}
+      <InputGroup
+        className="a63-ChatComposer-group"
+        disabled={disabled}
+        ref={groupRef}
+        size={resolvedSize}
+      >
         <InputGroupTextarea
           aria-label={label}
           data-slot="chat-composer-field"
           rows={1}
           textareaClassName="a63-ChatComposer-field"
           {...fieldProps}
+          aria-describedby={
+            [quote ? quoteId : undefined, fieldProps['aria-describedby']]
+              .filter(Boolean)
+              .join(' ') || undefined
+          }
           disabled={disabled}
           enterKeyHint={submitOnEnter ? 'send' : 'enter'}
           onChange={event => setValue(event.currentTarget.value)}
@@ -292,7 +401,7 @@ export function ChatComposer({
               size="icon-sm"
               variant="default"
             >
-              {stopIcon ?? <Square aria-hidden fill="currentColor" />}
+              <Glyph name="stop">{stopIcon ?? <Square aria-hidden fill="currentColor" />}</Glyph>
             </Button>
           ) : onVoice && empty ? (
             <Button
@@ -308,7 +417,7 @@ export function ChatComposer({
               size="icon-sm"
               variant="default"
             >
-              {voiceIcon ?? <AudioLines aria-hidden />}
+              <Glyph name="voice">{voiceIcon ?? <AudioLines aria-hidden />}</Glyph>
             </Button>
           ) : (
             <Button
@@ -322,7 +431,7 @@ export function ChatComposer({
               variant="default"
               {...freshPressOnly}
             >
-              {sendIcon ?? <ArrowUp aria-hidden />}
+              <Glyph name="send">{sendIcon ?? <ArrowUp aria-hidden />}</Glyph>
             </Button>
           )}
         </InputGroupAddon>

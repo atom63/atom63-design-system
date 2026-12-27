@@ -1,9 +1,10 @@
 'use client'
 
-import type { ChatStepStatus } from '@atom63/ui-foundation'
+import type { ChatStepsSize, ChatStepStatus } from '@atom63/ui-foundation'
 import { CircleCheck, CircleDashed, CircleX } from 'lucide-react'
 import type * as React from 'react'
 
+import { useChatSize } from '../../lib/chat-size'
 import { cn } from '../../lib/cn'
 import {
   Collapsible,
@@ -22,6 +23,8 @@ export type ChatStepsProps = Omit<CollapsibleProps, 'children' | 'className'> & 
   icon?: React.ReactNode
   /** The trigger text: "Thinking", "Used 3 tools", "Thought for 12 seconds". */
   label: React.ReactNode
+  /** `sm` is one type step down, for a side panel. Defaults to the ChatMessageList's size around it, else `md`. */
+  size?: ChatStepsSize
 }
 
 /*
@@ -35,10 +38,17 @@ export function ChatSteps({
   className,
   icon,
   label,
+  size,
   ...props
 }: ChatStepsProps): React.ReactElement {
+  const resolvedSize = useChatSize(size)
   return (
-    <Collapsible className={cn('a63-ChatSteps', className)} data-slot="chat-steps" {...props}>
+    <Collapsible
+      className={cn('a63-ChatSteps', className)}
+      data-size={resolvedSize}
+      data-slot="chat-steps"
+      {...props}
+    >
       <CollapsibleTrigger className="a63-ChatSteps-trigger" data-slot="chat-steps-trigger">
         {icon ? (
           <span aria-hidden="true" className="a63-ChatSteps-icon">

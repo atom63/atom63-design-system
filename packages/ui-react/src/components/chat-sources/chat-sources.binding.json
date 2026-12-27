@@ -13,20 +13,45 @@
       "selector": " :is(.a63-ChatSources-icon, .a63-Collapsible-indicator)"
     },
     "content": " .a63-ChatSources-list",
-    "source": { "at": ".a63-ChatSource-link" },
-    "icon": { "in": "source", "selector": " .a63-ChatSource-icon" },
-    "title": { "in": "source", "selector": " .a63-ChatSource-title" },
-    "description": { "in": "source", "selector": " .a63-ChatSource-description" }
+    "source": {
+      "at": ".a63-ChatSource-link"
+    },
+    "icon": {
+      "in": "source",
+      "selector": " .a63-ChatSource-icon"
+    },
+    "title": {
+      "in": "source",
+      "selector": " .a63-ChatSource-title"
+    },
+    "description": {
+      "in": "source",
+      "selector": " .a63-ChatSource-description"
+    }
   },
-  "axes": {},
+  "axes": {
+    "size": "data-size"
+  },
   "states": {
     "hover": [
-      { "part": "trigger", "selectors": [":hover"] },
-      { "part": "source", "selectors": [":is(a):hover"] }
+      {
+        "part": "trigger",
+        "selectors": [":hover"]
+      },
+      {
+        "part": "source",
+        "selectors": [":is(a):hover"]
+      }
     ],
     "focus-visible": [
-      { "part": "trigger", "selectors": [":focus-visible"] },
-      { "part": "source", "selectors": [":focus-visible"] }
+      {
+        "part": "trigger",
+        "selectors": [":focus-visible"]
+      },
+      {
+        "part": "source",
+        "selectors": [":focus-visible"]
+      }
     ]
   }
 }

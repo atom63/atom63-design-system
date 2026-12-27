@@ -18,11 +18,13 @@
     "--typography-base-font-size": "15px",
     "--typography-base-line-height": "23px",
     "--typography-sm-font-size": "13px",
-    "--typography-sm-line-height": "20px"
+    "--typography-sm-line-height": "20px",
+    "--typography-xs-font-size": "12px",
+    "--typography-xs-line-height": "18px"
   },
-  "base": "rest",
+  "base": "md/rest",
   "cells": {
-    "rest": {
+    "md/rest": {
       "root": {
         "property:background-color": ["oklch(0.9911 0 none)","oklch(0.2134 0 none)","oklch(0.9762 0.0083 259.35)","oklch(0.2378 0.0124 259.35)","oklch(1 0 none)","oklch(0.2045 0 none)","oklch(0.8051 0 none)","oklch(0.3485 0 none)","oklch(0.9871 0.0064 213.1)","oklch(0.1821 0.0322 260.89)"],
         "property:border-color": ["oklch(0.931 0 none)","oklch(0.3485 0 none)","oklch(0.8693 0.0124 259.35)","oklch(0.3647 0.0124 259.35)","oklch(0.922 0 none)","oklch(1 0 none / 0.1)","oklch(0.5797 0 none)","oklch(0.0871 0 none)","oklch(0.7801 0.0638 256.38)","oklch(0.3526 0.0561 252.34)"],
@@ -70,13 +72,36 @@
         "property:inline-size": "14px"
       }
     },
-    "denied": {},
-    "allowed": {
+    "sm/rest": {
+      "root": {
+        "property:font-size": "13px",
+        "property:line-height": "20px",
+        "property:padding-block": "8px",
+        "property:padding-inline": "12px"
+      },
+      "description": {
+        "property:font-size": "12px",
+        "property:line-height": "18px"
+      },
+      "result": {
+        "property:font-size": "12px",
+        "property:line-height": "18px"
+      }
+    },
+    "sm/denied": {},
+    "sm/allowed": {
       "result-icon": {
         "property:color": ["oklch(0.5835 0.1396 156.73)","oklch(0.704 0.1553 158.82)","oklch(0.5835 0.1396 156.73)","oklch(0.704 0.1553 158.82)","oklch(0.5835 0.1396 156.73)","oklch(0.704 0.1553 158.82)","oklch(0.3283 0.0887 150.81)","oklch(0.704 0.1553 158.82)","oklch(0.5835 0.1396 156.73)","oklch(0.704 0.1553 158.82)"]
       }
     },
-    "requested": {}
+    "sm/requested": {},
+    "md/denied": {},
+    "md/allowed": {
+      "result-icon": {
+        "property:color": ["oklch(0.5835 0.1396 156.73)","oklch(0.704 0.1553 158.82)","oklch(0.5835 0.1396 156.73)","oklch(0.704 0.1553 158.82)","oklch(0.5835 0.1396 156.73)","oklch(0.704 0.1553 158.82)","oklch(0.3283 0.0887 150.81)","oklch(0.704 0.1553 158.82)","oklch(0.5835 0.1396 156.73)","oklch(0.704 0.1553 158.82)"]
+      }
+    },
+    "md/requested": {}
   },
   "unevaluable": {
 

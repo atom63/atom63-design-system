@@ -28,4 +28,11 @@ describe('ChatSuggestions', () => {
     render(<ChatSuggestions aria-label="Try asking" onSelect={() => {}} suggestions={prompts} />)
     expect(screen.getByRole('group', { name: 'Try asking' })).toBeInTheDocument()
   })
+
+  it('renders nothing when it starts closed', () => {
+    const { container } = render(
+      <ChatSuggestions onSelect={() => {}} open={false} suggestions={prompts} />
+    )
+    expect(container).toBeEmptyDOMElement()
+  })
 })

@@ -10,6 +10,7 @@ import { useReducedMotion } from 'motion/react'
 import * as React from 'react'
 
 import { useUILabels } from '../../labels'
+import { useChatSize } from '../../lib/chat-size'
 import { cn } from '../../lib/cn'
 
 export type ChatStatusProps = Omit<React.ComponentProps<'span'>, 'children'> & {
@@ -89,12 +90,13 @@ export function ChatStatus({
   children,
   className,
   icon,
-  size = chatStatusContract.defaultSize,
+  size,
   startedAt,
   status = chatStatusContract.defaultStatus,
   ...props
 }: ChatStatusProps): React.ReactElement {
   const labels = useUILabels()
+  const resolvedSize = useChatSize(size)
   const reduceMotion = useReducedMotion()
   const working = status === 'working'
   const elapsed = useElapsed(working ? startedAt?.valueOf() : undefined)
@@ -113,7 +115,7 @@ export function ChatStatus({
   return (
     <span
       className={cn('a63-ChatStatus', className)}
-      data-size={size}
+      data-size={resolvedSize}
       data-slot="chat-status"
       data-status={status}
       {...props}

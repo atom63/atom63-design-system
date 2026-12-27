@@ -1,0 +1,206 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "chat-change",
+  "description": "How ChatChange looks at each size and status: the marker archetype, a bare row with no box of its own. The thumbnail, the sentence and the actions sit an item step apart; the sentence reads in the primary text at the small type step (extra-small at sm), the details under it in the secondary text, started where the sentence starts. An undone change turns to the secondary text with a line through it. The web renderer prints it as the rules of chat-change.css; chat-change.native.css holds the layout and the line's transition.",
+  "axes": ["size", "status"],
+  "axisDefaults": {
+    "status": "applied"
+  },
+  "axisLists": {
+    "status": "statuses"
+  },
+  "rules": [
+    {
+      "description": "The change: an item step between the thumbnail, the sentence and the actions; the small type step.",
+      "part": "root",
+      "when": {},
+      "slots": {
+        "media-size": {
+          "var": "--a63-control-height-lg"
+        },
+        "icon-size": {
+          "var": "--a63-control-icon-size-sm"
+        },
+        "gap": {
+          "var": "--a63-space-2"
+        }
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-text-primary"
+        },
+        "font-size": {
+          "var": "--typography-sm-font-size"
+        },
+        "line-height": {
+          "var": "--typography-sm-line-height"
+        }
+      }
+    },
+    {
+      "description": "size=\"sm\": the extra-small type step and a smaller thumbnail.",
+      "part": "root",
+      "when": {
+        "size": "sm"
+      },
+      "slots": {
+        "media-size": {
+          "var": "--a63-control-height-sm"
+        },
+        "gap": {
+          "var": "--a63-space-1_5"
+        }
+      },
+      "properties": {
+        "font-size": {
+          "var": "--typography-xs-font-size"
+        },
+        "line-height": {
+          "var": "--typography-xs-line-height"
+        }
+      }
+    },
+    {
+      "description": "The row of the thumbnail, the sentence and the actions.",
+      "part": "header",
+      "when": {},
+      "properties": {
+        "gap": {
+          "ref": "chat-change.gap"
+        }
+      }
+    },
+    {
+      "description": "The thumbnail: a small square with a subtle edge, so a picture as light as the page still has an outline.",
+      "part": "media",
+      "when": {},
+      "properties": {
+        "inline-size": {
+          "ref": "chat-change.media-size"
+        },
+        "block-size": {
+          "ref": "chat-change.media-size"
+        },
+        "border": {
+          "seq": [
+            {
+              "var": "--a63-control-border-width"
+            },
+            {
+              "keyword": "solid"
+            },
+            {
+              "var": "--a63-border-subtle"
+            }
+          ]
+        },
+        "border-radius": {
+          "var": "--radius-sm"
+        },
+        "background-color": {
+          "var": "--a63-surface-muted"
+        }
+      }
+    },
+    {
+      "description": "The sentence with details: a quiet text button, at the control's height and radius.",
+      "part": "trigger",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-1"
+        },
+        "min-block-size": {
+          "var": "--a63-control-min-size"
+        },
+        "border-radius": {
+          "var": "--a63-control-radius"
+        }
+      }
+    },
+    {
+      "description": "Focus: the control focus ring, one ring width outside the sentence.",
+      "part": "trigger",
+      "when": {
+        "state": "focus-visible"
+      },
+      "properties": {
+        "outline-width": {
+          "var": "--a63-control-focus-ring-width"
+        },
+        "outline-style": {
+          "keyword": "solid"
+        },
+        "outline-color": {
+          "var": "--a63-control-focus-ring-color",
+          "fallback": {
+            "var": "--a63-focus-ring"
+          }
+        },
+        "outline-offset": {
+          "var": "--a63-control-focus-ring-width"
+        }
+      }
+    },
+    {
+      "description": "An undone change: the sentence in the secondary text.",
+      "part": "title",
+      "when": {
+        "status": "undone"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "While the person looks at how it was: the secondary text.",
+      "part": "title",
+      "when": {
+        "state": "comparing"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "The details: secondary text, a tight step between lines and an item step under the sentence.",
+      "part": "content",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-1"
+        },
+        "padding-block-start": {
+          "var": "--a63-space-1"
+        },
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "One detail: a group step at least between its name and its values.",
+      "part": "detail",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-4"
+        }
+      }
+    },
+    {
+      "description": "A detail's values: a tight step around the arrow.",
+      "part": "values",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-1"
+        }
+      }
+    }
+  ]
+}

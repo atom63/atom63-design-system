@@ -1,8 +1,10 @@
 'use client'
 
+import type { ChatSourcesSize } from '@atom63/ui-foundation'
 import { FileText, Globe } from 'lucide-react'
-import type * as React from 'react'
+import * as React from 'react'
 
+import { useChatSize } from '../../lib/chat-size'
 import { cn } from '../../lib/cn'
 import {
   Collapsible,
@@ -18,8 +20,13 @@ export type ChatSourcesProps = Omit<CollapsibleProps, 'children' | 'className'> 
   className?: string
   /** An icon before the label. */
   icon?: React.ReactNode
-  /** The trigger text, which counts the sources: "Used 4 sources". */
+  /**
+   * The trigger text, which counts the sources: "Used 4 sources". A single ChatSource shows by
+   * itself on one line, with nothing to unfold; the label then only names its list.
+   */
   label: React.ReactNode
+  /** `sm` is one type step down, for a side panel. Defaults to the ChatMessageList's size around it, else `md`. */
+  size?: ChatSourcesSize
 }
 
 /*
@@ -27,29 +34,52 @@ export type ChatSourcesProps = Omit<CollapsibleProps, 'children' | 'className'> 
  * that counts them, under the reply. It reads like ChatSteps, its neighbour in
  * a reply: a quiet text trigger and a list that hangs under it, so the two
  * stack as one quiet band. Built on Collapsible: the trigger is a button with
- * aria-expanded and the list is a list.
+ * aria-expanded and the list is a list. One source needs no fold: it shows on
+ * one line, its host beside its title.
  */
 export function ChatSources({
   children,
   className,
   icon,
   label,
+  size,
   ...props
 }: ChatSourcesProps): React.ReactElement {
+  const resolvedSize = useChatSize(size)
+  const sources = React.Children.toArray(children)
+  const [only] = sources
+  const single = sources.length === 1 && React.isValidElement(only) && only.type === ChatSource
   return (
-    <Collapsible className={cn('a63-ChatSources', className)} data-slot="chat-sources" {...props}>
-      <CollapsibleTrigger className="a63-ChatSources-trigger" data-slot="chat-sources-trigger">
-        {icon ? (
-          <span aria-hidden="true" className="a63-ChatSources-icon">
-            {icon}
-          </span>
-        ) : null}
-        <span className="a63-ChatSources-label">{label}</span>
-        <CollapsibleIndicator />
-      </CollapsibleTrigger>
-      <CollapsibleContent className="a63-ChatSources-content" data-slot="chat-sources-content">
-        <ul className="a63-ChatSources-list">{children}</ul>
-      </CollapsibleContent>
+    <Collapsible
+      className={cn('a63-ChatSources', className)}
+      data-single={single ? '' : undefined}
+      data-size={resolvedSize}
+      data-slot="chat-sources"
+      {...props}
+    >
+      {single ? (
+        <ul
+          aria-label={typeof label === 'string' ? label : undefined}
+          className="a63-ChatSources-list"
+        >
+          {children}
+        </ul>
+      ) : (
+        <>
+          <CollapsibleTrigger className="a63-ChatSources-trigger" data-slot="chat-sources-trigger">
+            {icon ? (
+              <span aria-hidden="true" className="a63-ChatSources-icon">
+                {icon}
+              </span>
+            ) : null}
+            <span className="a63-ChatSources-label">{label}</span>
+            <CollapsibleIndicator />
+          </CollapsibleTrigger>
+          <CollapsibleContent className="a63-ChatSources-content" data-slot="chat-sources-content">
+            <ul className="a63-ChatSources-list">{children}</ul>
+          </CollapsibleContent>
+        </>
+      )}
     </Collapsible>
   )
 }

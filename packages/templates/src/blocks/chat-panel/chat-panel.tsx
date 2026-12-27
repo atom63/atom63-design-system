@@ -1,4 +1,4 @@
-import type { ChatComposerStatus, ChatStepStatus } from '@atom63/ui-foundation'
+import type { ChatComposerSize, ChatComposerStatus, ChatStepStatus } from '@atom63/ui-foundation'
 import {
   Avatar,
   AvatarFallback,
@@ -14,8 +14,12 @@ import {
   ChatStatus,
   ChatStep,
   ChatSteps,
+  ChatSuggestions,
   ChatTypingIndicator,
+  Collapsible,
+  CollapsibleContent,
   CopyButton,
+  useChatAutoScroll,
 } from '@atom63/ui-react'
 import { Plus, Sparkles, SquarePen, ThumbsDown, ThumbsUp, X } from 'lucide-react'
 import { type ReactNode, useEffect, useRef, useState } from 'react'
@@ -155,6 +159,8 @@ export interface ChatThreadProps {
   onSend: (text: string) => void
   onStop?: () => void
   placeholder?: string
+  /** `sm` is one type step down, for a panel in a dense tool. Keep `md` on phones and on a page. */
+  size?: ChatComposerSize
   /** `submitted` or `streaming` turns send into stop. */
   status?: ChatComposerStatus
   /** Starter prompts on the start screen; one tap sends it. */
@@ -366,6 +372,7 @@ function Reply({
   onFeedback,
   onRetry,
   renderData,
+  size,
   toolDetail,
   toolLabel,
 }: {
@@ -378,6 +385,7 @@ function Reply({
   /** Given for the last reply only: an older one cannot be asked again in its place. */
   onRetry?: ChatThreadProps['onRetry']
   renderData?: ChatThreadProps['renderData']
+  size: ChatComposerSize
   toolDetail?: ChatThreadProps['toolDetail']
   toolLabel?: ChatThreadProps['toolLabel']
 }) {
@@ -385,7 +393,11 @@ function Reply({
   const done = !message.streaming && message.text !== ''
   const retry =
     onRetry && message.retryable !== false && (message.error || message.stopped) ? (
-      <Button onClick={() => onRetry(message.id)} size="sm" variant="outline">
+      <Button
+        onClick={() => onRetry(message.id)}
+        size={size === 'sm' ? 'xs' : 'sm'}
+        variant="outline"
+      >
         Try again
       </Button>
     ) : undefined
@@ -473,8 +485,9 @@ function Reply({
 
 /*
  * The conversation: a scrolling transcript over the composer. With no
- * messages it shows the start screen, a greeting and suggestion chips. It
- * scrolls to the newest turn as turns arrive. It holds no conversation state:
+ * messages it shows the start screen, a greeting and suggestion chips, which
+ * leave as the first turn arrives. It stays at the newest turn while the reader
+ * is there. It holds no conversation state:
  * the host passes the messages and status and handles send and stop, from
  * `@atom63/agent` (map each AgentMessage to { id, from: role, parts, text:
  * getMessageText(message), streaming: status === 'streaming', stopped: status
@@ -496,6 +509,7 @@ export function ChatThread({
   onStop,
   placeholder = 'Ask anything',
   renderData,
+  size = 'md',
   status = 'idle',
   suggestions = [],
   toolDetail,
@@ -503,18 +517,19 @@ export function ChatThread({
 }: ChatThreadProps) {
   const scroller = useRef<HTMLDivElement>(null)
   const last = messages.at(-1)
-  const lastText = last?.text.length ?? 0
-  const lastEnded = Boolean(last?.stopped || last?.error)
   // Replies that had already ended when the conversation opened: old news, not announced.
   const [endedBefore] = useState(
     () => new Set(messages.filter(entry => entry.stopped || entry.error).map(entry => entry.id))
   )
 
+  // Follows the reply while the reader is at the newest turn, and goes back there when they send.
+  const { scrollToLatest } = useChatAutoScroll(scroller)
+  const lastSent = messages.filter(entry => entry.from === 'user').at(-1)?.id
   useEffect(() => {
-    const element = scroller.current
-    if (element) element.scrollTop = element.scrollHeight
-  }, [messages.length, lastEnded, lastText])
+    if (lastSent !== undefined) scrollToLatest('auto')
+  }, [lastSent, scrollToLatest])
 
+  const empty = messages.length === 0
   const column = layout === 'page' ? 'mx-auto w-full max-w-3xl' : 'w-full'
   const field = (
     <ChatComposer
@@ -535,6 +550,7 @@ export function ChatThread({
       onStop={onStop}
       onSubmit={onSend}
       placeholder={placeholder}
+      size={size}
       status={status}
     />
   )
@@ -547,46 +563,26 @@ export function ChatThread({
     field
   )
 
-  if (messages.length === 0) {
-    return (
-      <div className="px-inset flex min-h-0 flex-1 flex-col justify-center overflow-y-auto py-8">
-        <div className={[column, 'gap-section flex flex-col'].filter(Boolean).join(' ')}>
-          <h2
-            className={[
-              'font-heading text-foreground text-center font-semibold',
-              layout === 'page' ? 'text-3xl' : 'text-xl',
-            ]
-              .filter(Boolean)
-              .join(' ')}
-          >
-            {greeting}
-          </h2>
-          {composer}
-          {suggestions.length ? (
-            <ul aria-label="Suggestions" className="gap-item flex flex-wrap justify-center">
-              {suggestions.map(suggestion => (
-                <li key={suggestion}>
-                  <Button
-                    onClick={() => onSend(suggestion)}
-                    shape="round"
-                    size="sm"
-                    variant="outline"
-                  >
-                    {suggestion}
-                  </Button>
-                </li>
-              ))}
-            </ul>
-          ) : null}
-        </div>
-      </div>
-    )
-  }
-
+  // One tree for the start screen and the conversation: the composer keeps its focus and draft, and
+  // moves down to its place as the greeting and the suggestions leave.
   return (
-    <div className="flex min-h-0 flex-1 flex-col">
-      <div className="px-inset min-h-0 flex-1 overflow-y-auto py-6" ref={scroller}>
-        <ChatMessageList aria-label="Conversation" className={column} tabIndex={0}>
+    <div
+      className={['flex min-h-0 flex-1 flex-col', empty && 'overflow-y-auto']
+        .filter(Boolean)
+        .join(' ')}
+    >
+      <div
+        className={['px-inset min-h-0 flex-1 overflow-y-auto', !empty && 'py-6']
+          .filter(Boolean)
+          .join(' ')}
+        ref={scroller}
+      >
+        <ChatMessageList
+          aria-label="Conversation"
+          className={column}
+          size={size}
+          tabIndex={empty ? undefined : 0}
+        >
           {messages.map(message =>
             message.from === 'user' ? (
               <ChatMessage
@@ -606,6 +602,7 @@ export function ChatThread({
                 onFeedback={onFeedback}
                 onRetry={message === last ? onRetry : undefined}
                 renderData={renderData}
+                size={size}
                 toolDetail={toolDetail}
                 toolLabel={toolLabel}
               />
@@ -614,8 +611,44 @@ export function ChatThread({
         </ChatMessageList>
       </div>
       <div className="px-inset pb-4">
-        <div className={column}>{composer}</div>
+        <div className={column}>
+          <Collapsible open={empty}>
+            <CollapsibleContent>
+              <h2
+                className={[
+                  'font-heading text-foreground pb-section text-center font-semibold',
+                  layout === 'page' ? 'text-3xl' : 'text-xl',
+                ]
+                  .filter(Boolean)
+                  .join(' ')}
+              >
+                {greeting}
+              </h2>
+            </CollapsibleContent>
+          </Collapsible>
+          {composer}
+          <Collapsible open={empty && suggestions.length > 0}>
+            <CollapsibleContent>
+              <ChatSuggestions
+                className="pt-section justify-center"
+                onSelect={onSend}
+                open={empty}
+                size={size}
+                suggestions={suggestions}
+              />
+            </CollapsibleContent>
+          </Collapsible>
+        </div>
       </div>
+      <div
+        aria-hidden
+        className={[
+          'min-h-0 basis-0 transition-[flex-grow] duration-(--a63-motion-duration-normal) ease-(--a63-motion-ease-standard) motion-reduce:transition-none',
+          empty ? 'grow' : 'grow-0',
+        ]
+          .filter(Boolean)
+          .join(' ')}
+      />
     </div>
   )
 }

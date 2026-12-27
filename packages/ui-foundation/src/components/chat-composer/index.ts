@@ -2,6 +2,7 @@
 export {
   chatComposerContract,
   chatComposerLayouts,
+  chatComposerSizes,
   chatComposerSlots,
   chatComposerStates,
   chatComposerStatuses,
@@ -10,6 +11,7 @@ export {
 export type {
   ChatComposerContract,
   ChatComposerLayout,
+  ChatComposerSize,
   ChatComposerSlot,
   ChatComposerState,
   ChatComposerStatus,

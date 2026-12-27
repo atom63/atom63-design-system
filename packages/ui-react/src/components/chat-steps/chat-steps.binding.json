@@ -10,16 +10,38 @@
     "trigger": " .a63-ChatSteps-trigger",
     "content": " .a63-ChatSteps-list",
     "step": " .a63-ChatStep",
-    "icon": { "in": "step", "selector": " .a63-ChatStep-icon" },
-    "title": { "in": "step", "selector": " .a63-ChatStep-title" },
-    "description": { "in": "step", "selector": " .a63-ChatStep-description" },
-    "connector": { "in": "step", "selector": ":not(:last-child)::after" }
+    "icon": {
+      "in": "step",
+      "selector": " .a63-ChatStep-icon"
+    },
+    "title": {
+      "in": "step",
+      "selector": " .a63-ChatStep-title"
+    },
+    "description": {
+      "in": "step",
+      "selector": " .a63-ChatStep-description"
+    },
+    "connector": {
+      "in": "step",
+      "selector": ":not(:last-child)::after"
+    }
   },
   "axes": {
-    "status": { "part": "step", "attribute": "data-status" }
+    "size": "data-size",
+    "status": {
+      "part": "step",
+      "attribute": "data-status"
+    }
   },
   "states": {
-    "hover": { "part": "trigger", "selectors": [":hover"] },
-    "focus-visible": { "part": "trigger", "selectors": [":focus-visible"] }
+    "hover": {
+      "part": "trigger",
+      "selectors": [":hover"]
+    },
+    "focus-visible": {
+      "part": "trigger",
+      "selectors": [":focus-visible"]
+    }
   }
 }

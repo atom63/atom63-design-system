@@ -12,7 +12,7 @@ import { checkCells, force, host, type Drawn } from './cells'
  * focus are forced on the trigger, open is the trigger's attribute.
  */
 async function draw(id: string): Promise<Drawn> {
-  const [status, state] = id.split('/')
+  const [size, status, state] = id.split('/')
   const el = (tag: string, className: string, slot?: string) => {
     const element = document.createElement(tag)
     element.className = className
@@ -20,6 +20,7 @@ async function draw(id: string): Promise<Drawn> {
     return element
   }
   const root = el('div', 'a63-ChatSteps', 'chat-steps')
+  root.dataset.size = size
   const trigger = el('button', 'a63-ChatSteps-trigger', 'chat-steps-trigger') as HTMLButtonElement
   trigger.type = 'button'
   trigger.textContent = 'Searched 3 sources'

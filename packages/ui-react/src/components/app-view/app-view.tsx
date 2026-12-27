@@ -11,6 +11,7 @@ import {
 import * as React from 'react'
 
 import { cn } from '../../lib/cn'
+import { useKeyboardInset } from '../../hooks/use-keyboard-inset'
 import type { Ground } from '../../lib/ground'
 import { mergeRefs } from '../../lib/merge-refs'
 import {
@@ -48,7 +49,9 @@ export type AppViewProps = Omit<React.ComponentProps<'div'>, 'children'> & {
    * the tab bar on narrow screens only. `phone`: a phone app screen, edge to
    * edge, with no side panel and the tab bar always shown. It stamps
    * `data-a63-form-factor="phone"`, which sets phone-sized type and controls
-   * (body 17px, 44px controls) for everything inside.
+   * (body 17px, 44px controls) for everything inside. While the on-screen
+   * keyboard is up, the view ends above it and the tab bar steps aside, so a
+   * docked composer stays in sight.
    */
   layout?: AppViewLayout
   /**
@@ -200,6 +203,7 @@ export function AppView({
   const rootRefs = React.useMemo(() => mergeRefs(rootRef, ref), [ref])
   const barsKey = `${topBar ? 't' : ''}${bottomBar ? 'b' : ''}${tabBar ? 'n' : ''}${spansMain ? 's' : ''}`
   useAppViewBarSizes(rootRef, barsKey)
+  useKeyboardInset(rootRef, { enabled: layout === 'phone' })
   const panelRef = React.useRef<HTMLElement | null>(null)
   const asideRef = React.useRef<HTMLElement | null>(null)
   const ids = React.useId()

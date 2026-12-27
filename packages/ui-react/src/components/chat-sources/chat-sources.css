@@ -97,8 +97,28 @@ a.a63-ChatSource-link::before {
   min-width: 0;
 }
 
+/* One source: the title and its host share the line, and a long title is cut before the host is. */
+.a63-ChatSources[data-single] .a63-ChatSource-body {
+  flex-direction: row;
+  align-items: baseline;
+  column-gap: var(--a63-space-2);
+}
+
+.a63-ChatSources[data-single] .a63-ChatSource-description {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+}
+
 .a63-ChatSource-title {
   overflow-wrap: anywhere;
+}
+
+.a63-ChatSources[data-single] .a63-ChatSource-title {
+  flex: 0 99 auto;
+  min-inline-size: 25%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .a63-ChatSource-description {
@@ -115,6 +135,12 @@ a.a63-ChatSource-link::before {
   color: var(--a63-text-secondary);
   font-size: var(--typography-sm-font-size);
   line-height: var(--typography-sm-line-height);
+}
+
+/* size="sm", for a side panel: the extra-small type step. */
+.a63-ChatSources[data-size='sm'] {
+  font-size: var(--typography-xs-font-size);
+  line-height: var(--typography-xs-line-height);
 }
 
 /* The trigger: a quiet text button at the control's height and radius, a tight step above and below, its icon, label and indicator a step and a half apart, at a medium weight. */

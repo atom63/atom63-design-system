@@ -6,20 +6,35 @@
     "--a63-action-neutral-foreground": ["oklch(0.9821 0 none)","oklch(0.1776 0 none)","oklch(0.9821 0 none)","oklch(0.1776 0 none)","oklch(0.9821 0 none)","oklch(0.1776 0 none)","oklch(0.9821 0 none)","oklch(0.1776 0 none)","oklch(0.9823 0.0114 213.1)","oklch(0.1505 0.028 264.05)"],
     "--a63-control-font-size-xs": "12px",
     "--a63-space-1": "4px",
+    "--a63-space-1_5": "6px",
     "--a63-space-2": "8px",
+    "--a63-space-3": "12px",
+    "--a63-surface-muted": ["oklch(0.9551 0 none)","oklch(0.252 0 none)","oklch(0.9567 0.0145 259.35)","oklch(0.254 0.0207 259.35)","oklch(0.97 0 none)","oklch(0.2685 0 none)","oklch(0.9067 0 none)","oklch(0.4017 0 none)","oklch(0.959 0.0251 218.18)","oklch(0.2326 0.0392 257.28)"],
     "--a63-text-secondary": ["oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.5551 0 none)","oklch(0.7101 0 none)","oklch(0.3007 0 none)","oklch(0.8989 0 none)","oklch(0.3023 0.1344 261.44)","oklch(0.8225 0.0974 242.54)"],
     "--radius-2xl": ["18px","18px","18px","18px","18px","18px","0px","0px","0px","0px"],
-    "--radius-full": ["28px","28px","28px","28px","28px","28px","0px","0px","0px","0px"]
+    "--radius-full": ["28px","28px","28px","28px","28px","28px","0px","0px","0px","0px"],
+    "--radius-lg": ["10px","10px","10px","10px","10px","10px","0px","0px","0px","0px"],
+    "--typography-sm-font-size": "13px",
+    "--typography-sm-line-height": "20px"
   },
-  "base": "inline/rest",
+  "base": "md/inline/rest",
   "cells": {
-    "inline/rest": {
+    "md/inline/rest": {
       "root": {
         "property:gap": "8px",
+        "slot:field-padding-block": "6px",
         "slot:group-radius": ["28px","28px","28px","28px","28px","28px","0px","0px","0px","0px"],
         "slot:submit-empty-background": ["oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2046 0 none)","oklch(0.9222 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2016 0.0896 261.44)","oklch(0.9308 0.0424 229.08)"],
         "slot:submit-empty-foreground": ["oklch(0.9821 0 none)","oklch(0.1776 0 none)","oklch(0.9821 0 none)","oklch(0.1776 0 none)","oklch(0.9821 0 none)","oklch(0.1776 0 none)","oklch(0.9821 0 none)","oklch(0.1776 0 none)","oklch(0.9823 0.0114 213.1)","oklch(0.1505 0.028 264.05)"],
         "slot:submit-empty-opacity": "0.56"
+      },
+      "quote": {
+        "property:background-color": ["oklch(0.9551 0 none)","oklch(0.252 0 none)","oklch(0.9567 0.0145 259.35)","oklch(0.254 0.0207 259.35)","oklch(0.97 0 none)","oklch(0.2685 0 none)","oklch(0.9067 0 none)","oklch(0.4017 0 none)","oklch(0.959 0.0251 218.18)","oklch(0.2326 0.0392 257.28)"],
+        "property:color": ["oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.5551 0 none)","oklch(0.7101 0 none)","oklch(0.3007 0 none)","oklch(0.8989 0 none)","oklch(0.3023 0.1344 261.44)","oklch(0.8225 0.0974 242.54)"],
+        "property:font-size": "13px",
+        "property:gap": "8px",
+        "property:line-height": "20px",
+        "property:padding-block": "4px"
       },
       "group": {
         "property:gap": "4px",
@@ -40,25 +55,39 @@
         "property:font-size": "12px"
       }
     },
-    "inline/multiline": {
+    "sm/inline/rest": {
+      "root": {
+        "slot:field-padding-block": "4px"
+      },
+      "group": {
+        "property:padding-block": "6px",
+        "property:padding-inline": "6px"
+      }
+    },
+    "sm/inline/multiline": {
       "root": {
         "slot:group-radius": ["18px","18px","18px","18px","18px","18px","0px","0px","0px","0px"]
       }
     },
-    "inline/focus-visible": {},
-    "inline/streaming": {},
-    "inline/disabled": {},
-    "stacked/rest": {
+    "sm/inline/focus-visible": {},
+    "sm/inline/streaming": {},
+    "sm/inline/disabled": {},
+    "md/inline/multiline": {
       "root": {
         "slot:group-radius": ["18px","18px","18px","18px","18px","18px","0px","0px","0px","0px"]
       }
     },
-    "stacked/multiline": {},
-    "stacked/focus-visible": {},
-    "stacked/streaming": {},
-    "stacked/disabled": {}
+    "md/inline/focus-visible": {},
+    "md/inline/streaming": {},
+    "md/inline/disabled": {},
+    "md/stacked/rest": {
+      "root": {
+        "slot:group-radius": ["18px","18px","18px","18px","18px","18px","0px","0px","0px","0px"]
+      }
+    }
   },
   "unevaluable": {
-
+    "quote property:border-radius": "a seq",
+    "quote property:padding-inline": "a seq"
   }
 }

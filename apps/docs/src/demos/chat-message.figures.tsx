@@ -28,6 +28,7 @@ export const figures: ComponentFigures = {
           </ChatAttachments>
         }
         from="user"
+        quote="Hotels near the harbour"
       >
         Which of these is closest to the harbour?
       </ChatMessage>

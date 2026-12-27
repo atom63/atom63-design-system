@@ -2,7 +2,7 @@
   "$schema": "../../schema/recipe.schema.json",
   "component": "chat-steps",
   "description": "How ChatSteps looks: the SURFACE archetype, on Collapsible, in the small type step and the secondary text. The trigger is a quiet text button that turns to the primary text under a pointer and takes the focus ring outside it; the list hangs under it, an item step between steps, with a hairline in the subtle border joining the status icons. A step's status colours its icon (complete in the success status, error in the danger text) and a running step's title reads in the primary text; pending and running icons stay secondary. The web renderer prints it as the rules of chat-steps.css; chat-steps.native.css holds the layout, the icons' size and alignment, the hairline's position and the visually hidden status text.",
-  "axes": ["status"],
+  "axes": ["size", "status"],
   "axisDefaults": {
     "status": "complete"
   },
@@ -28,6 +28,21 @@
         },
         "line-height": {
           "var": "--typography-sm-line-height"
+        }
+      }
+    },
+    {
+      "description": "size=\"sm\", for a side panel: the extra-small type step.",
+      "part": "root",
+      "when": {
+        "size": "sm"
+      },
+      "properties": {
+        "font-size": {
+          "var": "--typography-xs-font-size"
+        },
+        "line-height": {
+          "var": "--typography-xs-line-height"
         }
       }
     },

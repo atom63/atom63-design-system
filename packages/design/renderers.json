@@ -47,6 +47,10 @@
           "file": "packages/styles/src/recipe-cells/chat-attachment.browser.test.ts",
           "name": "ChatAttachment golden cells match Chromium"
         },
+        "chat-change": {
+          "file": "packages/styles/src/recipe-cells/chat-change.browser.test.ts",
+          "name": "ChatChange golden cells match Chromium"
+        },
         "chat-status": {
           "file": "packages/styles/src/recipe-cells/chat-status.browser.test.ts",
           "name": "ChatStatus golden cells match Chromium"

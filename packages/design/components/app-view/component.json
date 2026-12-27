@@ -90,7 +90,8 @@
         "renders-the-regions-given",
         "names-the-regions",
         "fits-a-phone",
-        "owns-the-bottom-inset"
+        "owns-the-bottom-inset",
+        "stays-above-the-keyboard"
       ]
     }
   },
@@ -141,6 +142,17 @@
           "renderer": "react",
           "file": "packages/ui-react/src/components/app-view/app-view.test.tsx",
           "name": "gives the bottom inset to the tab bar, else the docked bar, else the main region"
+        }
+      ]
+    },
+    "stays-above-the-keyboard": {
+      "kind": "shared",
+      "description": "On a phone, the view ends above the on-screen keyboard, so the docked bar stays in sight, and the tab bar steps aside.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/app-view/app-view.browser.test.tsx",
+          "name": "keeps the docked bar above the keyboard"
         }
       ]
     }

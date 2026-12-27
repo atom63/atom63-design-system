@@ -14,6 +14,8 @@ export interface UILabels {
   clearSearch: string
   /** The close button of Dialog and Sheet. */
   close: string
+  /** ChatChange's button that shows how it was while it is held. */
+  compare: string
   /** CopyButton's name after a copy, and its toast. */
   copied: string
   /** CopyButton's name. */
@@ -22,6 +24,8 @@ export interface UILabels {
   elapsed: (seconds: number) => string
   /** ChatConversation's button that scrolls back to the newest turn. */
   jumpToLatest: string
+  /** ChatChange's words while the reader looks at how it was. */
+  howItWas: string
   /** Spinner's name. */
   loading: string
   /** PaginationEllipsis hidden text. */
@@ -44,6 +48,10 @@ export interface UILabels {
   previousPageShort: string
   /** CarouselPrevious's hidden text. */
   previousSlide: string
+  /** ChatChange's button that puts an undone change back. */
+  redo: string
+  /** The button that takes the quote off a ChatComposer. */
+  removeQuote: string
   /** ComboboxChip's remove button, from the chip's label when it is text. */
   removeValue: (label?: string) => string
   /** CommandInput's name. */
@@ -66,18 +74,26 @@ export interface UILabels {
   sidebar: string
   /** SidebarTrigger and SidebarRail. */
   toggleSidebar: string
+  /** ChatChange's button that takes the change back. */
+  undo: string
+  /** Hidden text before the sentence of an undone ChatChange. */
+  undone: string
+  /** Hidden text for the arrow between the two values of a ChatChangeDetail. */
+  valueTo: string
 }
 
 export const defaultUILabels: UILabels = {
   clear: 'Clear',
   clearSearch: 'Clear search',
   close: 'Close',
+  compare: 'Show before',
   copied: 'Copied to clipboard',
   copy: 'Copy',
   elapsed: seconds =>
     seconds < 60
       ? `${seconds}s`
       : `${Math.floor(seconds / 60)}m ${String(seconds % 60).padStart(2, '0')}s`,
+  howItWas: 'How it was',
   jumpToLatest: 'Jump to latest',
   loading: 'Loading',
   morePages: 'More pages',
@@ -90,6 +106,8 @@ export const defaultUILabels: UILabels = {
   previousPage: 'Go to previous page',
   previousPageShort: 'Previous',
   previousSlide: 'Previous slide',
+  redo: 'Redo',
+  removeQuote: 'Remove quote',
   removeValue: label => (label ? `Remove ${label}` : 'Remove'),
   searchCommands: 'Search commands',
   showOptions: 'Show options',
@@ -101,6 +119,9 @@ export const defaultUILabels: UILabels = {
   stepOf: (index, count) => `Step ${index + 1} of ${count}`,
   suggestions: 'Suggestions',
   toggleSidebar: 'Toggle Sidebar',
+  undo: 'Undo',
+  undone: 'Undone',
+  valueTo: 'to',
 }
 
 export const UILabelsContext = React.createContext<UILabels>(defaultUILabels)

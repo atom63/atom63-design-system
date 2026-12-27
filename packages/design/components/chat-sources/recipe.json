@@ -2,7 +2,7 @@
   "$schema": "../../schema/recipe.schema.json",
   "component": "chat-sources",
   "description": "How ChatSources looks: drawn as ChatSteps is, so the two read as one band under a reply. The small type step in the secondary text; a quiet text trigger at the control's height, at a medium weight, that turns to the primary text under a pointer; a list that hangs under it, an item step between rows. A row is an icon, the source's title, and its host one type step down. A linked row turns its title to the primary text on hover and takes the focus ring around it; no boundary rests on it. The web renderer prints it as the rules of chat-sources.css; chat-sources.native.css holds the layout (the column, the rows, the touch targets, the icons centred on the first line, the host cut to one line).",
-  "axes": [],
+  "axes": ["size"],
   "rules": [
     {
       "description": "The sources: the small type step in the secondary text; every icon at the small control icon size.",
@@ -21,6 +21,20 @@
         },
         "line-height": {
           "var": "--typography-sm-line-height"
+        }
+      }
+    },
+    {
+      "description": "size=\"sm\", for a side panel: the extra-small type step.",
+      "when": {
+        "size": "sm"
+      },
+      "properties": {
+        "font-size": {
+          "var": "--typography-xs-font-size"
+        },
+        "line-height": {
+          "var": "--typography-xs-line-height"
         }
       }
     },
