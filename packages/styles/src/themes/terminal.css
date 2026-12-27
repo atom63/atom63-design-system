@@ -144,6 +144,8 @@
     --a63-dialog-caption-size: 1;
     --a63-dialog-caption-line-height: 1.375;
     --a63-dialog-caption-inset: 0px;
+    /* The height of a window’s title bar. */
+    --a63-dialog-caption-height: 2rem;
     --a63-dialog-caption-padding: 6px;
     --a63-dialog-close-label: var(--a63-surface-page);
     --a63-dialog-close-hover-background: color-mix(

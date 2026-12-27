@@ -7,22 +7,35 @@
   "additionalProperties": false,
   "required": ["platforms", "commands", "reserved"],
   "properties": {
-    "$schema": { "type": "string" },
+    "$schema": {
+      "type": "string"
+    },
     "platforms": {
       "description": "One entry per value of the `os` axis.",
       "type": "object",
       "minProperties": 1,
-      "additionalProperties": { "$ref": "#/$defs/platform" }
+      "additionalProperties": {
+        "$ref": "#/$defs/platform"
+      }
     },
     "commands": {
       "description": "The commands every app shares, each with its keys per platform; null where the platform has none.",
       "type": "object",
-      "propertyNames": { "pattern": "^[a-z][a-zA-Z]*$" },
+      "propertyNames": {
+        "pattern": "^[a-z][a-zA-Z]*$"
+      },
       "additionalProperties": {
         "type": "object",
         "minProperties": 1,
         "additionalProperties": {
-          "oneOf": [{ "$ref": "#/$defs/shortcut" }, { "type": "null" }]
+          "oneOf": [
+            {
+              "$ref": "#/$defs/shortcut"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       }
     },
@@ -32,8 +45,12 @@
       "additionalProperties": false,
       "required": ["apple", "pc"],
       "properties": {
-        "apple": { "$ref": "#/$defs/shortcuts" },
-        "pc": { "$ref": "#/$defs/shortcuts" }
+        "apple": {
+          "$ref": "#/$defs/shortcuts"
+        },
+        "pc": {
+          "$ref": "#/$defs/shortcuts"
+        }
       }
     }
   },
@@ -45,7 +62,9 @@
     },
     "shortcuts": {
       "type": "array",
-      "items": { "$ref": "#/$defs/shortcut" },
+      "items": {
+        "$ref": "#/$defs/shortcut"
+      },
       "uniqueItems": true
     },
     "keyLabel": {
@@ -53,15 +72,25 @@
       "additionalProperties": false,
       "required": ["label", "name"],
       "properties": {
-        "label": { "description": "What is drawn.", "type": "string", "minLength": 1 },
-        "name": { "description": "What is read aloud.", "type": "string", "minLength": 1 }
+        "label": {
+          "description": "What is drawn.",
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "description": "What is read aloud.",
+          "type": "string",
+          "minLength": 1
+        }
       }
     },
-    "modifier": { "enum": ["Ctrl", "Alt", "Shift", "Meta"] },
+    "modifier": {
+      "enum": ["Ctrl", "Alt", "Shift", "Meta"]
+    },
     "platform": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["dialog", "shortcut", "sources"],
+      "required": ["dialog", "window", "shortcut", "sources"],
       "properties": {
         "dialog": {
           "type": "object",
@@ -74,6 +103,70 @@
             }
           }
         },
+        "window": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["controls", "title", "titleBarMenu", "labels"],
+          "properties": {
+            "controls": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["side", "order", "style"],
+              "properties": {
+                "side": {
+                  "description": "The end of the title bar the controls sit at.",
+                  "enum": ["start", "end"]
+                },
+                "order": {
+                  "description": "The controls from the start of their group to its end.",
+                  "type": "array",
+                  "items": {
+                    "enum": ["close", "minimize", "maximize"]
+                  },
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "uniqueItems": true
+                },
+                "style": {
+                  "description": "traffic: round lights whose signs show under the pointer. caption: signs in cells as tall as the bar.",
+                  "enum": ["traffic", "caption"]
+                }
+              }
+            },
+            "title": {
+              "description": "Where the title sits: centred on the window, or at the start of the bar.",
+              "enum": ["center", "start"]
+            },
+            "titleBarMenu": {
+              "description": "Whether the secondary click on the title bar opens the window's own menu (Restore, Minimize, Maximize, Close).",
+              "type": "boolean"
+            },
+            "labels": {
+              "description": "What each control is called.",
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["close", "minimize", "maximize", "restore"],
+              "properties": {
+                "close": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minimize": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "maximize": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "restore": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        },
         "shortcut": {
           "type": "object",
           "additionalProperties": false,
@@ -83,10 +176,15 @@
               "description": "The modifier `Mod` stands for.",
               "$ref": "#/$defs/modifier"
             },
-            "separator": { "description": "What joins the keys in text.", "type": "string" },
+            "separator": {
+              "description": "What joins the keys in text.",
+              "type": "string"
+            },
             "modifierOrder": {
               "type": "array",
-              "items": { "$ref": "#/$defs/modifier" },
+              "items": {
+                "$ref": "#/$defs/modifier"
+              },
               "minItems": 4,
               "maxItems": 4,
               "uniqueItems": true
@@ -96,16 +194,26 @@
               "additionalProperties": false,
               "required": ["Ctrl", "Alt", "Shift", "Meta"],
               "properties": {
-                "Ctrl": { "$ref": "#/$defs/keyLabel" },
-                "Alt": { "$ref": "#/$defs/keyLabel" },
-                "Shift": { "$ref": "#/$defs/keyLabel" },
-                "Meta": { "$ref": "#/$defs/keyLabel" }
+                "Ctrl": {
+                  "$ref": "#/$defs/keyLabel"
+                },
+                "Alt": {
+                  "$ref": "#/$defs/keyLabel"
+                },
+                "Shift": {
+                  "$ref": "#/$defs/keyLabel"
+                },
+                "Meta": {
+                  "$ref": "#/$defs/keyLabel"
+                }
               }
             },
             "keys": {
               "description": "The keys not written as their own character, by KeyboardEvent.key.",
               "type": "object",
-              "additionalProperties": { "$ref": "#/$defs/keyLabel" }
+              "additionalProperties": {
+                "$ref": "#/$defs/keyLabel"
+              }
             }
           }
         },
@@ -113,7 +221,10 @@
           "description": "The vendor's own guidance the values come from.",
           "type": "array",
           "minItems": 1,
-          "items": { "type": "string", "pattern": "^https://" }
+          "items": {
+            "type": "string",
+            "pattern": "^https://"
+          }
         }
       }
     }

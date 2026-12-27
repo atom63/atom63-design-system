@@ -1,0 +1,225 @@
+'use client'
+
+import type { WindowAction, WindowConvention } from '@atom63/ui-foundation'
+import { platformConventions } from '@atom63/ui-foundation'
+import {
+  ContextMenu,
+  ContextMenuContent,
+  ContextMenuItem,
+  ContextMenuSeparator,
+  ContextMenuTrigger,
+  useUIEnvironment,
+} from '@atom63/ui-react'
+import * as React from 'react'
+
+import { cn } from '../lib/cn'
+
+type WindowIconName = WindowAction | 'restore'
+
+interface WindowContextValue {
+  readonly convention: WindowConvention
+  readonly maximized: boolean
+  readonly titleId: string
+}
+
+const WindowContext = React.createContext<WindowContextValue | null>(null)
+
+function useWindowContext(part: string): WindowContextValue {
+  const context = React.useContext(WindowContext)
+  if (!context) throw new Error(`${part} must be inside Window`)
+  return context
+}
+
+export interface WindowProps extends React.ComponentProps<'section'> {
+  /** Whether this is the front window, the one that takes the keyboard. Set it on one window at a time. */
+  active?: boolean
+  /** Whether the window fills the screen: it loses its corners and shadow, and its control restores it. */
+  maximized?: boolean
+}
+
+/**
+ * The frame of an app on a desktop. Its controls, their side and order, and the title bar's menu
+ * follow `UIProvider os`; its look follows the theme. Position, size and stacking are the caller's.
+ */
+export function Window({
+  active = true,
+  className,
+  maximized = false,
+  ...props
+}: WindowProps): React.ReactElement {
+  const { os } = useUIEnvironment()
+  const convention = platformConventions[os ?? 'macos'].window
+  const titleId = React.useId()
+  const context = React.useMemo(
+    () => ({ convention, maximized, titleId }),
+    [convention, maximized, titleId]
+  )
+  return (
+    <WindowContext.Provider value={context}>
+      <section
+        aria-labelledby={titleId}
+        className={cn('a63-Window', className)}
+        data-control-style={convention.controls.style}
+        data-inactive={active ? undefined : ''}
+        data-maximized={maximized ? '' : undefined}
+        data-slot="window"
+        {...props}
+      />
+    </WindowContext.Provider>
+  )
+}
+
+const glyphPaths: Record<WindowConvention['controls']['style'], Record<WindowIconName, string>> = {
+  traffic: {
+    close: 'M2 2l8 8M10 2l-8 8',
+    minimize: 'M1.5 6h9',
+    maximize: 'M6 1.5v9M1.5 6h9',
+    restore: 'M1.5 6h9',
+  },
+  caption: {
+    close: 'M1 1l10 10M11 1L1 11',
+    minimize: 'M1 6.5h10',
+    maximize: 'M1.5 1.5h9v9h-9z',
+    restore: 'M1.5 3.5h7v7h-7zM3.5 3.5v-2h7v7h-2',
+  },
+}
+
+const stopPropagation = (event: React.SyntheticEvent): void => event.stopPropagation()
+
+export interface WindowTitleBarProps extends Omit<React.ComponentProps<'div'>, 'title'> {
+  /** The name of the app or document, which also names the window. */
+  title: React.ReactNode
+  /** Draws the close control. */
+  onClose?: () => void
+  /** Draws the minimize control. */
+  onMinimize?: () => void
+  /** Draws the maximize control, which restores while the window is `maximized`, and answers a double click on the bar. */
+  onMaximize?: () => void
+  /** Your own signs for the controls. */
+  icons?: Partial<Record<WindowIconName, React.ReactNode>>
+  /** Translations of the controls' names. */
+  labels?: Partial<Record<WindowIconName, string>>
+  /** Extra controls at the end of the bar, beside the window's own on a system that puts them there. */
+  children?: React.ReactNode
+}
+
+/**
+ * The bar a window is dragged by. Put your drag handlers on it: a press on a control does not reach
+ * them.
+ */
+export function WindowTitleBar({
+  children,
+  className,
+  icons,
+  labels,
+  onClose,
+  onDoubleClick,
+  onMaximize,
+  onMinimize,
+  title,
+  ...props
+}: WindowTitleBarProps): React.ReactElement {
+  const { convention, maximized, titleId } = useWindowContext('WindowTitleBar')
+  const names = { ...convention.labels, ...labels }
+  const handlers: Record<WindowAction, (() => void) | undefined> = {
+    close: onClose,
+    maximize: onMaximize,
+    minimize: onMinimize,
+  }
+  const actions = convention.controls.order.filter(action => handlers[action])
+
+  const controls = actions.length > 0 && (
+    <div
+      className="a63-Window-controls"
+      data-slot="window-controls"
+      onDoubleClick={stopPropagation}
+      role="presentation"
+      onMouseDown={stopPropagation}
+      onPointerDown={stopPropagation}
+      onTouchStart={stopPropagation}
+    >
+      {actions.map(action => {
+        const icon = action === 'maximize' && maximized ? 'restore' : action
+        const glyph = icons?.[icon] ?? (
+          <svg fill="none" height="100%" stroke="currentColor" viewBox="0 0 12 12" width="100%">
+            <path d={glyphPaths[convention.controls.style][icon]} />
+          </svg>
+        )
+        return (
+          <button
+            aria-label={names[icon]}
+            className="a63-Window-control"
+            data-action={action}
+            data-slot="window-control"
+            key={action}
+            onClick={handlers[action]}
+            type="button"
+          >
+            <span aria-hidden="true" className="a63-Window-light">
+              <span className="a63-Window-glyph">{glyph}</span>
+            </span>
+          </button>
+        )
+      })}
+    </div>
+  )
+
+  const atStart = convention.controls.side === 'start'
+  const bar = (
+    <div
+      className={cn('a63-Window-title-bar', className)}
+      data-slot="window-title-bar"
+      data-title-align={convention.title}
+      onDoubleClick={event => {
+        onDoubleClick?.(event)
+        if (!event.defaultPrevented) onMaximize?.()
+      }}
+      {...props}
+    >
+      {atStart && controls}
+      <div className="a63-Window-title" data-slot="window-title" id={titleId}>
+        {title}
+      </div>
+      {children && (
+        <div className="a63-Window-actions" onDoubleClick={stopPropagation}>
+          {children}
+        </div>
+      )}
+      {!atStart && controls}
+    </div>
+  )
+
+  if (!convention.titleBarMenu || actions.length === 0) return bar
+  return (
+    <ContextMenu>
+      <ContextMenuTrigger render={bar} />
+      <ContextMenuContent>
+        {onMaximize && (
+          <ContextMenuItem disabled={!maximized} onClick={onMaximize}>
+            {names.restore}
+          </ContextMenuItem>
+        )}
+        {onMinimize && <ContextMenuItem onClick={onMinimize}>{names.minimize}</ContextMenuItem>}
+        {onMaximize && (
+          <ContextMenuItem disabled={maximized} onClick={onMaximize}>
+            {names.maximize}
+          </ContextMenuItem>
+        )}
+        {onClose && (
+          <>
+            {(onMinimize || onMaximize) && <ContextMenuSeparator />}
+            <ContextMenuItem onClick={onClose}>{names.close}</ContextMenuItem>
+          </>
+        )}
+      </ContextMenuContent>
+    </ContextMenu>
+  )
+}
+
+/** The app or document inside the window. It scrolls on its own. */
+export function WindowBody({
+  className,
+  ...props
+}: React.ComponentProps<'div'>): React.ReactElement {
+  return <div className={cn('a63-Window-body', className)} data-slot="window-body" {...props} />
+}

@@ -20,7 +20,7 @@ const steps = [
   ['static checks', 'pnpm check:static'],
   [
     'build',
-    ['ui-foundation', 'ui-react', 'mdx', 'inform', 'agent', 'widgets'].map(p =>
+    ['ui-foundation', 'ui-react', 'mdx', 'inform', 'agent', 'widgets', 'desktop'].map(p =>
       f(`@atom63/${p}`, 'build')
     ),
   ],
@@ -44,7 +44,7 @@ const steps = [
       f('@atom63/ui-react', 'test:browser'),
       f('@atom63/mdx', 'typecheck'),
       f('@atom63/mdx', 'test'),
-      ...['logo', 'inform', 'agent', 'widgets'].flatMap(p => [
+      ...['logo', 'inform', 'agent', 'widgets', 'desktop'].flatMap(p => [
         f(`@atom63/${p}`, 'typecheck'),
         f(`@atom63/${p}`, 'test'),
       ]),

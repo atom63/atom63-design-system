@@ -1,0 +1,578 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "window",
+  "description": "How a desktop Window looks: a raised panel under a title bar whose controls are round lights (macOS) or signs in cells as tall as the bar (Windows). The sizes and the caption colours come from the os tokens, the bar and its buttons from the theme’s caption tokens, which Dialog titles read too. The web renderer prints it as the rules of window.css; window.native.css holds the layout and the transitions.",
+  "axes": ["controlStyle"],
+  "axisDefaults": {
+    "controlStyle": "traffic"
+  },
+  "axisEnvironments": {
+    "controlStyle": {
+      "traffic": {
+        "data-a63-os": "macos"
+      },
+      "caption": {
+        "data-a63-os": "windows"
+      }
+    }
+  },
+  "rules": [
+    {
+      "description": "The window: the panel surface in primary text with the overlay edge, radius and gloss, lifted by the highest elevation.",
+      "when": {},
+      "slots": {
+        "radius": {
+          "var": "--a63-overlay-radius",
+          "fallback": {
+            "var": "--radius-xl"
+          }
+        }
+      },
+      "properties": {
+        "border-width": {
+          "var": "--a63-overlay-border-width"
+        },
+        "border-style": {
+          "var": "--a63-overlay-border-style"
+        },
+        "border-color": {
+          "var": "--a63-border-subtle"
+        },
+        "border-radius": {
+          "ref": "window.radius"
+        },
+        "background-color": {
+          "var": "--a63-surface-panel"
+        },
+        "background-image": {
+          "list": [
+            {
+              "var": "--a63-overlay-gloss"
+            },
+            {
+              "var": "--a63-overlay-texture-image"
+            }
+          ]
+        },
+        "background-blend-mode": {
+          "list": [
+            {
+              "keyword": "normal"
+            },
+            {
+              "var": "--a63-overlay-texture-blend"
+            }
+          ]
+        },
+        "box-shadow": {
+          "list": [
+            {
+              "var": "--a63-overlay-inner-shadow",
+              "fallback": {
+                "keyword": "none"
+              }
+            },
+            {
+              "var": "--a63-elevation-3"
+            }
+          ]
+        },
+        "color": {
+          "var": "--a63-text-primary"
+        }
+      }
+    },
+    {
+      "description": "Behind another window, it sits lower.",
+      "when": {
+        "state": "inactive"
+      },
+      "properties": {
+        "box-shadow": {
+          "list": [
+            {
+              "var": "--a63-overlay-inner-shadow",
+              "fallback": {
+                "keyword": "none"
+              }
+            },
+            {
+              "var": "--a63-elevation-2"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "description": "Filling the screen, it has no corners, edge or shadow.",
+      "when": {
+        "state": "maximized"
+      },
+      "slots": {
+        "radius": {
+          "dim": [0, "px"]
+        }
+      },
+      "properties": {
+        "border-width": 0,
+        "box-shadow": {
+          "keyword": "none"
+        }
+      }
+    },
+    {
+      "description": "The title bar: as tall as the system draws it. A theme that draws dialog titles as a caption bar draws this one the same way.",
+      "part": "title-bar",
+      "when": {},
+      "properties": {
+        "height": {
+          "var": "--a63-dialog-caption-height",
+          "fallback": {
+            "var": "--a63-os-window-titlebar-height"
+          }
+        },
+        "gap": {
+          "var": "--a63-space-2"
+        },
+        "padding-inline": {
+          "var": "--a63-space-3"
+        },
+        "color": {
+          "var": "--a63-dialog-caption-label",
+          "fallback": {
+            "var": "--a63-text-primary"
+          }
+        },
+        "background-color": {
+          "var": "--a63-dialog-caption-background",
+          "fallback": {
+            "keyword": "transparent"
+          }
+        },
+        "background-image": {
+          "var": "--a63-dialog-caption-gloss",
+          "fallback": {
+            "keyword": "none"
+          }
+        }
+      }
+    },
+    {
+      "description": "The title starts where the content does, and caption cells run to the end of the bar.",
+      "part": "title-bar",
+      "when": {
+        "controlStyle": "caption"
+      },
+      "properties": {
+        "padding-inline-start": {
+          "var": "--a63-space-4"
+        },
+        "padding-inline-end": {
+          "calc": {
+            "op": "-",
+            "args": [
+              {
+                "var": "--a63-dialog-close-inset",
+                "fallback": {
+                  "dim": [0, "px"]
+                }
+              },
+              {
+                "var": "--a63-dialog-caption-inset",
+                "fallback": {
+                  "dim": [0, "px"]
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "An inactive window’s bar drops its colour, and its title goes quiet.",
+      "part": "title-bar",
+      "when": {
+        "state": "inactive"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-text-secondary"
+        },
+        "background-color": {
+          "keyword": "transparent"
+        },
+        "background-image": {
+          "keyword": "none"
+        }
+      }
+    },
+    {
+      "description": "The title: the small step at medium weight, on one line.",
+      "part": "title",
+      "when": {},
+      "properties": {
+        "font-size": {
+          "var": "--typography-sm-font-size"
+        },
+        "font-weight": {
+          "var": "--a63-dialog-caption-font-weight",
+          "fallback": {
+            "var": "--font-weight-medium"
+          }
+        },
+        "line-height": 1.375
+      }
+    },
+    {
+      "description": "The controls: the gap the system sets between them.",
+      "part": "controls",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-os-window-action-gap"
+        }
+      }
+    },
+    {
+      "description": "One control: the cell the system gives it, so its target is larger than what it draws.",
+      "part": "control",
+      "when": {},
+      "properties": {
+        "width": {
+          "var": "--a63-os-window-action-width"
+        },
+        "height": {
+          "var": "--a63-os-window-action-height"
+        },
+        "background-color": {
+          "keyword": "transparent"
+        },
+        "border": 0
+      }
+    },
+    {
+      "description": "Close is the red light.",
+      "part": "close",
+      "when": {},
+      "slots": {
+        "light": {
+          "var": "--a63-category-red"
+        }
+      }
+    },
+    {
+      "description": "Minimize is the yellow light.",
+      "part": "minimize",
+      "when": {},
+      "slots": {
+        "light": {
+          "var": "--a63-category-amber"
+        }
+      }
+    },
+    {
+      "description": "Maximize is the green light.",
+      "part": "maximize",
+      "when": {},
+      "slots": {
+        "light": {
+          "var": "--a63-category-green"
+        }
+      }
+    },
+    {
+      "description": "A light’s cell is round, so its focus ring is too.",
+      "part": "control",
+      "when": {
+        "controlStyle": "traffic"
+      },
+      "properties": {
+        "border-radius": {
+          "var": "--radius-full"
+        }
+      }
+    },
+    {
+      "description": "A light: a round mark in its colour.",
+      "part": "light",
+      "when": {
+        "controlStyle": "traffic"
+      },
+      "properties": {
+        "width": {
+          "var": "--a63-os-window-action-indicator-size"
+        },
+        "height": {
+          "var": "--a63-os-window-action-indicator-size"
+        },
+        "border-radius": {
+          "var": "--radius-full"
+        },
+        "background-color": {
+          "ref": "window.light"
+        },
+        "color": {
+          "relative": {
+            "space": "oklab",
+            "from": {
+              "ref": "window.light"
+            },
+            "channels": [
+              {
+                "calc": {
+                  "op": "*",
+                  "args": [
+                    {
+                      "channel": "l"
+                    },
+                    0.4
+                  ]
+                }
+              },
+              {
+                "channel": "a"
+              },
+              {
+                "channel": "b"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "In an inactive window the lights go grey until the pointer is over them.",
+      "part": "light",
+      "when": {
+        "controlStyle": "traffic",
+        "state": "inactive",
+        "except": {
+          "state": "hover"
+        }
+      },
+      "properties": {
+        "background-color": {
+          "var": "--a63-border-control"
+        }
+      }
+    },
+    {
+      "description": "A light’s sign is hidden at rest.",
+      "part": "glyph",
+      "when": {
+        "controlStyle": "traffic"
+      },
+      "properties": {
+        "width": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-os-window-action-indicator-size"
+              },
+              0.6
+            ]
+          }
+        },
+        "height": {
+          "calc": {
+            "op": "*",
+            "args": [
+              {
+                "var": "--a63-os-window-action-indicator-size"
+              },
+              0.6
+            ]
+          }
+        },
+        "opacity": 0
+      }
+    },
+    {
+      "description": "Every sign shows while the pointer is over any of the lights.",
+      "part": "glyph",
+      "when": {
+        "controlStyle": "traffic",
+        "state": "hover"
+      },
+      "properties": {
+        "opacity": 1
+      }
+    },
+    {
+      "description": "Or while one of them has keyboard focus.",
+      "part": "glyph",
+      "when": {
+        "controlStyle": "traffic",
+        "state": "focus-visible"
+      },
+      "properties": {
+        "opacity": 1
+      }
+    },
+    {
+      "description": "A caption cell: its sign on the bar. A theme that draws a title bar’s buttons raised sets their size, fill and edge.",
+      "part": "control",
+      "when": {
+        "controlStyle": "caption"
+      },
+      "properties": {
+        "width": {
+          "var": "--a63-dialog-close-size",
+          "fallback": {
+            "var": "--a63-os-window-action-width"
+          }
+        },
+        "height": {
+          "var": "--a63-dialog-close-size",
+          "fallback": {
+            "var": "--a63-os-window-action-height"
+          }
+        },
+        "color": {
+          "var": "--a63-dialog-close-label",
+          "fallback": {
+            "var": "--a63-os-caption-foreground"
+          }
+        },
+        "background-color": {
+          "var": "--a63-dialog-close-background",
+          "fallback": {
+            "keyword": "transparent"
+          }
+        },
+        "box-shadow": {
+          "var": "--a63-dialog-close-shadow",
+          "fallback": {
+            "keyword": "none"
+          }
+        }
+      }
+    },
+    {
+      "description": "A caption sign.",
+      "part": "glyph",
+      "when": {
+        "controlStyle": "caption"
+      },
+      "properties": {
+        "width": {
+          "var": "--a63-os-window-action-icon-size"
+        },
+        "height": {
+          "var": "--a63-os-window-action-icon-size"
+        }
+      }
+    },
+    {
+      "description": "In an inactive window the caption signs go quiet with the title.",
+      "part": "control",
+      "when": {
+        "controlStyle": "caption",
+        "state": "inactive"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "Under the pointer a caption cell takes a quiet fill.",
+      "part": "control",
+      "when": {
+        "controlStyle": "caption",
+        "state": "hover"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-os-caption-hover-foreground"
+        },
+        "background-color": {
+          "var": "--a63-dialog-close-hover-background",
+          "fallback": {
+            "var": "--a63-os-caption-hover-background"
+          }
+        }
+      }
+    },
+    {
+      "description": "Pressed, a firmer one.",
+      "part": "control",
+      "when": {
+        "controlStyle": "caption",
+        "state": "pressed"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-os-caption-hover-foreground"
+        },
+        "background-color": {
+          "var": "--a63-dialog-close-hover-background",
+          "fallback": {
+            "var": "--a63-os-caption-pressed-background"
+          }
+        },
+        "box-shadow": {
+          "var": "--a63-dialog-close-shadow-active",
+          "fallback": {
+            "keyword": "none"
+          }
+        }
+      }
+    },
+    {
+      "description": "Under the pointer, Close turns the danger colour.",
+      "part": "close",
+      "when": {
+        "controlStyle": "caption",
+        "state": "hover"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-os-caption-close-foreground"
+        },
+        "background-color": {
+          "var": "--a63-os-caption-close-hover-background"
+        }
+      }
+    },
+    {
+      "description": "Pressed, its firmer step.",
+      "part": "close",
+      "when": {
+        "controlStyle": "caption",
+        "state": "pressed"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-os-caption-close-foreground"
+        },
+        "background-color": {
+          "var": "--a63-os-caption-close-pressed-background"
+        }
+      }
+    },
+    {
+      "description": "With keyboard focus a control draws the control focus ring, inside its edge since the window clips.",
+      "part": "control",
+      "when": {
+        "state": "focus-visible"
+      },
+      "properties": {
+        "outline-width": {
+          "var": "--a63-control-focus-ring-width"
+        },
+        "outline-style": {
+          "keyword": "solid"
+        },
+        "outline-color": {
+          "var": "--a63-control-focus-ring-color",
+          "fallback": {
+            "var": "--a63-focus-ring"
+          }
+        }
+      }
+    }
+  ]
+}

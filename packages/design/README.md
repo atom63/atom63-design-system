@@ -62,7 +62,7 @@ caller, such as `expanded`).
 
 A renderer draws a recipe through its binding. The web binding
 (`packages/ui-react/src/components/<name>/<name>.binding.json`, or `<name>.binding.json` beside
-the stylesheet it writes in inform, widgets or mdx, as `packages/inform/src/surfaces/` holds
+the stylesheet it writes in inform, widgets, desktop or mdx, as `packages/inform/src/surfaces/` holds
 InformBanner's) gives the root class, each part's
 selector, the attribute of each axis and the selectors of each state (on the root, or on a part
 with `{ "part", "selectors" }`, as Slider's thumb takes its focus and drag), and names the native

@@ -138,6 +138,8 @@
     --a63-dialog-caption-order: -1;
     /* The title is the caption bar of a window. */
     --a63-dialog-caption-inset: 3px;
+    /* The height of a window’s title bar. */
+    --a63-dialog-caption-height: 1.75rem;
     --a63-dialog-caption-padding: 4px;
     /* Windows 98 faded the bar from navy. */
     --a63-dialog-caption-gloss: linear-gradient(

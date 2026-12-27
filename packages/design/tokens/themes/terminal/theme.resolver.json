@@ -1420,6 +1420,11 @@
                     "unit": "px"
                   }
                 },
+                "height": {
+                  "$type": "dimension",
+                  "$value": { "value": 2, "unit": "rem" },
+                  "$description": "The height of a window’s title bar."
+                },
                 "padding": {
                   "$type": "dimension",
                   "$value": {

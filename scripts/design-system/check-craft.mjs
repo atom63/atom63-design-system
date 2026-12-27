@@ -39,6 +39,7 @@ const sourceRoots = [
   'packages/inform/src',
   'packages/agent/src',
   'packages/widgets/src',
+  'packages/desktop/src',
   'packages/templates/src',
 ]
 // Code that ships to consumers as their own (templates copied by `atom63 copy`,

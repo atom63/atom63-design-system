@@ -1,0 +1,74 @@
+import { useState } from 'react'
+import { Window, WindowBody, WindowTitleBar } from '@atom63/desktop'
+import { UIProvider } from '@atom63/ui-react'
+import { ExampleContainer } from '@atom63/mdx/blocks'
+
+export function WindowDemo({ os }) {
+  const [maximized, setMaximized] = useState(false)
+  const handlers = {
+    onClose: () => undefined,
+    onMaximize: () => setMaximized(value => !value),
+    onMinimize: () => undefined,
+  }
+  return (
+    <UIProvider className="grid w-full grid-cols-1" os={os}>
+      <Window active={false} className="me-8 h-40">
+        <WindowTitleBar {...handlers} title="Photos" />
+      </Window>
+      <Window className={maximized ? '-mt-40 h-60' : 'ms-8 -mt-24 h-40'} maximized={maximized}>
+        <WindowTitleBar {...handlers} title="Notes" />
+        <WindowBody className="p-inset text-sm">Double-click the title bar.</WindowBody>
+      </Window>
+    </UIProvider>
+  )
+}
+
+# Desktop
+
+`@atom63/desktop` holds the parts an app needs when it manages windows of its own. It has one component so far: `Window`, the frame of an app, with the habits of macOS or Windows. It is not published yet.
+
+## Two systems, any theme
+
+The system and the theme are separate choices. `UIProvider os` decides how a window behaves; the theme decides how it looks. Aqua can carry Windows habits, and Retro can carry those of a Mac.
+
+<ExampleContainer align="left">
+  <WindowDemo os="macos" />
+</ExampleContainer>
+
+<ExampleContainer align="left">
+  <WindowDemo os="windows" />
+</ExampleContainer>
+
+| | macOS | Windows |
+|---|-------|---------|
+| Controls | At the start: close, minimize, zoom | At the end: minimize, maximize, close |
+| Signs | Shown while the pointer is over the lights | Always shown |
+| Title | Centred on the window | At the start |
+| Secondary click on the title bar | Nothing of its own | Opens Restore, Minimize, Maximize and Close |
+| Behind another window | Grey lights, quiet title, lower shadow | Quiet signs and title, lower shadow |
+
+Double-clicking the title bar fills or restores the window on both. These habits are data (`platformConventions` in `@atom63/ui-foundation`), so a component never asks which system it is on.
+
+## What the app keeps
+
+`Window` draws the frame. The app owns position, size, stacking and dragging:
+
+```tsx
+<UIProvider os={os}>
+  <Window active={id === frontId} maximized={maximized} style={{ inlineSize: width, translate }}>
+    <WindowTitleBar
+      onClose={close}
+      onMaximize={toggleMaximized}
+      onMinimize={minimize}
+      onPointerDown={startDrag}
+      title="Notes"
+    />
+    <WindowBody>…</WindowBody>
+  </Window>
+</UIProvider>
+```
+
+- Set `active` on the front window only.
+- A control is drawn only when it has a handler.
+- A press on a control never reaches the title bar's own handlers, so it does not start a drag.
+- `labels` translates the controls' names, and `icons` replaces their signs.

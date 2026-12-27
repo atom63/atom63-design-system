@@ -341,7 +341,7 @@ describe('font family axis', () => {
 describe('os axis', () => {
   it('defaults to macOS window-action geometry on :root', () => {
     expect(cssVar('--a63-os-window-action-width')).toBe('1.5rem')
-    expect(cssVar('--a63-os-window-action-gap')).toBe('0.5rem')
+    expect(cssVar('--a63-os-window-action-gap')).toBe('0rem')
     expect(cssVar('--a63-os-window-control-style')).toBe('traffic')
     // Compat alias for OS63 chrome
     expect(cssVar('--os-window-action-width')).toBe('1.5rem')

@@ -147,6 +147,7 @@ jobs:
           pnpm --filter @atom63/inform build
           pnpm --filter @atom63/agent build
           pnpm --filter @atom63/widgets build
+          pnpm --filter @atom63/desktop build
 
       - name: Check API reports
         run: pnpm check:api-report
@@ -266,6 +267,10 @@ jobs:
         run: |
           pnpm --filter @atom63/widgets typecheck
           pnpm --filter @atom63/widgets test
+      - name: Typecheck and test desktop
+        run: |
+          pnpm --filter @atom63/desktop typecheck
+          pnpm --filter @atom63/desktop test
       - name: Typecheck templates
         run: pnpm --filter @atom63/templates typecheck
       - name: Typecheck the replication benchmark

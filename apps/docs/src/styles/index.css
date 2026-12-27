@@ -11,6 +11,7 @@
 /* After ui-react's recipes: an MDX block restyles the parts it is composed from, at equal weight. */
 @import '@atom63/mdx/styles/a63.css';
 @import '@atom63/inform/styles.css';
+@import '@atom63/desktop/styles.css';
 @import '@atom63/widgets/styles.css';
 @import '@atom63/widgets/tailwind.css';
 @import './os-theme-preview.css';

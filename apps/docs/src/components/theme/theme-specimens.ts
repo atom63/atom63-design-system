@@ -17,6 +17,7 @@ export const themeSpecimenSets: readonly ThemeSpecimenSet[] = [
   { id: 'media', load: () => import('./specimens/media'), title: 'Media' },
   { id: 'mdx', load: () => import('./specimens/mdx'), title: 'MDX' },
   { id: 'widgets', load: () => import('./specimens/widgets'), title: 'Widgets' },
+  { id: 'desktop', load: () => import('./specimens/desktop'), title: 'Desktop' },
   { id: 'inform', load: () => import('./specimens/inform'), title: 'Inform' },
   { id: 'screens', load: () => import('./specimens/screen-frames'), title: 'Full screen' },
 ]
