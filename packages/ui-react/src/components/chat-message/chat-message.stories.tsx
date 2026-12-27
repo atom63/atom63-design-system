@@ -9,7 +9,7 @@ import {
 } from '@atom63/ui-react'
 import '@atom63/ui-react/styles.css'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Copy, RefreshCw, Sparkles, ThumbsDown, ThumbsUp } from 'lucide-react'
+import { Copy, RefreshCw, ThumbsDown, ThumbsUp } from 'lucide-react'
 
 import { ThemeMatrix } from '../story-probes'
 
@@ -40,11 +40,10 @@ type Story = StoryObj<typeof meta>
 
 export const Playground: Story = {}
 
-const assistantAvatar = (
+/* A speaker with a face of its own, here the initial of a product called Tally. */
+const productAvatar = (
   <Avatar size="sm">
-    <AvatarFallback>
-      <Sparkles aria-hidden />
-    </AvatarFallback>
+    <AvatarFallback>T</AvatarFallback>
   </Avatar>
 )
 
@@ -66,13 +65,13 @@ const messageActions = (
 )
 
 /* A short exchange: the user's bubble on the trailing side, the assistant's
-   reply as plain text with an avatar and an actions row, then the typing dots
+   reply as plain text with an actions row, then the typing dots
    while the next reply is prepared. */
 export const Conversation: Story = {
   render: () => (
     <ChatMessageList aria-label="Conversation">
       <ChatMessage from="user">Why did I spend more this month?</ChatMessage>
-      <ChatMessage actions={messageActions} avatar={assistantAvatar} from="assistant">
+      <ChatMessage actions={messageActions} from="assistant">
         <p>Your spending is up 18% on last month. Most of it comes from two places:</p>
         <ul>
           <li>Restaurants: three weekend dinners, 212 in total.</li>
@@ -80,7 +79,7 @@ export const Conversation: Story = {
         </ul>
       </ChatMessage>
       <ChatMessage from="user">Set a restaurant budget of 300 for next month.</ChatMessage>
-      <ChatMessage avatar={assistantAvatar} from="assistant" streaming>
+      <ChatMessage from="assistant" streaming>
         <ChatTypingIndicator />
       </ChatMessage>
     </ChatMessageList>
@@ -101,7 +100,6 @@ export const FailedReply: Story = {
             Retry
           </Button>
         }
-        avatar={assistantAvatar}
         error="The reply stopped because the connection was lost."
         from="assistant"
       >
@@ -114,7 +112,6 @@ export const FailedReply: Story = {
             Retry
           </Button>
         }
-        avatar={assistantAvatar}
         error="Something went wrong. Try again."
         from="assistant"
       />
@@ -128,7 +125,7 @@ export const Bubble: Story = {
   render: () => (
     <ChatMessageList aria-label="Conversation">
       <ChatMessage from="user">Can I change my booking to Friday?</ChatMessage>
-      <ChatMessage appearance="bubble" avatar={assistantAvatar} from="assistant">
+      <ChatMessage appearance="bubble" avatar={productAvatar} from="assistant">
         Yes. Friday has two rooms left at the same rate. Shall I move it?
       </ChatMessage>
     </ChatMessageList>
@@ -180,7 +177,7 @@ export const RightToLeft: Story = {
         </ChatMessage>
         <ChatMessage
           actions={messageActions}
-          avatar={assistantAvatar}
+          avatar={productAvatar}
           label="المساعد"
           from="assistant"
         >
@@ -196,9 +193,7 @@ export const Themes: Story = {
     <ThemeMatrix>
       <ChatMessageList aria-label="Conversation">
         <ChatMessage from="user">Summarise my week.</ChatMessage>
-        <ChatMessage avatar={assistantAvatar} from="assistant">
-          Four workouts, average sleep 7h 12m.
-        </ChatMessage>
+        <ChatMessage from="assistant">Four workouts, average sleep 7h 12m.</ChatMessage>
         <ChatMessage appearance="bubble" from="assistant">
           Want a plan for next week?
         </ChatMessage>

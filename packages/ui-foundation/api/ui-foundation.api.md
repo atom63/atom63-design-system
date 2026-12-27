@@ -760,7 +760,7 @@ export const chatStepsContract: {
     sizes: readonly ["sm", "md"];
     statuses: readonly ["pending", "running", "complete", "error"];
     slots: readonly ["chat-steps", "chat-steps-trigger", "chat-steps-content", "chat-step", "chat-step-icon", "chat-step-description"];
-    states: readonly ["closed", "hover", "open", "focus-visible"];
+    states: readonly ["closed", "hover", "open", "running", "focus-visible"];
     visualArchetypes: readonly ["surface"];
 };
 

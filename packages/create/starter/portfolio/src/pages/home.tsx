@@ -1,7 +1,7 @@
 import { Button } from '@atom63/ui-react'
 import { Container, Page, Section, SectionHeader } from '@atom63/ui-react/layout'
 import { Link } from '@tanstack/react-router'
-import { ArrowRight, Sparkles } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { lazy, Suspense } from 'react'
 
 import { ProjectCard } from '../components/project-card'
@@ -44,7 +44,6 @@ export function HomePage() {
                 </Button>
                 {isOn('assistant') && assistant ? (
                   <Button onClick={assistant.open} variant="outline">
-                    <Sparkles aria-hidden />
                     Ask about me
                   </Button>
                 ) : null}

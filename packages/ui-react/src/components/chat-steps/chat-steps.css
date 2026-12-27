@@ -5,7 +5,8 @@
  */
 /*
  * ChatSteps structure, on Collapsible: the layout of the group, the trigger and the list, the size
- * and alignment of the status icons, the hairline's position and the visually hidden status text.
+ * and alignment of the status icons, the hairline's position, the sheen's movement
+ * and the visually hidden status text.
  * The recipe (the icon size, the type steps, the trigger's padding, hover and focus ring, the
  * list's and steps' spacing, the hairline's colour and each status's colours) is design data in
  * packages/design/components/chat-steps/recipe.json; `pnpm generate:design` writes chat-steps.css
@@ -110,11 +111,38 @@
   border-width: 0;
 }
 
+/* The label is as wide as its words, so the sheen crosses the words only. */
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .a63-ChatSteps[data-running] .a63-ChatSteps-label {
+    background-image: linear-gradient(
+      100deg,
+      currentColor 40%,
+      var(--chat-steps-sheen) 50%,
+      currentColor 60%
+    );
+    background-size: 300% 100%;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: a63-chat-steps-sheen calc(2 * var(--duration-1500)) linear infinite;
+  }
+}
+
+@keyframes a63-chat-steps-sheen {
+  from {
+    background-position-x: 100%;
+  }
+
+  to {
+    background-position-x: 0%;
+  }
+}
+
 /* ── Recipe: packages/design/components/chat-steps/recipe.json ── */
 
 /* The group: the icon size, the small type step in secondary text. */
 .a63-ChatSteps {
   --chat-steps-icon-size: var(--a63-control-icon-size-sm);
+  --chat-steps-sheen: var(--a63-text-primary);
   color: var(--a63-text-secondary);
   font-size: var(--typography-sm-font-size);
   line-height: var(--typography-sm-line-height);

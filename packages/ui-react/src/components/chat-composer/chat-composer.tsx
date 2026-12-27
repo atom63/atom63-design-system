@@ -283,6 +283,8 @@ export function ChatComposer({
   }
 
   const { onKeyDown, ...fieldProps } = textareaProps ?? {}
+  // As tall as the row, so the round button is as far from the end as from the top and the bottom.
+  const buttonSize = resolvedSize === 'sm' ? 'icon-sm' : 'icon'
 
   return (
     <form
@@ -398,7 +400,7 @@ export function ChatComposer({
                 onStop?.()
               }}
               shape="round"
-              size="icon-sm"
+              size={buttonSize}
               variant="default"
             >
               <Glyph name="stop">{stopIcon ?? <Square aria-hidden fill="currentColor" />}</Glyph>
@@ -414,7 +416,7 @@ export function ChatComposer({
                 if (event.detail <= 1) onVoice()
               }}
               shape="round"
-              size="icon-sm"
+              size={buttonSize}
               variant="default"
             >
               <Glyph name="voice">{voiceIcon ?? <AudioLines aria-hidden />}</Glyph>
@@ -426,7 +428,7 @@ export function ChatComposer({
               data-slot="chat-composer-submit"
               disabled={!canSend}
               shape="round"
-              size="icon-sm"
+              size={buttonSize}
               type="submit"
               variant="default"
               {...freshPressOnly}

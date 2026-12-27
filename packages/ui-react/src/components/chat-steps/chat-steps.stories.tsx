@@ -36,6 +36,12 @@ export const Playground: Story = {
   render: args => <ChatSteps {...args}>{steps}</ChatSteps>,
 }
 
+/* While the steps run, a slow sheen crosses the label. */
+export const Running: Story = {
+  args: { defaultOpen: false, label: 'Working', running: true },
+  render: args => <ChatSteps {...args}>{steps}</ChatSteps>,
+}
+
 /* Each status has its own icon and a text status for screen readers. */
 export const Statuses: Story = {
   render: args => (

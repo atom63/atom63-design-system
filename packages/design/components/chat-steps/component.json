@@ -16,7 +16,8 @@
       }
     ],
     "guidance": [
-      "Put it above the assistant's answer; keep it collapsed once the reply is done and open while steps are running."
+      "Put it above the assistant's answer; keep it collapsed once the reply is done and open while steps are running.",
+      "Set `running` while the steps run, with a label such as \"Working\": a sheen crosses it."
     ],
     "related": ["collapsible", "accordion", "spinner"]
   },
@@ -56,7 +57,7 @@
     }
   },
   "states": {
-    "precedence": ["focus-visible", "open", "hover", "closed"],
+    "precedence": ["focus-visible", "running", "open", "hover", "closed"],
     "values": {
       "closed": {
         "description": "The steps are folded under the trigger.",
@@ -72,6 +73,10 @@
         "drawn": "structure",
         "required": true
       },
+      "running": {
+        "description": "The steps are still running: a slow sheen crosses the trigger's label. With reduced motion the label stays still.",
+        "drawn": "structure"
+      },
       "focus-visible": {
         "description": "The trigger has keyboard focus, shown by the focus ring outside it.",
         "drawn": "recipe"
@@ -79,6 +84,11 @@
     }
   },
   "behavior": {
+    "show-work": {
+      "description": "While `running` is set the label carries a sheen; the label's words and each step's status say the same without it.",
+      "states": ["running"],
+      "outcomes": ["running-is-marked"]
+    },
     "disclose": {
       "description": "The trigger folds and unfolds the list; every step says its status in words.",
       "states": ["closed", "open"],
@@ -90,6 +100,17 @@
     }
   },
   "outcomes": {
+    "running-is-marked": {
+      "kind": "shared",
+      "description": "The group is marked as running only while the host says so.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-steps/chat-steps.test.tsx",
+          "name": "marks the group while the steps run"
+        }
+      ]
+    },
     "steps-fold-under-a-disclosure": {
       "kind": "shared",
       "description": "The steps fold under a button that opens and closes them.",
@@ -124,7 +145,16 @@
       ]
     }
   },
-  "motion": "none",
+  "motion": {
+    "sheen": {
+      "description": "A light band crosses the label's letters, slowly and at a steady speed, again and again while the steps run.",
+      "states": ["running"],
+      "duration": { "calc": { "op": "*", "args": [2, { "var": "--duration-1500" }] } },
+      "easing": { "keyword": "linear" },
+      "direction": "none",
+      "reducedMotion": "static"
+    }
+  },
   "contract": {
     "maturity": "preview",
     "description": "The tool calls and thinking steps behind an assistant reply, in a collapsible group. Each ChatStep shows a status icon with a text status for screen readers.",
@@ -142,7 +172,7 @@
         "chat-step-icon",
         "chat-step-description"
       ],
-      "states": ["closed", "hover", "open", "focus-visible"],
+      "states": ["closed", "hover", "open", "running", "focus-visible"],
       "visualArchetypes": ["surface"]
     },
     "contract": {

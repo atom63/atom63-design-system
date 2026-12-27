@@ -968,6 +968,7 @@
           "check": "packages/styles/src/recipe-cells/chat-steps.browser.test.ts › ChatSteps golden cells match Chromium"
         },
         "outcomes": {
+          "running-is-marked": "tested",
           "steps-fold-under-a-disclosure": "tested",
           "icon-and-description-are-replaceable": "tested",
           "status-is-text": "tested"
@@ -983,6 +984,7 @@
           "values": 3150
         },
         "outcomes": {
+          "running-is-marked": "untested",
           "steps-fold-under-a-disclosure": "untested",
           "icon-and-description-are-replaceable": "untested",
           "status-is-text": "untested"

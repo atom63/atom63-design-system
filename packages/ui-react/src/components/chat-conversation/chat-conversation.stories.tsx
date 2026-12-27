@@ -1,6 +1,4 @@
 import {
-  Avatar,
-  AvatarFallback,
   ChatComposer,
   ChatConversation,
   ChatMessage,
@@ -10,7 +8,6 @@ import {
 } from '@atom63/ui-react'
 import '@atom63/ui-react/styles.css'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Sparkles } from 'lucide-react'
 import * as React from 'react'
 
 import { ThemeMatrix } from '../story-probes'
@@ -41,13 +38,8 @@ function Column({ children }: { children: React.ReactNode }) {
   )
 }
 
-const assistantAvatar = (
-  <Avatar size="sm">
-    <AvatarFallback>
-      <Sparkles aria-hidden />
-    </AvatarFallback>
-  </Avatar>
-)
+/* The conversation clips at its edge, so the transcript keeps an inset for the actions' touch targets. */
+const inset = { paddingInline: 'var(--a63-spacing-inset)' }
 
 const history = [
   ['user', 'What did I spend on groceries this month?'],
@@ -73,7 +65,7 @@ export const Playground: Story = {
   render: () => (
     <Column>
       <ChatConversation>
-        <ChatMessageList aria-label="Conversation">
+        <ChatMessageList aria-label="Conversation" style={inset}>
           {history.map(([from, text]) => (
             <ChatMessage
               actions={
@@ -81,7 +73,6 @@ export const Playground: Story = {
                   <CopyButton size="icon-xs" value={text} variant="ghost" />
                 ) : undefined
               }
-              avatar={from === 'assistant' ? assistantAvatar : undefined}
               from={from}
               key={text}
             >
@@ -133,7 +124,7 @@ export const Streaming: Story = {
     return (
       <Column>
         <ChatConversation>
-          <ChatMessageList aria-label="Conversation">
+          <ChatMessageList aria-label="Conversation" style={inset}>
             {turns.map((turn, index) => (
               <ChatMessage
                 from={turn.from}
@@ -168,7 +159,7 @@ export const Themes: Story = {
     <ThemeMatrix>
       <div style={{ display: 'flex', flexDirection: 'column', height: '14rem' }}>
         <ChatConversation>
-          <ChatMessageList aria-label="Conversation">
+          <ChatMessageList aria-label="Conversation" style={inset}>
             {history.slice(0, 4).map(([from, text]) => (
               <ChatMessage from={from} key={text}>
                 {text}

@@ -1,5 +1,5 @@
 import { Button, SegmentedControl, Switch } from '@atom63/ui-react'
-import { ArrowLeft, ArrowUp, Clock, MessageSquare, Play, Search, Sparkles } from 'lucide-react'
+import { ArrowLeft, ArrowUp, Clock, History, MessageSquare, Play, Search } from 'lucide-react'
 import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { FoundationPreviewHeader, FoundationPreviewPanel } from './preview-panel'
 
@@ -194,8 +194,12 @@ function CommandList({ onOpen }: { onOpen: () => void }) {
       </Enter>
       <Enter index={1}>
         <p className="m-0 px-2 pb-1 text-xs text-muted-foreground">Ask</p>
-        <Row icon={<Sparkles aria-hidden />} label="Ask Atom63 about this page" onClick={onOpen} />
-        <Row icon={<MessageSquare aria-hidden />} label="Continue last chat" onClick={onOpen} />
+        <Row
+          icon={<MessageSquare aria-hidden />}
+          label="Ask Atom63 about this page"
+          onClick={onOpen}
+        />
+        <Row icon={<History aria-hidden />} label="Continue last chat" onClick={onOpen} />
       </Enter>
       <Enter index={2}>
         <p className="m-0 px-2 pb-1 text-xs text-muted-foreground">Recent</p>

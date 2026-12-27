@@ -14,6 +14,7 @@
     "guidance": [
       "Put a named ChatMessageList inside it, between the header and the ChatComposer, in a flex column that gives it the remaining height.",
       "It owns scrolling: it keeps the reader at the newest turn and stops following once they scroll back to read.",
+      "Give the ChatMessageList an inline inset: the viewport clips at its edge, and the inset leaves room for the touch targets of a reply's actions.",
       "For a scroll container of your own, use useChatAutoScroll."
     ],
     "related": ["chat-message", "chat-composer", "scroll-area"]

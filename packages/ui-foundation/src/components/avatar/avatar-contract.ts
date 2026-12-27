@@ -4,12 +4,12 @@
 
 import type { VisualArchetypeId } from '../../visual-archetypes'
 
-// The fallback holds initials or one icon (an assistant's sparkle, an app glyph) in a filled circle,
-// neutral by default or tinted with one of the category hues (a workspace or app mark, initials told
-// apart by colour); an icon is drawn at the control icon size for the size step. A ring marks a
-// story or new activity: unseen draws --a63-avatar-ring-fill (the accent unless a product sets it,
-// for example to a gradient of the category palette) set off from the face by a gap of the page
-// surface; seen draws a thin border-coloured ring.
+// The fallback holds initials or one icon (an app glyph) in a filled circle, neutral by default or
+// tinted with one of the category hues (a workspace or app mark, initials told apart by colour); an
+// icon is drawn at the control icon size for the size step. A ring marks a story or new activity:
+// unseen draws --a63-avatar-ring-fill (the accent unless a product sets it, for example to a
+// gradient of the category palette) set off from the face by a gap of the page surface; seen draws a
+// thin border-coloured ring.
 
 export const avatarSizes = ['xs', 'sm', 'md', 'lg'] as const
 export const avatarShapes = ['circle', 'square'] as const
