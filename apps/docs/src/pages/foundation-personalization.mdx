@@ -108,8 +108,7 @@ Without `os`, a footer keeps the order it is written in and shortcuts follow the
 `platformCommands` holds the commands whose keys differ by system, and `useShortcut` answers the same keys a menu shows:
 
 ```tsx
-import { platformCommands } from '@atom63/ui-foundation'
-import { DropdownMenuItem, DropdownMenuShortcut, useShortcut } from '@atom63/ui-react'
+import { DropdownMenuItem, DropdownMenuShortcut, platformCommands, useShortcut } from '@atom63/ui-react'
 
 function RenameItem({ onRename }: { onRename: () => void }) {
   return (

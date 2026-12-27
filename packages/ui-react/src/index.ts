@@ -769,6 +769,8 @@ export {
   ATOM63_OVERLAY_MOTION_EASE_CSS,
 } from './lib/motion'
 export type { ShortcutTextProps } from './lib/shortcut-text'
+export { platformCommands } from '@atom63/ui-foundation'
+export type { ShortcutKeys } from '@atom63/ui-foundation'
 export { useShortcut } from './hooks/use-shortcut'
 export { useExtractColor } from './hooks/use-extract-color'
 export type { UseExtractColorOptions, UseExtractColorReturn } from './hooks/use-extract-color'
