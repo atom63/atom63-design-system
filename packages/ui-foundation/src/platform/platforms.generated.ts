@@ -31,6 +31,7 @@ export const platformConventions: Readonly<Record<OsSystem, PlatformConvention>>
     },
     list: {
       focus: 'selected',
+      shiftClickInGrid: 'add',
     },
     shortcut: {
       mod: 'Meta',
@@ -122,6 +123,7 @@ export const platformConventions: Readonly<Record<OsSystem, PlatformConvention>>
     },
     list: {
       focus: 'apart',
+      shiftClickInGrid: 'range',
     },
     shortcut: {
       mod: 'Ctrl',

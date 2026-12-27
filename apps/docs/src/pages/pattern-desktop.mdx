@@ -220,7 +220,8 @@ return (
 | Habit | macOS | Windows |
 |-------|-------|---------|
 | Click with ⌘ or Ctrl | Adds or removes one item | Adds or removes one item |
-| Click with Shift, or Shift and an arrow | Selects the range from the first item | Selects the range from the first item |
+| Click with Shift in a list, or Shift and an arrow | Selects the range from the first item | Selects the range from the first item |
+| Click with Shift in a grid | Adds or removes one item | Selects the range from the first item |
 | Ctrl and an arrow | Not used | Moves the focus and leaves the selection |
 | Space | The app's, for a preview | Selects the item; with Ctrl, adds or removes it |
 | Open | ⌘↓ | Enter |
@@ -246,8 +247,9 @@ return (
 
 - The keyboard in front of the person decides between ⌘ and Ctrl for a click, because Ctrl and a click are the secondary click on a Mac.
 - Spread the props on plain elements, not on a `<button>`, whose own Space and Enter would answer twice.
-- The app owns Rename and Delete, and reads `selectedIds` for them. An item that leaves the list leaves the selection.
+- The app owns Rename and Delete, and reads `selectedIds` for them. An item that is not in the list is never in `selectedIds`, and the next choice drops it.
 - Pass `selectedIds` and `onSelectedIdsChange` to keep the selection yourself.
+- Put `listProps` on the whole pane, so a press below the last item clears the selection. A menu or a dialog opened from an item keeps it.
 - Dragging a box around items is not there yet.
 
 ## What the app keeps

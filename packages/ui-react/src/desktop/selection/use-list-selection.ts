@@ -57,6 +57,30 @@ export interface ListSelection {
 
 const TYPE_AHEAD_PAUSE = 500
 const NOTHING: ReadonlySet<string> = new Set()
+const CONTROLS = 'a, button, input, select, textarea, [contenteditable], [role="scrollbar"]'
+
+const isSame = (a: ReadonlySet<string>, b: ReadonlySet<string>): boolean =>
+  a.size === b.size && [...a].every(id => b.has(id))
+
+/**
+ * Whether the pointer is on the element itself. React also sends it the events of a menu or a dialog
+ * opened from inside, drawn elsewhere, and a field or a button in an item answers its own.
+ */
+function isOwn({ currentTarget, target }: React.MouseEvent): boolean {
+  if (!(target instanceof Element) || !currentTarget.contains(target)) return false
+  const control = target.closest(CONTROLS)
+  return !control || control === currentTarget || !currentTarget.contains(control)
+}
+
+/** Whether a press is on the scrollbar of the element under the pointer, which reports it as its own. */
+function isOnScrollbar({ clientX, clientY, target }: React.MouseEvent): boolean {
+  const { clientHeight, clientLeft, clientTop, clientWidth } = target as Element
+  if (clientWidth === 0) return false
+  const box = (target as Element).getBoundingClientRect()
+  const x = clientX - box.left - clientLeft
+  const y = clientY - box.top - clientTop
+  return x < 0 || y < 0 || x > clientWidth || y > clientHeight
+}
 
 /**
  * Selecting several items of a list the way the chosen system does (`UIProvider os`), with the
@@ -72,14 +96,15 @@ export function useListSelection({
 }: ListSelectionOptions): ListSelection {
   const { os } = React.useContext(UIEnvironmentContext)
   const keyboard = useKeyboard()
-  const focusLeaves =
-    platformConventions[os ?? (keyboard === 'apple' ? 'macos' : 'windows')].list.focus === 'apart'
+  const habits = platformConventions[os ?? (keyboard === 'apple' ? 'macos' : 'windows')].list
+  const focusLeaves = habits.focus === 'apart'
   const selectAllKeys = useShortcut(platformCommands.selectAll)
   const openKeys = useShortcut(platformCommands.open)
 
   const [ownIds, setOwnIds] = React.useState(defaultSelectedIds)
   const [active, setActive] = React.useState<string | null>(null)
-  const anchor = React.useRef<string | null>(null)
+  // Where a range starts.
+  const [anchor, setAnchor] = React.useState<string | null>(null)
   const nodes = React.useRef(new Map<string, HTMLElement>())
   const hasFocus = React.useRef(false)
   // The item a press already dealt with, so the click that ends it does nothing more.
@@ -88,6 +113,13 @@ export function useListSelection({
 
   // An item that left the list is not selected: a command must never act on what cannot be seen.
   const givenIds = controlledIds ?? ownIds
+  // The app selected something else, a menu's Select All for one: the arrows go on from there.
+  const [knownIds, setKnownIds] = React.useState(givenIds)
+  if (!isSame(givenIds, knownIds)) {
+    setKnownIds(givenIds)
+    setActive(null)
+    setAnchor(null)
+  }
   const selectedIds = React.useMemo(
     () => new Set(items.filter(item => givenIds.has(item.id)).map(item => item.id)),
     [givenIds, items]
@@ -99,56 +131,69 @@ export function useListSelection({
     items[0]?.id ??
     null
 
-  // Focus inside an item that was removed falls to the page, and the keys would go with it.
+  // The focus falls to the page when what held it is removed (an item, a field that renamed one),
+  // and stays behind when the app selects another item. The keys would go with it. No dependencies:
+  // a removal inside an item changes nothing this hook knows of.
   React.useLayoutEffect(() => {
-    if (hasFocus.current && activeId !== null && document.activeElement === document.body)
-      nodes.current.get(activeId)?.focus({ preventScroll: true })
-  }, [activeId, items])
+    const node = activeId === null ? undefined : nodes.current.get(activeId)
+    const { activeElement } = document
+    if (!hasFocus.current || !node || node === activeElement) return
+    const isAstray =
+      activeElement === document.body ||
+      [...nodes.current.values()].some(other => other === activeElement)
+    if (isAstray) node.focus({ preventScroll: true })
+  })
 
   const commit = (ids: ReadonlySet<string>): void => {
-    if (ids.size === selectedIds.size && [...ids].every(id => selectedIds.has(id))) return
+    // Against what was given: an id that is out of sight is dropped by the next choice.
+    if (isSame(ids, givenIds)) return
     setOwnIds(ids)
+    setKnownIds(ids)
     onSelectedIdsChange?.(ids)
   }
   const selectOnly = (id: string): void => {
-    anchor.current = id
+    setAnchor(id)
     commit(new Set([id]))
   }
   const toggle = (id: string): void => {
-    anchor.current = id
+    setAnchor(id)
     const next = new Set(selectedIds)
     if (!next.delete(id)) next.add(id)
     commit(next)
   }
   /** Selects from the anchor to `id`. The anchor stays, so the range can shrink again. */
-  const extend = (id: string, keep: boolean): void => {
-    if (indexOf(anchor.current) < 0) anchor.current = selectedIds.size > 0 ? activeId : id
-    const ends = [indexOf(anchor.current), indexOf(id)].sort((a, b) => a - b)
+  const extend = (id: string, keep: boolean, from: string): void => {
+    const start = indexOf(anchor) < 0 ? from : anchor
+    setAnchor(start)
+    const ends = [indexOf(start), indexOf(id)].sort((a, b) => a - b)
     const range = items.slice(ends[0], (ends[1] ?? 0) + 1).map(item => item.id)
     commit(new Set(keep ? [...selectedIds, ...range] : range))
   }
   const selectAll = (): void => commit(new Set(items.map(item => item.id)))
   const clear = (): void => {
-    anchor.current = null
+    setAnchor(null)
     commit(NOTHING)
   }
 
   // On an Apple keyboard Ctrl and a click are the secondary click, so Command adds to a selection
   // there whichever system is chosen.
-  const isAdding = (event: React.MouseEvent): boolean =>
+  const hasCommandKey = (event: React.MouseEvent): boolean =>
     keyboard === 'apple' ? event.metaKey : event.ctrlKey
+  const isAdding = (event: React.MouseEvent): boolean =>
+    event.shiftKey ? layout === 'grid' && habits.shiftClickInGrid === 'add' : hasCommandKey(event)
 
   const press = (id: string, event: React.MouseEvent): void => {
     setActive(id)
-    if (event.shiftKey) extend(id, isAdding(event))
-    else if (isAdding(event)) toggle(id)
+    if (isAdding(event)) toggle(id)
+    else if (event.shiftKey)
+      extend(id, hasCommandKey(event), selectedIds.size > 0 ? (activeId ?? id) : id)
     else selectOnly(id)
   }
 
   const moveTo = (id: string, event: React.KeyboardEvent): void => {
     event.preventDefault()
     const alone = focusLeaves && (event.ctrlKey || event.metaKey)
-    if (event.shiftKey) extend(id, alone)
+    if (event.shiftKey) extend(id, alone, activeId ?? id)
     else if (!alone) selectOnly(id)
     setActive(id)
     nodes.current.get(id)?.focus()
@@ -172,7 +217,7 @@ export function useListSelection({
   const onKeyDown = (event: React.KeyboardEvent): void => {
     // A field or a button inside an item keeps its keys.
     if (activeId === null || event.defaultPrevented) return
-    if (event.target !== nodes.current.get(activeId)) return
+    if (![...nodes.current.values()].some(node => node === event.target)) return
     const native = event.nativeEvent
     if (selectAllKeys?.matches(native)) {
       event.preventDefault()
@@ -190,7 +235,7 @@ export function useListSelection({
       // Where the focus always sits on the selection, Space belongs to the app.
       if (!focusLeaves) return
       event.preventDefault()
-      if (event.shiftKey) extend(activeId, hasCommand)
+      if (event.shiftKey) extend(activeId, hasCommand, activeId)
       else if (hasCommand) toggle(activeId)
       else selectOnly(activeId)
       return
@@ -226,19 +271,18 @@ export function useListSelection({
         hasFocus.current = event.currentTarget.contains(event.relatedTarget)
       },
       onFocus: event => {
+        if (!event.currentTarget.contains(event.target)) return
         hasFocus.current = true
         for (const [id, node] of nodes.current) if (node === event.target) setActive(id)
       },
       onKeyDown,
       onMouseDown: event => {
-        const isOnItem = [...nodes.current.values()].some(node =>
-          node.contains(event.target as Node)
-        )
-        if (isOnItem || event.button !== 0) return
+        if (event.button === 1 || !isOwn(event) || isOnScrollbar(event)) return
+        if ([...nodes.current.values()].some(node => node.contains(event.target as Node))) return
         // The press would take the focus off the list, and the arrows with it.
         event.preventDefault()
         if (activeId !== null) nodes.current.get(activeId)?.focus({ preventScroll: true })
-        if (!event.shiftKey && !isAdding(event)) clear()
+        if (!event.shiftKey && !hasCommandKey(event)) clear()
       },
     },
     getItemProps: id => ({
@@ -251,23 +295,25 @@ export function useListSelection({
       },
       onMouseDown: event => {
         pressed.current = null
-        if (event.button !== 0 || (keyboard === 'apple' && event.ctrlKey)) return
+        if (event.button !== 0 || (keyboard === 'apple' && event.ctrlKey) || !isOwn(event)) return
         // Pressing one of several selected items may start a drag of them all, so the selection
         // waits for the click.
-        if (selectedIds.has(id) && !event.shiftKey && !isAdding(event)) return
+        if (selectedIds.has(id) && (isAdding(event) || !event.shiftKey)) return
         press(id, event)
         pressed.current = id
       },
       onClick: event => {
-        if (pressed.current !== id) press(id, event)
+        // A click with no press before it comes from assistive technology or a script.
+        if (isOwn(event) && (event.detail === 0 || pressed.current !== id)) press(id, event)
         pressed.current = null
       },
-      onContextMenu: () => {
+      onContextMenu: event => {
+        if (!isOwn(event)) return
         setActive(id)
         if (!selectedIds.has(id)) selectOnly(id)
       },
       onDoubleClick: event => {
-        if (!event.shiftKey && !isAdding(event)) onOpen?.(new Set([id]))
+        if (isOwn(event) && !event.shiftKey && !hasCommandKey(event)) onOpen?.(new Set([id]))
       },
     }),
   }

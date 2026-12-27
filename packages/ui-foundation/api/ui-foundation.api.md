@@ -2952,6 +2952,7 @@ export interface PlatformConvention {
     // (undocumented)
     readonly list: {
         readonly focus: 'selected' | 'apart';
+        readonly shiftClickInGrid: 'add' | 'range';
     };
     // (undocumented)
     readonly menuBar: {

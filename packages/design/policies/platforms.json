@@ -24,7 +24,8 @@
         "place": "screen"
       },
       "list": {
-        "focus": "selected"
+        "focus": "selected",
+        "shiftClickInGrid": "add"
       },
       "shortcut": {
         "mod": "Meta",
@@ -96,7 +97,8 @@
         "https://support.apple.com/en-us/102650",
         "https://developer.apple.com/design/human-interface-guidelines/windows",
         "https://developer.apple.com/design/human-interface-guidelines/the-menu-bar",
-        "https://support.apple.com/guide/mac-help/select-items-mchlp1378/mac"
+        "https://support.apple.com/guide/mac-help/select-items-mchlp1378/mac",
+        "https://forums.macrumors.com/threads/whatever-happened-to-shift-click-to-select-multiple-items-not-individual.2417834"
       ]
     },
     "windows": {
@@ -122,7 +124,8 @@
         "place": "window"
       },
       "list": {
-        "focus": "apart"
+        "focus": "apart",
+        "shiftClickInGrid": "range"
       },
       "shortcut": {
         "mod": "Ctrl",

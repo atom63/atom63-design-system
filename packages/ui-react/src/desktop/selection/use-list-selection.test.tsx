@@ -1,7 +1,8 @@
 import type { OsSystem } from '@atom63/ui-foundation'
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { type ReactElement, useState } from 'react'
+import { type ReactElement, type ReactNode, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 
@@ -12,27 +13,32 @@ import { type ListSelectionOptions, useListSelection } from './use-list-selectio
 const names = ['Albums', 'Books', 'Budget', 'Notes', 'Photos', 'Work']
 const files = names.map(label => ({ id: label.toLowerCase(), label }))
 
-function Files({ items = files, ...options }: Partial<ListSelectionOptions>): ReactElement {
+interface FilesProps extends Partial<ListSelectionOptions> {
+  inside?: ReactNode
+}
+
+function Files({ inside, items = files, ...options }: FilesProps): ReactElement {
   const { getItemProps, listProps } = useListSelection({ items, ...options })
   return (
     <div {...listProps} aria-label="Files" data-testid="list">
       {items.map(({ id, label }) => (
         <div key={id} {...getItemProps(id)}>
           {label}
+          {id === 'books' && inside}
         </div>
       ))}
     </div>
   )
 }
 
-function show(os: OsSystem, options: Partial<ListSelectionOptions> = {}) {
-  const view = (next: Partial<ListSelectionOptions>): ReactElement => (
+function show(os: OsSystem, options: FilesProps = {}) {
+  const view = (next: FilesProps): ReactElement => (
     <UIProvider os={os}>
       <Files {...options} {...next} />
     </UIProvider>
   )
   const { container, rerender } = render(view({}))
-  return { container, update: (next: Partial<ListSelectionOptions>) => rerender(view(next)) }
+  return { container, update: (next: FilesProps) => rerender(view(next)) }
 }
 
 const item = (name: string): HTMLElement => screen.getByRole('option', { name })
@@ -177,7 +183,113 @@ describe.each<OsSystem>(['macos', 'windows'])('a list on %s', os => {
   })
 })
 
+describe('what goes on around the items', () => {
+  const both = new Set(['books', 'notes'])
+
+  it('keeps the selection while a menu opened from an item is used', () => {
+    const onOpen = vi.fn()
+    const menu = createPortal(<div data-testid="menu">Get Info</div>, document.body)
+    show('macos', { defaultSelectedIds: both, inside: menu, onOpen })
+    fireEvent.mouseDown(screen.getByTestId('menu'))
+    fireEvent.click(screen.getByTestId('menu'))
+    fireEvent.doubleClick(screen.getByTestId('menu'))
+    expect(selected()).toEqual(['Books', 'Notes'])
+    expect(onOpen).not.toHaveBeenCalled()
+  })
+
+  it('goes on from what the app selected', async () => {
+    const user = userEvent.setup()
+    const { update } = show('macos', { selectedIds: new Set(['albums']) })
+    await user.click(item('Albums'))
+    const onSelectedIdsChange = vi.fn()
+    update({ onSelectedIdsChange, selectedIds: new Set(['photos']) })
+    expect(focused()).toBe('Photos')
+    await user.keyboard('{Shift>}{ArrowDown}{/Shift}')
+    expect(onSelectedIdsChange).toHaveBeenLastCalledWith(new Set(['photos', 'work']))
+  })
+
+  it('waits for the click before it takes one item out, so all can be dragged with the key', () => {
+    show('windows', { defaultSelectedIds: both })
+    fireEvent.mouseDown(item('Books'), { ctrlKey: true })
+    expect(selected()).toEqual(['Books', 'Notes'])
+    fireEvent.click(item('Books'), { ctrlKey: true })
+    expect(selected()).toEqual(['Notes'])
+  })
+
+  it('drops an id that is out of sight with the next choice', () => {
+    const onSelectedIdsChange = vi.fn()
+    const { update } = show('windows', {
+      defaultSelectedIds: new Set(['work']),
+      onSelectedIdsChange,
+    })
+    update({ items: files.slice(0, 3) })
+    fireEvent.mouseDown(screen.getByTestId('list'))
+    expect(onSelectedIdsChange).toHaveBeenLastCalledWith(new Set())
+    update({ items: files })
+    expect(selected()).toEqual([])
+  })
+
+  it('starts a range at the focused item when nothing is selected', async () => {
+    const user = userEvent.setup()
+    show('windows')
+    await user.tab()
+    await user.keyboard('{Shift>}{ArrowDown}{/Shift}')
+    expect(selected()).toEqual(['Albums', 'Books'])
+  })
+
+  it('keeps the selection when the scrollbar is pressed, and clears on a secondary press', () => {
+    show('windows', { defaultSelectedIds: both })
+    const list = screen.getByTestId('list')
+    vi.spyOn(list, 'clientWidth', 'get').mockReturnValue(100)
+    vi.spyOn(list, 'clientHeight', 'get').mockReturnValue(100)
+    fireEvent.mouseDown(list, { clientX: 108, clientY: 50 })
+    expect(selected()).toEqual(['Books', 'Notes'])
+    fireEvent.mouseDown(list, { button: 2, clientX: 50, clientY: 50 })
+    expect(selected()).toEqual([])
+  })
+
+  it('leaves a field in an item alone and takes the focus back when it closes', async () => {
+    const user = userEvent.setup()
+    const onOpen = vi.fn()
+    const { update } = show('macos', { inside: <input aria-label="Name" />, onOpen })
+    await user.click(item('Work'))
+    await user.dblClick(screen.getByLabelText('Name'))
+    expect(selected()).toEqual(['Work'])
+    expect(onOpen).not.toHaveBeenCalled()
+    update({ inside: null })
+    expect(focused()).toBe('Work')
+  })
+
+  it('answers a click from assistive technology after a drag', () => {
+    show('windows')
+    fireEvent.mouseDown(item('Books'))
+    fireEvent.dragStart(item('Books'))
+    item('Books').focus()
+    fireEvent.keyDown(item('Books'), { key: 'End' })
+    fireEvent.click(item('Books'))
+    expect(selected()).toEqual(['Books'])
+  })
+})
+
 describe('the habits that differ', () => {
+  it('adds one item with Shift and a click among icons on macOS, and takes the range on Windows', async () => {
+    const user = userEvent.setup()
+    show('macos', { layout: 'grid' })
+    show('windows', { layout: 'grid' })
+    const [mac, windows] = screen.getAllByRole('listbox')
+    for (const list of [mac, windows]) {
+      if (!list) throw new Error('Both lists are drawn.')
+      const at = (name: string): HTMLElement => within(list).getByRole('option', { name })
+      await user.click(at('Books'))
+      await user.keyboard('{Shift>}')
+      await user.click(at('Notes'))
+      await user.keyboard('{/Shift}')
+      expect(within(list).getAllByRole('option', { selected: true })).toHaveLength(
+        list === mac ? 2 : 3
+      )
+    }
+  })
+
   it('moves the focus alone with Ctrl on Windows, and Space selects there', async () => {
     const user = userEvent.setup()
     show('windows')

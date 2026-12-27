@@ -50,6 +50,8 @@ export interface PlatformConvention {
      * and Space selects the item it is on.
      */
     readonly focus: 'selected' | 'apart'
+    /** Shift and a click among icons in rows: one item more, or everything from the first item. */
+    readonly shiftClickInGrid: 'add' | 'range'
   }
   readonly shortcut: ShortcutConvention
 }
