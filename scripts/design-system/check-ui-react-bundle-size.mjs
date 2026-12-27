@@ -222,7 +222,10 @@ const distDirectory = path.join(workspaceRoot, 'packages/ui-react/dist')
 // the phone keyboard's inset take it to 138.9, so it moves to 140.
 // AgentRegion (the marker that travels and follows its target, and the take-over) takes it to 140.1, so
 // it moves to 141.
-const gzipBudgetBytes = 141 * 1024
+// The inform, widgets and desktop packages became entries of this one (`./inform`, `./widgets`,
+// `./desktop`). Their published files moved here from tarballs of their own and take it to 167.1, so
+// it moves to 168. The root imports none of them: the per-import budgets below have not moved.
+const gzipBudgetBytes = 168 * 1024
 const files = (await readdir(distDirectory, { recursive: true }))
   .filter(file => file.endsWith('.js'))
   .sort()

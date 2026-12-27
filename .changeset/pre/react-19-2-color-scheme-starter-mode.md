@@ -1,8 +1,6 @@
 ---
 '@atom63/ui-react': patch
-'@atom63/inform': patch
 '@atom63/mdx': patch
-'@atom63/widgets': patch
 '@atom63/styles': patch
 '@atom63/create': patch
 ---

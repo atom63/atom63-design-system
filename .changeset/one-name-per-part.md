@@ -4,7 +4,6 @@
 '@atom63/eslint-plugin': patch
 '@atom63/cli': patch
 '@atom63/mdx': patch
-'@atom63/inform': patch
 ---
 
 Each part has one name. Eleven parts were exported twice; the names that match the rest of the system (`PopoverContent`, `DrawerOverlay`) and shadcn/ui stay, and the others are gone. They were the same functions, so renaming is the whole migration, and it works on the version you have:

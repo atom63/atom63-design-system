@@ -66,12 +66,12 @@
       "tests": [
         {
           "renderer": "react",
-          "file": "packages/inform/src/surfaces/inform-spotlight.test.tsx",
+          "file": "packages/ui-react/src/inform/surfaces/inform-spotlight.test.tsx",
           "name": "moves focus into the bubble and restores it on close"
         },
         {
           "renderer": "react",
-          "file": "packages/inform/src/surfaces/inform-spotlight.test.tsx",
+          "file": "packages/ui-react/src/inform/surfaces/inform-spotlight.test.tsx",
           "name": "marks background siblings inert while open, and restores them on close"
         }
       ]
@@ -82,12 +82,12 @@
       "tests": [
         {
           "renderer": "react",
-          "file": "packages/inform/src/surfaces/inform-spotlight.test.tsx",
+          "file": "packages/ui-react/src/inform/surfaces/inform-spotlight.test.tsx",
           "name": "positions the cutout over the anchor rect"
         },
         {
           "renderer": "react",
-          "file": "packages/inform/src/surfaces/inform-spotlight.test.tsx",
+          "file": "packages/ui-react/src/inform/surfaces/inform-spotlight.test.tsx",
           "name": "follows the anchor when the page scrolls"
         }
       ]
@@ -109,7 +109,7 @@
   },
   "contract": {
     "maturity": "stable",
-    "description": "The guiding surface of @atom63/inform: a cutout in the scrim over an anchor and a bubble beside it.",
+    "description": "The guiding surface of @atom63/ui-react/inform: a cutout in the scrim over an anchor and a bubble beside it.",
     "lists": {
       "severities": ["info", "success", "warning", "error"],
       "slots": ["inform-icon"],

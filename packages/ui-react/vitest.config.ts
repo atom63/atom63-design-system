@@ -14,7 +14,8 @@ export default defineConfig({
     ...sharedTestOptions,
     environment: 'jsdom',
     // *.browser.test.tsx need a real browser: vitest.browser.config.ts runs them.
-    exclude: [...configDefaults.exclude, 'src/**/*.browser.test.tsx'],
+    // *.cascade.test.ts drive Chromium from Node: vitest.cascade.config.ts runs them.
+    exclude: [...configDefaults.exclude, 'src/**/*.browser.test.tsx', 'src/**/*.cascade.test.ts'],
     globals: true,
     setupFiles: ['./src/test/setup.ts'],
   },

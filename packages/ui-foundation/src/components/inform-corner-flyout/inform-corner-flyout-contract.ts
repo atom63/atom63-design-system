@@ -4,8 +4,8 @@
 
 import type { VisualArchetypeId } from '../../visual-archetypes'
 
-// The persistent corner surface of @atom63/inform: a card on the overlay surface, stacked in one
-// corner.
+// The persistent corner surface of @atom63/ui-react/inform: a card on the overlay surface, stacked
+// in one corner.
 
 export const informCornerFlyoutSeverities = ['info', 'success', 'warning', 'error'] as const
 export const informCornerFlyoutSlots = ['inform-icon', 'inform-thumbnail'] as const

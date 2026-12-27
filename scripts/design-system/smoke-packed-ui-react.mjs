@@ -31,9 +31,7 @@ const packageDefinitions = [
   },
   { name: '@atom63/ui-react', directory: 'packages/ui-react', required: true },
   { name: '@atom63/mdx', directory: 'packages/mdx', required: true },
-  { name: '@atom63/inform', directory: 'packages/inform', required: true },
   { name: '@atom63/agent', directory: 'packages/agent', required: true },
-  { name: '@atom63/widgets', directory: 'packages/widgets', required: true },
   { name: '@atom63/cli', directory: 'packages/cli', required: true },
   { name: '@atom63/create', directory: 'packages/create', required: true },
   { name: '@atom63/eslint-plugin', directory: 'packages/eslint-plugin', required: true },
@@ -44,9 +42,7 @@ const builtPackageNames = [
   '@atom63/ui-foundation',
   '@atom63/ui-react',
   '@atom63/mdx',
-  '@atom63/inform',
   '@atom63/agent',
-  '@atom63/widgets',
 ]
 
 const tarballSearchDirectories = [
@@ -277,9 +273,7 @@ async function writeHarness(harnessDirectory, packedPackages) {
       '@atom63/ui-foundation': tarballSpec('@atom63/ui-foundation'),
       '@atom63/ui-react': tarballSpec('@atom63/ui-react'),
       '@atom63/mdx': tarballSpec('@atom63/mdx'),
-      '@atom63/inform': tarballSpec('@atom63/inform'),
       '@atom63/agent': tarballSpec('@atom63/agent'),
-      '@atom63/widgets': tarballSpec('@atom63/widgets'),
       react: installedVersion('react'),
       'react-dom': installedVersion('react-dom'),
     },
@@ -300,9 +294,7 @@ async function writeHarness(harnessDirectory, packedPackages) {
         '@atom63/ui-foundation': tarballSpec('@atom63/ui-foundation'),
         '@atom63/ui-react': tarballSpec('@atom63/ui-react'),
         '@atom63/mdx': tarballSpec('@atom63/mdx'),
-        '@atom63/inform': tarballSpec('@atom63/inform'),
         '@atom63/agent': tarballSpec('@atom63/agent'),
-        '@atom63/widgets': tarballSpec('@atom63/widgets'),
         '@atom63/cli': tarballSpec('@atom63/cli'),
         '@atom63/create': tarballSpec('@atom63/create'),
         '@atom63/eslint-plugin': tarballSpec('@atom63/eslint-plugin'),
@@ -492,14 +484,16 @@ createRoot(rootElement).render(
 
   // One export from every typed entry of the other published packages, and their stylesheets.
   const otherPackagesSource = `import '@atom63/mdx/styles/mdx-blocks.css'
-import '@atom63/inform/styles.css'
-import '@atom63/widgets/styles.css'
+import '@atom63/ui-react/desktop.css'
+import '@atom63/ui-react/inform.css'
+import '@atom63/ui-react/widgets.css'
 
 import { createAgentRuntime, type AgentRuntime } from '@atom63/agent'
 import { useOwnedAgentRuntime } from '@atom63/agent/react'
-import { createInformStore } from '@atom63/inform'
-import { InformProvider } from '@atom63/inform/react'
-import { InformBanner } from '@atom63/inform/surfaces'
+import { Window } from '@atom63/ui-react/desktop'
+import { createInformStore } from '@atom63/ui-react/inform'
+import { InformProvider } from '@atom63/ui-react/inform/react'
+import { InformBanner } from '@atom63/ui-react/inform/surfaces'
 import { mdxComponents } from '@atom63/mdx'
 import { ArticleMDXContentProvider } from '@atom63/mdx/article'
 import { Callout } from '@atom63/mdx/blocks'
@@ -509,10 +503,10 @@ import { MdxSourceView } from '@atom63/mdx/editor'
 import { FigureLightboxHost } from '@atom63/mdx/lightbox'
 import { Bleed } from '@atom63/mdx/primitives'
 import { compileMdx } from '@atom63/mdx/runtime'
-import { resolveDestination } from '@atom63/widgets'
-import { useWidgetSurfaceSize } from '@atom63/widgets/primitives'
-import { shouldReduceWidgetHostMotion } from '@atom63/widgets/runtime'
-import { widgetStateCopy } from '@atom63/widgets/state'
+import { resolveDestination } from '@atom63/ui-react/widgets'
+import { useWidgetSurfaceSize } from '@atom63/ui-react/widgets/primitives'
+import { shouldReduceWidgetHostMotion } from '@atom63/ui-react/widgets/runtime'
+import { widgetStateCopy } from '@atom63/ui-react/widgets/state'
 
 const agentRuntime: AgentRuntime | undefined = undefined
 
@@ -536,6 +530,7 @@ export const otherPackageReferences = {
   useOwnedAgentRuntime,
   useWidgetSurfaceSize,
   widgetStateCopy,
+  Window,
 }
 `
 

@@ -61,17 +61,17 @@
       "tests": [
         {
           "renderer": "react",
-          "file": "packages/inform/src/surfaces/inform-dialog.test.tsx",
+          "file": "packages/ui-react/src/inform/surfaces/inform-dialog.test.tsx",
           "name": "moves focus into the dialog when it opens"
         },
         {
           "renderer": "react",
-          "file": "packages/inform/src/surfaces/inform-dialog.test.tsx",
+          "file": "packages/ui-react/src/inform/surfaces/inform-dialog.test.tsx",
           "name": "dismisses on Escape"
         },
         {
           "renderer": "react",
-          "file": "packages/inform/src/surfaces/inform-dialog.test.tsx",
+          "file": "packages/ui-react/src/inform/surfaces/inform-dialog.test.tsx",
           "name": "ignores Escape and outside presses when dismissal is disabled"
         }
       ]
@@ -82,7 +82,7 @@
       "tests": [
         {
           "renderer": "react",
-          "file": "packages/inform/src/surfaces/inform-dialog.test.tsx",
+          "file": "packages/ui-react/src/inform/surfaces/inform-dialog.test.tsx",
           "name": "puts the icon beside the text block, not inside the title"
         }
       ]
@@ -91,7 +91,7 @@
   "motion": "none",
   "contract": {
     "maturity": "stable",
-    "description": "The blocking surface of @atom63/inform: a Dialog that carries the message beside its glyph.",
+    "description": "The blocking surface of @atom63/ui-react/inform: a Dialog that carries the message beside its glyph.",
     "lists": {
       "severities": ["info", "success", "warning", "error"],
       "slots": ["inform-icon", "inform-media"],

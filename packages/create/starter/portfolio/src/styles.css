@@ -12,7 +12,7 @@
 @import '@atom63/ui-react/reset.css';
 @import '@atom63/ui-react/recipes.css';
 @import '@atom63/mdx/styles/a63.css';
-@import '@atom63/widgets/styles.css';
+@import '@atom63/ui-react/widgets.css';
 
 /* Generate the utilities the Atom63 components use. */
 @source '../node_modules/@atom63/ui-react/dist';

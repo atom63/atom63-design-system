@@ -11,7 +11,7 @@ const isTypeRole = (value: string): boolean =>
 const isSpacingStep = (value: string): boolean =>
   /^(tight|item|group|section|inset|region-(tight|default|loose|generous|spacious))$/.test(value)
 
-/** `gap-wu-6`, `text-wu-14/12`: the widget-unit utilities of `@atom63/widgets/tailwind.css`. */
+/** `gap-wu-6`, `text-wu-14/12`: the widget-unit utilities of `@atom63/ui-react/widgets/tailwind.css`. */
 const isWidgetUnit = (value: string): boolean => /^wu-\d/.test(value)
 
 /** The stacking layers: `z-modal`, `z-toast`. */

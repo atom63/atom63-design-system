@@ -85,7 +85,7 @@
       "tests": [
         {
           "renderer": "react",
-          "file": "packages/widgets/src/primitives/widget-card.test.tsx",
+          "file": "packages/ui-react/src/widgets/primitives/widget-card.test.tsx",
           "name": "steps the card gap and header height up for the large footprint"
         }
       ]
@@ -96,7 +96,7 @@
       "tests": [
         {
           "renderer": "react",
-          "file": "packages/widgets/src/primitives/widget-card.test.tsx",
+          "file": "packages/ui-react/src/widgets/primitives/widget-card.test.tsx",
           "name": "uses the quiet shared hierarchy for widget header labels"
         }
       ]
@@ -107,7 +107,7 @@
       "tests": [
         {
           "renderer": "react",
-          "file": "packages/widgets/src/primitives/widget-card.test.tsx",
+          "file": "packages/ui-react/src/widgets/primitives/widget-card.test.tsx",
           "name": "trims the label to its cap height so the icon centres on the capitals"
         }
       ]

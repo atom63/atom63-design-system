@@ -15,7 +15,7 @@
  * PUBLISHED_PACKAGES in the workflow (lib/published-packages.test.mjs checks
  * the two agree).
  *
- * Usage: pnpm release:bootstrap packages/inform packages/agent [--dry-run]
+ * Usage: pnpm release:bootstrap packages/mdx packages/agent [--dry-run]
  */
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
@@ -56,7 +56,7 @@ const fail = message => {
 }
 
 if (dirs.length === 0)
-  fail('Name the package directories, e.g. pnpm release:bootstrap packages/inform')
+  fail('Name the package directories, e.g. pnpm release:bootstrap packages/mdx')
 
 const packages = dirs.map(dir => {
   const relative = path.relative(root, path.resolve(root, dir)).split(path.sep).join('/')

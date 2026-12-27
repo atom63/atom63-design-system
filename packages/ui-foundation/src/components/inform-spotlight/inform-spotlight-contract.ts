@@ -4,8 +4,8 @@
 
 import type { VisualArchetypeId } from '../../visual-archetypes'
 
-// The guiding surface of @atom63/inform: a cutout in the scrim over an anchor and a bubble beside
-// it.
+// The guiding surface of @atom63/ui-react/inform: a cutout in the scrim over an anchor and a bubble
+// beside it.
 
 export const informSpotlightSeverities = ['info', 'success', 'warning', 'error'] as const
 export const informSpotlightSlots = ['inform-icon'] as const

@@ -91,7 +91,7 @@ export function InviteCard() {
 }
 ```
 
-A few families have their own entry point so the root stays light: `Calendar` from `@atom63/ui-react/calendar`, the media components from `@atom63/ui-react/media`, and the appearance controls from `@atom63/ui-react/theme`. Each [component page](/components) shows its import line.
+A few families have their own entry point so the root stays light: `Calendar` from `@atom63/ui-react/calendar`, the media components from `@atom63/ui-react/media`, and the appearance controls from `@atom63/ui-react/theme`. So do three patterns, still beta, each with a stylesheet to import: [messages](/docs/inform) (`@atom63/ui-react/inform`), [widgets](/docs/widgets) (`@atom63/ui-react/widgets`) and [app windows](/docs/desktop) (`@atom63/ui-react/desktop`). Each [component page](/components) shows its import line.
 
 ## Optional packages
 
@@ -100,9 +100,7 @@ The other packages take `@atom63/ui-react` as a peer, so they render with the sa
 | Package | Add it for |
 | --- | --- |
 | `@atom63/mdx` | MDX prose components and blocks for docs and content sites |
-| `@atom63/inform` | Banners, dialogs, corner flyouts and spotlights driven by one message registry |
 | `@atom63/agent` | The headless chat runtime and its React hooks |
-| `@atom63/widgets` | Widget cards, units, and their loading, empty and error states |
 | `@atom63/cli` | The `atom63` command and MCP server for coding agents ([CLI and MCP](/docs/cli)) |
 
 ## With Tailwind CSS

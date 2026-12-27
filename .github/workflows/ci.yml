@@ -144,10 +144,7 @@ jobs:
           pnpm --filter @atom63/ui-foundation build
           pnpm --filter @atom63/ui-react build
           pnpm --filter @atom63/mdx build
-          pnpm --filter @atom63/inform build
           pnpm --filter @atom63/agent build
-          pnpm --filter @atom63/widgets build
-          pnpm --filter @atom63/desktop build
 
       - name: Check API reports
         run: pnpm check:api-report
@@ -209,7 +206,6 @@ jobs:
           pnpm --filter @atom63/ui-react build
           pnpm --filter @atom63/mdx build
           pnpm --filter @atom63/agent build
-          pnpm --filter @atom63/widgets build
 
       - name: Install Playwright browser
         run: pnpm exec playwright install --with-deps chromium
@@ -251,22 +247,10 @@ jobs:
       - name: Test React UI in Chromium
         run: pnpm --filter @atom63/ui-react test:browser
 
-      - name: Typecheck and test inform
-        run: |
-          pnpm --filter @atom63/inform typecheck
-          pnpm --filter @atom63/inform test
       - name: Typecheck and test agent
         run: |
           pnpm --filter @atom63/agent typecheck
           pnpm --filter @atom63/agent test
-      - name: Typecheck and test widgets
-        run: |
-          pnpm --filter @atom63/widgets typecheck
-          pnpm --filter @atom63/widgets test
-      - name: Typecheck and test desktop
-        run: |
-          pnpm --filter @atom63/desktop typecheck
-          pnpm --filter @atom63/desktop test
       - name: Typecheck templates
         run: pnpm --filter @atom63/templates typecheck
       - name: Typecheck the replication benchmark

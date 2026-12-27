@@ -2,9 +2,9 @@
 // Chromium; see ./cells.ts.
 import { describe } from 'vitest'
 
-import '../../../widgets/src/layout/widget-layout.css'
+import '../../../ui-react/src/widgets/layout/widget-layout.css'
 import table from '../../../design/generated/widget-image.cells.json'
-import binding from '../../../widgets/src/layout/widget-layout.binding.json'
+import binding from '../../../ui-react/src/widgets/layout/widget-layout.binding.json'
 import { checkCells, host, type Drawn } from './cells'
 
 /** WidgetImage as the web binding draws a cell: the picture box, and the empty box drawn when there is no picture. */

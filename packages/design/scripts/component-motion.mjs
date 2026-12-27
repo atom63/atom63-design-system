@@ -17,7 +17,6 @@ export const componentMotionSource = 'motion/component-motion.json'
 export const componentMotionDirs = {
   'ui-react': 'packages/ui-react/src/lib/component-motion',
   mdx: 'packages/mdx/src/lib/component-motion',
-  widgets: 'packages/widgets/src/runtime/component-motion',
 }
 
 /** The packages whose own code reads a curve by name (lib/motion's ease, image-compare's CSS reset). */

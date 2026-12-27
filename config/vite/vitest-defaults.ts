@@ -31,7 +31,7 @@ export const sharedTestOptions = {
    * `Slider`, `Tooltip`, an OS63 store — which reads as flakiness rather than
    * as the scheduling problem it is.
    *
-   * Fifteen is not a guess: `@atom63/widgets` had already reached for exactly
+   * Fifteen is not a guess: `@atom63/ui-react/widgets` had already reached for exactly
    * this number on its own, for exactly this reason, and stopped appearing in
    * those failures. This lifts that one-package workaround to where it
    * belongs. Capping concurrency was measured as the alternative and rejected

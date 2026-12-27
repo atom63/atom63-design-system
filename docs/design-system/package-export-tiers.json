@@ -23,28 +23,10 @@
       "./styles/consumer.css": "stable",
       "./package.json": "stable"
     },
-    "@atom63/inform": {
-      ".": "beta",
-      "./react": "beta",
-      "./surfaces": "beta",
-      "./updates": "beta",
-      "./vite": "beta",
-      "./styles.css": "beta",
-      "./package.json": "stable"
-    },
     "@atom63/agent": {
       ".": "beta",
       "./page-controls": "beta",
       "./react": "beta",
-      "./package.json": "stable"
-    },
-    "@atom63/widgets": {
-      ".": "beta",
-      "./primitives": "beta",
-      "./state": "beta",
-      "./runtime": "beta",
-      "./styles.css": "beta",
-      "./tailwind.css": "beta",
       "./package.json": "stable"
     }
   }

@@ -33,7 +33,7 @@
         "properties": {
           "package": {
             "description": "The package whose generated module carries this component's motion.",
-            "enum": ["ui-react", "mdx", "widgets"]
+            "enum": ["ui-react", "mdx"]
           },
           "description": { "type": "string", "minLength": 10 },
           "motion": {

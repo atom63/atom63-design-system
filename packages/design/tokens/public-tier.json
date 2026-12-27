@@ -653,7 +653,7 @@
     {
       "id": "widget",
       "label": "Widget surface",
-      "description": "The widget contract: the material, rim and type of a persistent tile hosted on a desktop, card flow or agent surface (WidgetCard and WidgetSurface in @atom63/widgets paint with them). Read them to draw a tile or a part of one that matches; do not override them.",
+      "description": "The widget contract: the material, rim and type of a persistent tile hosted on a desktop, card flow or agent surface (WidgetCard and WidgetSurface in @atom63/ui-react/widgets paint with them). Read them to draw a tile or a part of one that matches; do not override them.",
       "tokens": {
         "--a63-widget-radius": {
           "description": "The corner radius of a widget tile.",

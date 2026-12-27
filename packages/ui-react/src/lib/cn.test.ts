@@ -8,7 +8,7 @@ const read = (file: string) => readFileSync(path.resolve(process.cwd(), '..', fi
 
 const theme = read('styles/src/tailwind/theme.css')
 const utilities = read('styles/src/tailwind/utilities.css')
-const widgetUtilities = read('widgets/src/tailwind.css')
+const widgetUtilities = read('ui-react/src/widgets/tailwind.css')
 
 /** The names a Tailwind theme namespace declares: `footnote` for `--text-footnote`. */
 function themeNames(namespace: string): string[] {

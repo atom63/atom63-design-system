@@ -17,13 +17,11 @@ React components and your app read.
 
 | Package                                          | Platform | What it provides                                                    |
 | ------------------------------------------------ | -------- | ------------------------------------------------------------------- |
-| [`@atom63/ui-react`](./packages/ui-react)        | Web      | React components, layout primitives, media, and theme controls      |
+| [`@atom63/ui-react`](./packages/ui-react)        | Web      | React components, layout, media, theme controls, messages, widgets  |
 | [`@atom63/styles`](./packages/styles)            | Web      | CSS tokens, themes, contracts, and utilities                        |
 | [`@atom63/ui-foundation`](./packages/ui-foundation) | Any   | Platform-neutral TypeScript contracts and environment types         |
 | [`@atom63/mdx`](./packages/mdx)                  | Web      | MDX prose components and blocks                                     |
-| [`@atom63/inform`](./packages/inform)            | Web      | Messages, onboarding and announcements: registry, arbiter, surfaces |
 | [`@atom63/agent`](./packages/agent)              | Web      | Headless agent (chat) runtime and React hooks                       |
-| [`@atom63/widgets`](./packages/widgets)          | Web      | Widget foundation: units, card, surface, states, hosted shell       |
 
 ## Quick start: React
 
@@ -33,8 +31,8 @@ pnpm add @atom63/styles@beta @atom63/ui-react@beta react-hook-form
 
 `@atom63/ui-react` needs React 19, React DOM 19 and `react-hook-form` 7 as peer dependencies;
 `react-hook-form` is required even if the app has no forms, so `Form` and your own `useForm` share
-one copy. `@atom63/mdx`, `@atom63/inform` and `@atom63/widgets` take `@atom63/ui-react` as a
-peer dependency too, so install it beside them. Import the stylesheet once, wrap the app in `Atom63Theme`, and
+one copy. `@atom63/mdx` takes `@atom63/ui-react` as a peer dependency too, so install it
+beside it. Import the stylesheet once, wrap the app in `Atom63Theme`, and
 use components from the package root:
 
 ```tsx

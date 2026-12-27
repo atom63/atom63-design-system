@@ -52,7 +52,7 @@
       "tests": [
         {
           "renderer": "react",
-          "file": "packages/widgets/src/widget-image.test.tsx",
+          "file": "packages/ui-react/src/widgets/widget-image.test.tsx",
           "name": "mounts the img immediately so covers stay in the DOM"
         }
       ]
@@ -63,7 +63,7 @@
       "tests": [
         {
           "renderer": "react",
-          "file": "packages/widgets/src/widget-image.test.tsx",
+          "file": "packages/ui-react/src/widgets/widget-image.test.tsx",
           "name": "crossfades the next frame over the held poster on shuffle"
         }
       ]

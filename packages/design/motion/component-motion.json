@@ -393,7 +393,7 @@
       }
     },
     "widget-host": {
-      "package": "widgets",
+      "package": "ui-react",
       "description": "The hosted widget shell changing footprint, with its content and title cross-fading across the reflow.",
       "motion": {
         "resize": {

@@ -6,12 +6,22 @@ const publicEntries = [
   'src/index.ts',
   'src/calendar/index.ts',
   'src/chart/index.ts',
+  'src/desktop/index.ts',
+  'src/inform/index.ts',
+  'src/inform/react/index.ts',
+  'src/inform/surfaces/index.ts',
+  'src/inform/updates/index.ts',
+  'src/inform/vite/index.ts',
   'src/layout/index.ts',
   'src/media/index.ts',
   'src/media/media-lightbox/parts/index.ts',
   'src/preview/index.ts',
   'src/theme/index.ts',
   'src/theme/appearance/appearance-menu.tsx',
+  'src/widgets/index.ts',
+  'src/widgets/primitives/index.ts',
+  'src/widgets/runtime/index.ts',
+  'src/widgets/state/index.ts',
 ]
 
 // Every module the root barrel re-exports becomes its own build entry, so the
@@ -23,6 +33,8 @@ const publicEntries = [
 // files of their own, apart from the server-safe ones (Section, max-width).
 // The theme barrel is split too, so an app that imports `createThemeProvider`
 // at startup can load the appearance panel later, in a chunk of its own.
+// The desktop, inform and widget barrels are split for both reasons: hooks and
+// components beside plain functions a server or a build script calls.
 const barrelModuleEntries = barrel =>
   [...readFileSync(barrel, 'utf8').matchAll(/from '(\.\.?\/[^']+)'/g)].map(([, specifier]) => {
     const base = path.posix.join(path.posix.dirname(barrel), specifier)
@@ -37,6 +49,14 @@ const rootModuleEntries = [
   'src/layout/index.ts',
   'src/layout/grid/index.ts',
   'src/theme/index.ts',
+  'src/desktop/index.ts',
+  'src/inform/react/index.ts',
+  'src/inform/surfaces/index.ts',
+  'src/widgets/index.ts',
+  'src/widgets/layout/index.ts',
+  'src/widgets/primitives/index.ts',
+  'src/widgets/runtime/index.ts',
+  'src/widgets/state/index.ts',
 ].flatMap(barrelModuleEntries)
 
 export default defineConfig({

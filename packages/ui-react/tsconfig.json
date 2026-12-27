@@ -13,7 +13,8 @@
   // runs — they aren't shipped lib code, and pulling node globals into a browser
   // UI library's typecheck would be wrong. The conformance tests read the generated transition
   // cases from packages/design, outside rootDir. Browser tests import stylesheets, which this
-  // config has no types for.
+  // config has no types for. tsconfig.node.json checks the inform and widget tests, which read their
+  // stylesheets the same way.
   "exclude": [
     "**/*.stories.tsx",
     "**/*.mdx",
@@ -23,6 +24,11 @@
     "src/layout/page-padding.test.ts",
     "src/lib/cn.test.ts",
     "src/conformance/*.test.tsx",
-    "**/*.browser.test.tsx"
+    "**/*.browser.test.tsx",
+    "**/*.cascade.test.ts",
+    "src/inform/**/*.test.ts",
+    "src/inform/**/*.test.tsx",
+    "src/widgets/**/*.test.ts",
+    "src/widgets/**/*.test.tsx"
   ]
 }

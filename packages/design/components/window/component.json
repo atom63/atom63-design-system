@@ -152,12 +152,12 @@
       "tests": [
         {
           "renderer": "react",
-          "file": "packages/desktop/src/window/window.test.tsx",
+          "file": "packages/ui-react/src/desktop/window/window.test.tsx",
           "name": "puts the controls where macOS has them"
         },
         {
           "renderer": "react",
-          "file": "packages/desktop/src/window/window.test.tsx",
+          "file": "packages/ui-react/src/desktop/window/window.test.tsx",
           "name": "puts the controls where Windows has them"
         }
       ]
@@ -168,17 +168,17 @@
       "tests": [
         {
           "renderer": "react",
-          "file": "packages/desktop/src/window/window.test.tsx",
+          "file": "packages/ui-react/src/desktop/window/window.test.tsx",
           "name": "runs a control once without starting a drag"
         },
         {
           "renderer": "react",
-          "file": "packages/desktop/src/window/window.test.tsx",
+          "file": "packages/ui-react/src/desktop/window/window.test.tsx",
           "name": "keeps the click of a control or menu item from the window"
         },
         {
           "renderer": "react",
-          "file": "packages/desktop/src/window/window.test.tsx",
+          "file": "packages/ui-react/src/desktop/window/window.test.tsx",
           "name": "leaves the presses of extra controls out of the bar handlers"
         }
       ]
@@ -189,7 +189,7 @@
       "tests": [
         {
           "renderer": "react",
-          "file": "packages/desktop/src/window/window.test.tsx",
+          "file": "packages/ui-react/src/desktop/window/window.test.tsx",
           "name": "names the maximize control Restore when the window is maximized"
         }
       ]
@@ -200,7 +200,7 @@
       "tests": [
         {
           "renderer": "react",
-          "file": "packages/desktop/src/window/window.test.tsx",
+          "file": "packages/ui-react/src/desktop/window/window.test.tsx",
           "name": "maximizes on a double click of the bar, not of a control"
         }
       ]
@@ -211,12 +211,12 @@
       "tests": [
         {
           "renderer": "react",
-          "file": "packages/desktop/src/window/window.test.tsx",
+          "file": "packages/ui-react/src/desktop/window/window.test.tsx",
           "name": "opens the window menu on Windows"
         },
         {
           "renderer": "react",
-          "file": "packages/desktop/src/window/window.test.tsx",
+          "file": "packages/ui-react/src/desktop/window/window.test.tsx",
           "name": "has no window menu on macOS"
         }
       ]
@@ -227,7 +227,7 @@
       "tests": [
         {
           "renderer": "react",
-          "file": "packages/desktop/src/window/window.test.tsx",
+          "file": "packages/ui-react/src/desktop/window/window.test.tsx",
           "name": "is a region named by its title"
         }
       ]
@@ -238,12 +238,12 @@
       "tests": [
         {
           "renderer": "react",
-          "file": "packages/desktop/src/commands/commands.test.tsx",
+          "file": "packages/ui-react/src/desktop/commands/commands.test.tsx",
           "name": "keeps the menus in the window on Windows"
         },
         {
           "renderer": "react",
-          "file": "packages/desktop/src/commands/commands.test.tsx",
+          "file": "packages/ui-react/src/desktop/commands/commands.test.tsx",
           "name": "leaves the menus to the screen on macOS"
         }
       ]
@@ -254,12 +254,12 @@
       "tests": [
         {
           "renderer": "react",
-          "file": "packages/desktop/src/commands/commands.test.tsx",
+          "file": "packages/ui-react/src/desktop/commands/commands.test.tsx",
           "name": "answers the shortcut the menu shows"
         },
         {
           "renderer": "react",
-          "file": "packages/desktop/src/commands/commands.test.tsx",
+          "file": "packages/ui-react/src/desktop/commands/commands.test.tsx",
           "name": "runs a command from its menu without a click on the window"
         }
       ]
@@ -270,17 +270,17 @@
       "tests": [
         {
           "renderer": "react",
-          "file": "packages/desktop/src/commands/commands.test.tsx",
+          "file": "packages/ui-react/src/desktop/commands/commands.test.tsx",
           "name": "leaves a text field its own keys"
         },
         {
           "renderer": "react",
-          "file": "packages/desktop/src/commands/commands.test.tsx",
+          "file": "packages/ui-react/src/desktop/commands/commands.test.tsx",
           "name": "leaves the keys to a modal dialog"
         },
         {
           "renderer": "react",
-          "file": "packages/desktop/src/commands/commands.test.tsx",
+          "file": "packages/ui-react/src/desktop/commands/commands.test.tsx",
           "name": "answers only while enabled"
         }
       ]
@@ -302,7 +302,7 @@
   },
   "contract": {
     "maturity": "preview",
-    "description": "The window of @atom63/desktop: a title bar, the system’s controls, the app’s menus and a body.",
+    "description": "The window of @atom63/ui-react/desktop: a title bar, the system’s controls, the app’s menus and a body.",
     "lists": {
       "controlStyles": ["traffic", "caption"],
       "states": ["front", "inactive", "maximized", "hover", "pressed", "focus-visible"],

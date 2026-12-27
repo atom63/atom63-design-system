@@ -14,9 +14,7 @@
     "@atom63/ui-foundation",
     "@atom63/ui-react",
     "@atom63/mdx",
-    "@atom63/inform",
     "@atom63/agent",
-    "@atom63/widgets",
     "@atom63/cli",
     "@atom63/create",
     "@atom63/eslint-plugin"
@@ -95,33 +93,11 @@
       }
     },
     {
-      "name": "@atom63/inform",
-      "version": "0.2.0-beta.21",
-      "dir": "packages/inform",
-      "peerDependencies": {
-        "@atom63/ui-react": "workspace:^0.2.0-beta.29",
-        "react": "^19.2.0",
-        "react-dom": "^19.2.0"
-      },
-      "dependencies": {}
-    },
-    {
       "name": "@atom63/agent",
       "version": "0.3.0-beta.3",
       "dir": "packages/agent",
       "peerDependencies": { "react": "^19.1.0" },
       "dependencies": { "zustand": "^5.1.0" }
-    },
-    {
-      "name": "@atom63/widgets",
-      "version": "0.1.0-beta.25",
-      "dir": "packages/widgets",
-      "peerDependencies": {
-        "@atom63/ui-react": "workspace:^0.2.0-beta.29",
-        "react": "^19.2.0",
-        "react-dom": "^19.2.0"
-      },
-      "dependencies": { "lucide-react": "^1.87.0", "motion": "^14.14.0" }
     },
     {
       "name": "@atom63/cli",
@@ -151,8 +127,8 @@
   "workspacePeerDependencies": {
     "@atom63/ui-react": {
       "range": "workspace:^0.2.0-beta.29",
-      "packages": ["@atom63/mdx", "@atom63/inform", "@atom63/widgets"],
-      "reason": "These packages render @atom63/ui-react components inside the app's own tree, so the app owns the one copy they share. The range is written by hand, from the oldest ui-react release they work with (0.2.0-beta.29, the last rollback target), not workspace:^: a bare workspace:^ publishes as ^ the version they were built against, so moving ui-react's dist-tags back to an earlier beta leaves them with a peer no install can meet. Raise the floor when one of them starts using ui-react API newer than it."
+      "packages": ["@atom63/mdx"],
+      "reason": "This package renders @atom63/ui-react components inside the app's own tree, so the app owns the one copy they share. The range is written by hand, from the oldest ui-react release it works with (0.2.0-beta.29, the last rollback target), not workspace:^: a bare workspace:^ publishes as ^ the version it was built against, so moving ui-react's dist-tags back to an earlier beta leaves it with a peer no install can meet. Raise the floor when it starts using ui-react API newer than it."
     }
   },
   "typeVisibleDependencies": {

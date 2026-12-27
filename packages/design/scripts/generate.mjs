@@ -170,7 +170,7 @@ export const reservedShortcuts: Readonly<Record<KeyboardKind, readonly string[]>
     output: widgetRampsOutput,
     render: data => renderWidgetRamps(data, banner(widgetRampsSource)),
   },
-  // The widget-unit Tailwind utilities @atom63/widgets publishes.
+  // The widget-unit Tailwind utilities @atom63/ui-react/widgets publishes.
   {
     source: widgetUnitUtilitiesSource,
     schema: 'schema/widget-unit-utilities.schema.json',

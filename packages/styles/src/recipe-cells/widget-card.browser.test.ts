@@ -2,9 +2,9 @@
 // see ./cells.ts.
 import { describe } from 'vitest'
 
-import '../../../widgets/src/primitives/widget-card.css'
+import '../../../ui-react/src/widgets/primitives/widget-card.css'
 import table from '../../../design/generated/widget-card.cells.json'
-import binding from '../../../widgets/src/primitives/widget-card.binding.json'
+import binding from '../../../ui-react/src/widgets/primitives/widget-card.binding.json'
 import { checkCells, host, type Drawn } from './cells'
 
 const element = (className: string) => {

@@ -2,7 +2,6 @@
 '@atom63/design': patch
 '@atom63/ui-react': patch
 '@atom63/mdx': patch
-'@atom63/widgets': patch
 ---
 
 Text keeps its weight in every app font. Section titles, option labels, values, dialog titles, table

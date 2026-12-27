@@ -66,7 +66,7 @@
       "tests": [
         {
           "renderer": "react",
-          "file": "packages/widgets/src/runtime/widget-runtime.test.tsx",
+          "file": "packages/ui-react/src/widgets/runtime/widget-runtime.test.tsx",
           "name": "renders a card shell with a centered spinner during module load"
         }
       ]
@@ -77,7 +77,7 @@
       "tests": [
         {
           "renderer": "react",
-          "file": "packages/widgets/src/runtime/widget-runtime.test.tsx",
+          "file": "packages/ui-react/src/widgets/runtime/widget-runtime.test.tsx",
           "name": "renders widget card chrome for runtime error fallback"
         }
       ]
@@ -88,7 +88,7 @@
       "tests": [
         {
           "renderer": "react",
-          "file": "packages/widgets/src/runtime/widget-runtime.test.tsx",
+          "file": "packages/ui-react/src/widgets/runtime/widget-runtime.test.tsx",
           "name": "crossfades hosted content without remounting the outer slot"
         }
       ]

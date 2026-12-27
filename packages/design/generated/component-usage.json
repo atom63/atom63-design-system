@@ -1098,7 +1098,7 @@
     "related": ["media-tile", "avatar", "skeleton"]
   },
   "inform": {
-    "summary": "The parts @atom63/inform's surfaces share. The banner, corner flyout, dialog and spotlight compose them, so a notice reads the same wherever it appears.",
+    "summary": "The parts @atom63/ui-react/inform's surfaces share. The banner, corner flyout, dialog and spotlight compose them, so a notice reads the same wherever it appears.",
     "when": "Building a message surface of your own on the inform registry.",
     "whenNot": [
       {
