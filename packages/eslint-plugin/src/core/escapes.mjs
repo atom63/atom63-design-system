@@ -10,8 +10,9 @@
  *   into supplies its classes and semantics.
  * - `inline-style`: a `style` prop.
  * - `arbitrary-value`: a Tailwind arbitrary value (`w-[37px]`) that reads no
- *   token, safe-area inset or spacing step. Grid tracks and aspect ratios
- *   with no length or colour in them are structure, not values, and pass.
+ *   token, safe-area inset or spacing step. Grid tracks, aspect ratios
+ *   and the properties of a transition (`transition-[flex-grow]`) with no
+ *   length or colour in them are structure, not values, and pass.
  * - `arbitrary-selector`: a Tailwind arbitrary variant (`[&>svg]:size-6`,
  *   `has-[svg]:p-2`), which reaches into markup the screen does not own. A
  *   state variant with a bracketed value (`data-[selected]:`,
@@ -48,13 +49,14 @@ const tokenValue = /var\(--|env\(|--spacing\(|theme\(/
 
 /*
  * Arbitrary values that state a layout structure, not a measurement: grid
- * tracks (`grid-cols-[auto_minmax(0,1fr)]`) and aspect ratios
- * (`aspect-[4/3]`). There is no token for them. They pass while they hold no
+ * tracks (`grid-cols-[auto_minmax(0,1fr)]`), aspect ratios
+ * (`aspect-[4/3]`) and the properties a transition names
+ * (`transition-[flex-grow]`). There is no token for them. They pass while they hold no
  * length or colour; a fixed length (`grid-cols-[12rem_1fr]`) still counts.
  */
-const structuralUtility = /^(?:grid-cols|grid-rows|aspect|col-span|row-span|col|row)-\[/
+const structuralUtility = /^(?:grid-cols|grid-rows|aspect|col-span|row-span|col|row|transition)-\[/
 const lengthOrColor =
-  /#|\b(?:rgba?|hsla?|oklch|oklab|lab|lch|color|color-mix)\(|\d(?:px|r?em|%|vw|vh|vi|vb|[sdl]v[hw]|vmin|vmax|ch|ex|cap|lh|rlh|cq[whib]|cqmin|cqmax|pt|pc|cm|mm|q|in)(?![a-z])/i
+  /#|\b(?:rgba?|hsla?|oklch|oklab|lab|lch|color|color-mix)\(|\d(?:px|r?em|%|vw|vh|vi|vb|[sdl]v[hw]|vmin|vmax|ch|ex|cap|lh|rlh|cq[whib]|cqmin|cqmax|pt|pc|cm|mm|q|in|m?s)(?![a-z])/i
 
 /*
  * Components that scope the theme rather than draw a recipe: their className

@@ -82,11 +82,9 @@
   text-decoration-color: currentColor;
 }
 
-/* The last icon's ink, not its box, ends on the line the details' values end on. */
 .a63-ChatChange-actions {
   display: flex;
   flex: none;
-  margin-inline-end: calc(-1 * var(--a63-space-1_5));
 }
 
 /* A held button: no text selection and no long-press menu on touch. */
@@ -100,7 +98,8 @@
   display: flex;
   flex-direction: column;
   margin: 0;
-  padding-inline: 0;
+  /* The values end on the line the last action's icon ends on, not on its button's edge. */
+  padding-inline: 0 var(--a63-space-1_5);
   list-style: none;
 }
 
