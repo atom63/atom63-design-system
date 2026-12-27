@@ -91,7 +91,7 @@ type RunPlan =
 
 interface ActiveRun {
   abortResult?: AgentRunResult
-  assistantMessageId: string
+  assistantMessage: AgentMessage
   controller: AbortController
   runId: string
 }
@@ -165,8 +165,8 @@ export function createAgentRuntime(options: CreateAgentRuntimeOptions): AgentRun
 
   /**
    * Phase 1 has no branching or positional replay, so only the newest
-   * transcript entry can be re-run — and only when it is the failed assistant
-   * answer. Retrying an older failure would have to drop or reorder the turns
+   * transcript entry can be re-run — and only when it is an assistant answer that
+   * failed or was stopped. Retrying an older one would have to drop or reorder the turns
    * that followed it, which is a Phase 3 concern.
    */
   async function retry(messageId: string): Promise<AgentRunResult> {
@@ -184,14 +184,16 @@ export function createAgentRuntime(options: CreateAgentRuntimeOptions): AgentRun
       !failed ||
       failed.id !== messageId ||
       failed.role !== 'assistant' ||
-      failed.status !== 'error'
+      (failed.status !== 'error' && failed.status !== 'stopped')
     ) {
-      throw invalidState('Only the most recent failed assistant message can be retried.')
+      throw invalidState(
+        'Only the most recent assistant message can be retried, once it failed or was stopped.'
+      )
     }
 
     const userMessage = findPrecedingUserMessage(messages, failedIndex)
     if (!userMessage) {
-      throw invalidState('The failed response has no user message to retry.')
+      throw invalidState('The response has no user message to retry.')
     }
 
     removeMessageById(messageId)
@@ -296,7 +298,7 @@ export function createAgentRuntime(options: CreateAgentRuntimeOptions): AgentRun
         : createMessage('assistant', [], 'streaming', { idGenerator, now })
     const controller = new AbortController()
 
-    active = { assistantMessageId: assistantMessage.id, controller, runId }
+    active = { assistantMessage, controller, runId }
     store.setState(state => ({
       ...state,
       activeRunId: runId,
@@ -336,7 +338,7 @@ export function createAgentRuntime(options: CreateAgentRuntimeOptions): AgentRun
     } catch (error) {
       if (isAbortError(error)) {
         const cached = active?.runId === runId ? active.abortResult : undefined
-        return cached ?? finishAbort(runId, assistantMessage.id)
+        return cached ?? finishAbort(runId, assistantMessage)
       }
 
       const publicError = toPublicError(error)
@@ -396,8 +398,8 @@ export function createAgentRuntime(options: CreateAgentRuntimeOptions): AgentRun
     }
   }
 
-  function finishAbort(runId: string, assistantMessageId: string): AgentRunResult {
-    const messageId = abortRunIfCurrent(runId, assistantMessageId)
+  function finishAbort(runId: string, assistantMessage: AgentMessage): AgentRunResult {
+    const messageId = abortRunIfCurrent(runId, assistantMessage)
     return { messageId, outcome: 'aborted', runId }
   }
 
@@ -429,9 +431,13 @@ export function createAgentRuntime(options: CreateAgentRuntimeOptions): AgentRun
     pendingMessageId: string | null
   ): AgentTransportMessage[] {
     const history = limitHistory(
-      store
-        .getState()
-        .messages.filter(message => message.id !== pendingMessageId && message.status !== 'error')
+      store.getState().messages.filter(
+        message =>
+          message.id !== pendingMessageId &&
+          message.status !== 'error' &&
+          // Stopped before its first word: nothing was said, and some APIs reject an empty turn.
+          (message.status !== 'stopped' || hasContent(message))
+      )
     )
     const systemPrompt = options.getSystemPrompt(getMessageText(userMessage))
 
@@ -549,40 +555,26 @@ export function createAgentRuntime(options: CreateAgentRuntimeOptions): AgentRun
     }
   }
 
-  function abortRunIfCurrent(runId: string, messageId: string): string | undefined {
-    let keptMessageId: string | undefined
+  /** Ends the run and keeps its answer as `stopped`, with whatever had arrived. */
+  function abortRunIfCurrent(runId: string, assistantMessage: AgentMessage): string | undefined {
+    let stoppedMessageId: string | undefined
 
     store.setState(state => {
       if (!isCurrentRunState(state, runId)) {
         return state
       }
 
-      const message = state.messages.find(entry => entry.id === messageId)
-      if (message && hasContent(message)) {
-        keptMessageId = messageId
-        return {
-          ...state,
-          activeRunId: null,
-          error: null,
-          messages: updateMessage(state.messages, messageId, entry => ({
-            ...entry,
-            parts: settleParts(entry.parts),
-            status: 'complete',
-          })),
-          status: 'idle',
-        }
-      }
-
+      stoppedMessageId = assistantMessage.id
       return {
         ...state,
         activeRunId: null,
         error: null,
-        messages: removeMessage(state.messages, messageId),
+        messages: endMessage(state.messages, assistantMessage, { status: 'stopped' }),
         status: 'idle',
       }
     })
 
-    return keptMessageId
+    return stoppedMessageId
   }
 
   function failRunIfCurrent(
@@ -598,29 +590,14 @@ export function createAgentRuntime(options: CreateAgentRuntimeOptions): AgentRun
       }
 
       failedMessageId = assistantMessage.id
-      const messages: AgentMessage[] = state.messages.some(
-        message => message.id === assistantMessage.id
-      )
-        ? updateMessage(state.messages, assistantMessage.id, message => ({
-            ...message,
-            error: publicError,
-            parts: settleParts(message.parts),
-            status: 'error',
-          }))
-        : [
-            ...state.messages,
-            {
-              ...assistantMessage,
-              error: publicError,
-              status: 'error',
-            },
-          ]
-
       return {
         ...state,
         activeRunId: null,
         error: publicError,
-        messages,
+        messages: endMessage(state.messages, assistantMessage, {
+          error: publicError,
+          status: 'error',
+        }),
         status: 'error',
       }
     })
@@ -635,7 +612,7 @@ export function createAgentRuntime(options: CreateAgentRuntimeOptions): AgentRun
 
     const current = active
     current.controller.abort(reason)
-    current.abortResult ??= finishAbort(current.runId, current.assistantMessageId)
+    current.abortResult ??= finishAbort(current.runId, current.assistantMessage)
   }
 
   function removeMessageById(messageId: string): void {
@@ -667,6 +644,21 @@ function updateMessage(
   updater: (message: AgentMessage) => AgentMessage
 ): AgentMessage[] {
   return messages.map(message => (message.id === messageId ? updater(message) : message))
+}
+
+/** Ends an answer early, adding it when the run ended before its first event. */
+function endMessage(
+  messages: AgentMessage[],
+  answer: AgentMessage,
+  end: Pick<AgentMessage, 'error' | 'status'>
+): AgentMessage[] {
+  return messages.some(message => message.id === answer.id)
+    ? updateMessage(messages, answer.id, message => ({
+        ...message,
+        ...end,
+        parts: settleParts(message.parts),
+      }))
+    : [...messages, { ...answer, ...end }]
 }
 
 function findPrecedingUserMessage(

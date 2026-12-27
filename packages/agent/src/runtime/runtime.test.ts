@@ -522,6 +522,11 @@ describe('createAgentRuntime', () => {
 
       await expect(run).resolves.toMatchObject({ outcome: 'aborted' })
       expect(transport.stream).not.toHaveBeenCalled()
+      expect(runtime.getState().messages.at(-1)).toMatchObject({
+        id: 'message-2',
+        parts: [],
+        status: 'stopped',
+      })
     } finally {
       vi.useRealTimers()
     }
@@ -585,7 +590,7 @@ describe('createAgentRuntime', () => {
             id: 'message-2',
             parts: [{ text: 'partial answer', type: 'text' }],
             role: 'assistant',
-            status: 'complete',
+            status: 'stopped',
           },
         ],
         status: 'idle',
@@ -593,6 +598,39 @@ describe('createAgentRuntime', () => {
     } finally {
       unsubscribe()
     }
+  })
+
+  it('keeps an answer stopped before its first word, retries it and leaves it out of the history', async () => {
+    const requests: string[][] = []
+    let hang = true
+    const runtime = createTestRuntime({
+      async *stream(request) {
+        requests.push(request.messages.map(message => `${message.role}:${message.content}`))
+        yield { runId: request.runId, type: 'response-start' }
+        if (hang) await new Promise<void>(() => {})
+        yield { delta: 'Answer', runId: request.runId, type: 'text-delta' }
+        yield { runId: request.runId, type: 'finish' }
+      },
+    })
+    const stopAfterStart = async (run: Promise<unknown>) => {
+      await new Promise(resolve => setTimeout(resolve, 0))
+      runtime.stop()
+      return run
+    }
+
+    const stopped = await stopAfterStart(runtime.send({ text: 'First' }))
+    expect(stopped).toMatchObject({ messageId: 'message-2', outcome: 'aborted' })
+    expect(runtime.getState().messages.at(-1)).toMatchObject({ parts: [], status: 'stopped' })
+
+    await stopAfterStart(runtime.retry('message-2'))
+    expect(runtime.getState().messages.map(message => message.status)).toEqual([
+      'complete',
+      'stopped',
+    ])
+
+    hang = false
+    await runtime.send({ text: 'Second' })
+    expect(requests.at(-1)?.slice(1)).toEqual(['user:First', 'user:Second'])
   })
 
   it('awaits iterator cleanup when aborting an active stream', async () => {

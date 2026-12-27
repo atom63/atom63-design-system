@@ -836,6 +836,43 @@
         }
       }
     },
+    "chat-status": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/chat-status.browser.test.ts › ChatStatus golden cells match Chromium"
+        },
+        "outcomes": {
+          "announces-each-change-once": "tested",
+          "quiet-in-a-list": "tested",
+          "not-held-back-by-a-busy-turn": "tested",
+          "old-words-leave": "tested",
+          "reduced-motion-swaps-at-once": "tested",
+          "counts-while-working": "tested",
+          "icon-is-replaceable": "tested",
+          "action-is-reachable": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing"
+        },
+        "outcomes": {
+          "announces-each-change-once": "untested",
+          "quiet-in-a-list": "untested",
+          "not-held-back-by-a-busy-turn": "untested",
+          "old-words-leave": "untested",
+          "reduced-motion-swaps-at-once": "untested",
+          "counts-while-working": "untested",
+          "icon-is-replaceable": "untested",
+          "action-is-reachable": "untested"
+        }
+      }
+    },
     "chat-steps": {
       "react": {
         "role": "product",

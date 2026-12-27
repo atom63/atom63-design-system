@@ -1,0 +1,247 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "chat-status",
+  "intent": "Say in one line where an assistant's work stands: what it is doing and for how long, or why it stopped, with the one action that moves it on.",
+  "usage": {
+    "summary": "ChatStatus says in one line where an assistant's work stands: what it is doing and for how long, or why it stopped, with one action.",
+    "when": "An assistant working on something the reader waits for, or a run that stopped, failed, waits for the person or cannot start.",
+    "whenNot": [
+      {
+        "case": "Steps the reader may open and review",
+        "use": "chat-steps"
+      },
+      {
+        "case": "The moment before the first word of a plain reply",
+        "use": "chat-typing-indicator"
+      },
+      {
+        "case": "A question to allow or deny",
+        "use": "chat-approval"
+      },
+      {
+        "case": "A whole region with nothing to show",
+        "use": "feedback-state"
+      }
+    ],
+    "guidance": [
+      "Name the work in a few words (Reading the settings page) and change the words as the work moves on; do not repeat Working.",
+      "Use the same words for the same state everywhere: in the conversation and in a list of conversations.",
+      "Give a stopped, failed or blocked line the one action that moves it on, such as Continue, Try again or Sign in.",
+      "In a list, set `announce` to false so the rows do not talk over each other."
+    ],
+    "related": ["chat-steps", "chat-typing-indicator", "chat-approval"]
+  },
+  "anatomy": {
+    "root": {
+      "role": "The line: the icon, the words, the time and the action.",
+      "presence": "always"
+    },
+    "icon": {
+      "role": "The status's icon, hidden from assistive technology; working has none unless the host gives one.",
+      "presence": "optional"
+    },
+    "label": {
+      "role": "What is happening, in a few words: one line with an ellipsis while working, wrapping in every other status. A polite status says it once per change.",
+      "presence": "always"
+    },
+    "elapsed": {
+      "role": "How long the work has run, counted from `startedAt`; hidden from assistive technology, which would read every second.",
+      "presence": "optional"
+    },
+    "action": {
+      "role": "One control that moves the work on, such as Stop, Continue or Sign in.",
+      "presence": "optional"
+    }
+  },
+  "states": {
+    "precedence": ["reduced-motion", "rest"],
+    "values": {
+      "rest": {
+        "description": "The line in one of its statuses.",
+        "drawn": "base",
+        "required": true
+      },
+      "reduced-motion": {
+        "description": "No sheen and no slide: the words change at once, and the time keeps counting.",
+        "drawn": "structure"
+      }
+    }
+  },
+  "behavior": {
+    "announce": {
+      "description": "A polite status mounts empty and then takes the words, so a screen reader reads each change once. With `announce` off there is no status and the words are plain text.",
+      "states": ["rest"],
+      "outcomes": ["announces-each-change-once", "quiet-in-a-list", "not-held-back-by-a-busy-turn"]
+    },
+    "swap": {
+      "description": "When the words change, the old ones leave as the new ones arrive; with reduced motion they swap at once.",
+      "states": ["rest", "reduced-motion"],
+      "outcomes": ["old-words-leave", "reduced-motion-swaps-at-once"]
+    },
+    "count": {
+      "description": "While the status is working, the line counts whole seconds from `startedAt`.",
+      "states": ["rest"],
+      "outcomes": ["counts-while-working"]
+    },
+    "say-why": {
+      "description": "Each status but working brings its own icon, which the host can replace, and the line holds one action.",
+      "states": ["rest"],
+      "outcomes": ["icon-is-replaceable", "action-is-reachable"]
+    }
+  },
+  "outcomes": {
+    "announces-each-change-once": {
+      "kind": "accessibility",
+      "description": "The status mounts empty, then holds only the current words; the visible copy is hidden from assistive technology.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-status/chat-status.test.tsx",
+          "name": "mounts an empty polite status, then fills it with the words"
+        }
+      ]
+    },
+    "quiet-in-a-list": {
+      "kind": "accessibility",
+      "description": "With `announce` off, the words are plain text and nothing is a live region.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-status/chat-status.test.tsx",
+          "name": "is plain text without a live region when announce is off"
+        }
+      ]
+    },
+    "not-held-back-by-a-busy-turn": {
+      "kind": "accessibility",
+      "description": "A streaming ChatMessage around the line leaves off aria-busy, which would hold the announcement back.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-status/chat-status.test.tsx",
+          "name": "is not held back by a streaming ChatMessage around it"
+        }
+      ]
+    },
+    "old-words-leave": {
+      "kind": "shared",
+      "description": "The old words stay, hidden from assistive technology, until their exit ends.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-status/chat-status.browser.test.tsx",
+          "name": "keeps the old words until they have left"
+        }
+      ]
+    },
+    "reduced-motion-swaps-at-once": {
+      "kind": "shared",
+      "description": "With reduced motion only the new words are drawn.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-status/chat-status.test.tsx",
+          "name": "swaps the words at once with reduced motion"
+        }
+      ]
+    },
+    "counts-while-working": {
+      "kind": "shared",
+      "description": "The time counts from `startedAt` while working, and is gone in every other status.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-status/chat-status.test.tsx",
+          "name": "counts the seconds while working and drops them after"
+        }
+      ]
+    },
+    "icon-is-replaceable": {
+      "kind": "shared",
+      "description": "A status brings its icon, working brings none, and the host's icon wins.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-status/chat-status.test.tsx",
+          "name": "brings an icon for each status but working, which the host can replace"
+        }
+      ]
+    },
+    "action-is-reachable": {
+      "kind": "accessibility",
+      "description": "The action is a control outside the live region.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/chat-status/chat-status.test.tsx",
+          "name": "keeps its action outside the status region"
+        }
+      ]
+    }
+  },
+  "motion": {
+    "words-enter": {
+      "description": "The new words fade in and rise into the line.",
+      "states": ["rest"],
+      "duration": {
+        "ref": "a63.motion.duration.normal"
+      },
+      "easing": {
+        "ref": "a63.motion.ease.standard"
+      },
+      "direction": "up",
+      "reducedMotion": "static"
+    },
+    "words-exit": {
+      "description": "The old words fade out and rise out of the line, shorter than the new ones come in.",
+      "states": ["rest"],
+      "duration": {
+        "ref": "a63.motion.duration.fast"
+      },
+      "easing": {
+        "ref": "a63.motion.ease.standard"
+      },
+      "direction": "up",
+      "reducedMotion": "static"
+    }
+  },
+  "contract": {
+    "maturity": "preview",
+    "description": "One line that says where an assistant's work stands. A ChatStatus names the work and counts its seconds while working, and says why in every other status, with room for one action.",
+    "lists": {
+      "statuses": {
+        "values": ["working", "waiting", "stopped", "error", "blocked"],
+        "typeName": "ChatStatusStatus"
+      },
+      "sizes": ["sm", "md"],
+      "slots": [
+        "chat-status",
+        "chat-status-icon",
+        "chat-status-label",
+        "chat-status-elapsed",
+        "chat-status-action"
+      ],
+      "states": ["rest", "reduced-motion"],
+      "visualArchetypes": ["marker"]
+    },
+    "contract": {
+      "defaultSize": "md",
+      "defaultStatus": "working",
+      "sizes": {
+        "$ref": "#/lists/sizes"
+      },
+      "statuses": {
+        "$ref": "#/lists/statuses"
+      },
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "states": {
+        "$ref": "#/lists/states"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
+    }
+  }
+}

@@ -78,8 +78,8 @@ export type AgentMessagePart = AgentTextPart | AgentReasoningPart | AgentToolPar
 // @public (undocumented)
 export type AgentMessageRole = 'user' | 'assistant' | 'system';
 
-// @public (undocumented)
-export type AgentMessageStatus = 'complete' | 'streaming' | 'error';
+// @public
+export type AgentMessageStatus = 'complete' | 'streaming' | 'stopped' | 'error';
 
 // @public (undocumented)
 export interface AgentPublicError {
@@ -87,6 +87,7 @@ export interface AgentPublicError {
     code: AgentErrorCode;
     // (undocumented)
     message: string;
+    resetsAt?: string;
     // (undocumented)
     retryable: boolean;
 }

@@ -432,6 +432,8 @@
       }
     ],
     "guidance": [
+      "Ask only before what cannot be taken back: exporting, publishing, sending, paying, deleting for good. A change the person can undo needs no question: make it, and let them undo it.",
+      "One answer covers one action. Ask again for the next one, even when it looks the same.",
       "Render one inside the assistant reply for each tool call in `approval-requested` (@atom63/agent).",
       "Allow and Deny only call `onAllow` and `onDeny`: record the answer with `runtime.respondToApproval` and pass the new `status` back, and the result takes the buttons' place.",
       "Say what will change in the children: the files, the recipient, the amount."
@@ -533,6 +535,35 @@
       "Map each `source` part from @atom63/agent to a ChatSource: a page by `href` (its host shows under the title), a document with no `href` as text with your own `description`."
     ],
     "related": ["chat-steps", "chat-message", "destination-link"]
+  },
+  "chat-status": {
+    "summary": "ChatStatus says in one line where an assistant's work stands: what it is doing and for how long, or why it stopped, with one action.",
+    "when": "An assistant working on something the reader waits for, or a run that stopped, failed, waits for the person or cannot start.",
+    "whenNot": [
+      {
+        "case": "Steps the reader may open and review",
+        "use": "chat-steps"
+      },
+      {
+        "case": "The moment before the first word of a plain reply",
+        "use": "chat-typing-indicator"
+      },
+      {
+        "case": "A question to allow or deny",
+        "use": "chat-approval"
+      },
+      {
+        "case": "A whole region with nothing to show",
+        "use": "feedback-state"
+      }
+    ],
+    "guidance": [
+      "Name the work in a few words (Reading the settings page) and change the words as the work moves on; do not repeat Working.",
+      "Use the same words for the same state everywhere: in the conversation and in a list of conversations.",
+      "Give a stopped, failed or blocked line the one action that moves it on, such as Continue, Try again or Sign in.",
+      "In a list, set `announce` to false so the rows do not talk over each other."
+    ],
+    "related": ["chat-steps", "chat-typing-indicator", "chat-approval"]
   },
   "chat-steps": {
     "summary": "ChatSteps lists the tool calls and thinking steps behind an assistant reply in a collapsible group, each with a status icon.",
@@ -881,7 +912,7 @@
       }
     ],
     "guidance": [
-      "Use FeedbackState for the state of a data region (a table, a list): set state to loading, empty, error, not-found, no-results, offline or stale, and it supplies the icon and copy and announces each change (an error as an alert).",
+      "Use FeedbackState for the state of a data region (a table, a list): set state to loading, empty, error, not-found, no-results, offline, stale, signed-out or limit, and it supplies the icon and copy and announces each change (an error as an alert).",
       "Keep the root mounted while the region loads.",
       "With state error and an Error, the friendly description stays and error.message shows as a smaller detail line under it.",
       "To localize, pass labels.titles and labels.descriptions (per kind) and labels.noResults."

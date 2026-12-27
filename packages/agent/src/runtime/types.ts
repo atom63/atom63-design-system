@@ -1,5 +1,6 @@
 export type AgentMessageRole = 'user' | 'assistant' | 'system'
-export type AgentMessageStatus = 'complete' | 'streaming' | 'error'
+/** `stopped` is an answer the person cut short; it keeps the parts that had arrived, or none. */
+export type AgentMessageStatus = 'complete' | 'streaming' | 'stopped' | 'error'
 export type AgentRuntimeStatus = 'idle' | 'submitted' | 'streaming' | 'error' | 'disposed'
 
 /** A run of answer text. Text that follows another kind of part starts a new text part. */
@@ -102,6 +103,8 @@ export type AgentErrorCode =
 export interface AgentPublicError {
   code: AgentErrorCode
   message: string
+  /** When a `rate-limited` or `quota-exceeded` limit resets, as an ISO time, when the server says. */
+  resetsAt?: string
   retryable: boolean
 }
 

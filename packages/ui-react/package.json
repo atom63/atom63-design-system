@@ -75,6 +75,7 @@
     "./recipes/chat-conversation.css": "./src/components/chat-conversation/chat-conversation.css",
     "./recipes/chat-message.css": "./src/components/chat-message/chat-message.css",
     "./recipes/chat-sources.css": "./src/components/chat-sources/chat-sources.css",
+    "./recipes/chat-status.css": "./src/components/chat-status/chat-status.css",
     "./recipes/chat-steps.css": "./src/components/chat-steps/chat-steps.css",
     "./recipes/chat-suggestions.css": "./src/components/chat-suggestions/chat-suggestions.css",
     "./recipes/chat-typing-indicator.css": "./src/components/chat-typing-indicator/chat-typing-indicator.css",

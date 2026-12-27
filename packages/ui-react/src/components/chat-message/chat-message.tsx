@@ -7,6 +7,7 @@ import { CircleAlert } from 'lucide-react'
 import * as React from 'react'
 
 import { cn } from '../../lib/cn'
+import { ChatStatus } from '../chat-status/chat-status'
 import { ChatTypingIndicator } from '../chat-typing-indicator/chat-typing-indicator'
 
 export type ChatMessageListProps = React.ComponentProps<'div'>
@@ -56,16 +57,18 @@ export type ChatMessageProps = React.ComponentProps<'article'> & {
   label?: string
   /**
    * Marks a reply that is still arriving (`aria-busy`), so assistive technology waits for the whole
-   * text. While a direct child is a ChatTypingIndicator, `aria-busy` is left off so its status is
-   * announced.
+   * text. While a direct child is a ChatTypingIndicator or a ChatStatus, `aria-busy` is left off so
+   * its status is announced.
    */
   streaming?: boolean
 }
 
-/** Whether a direct child is a ChatTypingIndicator, whose status `aria-busy` would hold back. */
-function holdsTypingIndicator(children: React.ReactNode): boolean {
+/** Whether a direct child announces a status, which `aria-busy` would hold back. */
+function holdsStatus(children: React.ReactNode): boolean {
   return React.Children.toArray(children).some(
-    child => React.isValidElement(child) && child.type === ChatTypingIndicator
+    child =>
+      React.isValidElement(child) &&
+      (child.type === ChatTypingIndicator || child.type === ChatStatus)
   )
 }
 
@@ -95,7 +98,7 @@ export function ChatMessage({
   const failed = error !== undefined && error !== null && error !== false
   return (
     <article
-      aria-busy={(streaming && !holdsTypingIndicator(children)) || undefined}
+      aria-busy={(streaming && !holdsStatus(children)) || undefined}
       aria-label={label ?? DEFAULT_LABELS[from]}
       className={cn('a63-ChatMessage', className)}
       data-appearance={from === 'user' ? 'bubble' : appearance}

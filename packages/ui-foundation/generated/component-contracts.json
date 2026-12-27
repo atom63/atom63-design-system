@@ -1383,6 +1383,31 @@
       "tokenSlots": [],
       "visualArchetypes": ["surface"]
     },
+    "chat-status": {
+      "source": "packages/design/components/chat-status/component.json",
+      "exportName": "chatStatusContract",
+      "maturity": "preview",
+      "description": "One line that says where an assistant's work stands. A ChatStatus names the work and counts its seconds while working, and says why in every other status, with room for one action.",
+      "axes": [
+        { "name": "sizes", "values": ["sm", "md"], "default": "md" },
+        { "name": "statuses", "values": ["working", "waiting", "stopped", "error", "blocked"] },
+        {
+          "name": "statuss",
+          "values": ["working", "waiting", "stopped", "error", "blocked"],
+          "default": "working"
+        }
+      ],
+      "slots": [
+        "chat-status",
+        "chat-status-icon",
+        "chat-status-label",
+        "chat-status-elapsed",
+        "chat-status-action"
+      ],
+      "states": ["rest", "reduced-motion"],
+      "tokenSlots": [],
+      "visualArchetypes": ["marker"]
+    },
     "chat-steps": {
       "source": "packages/design/components/chat-steps/component.json",
       "exportName": "chatStepsContract",
@@ -2038,7 +2063,17 @@
       "axes": [
         {
           "name": "kinds",
-          "values": ["empty", "error", "loading", "not-found", "no-results", "offline", "stale"],
+          "values": [
+            "empty",
+            "error",
+            "loading",
+            "not-found",
+            "no-results",
+            "offline",
+            "stale",
+            "signed-out",
+            "limit"
+          ],
           "default": "empty"
         },
         { "name": "sizes", "values": ["inline", "panel", "page", "widget"], "default": "panel" }
@@ -2052,7 +2087,17 @@
         "feedback-state-detail",
         "feedback-state-content"
       ],
-      "states": ["empty", "error", "loading", "not-found", "no-results", "offline", "stale"],
+      "states": [
+        "empty",
+        "error",
+        "loading",
+        "not-found",
+        "no-results",
+        "offline",
+        "stale",
+        "signed-out",
+        "limit"
+      ],
       "tokenSlots": [],
       "visualArchetypes": ["action"]
     },

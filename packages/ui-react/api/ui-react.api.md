@@ -48,6 +48,8 @@ import { ChatComposerLayout } from '@atom63/ui-foundation';
 import { ChatComposerStatus } from '@atom63/ui-foundation';
 import { ChatMessageAppearance } from '@atom63/ui-foundation';
 import { ChatMessageRole } from '@atom63/ui-foundation';
+import { ChatStatusSize } from '@atom63/ui-foundation';
+import { ChatStatusStatus } from '@atom63/ui-foundation';
 import { ChatStepStatus } from '@atom63/ui-foundation';
 import { Checkbox as Checkbox_2 } from '@base-ui/react/checkbox';
 import { CheckboxGroup as CheckboxGroup_2 } from '@base-ui/react/checkbox-group';
@@ -940,6 +942,20 @@ export type ChatSourcesProps = Omit<CollapsibleProps, 'children' | 'className'> 
     className?: string;
     icon?: React$1.ReactNode;
     label: React$1.ReactNode;
+};
+
+// @public (undocumented)
+export function ChatStatus(input: ChatStatusProps): React$1.ReactElement;
+
+// @public (undocumented)
+export type ChatStatusProps = Omit<React$1.ComponentProps<'span'>, 'children'> & {
+    action?: React$1.ReactNode;
+    announce?: boolean;
+    children: string;
+    icon?: React$1.ReactNode;
+    size?: ChatStatusSize;
+    startedAt?: Date | number;
+    status?: ChatStatusStatus;
 };
 
 // @public (undocumented)
@@ -3628,6 +3644,7 @@ export interface UILabels {
     close: string;
     copied: string;
     copy: string;
+    elapsed: (seconds: number) => string;
     jumpToLatest: string;
     loading: string;
     morePages: string;

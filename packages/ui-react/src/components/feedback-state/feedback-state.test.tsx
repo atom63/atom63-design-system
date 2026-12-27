@@ -28,7 +28,15 @@ describe('FeedbackState', () => {
     expect(region).toHaveAttribute('aria-live', 'polite')
     expect(region).not.toHaveAttribute('aria-busy')
 
-    for (const state of ['empty', 'not-found', 'no-results', 'offline', 'stale'] as const) {
+    for (const state of [
+      'empty',
+      'not-found',
+      'no-results',
+      'offline',
+      'stale',
+      'signed-out',
+      'limit',
+    ] as const) {
       rerender(<FeedbackState state={state} />)
       expect(container.querySelector('[data-slot="feedback-state"]')).toBe(region)
       expect(region).toHaveAttribute('role', 'status')
@@ -120,6 +128,8 @@ describe('FeedbackState', () => {
       'no-results': 'Keine Ergebnisse',
       offline: 'Du bist offline',
       stale: 'Gespeicherte Inhalte',
+      'signed-out': 'Du bist abgemeldet',
+      limit: 'Limit erreicht',
     } as const
     const descriptions = Object.fromEntries(
       Object.entries(titles).map(([kind, text]) => [kind, `${text}: Beschreibung`])
@@ -161,6 +171,14 @@ describe('FeedbackState', () => {
 
     rerender(<FeedbackState state="stale" />)
     expect(getByText('Showing saved content')).toBeInTheDocument()
+  })
+
+  it('says when an account or a reset stands in the way', () => {
+    const { getByText, rerender } = render(<FeedbackState state="signed-out" />)
+    expect(getByText('You are signed out')).toBeInTheDocument()
+
+    rerender(<FeedbackState state="limit" />)
+    expect(getByText('Limit reached')).toBeInTheDocument()
   })
 
   it('renders the media icon by default and hides it when showIcon is false', () => {

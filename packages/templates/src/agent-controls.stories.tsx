@@ -281,6 +281,7 @@ function AgentControlsDemo() {
                       from: message.role,
                       id: message.id,
                       parts: message.parts,
+                      stopped: message.status === 'stopped',
                       streaming: message.status === 'streaming',
                       text: getMessageText(message),
                     },
