@@ -1034,6 +1034,7 @@ export type ChatStepsProps = Omit<CollapsibleProps, 'children' | 'className'> & 
     className?: string;
     icon?: React$1.ReactNode;
     label: React$1.ReactNode;
+    running?: boolean;
     size?: ChatStepsSize;
 };
 

@@ -560,6 +560,7 @@
     ],
     "guidance": [
       "Render each turn of an assistant conversation inside a list about 48rem wide; put copy and feedback buttons in its actions slot.",
+      "Leave an assistant's replies without an avatar: plain text beside the person's bubble already says who speaks. Pass `avatar` only for a face or a mark the product owns, never a generic AI icon such as sparkles or a robot.",
       "Render markdown replies at the full column width: the narrow MDX variant caps prose at 36rem.",
       "Set `size=\"sm\"` on the ChatMessageList of a narrow side panel in a dense tool: the messages, steps, sources, approvals and statuses in it follow. Give the ChatComposer and ChatSuggestions beside it the same size. Keep `md` on phones and on a page that is the conversation."
     ],
@@ -627,7 +628,8 @@
       }
     ],
     "guidance": [
-      "Put it above the assistant's answer; keep it collapsed once the reply is done and open while steps are running."
+      "Put it above the assistant's answer; keep it collapsed once the reply is done and open while steps are running.",
+      "Set `running` while the steps run, with a label such as \"Working\": a sheen crosses it."
     ],
     "related": ["collapsible", "accordion", "spinner"]
   },

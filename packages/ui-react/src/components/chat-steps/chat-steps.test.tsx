@@ -18,6 +18,14 @@ describe('ChatSteps', () => {
     expect(screen.getAllByRole('listitem')).toHaveLength(2)
   })
 
+  it('marks the group while the steps run', () => {
+    const { container, rerender } = render(<ChatSteps label="Working" running />)
+    const group = container.querySelector('[data-slot="chat-steps"]')
+    expect(group).toHaveAttribute('data-running')
+    rerender(<ChatSteps label="Used 2 tools" />)
+    expect(group).not.toHaveAttribute('data-running')
+  })
+
   it('gives every step its status as text', () => {
     render(
       <ChatSteps defaultOpen label="Steps">

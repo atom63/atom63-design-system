@@ -11,7 +11,7 @@ function Composer(props: ChatComposerProps) {
   return (
     <ChatComposer
       attach={
-        <Button aria-label="Add a photo or file" shape="round" size="icon-sm" variant="ghost">
+        <Button aria-label="Add a photo or file" shape="round" size="icon" variant="ghost">
           <Plus aria-hidden />
         </Button>
       }

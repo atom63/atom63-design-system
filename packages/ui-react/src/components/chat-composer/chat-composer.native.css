@@ -88,6 +88,14 @@
   min-height: calc(1lh + 2 * var(--chat-composer-field-padding-block));
   max-height: 40vh;
   overflow-y: auto;
+  padding-block: var(--chat-composer-field-padding-block);
+}
+
+/* In one row the attach button's own whitespace already parts its icon from the text. */
+.a63-ChatComposer[data-layout='inline']:not([data-multiline])
+  .a63-ChatComposer-group:has(> .a63-ChatComposer-attach)
+  .a63-ChatComposer-field {
+  padding-inline-start: 0;
 }
 
 .a63-ChatComposer .a63-ChatComposer-attach {

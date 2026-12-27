@@ -13,7 +13,7 @@ import {
   SheetTrigger,
 } from '@atom63/ui-react'
 import { Link } from '@tanstack/react-router'
-import { Menu, Palette, Sparkles } from 'lucide-react'
+import { Menu, Palette } from 'lucide-react'
 
 import { useAssistant } from '../modules/assistant/assistant'
 import { isOn, portfolio } from '../portfolio.config'
@@ -111,7 +111,6 @@ export function SiteHeader({ nav }: { nav: NavItem[] }) {
         <div className="ms-auto flex items-center gap-1">
           {isOn('assistant') && assistant ? (
             <Button onClick={assistant.open} size="sm" variant="outline">
-              <Sparkles aria-hidden />
               Ask
             </Button>
           ) : null}

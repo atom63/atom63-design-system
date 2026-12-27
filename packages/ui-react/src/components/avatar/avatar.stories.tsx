@@ -10,7 +10,7 @@ import {
 } from '@atom63/ui-react'
 import '@atom63/ui-react/styles.css'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Sparkles, Wallet } from 'lucide-react'
+import { Wallet } from 'lucide-react'
 import type { CSSProperties } from 'react'
 
 const meta = {
@@ -57,7 +57,7 @@ export const Sizes: Story = {
   ),
 }
 
-/* An icon fallback, such as an assistant's sparkle, sits in the filled circle at
+/* An icon fallback, such as an app glyph, sits in the filled circle at
    the control icon size for each size step. */
 export const IconFallback: Story = {
   render: () => (
@@ -65,7 +65,7 @@ export const IconFallback: Story = {
       {avatarContract.sizes.map(size => (
         <Avatar key={size} size={size}>
           <AvatarFallback>
-            <Sparkles aria-hidden />
+            <Wallet aria-hidden />
           </AvatarFallback>
         </Avatar>
       ))}

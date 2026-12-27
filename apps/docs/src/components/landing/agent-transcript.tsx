@@ -1,4 +1,4 @@
-import { Sparkles, SquareTerminal, User } from 'lucide-react'
+import { SquareTerminal } from 'lucide-react'
 import { useId, type ReactNode } from 'react'
 import { TRANSCRIPT } from './agent-transcript-data'
 
@@ -69,7 +69,7 @@ function Transcript() {
       <figcaption className="font-mono text-xs text-muted-foreground">
         A coding agent with the atom63 MCP server · output trimmed
       </figcaption>
-      <Turn icon={<User aria-hidden />} label="You">
+      <Turn label="You">
         <p className="m-0 text-foreground">{TRANSCRIPT.prompt}</p>
       </Turn>
       <Tool command={build.command}>
@@ -100,7 +100,7 @@ function Transcript() {
       <Tool command={token.command}>
         <Name>{token.name}</Name> <span className="text-muted-foreground">{token.detail}</span>
       </Tool>
-      <Turn icon={<Sparkles aria-hidden />} label="Agent">
+      <Turn label="Agent">
         <p className="m-0 text-foreground">
           {TRANSCRIPT.reply.split(/(--a63-[a-z-]+)/).map((part, index) =>
             part.startsWith('--a63-') ? (
@@ -117,16 +117,11 @@ function Transcript() {
   )
 }
 
-function Turn({ children, icon, label }: { children: ReactNode; icon: ReactNode; label: string }) {
+function Turn({ children, label }: { children: ReactNode; label: string }) {
   return (
-    <div className="flex gap-3 text-sm leading-6">
-      <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-background text-muted-foreground [&_svg]:size-3.5">
-        {icon}
-      </span>
-      <div className="flex min-w-0 flex-col">
-        <span className="text-xs font-medium text-muted-foreground">{label}</span>
-        {children}
-      </div>
+    <div className="flex min-w-0 flex-col text-sm leading-6">
+      <span className="text-xs font-medium text-muted-foreground">{label}</span>
+      {children}
     </div>
   )
 }

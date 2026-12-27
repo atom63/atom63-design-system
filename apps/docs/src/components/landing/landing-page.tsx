@@ -8,7 +8,7 @@ import {
   CopyButton,
 } from '@atom63/ui-react'
 import { Link } from '@tanstack/react-router'
-import { ArrowRight, Bot, Layers, SwatchBook } from 'lucide-react'
+import { ArrowRight, Layers, SquareTerminal, SwatchBook } from 'lucide-react'
 import { useId, type ReactNode } from 'react'
 import { pathForDoc, pathForSlug } from '../../lib/doc-routing'
 import { AgentTranscript } from './agent-transcript'
@@ -111,7 +111,7 @@ function Pillars() {
       </h2>
       <div className="grid gap-4 md:grid-cols-3">
         <Pillar
-          icon={<Bot aria-hidden />}
+          icon={<SquareTerminal aria-hidden />}
           link={{ label: 'Set up an agent', to: pathForSlug('start-ai-agents') }}
           title="Agents ask before they write"
         >

@@ -19,10 +19,12 @@ export type ChatStepsProps = Omit<CollapsibleProps, 'children' | 'className'> & 
   /** The steps: ChatStep elements. */
   children?: React.ReactNode
   className?: string
-  /** An icon before the label, such as a sparkle or a wrench. */
+  /** An icon before the label, such as a wrench. */
   icon?: React.ReactNode
   /** The trigger text: "Thinking", "Used 3 tools", "Thought for 12 seconds". */
   label: React.ReactNode
+  /** The steps are still running: a slow sheen crosses the label. Say it in the label too, such as "Working". */
+  running?: boolean
   /** `sm` is one type step down, for a side panel. Defaults to the ChatMessageList's size around it, else `md`. */
   size?: ChatStepsSize
 }
@@ -38,6 +40,7 @@ export function ChatSteps({
   className,
   icon,
   label,
+  running = false,
   size,
   ...props
 }: ChatStepsProps): React.ReactElement {
@@ -45,6 +48,7 @@ export function ChatSteps({
   return (
     <Collapsible
       className={cn('a63-ChatSteps', className)}
+      data-running={running ? '' : undefined}
       data-size={resolvedSize}
       data-slot="chat-steps"
       {...props}

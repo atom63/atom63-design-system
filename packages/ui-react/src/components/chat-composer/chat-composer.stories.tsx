@@ -32,13 +32,13 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 const attach = (
-  <Button aria-label="Attach a file" shape="round" size="icon-sm" variant="ghost">
+  <Button aria-label="Attach a file" shape="round" size="icon" variant="ghost">
     <Plus aria-hidden />
   </Button>
 )
 
 const mic = (
-  <Button aria-label="Dictate" shape="round" size="icon-sm" variant="ghost">
+  <Button aria-label="Dictate" shape="round" size="icon" variant="ghost">
     <Mic aria-hidden />
   </Button>
 )

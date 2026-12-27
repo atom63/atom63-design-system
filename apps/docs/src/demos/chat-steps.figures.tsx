@@ -18,5 +18,12 @@ export const figures: ComponentFigures = {
   ),
   base: <Steps />,
   stateLayout: 'pair',
-  states: { open: <Steps open /> },
+  states: {
+    open: <Steps open />,
+    running: (
+      <ChatSteps className="w-full" label="Working" running>
+        <ChatStep status="running">Searching trains</ChatStep>
+      </ChatSteps>
+    ),
+  },
 }

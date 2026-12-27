@@ -1,7 +1,5 @@
 import type { ChatComposerSize, ChatComposerStatus, ChatStepStatus } from '@atom63/ui-foundation'
 import {
-  Avatar,
-  AvatarFallback,
   Button,
   ChatApproval,
   ChatAttachment,
@@ -21,7 +19,7 @@ import {
   CopyButton,
   useChatAutoScroll,
 } from '@atom63/ui-react'
-import { Plus, Sparkles, SquarePen, ThumbsDown, ThumbsUp, X } from 'lucide-react'
+import { Plus, SquarePen, ThumbsDown, ThumbsUp, X } from 'lucide-react'
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 
 export const template = {
@@ -130,9 +128,8 @@ export interface ChatThreadProps {
   /** The start screen's heading when there are no messages. */
   greeting?: string
   /**
-   * `panel` fills a narrow column and gives replies an avatar; `page` centres a
-   * 48rem reading column (the composer's width too) with replies at its full
-   * width.
+   * `panel` fills a narrow column; `page` centres a 48rem reading column (the composer's width
+   * too). In both, replies are plain text at the column's full width.
    */
   layout?: 'page' | 'panel'
   messages: readonly ChatPanelMessage[]
@@ -166,14 +163,6 @@ export interface ChatThreadProps {
   /** Starter prompts on the start screen; one tap sends it. */
   suggestions?: readonly string[]
 }
-
-const assistantAvatar = (
-  <Avatar size="sm">
-    <AvatarFallback>
-      <Sparkles aria-hidden />
-    </AvatarFallback>
-  </Avatar>
-)
 
 /** "searchTransactions" or "search_transactions" to "Search transactions". */
 function humanize(name: string): string {
@@ -293,7 +282,7 @@ function Parts({
               : `Used ${tools} ${tools === 1 ? 'tool' : 'tools'}`
         return (
           <div className="gap-item flex flex-col" key={index}>
-            <ChatSteps defaultOpen={running} label={label}>
+            <ChatSteps defaultOpen={running} label={label} running={running}>
               {group.parts.map((part, step) =>
                 part.type === 'reasoning' ? (
                   <ChatStep
@@ -366,7 +355,6 @@ function Parts({
 
 function Reply({
   announceEnd,
-  avatar,
   message,
   onApproval,
   onFeedback,
@@ -378,7 +366,6 @@ function Reply({
 }: {
   /** Whether a screen reader hears that the reply stopped or failed: only when it just did. */
   announceEnd: boolean
-  avatar: boolean
   message: ChatPanelMessage
   onApproval?: ChatThreadProps['onApproval']
   onFeedback?: ChatThreadProps['onFeedback']
@@ -432,7 +419,6 @@ function Reply({
           </>
         ) : null
       }
-      avatar={avatar ? assistantAvatar : undefined}
       from="assistant"
       streaming={message.streaming}
     >
@@ -454,6 +440,7 @@ function Reply({
         <ChatSteps
           defaultOpen={running}
           label={running ? 'Working' : `Used ${message.steps.length} tools`}
+          running={running}
         >
           {message.steps.map(step => (
             <ChatStep key={step.label} status={step.status}>
@@ -538,7 +525,7 @@ export function ChatThread({
           <Button
             aria-label="Attach a file"
             shape="round"
-            size="icon-sm"
+            size={size === 'sm' ? 'icon-sm' : 'icon'}
             tone="muted"
             variant="ghost"
           >
@@ -595,7 +582,6 @@ export function ChatThread({
             ) : (
               <Reply
                 announceEnd={message === last && !endedBefore.has(message.id)}
-                avatar={layout === 'panel'}
                 key={message.id}
                 message={message}
                 onApproval={onApproval}
@@ -674,7 +660,6 @@ export function ChatPanel({ onClose, onNewChat, title = 'Assistant', ...thread }
       className="bg-background text-foreground flex h-full min-h-0 flex-col"
     >
       <header className="border-border gap-item px-inset flex h-14 shrink-0 items-center border-b">
-        <Sparkles aria-hidden className="text-muted-foreground size-4" />
         <h2 className="text-foreground text-sm font-semibold">{title}</h2>
         <div className="gap-tight ms-auto flex items-center">
           {onNewChat ? (

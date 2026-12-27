@@ -5,12 +5,12 @@ export default function ChatComposerDemo() {
   return (
     <ChatComposer
       actions={
-        <Button aria-label="Dictate" shape="round" size="icon-sm" variant="ghost">
+        <Button aria-label="Dictate" shape="round" size="icon" variant="ghost">
           <Mic aria-hidden />
         </Button>
       }
       attach={
-        <Button aria-label="Add a photo or file" shape="round" size="icon-sm" variant="ghost">
+        <Button aria-label="Add a photo or file" shape="round" size="icon" variant="ghost">
           <Plus aria-hidden />
         </Button>
       }

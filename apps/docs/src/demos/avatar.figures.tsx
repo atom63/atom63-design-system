@@ -6,7 +6,7 @@ import {
   AvatarGroupCount,
   AvatarImage,
 } from '@atom63/ui-react'
-import { Check, Ellipsis, Sparkles } from 'lucide-react'
+import { Check, Ellipsis, Wallet } from 'lucide-react'
 import type { ComponentFigures } from '../components/figures/figure-types'
 
 const ADA = `data:image/svg+xml;utf8,${encodeURIComponent(
@@ -26,7 +26,7 @@ export const figures: ComponentFigures = {
         </Avatar>
         <Avatar size="lg">
           <AvatarFallback>
-            <Sparkles aria-hidden />
+            <Wallet aria-hidden />
           </AvatarFallback>
         </Avatar>
       </div>

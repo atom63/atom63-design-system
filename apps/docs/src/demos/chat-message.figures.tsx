@@ -8,7 +8,7 @@ import {
   ChatMessageList,
   ChatTypingIndicator,
 } from '@atom63/ui-react'
-import { RefreshCw, Sparkles } from 'lucide-react'
+import { RefreshCw } from 'lucide-react'
 import type { ComponentFigures } from '../components/figures/figure-types'
 
 const RETRY = (
@@ -36,9 +36,7 @@ export const figures: ComponentFigures = {
         actions={RETRY}
         avatar={
           <Avatar size="sm">
-            <AvatarFallback>
-              <Sparkles aria-hidden />
-            </AvatarFallback>
+            <AvatarFallback>T</AvatarFallback>
           </Avatar>
         }
         error="The connection dropped before the reply was done."

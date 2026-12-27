@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { ArrowLeftRight, Bitcoin, House, LineChart, Sparkles } from 'lucide-react'
+import { ArrowLeftRight, Bitcoin, House, LineChart, Ticket } from 'lucide-react'
 
 import {
   pageParameters,
@@ -25,7 +25,7 @@ const args = {
     { href: '#invest', icon: <LineChart aria-hidden />, label: 'Invest' },
     { href: '#payments', icon: <ArrowLeftRight aria-hidden />, label: 'Payments' },
     { href: '#crypto', icon: <Bitcoin aria-hidden />, label: 'Crypto' },
-    { href: '#lifestyle', icon: <Sparkles aria-hidden />, label: 'Lifestyle' },
+    { href: '#lifestyle', icon: <Ticket aria-hidden />, label: 'Lifestyle' },
   ],
 }
 

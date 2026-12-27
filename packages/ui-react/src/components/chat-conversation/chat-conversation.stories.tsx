@@ -1,6 +1,4 @@
 import {
-  Avatar,
-  AvatarFallback,
   ChatComposer,
   ChatConversation,
   ChatMessage,
@@ -10,7 +8,6 @@ import {
 } from '@atom63/ui-react'
 import '@atom63/ui-react/styles.css'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Sparkles } from 'lucide-react'
 import * as React from 'react'
 
 import { ThemeMatrix } from '../story-probes'
@@ -40,14 +37,6 @@ function Column({ children }: { children: React.ReactNode }) {
     </div>
   )
 }
-
-const assistantAvatar = (
-  <Avatar size="sm">
-    <AvatarFallback>
-      <Sparkles aria-hidden />
-    </AvatarFallback>
-  </Avatar>
-)
 
 const history = [
   ['user', 'What did I spend on groceries this month?'],
@@ -81,7 +70,6 @@ export const Playground: Story = {
                   <CopyButton size="icon-xs" value={text} variant="ghost" />
                 ) : undefined
               }
-              avatar={from === 'assistant' ? assistantAvatar : undefined}
               from={from}
               key={text}
             >
