@@ -1,5 +1,5 @@
 ---
-'@atom63/widgets': minor
+'@atom63/ui-react': minor
 ---
 
 Widget units no longer need a `style` prop, so widget content passes `atom63/no-inline-style` (#543).

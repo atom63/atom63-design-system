@@ -1,7 +1,6 @@
 ---
 '@atom63/ui-react': minor
 '@atom63/mdx': minor
-'@atom63/widgets': patch
 ---
 
 Fix feedback, status and media accessibility gaps from the readiness review:

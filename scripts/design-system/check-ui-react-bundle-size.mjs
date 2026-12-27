@@ -220,7 +220,10 @@ const distDirectory = path.join(workspaceRoot, 'packages/ui-react/dist')
 // The chat components' `sm` size and the composer's icon swap take it to 137.6, so it moves to 138.
 // ChatChange (the row, its details and the hold that shows how it was), the composer's quote and
 // the phone keyboard's inset take it to 138.9, so it moves to 140.
-const gzipBudgetBytes = 140 * 1024
+// The inform, widgets and desktop packages became entries of this one (`./inform`, `./widgets`,
+// `./desktop`). Their published files moved here from tarballs of their own and take it to 165.4, so
+// it moves to 167. The root imports none of them: the per-import budgets below have not moved.
+const gzipBudgetBytes = 167 * 1024
 const files = (await readdir(distDirectory, { recursive: true }))
   .filter(file => file.endsWith('.js'))
   .sort()

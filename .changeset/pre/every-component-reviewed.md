@@ -4,7 +4,6 @@
 '@atom63/ui-foundation': patch
 '@atom63/design': patch
 '@atom63/mdx': patch
-'@atom63/inform': patch
 '@atom63/cli': patch
 ---
 

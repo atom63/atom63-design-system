@@ -1,5 +1,5 @@
 ---
-'@atom63/widgets': patch
+'@atom63/ui-react': patch
 '@atom63/create': patch
 '@atom63/cli': patch
 ---
