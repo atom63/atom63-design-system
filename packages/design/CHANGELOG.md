@@ -1,5 +1,17 @@
 # @atom63/design
 
+## 0.1.0-beta.15
+
+### Minor Changes
+
+- [#1067](https://github.com/atom63/atom63-design-system/pull/1067) [`5ef9515`](https://github.com/atom63/atom63-design-system/commit/5ef95156956fc803f695d0dd2dd47616ad6ab736) Thanks [@atom63](https://github.com/atom63)! - Removes `ArtPlate`, `LayeredScene` and `Spot`, with their contracts, types and `recipes/*.css` files. No template or app used them, and a hero or an illustration is something each product designs for itself.
+  
+  Migration: for a picture with text on it, use `Image` (with `sources` for a phone crop) and your own text in one grid cell, or `Card` with `CardMediaOverlay`. For layers over it, add them to the same cell, with `aria-hidden` and `pointer-events-none` on a decorative foreground. For an empty or first-run screen, put your own picture in `EmptyMedia`; the `--a63-category-*` palette stays.
+
+### Patch Changes
+
+- [#1065](https://github.com/atom63/atom63-design-system/pull/1065) [`7a99a3b`](https://github.com/atom63/atom63-design-system/commit/7a99a3ba010f781368263f32051933d0deca3a37) Thanks [@atom63](https://github.com/atom63)! - `useListSelection` in `@atom63/ui-react/desktop` selects several items of a list or a grid the way macOS or Windows does: ranges with Shift, single items with Command or Ctrl, the arrows, typing a name and opening. How the focus goes through a list is a new habit in `platformConventions`.
+
 ## 0.1.0-beta.14
 
 ### Minor Changes

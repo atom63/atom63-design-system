@@ -1,5 +1,24 @@
 # @atom63/ui-react
 
+## 0.2.0-beta.68
+
+### Minor Changes
+
+- [#1065](https://github.com/atom63/atom63-design-system/pull/1065) [`7a99a3b`](https://github.com/atom63/atom63-design-system/commit/7a99a3ba010f781368263f32051933d0deca3a37) Thanks [@atom63](https://github.com/atom63)! - `useListSelection` in `@atom63/ui-react/desktop` selects several items of a list or a grid the way macOS or Windows does: ranges with Shift, single items with Command or Ctrl, the arrows, typing a name and opening. How the focus goes through a list is a new habit in `platformConventions`.
+
+- [#1067](https://github.com/atom63/atom63-design-system/pull/1067) [`5ef9515`](https://github.com/atom63/atom63-design-system/commit/5ef95156956fc803f695d0dd2dd47616ad6ab736) Thanks [@atom63](https://github.com/atom63)! - Removes `ArtPlate`, `LayeredScene` and `Spot`, with their contracts, types and `recipes/*.css` files. No template or app used them, and a hero or an illustration is something each product designs for itself.
+  
+  Migration: for a picture with text on it, use `Image` (with `sources` for a phone crop) and your own text in one grid cell, or `Card` with `CardMediaOverlay`. For layers over it, add them to the same cell, with `aria-hidden` and `pointer-events-none` on a decorative foreground. For an empty or first-run screen, put your own picture in `EmptyMedia`; the `--a63-category-*` palette stays.
+
+### Patch Changes
+
+- [#1063](https://github.com/atom63/atom63-design-system/pull/1063) [`f68624c`](https://github.com/atom63/atom63-design-system/commit/f68624c9f3f6513e0a40c5887e87c5de7f9d4d68) Thanks [@atom63](https://github.com/atom63)! - Avatar initials stay centred when a class or a style resizes the frame. They were centred from the `size` step, so in a larger frame they sat too high.
+
+- [#1065](https://github.com/atom63/atom63-design-system/pull/1065) [`7a99a3b`](https://github.com/atom63/atom63-design-system/commit/7a99a3ba010f781368263f32051933d0deca3a37) Thanks [@atom63](https://github.com/atom63)! - In an app's menu, one command that can be checked gives every row the column for its mark, so the names line up.
+- Updated dependencies [[`7a99a3b`](https://github.com/atom63/atom63-design-system/commit/7a99a3ba010f781368263f32051933d0deca3a37), [`56d04f6`](https://github.com/atom63/atom63-design-system/commit/56d04f601f5209376e36a60985913a2237ec1d7d), [`7a99a3b`](https://github.com/atom63/atom63-design-system/commit/7a99a3ba010f781368263f32051933d0deca3a37), [`5ef9515`](https://github.com/atom63/atom63-design-system/commit/5ef95156956fc803f695d0dd2dd47616ad6ab736)]:
+  - @atom63/ui-foundation@0.2.0-beta.46
+  - @atom63/styles@0.1.0-beta.52
+
 ## 0.2.0-beta.67
 
 ### Minor Changes
