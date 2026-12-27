@@ -395,3 +395,16 @@ it('marks the submit its press causes as the agent’s', async () => {
   await controlsOf(container).act({ action: 'press', control: 'Send' })
   expect(byAgent.mock.calls).toEqual([[true]])
 })
+
+it('reads what describes a control, so an agent knows what a switch does', () => {
+  const { container } = render(
+    <>
+      <Switch aria-describedby="why" aria-label="Show drafts" />
+      <span id="why">Teammates see work before it is published.</span>
+    </>
+  )
+  expect(controlsOf(container).read()[0]).toMatchObject({
+    description: 'Teammates see work before it is published.',
+    name: 'Show drafts',
+  })
+})

@@ -294,12 +294,14 @@ import { createAgentControls } from '@atom63/agent/controls'
 
 const controls = createAgentControls(() => document.querySelector('#settings'))
 
-controls.read() // each control's ref, name, kind and value
+controls.read() // each control's ref, name, description, kind and value
 await controls.act({ action: 'set', control: 'Visibility', value: 'Only me' })
 await controls.act({ action: 'press', control: 'Save changes' })
 ```
 
-Give `read` and `act` to the model as tools. `act` resolves with a `status`: `done`, `failed` with an `error` the model can act on (an option that does not exist lists the ones that do), or `needs-approval`.
+Give `read` and `act` to the model as tools. The model knows the page only by what they return, so name controls apart: three buttons all named "Remove" leave it asking which one, while "Remove Ben Cole" (an `aria-label`, or a label it points at) does not. Say what a control does, or why it is off, in the text it names with `aria-describedby`.
+
+`act` resolves with a `status`: `done`, `failed` with an `error` the model can act on (an option that does not exist lists the ones that do), or `needs-approval`.
 
 | Attribute | On a control, or anything around it |
 |-----------|-------------------------------------|

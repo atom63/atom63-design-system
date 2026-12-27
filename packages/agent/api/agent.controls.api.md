@@ -7,6 +7,7 @@
 // @public
 export interface AgentControl {
     approval?: string;
+    description?: string;
     // (undocumented)
     disabled?: true;
     // (undocumented)

@@ -12,6 +12,8 @@ export type AgentControlKind = 'button' | 'input' | 'select' | 'switch'
 export interface AgentControl {
   /** The sentence a person is asked before an agent may operate it. */
   approval?: string
+  /** The text the control points at with `aria-describedby`: what it does, or why it is off. */
+  description?: string
   disabled?: true
   kind: AgentControlKind
   /** The accessible name. */
@@ -105,12 +107,14 @@ export function createAgentControls(getRoot: () => HTMLElement | null): AgentCon
   function describe(element: HTMLElement): AgentControl {
     const kind = kindOf(element)
     const approval = approvalOf(element)
+    const description = textAt(element, 'aria-describedby')
     if (isSecret(element)) secrets.add(element)
     const secret = secrets.has(element)
     const options = kind === 'select' ? optionsOf(element).map(textOf) : []
     const value = secret ? undefined : valueOf(element, kind)
     return {
       ...(approval ? { approval } : {}),
+      ...(description ? { description } : {}),
       ...(isDisabled(element) ? { disabled: true as const } : {}),
       kind,
       name: nameOf(element),
@@ -256,11 +260,7 @@ function valueOf(element: HTMLElement, kind: AgentControlKind): string | boolean
 
 /** The name a screen reader gives the control: `aria-labelledby`, `aria-label`, `<label>`, text. */
 function nameOf(element: HTMLElement): string {
-  const labelledBy = (element.getAttribute('aria-labelledby') ?? '')
-    .split(/\s+/)
-    .map(id => textOf(id ? element.ownerDocument.getElementById(id) : null))
-    .filter(Boolean)
-    .join(' ')
+  const labelledBy = textAt(element, 'aria-labelledby')
   if (labelledBy) return labelledBy
   const label = element.getAttribute('aria-label')?.trim()
   if (label) return label
@@ -268,6 +268,15 @@ function nameOf(element: HTMLElement): string {
     'labels' in element ? (element.labels as NodeListOf<HTMLLabelElement> | null) : null
   const labelText = [...(labels ?? [])].map(textOf).filter(Boolean).join(' ')
   return labelText || (element.matches(SELECTORS.button) ? textOf(element) : '')
+}
+
+/** The text of the elements an ARIA attribute names by id. */
+function textAt(element: HTMLElement, attribute: string): string {
+  return (element.getAttribute(attribute) ?? '')
+    .split(/\s+/)
+    .map(id => textOf(id ? element.ownerDocument.getElementById(id) : null))
+    .filter(Boolean)
+    .join(' ')
 }
 
 function textOf(element: Element | null): string {
