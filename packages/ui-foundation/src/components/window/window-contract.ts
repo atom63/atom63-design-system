@@ -4,7 +4,7 @@
 
 import type { VisualArchetypeId } from '../../visual-archetypes'
 
-// The window of @atom63/desktop: a title bar, the system’s controls and a body.
+// The window of @atom63/desktop: a title bar, the system’s controls, the app’s menus and a body.
 
 export const windowControlStyles = ['traffic', 'caption'] as const
 export const windowStates = [
@@ -21,6 +21,7 @@ export const windowSlots = [
   'window-title',
   'window-controls',
   'window-control',
+  'window-menu-bar',
   'window-body',
 ] as const
 export const windowVisualArchetypes = ['surface'] as const satisfies readonly VisualArchetypeId[]

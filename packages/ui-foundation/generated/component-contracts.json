@@ -3124,7 +3124,7 @@
       "source": "packages/design/components/menubar/component.json",
       "exportName": "menubarContract",
       "maturity": "stable",
-      "axes": [],
+      "axes": [{ "name": "variants", "values": ["outline", "ghost"], "default": "outline" }],
       "slots": [
         "menubar",
         "menubar-menu",
@@ -5045,7 +5045,7 @@
       "source": "packages/design/components/window/component.json",
       "exportName": "windowContract",
       "maturity": "preview",
-      "description": "The window of @atom63/desktop: a title bar, the system’s controls and a body.",
+      "description": "The window of @atom63/desktop: a title bar, the system’s controls, the app’s menus and a body.",
       "axes": [{ "name": "controlStyles", "values": ["traffic", "caption"] }],
       "slots": [
         "window",
@@ -5053,6 +5053,7 @@
         "window-title",
         "window-controls",
         "window-control",
+        "window-menu-bar",
         "window-body"
       ],
       "states": ["front", "inactive", "maximized", "hover", "pressed", "focus-visible"],

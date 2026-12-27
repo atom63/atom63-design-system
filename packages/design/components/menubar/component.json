@@ -19,7 +19,10 @@
         "use": "toolbar"
       }
     ],
-    "guidance": ["Keep File, Edit and View in the order people expect."],
+    "guidance": [
+      "Keep File, Edit and View in the order people expect.",
+      "Use `ghost` for a bar that sits on a surface of its own, such as a desktop's menu bar or a window, so the menus draw no second box."
+    ],
     "related": ["dropdown-menu", "navigation-menu"]
   },
   "composes": "dropdown-menu",
@@ -286,6 +289,7 @@
   "contract": {
     "maturity": "stable",
     "lists": {
+      "variants": ["outline", "ghost"],
       "states": ["closed", "open", "hover", "focus-visible", "highlighted", "disabled", "selected"],
       "slots": [
         "menubar",
@@ -309,6 +313,10 @@
       "visualArchetypes": ["surface", "trigger", "menu", "overlay"]
     },
     "contract": {
+      "defaultVariant": "outline",
+      "variants": {
+        "$ref": "#/lists/variants"
+      },
       "slots": {
         "$ref": "#/lists/slots"
       },

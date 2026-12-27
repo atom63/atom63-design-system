@@ -68,18 +68,22 @@
 
 /* ── Recipe: packages/design/components/menubar/recipe.json ── */
 
-/* The bar: the page surface with a subtle border at the control width and the surface radius, half a step in, its titles half a step apart, at least the small control height, in the control face. */
+/* The bar: its titles half a step apart, at least the small control height, in the control face. */
 .a63-Menubar {
   gap: var(--a63-space-0_5);
   min-height: max(
     calc(var(--a63-control-height-sm) * var(--a63-density-scale, 1)),
     var(--a63-control-min-size)
   );
+  font-family: var(--a63-control-font-family);
+}
+
+/* Outlined, the bar is the page surface with a subtle border at the control width and the surface radius, half a step in. */
+.a63-Menubar[data-variant='outline'] {
   padding: var(--a63-space-0_5);
   border: var(--a63-control-border-width) solid var(--a63-border-subtle);
   border-radius: var(--a63-surface-radius, var(--radius-lg));
   background-color: var(--a63-surface-page);
-  font-family: var(--a63-control-font-family);
 }
 
 /* A title: primary text at the small control size and the control weight on a 1.2 line, a step across and a tight step down, at the control radius, with no fill or border of its own. */

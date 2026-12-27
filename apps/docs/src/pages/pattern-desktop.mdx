@@ -1,6 +1,13 @@
 import { useState } from 'react'
-import { Window, WindowBody, WindowTitleBar } from '@atom63/desktop'
-import { UIProvider } from '@atom63/ui-react'
+import {
+  AppMenubar,
+  useAppShortcuts,
+  Window,
+  WindowBody,
+  WindowMenubar,
+  WindowTitleBar,
+} from '@atom63/desktop'
+import { platformCommands, UIProvider } from '@atom63/ui-react'
 import { ExampleContainer } from '@atom63/mdx/blocks'
 
 export function WindowDemo({ os, back, front }) {
@@ -23,9 +30,76 @@ export function WindowDemo({ os, back, front }) {
   )
 }
 
+export function CommandsApp({ screen }) {
+  const [history, setHistory] = useState({ at: 0, last: 0 })
+  const [sidebar, setSidebar] = useState(true)
+  const [focused, setFocused] = useState(false)
+  const menus = [
+    {
+      id: 'view',
+      label: 'View',
+      items: [
+        {
+          id: 'sidebar',
+          label: 'Show Sidebar',
+          keys: 'Mod+S',
+          checked: sidebar,
+          run: () => setSidebar(value => !value),
+        },
+      ],
+    },
+    {
+      id: 'go',
+      label: 'Go',
+      items: [
+        {
+          id: 'next',
+          label: 'Next Folder',
+          run: () => setHistory(({ at }) => ({ at: at + 1, last: at + 1 })),
+        },
+        'separator',
+        {
+          id: 'back',
+          label: 'Back',
+          keys: platformCommands.back,
+          disabled: history.at === 0,
+          run: () => setHistory(({ at, last }) => ({ at: at - 1, last })),
+        },
+        {
+          id: 'forward',
+          label: 'Forward',
+          keys: platformCommands.forward,
+          disabled: history.at === history.last,
+          run: () => setHistory(({ at, last }) => ({ at: at + 1, last })),
+        },
+      ],
+    },
+  ]
+  useAppShortcuts(menus, { enabled: focused })
+  return (
+    <div
+      className="grid w-full grid-cols-1 gap-item"
+      onBlur={() => setFocused(false)}
+      onFocus={() => setFocused(true)}
+    >
+      {screen && <AppMenubar menus={menus} />}
+      <Window className="h-48">
+        <WindowTitleBar onClose={() => undefined} onMinimize={() => undefined} title={`Folder ${history.at + 1}`} />
+        <WindowMenubar menus={menus} />
+        <WindowBody className="flex text-sm">
+          {sidebar && <div className="border-e border-border-subtle p-inset">Sidebar</div>}
+          <div className="flex-1 p-inset" role="document" tabIndex={0}>
+            Click here, then use the shortcuts the menus show.
+          </div>
+        </WindowBody>
+      </Window>
+    </div>
+  )
+}
+
 # Desktop
 
-`@atom63/desktop` holds the parts an app needs when it manages windows of its own. It has one component so far: `Window`, the frame of an app, with the habits of macOS or Windows. It is not published yet.
+`@atom63/desktop` holds the parts an app needs when it manages windows of its own. `Window` is the frame of an app, and its commands are defined once for the menus, the shortcuts and a command palette. Both have the habits of macOS or Windows. It is not published yet.
 
 ## Two systems, any theme
 
@@ -45,9 +119,57 @@ The system and the theme are separate choices. `UIProvider os` decides how a win
 | Signs | Shown while the pointer is over the lights | Always shown |
 | Title | Centred on the window | At the start |
 | Secondary click on the title bar | Nothing of its own | Opens Restore, Minimize, Maximize and Close |
+| Menus | At the top of the screen, for the front app | In each window, under the title bar |
 | Behind another window | Grey lights, quiet title, lower shadow | Quiet signs and title, lower shadow |
 
 Double-clicking the title bar fills or restores the window on both. These habits are data (`platformConventions` in `@atom63/ui-foundation`), so a component never asks which system it is on.
+
+## Commands, defined once
+
+An app says what it can do in one list of menus. The menu item, the shortcut and the row in a command palette all come from the same command, so a shortcut a menu shows is one the app answers.
+
+<ExampleContainer align="left">
+  <UIProvider className="grid w-full grid-cols-1" os="macos">
+    <CommandsApp screen />
+  </UIProvider>
+</ExampleContainer>
+
+<ExampleContainer align="left">
+  <UIProvider className="grid w-full grid-cols-1" os="windows">
+    <CommandsApp />
+  </UIProvider>
+</ExampleContainer>
+
+```tsx
+const menus: AppMenu[] = [
+  {
+    id: 'go',
+    label: 'Go',
+    items: [
+      { id: 'back', label: 'Back', keys: platformCommands.back, run: back, disabled: !canGoBack },
+      { id: 'forward', label: 'Forward', keys: platformCommands.forward, run: forward },
+    ],
+  },
+]
+
+useAppShortcuts(menus, { enabled: isFront })
+
+return (
+  <Window active={isFront}>
+    <WindowTitleBar title="Files" />
+    <WindowMenubar menus={menus} />
+    <WindowBody>…</WindowBody>
+  </Window>
+)
+```
+
+- `WindowMenubar` draws nothing on macOS. There the desktop draws one `AppMenubar` with the front app's menus.
+- `AppMenuItems` draws the rows inside a DropdownMenu. Pass it the menus themselves to fold the whole bar into one menu on a narrow screen.
+- `listAppCommands(menus).filter(isCommandAvailable)` is the list for a command palette, each command with the menus it is in.
+- A `disabled` command keeps its key, so Back with no history does not leave the page. A command without `run` leaves its key to the browser, so Copy still copies the selected text.
+- A key stays with a text field that would use it, an open menu and a modal dialog.
+- The browser keeps some keys for itself, such as closing a tab. The menus do not show those.
+- Alt does not open the menus on Windows yet, and their letters are not underlined.
 
 ## What the app keeps
 
