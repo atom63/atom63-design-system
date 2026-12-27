@@ -48,7 +48,7 @@
       "tests": [
         {
           "renderer": "react",
-          "file": "packages/widgets/src/primitives/widget-text.test.tsx",
+          "file": "packages/ui-react/src/widgets/primitives/widget-text.test.tsx",
           "name": "renders a span sized on the type ramp"
         }
       ]
@@ -59,7 +59,7 @@
       "tests": [
         {
           "renderer": "react",
-          "file": "packages/widgets/src/primitives/widget-text.test.tsx",
+          "file": "packages/ui-react/src/widgets/primitives/widget-text.test.tsx",
           "name": "takes its size from the enclosing card"
         }
       ]
@@ -70,7 +70,7 @@
       "tests": [
         {
           "renderer": "react",
-          "file": "packages/widgets/src/primitives/widget-text.test.tsx",
+          "file": "packages/ui-react/src/widgets/primitives/widget-text.test.tsx",
           "name": "rests muted text in the secondary text color"
         }
       ]

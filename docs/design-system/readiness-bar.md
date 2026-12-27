@@ -81,7 +81,7 @@ batch):
 10. iOS only: AtomActionBar, AtomAppBar, AtomListRow, AtomListSection, AtomSectionHeader,
     AtomSelectionRow, AtomValueRow, AtomTabRow, AtomPageDots, AtomChip, AtomNotice,
     AtomSyncStatusView, AtomContentStateView, AtomWidget
-11. Other packages' surfaces: `@atom63/mdx`, `@atom63/inform`, `@atom63/widgets`
+11. Surfaces outside the root: `@atom63/mdx`, `@atom63/ui-react/inform`, `@atom63/ui-react/widgets`
 
 ## Layer 4: layout and composition
 
@@ -124,7 +124,8 @@ What the first stable release promises, and what must hold before it ships. Appr
 
 **What 1.0 covers.** `@atom63/design`, `@atom63/styles`, `@atom63/ui-foundation`, `@atom63/ui-react`,
 `@atom63/eslint-plugin`, `@atom63/cli` and `@atom63/create` move to `1.0.0`. The pattern packages
-(`@atom63/agent`, `@atom63/inform`, `@atom63/widgets`, `@atom63/mdx`) stay beta (N12 B), and so does every
+(`@atom63/agent`, `@atom63/mdx`) and the pattern entries of `@atom63/ui-react` (`/inform`, `/widgets`,
+`/desktop`) stay beta (N12 B), and so does every
 component whose contract says `preview`. The public personalization axes are mode, brand, radius and density
 (N4 B); the others stay experimental.
 

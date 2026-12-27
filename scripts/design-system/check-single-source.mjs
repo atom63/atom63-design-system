@@ -37,16 +37,9 @@ import {
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 
 /** The packages whose components draw the system: their looks and motion belong in the source. */
-const componentPackages = [
-  'agent',
-  'brand',
-  'inform',
-  'mdx',
-  'templates',
-  'ui-react',
-  'widgets',
-  'desktop',
-].map(name => `packages/${name}/src/`)
+const componentPackages = ['agent', 'brand', 'mdx', 'templates', 'ui-react'].map(
+  name => `packages/${name}/src/`
+)
 /**
  * Packages that compose the system rather than draw it: the page templates and blocks people copy
  * into an app (`atom63 copy`). Like an app, they lay out components with the Tailwind theme's

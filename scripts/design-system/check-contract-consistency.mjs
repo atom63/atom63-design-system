@@ -61,11 +61,9 @@ function sourceFor(component) {
 
 /**
  * Where a component lives as a `<name>.tsx` module rather than a component directory: ui-react's
- * media and theme modules, and the other web packages.
+ * media, theme, inform, widget and desktop modules, and mdx's.
  */
-const moduleRoots = ['ui-react', 'inform', 'widgets', 'desktop', 'mdx'].map(name =>
-  path.join(root, `packages/${name}/src`)
-)
+const moduleRoots = ['ui-react', 'mdx'].map(name => path.join(root, `packages/${name}/src`))
 
 /**
  * The web renderer source of a component outside ui-react's component directories (an inform

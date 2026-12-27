@@ -8,7 +8,7 @@ it('treats contracts, component sources, token sources and pattern packages as d
   assert.equal(isDocsSource('packages/ui-react/src/components/button/button.tsx'), true)
   assert.equal(isDocsSource('packages/ui-react/src/components/button/button.css'), true)
   assert.equal(isDocsSource('packages/design/tokens/foundation/palette.tokens.json'), true)
-  assert.equal(isDocsSource('packages/inform/src/arbiter.ts'), true)
+  assert.equal(isDocsSource('packages/ui-react/src/inform/core/arbiter.ts'), true)
 })
 
 it('ignores tests, stories, generated contracts, versions and changelogs', () => {

@@ -71,9 +71,7 @@ Before `publish=true` can work without an npm token, configure npm trusted publi
 | `@atom63/ui-foundation` | `atom63/atom63-design-system` | `.github/workflows/release-beta.yml` |
 | `@atom63/ui-react` | `atom63/atom63-design-system` | `.github/workflows/release-beta.yml` |
 | `@atom63/mdx` | `atom63/atom63-design-system` | `.github/workflows/release-beta.yml` |
-| `@atom63/inform` | `atom63/atom63-design-system` | `.github/workflows/release-beta.yml` |
 | `@atom63/agent` | `atom63/atom63-design-system` | `.github/workflows/release-beta.yml` |
-| `@atom63/widgets` | `atom63/atom63-design-system` | `.github/workflows/release-beta.yml` |
 | `@atom63/cli` | `atom63/atom63-design-system` | `.github/workflows/release-beta.yml` |
 | `@atom63/create` | `atom63/atom63-design-system` | `.github/workflows/release-beta.yml` |
 | `@atom63/eslint-plugin` | `atom63/atom63-design-system` | `.github/workflows/release-beta.yml` |
@@ -121,9 +119,7 @@ The workflow also references a GitHub environment named `npm-publish`. Create it
    npm view @atom63/ui-foundation@beta name version dist-tags --json
    npm view @atom63/ui-react@beta name version dist-tags dependencies --json
    npm view @atom63/mdx@beta name version dist-tags dependencies --json
-   npm view @atom63/inform@beta name version dist-tags dependencies --json
    npm view @atom63/agent@beta name version dist-tags dependencies --json
-   npm view @atom63/widgets@beta name version dist-tags dependencies --json
    ```
 
 5. Check that `latest` matches `beta` (the publish step moves it) and run the registry smoke (`pnpm check:ds-registry-smoke`).

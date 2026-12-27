@@ -39,7 +39,7 @@ describe('mdxToMarkdown', () => {
   it('keeps fenced code verbatim, including import, export and JSX lines', () => {
     const fence = [
       '```tsx',
-      "import { WidgetGrid } from '@atom63/widgets'",
+      "import { WidgetGrid } from '@atom63/ui-react/widgets'",
       '',
       'export const registry = defineRegistry([',
       '  { id: "one" },',

@@ -3,9 +3,9 @@
 import { describe } from 'vitest'
 
 import '../../../ui-react/src/components/avatar/avatar.css'
-import '../../../widgets/src/primitives/widget-avatar.css'
+import '../../../ui-react/src/widgets/primitives/widget-avatar.css'
 import table from '../../../design/generated/widget-avatar.cells.json'
-import binding from '../../../widgets/src/primitives/widget-avatar.binding.json'
+import binding from '../../../ui-react/src/widgets/primitives/widget-avatar.binding.json'
 import { checkCells, force, host, type Drawn } from './cells'
 
 const element = (tag: string, className: string) => {

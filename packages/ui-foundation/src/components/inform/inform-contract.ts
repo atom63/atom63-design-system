@@ -4,8 +4,8 @@
 
 import type { VisualArchetypeId } from '../../visual-archetypes'
 
-// The parts every @atom63/inform surface shares, and the tone its title takes from the surface's
-// severity.
+// The parts every @atom63/ui-react/inform surface shares, and the tone its title takes from the
+// surface's severity.
 
 export const informSeverities = ['info', 'success', 'warning', 'error'] as const
 export const informSlots = ['inform-icon', 'inform-thumbnail', 'inform-media'] as const

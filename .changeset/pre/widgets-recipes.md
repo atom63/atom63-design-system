@@ -1,5 +1,5 @@
 ---
-'@atom63/widgets': minor
+'@atom63/ui-react': minor
 '@atom63/design': minor
 '@atom63/ui-foundation': minor
 ---

@@ -1,5 +1,5 @@
 ---
-'@atom63/inform': patch
+'@atom63/ui-react': patch
 '@atom63/design': patch
 ---
 

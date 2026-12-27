@@ -2,9 +2,9 @@
 // against Chromium; see ./cells.ts.
 import { describe } from 'vitest'
 
-import '../../../widgets/src/runtime/widget-runtime.css'
+import '../../../ui-react/src/widgets/runtime/widget-runtime.css'
 import table from '../../../design/generated/widget-hosted-shell.cells.json'
-import binding from '../../../widgets/src/runtime/widget-runtime.binding.json'
+import binding from '../../../ui-react/src/widgets/runtime/widget-runtime.binding.json'
 import { checkCells, host, type Drawn } from './cells'
 
 const element = (tag: string, className: string) => {

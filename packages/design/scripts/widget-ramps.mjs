@@ -5,7 +5,7 @@
  * widgetInsetPx), so no ramp value is written twice.
  */
 export const widgetRampsSource = 'components/widget-type/recipe.json'
-export const widgetRampsOutput = 'packages/widgets/src/layout/widget-ramps.generated.ts'
+export const widgetRampsOutput = 'packages/ui-react/src/widgets/layout/widget-ramps.generated.ts'
 
 const SIZES = ['small', 'medium', 'large']
 

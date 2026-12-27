@@ -15,18 +15,7 @@ import { mapLimit } from './lib/map-limit.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const f = (pkg, script) => `pnpm --filter @atom63/${pkg} ${script}`
-const lint = [
-  'ui-react',
-  'styles',
-  'ui-foundation',
-  'mdx',
-  'brand',
-  'inform',
-  'agent',
-  'widgets',
-  'desktop',
-  'templates',
-]
+const lint = ['ui-react', 'styles', 'ui-foundation', 'mdx', 'brand', 'agent', 'templates']
 
 /** Slowest first, so the last ones to finish are short. The `generated` ones compare a file with its source. */
 const checks = {

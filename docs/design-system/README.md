@@ -11,18 +11,16 @@ Key decisions and their trade-offs: [architecture decision records](./adr/README
 
 ## What this system is
 
-Eleven packages are published on the npm `beta` tag:
+Nine packages are published on the npm `beta` tag:
 
 | Package | Role |
 | --- | --- |
 | `@atom63/design` | The design point of view as data: tokens, component specs, recipes, policies and the craft rubric |
 | `@atom63/styles` | CSS: shared scales, semantic roles, contracts, themes, OS chrome styles, adapters |
 | `@atom63/ui-foundation` | TypeScript contracts + personalization axis SSOT (`axes.ts`) |
-| `@atom63/ui-react` | React renderer, recipes, layout/media/theme subpaths, and appearance UI |
+| `@atom63/ui-react` | React renderer, recipes, layout/media/theme subpaths, appearance UI, and the inform, widgets and desktop patterns on beta subpaths |
 | `@atom63/mdx` | MDX prose components and blocks |
-| `@atom63/inform` | The inform pattern: message registry, arbiter and surfaces |
 | `@atom63/agent` | The headless agent (chat) runtime and its React hooks |
-| `@atom63/widgets` | The widget foundation: units, card, surface, states and hosted shell |
 | `@atom63/cli` | The `atom63` CLI and MCP server that answer questions about the system |
 | `@atom63/create` | The project starters |
 | `@atom63/eslint-plugin` | The lint and craft rules a consumer runs |

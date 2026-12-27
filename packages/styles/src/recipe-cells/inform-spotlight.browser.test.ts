@@ -2,9 +2,9 @@
 // Chromium; see ./cells.ts.
 import { describe } from 'vitest'
 
-import '../../../inform/src/surfaces/inform-spotlight.css'
+import '../../../ui-react/src/inform/surfaces/inform-spotlight.css'
 import table from '../../../design/generated/inform-spotlight.cells.json'
-import binding from '../../../inform/src/surfaces/inform-spotlight.binding.json'
+import binding from '../../../ui-react/src/inform/surfaces/inform-spotlight.binding.json'
 import { checkCells, force, host, type Drawn } from './cells'
 
 /** The layer, its cutout and its bubble with an action strip; focus is forced on the bubble. */

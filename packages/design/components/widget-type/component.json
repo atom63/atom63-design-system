@@ -72,7 +72,7 @@
       "tests": [
         {
           "renderer": "react",
-          "file": "packages/widgets/src/layout/widget-units.cascade.test.ts",
+          "file": "packages/ui-react/src/widgets/layout/widget-units.cascade.test.ts",
           "name": "covers every utility of the Tailwind entry"
         }
       ]

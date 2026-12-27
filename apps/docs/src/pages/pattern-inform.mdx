@@ -5,7 +5,7 @@ import {
   InformCornerFlyout,
   InformDialog,
   InformSpotlight,
-} from '@atom63/inform/surfaces'
+} from '@atom63/ui-react/inform/surfaces'
 import { ExampleContainer } from '@atom63/mdx/blocks'
 
 export function DialogDemo() {
@@ -47,36 +47,36 @@ export function SpotlightDemo() {
 
 # Inform
 
-`@atom63/inform` is the pattern for telling a visitor something or guiding them to a control. It has one message model, one arbiter that decides what shows, and four surfaces: a banner, a dialog, a corner flyout and a spotlight.
+`@atom63/ui-react/inform` is the pattern for telling a visitor something or guiding them to a control. It has one message model, one arbiter that decides what shows, and four surfaces: a banner, a dialog, a corner flyout and a spotlight.
 
 ```bash
-pnpm add @atom63/inform @atom63/ui-react react-hook-form
+pnpm add @atom63/ui-react react-hook-form
 ```
 
-`@atom63/ui-react` is a peer dependency: the app installs one copy and the surfaces render with it. `react-hook-form` is a required peer of `@atom63/ui-react`.
+It is a beta entry of `@atom63/ui-react`, with a stylesheet of its own. `react-hook-form` is a required peer of `@atom63/ui-react`.
 
 ```css
 @import '@atom63/styles';
 @import '@atom63/ui-react/recipes.css';
-@import '@atom63/inform/styles.css';
+@import '@atom63/ui-react/inform.css';
 ```
 
 The package ships its own stylesheet and needs no Tailwind. Every color, space, radius, shadow and duration reads an `--a63-*` token, so the surfaces follow the theme, brand, mode and density.
 
 | Entry point | Contents |
 |-------------|----------|
-| `@atom63/inform` | Message types, `defineInformRegistry`, `resolveInform`, `createInformStore` and the dismissal stores. No React. |
-| `@atom63/inform/react` | `InformProvider`, `InformOutlet`, `useInform`, `useInformContext`, `useAppUpdate`. |
-| `@atom63/inform/surfaces` | The four surfaces, `InformFlyoutStack`, and the icon, media and dismiss slots. Controlled, usable without the runtime. |
-| `@atom63/inform/updates` | `watchForUpdates`, `fetchLiveBuildId` and `installStaleChunkReload`: the new-version watcher. No React. |
-| `@atom63/inform/vite` | `buildManifest`, the Vite plugin that stamps each build with an id. |
+| `@atom63/ui-react/inform` | Message types, `defineInformRegistry`, `resolveInform`, `createInformStore` and the dismissal stores. No React. |
+| `@atom63/ui-react/inform/react` | `InformProvider`, `InformOutlet`, `useInform`, `useInformContext`, `useAppUpdate`. |
+| `@atom63/ui-react/inform/surfaces` | The four surfaces, `InformFlyoutStack`, and the icon, media and dismiss slots. Controlled, usable without the runtime. |
+| `@atom63/ui-react/inform/updates` | `watchForUpdates`, `fetchLiveBuildId` and `installStaleChunkReload`: the new-version watcher. No React. |
+| `@atom63/ui-react/inform/vite` | `buildManifest`, the Vite plugin that stamps each build with an id. |
 
 ## The message model
 
 Messages are data in a registry, not call sites. Each one names the surface it uses, a severity, a priority, its content and how it is dismissed:
 
 ```tsx
-import { defineInformRegistry } from '@atom63/inform'
+import { defineInformRegistry } from '@atom63/ui-react/inform'
 
 export const registry = defineInformRegistry([
   {
@@ -125,7 +125,7 @@ export const registry = defineInformRegistry([
 The React layer wraps this in a store. Mount the provider once, and put outlets where the surfaces belong:
 
 ```tsx
-import { InformOutlet, InformProvider } from '@atom63/inform/react'
+import { InformOutlet, InformProvider } from '@atom63/ui-react/inform/react'
 
 <InformProvider context={{ pathname, locale, now: new Date() }} registry={registry}>
   <InformOutlet surfaces={['banner']} />
@@ -219,7 +219,7 @@ A tab stays open across deploys. Tell its reader when a newer version is live, a
 
 ```ts
 // vite.config.ts
-import { buildManifest } from '@atom63/inform/vite'
+import { buildManifest } from '@atom63/ui-react/inform/vite'
 
 export default defineConfig({ plugins: [react(), buildManifest()] })
 ```
@@ -227,8 +227,8 @@ export default defineConfig({ plugins: [react(), buildManifest()] })
 `useAppUpdate` checks shortly after load, every five minutes while the tab is visible and again when the tab is shown, and shows one toast with a Refresh action that stays until the reader refreshes or dismisses it. A failed or malformed check never counts as an update. Pass `title`, `description` and `actionLabel` to change the words, or `onUpdate` to present it your own way.
 
 ```tsx
-import { useAppUpdate } from '@atom63/inform/react'
-import { installStaleChunkReload } from '@atom63/inform/updates'
+import { useAppUpdate } from '@atom63/ui-react/inform/react'
+import { installStaleChunkReload } from '@atom63/ui-react/inform/updates'
 
 installStaleChunkReload()
 

@@ -2,9 +2,9 @@
 // see ./cells.ts.
 import { describe } from 'vitest'
 
-import '../../../widgets/src/layout/widget-grid.css'
+import '../../../ui-react/src/widgets/layout/widget-grid.css'
 import table from '../../../design/generated/widget-grid.cells.json'
-import binding from '../../../widgets/src/layout/widget-grid.binding.json'
+import binding from '../../../ui-react/src/widgets/layout/widget-grid.binding.json'
 import { checkCells, host, type Drawn } from './cells'
 
 /** WidgetGrid as the web binding draws a cell: the container around its tracks, holding one tile. */

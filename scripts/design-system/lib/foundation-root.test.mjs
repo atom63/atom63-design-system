@@ -24,7 +24,7 @@ const names = list =>
 function importedByConsumers() {
   const files = globSync(
     [
-      'packages/{ui-react,mdx,inform,agent,widgets,desktop,templates}/src/**/*.{ts,tsx}',
+      'packages/{ui-react,mdx,agent,templates}/src/**/*.{ts,tsx}',
       'packages/create/starter/**/*.{ts,tsx}',
     ],
     { cwd: root, exclude: file => /node_modules|\.(test|stories)\.tsx?$/.test(file) }

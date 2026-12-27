@@ -6,7 +6,7 @@ import {
   WindowBody,
   WindowMenubar,
   WindowTitleBar,
-} from '@atom63/desktop'
+} from '@atom63/ui-react/desktop'
 import { osSystems } from '@atom63/ui-foundation'
 import {
   Button,

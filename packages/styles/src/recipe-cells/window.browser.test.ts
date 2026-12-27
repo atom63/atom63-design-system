@@ -2,9 +2,9 @@
 import { cdp } from 'vitest/browser'
 import { describe, expect, it } from 'vitest'
 
-import '../../../desktop/src/window/window.css'
+import '../../../ui-react/src/desktop/window/window.css'
 import table from '../../../design/generated/window.cells.json'
-import binding from '../../../desktop/src/window/window.binding.json'
+import binding from '../../../ui-react/src/desktop/window/window.binding.json'
 import { checkCells, force, host, type Drawn } from './cells'
 
 /**

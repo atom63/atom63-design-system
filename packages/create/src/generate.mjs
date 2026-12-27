@@ -47,7 +47,6 @@ const atom63Packages = {
   '@atom63/styles': 'packages/styles',
   '@atom63/ui-foundation': 'packages/ui-foundation',
   '@atom63/ui-react': 'packages/ui-react',
-  '@atom63/widgets': 'packages/widgets',
 }
 
 /**
@@ -96,7 +95,7 @@ const layerPackages = {
     ],
   },
   portfolio: {
-    dependencies: ['@atom63/agent', '@atom63/widgets'],
+    dependencies: ['@atom63/agent'],
     devDependencies: [],
   },
 }

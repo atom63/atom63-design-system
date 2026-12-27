@@ -35,10 +35,7 @@ const baselinePath = path.join(root, 'docs/design-system/audits/craft-baseline.j
 const sourceRoots = [
   'packages/ui-react/src',
   'packages/mdx/src',
-  'packages/inform/src',
   'packages/agent/src',
-  'packages/widgets/src',
-  'packages/desktop/src',
   'packages/templates/src',
 ]
 // Code that ships to consumers as their own (templates copied by `atom63 copy`,

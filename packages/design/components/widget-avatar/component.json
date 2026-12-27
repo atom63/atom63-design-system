@@ -94,7 +94,7 @@
       "tests": [
         {
           "renderer": "react",
-          "file": "packages/widgets/src/primitives/widget-avatar.test.tsx",
+          "file": "packages/ui-react/src/widgets/primitives/widget-avatar.test.tsx",
           "name": "shows the shuffle affordance only when onShuffle is provided"
         }
       ]
@@ -105,7 +105,7 @@
       "tests": [
         {
           "renderer": "react",
-          "file": "packages/widgets/src/primitives/widget-avatar.test.tsx",
+          "file": "packages/ui-react/src/widgets/primitives/widget-avatar.test.tsx",
           "name": "invokes onShuffle on click and disables while busy"
         }
       ]
@@ -116,7 +116,7 @@
       "tests": [
         {
           "renderer": "react",
-          "file": "packages/widgets/src/primitives/widget-avatar.test.tsx",
+          "file": "packages/ui-react/src/widgets/primitives/widget-avatar.test.tsx",
           "name": "renders the presence dot only when status is set"
         }
       ]
@@ -127,7 +127,7 @@
       "tests": [
         {
           "renderer": "react",
-          "file": "packages/widgets/src/primitives/widget-avatar.cascade.test.ts",
+          "file": "packages/ui-react/src/widgets/primitives/widget-avatar.cascade.test.ts",
           "name": "fills the 48/64/80 token box when recipes load again after widgets"
         }
       ]

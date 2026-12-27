@@ -1,4 +1,4 @@
-import { installStaleChunkReload } from '@atom63/inform/updates'
+import { installStaleChunkReload } from '@atom63/ui-react/inform/updates'
 import { RouterProvider } from '@tanstack/react-router'
 import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'

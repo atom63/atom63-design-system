@@ -21,9 +21,7 @@ const atom63Dependencies = {
   '@atom63/ui-foundation': 'beta',
   '@atom63/ui-react': 'beta',
   '@atom63/mdx': 'beta',
-  '@atom63/inform': 'beta',
   '@atom63/agent': 'beta',
-  '@atom63/widgets': 'beta',
 }
 const atom63DevDependencies = {
   '@atom63/cli': 'beta',
@@ -68,11 +66,7 @@ const consumerImports = [
   '@atom63/ui-foundation',
   '@atom63/mdx/styles/mdx-blocks.css',
   '@atom63/mdx',
-  '@atom63/inform/styles.css',
-  '@atom63/inform',
   '@atom63/agent',
-  '@atom63/widgets/styles.css',
-  '@atom63/widgets',
 ]
 
 function assert(condition, message) {
@@ -167,19 +161,13 @@ async function writeHarness(harnessDirectory) {
     exclude: [],
   }
   const otherPackagesSource = `import '@atom63/mdx/styles/mdx-blocks.css'
-import '@atom63/inform/styles.css'
-import '@atom63/widgets/styles.css'
 
 import { createAgentRuntime } from '@atom63/agent'
-import { createInformStore } from '@atom63/inform'
 import { mdxComponents } from '@atom63/mdx'
-import { resolveDestination } from '@atom63/widgets'
 
 export const otherPackageReferences = {
   createAgentRuntime,
-  createInformStore,
   mdxComponents,
-  resolveDestination,
 }
 `
 

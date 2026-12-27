@@ -6,22 +6,20 @@
     "packages/ui-foundation/package.json",
     "packages/ui-react/package.json",
     "packages/mdx/package.json",
-    "packages/inform/package.json",
     "packages/agent/package.json",
-    "packages/widgets/package.json",
     "packages/cli/package.json",
     "packages/create/package.json",
     "packages/eslint-plugin/package.json",
     "docs/design-system/package-export-tiers.json"
   ],
   "summary": {
-    "packageCount": 11,
-    "publishableCount": 11,
+    "packageCount": 9,
+    "publishableCount": 9,
     "privateCount": 0,
-    "packagesWithExports": 10,
-    "packagesWithFilesWhitelist": 11,
-    "packagesWithPeerDependencies": 7,
-    "packagesWithPublishAccess": 11
+    "packagesWithExports": 8,
+    "packagesWithFilesWhitelist": 9,
+    "packagesWithPeerDependencies": 5,
+    "packagesWithPublishAccess": 9
   },
   "packages": [
     {
@@ -319,6 +317,38 @@
           "types": "./dist/chart/index.d.ts",
           "import": "./dist/chart/index.js"
         },
+        "./desktop": {
+          "@atom63/source": "./src/desktop/index.ts",
+          "types": "./dist/desktop/index.d.ts",
+          "import": "./dist/desktop/index.js"
+        },
+        "./desktop.css": "./src/desktop/styles.css",
+        "./inform": {
+          "@atom63/source": "./src/inform/index.ts",
+          "types": "./dist/inform/index.d.ts",
+          "import": "./dist/inform/index.js"
+        },
+        "./inform/react": {
+          "@atom63/source": "./src/inform/react/index.ts",
+          "types": "./dist/inform/react/index.d.ts",
+          "import": "./dist/inform/react/index.js"
+        },
+        "./inform/surfaces": {
+          "@atom63/source": "./src/inform/surfaces/index.ts",
+          "types": "./dist/inform/surfaces/index.d.ts",
+          "import": "./dist/inform/surfaces/index.js"
+        },
+        "./inform/updates": {
+          "@atom63/source": "./src/inform/updates/index.ts",
+          "types": "./dist/inform/updates/index.d.ts",
+          "import": "./dist/inform/updates/index.js"
+        },
+        "./inform/vite": {
+          "@atom63/source": "./src/inform/vite/index.ts",
+          "types": "./dist/inform/vite/index.d.ts",
+          "import": "./dist/inform/vite/index.js"
+        },
+        "./inform.css": "./src/inform/styles.css",
         "./layout": {
           "@atom63/source": "./src/layout/index.ts",
           "types": "./dist/layout/index.d.ts",
@@ -461,12 +491,42 @@
           "types": "./dist/theme/appearance/appearance-menu.d.ts",
           "import": "./dist/theme/appearance/appearance-menu.js"
         },
+        "./widgets": {
+          "@atom63/source": "./src/widgets/index.ts",
+          "types": "./dist/widgets/index.d.ts",
+          "import": "./dist/widgets/index.js"
+        },
+        "./widgets/primitives": {
+          "@atom63/source": "./src/widgets/primitives/index.ts",
+          "types": "./dist/widgets/primitives/index.d.ts",
+          "import": "./dist/widgets/primitives/index.js"
+        },
+        "./widgets/runtime": {
+          "@atom63/source": "./src/widgets/runtime/index.ts",
+          "types": "./dist/widgets/runtime/index.d.ts",
+          "import": "./dist/widgets/runtime/index.js"
+        },
+        "./widgets/state": {
+          "@atom63/source": "./src/widgets/state/index.ts",
+          "types": "./dist/widgets/state/index.d.ts",
+          "import": "./dist/widgets/state/index.js"
+        },
+        "./widgets.css": "./src/widgets/styles.css",
+        "./widgets/tailwind.css": "./src/widgets/tailwind.css",
         "./package.json": "./package.json"
       },
       "exportKeys": [
         ".",
         "./calendar",
         "./chart",
+        "./desktop",
+        "./desktop.css",
+        "./inform",
+        "./inform.css",
+        "./inform/react",
+        "./inform/surfaces",
+        "./inform/updates",
+        "./inform/vite",
         "./layout",
         "./media",
         "./media/lightbox",
@@ -585,7 +645,13 @@
         "./reset.css",
         "./styles.css",
         "./theme",
-        "./theme/appearance-menu"
+        "./theme/appearance-menu",
+        "./widgets",
+        "./widgets.css",
+        "./widgets/primitives",
+        "./widgets/runtime",
+        "./widgets/state",
+        "./widgets/tailwind.css"
       ],
       "files": ["dist", "src/**/*.css", "!src/**/*.native.css"],
       "sideEffects": ["*.css", "**/*.css"],
@@ -597,11 +663,11 @@
       "qualityScripts": {
         "build": "tsup && node ../../scripts/design-system/preserve-use-client.mjs",
         "lint": "eslint . --cache --max-warnings 11",
-        "test": "vitest run",
+        "test": "vitest run && vitest run --config vitest.cascade.config.ts",
         "test:browser": "vitest run --config vitest.browser.config.ts --project=chromium",
         "test:cross-browser": "vitest run --config vitest.browser.config.ts --project=firefox --project=webkit",
         "test:watch": "vitest",
-        "typecheck": "tsc --noEmit"
+        "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json"
       },
       "publishConfig": {
         "access": "public"
@@ -722,78 +788,6 @@
       }
     },
     {
-      "directory": "packages/inform",
-      "manifestPath": "packages/inform/package.json",
-      "name": "@atom63/inform",
-      "version": "0.2.0-beta.21",
-      "private": false,
-      "exports": {
-        ".": {
-          "@atom63/source": "./src/index.ts",
-          "types": "./dist/index.d.ts",
-          "import": "./dist/index.js"
-        },
-        "./react": {
-          "@atom63/source": "./src/react/index.ts",
-          "types": "./dist/react/index.d.ts",
-          "import": "./dist/react/index.js"
-        },
-        "./updates": {
-          "@atom63/source": "./src/updates/index.ts",
-          "types": "./dist/updates/index.d.ts",
-          "import": "./dist/updates/index.js"
-        },
-        "./vite": {
-          "@atom63/source": "./src/vite/index.ts",
-          "types": "./dist/vite/index.d.ts",
-          "import": "./dist/vite/index.js"
-        },
-        "./surfaces": {
-          "@atom63/source": "./src/surfaces/index.ts",
-          "types": "./dist/surfaces/index.d.ts",
-          "import": "./dist/surfaces/index.js"
-        },
-        "./styles.css": "./src/styles.css",
-        "./package.json": "./package.json"
-      },
-      "exportKeys": [
-        ".",
-        "./package.json",
-        "./react",
-        "./styles.css",
-        "./surfaces",
-        "./updates",
-        "./vite"
-      ],
-      "files": ["dist", "src/**/*.css", "!src/**/*.native.css"],
-      "sideEffects": ["*.css", "**/*.css"],
-      "peerDependencies": {
-        "@atom63/ui-react": "workspace:^0.2.0-beta.29",
-        "react": "^19.2.0",
-        "react-dom": "^19.2.0"
-      },
-      "qualityScripts": {
-        "build": "tsup",
-        "lint": "eslint . --cache --max-warnings 0",
-        "test": "vitest run",
-        "test:watch": "vitest",
-        "typecheck": "tsc --noEmit"
-      },
-      "publishConfig": {
-        "access": "public"
-      },
-      "publishAccess": "public",
-      "exportTiers": {
-        ".": "beta",
-        "./react": "beta",
-        "./surfaces": "beta",
-        "./updates": "beta",
-        "./vite": "beta",
-        "./styles.css": "beta",
-        "./package.json": "stable"
-      }
-    },
-    {
       "directory": "packages/agent",
       "manifestPath": "packages/agent/package.json",
       "name": "@atom63/agent",
@@ -838,74 +832,6 @@
         ".": "beta",
         "./page-controls": "beta",
         "./react": "beta",
-        "./package.json": "stable"
-      }
-    },
-    {
-      "directory": "packages/widgets",
-      "manifestPath": "packages/widgets/package.json",
-      "name": "@atom63/widgets",
-      "version": "0.1.0-beta.25",
-      "private": false,
-      "exports": {
-        ".": {
-          "@atom63/source": "./src/index.ts",
-          "types": "./dist/index.d.ts",
-          "import": "./dist/index.js"
-        },
-        "./primitives": {
-          "@atom63/source": "./src/primitives/index.ts",
-          "types": "./dist/primitives/index.d.ts",
-          "import": "./dist/primitives/index.js"
-        },
-        "./state": {
-          "@atom63/source": "./src/state/index.ts",
-          "types": "./dist/state/index.d.ts",
-          "import": "./dist/state/index.js"
-        },
-        "./runtime": {
-          "@atom63/source": "./src/runtime/index.ts",
-          "types": "./dist/runtime/index.d.ts",
-          "import": "./dist/runtime/index.js"
-        },
-        "./styles.css": "./src/styles.css",
-        "./tailwind.css": "./src/tailwind.css",
-        "./package.json": "./package.json"
-      },
-      "exportKeys": [
-        ".",
-        "./package.json",
-        "./primitives",
-        "./runtime",
-        "./state",
-        "./styles.css",
-        "./tailwind.css"
-      ],
-      "files": ["dist", "src/**/*.css", "!src/**/*.native.css"],
-      "sideEffects": ["*.css", "**/*.css"],
-      "peerDependencies": {
-        "@atom63/ui-react": "workspace:^0.2.0-beta.29",
-        "react": "^19.2.0",
-        "react-dom": "^19.2.0"
-      },
-      "qualityScripts": {
-        "build": "tsup",
-        "lint": "eslint . --cache --max-warnings 0",
-        "test": "vitest run && vitest run --config vitest.cascade.config.ts",
-        "test:watch": "vitest",
-        "typecheck": "tsc --noEmit"
-      },
-      "publishConfig": {
-        "access": "public"
-      },
-      "publishAccess": "public",
-      "exportTiers": {
-        ".": "beta",
-        "./primitives": "beta",
-        "./state": "beta",
-        "./runtime": "beta",
-        "./styles.css": "beta",
-        "./tailwind.css": "beta",
         "./package.json": "stable"
       }
     },

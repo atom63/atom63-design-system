@@ -10,12 +10,9 @@ version for coding agents.
 | --- | --- |
 | `packages/styles` | `@atom63/styles`: the CSS and manifest generated from the DTCG token sources in `packages/design/tokens` |
 | `packages/ui-foundation` | `@atom63/ui-foundation`: the component contracts generated from `packages/design` (`src/components/<name>/<name>-contract.ts`) and the cross-renderer contracts |
-| `packages/ui-react` | `@atom63/ui-react`: React components, recipes (`<name>.css`), stories and tests |
+| `packages/ui-react` | `@atom63/ui-react`: React components, recipes (`<name>.css`), stories and tests. Beta entries of their own: `/inform` (messages: registry, arbiter, surfaces), `/widgets` (widget units, card, states, hosted shell) and `/desktop` (an app window and its commands, after macOS or Windows) |
 | `packages/mdx` | `@atom63/mdx`: MDX prose components and blocks |
-| `packages/inform` | `@atom63/inform`: the inform pattern (message registry, arbiter, and the banner, dialog, corner flyout and spotlight surfaces) |
 | `packages/agent` | `@atom63/agent`: the headless agent (chat) runtime and its React hooks, with no UI |
-| `packages/widgets` | `@atom63/widgets`: the widget foundation (units and scale, the widget card and surface, the loading, empty and error states, and the hosted shell) |
-| `packages/desktop` | `@atom63/desktop`: the window of a desktop app, whose title bar, controls and menu follow macOS or Windows (not published yet) |
 | `packages/cli` | `@atom63/cli`: the `atom63` CLI and MCP server that answer questions about the system |
 | `apps/docs`, `apps/storybook` | Docs site, Storybook with render/axe/visual tests |
 | `scripts/design-system` | Audits, guardrails and the `ds:new` scaffold |
@@ -128,7 +125,7 @@ version for coding agents.
   ([atom63/vault63](https://github.com/atom63/vault63)). Read it when looking for prior art; borrow the idea,
   then build it from this system's tokens and components, and add new finds there, not here.
 - **Changesets:** a change to a published package (`@atom63/design`, `@atom63/styles`, `@atom63/ui-foundation`,
-  `@atom63/ui-react`, `@atom63/mdx`, `@atom63/inform`, `@atom63/agent`, `@atom63/widgets`,
+  `@atom63/ui-react`, `@atom63/mdx`, `@atom63/agent`,
   `@atom63/cli`, `@atom63/create`, `@atom63/eslint-plugin`; the list is `scripts/design-system/published-packages.mjs`) needs
   `pnpm changeset`; tooling-only changes need `pnpm changeset --empty`.
 - **Releases need YZ's approval.** Merging the "Version Packages" pull request publishes to npm

@@ -6,21 +6,21 @@ import {
   WidgetViewport,
   widgetInsetClass,
   widgetTypeClass,
-} from '@atom63/widgets'
+} from '@atom63/ui-react/widgets'
 import {
   WidgetCard,
   WidgetCardContent,
   WidgetCardHeader,
   WidgetCardTitle,
   WidgetSurface,
-} from '@atom63/widgets/primitives'
-import { WidgetStateFeedback, widgetStateCopy } from '@atom63/widgets/state'
+} from '@atom63/ui-react/widgets/primitives'
+import { WidgetStateFeedback, widgetStateCopy } from '@atom63/ui-react/widgets/state'
 import {
   WidgetHostedShell,
   WidgetHostErrorFallback,
   WidgetHostLoadingShell,
   WidgetHostTitleTransition,
-} from '@atom63/widgets/runtime'
+} from '@atom63/ui-react/widgets/runtime'
 import { ExampleContainer } from '@atom63/mdx/blocks'
 
 export const FILL = { blockSize: '100%', inlineSize: '100%' }
@@ -108,28 +108,28 @@ export function HostedDemo() {
 
 # Widgets
 
-`@atom63/widgets` is the foundation for widgets: small, persistent cards that live on a desktop, a board of tiles or an agent's reply. It has the unit model that sizes and scales them, the card and surface they are drawn on, the loading, empty and error states, and the hosted shell that keeps a widget's chrome still while its content changes size. The widgets themselves (weather, listening, a clock) are built by each app on top of it.
+`@atom63/ui-react/widgets` is the foundation for widgets: small, persistent cards that live on a desktop, a board of tiles or an agent's reply. It has the unit model that sizes and scales them, the card and surface they are drawn on, the loading, empty and error states, and the hosted shell that keeps a widget's chrome still while its content changes size. The widgets themselves (weather, listening, a clock) are built by each app on top of it.
 
 ```bash
-pnpm add @atom63/widgets @atom63/ui-react react-hook-form
+pnpm add @atom63/ui-react react-hook-form
 ```
 
-`@atom63/ui-react` is a peer dependency: the app installs one copy and the widgets render with it. `react-hook-form` is a required peer of `@atom63/ui-react`.
+It is a beta entry of `@atom63/ui-react`, with a stylesheet of its own. `react-hook-form` is a required peer of `@atom63/ui-react`.
 
 ```css
 @import '@atom63/styles';
 @import '@atom63/ui-react/recipes.css';
-@import '@atom63/widgets/styles.css';
+@import '@atom63/ui-react/widgets.css';
 ```
 
-The package ships its own stylesheet and needs no Tailwind. The classes sit in the `components` layer, so a consumer's utility classes still override them.
+The stylesheet needs no Tailwind. The classes sit in the `components` layer, so a consumer's utility classes still override them.
 
 | Entry point | Contents |
 |-------------|----------|
-| `@atom63/widgets` | Units, scale, type ramp and insets; `WidgetGrid`, `WidgetViewport`; `WidgetImage`; the link and destination helpers; `WidgetSize`. |
-| `@atom63/widgets/primitives` | `WidgetSurface`, `WidgetCard` and its parts, `WidgetShell`, `WidgetBlock`, `WidgetAvatar`, and the surface class constants. |
-| `@atom63/widgets/state` | `WidgetStateFeedback`, `widgetStateCopy`, `resolveWidgetFeedbackState` and the shared state props. |
-| `@atom63/widgets/runtime` | `WidgetHostedShell`, the title and content transitions, the loading shell, the error fallback and the transition settings. |
+| `@atom63/ui-react/widgets` | Units, scale, type ramp and insets; `WidgetGrid`, `WidgetViewport`; `WidgetImage`; the link and destination helpers; `WidgetSize`. |
+| `@atom63/ui-react/widgets/primitives` | `WidgetSurface`, `WidgetCard` and its parts, `WidgetShell`, `WidgetBlock`, `WidgetAvatar`, and the surface class constants. |
+| `@atom63/ui-react/widgets/state` | `WidgetStateFeedback`, `widgetStateCopy`, `resolveWidgetFeedbackState` and the shared state props. |
+| `@atom63/ui-react/widgets/runtime` | `WidgetHostedShell`, the title and content transitions, the loading shell, the error fallback and the transition settings. |
 
 ## Units and sizes
 
@@ -150,15 +150,16 @@ Widget content takes its units from classes, not a `style` prop, so it passes `a
 - `widgetTypeClass(role, size)` sets a type ramp role (`label`, `body`, `title`, `display`…) at a footprint: its size in widget units with the role's floor, weight, leading, tracking and case. `<WidgetText variant={role}>` renders text with it.
 - `widgetInsetClass(size, mode)` pads a body with the footprint's inset and gap: `face` on all sides of a chrome-less face, `body` on the sides and bottom under a `WidgetCardHeader`. Pass `{ gap: false }` to leave the gap out.
 - `widgetClampReliefClass()` gives text that carries `line-clamp-*` or `truncate` room for its descenders.
-- `@atom63/widgets/tailwind.css` adds Tailwind utilities that take a design-px count: `p-wu-16`, `px-wu-*`, `pt-wu-*`, `ps-wu-*`, `gap-wu-6`, `gap-x-wu-*`, `m-wu-*`, `mt-wu-*`, `ms-wu-*`, `size-wu-14`, `w-wu-*`, `h-wu-*`, `rounded-wu-*` and `text-wu-20`, with `text-wu-14/12` for a size floored at 12 CSS px. Import it after Tailwind.
+- `@atom63/ui-react/widgets/tailwind.css` adds Tailwind utilities that take a design-px count: `p-wu-16`, `px-wu-*`, `pt-wu-*`, `ps-wu-*`, `gap-wu-6`, `gap-x-wu-*`, `m-wu-*`, `mt-wu-*`, `ms-wu-*`, `size-wu-14`, `w-wu-*`, `h-wu-*`, `rounded-wu-*` and `text-wu-20`, with `text-wu-14/12` for a size floored at 12 CSS px. Import it after Tailwind.
 
 ```css
 @import 'tailwindcss';
-@import '@atom63/widgets/tailwind.css';
+@import '@atom63/ui-react/widgets/tailwind.css';
 ```
 
 ```tsx
-import { cn, widgetInsetClass, widgetTypeClass } from '@atom63/widgets'
+import { cn } from '@atom63/ui-react'
+import { widgetInsetClass, widgetTypeClass } from '@atom63/ui-react/widgets'
 
 <div className={cn('flex flex-col', widgetInsetClass(size, 'face'))}>
   <span className={widgetTypeClass('display', size)}>42</span>
@@ -182,7 +183,7 @@ The classes sit in the `components` layer, so a utility in the same `className` 
 `WidgetGrid` owns the tracks and the gap, and publishes both, so each tile can divide them out of its cell. Tracks are fixed, not responsive: every size keeps its shape at every width. A host that places tiles on its own grid wraps each one in a `WidgetViewport` and passes `cellPx` when it knows the cell, which keeps the scale still while it animates a tile between sizes.
 
 ```tsx
-import { WidgetGrid, WidgetViewport } from '@atom63/widgets'
+import { WidgetGrid, WidgetViewport } from '@atom63/ui-react/widgets'
 
 <WidgetGrid columns={2} gap={8}>
   <WidgetViewport size="small"><Clock size="small" /></WidgetViewport>
@@ -229,7 +230,7 @@ import {
   WidgetCardContent,
   WidgetCardHeader,
   WidgetCardTitle,
-} from '@atom63/widgets/primitives'
+} from '@atom63/ui-react/widgets/primitives'
 
 <WidgetCard size={size}>
   <WidgetCardHeader>
@@ -266,7 +267,7 @@ import {
   resolveWidgetFeedbackState,
   WidgetStateFeedback,
   widgetStateCopy,
-} from '@atom63/widgets/state'
+} from '@atom63/ui-react/widgets/state'
 
 const COPY = widgetStateCopy({
   empty: 'No weather data yet',
@@ -306,7 +307,7 @@ Pick a size. The tile changes footprint, the card stays mounted, and the title a
 </ExampleContainer>
 
 ```tsx
-import { WidgetHostedShell, WidgetHostTitleTransition } from '@atom63/widgets/runtime'
+import { WidgetHostedShell, WidgetHostTitleTransition } from '@atom63/ui-react/widgets/runtime'
 
 <WidgetHostedShell
   contentKey={layout.key}

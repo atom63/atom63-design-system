@@ -1,9 +1,9 @@
 // InformBanner's golden cells (packages/design/generated/inform-banner.cells.json) against Chromium; see ./cells.ts.
 import { describe } from 'vitest'
 
-import '../../../inform/src/surfaces/inform-banner.css'
+import '../../../ui-react/src/inform/surfaces/inform-banner.css'
 import table from '../../../design/generated/inform-banner.cells.json'
-import binding from '../../../inform/src/surfaces/inform-banner.binding.json'
+import binding from '../../../ui-react/src/inform/surfaces/inform-banner.binding.json'
 import { checkCells, host, type Drawn } from './cells'
 
 /** The InformBanner as the web binding draws a cell: icon slot, text block with actions, dismiss. */

@@ -1,4 +1,4 @@
-import { WidgetGrid, WidgetImage, type WidgetSize, WidgetViewport } from '@atom63/widgets'
+import { WidgetGrid, WidgetImage, type WidgetSize, WidgetViewport } from '@atom63/ui-react/widgets'
 import {
   WidgetAvatar,
   WidgetBlock,
@@ -16,15 +16,15 @@ import {
   WidgetShell,
   WidgetSurface,
   WidgetText,
-} from '@atom63/widgets/primitives'
+} from '@atom63/ui-react/widgets/primitives'
 import {
   WidgetHostedShell,
   WidgetHostErrorFallback,
   WidgetHostLoadingShell,
   WidgetHostOptionalHeader,
   WidgetHostTitleTransition,
-} from '@atom63/widgets/runtime'
-import { WidgetStateFeedback, widgetStateCopy } from '@atom63/widgets/state'
+} from '@atom63/ui-react/widgets/runtime'
+import { WidgetStateFeedback, widgetStateCopy } from '@atom63/ui-react/widgets/state'
 import { Activity, Music } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { PICTURE, type ThemeSpecimenGroup, Wrap } from './kit'

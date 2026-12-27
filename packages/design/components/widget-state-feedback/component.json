@@ -92,7 +92,7 @@
       "tests": [
         {
           "renderer": "react",
-          "file": "packages/widgets/src/state/widget-state-feedback.test.tsx",
+          "file": "packages/ui-react/src/widgets/state/widget-state-feedback.test.tsx",
           "name": "keeps compact errors minimal with stable recovery controls"
         }
       ]
@@ -103,7 +103,7 @@
       "tests": [
         {
           "renderer": "react",
-          "file": "packages/widgets/src/state/widget-state-feedback.test.tsx",
+          "file": "packages/ui-react/src/widgets/state/widget-state-feedback.test.tsx",
           "name": "uses the large density on the 2x2 footprint"
         }
       ]
@@ -114,7 +114,7 @@
       "tests": [
         {
           "renderer": "react",
-          "file": "packages/widgets/src/state/widget-state-feedback.test.tsx",
+          "file": "packages/ui-react/src/widgets/state/widget-state-feedback.test.tsx",
           "name": "takes every error-state string from labels, so a host can translate them"
         }
       ]

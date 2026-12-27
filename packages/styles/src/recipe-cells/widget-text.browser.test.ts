@@ -2,9 +2,9 @@
 // see ./cells.ts.
 import { describe } from 'vitest'
 
-import '../../../widgets/src/primitives/widget-text.css'
+import '../../../ui-react/src/widgets/primitives/widget-text.css'
 import table from '../../../design/generated/widget-text.cells.json'
-import binding from '../../../widgets/src/primitives/widget-text.binding.json'
+import binding from '../../../ui-react/src/widgets/primitives/widget-text.binding.json'
 import { checkCells, host, type Drawn } from './cells'
 
 /** WidgetText as the web binding draws a cell: one text element in its tone. */
