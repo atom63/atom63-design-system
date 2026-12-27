@@ -2,8 +2,11 @@
 // packages/design/policies/platforms.json. Edit that file, not this one.
 // `pnpm check:generated` fails when this file differs from its source.
 
+import type { OsSystem } from '../environment'
+import type { KeyboardKind, PlatformConvention } from './types'
+
 /** How each value of the `os` axis behaves. Components read these, never the system's name. */
-export const platformConventions = {
+export const platformConventions: Readonly<Record<OsSystem, PlatformConvention>> = {
   macos: {
     dialog: {
       actionOrder: 'action-last',
@@ -144,7 +147,7 @@ export const platformConventions = {
       },
     },
   },
-} as const
+}
 
 /** The keys of the commands every app shares, per platform; null where the platform has none. */
 export const platformCommands = {
@@ -223,7 +226,7 @@ export const platformCommands = {
 } as const
 
 /** The shortcuts the browser or the system takes before a page sees them, by keyboard. */
-export const reservedShortcuts = {
+export const reservedShortcuts: Readonly<Record<KeyboardKind, readonly string[]>> = {
   apple: [
     'Meta+N',
     'Shift+Meta+N',
@@ -253,4 +256,4 @@ export const reservedShortcuts = {
     'Alt+Tab',
     'Alt+Space',
   ],
-} as const
+}

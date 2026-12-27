@@ -1,8 +1,6 @@
 import type { OsSystem } from '../environment'
 import { platformConventions, reservedShortcuts } from './platforms.generated'
-
-/** The keyboard in front of the person: Apple's has Command and Option, a PC's Ctrl and Alt. */
-export type KeyboardKind = 'apple' | 'pc'
+import type { KeyboardKind, KeyLabel, Modifier, ShortcutConvention } from './types'
 
 /**
  * A shortcut: modifiers (`Mod`, `Ctrl`, `Alt`, `Shift`, `Meta`) and one `KeyboardEvent.key`, joined
@@ -10,21 +8,6 @@ export type KeyboardKind = 'apple' | 'pc'
  * whose keys differ by system takes one per system; null where the system has none.
  */
 export type ShortcutKeys = string | Readonly<Record<OsSystem, string | null>>
-
-type Modifier = 'Ctrl' | 'Alt' | 'Shift' | 'Meta'
-
-interface KeyLabel {
-  readonly label: string
-  readonly name: string
-}
-
-interface ShortcutConvention {
-  readonly mod: Modifier
-  readonly separator: string
-  readonly modifierOrder: readonly Modifier[]
-  readonly modifiers: Readonly<Record<Modifier, KeyLabel>>
-  readonly keys: Readonly<Record<string, KeyLabel>>
-}
 
 /** The parts of a DOM or React keyboard event a shortcut is matched on. */
 export interface ShortcutEvent {
@@ -90,9 +73,9 @@ export function resolveShortcut(
   const written = typeof shortcut === 'string' ? shortcut : shortcut[system]
   if (written === null) return null
 
-  const convention = (id: OsSystem): ShortcutConvention => platformConventions[id].shortcut
   // Command and Option are only on Apple's keyboards; Ctrl and Alt are on every one.
-  const style = convention(keyboard === 'apple' ? system : native)
+  const style: ShortcutConvention =
+    platformConventions[keyboard === 'apple' ? system : native].shortcut
   const { key, modifiers } = parse(written, style.mod)
 
   const keys: KeyLabel[] = [

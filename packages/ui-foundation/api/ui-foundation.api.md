@@ -2846,148 +2846,19 @@ export const platformCommands: {
 };
 
 // @public
-export const platformConventions: {
-    readonly macos: {
-        readonly dialog: {
-            readonly actionOrder: "action-last";
-        };
-        readonly shortcut: {
-            readonly mod: "Meta";
-            readonly separator: "";
-            readonly modifierOrder: readonly ["Ctrl", "Alt", "Shift", "Meta"];
-            readonly modifiers: {
-                readonly Ctrl: {
-                    readonly label: "⌃";
-                    readonly name: "Control";
-                };
-                readonly Alt: {
-                    readonly label: "⌥";
-                    readonly name: "Option";
-                };
-                readonly Shift: {
-                    readonly label: "⇧";
-                    readonly name: "Shift";
-                };
-                readonly Meta: {
-                    readonly label: "⌘";
-                    readonly name: "Command";
-                };
-            };
-            readonly keys: {
-                readonly Enter: {
-                    readonly label: "↩";
-                    readonly name: "Return";
-                };
-                readonly Escape: {
-                    readonly label: "esc";
-                    readonly name: "Escape";
-                };
-                readonly Tab: {
-                    readonly label: "⇥";
-                    readonly name: "Tab";
-                };
-                readonly Backspace: {
-                    readonly label: "⌫";
-                    readonly name: "Delete";
-                };
-                readonly Delete: {
-                    readonly label: "⌦";
-                    readonly name: "Forward Delete";
-                };
-                readonly Space: {
-                    readonly label: "Space";
-                    readonly name: "Space";
-                };
-                readonly ArrowUp: {
-                    readonly label: "↑";
-                    readonly name: "Up Arrow";
-                };
-                readonly ArrowDown: {
-                    readonly label: "↓";
-                    readonly name: "Down Arrow";
-                };
-                readonly ArrowLeft: {
-                    readonly label: "←";
-                    readonly name: "Left Arrow";
-                };
-                readonly ArrowRight: {
-                    readonly label: "→";
-                    readonly name: "Right Arrow";
-                };
-            };
-        };
+export interface PlatformConvention {
+    // (undocumented)
+    readonly dialog: {
+        readonly actionOrder: 'action-last' | 'action-first';
     };
-    readonly windows: {
-        readonly dialog: {
-            readonly actionOrder: "action-first";
-        };
-        readonly shortcut: {
-            readonly mod: "Ctrl";
-            readonly separator: "+";
-            readonly modifierOrder: readonly ["Meta", "Ctrl", "Alt", "Shift"];
-            readonly modifiers: {
-                readonly Ctrl: {
-                    readonly label: "Ctrl";
-                    readonly name: "Ctrl";
-                };
-                readonly Alt: {
-                    readonly label: "Alt";
-                    readonly name: "Alt";
-                };
-                readonly Shift: {
-                    readonly label: "Shift";
-                    readonly name: "Shift";
-                };
-                readonly Meta: {
-                    readonly label: "Win";
-                    readonly name: "Windows";
-                };
-            };
-            readonly keys: {
-                readonly Enter: {
-                    readonly label: "Enter";
-                    readonly name: "Enter";
-                };
-                readonly Escape: {
-                    readonly label: "Esc";
-                    readonly name: "Escape";
-                };
-                readonly Tab: {
-                    readonly label: "Tab";
-                    readonly name: "Tab";
-                };
-                readonly Backspace: {
-                    readonly label: "Backspace";
-                    readonly name: "Backspace";
-                };
-                readonly Delete: {
-                    readonly label: "Delete";
-                    readonly name: "Delete";
-                };
-                readonly Space: {
-                    readonly label: "Space";
-                    readonly name: "Space";
-                };
-                readonly ArrowUp: {
-                    readonly label: "Up";
-                    readonly name: "Up Arrow";
-                };
-                readonly ArrowDown: {
-                    readonly label: "Down";
-                    readonly name: "Down Arrow";
-                };
-                readonly ArrowLeft: {
-                    readonly label: "Left";
-                    readonly name: "Left Arrow";
-                };
-                readonly ArrowRight: {
-                    readonly label: "Right";
-                    readonly name: "Right Arrow";
-                };
-            };
-        };
-    };
-};
+    // Warning: (ae-forgotten-export) The symbol "ShortcutConvention" needs to be exported by the entry point index.d.ts
+    //
+    // (undocumented)
+    readonly shortcut: ShortcutConvention;
+}
+
+// @public
+export const platformConventions: Readonly<Record<OsSystem, PlatformConvention>>;
 
 // @public (undocumented)
 export type PointerInput = (typeof inputs)[number];

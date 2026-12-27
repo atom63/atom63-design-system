@@ -214,8 +214,8 @@ export const Systems: Story = {
       style={{
         display: 'grid',
         gap: 12,
-        gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))',
-        inlineSize: '100%',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 20rem), 1fr))',
+        inlineSize: 'min(46rem, 100vw - 6rem)',
       }}
     >
       {themes.flatMap(theme =>

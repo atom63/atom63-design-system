@@ -1203,8 +1203,6 @@ export function CommandPanel(input: React$1.ComponentProps<'div'>): React$1.Reac
 // @public (undocumented)
 export function CommandSeparator(input: React$1.ComponentProps<typeof AutocompletePrimitive.Separator>): React$1.ReactElement;
 
-// Warning: (ae-forgotten-export) The symbol "ShortcutTextProps" needs to be exported by the entry point index.d.ts
-//
 // @public (undocumented)
 export function CommandShortcut(input: React$1.ComponentProps<'kbd'> & ShortcutTextProps): React$1.ReactElement | null;
 
@@ -3003,6 +3001,11 @@ export type SheetViewportProps = Dialog_2.Viewport.Props & {
     side?: SheetSide;
     variant?: SheetVariant;
 };
+
+// @public (undocumented)
+export interface ShortcutTextProps {
+    keys?: ShortcutKeys;
+}
 
 // @public (undocumented)
 export function Sidebar(input: SidebarProps): React$1.ReactElement;
