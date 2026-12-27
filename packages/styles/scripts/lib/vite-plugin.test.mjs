@@ -9,6 +9,7 @@ import { build } from 'vite'
 
 import atom63Styles from '../../vite/index.js'
 import { blocksIn, pruneCss } from '../../vite/prune.js'
+import { speedUpCss } from '../../vite/speed.js'
 
 const packages = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..')
 
@@ -83,6 +84,57 @@ describe('pruneCss', () => {
       pruneCss(css, { ...all, themes: ['modern'] }),
       /[^:]\[data-a63-theme='aqua'\]/
     )
+  })
+})
+
+describe('speedUpCss', () => {
+  const cases = [
+    // [what it does, before, after]
+    [
+      'gives each branch of a last :is() its own selector, which a browser can index',
+      '[data-a63-theme=aqua] :is([data-a63-brand],.dark):not(.x .y){--a:1}',
+      '[data-a63-theme=aqua] [data-a63-brand]:not(.x .y),[data-a63-theme=aqua] .dark:not(.x .y){--a:1}',
+    ],
+    [
+      'keeps a :where() at no weight',
+      ':where(.light,.dark){--a:1}',
+      ':where(.light),:where(.dark){--a:1}',
+    ],
+    ['leaves a list that something else indexes', '.a:is(.b,.c){--a:1}'],
+    ['leaves a list with branches of different weight', 'p :is(ul,.b){--a:1}'],
+    ['leaves a list that is not on the styled element', ':is(.a,.b) p{--a:1}'],
+    ['leaves a list on a pseudo-element', ':is(.a,.b)::before{--a:1}'],
+    [
+      'joins the pieces a fallback cut a rule into',
+      '.a{--a:1}@supports (c){.a{--a:2}}.a{--b:1}@supports (c){.a{--b:2}}.a{--c:1}',
+      '.a{--a:1;--b:1;--c:1}@supports (c){.a{--a:2;--b:2}}',
+    ],
+    [
+      'moves an ordinary property past a custom one',
+      '.a{--a:1}@supports (c){.a{--a:2}}.a{color:red}',
+      '.a{--a:1;color:red}@supports (c){.a{--a:2}}',
+    ],
+    ['never moves a value ahead of one it overrides', '.a{--a:1}@supports (c){.a{--a:2}}.a{--a:3}'],
+    [
+      'never moves a shorthand past its longhand',
+      '.a{top:0}@supports (c){.a{top:1px}}.a{inset:2px}',
+    ],
+    ['never joins across another rule', '.a{--a:1}.b{--a:2}.a{--a:3}'],
+    ['never joins across a layer', '@layer x{.a{--a:1}}@layer y{.a{--b:1}}'],
+    ['leaves keyframes', '@keyframes k{0%{--a:1}0%{--b:1}}'],
+  ]
+  for (const [what, before, after = before] of cases) {
+    it(what, () => assert.equal(speedUpCss(before), after))
+  }
+
+  it('leaves no theme rule that a browser tests on every element', async () => {
+    const themes = path.join(packages, 'styles/src/themes')
+    for (const name of ['modern', 'aqua', 'retro', 'terminal']) {
+      const css = await readFile(path.join(themes, `${name}.css`), 'utf8')
+      postcss.parse(speedUpCss(css)).walkRules(({ selectors }) => {
+        for (const selector of selectors) assert.doesNotMatch(selector, /\s:(?:is|where)\([^()]*,/)
+      })
+    }
   })
 })
 
