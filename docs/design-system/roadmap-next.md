@@ -46,6 +46,9 @@ Figma or iOS, the bullets here win.
   reached zero on 2026-12-25 (`docs/runs/2026-12-25-runtime-craft-zero.md`), from 151 `one-boundary` and 19
   `nested-outline` findings. Open: atom63-rust re-syncs the cells that change made stale.
 - **Holistic review (2026-12-14):** findings and the order of the next work are in [`plan-2026-12-review.md`](./plan-2026-12-review.md); YZ's answers are in `DECISIONS.md`.
+- **macOS and Windows habits (2026-12-27):** step 1 of the first tier is merged (#1047): dialog action order and
+  shortcuts follow the `os` axis. Record and what is next:
+  [`docs/runs/2026-12-27-macos-windows-habits.md`](../runs/2026-12-27-macos-windows-habits.md).
 - **Open:** lead-harness run outcomes and open questions are in "Outcomes and open questions" at the end.
 
 ## 已确认的前提
