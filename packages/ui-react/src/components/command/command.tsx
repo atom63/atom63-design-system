@@ -5,6 +5,7 @@ import { Dialog as CommandDialogPrimitive } from '@base-ui/react/dialog'
 import * as React from 'react'
 
 import { cn } from '../../lib/cn'
+import { type ShortcutTextProps, useShortcutText } from '../../lib/shortcut-text'
 import { useUILabels } from '../../labels'
 import { usePortalContainer } from '../portal-container'
 import { ScrollArea } from '../scroll-area/scroll-area'
@@ -323,15 +324,17 @@ export function CommandSeparator({
 }
 
 export function CommandShortcut({
+  children,
   className,
+  keys,
   ...props
-}: React.ComponentProps<'kbd'>): React.ReactElement {
+}: React.ComponentProps<'kbd'> & ShortcutTextProps): React.ReactElement | null {
+  const content = useShortcutText(keys, children)
+  if (keys !== undefined && content === null) return null
   return (
-    <kbd
-      className={cn('a63-Command-shortcut', className)}
-      data-slot="command-shortcut"
-      {...props}
-    />
+    <kbd className={cn('a63-Command-shortcut', className)} data-slot="command-shortcut" {...props}>
+      {content}
+    </kbd>
   )
 }
 

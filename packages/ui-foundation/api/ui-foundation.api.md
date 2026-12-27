@@ -890,7 +890,7 @@ export const crossRendererContracts: readonly [{
     readonly reactRenderer: "Dialog";
     readonly intent: "Temporarily move the user into a focused modal task without losing the originating context.";
     readonly requiredStates: readonly ["closed", "open", "focus-visible"];
-    readonly sharedOutcomes: readonly ["opening-presents-a-modal-context", "background-interaction-is-blocked-while-open", "dismissal-returns-to-the-originating-context"];
+    readonly sharedOutcomes: readonly ["opening-presents-a-modal-context", "background-interaction-is-blocked-while-open", "dismissal-returns-to-the-originating-context", "orders-actions-by-system"];
     readonly accessibilityOutcomes: readonly ["exposes-modal-title", "keeps-assistive-focus-in-the-modal-context", "restores-access-to-the-originating-control"];
     readonly motion: {
         readonly kind: "popup-enter-exit";
@@ -909,7 +909,7 @@ export const crossRendererContracts: readonly [{
     readonly reactRenderer: "AlertDialog";
     readonly intent: "Require an explicit decision before committing or abandoning a consequential action.";
     readonly requiredStates: readonly ["closed", "open"];
-    readonly sharedOutcomes: readonly ["consequential-action-requires-explicit-confirmation", "cancel-dismisses-without-performing-the-action", "confirmation-performs-the-action-once-and-dismisses"];
+    readonly sharedOutcomes: readonly ["consequential-action-requires-explicit-confirmation", "cancel-dismisses-without-performing-the-action", "confirmation-performs-the-action-once-and-dismisses", "orders-actions-by-system"];
     readonly accessibilityOutcomes: readonly ["exposes-alert-dialog-title", "exposes-consequence-description", "identifies-cancel-and-confirm-actions"];
     readonly motion: {
         readonly kind: "popup-enter-exit";
@@ -1962,6 +1962,9 @@ export const kbdContract: {
 // @public (undocumented)
 export type KbdSize = (typeof kbdSizes)[number];
 
+// @public
+export type KeyboardKind = 'apple' | 'pc';
+
 // @public (undocumented)
 export const labelContract: {
     slots: readonly ["label"];
@@ -2465,7 +2468,7 @@ export const personalizationAxes: {
     readonly designLanguage: {
         readonly id: "designLanguage";
         readonly label: "Design language";
-        readonly description: "Platform interaction conventions: component sizing, proportions, and interaction feedback. Owns NEITHER color nor shape (those are appearance).";
+        readonly description: "Control sizing, proportions and press feedback. Owns NEITHER color nor shape (those are appearance), nor a system's habits (those are `os`).";
         readonly category: "platform";
         readonly mechanism: "attribute";
         readonly attribute: "data-a63-design-language";
@@ -2705,7 +2708,7 @@ export const personalizationAxes: {
     readonly os: {
         readonly id: "os";
         readonly label: "OS";
-        readonly description: "OS/device chrome frame structure: window controls, launcher geometry. Peer of theme (paint) — not a visual skin. Distinct from designLanguage (interaction proportions).";
+        readonly description: "The system whose habits the product follows: the order of dialog actions, shortcuts, and the frame of windows and the launcher. Peer of theme (paint), not a visual skin: any theme goes with any system. Distinct from designLanguage (control sizing and press feedback) and input (the pointer).";
         readonly category: "system";
         readonly mechanism: "attribute";
         readonly attribute: "data-a63-os";
@@ -2713,6 +2716,11 @@ export const personalizationAxes: {
         readonly default: "macos";
         readonly runtime: true;
         readonly owns: readonly [{
+            readonly group: "platform conventions";
+            readonly tokens: "(platformConventions and platformCommands, read by components through UIProvider)";
+            readonly status: "built";
+            readonly note: "dialog action order and shortcuts, from packages/design/policies/platforms.json";
+        }, {
             readonly group: "window + launcher structure";
             readonly tokens: "--a63-os-window-*, --a63-os-launcher-* (+ --os-* compat aliases)";
             readonly status: "built";
@@ -2760,6 +2768,226 @@ export interface PersonalizationAxis {
     runtime: boolean;
     values: readonly string[];
 }
+
+// @public
+export const platformCommands: {
+    readonly undo: {
+        readonly macos: "Mod+Z";
+        readonly windows: "Mod+Z";
+    };
+    readonly redo: {
+        readonly macos: "Shift+Mod+Z";
+        readonly windows: "Mod+Y";
+    };
+    readonly cut: {
+        readonly macos: "Mod+X";
+        readonly windows: "Mod+X";
+    };
+    readonly copy: {
+        readonly macos: "Mod+C";
+        readonly windows: "Mod+C";
+    };
+    readonly paste: {
+        readonly macos: "Mod+V";
+        readonly windows: "Mod+V";
+    };
+    readonly selectAll: {
+        readonly macos: "Mod+A";
+        readonly windows: "Mod+A";
+    };
+    readonly find: {
+        readonly macos: "Mod+F";
+        readonly windows: "Mod+F";
+    };
+    readonly open: {
+        readonly macos: "Mod+ArrowDown";
+        readonly windows: "Enter";
+    };
+    readonly rename: {
+        readonly macos: "Enter";
+        readonly windows: "F2";
+    };
+    readonly delete: {
+        readonly macos: "Mod+Backspace";
+        readonly windows: "Delete";
+    };
+    readonly properties: {
+        readonly macos: "Mod+I";
+        readonly windows: "Alt+Enter";
+    };
+    readonly back: {
+        readonly macos: "Mod+[";
+        readonly windows: "Alt+ArrowLeft";
+    };
+    readonly forward: {
+        readonly macos: "Mod+]";
+        readonly windows: "Alt+ArrowRight";
+    };
+    readonly parentFolder: {
+        readonly macos: "Mod+ArrowUp";
+        readonly windows: "Alt+ArrowUp";
+    };
+    readonly newFolder: {
+        readonly macos: "Shift+Mod+N";
+        readonly windows: "Shift+Mod+N";
+    };
+    readonly closeWindow: {
+        readonly macos: "Mod+W";
+        readonly windows: "Alt+F4";
+    };
+    readonly minimizeWindow: {
+        readonly macos: "Mod+M";
+        readonly windows: null;
+    };
+    readonly quit: {
+        readonly macos: "Mod+Q";
+        readonly windows: "Alt+F4";
+    };
+};
+
+// @public
+export const platformConventions: {
+    readonly macos: {
+        readonly dialog: {
+            readonly actionOrder: "action-last";
+        };
+        readonly shortcut: {
+            readonly mod: "Meta";
+            readonly separator: "";
+            readonly modifierOrder: readonly ["Ctrl", "Alt", "Shift", "Meta"];
+            readonly modifiers: {
+                readonly Ctrl: {
+                    readonly label: "⌃";
+                    readonly name: "Control";
+                };
+                readonly Alt: {
+                    readonly label: "⌥";
+                    readonly name: "Option";
+                };
+                readonly Shift: {
+                    readonly label: "⇧";
+                    readonly name: "Shift";
+                };
+                readonly Meta: {
+                    readonly label: "⌘";
+                    readonly name: "Command";
+                };
+            };
+            readonly keys: {
+                readonly Enter: {
+                    readonly label: "↩";
+                    readonly name: "Return";
+                };
+                readonly Escape: {
+                    readonly label: "esc";
+                    readonly name: "Escape";
+                };
+                readonly Tab: {
+                    readonly label: "⇥";
+                    readonly name: "Tab";
+                };
+                readonly Backspace: {
+                    readonly label: "⌫";
+                    readonly name: "Delete";
+                };
+                readonly Delete: {
+                    readonly label: "⌦";
+                    readonly name: "Forward Delete";
+                };
+                readonly Space: {
+                    readonly label: "Space";
+                    readonly name: "Space";
+                };
+                readonly ArrowUp: {
+                    readonly label: "↑";
+                    readonly name: "Up Arrow";
+                };
+                readonly ArrowDown: {
+                    readonly label: "↓";
+                    readonly name: "Down Arrow";
+                };
+                readonly ArrowLeft: {
+                    readonly label: "←";
+                    readonly name: "Left Arrow";
+                };
+                readonly ArrowRight: {
+                    readonly label: "→";
+                    readonly name: "Right Arrow";
+                };
+            };
+        };
+    };
+    readonly windows: {
+        readonly dialog: {
+            readonly actionOrder: "action-first";
+        };
+        readonly shortcut: {
+            readonly mod: "Ctrl";
+            readonly separator: "+";
+            readonly modifierOrder: readonly ["Meta", "Ctrl", "Alt", "Shift"];
+            readonly modifiers: {
+                readonly Ctrl: {
+                    readonly label: "Ctrl";
+                    readonly name: "Ctrl";
+                };
+                readonly Alt: {
+                    readonly label: "Alt";
+                    readonly name: "Alt";
+                };
+                readonly Shift: {
+                    readonly label: "Shift";
+                    readonly name: "Shift";
+                };
+                readonly Meta: {
+                    readonly label: "Win";
+                    readonly name: "Windows";
+                };
+            };
+            readonly keys: {
+                readonly Enter: {
+                    readonly label: "Enter";
+                    readonly name: "Enter";
+                };
+                readonly Escape: {
+                    readonly label: "Esc";
+                    readonly name: "Escape";
+                };
+                readonly Tab: {
+                    readonly label: "Tab";
+                    readonly name: "Tab";
+                };
+                readonly Backspace: {
+                    readonly label: "Backspace";
+                    readonly name: "Backspace";
+                };
+                readonly Delete: {
+                    readonly label: "Delete";
+                    readonly name: "Delete";
+                };
+                readonly Space: {
+                    readonly label: "Space";
+                    readonly name: "Space";
+                };
+                readonly ArrowUp: {
+                    readonly label: "Up";
+                    readonly name: "Up Arrow";
+                };
+                readonly ArrowDown: {
+                    readonly label: "Down";
+                    readonly name: "Down Arrow";
+                };
+                readonly ArrowLeft: {
+                    readonly label: "Left";
+                    readonly name: "Left Arrow";
+                };
+                readonly ArrowRight: {
+                    readonly label: "Right";
+                    readonly name: "Right Arrow";
+                };
+            };
+        };
+    };
+};
 
 // @public (undocumented)
 export type PointerInput = (typeof inputs)[number];
@@ -2915,6 +3143,17 @@ export const resizableContract: {
 // @public (undocumented)
 export type ResizableVariant = (typeof resizableVariants)[number];
 
+// @public (undocumented)
+export interface ResolvedShortcut {
+    // Warning: (ae-forgotten-export) The symbol "KeyLabel" needs to be exported by the entry point index.d.ts
+    keys: readonly KeyLabel[];
+    label: string;
+    // (undocumented)
+    matches: (event: ShortcutEvent) => boolean;
+    name: string;
+    reserved: boolean;
+}
+
 // @public
 export function resolveFrameChrome(input: {
     variant?: FrameVariant;
@@ -2926,6 +3165,12 @@ export function resolveFrameChrome(input: {
     panel: FramePanelSurface;
     border: FrameBorder;
 };
+
+// @public
+export function resolveShortcut(shortcut: ShortcutKeys, input: {
+    keyboard: KeyboardKind;
+    os?: OsSystem;
+}): ResolvedShortcut | null;
 
 // @public (undocumented)
 export const scrollableListContract: {
@@ -3080,6 +3325,27 @@ export type SheetSide = (typeof sheetSides)[number];
 //
 // @public (undocumented)
 export type SheetVariant = (typeof sheetVariants)[number];
+
+// @public
+export interface ShortcutEvent {
+    // (undocumented)
+    altKey: boolean;
+    // (undocumented)
+    code: string;
+    // (undocumented)
+    ctrlKey: boolean;
+    // (undocumented)
+    getModifierState?: (key: string) => boolean;
+    // (undocumented)
+    key: string;
+    // (undocumented)
+    metaKey: boolean;
+    // (undocumented)
+    shiftKey: boolean;
+}
+
+// @public
+export type ShortcutKeys = string | Readonly<Record<OsSystem, string | null>>;
 
 // Warning: (ae-forgotten-export) The symbol "sidebarCollapsibles" needs to be exported by the entry point index.d.ts
 //
@@ -3725,6 +3991,7 @@ export interface UIEnvironment {
     input: PointerInput;
     // (undocumented)
     mode: Mode;
+    os?: OsSystem;
     // (undocumented)
     surface: Surface;
     // (undocumented)

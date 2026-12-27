@@ -16,7 +16,8 @@
       }
     ],
     "guidance": [
-      "Never make it the only path to an action; provide a visible keyboard- and touch-reachable route."
+      "Never make it the only path to an action; provide a visible keyboard- and touch-reachable route.",
+      "Give the shortcut as `keys` (`Mod+C`, or `platformCommands.rename`), and it is written for the chosen system and the person's keyboard. Answer the same `keys` with `useShortcut`."
     ],
     "related": ["dropdown-menu", "menubar"]
   },

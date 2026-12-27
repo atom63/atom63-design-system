@@ -99,7 +99,8 @@
           "confirmation-performs-the-action-once-and-dismisses": "tested",
           "exposes-alert-dialog-title": "tested",
           "exposes-consequence-description": "tested",
-          "identifies-cancel-and-confirm-actions": "tested"
+          "identifies-cancel-and-confirm-actions": "tested",
+          "orders-actions-by-system": "tested"
         }
       },
       "rune": {
@@ -123,7 +124,8 @@
           "confirmation-performs-the-action-once-and-dismisses": "untested",
           "exposes-alert-dialog-title": "untested",
           "exposes-consequence-description": "untested",
-          "identifies-cancel-and-confirm-actions": "untested"
+          "identifies-cancel-and-confirm-actions": "untested",
+          "orders-actions-by-system": "untested"
         }
       }
     },
@@ -1339,7 +1341,8 @@
           "dismissal-returns-to-the-originating-context": "tested",
           "exposes-modal-title": "tested",
           "keeps-assistive-focus-in-the-modal-context": "tested",
-          "restores-access-to-the-originating-control": "tested"
+          "restores-access-to-the-originating-control": "tested",
+          "orders-actions-by-system": "tested"
         }
       },
       "rune": {
@@ -1363,7 +1366,8 @@
           "dismissal-returns-to-the-originating-context": "untested",
           "exposes-modal-title": "untested",
           "keeps-assistive-focus-in-the-modal-context": "untested",
-          "restores-access-to-the-originating-control": "untested"
+          "restores-access-to-the-originating-control": "untested",
+          "orders-actions-by-system": "untested"
         }
       }
     },
@@ -1985,7 +1989,8 @@
         },
         "outcomes": {
           "is-keyboard-input": "tested",
-          "groups-a-chord": "tested"
+          "groups-a-chord": "tested",
+          "writes-the-system-shortcut": "tested"
         }
       },
       "rune": {
@@ -1999,7 +2004,8 @@
         },
         "outcomes": {
           "is-keyboard-input": "untested",
-          "groups-a-chord": "untested"
+          "groups-a-chord": "untested",
+          "writes-the-system-shortcut": "untested"
         }
       }
     },
@@ -4055,7 +4061,8 @@
           "opening-moves-focus-in": "tested",
           "is-modal-unless-asked-not-to": "tested",
           "escape-returns-focus": "tested",
-          "closes-from-its-close-button": "tested"
+          "closes-from-its-close-button": "tested",
+          "orders-actions-by-system": "tested"
         }
       },
       "rune": {
@@ -4075,7 +4082,8 @@
           "opening-moves-focus-in": "untested",
           "is-modal-unless-asked-not-to": "untested",
           "escape-returns-focus": "untested",
-          "closes-from-its-close-button": "untested"
+          "closes-from-its-close-button": "untested",
+          "orders-actions-by-system": "untested"
         }
       }
     },

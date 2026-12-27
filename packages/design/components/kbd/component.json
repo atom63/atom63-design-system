@@ -16,7 +16,8 @@
       }
     ],
     "guidance": [
-      "Render the same shortcut the product actually handles and keep it supplemental to an action label."
+      "Render the same shortcut the product actually handles and keep it supplemental to an action label.",
+      "Give the shortcut as `keys` (`Mod+C`, or `platformCommands.rename`), and it is written for the chosen system and the person's keyboard. Answer the same `keys` with `useShortcut`."
     ],
     "related": ["command", "tooltip"]
   },
@@ -48,7 +49,7 @@
     "present": {
       "description": "It presents keys as keyboard input, one cap per key and a group for a chord.",
       "states": ["rest"],
-      "outcomes": ["is-keyboard-input", "groups-a-chord"]
+      "outcomes": ["is-keyboard-input", "groups-a-chord", "writes-the-system-shortcut"]
     }
   },
   "outcomes": {
@@ -76,6 +77,22 @@
           "renderer": "react",
           "file": "packages/ui-react/src/components/kbd/kbd.test.tsx",
           "name": "wraps its keys in a group"
+        }
+      ]
+    },
+    "writes-the-system-shortcut": {
+      "kind": "shared",
+      "description": "A shortcut given as keys is written for the chosen system and the keyboard, and not shown where the browser keeps it.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/hooks/use-shortcut.test.tsx",
+          "name": "draws a cap for each key and reads glyphs in words"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/hooks/use-shortcut.test.tsx",
+          "name": "draws nothing for a shortcut the browser keeps"
         }
       ]
     }

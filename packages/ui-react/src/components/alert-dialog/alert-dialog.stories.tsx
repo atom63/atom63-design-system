@@ -1,4 +1,4 @@
-import { alertDialogContract, themes } from '@atom63/ui-foundation'
+import { alertDialogContract, osSystems, platformCommands, themes } from '@atom63/ui-foundation'
 import {
   AlertDialog,
   AlertDialogAction,
@@ -12,6 +12,7 @@ import {
   AlertDialogTrigger,
   Button,
   Dialog,
+  KbdGroup,
   UIProvider,
 } from '@atom63/ui-react'
 import '@atom63/ui-react/styles.css'
@@ -196,6 +197,66 @@ export const Themes: Story = {
         (['light', 'dark'] as const).map(mode => (
           <UIProvider key={theme + mode} mode={mode} theme={theme}>
             <StagedAlert label={`${theme} / ${mode}`} variant="error" />
+          </UIProvider>
+        ))
+      )}
+    </div>
+  ),
+}
+
+/*
+ * The same file deletion in each theme with each system's habits: Windows leads with the action
+ * and macOS ends with it, and the shortcut is the system's own. `os` is independent of the theme.
+ */
+export const Systems: Story = {
+  render: () => (
+    <div
+      style={{
+        display: 'grid',
+        gap: 12,
+        gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))',
+        inlineSize: '100%',
+      }}
+    >
+      {themes.flatMap(theme =>
+        osSystems.map(os => (
+          <UIProvider key={theme + os} mode="light" os={os} theme={theme}>
+            <div style={cellStyle}>
+              <span
+                style={{
+                  alignItems: 'center',
+                  color: 'var(--a63-text-secondary)',
+                  display: 'flex',
+                  fontSize: 12,
+                  gap: 8,
+                  justifyContent: 'space-between',
+                }}
+              >
+                {theme} / {os}
+                <KbdGroup keys={platformCommands.delete} />
+              </span>
+              <OverlayStage height={240}>
+                {container => (
+                  <Dialog defaultOpen modal={false}>
+                    <AlertDialogContent
+                      initialFocus={false}
+                      mobilePlacement="center"
+                      portalProps={{ container }}
+                      size="sm"
+                    >
+                      <AlertDialogHeader>
+                        <AlertDialogTitle>Delete 3 files?</AlertDialogTitle>
+                        <AlertDialogDescription>You can’t undo this.</AlertDialogDescription>
+                      </AlertDialogHeader>
+                      <AlertDialogFooter>
+                        <AlertDialogCancel variant="outline">Cancel</AlertDialogCancel>
+                        <AlertDialogAction variant="destructive">Delete</AlertDialogAction>
+                      </AlertDialogFooter>
+                    </AlertDialogContent>
+                  </Dialog>
+                )}
+              </OverlayStage>
+            </div>
           </UIProvider>
         ))
       )}

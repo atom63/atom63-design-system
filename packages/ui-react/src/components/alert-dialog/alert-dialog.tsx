@@ -8,7 +8,9 @@ import type {
 import { AlertDialog as AlertDialogPrimitive } from '@base-ui/react/alert-dialog'
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog'
 import * as React from 'react'
+import { useActionFirst, useActionOrder } from '../../lib/action-order'
 import { cn } from '../../lib/cn'
+import { mergeRefs } from '../../lib/merge-refs'
 import { usePortalContainer } from '../portal-container'
 import { Button, type ButtonProps } from '../button'
 
@@ -122,8 +124,10 @@ export function AlertDialogViewport({
 
 export function AlertDialogContent({
   className,
+  initialFocus,
   mobilePlacement,
   portalProps,
+  ref,
   size = 'md',
   variant = 'default',
   ...props
@@ -138,6 +142,17 @@ export function AlertDialogContent({
 }): React.ReactElement {
   const contained = React.use(AlertDialogContainerContext) !== null
   const stickBottom = (mobilePlacement ?? (contained ? 'center' : 'bottom')) === 'bottom'
+  const popupRef = React.useRef<HTMLDivElement>(null)
+  const mergedRef = React.useMemo(() => mergeRefs(popupRef, ref), [ref])
+  /* Where the main action leads, it is the first control in the popup. Focus still starts on
+     Cancel, the choice that does no harm; on touch Base UI keeps its own default. */
+  const actionFirst = useActionFirst()
+  const focusCancel: AlertDialogPrimitive.Popup.Props['initialFocus'] = openType =>
+    openType === 'touch' ||
+    (popupRef.current?.querySelector<HTMLElement>(
+      '[data-slot="alert-dialog-cancel"], [data-trigger-slot="alert-dialog-cancel"]'
+    ) ??
+      true)
   return (
     <AlertDialogPortal {...portalProps}>
       <AlertDialogOverlay />
@@ -155,6 +170,8 @@ export function AlertDialogContent({
           data-stick-bottom={stickBottom ? '' : undefined}
           role="alertdialog"
           data-variant={variant}
+          initialFocus={initialFocus ?? (actionFirst ? focusCancel : undefined)}
+          ref={mergedRef}
           {...props}
         />
       </AlertDialogViewport>
@@ -175,21 +192,30 @@ export function AlertDialogHeader({
   )
 }
 
+/**
+ * The actions, written with Cancel first and the main action last. With `os="windows"` on
+ * `UIProvider` the main action leads and Cancel closes the row.
+ */
 export function AlertDialogFooter({
+  children,
   className,
   variant = 'default',
   ...props
 }: React.ComponentProps<'div'> & {
   variant?: 'default' | 'bare'
 }): React.ReactElement {
+  const actions = useActionOrder(children)
   return (
     <div
       className={cn('a63-AlertDialog-footer', className)}
       data-a63-ground={variant === 'bare' ? undefined : 'muted'}
+      data-action-order={actions.order}
       data-slot="alert-dialog-footer"
       data-variant={variant}
       {...props}
-    />
+    >
+      {actions.children}
+    </div>
   )
 }
 

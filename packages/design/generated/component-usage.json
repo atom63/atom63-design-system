@@ -50,7 +50,8 @@
     ],
     "guidance": [
       "Name the action on its button (Delete project), not OK or Yes.",
-      "Give focus first to the choice that does no harm."
+      "Give focus first to the choice that does no harm.",
+      "Write the footer with Cancel first and the main action last. With a system chosen (`UIProvider os`), the actions take that system's order."
     ],
     "related": ["dialog", "sheet", "drawer"]
   },
@@ -680,7 +681,8 @@
       }
     ],
     "guidance": [
-      "Group actions by intent, expose empty results, and keep shortcuts supplementary to labels."
+      "Group actions by intent, expose empty results, and keep shortcuts supplementary to labels.",
+      "Give the shortcut as `keys` (`Mod+C`, or `platformCommands.rename`), and it is written for the chosen system and the person's keyboard. Answer the same `keys` with `useShortcut`."
     ],
     "related": ["autocomplete", "dialog", "kbd"]
   },
@@ -714,7 +716,8 @@
       }
     ],
     "guidance": [
-      "Never make it the only path to an action; provide a visible keyboard- and touch-reachable route."
+      "Never make it the only path to an action; provide a visible keyboard- and touch-reachable route.",
+      "Give the shortcut as `keys` (`Mod+C`, or `platformCommands.rename`), and it is written for the chosen system and the person's keyboard. Answer the same `keys` with `useShortcut`."
     ],
     "related": ["dropdown-menu", "menubar"]
   },
@@ -786,7 +789,8 @@
     ],
     "guidance": [
       "Give every dialog a title and a deliberate close path; use Alert Dialog for confirmation.",
-      "The built-in close button is named \"Close\" in English; pass a localized name as closeProps={{ 'aria-label': … }}."
+      "The built-in close button is named \"Close\" in English; pass a localized name as closeProps={{ 'aria-label': … }}.",
+      "Write the footer with Cancel first and the main action last. With a system chosen (`UIProvider os`), the actions take that system's order."
     ],
     "related": ["alert-dialog", "sheet", "drawer"]
   },
@@ -831,7 +835,8 @@
       }
     ],
     "guidance": [
-      "Write action labels as commands and use checkbox or radio items only for persistent choices."
+      "Write action labels as commands and use checkbox or radio items only for persistent choices.",
+      "Give the shortcut as `keys` (`Mod+C`, or `platformCommands.rename`), and it is written for the chosen system and the person's keyboard. Answer the same `keys` with `useShortcut`."
     ],
     "related": ["context-menu", "menubar", "button"]
   },
@@ -1192,7 +1197,8 @@
       }
     ],
     "guidance": [
-      "Render the same shortcut the product actually handles and keep it supplemental to an action label."
+      "Render the same shortcut the product actually handles and keep it supplemental to an action label.",
+      "Give the shortcut as `keys` (`Mod+C`, or `platformCommands.rename`), and it is written for the chosen system and the person's keyboard. Answer the same `keys` with `useShortcut`."
     ],
     "related": ["command", "tooltip"]
   },
@@ -2366,7 +2372,8 @@
     ],
     "guidance": [
       "side=\"inline-start\" and side=\"inline-end\" follow the text direction (a navigation sheet opens from the reading start in right-to-left pages too); left and right stay physical screen edges.",
-      "The built-in close button is named \"Close\" in English; pass a localized name as closeProps={{ 'aria-label': … }}."
+      "The built-in close button is named \"Close\" in English; pass a localized name as closeProps={{ 'aria-label': … }}.",
+      "Write the footer with Cancel first and the main action last. With a system chosen (`UIProvider os`), the actions take that system's order."
     ],
     "related": ["dialog", "drawer", "alert-dialog"]
   },

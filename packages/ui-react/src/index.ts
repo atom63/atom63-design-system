@@ -453,7 +453,7 @@ export type {
   ItemTitleProps,
 } from './components/item'
 export { Kbd, KbdGroup } from './components/kbd'
-export type { KbdProps } from './components/kbd'
+export type { KbdGroupProps, KbdProps } from './components/kbd'
 export { Label } from './components/label'
 export type { LabelProps } from './components/label'
 export {
@@ -768,6 +768,7 @@ export {
   ATOM63_OVERLAY_MOTION_EASE,
   ATOM63_OVERLAY_MOTION_EASE_CSS,
 } from './lib/motion'
+export { useShortcut } from './hooks/use-shortcut'
 export { useExtractColor } from './hooks/use-extract-color'
 export type { UseExtractColorOptions, UseExtractColorReturn } from './hooks/use-extract-color'
 export {

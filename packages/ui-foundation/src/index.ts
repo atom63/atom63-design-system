@@ -334,6 +334,14 @@ export {
   themes,
   typeScales,
 } from './environment'
+export { platformCommands, platformConventions } from './platform/platforms.generated'
+export { resolveShortcut } from './platform/shortcut'
+export type {
+  KeyboardKind,
+  ResolvedShortcut,
+  ShortcutEvent,
+  ShortcutKeys,
+} from './platform/shortcut'
 export type {
   Brand,
   Density,

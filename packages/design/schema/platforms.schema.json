@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atom63.io/schema/design/platforms.schema.json",
+  "title": "Atom63 platform conventions",
+  "description": "How each value of the `os` axis behaves: the order of a dialog's actions, how a shortcut is written, the keys of the commands every app shares, and the shortcuts a browser never hands to a page. Components read these values and never branch on a system's name.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["platforms", "commands", "reserved"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "platforms": {
+      "description": "One entry per value of the `os` axis.",
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "$ref": "#/$defs/platform" }
+    },
+    "commands": {
+      "description": "The commands every app shares, each with its keys per platform; null where the platform has none.",
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z][a-zA-Z]*$" },
+      "additionalProperties": {
+        "type": "object",
+        "minProperties": 1,
+        "additionalProperties": {
+          "oneOf": [{ "$ref": "#/$defs/shortcut" }, { "type": "null" }]
+        }
+      }
+    },
+    "reserved": {
+      "description": "The shortcuts the browser or the system takes before a page sees them, by the keyboard in front of the person. Written with real modifiers, never Mod.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["apple", "pc"],
+      "properties": {
+        "apple": { "$ref": "#/$defs/shortcuts" },
+        "pc": { "$ref": "#/$defs/shortcuts" }
+      }
+    }
+  },
+  "$defs": {
+    "shortcut": {
+      "description": "Modifiers (Mod, Ctrl, Alt, Shift, Meta) and one KeyboardEvent.key, joined with +.",
+      "type": "string",
+      "pattern": "^((Mod|Ctrl|Alt|Shift|Meta)\\+)*[^+\\s]+$"
+    },
+    "shortcuts": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/shortcut" },
+      "uniqueItems": true
+    },
+    "keyLabel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "name"],
+      "properties": {
+        "label": { "description": "What is drawn.", "type": "string", "minLength": 1 },
+        "name": { "description": "What is read aloud.", "type": "string", "minLength": 1 }
+      }
+    },
+    "modifier": { "enum": ["Ctrl", "Alt", "Shift", "Meta"] },
+    "platform": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dialog", "shortcut", "sources"],
+      "properties": {
+        "dialog": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["actionOrder"],
+          "properties": {
+            "actionOrder": {
+              "description": "action-last: Cancel, then the main action at the trailing edge. action-first: the main action leads and Cancel closes the row.",
+              "enum": ["action-last", "action-first"]
+            }
+          }
+        },
+        "shortcut": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mod", "separator", "modifierOrder", "modifiers", "keys"],
+          "properties": {
+            "mod": {
+              "description": "The modifier `Mod` stands for.",
+              "$ref": "#/$defs/modifier"
+            },
+            "separator": { "description": "What joins the keys in text.", "type": "string" },
+            "modifierOrder": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/modifier" },
+              "minItems": 4,
+              "maxItems": 4,
+              "uniqueItems": true
+            },
+            "modifiers": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["Ctrl", "Alt", "Shift", "Meta"],
+              "properties": {
+                "Ctrl": { "$ref": "#/$defs/keyLabel" },
+                "Alt": { "$ref": "#/$defs/keyLabel" },
+                "Shift": { "$ref": "#/$defs/keyLabel" },
+                "Meta": { "$ref": "#/$defs/keyLabel" }
+              }
+            },
+            "keys": {
+              "description": "The keys not written as their own character, by KeyboardEvent.key.",
+              "type": "object",
+              "additionalProperties": { "$ref": "#/$defs/keyLabel" }
+            }
+          }
+        },
+        "sources": {
+          "description": "The vendor's own guidance the values come from.",
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "pattern": "^https://" }
+        }
+      }
+    }
+  }
+}

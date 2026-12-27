@@ -8,6 +8,7 @@ import {
   useState,
   type ReactNode,
 } from 'react'
+import { UIEnvironmentContext } from '../../environment-context'
 import { applyPersonalization } from '../core/apply-personalization'
 import { parsePersonalization } from '../core/parse-personalization'
 import {
@@ -168,7 +169,17 @@ export function createPersonalizationController({
       [state, update, reset]
     )
 
-    return <Context.Provider value={value}>{children}</Context.Provider>
+    // The chosen system reaches the components too: dialogs and shortcuts follow its habits.
+    const parent = useContext(UIEnvironmentContext)
+    const environment = useMemo(() => ({ ...parent, os: state.os }), [parent, state.os])
+
+    return (
+      <Context.Provider value={value}>
+        <UIEnvironmentContext.Provider value={environment}>
+          {children}
+        </UIEnvironmentContext.Provider>
+      </Context.Provider>
+    )
   }
 
   function usePersonalization(): PersonalizationController {

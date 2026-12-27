@@ -185,8 +185,13 @@
 .a63-Sheet-popup[data-variant='inset'] > .a63-Sheet-footer[data-variant='default'] {
   background-clip: padding-box;
 }
+/* Written main action first (Windows), the stack already starts with it. */
+.a63-Sheet-footer[data-action-order='action-first'] {
+  flex-direction: column;
+}
 @media (min-width: 40rem) {
-  .a63-Sheet-footer {
+  .a63-Sheet-footer,
+  .a63-Sheet-footer[data-action-order='action-first'] {
     flex-direction: row;
     justify-content: flex-end;
   }

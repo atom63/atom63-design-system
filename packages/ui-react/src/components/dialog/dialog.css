@@ -109,8 +109,13 @@
 .a63-Dialog-popup:has(.a63-Dialog-panel) .a63-Dialog-footer[data-variant='bare'] {
   padding-top: var(--a63-space-3);
 }
+/* Written main action first (Windows), the stack already starts with it. */
+.a63-Dialog-footer[data-action-order='action-first'] {
+  flex-direction: column;
+}
 @media (min-width: 640px) {
-  .a63-Dialog-footer {
+  .a63-Dialog-footer,
+  .a63-Dialog-footer[data-action-order='action-first'] {
     flex-direction: row;
     justify-content: flex-end;
   }
