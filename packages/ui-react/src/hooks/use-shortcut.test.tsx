@@ -36,9 +36,21 @@ describe('resolveShortcut', () => {
     expect(mac?.matches(press('k', { ctrlKey: true }))).toBe(false)
     expect(mac?.matches(press('K', { metaKey: true, shiftKey: true }))).toBe(false)
 
-    const windows = resolveShortcut('Mod+K', { keyboard: 'apple', os: 'windows' })
-    expect(windows?.matches(press('k', { ctrlKey: true }))).toBe(true)
-    expect(windows?.matches(press('k', { metaKey: true }))).toBe(false)
+    const pc = resolveShortcut('Mod+K', { keyboard: 'pc', os: 'windows' })
+    expect(pc?.matches(press('k', { ctrlKey: true }))).toBe(true)
+    expect(pc?.matches(press('k', { metaKey: true }))).toBe(false)
+  })
+
+  it("answers Command too when Windows is chosen on Apple's keyboard, and still writes Ctrl", () => {
+    const at = { keyboard: 'apple', os: 'windows' } as const
+    const selectAll = resolveShortcut('Mod+A', at)
+    expect(selectAll?.label).toBe('Ctrl+A')
+    expect(selectAll?.matches(press('a', { ctrlKey: true }))).toBe(true)
+    expect(selectAll?.matches(press('a', { metaKey: true }))).toBe(true)
+    expect(selectAll?.matches(press('a', { ctrlKey: true, metaKey: true }))).toBe(false)
+    expect(selectAll?.matches(press('A', { metaKey: true, shiftKey: true }))).toBe(false)
+    expect(selectAll?.matches(press('a'))).toBe(false)
+    expect(resolveShortcut('Ctrl+A', at)?.matches(press('a', { metaKey: true }))).toBe(false)
   })
 
   it('answers a letter Option or another script changed, and a typed symbol', () => {
@@ -64,6 +76,10 @@ describe('resolveShortcut', () => {
     const at = { keyboard: 'pc', os: 'windows' } as const
     expect(resolveShortcut('Mod++', at)?.keys.map(key => key.label)).toEqual(['Ctrl', '+'])
     expect(resolveShortcut('Mod++', at)?.matches(press('+', { ctrlKey: true }))).toBe(true)
+    // Zooming in is pressed without Shift, where the same key types equals.
+    const equals = press('=', { code: 'Equal', ctrlKey: true })
+    expect(resolveShortcut('Mod++', at)?.matches(equals)).toBe(true)
+    expect(resolveShortcut('Mod+-', at)?.matches(equals)).toBe(false)
     expect(resolveShortcut('Mod+k', at)?.label).toBe('Ctrl+K')
   })
 

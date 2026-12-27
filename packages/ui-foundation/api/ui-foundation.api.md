@@ -2950,6 +2950,11 @@ export interface PlatformConvention {
         readonly actionOrder: 'action-last' | 'action-first';
     };
     // (undocumented)
+    readonly list: {
+        readonly focus: 'selected' | 'apart';
+        readonly shiftClickInGrid: 'add' | 'range';
+    };
+    // (undocumented)
     readonly menuBar: {
         readonly place: 'screen' | 'window';
     };
