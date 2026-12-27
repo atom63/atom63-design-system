@@ -1,5 +1,29 @@
 # @atom63/create
 
+## 0.1.0-beta.34
+
+### Patch Changes
+
+- [#1059](https://github.com/atom63/atom63-design-system/pull/1059) [`36c5ef5`](https://github.com/atom63/atom63-design-system/commit/36c5ef575b66341d3891e83e846483575f57dcb1) Thanks [@atom63](https://github.com/atom63)! - ChatSteps takes `running`: a slow sheen crosses its label while the steps run. ChatComposer's send and stop button is as tall as its row, so it sits evenly in the pill, and the text starts closer to the attach button; pass `size="icon"` buttons to `attach` and `actions` at `md`. The chat panel and the portfolio starter no longer draw a sparkles icon for the assistant.
+
+- [#1044](https://github.com/atom63/atom63-design-system/pull/1044) [`91b6d87`](https://github.com/atom63/atom63-design-system/commit/91b6d873691de63177de553ad8c2ed70d15b26c0) Thanks [@atom63](https://github.com/atom63)! - `cn` is public and knows the design system's own utilities. A plain `twMerge` reads `text-footnote` or `text-wu-14/12` as a colour, so merging it with `text-muted-foreground` dropped the size or the colour without a warning, and it kept both `p-4` and `p-inset`. This happened inside every component that merges a `className`. The type roles, the spacing steps, `rounded-pill`, the `z-*`, `shadow-elevation-*`, `duration-*` and `ease-*` utilities and the widget units now merge as what they are.
+  
+  In an app, replace a local `twMerge(clsx(inputs))` with `export { cn } from '@atom63/ui-react'`. New projects from `@atom63/create` do.
+  
+  The prebuilt `utilities.css` no longer carries classes only the package's own tests name (`px-4`, `text-secondary`, `bg-transparent` and three more).
+
+- [#1057](https://github.com/atom63/atom63-design-system/pull/1057) [`e7a6d77`](https://github.com/atom63/atom63-design-system/commit/e7a6d776581493b810d8040776b17fc4ebe7a92f) Thanks [@atom63](https://github.com/atom63)! - The inform and widget packages are now entries of `@atom63/ui-react`, next to a new `./desktop` (an app's window and commands). `@atom63/inform` and `@atom63/widgets` get no more releases. All three entries are beta and stay out of the root, so an app that does not import them does not ship them.
+  
+  To move, rename the imports; every entry keeps its name and exports, but for `cn`:
+  
+  - `@atom63/inform` is `@atom63/ui-react/inform`, with `/react`, `/surfaces`, `/updates` and `/vite` after it. `@atom63/inform/styles.css` is `@atom63/ui-react/inform.css`.
+  - `@atom63/widgets` is `@atom63/ui-react/widgets`, with `/primitives`, `/state` and `/runtime` after it. `@atom63/widgets/styles.css` is `@atom63/ui-react/widgets.css`, and `@atom63/widgets/tailwind.css` is `@atom63/ui-react/widgets/tailwind.css`.
+  - `cn` and `ClassValue` are gone from the widgets entry: use `cn` from `@atom63/ui-react`.
+  
+  Remove `@atom63/inform` and `@atom63/widgets` from `package.json`. Their components now say `'use client'`, so a server component can render them.
+- Updated dependencies [[`b9d5578`](https://github.com/atom63/atom63-design-system/commit/b9d55787da7ccfe81048677d9d4cffdd7f3e4193), [`b0c09f1`](https://github.com/atom63/atom63-design-system/commit/b0c09f13f793233677bfbba743898605b132dd1d), [`e7a6d77`](https://github.com/atom63/atom63-design-system/commit/e7a6d776581493b810d8040776b17fc4ebe7a92f), [`6c3aede`](https://github.com/atom63/atom63-design-system/commit/6c3aede1a6fc9890664fd3fa6879e91b81f62be9)]:
+  - @atom63/cli@0.1.0-beta.42
+
 ## 0.1.0-beta.33
 
 ### Patch Changes

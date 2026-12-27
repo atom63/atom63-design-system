@@ -1,5 +1,15 @@
 # @atom63/styles
 
+## 0.1.0-beta.51
+
+### Patch Changes
+
+- [#1044](https://github.com/atom63/atom63-design-system/pull/1044) [`91b6d87`](https://github.com/atom63/atom63-design-system/commit/91b6d873691de63177de553ad8c2ed70d15b26c0) Thanks [@atom63](https://github.com/atom63)! - `@atom63/mdx` no longer lists `@base-ui/react` as a dependency; it never imported it. Token descriptions no longer point at a document that left the repository.
+
+- [#1050](https://github.com/atom63/atom63-design-system/pull/1050) [`f375883`](https://github.com/atom63/atom63-design-system/commit/f37588304dede4e40b14bb0855649432eff7c5ea) Thanks [@atom63](https://github.com/atom63)! - `platformConventions` says how each system treats a window: which end its controls sit at, their order, shape and names, where the title sits, and whether the title bar has a menu. `@atom63/ui-react/desktop` draws a `Window` from it.
+  
+  The macOS window controls sit 24px apart, as the system's own do, instead of 32px. Retro and Terminal set the height of a window's title bar (`--a63-dialog-caption-height`).
+
 ## 0.1.0-beta.50
 
 ### Minor Changes

@@ -1,5 +1,15 @@
 # @atom63/agent
 
+## 0.3.0-beta.4
+
+### Minor Changes
+
+- [#1055](https://github.com/atom63/atom63-design-system/pull/1055) [`75555f7`](https://github.com/atom63/atom63-design-system/commit/75555f708ceebb36278285636442cab768d3a062) Thanks [@atom63](https://github.com/atom63)! - `createAgentControls` takes `onStep`, called before a step touches its control: show the person where the agent is, hold the step, or return `false` to leave it undone.
+
+- [#1046](https://github.com/atom63/atom63-design-system/pull/1046) [`c9cd54f`](https://github.com/atom63/atom63-design-system/commit/c9cd54f340f2107a78cedc56cd0ea870a95ad193) Thanks [@atom63](https://github.com/atom63)! - Add `@atom63/agent/page-controls`: `createAgentControls` lets an agent read and operate the Input, Select, Switch and Button controls in one region of a page, and `isAgentEvent` tells its changes from a person's. A control marked `data-agent-confirm` runs only with an approval the person gave.
+
+- [#1052](https://github.com/atom63/atom63-design-system/pull/1052) [`c12dae3`](https://github.com/atom63/atom63-design-system/commit/c12dae3c9c5370b38444a9330ff72b1180d5c4a5) Thanks [@atom63](https://github.com/atom63)! - A stopped answer now has its own status. `stop()` keeps the assistant message as `stopped`, with whatever had arrived, where it used to be marked `complete` or, with nothing in it, removed. `retry` also accepts a stopped answer, and one stopped before its first word is left out of the history sent to the transport. A host that shows typing dots for an empty answer should check for `streaming` first. `AgentPublicError` gains an optional `resetsAt`.
+
 ## 0.3.0-beta.3
 
 ### Minor Changes
