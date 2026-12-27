@@ -9,6 +9,7 @@
     "root": "",
     "title-bar": " .a63-Window-title-bar",
     "title": " .a63-Window-title",
+    "menu-bar": " .a63-Window-menu-bar",
     "controls": " .a63-Window-controls",
     "control": { "in": "controls", "selector": " .a63-Window-control" },
     "close": { "in": "controls", "selector": " .a63-Window-control[data-action='close']" },

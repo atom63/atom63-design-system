@@ -226,6 +226,7 @@ export type {
 export { menuContract } from './components/menu/menu-contract'
 export type { MenuTone } from './components/menu/menu-contract'
 export { menubarContract } from './components/menubar/menubar-contract'
+export type { MenubarVariant } from './components/menubar/menubar-contract'
 export { messageContract } from './components/message/message-contract'
 export type {
   MessageDeliveryState,

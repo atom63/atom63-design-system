@@ -115,6 +115,7 @@ import { ItemSize } from '@atom63/ui-foundation';
 import { ItemTone } from '@atom63/ui-foundation';
 import { ItemVariant } from '@atom63/ui-foundation';
 import { KbdSize } from '@atom63/ui-foundation';
+import { KeyboardKind } from '@atom63/ui-foundation';
 import { LayeredScenePlacement } from '@atom63/ui-foundation';
 import { LayeredSceneWidth } from '@atom63/ui-foundation';
 import { LoadMoreTriggerState } from '@atom63/ui-foundation';
@@ -126,6 +127,7 @@ import { MediaTileSize } from '@atom63/ui-foundation';
 import { MediaTileTone } from '@atom63/ui-foundation';
 import { Menu } from '@base-ui/react/menu';
 import { Menubar as Menubar_2 } from '@base-ui/react/menubar';
+import { MenubarVariant } from '@atom63/ui-foundation';
 import { MenuTone } from '@atom63/ui-foundation';
 import { MessageDeliveryState } from '@atom63/ui-foundation';
 import { MessageDirection } from '@atom63/ui-foundation';
@@ -2360,7 +2362,7 @@ export type MediaTileProps = Omit<React$1.ComponentProps<'div'>, 'children' | 'o
 };
 
 // @public (undocumented)
-export function Menubar(input: Menubar_2.Props): React$1.ReactElement;
+export function Menubar(input: MenubarProps): React$1.ReactElement;
 
 // @public (undocumented)
 export function MenubarCheckboxItem(input: MenubarCheckboxItemProps): React$1.ReactElement;
@@ -2389,6 +2391,11 @@ export function MenubarMenu(props: React$1.ComponentProps<typeof DropdownMenu>):
 
 // @public (undocumented)
 export function MenubarPortal(props: React$1.ComponentProps<typeof DropdownMenuPortal>): React$1.ReactElement;
+
+// @public (undocumented)
+export interface MenubarProps extends Menubar_2.Props {
+    variant?: MenubarVariant;
+}
 
 // @public (undocumented)
 export function MenubarRadioGroup(props: React$1.ComponentProps<typeof DropdownMenuRadioGroup>): React$1.ReactElement;
@@ -3812,6 +3819,9 @@ export const useFormField: () => {
 };
 
 // @public
+export function useKeyboard(): KeyboardKind;
+
+// @public
 export function useKeyboardInset(ref: React$1.RefObject<HTMLElement | null>, input?: {
     enabled?: boolean;
 }): void;
@@ -3821,6 +3831,9 @@ export function usePortalContainer(): PortalContainer;
 
 // @public
 export function useShortcut(keys: ShortcutKeys | undefined): ResolvedShortcut | null;
+
+// @public
+export function useShortcutResolver(): (keys: ShortcutKeys | undefined) => ResolvedShortcut | null;
 
 // @public (undocumented)
 export function useSidebar(): SidebarContextProps;

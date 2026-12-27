@@ -16,4 +16,4 @@ export {
   MenubarSubTrigger,
   MenubarTrigger,
 } from './menubar'
-export type { MenubarCheckboxItemProps, MenubarRadioItemProps } from './menubar'
+export type { MenubarCheckboxItemProps, MenubarProps, MenubarRadioItemProps } from './menubar'

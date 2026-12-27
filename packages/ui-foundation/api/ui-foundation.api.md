@@ -2388,10 +2388,17 @@ export type MediaTileTone = (typeof mediaTileTones)[number];
 
 // @public (undocumented)
 export const menubarContract: {
+    defaultVariant: "outline";
+    variants: readonly ["outline", "ghost"];
     slots: readonly ["menubar", "menubar-menu", "menubar-group", "menubar-portal", "menubar-trigger", "menubar-content", "menubar-item", "menubar-checkbox-item", "menubar-radio-group", "menubar-radio-item", "menubar-item-indicator", "menubar-label", "menubar-separator", "menubar-shortcut", "menubar-sub", "menubar-sub-trigger", "menubar-sub-content"];
     states: readonly ["closed", "open", "hover", "focus-visible", "highlighted", "disabled", "selected"];
     visualArchetypes: readonly ["surface", "trigger", "menu", "overlay"];
 };
+
+// Warning: (ae-forgotten-export) The symbol "menubarVariants" needs to be exported by the entry point index.d.ts
+//
+// @public (undocumented)
+export type MenubarVariant = (typeof menubarVariants)[number];
 
 // @public (undocumented)
 export const menuContract: {
@@ -2941,6 +2948,10 @@ export interface PlatformConvention {
     // (undocumented)
     readonly dialog: {
         readonly actionOrder: 'action-last' | 'action-first';
+    };
+    // (undocumented)
+    readonly menuBar: {
+        readonly place: 'screen' | 'window';
     };
     // Warning: (ae-forgotten-export) The symbol "ShortcutConvention" needs to be exported by the entry point index.d.ts
     //

@@ -4,6 +4,7 @@
 
 import type { VisualArchetypeId } from '../../visual-archetypes'
 
+export const menubarVariants = ['outline', 'ghost'] as const
 export const menubarStates = [
   'closed',
   'open',
@@ -39,17 +40,22 @@ export const menubarVisualArchetypes = [
   'overlay',
 ] as const satisfies readonly VisualArchetypeId[]
 
+export type MenubarVariant = (typeof menubarVariants)[number]
 export type MenubarState = (typeof menubarStates)[number]
 export type MenubarSlot = (typeof menubarSlots)[number]
 export type MenubarVisualArchetype = (typeof menubarVisualArchetypes)[number]
 
 export interface MenubarContract {
+  defaultVariant: MenubarVariant
+  variants: readonly MenubarVariant[]
   slots: readonly MenubarSlot[]
   states: readonly MenubarState[]
   visualArchetypes: readonly MenubarVisualArchetype[]
 }
 
 export const menubarContract = {
+  defaultVariant: 'outline',
+  variants: menubarVariants,
   slots: menubarSlots,
   states: menubarStates,
   visualArchetypes: menubarVisualArchetypes,

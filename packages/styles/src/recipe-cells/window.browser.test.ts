@@ -8,7 +8,7 @@ import binding from '../../../desktop/src/window/window.binding.json'
 import { checkCells, force, host, type Drawn } from './cells'
 
 /**
- * A Window as the web binding draws a cell: its title bar with the three controls, in the system
+ * A Window as the web binding draws a cell: its title bar with the three controls over the bar of its menus, in the system
  * its control style belongs to. The pointer is over Close and the group around it at once.
  */
 async function draw(id: string): Promise<Drawn> {
@@ -39,8 +39,9 @@ async function draw(id: string): Promise<Drawn> {
       return [action, button]
     })
   )
+  const menuBar = element('div', 'menu-bar')
   bar.append(controls, title)
-  root.append(bar, probes.root)
+  root.append(bar, menuBar, probes.root)
   host.replaceChildren(root)
   // Close has fills of its own, so the plain control is Minimize.
   const pressed = [buttons.close, buttons.minimize]
@@ -54,6 +55,7 @@ async function draw(id: string): Promise<Drawn> {
     elements: {
       root,
       'title-bar': bar,
+      'menu-bar': menuBar,
       title,
       controls,
       control: buttons.minimize,

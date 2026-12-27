@@ -20,6 +20,9 @@
           "restore": "Restore"
         }
       },
+      "menuBar": {
+        "place": "screen"
+      },
       "shortcut": {
         "mod": "Meta",
         "separator": "",
@@ -88,7 +91,8 @@
       "sources": [
         "https://developer.apple.com/design/human-interface-guidelines/alerts",
         "https://support.apple.com/en-us/102650",
-        "https://developer.apple.com/design/human-interface-guidelines/windows"
+        "https://developer.apple.com/design/human-interface-guidelines/windows",
+        "https://developer.apple.com/design/human-interface-guidelines/the-menu-bar"
       ]
     },
     "windows": {
@@ -109,6 +113,9 @@
           "maximize": "Maximize",
           "restore": "Restore"
         }
+      },
+      "menuBar": {
+        "place": "window"
       },
       "shortcut": {
         "mod": "Ctrl",
@@ -178,7 +185,8 @@
       "sources": [
         "https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/dialogs-and-flyouts/dialogs",
         "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
-        "https://learn.microsoft.com/en-us/windows/apps/design/basics/titlebar-design"
+        "https://learn.microsoft.com/en-us/windows/apps/design/basics/titlebar-design",
+        "https://learn.microsoft.com/en-us/windows/apps/design/controls/menus"
       ]
     }
   },

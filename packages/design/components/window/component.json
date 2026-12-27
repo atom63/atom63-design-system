@@ -22,7 +22,8 @@
     "guidance": [
       "Set `active` on the front window only, so people see which one takes the keyboard.",
       "Leave out the handler of a control the window does not support; its control is not drawn.",
-      "Your window manager owns position, size and stacking; Window draws the frame."
+      "Your window manager owns position, size and stacking; Window draws the frame.",
+      "Define the app’s commands once: `WindowMenubar` or the desktop’s `AppMenubar` draws them, and `useAppShortcuts` answers their keys."
     ],
     "related": ["dialog", "frame", "menubar"]
   },
@@ -69,6 +70,10 @@
     },
     "menu": {
       "role": "The window’s own menu, opened with the secondary click on the title bar where the system has one.",
+      "presence": "optional"
+    },
+    "menu-bar": {
+      "role": "The app’s menus, under the title bar where the system keeps them in the window.",
       "presence": "optional"
     },
     "body": {
@@ -128,6 +133,16 @@
       "description": "Where the system has a window menu, the secondary click on the title bar opens Restore, Minimize, Maximize and Close. Move and Size are not in it, since the window manager owns position and size.",
       "states": ["front"],
       "outcomes": ["title-bar-menu-follows-the-system"]
+    },
+    "menu-bar": {
+      "description": "The app’s menus sit under the title bar where the system keeps them in the window, and are not drawn where it keeps them at the top of the screen.",
+      "states": ["front", "inactive"],
+      "outcomes": ["menus-follow-the-system"]
+    },
+    "commands": {
+      "description": "Each command is defined once. Its menu item and its keys do the same thing, for the front window only. A key stays with a text field that would use it, an open menu and a modal dialog.",
+      "states": ["front", "inactive"],
+      "outcomes": ["a-shown-shortcut-is-answered", "keys-stay-with-the-focus"]
     }
   },
   "outcomes": {
@@ -216,6 +231,59 @@
           "name": "is a region named by its title"
         }
       ]
+    },
+    "menus-follow-the-system": {
+      "kind": "shared",
+      "description": "The menus are in the window on Windows and not on macOS.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/desktop/src/commands/commands.test.tsx",
+          "name": "keeps the menus in the window on Windows"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/desktop/src/commands/commands.test.tsx",
+          "name": "leaves the menus to the screen on macOS"
+        }
+      ]
+    },
+    "a-shown-shortcut-is-answered": {
+      "kind": "shared",
+      "description": "The item and its keys run the same command, with the keys of the chosen system.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/desktop/src/commands/commands.test.tsx",
+          "name": "answers the shortcut the menu shows"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/desktop/src/commands/commands.test.tsx",
+          "name": "runs a command from its menu without a click on the window"
+        }
+      ]
+    },
+    "keys-stay-with-the-focus": {
+      "kind": "accessibility",
+      "description": "The app’s keys do not take a text field’s editing keys, or act behind a menu, a modal dialog or another window.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/desktop/src/commands/commands.test.tsx",
+          "name": "leaves a text field its own keys"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/desktop/src/commands/commands.test.tsx",
+          "name": "leaves the keys to a modal dialog"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/desktop/src/commands/commands.test.tsx",
+          "name": "answers only while enabled"
+        }
+      ]
     }
   },
   "motion": {
@@ -234,7 +302,7 @@
   },
   "contract": {
     "maturity": "preview",
-    "description": "The window of @atom63/desktop: a title bar, the system’s controls and a body.",
+    "description": "The window of @atom63/desktop: a title bar, the system’s controls, the app’s menus and a body.",
     "lists": {
       "controlStyles": ["traffic", "caption"],
       "states": ["front", "inactive", "maximized", "hover", "pressed", "focus-visible"],
@@ -244,6 +312,7 @@
         "window-title",
         "window-controls",
         "window-control",
+        "window-menu-bar",
         "window-body"
       ],
       "visualArchetypes": ["surface"]

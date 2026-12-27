@@ -9,7 +9,7 @@
     "root": "",
     "trigger": { "at": ".a63-Menubar-trigger" }
   },
-  "axes": {},
+  "axes": { "variant": "data-variant" },
   "states": {
     "open": [{ "part": "trigger", "selectors": ["[data-popup-open]"] }],
     "hover": [{ "part": "trigger", "selectors": [":hover"], "media": "(hover: hover)" }],

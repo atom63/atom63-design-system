@@ -40,5 +40,9 @@ export interface PlatformConvention {
     readonly actionOrder: 'action-last' | 'action-first'
   }
   readonly window: WindowConvention
+  readonly menuBar: {
+    /** `screen`: one bar at the top of the screen, for the app in front. `window`: a bar in each window. */
+    readonly place: 'screen' | 'window'
+  }
   readonly shortcut: ShortcutConvention
 }
