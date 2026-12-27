@@ -3,12 +3,17 @@ import { createHash } from 'node:crypto'
 import path from 'node:path'
 
 import { blocksIn, pruneCss, themesIn } from './prune.js'
+import { speedUpCss } from './speed.js'
 
 const THEMES = ['modern', 'aqua', 'retro', 'terminal']
 
+/** Raise it when this plugin writes other CSS from the same input, so chunks get new names too. */
+const OUTPUT_VERSION = 2
+
 /**
  * Ship only the Atom63 CSS an app uses. In a client build, it removes the recipes of components no
- * chunk names, and the themes left out of `themes`. The dev server is untouched.
+ * chunk names, and the themes left out of `themes`, and writes the rest so a browser matches it
+ * faster. The dev server is untouched.
  *
  * @param {import('./index.js').Atom63StylesOptions} [options]
  * @returns {import('vite').Plugin}
@@ -53,7 +58,7 @@ export default function atom63Styles({ themes, keep = [] } = {}) {
     // A chunk names the stylesheets it loads. Pruning renames them, so what decides the pruning has
     // to change the chunk's own hash too, or a cached chunk asks for a stylesheet that is gone.
     augmentChunkHash() {
-      return JSON.stringify([themes ?? null, [...blocks].sort()])
+      return JSON.stringify([OUTPUT_VERSION, themes ?? null, [...blocks].sort()])
     },
 
     generateBundle: {
@@ -77,7 +82,7 @@ export default function atom63Styles({ themes, keep = [] } = {}) {
         const renamed = new Map()
         for (const { asset, before } of sheets) {
           if (!before.includes('a63-')) continue
-          const source = pruneCss(before, { blocks, themes })
+          const source = speedUpCss(pruneCss(before, { blocks, themes }))
           if (source === before) continue
 
           const fileName = rehash(asset, source, output.assetFileNames)

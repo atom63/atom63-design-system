@@ -15,6 +15,7 @@ export interface Atom63StylesOptions {
 
 /**
  * Ship only the Atom63 CSS an app uses. In a client build, it removes the recipes of components no
- * chunk names, and the themes left out of `themes`. The dev server is untouched.
+ * chunk names, and the themes left out of `themes`, and writes the rest so a browser matches it
+ * faster. The dev server is untouched.
  */
 export default function atom63Styles(options?: Atom63StylesOptions): Plugin
