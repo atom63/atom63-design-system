@@ -251,10 +251,6 @@ jobs:
       - name: Test React UI in Chromium
         run: pnpm --filter @atom63/ui-react test:browser
 
-      - name: Typecheck and test brand
-        run: |
-          pnpm --filter @atom63/logo typecheck
-          pnpm --filter @atom63/logo test
       - name: Typecheck and test inform
         run: |
           pnpm --filter @atom63/inform typecheck

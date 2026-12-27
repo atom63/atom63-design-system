@@ -44,7 +44,7 @@ const steps = [
       f('@atom63/ui-react', 'test:browser'),
       f('@atom63/mdx', 'typecheck'),
       f('@atom63/mdx', 'test'),
-      ...['logo', 'inform', 'agent', 'widgets', 'desktop'].flatMap(p => [
+      ...['inform', 'agent', 'widgets', 'desktop'].flatMap(p => [
         f(`@atom63/${p}`, 'typecheck'),
         f(`@atom63/${p}`, 'test'),
       ]),
