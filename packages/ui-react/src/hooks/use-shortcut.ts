@@ -22,8 +22,9 @@ function readKeyboard(): KeyboardKind {
 }
 
 /** The keyboard in front of the person. The server render reads a PC's, then the client corrects it. */
-const useKeyboard = (): KeyboardKind =>
-  React.useSyncExternalStore(subscribeToNothing, readKeyboard, () => 'pc')
+export function useKeyboard(): KeyboardKind {
+  return React.useSyncExternalStore(subscribeToNothing, readKeyboard, () => 'pc')
+}
 
 /**
  * `useShortcut` for a list whose length changes, such as every command of a menu: a function that

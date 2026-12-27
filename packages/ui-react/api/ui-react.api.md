@@ -107,6 +107,7 @@ import { ItemSize } from '@atom63/ui-foundation';
 import { ItemTone } from '@atom63/ui-foundation';
 import { ItemVariant } from '@atom63/ui-foundation';
 import { KbdSize } from '@atom63/ui-foundation';
+import { KeyboardKind } from '@atom63/ui-foundation';
 import { LayeredScenePlacement } from '@atom63/ui-foundation';
 import { LayeredSceneWidth } from '@atom63/ui-foundation';
 import { LoadMoreTriggerState } from '@atom63/ui-foundation';
@@ -3751,6 +3752,9 @@ export const useFormField: () => {
     formDescriptionId: string;
     formMessageId: string;
 };
+
+// @public
+export function useKeyboard(): KeyboardKind;
 
 // @public (undocumented)
 export function usePortalContainer(): PortalContainer;

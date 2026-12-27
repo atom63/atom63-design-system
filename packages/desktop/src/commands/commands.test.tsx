@@ -6,6 +6,11 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuTrigger,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
   UIProvider,
 } from '@atom63/ui-react'
 import { fireEvent, render, screen } from '@testing-library/react'
@@ -150,7 +155,7 @@ describe('app commands', () => {
     const save = vi.fn()
     const undo = vi.fn()
     const menus: AppMenu[] = [
-      ...menusWith({ rename, save }),
+      ...menusWith({ back: () => {}, rename, save }),
       {
         id: 'edit',
         label: 'Edit',
@@ -168,6 +173,8 @@ describe('app commands', () => {
     expect(press({ code: 'KeyZ', ctrlKey: true, key: 'я' }, field)).toBe(false)
     expect(press({ key: 'F2' }, field)).toBe(false)
     expect(undo).not.toHaveBeenCalled()
+    // A PC's field has no use for Alt+Left, and the browser would leave the page.
+    expect(press({ altKey: true, key: 'ArrowLeft' }, field)).toBe(true)
     expect(press({ ctrlKey: true, key: 's' }, field)).toBe(true)
     expect(save).toHaveBeenCalledOnce()
   })
@@ -197,7 +204,32 @@ describe('app commands', () => {
       </App>
     )
     press({ ctrlKey: true, key: 's' }, await screen.findByRole('dialog'))
+    // A press on the backdrop leaves the focus on the page.
+    press({ ctrlKey: true, key: 's' })
     expect(save).not.toHaveBeenCalled()
+  })
+
+  it('leaves the keys to an open list, and answers in a list of the app', async () => {
+    const rename = vi.fn()
+    show(
+      'windows',
+      <App menus={menusWith({ rename })}>
+        <div aria-label="Files" role="listbox" tabIndex={0} />
+        <Select items={{ a: 'A' }}>
+          <SelectTrigger aria-label="Sort">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="a">A</SelectItem>
+          </SelectContent>
+        </Select>
+      </App>
+    )
+    press({ key: 'F2' }, screen.getByRole('listbox', { name: 'Files' }))
+    expect(rename).toHaveBeenCalledOnce()
+    await userEvent.click(screen.getByRole('combobox', { name: 'Sort' }))
+    press({ key: 'F2' }, await screen.findByRole('option', { name: 'A' }))
+    expect(rename).toHaveBeenCalledOnce()
   })
 
   it('answers only while enabled', () => {

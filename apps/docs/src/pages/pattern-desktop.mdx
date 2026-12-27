@@ -168,6 +168,7 @@ return (
 - `listAppCommands(menus).filter(isCommandAvailable)` is the list for a command palette, each command with the menus it is in.
 - A `disabled` command keeps its key, so Back with no history does not leave the page. A command without `run` leaves its key to the browser, so Copy still copies the selected text.
 - A key stays with a text field that would use it, an open menu and a modal dialog.
+- The hook marks a key it takes with `preventDefault` and skips one already marked, so a desktop's own handlers check `defaultPrevented`.
 - The browser keeps some keys for itself, such as closing a tab. The menus do not show those.
 - Alt does not open the menus on Windows yet, and their letters are not underlined.
 

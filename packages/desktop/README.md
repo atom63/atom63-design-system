@@ -49,6 +49,8 @@ useAppShortcuts(menus, { enabled: isFront })
   draws an `AppMenubar` for the front app at the top of the screen.
 - `AppMenuItems` draws the rows inside a DropdownMenu; pass it the menus to fold a whole bar into one.
 - A key stays with a text field that would use it, an open menu and a modal dialog.
+- The hook marks a key it takes with `preventDefault` and skips one already marked. A desktop with
+  window-level handlers of its own checks `defaultPrevented` in them and calls the hook first.
 - Alt does not open the menus or underline their letters yet.
 
 See the design system's Desktop page for examples.

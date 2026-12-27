@@ -777,7 +777,7 @@ export {
 export type { ShortcutTextProps } from './lib/shortcut-text'
 export { platformCommands } from '@atom63/ui-foundation'
 export type { ShortcutKeys } from '@atom63/ui-foundation'
-export { useShortcut, useShortcutResolver } from './hooks/use-shortcut'
+export { useKeyboard, useShortcut, useShortcutResolver } from './hooks/use-shortcut'
 export { useExtractColor } from './hooks/use-extract-color'
 export type { UseExtractColorOptions, UseExtractColorReturn } from './hooks/use-extract-color'
 export {
