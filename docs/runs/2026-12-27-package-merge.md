@@ -13,7 +13,8 @@ YZ, 2026-12-27: 「有什么是可以合并+减少的」, on the logo: 「logo�
   their class names. The published total went from 140 kB to 167 kB gzip, and the budget followed it to 168.
 - Kept apart, and why: `styles` and `design` are sources that Rune also reads; `mdx` carries Shiki and Mermaid; `agent`
   has no UI; `eslint-plugin`, `cli` and `create` are used alone; `templates` is private and has two readers.
-- **atom63-vite**: a draft pull request moves its imports. It waits for the next beta.
+- The beta with these entries went out the same day (styles beta.51, ui-react beta.67), approved by YZ on a card.
+- **atom63-vite #714** moves atom63.io and OS63 to it. The registry smoke test imports the three entries from npm.
 
 ## What broke, and the gotchas
 
@@ -26,13 +27,15 @@ YZ, 2026-12-27: 「有什么是可以合并+减少的」, on the logo: 「logo�
   `packages/<name>` does not find. One import that does not resolve makes every cell after it wait 30 seconds, so the
   `styles` job ran into its 20 minute limit and was cancelled instead of naming the file.
 - An entry kept out of the root still counts in the all-files size check, but not in the per-import ones.
-- The registry smoke test cannot import a new entry before the release that adds it. The packed smoke test covers the
-  three until then.
+- The registry smoke test cannot import a new entry before the release that adds it. The packed smoke test covers it
+  until then.
+- The same beta gave a stopped answer the status `stopped` in `@atom63/agent`. A host that saves only `complete`
+  answers loses the stopped ones, and one that draws every message shows an empty bubble. Only atom63-vite's own test
+  caught it; `git grep "'complete'"` in a host finds the places.
 
 ## Still open
 
-- The next beta needs YZ's yes. After it: merge the atom63-vite pull request, point the registry smoke test at the
-  three entries, and deprecate `@atom63/inform` and `@atom63/widgets` on npm (Mac mini, passkey).
+- Deprecate `@atom63/inform` and `@atom63/widgets` on npm (Mac mini, passkey).
 - The Shadow Scale story draws no shadows: Tailwind emits `--shadow-*` only when a class uses it, and the story reads
   the variables. It did so before this work.
 - `ui-foundation` could join ui-react too, since only the `create` starter imports it directly. It is in the 1.0 scope
