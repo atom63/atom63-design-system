@@ -229,7 +229,9 @@ const distDirectory = path.join(workspaceRoot, 'packages/ui-react/dist')
 // system) takes it to 169.7, so it moves to 171. The root does not import it.
 // `SelectionBox` and the drag behind it (scrolling at the edge, scaled windows, long lists) and the page
 // keys take it to about 172, so it moves to 174. The root does not import them.
-const gzipBudgetBytes = 174 * 1024
+// The letters of a Windows menu bar (picking and drawing them, Alt and F10 from anywhere, the focus
+// back where it was) take it to 174.9, so it moves to 177. The root does not import them.
+const gzipBudgetBytes = 177 * 1024
 const files = (await readdir(distDirectory, { recursive: true }))
   .filter(file => file.endsWith('.js'))
   .sort()

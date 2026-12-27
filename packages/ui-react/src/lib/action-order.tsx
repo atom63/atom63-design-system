@@ -27,10 +27,16 @@ const isAction = (child: React.ReactNode): boolean =>
   (typeof child.type !== 'string' || child.type === 'button' || child.type === 'a') &&
   !(typeof child.props.className === 'string' && SET_APART.test(child.props.className))
 
+/** Which end of a dialog's actions the chosen system gives the main one; undefined when no system is chosen. */
+export function useMainActionPlace(): 'first' | 'last' | undefined {
+  const { os } = React.useContext(UIEnvironmentContext)
+  if (os === undefined) return undefined
+  return platformConventions[os].dialog.actionOrder === 'action-first' ? 'first' : 'last'
+}
+
 /** Whether the chosen system leads a dialog's footer with the main action. */
 export function useActionFirst(): boolean {
-  const { os } = React.useContext(UIEnvironmentContext)
-  return os !== undefined && platformConventions[os].dialog.actionOrder === 'action-first'
+  return useMainActionPlace() === 'first'
 }
 
 /**

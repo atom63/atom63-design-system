@@ -60,14 +60,13 @@ YZ, 2026-12-26: 「另外我们的ds是冲着能做到OS scale的产品去的OS6
 
 ## Open
 
-- `InformDialog` and Drawer footers do not follow the system yet: InformDialog wraps its actions in one element, and
-  Drawer stacks them.
 - Microsoft's pages could not be opened again from the cloud while writing the data; the plan's research read them.
 - The Windows title bar menu has no Move or Size; the window manager would have to answer them.
 - Windows were not checked on a touch screen, nor OS63's window overview.
 - AgentRegion may not hear text put in without a key in Firefox, where React builds `onBeforeInput` from other events.
   Nothing tests it.
-- Alt does not open the menus on Windows, and their letters are not underlined.
+- The order in `InformDialog` and the letters of the Windows menus followed in
+  [access keys](./2026-12-27-access-keys.md).
 - An agent cannot list or run an app's commands yet; `listAppCommands` has what it would need.
 - Dock and taskbar wait for a second consumer.
 - The menus of the other OS63 apps, Command on a Mac with the Windows system, and list multi-select followed in

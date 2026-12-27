@@ -2902,6 +2902,8 @@ export interface PlatformConvention {
     // (undocumented)
     readonly menuBar: {
         readonly place: 'screen' | 'window';
+        readonly accessKeys: boolean;
+        readonly focusKey: string;
     };
     // Warning: (ae-forgotten-export) The symbol "ShortcutConvention" needs to be exported by the entry point index.d.ts
     //

@@ -12,6 +12,7 @@ import { WindowAction } from '@atom63/ui-foundation';
 
 // @public
 export interface AppCommand {
+    accessKey?: string;
     checked?: boolean;
     disabled?: boolean;
     // (undocumented)
@@ -24,6 +25,7 @@ export interface AppCommand {
 
 // @public
 export interface AppMenu {
+    accessKey?: string;
     // (undocumented)
     id: string;
     // (undocumented)
@@ -38,7 +40,8 @@ export function AppMenubar(input: AppMenubarProps): React_2.ReactElement;
 // Warning: (ae-forgotten-export) The symbol "MenubarProps" needs to be exported by the entry point index.d.ts
 //
 // @public (undocumented)
-export interface AppMenubarProps extends Omit<MenubarProps, 'children'> {
+export interface AppMenubarProps extends Omit<MenubarProps, 'children' | 'orientation' | 'ref'> {
+    active?: boolean;
     // (undocumented)
     menus: readonly AppMenu[];
 }

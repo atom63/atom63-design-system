@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 
 import { declarations } from '../../../test/inform-css'
+import { UIProvider } from '../../provider'
 import { InformDialog } from './inform-dialog'
 
 describe('InformDialog', () => {
@@ -89,6 +90,31 @@ describe('InformDialog', () => {
     await userEvent.click(await screen.findByRole('button', { name: 'Got it' }))
 
     expect(onSelect).toHaveBeenCalledTimes(1)
+  })
+
+  it.each([
+    [undefined, ['Got it', 'Not now']],
+    ['macos', ['Not now', 'Got it']],
+    ['windows', ['Got it', 'Not now']],
+  ] as const)('puts the main action where %s has it', async (os, names) => {
+    render(
+      <UIProvider os={os}>
+        <InformDialog
+          actions={[
+            { id: 'ok', label: 'Got it', onSelect: () => undefined, variant: 'primary' },
+            { id: 'later', label: 'Not now', onSelect: () => undefined },
+          ]}
+          body="Body"
+          dismissable={false}
+          open
+          title="Heads up"
+        />
+      </UIProvider>
+    )
+
+    await screen.findByRole('dialog')
+    expect(screen.getAllByRole('button').map(button => button.textContent)).toEqual(names)
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Got it' })).toHaveFocus())
   })
 
   it('has no axe violations', async () => {

@@ -21,7 +21,9 @@
         }
       },
       "menuBar": {
-        "place": "screen"
+        "place": "screen",
+        "accessKeys": false,
+        "focusKey": "Ctrl+F2"
       },
       "list": {
         "focus": "selected",
@@ -125,7 +127,9 @@
         }
       },
       "menuBar": {
-        "place": "window"
+        "place": "window",
+        "accessKeys": true,
+        "focusKey": "F10"
       },
       "list": {
         "focus": "apart",
@@ -203,7 +207,9 @@
         "https://learn.microsoft.com/en-us/windows/apps/design/basics/titlebar-design",
         "https://learn.microsoft.com/en-us/windows/apps/design/controls/menus",
         "https://learn.microsoft.com/en-us/previous-versions/windows/desktop/dnacc/guidelines-for-keyboard-user-interface-design",
-        "https://learn.microsoft.com/en-us/previous-versions/ms997481(v=msdn.10)"
+        "https://learn.microsoft.com/en-us/previous-versions/ms997481(v=msdn.10)",
+        "https://learn.microsoft.com/en-us/windows/win32/menurc/about-menus",
+        "https://learn.microsoft.com/en-us/windows/win32/uxguide/inter-keyboard"
       ]
     }
   },

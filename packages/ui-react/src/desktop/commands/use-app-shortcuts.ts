@@ -15,7 +15,7 @@ const TEXT_CODES = /^Key[ACVXYZ]$/
 /** Formatting, which only rich text does. */
 const RICH_TEXT_CODES = /^Key[BIU]$/
 
-function isTextField(element: Element): boolean {
+export function isTextField(element: Element): boolean {
   if (element instanceof HTMLInputElement) return !NOT_TEXT.test(element.type)
   return (
     element instanceof HTMLTextAreaElement ||
@@ -47,10 +47,23 @@ function isInOpenList(target: Element): boolean {
   )
 }
 
+/** Whether a modal dialog is open. A press on its backdrop leaves the focus on the page, so an event's target does not tell. */
+export function isModalOpen(): boolean {
+  return document.querySelector('[aria-modal="true"]:not([hidden])') !== null
+}
+
+/** Whether the target is in an open menu, or in or at the open list of a Select or Combobox. */
+export function isInOpenPopup(target: Element): boolean {
+  return (
+    target.closest('[role="menu"]') !== null ||
+    isInOpenList(target) ||
+    target.matches('[role="combobox"][aria-expanded="true"]')
+  )
+}
+
 /** Whether the key belongs to what is open or has focus, not to the app's commands. */
 function isTaken(event: KeyboardEvent, keyboard: KeyboardKind): boolean {
-  // A press on a dialog's backdrop leaves the focus on the page, so the target does not tell.
-  if (document.querySelector('[aria-modal="true"]:not([hidden])')) return true
+  if (isModalOpen()) return true
   // Focus inside a shadow root is reported on its host.
   const [target] = event.composedPath()
   if (!(target instanceof Element)) return false

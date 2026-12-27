@@ -84,10 +84,10 @@ export function CommandsApp({ name, screen }) {
       onBlur={() => setFocused(false)}
       onFocus={() => setFocused(true)}
     >
-      {screen && <AppMenubar menus={menus} />}
+      {screen && <AppMenubar active={focused} menus={menus} />}
       <Window className="h-48">
         <WindowTitleBar onClose={() => undefined} onMinimize={() => undefined} title={`${name} ${history.at + 1}`} />
-        <WindowMenubar menus={menus} />
+        <WindowMenubar active={focused} menus={menus} />
         <WindowBody className="flex text-sm">
           {sidebar && <div className="border-e border-border-subtle p-inset">Sidebar</div>}
           <div className="flex-1 p-inset" role="document" tabIndex={0}>
@@ -154,6 +154,7 @@ The system and the theme are separate choices. `UIProvider os` decides how a win
 | Title | Centred on the window | At the start |
 | Secondary click on the title bar | Nothing of its own | Opens Restore, Minimize, Maximize and Close |
 | Menus | At the top of the screen, for the front app | In each window, under the title bar |
+| Menus from the keyboard | ⌃F2 goes to the bar | Alt or F10 goes to the bar, Alt and a letter opens a menu |
 | Behind another window | Grey lights, quiet title, lower shadow | Quiet signs and title, lower shadow |
 
 Double-clicking the title bar fills or restores the window on both. These habits are data (`platformConventions` in `@atom63/ui-foundation`), so a component never asks which system it is on.
@@ -204,7 +205,16 @@ return (
 - A key stays with a text field that would use it, an open menu and a modal dialog.
 - The hook marks a key it takes with `preventDefault` and skips one already marked, so a desktop's own handlers check `defaultPrevented`.
 - The browser keeps some keys for itself, such as closing a tab. The menus do not show those.
-- Alt does not open the menus on Windows yet, and their letters are not underlined.
+
+### Letters on Windows
+
+On Windows every menu and command has a letter. Alt and the letter opens the menu, the letter alone runs a command in it, and Alt or F10 goes to the bar and back. The letters are underlined from the moment Alt is pressed. When the menus are left, the focus returns to where it was.
+
+- The bar picks the letters: the first of a word where it can, and none twice in one menu. Set `accessKey` on a menu or a command to choose your own.
+- A label with no Latin letters has a letter only when you set one, drawn after it: `{ id: 'file', label: '文件', accessKey: 'F' }` reads 文件(F).
+- Only the front window answers. `WindowMenubar` follows its window's `active`; give an `AppMenubar` of your own `active` when there are several.
+- An app's own shortcut comes before these keys: a command on F10 or Alt and a letter keeps them.
+- A command chosen this way runs once the focus is back, so it can move the focus or open a dialog.
 
 ## Selecting several items
 

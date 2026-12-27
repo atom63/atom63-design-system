@@ -166,7 +166,7 @@ The leading icon and the dismiss control each sit in a slot exactly one line tal
 
 ### Dialog
 
-A blocking notice built on the ui-react `Dialog`, so focus trapping, Escape, scroll locking and background inerting come from the primitive. Use it when the visitor has to read something before continuing. It can show full-width `media` above the text, at a fixed aspect ratio so a late image load shifts nothing.
+A blocking notice built on the ui-react `Dialog`, so focus trapping, Escape, scroll locking and background inerting come from the primitive. Use it when the visitor has to read something before continuing. It can show full-width `media` above the text, at a fixed aspect ratio so a late image load shifts nothing. With `os` set on `UIProvider`, the action with `variant: 'primary'` comes first on Windows and last on macOS.
 
 <ExampleContainer align="left">
   <DialogDemo />
