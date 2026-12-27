@@ -67,6 +67,12 @@ const consumerImports = [
   '@atom63/mdx/styles/mdx-blocks.css',
   '@atom63/mdx',
   '@atom63/agent',
+  '@atom63/ui-react/inform.css',
+  '@atom63/ui-react/inform',
+  '@atom63/ui-react/widgets.css',
+  '@atom63/ui-react/widgets',
+  '@atom63/ui-react/desktop.css',
+  '@atom63/ui-react/desktop',
 ]
 
 function assert(condition, message) {
@@ -161,13 +167,22 @@ async function writeHarness(harnessDirectory) {
     exclude: [],
   }
   const otherPackagesSource = `import '@atom63/mdx/styles/mdx-blocks.css'
+import '@atom63/ui-react/desktop.css'
+import '@atom63/ui-react/inform.css'
+import '@atom63/ui-react/widgets.css'
 
 import { createAgentRuntime } from '@atom63/agent'
 import { mdxComponents } from '@atom63/mdx'
+import { Window } from '@atom63/ui-react/desktop'
+import { createInformStore } from '@atom63/ui-react/inform'
+import { resolveDestination } from '@atom63/ui-react/widgets'
 
 export const otherPackageReferences = {
   createAgentRuntime,
+  createInformStore,
   mdxComponents,
+  resolveDestination,
+  Window,
 }
 `
 

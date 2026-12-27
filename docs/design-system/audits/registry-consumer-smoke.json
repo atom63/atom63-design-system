@@ -77,7 +77,13 @@
     "@atom63/ui-foundation",
     "@atom63/mdx/styles/mdx-blocks.css",
     "@atom63/mdx",
-    "@atom63/agent"
+    "@atom63/agent",
+    "@atom63/ui-react/inform.css",
+    "@atom63/ui-react/inform",
+    "@atom63/ui-react/widgets.css",
+    "@atom63/ui-react/widgets",
+    "@atom63/ui-react/desktop.css",
+    "@atom63/ui-react/desktop"
   ],
   "verification": {
     "temporaryConsumerOutsideRepository": "passed",
