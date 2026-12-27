@@ -29,6 +29,9 @@ three in a row ("三批连着做").
 
 ## Gotchas worth keeping
 
+- Don't outdent a control from inside a component: `ChatConversation` clips at its edge, which cuts the touch
+  target. The outdent sits in the chat-panel block, and a transcript in ChatConversation needs an inline inset.
+- A native.css rule may not override a property its recipe sets (the golden cells fail); move a neighbour instead.
 - When Stop makes the host go idle inside the click, the button becomes a submit button before the browser acts on that
   click, and the draft is sent. The Stop click calls `preventDefault`.
 - A browser marks an event a script sends as untrusted, but the `input` and `change` a scripted click causes on a
@@ -39,7 +42,6 @@ three in a row ("三批连着做").
   and `contract-axes` find it; run both for a new component before the first push.
 - `https://claude.ai/new?q=` and `https://chatgpt.com/?q=` fill the message box but are not documented for the web.
   ChatGPT sends at once for a visitor who is signed out. The block copies text too long for a link instead.
-
 - The baseline workflow hung once on `toggle.stories.tsx`, a story the branch had not touched, until its 30-minute
   timeout; one more dispatch of the same commit passed. A run past 20 minutes is worth a look at its log.
 

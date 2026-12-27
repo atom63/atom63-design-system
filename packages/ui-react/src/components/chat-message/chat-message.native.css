@@ -111,11 +111,6 @@
   align-items: center;
 }
 
-/* Under plain text the first icon lines up with the words, not with the edge of its button. */
-.a63-ChatMessage[data-appearance='plain'] .a63-ChatMessage-actions {
-  margin-inline-start: calc(-1 * var(--a63-space-2));
-}
-
 /* Only a turn that arrives in a list already on the page has data-entering, so only it starts here. */
 @media (prefers-reduced-motion: no-preference) {
   .a63-ChatMessageList .a63-ChatMessage {

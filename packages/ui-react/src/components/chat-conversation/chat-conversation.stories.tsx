@@ -38,6 +38,9 @@ function Column({ children }: { children: React.ReactNode }) {
   )
 }
 
+/* The conversation clips at its edge, so the transcript keeps an inset for the actions' touch targets. */
+const inset = { paddingInline: 'var(--a63-spacing-inset)' }
+
 const history = [
   ['user', 'What did I spend on groceries this month?'],
   ['assistant', 'You spent 412 on groceries, 9% less than last month.'],
@@ -62,7 +65,7 @@ export const Playground: Story = {
   render: () => (
     <Column>
       <ChatConversation>
-        <ChatMessageList aria-label="Conversation">
+        <ChatMessageList aria-label="Conversation" style={inset}>
           {history.map(([from, text]) => (
             <ChatMessage
               actions={
@@ -121,7 +124,7 @@ export const Streaming: Story = {
     return (
       <Column>
         <ChatConversation>
-          <ChatMessageList aria-label="Conversation">
+          <ChatMessageList aria-label="Conversation" style={inset}>
             {turns.map((turn, index) => (
               <ChatMessage
                 from={turn.from}
@@ -156,7 +159,7 @@ export const Themes: Story = {
     <ThemeMatrix>
       <div style={{ display: 'flex', flexDirection: 'column', height: '14rem' }}>
         <ChatConversation>
-          <ChatMessageList aria-label="Conversation">
+          <ChatMessageList aria-label="Conversation" style={inset}>
             {history.slice(0, 4).map(([from, text]) => (
               <ChatMessage from={from} key={text}>
                 {text}

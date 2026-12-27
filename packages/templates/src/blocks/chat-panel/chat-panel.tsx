@@ -393,7 +393,8 @@ function Reply({
       actions={
         done ? (
           <>
-            <CopyButton label="Copy reply" size="icon-xs" value={message.text} />
+            {/* Outdented by its own whitespace, so its icon lines up with the words above. */}
+            <CopyButton className="-ms-2" label="Copy reply" size="icon-xs" value={message.text} />
             {onFeedback ? (
               <>
                 <Button
