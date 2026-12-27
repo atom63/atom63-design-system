@@ -43,6 +43,10 @@ export interface PlatformConvention {
   readonly menuBar: {
     /** `screen`: one bar at the top of the screen, for the app in front. `window`: a bar in each window. */
     readonly place: 'screen' | 'window'
+    /** Whether menus and their rows answer a letter: Alt and the letter in the bar, the letter alone in a menu. */
+    readonly accessKeys: boolean
+    /** The shortcut that moves the focus to the bar. */
+    readonly focusKey: string
   }
   readonly list: {
     /**

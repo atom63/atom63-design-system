@@ -18,6 +18,7 @@ import { cn } from '../../lib/cn'
 type WindowIconName = WindowAction | 'restore'
 
 interface WindowContextValue {
+  readonly active: boolean
   readonly convention: WindowConvention
   readonly maximized: boolean
   readonly menuBar: PlatformConvention['menuBar']
@@ -53,8 +54,8 @@ export function Window({
   const { menuBar, window: convention } = platformConventions[os ?? 'macos']
   const titleId = React.useId()
   const context = React.useMemo(
-    () => ({ convention, maximized, menuBar, titleId }),
-    [convention, maximized, menuBar, titleId]
+    () => ({ active, convention, maximized, menuBar, titleId }),
+    [active, convention, maximized, menuBar, titleId]
   )
   return (
     <WindowContext.Provider value={context}>
@@ -254,11 +255,11 @@ export function WindowMenubar({
   className,
   ...props
 }: WindowMenubarProps): React.ReactElement | null {
-  const { menuBar } = useWindowContext('WindowMenubar')
+  const { active, menuBar } = useWindowContext('WindowMenubar')
   if (menuBar.place !== 'window' || props.menus.length === 0) return null
   return (
     <div className={cn('a63-Window-menu-bar', className)} data-slot="window-menu-bar">
-      <AppMenubar {...props} />
+      <AppMenubar {...props} active={props.active ?? active} />
     </div>
   )
 }

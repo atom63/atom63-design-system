@@ -1,3 +1,5 @@
+'use client'
+
 import {
   Dialog,
   DialogDescription,
@@ -6,17 +8,30 @@ import {
   DialogContent,
   DialogTitle,
 } from '../../components/dialog'
-import type { ReactElement } from 'react'
+import { type ReactElement, useRef } from 'react'
 
+import { useMainActionPlace } from '../../lib/action-order'
 import { cn } from '../../lib/cn'
 import { InformIconSlot } from './icon-slot'
 import { InformMedia } from './media-slot'
 import { resolveInformIcon } from './severity-icon'
 import { InformActions } from './inform-actions'
+import type { InformAction } from '../core/types'
 import type { InformSurfaceProps } from './types'
 
 export type InformDialogProps = InformSurfaceProps & {
   open: boolean
+}
+
+/** The main action at the end the chosen system gives it; the others keep the order they are written in. */
+function ordered(
+  actions: readonly InformAction[],
+  mainActionPlace: 'first' | 'last' | undefined
+): readonly InformAction[] {
+  if (mainActionPlace === undefined) return actions
+  const main = actions.filter(({ variant }) => variant === 'primary')
+  const others = actions.filter(({ variant }) => variant !== 'primary')
+  return mainActionPlace === 'first' ? [...main, ...others] : [...others, ...main]
 }
 
 /**
@@ -36,6 +51,15 @@ export function InformDialog({
   severity = 'info',
   title,
 }: InformDialogProps): ReactElement {
+  const mainActionPlace = useMainActionPlace()
+  const popup = useRef<HTMLDivElement>(null)
+  // Last in the row, the main action is still the one Return presses. A touch opens no keyboard focus.
+  const hasMainActionLast =
+    mainActionPlace === 'last' && actions?.some(({ variant }) => variant === 'primary')
+  const focusMainAction = (interaction: string): HTMLElement | true =>
+    (interaction !== 'touch' &&
+      popup.current?.querySelector<HTMLElement>('.a63-InformActions > :last-child')) ||
+    true
   const resolvedIcon = resolveInformIcon(icon, severity)
 
   return (
@@ -51,6 +75,8 @@ export function InformDialog({
       <DialogContent
         className={cn('a63-InformDialog', className)}
         data-severity={severity}
+        initialFocus={hasMainActionLast ? focusMainAction : undefined}
+        ref={popup}
         showCloseButton={dismissable}
       >
         <DialogHeader>
@@ -81,7 +107,7 @@ export function InformDialog({
         </DialogHeader>
         {actions === undefined ? null : (
           <DialogFooter>
-            <InformActions actions={actions} />
+            <InformActions actions={ordered(actions, mainActionPlace)} />
           </DialogFooter>
         )}
       </DialogContent>

@@ -1,5 +1,6 @@
 import { osSystems, platformCommands, themes } from '@atom63/ui-foundation'
 import {
+  type AppCommand,
   type AppMenu,
   AppMenubar,
   useAppShortcuts,
@@ -10,7 +11,7 @@ import {
 } from '@atom63/ui-react/desktop'
 import { UIProvider } from '@atom63/ui-react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { type ReactElement, useState } from 'react'
+import { type ReactElement, useEffect, useState } from 'react'
 
 const meta = {
   title: 'Desktop/Window',
@@ -153,10 +154,10 @@ function Files({ os }: { os: (typeof osSystems)[number] }): ReactElement {
       onFocus={() => setFocused(true)}
       style={{ display: 'grid', gap: 8, gridTemplateColumns: 'minmax(0, 1fr)' }}
     >
-      {os === 'macos' && <AppMenubar aria-label="App menus" menus={menus} />}
+      {os === 'macos' && <AppMenubar active={focused} aria-label="App menus" menus={menus} />}
       <Window style={{ blockSize: 180 }}>
         <WindowTitleBar onClose={noop} onMinimize={noop} title={`${os}, folder ${folder}`} />
-        <WindowMenubar menus={menus} />
+        <WindowMenubar active={focused} menus={menus} />
         <WindowBody style={{ fontSize: 14, padding: 16 }} tabIndex={0}>
           {sidebar ? 'The sidebar is shown.' : 'The sidebar is hidden.'}
         </WindowBody>
@@ -175,5 +176,51 @@ export const Commands: Story = {
         </UIProvider>
       ))}
     </div>
+  ),
+}
+
+const command = (label: string): AppCommand => ({ id: label, label, run: noop })
+
+const lettered: AppMenu[] = [
+  {
+    id: 'file',
+    label: 'File',
+    items: [
+      command('New'),
+      { ...command('Next Folder'), keys: 'Mod+ArrowRight' },
+      { ...command('Rename'), disabled: true },
+      'separator',
+      { id: 'export', label: 'Export', items: [command('As PDF')] },
+    ],
+  },
+  { id: 'view', label: 'View', items: [{ ...command('Show Sidebar'), checked: true }] },
+  { id: 'help', label: '帮助', accessKey: 'H', items: [command('关于')] },
+]
+
+function Lettered(): ReactElement {
+  useEffect(() => {
+    // The titles answer once they have been drawn.
+    const frame = requestAnimationFrame(() =>
+      document.body.dispatchEvent(
+        new KeyboardEvent('keydown', { altKey: true, bubbles: true, code: 'KeyF', key: 'f' })
+      )
+    )
+    return () => cancelAnimationFrame(frame)
+  }, [])
+  return (
+    <Window style={{ blockSize: 260, inlineSize: 'min(26rem, 100vw - 2rem)' }}>
+      <WindowTitleBar onClose={noop} onMinimize={noop} title="Files" />
+      <WindowMenubar menus={lettered} />
+      <WindowBody />
+    </Window>
+  )
+}
+
+/** Alt and a letter on Windows: the letters are underlined while the keyboard is in the menus. */
+export const AccessKeys: Story = {
+  render: () => (
+    <UIProvider os="windows">
+      <Lettered />
+    </UIProvider>
   ),
 }

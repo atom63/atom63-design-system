@@ -4,6 +4,11 @@ import type { ShortcutKeys } from '@atom63/ui-foundation'
 export interface AppCommand {
   id: string
   label: string
+  /**
+   * The letter or digit that runs it in an open menu, on a system with access keys. Without one the
+   * menu picks a letter of the label; a label with no Latin letters has one only when you set it.
+   */
+  accessKey?: string
   /** `Mod+S`, or a command of `platformCommands` whose keys differ by system. */
   keys?: ShortcutKeys
   /** Does it. Without it the command is drawn as unavailable, and its keys are left to the browser. */
@@ -18,6 +23,8 @@ export interface AppCommand {
 export interface AppMenu {
   id: string
   label: string
+  /** The letter that opens it, with Alt from the bar, on a system with access keys. As in `AppCommand`. */
+  accessKey?: string
   items: readonly AppMenuItem[]
 }
 

@@ -28,6 +28,8 @@ export const platformConventions: Readonly<Record<OsSystem, PlatformConvention>>
     },
     menuBar: {
       place: 'screen',
+      accessKeys: false,
+      focusKey: 'Ctrl+F2',
     },
     list: {
       focus: 'selected',
@@ -121,6 +123,8 @@ export const platformConventions: Readonly<Record<OsSystem, PlatformConvention>>
     },
     menuBar: {
       place: 'window',
+      accessKeys: true,
+      focusKey: 'F10',
     },
     list: {
       focus: 'apart',
