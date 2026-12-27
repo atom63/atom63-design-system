@@ -35,8 +35,10 @@ export interface ResolvedShortcut {
 const MODIFIERS: readonly string[] = ['Mod', 'Ctrl', 'Alt', 'Shift', 'Meta']
 
 function parse(shortcut: string, mod: Modifier): { key: string; modifiers: Set<Modifier> } {
-  const parts = shortcut.split('+')
-  const key = parts.pop()
+  // The plus key is the last character of `Mod++`.
+  const plus = shortcut === '+' || shortcut.endsWith('++')
+  const parts = (plus ? shortcut.slice(0, -1) : shortcut).split('+')
+  const key = parts.pop() || (plus ? '+' : '')
   const unknown = parts.find(part => !MODIFIERS.includes(part))
   if (!key || unknown !== undefined)
     throw new Error(`"${shortcut}" is not a shortcut: write it as Mod+K or Alt+ArrowUp.`)
@@ -45,6 +47,9 @@ function parse(shortcut: string, mod: Modifier): { key: string; modifiers: Set<M
     modifiers: new Set(parts.map(part => (part === 'Mod' ? mod : (part as Modifier)))),
   }
 }
+
+/** A letter is written as its keycap, whatever its case in the shortcut. */
+const letter = (key: string): string => (/^[a-z]$/.test(key) ? key.toUpperCase() : key)
 
 const same = (a: Set<Modifier>, b: Set<Modifier>): boolean =>
   a.size === b.size && [...a].every(modifier => b.has(modifier))
@@ -80,7 +85,7 @@ export function resolveShortcut(
 
   const keys: KeyLabel[] = [
     ...style.modifierOrder.filter(id => modifiers.has(id)).map(id => style.modifiers[id]),
-    style.keys[key] ?? { label: key, name: key },
+    style.keys[key] ?? { label: letter(key), name: letter(key) },
   ]
   return {
     keys,
@@ -91,8 +96,9 @@ export function resolveShortcut(
       return other.key.toLowerCase() === key.toLowerCase() && same(other.modifiers, modifiers)
     }),
     matches: event => {
-      // AltGr types a character; Windows reports it as Ctrl+Alt.
-      if (event.getModifierState?.('AltGraph')) return false
+      // AltGr types a character, and a PC reports it as Ctrl+Alt. On a Mac, Firefox reports Option
+      // as AltGraph too, and there it is a modifier like any other.
+      if (keyboard === 'pc' && event.getModifierState?.('AltGraph')) return false
       // A symbol is written as typed (`?`), so the Shift that types it does not count.
       const symbol = /^[^a-z0-9]$/i.test(key)
       return (

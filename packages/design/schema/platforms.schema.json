@@ -41,7 +41,7 @@
     "shortcut": {
       "description": "Modifiers (Mod, Ctrl, Alt, Shift, Meta) and one KeyboardEvent.key, joined with +.",
       "type": "string",
-      "pattern": "^((Mod|Ctrl|Alt|Shift|Meta)\\+)*[^+\\s]+$"
+      "pattern": "^((Mod|Ctrl|Alt|Shift|Meta)\\+)*([^+\\s]+|\\+)$"
     },
     "shortcuts": {
       "type": "array",

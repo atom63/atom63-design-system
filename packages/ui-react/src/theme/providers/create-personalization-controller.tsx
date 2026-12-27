@@ -6,6 +6,7 @@ import {
   useMemo,
   useRef,
   useState,
+  useSyncExternalStore,
   type ReactNode,
 } from 'react'
 import { UIEnvironmentContext } from '../../environment-context'
@@ -50,6 +51,8 @@ export interface CreatePersonalizationControllerOptions {
  * can move to `theme` in any later release.
  */
 const STORED_VERSION = 1
+
+const subscribeToNothing = (): (() => void) => () => {}
 
 const followsTheme = (defaultState: PersonalizationState) => defaultState.radius === 'theme'
 
@@ -171,7 +174,13 @@ export function createPersonalizationController({
 
     // The chosen system reaches the components too: dialogs and shortcuts follow its habits.
     const parent = useContext(UIEnvironmentContext)
-    const environment = useMemo(() => ({ ...parent, os: state.os }), [parent, state.os])
+    // The server never saw the stored choice, so hydration reads the default it rendered.
+    const os = useSyncExternalStore(
+      subscribeToNothing,
+      () => state.os,
+      () => defaultState.os
+    )
+    const environment = useMemo(() => ({ ...parent, os }), [parent, os])
 
     return (
       <Context.Provider value={value}>

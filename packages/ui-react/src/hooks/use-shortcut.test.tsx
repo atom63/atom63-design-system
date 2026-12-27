@@ -53,6 +53,20 @@ describe('resolveShortcut', () => {
     expect(resolveShortcut('?', at)?.matches(press('?', { shiftKey: true }))).toBe(true)
   })
 
+  it('answers Option in Firefox on a Mac, and leaves AltGr on a PC to typing', () => {
+    const altGraph = press('ArrowUp', { altKey: true, modifierAltGraph: true })
+    const up = (keyboard: 'apple' | 'pc') => resolveShortcut('Alt+ArrowUp', { keyboard })
+    expect(up('apple')?.matches(altGraph)).toBe(true)
+    expect(up('pc')?.matches(altGraph)).toBe(false)
+  })
+
+  it('writes the plus key and a letter in either case', () => {
+    const at = { keyboard: 'pc', os: 'windows' } as const
+    expect(resolveShortcut('Mod++', at)?.keys.map(key => key.label)).toEqual(['Ctrl', '+'])
+    expect(resolveShortcut('Mod++', at)?.matches(press('+', { ctrlKey: true }))).toBe(true)
+    expect(resolveShortcut('Mod+k', at)?.label).toBe('Ctrl+K')
+  })
+
   it('gives each system its own keys for a shared command', () => {
     const on = (command: keyof typeof platformCommands, os: 'macos' | 'windows') =>
       resolveShortcut(platformCommands[command], {
@@ -73,6 +87,8 @@ describe('resolveShortcut', () => {
     expect(reserved('Mod+W', 'pc', 'macos')).toBe(true)
     expect(reserved('Alt+F4', 'pc', 'windows')).toBe(true)
     expect(reserved('Mod+Shift+N', 'pc', 'windows')).toBe(true)
+    expect(reserved('Ctrl+PageDown', 'pc', 'windows')).toBe(true)
+    expect(reserved('Alt+Mod+ArrowRight', 'apple', 'macos')).toBe(true)
     expect(reserved('Mod+C', 'pc', 'windows')).toBe(false)
   })
 

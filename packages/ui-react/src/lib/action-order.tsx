@@ -18,10 +18,14 @@ function flatten(children: React.ReactNode): React.ReactNode[] {
   )
 }
 
-/** Text and layout elements are not actions: a note or a spacer keeps its place. */
+/** An action pushed to the footer's start with an auto margin, such as "Export first". */
+const SET_APART = /(?:^|\s)me-auto(?:\s|$)/
+
+/** Text, layout elements and an action set apart are not in the run: they keep their place. */
 const isAction = (child: React.ReactNode): boolean =>
-  React.isValidElement(child) &&
-  (typeof child.type !== 'string' || child.type === 'button' || child.type === 'a')
+  React.isValidElement<{ className?: unknown }>(child) &&
+  (typeof child.type !== 'string' || child.type === 'button' || child.type === 'a') &&
+  !(typeof child.props.className === 'string' && SET_APART.test(child.props.className))
 
 /** Whether the chosen system leads a dialog's footer with the main action. */
 export function useActionFirst(): boolean {
@@ -38,9 +42,12 @@ export function useActionOrder(children: React.ReactNode): {
   children: React.ReactNode
   order: 'action-first' | undefined
 } {
+  const { os } = React.useContext(UIEnvironmentContext)
   const actionFirst = useActionFirst()
-  if (!actionFirst) return { children, order: undefined }
+  if (os === undefined) return { children, order: undefined }
+  // Keyed under every system, so a change of system moves the actions and keeps their state.
   const entries = flatten(children)
+  if (!actionFirst) return { children: entries, order: undefined }
   const actions = entries.filter(isAction)
   return {
     children: entries.map(entry => (isAction(entry) ? actions.pop() : entry)),

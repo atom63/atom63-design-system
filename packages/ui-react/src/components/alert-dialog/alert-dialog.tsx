@@ -145,14 +145,14 @@ export function AlertDialogContent({
   const popupRef = React.useRef<HTMLDivElement>(null)
   const mergedRef = React.useMemo(() => mergeRefs(popupRef, ref), [ref])
   /* Where the main action leads, it is the first control in the popup. Focus still starts on
-     Cancel, the choice that does no harm; on touch Base UI keeps its own default. */
+     Cancel, the choice that does no harm, and on touch on the popup, as Base UI does. */
   const actionFirst = useActionFirst()
   const focusCancel: AlertDialogPrimitive.Popup.Props['initialFocus'] = openType =>
-    openType === 'touch' ||
-    (popupRef.current?.querySelector<HTMLElement>(
-      '[data-slot="alert-dialog-cancel"], [data-trigger-slot="alert-dialog-cancel"]'
-    ) ??
-      true)
+    openType === 'touch'
+      ? popupRef.current
+      : popupRef.current?.querySelector<HTMLElement>(
+          '[data-slot="alert-dialog-cancel"], [data-trigger-slot="alert-dialog-cancel"]'
+        )
   return (
     <AlertDialogPortal {...portalProps}>
       <AlertDialogOverlay />

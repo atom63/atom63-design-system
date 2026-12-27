@@ -242,6 +242,10 @@ export const reservedShortcuts: Readonly<Record<KeyboardKind, readonly string[]>
     'Meta+Space',
     'Ctrl+Tab',
     'Ctrl+Shift+Tab',
+    'Shift+Meta+[',
+    'Shift+Meta+]',
+    'Alt+Meta+ArrowLeft',
+    'Alt+Meta+ArrowRight',
   ],
   pc: [
     'Ctrl+N',
@@ -255,5 +259,7 @@ export const reservedShortcuts: Readonly<Record<KeyboardKind, readonly string[]>
     'Alt+F4',
     'Alt+Tab',
     'Alt+Space',
+    'Ctrl+PageUp',
+    'Ctrl+PageDown',
   ],
 }

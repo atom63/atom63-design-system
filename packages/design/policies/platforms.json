@@ -239,7 +239,11 @@
       "Meta+Tab",
       "Meta+Space",
       "Ctrl+Tab",
-      "Ctrl+Shift+Tab"
+      "Ctrl+Shift+Tab",
+      "Shift+Meta+[",
+      "Shift+Meta+]",
+      "Alt+Meta+ArrowLeft",
+      "Alt+Meta+ArrowRight"
     ],
     "pc": [
       "Ctrl+N",
@@ -252,7 +256,9 @@
       "Ctrl+Shift+Tab",
       "Alt+F4",
       "Alt+Tab",
-      "Alt+Space"
+      "Alt+Space",
+      "Ctrl+PageUp",
+      "Ctrl+PageDown"
     ]
   }
 }

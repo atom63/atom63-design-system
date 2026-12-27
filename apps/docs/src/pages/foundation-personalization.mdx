@@ -100,7 +100,7 @@ This lets OS63 compose coordinates such as `theme=terminal` with `os=macos`, or 
 
 Set `os` on `UIProvider`, or let the person choose it through the personalization controller, and the components follow that system's habits in any theme:
 
-- **Dialog actions.** Write a footer with Cancel first and the main action last. macOS keeps that order; Windows leads with the main action and closes the row with Cancel. The document order changes too, so Tab and a screen reader follow what is drawn, and an alert dialog still starts focus on Cancel.
+- **Dialog actions.** Write a footer with Cancel first and the main action last. macOS keeps that order; Windows leads with the main action and closes the row with Cancel. The document order changes too, so Tab and a screen reader follow what is drawn, and an alert dialog still starts focus on Cancel. Text, a layout element and an action pushed to the start with `me-auto` keep their place. Put the actions directly in the footer: a wrapper around them counts as one.
 - **Shortcuts.** Give `keys` to `KbdGroup`, `DropdownMenuShortcut`, `ContextMenuShortcut`, `MenubarShortcut` or `CommandShortcut`. `Mod+K` is ⌘K on macOS and Ctrl+K on Windows. A PC keyboard has no Command key, so it is written with Ctrl there even when `os` is `macos`. A shortcut the browser keeps for itself, such as ⌘W, is not drawn.
 
 Without `os`, a footer keeps the order it is written in and shortcuts follow the person's keyboard.

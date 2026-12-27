@@ -10,6 +10,7 @@ import {
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogTitle,
+  AlertDialogTrigger,
 } from '../components/alert-dialog'
 import { Button } from '../components/button'
 import { Dialog, DialogClose, DialogContent, DialogFooter, DialogTitle } from '../components/dialog'
@@ -61,6 +62,60 @@ describe('dialog action order', () => {
       </UIProvider>
     )
     await waitFor(() => expect(screen.getByRole('button', { name: 'Cancel' })).toHaveFocus())
+  })
+
+  it('starts focus on the popup when a tap opens it', async () => {
+    render(
+      <UIProvider os="windows">
+        <AlertDialog>
+          <AlertDialogTrigger>Empty Trash</AlertDialogTrigger>
+          <AlertDialogContent>
+            <AlertDialogTitle>Empty the Trash?</AlertDialogTitle>
+            <AlertDialogFooter>
+              <AlertDialogCancel>Cancel</AlertDialogCancel>
+              <AlertDialogAction>Empty</AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
+      </UIProvider>
+    )
+    const trigger = screen.getByRole('button', { name: 'Empty Trash' })
+    fireEvent.pointerDown(trigger, { pointerType: 'touch' })
+    fireEvent.click(trigger, { detail: 1 })
+    await waitFor(() => expect(screen.getByRole('alertdialog')).toHaveFocus())
+  })
+
+  it('keeps an action set apart at the start', () => {
+    render(
+      <UIProvider os="windows">
+        <Dialog defaultOpen>
+          <DialogContent>
+            <DialogTitle>Delete the workspace?</DialogTitle>
+            <DialogFooter>
+              <Button className="me-auto">Export first</Button>
+              <DialogClose render={<Button />}>Keep it</DialogClose>
+              <Button>Delete</Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+      </UIProvider>
+    )
+    expect(names('dialog-footer')).toEqual(['Export first', 'Delete', 'Keep it'])
+  })
+
+  it('keeps the same buttons when the system changes', () => {
+    const { rerender } = render(
+      <UIProvider os="macos">
+        <Confirm />
+      </UIProvider>
+    )
+    const cancel = screen.getByRole('button', { name: 'Cancel' })
+    rerender(
+      <UIProvider os="windows">
+        <Confirm />
+      </UIProvider>
+    )
+    expect(screen.getByRole('button', { name: 'Cancel' })).toBe(cancel)
   })
 
   it('turns three actions around and keeps a note in its place', () => {
