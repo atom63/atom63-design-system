@@ -1,4 +1,3 @@
-import { AppLogo } from '@atom63/logo'
 import { Button, ScrollArea, SidebarInset, SidebarProvider, useSidebar } from '@atom63/ui-react'
 import { Container } from '@atom63/ui-react/layout'
 import { Link } from '@tanstack/react-router'
@@ -7,6 +6,7 @@ import type { ReactNode } from 'react'
 import { DOC_AREA_IDS, DOC_AREA_LABELS, type DocAreaId } from '../lib/doc-pages'
 import { pathForDoc } from '../lib/doc-routing'
 import { site } from '../lib/site-meta'
+import { BrandSymbol } from './brand-symbol'
 import { useDocScrollRestoration } from '../lib/use-doc-scroll-restoration'
 import { useTheme } from '../theme'
 import { DesignSystemAppearanceMenu } from './appearance/design-system-appearance-menu'
@@ -61,11 +61,7 @@ export function Layout({
                   className="group flex size-11 shrink-0 items-center justify-center rounded-sm transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none lg:size-9"
                   to="/"
                 >
-                  <AppLogo
-                    className="text-foreground transition-opacity duration-150 group-hover:opacity-80 motion-reduce:transition-none"
-                    height={24}
-                    variant="symbol"
-                  />
+                  <BrandSymbol className="size-6 overflow-visible text-foreground transition-opacity duration-150 group-hover:opacity-80 motion-reduce:transition-none" />
                 </Link>
 
                 <nav

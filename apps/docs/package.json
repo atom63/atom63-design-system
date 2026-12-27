@@ -10,12 +10,12 @@
     "preview": "vite preview",
     "typecheck": "tsc -b --pretty false",
     "lint": "eslint . --cache --max-warnings 1",
+    "sync:brand-logo": "node scripts/sync-brand-logo.mjs",
     "test": "vitest run",
     "test:visual": "playwright test -c visual/playwright.config.ts"
   },
   "dependencies": {
     "@atom63/agent": "workspace:*",
-    "@atom63/logo": "workspace:*",
     "@atom63/desktop": "workspace:*",
     "@atom63/inform": "workspace:*",
     "@atom63/mdx": "workspace:*",
