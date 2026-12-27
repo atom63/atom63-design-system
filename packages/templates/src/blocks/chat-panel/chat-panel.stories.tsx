@@ -110,6 +110,26 @@ export const Streaming: Story = {
   render: props => beside(<ChatPanel {...props} />),
 }
 
+/* The same moment for a host that knows what the assistant is doing: the line says it, in place
+   of the dots. No start time here, so the baseline holds still. */
+export const Activity: Story = {
+  args: {
+    ...args,
+    messages: [
+      ...messages,
+      {
+        activity: 'Checking the November budget',
+        from: 'assistant',
+        id: 'm4',
+        streaming: true,
+        text: '',
+      },
+    ],
+    status: 'streaming',
+  },
+  render: props => beside(<ChatPanel {...props} />),
+}
+
 /* A small gradient picture as a data URL, so the stories need no network. */
 const chart =
   'data:image/svg+xml,' +
@@ -376,6 +396,7 @@ function AgentChatPanel() {
             id: message.id,
             error: message.error?.message,
             parts: message.parts,
+            retryable: message.error?.retryable,
             stopped: message.status === 'stopped',
             streaming: message.status === 'streaming',
             text: getMessageText(message),

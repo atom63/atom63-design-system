@@ -2,11 +2,12 @@ import { describe, expect, it } from 'vitest'
 import {
   answerApproval,
   applyPartEvent,
+  cutParts,
   getPendingApprovals,
   hasContent,
   settleParts,
 } from './parts'
-import type { AgentMessage, AgentMessagePart } from './types'
+import type { AgentMessage, AgentMessagePart, AgentToolState } from './types'
 
 type PartEvent = Parameters<typeof applyPartEvent>[1]
 type EventInput = PartEvent extends infer E ? (E extends unknown ? Omit<E, 'runId'> : never) : never
@@ -140,6 +141,35 @@ describe('applyPartEvent', () => {
 })
 
 describe('settleParts and hasContent', () => {
+  it('ends the tool calls a cut-short run left on their way, and keeps the others', () => {
+    const tool = (state: AgentToolState, approved?: boolean): AgentMessagePart => ({
+      ...(approved === undefined ? {} : { approval: { approved, id: 'a' } }),
+      state,
+      toolCallId: `${state} ${approved}`,
+      toolName: 'search',
+      type: 'tool',
+    })
+    const states = (parts: AgentMessagePart[]) =>
+      cutParts(parts).map(part => (part.type === 'tool' ? part.state : part.type))
+    expect(
+      states([
+        tool('input-streaming'),
+        tool('input-available'),
+        tool('approval-responded', true),
+        tool('approval-responded', false),
+        tool('approval-requested'),
+        tool('output-available'),
+      ])
+    ).toEqual([
+      'output-error',
+      'output-error',
+      'output-error',
+      'output-denied',
+      'approval-requested',
+      'output-available',
+    ])
+  })
+
   it('marks streaming reasoning done and counts any non-text part as content', () => {
     const streaming = fold([{ delta: 'Hmm', type: 'reasoning-delta' }])
     expect(settleParts(streaming)).toEqual([{ state: 'done', text: 'Hmm', type: 'reasoning' }])

@@ -100,12 +100,15 @@ export function ChatStatus({
   const elapsed = useElapsed(working ? startedAt?.valueOf() : undefined)
   const drawnIcon = icon === undefined ? ICONS[status] : icon
 
-  // The words on their way out, until their exit animation ends.
-  const [words, setWords] = React.useState<{ current: string; leaving: string | null }>({
-    current: children,
-    leaving: null,
-  })
-  if (words.current !== children) setWords({ current: children, leaving: words.current })
+  // The words on their way out stay until their exit ends. The first words do not animate in.
+  const [words, setWords] = React.useState<{
+    current: string
+    leaving: string | null
+    swapped: boolean
+  }>({ current: children, leaving: null, swapped: false })
+  if (words.current !== children) {
+    setWords({ current: children, leaving: words.current, swapped: true })
+  }
 
   return (
     <span
@@ -139,7 +142,7 @@ export function ChatStatus({
         ) : null}
         <span
           className="a63-ChatStatus-words"
-          data-entering={words.leaving === null ? undefined : ''}
+          data-entering={words.swapped ? '' : undefined}
           key={children}
         >
           {children}

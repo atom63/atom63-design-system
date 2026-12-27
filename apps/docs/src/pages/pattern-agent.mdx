@@ -67,7 +67,8 @@ export function AgentDemo() {
           message.role === 'system' ? null : (
             <ChatMessage
               actions={
-                message.status === 'error' && message.error?.retryable ? (
+                message === state.messages.at(-1) &&
+                (message.status === 'stopped' || message.error?.retryable) ? (
                   <Button onClick={() => void runtime.retry(message.id)} size="xs" tone="muted" variant="ghost">
                     Retry
                   </Button>
@@ -195,7 +196,7 @@ The runtime has `send`, `retry`, `respondToApproval`, `stop`, `clear`, `setDraft
 
 A tool call moves through `input-streaming` (its raw input in `inputText`), `input-available` (parsed `input`), then `output-available` or `output-error`. A call that needs the person's say goes to `approval-requested`, then `approval-responded` when they answer, then `output-available` if they allowed it or `output-denied` if they did not. An event that would move a call backwards, or that names a call the message does not hold, is ignored.
 
-A run appends the user message, then an empty assistant message with the `streaming` status that each event grows. On `finish` the assistant message becomes `complete` and any streaming reasoning becomes `done`. A failed run marks it `error` and attaches the error. A stopped run marks it `stopped` and keeps the parts that had arrived, or none: show a `ChatStatus` with `status="stopped"` in it, and offer `retry`. Failed messages, and stopped ones with nothing in them, are never sent back to the transport as history.
+A run appends the user message, then an empty assistant message with the `streaming` status that each event grows. On `finish` the assistant message becomes `complete` and any streaming reasoning becomes `done`. A failed run marks it `error` and attaches the error. A stopped run marks it `stopped` and keeps the parts that had arrived, or none, and a tool call still on its way ends as `output-error`: show a `ChatStatus` with `status="stopped"` in it, and offer `retry`. Failed messages, and stopped ones with nothing in them, are never sent back to the transport as history.
 
 ### Approvals
 
@@ -227,7 +228,7 @@ Errors reach the host as an `AgentPublicError`: a `code`, a `message` safe to sh
 | `aborted` | `stop`, `clear` or `dispose` ended the run. | The assistant message, kept as `stopped` with what had arrived. After `clear` there is no message left. |
 | `failed` | The transport threw or the stream was invalid. `error` holds the public error. | The failed assistant message. |
 
-`retry(messageId)` re-runs the newest message when it is a failed assistant answer: it removes that message and runs the user message before it again. Retrying an older failure throws `invalid-state`.
+`retry(messageId)` re-runs the newest message when it is an assistant answer that failed or was stopped: it removes that message and runs the user message before it again. Retrying an older one throws `invalid-state`.
 
 ## The transport contract
 

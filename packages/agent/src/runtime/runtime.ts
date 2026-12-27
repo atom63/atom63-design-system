@@ -1,6 +1,7 @@
 import {
   answerApproval,
   applyPartEvent,
+  cutParts,
   getPendingApprovals,
   hasContent,
   isPartEvent,
@@ -656,7 +657,7 @@ function endMessage(
     ? updateMessage(messages, answer.id, message => ({
         ...message,
         ...end,
-        parts: settleParts(message.parts),
+        parts: cutParts(message.parts),
       }))
     : [...messages, { ...answer, ...end }]
 }

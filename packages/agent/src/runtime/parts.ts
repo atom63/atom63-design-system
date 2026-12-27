@@ -114,6 +114,27 @@ export function settleParts(parts: AgentMessagePart[]): AgentMessagePart[] {
     : parts
 }
 
+/**
+ * Settles the parts of a run cut short: a tool call that was on its way has no result coming, so
+ * it ends as an error. A call that waits for the person keeps waiting; one they denied is denied.
+ */
+export function cutParts(parts: AgentMessagePart[]): AgentMessagePart[] {
+  return settleParts(parts).map(part => {
+    if (part.type !== 'tool') return part
+    switch (part.state) {
+      case 'input-streaming':
+      case 'input-available':
+        return { ...part, errorText: 'Did not finish', state: 'output-error' }
+      case 'approval-responded':
+        return part.approval?.approved === false
+          ? { ...part, state: 'output-denied' }
+          : { ...part, errorText: 'Did not finish', state: 'output-error' }
+      default:
+        return part
+    }
+  })
+}
+
 /** Whether a message shows anything: non-empty text or any other part. */
 export function hasContent(message: AgentMessage): boolean {
   return message.parts.some(part => part.type !== 'text' || part.text.length > 0)

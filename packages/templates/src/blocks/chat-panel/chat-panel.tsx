@@ -18,7 +18,7 @@ import {
   CopyButton,
 } from '@atom63/ui-react'
 import { Plus, Sparkles, SquarePen, ThumbsDown, ThumbsUp, X } from 'lucide-react'
-import { type ReactNode, useEffect, useRef } from 'react'
+import { type ReactNode, useEffect, useRef, useState } from 'react'
 
 export const template = {
   id: 'chat-panel',
@@ -89,6 +89,11 @@ export type ChatPanelPart =
 type ToolPart = Extract<ChatPanelPart, { type: 'tool' }>
 
 export interface ChatPanelMessage {
+  /**
+   * What the assistant is doing now, such as "Reading the settings page". While the reply streams
+   * it shows as a ChatStatus, in place of the typing dots.
+   */
+  activity?: string
   /** Why the reply failed, such as `AgentMessage.error.message`. Shown under what had arrived. */
   error?: string
   from: 'assistant' | 'user'
@@ -99,6 +104,10 @@ export interface ChatPanelMessage {
    * `steps` do.
    */
   parts?: readonly ChatPanelPart[]
+  /** False when asking again cannot help, such as `AgentMessage.error.retryable`. Defaults to true. */
+  retryable?: boolean
+  /** When the work began, in epoch milliseconds: `activity` counts the seconds from it. */
+  startedAt?: number
   /** Tool or thinking steps shown above an assistant reply, when the message has no `parts`. */
   steps?: readonly ChatPanelStep[]
   /** True when the person stopped the reply, such as an `AgentMessage` whose status is `stopped`. */
@@ -350,6 +359,7 @@ function Parts({
 }
 
 function Reply({
+  announceEnd,
   avatar,
   message,
   onApproval,
@@ -359,6 +369,8 @@ function Reply({
   toolDetail,
   toolLabel,
 }: {
+  /** Whether a screen reader hears that the reply stopped or failed: only when it just did. */
+  announceEnd: boolean
   avatar: boolean
   message: ChatPanelMessage
   onApproval?: ChatThreadProps['onApproval']
@@ -372,7 +384,7 @@ function Reply({
   const running = message.steps?.some(step => step.status === 'running') ?? false
   const done = !message.streaming && message.text !== ''
   const retry =
-    onRetry && (message.error || message.stopped) ? (
+    onRetry && message.retryable !== false && (message.error || message.stopped) ? (
       <Button onClick={() => onRetry(message.id)} size="sm" variant="outline">
         Try again
       </Button>
@@ -421,7 +433,9 @@ function Reply({
             toolDetail={toolDetail}
             toolLabel={toolLabel}
           />
-          {message.streaming && message.parts.length === 0 ? <ChatTypingIndicator /> : null}
+          {message.streaming && !message.activity && message.parts.length === 0 ? (
+            <ChatTypingIndicator />
+          ) : null}
         </>
       ) : null}
       {!message.parts && message.steps?.length ? (
@@ -436,17 +450,20 @@ function Reply({
           ))}
         </ChatSteps>
       ) : null}
-      {message.parts ? null : message.text === '' && message.streaming ? (
+      {message.parts ? null : message.text === '' && message.streaming && !message.activity ? (
         <ChatTypingIndicator />
       ) : message.text ? (
         <p className="whitespace-pre-wrap">{message.text}</p>
       ) : null}
+      {message.streaming && message.activity ? (
+        <ChatStatus startedAt={message.startedAt}>{message.activity}</ChatStatus>
+      ) : null}
       {message.error ? (
-        <ChatStatus action={retry} status="error">
+        <ChatStatus action={retry} announce={announceEnd} status="error">
           {message.error}
         </ChatStatus>
       ) : message.stopped ? (
-        <ChatStatus action={retry} status="stopped">
+        <ChatStatus action={retry} announce={announceEnd} status="stopped">
           You stopped this reply
         </ChatStatus>
       ) : null}
@@ -461,7 +478,8 @@ function Reply({
  * the host passes the messages and status and handles send and stop, from
  * `@atom63/agent` (map each AgentMessage to { id, from: role, parts, text:
  * getMessageText(message), streaming: status === 'streaming', stopped: status
- * === 'stopped', error: message.error?.message }, answer approvals with
+ * === 'stopped', error: message.error?.message, retryable:
+ * message.error?.retryable }, answer approvals with
  * `onApproval` and ask again with `onRetry`) or any other runtime.
  */
 export function ChatThread({
@@ -486,11 +504,16 @@ export function ChatThread({
   const scroller = useRef<HTMLDivElement>(null)
   const last = messages.at(-1)
   const lastText = last?.text.length ?? 0
+  const lastEnded = Boolean(last?.stopped || last?.error)
+  // Replies that had already ended when the conversation opened: old news, not announced.
+  const [endedBefore] = useState(
+    () => new Set(messages.filter(entry => entry.stopped || entry.error).map(entry => entry.id))
+  )
 
   useEffect(() => {
     const element = scroller.current
     if (element) element.scrollTop = element.scrollHeight
-  }, [messages.length, lastText])
+  }, [messages.length, lastEnded, lastText])
 
   const column = layout === 'page' ? 'mx-auto w-full max-w-3xl' : 'w-full'
   const field = (
@@ -575,6 +598,7 @@ export function ChatThread({
               </ChatMessage>
             ) : (
               <Reply
+                announceEnd={message === last && !endedBefore.has(message.id)}
                 avatar={layout === 'panel'}
                 key={message.id}
                 message={message}

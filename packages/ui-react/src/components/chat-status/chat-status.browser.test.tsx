@@ -16,6 +16,13 @@ describe('ChatStatus words, with real animations', () => {
     // Both in one cell, so the line does not move while they swap.
     expect(leaving.parentElement).toBe(screen.getByText('Checking').parentElement)
     await expect.poll(() => screen.queryByText('Reading')).toBeNull()
+    // The entry is longer than the exit, and goes on after the old words are gone.
+    const entry = screen
+      .getByText('Checking')
+      .getAnimations()
+      .find(animation => (animation as CSSAnimation).animationName === 'a63-chat-status-enter')
+    expect(entry?.playState).toBe('running')
+    await entry?.finished
     expect(screen.getByText('Checking')).toBeVisible()
   })
 })
