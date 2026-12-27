@@ -28,7 +28,7 @@ function Stack({ mode, name }: { mode: 'dark' | 'light'; name: string }): ReactE
       }}
     >
       <Window active={false} style={{ blockSize: 140, marginInlineEnd: 24 }}>
-        <WindowTitleBar {...handlers} title={name} />
+        <WindowTitleBar {...handlers} title={`${name}, back`} />
       </Window>
       <Window style={{ blockSize: 140, marginBlockStart: -72, marginInlineStart: 24 }}>
         <WindowTitleBar {...handlers} title={name} />

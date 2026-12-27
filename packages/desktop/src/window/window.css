@@ -131,7 +131,8 @@
 .a63-Window .a63-Window-title-bar {
   height: var(--a63-dialog-caption-height, var(--a63-os-window-titlebar-height));
   gap: var(--a63-space-2);
-  padding-inline: var(--a63-space-3);
+  padding-inline-start: var(--a63-space-3);
+  padding-inline-end: var(--a63-space-3);
   color: var(--a63-dialog-caption-label, var(--a63-text-primary));
   background-color: var(--a63-dialog-caption-background, transparent);
   background-image: var(--a63-dialog-caption-gloss, none);
@@ -229,6 +230,11 @@
   opacity: 1;
 }
 
+/* Held down, a light darkens. */
+.a63-Window[data-control-style='traffic'] .a63-Window-controls .a63-Window-control:active {
+  filter: brightness(0.85);
+}
+
 /* A caption cell: its sign on the bar. A theme that draws a title bar’s buttons raised sets their size, fill and edge. */
 .a63-Window[data-control-style='caption'] .a63-Window-controls .a63-Window-control {
   width: var(--a63-dialog-close-size, var(--a63-os-window-action-width));
@@ -297,12 +303,12 @@
 
 /* Without a pointer that can hover, or without the lights' colours, the signs always show. */
 @media (hover: none), (forced-colors: active) {
-  .a63-Window .a63-Window-controls .a63-Window-glyph {
+  .a63-Window[data-control-style='traffic'] .a63-Window-controls .a63-Window-glyph {
     opacity: 1;
   }
 }
 @media (forced-colors: active) {
-  .a63-Window .a63-Window-controls .a63-Window-light {
+  .a63-Window[data-control-style='traffic'] .a63-Window-controls .a63-Window-light {
     color: ButtonText;
   }
 }

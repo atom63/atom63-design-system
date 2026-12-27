@@ -22,6 +22,7 @@ The window of a desktop app, with the habits of macOS or Windows. Not published 
   `packages/design/policies/platforms.json`.
 - The theme decides the look. Any theme works with either system.
 - Position, size, stacking and dragging are the app's. Put drag handlers on `WindowTitleBar`; a press
-  on a control does not reach them.
+  on a control, the window's or one you pass as `children`, does not reach them.
+- The window menu has no Move or Size yet: they need the window manager.
 
 See the design system's Desktop page for examples.

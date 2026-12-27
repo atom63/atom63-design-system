@@ -86,6 +86,17 @@ const glyphPaths: Record<WindowConvention['controls']['style'], Record<WindowIco
 
 const stopPropagation = (event: React.SyntheticEvent): void => event.stopPropagation()
 
+/** Runs a handler of the bar for the bar and its title, not for the app's controls in it or their popups. */
+function onBarOnly<E extends React.SyntheticEvent>(
+  handler: ((event: E) => void) | undefined
+): (event: E) => void {
+  return event => {
+    const { currentTarget, target } = event
+    if (!(target instanceof Element) || !currentTarget.contains(target)) return
+    if (!target.closest('.a63-Window-actions')) handler?.(event)
+  }
+}
+
 export interface WindowTitleBarProps extends Omit<React.ComponentProps<'div'>, 'title'> {
   /** The name of the app or document, which also names the window. */
   title: React.ReactNode
@@ -104,8 +115,8 @@ export interface WindowTitleBarProps extends Omit<React.ComponentProps<'div'>, '
 }
 
 /**
- * The bar a window is dragged by. Put your drag handlers on it: a press on a control does not reach
- * them.
+ * The bar a window is dragged by. Put your drag handlers on it: a press on a control, the window's
+ * or one of `children`, does not reach them.
  */
 export function WindowTitleBar({
   children,
@@ -116,6 +127,8 @@ export function WindowTitleBar({
   onDoubleClick,
   onMaximize,
   onMinimize,
+  onMouseDown,
+  onPointerDown,
   title,
   ...props
 }: WindowTitleBarProps): React.ReactElement {
@@ -132,6 +145,8 @@ export function WindowTitleBar({
     <div
       className="a63-Window-controls"
       data-slot="window-controls"
+      // A click that minimizes must not also reach a window that comes to the front when clicked.
+      onClick={stopPropagation}
       onDoubleClick={stopPropagation}
       role="presentation"
       onMouseDown={stopPropagation}
@@ -169,11 +184,14 @@ export function WindowTitleBar({
     <div
       className={cn('a63-Window-title-bar', className)}
       data-slot="window-title-bar"
+      role="presentation"
       data-title-align={convention.title}
-      onDoubleClick={event => {
+      onDoubleClick={onBarOnly(event => {
         onDoubleClick?.(event)
         if (!event.defaultPrevented) onMaximize?.()
-      }}
+      })}
+      onMouseDown={onBarOnly(onMouseDown)}
+      onPointerDown={onBarOnly(onPointerDown)}
       {...props}
     >
       {atStart && controls}
@@ -181,7 +199,12 @@ export function WindowTitleBar({
         {title}
       </div>
       {children && (
-        <div className="a63-Window-actions" onDoubleClick={stopPropagation}>
+        <div
+          className="a63-Window-actions"
+          // The window's menu, by secondary click or long press, belongs to the bar.
+          onContextMenu={stopPropagation}
+          onTouchStart={stopPropagation}
+        >
           {children}
         </div>
       )}
@@ -193,7 +216,7 @@ export function WindowTitleBar({
   return (
     <ContextMenu>
       <ContextMenuTrigger render={bar} />
-      <ContextMenuContent>
+      <ContextMenuContent onClick={stopPropagation}>
         {onMaximize && (
           <ContextMenuItem disabled={!maximized} onClick={onMaximize}>
             {names.restore}

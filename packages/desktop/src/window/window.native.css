@@ -98,12 +98,12 @@
 
 /* Without a pointer that can hover, or without the lights' colours, the signs always show. */
 @media (hover: none), (forced-colors: active) {
-  .a63-Window .a63-Window-controls .a63-Window-glyph {
+  .a63-Window[data-control-style='traffic'] .a63-Window-controls .a63-Window-glyph {
     opacity: 1;
   }
 }
 @media (forced-colors: active) {
-  .a63-Window .a63-Window-controls .a63-Window-light {
+  .a63-Window[data-control-style='traffic'] .a63-Window-controls .a63-Window-light {
     color: ButtonText;
   }
 }

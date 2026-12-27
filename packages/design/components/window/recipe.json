@@ -134,7 +134,10 @@
         "gap": {
           "var": "--a63-space-2"
         },
-        "padding-inline": {
+        "padding-inline-start": {
+          "var": "--a63-space-3"
+        },
+        "padding-inline-end": {
           "var": "--a63-space-3"
         },
         "color": {
@@ -408,6 +411,20 @@
       },
       "properties": {
         "opacity": 1
+      }
+    },
+    {
+      "description": "Held down, a light darkens.",
+      "part": "control",
+      "when": {
+        "controlStyle": "traffic",
+        "state": "pressed"
+      },
+      "properties": {
+        "filter": {
+          "fn": "brightness",
+          "args": [0.85]
+        }
       }
     },
     {

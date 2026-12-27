@@ -3,7 +3,7 @@ import { Window, WindowBody, WindowTitleBar } from '@atom63/desktop'
 import { UIProvider } from '@atom63/ui-react'
 import { ExampleContainer } from '@atom63/mdx/blocks'
 
-export function WindowDemo({ os }) {
+export function WindowDemo({ os, back, front }) {
   const [maximized, setMaximized] = useState(false)
   const handlers = {
     onClose: () => undefined,
@@ -13,10 +13,10 @@ export function WindowDemo({ os }) {
   return (
     <UIProvider className="grid w-full grid-cols-1" os={os}>
       <Window active={false} className="me-8 h-40">
-        <WindowTitleBar {...handlers} title="Photos" />
+        <WindowTitleBar {...handlers} title={back} />
       </Window>
       <Window className={maximized ? '-mt-40 h-60' : 'ms-8 -mt-24 h-40'} maximized={maximized}>
-        <WindowTitleBar {...handlers} title="Notes" />
+        <WindowTitleBar {...handlers} title={front} />
         <WindowBody className="p-inset text-sm">Double-click the title bar.</WindowBody>
       </Window>
     </UIProvider>
@@ -32,15 +32,15 @@ export function WindowDemo({ os }) {
 The system and the theme are separate choices. `UIProvider os` decides how a window behaves; the theme decides how it looks. Aqua can carry Windows habits, and Retro can carry those of a Mac.
 
 <ExampleContainer align="left">
-  <WindowDemo os="macos" />
+  <WindowDemo os="macos" back="Photos" front="Notes" />
 </ExampleContainer>
 
 <ExampleContainer align="left">
-  <WindowDemo os="windows" />
+  <WindowDemo os="windows" back="Pictures" front="Notepad" />
 </ExampleContainer>
 
-| | macOS | Windows |
-|---|-------|---------|
+| Habit | macOS | Windows |
+|-------|-------|---------|
 | Controls | At the start: close, minimize, zoom | At the end: minimize, maximize, close |
 | Signs | Shown while the pointer is over the lights | Always shown |
 | Title | Centred on the window | At the start |
@@ -70,5 +70,7 @@ Double-clicking the title bar fills or restores the window on both. These habits
 
 - Set `active` on the front window only.
 - A control is drawn only when it has a handler.
-- A press on a control never reaches the title bar's own handlers, so it does not start a drag.
+- A press on a control, the window's or one you pass as `children`, never reaches the title bar's own handlers, so it does not start a drag.
+- A click on one of the window's controls does not reach the window, so minimizing one does not also bring it to the front.
+- The menu on Windows has no Move or Size yet: they need the window manager.
 - `labels` translates the controls' names, and `icons` replaces their signs.

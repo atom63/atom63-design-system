@@ -125,7 +125,7 @@
       "outcomes": ["double-click-maximizes"]
     },
     "menu": {
-      "description": "Where the system has a window menu, the secondary click on the title bar opens Restore, Minimize, Maximize and Close.",
+      "description": "Where the system has a window menu, the secondary click on the title bar opens Restore, Minimize, Maximize and Close. Move and Size are not in it, since the window manager owns position and size.",
       "states": ["front"],
       "outcomes": ["title-bar-menu-follows-the-system"]
     }
@@ -149,12 +149,22 @@
     },
     "controls-run-their-action": {
       "kind": "shared",
-      "description": "A control runs its action once and does not start a drag of the title bar.",
+      "description": "A control runs its action once: the click does not reach the window behind it, and no control in the bar starts a drag.",
       "tests": [
         {
           "renderer": "react",
           "file": "packages/desktop/src/window/window.test.tsx",
           "name": "runs a control once without starting a drag"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/desktop/src/window/window.test.tsx",
+          "name": "keeps the click of a control or menu item from the window"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/desktop/src/window/window.test.tsx",
+          "name": "leaves the presses of extra controls out of the bar handlers"
         }
       ]
     },

@@ -1,5 +1,6 @@
 // Window's golden cells (packages/design/generated/window.cells.json) against Chromium; see ./cells.ts.
-import { describe } from 'vitest'
+import { cdp } from 'vitest/browser'
+import { describe, expect, it } from 'vitest'
 
 import '../../../desktop/src/window/window.css'
 import table from '../../../design/generated/window.cells.json'
@@ -66,4 +67,22 @@ async function draw(id: string): Promise<Drawn> {
 
 describe('Window golden cells match Chromium', () => {
   checkCells(table, binding.slotPrefix, draw, { atLeast: 60 })
+})
+
+describe('Window lights without their colours', () => {
+  it('show their signs in forced colors', async () => {
+    const session = cdp() as { send: (method: string, params: object) => Promise<unknown> }
+    const glyph = (await draw('traffic/front')).elements.glyph
+    if (!(glyph instanceof HTMLElement)) throw new Error('no glyph')
+    glyph.style.transition = 'none'
+    expect(getComputedStyle(glyph).opacity).toBe('0')
+    await session.send('Emulation.setEmulatedMedia', {
+      features: [{ name: 'forced-colors', value: 'active' }],
+    })
+    try {
+      expect(getComputedStyle(glyph).opacity).toBe('1')
+    } finally {
+      await session.send('Emulation.setEmulatedMedia', { features: [] })
+    }
+  })
 })

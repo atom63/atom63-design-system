@@ -92,7 +92,8 @@
         "property:color": ["oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.1461 0 none)","oklch(0.9847 0 none)","oklch(1 0 none)","oklch(1 0 none)","oklch(0.9823 0.0114 213.1)","oklch(0.1505 0.028 264.05)"],
         "property:gap": "8px",
         "property:height": ["44px","44px","44px","44px","44px","44px","28px","28px","32px","32px"],
-        "property:padding-inline": "12px"
+        "property:padding-inline-end": "12px",
+        "property:padding-inline-start": "12px"
       },
       "title": {
         "property:font-size": "13px",
@@ -235,6 +236,7 @@
     }
   },
   "unevaluable": {
+    "control property:filter": "brightness()",
     "control property:height": "--a63-os-window-action-height is set only in native CSS",
     "glyph property:height": "--a63-os-window-action-indicator-size is set only in native CSS",
     "glyph property:width": "--a63-os-window-action-indicator-size is set only in native CSS",

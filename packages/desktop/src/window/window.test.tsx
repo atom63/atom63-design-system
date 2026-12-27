@@ -84,6 +84,36 @@ describe('Window', () => {
     expect(onPointerDown).toHaveBeenCalledOnce()
   })
 
+  it('keeps the click of a control or menu item from the window', async () => {
+    const onClick = vi.fn()
+    const { bar, onMinimize } = setup('windows', {}, { onClick })
+    await userEvent.click(screen.getByRole('button', { name: 'Minimize' }))
+    fireEvent.contextMenu(bar)
+    await userEvent.click(await screen.findByRole('menuitem', { name: 'Minimize' }))
+    expect(onMinimize).toHaveBeenCalledTimes(2)
+    expect(onClick).not.toHaveBeenCalled()
+    await userEvent.click(screen.getByText('Body'))
+    expect(onClick).toHaveBeenCalledOnce()
+  })
+
+  it('leaves the presses of extra controls out of the bar handlers', async () => {
+    const bar = { onDoubleClick: vi.fn(), onMouseDown: vi.fn(), onPointerDown: vi.fn() }
+    const onWindowPress = vi.fn()
+    const { onMaximize } = setup(
+      'windows',
+      { ...bar, children: <input aria-label="Search" /> },
+      { onPointerDown: onWindowPress }
+    )
+    const search = screen.getByRole('textbox', { name: 'Search' })
+    await userEvent.dblClick(search)
+    expect(search).toHaveFocus()
+    for (const handler of Object.values(bar)) expect(handler).not.toHaveBeenCalled()
+    expect(onMaximize).not.toHaveBeenCalled()
+    expect(onWindowPress).toHaveBeenCalled()
+    fireEvent.contextMenu(search)
+    expect(screen.queryByRole('menu')).not.toBeInTheDocument()
+  })
+
   it('maximizes on a double click of the bar, not of a control', async () => {
     for (const os of ['macos', 'windows'] as const) {
       const { onMaximize, unmount } = setup(os)
