@@ -24,6 +24,7 @@ const lint = [
   'inform',
   'agent',
   'widgets',
+  'desktop',
   'templates',
 ]
 

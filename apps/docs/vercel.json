@@ -379,6 +379,16 @@
       "statusCode": 301
     },
     {
+      "source": "/patterns/pattern-desktop",
+      "destination": "/docs/desktop",
+      "statusCode": 301
+    },
+    {
+      "source": "/patterns/pattern-desktop.md",
+      "destination": "/docs/desktop.md",
+      "statusCode": 301
+    },
+    {
       "source": "/patterns/pattern-inform",
       "destination": "/docs/inform",
       "statusCode": 301

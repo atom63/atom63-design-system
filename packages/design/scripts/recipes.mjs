@@ -23,7 +23,7 @@ const root = path.resolve(designDir, '../..')
  * The packages that render components on the web and may hold recipe bindings: ui-react's
  * components, and the packages built on it (inform's surfaces, widgets' cards, mdx's blocks).
  */
-export const webPackages = ['ui-react', 'inform', 'widgets', 'mdx']
+export const webPackages = ['ui-react', 'inform', 'widgets', 'desktop', 'mdx']
 
 const bindingsUnder = dir =>
   existsSync(path.join(root, dir))

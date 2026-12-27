@@ -69,6 +69,9 @@ const packages = {
     'agent.page-controls': 'dist/page-controls/index.d.ts',
     'agent.react': 'dist/react/index.d.ts',
   },
+  'packages/desktop': {
+    desktop: 'dist/index.d.ts',
+  },
   'packages/widgets': {
     widgets: 'dist/index.d.ts',
     'widgets.primitives': 'dist/primitives/index.d.ts',

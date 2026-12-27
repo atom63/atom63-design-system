@@ -19,6 +19,7 @@
   },
   "dependencies": {
     "@atom63/logo": "workspace:*",
+    "@atom63/desktop": "workspace:*",
     "@atom63/inform": "workspace:*",
     "@atom63/mdx": "workspace:*",
     "@atom63/styles": "workspace:*",

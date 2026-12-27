@@ -45,6 +45,7 @@ const componentPackages = [
   'templates',
   'ui-react',
   'widgets',
+  'desktop',
 ].map(name => `packages/${name}/src/`)
 /**
  * Packages that compose the system rather than draw it: the page templates and blocks people copy

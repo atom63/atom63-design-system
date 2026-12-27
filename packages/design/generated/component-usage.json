@@ -3048,5 +3048,29 @@
     ],
     "guidance": ["Use the ramp's steps as they are."],
     "related": ["widget-text", "widget-card"]
+  },
+  "window": {
+    "summary": "Window is the frame of an app on a desktop: a title bar with the controls of macOS or Windows, and a body.",
+    "when": "An app that manages several windows, each of which can be moved, minimized or filled.",
+    "whenNot": [
+      {
+        "case": "A question or a short task over the page",
+        "use": "dialog"
+      },
+      {
+        "case": "A settings panel or tool beside the content",
+        "use": "sheet"
+      },
+      {
+        "case": "A framed group of panels in the page",
+        "use": "frame"
+      }
+    ],
+    "guidance": [
+      "Set `active` on the front window only, so people see which one takes the keyboard.",
+      "Leave out the handler of a control the window does not support; its control is not drawn.",
+      "Your window manager owns position, size and stacking; Window draws the frame."
+    ],
+    "related": ["dialog", "frame", "menubar"]
   }
 }

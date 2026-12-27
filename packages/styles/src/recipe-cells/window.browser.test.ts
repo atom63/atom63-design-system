@@ -1,0 +1,88 @@
+// Window's golden cells (packages/design/generated/window.cells.json) against Chromium; see ./cells.ts.
+import { cdp } from 'vitest/browser'
+import { describe, expect, it } from 'vitest'
+
+import '../../../desktop/src/window/window.css'
+import table from '../../../design/generated/window.cells.json'
+import binding from '../../../desktop/src/window/window.binding.json'
+import { checkCells, force, host, type Drawn } from './cells'
+
+/**
+ * A Window as the web binding draws a cell: its title bar with the three controls, in the system
+ * its control style belongs to. The pointer is over Close and the group around it at once.
+ */
+async function draw(id: string): Promise<Drawn> {
+  const [controlStyle, state] = id.split('/')
+  const element = (tag: string, name: string) => {
+    const node = document.createElement(tag)
+    node.className = name ? `a63-Window-${name}` : 'a63-Window'
+    return node
+  }
+  const root = element('section', '')
+  root.dataset.controlStyle = controlStyle
+  root.dataset.a63Os = controlStyle === 'caption' ? 'windows' : 'macos'
+  if (state === 'inactive' || state === 'maximized') root.dataset[state] = ''
+  const bar = element('div', 'title-bar')
+  const title = element('div', 'title')
+  title.textContent = 'Notes'
+  const controls = element('div', 'controls')
+  const probes: Record<string, HTMLElement> = { root: document.createElement('i') }
+  const buttons = Object.fromEntries(
+    ['close', 'minimize', 'maximize'].map(action => {
+      const button = element('button', 'control')
+      button.dataset.action = action
+      const light = element('span', 'light')
+      light.append(element('span', 'glyph'))
+      probes[action] = document.createElement('i')
+      button.append(light, probes[action])
+      controls.append(button)
+      return [action, button]
+    })
+  )
+  bar.append(controls, title)
+  root.append(bar, probes.root)
+  host.replaceChildren(root)
+  // Close has fills of its own, so the plain control is Minimize.
+  const pressed = [buttons.close, buttons.minimize]
+  if (state === 'hover') await force([controls, ...pressed], ['hover'])
+  if (state === 'pressed') await force(pressed, ['active'])
+  if (state === 'focus-visible') await force(buttons.minimize, ['focus', 'focus-visible'])
+  const light = buttons.minimize.querySelector<HTMLElement>('.a63-Window-light')
+  const glyph = buttons.minimize.querySelector<HTMLElement>('.a63-Window-glyph')
+  if (!light || !glyph) throw new Error('no light')
+  return {
+    elements: {
+      root,
+      'title-bar': bar,
+      title,
+      controls,
+      control: buttons.minimize,
+      light,
+      glyph,
+      ...buttons,
+    },
+    probes,
+  }
+}
+
+describe('Window golden cells match Chromium', () => {
+  checkCells(table, binding.slotPrefix, draw, { atLeast: 60 })
+})
+
+describe('Window lights without their colours', () => {
+  it('show their signs in forced colors', async () => {
+    const session = cdp() as { send: (method: string, params: object) => Promise<unknown> }
+    const glyph = (await draw('traffic/front')).elements.glyph
+    if (!(glyph instanceof HTMLElement)) throw new Error('no glyph')
+    glyph.style.transition = 'none'
+    expect(getComputedStyle(glyph).opacity).toBe('0')
+    await session.send('Emulation.setEmulatedMedia', {
+      features: [{ name: 'forced-colors', value: 'active' }],
+    })
+    try {
+      expect(getComputedStyle(glyph).opacity).toBe('1')
+    } finally {
+      await session.send('Emulation.setEmulatedMedia', { features: [] })
+    }
+  })
+})

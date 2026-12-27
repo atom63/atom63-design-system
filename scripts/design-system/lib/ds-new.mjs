@@ -509,6 +509,7 @@ export const generateSteps = [
   ['--filter', '@atom63/inform', 'build'],
   ['--filter', '@atom63/agent', 'build'],
   ['--filter', '@atom63/widgets', 'build'],
+  ['--filter', '@atom63/desktop', 'build'],
   ['check:package-surface'],
   ['api:report'],
   ['--filter', '@atom63/ui-react', 'generate:utilities'],

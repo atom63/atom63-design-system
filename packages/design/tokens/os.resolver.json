@@ -37,7 +37,7 @@
                     "gap": {
                       "$type": "dimension",
                       "$value": {
-                        "value": 0.5,
+                        "value": 0,
                         "unit": "rem"
                       }
                     },

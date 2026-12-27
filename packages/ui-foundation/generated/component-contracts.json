@@ -4995,6 +4995,24 @@
       "states": [],
       "tokenSlots": [],
       "visualArchetypes": []
+    },
+    "window": {
+      "source": "packages/design/components/window/component.json",
+      "exportName": "windowContract",
+      "maturity": "preview",
+      "description": "The window of @atom63/desktop: a title bar, the system’s controls and a body.",
+      "axes": [{ "name": "controlStyles", "values": ["traffic", "caption"] }],
+      "slots": [
+        "window",
+        "window-title-bar",
+        "window-title",
+        "window-controls",
+        "window-control",
+        "window-body"
+      ],
+      "states": ["front", "inactive", "maximized", "hover", "pressed", "focus-visible"],
+      "tokenSlots": [],
+      "visualArchetypes": ["surface"]
     }
   }
 }
