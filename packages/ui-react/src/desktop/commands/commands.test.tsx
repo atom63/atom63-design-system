@@ -138,6 +138,8 @@ describe('app commands', () => {
     await userEvent.click(screen.getByRole('menuitem', { name: 'View' }))
     const item = await screen.findByRole('menuitemcheckbox', { name: /^Sidebar/ })
     expect(item).toHaveAttribute('aria-checked', 'true')
+    // A row without a mark keeps the column free, so the names line up.
+    expect(screen.getByRole('menuitem', { name: /^Back/ })).toHaveAttribute('data-inset')
     await userEvent.click(item)
     expect(sidebar).toHaveBeenCalledTimes(2)
   })

@@ -29,6 +29,9 @@ export const platformConventions: Readonly<Record<OsSystem, PlatformConvention>>
     menuBar: {
       place: 'screen',
     },
+    list: {
+      focus: 'selected',
+    },
     shortcut: {
       mod: 'Meta',
       separator: '',
@@ -116,6 +119,9 @@ export const platformConventions: Readonly<Record<OsSystem, PlatformConvention>>
     },
     menuBar: {
       place: 'window',
+    },
+    list: {
+      focus: 'apart',
     },
     shortcut: {
       mod: 'Ctrl',
