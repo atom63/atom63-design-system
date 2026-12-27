@@ -21,4 +21,6 @@ export const figures: ComponentFigures = {
     </div>
   ),
   base: <ChatStatus>Reading the settings page</ChatStatus>,
+  // The dots and the shimmer stand still under reduced motion, as they do in any still.
+  states: { 'reduced-motion': null },
 }
