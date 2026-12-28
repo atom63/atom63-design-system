@@ -50,7 +50,6 @@
     "--a63-text-primary": ["oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.1827 0 none)","oklch(0.9695 0 none)","oklch(0.1461 0 none)","oklch(0.9847 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2016 0.0896 261.44)","oklch(0.9308 0.0424 229.08)"],
     "--a63-text-secondary": ["oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.5551 0 none)","oklch(0.7101 0 none)","oklch(0.3007 0 none)","oklch(0.8989 0 none)","oklch(0.3023 0.1344 261.44)","oklch(0.8225 0.0974 242.54)"],
     "--a63-window-close-color": [null,null,null,null,"oklch(0.7055 0.1817 26.63)","oklch(0.6938 0.1615 23.95)",null,null,null,null,null,null],
-    "--a63-window-control-width": [null,null,null,null,"23px","23px",null,null,null,null,null,null],
     "--a63-window-controls-gap": [null,null,null,null,"0px","0px",null,null,null,null,null,null],
     "--a63-window-inactive-shadow": [null,null,null,null,"0px 0px 0px 0.5px oklch(0 0 none / 0.18), 0px 7px 21px 0px oklch(0 0 none / 0.2)","0px 0px 0px 0.5px oklch(0 0 none / 0.7), 0px 7px 21px 0px oklch(0 0 none / 0.35)",null,null,null,null,null,null],
     "--a63-window-light-gloss": [null,null,null,null,"linear-gradient(to bottom, oklch(0 0 none / 0), oklch(1 0 none / 0.28))","linear-gradient(to bottom, oklch(0 0 none / 0), oklch(1 0 none / 0.28))",null,null,null,null,null,null],
@@ -125,7 +124,7 @@
         "property:background-color": "oklch(0 0 none / 0)",
         "property:border": "0",
         "property:border-radius": ["28px","28px","28px","28px","28px","28px","28px","28px","0px","0px","0px","0px"],
-        "property:width": ["24px","24px","24px","24px","23px","23px","24px","24px","24px","24px","24px","24px"]
+        "property:width": "24px"
       },
       "close": {
         "slot:light": ["oklch(0.637 0.237 25.33)","oklch(0.637 0.237 25.33)","oklch(0.637 0.237 25.33)","oklch(0.637 0.237 25.33)","oklch(0.7055 0.1817 26.63)","oklch(0.6938 0.1615 23.95)","oklch(0.637 0.237 25.33)","oklch(0.637 0.237 25.33)","oklch(0.637 0.237 25.33)","oklch(0.637 0.237 25.33)","oklch(0.637 0.237 25.33)","oklch(0.637 0.237 25.33)"]

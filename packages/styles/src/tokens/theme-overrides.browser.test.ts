@@ -241,6 +241,66 @@ describe('theme-private material under data-a63-theme', () => {
     }
   })
 
+  it.each([
+    ['no mode', {}],
+    ['light', { 'data-a63-mode': 'light' }],
+    ['dark', { 'data-a63-mode': 'dark' }],
+  ] as const)(
+    'macos answers more contrast and less transparency on the page itself, in %s',
+    async (_, attributes) => {
+      const session = cdp() as { send: (method: string, params: object) => Promise<unknown> }
+      const probe = document.createElement('i')
+      root().append(probe)
+      const alpha = (token: string) => {
+        probe.style.backgroundColor = `color-mix(in srgb, var(${token}) 100%, transparent)`
+        const [, value] = /\/ ([\d.]+)\)$/.exec(getComputedStyle(probe).backgroundColor) ?? []
+        return Number(value ?? 1)
+      }
+      root().setAttribute('data-a63-theme', 'macos')
+      for (const [name, value] of Object.entries(attributes)) root().setAttribute(name, value)
+      try {
+        expect(alpha('--a63-focus-ring')).toBeLessThan(1)
+        expect(alpha('--a63-menu-popup-background')).toBeLessThan(1)
+        const bright = cssVar('--a63-action-primary')
+        await session.send('Emulation.setEmulatedMedia', {
+          features: [
+            { name: 'prefers-contrast', value: 'more' },
+            { name: 'prefers-reduced-transparency', value: 'reduce' },
+          ],
+        })
+        expect(alpha('--a63-focus-ring')).toBe(1)
+        expect(cssVar('--a63-action-primary')).not.toBe(bright)
+        expect(alpha('--a63-menu-popup-background')).toBe(1)
+      } finally {
+        await session.send('Emulation.setEmulatedMedia', { features: [] })
+        probe.remove()
+      }
+    }
+  )
+
+  it('macos keeps the control text of the iOS language and of a phone', () => {
+    const sizes = () =>
+      ['xs', 'sm', 'md', 'lg', 'xl'].map(step => {
+        const probe = document.createElement('i')
+        probe.style.fontSize = `var(--a63-control-font-size-${step})`
+        root().append(probe)
+        const size = getComputedStyle(probe).fontSize
+        probe.remove()
+        return size
+      })
+    for (const [name, value] of [
+      ['data-a63-design-language', 'ios'],
+      ['data-a63-form-factor', 'phone'],
+    ] as const) {
+      root().setAttribute(name, value)
+      root().setAttribute('data-a63-theme', 'modern')
+      const environment = sizes()
+      root().setAttribute('data-a63-theme', 'macos')
+      expect(sizes(), value).toEqual(environment)
+      root().removeAttribute(name)
+    }
+  })
+
   it('terminal sets every word in the mono face', () => {
     root().setAttribute('data-a63-theme', 'terminal')
     expect(cssVar('--a63-font-app')).toBe(cssVar('--font-family-mono'))

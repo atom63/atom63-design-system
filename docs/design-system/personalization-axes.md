@@ -110,7 +110,7 @@ Status: ✅ built · 🟡 partial · 🔲 planned
 - ✅ nested scopes — every token built on the multiplier (the `--radius-*` ramp, `--a63-control-radius` and the slots that read it) is declared again on `[data-a63-radius]`, so a nested scope recomputes its corners; themes that set the control radius restate it there
 
 **Panel** — *solid or translucent panel and overlay fills.*
-- ✅ `--a63-surface-opacity` via `tokens/panel.css`: 1 when solid, 0.8 when translucent. It scales both stops of the `--a63-surface-panel` and `--a63-surface-overlay` mixes, so cards, menus, popovers and dialogs let what is behind them show through
+- ✅ `--a63-surface-opacity` via `tokens/panel.css`: 1 when solid, 0.8 when translucent. It scales both stops of the `--a63-surface-panel` and `--a63-surface-overlay` mixes, so cards, menus, popovers and dialogs let what is behind them show through. The macOS theme's menus are glass when solid too, and thinner when translucent
 - ✅ backdrop via `tokens/panel.native.css`: `--a63-panel-backdrop` blurs and saturates what shows through a translucent fill (none when solid); `--a63-surface-backdrop` and `--a63-overlay-backdrop` read it by default
 - ✅ nested scopes — `[data-a63-panel]` is a colour scope, so a nested scope recomputes its fills
 - A theme with its own surface material (aqua, terminal) declares its fills in the theme layer and scales them by the same opacity; it may keep a backdrop of its own

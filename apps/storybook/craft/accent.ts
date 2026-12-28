@@ -12,7 +12,8 @@
  * sentence is part of the text, not a cue. Nested paint is one cue: a
  * primary Button's label is the Button. A checked checkbox, radio or switch is
  * form state the system paints in the accent, as the platform's
- * `accent-color` does, not a cue the view chose.
+ * `accent-color` does, not a cue the view chose. So is a neutral selection,
+ * Slider or Progress in a theme that paints those in the accent (macOS).
  */
 import composition from '../../../packages/design/policies/composition.json'
 import { toRgba } from './boundaries'
@@ -40,6 +41,14 @@ const MARKED_CUES = [
 
 /** Choice controls, whose checked state the system paints in the accent. */
 const CHOICE_SELECTOR = '[role="checkbox"], [role="radio"], [role="switch"]'
+
+/** The parts a theme may paint in the accent with no `tone="accent"` asked for. */
+const NEUTRAL_PARTS = [
+  '.a63-Progress-indicator',
+  '.a63-Slider-indicator',
+  '.a63-SegmentedControl-indicator',
+  '.a63-Tabs-indicator',
+].join(', ')
 
 /** A theme scope of the theme matrix starts a view of its own. */
 const VIEW_SELECTOR = '[data-a63-theme]'
@@ -99,6 +108,7 @@ export function checkAccentCues(root: Element): AccentViolation[] {
       if (cues.some(cue => cue.contains(element))) continue
       if (!isVisible(element)) continue
       const marked = element.matches(MARKED_CUES)
+      if (element.matches(NEUTRAL_PARTS) && !element.closest(MARKED_CUES)) continue
       if (!marked && (element.closest(CHOICE_SELECTOR) || !paintedAccent(element, colours))) {
         continue
       }

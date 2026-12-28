@@ -270,10 +270,7 @@
       "when": {},
       "properties": {
         "width": {
-          "var": "--a63-window-control-width",
-          "fallback": {
-            "var": "--a63-os-window-action-width"
-          }
+          "var": "--a63-os-window-action-width"
         },
         "height": {
           "var": "--a63-os-window-action-height"

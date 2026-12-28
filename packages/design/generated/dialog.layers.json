@@ -96,6 +96,12 @@
        ]
       },
       {
+       "fn": "brightness",
+       "args": [
+        0.7
+       ]
+      },
+      {
        "fn": "blur",
        "args": [
         {

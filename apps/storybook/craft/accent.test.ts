@@ -54,6 +54,14 @@ describe('accent cues', () => {
     expect(checkAccentCues(root)).toEqual([])
   })
 
+  it('leaves out a neutral Progress a theme paints in the accent, and counts one that asks for it', () => {
+    const bar = (tone: string) =>
+      `<div data-tone="${tone}"><div class="a63-Progress-indicator" style="width: 80px; height: 8px; background: ${ACCENT}"></div></div>`
+    const two = primary('Save') + primary('Send')
+    expect(checkAccentCues(mount(two + bar('neutral')))).toEqual([])
+    expect(checkAccentCues(mount(two + bar('accent')))).toHaveLength(1)
+  })
+
   it('counts each theme scope as a view of its own', () => {
     const view = (theme: string) =>
       `<div data-a63-theme="${theme}" data-a63-mode="light">${primary('Save')}${primary('Send')}</div>`

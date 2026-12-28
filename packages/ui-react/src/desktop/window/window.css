@@ -183,7 +183,7 @@
 
 /* One control: the cell the system gives it, so its target is larger than what it draws. */
 .a63-Window .a63-Window-controls .a63-Window-control {
-  width: var(--a63-window-control-width, var(--a63-os-window-action-width));
+  width: var(--a63-os-window-action-width);
   height: var(--a63-os-window-action-height);
   background-color: transparent;
   border: 0;

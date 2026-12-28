@@ -11,3 +11,8 @@
   /* A dialog dims what is behind it and leaves it sharp. */
   --a63-scrim-backdrop: none;
 }
+
+/* Dark glass also dims what is behind it, so its light text reads over a bright window. */
+[data-a63-theme='macos']:is(.dark, [data-a63-mode='dark']) {
+  --a63-overlay-backdrop: saturate(1.5) brightness(0.7) blur(25px);
+}

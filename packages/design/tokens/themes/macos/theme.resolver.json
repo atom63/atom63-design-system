@@ -1,6 +1,6 @@
 {
   "version": "2025.10",
-  "description": "macOS theme: the Mac of today.\n\nMeasured on macOS 27: white or near-black windows with a deep soft shadow, grey button fills with no edge, the system blue as the accent, and menus of blurred glass. It is a look of its own beside Aqua, which stays the early Mac OS X. The text face is the reader’s own system font; nothing of Apple’s is shipped.\n\nThe user’s axes win: another brand replaces the blue, and font, radius, type scale, density, tint and panel all reach it. The accent’s white label is 3.5:1, as on a Mac; 11-more-contrast takes the deeper step for viewers who ask.\n\nMODE-SPLIT: the light and dark palettes are declared on the theme element and again on nested mode scopes.",
+  "description": "macOS theme: the Mac of today.\n\nMeasured on macOS 27: white or near-black windows with a deep soft shadow, grey button fills with no edge, the system blue as the accent, and menus of blurred glass. It is a look of its own beside Aqua, which stays the early Mac OS X. The text face is the reader’s own system font; nothing of Apple’s is shipped.\n\nThe user’s axes win: another brand replaces the blue, and font, radius, type scale, density, tint and panel all reach it. The accent’s white label is 3.4:1 in light mode and 3.1:1 in dark, as on a Mac; 11-more-contrast takes the deeper step for viewers who ask.\n\nMODE-SPLIT: the light and dark palettes are declared on the theme element and again on nested mode scopes.",
   "sets": {
     "01-data-a63-theme-macos": {
       "sources": [
@@ -1551,16 +1551,6 @@
                     "unit": "px"
                   }
                 }
-              },
-              "control": {
-                "width": {
-                  "$type": "dimension",
-                  "$value": {
-                    "value": 23,
-                    "unit": "px"
-                  },
-                  "$description": "23px from light to light."
-                }
               }
             },
             "dialog": {
@@ -2557,6 +2547,33 @@
                   }
                 }
               },
+              "danger": {
+                "$type": "color",
+                "$value": "{color.danger.600}",
+                "$description": "A step deeper than the shared red, so it reads 4.5:1 on the grey sidebar at every tint.",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "mix": {
+                      "space": "oklab",
+                      "stops": [
+                        {
+                          "color": {
+                            "ref": "color.danger.600"
+                          },
+                          "weight": {
+                            "dim": [94, "%"]
+                          }
+                        },
+                        {
+                          "color": {
+                            "keyword": "black"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
               "tertiary": {
                 "$type": "color",
                 "$value": "{surface.light.11}",
@@ -2575,7 +2592,7 @@
                                     "ref": "surface.light.11"
                                   },
                                   "weight": {
-                                    "dim": [70, "%"]
+                                    "dim": [74, "%"]
                                   }
                                 },
                                 {
@@ -4728,6 +4745,10 @@
                   }
                 }
               },
+              "danger": {
+                "$type": "color",
+                "$value": "{color.danger.400}"
+              },
               "tertiary": {
                 "$type": "color",
                 "$value": "{surface.dark.11}",
@@ -6586,13 +6607,43 @@
                         "op": "+",
                         "args": [
                           {
-                            "op": "*",
+                            "op": "+",
                             "args": [
                               {
-                                "ref": "typography.2xs.font-size"
+                                "op": "*",
+                                "args": [
+                                  {
+                                    "ref": "typography.2xs.font-size"
+                                  },
+                                  {
+                                    "ref": "a63.environment.desktop"
+                                  }
+                                ]
                               },
                               {
-                                "ref": "a63.environment.desktop"
+                                "op": "*",
+                                "args": [
+                                  {
+                                    "ref": "typography.xs.font-size"
+                                  },
+                                  {
+                                    "op": "-",
+                                    "args": [
+                                      {
+                                        "op": "-",
+                                        "args": [
+                                          1,
+                                          {
+                                            "ref": "a63.environment.desktop"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "ref": "a63.environment.phone"
+                                      }
+                                    ]
+                                  }
+                                ]
                               }
                             ]
                           },
@@ -6603,13 +6654,7 @@
                                 "ref": "typography.xs.font-size"
                               },
                               {
-                                "op": "-",
-                                "args": [
-                                  1,
-                                  {
-                                    "ref": "a63.environment.desktop"
-                                  }
-                                ]
+                                "ref": "a63.environment.phone"
                               }
                             ]
                           }
@@ -6627,13 +6672,43 @@
                         "op": "+",
                         "args": [
                           {
-                            "op": "*",
+                            "op": "+",
                             "args": [
                               {
-                                "ref": "typography.xs.font-size"
+                                "op": "*",
+                                "args": [
+                                  {
+                                    "ref": "typography.xs.font-size"
+                                  },
+                                  {
+                                    "ref": "a63.environment.desktop"
+                                  }
+                                ]
                               },
                               {
-                                "ref": "a63.environment.desktop"
+                                "op": "*",
+                                "args": [
+                                  {
+                                    "ref": "typography.sm.font-size"
+                                  },
+                                  {
+                                    "op": "-",
+                                    "args": [
+                                      {
+                                        "op": "-",
+                                        "args": [
+                                          1,
+                                          {
+                                            "ref": "a63.environment.desktop"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "ref": "a63.environment.phone"
+                                      }
+                                    ]
+                                  }
+                                ]
                               }
                             ]
                           },
@@ -6644,13 +6719,7 @@
                                 "ref": "typography.base.font-size"
                               },
                               {
-                                "op": "-",
-                                "args": [
-                                  1,
-                                  {
-                                    "ref": "a63.environment.desktop"
-                                  }
-                                ]
+                                "ref": "a63.environment.phone"
                               }
                             ]
                           }
@@ -6668,13 +6737,43 @@
                         "op": "+",
                         "args": [
                           {
-                            "op": "*",
+                            "op": "+",
                             "args": [
                               {
-                                "ref": "typography.sm.font-size"
+                                "op": "*",
+                                "args": [
+                                  {
+                                    "ref": "typography.sm.font-size"
+                                  },
+                                  {
+                                    "ref": "a63.environment.desktop"
+                                  }
+                                ]
                               },
                               {
-                                "ref": "a63.environment.desktop"
+                                "op": "*",
+                                "args": [
+                                  {
+                                    "ref": "typography.base.font-size"
+                                  },
+                                  {
+                                    "op": "-",
+                                    "args": [
+                                      {
+                                        "op": "-",
+                                        "args": [
+                                          1,
+                                          {
+                                            "ref": "a63.environment.desktop"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "ref": "a63.environment.phone"
+                                      }
+                                    ]
+                                  }
+                                ]
                               }
                             ]
                           },
@@ -6685,13 +6784,7 @@
                                 "ref": "typography.base.font-size"
                               },
                               {
-                                "op": "-",
-                                "args": [
-                                  1,
-                                  {
-                                    "ref": "a63.environment.desktop"
-                                  }
-                                ]
+                                "ref": "a63.environment.phone"
                               }
                             ]
                           }
@@ -6710,13 +6803,43 @@
                         "op": "+",
                         "args": [
                           {
-                            "op": "*",
+                            "op": "+",
                             "args": [
                               {
-                                "ref": "typography.sm.font-size"
+                                "op": "*",
+                                "args": [
+                                  {
+                                    "ref": "typography.sm.font-size"
+                                  },
+                                  {
+                                    "ref": "a63.environment.desktop"
+                                  }
+                                ]
                               },
                               {
-                                "ref": "a63.environment.desktop"
+                                "op": "*",
+                                "args": [
+                                  {
+                                    "ref": "typography.lg.font-size"
+                                  },
+                                  {
+                                    "op": "-",
+                                    "args": [
+                                      {
+                                        "op": "-",
+                                        "args": [
+                                          1,
+                                          {
+                                            "ref": "a63.environment.desktop"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "ref": "a63.environment.phone"
+                                      }
+                                    ]
+                                  }
+                                ]
                               }
                             ]
                           },
@@ -6727,13 +6850,7 @@
                                 "ref": "typography.base.font-size"
                               },
                               {
-                                "op": "-",
-                                "args": [
-                                  1,
-                                  {
-                                    "ref": "a63.environment.desktop"
-                                  }
-                                ]
+                                "ref": "a63.environment.phone"
                               }
                             ]
                           }
@@ -6751,13 +6868,43 @@
                         "op": "+",
                         "args": [
                           {
-                            "op": "*",
+                            "op": "+",
                             "args": [
                               {
-                                "ref": "typography.md.font-size"
+                                "op": "*",
+                                "args": [
+                                  {
+                                    "ref": "typography.md.font-size"
+                                  },
+                                  {
+                                    "ref": "a63.environment.desktop"
+                                  }
+                                ]
                               },
                               {
-                                "ref": "a63.environment.desktop"
+                                "op": "*",
+                                "args": [
+                                  {
+                                    "ref": "typography.lg.font-size"
+                                  },
+                                  {
+                                    "op": "-",
+                                    "args": [
+                                      {
+                                        "op": "-",
+                                        "args": [
+                                          1,
+                                          {
+                                            "ref": "a63.environment.desktop"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "ref": "a63.environment.phone"
+                                      }
+                                    ]
+                                  }
+                                ]
                               }
                             ]
                           },
@@ -6768,105 +6915,12 @@
                                 "ref": "typography.lg.font-size"
                               },
                               {
-                                "op": "-",
-                                "args": [
-                                  1,
-                                  {
-                                    "ref": "a63.environment.desktop"
-                                  }
-                                ]
+                                "ref": "a63.environment.phone"
                               }
                             ]
                           }
                         ]
                       }
-                    }
-                  }
-                }
-              },
-              "min-size": {
-                "$type": "dimension",
-                "$value": {
-                  "value": 0,
-                  "unit": "px"
-                },
-                "$description": "A mini Mac control is 16px tall. The hit area keeps 24px, and 44px by touch.",
-                "$extensions": {
-                  "io.atom63.derive": {
-                    "calc": {
-                      "op": "-",
-                      "args": [
-                        {
-                          "dim": [2, "rem"]
-                        },
-                        {
-                          "op": "*",
-                          "args": [
-                            {
-                              "op": "-",
-                              "args": [
-                                {
-                                  "dim": [2, "rem"]
-                                },
-                                {
-                                  "dim": [1, "rem"]
-                                }
-                              ]
-                            },
-                            {
-                              "ref": "a63.environment.desktop"
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  }
-                }
-              },
-              "min-size-lg": {
-                "$type": "dimension",
-                "$value": "{a63.control.min-size}"
-              },
-              "min-size-xl": {
-                "$type": "dimension",
-                "$value": "{a63.control.min-size}"
-              }
-            },
-            "row": {
-              "min-size": {
-                "$type": "dimension",
-                "$value": {
-                  "value": 0,
-                  "unit": "px"
-                },
-                "$extensions": {
-                  "io.atom63.derive": {
-                    "calc": {
-                      "op": "-",
-                      "args": [
-                        {
-                          "dim": [2.75, "rem"]
-                        },
-                        {
-                          "op": "*",
-                          "args": [
-                            {
-                              "op": "-",
-                              "args": [
-                                {
-                                  "dim": [2.75, "rem"]
-                                },
-                                {
-                                  "dim": [1, "rem"]
-                                }
-                              ]
-                            },
-                            {
-                              "ref": "a63.environment.desktop"
-                            }
-                          ]
-                        }
-                      ]
                     }
                   }
                 }
@@ -7234,7 +7288,7 @@
       ],
       "$extensions": {
         "io.atom63.css": {
-          "selector": "[data-a63-theme='macos'],\n[data-a63-theme='macos'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode])",
+          "selector": "[data-a63-theme='macos']:is(:root, [data-a63-theme]),\n[data-a63-theme='macos'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode])",
           "atRule": "@media (prefers-contrast: more)"
         }
       }
@@ -7242,7 +7296,7 @@
     "13-less-transparency": {
       "$extensions": {
         "io.atom63.css": {
-          "selector": "[data-a63-theme='macos'],\n[data-a63-theme='macos'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode])",
+          "selector": "[data-a63-theme='macos']:is(:root, [data-a63-theme]),\n[data-a63-theme='macos'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode])",
           "atRule": "@media (prefers-reduced-transparency: reduce)"
         }
       },
@@ -7275,7 +7329,8 @@
               "font-size": {
                 "xs": {
                   "$type": "dimension",
-                  "$value": "{typography.xs.font-size}"
+                  "$value": "{typography.xs.font-size}",
+                  "$description": "Another theme inside this one takes its environment’s sizes back, at no specificity, so its own values win."
                 },
                 "sm": {
                   "$type": "dimension",
@@ -7534,93 +7589,6 @@
                           }
                         ]
                       }
-                    }
-                  }
-                }
-              },
-              "min-size": {
-                "$type": "dimension",
-                "$value": {
-                  "value": 0,
-                  "unit": "px"
-                },
-                "$description": "Another theme inside this one takes its environment’s sizes back, at no specificity, so its own values win.",
-                "$extensions": {
-                  "io.atom63.derive": {
-                    "calc": {
-                      "op": "-",
-                      "args": [
-                        {
-                          "dim": [2, "rem"]
-                        },
-                        {
-                          "op": "*",
-                          "args": [
-                            {
-                              "op": "-",
-                              "args": [
-                                {
-                                  "dim": [2, "rem"]
-                                },
-                                {
-                                  "dim": [1.5, "rem"]
-                                }
-                              ]
-                            },
-                            {
-                              "ref": "a63.environment.desktop"
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  }
-                }
-              },
-              "min-size-lg": {
-                "$type": "dimension",
-                "$value": "{a63.control.min-size}"
-              },
-              "min-size-xl": {
-                "$type": "dimension",
-                "$value": "{a63.control.min-size}"
-              }
-            },
-            "row": {
-              "min-size": {
-                "$type": "dimension",
-                "$value": {
-                  "value": 0,
-                  "unit": "px"
-                },
-                "$extensions": {
-                  "io.atom63.derive": {
-                    "calc": {
-                      "op": "-",
-                      "args": [
-                        {
-                          "dim": [2.75, "rem"]
-                        },
-                        {
-                          "op": "*",
-                          "args": [
-                            {
-                              "op": "-",
-                              "args": [
-                                {
-                                  "dim": [2.75, "rem"]
-                                },
-                                {
-                                  "dim": [1.5, "rem"]
-                                }
-                              ]
-                            },
-                            {
-                              "ref": "a63.environment.desktop"
-                            }
-                          ]
-                        }
-                      ]
                     }
                   }
                 }

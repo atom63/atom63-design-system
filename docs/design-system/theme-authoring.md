@@ -53,13 +53,18 @@ not exactly one default.
 ### A theme that passes for a system
 
 `macos` draws today's Mac, for OS63 and for apps that should sit on a Mac without standing out (`aqua` stays the early
-Mac OS X). It is a theme like any other, with four rules of its own:
+Mac OS X). It is a theme like any other, with five rules of its own:
 
 - **It copies measurements, never material.** Colours, sizes and shadows are measured; no font file, icon, wallpaper or
   UI kit asset of the system is in the repository. The text face is `system-ui`, asked of the reader's machine.
-- **It is drawn as the system draws it, under WCAG's floor in two places:** white on the system blue (3.4:1 in light mode,
-  3.1:1 in dark) and the soft half-strength focus halo. `floorIn` in `packages/styles/src/test/shadcn-floor.ts` holds both to a
-  lower floor in this theme alone, and `prefers-contrast: more` restores the deeper blue and a solid ring.
+- **It is drawn as the system draws it, under WCAG's floor in four places.** White on the system blue (3.4:1 in light mode,
+  3.1:1 in dark) and the soft half-strength focus halo have a lower floor of their own, in this theme alone (`floorIn` in
+  `packages/styles/src/test/shadcn-floor.ts`). The accent as a picture (a sidebar icon) falls under 3:1 for a light brand such
+  as green, and the small grey and red text of a glass menu can fall under 4.5:1 over a window of the opposite mode; no
+  test measures those two. `prefers-contrast: more` brings the deeper accent and a solid ring, and
+  `prefers-reduced-transparency` solid menus.
+- **Its menus are glass under every panel choice.** `solid`, the default, cannot be told from no choice, so it keeps the
+  Mac's own glass and `translucent` thins it.
 - **The accent follows the brand.** The exact system blue is only for the blue brand (or none); every other brand gives
   its own bright step.
 - **Its sizes stop at the phone.** `--a63-environment-desktop` is 1 where the web's sizes apply and 0 in the iOS language

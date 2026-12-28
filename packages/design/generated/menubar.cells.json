@@ -10,7 +10,7 @@
     "--a63-control-font-size-sm": ["13px","13px","13px","13px","12px","12px","13px","13px","13px","13px","13px","13px"],
     "--a63-control-font-weight": "500",
     "--a63-control-height-sm": "28px",
-    "--a63-control-min-size": ["24px","24px","24px","24px","16px","16px","24px","24px","24px","24px","24px","24px"],
+    "--a63-control-min-size": "24px",
     "--a63-control-radius": ["10px","10px","8px","8px","6px","6px","10px","10px","0px","0px","0px","0px"],
     "--a63-density-scale": ["1","1","1","1","0.75","0.75","1","1","1","1","1","1"],
     "--a63-focus-ring": ["oklch(0.5081 0.1951 259.18)","oklch(0.7821 0.1176 246.45)","oklch(0.5081 0.1951 259.18)","oklch(0.7821 0.1176 246.45)","oklch(0.6321 0.2018 254.09 / 0.55)","oklch(0.6515 0.192 251.47 / 0.65)","oklch(0.5081 0.1951 259.18 / 0.5)","oklch(0.7821 0.1176 246.45 / 0.5)","oklch(0.3876 0.1723 261.44)","oklch(0.7821 0.1176 246.45)","oklch(0.5081 0.1951 259.18)","oklch(0.8556 0.0813 237.91)"],
@@ -31,7 +31,7 @@
         "property:border-radius": ["10px","10px","8px","8px","10px","10px","10px","10px","0px","0px","0px","0px"],
         "property:font-family": ["Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","\"Lucida Grande\", Go, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","\"Lucida Grande\", Go, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","system-ui, ui-sans-serif, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","system-ui, ui-sans-serif, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Tahoma, Verdana, Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Tahoma, Verdana, Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","\"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans Mono CJK SC\", \"WenQuanYi Zen Hei Mono\", monospace","\"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans Mono CJK SC\", \"WenQuanYi Zen Hei Mono\", monospace"],
         "property:gap": "2px",
-        "property:min-height": ["28px","28px","28px","28px","21px","21px","28px","28px","28px","28px","28px","28px"],
+        "property:min-height": ["28px","28px","28px","28px","24px","24px","28px","28px","28px","28px","28px","28px"],
         "property:padding": "2px"
       },
       "trigger": {

@@ -910,7 +910,6 @@
     "--a63-widget-rim-width",
     "--a63-widget-shadow",
     "--a63-window-close-color",
-    "--a63-window-control-width",
     "--a63-window-controls-gap",
     "--a63-window-inactive-shadow",
     "--a63-window-light-gloss",
@@ -4740,9 +4739,6 @@
       "readOnly": true
     },
     "--a63-window-close-color": {
-      "tier": "internal"
-    },
-    "--a63-window-control-width": {
       "tier": "internal"
     },
     "--a63-window-controls-gap": {

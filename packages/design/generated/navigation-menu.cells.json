@@ -9,7 +9,7 @@
     "--a63-control-font-weight": "500",
     "--a63-control-height-sm": "28px",
     "--a63-control-icon-size-sm": "14px",
-    "--a63-control-min-size": ["24px","24px","24px","24px","16px","16px","24px","24px","24px","24px","24px","24px"],
+    "--a63-control-min-size": "24px",
     "--a63-control-padding-inline-sm": "10px",
     "--a63-control-radius": ["10px","10px","8px","8px","6px","6px","10px","10px","0px","0px","0px","0px"],
     "--a63-density-scale": ["1","1","1","1","0.75","0.75","1","1","1","1","1","1"],
@@ -41,7 +41,7 @@
         "property:font-weight": "500",
         "property:gap": "4px",
         "property:line-height": "1",
-        "property:min-height": ["28px","28px","28px","28px","21px","21px","28px","28px","28px","28px","28px","28px"],
+        "property:min-height": ["28px","28px","28px","28px","24px","24px","28px","28px","28px","28px","28px","28px"],
         "property:padding-inline": "10px"
       },
       "trigger-icon": {
@@ -65,7 +65,7 @@
         "property:color": ["oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.1827 0 none)","oklch(0.9695 0 none)","oklch(0.1461 0 none)","oklch(0.9847 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2016 0.0896 261.44)","oklch(0.9308 0.0424 229.08)"],
         "property:font-size": ["13px","13px","13px","13px","12px","12px","13px","13px","13px","13px","13px","13px"],
         "property:gap": "8px",
-        "property:min-height": ["28px","28px","28px","28px","21px","21px","28px","28px","28px","28px","28px","28px"],
+        "property:min-height": ["28px","28px","28px","28px","24px","24px","28px","28px","28px","28px","28px","28px"],
         "property:padding": "8px"
       }
     },

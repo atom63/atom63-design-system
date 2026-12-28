@@ -371,12 +371,12 @@ const CAUSES: Cause[] = [
     pairs: {
       '--a63-border-danger on --a63-surface-control-hover over --a63-surface-page < 3:1': {
         contexts: 2,
-        fingerprint: '92eb55fd',
+        fingerprint: '0bc9c3bf',
         worst: 2.95,
       },
       '--a63-border-danger on --a63-surface-control-hover over --a63-surface-panel < 3:1': {
         contexts: 1,
-        fingerprint: '3e809d6d',
+        fingerprint: '8e8d4f37',
         worst: 2.98,
       },
     },
@@ -387,17 +387,17 @@ const CAUSES: Cause[] = [
     pairs: {
       '--a63-text-danger on --a63-surface-muted < 4.5:1': {
         contexts: 28,
-        fingerprint: 'b3a6f3e5',
+        fingerprint: 'c6fd5845',
         worst: 4.47,
       },
       '--a63-text-danger on --a63-surface-recessed < 4.5:1': {
         contexts: 28,
-        fingerprint: 'b3a6f3e5',
+        fingerprint: 'c6fd5845',
         worst: 4.47,
       },
       '--a63-text-danger on --a63-surface-sidebar < 4.5:1': {
         contexts: 28,
-        fingerprint: 'b3a6f3e5',
+        fingerprint: 'c6fd5845',
         worst: 4.47,
       },
     },
@@ -408,17 +408,17 @@ const CAUSES: Cause[] = [
     pairs: {
       '--a63-text-accent on --a63-surface-muted < 4.5:1': {
         contexts: 438,
-        fingerprint: 'b5b2e415',
+        fingerprint: '04cfb039',
         worst: 4.26,
       },
       '--a63-text-accent on --a63-surface-recessed < 4.5:1': {
         contexts: 438,
-        fingerprint: 'b5b2e415',
+        fingerprint: '04cfb039',
         worst: 4.26,
       },
       '--a63-text-accent on --a63-surface-sidebar < 4.5:1': {
         contexts: 438,
-        fingerprint: 'b5b2e415',
+        fingerprint: '04cfb039',
         worst: 4.26,
       },
     },
@@ -428,11 +428,11 @@ const CAUSES: Cause[] = [
     worst: '4.29 at modern/light brand=rose surface=- tint=98%',
     pairs: {
       '--a63-category-fuchsia-subtle-foreground on --a63-category-fuchsia-subtle over --a63-surface-page < 4.5:1':
-        { contexts: 443, fingerprint: '71eb7c6b', worst: 4.41 },
+        { contexts: 684, fingerprint: 'e42fd9f7', worst: 4.41 },
       '--a63-category-red-subtle-foreground on --a63-category-red-subtle over --a63-surface-page < 4.5:1':
-        { contexts: 345, fingerprint: 'c19e128b', worst: 4.45 },
+        { contexts: 488, fingerprint: '58cce70f', worst: 4.45 },
       '--a63-category-sky-subtle-foreground on --a63-category-sky-subtle over --a63-surface-page < 4.5:1':
-        { contexts: 912, fingerprint: 'fd61c1a1', worst: 4.29 },
+        { contexts: 1622, fingerprint: 'f5945b4b', worst: 4.29 },
     },
   },
   {
@@ -440,13 +440,13 @@ const CAUSES: Cause[] = [
     worst: '4.10 at modern/light brand=auto(h120 s0.9) surface=- tint=100%',
     pairs: {
       '--a63-selected-accent-foreground on --a63-selected-accent-background over --a63-surface-page < 4.5:1':
-        { contexts: 1935, fingerprint: 'b139fe85', worst: 4.1 },
+        { contexts: 1935, fingerprint: '2167dd87', worst: 4.1 },
       '--a63-selected-accent-foreground on --a63-selected-accent-background over --a63-surface-panel < 4.5:1':
-        { contexts: 1184, fingerprint: 'd26cb007', worst: 4.24 },
+        { contexts: 1184, fingerprint: 'f8d50cd3', worst: 4.24 },
       'var(--a63-selected-accent-foreground) on var(--a63-selected-accent-background) over --a63-surface-page < 4.5:1':
-        { contexts: 1935, fingerprint: 'b139fe85', worst: 4.1 },
+        { contexts: 1935, fingerprint: '2167dd87', worst: 4.1 },
       'var(--a63-selected-accent-foreground) on var(--a63-selected-accent-background) over --a63-surface-panel < 4.5:1':
-        { contexts: 1184, fingerprint: 'd26cb007', worst: 4.24 },
+        { contexts: 1184, fingerprint: 'f8d50cd3', worst: 4.24 },
     },
   },
 ]

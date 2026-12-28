@@ -103,7 +103,7 @@ so the rows below stay true.
 | 13 | the danger border on the hover plate under a wallpaper plate (light): the plate's hover fill steps 0.03 below the plate's own page tone so it stays apart from it, and the danger border falls just under 3:1 | 2 | 2 | 2.95 | aqua/light brand=auto surface=- tint=0% plate |
 | 5 | --a63-text-danger on the muted fill | 3 | 33 | 4.47 | aqua/light brand=rose surface=- tint=99% |
 | 6 | --a63-text-accent on the muted fill with a wallpaper ramp | 3 | 442 | 4.26 | modern/light brand=auto(h120 s0.9) surface=- tint=100% |
-| 7 | the sky, fuchsia and red chips: -subtle-foreground on its own wash over the page | 3 | 912 | 4.29 | modern/light brand=rose surface=- tint=99% |
+| 7 | the sky, fuchsia and red chips: -subtle-foreground on its own wash over the page | 3 | 1622 | 4.29 | modern/light brand=rose surface=- tint=99% |
 | 8 | the accent selection: its foreground on its wash, with a wallpaper ramp or the plate | 4 | 2038 | 4.08 | aqua/light brand=auto(h120 s0.9) surface=sage tint=0% |
 | 10 | --a63-text-tertiary on the muted fill, one of the surfaces its doc promises | 1 | 3 | 4.49 | aqua/light brand=violet surface=mauve tint=2% |
 
@@ -235,7 +235,7 @@ font、input、form factor 不设置颜色角色。OS 轴会设置 Windows 标�
 | 13 | 壁纸 plate 下 hover 底板上的 danger 边框（浅色）：plate 的 hover 底比它自己的 page 色调暗 0.03 才分得开，danger 边框因此略低于 3:1 | 2 | 2 | 2.95 | aqua/light brand=auto surface=- tint=0% plate |
 | 5 | `--a63-text-danger` 放在 muted 底色上 | 3 | 33 | 4.47 | aqua/light brand=rose surface=- tint=99% |
 | 6 | `--a63-text-accent` 在壁纸色阶下放在 muted 底色上 | 3 | 442 | 4.26 | modern/light brand=auto(h120 s0.9) surface=- tint=100% |
-| 7 | sky、fuchsia、red 标签：-subtle-foreground 放在自己叠在 page 上的 wash 上 | 3 | 912 | 4.29 | modern/light brand=rose surface=- tint=99% |
+| 7 | sky、fuchsia、red 标签：-subtle-foreground 放在自己叠在 page 上的 wash 上 | 3 | 1622 | 4.29 | modern/light brand=rose surface=- tint=99% |
 | 8 | 强调色选中态：前景放在自己的 wash 上，出现在壁纸色阶或 plate 下 | 4 | 2038 | 4.08 | aqua/light brand=auto(h120 s0.9) surface=sage tint=0% |
 | 10 | `--a63-text-tertiary` 放在 muted 上（文档承诺的底色之一） | 1 | 3 | 4.49 | aqua/light brand=violet surface=mauve tint=2% |
 

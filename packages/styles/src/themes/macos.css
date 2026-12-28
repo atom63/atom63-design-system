@@ -6,7 +6,7 @@
  *
  * Measured on macOS 27: white or near-black windows with a deep soft shadow, grey button fills with no edge, the system blue as the accent, and menus of blurred glass. It is a look of its own beside Aqua, which stays the early Mac OS X. The text face is the reader’s own system font; nothing of Apple’s is shipped.
  *
- * The user’s axes win: another brand replaces the blue, and font, radius, type scale, density, tint and panel all reach it. The accent’s white label is 3.5:1, as on a Mac; 11-more-contrast takes the deeper step for viewers who ask.
+ * The user’s axes win: another brand replaces the blue, and font, radius, type scale, density, tint and panel all reach it. The accent’s white label is 3.4:1 in light mode and 3.1:1 in dark, as on a Mac; 11-more-contrast takes the deeper step for viewers who ask.
  *
  * MODE-SPLIT: the light and dark palettes are declared on the theme element and again on nested mode scopes.
  */
@@ -140,8 +140,6 @@
     --a63-window-light-inactive-shadow: inset 0 0 0 0.5px
       color-mix(in oklch, black 10%, transparent);
     --a63-window-controls-gap: 0px;
-    /* 23px from light to light. */
-    --a63-window-control-width: 23px;
     /* A Mac alert is much rounder than a window. */
     --a63-dialog-radius: calc(var(--radius-lg) * 2.6);
     --a63-progress-track-radius: var(--radius-full);
@@ -236,9 +234,11 @@
     /* The current row is a neutral plate; its icon keeps the accent. */
     --a63-surface-sidebar-selected: color-mix(in oklab, var(--surface-light-12) 5.5%, transparent);
     --a63-text-primary: color-mix(in oklab, var(--surface-light-12) 75%, black);
+    /* A step deeper than the shared red, so it reads 4.5:1 on the grey sidebar at every tint. */
+    --a63-text-danger: color-mix(in oklab, var(--color-danger-600) 94%, black);
     --a63-text-tertiary: color-mix(
       in oklab,
-      color-mix(in oklab, var(--surface-light-11) 70%, var(--surface-light-10))
+      color-mix(in oklab, var(--surface-light-11) 74%, var(--surface-light-10))
         calc(100% - var(--a63-surface-tint) * 0.3),
       var(--a63-brand-800) calc(var(--a63-surface-tint) * 0.3)
     );
@@ -409,6 +409,7 @@
     /* The current row is a neutral plate; its icon keeps the accent. */
     --a63-surface-sidebar-selected: color-mix(in oklab, var(--surface-dark-12) 11%, transparent);
     --a63-text-primary: color-mix(in oklab, var(--surface-dark-12) 60%, white);
+    --a63-text-danger: var(--color-danger-400);
     --a63-text-tertiary: color-mix(
       in oklab,
       color-mix(in oklab, var(--surface-dark-11) 37%, var(--surface-dark-10))
@@ -693,7 +694,8 @@
         color-mix(in oklab, var(--surface-light-12) 14%, transparent)
       )
       var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-12) 16%, transparent));
-    --a63-overlay-backdrop: saturate(1.5) blur(25px);
+    --a63-overlay-backdrop: var(--a63-if-light, saturate(1.5) blur(25px))
+      var(--a63-if-dark, saturate(1.5) brightness(0.7) blur(25px));
     --a63-overlay-inner-shadow: var(
         --a63-if-light,
         inset 0 0 0 0.5px color-mix(in oklch, white 70%, transparent),
@@ -901,13 +903,15 @@
     --a63-tabs-track-background: var(--a63-segment-track-background);
     --a63-text-accent: var(--a63-if-light, color-mix(in oklab, var(--a63-brand-text) 94%, black))
       var(--a63-if-dark, var(--a63-brand-400));
+    --a63-text-danger: var(--a63-if-light, color-mix(in oklab, var(--color-danger-600) 94%, black))
+      var(--a63-if-dark, var(--color-danger-400));
     --a63-text-primary: var(--a63-if-light, color-mix(in oklab, var(--surface-light-12) 75%, black))
       var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-12) 60%, white));
     --a63-text-tertiary: var(
         --a63-if-light,
         color-mix(
           in oklab,
-          color-mix(in oklab, var(--surface-light-11) 70%, var(--surface-light-10))
+          color-mix(in oklab, var(--surface-light-11) 74%, var(--surface-light-10))
             calc(100% - var(--a63-surface-tint) * 0.3),
           var(--a63-brand-800) calc(var(--a63-surface-tint) * 0.3)
         )
@@ -1022,30 +1026,35 @@
     --a63-density-scale: calc(1 - (1 - 0.75) * var(--a63-environment-desktop));
     --a63-control-font-size-xs: calc(
       var(--typography-2xs-font-size) * var(--a63-environment-desktop) +
-        var(--typography-xs-font-size) * (1 - var(--a63-environment-desktop))
+        var(--typography-xs-font-size) *
+        (1 - var(--a63-environment-desktop) - var(--a63-environment-phone)) +
+        var(--typography-xs-font-size) * var(--a63-environment-phone)
     );
     --a63-control-font-size-sm: calc(
       var(--typography-xs-font-size) * var(--a63-environment-desktop) +
-        var(--typography-base-font-size) * (1 - var(--a63-environment-desktop))
+        var(--typography-sm-font-size) *
+        (1 - var(--a63-environment-desktop) - var(--a63-environment-phone)) +
+        var(--typography-base-font-size) * var(--a63-environment-phone)
     );
     /* A Mac sets its controls in 13px, a step under the web. Each size follows the type-scale axis. */
     --a63-control-font-size-md: calc(
       var(--typography-sm-font-size) * var(--a63-environment-desktop) +
-        var(--typography-base-font-size) * (1 - var(--a63-environment-desktop))
+        var(--typography-base-font-size) *
+        (1 - var(--a63-environment-desktop) - var(--a63-environment-phone)) +
+        var(--typography-base-font-size) * var(--a63-environment-phone)
     );
     --a63-control-font-size-lg: calc(
       var(--typography-sm-font-size) * var(--a63-environment-desktop) +
-        var(--typography-base-font-size) * (1 - var(--a63-environment-desktop))
+        var(--typography-lg-font-size) *
+        (1 - var(--a63-environment-desktop) - var(--a63-environment-phone)) +
+        var(--typography-base-font-size) * var(--a63-environment-phone)
     );
     --a63-control-font-size-xl: calc(
       var(--typography-md-font-size) * var(--a63-environment-desktop) +
-        var(--typography-lg-font-size) * (1 - var(--a63-environment-desktop))
+        var(--typography-lg-font-size) *
+        (1 - var(--a63-environment-desktop) - var(--a63-environment-phone)) +
+        var(--typography-lg-font-size) * var(--a63-environment-phone)
     );
-    /* A mini Mac control is 16px tall. The hit area keeps 24px, and 44px by touch. */
-    --a63-control-min-size: calc(2rem - (2rem - 1rem) * var(--a63-environment-desktop));
-    --a63-control-min-size-lg: var(--a63-control-min-size);
-    --a63-control-min-size-xl: var(--a63-control-min-size);
-    --a63-row-min-size: calc(2.75rem - (2.75rem - 1rem) * var(--a63-environment-desktop));
     /* A wide knob in a 54 by 24px track. */
     --a63-switch-thumb-size: calc(22px - (22px - 20px) * var(--a63-environment-desktop));
     --a63-switch-thumb-inset: calc(2px - (2px - 1px) * var(--a63-environment-desktop));
@@ -1123,7 +1132,7 @@
 
   @media (prefers-contrast: more) {
     /* source: packages/design/tokens/themes/macos/theme.resolver.json#/sets/11-more-contrast */
-    [data-a63-theme='macos'],
+    [data-a63-theme='macos']:is(:root, [data-a63-theme]),
     [data-a63-theme='macos']
       :is(
         [data-a63-brand],
@@ -1170,7 +1179,7 @@
 
   @media (prefers-reduced-transparency: reduce) {
     /* source: packages/design/tokens/themes/macos/theme.resolver.json#/sets/13-less-transparency */
-    [data-a63-theme='macos'],
+    [data-a63-theme='macos']:is(:root, [data-a63-theme]),
     [data-a63-theme='macos']
       :is(
         [data-a63-brand],
@@ -1211,6 +1220,7 @@
 
   /* source: packages/design/tokens/themes/macos/theme.resolver.json#/sets/12-other-theme */
   :where([data-a63-theme='macos']) :where([data-a63-theme]:not([data-a63-theme='macos'])) {
+    /* Another theme inside this one takes its environment’s sizes back, at no specificity, so its own values win. */
     --a63-control-font-size-xs: var(--typography-xs-font-size);
     --a63-control-font-size-sm: calc(
       var(--typography-sm-font-size) * var(--a63-environment-desktop) +
@@ -1236,11 +1246,6 @@
         (1 - var(--a63-environment-desktop) - var(--a63-environment-phone)) +
         var(--typography-lg-font-size) * var(--a63-environment-phone)
     );
-    /* Another theme inside this one takes its environment’s sizes back, at no specificity, so its own values win. */
-    --a63-control-min-size: calc(2rem - (2rem - 1.5rem) * var(--a63-environment-desktop));
-    --a63-control-min-size-lg: var(--a63-control-min-size);
-    --a63-control-min-size-xl: var(--a63-control-min-size);
-    --a63-row-min-size: calc(2.75rem - (2.75rem - 1.5rem) * var(--a63-environment-desktop));
     --a63-menu-item-font-size: var(--a63-control-font-size-md);
     --a63-switch-thumb-size: calc(1.375rem - (1.375rem - 1rem) * var(--a63-environment-desktop));
     --a63-switch-thumb-inset: calc(2px - (2px - 0px) * var(--a63-environment-desktop));

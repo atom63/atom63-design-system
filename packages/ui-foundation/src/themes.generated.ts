@@ -173,7 +173,7 @@ export const themeRegistry = [
       {
         lever: 'paint',
         note: 'Buttons and tracks are a veil of grey on a white or near-black window; what is chosen takes the accent, the system blue where the brand is blue.',
-        tokens: 76,
+        tokens: 77,
       },
       {
         lever: 'edge',
@@ -193,7 +193,7 @@ export const themeRegistry = [
       {
         lever: 'size',
         note: 'Controls and menu rows are 24px tall with 13px text at the default density; sidebar rows stay at 32px.',
-        tokens: 23,
+        tokens: 18,
       },
       {
         lever: 'focus',
