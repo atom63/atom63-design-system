@@ -9,6 +9,8 @@ import remarkFrontmatter from 'remark-frontmatter'
 import remarkGfm from 'remark-gfm'
 import remarkMdxFrontmatter from 'remark-mdx-frontmatter'
 import { defaultClientConditions, defaultServerConditions, defineConfig, type Plugin } from 'vite'
+// From source: the site builds without building ui-react first.
+import { buildManifest } from '../../packages/ui-react/src/inform/vite'
 import { changelogDataPlugin } from './vite-plugins/changelog-data'
 import { componentPlatformsPlugin } from './vite-plugins/component-platforms'
 import { llmsTxtPlugin } from './vite-plugins/llms-txt'
@@ -93,6 +95,8 @@ export default defineConfig({
     llmsTxtPlugin(docsRoot),
     pageMetaPlugin(docsRoot),
     mdxBlockPropsPlugin(),
+    // The build id an open tab compares with the live one (useAppUpdate in routes/__root.tsx).
+    buildManifest(),
   ],
   server: {
     port: 6200,
