@@ -168,7 +168,7 @@ export const themeRegistry = [
       {
         lever: 'depth',
         note: 'Windows and menus float far above the desktop on a half-pixel hairline and a wide soft shadow; controls are flat.',
-        tokens: 24,
+        tokens: 25,
       },
       {
         lever: 'paint',

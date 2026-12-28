@@ -4134,6 +4134,72 @@
                   }
                 }
               }
+            },
+            "frame": {
+              "panel": {
+                "shadow": {
+                  "$type": "shadow",
+                  "$value": [
+                    {
+                      "color": {
+                        "colorSpace": "srgb",
+                        "components": [0, 0, 0],
+                        "alpha": 0.1
+                      },
+                      "offsetX": {
+                        "value": 0,
+                        "unit": "px"
+                      },
+                      "offsetY": {
+                        "value": 1,
+                        "unit": "px"
+                      },
+                      "blur": {
+                        "value": 3,
+                        "unit": "px"
+                      },
+                      "spread": {
+                        "value": 0,
+                        "unit": "px"
+                      }
+                    },
+                    {
+                      "color": {
+                        "colorSpace": "srgb",
+                        "components": [0, 0, 0],
+                        "alpha": 0.1
+                      },
+                      "offsetX": {
+                        "value": 0,
+                        "unit": "px"
+                      },
+                      "offsetY": {
+                        "value": 1,
+                        "unit": "px"
+                      },
+                      "blur": {
+                        "value": 2,
+                        "unit": "px"
+                      },
+                      "spread": {
+                        "value": -1,
+                        "unit": "px"
+                      }
+                    }
+                  ],
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "shadow": {
+                        "x": 0,
+                        "y": 0,
+                        "color": {
+                          "hex": "#0000"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
             }
           }
         }
@@ -6304,6 +6370,95 @@
                               }
                             }
                           ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "frame": {
+              "panel": {
+                "shadow": {
+                  "$type": "shadow",
+                  "$value": [
+                    {
+                      "color": {
+                        "colorSpace": "srgb",
+                        "components": [0, 0, 0],
+                        "alpha": 0.1
+                      },
+                      "offsetX": {
+                        "value": 0,
+                        "unit": "px"
+                      },
+                      "offsetY": {
+                        "value": 1,
+                        "unit": "px"
+                      },
+                      "blur": {
+                        "value": 3,
+                        "unit": "px"
+                      },
+                      "spread": {
+                        "value": 0,
+                        "unit": "px"
+                      }
+                    },
+                    {
+                      "color": {
+                        "colorSpace": "srgb",
+                        "components": [0, 0, 0],
+                        "alpha": 0.1
+                      },
+                      "offsetX": {
+                        "value": 0,
+                        "unit": "px"
+                      },
+                      "offsetY": {
+                        "value": 1,
+                        "unit": "px"
+                      },
+                      "blur": {
+                        "value": 2,
+                        "unit": "px"
+                      },
+                      "spread": {
+                        "value": -1,
+                        "unit": "px"
+                      }
+                    }
+                  ],
+                  "$description": "A pane in a dark tray is one step of grey away, so a hairline parts them.",
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "shadow": {
+                        "inset": true,
+                        "x": 0,
+                        "y": 0,
+                        "blur": 0,
+                        "spread": {
+                          "dim": [1, "px"]
+                        },
+                        "color": {
+                          "mix": {
+                            "space": "oklch",
+                            "stops": [
+                              {
+                                "color": {
+                                  "keyword": "white"
+                                },
+                                "weight": {
+                                  "dim": [8, "%"]
+                                }
+                              },
+                              {
+                                "color": {
+                                  "keyword": "transparent"
+                                }
+                              }
+                            ]
+                          }
                         }
                       }
                     }
