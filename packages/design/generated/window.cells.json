@@ -78,7 +78,6 @@
     "--a63-window-toolbar-border-width": null,
     "--a63-window-tools-background": [null,null,null,null,"oklch(1 0 none / 0.8)","oklch(1 0 none / 0.08)",null,null,"oklch(0.8051 0 none)","oklch(0.3485 0 none)","oklch(0.9871 0.0064 213.1)","oklch(0.1821 0.0322 260.89)"],
     "--a63-window-tools-height": [null,null,null,null,"36px","36px",null,null,null,null,null,null],
-    "--a63-window-tools-padding-inline": [null,null,null,null,"4px","4px",null,null,null,null,null,null],
     "--a63-window-tools-radius": [null,null,null,null,"18px","18px",null,null,null,null,null,null],
     "--a63-window-tools-shadow": [null,null,null,null,"inset 0px 0px 0px 0.5px oklch(0 0 none / 0.09), 0px 1px 8px 0px oklch(0 0 none / 0.07)","inset 0px 0px 0px 0.5px oklch(1 0 none / 0.16), 0px 1px 8px 0px oklch(0 0 none / 0.3)",null,null,null,null,null,null],
     "--button-radius": null,
@@ -157,8 +156,9 @@
         "property:background-color": ["oklch(0 0 none / 0)","oklch(0 0 none / 0)","oklch(0 0 none / 0)","oklch(0 0 none / 0)","oklch(1 0 none / 0.8)","oklch(1 0 none / 0.08)","oklch(0 0 none / 0)","oklch(0 0 none / 0)","oklch(0.8051 0 none)","oklch(0.3485 0 none)","oklch(0.9871 0.0064 213.1)","oklch(0.1821 0.0322 260.89)"],
         "property:border-radius": ["8px","8px","8px","8px","18px","18px","8px","8px","0px","0px","0px","0px"],
         "property:box-shadow": ["none","none","none","none","inset 0px 0px 0px 0.5px oklch(0 0 none / 0.09), 0px 1px 8px 0px oklch(0 0 none / 0.07)","inset 0px 0px 0px 0.5px oklch(1 0 none / 0.16), 0px 1px 8px 0px oklch(0 0 none / 0.3)","none","none","none","none","none","none"],
+        "property:justify-content": "center",
         "property:min-height": ["0","0","0","0","36px","36px","0","0","0","0","0","0"],
-        "property:padding-inline": ["0","0","0","0","4px","4px","0","0","0","0","0","0"]
+        "property:min-width": ["0","0","0","0","36px","36px","0","0","0","0","0","0"]
       },
       "tool-on": {
         "property:transform": "none"

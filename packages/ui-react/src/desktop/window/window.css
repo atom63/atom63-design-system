@@ -89,6 +89,28 @@
   gap: var(--a63-spacing-item);
 }
 
+/* On a plate the tools at its ends have as much room beside them as above, whatever their own size: they follow its round ends, and one icon alone sits in a circle. */
+.a63-Window .a63-Window-title-bar[data-variant='toolbar'] .a63-Toolbar-group > * {
+  --window-tool-inset: max(
+    0px,
+    calc(
+      (
+          var(--a63-window-tools-height, 0px) -
+            var(--button-height, calc(var(--a63-control-height-md) * var(--a63-density-scale, 1)))
+        ) /
+        2
+    )
+  );
+}
+
+.a63-Window .a63-Window-title-bar[data-variant='toolbar'] .a63-Toolbar-group > :first-child {
+  margin-inline-start: var(--window-tool-inset);
+}
+
+.a63-Window .a63-Window-title-bar[data-variant='toolbar'] .a63-Toolbar-group > :last-child {
+  margin-inline-end: var(--window-tool-inset);
+}
+
 .a63-Window-controls {
   display: flex;
   align-items: center;
@@ -227,10 +249,11 @@
   padding-inline-end: var(--a63-space-2);
 }
 
-/* A group of tools in the bar. It has no plate of its own unless the theme gives it one. */
+/* A group of tools in the bar. It has no plate of its own unless the theme gives it one, and a plate is never narrower than tall: one icon on it makes a circle. */
 .a63-Window .a63-Window-title-bar[data-variant='toolbar'] .a63-Toolbar-group {
   min-height: var(--a63-window-tools-height, 0);
-  padding-inline: var(--a63-window-tools-padding-inline, 0);
+  min-width: var(--a63-window-tools-height, 0);
+  justify-content: center;
   border-radius: var(--a63-window-tools-radius, var(--radius-md));
   background-color: var(--a63-window-tools-background, transparent);
   box-shadow: var(--a63-window-tools-shadow, none);

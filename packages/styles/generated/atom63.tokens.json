@@ -70,8 +70,8 @@
   ],
   "summary": {
     "sourceFiles": 65,
-    "declarations": 4901,
-    "uniqueCssVariables": 1744,
+    "declarations": 4899,
+    "uniqueCssVariables": 1743,
     "publicCssVariables": 237
   },
   "publicTier": {
@@ -49165,30 +49165,6 @@
     {
       "name": "a63-window-tools-height",
       "cssVar": "--a63-window-tools-height",
-      "type": "dimension",
-      "value": "initial",
-      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
-      "source": "packages/design/tokens/theme-scope.resolver.json#/sets/theme-scope",
-      "layer": "semantic",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "scope": ":where([data-a63-theme])"
-    },
-    {
-      "name": "a63-window-tools-padding-inline",
-      "cssVar": "--a63-window-tools-padding-inline",
-      "type": "dimension",
-      "value": "4px",
-      "sourceFile": "packages/styles/src/themes/macos.css",
-      "source": "packages/design/tokens/themes/macos/theme.resolver.json#/sets/01-data-a63-theme-macos",
-      "layer": "theme",
-      "lifecycle": "preview",
-      "tier": "internal",
-      "scope": "[data-a63-theme='macos']"
-    },
-    {
-      "name": "a63-window-tools-padding-inline",
-      "cssVar": "--a63-window-tools-padding-inline",
       "type": "dimension",
       "value": "initial",
       "sourceFile": "packages/styles/src/tokens/theme-scope.css",

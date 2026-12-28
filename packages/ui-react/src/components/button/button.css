@@ -818,9 +818,8 @@
 .a63-Button[data-size='icon-lg'],
 .a63-Button[data-size='icon-xl'] {
   --button-outdent: calc((var(--button-height) - var(--button-icon-size)) / 2);
-  /* Square: width tracks the SAME effective size as the height. Icon buttons sit on the SAME rendered ramp as every other control. Flooring them at --a63-control-min-size instead put a 44px icon button next to a 32px text button in the same toolbar row on coarse pointers — same size token, different height. Sibling alignment outranks the "small in both axes" argument; the 44px interaction floor is delivered by the hit-area pseudo-element below instead. A theme whose small sizes go under 24px sets a least width (--a63-control-min-width), which keeps a row of them 24px apart. */
+  /* Square: width tracks the SAME effective size as the height. Icon buttons sit on the SAME rendered ramp as every other control. Flooring them at --a63-control-min-size instead put a 44px icon button next to a 32px text button in the same toolbar row on coarse pointers — same size token, different height. Sibling alignment outranks the "small in both axes" argument; the 44px interaction floor is delivered by the hit-area pseudo-element below instead. The hit area is at least 24px on any pointer, so a theme whose small sizes go under that needs no wider box. */
   width: var(--button-height);
-  min-width: max(var(--button-height), var(--a63-control-min-width, 0px));
   min-height: var(--button-height);
   padding-inline: 0;
   aspect-ratio: 1;

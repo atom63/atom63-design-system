@@ -193,7 +193,7 @@ export const themeRegistry = [
       {
         lever: 'size',
         note: 'Controls and menu rows are 24px tall with 13px text at the default density; sidebar rows stay at 32px.',
-        tokens: 26,
+        tokens: 25,
       },
       {
         lever: 'focus',

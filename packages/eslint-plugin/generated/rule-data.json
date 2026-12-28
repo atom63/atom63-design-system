@@ -934,7 +934,6 @@
     "--a63-window-toolbar-border-color",
     "--a63-window-tools-background",
     "--a63-window-tools-height",
-    "--a63-window-tools-padding-inline",
     "--a63-window-tools-radius",
     "--a63-window-tools-shadow",
     "--aqua-overlay-drop",
@@ -4827,9 +4826,6 @@
       "tier": "internal"
     },
     "--a63-window-tools-height": {
-      "tier": "internal"
-    },
-    "--a63-window-tools-padding-inline": {
       "tier": "internal"
     },
     "--a63-window-tools-radius": {
