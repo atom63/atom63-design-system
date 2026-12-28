@@ -25,8 +25,18 @@ describe('useAppUpdate', () => {
     expect(options).toMatchObject({
       id: APP_UPDATE_TOAST_ID,
       duration: Number.POSITIVE_INFINITY,
+      closeButton: true,
       action: { label: 'Refresh' },
     })
+    expect(options).not.toHaveProperty('position')
+  })
+
+  it('takes a position of its own', async () => {
+    renderHook(() =>
+      useAppUpdate({ buildId: 'v1', fetcher: live('v2'), position: 'bottom-center' })
+    )
+    await vi.advanceTimersByTimeAsync(2000)
+    expect(vi.mocked(toast.info).mock.calls[0]![1]).toMatchObject({ position: 'bottom-center' })
   })
 
   it('stays quiet when disabled or on the same deploy, and hands over to onUpdate', async () => {

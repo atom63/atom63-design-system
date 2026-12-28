@@ -224,7 +224,9 @@ import { buildManifest } from '@atom63/ui-react/inform/vite'
 export default defineConfig({ plugins: [react(), buildManifest()] })
 ```
 
-`useAppUpdate` checks shortly after load, every five minutes while the tab is visible and again when the tab is shown, and shows one toast with a Refresh action that stays until the reader refreshes or dismisses it. A failed or malformed check never counts as an update. Pass `title`, `description` and `actionLabel` to change the words, or `onUpdate` to present it your own way.
+`useAppUpdate` checks shortly after load, every five minutes while the tab is visible and again when the tab is shown, and shows one toast with a Refresh action and a close button that stays until the reader answers it. Closing it means "later": the same deploy is not offered again, the next one is. A failed or malformed check never counts as an update. Pass `title`, `description` and `actionLabel` to change the words, or `onUpdate`, called once for each new deploy, to present it your own way.
+
+The toast takes the Toaster's position. Where that lies over controls the page needs, such as a header on a phone, pass a `position` for this toast alone. Leave it out when the two are the same: Sonner stacks toasts with a position of their own separately, so they would overlap.
 
 ```tsx
 import { useAppUpdate } from '@atom63/ui-react/inform/react'

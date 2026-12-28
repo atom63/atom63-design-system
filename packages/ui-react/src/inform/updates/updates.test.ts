@@ -61,6 +61,20 @@ describe('watchForUpdates', () => {
     stop()
   })
 
+  it('reports each later deploy once, and says nothing about a rollback', async () => {
+    let live = 'v1'
+    const fetcher = vi.fn(
+      async () => ({ ok: true, json: async () => ({ buildId: live }) }) as Response
+    )
+    const onUpdate = vi.fn()
+    const stop = watchForUpdates({ buildId: 'v1', onUpdate, fetcher, intervalMs: 1000 })
+    for (live of ['v1', 'v2', 'v2', 'v3', 'v2', 'v1', 'v3', 'v4']) {
+      await vi.advanceTimersByTimeAsync(1000)
+    }
+    expect(onUpdate.mock.calls).toEqual([['v2'], ['v3'], ['v4']])
+    stop()
+  })
+
   it('does not poll a hidden tab, and checks when it is shown again', async () => {
     hidden = true
     const fetcher = respond({ buildId: 'v2' })
