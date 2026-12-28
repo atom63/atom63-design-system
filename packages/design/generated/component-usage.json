@@ -3128,7 +3128,7 @@
       "Set `active` on the front window only, so people see which one takes the keyboard.",
       "Leave out the handler of a control the window does not support; its control is not drawn.",
       "Your window manager owns position, size and stacking; Window draws the frame.",
-      "Put an app’s main tools in the title bar with `variant=\"toolbar\"`: back and forward as `leading`, the rest as children, each group a `ToolbarGroup`.",
+      "Put an app’s main tools in the title bar with `variant=\"toolbar\"`: back and forward as `leading`, the rest as children, each group a `ToolbarGroup`. The button that opens and closes the sidebar is the `sidebarTool`.",
       "Put the app’s places in a `WindowSidebar` between the title bar and the body, not in a sidebar of the body’s own, so the controls sit over it where the system draws them there.",
       "Define the app’s commands once: `WindowMenubar` or the desktop’s `AppMenubar` draws them, and `useAppShortcuts` answers their keys."
     ],

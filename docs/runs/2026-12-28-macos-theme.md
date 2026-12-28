@@ -19,6 +19,12 @@ agent's choice, shown to YZ with screenshots.
   Appearance panel offers macOS, with the theme cards three in a row. OS63 upgrades on its own, and atom63-learn is
   paused.
 
+## After OS63 took it
+
+YZ said of OS63's Preview window: 「这个chrome不太对」 (2026-12-28). The white strip over a grey page was OS63's, but beside
+Apple's kit three things were ours: no place for the sidebar's own button over the sidebar (now `sidebarTool`), 8px too
+much above the sidebar's first section, and a sidebar two steps too light (`#ededed` where the kit has `#e6e6e6`).
+
 ## Below WCAG on purpose, in this theme only
 
 White on the system blue (3.4:1 light, 3.1:1 dark), the half-strength focus halo, the accent as a sidebar icon for a
