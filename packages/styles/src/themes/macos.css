@@ -1,0 +1,1244 @@
+/*
+ * Generated from packages/design/tokens/themes/macos/theme.resolver.json by scripts/build-css-from-dtcg.mjs. Do not edit;
+ * change the DTCG source and run `pnpm --filter @atom63/styles generate:tokens`.
+ *
+ * macOS theme: the Mac of today.
+ *
+ * Measured on macOS 27: white or near-black windows with a deep soft shadow, grey button fills with no edge, the system blue as the accent, and menus of blurred glass. It is a look of its own beside Aqua, which stays the early Mac OS X. The text face is the reader’s own system font; nothing of Apple’s is shipped.
+ *
+ * The user’s axes win: another brand replaces the blue, and font, radius, type scale, density, tint and panel all reach it. The accent’s white label is 3.5:1, as on a Mac; 11-more-contrast takes the deeper step for viewers who ask.
+ *
+ * MODE-SPLIT: the light and dark palettes are declared on the theme element and again on nested mode scopes.
+ */
+@layer theme, base, components, utilities, a63.tokens, a63.themes;
+@import './macos.native.css' layer(a63.themes);
+
+@layer a63.themes {
+  /* source: packages/design/tokens/themes/macos/theme.resolver.json#/sets/01-data-a63-theme-macos */
+  [data-a63-theme='macos'] {
+    /* Controls are flat: the fill or the border alone draws them. */
+    --a63-control-shadow: 0 0 #0000;
+    --a63-control-shadow-active: 0 0 #0000;
+    /* No drop or glow in the control's own colour. */
+    --a63-control-shadow-tint: 0%;
+    --a63-control-shadow-flat: 0 0 #0000;
+    /* 6px at the default radius: the corner of a regular Mac push button. */
+    --a63-control-radius: var(--radius-sm);
+    --a63-control-focus-ring-width: 4px;
+    /* A field is its border on the surface, with no recess. */
+    --a63-field-shadow: 0 0 #0000;
+    --a63-field-radius: var(--radius-sm);
+    /* The muted fill alone draws the track. */
+    --a63-segment-track-border: transparent;
+    --a63-segment-selected-gloss: none;
+    /* The selected cell takes the accent, as a Mac draws it: here the accent is the selection. */
+    --a63-segment-selected-background: var(--a63-action-primary);
+    --a63-segment-selected-foreground: var(--a63-action-primary-foreground);
+    --a63-segment-selected-shadow: 0 0 #0000;
+    --a63-segment-primary-background: var(--a63-action-primary);
+    --a63-segment-primary-foreground: var(--a63-action-primary-foreground);
+    --a63-segment-primary-shadow: 0 0 #0000;
+    --a63-segment-primary-plate-shadow: 0 0 #0000;
+    --a63-segment-gloss: none;
+    --a63-segment-plate-background: var(--a63-action-primary);
+    --a63-segment-plate-shadow: 0 0 #0000;
+    --a63-segment-border-width: 0px;
+    /* The selected cell fills the bar from edge to edge. */
+    --a63-segment-inset: 0px;
+    --a63-segment-foreground: var(--a63-text-primary);
+    --a63-segment-hover-foreground: var(--a63-text-primary);
+    /* A tray of cards keeps a quiet plate: a whole card in the accent would shout. */
+    --a63-segment-card-track-background: var(--a63-control-well-background);
+    --a63-segment-card-foreground: var(--a63-text-secondary);
+    --a63-segment-card-hover-foreground: var(--a63-text-primary);
+    --a63-segment-card-selected-background: var(--a63-surface-panel);
+    --a63-segment-card-selected-foreground: var(--a63-text-primary);
+    /* Rim: a soft directional frame, light top-left to firm bottom-right. */
+    --a63-widget-rim-image: linear-gradient(
+      135deg,
+      color-mix(in oklch, var(--a63-border-subtle) 50%, transparent),
+      color-mix(in oklch, var(--a63-border-subtle) 90%, transparent)
+    );
+    /* A desktop widget has a hairline of light, not a frame. */
+    --a63-widget-rim-width: 1px;
+    --a63-widget-shadow:
+      0 0 0 0.5px color-mix(in oklch, black 18%, transparent),
+      0 4px 20px color-mix(in oklch, black 20%, transparent);
+    --a63-track-shadow: 0 0 #0000;
+    /* A card is a hairline on the page, with no lift. */
+    --a63-surface-shadow: 0 0 #0000;
+    --a63-surface-raised-shadow:
+      0 1px 3px 0 color-mix(in oklch, black 10%, transparent),
+      0 1px 2px -1px color-mix(in oklch, black 10%, transparent);
+    /* 16px, a popover’s. */
+    --a63-overlay-radius: calc(var(--radius-lg) * 1.6);
+    /* The hairline is in the shadow, half a pixel wide. */
+    --a63-overlay-border-width: 0px;
+    /* A light veil over the page, which stays sharp behind a dialog. */
+    --a63-scrim: color-mix(in oklch, black 10%, transparent);
+    --a63-selection-border: var(--a63-border-control);
+    /* The off track is its fill alone. */
+    --a63-selection-track-border: transparent;
+    /* A disabled Button keeps its own colours and fades, instead of swapping to the neutral disabled fill. */
+    --a63-action-disabled-swap: 0%;
+    --a63-action-disabled-solid-opacity: 0.5;
+    /* A Mac button is its grey fill alone. */
+    --a63-action-control-border-width: 0px;
+    --a63-action-control-label: var(--a63-text-primary);
+    /* Held down, any button darkens a step. */
+    --a63-action-control-shadow-active: inset 0 0 0 64px color-mix(in oklch, black 8%, transparent);
+    /* A destructive button is a soft danger tint with danger text. */
+    --a63-action-destructive: var(--a63-action-danger-subtle);
+    --a63-action-destructive-foreground: var(--a63-action-danger-subtle-foreground);
+    --a63-action-destructive-border: transparent;
+    /* White on the accent, as a Mac sets it, for every brand it reads 3:1 on. */
+    --a63-action-primary-foreground: oklch(
+      from var(--a63-action-primary) clamp(0.15, (0.661 - l) * 1000, 0.985) calc(c * 0.06) h
+    );
+    /* 12px. */
+    --a63-menu-popup-radius: calc(var(--radius-lg) * 1.2);
+    /* 5px, none where the corners are square. */
+    --a63-menu-popup-padding: min(5px, calc(1rem * var(--radius-multiplier)));
+    /* A Mac sets its commands in medium. */
+    --a63-menu-item-font-weight: 500;
+    --a63-menu-item-icon: var(--a63-text-primary);
+    /* Rows touch. */
+    --a63-menu-gap: 0px;
+    /* The solid accent row with white text. */
+    --a63-menu-highlight-background: var(--macos-highlight);
+    --a63-menu-highlight-foreground: oklch(
+      from var(--macos-highlight) clamp(0.15, (0.6 - l) * 1000, 1) 0 h
+    );
+    --a63-menu-highlight-accessory-color: var(--a63-menu-highlight-foreground);
+    --a63-menu-highlight-primary-background: var(--macos-highlight);
+    --a63-menu-open-label: var(--a63-text-primary);
+    --a63-menu-separator-margin-block: 5px;
+    --a63-menu-separator-margin-inline: 9px;
+    /* A plain check. */
+    --a63-menu-selected-indicator: var(--a63-text-primary);
+    /* The solid row is mark enough for the keyboard too. */
+    --a63-menu-focus-ring-width: 0px;
+    /* The reader’s own system face, which is San Francisco on a Mac. It is asked of the machine and never shipped. The font axis wins over it. */
+    --a63-font-face: system-ui, ui-sans-serif, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+    /* A section’s name in a Mac sidebar is small and bold. */
+    --a63-sidebar-label-font-weight: 700;
+    --a63-sidebar-row-radius: var(--radius-md);
+    /* The icons of a Mac sidebar are the accent. */
+    --a63-sidebar-icon-color: var(--a63-action-primary);
+    /* Rows in a sidebar stay at 32px. */
+    --a63-sidebar-row-scale: 1;
+    --a63-window-title-font-weight: 700;
+    /* 16px, the corner of a window with a toolbar. */
+    --a63-window-radius: calc(var(--radius-lg) * 1.6);
+    /* A light is a little brighter at its foot. */
+    --a63-window-light-gloss: linear-gradient(
+      to bottom,
+      transparent,
+      color-mix(in oklch, white 28%, transparent)
+    );
+    --a63-window-light-shadow: inset 0 0 0 0.5px color-mix(in oklch, black 12%, transparent);
+    --a63-window-light-inactive-shadow: inset 0 0 0 0.5px
+      color-mix(in oklch, black 10%, transparent);
+    --a63-window-controls-gap: 0px;
+    /* 23px from light to light. */
+    --a63-window-control-width: 23px;
+    /* A Mac alert is much rounder than a window. */
+    --a63-dialog-radius: calc(var(--radius-lg) * 2.6);
+    --a63-progress-track-radius: var(--radius-full);
+    --a63-progress-track-height: 10px;
+    --a63-progress-track-shadow: 0 0 #0000;
+    --a63-progress-neutral-fill-background: var(--a63-action-primary);
+    --a63-tabs-track-background: var(--a63-segment-track-background);
+    --a63-tabs-label: var(--a63-text-primary);
+    --a63-tabs-hover-label: var(--a63-text-primary);
+    --a63-tabs-selected-label: var(--a63-action-primary-foreground);
+    --a63-tabs-plate-background: var(--a63-action-primary);
+    --a63-tabs-plate-shadow: 0 0 #0000;
+    --a63-choice-off-border: transparent;
+    --a63-choice-dot-size: 5px;
+    --a63-choice-mixed-background: var(--a63-action-primary);
+    --a63-choice-mixed-label: var(--a63-action-primary-foreground);
+    --a63-switch-thumb-border: transparent;
+    --a63-switch-thumb-shadow:
+      0 0 6px color-mix(in oklch, black 6%, transparent),
+      0 1px 2px color-mix(in oklch, black 6%, transparent);
+    --a63-switch-thumb-aspect: 1.6;
+    --a63-switch-off-border: transparent;
+    --a63-switch-on-border: transparent;
+    --a63-slider-thumb-thickness: 20px;
+    --a63-slider-thumb-length: 16px;
+    --a63-slider-thumb-border: transparent;
+    --a63-slider-thumb-shadow:
+      0 0 0 0.5px color-mix(in oklch, black 6%, transparent),
+      0 0.5px 6px color-mix(in oklch, black 16%, transparent);
+    /* A Mac fills its sliders and progress bars with the accent. */
+    --a63-slider-neutral-fill-background: var(--a63-action-primary);
+    --a63-select-border: transparent;
+    --a63-border-danger: var(--a63-text-danger);
+    /* The accent as a menu draws it: deeper, so a white label reads 4.5:1 on it. */
+    --macos-highlight: oklch(from var(--a63-action-primary) min(l, 0.53) calc(c * 1.15) h);
+  }
+
+  /* source: packages/design/tokens/themes/macos/theme.resolver.json#/sets/02-data-a63-theme-macos-is-root-light */
+  [data-a63-theme='macos']:is(:root, .light, [data-a63-mode='light']),
+  [data-a63-theme='macos']
+    :is(.light, [data-a63-mode='light']):not(
+      [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']),
+      [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) *
+    ),
+  [data-a63-theme='macos']
+    [data-a63-theme]:not([data-a63-theme='macos'])
+    [data-a63-theme='macos']
+    :is(.light, [data-a63-mode='light']):not(
+      [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos']),
+      [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        *
+    ) {
+    /* White page in every neutral palette; surfaces on it are told apart by a hairline, not by a grey ground. */
+    --a63-surface-page: color-mix(
+      in oklab,
+      #ffffff calc(100% - var(--a63-surface-tint)),
+      var(--a63-brand-100) var(--a63-surface-tint)
+    );
+    --a63-surface-panel: color-mix(
+      in oklab,
+      #ffffff calc(calc(100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
+      var(--a63-brand-50) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
+    );
+    --a63-surface-overlay: color-mix(
+      in oklab,
+      #ffffff calc(calc(100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
+      var(--a63-brand-50) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
+    );
+    --a63-surface-control: color-mix(
+      in oklab,
+      #ffffff calc(100% - var(--a63-surface-tint)),
+      var(--a63-brand-50) var(--a63-surface-tint)
+    );
+    /* A Mac sidebar is a step of grey below the window’s white. */
+    --a63-surface-sidebar: color-mix(
+      in oklab,
+      color-mix(in oklab, var(--surface-light-3) 60%, var(--surface-light-4))
+        calc(calc(100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
+      var(--a63-brand-200) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
+    );
+    --a63-surface-muted: color-mix(
+      in oklab,
+      var(--surface-light-3) calc(100% - var(--a63-surface-tint)),
+      var(--a63-brand-200) var(--a63-surface-tint)
+    );
+    /* The current row is a neutral plate; its icon keeps the accent. */
+    --a63-surface-sidebar-selected: color-mix(in oklab, var(--surface-light-12) 5.5%, transparent);
+    --a63-text-primary: color-mix(in oklab, var(--surface-light-12) 75%, black);
+    --a63-text-tertiary: color-mix(
+      in oklab,
+      color-mix(in oklab, var(--surface-light-11) 70%, var(--surface-light-10))
+        calc(100% - var(--a63-surface-tint) * 0.3),
+      var(--a63-brand-800) calc(var(--a63-surface-tint) * 0.3)
+    );
+    /* Links read 4.5:1 on a selected sidebar row too. */
+    --a63-text-accent: color-mix(in oklab, var(--a63-brand-text) 94%, black);
+    --a63-border-subtle: color-mix(
+      in oklab,
+      color-mix(in oklab, var(--surface-light-4) 63%, var(--surface-light-5))
+        calc(100% - var(--a63-surface-tint)),
+      var(--a63-brand-300) var(--a63-surface-tint)
+    );
+    --a63-border-control: color-mix(
+      in oklab,
+      color-mix(in oklab, var(--surface-light-4) 63%, var(--surface-light-5))
+        calc(100% - var(--a63-surface-tint)),
+      var(--a63-brand-300) var(--a63-surface-tint)
+    );
+    --a63-control-outline-background: var(--a63-surface-panel);
+    --a63-control-outline-hover-background: var(--a63-surface-muted);
+    --a63-control-well-background-deep: color-mix(
+      in oklab,
+      var(--a63-text-primary) 6%,
+      var(--a63-surface-muted)
+    );
+    /* A well on the grey sidebar sinks below it. */
+    --a63-control-well-background-sidebar: color-mix(
+      in oklab,
+      var(--a63-text-primary) 13%,
+      var(--a63-surface-muted)
+    );
+    --a63-action-neutral: color-mix(in oklab, var(--surface-light-12) 84%, black);
+    /* The solid danger fill: the light red in both modes, so its white label reads. */
+    --a63-action-danger: #e7000b;
+    --a63-action-danger-subtle: color-mix(in oklab, var(--a63-text-danger) 10%, transparent);
+    --a63-action-destructive-hover: color-mix(in oklab, var(--a63-text-danger) 15%, transparent);
+    /* A veil of grey, so it reads on the window, a sidebar and a menu. */
+    --a63-action-control-background: color-mix(in oklab, var(--surface-light-12) 9%, transparent);
+    --a63-action-control-hover-background: color-mix(
+      in oklab,
+      var(--surface-light-12) 13%,
+      transparent
+    );
+    --a63-action-secondary-background: color-mix(in oklab, var(--surface-light-12) 9%, transparent);
+    --a63-action-secondary-hover-background: color-mix(
+      in oklab,
+      var(--surface-light-12) 13%,
+      transparent
+    );
+    /* The Mac’s accent: its own blue where the brand is blue, else the brand’s bright step. */
+    --a63-action-primary: var(--macos-accent-light);
+    --a63-action-primary-hover: color-mix(in oklab, var(--a63-action-primary) 92%, black);
+    --a63-segment-track-background: color-mix(in oklab, var(--surface-light-12) 9%, transparent);
+    /* An off switch is a light grey track; its white thumb and its position carry the state. */
+    --a63-selection-track-off: var(--a63-border-control);
+    --a63-status-danger: var(--a63-text-danger);
+    --a63-status-danger-subtle: color-mix(in oklab, var(--a63-status-danger) 10%, transparent);
+    /* The soft red ring around an invalid field, checkbox or select, at rest. */
+    --a63-field-invalid-shadow: 0 0 0 3px
+      color-mix(in oklab, var(--a63-text-danger) 20%, transparent);
+    /* A disabled field is a grey well as well as faded. */
+    --a63-field-disabled-background: color-mix(
+      in oklab,
+      var(--a63-border-control) 50%,
+      transparent
+    );
+    --a63-field-background: var(--a63-surface-control);
+    /* A hairline of the text colour. */
+    --a63-field-border: color-mix(in oklab, var(--surface-light-12) 13%, transparent);
+    --a63-choice-off-background: color-mix(in oklab, var(--surface-light-12) 13%, transparent);
+    --a63-switch-off-background: color-mix(in oklab, var(--surface-light-12) 13%, transparent);
+    --a63-slider-track-background: color-mix(in oklab, var(--surface-light-12) 11%, transparent);
+    --a63-progress-track-background: color-mix(in oklab, var(--surface-light-12) 11%, transparent);
+    --a63-select-background: color-mix(in oklab, var(--surface-light-12) 9%, transparent);
+    /* The soft accent halo of a focused Mac field. 11-more-contrast makes it solid. */
+    --a63-focus-ring: color-mix(in oklab, var(--a63-action-primary) 55%, transparent);
+    /* A step under the accent, so a line reads 3:1 on the page. */
+    --a63-chart-1: color-mix(in oklch, var(--a63-action-primary) 88%, black);
+    /* Glass: what is behind a menu shows through, blurred. The panel axis thins it further. */
+    --a63-menu-popup-background: color-mix(in oklab, var(--a63-surface-overlay) 68%, transparent);
+    /* The row of an open submenu, once the pointer has left it. */
+    --a63-menu-open-background: color-mix(in oklab, var(--surface-light-12) 12%, transparent);
+    --a63-menu-separator: color-mix(in oklab, var(--surface-light-12) 14%, transparent);
+    /* Light caught along the edge of the glass. */
+    --a63-overlay-inner-shadow:
+      inset 0 0 0 0.5px color-mix(in oklch, white 70%, transparent),
+      inset 0 1px 0 color-mix(in oklch, white 45%, transparent);
+    --a63-overlay-shadow:
+      0 0 0 0.5px color-mix(in oklch, black 16%, transparent),
+      0 8px 48px color-mix(in oklch, black 25%, transparent);
+    /* The front window floats far above the desktop. */
+    --a63-window-shadow:
+      0 0 0 0.5px color-mix(in oklch, black 24%, transparent),
+      0 18px 54px color-mix(in oklch, black 30%, transparent);
+    --a63-window-inactive-shadow:
+      0 0 0 0.5px color-mix(in oklch, black 18%, transparent),
+      0 7px 21px color-mix(in oklch, black 20%, transparent);
+    /* The lights are the system’s own colours, whatever the brand. */
+    --a63-window-close-color: #fd6a60;
+    --a63-window-minimize-color: #ffba10;
+    --a63-window-maximize-color: #69d038;
+    --a63-window-light-inactive-background: color-mix(
+      in oklab,
+      var(--surface-light-12) 4%,
+      transparent
+    );
+  }
+
+  /* source: packages/design/tokens/themes/macos/theme.resolver.json#/sets/03-data-a63-theme-macos-is-dark */
+  [data-a63-theme='macos']:is(.dark, [data-a63-mode='dark']),
+  [data-a63-theme='macos']
+    :is(.dark, [data-a63-mode='dark']):not(
+      [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']),
+      [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) *
+    ),
+  [data-a63-theme='macos']
+    [data-a63-theme]:not([data-a63-theme='macos'])
+    [data-a63-theme='macos']
+    :is(.dark, [data-a63-mode='dark']):not(
+      [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos']),
+      [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        *
+    ) {
+    --a63-surface-control: color-mix(
+      in oklab,
+      color-mix(in oklab, var(--surface-dark-2) 45%, var(--surface-dark-3))
+        calc(100% - var(--a63-surface-tint)),
+      var(--a63-brand-900) var(--a63-surface-tint)
+    );
+    /* A dark window’s own grey. */
+    --a63-surface-page: color-mix(
+      in oklab,
+      color-mix(in oklab, var(--surface-dark-2) 45%, var(--surface-dark-3))
+        calc(100% - var(--a63-surface-tint)),
+      var(--a63-brand-950) var(--a63-surface-tint)
+    );
+    --a63-surface-panel: color-mix(
+      in oklab,
+      color-mix(in oklab, var(--surface-dark-2) 45%, var(--surface-dark-3))
+        calc(calc(100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
+      var(--a63-brand-900) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
+    );
+    --a63-surface-overlay: color-mix(
+      in oklab,
+      color-mix(in oklab, var(--surface-dark-3) 40%, var(--surface-dark-4))
+        calc(calc(100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
+      var(--a63-brand-900) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
+    );
+    --a63-surface-sidebar: color-mix(
+      in oklab,
+      color-mix(in oklab, var(--surface-dark-1) 55%, var(--surface-dark-2))
+        calc(calc(100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
+      var(--a63-brand-950) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
+    );
+    /* A step above the window’s own grey. */
+    --a63-surface-muted: color-mix(
+      in oklab,
+      color-mix(in oklab, var(--surface-dark-3) 65%, var(--surface-dark-4))
+        calc(100% - var(--a63-surface-tint)),
+      var(--a63-brand-800) var(--a63-surface-tint)
+    );
+    /* The current row is a neutral plate; its icon keeps the accent. */
+    --a63-surface-sidebar-selected: color-mix(in oklab, var(--surface-dark-12) 11%, transparent);
+    --a63-text-primary: color-mix(in oklab, var(--surface-dark-12) 60%, white);
+    --a63-text-tertiary: color-mix(
+      in oklab,
+      color-mix(in oklab, var(--surface-dark-11) 37%, var(--surface-dark-10))
+        calc(100% - var(--a63-surface-tint) * 0.3),
+      var(--a63-brand-100) calc(var(--a63-surface-tint) * 0.3)
+    );
+    --a63-text-accent: var(--a63-brand-400);
+    /* A white hairline at 10%, so the edge keeps its step on the page, a panel and the muted fill. */
+    --a63-border-subtle: color-mix(
+      in oklab,
+      color-mix(in oklab, white 10%, transparent) calc(100% - var(--a63-surface-tint)),
+      color-mix(in oklab, var(--a63-brand-400) 30%, transparent) var(--a63-surface-tint)
+    );
+    --a63-border-control: color-mix(
+      in oklab,
+      color-mix(in oklab, white 15%, transparent) calc(100% - var(--a63-surface-tint)),
+      color-mix(in oklab, var(--a63-brand-400) 40%, transparent) var(--a63-surface-tint)
+    );
+    --a63-action-neutral: color-mix(in oklab, var(--surface-dark-12) 85%, var(--surface-dark-11));
+    --a63-action-danger: #e7000b;
+    --a63-action-danger-subtle: color-mix(in oklab, var(--a63-text-danger) 20%, transparent);
+    --a63-action-destructive-hover: color-mix(in oklab, var(--a63-text-danger) 24%, transparent);
+    /* A veil of grey, so it reads on the window, a sidebar and a menu. */
+    --a63-action-control-background: color-mix(in oklab, var(--surface-dark-12) 8%, transparent);
+    --a63-action-control-hover-background: color-mix(
+      in oklab,
+      var(--surface-dark-12) 12%,
+      transparent
+    );
+    --a63-action-secondary-background: color-mix(in oklab, var(--surface-dark-12) 8%, transparent);
+    --a63-action-secondary-hover-background: color-mix(
+      in oklab,
+      var(--surface-dark-12) 12%,
+      transparent
+    );
+    /* The Mac’s accent: its own blue where the brand is blue, else the brand’s bright step. */
+    --a63-action-primary: var(--macos-accent-dark);
+    --a63-action-primary-hover: color-mix(in oklab, var(--a63-action-primary) 92%, black);
+    --a63-segment-track-background: color-mix(in oklab, var(--surface-dark-12) 8%, transparent);
+    /* An outline button in dark mode is a faint veil of its own edge, and a stronger one on hover. */
+    --a63-control-outline-background: color-mix(
+      in oklab,
+      var(--a63-border-control) 30%,
+      transparent
+    );
+    --a63-control-outline-hover-background: color-mix(
+      in oklab,
+      var(--a63-border-control) 50%,
+      transparent
+    );
+    --a63-control-well-background-deep: var(--a63-surface-page);
+    --a63-control-well-background-sidebar: var(--a63-surface-muted);
+    --a63-selection-track-off: color-mix(in oklab, var(--a63-border-control) 80%, transparent);
+    /* Keep the expressive directional rim, but seat the face on the darker panel
+          tier so modern widgets do not read as luminous slabs in dark mode. */
+    --a63-widget-background-color: color-mix(in oklab, var(--a63-surface-panel) 90%, transparent);
+    --a63-status-danger: var(--a63-text-danger);
+    --a63-status-danger-subtle: color-mix(in oklab, var(--a63-status-danger) 20%, transparent);
+    --a63-field-invalid-shadow: 0 0 0 3px
+      color-mix(in oklab, var(--a63-text-danger) 40%, transparent);
+    --a63-field-disabled-background: color-mix(
+      in oklab,
+      var(--a63-border-control) 80%,
+      transparent
+    );
+    --a63-field-background: color-mix(in oklab, black 12%, transparent);
+    /* A hairline of the text colour. */
+    --a63-field-border: color-mix(in oklab, var(--surface-dark-12) 12%, transparent);
+    --a63-choice-off-background: color-mix(in oklab, var(--surface-dark-12) 13%, transparent);
+    --a63-switch-off-background: color-mix(in oklab, var(--surface-dark-12) 14%, transparent);
+    --a63-slider-track-background: color-mix(in oklab, var(--surface-dark-12) 11%, transparent);
+    --a63-progress-track-background: color-mix(in oklab, var(--surface-dark-12) 11%, transparent);
+    --a63-select-background: color-mix(in oklab, var(--surface-dark-12) 8%, transparent);
+    /* The soft accent halo of a focused Mac field. 11-more-contrast makes it solid. */
+    --a63-focus-ring: color-mix(in oklab, var(--a63-action-primary) 65%, transparent);
+    --a63-chart-1: var(--a63-brand-400);
+    /* Glass: what is behind a menu shows through, blurred. The panel axis thins it further. */
+    --a63-menu-popup-background: color-mix(in oklab, var(--a63-surface-overlay) 62%, transparent);
+    /* The row of an open submenu, once the pointer has left it. */
+    --a63-menu-open-background: color-mix(in oklab, var(--surface-dark-12) 14%, transparent);
+    --a63-menu-separator: color-mix(in oklab, var(--surface-dark-12) 16%, transparent);
+    --a63-overlay-inner-shadow:
+      inset 0 0 0 0.5px color-mix(in oklch, white 26%, transparent),
+      inset 0 1px 0 color-mix(in oklch, white 8%, transparent);
+    --a63-overlay-shadow:
+      0 0 0 0.5px color-mix(in oklch, black 70%, transparent),
+      0 8px 48px color-mix(in oklch, black 45%, transparent);
+    --a63-window-shadow:
+      0 0 0 0.5px color-mix(in oklch, black 80%, transparent),
+      0 18px 54px color-mix(in oklch, black 57%, transparent);
+    --a63-window-inactive-shadow:
+      0 0 0 0.5px color-mix(in oklch, black 70%, transparent),
+      0 7px 21px color-mix(in oklch, black 35%, transparent);
+    --a63-window-close-color: #f06e6a;
+    --a63-window-minimize-color: #ffcd30;
+    --a63-window-maximize-color: #58c73b;
+    --a63-window-light-inactive-background: color-mix(
+      in oklab,
+      var(--surface-dark-12) 14%,
+      transparent
+    );
+  }
+
+  /* source: packages/design/tokens/themes/macos/theme.resolver.json#/$extensions/io.atom63.css/rescope */
+  [data-a63-theme='macos'],
+  [data-a63-theme='macos']
+    :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not(
+      [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']),
+      [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) *
+    ),
+  [data-a63-theme='macos']
+    [data-a63-theme]:not([data-a63-theme='macos'])
+    [data-a63-theme='macos']
+    :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not(
+      [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos']),
+      [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        *
+    ) {
+    /* The theme again on its element and the brand, surface, panel and mode scopes below it, keyed to the nearest mode scope. */
+    --a63-action-control-background: var(
+        --a63-if-light,
+        color-mix(in oklab, var(--surface-light-12) 9%, transparent)
+      )
+      var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-12) 8%, transparent));
+    --a63-action-control-hover-background: var(
+        --a63-if-light,
+        color-mix(in oklab, var(--surface-light-12) 13%, transparent)
+      )
+      var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-12) 12%, transparent));
+    --a63-action-control-label: var(--a63-text-primary);
+    --a63-action-danger: #e7000b;
+    --a63-action-danger-subtle: var(
+        --a63-if-light,
+        color-mix(in oklab, var(--a63-text-danger) 10%, transparent)
+      )
+      var(--a63-if-dark, color-mix(in oklab, var(--a63-text-danger) 20%, transparent));
+    --a63-action-destructive: var(--a63-action-danger-subtle);
+    --a63-action-destructive-border: transparent;
+    --a63-action-destructive-foreground: var(--a63-action-danger-subtle-foreground);
+    --a63-action-destructive-hover: var(
+        --a63-if-light,
+        color-mix(in oklab, var(--a63-text-danger) 15%, transparent)
+      )
+      var(--a63-if-dark, color-mix(in oklab, var(--a63-text-danger) 24%, transparent));
+    --a63-action-neutral: var(
+        --a63-if-light,
+        color-mix(in oklab, var(--surface-light-12) 84%, black)
+      )
+      var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-12) 85%, var(--surface-dark-11)));
+    --a63-action-primary: var(--a63-if-light, var(--macos-accent-light))
+      var(--a63-if-dark, var(--macos-accent-dark));
+    --a63-action-primary-foreground: oklch(
+      from var(--a63-action-primary) clamp(0.15, (0.661 - l) * 1000, 0.985) calc(c * 0.06) h
+    );
+    --a63-action-primary-hover: color-mix(in oklab, var(--a63-action-primary) 92%, black);
+    --a63-action-secondary-background: var(
+        --a63-if-light,
+        color-mix(in oklab, var(--surface-light-12) 9%, transparent)
+      )
+      var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-12) 8%, transparent));
+    --a63-action-secondary-hover-background: var(
+        --a63-if-light,
+        color-mix(in oklab, var(--surface-light-12) 13%, transparent)
+      )
+      var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-12) 12%, transparent));
+    --a63-border-control: var(
+        --a63-if-light,
+        color-mix(
+          in oklab,
+          color-mix(in oklab, var(--surface-light-4) 63%, var(--surface-light-5))
+            calc(100% - var(--a63-surface-tint)),
+          var(--a63-brand-300) var(--a63-surface-tint)
+        )
+      )
+      var(
+        --a63-if-dark,
+        color-mix(
+          in oklab,
+          color-mix(in oklab, white 15%, transparent) calc(100% - var(--a63-surface-tint)),
+          color-mix(in oklab, var(--a63-brand-400) 40%, transparent) var(--a63-surface-tint)
+        )
+      );
+    --a63-border-danger: var(--a63-text-danger);
+    --a63-border-subtle: var(
+        --a63-if-light,
+        color-mix(
+          in oklab,
+          color-mix(in oklab, var(--surface-light-4) 63%, var(--surface-light-5))
+            calc(100% - var(--a63-surface-tint)),
+          var(--a63-brand-300) var(--a63-surface-tint)
+        )
+      )
+      var(
+        --a63-if-dark,
+        color-mix(
+          in oklab,
+          color-mix(in oklab, white 10%, transparent) calc(100% - var(--a63-surface-tint)),
+          color-mix(in oklab, var(--a63-brand-400) 30%, transparent) var(--a63-surface-tint)
+        )
+      );
+    --a63-chart-1: var(--a63-if-light, color-mix(in oklch, var(--a63-action-primary) 88%, black))
+      var(--a63-if-dark, var(--a63-brand-400));
+    --a63-choice-mixed-background: var(--a63-action-primary);
+    --a63-choice-mixed-label: var(--a63-action-primary-foreground);
+    --a63-choice-off-background: var(
+        --a63-if-light,
+        color-mix(in oklab, var(--surface-light-12) 13%, transparent)
+      )
+      var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-12) 13%, transparent));
+    --a63-choice-off-border: transparent;
+    --a63-control-outline-background: var(--a63-if-light, var(--a63-surface-panel))
+      var(--a63-if-dark, color-mix(in oklab, var(--a63-border-control) 30%, transparent));
+    --a63-control-outline-hover-background: var(--a63-if-light, var(--a63-surface-muted))
+      var(--a63-if-dark, color-mix(in oklab, var(--a63-border-control) 50%, transparent));
+    --a63-control-shadow: 0 0 #0000;
+    --a63-control-shadow-active: 0 0 #0000;
+    --a63-control-shadow-flat: 0 0 #0000;
+    --a63-control-well-background-deep: var(
+        --a63-if-light,
+        color-mix(in oklab, var(--a63-text-primary) 6%, var(--a63-surface-muted))
+      )
+      var(--a63-if-dark, var(--a63-surface-page));
+    --a63-control-well-background-sidebar: var(
+        --a63-if-light,
+        color-mix(in oklab, var(--a63-text-primary) 13%, var(--a63-surface-muted))
+      )
+      var(--a63-if-dark, var(--a63-surface-muted));
+    --a63-field-background: var(--a63-if-light, var(--a63-surface-control))
+      var(--a63-if-dark, color-mix(in oklab, black 12%, transparent));
+    --a63-field-border: var(
+        --a63-if-light,
+        color-mix(in oklab, var(--surface-light-12) 13%, transparent)
+      )
+      var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-12) 12%, transparent));
+    --a63-field-disabled-background: var(
+        --a63-if-light,
+        color-mix(in oklab, var(--a63-border-control) 50%, transparent)
+      )
+      var(--a63-if-dark, color-mix(in oklab, var(--a63-border-control) 80%, transparent));
+    --a63-field-invalid-shadow: var(
+        --a63-if-light,
+        0 0 0 3px color-mix(in oklab, var(--a63-text-danger) 20%, transparent)
+      )
+      var(--a63-if-dark, 0 0 0 3px color-mix(in oklab, var(--a63-text-danger) 40%, transparent));
+    --a63-field-shadow: 0 0 #0000;
+    --a63-focus-ring: var(
+        --a63-if-light,
+        color-mix(in oklab, var(--a63-action-primary) 55%, transparent)
+      )
+      var(--a63-if-dark, color-mix(in oklab, var(--a63-action-primary) 65%, transparent));
+    --a63-menu-highlight-accessory-color: var(--a63-menu-highlight-foreground);
+    --a63-menu-highlight-background: var(--macos-highlight);
+    --a63-menu-highlight-foreground: oklch(
+      from var(--macos-highlight) clamp(0.15, (0.6 - l) * 1000, 1) 0 h
+    );
+    --a63-menu-highlight-primary-background: var(--macos-highlight);
+    --a63-menu-item-icon: var(--a63-text-primary);
+    --a63-menu-open-background: var(
+        --a63-if-light,
+        color-mix(in oklab, var(--surface-light-12) 12%, transparent)
+      )
+      var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-12) 14%, transparent));
+    --a63-menu-open-label: var(--a63-text-primary);
+    --a63-menu-popup-background: var(
+        --a63-if-light,
+        color-mix(in oklab, var(--a63-surface-overlay) 68%, transparent)
+      )
+      var(--a63-if-dark, color-mix(in oklab, var(--a63-surface-overlay) 62%, transparent));
+    --a63-menu-selected-indicator: var(--a63-text-primary);
+    --a63-menu-separator: var(
+        --a63-if-light,
+        color-mix(in oklab, var(--surface-light-12) 14%, transparent)
+      )
+      var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-12) 16%, transparent));
+    --a63-overlay-backdrop: saturate(1.5) blur(25px);
+    --a63-overlay-inner-shadow: var(
+        --a63-if-light,
+        inset 0 0 0 0.5px color-mix(in oklch, white 70%, transparent),
+        inset 0 1px 0 color-mix(in oklch, white 45%, transparent)
+      )
+      var(
+        --a63-if-dark,
+        inset 0 0 0 0.5px color-mix(in oklch, white 26%, transparent),
+        inset 0 1px 0 color-mix(in oklch, white 8%, transparent)
+      );
+    --a63-overlay-shadow: var(
+        --a63-if-light,
+        0 0 0 0.5px color-mix(in oklch, black 16%, transparent),
+        0 8px 48px color-mix(in oklch, black 25%, transparent)
+      )
+      var(
+        --a63-if-dark,
+        0 0 0 0.5px color-mix(in oklch, black 70%, transparent),
+        0 8px 48px color-mix(in oklch, black 45%, transparent)
+      );
+    --a63-progress-neutral-fill-background: var(--a63-action-primary);
+    --a63-progress-track-background: var(
+        --a63-if-light,
+        color-mix(in oklab, var(--surface-light-12) 11%, transparent)
+      )
+      var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-12) 11%, transparent));
+    --a63-progress-track-shadow: 0 0 #0000;
+    --a63-scrim-backdrop: none;
+    --a63-segment-card-foreground: var(--a63-text-secondary);
+    --a63-segment-card-hover-foreground: var(--a63-text-primary);
+    --a63-segment-card-selected-background: var(--a63-surface-panel);
+    --a63-segment-card-selected-foreground: var(--a63-text-primary);
+    --a63-segment-card-track-background: var(--a63-control-well-background);
+    --a63-segment-foreground: var(--a63-text-primary);
+    --a63-segment-hover-foreground: var(--a63-text-primary);
+    --a63-segment-plate-background: var(--a63-action-primary);
+    --a63-segment-plate-shadow: 0 0 #0000;
+    --a63-segment-primary-background: var(--a63-action-primary);
+    --a63-segment-primary-foreground: var(--a63-action-primary-foreground);
+    --a63-segment-primary-plate-shadow: 0 0 #0000;
+    --a63-segment-primary-shadow: 0 0 #0000;
+    --a63-segment-selected-background: var(--a63-action-primary);
+    --a63-segment-selected-foreground: var(--a63-action-primary-foreground);
+    --a63-segment-selected-shadow: 0 0 #0000;
+    --a63-segment-track-background: var(
+        --a63-if-light,
+        color-mix(in oklab, var(--surface-light-12) 9%, transparent)
+      )
+      var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-12) 8%, transparent));
+    --a63-segment-track-border: transparent;
+    --a63-select-background: var(
+        --a63-if-light,
+        color-mix(in oklab, var(--surface-light-12) 9%, transparent)
+      )
+      var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-12) 8%, transparent));
+    --a63-select-border: transparent;
+    --a63-selection-border: var(--a63-border-control);
+    --a63-selection-track-border: transparent;
+    --a63-selection-track-off: var(--a63-if-light, var(--a63-border-control))
+      var(--a63-if-dark, color-mix(in oklab, var(--a63-border-control) 80%, transparent));
+    --a63-sidebar-icon-color: var(--a63-action-primary);
+    --a63-slider-neutral-fill-background: var(--a63-action-primary);
+    --a63-slider-thumb-border: transparent;
+    --a63-slider-thumb-shadow:
+      0 0 0 0.5px color-mix(in oklch, black 6%, transparent),
+      0 0.5px 6px color-mix(in oklch, black 16%, transparent);
+    --a63-slider-track-background: var(
+        --a63-if-light,
+        color-mix(in oklab, var(--surface-light-12) 11%, transparent)
+      )
+      var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-12) 11%, transparent));
+    --a63-status-danger: var(--a63-text-danger);
+    --a63-status-danger-subtle: var(
+        --a63-if-light,
+        color-mix(in oklab, var(--a63-status-danger) 10%, transparent)
+      )
+      var(--a63-if-dark, color-mix(in oklab, var(--a63-status-danger) 20%, transparent));
+    --a63-surface-control: var(
+        --a63-if-light,
+        color-mix(
+          in oklab,
+          #ffffff calc(100% - var(--a63-surface-tint)),
+          var(--a63-brand-50) var(--a63-surface-tint)
+        )
+      )
+      var(
+        --a63-if-dark,
+        color-mix(
+          in oklab,
+          color-mix(in oklab, var(--surface-dark-2) 45%, var(--surface-dark-3))
+            calc(100% - var(--a63-surface-tint)),
+          var(--a63-brand-900) var(--a63-surface-tint)
+        )
+      );
+    --a63-surface-muted: var(
+        --a63-if-light,
+        color-mix(
+          in oklab,
+          var(--surface-light-3) calc(100% - var(--a63-surface-tint)),
+          var(--a63-brand-200) var(--a63-surface-tint)
+        )
+      )
+      var(
+        --a63-if-dark,
+        color-mix(
+          in oklab,
+          color-mix(in oklab, var(--surface-dark-3) 65%, var(--surface-dark-4))
+            calc(100% - var(--a63-surface-tint)),
+          var(--a63-brand-800) var(--a63-surface-tint)
+        )
+      );
+    --a63-surface-overlay: var(
+        --a63-if-light,
+        color-mix(
+          in oklab,
+          #ffffff calc(calc(100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
+          var(--a63-brand-50) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
+        )
+      )
+      var(
+        --a63-if-dark,
+        color-mix(
+          in oklab,
+          color-mix(in oklab, var(--surface-dark-3) 40%, var(--surface-dark-4))
+            calc(calc(100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
+          var(--a63-brand-900) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
+        )
+      );
+    --a63-surface-page: var(
+        --a63-if-light,
+        color-mix(
+          in oklab,
+          #ffffff calc(100% - var(--a63-surface-tint)),
+          var(--a63-brand-100) var(--a63-surface-tint)
+        )
+      )
+      var(
+        --a63-if-dark,
+        color-mix(
+          in oklab,
+          color-mix(in oklab, var(--surface-dark-2) 45%, var(--surface-dark-3))
+            calc(100% - var(--a63-surface-tint)),
+          var(--a63-brand-950) var(--a63-surface-tint)
+        )
+      );
+    --a63-surface-panel: var(
+        --a63-if-light,
+        color-mix(
+          in oklab,
+          #ffffff calc(calc(100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
+          var(--a63-brand-50) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
+        )
+      )
+      var(
+        --a63-if-dark,
+        color-mix(
+          in oklab,
+          color-mix(in oklab, var(--surface-dark-2) 45%, var(--surface-dark-3))
+            calc(calc(100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
+          var(--a63-brand-900) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
+        )
+      );
+    --a63-surface-raised-shadow:
+      0 1px 3px 0 color-mix(in oklch, black 10%, transparent),
+      0 1px 2px -1px color-mix(in oklch, black 10%, transparent);
+    --a63-surface-shadow: 0 0 #0000;
+    --a63-surface-sidebar: var(
+        --a63-if-light,
+        color-mix(
+          in oklab,
+          color-mix(in oklab, var(--surface-light-3) 60%, var(--surface-light-4))
+            calc(calc(100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
+          var(--a63-brand-200) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
+        )
+      )
+      var(
+        --a63-if-dark,
+        color-mix(
+          in oklab,
+          color-mix(in oklab, var(--surface-dark-1) 55%, var(--surface-dark-2))
+            calc(calc(100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
+          var(--a63-brand-950) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
+        )
+      );
+    --a63-surface-sidebar-selected: var(
+        --a63-if-light,
+        color-mix(in oklab, var(--surface-light-12) 5.5%, transparent)
+      )
+      var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-12) 11%, transparent));
+    --a63-switch-off-background: var(
+        --a63-if-light,
+        color-mix(in oklab, var(--surface-light-12) 13%, transparent)
+      )
+      var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-12) 14%, transparent));
+    --a63-switch-off-border: transparent;
+    --a63-switch-on-border: transparent;
+    --a63-switch-thumb-shadow:
+      0 0 6px color-mix(in oklch, black 6%, transparent),
+      0 1px 2px color-mix(in oklch, black 6%, transparent);
+    --a63-tabs-hover-label: var(--a63-text-primary);
+    --a63-tabs-label: var(--a63-text-primary);
+    --a63-tabs-plate-background: var(--a63-action-primary);
+    --a63-tabs-plate-shadow: 0 0 #0000;
+    --a63-tabs-selected-label: var(--a63-action-primary-foreground);
+    --a63-tabs-track-background: var(--a63-segment-track-background);
+    --a63-text-accent: var(--a63-if-light, color-mix(in oklab, var(--a63-brand-text) 94%, black))
+      var(--a63-if-dark, var(--a63-brand-400));
+    --a63-text-primary: var(--a63-if-light, color-mix(in oklab, var(--surface-light-12) 75%, black))
+      var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-12) 60%, white));
+    --a63-text-tertiary: var(
+        --a63-if-light,
+        color-mix(
+          in oklab,
+          color-mix(in oklab, var(--surface-light-11) 70%, var(--surface-light-10))
+            calc(100% - var(--a63-surface-tint) * 0.3),
+          var(--a63-brand-800) calc(var(--a63-surface-tint) * 0.3)
+        )
+      )
+      var(
+        --a63-if-dark,
+        color-mix(
+          in oklab,
+          color-mix(in oklab, var(--surface-dark-11) 37%, var(--surface-dark-10))
+            calc(100% - var(--a63-surface-tint) * 0.3),
+          var(--a63-brand-100) calc(var(--a63-surface-tint) * 0.3)
+        )
+      );
+    --a63-widget-background-color: var(
+        --a63-if-light,
+        color-mix(in oklab, var(--a63-surface-overlay) 82%, transparent)
+      )
+      var(--a63-if-dark, color-mix(in oklab, var(--a63-surface-panel) 90%, transparent));
+    --a63-widget-rim-image: linear-gradient(
+      135deg,
+      color-mix(in oklch, var(--a63-border-subtle) 50%, transparent),
+      color-mix(in oklch, var(--a63-border-subtle) 90%, transparent)
+    );
+    --a63-widget-shadow:
+      0 0 0 0.5px color-mix(in oklch, black 18%, transparent),
+      0 4px 20px color-mix(in oklch, black 20%, transparent);
+    --a63-window-close-color: var(--a63-if-light, #fd6a60) var(--a63-if-dark, #f06e6a);
+    --a63-window-inactive-shadow: var(
+        --a63-if-light,
+        0 0 0 0.5px color-mix(in oklch, black 18%, transparent),
+        0 7px 21px color-mix(in oklch, black 20%, transparent)
+      )
+      var(
+        --a63-if-dark,
+        0 0 0 0.5px color-mix(in oklch, black 70%, transparent),
+        0 7px 21px color-mix(in oklch, black 35%, transparent)
+      );
+    --a63-window-light-inactive-background: var(
+        --a63-if-light,
+        color-mix(in oklab, var(--surface-light-12) 4%, transparent)
+      )
+      var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-12) 14%, transparent));
+    --a63-window-maximize-color: var(--a63-if-light, #69d038) var(--a63-if-dark, #58c73b);
+    --a63-window-minimize-color: var(--a63-if-light, #ffba10) var(--a63-if-dark, #ffcd30);
+    --a63-window-shadow: var(
+        --a63-if-light,
+        0 0 0 0.5px color-mix(in oklch, black 24%, transparent),
+        0 18px 54px color-mix(in oklch, black 30%, transparent)
+      )
+      var(
+        --a63-if-dark,
+        0 0 0 0.5px color-mix(in oklch, black 80%, transparent),
+        0 18px 54px color-mix(in oklch, black 57%, transparent)
+      );
+    --macos-highlight: oklch(from var(--a63-action-primary) min(l, 0.53) calc(c * 1.15) h);
+  }
+
+  /* source: packages/design/tokens/themes/macos/theme.resolver.json#/sets/04-accent */
+  :root,
+  [data-a63-brand] {
+    /* The accent of a brand other than blue. Declared wherever a brand is, so a nested theme or mode finds it; only this theme reads it. */
+    --macos-accent-light: var(--a63-brand-500);
+    --macos-accent-dark: var(--a63-brand-500);
+  }
+
+  /* source: packages/design/tokens/themes/macos/theme.resolver.json#/sets/05-accent-blue */
+  :root:not([data-a63-brand]),
+  [data-a63-brand='blue'] {
+    /* The system blue of macOS, in light and in dark mode. */
+    --macos-accent-light: #0088ff;
+    --macos-accent-dark: #0091ff;
+  }
+
+  /* source: packages/design/tokens/themes/macos/theme.resolver.json#/sets/06-size */
+  [data-a63-theme='macos'],
+  [data-a63-theme='macos']
+    :is(
+      [data-a63-design-language],
+      [data-design-language],
+      [data-a63-form-factor],
+      [data-a63-type-scale],
+      [data-window-size],
+      [data-a63-density],
+      [data-density]
+    ):not(
+      [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']),
+      [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) *
+    ),
+  [data-a63-theme='macos']
+    [data-a63-theme]:not([data-a63-theme='macos'])
+    [data-a63-theme='macos']
+    :is(
+      [data-a63-design-language],
+      [data-design-language],
+      [data-a63-form-factor],
+      [data-a63-type-scale],
+      [data-window-size],
+      [data-a63-density],
+      [data-density]
+    ):not(
+      [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos']),
+      [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        *
+    ) {
+    /* A Mac’s controls are three quarters as tall as the web’s: 24px at the default density. The density axis still scales them, and a phone keeps its own sizes. */
+    --a63-density-scale: calc(1 - (1 - 0.75) * var(--a63-environment-desktop));
+    --a63-control-font-size-xs: calc(
+      var(--typography-2xs-font-size) * var(--a63-environment-desktop) +
+        var(--typography-xs-font-size) * (1 - var(--a63-environment-desktop))
+    );
+    --a63-control-font-size-sm: calc(
+      var(--typography-xs-font-size) * var(--a63-environment-desktop) +
+        var(--typography-base-font-size) * (1 - var(--a63-environment-desktop))
+    );
+    /* A Mac sets its controls in 13px, a step under the web. Each size follows the type-scale axis. */
+    --a63-control-font-size-md: calc(
+      var(--typography-sm-font-size) * var(--a63-environment-desktop) +
+        var(--typography-base-font-size) * (1 - var(--a63-environment-desktop))
+    );
+    --a63-control-font-size-lg: calc(
+      var(--typography-sm-font-size) * var(--a63-environment-desktop) +
+        var(--typography-base-font-size) * (1 - var(--a63-environment-desktop))
+    );
+    --a63-control-font-size-xl: calc(
+      var(--typography-md-font-size) * var(--a63-environment-desktop) +
+        var(--typography-lg-font-size) * (1 - var(--a63-environment-desktop))
+    );
+    /* A mini Mac control is 16px tall. The hit area keeps 24px, and 44px by touch. */
+    --a63-control-min-size: calc(2rem - (2rem - 1rem) * var(--a63-environment-desktop));
+    --a63-control-min-size-lg: var(--a63-control-min-size);
+    --a63-control-min-size-xl: var(--a63-control-min-size);
+    --a63-row-min-size: calc(2.75rem - (2.75rem - 1rem) * var(--a63-environment-desktop));
+    /* A wide knob in a 54 by 24px track. */
+    --a63-switch-thumb-size: calc(22px - (22px - 20px) * var(--a63-environment-desktop));
+    --a63-switch-thumb-inset: calc(2px - (2px - 1px) * var(--a63-environment-desktop));
+    --a63-menu-item-font-size: var(--a63-control-font-size-md);
+    /* A shortcut is as large as its command. */
+    --a63-menu-shortcut-font-size: var(--a63-control-font-size-md);
+    --a63-sidebar-font-size: var(--a63-control-font-size-md);
+  }
+
+  /* source: packages/design/tokens/themes/macos/theme.resolver.json#/sets/08-radius-scope */
+  [data-a63-theme='macos']
+    [data-a63-radius]:not(
+      [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']),
+      [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) *
+    ),
+  [data-a63-theme='macos']
+    [data-a63-theme]:not([data-a63-theme='macos'])
+    [data-a63-theme='macos']
+    [data-a63-radius]:not(
+      [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos']),
+      [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        *
+    ) {
+    /* Again on a nested radius scope, so it follows the radius chosen there. */
+    --a63-control-radius: var(--radius-sm);
+    /* Again on a nested radius scope, so it follows the radius chosen there. */
+    --a63-field-radius: var(--radius-sm);
+    /* Again on a nested radius scope, so it follows the radius chosen there. */
+    --a63-overlay-radius: calc(var(--radius-lg) * 1.6);
+    /* Again on a nested radius scope, so it follows the radius chosen there. */
+    --a63-window-radius: calc(var(--radius-lg) * 1.6);
+    /* Again on a nested radius scope, so it follows the radius chosen there. */
+    --a63-menu-popup-radius: calc(var(--radius-lg) * 1.2);
+    /* Again on a nested radius scope, so it follows the radius chosen there. */
+    --a63-menu-popup-padding: min(5px, calc(1rem * var(--radius-multiplier)));
+    --a63-menu-gap: 0px;
+    /* Again on a nested radius scope, so it follows the radius chosen there. */
+    --a63-dialog-radius: calc(var(--radius-lg) * 2.6);
+    /* Again on a nested radius scope, so it follows the radius chosen there. */
+    --a63-sidebar-row-radius: var(--radius-md);
+    /* Again on a nested radius scope, so it follows the radius chosen there. */
+    --a63-progress-track-radius: var(--radius-full);
+  }
+
+  /* source: packages/design/tokens/themes/macos/theme.resolver.json#/sets/09-density-scope */
+  [data-a63-theme='macos']
+    :is([data-a63-density], [data-density]):not(
+      [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']),
+      [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) *
+    ),
+  [data-a63-theme='macos']
+    [data-a63-theme]:not([data-a63-theme='macos'])
+    [data-a63-theme='macos']
+    :is([data-a63-density], [data-density]):not(
+      [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos']),
+      [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        *
+    ) {
+    /* Again on a nested density scope. */
+    --a63-menu-gap: 0px;
+    --a63-menu-popup-padding: min(5px, calc(1rem * var(--radius-multiplier)));
+  }
+
+  @media (prefers-contrast: more) {
+    /* source: packages/design/tokens/themes/macos/theme.resolver.json#/sets/11-more-contrast */
+    [data-a63-theme='macos'],
+    [data-a63-theme='macos']
+      :is(
+        [data-a63-brand],
+        [data-a63-surface],
+        [data-a63-panel],
+        .light,
+        .dark,
+        [data-a63-mode]
+      ):not(
+        [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']),
+        [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) *
+      ),
+    [data-a63-theme='macos']
+      [data-a63-theme]:not([data-a63-theme='macos'])
+      [data-a63-theme='macos']
+      :is(
+        [data-a63-brand],
+        [data-a63-surface],
+        [data-a63-panel],
+        .light,
+        .dark,
+        [data-a63-mode]
+      ):not(
+        [data-a63-theme='macos']
+          [data-a63-theme]:not([data-a63-theme='macos'])
+          [data-a63-theme='macos']
+          [data-a63-theme]:not([data-a63-theme='macos']),
+        [data-a63-theme='macos']
+          [data-a63-theme]:not([data-a63-theme='macos'])
+          [data-a63-theme='macos']
+          [data-a63-theme]:not([data-a63-theme='macos'])
+          *
+      ) {
+      --a63-field-border: var(--a63-border-input);
+      --a63-selection-border: var(--a63-border-input);
+      --a63-selection-track-off: var(--a63-border-input);
+      --a63-selection-track-border: var(--a63-border-input);
+      --a63-focus-ring: var(--a63-text-accent);
+      /* The brand’s deeper step, on which a white label reads 4.5:1. */
+      --a63-action-primary: var(--a63-brand-fill);
+      --a63-action-primary-hover: var(--a63-brand-fill-hover);
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    /* source: packages/design/tokens/themes/macos/theme.resolver.json#/sets/13-less-transparency */
+    [data-a63-theme='macos'],
+    [data-a63-theme='macos']
+      :is(
+        [data-a63-brand],
+        [data-a63-surface],
+        [data-a63-panel],
+        .light,
+        .dark,
+        [data-a63-mode]
+      ):not(
+        [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']),
+        [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) *
+      ),
+    [data-a63-theme='macos']
+      [data-a63-theme]:not([data-a63-theme='macos'])
+      [data-a63-theme='macos']
+      :is(
+        [data-a63-brand],
+        [data-a63-surface],
+        [data-a63-panel],
+        .light,
+        .dark,
+        [data-a63-mode]
+      ):not(
+        [data-a63-theme='macos']
+          [data-a63-theme]:not([data-a63-theme='macos'])
+          [data-a63-theme='macos']
+          [data-a63-theme]:not([data-a63-theme='macos']),
+        [data-a63-theme='macos']
+          [data-a63-theme]:not([data-a63-theme='macos'])
+          [data-a63-theme='macos']
+          [data-a63-theme]:not([data-a63-theme='macos'])
+          *
+      ) {
+      /* A viewer who asks for less transparency gets solid menus. */
+      --a63-menu-popup-background: var(--a63-surface-overlay);
+    }
+  }
+
+  /* source: packages/design/tokens/themes/macos/theme.resolver.json#/sets/12-other-theme */
+  :where([data-a63-theme='macos']) :where([data-a63-theme]:not([data-a63-theme='macos'])) {
+    --a63-control-font-size-xs: var(--typography-xs-font-size);
+    --a63-control-font-size-sm: calc(
+      var(--typography-sm-font-size) * var(--a63-environment-desktop) +
+        var(--typography-sm-font-size) *
+        (1 - var(--a63-environment-desktop) - var(--a63-environment-phone)) +
+        var(--typography-base-font-size) * var(--a63-environment-phone)
+    );
+    --a63-control-font-size-md: calc(
+      var(--typography-md-font-size) * var(--a63-environment-desktop) +
+        var(--typography-base-font-size) *
+        (1 - var(--a63-environment-desktop) - var(--a63-environment-phone)) +
+        var(--typography-base-font-size) * var(--a63-environment-phone)
+    );
+    --a63-control-font-size-lg: calc(
+      var(--typography-md-font-size) * var(--a63-environment-desktop) +
+        var(--typography-lg-font-size) *
+        (1 - var(--a63-environment-desktop) - var(--a63-environment-phone)) +
+        var(--typography-base-font-size) * var(--a63-environment-phone)
+    );
+    --a63-control-font-size-xl: calc(
+      var(--typography-base-font-size) * var(--a63-environment-desktop) +
+        var(--typography-lg-font-size) *
+        (1 - var(--a63-environment-desktop) - var(--a63-environment-phone)) +
+        var(--typography-lg-font-size) * var(--a63-environment-phone)
+    );
+    /* Another theme inside this one takes its environment’s sizes back, at no specificity, so its own values win. */
+    --a63-control-min-size: calc(2rem - (2rem - 1.5rem) * var(--a63-environment-desktop));
+    --a63-control-min-size-lg: var(--a63-control-min-size);
+    --a63-control-min-size-xl: var(--a63-control-min-size);
+    --a63-row-min-size: calc(2.75rem - (2.75rem - 1.5rem) * var(--a63-environment-desktop));
+    --a63-menu-item-font-size: var(--a63-control-font-size-md);
+    --a63-switch-thumb-size: calc(1.375rem - (1.375rem - 1rem) * var(--a63-environment-desktop));
+    --a63-switch-thumb-inset: calc(2px - (2px - 0px) * var(--a63-environment-desktop));
+    --a63-switch-thumb-aspect: calc(1 + 0.6 * var(--a63-environment-phone));
+  }
+}

@@ -185,7 +185,7 @@ export const CheckboxAndRadio: Story = {
   ),
 }
 
-/* The open menu across all four themes x light/dark, the "Copy" row
+/* The open menu across every theme x light/dark, the "Copy" row
    highlighted in each so the highlight is captured per theme. */
 export const Themes: Story = {
   parameters: focusGuardA11y,

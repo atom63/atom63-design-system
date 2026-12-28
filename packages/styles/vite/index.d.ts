@@ -5,7 +5,7 @@ export interface Atom63StylesOptions {
    * Every theme the app can show, nested ones and its own included. The others are left out of the
    * build. Leave it out to keep them all, as an app that lets people pick a theme has to.
    */
-  themes?: ('modern' | 'aqua' | 'retro' | 'terminal' | (string & {}))[]
+  themes?: ('modern' | 'aqua' | 'macos' | 'retro' | 'terminal' | (string & {}))[]
   /**
    * Components to keep although no client JavaScript or HTML entry names them, such as one only the
    * server renders: `['Card', 'Badge']`. The name is the block in its class, `a63-Card`.

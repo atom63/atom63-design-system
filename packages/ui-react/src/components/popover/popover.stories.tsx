@@ -156,7 +156,7 @@ const reviewGrid: CSSProperties = {
   maxInlineSize: '100%',
 }
 
-/* The open popover across all four themes x light/dark, each in its own cell. */
+/* The open popover across every theme x light/dark, each in its own cell. */
 export const Themes: Story = {
   render: () => (
     <div style={reviewGrid}>

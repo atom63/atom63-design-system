@@ -5,6 +5,8 @@
   "default/blue/dark",
   "aqua/blue/light",
   "aqua/blue/dark",
+  "macos/blue/light",
+  "macos/blue/dark",
   "modern/blue/light",
   "modern/blue/dark",
   "retro/blue/light",
@@ -75,12 +77,24 @@
     },
     {
      "var": "--a63-panel-backdrop"
+    },
+    {
+     "var": "--a63-panel-backdrop"
+    },
+    {
+     "var": "--a63-panel-backdrop"
     }
    ]
   },
   "--a63-surface-texture-blend": {
    "source": "native-css",
    "trees": [
+    {
+     "keyword": "normal"
+    },
+    {
+     "keyword": "normal"
+    },
     {
      "keyword": "normal"
     },
@@ -145,12 +159,20 @@
     },
     {
      "keyword": "none"
+    },
+    {
+     "keyword": "none"
+    },
+    {
+     "keyword": "none"
     }
    ]
   }
  },
  "values": {
   "--blur-lg": [
+   "16px",
+   "16px",
    "16px",
    "16px",
    "16px",

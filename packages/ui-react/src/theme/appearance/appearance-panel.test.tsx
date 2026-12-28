@@ -89,7 +89,7 @@ describe('AppearancePanel', () => {
   it('shows each theme as a named preview card', () => {
     render(<AppearancePanel controller={makeController()} sections={['theme']} />)
     const group = screen.getByRole('group', { name: 'Theme' })
-    for (const name of ['Modern', 'Aqua', 'Retro', 'Terminal']) {
+    for (const name of ['Modern', 'Aqua', 'macOS', 'Retro', 'Terminal']) {
       expect(within(group).getByRole('button', { name })).toBeTruthy()
     }
   })

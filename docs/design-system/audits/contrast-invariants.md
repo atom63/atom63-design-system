@@ -2,24 +2,24 @@
 
 Every text and graphic role meets its contrast floor on everything it may sit on, in every
 combination of the axes that change colour. Held by
-`packages/styles/src/tokens/contrast-invariants.browser.test.ts`; measured on 2026-12-07. The
+`packages/styles/src/tokens/contrast-invariants.browser.test.ts`; measured on 2026-12-07; macOS joined on 2026-12-28, with its own two lower floors (`floorIn`). The
 counterexamples are grouped by cause; each cause is an `it.todo` in the test and a row below. A
 colour change is YZ's call: causes 1, 2, 3, 9 and 11, and cause 10 on the page, were fixed on
 2026-12-07 (see Fixed).
 
 ## Domain
 
-56416 contexts:
+70520 contexts:
 
-- **Grid:** theme (modern, aqua, retro, terminal) × mode (light, dark) × brand (none, blue, orange, green, pink, violet, rose) ×
+- **Grid:** theme (modern, aqua, macos, retro, terminal) × mode (light, dark) × brand (none, blue, orange, green, pink, violet, rose) ×
   surface palette (none, gray, mauve, slate, sage, olive, sand) × `--a63-surface-tint` at every whole percent from 0 to 100. The
-  appearance slider writes integers, and the controller clamps them to 0–100. 39592 contexts.
+  appearance slider writes integers, and the controller clamps them to 0–100. 49490 contexts.
 - **Wallpaper ramps:** brand `auto` with no plate, using the ramp the personalization controller
   writes from a wallpaper (`applyAutoColorRamp`): the fallback colour, grey, and 12 hues ×
-  saturation 0.45 and 0.9. × theme × mode × surface palette × tint 0–100% in steps of 10. 16016
+  saturation 0.45 and 0.9. × theme × mode × surface palette × tint 0–100% in steps of 10. 20020
   contexts.
 - **Plate:** a plate scope (`data-a63-plate` with brand `auto`, the plate-scope test's fixture
-  palette) × theme × mode × every tint. 808 contexts.
+  palette) × theme × mode × every tint. 1010 contexts.
 
 The colour axes are the `data-a63-*` attributes in the scopes of the manifest's colour
 declarations. The test fails when a new axis or value appears. Density, radius, type scale, font,
@@ -163,14 +163,14 @@ pinned, or more than 0.05 below its pinned worst.
 
 ## Domain
 
-共 56416 个上下文：
+共 70520 个上下文：
 
-- **网格**：theme（modern、aqua、retro、terminal）× mode（light、dark）× brand（无、blue、orange、green、pink、violet、rose）× surface 调色板（无、gray、mauve、slate、sage、olive、sand）×
-  `--a63-surface-tint` 从 0 到 100 的每个整数百分比。外观滑杆写入的是整数，controller 会把它夹在 0–100。共 39592 个。
+- **网格**：theme（modern、aqua、macos、retro、terminal）× mode（light、dark）× brand（无、blue、orange、green、pink、violet、rose）× surface 调色板（无、gray、mauve、slate、sage、olive、sand）×
+  `--a63-surface-tint` 从 0 到 100 的每个整数百分比。外观滑杆写入的是整数，controller 会把它夹在 0–100。共 49490 个。
 - **壁纸色阶**：没有 plate 时的 brand `auto`，用个性化 controller 根据壁纸写入的色阶（`applyAutoColorRamp`）：回落色、灰色，
-  以及 12 个色相 × 饱和度 0.45 和 0.9。再 × theme × mode × surface 调色板 × tint 0–100%（步长 10）。共 16016 个。
+  以及 12 个色相 × 饱和度 0.45 和 0.9。再 × theme × mode × surface 调色板 × tint 0–100%（步长 10）。共 20020 个。
 - **Plate**：一个 plate scope（`data-a63-plate` 加 brand `auto`，用 plate-scope 测试的 fixture 调色板）× theme × mode ×
-  每个 tint。共 808 个。
+  每个 tint。共 1010 个。
 
 颜色轴取自 manifest 里颜色声明 scope 中出现的 `data-a63-*` 属性；出现新的轴或取值时测试会失败。density、radius、type scale、
 font、input、form factor 不设置颜色角色。OS 轴会设置 Windows 标题栏颜色，但这些不在 manifest 里，本测试没有遍历（见任务里的 Later）。

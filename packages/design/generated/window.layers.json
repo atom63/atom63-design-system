@@ -5,6 +5,8 @@
   "default/blue/dark",
   "aqua/blue/light",
   "aqua/blue/dark",
+  "macos/blue/light",
+  "macos/blue/dark",
   "modern/blue/light",
   "modern/blue/dark",
   "retro/blue/light",
@@ -16,6 +18,18 @@
   "--a63-os-window-action-height": {
    "source": "native-css",
    "trees": [
+    {
+     "dim": [
+      1.5,
+      "rem"
+     ]
+    },
+    {
+     "dim": [
+      1.5,
+      "rem"
+     ]
+    },
     {
      "dim": [
       1.5,
@@ -140,12 +154,30 @@
       0.875,
       "rem"
      ]
+    },
+    {
+     "dim": [
+      0.875,
+      "rem"
+     ]
+    },
+    {
+     "dim": [
+      0.875,
+      "rem"
+     ]
     }
    ]
   },
   "--a63-overlay-texture-blend": {
    "source": "native-css",
    "trees": [
+    {
+     "keyword": "normal"
+    },
+    {
+     "keyword": "normal"
+    },
     {
      "keyword": "normal"
     },

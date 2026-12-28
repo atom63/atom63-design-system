@@ -104,7 +104,7 @@ prop when a different wrapper is needed.
 </Atom63Theme>
 ```
 
-The bundled themes are `modern`, `aqua`, `retro`, and `terminal`. Use `light` or
+The bundled themes are `modern`, `aqua`, `macos`, `retro`, and `terminal`. Use `light` or
 `dark` for mode. Applications that need persisted appearance controls can use
 the package's `@atom63/ui-react/theme` entry point after reviewing the theme
 documentation.

@@ -10,7 +10,7 @@ import { applySettings, EXTREMES, MODES, openSet, SETS } from './theme-review'
 
 /*
  * Text a box cuts off: a line that starts or ends past the edge of an ancestor that clips. The
- * widest face of the four themes is the one that runs out of room, and nobody looks at every row
+ * widest face of the themes is the one that runs out of room, and nobody looks at every row
  * in every theme. A row that scrolls or shows an ellipsis on purpose says so (`cuts`); a full screen is a small phone in a frame, where a list scrolls.
  */
 const FIND_CUT_TEXT = `(() => {

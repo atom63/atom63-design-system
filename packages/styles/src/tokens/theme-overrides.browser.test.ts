@@ -297,7 +297,7 @@ describe("a consumer's unlayered override wins over the token layers", () => {
 
   it('under every built-in theme', () => {
     const style = override(':root { --a63-surface-page: rgb(4, 5, 6); }')
-    for (const theme of ['modern', 'aqua', 'retro', 'terminal']) {
+    for (const theme of ['modern', 'aqua', 'macos', 'retro', 'terminal']) {
       for (const mode of ['light', 'dark']) {
         root().setAttribute('data-a63-theme', theme)
         root().setAttribute('data-a63-mode', mode)

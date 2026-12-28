@@ -108,7 +108,7 @@
 
 /* The window: the panel surface in primary text with the overlay edge, radius and gloss, lifted by the highest elevation. */
 .a63-Window {
-  --window-radius: var(--a63-overlay-radius, var(--radius-xl));
+  --window-radius: var(--a63-window-radius, var(--a63-overlay-radius, var(--radius-xl)));
   border-width: var(--a63-overlay-border-width);
   border-style: var(--a63-overlay-border-style);
   border-color: var(--a63-border-subtle);
@@ -116,13 +116,15 @@
   background-color: var(--a63-surface-panel);
   background-image: var(--a63-overlay-gloss), var(--a63-overlay-texture-image);
   background-blend-mode: normal, var(--a63-overlay-texture-blend);
-  box-shadow: var(--a63-overlay-inner-shadow, none), var(--a63-elevation-3);
+  box-shadow:
+    var(--a63-overlay-inner-shadow, none), var(--a63-window-shadow, var(--a63-elevation-3));
   color: var(--a63-text-primary);
 }
 
 /* Behind another window, it sits lower. */
 .a63-Window[data-inactive] {
-  box-shadow: var(--a63-overlay-inner-shadow, none), var(--a63-elevation-2);
+  box-shadow:
+    var(--a63-overlay-inner-shadow, none), var(--a63-window-inactive-shadow, var(--a63-elevation-2));
 }
 
 /* Filling the screen, it has no corners, edge or shadow. */
@@ -161,7 +163,10 @@
 /* The title: the small step at medium weight, on one line. */
 .a63-Window .a63-Window-title {
   font-size: var(--typography-sm-font-size);
-  font-weight: var(--a63-dialog-caption-font-weight, var(--font-weight-medium));
+  font-weight: var(
+    --a63-window-title-font-weight,
+    var(--a63-dialog-caption-font-weight, var(--font-weight-medium))
+  );
   line-height: 1.375;
 }
 
@@ -173,12 +178,12 @@
 
 /* The controls: the gap the system sets between them. */
 .a63-Window .a63-Window-controls {
-  gap: var(--a63-os-window-action-gap);
+  gap: var(--a63-window-controls-gap, var(--a63-os-window-action-gap));
 }
 
 /* One control: the cell the system gives it, so its target is larger than what it draws. */
 .a63-Window .a63-Window-controls .a63-Window-control {
-  width: var(--a63-os-window-action-width);
+  width: var(--a63-window-control-width, var(--a63-os-window-action-width));
   height: var(--a63-os-window-action-height);
   background-color: transparent;
   border: 0;
@@ -186,17 +191,17 @@
 
 /* Close is the red light. */
 .a63-Window .a63-Window-controls .a63-Window-control[data-action='close'] {
-  --window-light: var(--a63-category-red);
+  --window-light: var(--a63-window-close-color, var(--a63-category-red));
 }
 
 /* Minimize is the yellow light. */
 .a63-Window .a63-Window-controls .a63-Window-control[data-action='minimize'] {
-  --window-light: var(--a63-category-amber);
+  --window-light: var(--a63-window-minimize-color, var(--a63-category-amber));
 }
 
 /* Maximize is the green light. */
 .a63-Window .a63-Window-controls .a63-Window-control[data-action='maximize'] {
-  --window-light: var(--a63-category-green);
+  --window-light: var(--a63-window-maximize-color, var(--a63-category-green));
 }
 
 /* A light’s cell is round, so its focus ring is too. */
@@ -211,13 +216,17 @@
   border-radius: var(--radius-full);
   background-color: var(--window-light);
   color: oklab(from var(--window-light) calc(l * 0.4) a b);
+  box-shadow: var(--a63-window-light-shadow, none);
+  background-image: var(--a63-window-light-gloss, none);
 }
 
 /* In an inactive window the lights go grey until the pointer is over them. */
 .a63-Window[data-control-style='traffic'][data-inactive]
   .a63-Window-controls:where(:not(:hover))
   .a63-Window-light {
-  background-color: var(--a63-border-control);
+  background-color: var(--a63-window-light-inactive-background, var(--a63-border-control));
+  background-image: none;
+  box-shadow: var(--a63-window-light-inactive-shadow, none);
 }
 
 /* A light’s sign is hidden at rest. */

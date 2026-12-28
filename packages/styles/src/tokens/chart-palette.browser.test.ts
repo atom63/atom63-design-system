@@ -23,9 +23,21 @@ const MIN_DISTANCE = 0.1
 
 /** Wallpaper ramps the controller could write: a teal, a gold and a magenta. */
 const autoRamps: Record<string, Record<number, string>> = {
-  'auto (teal)': { 400: 'oklch(0.78 0.12 190)', 600: 'oklch(0.55 0.1 195)' },
-  'auto (gold)': { 400: 'oklch(0.84 0.14 85)', 600: 'oklch(0.56 0.12 75)' },
-  'auto (magenta)': { 400: 'oklch(0.74 0.2 330)', 600: 'oklch(0.55 0.22 335)' },
+  'auto (teal)': {
+    400: 'oklch(0.78 0.12 190)',
+    500: 'oklch(0.66 0.12 192)',
+    600: 'oklch(0.55 0.1 195)',
+  },
+  'auto (gold)': {
+    400: 'oklch(0.84 0.14 85)',
+    500: 'oklch(0.7 0.14 80)',
+    600: 'oklch(0.56 0.12 75)',
+  },
+  'auto (magenta)': {
+    400: 'oklch(0.74 0.2 330)',
+    500: 'oklch(0.65 0.22 332)',
+    600: 'oklch(0.55 0.22 335)',
+  },
 }
 
 const brands: { label: string; brand: string; ramp?: Record<number, string> }[] = [

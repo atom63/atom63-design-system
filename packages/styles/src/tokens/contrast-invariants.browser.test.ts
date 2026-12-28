@@ -16,13 +16,13 @@ import { themeIds } from '../test/themes'
  *   grid   theme (every theme folder) x mode (light, dark)
  *          x brand (none, blue … rose) x surface palette (none, gray … sand)
  *          x --a63-surface-tint 0-100% in whole steps (the appearance slider
- *          writes integers; the controller clamps to 0-100)          = 39592
+ *          writes integers; the controller clamps to 0-100)          = 49490
  *   auto   brand `auto` with no plate: the ramp the personalization controller
  *          writes from a wallpaper (applyAutoColorRamp in ui-react), for the
  *          fallback colour, grey (saturation 0) and 12 hues x saturation 0.45
- *          and 0.9; x theme x mode x surface palette x tint 0-100% by 10 = 16016
+ *          and 0.9; x theme x mode x surface palette x tint 0-100% by 10 = 20020
  *   plate  a plate scope (data-a63-plate with brand auto, the plate-scope
- *          test's fixture palette) x theme x mode x tint 0-100%       =   808
+ *          test's fixture palette) x theme x mode x tint 0-100%       = 1010
  * Pull requests that leave the palette alone walk a sample of it (every tenth tint, and
  * auto at 0, 50 and 100%), which still fails on a new pair or a worse ratio. The whole
  * domain, with the exact contexts of the pinned pairs, takes about four minutes and runs
@@ -553,10 +553,10 @@ function domain(loaded: Loaded): Context[] {
       each((theme, mode) => out.push({ theme, mode, brand: 'auto', tint, plate: true }))
   return out
 }
-const DOMAIN_SIZE = 39592 + 16016 + 808
+const DOMAIN_SIZE = 49490 + 20020 + 1010
 const FULL = import.meta.env.VITE_CONTRAST_DOMAIN === 'full'
 const inSample = (c: Context) => c.tint % (c.auto ? 50 : 10) === 0
-const SAMPLE_SIZE = 4312 + 4368 + 88
+const SAMPLE_SIZE = 5390 + 5460 + 110
 
 function apply(c: Context, loaded: Loaded) {
   const el = root()
@@ -1028,7 +1028,7 @@ describe('replays #145 (8087c69b): focus ring against the control and the page',
 describe('replays #506 (75848f50): light text-secondary a clear step above tertiary', () => {
   it('keeps text-secondary a 1.3 step above text-tertiary on the untinted light page', () => {
     // 3 themes x 7 brands x 7 surface palettes. Modern draws both in one grey (shadcn-floor.ts).
-    expect(lightPageSteps).toHaveLength(147)
+    expect(lightPageSteps).toHaveLength(196)
     const low = lightPageSteps
       .filter(s => s.step < FLOOR.step)
       .map(s => `${s.where}: ${s.step.toFixed(2)}`)

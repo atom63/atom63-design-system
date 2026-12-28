@@ -86,7 +86,10 @@ describe('radius scale axis', () => {
 })
 
 describe('radius axis over the theme', () => {
-  const SQUARE = { modern: false, aqua: false, retro: true, terminal: true }
+  const SQUARE = { modern: false, aqua: false, macos: false, retro: true, terminal: true }
+  // The Mac's menu holds its rows 5px from its edge, with no gap between them.
+  const MENU = { popup: '4px', gap: '2px' }
+  const menuOf = (theme: string) => (theme === 'macos' ? { popup: '5px', gap: '0px' } : MENU)
   const scope = (attributes: Record<string, string>, parent: Element = document.body) => {
     const el = document.createElement('div')
     for (const [name, value] of Object.entries(attributes)) el.setAttribute(name, value)
@@ -109,8 +112,10 @@ describe('radius axis over the theme', () => {
         const el = scope(attributes)
         expect(draw(el, 'borderRadius', 'var(--radius-lg)')).toBe(square ? '0px' : '10px')
         expect(draw(el, 'borderRadius', 'var(--a63-avatar-radius)')).toBe(square ? '0px' : '50%')
-        expect(draw(el, 'padding', 'var(--a63-menu-popup-padding)')).toBe(square ? '0px' : '4px')
-        expect(draw(el, 'padding', 'var(--a63-menu-gap)')).toBe(square ? '0px' : '2px')
+        expect(draw(el, 'padding', 'var(--a63-menu-popup-padding)')).toBe(
+          square ? '0px' : menuOf(theme).popup
+        )
+        expect(draw(el, 'padding', 'var(--a63-menu-gap)')).toBe(square ? '0px' : menuOf(theme).gap)
         el.remove()
       }
     }
@@ -573,7 +578,7 @@ describe('panel axis: text on a translucent panel', () => {
 
   it('keeps every text role at 4.5:1 on a translucent panel and overlay over the page', () => {
     const failures: string[] = []
-    for (const theme of ['modern', 'aqua', 'retro', 'terminal'])
+    for (const theme of ['modern', 'aqua', 'macos', 'retro', 'terminal'])
       for (const mode of ['light', 'dark'])
         for (const tint of [0, 50, 100]) {
           const el = root()

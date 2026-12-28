@@ -929,7 +929,7 @@ export const BrandRamps: Story = {
   ),
 }
 
-/* Theme probe — the four skins x light/dark via the shared ThemeMatrix. */
+/* Theme probe — every skin x light/dark via the shared ThemeMatrix. */
 export const Themes: Story = {
   parameters: { layout: 'fullscreen' },
   render: () => (

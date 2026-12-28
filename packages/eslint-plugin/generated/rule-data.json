@@ -211,6 +211,8 @@
     "--a63-choice-feedback-ease",
     "--a63-choice-focus-ring-width",
     "--a63-choice-indicator-gloss",
+    "--a63-choice-mixed-background",
+    "--a63-choice-mixed-label",
     "--a63-choice-off-background",
     "--a63-choice-off-border",
     "--a63-choice-off-gloss",
@@ -306,6 +308,7 @@
     "--a63-dialog-close-shadow-active",
     "--a63-dialog-close-size",
     "--a63-dialog-footer-background",
+    "--a63-dialog-radius",
     "--a63-drawer-gutter",
     "--a63-editable-font-size-min",
     "--a63-elevation-1",
@@ -313,6 +316,8 @@
     "--a63-elevation-3",
     "--a63-elevation-4",
     "--a63-empty-border-width",
+    "--a63-environment-desktop",
+    "--a63-environment-phone",
     "--a63-field-background",
     "--a63-field-border",
     "--a63-field-border-width",
@@ -366,14 +371,19 @@
     "--a63-menu-highlight-background",
     "--a63-menu-highlight-foreground",
     "--a63-menu-highlight-gloss",
+    "--a63-menu-highlight-primary-background",
     "--a63-menu-highlight-shadow",
     "--a63-menu-item-edge-inset",
     "--a63-menu-item-font-size",
+    "--a63-menu-item-font-weight",
     "--a63-menu-item-gap",
+    "--a63-menu-item-icon",
     "--a63-menu-item-inset",
     "--a63-menu-item-margin-inline",
     "--a63-menu-item-padding-block",
     "--a63-menu-item-padding-inline",
+    "--a63-menu-open-background",
+    "--a63-menu-open-label",
     "--a63-menu-popup-background",
     "--a63-menu-popup-gloss",
     "--a63-menu-popup-padding",
@@ -381,7 +391,10 @@
     "--a63-menu-selected-indicator",
     "--a63-menu-separator",
     "--a63-menu-separator-height",
+    "--a63-menu-separator-margin-block",
+    "--a63-menu-separator-margin-inline",
     "--a63-menu-separator-shadow",
+    "--a63-menu-shortcut-font-size",
     "--a63-mix-edge-faint",
     "--a63-mix-edge-soft",
     "--a63-mix-fill-quiet",
@@ -617,6 +630,11 @@
     "--a63-selection-track-off",
     "--a63-separator-shadow",
     "--a63-shadow-color",
+    "--a63-sidebar-font-size",
+    "--a63-sidebar-icon-color",
+    "--a63-sidebar-label-font-weight",
+    "--a63-sidebar-row-radius",
+    "--a63-sidebar-row-scale",
     "--a63-skeleton-base",
     "--a63-skeleton-highlight",
     "--a63-slider-fill-background",
@@ -891,6 +909,19 @@
     "--a63-widget-rim-image",
     "--a63-widget-rim-width",
     "--a63-widget-shadow",
+    "--a63-window-close-color",
+    "--a63-window-control-width",
+    "--a63-window-controls-gap",
+    "--a63-window-inactive-shadow",
+    "--a63-window-light-gloss",
+    "--a63-window-light-inactive-background",
+    "--a63-window-light-inactive-shadow",
+    "--a63-window-light-shadow",
+    "--a63-window-maximize-color",
+    "--a63-window-minimize-color",
+    "--a63-window-radius",
+    "--a63-window-shadow",
+    "--a63-window-title-font-weight",
     "--aqua-overlay-drop",
     "--blur-2xl",
     "--blur-3xl",
@@ -1522,6 +1553,9 @@
     "--font-weight-medium",
     "--font-weight-normal",
     "--font-weight-semibold",
+    "--macos-accent-dark",
+    "--macos-accent-light",
+    "--macos-highlight",
     "--radius",
     "--radius-2xl",
     "--radius-2xs",
@@ -2543,6 +2577,12 @@
     "--a63-choice-indicator-gloss": {
       "tier": "internal"
     },
+    "--a63-choice-mixed-background": {
+      "tier": "internal"
+    },
+    "--a63-choice-mixed-label": {
+      "tier": "internal"
+    },
     "--a63-choice-off-background": {
       "tier": "internal"
     },
@@ -2832,6 +2872,9 @@
     "--a63-dialog-footer-background": {
       "tier": "internal"
     },
+    "--a63-dialog-radius": {
+      "tier": "internal"
+    },
     "--a63-drawer-gutter": {
       "tier": "public"
     },
@@ -2855,6 +2898,12 @@
       "readOnly": true
     },
     "--a63-empty-border-width": {
+      "tier": "internal"
+    },
+    "--a63-environment-desktop": {
+      "tier": "internal"
+    },
+    "--a63-environment-phone": {
       "tier": "internal"
     },
     "--a63-field-background": {
@@ -3013,6 +3062,9 @@
     "--a63-menu-highlight-gloss": {
       "tier": "internal"
     },
+    "--a63-menu-highlight-primary-background": {
+      "tier": "internal"
+    },
     "--a63-menu-highlight-shadow": {
       "tier": "internal"
     },
@@ -3022,7 +3074,13 @@
     "--a63-menu-item-font-size": {
       "tier": "internal"
     },
+    "--a63-menu-item-font-weight": {
+      "tier": "internal"
+    },
     "--a63-menu-item-gap": {
+      "tier": "internal"
+    },
+    "--a63-menu-item-icon": {
       "tier": "internal"
     },
     "--a63-menu-item-inset": {
@@ -3035,6 +3093,12 @@
       "tier": "internal"
     },
     "--a63-menu-item-padding-inline": {
+      "tier": "internal"
+    },
+    "--a63-menu-open-background": {
+      "tier": "internal"
+    },
+    "--a63-menu-open-label": {
       "tier": "internal"
     },
     "--a63-menu-popup-background": {
@@ -3058,7 +3122,16 @@
     "--a63-menu-separator-height": {
       "tier": "internal"
     },
+    "--a63-menu-separator-margin-block": {
+      "tier": "internal"
+    },
+    "--a63-menu-separator-margin-inline": {
+      "tier": "internal"
+    },
     "--a63-menu-separator-shadow": {
+      "tier": "internal"
+    },
+    "--a63-menu-shortcut-font-size": {
       "tier": "internal"
     },
     "--a63-mix-edge-faint": {
@@ -3798,6 +3871,21 @@
     "--a63-shadow-color": {
       "tier": "public",
       "readOnly": true
+    },
+    "--a63-sidebar-font-size": {
+      "tier": "internal"
+    },
+    "--a63-sidebar-icon-color": {
+      "tier": "internal"
+    },
+    "--a63-sidebar-label-font-weight": {
+      "tier": "internal"
+    },
+    "--a63-sidebar-row-radius": {
+      "tier": "internal"
+    },
+    "--a63-sidebar-row-scale": {
+      "tier": "internal"
     },
     "--a63-skeleton-base": {
       "tier": "internal"
@@ -4650,6 +4738,45 @@
     "--a63-widget-shadow": {
       "tier": "public",
       "readOnly": true
+    },
+    "--a63-window-close-color": {
+      "tier": "internal"
+    },
+    "--a63-window-control-width": {
+      "tier": "internal"
+    },
+    "--a63-window-controls-gap": {
+      "tier": "internal"
+    },
+    "--a63-window-inactive-shadow": {
+      "tier": "internal"
+    },
+    "--a63-window-light-gloss": {
+      "tier": "internal"
+    },
+    "--a63-window-light-inactive-background": {
+      "tier": "internal"
+    },
+    "--a63-window-light-inactive-shadow": {
+      "tier": "internal"
+    },
+    "--a63-window-light-shadow": {
+      "tier": "internal"
+    },
+    "--a63-window-maximize-color": {
+      "tier": "internal"
+    },
+    "--a63-window-minimize-color": {
+      "tier": "internal"
+    },
+    "--a63-window-radius": {
+      "tier": "internal"
+    },
+    "--a63-window-shadow": {
+      "tier": "internal"
+    },
+    "--a63-window-title-font-weight": {
+      "tier": "internal"
     },
     "--aqua-overlay-drop": {
       "tier": "internal"
@@ -6542,6 +6669,15 @@
       "tier": "internal"
     },
     "--font-weight-semibold": {
+      "tier": "internal"
+    },
+    "--macos-accent-dark": {
+      "tier": "internal"
+    },
+    "--macos-accent-light": {
+      "tier": "internal"
+    },
+    "--macos-highlight": {
       "tier": "internal"
     },
     "--radius": {

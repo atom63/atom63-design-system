@@ -5,6 +5,8 @@
   "default/blue/dark",
   "aqua/blue/light",
   "aqua/blue/dark",
+  "macos/blue/light",
+  "macos/blue/dark",
   "modern/blue/light",
   "modern/blue/dark",
   "retro/blue/light",
@@ -65,6 +67,48 @@
      ]
     },
     {
+     "seq": [
+      {
+       "fn": "saturate",
+       "args": [
+        1.5
+       ]
+      },
+      {
+       "fn": "blur",
+       "args": [
+        {
+         "dim": [
+          25,
+          "px"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "seq": [
+      {
+       "fn": "saturate",
+       "args": [
+        1.5
+       ]
+      },
+      {
+       "fn": "blur",
+       "args": [
+        {
+         "dim": [
+          25,
+          "px"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
      "var": "--a63-panel-backdrop"
     },
     {
@@ -87,6 +131,12 @@
   "--a63-overlay-texture-blend": {
    "source": "native-css",
    "trees": [
+    {
+     "keyword": "normal"
+    },
+    {
+     "keyword": "normal"
+    },
     {
      "keyword": "normal"
     },
@@ -153,6 +203,12 @@
        "var": "--blur-xs"
       }
      ]
+    },
+    {
+     "keyword": "none"
+    },
+    {
+     "keyword": "none"
     },
     {
      "fn": "blur",
@@ -266,12 +322,24 @@
     },
     {
      "var": "--a63-panel-backdrop"
+    },
+    {
+     "var": "--a63-panel-backdrop"
+    },
+    {
+     "var": "--a63-panel-backdrop"
     }
    ]
   },
   "--a63-surface-texture-blend": {
    "source": "native-css",
    "trees": [
+    {
+     "keyword": "normal"
+    },
+    {
+     "keyword": "normal"
+    },
     {
      "keyword": "normal"
     },
@@ -336,6 +404,12 @@
     },
     {
      "keyword": "none"
+    },
+    {
+     "keyword": "none"
+    },
+    {
+     "keyword": "none"
     }
    ]
   }
@@ -351,9 +425,13 @@
    "4px",
    "4px",
    "4px",
+   "4px",
+   "4px",
    "4px"
   ],
   "--blur-lg": [
+   "16px",
+   "16px",
    "16px",
    "16px",
    "16px",

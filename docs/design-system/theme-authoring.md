@@ -14,13 +14,13 @@
 ## Themes (product skins)
 
 The shipped themes and their signatures are on the docs site's Themes page, generated from each
-folder's `theme.json`; this list only maps ids to folders: `modern` (the default), `aqua`, `retro`
-and `terminal`, each in `themes/<id>/`.
+folder's `theme.json`; this list only maps ids to folders: `modern` (the default), `aqua`, `macos`,
+`retro` and `terminal`, each in `themes/<id>/`.
 
 ### A theme's signature
 
 A theme is a set of levers turned. `packages/design/policies/theme-levers.json` names them: paint,
-edges, depth, material, corners, type and focus, each with the token-name patterns that belong to
+edges, depth, material, corners, type, size and focus, each with the token-name patterns that belong to
 it. Every token a theme sets (its resolver's and its native CSS's) falls under the first lever that
 matches it, and `theme.json` says how the theme turns each of those levers (`levers`, the most
 telling first) and which one or two make it recognisable (`defining`). `pnpm generate:design`
@@ -50,11 +50,27 @@ fails when any of these differs from the folders, and on a folder with a stray f
 `theme.resolver.json`, a `theme.json` that fails `packages/design/schema/theme.schema.json`, or
 not exactly one default.
 
-**Not a product theme:** Windows 11 acrylic/taskbar chrome is an **OS** concern (`data-a63-os` / `data-os63-system`), not `[data-a63-theme="windows11"]`.
+### A theme that passes for a system
+
+`macos` draws today's Mac, for OS63 and for apps that should sit on a Mac without standing out (`aqua` stays the early
+Mac OS X). It is a theme like any other, with four rules of its own:
+
+- **It copies measurements, never material.** Colours, sizes and shadows are measured; no font file, icon, wallpaper or
+  UI kit asset of the system is in the repository. The text face is `system-ui`, asked of the reader's machine.
+- **It is drawn as the system draws it, under WCAG's floor in two places:** white on the system blue (3.4:1 in light mode,
+  3.1:1 in dark) and the soft half-strength focus halo. `floorIn` in `packages/styles/src/test/shadcn-floor.ts` holds both to a
+  lower floor in this theme alone, and `prefers-contrast: more` restores the deeper blue and a solid ring.
+- **The accent follows the brand.** The exact system blue is only for the blue brand (or none); every other brand gives
+  its own bright step.
+- **Its sizes stop at the phone.** `--a63-environment-desktop` is 1 where the web's sizes apply and 0 in the iOS language
+  and on a phone; the theme scales its control sizes by it, so a phone keeps a phone's sizes at any nesting.
+
+The system's behaviour (button order, shortcuts, window controls) is the `data-a63-os` axis, not the theme, and the
+taskbar, Dock and launcher are the app's.
 
 ## Systems are not themes
 
-- `macos` / `windows` — windowing + launcher geometry under `[data-a63-os]`
+- `macos` / `windows` under `[data-a63-os]` — windowing + launcher geometry and the system's habits (the `macos` theme is only a look; either works without the other)
 - Theme owns **skin character** (gloss, bevel, glow, texture) under `[data-a63-theme]`; foundation owns **shared** dictionaries. OS owns chrome structure (and may compose semantic paint for caption/launcher fills).
 
 ## Contract shape

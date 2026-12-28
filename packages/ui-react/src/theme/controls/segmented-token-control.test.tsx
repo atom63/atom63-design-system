@@ -7,7 +7,7 @@ import { SegmentedTokenControl } from './segmented-token-control'
 describe('SegmentedTokenControl', () => {
   it('renders a radio per option (by label) and reflects the value', () => {
     render(<SegmentedTokenControl onChange={() => {}} options={THEME_OPTIONS} value="aqua" />)
-    // labels: Modern / Aqua / Retro / Terminal
+    // labels: Modern / Aqua / macOS / Retro / Terminal
     expect(screen.getByRole('radio', { name: 'Aqua' })).toBeChecked()
     expect(screen.getByRole('radio', { name: 'Retro' })).toBeInTheDocument()
   })

@@ -120,7 +120,7 @@ const groups: readonly ThemeSpecimenGroup[] = [
         label: 'Page meta',
         Specimen: () => (
           <PageMeta
-            description="How one set of roles draws four themes."
+            description="How one set of roles draws every theme."
             eyebrow="Guide"
             meta="6 min read"
             title="Theme roles"

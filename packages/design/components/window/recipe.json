@@ -22,9 +22,12 @@
       "when": {},
       "slots": {
         "radius": {
-          "var": "--a63-overlay-radius",
+          "var": "--a63-window-radius",
           "fallback": {
-            "var": "--radius-xl"
+            "var": "--a63-overlay-radius",
+            "fallback": {
+              "var": "--radius-xl"
+            }
           }
         }
       },
@@ -73,7 +76,10 @@
               }
             },
             {
-              "var": "--a63-elevation-3"
+              "var": "--a63-window-shadow",
+              "fallback": {
+                "var": "--a63-elevation-3"
+              }
             }
           ]
         },
@@ -97,7 +103,10 @@
               }
             },
             {
-              "var": "--a63-elevation-2"
+              "var": "--a63-window-inactive-shadow",
+              "fallback": {
+                "var": "--a63-elevation-2"
+              }
             }
           ]
         }
@@ -218,9 +227,12 @@
           "var": "--typography-sm-font-size"
         },
         "font-weight": {
-          "var": "--a63-dialog-caption-font-weight",
+          "var": "--a63-window-title-font-weight",
           "fallback": {
-            "var": "--font-weight-medium"
+            "var": "--a63-dialog-caption-font-weight",
+            "fallback": {
+              "var": "--font-weight-medium"
+            }
           }
         },
         "line-height": 1.375
@@ -245,7 +257,10 @@
       "when": {},
       "properties": {
         "gap": {
-          "var": "--a63-os-window-action-gap"
+          "var": "--a63-window-controls-gap",
+          "fallback": {
+            "var": "--a63-os-window-action-gap"
+          }
         }
       }
     },
@@ -255,7 +270,10 @@
       "when": {},
       "properties": {
         "width": {
-          "var": "--a63-os-window-action-width"
+          "var": "--a63-window-control-width",
+          "fallback": {
+            "var": "--a63-os-window-action-width"
+          }
         },
         "height": {
           "var": "--a63-os-window-action-height"
@@ -272,7 +290,10 @@
       "when": {},
       "slots": {
         "light": {
-          "var": "--a63-category-red"
+          "var": "--a63-window-close-color",
+          "fallback": {
+            "var": "--a63-category-red"
+          }
         }
       }
     },
@@ -282,7 +303,10 @@
       "when": {},
       "slots": {
         "light": {
-          "var": "--a63-category-amber"
+          "var": "--a63-window-minimize-color",
+          "fallback": {
+            "var": "--a63-category-amber"
+          }
         }
       }
     },
@@ -292,7 +316,10 @@
       "when": {},
       "slots": {
         "light": {
-          "var": "--a63-category-green"
+          "var": "--a63-window-maximize-color",
+          "fallback": {
+            "var": "--a63-category-green"
+          }
         }
       }
     },
@@ -353,6 +380,18 @@
               }
             ]
           }
+        },
+        "box-shadow": {
+          "var": "--a63-window-light-shadow",
+          "fallback": {
+            "keyword": "none"
+          }
+        },
+        "background-image": {
+          "var": "--a63-window-light-gloss",
+          "fallback": {
+            "keyword": "none"
+          }
         }
       }
     },
@@ -368,7 +407,19 @@
       },
       "properties": {
         "background-color": {
-          "var": "--a63-border-control"
+          "var": "--a63-window-light-inactive-background",
+          "fallback": {
+            "var": "--a63-border-control"
+          }
+        },
+        "background-image": {
+          "keyword": "none"
+        },
+        "box-shadow": {
+          "var": "--a63-window-light-inactive-shadow",
+          "fallback": {
+            "keyword": "none"
+          }
         }
       }
     },

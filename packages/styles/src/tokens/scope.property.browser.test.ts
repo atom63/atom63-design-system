@@ -97,6 +97,21 @@ function read(element: Element, tokens: readonly string[]) {
   return new Map(tokens.map(token => [token, normalize(style.getPropertyValue(token))]))
 }
 
+/** What a length or a number comes to: a theme writes some sizes as a calc() over the environment's
+ * numbers, which equals a plain value without reading like one. Undefined for anything else. */
+function measured(value: string): string | undefined {
+  const probe = document.createElement('div')
+  document.body.appendChild(probe)
+  probe.style.letterSpacing = value
+  probe.style.scale = value
+  const { letterSpacing, scale } = getComputedStyle(probe)
+  const result = probe.style.letterSpacing
+    ? `${Number.parseFloat(letterSpacing || '0').toFixed(2)}px`
+    : probe.style.scale && Number(scale).toFixed(3)
+  probe.remove()
+  return result || undefined
+}
+
 /**
  * Stack the scopes: `rootSettings` on <html> (its mode as a class when
  * `classMode`), then each of `levels` on a div nested in the one before. Compare
@@ -133,7 +148,11 @@ function mismatches(
   return tokens.flatMap(token => {
     const got = nested.get(token)
     const expected = want.get(token)
-    if (got !== expected) return [`${token}: ${got} want ${expected}`]
+    if (got !== expected) {
+      const size = measured(got ?? '')
+      if (size !== undefined && size === measured(expected ?? '')) return []
+      return [`${token}: ${got} want ${expected}`]
+    }
     // Equal but empty: the token does not resolve on either side.
     if (got === '' && ROOT_DECLARED.has(token) && !UNRESOLVED_EVERYWHERE.includes(token)) {
       return [`${token}: does not resolve`]

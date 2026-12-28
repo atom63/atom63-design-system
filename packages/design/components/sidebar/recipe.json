@@ -486,7 +486,10 @@
           "var": "--a63-text-secondary"
         },
         "font-weight": {
-          "var": "--font-weight-medium"
+          "var": "--a63-sidebar-label-font-weight",
+          "fallback": {
+            "var": "--font-weight-medium"
+          }
         },
         "font-size": {
           "var": "--a63-control-font-size-xs"
@@ -576,13 +579,19 @@
           "var": "--a63-space-2"
         },
         "border-radius": {
-          "var": "--radius-md"
+          "var": "--a63-sidebar-row-radius",
+          "fallback": {
+            "var": "--radius-md"
+          }
         },
         "padding": {
           "var": "--a63-space-2"
         },
         "font-size": {
-          "var": "--a63-control-font-size-sm"
+          "var": "--a63-sidebar-font-size",
+          "fallback": {
+            "var": "--a63-control-font-size-sm"
+          }
         },
         "height": {
           "fn": "max",
@@ -595,8 +604,11 @@
                     "var": "--a63-control-height-md"
                   },
                   {
-                    "var": "--a63-density-scale",
-                    "fallback": 1
+                    "var": "--a63-sidebar-row-scale",
+                    "fallback": {
+                      "var": "--a63-density-scale",
+                      "fallback": 1
+                    }
                   }
                 ]
               }
@@ -620,13 +632,19 @@
           "var": "--a63-space-2"
         },
         "border-radius": {
-          "var": "--radius-md"
+          "var": "--a63-sidebar-row-radius",
+          "fallback": {
+            "var": "--radius-md"
+          }
         },
         "padding": {
           "var": "--a63-space-2"
         },
         "font-size": {
-          "var": "--a63-control-font-size-sm"
+          "var": "--a63-sidebar-font-size",
+          "fallback": {
+            "var": "--a63-control-font-size-sm"
+          }
         },
         "height": {
           "fn": "max",
@@ -639,8 +657,11 @@
                     "var": "--a63-control-height-md"
                   },
                   {
-                    "var": "--a63-density-scale",
-                    "fallback": 1
+                    "var": "--a63-sidebar-row-scale",
+                    "fallback": {
+                      "var": "--a63-density-scale",
+                      "fallback": 1
+                    }
                   }
                 ]
               }
@@ -789,8 +810,11 @@
                     "var": "--a63-control-height-md"
                   },
                   {
-                    "var": "--a63-density-scale",
-                    "fallback": 1
+                    "var": "--a63-sidebar-row-scale",
+                    "fallback": {
+                      "var": "--a63-density-scale",
+                      "fallback": 1
+                    }
                   }
                 ]
               }
@@ -804,7 +828,10 @@
           ]
         },
         "font-size": {
-          "var": "--a63-control-font-size-sm"
+          "var": "--a63-sidebar-font-size",
+          "fallback": {
+            "var": "--a63-control-font-size-sm"
+          }
         }
       }
     },
@@ -826,8 +853,11 @@
                     "var": "--a63-control-height-md"
                   },
                   {
-                    "var": "--a63-density-scale",
-                    "fallback": 1
+                    "var": "--a63-sidebar-row-scale",
+                    "fallback": {
+                      "var": "--a63-density-scale",
+                      "fallback": 1
+                    }
                   }
                 ]
               }
@@ -841,7 +871,10 @@
           ]
         },
         "font-size": {
-          "var": "--a63-control-font-size-sm"
+          "var": "--a63-sidebar-font-size",
+          "fallback": {
+            "var": "--a63-control-font-size-sm"
+          }
         }
       }
     },
@@ -863,8 +896,11 @@
                     "var": "--a63-control-height-sm"
                   },
                   {
-                    "var": "--a63-density-scale",
-                    "fallback": 1
+                    "var": "--a63-sidebar-row-scale",
+                    "fallback": {
+                      "var": "--a63-density-scale",
+                      "fallback": 1
+                    }
                   }
                 ]
               }
@@ -900,8 +936,11 @@
                     "var": "--a63-control-height-sm"
                   },
                   {
-                    "var": "--a63-density-scale",
-                    "fallback": 1
+                    "var": "--a63-sidebar-row-scale",
+                    "fallback": {
+                      "var": "--a63-density-scale",
+                      "fallback": 1
+                    }
                   }
                 ]
               }
@@ -937,8 +976,11 @@
                     "var": "--a63-control-height-lg"
                   },
                   {
-                    "var": "--a63-density-scale",
-                    "fallback": 1
+                    "var": "--a63-sidebar-row-scale",
+                    "fallback": {
+                      "var": "--a63-density-scale",
+                      "fallback": 1
+                    }
                   }
                 ]
               }
@@ -955,7 +997,10 @@
           ]
         },
         "font-size": {
-          "var": "--a63-control-font-size-sm"
+          "var": "--a63-sidebar-font-size",
+          "fallback": {
+            "var": "--a63-control-font-size-sm"
+          }
         }
       }
     },
@@ -977,8 +1022,11 @@
                     "var": "--a63-control-height-lg"
                   },
                   {
-                    "var": "--a63-density-scale",
-                    "fallback": 1
+                    "var": "--a63-sidebar-row-scale",
+                    "fallback": {
+                      "var": "--a63-density-scale",
+                      "fallback": 1
+                    }
                   }
                 ]
               }
@@ -995,7 +1043,10 @@
           ]
         },
         "font-size": {
-          "var": "--a63-control-font-size-sm"
+          "var": "--a63-sidebar-font-size",
+          "fallback": {
+            "var": "--a63-control-font-size-sm"
+          }
         }
       }
     },

@@ -18,7 +18,7 @@ That gives us three independent axes:
 | Axis | Owns | Examples |
 |------|------|----------|
 | Mode | Light and dark color resolution. | `.dark`, light previews |
-| Theme | Cosmetic material values. | default, aqua, retro, terminal |
+| Theme | Cosmetic material values. | default, aqua, macos, retro, terminal |
 | System | Platform structure and chrome. | macOS, Windows |
 
 Themes should not become component variants. A button still exposes semantic variants like `primary`, `secondary`, and `destructive`; Aqua, Retro, and Terminal adapt those variants through tokens.

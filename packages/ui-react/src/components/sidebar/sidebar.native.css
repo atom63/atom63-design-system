@@ -430,6 +430,8 @@
   width: 1rem;
   height: 1rem;
   flex-shrink: 0;
+  /* A theme may draw a row's icon in a colour of its own. */
+  color: var(--a63-sidebar-icon-color, inherit);
 }
 /* reserve room for a menu-action */
 .a63-Sidebar-menu-item:has([data-sidebar='menu-action']) .a63-Sidebar-menu-button {

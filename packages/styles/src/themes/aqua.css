@@ -1032,6 +1032,7 @@
     --a63-menu-highlight-foreground: var(--a63-action-primary-foreground);
     --a63-menu-popup-background: color-mix(in oklab, var(--a63-surface-overlay) 92%, transparent);
     --a63-menu-selected-indicator: var(--a63-text-primary);
+    --a63-menu-separator: transparent;
     --a63-overlay-backdrop: saturate(1.6) blur(20px);
     --a63-overlay-control-background: var(--a63-action-control-background);
     --a63-overlay-control-gloss: var(--a63-action-control-group-gloss);

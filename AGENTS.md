@@ -45,7 +45,7 @@ version for coding agents.
   `/themes/review`), which draws it in each theme and mode. The docs unit tests fail for a component no row names and
   for an export no row draws (`themeExportOmissions` lists the few left out, each with a reason). `docs-visual` fails
   for a row that names a component without drawing it and for text cut by its box (a row that scrolls or slides on
-  purpose says why in `cuts`), and its screenshots compare the rest. Look at the new row in all four themes before you
+  purpose says why in `cuts`), and its screenshots compare the rest. Look at the new row in every theme before you
   merge. `axes.visual.ts` in the same job fails for an element that ignores a personalization axis (radius, font, type
   scale, density, surface, tint, brand, panel) in any theme: take the value from a token, or add an exception with its
   reason when standing still is the design.

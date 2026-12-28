@@ -16,7 +16,17 @@ const WCAG_GRAPHIC = 3
     held to 3:1 in theme-overrides.browser.test.ts) and the fill only lightens. */
 const RETRO_PRESSED = 1.15
 
+/* macOS draws the accent the way a Mac does, because it has to pass for one (docs/design-system/theme-authoring.md):
+   white on the system blue, and a half-strength focus halo 4px wide. Those two roles keep a lower floor in this theme
+   alone; all its other text and edges keep WCAG's. prefers-contrast: more takes the deeper blue and a solid ring. */
+const MAC_PRIMARY_LABEL =
+  /--a63-(?:action-primary-(?:foreground|label)|segment-(?:primary|selected)-foreground)\b/
+
 export function floorIn(theme: string, fg: string, floor: number): number {
+  if (theme === 'macos') {
+    if (fg === '--a63-focus-ring') return SHADCN_FLOOR.graphic
+    return MAC_PRIMARY_LABEL.test(fg) ? Math.min(floor, WCAG_GRAPHIC) : floor
+  }
   if (theme === 'retro' && fg === '--a63-toggle-on-background') return RETRO_PRESSED
   if (theme !== 'modern') return floor
   // The pressed fill is the muted plate.

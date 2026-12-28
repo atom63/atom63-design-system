@@ -79,7 +79,10 @@ describe('pruneCss', () => {
     const css = await readFile(path.join(packages, 'styles/src/themes/aqua.css'), 'utf8')
     const all = { blocks: new Set(blocksIn(css)) }
     assert.equal(pruneCss(css, all), css)
-    assert.equal(pruneCss(css, { ...all, themes: ['modern', 'aqua', 'retro', 'terminal'] }), css)
+    assert.equal(
+      pruneCss(css, { ...all, themes: ['modern', 'aqua', 'macos', 'retro', 'terminal'] }),
+      css
+    )
     assert.doesNotMatch(
       pruneCss(css, { ...all, themes: ['modern'] }),
       /[^:]\[data-a63-theme='aqua'\]/
@@ -129,7 +132,7 @@ describe('speedUpCss', () => {
 
   it('leaves no theme rule that a browser tests on every element', async () => {
     const themes = path.join(packages, 'styles/src/themes')
-    for (const name of ['modern', 'aqua', 'retro', 'terminal']) {
+    for (const name of ['modern', 'aqua', 'macos', 'retro', 'terminal']) {
       const css = await readFile(path.join(themes, `${name}.css`), 'utf8')
       postcss.parse(speedUpCss(css)).walkRules(({ selectors }) => {
         for (const selector of selectors) assert.doesNotMatch(selector, /\s:(?:is|where)\([^()]*,/)

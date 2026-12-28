@@ -145,7 +145,7 @@ export const FocusVisible: Story = {
   parameters: { visualState: { focusVisible: '.a63-Menu-item[tabindex="0"]' } },
 }
 
-/* The menu across all four skins × light/dark. */
+/* The menu across every skin × light/dark. */
 export const Themes: Story = {
   parameters: { layout: 'fullscreen' },
   render: () => (

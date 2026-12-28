@@ -37,7 +37,7 @@ export const Playground: Story = {
       <AccordionItem value="b">
         <AccordionTrigger>Is it themed?</AccordionTrigger>
         <AccordionContent>
-          Yes. Borders, highlights and focus rings read a63 semantics, so all four themes restyle it
+          Yes. Borders, highlights and focus rings read a63 semantics, so every theme restyles it
           for free.
         </AccordionContent>
       </AccordionItem>

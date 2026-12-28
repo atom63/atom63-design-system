@@ -148,7 +148,7 @@ export function AppearancePanel({
         {has('theme') && (
           <AppearanceSection title="Theme">
             <VisualChoiceControl
-              columns={4}
+              columns={5}
               label="Theme"
               onChange={controller.setTheme}
               options={THEME_OPTIONS.map(o => ({

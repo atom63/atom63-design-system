@@ -72,7 +72,7 @@ export const Default: Story = {
         </p>
         <p>
           This indirection is what unlocks multi-theme support: the same markup renders correctly
-          across all four themes because it only ever references intent.
+          across every theme because it only ever references intent.
         </p>
       </ScrollStage.Step>
       <ScrollStage.Step

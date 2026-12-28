@@ -233,6 +233,12 @@
           "fallback": {
             "var": "--a63-control-font-size-sm"
           }
+        },
+        "font-weight": {
+          "var": "--a63-menu-item-font-weight",
+          "fallback": {
+            "var": "--font-weight-normal"
+          }
         }
       },
       "notes": {
@@ -279,6 +285,36 @@
           "var": "--a63-menu-destructive-foreground",
           "fallback": {
             "var": "--a63-text-danger"
+          }
+        }
+      }
+    },
+    {
+      "part": "item",
+      "when": {
+        "state": "submenu-open",
+        "except": {
+          "state": "highlighted"
+        }
+      },
+      "description": "A row whose submenu is open, once the pointer is in the submenu: a theme may set it back from the highlight.",
+      "slots": {
+        "highlight-background": {
+          "var": "--a63-menu-open-background",
+          "fallback": {
+            "var": "--a63-menu-highlight-background",
+            "fallback": {
+              "var": "--a63-surface-control-hover"
+            }
+          }
+        },
+        "highlight-foreground": {
+          "var": "--a63-menu-open-label",
+          "fallback": {
+            "var": "--a63-menu-highlight-foreground",
+            "fallback": {
+              "var": "--a63-text-primary"
+            }
           }
         }
       }
@@ -387,6 +423,30 @@
       }
     },
     {
+      "description": "Its icons go back with it.",
+      "part": "glyph",
+      "when": {
+        "state": "submenu-open",
+        "except": {
+          "state": "highlighted"
+        }
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-menu-open-label",
+          "fallback": {
+            "var": "--a63-menu-highlight-accessory-color",
+            "fallback": {
+              "var": "--a63-menu-item-icon",
+              "fallback": {
+                "var": "--a63-text-secondary"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
       "description": "In the accent highlight, the icons take the primary action’s foreground.",
       "part": "glyph",
       "when": {
@@ -417,7 +477,10 @@
           }
         },
         "font-size": {
-          "var": "--a63-control-font-size-xs"
+          "var": "--a63-menu-shortcut-font-size",
+          "fallback": {
+            "var": "--a63-control-font-size-xs"
+          }
         },
         "letter-spacing": 0
       }
@@ -563,17 +626,20 @@
           }
         },
         "margin-inline": {
-          "calc": {
-            "op": "*",
-            "args": [
-              -1,
-              {
-                "var": "--a63-menu-popup-padding",
-                "fallback": {
-                  "dim": [0.25, "rem"]
+          "var": "--a63-menu-separator-margin-inline",
+          "fallback": {
+            "calc": {
+              "op": "*",
+              "args": [
+                -1,
+                {
+                  "var": "--a63-menu-popup-padding",
+                  "fallback": {
+                    "dim": [0.25, "rem"]
+                  }
                 }
-              }
-            ]
+              ]
+            }
           }
         },
         "background-color": {
@@ -586,6 +652,12 @@
           "var": "--a63-menu-separator-shadow",
           "fallback": {
             "keyword": "none"
+          }
+        },
+        "margin-block": {
+          "var": "--a63-menu-separator-margin-block",
+          "fallback": {
+            "dim": [0, "px"]
           }
         }
       }

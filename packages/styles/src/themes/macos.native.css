@@ -1,0 +1,13 @@
+/*
+ * CSS-native values of macos.css: values with no DTCG type. The rest of the contract is
+ * generated from macos/theme.resolver.json. Each declaration here is listed in
+ * native-values.json; see docs/design-system/token-single-source.md.
+ */
+
+[data-a63-theme='macos'] {
+  /* The blur of a Mac's glass, with the colour behind it lifted. */
+  --a63-overlay-backdrop: saturate(1.5) blur(25px);
+  --a63-widget-rim-backdrop: saturate(1.5) blur(25px);
+  /* A dialog dims what is behind it and leaves it sharp. */
+  --a63-scrim-backdrop: none;
+}

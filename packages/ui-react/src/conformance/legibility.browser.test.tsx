@@ -1,6 +1,7 @@
 // What a theme's shades must keep apart, and what a label's clip box must not cut, measured in a browser: jsdom paints nothing.
 import '@atom63/styles'
 import '@atom63/styles/themes/aqua'
+import '@atom63/styles/themes/macos'
 import '@atom63/styles/themes/retro'
 import '@atom63/styles/themes/terminal'
 import '../styles/index.css'
@@ -57,7 +58,7 @@ function part(root: Element, selector: string) {
 }
 
 // Retro and Terminal are not here: they part the two with a drawn edge.
-describe.each(['modern', 'aqua'] as const)('in %s', theme => {
+describe.each(['modern', 'aqua', 'macos'] as const)('in %s', theme => {
   it.each(['light', 'dark'] as const)('a Frame panel stands apart from its tray in %s', mode => {
     const { container } = render(
       <UIProvider mode={mode} theme={theme}>

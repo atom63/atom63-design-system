@@ -5,6 +5,8 @@
   "default/blue/dark",
   "aqua/blue/light",
   "aqua/blue/dark",
+  "macos/blue/light",
+  "macos/blue/dark",
   "modern/blue/light",
   "modern/blue/dark",
   "retro/blue/light",
@@ -16,6 +18,8 @@
   "--a63-action-control-border-width": {
    "source": "native-css",
    "trees": [
+    null,
+    null,
     null,
     null,
     null,
@@ -41,6 +45,8 @@
   "--a63-control-outline-border-width": {
    "source": "native-css",
    "trees": [
+    null,
+    null,
     null,
     null,
     null,
@@ -245,12 +251,50 @@
        ]
       }
      ]
+    },
+    {
+     "seq": [
+      {
+       "fn": "blur",
+       "args": [
+        {
+         "var": "--blur-md"
+        }
+       ]
+      },
+      {
+       "fn": "saturate",
+       "args": [
+        1.25
+       ]
+      }
+     ]
+    },
+    {
+     "seq": [
+      {
+       "fn": "blur",
+       "args": [
+        {
+         "var": "--blur-md"
+        }
+       ]
+      },
+      {
+       "fn": "saturate",
+       "args": [
+        1.25
+       ]
+      }
+     ]
     }
    ]
   }
  },
  "values": {
   "--blur-md": [
+   "12px",
+   "12px",
    "12px",
    "12px",
    "12px",

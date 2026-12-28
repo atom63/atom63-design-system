@@ -55,7 +55,7 @@ export function App() {
 }
 ```
 
-Modes are `light` and `dark`; bundled themes are `modern`, `aqua`, `retro`, and `terminal`.
+Modes are `light` and `dark`; bundled themes are `modern`, `aqua`, `macos`, `retro`, and `terminal`.
 
 ## Examples
 

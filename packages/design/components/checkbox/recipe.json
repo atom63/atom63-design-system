@@ -103,8 +103,7 @@
         "box-shadow": {
           "ref": "checkbox.shadow-checked"
         }
-      },
-      "slots": {}
+      }
     },
     {
       "description": "Checked, the indicator fills with the accent under the choice gloss.",
@@ -140,8 +139,7 @@
             "var": "--a63-action-primary-foreground"
           }
         }
-      },
-      "slots": {}
+      }
     },
     {
       "description": "Indeterminate, the box stays outlined and neutral and the dash is primary text.",
@@ -151,7 +149,16 @@
       },
       "properties": {
         "color": {
-          "var": "--a63-text-primary"
+          "var": "--a63-choice-mixed-label",
+          "fallback": {
+            "var": "--a63-text-primary"
+          }
+        },
+        "background-color": {
+          "var": "--a63-choice-mixed-background",
+          "fallback": {
+            "keyword": "transparent"
+          }
         }
       }
     },

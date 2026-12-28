@@ -216,7 +216,7 @@ export const Playground: Story = {
 /* Playground in dark mode. The global applies to <html>, so portals are dark too. */
 export const Dark: Story = { ...Playground, globals: { mode: 'dark' } }
 
-/* Every tone across all four themes x light/dark, one host per cell. Each host
+/* Every tone across every theme x light/dark, one host per cell. Each host
    is a Notifications region, repeated by design. */
 export const Themes: Story = {
   tags: ['no-visual'],
@@ -250,7 +250,7 @@ export const Themes: Story = {
 }
 
 /* richColors on the host: every toned toast lays the status tint of its colour
-   over the overlay fill and edge, across all four themes x light/dark. */
+   over the overlay fill and edge, across every theme x light/dark. */
 export const RichColors: Story = {
   parameters: repeatedLandmarks,
   render: () => (
