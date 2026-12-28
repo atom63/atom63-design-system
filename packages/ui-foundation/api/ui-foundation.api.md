@@ -476,7 +476,7 @@ export const cardContract: {
     defaultLabelTone: "neutral";
     defaultTitleSize: "md";
     defaultFooterVariant: "default";
-    variants: readonly ["default", "filled", "elevated", "ghost", "interactive", "overlay"];
+    variants: readonly ["default", "filled", "elevated", "glass", "ghost", "interactive", "overlay"];
     paddings: readonly ["none", "sm", "md", "lg"];
     contentPaddings: readonly ["none", "xs", "sm", "md", "lg"];
     lineClamps: readonly [1, 2, 3];
