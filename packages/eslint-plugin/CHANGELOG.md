@@ -1,5 +1,11 @@
 # @atom63/eslint-plugin
 
+## 0.1.0-beta.27
+
+### Patch Changes
+
+- [#1087](https://github.com/atom63/atom63-design-system/pull/1087) [`2ab1d4f`](https://github.com/atom63/atom63-design-system/commit/2ab1d4f04c1fb764cb06f5073af98eaf60f432b1) Thanks [@atom63](https://github.com/atom63)! - The token rules know the tokens that came with the macOS theme.
+
 ## 0.1.0-beta.26
 
 ### Patch Changes
