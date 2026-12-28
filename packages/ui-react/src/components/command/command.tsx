@@ -216,6 +216,58 @@ export function CommandInput({
   )
 }
 
+export type CommandSearchFieldProps = Omit<
+  React.ComponentProps<'input'>,
+  'defaultValue' | 'type' | 'value'
+> &
+  Pick<CommandInputProps, 'endAddon' | 'icon'> & {
+    /** The field's accessible name; the placeholder alone does not name it. */
+    label: string
+    defaultValue?: string
+    value?: string
+  }
+
+/**
+ * The palette's field on its own, to lead a panel that is not a command list, such as a grid of apps
+ * on a glass Card. It has no box and no focus ring: focus it when the panel opens, so the caret
+ * shows where typing goes. On a page, use SearchField.
+ */
+export function CommandSearchField({
+  autoComplete = 'off',
+  className,
+  endAddon,
+  icon = <SearchIcon />,
+  label,
+  spellCheck = false,
+  ...props
+}: CommandSearchFieldProps): React.ReactElement {
+  return (
+    <div className="a63-Command-input-wrapper" data-slot="command-search-field">
+      {icon ? (
+        <span aria-hidden className="a63-Command-input-icon">
+          {icon}
+        </span>
+      ) : null}
+      <input
+        aria-label={label}
+        autoComplete={autoComplete}
+        className={cn('a63-Command-input', className)}
+        data-slot="command-input"
+        enterKeyHint="search"
+        role="searchbox"
+        spellCheck={spellCheck}
+        type="text"
+        {...props}
+      />
+      {endAddon ? (
+        <span className="a63-Command-input-end" data-slot="command-input-end">
+          {endAddon}
+        </span>
+      ) : null}
+    </div>
+  )
+}
+
 export function CommandPanel({
   className,
   children,

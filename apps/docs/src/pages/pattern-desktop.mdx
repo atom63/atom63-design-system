@@ -238,6 +238,7 @@ return (
 ```
 
 - `WindowMenubar` draws nothing on macOS. There the desktop draws one `AppMenubar` with the front app's menus.
+- Give a menu a `title` when the bar draws something other than its name, such as a logo or the app's name in bold. The `label` is still what a screen reader says, and what the row shows when the menus fold into one.
 - `AppMenuItems` draws the rows inside a DropdownMenu. Pass it the menus themselves to fold the whole bar into one menu on a narrow screen.
 - `listAppCommands(menus).filter(isCommandAvailable)` is the list for a command palette, each command with the menus it is in.
 - A `disabled` command keeps its key, so Back with no history does not leave the page. A command without `run` leaves its key to the browser, so Copy still copies the selected text.

@@ -6,6 +6,27 @@
       "sources": [
         {
           "a63": {
+            "command": {
+              "panel-background": {
+                "$type": "color",
+                "$value": "{a63.surface.overlay}",
+                "$description": "The results lie on the palette itself, as in shadcn, so the muted highlight shows.",
+                "$extensions": { "io.atom63.derive": { "keyword": "transparent" } }
+              },
+              "panel-border": {
+                "$type": "color",
+                "$value": "{a63.surface.overlay}",
+                "$description": "No tray, so no edge.",
+                "$extensions": { "io.atom63.derive": { "keyword": "transparent" } }
+              },
+              "panel-shadow": {
+                "$type": "shadow",
+                "$value": [],
+                "$extensions": {
+                  "io.atom63.derive": { "shadow": { "x": 0, "y": 0, "color": { "hex": "#0000" } } }
+                }
+              }
+            },
             "control": {
               "shadow": {
                 "$root": {

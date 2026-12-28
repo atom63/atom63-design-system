@@ -7,6 +7,7 @@
 import { Menubar } from '@base-ui/react/menubar';
 import { MenubarVariant } from '@atom63/ui-foundation';
 import * as React_2 from 'react';
+import { ReactNode } from 'react';
 import { ShortcutKeys } from '@atom63/ui-foundation';
 import { WindowAction } from '@atom63/ui-foundation';
 
@@ -30,8 +31,8 @@ export interface AppMenu {
     id: string;
     // (undocumented)
     items: readonly AppMenuItem[];
-    // (undocumented)
     label: string;
+    title?: ReactNode;
 }
 
 // @public

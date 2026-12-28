@@ -191,15 +191,15 @@
 
 /* ── Recipe: packages/design/components/command/recipe.json ── */
 
-/* The palette: a raised overlay panel as Dialog draws one (the overlay border in the subtle border colour, the overlay radius, the overlay fill, gloss, texture, backdrop and shadow) in primary text. Its rows and field take the lg control size, and its result tray the recessed surface, unless the theme sets the command levers. */
+/* The palette: a raised overlay panel as Dialog draws one (the overlay border in the subtle border colour, the overlay radius, the overlay fill, gloss, texture, backdrop and shadow) in primary text. Its rows and field take the lg control size, and its result tray the recessed surface, unless the theme sets the command levers: a palette that is one surface clears the tray, and a search-first one sets a larger field. */
 .a63-Command-popup {
   --command-text-font-size: var(--a63-command-text-font-size, var(--a63-control-font-size-lg));
   --command-panel-background: var(--a63-command-panel-background, var(--a63-surface-recessed));
   border-width: var(--a63-overlay-border-width);
   border-style: var(--a63-overlay-border-style);
   border-color: var(--a63-border-subtle);
-  border-radius: var(--a63-overlay-radius, var(--radius-2xl));
-  background-color: var(--a63-surface-overlay);
+  border-radius: var(--a63-command-popup-radius, var(--a63-overlay-radius, var(--radius-2xl)));
+  background-color: var(--a63-command-popup-background, var(--a63-surface-overlay));
   background-image: var(--a63-overlay-gloss), var(--a63-overlay-texture-image);
   background-blend-mode: normal, var(--a63-overlay-texture-blend);
   backdrop-filter: var(--a63-overlay-backdrop);
@@ -225,11 +225,11 @@
   opacity: 0;
 }
 
-/* The field row: the item gap between icon, field and end, 10px above and below and 14px at the sides, the control radius. */
+/* The field row: the item gap between icon, field and end, 10px above and below and 14px at the sides unless the theme sets a larger field, the control radius. */
 .a63-Command-input-wrapper {
   gap: var(--a63-space-2);
-  padding-block: var(--a63-space-2_5);
-  padding-inline: var(--a63-space-3_5);
+  padding-block: var(--a63-command-field-padding-block, var(--a63-space-2_5));
+  padding-inline: var(--a63-command-field-padding-inline, var(--a63-space-3_5));
   border-radius: var(--a63-control-radius);
 }
 
@@ -259,10 +259,10 @@
   color: var(--a63-text-secondary);
 }
 
-/* The icon’s glyph, 18px, whoever supplies it. */
+/* The icon’s glyph, 18px unless the theme sets a larger field, whoever supplies it. */
 .a63-Command-input-icon > :where(svg) {
-  width: 1.125rem;
-  height: 1.125rem;
+  width: var(--a63-command-field-icon-size, 1.125rem);
+  height: var(--a63-command-field-icon-size, 1.125rem);
 }
 
 /* After the field (a shortcut hint or a clear button): a tight gap, secondary text. */
@@ -271,12 +271,23 @@
   color: var(--a63-text-secondary);
 }
 
-/* The field: primary text in the control face at the palette’s text size (never below the editable floor, so a phone does not zoom), on a 1.5 line. */
+/* The field: primary text in the control face at the palette’s field size (never below the editable floor, so a phone does not zoom), on a 1.5 line. */
 .a63-Command-input {
   color: var(--a63-text-primary);
   font-family: var(--a63-control-font-family);
-  font-size: max(var(--command-text-font-size), var(--a63-editable-font-size-min, 0px));
+  font-size: max(
+    var(
+      --a63-command-field-font-size,
+      var(--a63-command-text-font-size, var(--a63-control-font-size-lg))
+    ),
+    var(--a63-editable-font-size-min, 0px)
+  );
   line-height: 1.5;
+}
+
+/* Focus in a field with no fill to deepen: a theme can colour the caret instead, as a Mac does. The input inherits it from its row. */
+.a63-Command-input-wrapper:where(:has(> .a63-Command-input:focus-visible)):focus-within {
+  caret-color: var(--a63-command-field-focus-caret, var(--a63-text-primary));
 }
 
 /* The placeholder, in tertiary text. */
@@ -294,12 +305,17 @@
     --a63-command-panel-border,
     color-mix(in oklab, var(--a63-border-subtle) var(--a63-mix-edge-faint), transparent)
   );
-  border-radius: var(--a63-surface-radius, calc(var(--radius-2xl) - 0.5rem));
+  border-radius: var(
+    --a63-command-panel-radius,
+    var(--a63-surface-radius, calc(var(--radius-2xl) - 0.5rem))
+  );
   background-color: var(--command-panel-background);
   background-image: var(--a63-surface-gloss), var(--a63-surface-texture-image);
   background-blend-mode: normal, var(--a63-surface-texture-blend);
   backdrop-filter: var(--a63-surface-backdrop);
-  box-shadow: var(--a63-surface-inner-shadow, none), var(--a63-surface-shadow);
+  box-shadow:
+    var(--a63-surface-inner-shadow, none),
+    var(--a63-command-panel-shadow, var(--a63-surface-shadow));
 }
 
 /* The results, an item step in from the tray’s edge. */
@@ -341,9 +357,12 @@
   font-size: var(--command-text-font-size);
 }
 
-/* The highlighted row (the one Enter runs): the menu’s highlight fill, gloss, shadow and foreground. */
+/* The highlighted row (the one Enter runs): the menu’s highlight fill, gloss, shadow and foreground. With no highlight fill of the theme’s, a veil of the text colour, which shows on the tray as well as on the palette. */
 .a63-Command-item[data-highlighted] {
-  background-color: var(--a63-menu-highlight-background, var(--a63-surface-control-hover));
+  background-color: var(
+    --a63-menu-highlight-background,
+    color-mix(in oklab, var(--a63-text-primary) var(--a63-mix-ink-wash), transparent)
+  );
   background-image: var(--a63-menu-highlight-gloss, none);
   box-shadow: var(--a63-menu-highlight-shadow, none);
   color: var(--a63-menu-highlight-foreground, var(--a63-text-primary));

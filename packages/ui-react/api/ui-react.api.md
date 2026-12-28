@@ -1238,6 +1238,16 @@ export function CommandList(input: React$1.ComponentProps<typeof AutocompletePri
 // @public (undocumented)
 export function CommandPanel(input: React$1.ComponentProps<'div'>): React$1.ReactElement;
 
+// @public
+export function CommandSearchField(input: CommandSearchFieldProps): React$1.ReactElement;
+
+// @public (undocumented)
+export type CommandSearchFieldProps = Omit<React$1.ComponentProps<'input'>, 'defaultValue' | 'type' | 'value'> & Pick<CommandInputProps, 'endAddon' | 'icon'> & {
+    label: string;
+    defaultValue?: string;
+    value?: string;
+};
+
 // @public (undocumented)
 export function CommandSeparator(input: React$1.ComponentProps<typeof AutocompletePrimitive.Separator>): React$1.ReactElement;
 

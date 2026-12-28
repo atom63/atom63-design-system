@@ -1,6 +1,7 @@
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
+import { axe } from 'vitest-axe'
 
 import {
   Command,
@@ -15,6 +16,7 @@ import {
   CommandItem,
   CommandList,
   CommandPanel,
+  CommandSearchField,
 } from './command'
 
 // Base UI waits for scroll-area animations before measuring. jsdom does not
@@ -231,5 +233,17 @@ describe('Command', () => {
     )
     const input = screen.getByRole('combobox', { name: 'Jump to' })
     expect(input).not.toHaveAttribute('aria-label')
+  })
+
+  it('draws its field on its own, to lead another panel', async () => {
+    const onChange = vi.fn()
+    const { container } = render(
+      <CommandSearchField label="Search apps" onChange={onChange} placeholder="Search apps" />
+    )
+    const field = screen.getByRole('searchbox', { name: 'Search apps' })
+    await userEvent.type(field, 'no')
+    expect(field).toHaveValue('no')
+    expect(onChange).toHaveBeenCalledTimes(2)
+    expect(await axe(container)).toHaveNoViolations()
   })
 })

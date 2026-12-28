@@ -224,9 +224,19 @@
     "--a63-choice-thumb",
     "--a63-choice-thumb-fg",
     "--a63-command-field-background",
+    "--a63-command-field-focus-caret",
     "--a63-command-field-focus-shadow",
+    "--a63-command-field-font-size",
+    "--a63-command-field-icon-size",
+    "--a63-command-field-padding-block",
+    "--a63-command-field-padding-inline",
     "--a63-command-field-shadow",
+    "--a63-command-panel-background",
     "--a63-command-panel-border",
+    "--a63-command-panel-radius",
+    "--a63-command-panel-shadow",
+    "--a63-command-popup-background",
+    "--a63-command-popup-radius",
     "--a63-control-border-width",
     "--a63-control-feedback-duration",
     "--a63-control-feedback-ease",
@@ -2636,13 +2646,43 @@
     "--a63-command-field-background": {
       "tier": "internal"
     },
+    "--a63-command-field-focus-caret": {
+      "tier": "internal"
+    },
     "--a63-command-field-focus-shadow": {
+      "tier": "internal"
+    },
+    "--a63-command-field-font-size": {
+      "tier": "internal"
+    },
+    "--a63-command-field-icon-size": {
+      "tier": "internal"
+    },
+    "--a63-command-field-padding-block": {
+      "tier": "internal"
+    },
+    "--a63-command-field-padding-inline": {
       "tier": "internal"
     },
     "--a63-command-field-shadow": {
       "tier": "internal"
     },
+    "--a63-command-panel-background": {
+      "tier": "internal"
+    },
     "--a63-command-panel-border": {
+      "tier": "internal"
+    },
+    "--a63-command-panel-radius": {
+      "tier": "internal"
+    },
+    "--a63-command-panel-shadow": {
+      "tier": "internal"
+    },
+    "--a63-command-popup-background": {
+      "tier": "internal"
+    },
+    "--a63-command-popup-radius": {
       "tier": "internal"
     },
     "--a63-control-border-width": {

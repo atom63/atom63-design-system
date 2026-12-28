@@ -1,4 +1,5 @@
 import type { ShortcutKeys } from '@atom63/ui-foundation'
+import type { ReactNode } from 'react'
 
 /** One thing an app can do. Its menu item, its shortcut and its row in a command palette all come from this. */
 export interface AppCommand {
@@ -22,7 +23,13 @@ export interface AppCommand {
 /** A menu, or a menu inside one. */
 export interface AppMenu {
   id: string
+  /** Its name: what the bar shows, unless it has a `title`, and what a screen reader says either way. */
   label: string
+  /**
+   * What the bar draws in place of the label, such as a logo or the app's name in bold. Inside another
+   * menu, as when the bar folds into one, the row shows the label.
+   */
+  title?: ReactNode
   /** The letter that opens it, with Alt from the bar, on a system with access keys. As in `AppCommand`. */
   accessKey?: string
   items: readonly AppMenuItem[]

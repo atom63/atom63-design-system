@@ -42,6 +42,26 @@ brighter (233 on 230 in light, 40 on 22 in dark), a rim of light along the top a
 a capsule 24px tall at the regular size (36px in a toolbar). So a theme can now draw a filled field differently on one
 ground. The kit has no Settings window, so the field was measured on the sidebar's grey.
 
+It went out in #1093 with #1090: styles beta.56, ui-react beta.73.
+
+OS63 built its Spotlight on Command, and three things kept it from looking like one. The palette had a grey field and a
+grey tray inside a white panel; on macOS it is now one sheet of the menus' glass, with a hairline over the results. The
+field shared the rows' text size; it now has its own, a title's. And in Modern the highlighted row had exactly the tray's
+grey (without a theme it was 4 steps of 255 away), so the arrow keys showed nothing. Modern has no tray any more, as in
+shadcn, and without a theme the highlight is a veil of the text colour. `command-palette.browser.test.tsx` measures the
+row against its ground in every theme and mode. Apple's kit has no Spotlight, so the field's size (57px tall, 22px text) and
+the 26px corner are inferred from the kit's titles and alerts, not measured.
+
+A Mac's menu bar starts with a logo and the app's name in bold. `AppMenu` takes a `title` for that, so both are menus of
+the one bar: an open menu hands over along it, and Control+F2 lands on the logo.
+
+OS63's Control Center and Apps panel had written the glass by hand, so it is a Card now (`variant="glass"`), and the
+palette's field stands alone as `CommandSearchField`: the Apps panel opens where Spotlight does and has to match it.
+
+The palette's field on macOS has no fill to deepen on focus and OS63 asked for no ring, so the caret takes the accent, as
+a Mac's does (`--a63-command-field-focus-caret`). The runtime craft check now reads a caret that takes its own colour on
+focus as an indicator, for a combobox or searchbox only; a field that changes nothing still fails.
+
 ## Below WCAG on purpose, in this theme only
 
 White on the system blue (3.4:1 light, 3.1:1 dark), the half-strength focus halo, the accent as a sidebar icon for a

@@ -17,6 +17,11 @@
 @layer a63.themes {
   /* source: packages/design/tokens/themes/modern/theme.resolver.json#/sets/01-data-a63-theme-modern */
   [data-a63-theme='modern'] {
+    /* The results lie on the palette itself, as in shadcn, so the muted highlight shows. */
+    --a63-command-panel-background: transparent;
+    /* No tray, so no edge. */
+    --a63-command-panel-border: transparent;
+    --a63-command-panel-shadow: 0 0 #0000;
     /* Controls are flat: the fill or the border alone draws them. */
     --a63-control-shadow: 0 0 #0000;
     --a63-control-shadow-active: 0 0 #0000;
@@ -381,6 +386,7 @@
           color-mix(in oklab, var(--a63-brand-400) 30%, transparent) var(--a63-surface-tint)
         )
       );
+    --a63-command-panel-border: transparent;
     --a63-control-outline-background: var(--a63-if-light, var(--a63-surface-panel))
       var(--a63-if-dark, color-mix(in oklab, var(--a63-border-control) 30%, transparent));
     --a63-control-outline-hover-background: var(--a63-if-light, var(--a63-surface-muted))

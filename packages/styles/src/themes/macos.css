@@ -191,6 +191,21 @@
     --a63-slider-neutral-fill-background: var(--a63-action-primary);
     --a63-select-border: transparent;
     --a63-border-danger: var(--a63-text-danger);
+    /* One sheet of glass, as a menu. */
+    --a63-command-popup-background: var(--a63-menu-popup-background);
+    --a63-command-popup-radius: var(--a63-dialog-radius);
+    /* The insertion point is the accent, and all that marks focus in a field with no fill, as in Spotlight. */
+    --a63-command-field-focus-caret: var(--a63-action-primary);
+    /* The field is written on the glass, with no fill of its own. */
+    --a63-command-field-background: transparent;
+    /* The results lie on the same glass. */
+    --a63-command-panel-background: transparent;
+    --a63-command-panel-border: transparent;
+    /* Square, so the line above the results is straight. */
+    --a63-command-panel-radius: 0px;
+    --a63-command-field-padding-block: var(--a63-space-3);
+    /* The search icon stands over the icons of the rows: a step to the results, one to a row and one in it, and their 1px edge. */
+    --a63-command-field-padding-inline: calc(var(--a63-space-2) * 3 + 1px);
     /* The accent as a menu draws it: deeper, so a white label reads 4.5:1 on it. */
     --macos-highlight: oklch(from var(--a63-action-primary) min(l, 0.53) calc(c * 1.15) h);
   }
@@ -390,6 +405,8 @@
     --a63-window-toolbar-border-color: color-mix(in oklch, black 6%, transparent);
     /* The view that is on, as strong as on a Mac. */
     --a63-window-tool-on-background: color-mix(in oklch, black 13%, transparent);
+    /* A hairline under the field, only while there are results. */
+    --a63-command-panel-shadow: 0 -0.5px 0 0 color-mix(in oklch, black 14%, transparent);
     --a63-frame-panel-shadow: 0 0 #0000;
   }
 
@@ -571,6 +588,7 @@
       0 1px 8px color-mix(in oklch, black 30%, transparent);
     --a63-window-toolbar-border-color: color-mix(in oklch, white 9%, transparent);
     --a63-window-tool-on-background: color-mix(in oklch, white 18%, transparent);
+    --a63-command-panel-shadow: 0 -0.5px 0 0 color-mix(in oklch, white 18%, transparent);
     /* A pane in a dark tray is one step of grey away, so a hairline parts them. */
     --a63-frame-panel-shadow: inset 0 0 0 1px color-mix(in oklch, white 8%, transparent);
   }
@@ -688,6 +706,15 @@
       )
       var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-12) 13%, transparent));
     --a63-choice-off-border: transparent;
+    --a63-command-field-background: transparent;
+    --a63-command-field-focus-caret: var(--a63-action-primary);
+    --a63-command-panel-border: transparent;
+    --a63-command-panel-shadow: var(
+        --a63-if-light,
+        0 -0.5px 0 0 color-mix(in oklch, black 14%, transparent)
+      )
+      var(--a63-if-dark, 0 -0.5px 0 0 color-mix(in oklch, white 18%, transparent));
+    --a63-command-popup-background: var(--a63-menu-popup-background);
     --a63-control-outline-background: var(--a63-if-light, var(--a63-surface-panel))
       var(--a63-if-dark, color-mix(in oklab, var(--a63-border-control) 30%, transparent));
     --a63-control-outline-hover-background: var(--a63-if-light, var(--a63-surface-muted))
@@ -1183,6 +1210,9 @@
     /* A wide knob in a 54 by 24px track. */
     --a63-switch-thumb-size: calc(22px - (22px - 20px) * var(--a63-environment-desktop));
     --a63-switch-thumb-inset: calc(2px - (2px - 1px) * var(--a63-environment-desktop));
+    /* 22px beside 13px rows, a Mac’s first title size: a search starts here, so the field leads. It follows the type scale up to 24px. */
+    --a63-command-field-font-size: min(var(--a63-control-font-size-md) * 1.7, 1.5rem);
+    --a63-command-field-icon-size: min(var(--a63-control-font-size-md) * 1.7, 1.5rem);
     --a63-menu-item-font-size: var(--a63-control-font-size-md);
     /* A shortcut is as large as its command. */
     --a63-menu-shortcut-font-size: var(--a63-control-font-size-md);
@@ -1236,6 +1266,7 @@
     --a63-sidebar-row-radius: var(--radius-md);
     /* Again on a nested radius scope, so it follows the radius chosen there. */
     --a63-progress-track-radius: var(--radius-full);
+    --a63-command-popup-radius: var(--a63-dialog-radius);
   }
 
   /* source: packages/design/tokens/themes/macos/theme.resolver.json#/sets/09-density-scope */
@@ -1258,6 +1289,9 @@
         [data-a63-theme]:not([data-a63-theme='macos'])
         *
     ) {
+    --a63-command-field-padding-block: var(--a63-space-3);
+    /* The search icon stands over the icons of the rows: a step to the results, one to a row and one in it, and their 1px edge. */
+    --a63-command-field-padding-inline: calc(var(--a63-space-2) * 3 + 1px);
     /* Again on a nested density scope. */
     --a63-menu-gap: 0px;
     --a63-menu-popup-padding: min(5px, calc(1rem * var(--radius-multiplier)));
@@ -1346,6 +1380,7 @@
           [data-a63-theme]:not([data-a63-theme='macos'])
           *
       ) {
+      --a63-command-popup-background: var(--a63-surface-overlay);
       /* A viewer who asks for less transparency gets solid menus. */
       --a63-menu-popup-background: var(--a63-surface-overlay);
     }

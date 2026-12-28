@@ -1070,7 +1070,7 @@
       "axes": [
         {
           "name": "variants",
-          "values": ["default", "filled", "elevated", "ghost", "interactive", "overlay"],
+          "values": ["default", "filled", "elevated", "glass", "ghost", "interactive", "overlay"],
           "default": "default"
         },
         { "name": "paddings", "values": ["none", "sm", "md", "lg"] },
@@ -1103,7 +1103,7 @@
       "tokenSlots": [],
       "visualArchetypes": ["surface"],
       "intent": {
-        "description": "What a card surface is, independent of any platform: how its boundary is drawn. Ghost, interactive and overlay are web extensions.",
+        "description": "What a card surface is, independent of any platform: how its boundary is drawn. Glass, ghost, interactive and overlay are web extensions.",
         "axes": { "variant": ["default", "filled", "elevated"] },
         "platforms": {
           "web": {
@@ -1116,6 +1116,9 @@
                   "elevated": { "variant": "elevated" }
                 },
                 "extensions": {
+                  "glass": {
+                    "description": "The menu material, for a panel floating over a picture or a desktop. Web-only."
+                  },
                   "ghost": {
                     "description": "No boundary, for a card inside another surface. Web-only."
                   },

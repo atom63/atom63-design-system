@@ -132,12 +132,14 @@
   --caption-outset: calc(var(--a63-space-4) - var(--a63-dialog-caption-inset, var(--a63-space-4)));
   --caption-close: min(var(--dialog-close-size, 0px), var(--caption-outset) * 99);
   margin-block-start: calc(-1 * var(--caption-outset));
-  margin-inline-start: calc(-1 * var(--caption-outset));
-  margin-inline-end: calc(-1 * var(--caption-outset) - var(--caption-close));
+  /* Never less than 2px, so a title cut with an ellipsis does not cut the edge of its first letter. */
+  --caption-outset-inline: max(var(--caption-outset), 2px);
+  margin-inline-start: calc(-1 * var(--caption-outset-inline));
+  margin-inline-end: calc(-1 * var(--caption-outset-inline) - var(--caption-close));
   padding-block: var(--a63-dialog-caption-padding, 0px);
   /* The words stay where the body text starts. */
-  padding-inline: var(--caption-outset);
-  padding-inline-end: calc(var(--caption-outset) + var(--caption-close));
+  padding-inline: var(--caption-outset-inline);
+  padding-inline-end: calc(var(--caption-outset-inline) + var(--caption-close));
   border-start-start-radius: calc(
     var(--a63-overlay-radius, var(--radius-xl)) - var(--a63-dialog-caption-inset, 0px)
   );
