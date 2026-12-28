@@ -131,6 +131,8 @@ describe.each(['light', 'dark'] as const)('Command in %s mode', mode => {
         <CommandSearchField label="Search apps" />
       </Card>
     )
+    // Inside the panel, so a parent that clips the results while they open keeps the line.
+    expect(getComputedStyle(part('.a63-Command-panel')).boxShadow).toMatch(/ inset$/)
     const card = container.querySelector('.a63-Card')
     const field = container.querySelector('.a63-Command-input')
     if (!card || !field) {
@@ -138,7 +140,7 @@ describe.each(['light', 'dark'] as const)('Command in %s mode', mode => {
     }
     const look = (element: Element, names: (keyof CSSStyleDeclaration)[]) =>
       names.map(name => getComputedStyle(element)[name])
-    const glass = ['backgroundColor', 'backdropFilter', 'boxShadow'] as const
+    const glass = ['backgroundColor', 'backdropFilter', 'borderRadius', 'boxShadow'] as const
     expect(look(card, [...glass])).toEqual(look(popup, [...glass]))
     expect(field.parentElement?.offsetHeight).toBe(part('.a63-Command-input-wrapper').offsetHeight)
     expect(look(field, ['fontSize'])).toEqual(look(part('.a63-Command-input'), ['fontSize']))
