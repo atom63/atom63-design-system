@@ -42,11 +42,6 @@
   display: contents;
 }
 
-/* The same for the start of the bar: the controls where the system puts them there, and the sidebar's own tool. */
-.a63-Window-start {
-  display: contents;
-}
-
 /* Equal sides centre the title on the window; the empty side gives way first when space is short. */
 .a63-Window-title-bar[data-title-align='center'] {
   display: grid;
@@ -70,7 +65,6 @@
   white-space: nowrap;
 }
 
-.a63-Window-sidebar-tool,
 .a63-Window-leading,
 .a63-Window-actions {
   display: flex;
@@ -214,14 +208,6 @@
 .a63-Window[data-sidebar='full-height'] > .a63-Window-sidebar > .a63-Window-sidebar-content {
   grid-row: 3;
 }
-/* A toolbar is tall enough to part the lights from the sidebar's first row or section name, so that keeps only the room its focus ring needs. */
-.a63-Window[data-sidebar='full-height']
-  > .a63-Window-title-bar[data-variant='toolbar']
-  ~ .a63-Window-sidebar
-  .a63-Sidebar-content:first-child
-  > .a63-Sidebar-group:first-child {
-  padding-block-start: var(--a63-control-focus-ring-width);
-}
 .a63-Window[data-sidebar='full-height']:has(> .a63-Window-sidebar) > .a63-Window-title-bar {
   position: relative;
   z-index: 1;
@@ -232,21 +218,11 @@
 }
 .a63-Window[data-sidebar='full-height']:has(> .a63-Window-sidebar)
   > .a63-Window-title-bar
-  > .a63-Window-start {
-  display: flex;
+  > .a63-Window-controls {
   grid-column: 1 / 3;
-  align-items: center;
-  align-self: stretch;
   min-width: 0;
   /* The bar's own inset: as its padding it would hold the sidebar's column open. */
   margin-inline-start: var(--a63-space-3);
-}
-/* The sidebar's own tool ends the sidebar's half of the bar, as far from its edge as the last tools are from the window's. */
-.a63-Window[data-sidebar='full-height']:has(> .a63-Window-sidebar)
-  > .a63-Window-title-bar
-  .a63-Window-sidebar-tool {
-  margin-inline: auto var(--a63-space-2);
-  padding-inline-start: var(--a63-spacing-item);
 }
 .a63-Window[data-sidebar='full-height']:has(> .a63-Window-sidebar)
   > .a63-Window-title-bar

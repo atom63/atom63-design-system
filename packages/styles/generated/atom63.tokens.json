@@ -39228,7 +39228,7 @@
       "name": "a63-surface-sidebar",
       "cssVar": "--a63-surface-sidebar",
       "type": "color",
-      "value": "var( --a63-if-light, color-mix( in oklab, color-mix(in oklab, var(--surface-light-4) 70%, var(--surface-light-5)) calc(calc(100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)), var(--a63-brand-200) calc(var(--a63-surface-tint) * var(--a63-surface-opacity)) ) ) var( --a63-if-dark, color-mix( in oklab, color-mix(in oklab, var(--surface-dark-1) 55%, var(--surface-dark-2)) calc(calc(100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)), var(--a63-brand-950) calc(var(--a63-surface-tint) * var(--a63-surface-opacity)) ) )",
+      "value": "var( --a63-if-light, color-mix( in oklab, color-mix(in oklab, var(--surface-light-3) 60%, var(--surface-light-4)) calc(calc(100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)), var(--a63-brand-200) calc(var(--a63-surface-tint) * var(--a63-surface-opacity)) ) ) var( --a63-if-dark, color-mix( in oklab, color-mix(in oklab, var(--surface-dark-1) 55%, var(--surface-dark-2)) calc(calc(100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)), var(--a63-brand-950) calc(var(--a63-surface-tint) * var(--a63-surface-opacity)) ) )",
       "sourceFile": "packages/styles/src/themes/macos.css",
       "source": "packages/design/tokens/themes/macos/theme.resolver.json#/$extensions/io.atom63.css/rescope",
       "layer": "theme",
@@ -39243,8 +39243,8 @@
         "--a63-surface-tint",
         "--surface-dark-1",
         "--surface-dark-2",
-        "--surface-light-4",
-        "--surface-light-5"
+        "--surface-light-3",
+        "--surface-light-4"
       ],
       "scope": "[data-a63-theme='macos'], [data-a63-theme='macos'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) * ), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) * )"
     },
@@ -39252,7 +39252,7 @@
       "name": "a63-surface-sidebar",
       "cssVar": "--a63-surface-sidebar",
       "type": "color",
-      "value": "color-mix( in oklab, color-mix(in oklab, var(--surface-light-4) 70%, var(--surface-light-5)) calc(calc(100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)), var(--a63-brand-200) calc(var(--a63-surface-tint) * var(--a63-surface-opacity)) )",
+      "value": "color-mix( in oklab, color-mix(in oklab, var(--surface-light-3) 60%, var(--surface-light-4)) calc(calc(100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)), var(--a63-brand-200) calc(var(--a63-surface-tint) * var(--a63-surface-opacity)) )",
       "sourceFile": "packages/styles/src/themes/macos.css",
       "source": "packages/design/tokens/themes/macos/theme.resolver.json#/sets/02-data-a63-theme-macos-is-root-light",
       "layer": "theme",
@@ -39262,8 +39262,8 @@
         "--a63-brand-200",
         "--a63-surface-opacity",
         "--a63-surface-tint",
-        "--surface-light-4",
-        "--surface-light-5"
+        "--surface-light-3",
+        "--surface-light-4"
       ],
       "scope": "[data-a63-theme='macos']:is(:root, .light, [data-a63-mode='light']), [data-a63-theme='macos'] :is(.light, [data-a63-mode='light']):not( [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) * ), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] :is(.light, [data-a63-mode='light']):not( [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) * )"
     },

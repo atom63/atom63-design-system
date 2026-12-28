@@ -97,8 +97,7 @@ function onBarOnly<E extends React.SyntheticEvent>(
   return event => {
     const { currentTarget, target } = event
     if (!(target instanceof Element) || !currentTarget.contains(target)) return
-    if (!target.closest('.a63-Window-actions, .a63-Window-leading, .a63-Window-sidebar-tool'))
-      handler?.(event)
+    if (!target.closest('.a63-Window-actions, .a63-Window-leading')) handler?.(event)
   }
 }
 
@@ -122,11 +121,6 @@ export interface WindowTitleBarProps extends Omit<React.ComponentProps<'div'>, '
   labels?: Partial<Record<WindowIconName, string>>
   /** `toolbar` makes room for the app's tools: a taller bar with the title at the start. */
   variant?: 'title' | 'toolbar'
-  /**
-   * The tool that opens and closes a `WindowSidebar`. It sits over the end of a sidebar that runs behind the bar, and
-   * before the other tools where the sidebar is closed or under the bar. It stays one element, so it keeps the focus.
-   */
-  sidebarTool?: React.ReactNode
   /** Tools before the title, such as back and forward. The title then sits at the start. */
   leading?: React.ReactNode
   /** Extra controls at the end of the bar, beside the window's own on a system that puts them there. */
@@ -149,7 +143,6 @@ export function WindowTitleBar({
   onMinimize,
   onMouseDown,
   onPointerDown,
-  sidebarTool,
   title,
   variant = 'title',
   ...props
@@ -207,9 +200,7 @@ export function WindowTitleBar({
       className={cn('a63-Window-title-bar', className)}
       data-slot="window-title-bar"
       role="presentation"
-      data-title-align={
-        variant === 'toolbar' || leading || sidebarTool ? 'start' : convention.title
-      }
+      data-title-align={variant === 'toolbar' || leading ? 'start' : convention.title}
       data-variant={variant}
       onDoubleClick={onBarOnly(event => {
         onDoubleClick?.(event)
@@ -219,14 +210,7 @@ export function WindowTitleBar({
       onPointerDown={onBarOnly(onPointerDown)}
       {...props}
     >
-      {((atStart && controls) || sidebarTool) && (
-        <div className="a63-Window-start">
-          {atStart && controls}
-          {sidebarTool && (
-            <WindowTools className="a63-Window-sidebar-tool">{sidebarTool}</WindowTools>
-          )}
-        </div>
-      )}
+      {atStart && controls}
       <div className="a63-Window-heading">
         {leading && <WindowTools className="a63-Window-leading">{leading}</WindowTools>}
         <div className="a63-Window-title" data-slot="window-title" id={titleId}>

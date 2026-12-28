@@ -206,7 +206,6 @@ export interface WindowTitleBarProps extends Omit<React_2.ComponentProps<'div'>,
     onClose?: () => void;
     onMaximize?: () => void;
     onMinimize?: () => void;
-    sidebarTool?: React_2.ReactNode;
     title: React_2.ReactNode;
     variant?: 'title' | 'toolbar';
 }

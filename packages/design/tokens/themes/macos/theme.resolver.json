@@ -2552,15 +2552,15 @@
                               "stops": [
                                 {
                                   "color": {
-                                    "ref": "surface.light.4"
+                                    "ref": "surface.light.3"
                                   },
                                   "weight": {
-                                    "dim": [70, "%"]
+                                    "dim": [60, "%"]
                                   }
                                 },
                                 {
                                   "color": {
-                                    "ref": "surface.light.5"
+                                    "ref": "surface.light.4"
                                   }
                                 }
                               ]

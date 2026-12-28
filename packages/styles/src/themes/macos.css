@@ -238,7 +238,7 @@
     /* A Mac sidebar is a step of grey below the window’s white. */
     --a63-surface-sidebar: color-mix(
       in oklab,
-      color-mix(in oklab, var(--surface-light-4) 70%, var(--surface-light-5))
+      color-mix(in oklab, var(--surface-light-3) 60%, var(--surface-light-4))
         calc(calc(100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
       var(--a63-brand-200) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
     );
@@ -896,7 +896,7 @@
         --a63-if-light,
         color-mix(
           in oklab,
-          color-mix(in oklab, var(--surface-light-4) 70%, var(--surface-light-5))
+          color-mix(in oklab, var(--surface-light-3) 60%, var(--surface-light-4))
             calc(calc(100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
           var(--a63-brand-200) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
         )
