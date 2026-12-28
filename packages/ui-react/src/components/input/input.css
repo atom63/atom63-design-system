@@ -224,6 +224,14 @@
   --button-foreground: var(--a63-text-primary);
 }
 
+/* A search field takes a corner of its own where a theme gives it one (a capsule on a Mac). */
+.a63-SearchField {
+  --field-radius: var(
+    --a63-field-search-radius,
+    var(--a63-field-radius, var(--a63-control-radius))
+  );
+}
+
 /* ── Recipe: packages/design/components/input/recipe.json ── */
 
 /* The box: the field slots at md (its height never under its own line of text), and the outlined form field drawn from them. The radius reads the one a composing component sets (ChatComposer’s pill and block) before the field token. */
@@ -304,11 +312,15 @@
   );
 }
 
-/* Filled: a muted well with no shadow; the border keeps its width, transparent, so the field does not move. */
+/* Filled: a muted well with no shadow; the border keeps its width, transparent, so the field does not move. A theme can draw it differently on one ground (--a63-field-filled-background, -shadow, -border-width). */
 .a63-Input:not([data-unstyled])[data-variant='filled'],
 .a63-InputGroup[data-variant='filled'] {
-  --input-background: var(--a63-control-well-background);
-  --input-shadow: 0 0 #0000;
+  --input-background: var(--a63-field-filled-background, var(--a63-control-well-background));
+  --input-shadow: var(--a63-field-filled-shadow, 0 0 #0000);
+  border-width: var(
+    --a63-field-filled-border-width,
+    var(--a63-field-border-width, var(--a63-control-border-width))
+  );
   border-block-start-color: transparent;
   border-inline-end-color: transparent;
   border-block-end-color: transparent;
@@ -411,6 +423,7 @@
 .a63-InputGroup[data-variant='filled']:has(> :where(.a63-Input-field)[aria-invalid='true']):where(
     :not(:focus-within)
   ) {
+  border-width: var(--a63-field-border-width, var(--a63-control-border-width));
   border-block-start-color: var(--input-border);
   border-inline-end-color: var(--input-border);
   border-block-end-color: var(--input-border);
@@ -458,6 +471,14 @@
 .a63-Input[data-shadow='false']:not([data-unstyled]),
 .a63-InputGroup[data-shadow='false'] {
   --input-shadow: 0 0 #0000;
+}
+
+/* Forced colours drop shadows and fills, so a filled field a theme draws without a border gets it back. */
+@media (forced-colors: active) {
+  .a63-Input:not([data-unstyled])[data-variant='filled'],
+  .a63-InputGroup[data-variant='filled'] {
+    border-width: var(--a63-control-border-width);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

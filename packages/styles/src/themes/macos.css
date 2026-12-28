@@ -30,6 +30,8 @@
     /* A field is its border on the surface, with no recess. */
     --a63-field-shadow: 0 0 #0000;
     --a63-field-radius: var(--radius-sm);
+    /* A Mac search field is a capsule. */
+    --a63-field-search-radius: calc(var(--radius-lg) * 1.8);
     /* The muted fill alone draws the track. */
     --a63-segment-track-border: transparent;
     --a63-segment-selected-gloss: none;
@@ -336,6 +338,13 @@
     --a63-field-background: var(--a63-surface-control);
     /* A hairline of the text colour. */
     --a63-field-border: color-mix(in oklab, var(--surface-light-12) 13%, transparent);
+    /* Glass as measured on a Mac sidebar: the grey behind it a hair brighter, and an edge that catches the light. */
+    --a63-field-sidebar-background: color-mix(in oklch, white 12%, transparent);
+    --a63-field-sidebar-shadow:
+      inset 0 0.5px 0 0.5px color-mix(in oklch, white 75%, transparent),
+      inset 0 -2px 4px color-mix(in oklch, white 80%, transparent),
+      0 0 0 0.5px color-mix(in oklch, black 12%, transparent),
+      0 1px 8px color-mix(in oklch, black 5%, transparent);
     --a63-choice-off-background: color-mix(in oklab, var(--surface-light-12) 13%, transparent);
     --a63-switch-off-background: color-mix(in oklab, var(--surface-light-12) 13%, transparent);
     --a63-slider-track-background: color-mix(in oklab, var(--surface-light-12) 11%, transparent);
@@ -517,6 +526,12 @@
     --a63-field-background: color-mix(in oklab, black 12%, transparent);
     /* A hairline of the text colour. */
     --a63-field-border: color-mix(in oklab, var(--surface-dark-12) 12%, transparent);
+    --a63-field-sidebar-background: color-mix(in oklch, white 8%, transparent);
+    --a63-field-sidebar-shadow:
+      inset 0 0 0 0.5px color-mix(in oklch, white 16%, transparent),
+      inset 0 -2px 4px color-mix(in oklch, white 7%, transparent),
+      0 0 0 0.5px color-mix(in oklch, black 50%, transparent),
+      0 1px 8px color-mix(in oklch, black 20%, transparent);
     --a63-choice-off-background: color-mix(in oklab, var(--surface-dark-12) 13%, transparent);
     --a63-switch-off-background: color-mix(in oklab, var(--surface-dark-12) 14%, transparent);
     --a63-slider-track-background: color-mix(in oklab, var(--surface-dark-12) 11%, transparent);
@@ -708,6 +723,22 @@
       )
       var(--a63-if-dark, 0 0 0 3px color-mix(in oklab, var(--a63-text-danger) 40%, transparent));
     --a63-field-shadow: 0 0 #0000;
+    --a63-field-sidebar-background: var(--a63-if-light, color-mix(in oklch, white 12%, transparent))
+      var(--a63-if-dark, color-mix(in oklch, white 8%, transparent));
+    --a63-field-sidebar-shadow: var(
+        --a63-if-light,
+        inset 0 0.5px 0 0.5px color-mix(in oklch, white 75%, transparent),
+        inset 0 -2px 4px color-mix(in oklch, white 80%, transparent),
+        0 0 0 0.5px color-mix(in oklch, black 12%, transparent),
+        0 1px 8px color-mix(in oklch, black 5%, transparent)
+      )
+      var(
+        --a63-if-dark,
+        inset 0 0 0 0.5px color-mix(in oklch, white 16%, transparent),
+        inset 0 -2px 4px color-mix(in oklch, white 7%, transparent),
+        0 0 0 0.5px color-mix(in oklch, black 50%, transparent),
+        0 1px 8px color-mix(in oklch, black 20%, transparent)
+      );
     --a63-focus-ring: var(
         --a63-if-light,
         color-mix(in oklab, var(--a63-action-primary) 55%, transparent)
@@ -1183,6 +1214,8 @@
     /* Again on a nested radius scope, so it follows the radius chosen there. */
     --a63-field-radius: var(--radius-sm);
     /* Again on a nested radius scope, so it follows the radius chosen there. */
+    --a63-field-search-radius: calc(var(--radius-lg) * 1.8);
+    /* Again on a nested radius scope, so it follows the radius chosen there. */
     --a63-overlay-radius: calc(var(--radius-lg) * 1.6);
     /* Again on a nested radius scope, so it follows the radius chosen there. */
     --a63-window-tools-radius: calc(var(--radius-lg) * 1.8);
@@ -1316,6 +1349,58 @@
       /* A viewer who asks for less transparency gets solid menus. */
       --a63-menu-popup-background: var(--a63-surface-overlay);
     }
+  }
+
+  /* source: packages/design/tokens/themes/macos/theme.resolver.json#/sets/14-sidebar-field */
+  [data-a63-theme='macos']
+    [data-a63-ground='sidebar']:not(
+      [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']),
+      [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) *
+    ),
+  [data-a63-theme='macos']
+    [data-a63-theme]:not([data-a63-theme='macos'])
+    [data-a63-theme='macos']
+    [data-a63-ground='sidebar']:not(
+      [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos']),
+      [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        *
+    ) {
+    --a63-field-filled-background: var(--a63-field-sidebar-background);
+    --a63-field-filled-shadow: var(--a63-field-sidebar-shadow);
+    /* The edge is in the shadow. */
+    --a63-field-filled-border-width: 0px;
+  }
+
+  /* source: packages/design/tokens/themes/macos/theme.resolver.json#/sets/15-page-field */
+  [data-a63-theme='macos']
+    :is([data-a63-ground='base'], [data-a63-ground='muted']):not(
+      [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']),
+      [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) *
+    ),
+  [data-a63-theme='macos']
+    [data-a63-theme]:not([data-a63-theme='macos'])
+    [data-a63-theme='macos']
+    :is([data-a63-ground='base'], [data-a63-ground='muted']):not(
+      [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos']),
+      [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        *
+    ) {
+    /* A page or a tray inside the sidebar goes back to the grey well. */
+    --a63-field-filled-background: var(--a63-control-well-background);
+    --a63-field-filled-shadow: 0 0 #0000;
+    --a63-field-filled-border-width: var(--a63-control-border-width);
   }
 
   /* source: packages/design/tokens/themes/macos/theme.resolver.json#/sets/12-other-theme */

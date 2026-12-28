@@ -67,6 +67,7 @@ import {
   SheetHeader,
   SheetPanel,
   SheetTitle,
+  SearchField,
   Sidebar,
   SidebarContent,
   SidebarFooter,
@@ -221,6 +222,7 @@ function SidebarSpecimen() {
       <Sidebar className="w-full" collapsible="none" role="none">
         <SidebarHeader>
           <SidebarInput aria-label="Search the workspace" placeholder="Search" />
+          <SearchField aria-label="Filter the pages" placeholder="Filter" variant="filled" />
         </SidebarHeader>
         <SidebarContent>
           <SidebarGroup>

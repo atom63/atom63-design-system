@@ -168,22 +168,22 @@ export const themeRegistry = [
       {
         lever: 'depth',
         note: 'Windows and menus float far above the desktop on a half-pixel hairline and a wide soft shadow; controls are flat.',
-        tokens: 27,
+        tokens: 29,
       },
       {
         lever: 'paint',
         note: 'Buttons and tracks are a veil of grey on a white or near-black window; what is chosen takes the accent, the system blue where the brand is blue.',
-        tokens: 82,
+        tokens: 84,
       },
       {
         lever: 'edge',
         note: 'Controls have no border; a field and a menu’s groups have one hairline.',
-        tokens: 25,
+        tokens: 26,
       },
       {
         lever: 'corner',
         note: 'Small corners on controls, rounder ones on menus and rounder still on windows; a selected cell fills its bar.',
-        tokens: 14,
+        tokens: 15,
       },
       {
         lever: 'type',
