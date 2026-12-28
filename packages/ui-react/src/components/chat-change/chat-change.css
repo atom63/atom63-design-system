@@ -87,9 +87,16 @@
   text-decoration-color: currentColor;
 }
 
+/* Side by side the actions stay 24px apart where a theme draws them smaller than that. */
 .a63-ChatChange-actions {
   display: flex;
   flex: none;
+  gap: max(
+    0px,
+    calc(
+      var(--a63-control-min-width, 0px) - var(--a63-control-height-xs) * var(--a63-density-scale, 1)
+    )
+  );
 }
 
 /* A held button: no text selection and no long-press menu on touch. */

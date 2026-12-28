@@ -1972,6 +1972,9 @@
         "width": {
           "ref": "button.height"
         },
+        "min-width": {
+          "ref": "button.height"
+        },
         "min-height": {
           "ref": "button.height"
         },

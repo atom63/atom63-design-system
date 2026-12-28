@@ -892,6 +892,7 @@
       "root": {
         "property:aspect-ratio": "1",
         "property:min-height": ["24px","24px","24px","24px","22px","22px","24px","24px","24px","24px","24px","24px"],
+        "property:min-width": ["24px","24px","24px","24px","22px","22px","24px","24px","24px","24px","24px","24px"],
         "property:padding-inline": "0",
         "property:width": ["24px","24px","24px","24px","22px","22px","24px","24px","24px","24px","24px","24px"],
         "slot:content-floor": "22px",
@@ -906,6 +907,7 @@
       "root": {
         "property:aspect-ratio": "1",
         "property:min-height": ["28px","28px","28px","28px","22px","22px","28px","28px","28px","28px","28px","28px"],
+        "property:min-width": ["28px","28px","28px","28px","22px","22px","28px","28px","28px","28px","28px","28px"],
         "property:padding-inline": "0",
         "property:width": ["28px","28px","28px","28px","22px","22px","28px","28px","28px","28px","28px","28px"],
         "slot:content-floor": "22px",
@@ -919,6 +921,7 @@
       "root": {
         "property:aspect-ratio": "1",
         "property:min-height": ["32px","32px","32px","32px","24px","24px","32px","32px","32px","32px","32px","32px"],
+        "property:min-width": ["32px","32px","32px","32px","24px","24px","32px","32px","32px","32px","32px","32px"],
         "property:padding-inline": "0",
         "property:width": ["32px","32px","32px","32px","24px","24px","32px","32px","32px","32px","32px","32px"],
         "slot:icon-size": "18px",
@@ -929,6 +932,7 @@
       "root": {
         "property:aspect-ratio": "1",
         "property:min-height": ["36px","36px","36px","36px","27px","27px","36px","36px","36px","36px","36px","36px"],
+        "property:min-width": ["36px","36px","36px","36px","27px","27px","36px","36px","36px","36px","36px","36px"],
         "property:padding-inline": "0",
         "property:width": ["36px","36px","36px","36px","27px","27px","36px","36px","36px","36px","36px","36px"],
         "slot:content-floor": "27px",
@@ -942,6 +946,7 @@
       "root": {
         "property:aspect-ratio": "1",
         "property:min-height": ["40px","40px","40px","40px","30px","30px","40px","40px","40px","40px","40px","40px"],
+        "property:min-width": ["40px","40px","40px","40px","30px","30px","40px","40px","40px","40px","40px","40px"],
         "property:padding-inline": "0",
         "property:width": ["40px","40px","40px","40px","30px","30px","40px","40px","40px","40px","40px","40px"],
         "slot:content-floor": "28px",
