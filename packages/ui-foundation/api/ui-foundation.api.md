@@ -946,7 +946,7 @@ export const crossRendererContracts: readonly [{
     readonly reactRenderer: "Dialog";
     readonly intent: "Temporarily move the user into a focused modal task without losing the originating context.";
     readonly requiredStates: readonly ["closed", "open", "focus-visible"];
-    readonly sharedOutcomes: readonly ["opening-presents-a-modal-context", "background-interaction-is-blocked-while-open", "dismissal-returns-to-the-originating-context", "orders-actions-by-system"];
+    readonly sharedOutcomes: readonly ["opening-presents-a-modal-context", "background-interaction-is-blocked-while-open", "dismissal-returns-to-the-originating-context", "orders-actions-by-system", "a-non-modal-dialog-leaves-the-page-in-reach"];
     readonly accessibilityOutcomes: readonly ["exposes-modal-title", "keeps-assistive-focus-in-the-modal-context", "restores-access-to-the-originating-control"];
     readonly motion: {
         readonly kind: "popup-enter-exit";

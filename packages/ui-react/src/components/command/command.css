@@ -38,6 +38,15 @@
 }
 
 /* ── Popup shell ───────────────────────────────────────────────────────── */
+/* With modal={false} the page behind stays in use: the full-screen viewport lets the pointer
+   through and only the popup takes it. */
+.a63-Command-viewport[data-modal='false'] {
+  pointer-events: none;
+}
+.a63-Command-viewport[data-modal='false'] .a63-Command-popup {
+  pointer-events: auto;
+}
+
 .a63-Command-popup {
   position: relative;
   display: flex;

@@ -2,6 +2,8 @@ import { dialogContract, themes } from '@atom63/ui-foundation'
 import {
   Button,
   Dialog,
+  DialogOverlay,
+  DialogPortal,
   DialogClose,
   DialogDescription,
   DialogFooter,
@@ -72,6 +74,12 @@ function RenameDialog({
   return (
     <Dialog defaultOpen={open !== undefined} modal={open === 'inline' ? false : undefined}>
       {open ? null : <DialogTrigger render={<Button variant="outline">{triggerLabel}</Button>} />}
+      {/* Not modal, so many can stand open side by side; the scrim is the one a modal dialog has. */}
+      {open === 'inline' ? (
+        <DialogPortal container={portalContainerRef}>
+          <DialogOverlay />
+        </DialogPortal>
+      ) : null}
       <DialogContent
         closeProps={closeLabel ? { 'aria-label': closeLabel } : undefined}
         initialFocus={open === 'inline' ? false : undefined}

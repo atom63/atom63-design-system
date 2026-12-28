@@ -105,4 +105,31 @@ describe('Dialog', () => {
     )
     expect(await screen.findByRole('dialog')).not.toHaveAttribute('aria-modal')
   })
+
+  it('draws no backdrop and passes the page through when modal={false}', () => {
+    const { unmount } = render(
+      <Dialog modal={false} open>
+        <DialogContent>
+          <DialogTitle>Title</DialogTitle>
+        </DialogContent>
+      </Dialog>
+    )
+    expect(document.querySelector('[data-slot="dialog-backdrop"]')).toBeNull()
+    expect(document.querySelector('[data-slot="dialog-viewport"]')).toHaveAttribute(
+      'data-modal',
+      'false'
+    )
+    unmount()
+    render(
+      <Dialog open>
+        <DialogContent>
+          <DialogTitle>Title</DialogTitle>
+        </DialogContent>
+      </Dialog>
+    )
+    expect(document.querySelector('[data-slot="dialog-backdrop"]')).not.toBeNull()
+    expect(document.querySelector('[data-slot="dialog-viewport"]')).not.toHaveAttribute(
+      'data-modal'
+    )
+  })
 })

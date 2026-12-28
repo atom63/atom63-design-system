@@ -30,6 +30,8 @@ export const DialogCreateHandle: typeof DialogPrimitive.createHandle = DialogPri
  * does not expose the root's `modal` prop. The root passes it down here.
  * Base UI treats `true` and 'trap-focus' as modal (both hide the page), and
  * defaults to `true`, so a popup outside our root counts as modal too.
+ * With `modal={false}` the page stays in use, so there is no scrim over it and
+ * the viewport lets the pointer through, as in Drawer.
  */
 const DialogModalContext = React.createContext<DialogPrimitive.Root.Props['modal']>(true)
 
@@ -137,8 +139,11 @@ export function DialogContent({
 
   return (
     <DialogPortal {...portalProps}>
-      <DialogOverlay />
-      <DialogViewport data-mobile-placement={mobilePlacement}>
+      {modal === false ? null : <DialogOverlay />}
+      <DialogViewport
+        data-mobile-placement={mobilePlacement}
+        data-modal={modal === false ? 'false' : undefined}
+      >
         <DialogPrimitive.Popup
           aria-modal={modal === false ? undefined : true}
           className={cn('a63-Dialog-popup', className)}

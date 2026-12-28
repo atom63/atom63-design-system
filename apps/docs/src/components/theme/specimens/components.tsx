@@ -61,6 +61,8 @@ import {
   CopyButton,
   DestinationLink,
   Dialog,
+  DialogOverlay,
+  DialogPortal,
   DialogClose,
   DialogDescription,
   DialogFooter,
@@ -525,6 +527,9 @@ function DialogSpecimen() {
   return (
     <OverlayStage height={300}>
       <Dialog modal={false} open>
+        <DialogPortal>
+          <DialogOverlay />
+        </DialogPortal>
         <DialogContent initialFocus={false} mobilePlacement="center">
           <DialogHeader>
             <DialogTitle>Rename project</DialogTitle>

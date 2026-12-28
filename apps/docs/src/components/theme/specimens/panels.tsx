@@ -58,6 +58,8 @@ import {
   ScrollableList,
   ScrollArea,
   Sheet,
+  SheetOverlay,
+  SheetPortal,
   SheetClose,
   SheetContent,
   SheetDescription,
@@ -105,6 +107,9 @@ function SheetSpecimen() {
   return (
     <OverlayStage height={300}>
       <Sheet modal={false} open>
+        <SheetPortal>
+          <SheetOverlay />
+        </SheetPortal>
         <SheetContent initialFocus={false}>
           <SheetHeader>
             <SheetTitle>Filters</SheetTitle>

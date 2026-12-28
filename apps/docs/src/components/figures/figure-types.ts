@@ -7,6 +7,9 @@ import type { ReactNode } from 'react'
  * component holds (checked, open, disabled) is a sample here, set through its props. `null` says a
  * still can't show it (an entry that lasts 150 ms), so the page describes it in words only.
  */
+/** A dialog whose backdrop a figure draws: the name in its `a63-<name>-backdrop` class. */
+export type FigureScrim = 'Command' | 'Dialog' | 'Sheet'
+
 export interface ComponentFigures {
   /** Shows as many parts as one instance can; the demo when left out. */
   anatomy?: ReactNode
@@ -17,9 +20,10 @@ export interface ComponentFigures {
   /**
    * For an overlay: the props that show the demo open, and the height of the stage that holds it.
    * The demo passes its props to its root, so the preview and the anatomy show the surface and not
-   * only the button that opens it, while the code stays what a product would write.
+   * only the button that opens it, while the code stays what a product would write. `scrim` draws
+   * the backdrop a modal one has, which the demo leaves out with `modal: false`.
    */
-  open?: { height: number; props: Readonly<Record<string, unknown>> }
+  open?: { height: number; props: Readonly<Record<string, unknown>>; scrim?: FigureScrim }
   /** Where to find a part its binding does not name, or `null` for one that is not on screen. */
   parts?: Readonly<Record<string, string | null>>
   states?: Readonly<Record<string, ReactNode | null>>

@@ -112,8 +112,8 @@ export function CommandDialogPopup({
   const modal = React.useContext(CommandDialogModalContext)
   return (
     <CommandDialogPortal>
-      <CommandDialogBackdrop />
-      <CommandDialogViewport>
+      {modal === false ? null : <CommandDialogBackdrop />}
+      <CommandDialogViewport data-modal={modal === false ? 'false' : undefined}>
         <CommandDialogPrimitive.Popup
           aria-modal={modal === false ? undefined : true}
           className={cn('a63-Command-popup', className)}
