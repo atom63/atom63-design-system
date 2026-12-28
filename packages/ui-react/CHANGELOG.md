@@ -1,5 +1,19 @@
 # @atom63/ui-react
 
+## 0.2.0-beta.73
+
+### Minor Changes
+
+- [#1094](https://github.com/atom63/atom63-design-system/pull/1094) [`0201392`](https://github.com/atom63/atom63-design-system/commit/0201392c0085dcb2e97f3a85bea4094831e571c6) Thanks [@atom63](https://github.com/atom63)! - In the macOS theme, a filled `Input`, `SearchField` or `Textarea` on a sidebar is clear glass with light along its edge, as on a Mac. It was a grey well, darker than the selected row. A `SearchField` in that theme is a capsule. A theme can now draw a filled field its own way with `--a63-field-filled-background`, `--a63-field-filled-shadow` and `--a63-field-filled-border-width`, and round a search field with `--a63-field-search-radius`.
+
+- [#1090](https://github.com/atom63/atom63-design-system/pull/1090) [`7c2f03b`](https://github.com/atom63/atom63-design-system/commit/7c2f03b01447d2585c15fe3f6b936b209c24f5a5) Thanks [@atom63](https://github.com/atom63)! - `DialogContent`, `SheetContent` and `CommandDialogPopup` draw no scrim under `modal={false}` and let the page behind take input, as `DrawerContent` already does. For a dialog that should dim the page and still leave it in use, put `DialogOverlay` in a `DialogPortal` of its own.
+
+### Patch Changes
+
+- Updated dependencies [[`0201392`](https://github.com/atom63/atom63-design-system/commit/0201392c0085dcb2e97f3a85bea4094831e571c6), [`7c2f03b`](https://github.com/atom63/atom63-design-system/commit/7c2f03b01447d2585c15fe3f6b936b209c24f5a5)]:
+  - @atom63/styles@0.1.0-beta.56
+  - @atom63/ui-foundation@0.2.0-beta.50
+
 ## 0.2.0-beta.72
 
 ### Minor Changes
