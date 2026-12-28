@@ -1,5 +1,11 @@
 # @atom63/styles
 
+## 0.1.0-beta.54
+
+### Patch Changes
+
+- [#1079](https://github.com/atom63/atom63-design-system/pull/1079) [`3e0570e`](https://github.com/atom63/atom63-design-system/commit/3e0570ef34a206c886edba058609872db56cc28d) Thanks [@atom63](https://github.com/atom63)! - In the macOS theme an icon button is square at every size and density, and a group with one tool in a window's toolbar sits on a circle instead of an upright oval. The tools at the ends of a group follow its round ends whatever their size. `--a63-window-tools-padding-inline` is gone: the inset follows from `--a63-window-tools-height`.
+
 ## 0.1.0-beta.53
 
 ### Minor Changes
