@@ -5030,6 +5030,7 @@
         "window-controls",
         "window-control",
         "window-menu-bar",
+        "window-sidebar",
         "window-body"
       ],
       "states": ["front", "inactive", "maximized", "hover", "pressed", "focus-visible"],

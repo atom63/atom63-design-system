@@ -836,9 +836,9 @@
   outline-color: var(--sidebar-ring);
 }
 
-/* Rows sit 2px apart, as SidebarNavTree rows do. */
+/* Rows sit 2px apart, as SidebarNavTree rows do, unless a theme closes them up. */
 .a63-Sidebar-menu {
-  gap: var(--a63-space-0_5);
+  gap: var(--a63-sidebar-row-gap, var(--a63-space-0_5));
 }
 
 /* A row is a small-text button padded by space-2, its icon space-2 from its label, at the medium row height. */

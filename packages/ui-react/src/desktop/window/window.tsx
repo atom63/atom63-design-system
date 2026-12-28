@@ -65,6 +65,7 @@ export function Window({
         data-control-style={convention.controls.style}
         data-inactive={active ? undefined : ''}
         data-maximized={maximized ? '' : undefined}
+        data-sidebar={convention.sidebar}
         data-slot="window"
         {...props}
       />
@@ -96,8 +97,13 @@ function onBarOnly<E extends React.SyntheticEvent>(
   return event => {
     const { currentTarget, target } = event
     if (!(target instanceof Element) || !currentTarget.contains(target)) return
-    if (!target.closest('.a63-Window-actions')) handler?.(event)
+    if (!target.closest('.a63-Window-actions, .a63-Window-leading')) handler?.(event)
   }
+}
+
+/** The app's own controls in the bar. The window's menu, by secondary click or long press, belongs to the bar. */
+function WindowTools(props: React.ComponentProps<'div'>): React.ReactElement {
+  return <div onContextMenu={stopPropagation} onTouchStart={stopPropagation} {...props} />
 }
 
 export interface WindowTitleBarProps extends Omit<React.ComponentProps<'div'>, 'title'> {
@@ -113,6 +119,10 @@ export interface WindowTitleBarProps extends Omit<React.ComponentProps<'div'>, '
   icons?: Partial<Record<WindowIconName, React.ReactNode>>
   /** Translations of the controls' names. */
   labels?: Partial<Record<WindowIconName, string>>
+  /** `toolbar` makes room for the app's tools: a taller bar with the title at the start. */
+  variant?: 'title' | 'toolbar'
+  /** Tools before the title, such as back and forward. The title then sits at the start. */
+  leading?: React.ReactNode
   /** Extra controls at the end of the bar, beside the window's own on a system that puts them there. */
   children?: React.ReactNode
 }
@@ -126,6 +136,7 @@ export function WindowTitleBar({
   className,
   icons,
   labels,
+  leading,
   onClose,
   onDoubleClick,
   onMaximize,
@@ -133,6 +144,7 @@ export function WindowTitleBar({
   onMouseDown,
   onPointerDown,
   title,
+  variant = 'title',
   ...props
 }: WindowTitleBarProps): React.ReactElement {
   const { convention, maximized, titleId } = useWindowContext('WindowTitleBar')
@@ -188,7 +200,8 @@ export function WindowTitleBar({
       className={cn('a63-Window-title-bar', className)}
       data-slot="window-title-bar"
       role="presentation"
-      data-title-align={convention.title}
+      data-title-align={variant === 'toolbar' || leading ? 'start' : convention.title}
+      data-variant={variant}
       onDoubleClick={onBarOnly(event => {
         onDoubleClick?.(event)
         if (!event.defaultPrevented) onMaximize?.()
@@ -198,19 +211,13 @@ export function WindowTitleBar({
       {...props}
     >
       {atStart && controls}
-      <div className="a63-Window-title" data-slot="window-title" id={titleId}>
-        {title}
-      </div>
-      {children && (
-        <div
-          className="a63-Window-actions"
-          // The window's menu, by secondary click or long press, belongs to the bar.
-          onContextMenu={stopPropagation}
-          onTouchStart={stopPropagation}
-        >
-          {children}
+      <div className="a63-Window-heading">
+        {leading && <WindowTools className="a63-Window-leading">{leading}</WindowTools>}
+        <div className="a63-Window-title" data-slot="window-title" id={titleId}>
+          {title}
         </div>
-      )}
+        {children && <WindowTools className="a63-Window-actions">{children}</WindowTools>}
+      </div>
       {!atStart && controls}
     </div>
   )
@@ -260,6 +267,22 @@ export function WindowMenubar({
   return (
     <div className={cn('a63-Window-menu-bar', className)} data-slot="window-menu-bar">
       <AppMenubar {...props} active={props.active ?? active} />
+    </div>
+  )
+}
+
+/**
+ * The places of an app, beside its body. It runs the height of the window behind the title bar, or
+ * sits under it, as the system does. Put it between the title bar and the body.
+ */
+export function WindowSidebar({
+  children,
+  className,
+  ...props
+}: React.ComponentProps<'div'>): React.ReactElement {
+  return (
+    <div className={cn('a63-Window-sidebar', className)} data-slot="window-sidebar" {...props}>
+      <div className="a63-Window-sidebar-content">{children}</div>
     </div>
   )
 }

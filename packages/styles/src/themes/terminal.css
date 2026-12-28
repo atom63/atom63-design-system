@@ -182,6 +182,8 @@
     /* A character grid has no round corners. The scale the theme starts from; the radius axis wins over it. */
     --a63-radius-default: 0;
     --a63-avatar-radius-default: 0;
+    /* Tools on the title bar sit on a plate of the window’s own colour, or they would not read on the bar. */
+    --a63-window-tools-background: var(--a63-surface-panel);
   }
 
   /* source: packages/design/tokens/themes/terminal/theme.resolver.json#/sets/02-data-a63-theme-terminal-is-root-light-data-a63-m */
@@ -813,6 +815,7 @@
       var(--a63-border-control)
     );
     --a63-widget-shadow: 0 0 #0000;
+    --a63-window-tools-background: var(--a63-surface-panel);
   }
 
   /* source: packages/design/tokens/themes/terminal/theme.resolver.json#/sets/04-data-a63-theme-terminal-radius-scope */

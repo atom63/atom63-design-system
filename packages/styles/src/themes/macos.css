@@ -127,9 +127,22 @@
     --a63-sidebar-row-radius: var(--radius-md);
     /* The icons of a Mac sidebar are the accent. */
     --a63-sidebar-icon-color: var(--a63-action-primary);
+    /* Rows of a Mac sidebar touch. */
+    --a63-sidebar-row-gap: 0px;
     /* Rows in a sidebar stay at 32px. */
     --a63-sidebar-row-scale: 1;
     --a63-window-title-font-weight: 700;
+    /* A full round on a 36px capsule. */
+    --a63-window-tools-radius: calc(var(--radius-lg) * 1.8);
+    /* A capsule of glass holds a group of tools. */
+    --a63-window-tools-height: 36px;
+    --a63-window-tools-padding-inline: 4px;
+    --a63-window-field-radius: calc(var(--radius-lg) * 1.8);
+    --a63-window-field-border-width: 0px;
+    --a63-window-field-background: var(--a63-window-tools-background);
+    --a63-window-field-shadow: var(--a63-window-tools-shadow);
+    /* A tool is round inside its capsule. */
+    --a63-window-tool-radius: calc(var(--radius-lg) * 1.4);
     /* 16px, the corner of a window with a toolbar. */
     --a63-window-radius: calc(var(--radius-lg) * 1.6);
     /* A light is a little brighter at its foot. */
@@ -142,6 +155,8 @@
     --a63-window-light-inactive-shadow: inset 0 0 0 0.5px
       color-mix(in oklch, black 10%, transparent);
     --a63-window-controls-gap: 0px;
+    /* The sidebar’s grey is edge enough. */
+    --a63-window-sidebar-border-width: 0px;
     /* A Mac alert is much rounder than a window. */
     --a63-dialog-radius: calc(var(--radius-lg) * 2.6);
     --a63-progress-track-radius: var(--radius-full);
@@ -346,6 +361,14 @@
       var(--surface-light-12) 4%,
       transparent
     );
+    /* Clear glass, a step brighter than the window. */
+    --a63-window-tools-background: color-mix(in oklch, white 80%, transparent);
+    --a63-window-tools-shadow:
+      inset 0 0 0 0.5px color-mix(in oklch, black 9%, transparent),
+      0 1px 8px color-mix(in oklch, black 7%, transparent);
+    --a63-window-toolbar-border-color: color-mix(in oklch, black 6%, transparent);
+    /* The view that is on, as strong as on a Mac. */
+    --a63-window-tool-on-background: color-mix(in oklch, black 13%, transparent);
     --a63-frame-panel-shadow: 0 0 #0000;
   }
 
@@ -513,6 +536,12 @@
       var(--surface-dark-12) 14%,
       transparent
     );
+    --a63-window-tools-background: color-mix(in oklch, white 8%, transparent);
+    --a63-window-tools-shadow:
+      inset 0 0 0 0.5px color-mix(in oklch, white 16%, transparent),
+      0 1px 8px color-mix(in oklch, black 30%, transparent);
+    --a63-window-toolbar-border-color: color-mix(in oklch, white 9%, transparent);
+    --a63-window-tool-on-background: color-mix(in oklch, white 18%, transparent);
     /* A pane in a dark tray is one step of grey away, so a hairline parts them. */
     --a63-frame-panel-shadow: inset 0 0 0 1px color-mix(in oklch, white 8%, transparent);
   }
@@ -941,6 +970,8 @@
       0 0 0 0.5px color-mix(in oklch, black 18%, transparent),
       0 4px 20px color-mix(in oklch, black 20%, transparent);
     --a63-window-close-color: var(--a63-if-light, #fd6a60) var(--a63-if-dark, #f06e6a);
+    --a63-window-field-background: var(--a63-window-tools-background);
+    --a63-window-field-shadow: var(--a63-window-tools-shadow);
     --a63-window-inactive-shadow: var(
         --a63-if-light,
         0 0 0 0.5px color-mix(in oklch, black 18%, transparent),
@@ -967,6 +998,28 @@
         --a63-if-dark,
         0 0 0 0.5px color-mix(in oklch, black 80%, transparent),
         0 18px 54px color-mix(in oklch, black 57%, transparent)
+      );
+    --a63-window-tool-on-background: var(
+        --a63-if-light,
+        color-mix(in oklch, black 13%, transparent)
+      )
+      var(--a63-if-dark, color-mix(in oklch, white 18%, transparent));
+    --a63-window-toolbar-border-color: var(
+        --a63-if-light,
+        color-mix(in oklch, black 6%, transparent)
+      )
+      var(--a63-if-dark, color-mix(in oklch, white 9%, transparent));
+    --a63-window-tools-background: var(--a63-if-light, color-mix(in oklch, white 80%, transparent))
+      var(--a63-if-dark, color-mix(in oklch, white 8%, transparent));
+    --a63-window-tools-shadow: var(
+        --a63-if-light,
+        inset 0 0 0 0.5px color-mix(in oklch, black 9%, transparent),
+        0 1px 8px color-mix(in oklch, black 7%, transparent)
+      )
+      var(
+        --a63-if-dark,
+        inset 0 0 0 0.5px color-mix(in oklch, white 16%, transparent),
+        0 1px 8px color-mix(in oklch, black 30%, transparent)
       );
     --macos-highlight: oklch(from var(--a63-action-primary) min(l, 0.53) calc(c * 1.15) h);
   }
@@ -1098,6 +1151,12 @@
     --a63-field-radius: var(--radius-sm);
     /* Again on a nested radius scope, so it follows the radius chosen there. */
     --a63-overlay-radius: calc(var(--radius-lg) * 1.6);
+    /* Again on a nested radius scope, so it follows the radius chosen there. */
+    --a63-window-tools-radius: calc(var(--radius-lg) * 1.8);
+    /* Again on a nested radius scope, so it follows the radius chosen there. */
+    --a63-window-field-radius: calc(var(--radius-lg) * 1.8);
+    /* Again on a nested radius scope, so it follows the radius chosen there. */
+    --a63-window-tool-radius: calc(var(--radius-lg) * 1.4);
     /* Again on a nested radius scope, so it follows the radius chosen there. */
     --a63-window-radius: calc(var(--radius-lg) * 1.6);
     /* Again on a nested radius scope, so it follows the radius chosen there. */

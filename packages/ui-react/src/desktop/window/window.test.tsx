@@ -1,5 +1,5 @@
 import { UIProvider } from '../../provider'
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { type ComponentProps } from 'react'
 import { describe, expect, it, vi } from 'vitest'
@@ -112,6 +112,31 @@ describe('Window', () => {
     expect(onWindowPress).toHaveBeenCalled()
     fireEvent.contextMenu(search)
     expect(screen.queryByRole('menu')).not.toBeInTheDocument()
+  })
+
+  it('leaves the presses of tools before and after the title out of the bar handlers', async () => {
+    const bar = { onDoubleClick: vi.fn(), onMouseDown: vi.fn(), onPointerDown: vi.fn() }
+    const tools = { children: <button type="button">Share</button> }
+    const { bar: element, onMaximize } = setup('windows', {
+      ...bar,
+      ...tools,
+      leading: <button type="button">Back</button>,
+      variant: 'toolbar',
+    })
+    for (const name of ['Back', 'Share']) {
+      await userEvent.dblClick(screen.getByRole('button', { name }))
+      fireEvent.contextMenu(screen.getByRole('button', { name }))
+    }
+    for (const handler of Object.values(bar)) expect(handler).not.toHaveBeenCalled()
+    expect(onMaximize).not.toHaveBeenCalled()
+    expect(screen.queryByRole('menu')).not.toBeInTheDocument()
+    expect(namesIn(element).slice(-3)).toEqual(['Minimize', 'Maximize', 'Close'])
+  })
+
+  it('puts the title at the start beside tools', () => {
+    expect(setup('macos').bar).toHaveAttribute('data-title-align', 'center')
+    cleanup()
+    expect(setup('macos', { variant: 'toolbar' }).bar).toHaveAttribute('data-title-align', 'start')
   })
 
   it('maximizes on a double click of the bar, not of a control', async () => {

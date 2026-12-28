@@ -1422,7 +1422,10 @@
                 },
                 "height": {
                   "$type": "dimension",
-                  "$value": { "value": 2, "unit": "rem" },
+                  "$value": {
+                    "value": 2,
+                    "unit": "rem"
+                  },
                   "$description": "The height of a window’s title bar."
                 },
                 "padding": {
@@ -1733,6 +1736,15 @@
               "radius-default": {
                 "$type": "number",
                 "$value": 0
+              }
+            },
+            "window": {
+              "tools": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{a63.surface.panel}",
+                  "$description": "Tools on the title bar sit on a plate of the window’s own colour, or they would not read on the bar."
+                }
               }
             }
           }

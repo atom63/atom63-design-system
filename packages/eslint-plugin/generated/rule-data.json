@@ -493,6 +493,7 @@
     "--a63-os-window-action-width",
     "--a63-os-window-control-style",
     "--a63-os-window-titlebar-height",
+    "--a63-os-window-toolbar-height",
     "--a63-outline-shadow",
     "--a63-overlay-backdrop",
     "--a63-overlay-border-style",
@@ -634,6 +635,7 @@
     "--a63-sidebar-font-size",
     "--a63-sidebar-icon-color",
     "--a63-sidebar-label-font-weight",
+    "--a63-sidebar-row-gap",
     "--a63-sidebar-row-radius",
     "--a63-sidebar-row-scale",
     "--a63-skeleton-base",
@@ -912,6 +914,10 @@
     "--a63-widget-shadow",
     "--a63-window-close-color",
     "--a63-window-controls-gap",
+    "--a63-window-field-background",
+    "--a63-window-field-border-width",
+    "--a63-window-field-radius",
+    "--a63-window-field-shadow",
     "--a63-window-inactive-shadow",
     "--a63-window-light-gloss",
     "--a63-window-light-inactive-background",
@@ -921,7 +927,16 @@
     "--a63-window-minimize-color",
     "--a63-window-radius",
     "--a63-window-shadow",
+    "--a63-window-sidebar-border-width",
     "--a63-window-title-font-weight",
+    "--a63-window-tool-on-background",
+    "--a63-window-tool-radius",
+    "--a63-window-toolbar-border-color",
+    "--a63-window-tools-background",
+    "--a63-window-tools-height",
+    "--a63-window-tools-padding-inline",
+    "--a63-window-tools-radius",
+    "--a63-window-tools-shadow",
     "--aqua-overlay-drop",
     "--blur-2xl",
     "--blur-3xl",
@@ -3440,6 +3455,9 @@
     "--a63-os-window-titlebar-height": {
       "tier": "internal"
     },
+    "--a63-os-window-toolbar-height": {
+      "tier": "internal"
+    },
     "--a63-outline-shadow": {
       "tier": "internal"
     },
@@ -3882,6 +3900,9 @@
       "tier": "internal"
     },
     "--a63-sidebar-label-font-weight": {
+      "tier": "internal"
+    },
+    "--a63-sidebar-row-gap": {
       "tier": "internal"
     },
     "--a63-sidebar-row-radius": {
@@ -4748,6 +4769,18 @@
     "--a63-window-controls-gap": {
       "tier": "internal"
     },
+    "--a63-window-field-background": {
+      "tier": "internal"
+    },
+    "--a63-window-field-border-width": {
+      "tier": "internal"
+    },
+    "--a63-window-field-radius": {
+      "tier": "internal"
+    },
+    "--a63-window-field-shadow": {
+      "tier": "internal"
+    },
     "--a63-window-inactive-shadow": {
       "tier": "internal"
     },
@@ -4775,7 +4808,34 @@
     "--a63-window-shadow": {
       "tier": "internal"
     },
+    "--a63-window-sidebar-border-width": {
+      "tier": "internal"
+    },
     "--a63-window-title-font-weight": {
+      "tier": "internal"
+    },
+    "--a63-window-tool-on-background": {
+      "tier": "internal"
+    },
+    "--a63-window-tool-radius": {
+      "tier": "internal"
+    },
+    "--a63-window-toolbar-border-color": {
+      "tier": "internal"
+    },
+    "--a63-window-tools-background": {
+      "tier": "internal"
+    },
+    "--a63-window-tools-height": {
+      "tier": "internal"
+    },
+    "--a63-window-tools-padding-inline": {
+      "tier": "internal"
+    },
+    "--a63-window-tools-radius": {
+      "tier": "internal"
+    },
+    "--a63-window-tools-shadow": {
       "tier": "internal"
     },
     "--aqua-overlay-drop": {

@@ -723,6 +723,7 @@
      "Window",
      "WindowBody",
      "WindowMenubar",
+     "WindowSidebar",
      "WindowTitleBar",
      "isCommandAvailable",
      "listAppCommands",
@@ -14413,7 +14414,7 @@
   {
    "area": "docs",
    "label": "Desktop",
-   "markdown": "# Desktop\n\n`@atom63/ui-react/desktop` holds the parts an app needs when it manages windows of its own. `Window` is the frame of an app, and its commands are defined once for the menus, the shortcuts and a command palette. Both have the habits of macOS or Windows. It is a beta entry with a stylesheet of its own, `@atom63/ui-react/desktop.css`.\n\n## Two systems, any theme\n\nThe system and the theme are separate choices. `UIProvider os` decides how a window behaves; the theme decides how it looks. Aqua can carry Windows habits, and Retro can carry those of a Mac.\n\n| Habit | macOS | Windows |\n|-------|-------|---------|\n| Controls | At the start: close, minimize, zoom | At the end: minimize, maximize, close |\n| Signs | Shown while the pointer is over the lights | Always shown |\n| Title | Centred on the window | At the start |\n| Secondary click on the title bar | Nothing of its own | Opens Restore, Minimize, Maximize and Close |\n| Menus | At the top of the screen, for the front app | In each window, under the title bar |\n| Menus from the keyboard | ⌃F2 goes to the bar | Alt or F10 goes to the bar, Alt and a letter opens a menu |\n| Behind another window | Grey lights, quiet title, lower shadow | Quiet signs and title, lower shadow |\n\nDouble-clicking the title bar fills or restores the window on both. These habits are data (`platformConventions` in `@atom63/ui-foundation`), so a component never asks which system it is on.\n\n## Commands, defined once\n\nAn app says what it can do in one list of menus. The menu item, the shortcut and the row in a command palette all come from the same command, so a shortcut a menu shows is one the app answers.\n\n```tsx\nconst menus: AppMenu[] = [\n  {\n    id: 'go',\n    label: 'Go',\n    items: [\n      { id: 'back', label: 'Back', keys: platformCommands.back, run: back, disabled: !canGoBack },\n      { id: 'forward', label: 'Forward', keys: platformCommands.forward, run: forward },\n    ],\n  },\n]\n\nuseAppShortcuts(menus, { enabled: isFront })\n\nreturn (\n  <Window active={isFront}>\n    <WindowTitleBar title=\"Files\" />\n    <WindowMenubar menus={menus} />\n    <WindowBody>…</WindowBody>\n  </Window>\n)\n```\n\n- `WindowMenubar` draws nothing on macOS. There the desktop draws one `AppMenubar` with the front app's menus.\n- `AppMenuItems` draws the rows inside a DropdownMenu. Pass it the menus themselves to fold the whole bar into one menu on a narrow screen.\n- `listAppCommands(menus).filter(isCommandAvailable)` is the list for a command palette, each command with the menus it is in.\n- A `disabled` command keeps its key, so Back with no history does not leave the page. A command without `run` leaves its key to the browser, so Copy still copies the selected text.\n- A key stays with a text field that would use it, an open menu and a modal dialog.\n- The hook marks a key it takes with `preventDefault` and skips one already marked, so a desktop's own handlers check `defaultPrevented`.\n- The browser keeps some keys for itself, such as closing a tab. The menus do not show those.\n\n### Letters on Windows\n\nOn Windows every menu and command has a letter. Alt and the letter opens the menu, the letter alone runs a command in it, and Alt or F10 goes to the bar and back. The letters are underlined from the moment Alt is pressed. When the menus are left, the focus returns to where it was.\n\n- The bar picks the letters: the first of a word where it can, and none twice in one menu. Set `accessKey` on a menu or a command to choose your own.\n- A label with no Latin letters has a letter only when you set one, drawn after it: `{ id: 'file', label: '文件', accessKey: 'F' }` reads 文件(F).\n- Only the front window answers. `WindowMenubar` follows its window's `active`; give an `AppMenubar` of your own `active` when there are several.\n- An app's own shortcut comes before these keys: a command on F10 or Alt and a letter keeps them.\n- A command chosen this way runs once the focus is back, so it can move the focus or open a dialog.\n\n## Selecting several items\n\n`useListSelection` gives a list of files, photos or rows the selection of the chosen system, with the pointer and the keyboard. It draws nothing: the app draws the items and what a selected one looks like.\n\n| Habit | macOS | Windows |\n|-------|-------|---------|\n| Click with ⌘ or Ctrl | Adds or removes one item | Adds or removes one item |\n| Click with Shift in a list, or Shift and an arrow | Selects the range from the first item | Selects the range from the first item |\n| Click with Shift in a grid | Adds or removes one item | Selects the range from the first item |\n| Ctrl and an arrow | Not used | Moves the focus and leaves the selection |\n| Drag from blank space | Selects what the box touches; Shift adds, ⌘ flips each item | Selects what the box touches; Shift adds, Ctrl flips each item |\n| Home, End, Page Up, Page Down | Scroll and leave the selection | Go to an item; Shift takes the range |\n| Space | The app's, for a preview | Selects the item; with Ctrl, adds or removes it |\n| Open | ⌘↓ | Enter |\n| Typing a name | Goes to the item | Goes to the item |\n\n```tsx\nconst { getItemProps, listProps, selectedIds, selectionBox } = useListSelection({\n  items: files, // { id, label }, in the order they are drawn\n  layout: 'grid', // the default is 'list'\n  onOpen: ids => open(ids),\n})\n\nreturn (\n  <div {...listProps} aria-label=\"Files\" className=\"relative …\">\n    {files.map(file => (\n      <div key={file.id} {...getItemProps(file.id)} className=\"… aria-selected:bg-selected\">\n        {file.label}\n      </div>\n    ))}\n    <SelectionBox box={selectionBox} />\n  </div>\n)\n```\n\n- The keyboard in front of the person decides between ⌘ and Ctrl for a click, because Ctrl and a click are the secondary click on a Mac.\n- Spread the props on plain elements, not on a `<button>`, whose own Space and Enter would answer twice.\n- The app owns Rename and Delete, and reads `selectedIds` for them. An item that is not in the list is never in `selectedIds`, and the next choice drops it.\n- Pass `selectedIds` and `onSelectedIdsChange` to keep the selection yourself.\n- Put `listProps` on the whole pane, so a press below the last item clears the selection. A menu or a dialog opened from an item keeps it.\n- Draw `SelectionBox` last in that element, and give the element `relative`. A drag that starts on an item belongs to the item, so leave some space around rows that fill the width. At the edge of the view the drag scrolls the list, and Escape brings the selection back.\n- Where the list scrolls and the focus ring is drawn outside an item, give the items a `scroll-margin` as wide as the ring, such as `scroll-m-1`, so the edge of the view does not cut it.\n- A list that draws only the rows in view keeps what the box touched as it scrolls. The arrows and the page keys reach only the rows that are drawn.\n\n## What the app keeps\n\n`Window` draws the frame. The app owns position, size, stacking and dragging:\n\n```tsx\n<UIProvider os={os}>\n  <Window active={id === frontId} maximized={maximized} style={{ inlineSize: width, translate }}>\n    <WindowTitleBar\n      onClose={close}\n      onMaximize={toggleMaximized}\n      onMinimize={minimize}\n      onPointerDown={startDrag}\n      title=\"Notes\"\n    />\n    <WindowBody>…</WindowBody>\n  </Window>\n</UIProvider>\n```\n\n- Set `active` on the front window only.\n- A control is drawn only when it has a handler.\n- A press on a control, the window's or one you pass as `children`, never reaches the title bar's own handlers, so it does not start a drag.\n- A click on one of the window's controls does not reach the window, so minimizing one does not also bring it to the front.\n- The menu on Windows has no Move or Size yet: they need the window manager.\n- `labels` translates the controls' names, and `icons` replaces their signs.",
+   "markdown": "# Desktop\n\n`@atom63/ui-react/desktop` holds the parts an app needs when it manages windows of its own. `Window` is the frame of an app, and its commands are defined once for the menus, the shortcuts and a command palette. Both have the habits of macOS or Windows. It is a beta entry with a stylesheet of its own, `@atom63/ui-react/desktop.css`.\n\n## Two systems, any theme\n\nThe system and the theme are separate choices. `UIProvider os` decides how a window behaves; the theme decides how it looks. Aqua can carry Windows habits, and Retro can carry those of a Mac.\n\n| Habit | macOS | Windows |\n|-------|-------|---------|\n| Controls | At the start: close, minimize, zoom | At the end: minimize, maximize, close |\n| Signs | Shown while the pointer is over the lights | Always shown |\n| Title | Centred on the window, or at the start beside tools | At the start |\n| Sidebar | The height of the window, with the controls over it | Under the title bar |\n| Secondary click on the title bar | Nothing of its own | Opens Restore, Minimize, Maximize and Close |\n| Menus | At the top of the screen, for the front app | In each window, under the title bar |\n| Menus from the keyboard | ⌃F2 goes to the bar | Alt or F10 goes to the bar, Alt and a letter opens a menu |\n| Behind another window | Grey lights, quiet title, lower shadow | Quiet signs and title, lower shadow |\n\nDouble-clicking the title bar fills or restores the window on both. These habits are data (`platformConventions` in `@atom63/ui-foundation`), so a component never asks which system it is on.\n\n## Tools in the title bar\n\nAn app's main tools share the title bar. Set `variant=\"toolbar\"` for the taller bar, put back and forward in `leading` and the rest in the bar's children, and group them with `ToolbarGroup`. The places of the app go in a `WindowSidebar` between the title bar and the body.\n\n```tsx\n<Window active={isFront}>\n  <WindowTitleBar leading={<History />} title=\"Documents\" variant=\"toolbar\">\n    <Toolbar aria-label=\"View\">\n      <ToolbarGroup aria-label=\"View as\">\n        <ToolbarButton aria-label=\"Icons\" pressed size=\"icon\">\n          <LayoutGrid />\n        </ToolbarButton>\n      </ToolbarGroup>\n    </Toolbar>\n  </WindowTitleBar>\n  <WindowSidebar>…</WindowSidebar>\n  <WindowBody>…</WindowBody>\n</Window>\n```\n\n- Leave the sidebar out while it is hidden. The title bar closes up around the controls.\n- `WindowSidebar` is 15rem wide. Set its width with a class or a style.\n- A press on a tool does not drag or fill the window.\n\n## Commands, defined once\n\nAn app says what it can do in one list of menus. The menu item, the shortcut and the row in a command palette all come from the same command, so a shortcut a menu shows is one the app answers.\n\n```tsx\nconst menus: AppMenu[] = [\n  {\n    id: 'go',\n    label: 'Go',\n    items: [\n      { id: 'back', label: 'Back', keys: platformCommands.back, run: back, disabled: !canGoBack },\n      { id: 'forward', label: 'Forward', keys: platformCommands.forward, run: forward },\n    ],\n  },\n]\n\nuseAppShortcuts(menus, { enabled: isFront })\n\nreturn (\n  <Window active={isFront}>\n    <WindowTitleBar title=\"Files\" />\n    <WindowMenubar menus={menus} />\n    <WindowBody>…</WindowBody>\n  </Window>\n)\n```\n\n- `WindowMenubar` draws nothing on macOS. There the desktop draws one `AppMenubar` with the front app's menus.\n- `AppMenuItems` draws the rows inside a DropdownMenu. Pass it the menus themselves to fold the whole bar into one menu on a narrow screen.\n- `listAppCommands(menus).filter(isCommandAvailable)` is the list for a command palette, each command with the menus it is in.\n- A `disabled` command keeps its key, so Back with no history does not leave the page. A command without `run` leaves its key to the browser, so Copy still copies the selected text.\n- A key stays with a text field that would use it, an open menu and a modal dialog.\n- The hook marks a key it takes with `preventDefault` and skips one already marked, so a desktop's own handlers check `defaultPrevented`.\n- The browser keeps some keys for itself, such as closing a tab. The menus do not show those.\n\n### Letters on Windows\n\nOn Windows every menu and command has a letter. Alt and the letter opens the menu, the letter alone runs a command in it, and Alt or F10 goes to the bar and back. The letters are underlined from the moment Alt is pressed. When the menus are left, the focus returns to where it was.\n\n- The bar picks the letters: the first of a word where it can, and none twice in one menu. Set `accessKey` on a menu or a command to choose your own.\n- A label with no Latin letters has a letter only when you set one, drawn after it: `{ id: 'file', label: '文件', accessKey: 'F' }` reads 文件(F).\n- Only the front window answers. `WindowMenubar` follows its window's `active`; give an `AppMenubar` of your own `active` when there are several.\n- An app's own shortcut comes before these keys: a command on F10 or Alt and a letter keeps them.\n- A command chosen this way runs once the focus is back, so it can move the focus or open a dialog.\n\n## Selecting several items\n\n`useListSelection` gives a list of files, photos or rows the selection of the chosen system, with the pointer and the keyboard. It draws nothing: the app draws the items and what a selected one looks like.\n\n| Habit | macOS | Windows |\n|-------|-------|---------|\n| Click with ⌘ or Ctrl | Adds or removes one item | Adds or removes one item |\n| Click with Shift in a list, or Shift and an arrow | Selects the range from the first item | Selects the range from the first item |\n| Click with Shift in a grid | Adds or removes one item | Selects the range from the first item |\n| Ctrl and an arrow | Not used | Moves the focus and leaves the selection |\n| Drag from blank space | Selects what the box touches; Shift adds, ⌘ flips each item | Selects what the box touches; Shift adds, Ctrl flips each item |\n| Home, End, Page Up, Page Down | Scroll and leave the selection | Go to an item; Shift takes the range |\n| Space | The app's, for a preview | Selects the item; with Ctrl, adds or removes it |\n| Open | ⌘↓ | Enter |\n| Typing a name | Goes to the item | Goes to the item |\n\n```tsx\nconst { getItemProps, listProps, selectedIds, selectionBox } = useListSelection({\n  items: files, // { id, label }, in the order they are drawn\n  layout: 'grid', // the default is 'list'\n  onOpen: ids => open(ids),\n})\n\nreturn (\n  <div {...listProps} aria-label=\"Files\" className=\"relative …\">\n    {files.map(file => (\n      <div key={file.id} {...getItemProps(file.id)} className=\"… aria-selected:bg-selected\">\n        {file.label}\n      </div>\n    ))}\n    <SelectionBox box={selectionBox} />\n  </div>\n)\n```\n\n- The keyboard in front of the person decides between ⌘ and Ctrl for a click, because Ctrl and a click are the secondary click on a Mac.\n- Spread the props on plain elements, not on a `<button>`, whose own Space and Enter would answer twice.\n- The app owns Rename and Delete, and reads `selectedIds` for them. An item that is not in the list is never in `selectedIds`, and the next choice drops it.\n- Pass `selectedIds` and `onSelectedIdsChange` to keep the selection yourself.\n- Put `listProps` on the whole pane, so a press below the last item clears the selection. A menu or a dialog opened from an item keeps it.\n- Draw `SelectionBox` last in that element, and give the element `relative`. A drag that starts on an item belongs to the item, so leave some space around rows that fill the width. At the edge of the view the drag scrolls the list, and Escape brings the selection back.\n- Where the list scrolls and the focus ring is drawn outside an item, give the items a `scroll-margin` as wide as the ring, such as `scroll-m-1`, so the edge of the view does not cut it.\n- A list that draws only the rows in view keeps what the box touched as it scrolls. The arrows and the page keys reach only the rows that are drawn.\n\n## What the app keeps\n\n`Window` draws the frame. The app owns position, size, stacking and dragging:\n\n```tsx\n<UIProvider os={os}>\n  <Window active={id === frontId} maximized={maximized} style={{ inlineSize: width, translate }}>\n    <WindowTitleBar\n      onClose={close}\n      onMaximize={toggleMaximized}\n      onMinimize={minimize}\n      onPointerDown={startDrag}\n      title=\"Notes\"\n    />\n    <WindowBody>…</WindowBody>\n  </Window>\n</UIProvider>\n```\n\n- Set `active` on the front window only.\n- A control is drawn only when it has a handler.\n- A press on a control, the window's or one you pass as `children`, never reaches the title bar's own handlers, so it does not start a drag.\n- A click on one of the window's controls does not reach the window, so minimizing one does not also bring it to the front.\n- The menu on Windows has no Move or Size yet: they need the window manager.\n- `labels` translates the controls' names, and `icons` replaces their signs.",
    "route": "/docs/desktop",
    "slug": "pattern-desktop"
   },
@@ -14539,7 +14540,7 @@
   {
    "area": "docs",
    "label": "Theme axes",
-   "markdown": "# Themes\n\nAtom63 themes are CSS skins over one semantic system. They change material character without changing component anatomy, behavior, or product structure.\n\n## The ownership boundary\n\nI keep the layers separate so a skin can be expressive without becoming a second design system.\n\n| Layer | Owns | Does not own |\n|-------|------|--------------|\n| Foundation | Shared palette, space, radius, type, blur, shadow, and motion dictionaries. | Aqua gel, Retro bevels, or Terminal phosphor recipes. |\n| Semantics | Roles such as `--a63-surface-panel`, `--a63-text-secondary`, and `--a63-action-primary`. | Component anatomy or skin-specific stacks. |\n| Contracts | Reusable family seams such as `--a63-control-shadow`, `--a63-field-shadow`, and `--a63-overlay-gloss`. | A new value dictionary for each component. |\n| Themes | Contract assignments and skin-private material under `[data-a63-theme]`. Aqua and Terminal also make deliberate, mode-specific semantic paint overrides. | Slots, DOM, variants, accessibility, OS geometry, or app policy. |\n| Recipes | Component structure, states, variants, and local CSS-variable mapping. | Per-theme branches. |\n\nThe canonical ownership rules live in `docs/design-system/authoring-surfaces.md`. When a theme needs a stop that another theme, a contract default, or an adapter also needs, that stop graduates into foundation.\n\n## How the skin reaches UI\n\n```mermaid\nflowchart TD\n  foundation[\"Foundation dictionaries\"]\n  semantics[\"Semantic roles\"]\n  contracts[\"Family contracts\"]\n  themes[\"Theme assignments\"]\n  recipes[\"Component recipes\"]\n  output[\"Rendered UI\"]\n\n  foundation --> semantics\n  foundation --> contracts\n  semantics --> contracts\n  themes --> contracts\n  themes -. \"intentional paint overrides\" .-> semantics\n  contracts --> recipes\n  semantics --> recipes\n  recipes --> output\n```\n\nThe contracts are deliberately broader than a component name. A skin can make raised controls glossy through `--a63-control-*`, or floating surfaces textured through `--a63-overlay-*`, without selecting every Button, Menu, or Dialog recipe.\n\n## Shipped skins\n\nEach theme is a set of levers turned: its paint, edges, depth, material, corners, type and focus. Its signature is the one or two levers that make it recognisable. The list below comes from each theme's `theme.json` in `packages/design/tokens/themes`, and `pnpm generate:design` fails when a theme sets a token under a lever its signature does not describe.\n\n### Modern (`modern`)\n\nThe default theme, on shadcn/ui's default look: a white page, neutral greys, hairline edges and flat controls.\n\n- **Paint** (signature): White page and panels with near-black ink, one muted grey and a bright red; dark panels sit one step above the page. 27 tokens.\n- **Edges** (signature): One light hairline draws each surface; the segmented track has none. 10 tokens.\n- **Depth**: Controls, fields and cards are flat; only floating surfaces cast a short, soft drop. 12 tokens.\n- **Material**: Segments carry no gloss, and widget rims are drawn in the subtle border colour. 3 tokens.\n- **Focus**: A soft 3px halo in the brand colour at half strength; a highlighted menu row is its fill alone. Solid under prefers-contrast: more. 2 tokens.\n\n### Aqua (`aqua`)\n\nEarly Mac OS X gel: glossy pale controls, blue for what is chosen, and flat pinstriped panes.\n\n- **Material** (signature): Pressable controls are gel: light at the top, pooled along the bottom, over a pale fill. Panes, menus and dialogs are flat and pinstriped. 47 tokens.\n- **Depth** (signature): A gel edge in each control’s own colour over a short soft drop; a pane has a hairline and the same drop, and overlays keep the deep one. 38 tokens.\n- **Paint**: Its own page and panel greys per mode, grey-white gel bars with the front tab in the brand’s gel, flat badges, solid brand menu rows and yellow tooltips. 88 tokens.\n- **Edges**: Surfaces drop their border and keep the gel shadow alone. 23 tokens.\n- **Corners**: Pill Buttons, medium controls, nearly square panes and menus, and segments and menu rows that run edge to edge. 12 tokens.\n- **Focus**: A wide 4px focus halo. 2 tokens.\n- **Type**: Lucida Grande where the system has it, Go elsewhere. Button labels shade the gel, and weather text casts a soft shadow for contrast. 3 tokens.\n- **Motion**: The main button of a dialog pulses three times when it opens, then rests. 1 token.\n\n### macOS (`macos`)\n\nThe Mac of today: glass menus over soft deep shadows, quiet grey controls and the system blue.\n\n- **Material** (signature): Menus are blurred glass that lets the desktop show through, and a window’s lights brighten at the foot. 8 tokens.\n- **Depth** (signature): Windows and menus float far above the desktop on a half-pixel hairline and a wide soft shadow; controls are flat. 25 tokens.\n- **Paint**: Buttons and tracks are a veil of grey on a white or near-black window; what is chosen takes the accent, the system blue where the brand is blue. 77 tokens.\n- **Edges**: Controls have no border; a field and a menu’s groups have one hairline. 22 tokens.\n- **Corners**: Small corners on controls, rounder ones on menus and rounder still on windows; a selected cell fills its bar. 11 tokens.\n- **Type**: The reader’s own system face, which is San Francisco on a Mac. 1 token.\n- **Size**: Controls and menu rows are 24px tall with 13px text at the default density; sidebar rows stay at 32px. 23 tokens.\n- **Focus**: A soft 4px halo in the accent at about half strength, solid under prefers-contrast: more; a highlighted menu row is its fill alone. 3 tokens.\n\n### Retro (`retro`)\n\nWindows 95 and 98: one grey face, two-line bevels, sunken fields and square corners.\n\n- **Edges** (signature): Every edge is a bevel of one-pixel lines, light on the top and left. It is the one boundary, so controls and surfaces have no border. 45 tokens.\n- **Depth** (signature): Raised can be pressed, sunken can be filled in, windows are raised from the outside. Nothing casts a soft or offset shadow. 45 tokens.\n- **Paint**: One grey face per mode for the page, panes and controls, white fields, black checks, solid brand menu rows and yellow tooltips. 126 tokens.\n- **Material**: No gloss anywhere: every fill is flat. 10 tokens.\n- **Corners**: Square by default, pills and round buttons included; a corner the user picks on the radius axis wins. 12 tokens.\n- **Focus**: A 2px focus ring. 3 tokens.\n- **Type**: Tahoma, disabled labels embossed, and weather text with a hard offset shadow. 3 tokens.\n\n### Terminal (`terminal`)\n\nA one-colour CRT terminal: one mono face, the brand as phosphor, and reverse video for what is chosen.\n\n- **Paint** (signature): The brand in three intensities on a dark tube, or as dark ink on a lit page. Chosen cells, menu rows, titles and tooltips are reverse video. 74 tokens.\n- **Depth** (signature): In dark mode a lit block blooms, tight to its edge. In light mode nothing does, and a window has a solid block shadow. 30 tokens.\n- **Edges**: Single lines in the brand colour, close to the text in strength. 17 tokens.\n- **Material**: A faint scanline texture on surfaces and overlays, and no gloss. 12 tokens.\n- **Type**: One mono face for everything, its control labels glowing in dark mode. 5 tokens.\n- **Focus**: The focus ring takes the brand colour. 3 tokens.\n- **Corners**: Square by default, pills and round buttons included; a corner the user picks on the radius axis wins. 12 tokens.\n\nTo see every component in every theme at once, open the [theme review](/themes/review).\n\n`modern` is not the absence of a theme. Its material values live under `[data-a63-theme='modern']`, so runtimes stamp it explicitly.\n\n## Contract seams themes use\n\nThe current skins primarily assign:\n\n- control material: `--a63-control-shadow`, `--a63-control-shadow-active`, `--a63-control-gloss`, `--a63-control-highlight`\n- buttons alone: the `--a63-action-control-*` hooks, which follow the `--a63-control-*` tokens until a theme sets them\n- badges alone: the `--a63-badge-*` hooks (fill, label and shadow), which follow the neutral, primary and destructive actions and the marker shadow until a theme sets them\n- Tabs, ToggleGroup pills and Switch alone: the `--a63-tabs-*`, `--a63-segment-pill-*` and `--a63-switch-{on,off,thumb}-*` hooks, and `--a63-segment-inset`, the gap between a segment track and its selected cell\n- form controls alone: the `--a63-choice-*` (Checkbox and Radio), `--a63-select-*`, `--a63-slider-*` and `--a63-progress-*` hooks, and `--a63-scrollbar-*` for the bars ScrollArea draws\n- overlays alone: `--a63-menu-item-margin-inline` and `--a63-menu-item-edge-inset` (how far a row reaches towards the popup’s edge, and the space it gives back to the label), `--a63-menu-separator-height` and `--a63-menu-highlight-accessory-color` (icons and shortcuts in the highlighted row) for menus, the `--a63-tooltip-*` hooks, and `--a63-dialog-action-animation`, an animation for a dialog’s main button that `prefers-reduced-motion` turns off\n- fields and tracks: `--a63-field-shadow`, `--a63-track-shadow`, with Terminal also assigning `--a63-field-background`\n- surfaces and overlays: `--a63-surface-*` and `--a63-overlay-*` material handles for shadow, gloss, backdrop, border, and texture\n- dense selection families: `--a63-segment-*`, `--a63-choice-*`, and `--a63-marker-*`\nThese are contract handles, not a promise that every handle is assigned by every skin. Recipe-local variables such as `--button-background` remain implementation details.\n\n## What themes are not\n\nMode, brand, neutral surface, surface tint, radius, type scale, font, density, design language, input, OS, and icon presentation remain independent axes. A product may group them in one Appearance panel, but that UI grouping does not transfer ownership to the theme.\n\nOld `[data-ui-theme]` and broad `--theme-*` component variables are archived migration residue. The live selector is `[data-a63-theme='<id>']`; slide themes use a separate `--theme-slide-*` contract.\n\nContinue to [Theme system](/docs/theme-system) for selector rules, load order, runtime stamping, and the authoring workflow.",
+   "markdown": "# Themes\n\nAtom63 themes are CSS skins over one semantic system. They change material character without changing component anatomy, behavior, or product structure.\n\n## The ownership boundary\n\nI keep the layers separate so a skin can be expressive without becoming a second design system.\n\n| Layer | Owns | Does not own |\n|-------|------|--------------|\n| Foundation | Shared palette, space, radius, type, blur, shadow, and motion dictionaries. | Aqua gel, Retro bevels, or Terminal phosphor recipes. |\n| Semantics | Roles such as `--a63-surface-panel`, `--a63-text-secondary`, and `--a63-action-primary`. | Component anatomy or skin-specific stacks. |\n| Contracts | Reusable family seams such as `--a63-control-shadow`, `--a63-field-shadow`, and `--a63-overlay-gloss`. | A new value dictionary for each component. |\n| Themes | Contract assignments and skin-private material under `[data-a63-theme]`. Aqua and Terminal also make deliberate, mode-specific semantic paint overrides. | Slots, DOM, variants, accessibility, OS geometry, or app policy. |\n| Recipes | Component structure, states, variants, and local CSS-variable mapping. | Per-theme branches. |\n\nThe canonical ownership rules live in `docs/design-system/authoring-surfaces.md`. When a theme needs a stop that another theme, a contract default, or an adapter also needs, that stop graduates into foundation.\n\n## How the skin reaches UI\n\n```mermaid\nflowchart TD\n  foundation[\"Foundation dictionaries\"]\n  semantics[\"Semantic roles\"]\n  contracts[\"Family contracts\"]\n  themes[\"Theme assignments\"]\n  recipes[\"Component recipes\"]\n  output[\"Rendered UI\"]\n\n  foundation --> semantics\n  foundation --> contracts\n  semantics --> contracts\n  themes --> contracts\n  themes -. \"intentional paint overrides\" .-> semantics\n  contracts --> recipes\n  semantics --> recipes\n  recipes --> output\n```\n\nThe contracts are deliberately broader than a component name. A skin can make raised controls glossy through `--a63-control-*`, or floating surfaces textured through `--a63-overlay-*`, without selecting every Button, Menu, or Dialog recipe.\n\n## Shipped skins\n\nEach theme is a set of levers turned: its paint, edges, depth, material, corners, type and focus. Its signature is the one or two levers that make it recognisable. The list below comes from each theme's `theme.json` in `packages/design/tokens/themes`, and `pnpm generate:design` fails when a theme sets a token under a lever its signature does not describe.\n\n### Modern (`modern`)\n\nThe default theme, on shadcn/ui's default look: a white page, neutral greys, hairline edges and flat controls.\n\n- **Paint** (signature): White page and panels with near-black ink, one muted grey and a bright red; dark panels sit one step above the page. 27 tokens.\n- **Edges** (signature): One light hairline draws each surface; the segmented track has none. 10 tokens.\n- **Depth**: Controls, fields and cards are flat; only floating surfaces cast a short, soft drop. 12 tokens.\n- **Material**: Segments carry no gloss, and widget rims are drawn in the subtle border colour. 3 tokens.\n- **Focus**: A soft 3px halo in the brand colour at half strength; a highlighted menu row is its fill alone. Solid under prefers-contrast: more. 2 tokens.\n\n### Aqua (`aqua`)\n\nEarly Mac OS X gel: glossy pale controls, blue for what is chosen, and flat pinstriped panes.\n\n- **Material** (signature): Pressable controls are gel: light at the top, pooled along the bottom, over a pale fill. Panes, menus and dialogs are flat and pinstriped. 47 tokens.\n- **Depth** (signature): A gel edge in each control’s own colour over a short soft drop; a pane has a hairline and the same drop, and overlays keep the deep one. 38 tokens.\n- **Paint**: Its own page and panel greys per mode, grey-white gel bars with the front tab in the brand’s gel, flat badges, solid brand menu rows and yellow tooltips. 88 tokens.\n- **Edges**: Surfaces drop their border and keep the gel shadow alone. 23 tokens.\n- **Corners**: Pill Buttons, medium controls, nearly square panes and menus, and segments and menu rows that run edge to edge. 12 tokens.\n- **Focus**: A wide 4px focus halo. 2 tokens.\n- **Type**: Lucida Grande where the system has it, Go elsewhere. Button labels shade the gel, and weather text casts a soft shadow for contrast. 3 tokens.\n- **Motion**: The main button of a dialog pulses three times when it opens, then rests. 1 token.\n\n### macOS (`macos`)\n\nThe Mac of today: glass menus over soft deep shadows, quiet grey controls and the system blue.\n\n- **Material** (signature): Menus are blurred glass that lets the desktop show through, and a window’s lights brighten at the foot. 8 tokens.\n- **Depth** (signature): Windows and menus float far above the desktop on a half-pixel hairline and a wide soft shadow; controls are flat. 27 tokens.\n- **Paint**: Buttons and tracks are a veil of grey on a white or near-black window; what is chosen takes the accent, the system blue where the brand is blue. 80 tokens.\n- **Edges**: Controls have no border; a field and a menu’s groups have one hairline. 25 tokens.\n- **Corners**: Small corners on controls, rounder ones on menus and rounder still on windows; a selected cell fills its bar. 14 tokens.\n- **Type**: The reader’s own system face, which is San Francisco on a Mac. 1 token.\n- **Size**: Controls and menu rows are 24px tall with 13px text at the default density; sidebar rows stay at 32px. 26 tokens.\n- **Focus**: A soft 4px halo in the accent at about half strength, solid under prefers-contrast: more; a highlighted menu row is its fill alone. 3 tokens.\n\n### Retro (`retro`)\n\nWindows 95 and 98: one grey face, two-line bevels, sunken fields and square corners.\n\n- **Edges** (signature): Every edge is a bevel of one-pixel lines, light on the top and left. It is the one boundary, so controls and surfaces have no border. 45 tokens.\n- **Depth** (signature): Raised can be pressed, sunken can be filled in, windows are raised from the outside. Nothing casts a soft or offset shadow. 45 tokens.\n- **Paint**: One grey face per mode for the page, panes and controls, white fields, black checks, solid brand menu rows and yellow tooltips. 127 tokens.\n- **Material**: No gloss anywhere: every fill is flat. 10 tokens.\n- **Corners**: Square by default, pills and round buttons included; a corner the user picks on the radius axis wins. 12 tokens.\n- **Focus**: A 2px focus ring. 3 tokens.\n- **Type**: Tahoma, disabled labels embossed, and weather text with a hard offset shadow. 3 tokens.\n\n### Terminal (`terminal`)\n\nA one-colour CRT terminal: one mono face, the brand as phosphor, and reverse video for what is chosen.\n\n- **Paint** (signature): The brand in three intensities on a dark tube, or as dark ink on a lit page. Chosen cells, menu rows, titles and tooltips are reverse video. 75 tokens.\n- **Depth** (signature): In dark mode a lit block blooms, tight to its edge. In light mode nothing does, and a window has a solid block shadow. 30 tokens.\n- **Edges**: Single lines in the brand colour, close to the text in strength. 17 tokens.\n- **Material**: A faint scanline texture on surfaces and overlays, and no gloss. 12 tokens.\n- **Type**: One mono face for everything, its control labels glowing in dark mode. 5 tokens.\n- **Focus**: The focus ring takes the brand colour. 3 tokens.\n- **Corners**: Square by default, pills and round buttons included; a corner the user picks on the radius axis wins. 12 tokens.\n\nTo see every component in every theme at once, open the [theme review](/themes/review).\n\n`modern` is not the absence of a theme. Its material values live under `[data-a63-theme='modern']`, so runtimes stamp it explicitly.\n\n## Contract seams themes use\n\nThe current skins primarily assign:\n\n- control material: `--a63-control-shadow`, `--a63-control-shadow-active`, `--a63-control-gloss`, `--a63-control-highlight`\n- buttons alone: the `--a63-action-control-*` hooks, which follow the `--a63-control-*` tokens until a theme sets them\n- badges alone: the `--a63-badge-*` hooks (fill, label and shadow), which follow the neutral, primary and destructive actions and the marker shadow until a theme sets them\n- Tabs, ToggleGroup pills and Switch alone: the `--a63-tabs-*`, `--a63-segment-pill-*` and `--a63-switch-{on,off,thumb}-*` hooks, and `--a63-segment-inset`, the gap between a segment track and its selected cell\n- form controls alone: the `--a63-choice-*` (Checkbox and Radio), `--a63-select-*`, `--a63-slider-*` and `--a63-progress-*` hooks, and `--a63-scrollbar-*` for the bars ScrollArea draws\n- overlays alone: `--a63-menu-item-margin-inline` and `--a63-menu-item-edge-inset` (how far a row reaches towards the popup’s edge, and the space it gives back to the label), `--a63-menu-separator-height` and `--a63-menu-highlight-accessory-color` (icons and shortcuts in the highlighted row) for menus, the `--a63-tooltip-*` hooks, and `--a63-dialog-action-animation`, an animation for a dialog’s main button that `prefers-reduced-motion` turns off\n- fields and tracks: `--a63-field-shadow`, `--a63-track-shadow`, with Terminal also assigning `--a63-field-background`\n- surfaces and overlays: `--a63-surface-*` and `--a63-overlay-*` material handles for shadow, gloss, backdrop, border, and texture\n- dense selection families: `--a63-segment-*`, `--a63-choice-*`, and `--a63-marker-*`\nThese are contract handles, not a promise that every handle is assigned by every skin. Recipe-local variables such as `--button-background` remain implementation details.\n\n## What themes are not\n\nMode, brand, neutral surface, surface tint, radius, type scale, font, density, design language, input, OS, and icon presentation remain independent axes. A product may group them in one Appearance panel, but that UI grouping does not transfer ownership to the theme.\n\nOld `[data-ui-theme]` and broad `--theme-*` component variables are archived migration residue. The live selector is `[data-a63-theme='<id>']`; slide themes use a separate `--theme-slide-*` contract.\n\nContinue to [Theme system](/docs/theme-system) for selector rules, load order, runtime stamping, and the authoring workflow.",
    "route": "/docs/theming",
    "slug": "theme-overview"
   },
@@ -27894,6 +27895,23 @@
    ]
   },
   {
+   "cssVar": "--a63-os-window-toolbar-height",
+   "layer": "semantic",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": ":root, [data-a63-os='macos']",
+     "value": "3.25rem"
+    },
+    {
+     "scope": "[data-a63-os='windows']",
+     "value": "3rem"
+    }
+   ]
+  },
+  {
    "cssVar": "--a63-outline-shadow",
    "layer": "theme",
    "tier": "internal",
@@ -31682,6 +31700,23 @@
     {
      "scope": "[data-a63-theme='macos']",
      "value": "700"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-sidebar-row-gap",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": "[data-a63-theme='macos']",
+     "value": "0px"
     },
     {
      "scope": ":where([data-a63-theme])",
@@ -38785,6 +38820,86 @@
    ]
   },
   {
+   "cssVar": "--a63-window-field-background",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": "[data-a63-theme='macos']",
+     "value": "var(--a63-window-tools-background)"
+    },
+    {
+     "scope": "[data-a63-theme='macos'], [data-a63-theme='macos'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) * ), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) * )",
+     "value": "var(--a63-window-tools-background)"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-window-field-border-width",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": "[data-a63-theme='macos']",
+     "value": "0px"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-window-field-radius",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "radius",
+   "values": [
+    {
+     "scope": "[data-a63-theme='macos']",
+     "value": "calc(var(--radius-lg) * 1.8)"
+    },
+    {
+     "scope": "[data-a63-theme='macos'] [data-a63-radius]:not( [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) * ), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-radius]:not( [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) * )",
+     "value": "calc(var(--radius-lg) * 1.8)"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-window-field-shadow",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "shadow",
+   "values": [
+    {
+     "scope": "[data-a63-theme='macos']",
+     "value": "var(--a63-window-tools-shadow)"
+    },
+    {
+     "scope": "[data-a63-theme='macos'], [data-a63-theme='macos'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) * ), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) * )",
+     "value": "var(--a63-window-tools-shadow)"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
    "cssVar": "--a63-window-inactive-shadow",
    "layer": "theme",
    "tier": "internal",
@@ -38982,6 +39097,23 @@
    ]
   },
   {
+   "cssVar": "--a63-window-sidebar-border-width",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": "[data-a63-theme='macos']",
+     "value": "0px"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
    "cssVar": "--a63-window-title-font-weight",
    "layer": "theme",
    "tier": "internal",
@@ -38991,6 +39123,198 @@
     {
      "scope": "[data-a63-theme='macos']",
      "value": "700"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-window-tool-on-background",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": "[data-a63-theme='macos'], [data-a63-theme='macos'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) * ), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) * )",
+     "value": "var( --a63-if-light, color-mix(in oklch, black 13%, transparent) ) var(--a63-if-dark, color-mix(in oklch, white 18%, transparent))"
+    },
+    {
+     "scope": "[data-a63-theme='macos']:is(:root, .light, [data-a63-mode='light']), [data-a63-theme='macos'] :is(.light, [data-a63-mode='light']):not( [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) * ), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] :is(.light, [data-a63-mode='light']):not( [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) * )",
+     "value": "color-mix(in oklch, black 13%, transparent)"
+    },
+    {
+     "scope": "[data-a63-theme='macos']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='macos'] :is(.dark, [data-a63-mode='dark']):not( [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) * ), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] :is(.dark, [data-a63-mode='dark']):not( [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) * )",
+     "value": "color-mix(in oklch, white 18%, transparent)"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-window-tool-radius",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "radius",
+   "values": [
+    {
+     "scope": "[data-a63-theme='macos']",
+     "value": "calc(var(--radius-lg) * 1.4)"
+    },
+    {
+     "scope": "[data-a63-theme='macos'] [data-a63-radius]:not( [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) * ), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-radius]:not( [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) * )",
+     "value": "calc(var(--radius-lg) * 1.4)"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-window-toolbar-border-color",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": "[data-a63-theme='macos'], [data-a63-theme='macos'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) * ), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) * )",
+     "value": "var( --a63-if-light, color-mix(in oklch, black 6%, transparent) ) var(--a63-if-dark, color-mix(in oklch, white 9%, transparent))"
+    },
+    {
+     "scope": "[data-a63-theme='macos']:is(:root, .light, [data-a63-mode='light']), [data-a63-theme='macos'] :is(.light, [data-a63-mode='light']):not( [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) * ), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] :is(.light, [data-a63-mode='light']):not( [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) * )",
+     "value": "color-mix(in oklch, black 6%, transparent)"
+    },
+    {
+     "scope": "[data-a63-theme='macos']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='macos'] :is(.dark, [data-a63-mode='dark']):not( [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) * ), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] :is(.dark, [data-a63-mode='dark']):not( [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) * )",
+     "value": "color-mix(in oklch, white 9%, transparent)"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-window-tools-background",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "color",
+   "values": [
+    {
+     "scope": "[data-a63-theme='macos'], [data-a63-theme='macos'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) * ), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) * )",
+     "value": "var(--a63-if-light, color-mix(in oklch, white 80%, transparent)) var(--a63-if-dark, color-mix(in oklch, white 8%, transparent))"
+    },
+    {
+     "scope": "[data-a63-theme='macos']:is(:root, .light, [data-a63-mode='light']), [data-a63-theme='macos'] :is(.light, [data-a63-mode='light']):not( [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) * ), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] :is(.light, [data-a63-mode='light']):not( [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) * )",
+     "value": "color-mix(in oklch, white 80%, transparent)"
+    },
+    {
+     "scope": "[data-a63-theme='macos']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='macos'] :is(.dark, [data-a63-mode='dark']):not( [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) * ), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] :is(.dark, [data-a63-mode='dark']):not( [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) * )",
+     "value": "color-mix(in oklch, white 8%, transparent)"
+    },
+    {
+     "scope": "[data-a63-theme='retro']",
+     "value": "var(--a63-surface-panel)"
+    },
+    {
+     "scope": "[data-a63-theme='retro'], [data-a63-theme='retro'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * ), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) [data-a63-theme='retro'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']), [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) [data-a63-theme='retro'] [data-a63-theme]:not([data-a63-theme='retro']) * )",
+     "value": "var(--a63-surface-panel)"
+    },
+    {
+     "scope": "[data-a63-theme='terminal']",
+     "value": "var(--a63-surface-panel)"
+    },
+    {
+     "scope": "[data-a63-theme='terminal'], [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * ), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) [data-a63-theme='terminal'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']), [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) [data-a63-theme='terminal'] [data-a63-theme]:not([data-a63-theme='terminal']) * )",
+     "value": "var(--a63-surface-panel)"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-window-tools-height",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": "[data-a63-theme='macos']",
+     "value": "36px"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-window-tools-padding-inline",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "dimension",
+   "values": [
+    {
+     "scope": "[data-a63-theme='macos']",
+     "value": "4px"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-window-tools-radius",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "radius",
+   "values": [
+    {
+     "scope": "[data-a63-theme='macos']",
+     "value": "calc(var(--radius-lg) * 1.8)"
+    },
+    {
+     "scope": "[data-a63-theme='macos'] [data-a63-radius]:not( [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) * ), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-radius]:not( [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) * )",
+     "value": "calc(var(--radius-lg) * 1.8)"
+    },
+    {
+     "scope": ":where([data-a63-theme])",
+     "value": "initial"
+    }
+   ]
+  },
+  {
+   "cssVar": "--a63-window-tools-shadow",
+   "layer": "theme",
+   "tier": "internal",
+   "lifecycle": "preview",
+   "type": "shadow",
+   "values": [
+    {
+     "scope": "[data-a63-theme='macos'], [data-a63-theme='macos'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) * ), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) * )",
+     "value": "var( --a63-if-light, inset 0 0 0 0.5px color-mix(in oklch, black 9%, transparent), 0 1px 8px color-mix(in oklch, black 7%, transparent) ) var( --a63-if-dark, inset 0 0 0 0.5px color-mix(in oklch, white 16%, transparent), 0 1px 8px color-mix(in oklch, black 30%, transparent) )"
+    },
+    {
+     "scope": "[data-a63-theme='macos']:is(:root, .light, [data-a63-mode='light']), [data-a63-theme='macos'] :is(.light, [data-a63-mode='light']):not( [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) * ), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] :is(.light, [data-a63-mode='light']):not( [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) * )",
+     "value": "inset 0 0 0 0.5px color-mix(in oklch, black 9%, transparent), 0 1px 8px color-mix(in oklch, black 7%, transparent)"
+    },
+    {
+     "scope": "[data-a63-theme='macos']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='macos'] :is(.dark, [data-a63-mode='dark']):not( [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) * ), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] :is(.dark, [data-a63-mode='dark']):not( [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) * )",
+     "value": "inset 0 0 0 0.5px color-mix(in oklch, white 16%, transparent), 0 1px 8px color-mix(in oklch, black 30%, transparent)"
     },
     {
      "scope": ":where([data-a63-theme])",

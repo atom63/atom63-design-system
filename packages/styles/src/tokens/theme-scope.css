@@ -566,6 +566,7 @@
     --a63-sidebar-font-size: initial;
     --a63-sidebar-icon-color: initial;
     --a63-sidebar-label-font-weight: initial;
+    --a63-sidebar-row-gap: initial;
     --a63-sidebar-row-radius: initial;
     --a63-sidebar-row-scale: initial;
     --a63-skeleton-base: var(--a63-surface-muted);
@@ -891,6 +892,10 @@
     --a63-widget-shadow: none;
     --a63-window-close-color: initial;
     --a63-window-controls-gap: initial;
+    --a63-window-field-background: initial;
+    --a63-window-field-border-width: initial;
+    --a63-window-field-radius: initial;
+    --a63-window-field-shadow: initial;
     --a63-window-inactive-shadow: initial;
     --a63-window-light-gloss: initial;
     --a63-window-light-inactive-background: initial;
@@ -900,7 +905,16 @@
     --a63-window-minimize-color: initial;
     --a63-window-radius: initial;
     --a63-window-shadow: initial;
+    --a63-window-sidebar-border-width: initial;
     --a63-window-title-font-weight: initial;
+    --a63-window-tool-on-background: initial;
+    --a63-window-tool-radius: initial;
+    --a63-window-toolbar-border-color: initial;
+    --a63-window-tools-background: initial;
+    --a63-window-tools-height: initial;
+    --a63-window-tools-padding-inline: initial;
+    --a63-window-tools-radius: initial;
+    --a63-window-tools-shadow: initial;
     --aqua-overlay-drop: initial;
     --macos-highlight: initial;
     --radius: calc(var(--corner-radius) * 0.8 * var(--radius-multiplier));

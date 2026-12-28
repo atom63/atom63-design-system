@@ -10,6 +10,7 @@ import {
   WindowTitleBar,
 } from '@atom63/ui-react/desktop'
 import { platformCommands, UIProvider } from '@atom63/ui-react'
+import { BrowserDemo } from '../components/desktop/browser-demo'
 import { ExampleContainer } from '@atom63/mdx/blocks'
 
 export function WindowDemo({ os, back, front }) {
@@ -151,13 +152,50 @@ The system and the theme are separate choices. `UIProvider os` decides how a win
 |-------|-------|---------|
 | Controls | At the start: close, minimize, zoom | At the end: minimize, maximize, close |
 | Signs | Shown while the pointer is over the lights | Always shown |
-| Title | Centred on the window | At the start |
+| Title | Centred on the window, or at the start beside tools | At the start |
+| Sidebar | The height of the window, with the controls over it | Under the title bar |
 | Secondary click on the title bar | Nothing of its own | Opens Restore, Minimize, Maximize and Close |
 | Menus | At the top of the screen, for the front app | In each window, under the title bar |
 | Menus from the keyboard | ⌃F2 goes to the bar | Alt or F10 goes to the bar, Alt and a letter opens a menu |
 | Behind another window | Grey lights, quiet title, lower shadow | Quiet signs and title, lower shadow |
 
 Double-clicking the title bar fills or restores the window on both. These habits are data (`platformConventions` in `@atom63/ui-foundation`), so a component never asks which system it is on.
+
+## Tools in the title bar
+
+An app's main tools share the title bar. Set `variant="toolbar"` for the taller bar, put back and forward in `leading` and the rest in the bar's children, and group them with `ToolbarGroup`. The places of the app go in a `WindowSidebar` between the title bar and the body.
+
+<ExampleContainer align="left">
+  <UIProvider className="grid w-full grid-cols-1" os="macos">
+    <BrowserDemo />
+  </UIProvider>
+</ExampleContainer>
+
+<ExampleContainer align="left">
+  <UIProvider className="grid w-full grid-cols-1" os="windows">
+    <BrowserDemo />
+  </UIProvider>
+</ExampleContainer>
+
+```tsx
+<Window active={isFront}>
+  <WindowTitleBar leading={<History />} title="Documents" variant="toolbar">
+    <Toolbar aria-label="View">
+      <ToolbarGroup aria-label="View as">
+        <ToolbarButton aria-label="Icons" pressed size="icon">
+          <LayoutGrid />
+        </ToolbarButton>
+      </ToolbarGroup>
+    </Toolbar>
+  </WindowTitleBar>
+  <WindowSidebar>…</WindowSidebar>
+  <WindowBody>…</WindowBody>
+</Window>
+```
+
+- Leave the sidebar out while it is hidden. The title bar closes up around the controls.
+- `WindowSidebar` is 15rem wide. Set its width with a class or a style.
+- A press on a tool does not drag or fill the window.
 
 ## Commands, defined once
 

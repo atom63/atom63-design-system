@@ -15,6 +15,33 @@
   "terminal/blue/dark"
  ],
  "tokens": {
+  "--a63-field-border-width": {
+   "source": "native-css",
+   "trees": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    {
+     "dim": [
+      1,
+      "px"
+     ]
+    },
+    {
+     "dim": [
+      1,
+      "px"
+     ]
+    },
+    null,
+    null
+   ]
+  },
   "--a63-os-window-action-height": {
    "source": "native-css",
    "trees": [

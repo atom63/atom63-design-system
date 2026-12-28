@@ -3717,19 +3717,19 @@ export const themeRegistry: readonly [{
     }, {
         readonly lever: "depth";
         readonly note: "Windows and menus float far above the desktop on a half-pixel hairline and a wide soft shadow; controls are flat.";
-        readonly tokens: 25;
+        readonly tokens: 26;
     }, {
         readonly lever: "paint";
         readonly note: "Buttons and tracks are a veil of grey on a white or near-black window; what is chosen takes the accent, the system blue where the brand is blue.";
-        readonly tokens: 77;
+        readonly tokens: 78;
     }, {
         readonly lever: "edge";
         readonly note: "Controls have no border; a field and a menu’s groups have one hairline.";
-        readonly tokens: 22;
+        readonly tokens: 23;
     }, {
         readonly lever: "corner";
         readonly note: "Small corners on controls, rounder ones on menus and rounder still on windows; a selected cell fills its bar.";
-        readonly tokens: 11;
+        readonly tokens: 13;
     }, {
         readonly lever: "type";
         readonly note: "The reader’s own system face, which is San Francisco on a Mac.";
@@ -3737,7 +3737,7 @@ export const themeRegistry: readonly [{
     }, {
         readonly lever: "size";
         readonly note: "Controls and menu rows are 24px tall with 13px text at the default density; sidebar rows stay at 32px.";
-        readonly tokens: 23;
+        readonly tokens: 25;
     }, {
         readonly lever: "focus";
         readonly note: "A soft 4px halo in the accent at about half strength, solid under prefers-contrast: more; a highlighted menu row is its fill alone.";
@@ -3761,7 +3761,7 @@ export const themeRegistry: readonly [{
     }, {
         readonly lever: "paint";
         readonly note: "One grey face per mode for the page, panes and controls, white fields, black checks, solid brand menu rows and yellow tooltips.";
-        readonly tokens: 126;
+        readonly tokens: 127;
     }, {
         readonly lever: "material";
         readonly note: "No gloss anywhere: every fill is flat.";
@@ -3789,7 +3789,7 @@ export const themeRegistry: readonly [{
     readonly levers: readonly [{
         readonly lever: "paint";
         readonly note: "The brand in three intensities on a dark tube, or as dark ink on a lit page. Chosen cells, menu rows, titles and tooltips are reverse video.";
-        readonly tokens: 74;
+        readonly tokens: 75;
     }, {
         readonly lever: "depth";
         readonly note: "In dark mode a lit block blooms, tight to its edge. In light mode nothing does, and a window has a solid block shadow.";
@@ -4150,6 +4150,7 @@ export interface WindowConvention {
     };
     // (undocumented)
     readonly labels: Readonly<Record<WindowAction | 'restore', string>>;
+    readonly sidebar: 'full-height' | 'under-title-bar';
     // (undocumented)
     readonly title: 'center' | 'start';
     readonly titleBarMenu: boolean;

@@ -15,5 +15,5 @@ export type {
   ListSelectionListProps,
   ListSelectionOptions,
 } from './selection/use-list-selection'
-export { Window, WindowBody, WindowMenubar, WindowTitleBar } from './window/window'
+export { Window, WindowBody, WindowMenubar, WindowSidebar, WindowTitleBar } from './window/window'
 export type { WindowMenubarProps, WindowProps, WindowTitleBarProps } from './window/window'

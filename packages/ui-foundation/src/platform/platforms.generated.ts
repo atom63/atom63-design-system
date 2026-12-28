@@ -18,6 +18,7 @@ export const platformConventions: Readonly<Record<OsSystem, PlatformConvention>>
         style: 'traffic',
       },
       title: 'center',
+      sidebar: 'full-height',
       titleBarMenu: false,
       labels: {
         close: 'Close',
@@ -113,6 +114,7 @@ export const platformConventions: Readonly<Record<OsSystem, PlatformConvention>>
         style: 'caption',
       },
       title: 'start',
+      sidebar: 'under-title-bar',
       titleBarMenu: true,
       labels: {
         close: 'Close',
