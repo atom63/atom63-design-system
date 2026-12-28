@@ -62,6 +62,10 @@ The palette's field on macOS has no fill to deepen on focus and OS63 asked for n
 a Mac's does (`--a63-command-field-focus-caret`). The runtime craft check now reads a caret that takes its own colour on
 focus as an indicator, for a combobox or searchbox only; a field that changes nothing still fails.
 
+All of this is #1095 and went out in #1096: styles beta.57, ui-react beta.74. Two checks after the last local run cost a CI
+round each: a story edit stales the agent index, and a changed contract stales ui-foundation's API report only once its
+`dist` is rebuilt.
+
 ## Below WCAG on purpose, in this theme only
 
 White on the system blue (3.4:1 light, 3.1:1 dark), the half-strength focus halo, the accent as a sidebar icon for a
