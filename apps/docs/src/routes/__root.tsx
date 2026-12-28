@@ -1,4 +1,5 @@
 import { Toaster } from '@atom63/ui-react'
+import { useAppUpdate } from '@atom63/ui-react/inform/react'
 import { createRootRoute, Outlet, useLocation } from '@tanstack/react-router'
 import { useMemo } from 'react'
 import pageMeta from 'virtual:atom63-page-meta'
@@ -67,6 +68,8 @@ function DocDevHooks() {
       : { ogUrl: url }
   }, [pathname])
   usePageMeta(overrides)
+  // A docs tab stays open for days: offer a refresh once a newer deploy is live.
+  useAppUpdate({ buildId: import.meta.env.A63_BUILD_ID, enabled: import.meta.env.PROD })
 
   return null
 }
