@@ -46,7 +46,13 @@ describe('Window', () => {
   it('puts the controls where macOS has them', () => {
     const { bar } = setup('macos')
     expect(namesIn(bar)).toEqual(['Close', 'Minimize', 'Zoom'])
-    expect(bar.firstElementChild).toHaveAttribute('data-slot', 'window-controls')
+    const parts = [
+      ...bar.querySelectorAll('[data-slot="window-controls"], [data-slot="window-title"]'),
+    ]
+    expect(parts.map(part => part.getAttribute('data-slot'))).toEqual([
+      'window-controls',
+      'window-title',
+    ])
     expect(screen.getByRole('region')).toHaveAttribute('data-control-style', 'traffic')
   })
 

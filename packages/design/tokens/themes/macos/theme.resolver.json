@@ -2552,15 +2552,15 @@
                               "stops": [
                                 {
                                   "color": {
-                                    "ref": "surface.light.3"
+                                    "ref": "surface.light.4"
                                   },
                                   "weight": {
-                                    "dim": [60, "%"]
+                                    "dim": [74, "%"]
                                   }
                                 },
                                 {
                                   "color": {
-                                    "ref": "surface.light.4"
+                                    "ref": "surface.light.5"
                                   }
                                 }
                               ]
@@ -3339,6 +3339,168 @@
                           ]
                         }
                       }
+                    }
+                  }
+                }
+              },
+              "success": {
+                "$type": "color",
+                "$value": "{color.success.600}",
+                "$description": "The shared green, moved to step 700 above 40% tint instead of 60%, so a mark reads 3:1 on the grey sidebar.",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "mix": {
+                      "space": "oklab",
+                      "stops": [
+                        {
+                          "color": {
+                            "ref": "color.success.600"
+                          },
+                          "weight": {
+                            "calc": {
+                              "op": "-",
+                              "args": [
+                                {
+                                  "dim": [100, "%"]
+                                },
+                                {
+                                  "fn": "clamp",
+                                  "args": [
+                                    {
+                                      "dim": [0, "%"]
+                                    },
+                                    {
+                                      "fn": "round",
+                                      "args": [
+                                        {
+                                          "keyword": "up"
+                                        },
+                                        {
+                                          "op": "-",
+                                          "args": [
+                                            {
+                                              "ref": "a63.surface.tint"
+                                            },
+                                            {
+                                              "dim": [40, "%"]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "dim": [100, "%"]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "dim": [100, "%"]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "color": {
+                            "ref": "color.success.700"
+                          },
+                          "weight": {
+                            "fn": "clamp",
+                            "args": [
+                              {
+                                "dim": [0, "%"]
+                              },
+                              {
+                                "fn": "round",
+                                "args": [
+                                  {
+                                    "keyword": "up"
+                                  },
+                                  {
+                                    "op": "-",
+                                    "args": [
+                                      {
+                                        "ref": "a63.surface.tint"
+                                      },
+                                      {
+                                        "dim": [40, "%"]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "dim": [100, "%"]
+                                  }
+                                ]
+                              },
+                              {
+                                "dim": [100, "%"]
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "warning": {
+                "$type": "color",
+                "$value": "{color.warning.600}",
+                "$description": "The shared amber a little further toward step 700, so a mark reads 3:1 on the grey sidebar at every tint and its dark foreground keeps 4.5:1.",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "mix": {
+                      "space": "oklab",
+                      "stops": [
+                        {
+                          "color": {
+                            "ref": "color.warning.600"
+                          },
+                          "weight": {
+                            "calc": {
+                              "op": "-",
+                              "args": [
+                                {
+                                  "dim": [90, "%"]
+                                },
+                                {
+                                  "op": "*",
+                                  "args": [
+                                    {
+                                      "ref": "a63.surface.tint"
+                                    },
+                                    0.2
+                                  ]
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "color": {
+                            "ref": "color.warning.700"
+                          },
+                          "weight": {
+                            "calc": {
+                              "op": "+",
+                              "args": [
+                                {
+                                  "dim": [10, "%"]
+                                },
+                                {
+                                  "op": "*",
+                                  "args": [
+                                    {
+                                      "ref": "a63.surface.tint"
+                                    },
+                                    0.2
+                                  ]
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      ]
                     }
                   }
                 }
@@ -5799,6 +5961,14 @@
                     }
                   }
                 }
+              },
+              "success": {
+                "$type": "color",
+                "$value": "{color.success.500}"
+              },
+              "warning": {
+                "$type": "color",
+                "$value": "{color.warning.500}"
               }
             },
             "field": {

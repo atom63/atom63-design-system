@@ -4,7 +4,9 @@ import '../../styles/index.css'
 import '../styles.css'
 
 import { render, screen } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { useState } from 'react'
+import { describe, expect, it, vi } from 'vitest'
+import { userEvent } from 'vitest/browser'
 
 import { UIProvider } from '../../provider'
 
@@ -108,6 +110,87 @@ describe('a window with a sidebar', () => {
     const { body, lights, title, window } = macWindow({ width: 48 })
     expect(Math.abs(body.left - window.left - 48)).toBeLessThanOrEqual(1)
     expect(title.left).toBeGreaterThan(lights.right)
+  })
+
+  describe('the sidebar’s own tool', () => {
+    const press = vi.fn()
+    function Files({
+      hidden,
+      os,
+      width,
+    }: {
+      hidden?: boolean
+      os: 'macos' | 'windows'
+      width?: number
+    }) {
+      const [open, setOpen] = useState(true)
+      return (
+        <UIProvider os={os}>
+          <Window style={{ height: 300, width: 600 }}>
+            <WindowTitleBar
+              leading={<button type="button">Back</button>}
+              onClose={noop}
+              onMinimize={noop}
+              onPointerDown={press}
+              sidebarTool={
+                <button onClick={() => setOpen(!open)} type="button">
+                  Sidebar
+                </button>
+              }
+              title="Files"
+              variant="toolbar"
+            />
+            {open && (
+              <WindowSidebar style={{ display: hidden ? 'none' : undefined, width: width ?? 200 }}>
+                Places
+              </WindowSidebar>
+            )}
+            <WindowBody data-testid="body">Body</WindowBody>
+          </Window>
+        </UIProvider>
+      )
+    }
+    const parts = () => ({
+      back: box(screen.getByRole('button', { name: 'Back' })),
+      body: box(screen.getByTestId('body')),
+      minimize: box(screen.getByRole('button', { name: 'Minimize' })),
+      tool: box(screen.getByRole('button', { name: 'Sidebar' })),
+    })
+
+    it('sits at the end of an open sidebar, and before the other tools once it is closed', async () => {
+      render(<Files os="macos" />)
+      const open = parts()
+      expect(open.body.left - open.tool.right).toBeCloseTo(8, 0)
+      expect(open.tool.left).toBeGreaterThan(open.minimize.right)
+
+      const tool = screen.getByRole('button', { name: 'Sidebar' })
+      await userEvent.click(tool)
+      expect(screen.queryByText('Places')).toBeNull()
+      expect(document.activeElement).toBe(tool)
+      expect(press).not.toHaveBeenCalled()
+
+      const closed = parts()
+      expect(closed.tool.left).toBeGreaterThan(closed.minimize.right)
+      expect(closed.back.left).toBeGreaterThan(closed.tool.right)
+    })
+
+    it.each([{ hidden: true }, { width: 60 }])(
+      'never covers the lights or the other tools (%o)',
+      props => {
+        render(<Files os="macos" {...props} />)
+        const { back, minimize, tool } = parts()
+        expect(tool.left).toBeGreaterThan(minimize.right)
+        expect(back.left).toBeGreaterThan(tool.right)
+      }
+    )
+
+    it('is the first tool where the sidebar sits under the bar', () => {
+      render(<Files os="windows" />)
+      const { back, body, tool } = parts()
+      expect(tool.left).toBeLessThan(body.left)
+      expect(back.left - tool.right).toBeGreaterThan(0)
+      expect(back.left - tool.right).toBeLessThan(20)
+    })
   })
 
   it('keeps the actions of a plain title bar at the end of the window', () => {

@@ -36,6 +36,7 @@ import {
   Folder,
   LayoutGrid,
   List,
+  PanelLeft,
   Share,
   Tag,
 } from 'lucide-react'
@@ -272,6 +273,7 @@ const places = [
 
 /** A file browser: its tools are in the title bar and its places in a sidebar. */
 function Browser({ active, name }: { active: boolean; name: string }): ReactElement {
+  const [open, setOpen] = useState(true)
   return (
     <Window active={active} className="@container" style={{ blockSize: 300 }}>
       <WindowTitleBar
@@ -290,6 +292,20 @@ function Browser({ active, name }: { active: boolean; name: string }): ReactElem
         onClose={noop}
         onMaximize={noop}
         onMinimize={noop}
+        sidebarTool={
+          <Toolbar aria-label={`${name}, sidebar`} className="@max-md:hidden">
+            <ToolbarGroup aria-label="Sidebar">
+              <ToolbarButton
+                aria-expanded={open}
+                aria-label="Sidebar"
+                onClick={() => setOpen(!open)}
+                size="icon"
+              >
+                <PanelLeft />
+              </ToolbarButton>
+            </ToolbarGroup>
+          </Toolbar>
+        }
         title={name}
         variant="toolbar"
       >
@@ -315,29 +331,31 @@ function Browser({ active, name }: { active: boolean; name: string }): ReactElem
           </ToolbarGroup>
         </Toolbar>
       </WindowTitleBar>
-      <WindowSidebar className="@max-md:hidden">
-        <SidebarProvider style={{ minHeight: 0 }}>
-          <Sidebar role="none" collapsible="none" style={{ inlineSize: '100%' }}>
-            <SidebarContent>
-              <SidebarGroup>
-                <SidebarGroupLabel>Favorites</SidebarGroupLabel>
-                <SidebarGroupContent>
-                  <SidebarMenu>
-                    {places.map(({ icon: Icon, label }) => (
-                      <SidebarMenuItem key={label}>
-                        <SidebarMenuButton isActive={label === 'Documents'}>
-                          <Icon />
-                          <span>{label}</span>
-                        </SidebarMenuButton>
-                      </SidebarMenuItem>
-                    ))}
-                  </SidebarMenu>
-                </SidebarGroupContent>
-              </SidebarGroup>
-            </SidebarContent>
-          </Sidebar>
-        </SidebarProvider>
-      </WindowSidebar>
+      {open && (
+        <WindowSidebar className="@max-md:hidden">
+          <SidebarProvider style={{ minHeight: 0 }}>
+            <Sidebar role="none" collapsible="none" style={{ inlineSize: '100%' }}>
+              <SidebarContent>
+                <SidebarGroup>
+                  <SidebarGroupLabel>Favorites</SidebarGroupLabel>
+                  <SidebarGroupContent>
+                    <SidebarMenu>
+                      {places.map(({ icon: Icon, label }) => (
+                        <SidebarMenuItem key={label}>
+                          <SidebarMenuButton isActive={label === 'Documents'}>
+                            <Icon />
+                            <span>{label}</span>
+                          </SidebarMenuButton>
+                        </SidebarMenuItem>
+                      ))}
+                    </SidebarMenu>
+                  </SidebarGroupContent>
+                </SidebarGroup>
+              </SidebarContent>
+            </Sidebar>
+          </SidebarProvider>
+        </WindowSidebar>
+      )}
       <WindowBody style={{ fontSize: 14, padding: 16 }}>Documents</WindowBody>
     </Window>
   )
