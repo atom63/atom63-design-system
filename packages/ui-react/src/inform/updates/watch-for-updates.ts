@@ -29,7 +29,10 @@ export async function fetchLiveBuildId(
 export interface WatchForUpdatesOptions {
   /** The build id this tab loaded: `import.meta.env.A63_BUILD_ID` with the `buildManifest` plugin. */
   buildId: string
-  /** Called once, with the live build id, when a different deploy is live. */
+  /**
+   * Called with the live build id when a different deploy is live: once for each deploy, so
+   * a reader who put one off hears about the next.
+   */
   onUpdate: (liveBuildId: string) => void
   /** How often a visible tab checks. Default five minutes. */
   intervalMs?: number
@@ -43,8 +46,8 @@ export interface WatchForUpdatesOptions {
 
 /**
  * Watches for a newer deploy: shortly after the call, on an interval while the tab is
- * visible, and again whenever the tab is shown. A hidden tab never polls. It reports an
- * update once and then stops. Returns a function that stops watching.
+ * visible, and again whenever the tab is shown. A hidden tab never polls. It reports each
+ * new deploy once and keeps watching for the next. Returns a function that stops watching.
  */
 export function watchForUpdates({
   buildId,
@@ -56,6 +59,8 @@ export function watchForUpdates({
 }: WatchForUpdatesOptions): () => void {
   let stopped = false
   let checking = false
+  // The build this tab runs and those already reported: a rollback to one says nothing.
+  const known = new Set([buildId])
 
   const stop = () => {
     stopped = true
@@ -69,8 +74,8 @@ export function watchForUpdates({
     checking = true
     const live = await fetchLiveBuildId(manifestUrl, fetcher)
     checking = false
-    if (stopped || live === null || live === buildId) return
-    stop()
+    if (stopped || live === null || known.has(live)) return
+    known.add(live)
     onUpdate(live)
   }
 
