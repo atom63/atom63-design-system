@@ -1,5 +1,19 @@
 # @atom63/ui-foundation
 
+## 0.2.0-beta.47
+
+### Minor Changes
+
+- [#1075](https://github.com/atom63/atom63-design-system/pull/1075) [`47508e2`](https://github.com/atom63/atom63-design-system/commit/47508e2e290840d9533b1c3159ab91bb2578e5d9) Thanks [@atom63](https://github.com/atom63)! - A fifth theme, `macos`, draws today's Mac: glass menus that let the desktop show through, wide soft window shadows, quiet grey controls 24px tall, the reader's own system face and the system blue as the accent. Aqua stays the early Mac OS X look, and the other themes do not change. The personalization axes win over it as they do elsewhere: another brand replaces the blue, and a phone keeps a phone's sizes. White on the system blue reads 3.4:1 in light mode and 3.1:1 in dark mode, as on a Mac; `prefers-contrast: more` takes a deeper blue and a solid focus ring. The Appearance panel's theme cards sit three in a row.
+
+- [#1076](https://github.com/atom63/atom63-design-system/pull/1076) [`1778c25`](https://github.com/atom63/atom63-design-system/commit/1778c25339c8cb1463b4ccfd3adc0f68c7f7abe3) Thanks [@atom63](https://github.com/atom63)! - An app's tools can share the window's title bar. `WindowTitleBar variant="toolbar"` draws the taller bar with the title at the start, `leading` holds the tools before it, and each `ToolbarGroup` in it sits on a glass capsule in the `macos` theme. The new `WindowSidebar` runs the height of the window behind the title bar on macOS, with the controls over it, and sits under the title bar on Windows. `ToolbarButton` takes `pressed` for a tool that is on.
+
+### Patch Changes
+
+- [#1073](https://github.com/atom63/atom63-design-system/pull/1073) [`02336e1`](https://github.com/atom63/atom63-design-system/commit/02336e13a84a6d22d4befde27de26d97dbe3cb33) Thanks [@atom63](https://github.com/atom63)! - `AppMenubar` and `WindowMenubar` answer the keyboard from anywhere in the front app. On Windows, Alt or F10 goes to the bar, Alt and a letter opens a menu, a letter runs a command in it, and the letters are underlined while Alt or the menus are in use; on macOS, Control+F2 goes to the bar. Letters are picked from the labels, or set with `accessKey` on a menu or command. `WindowMenubar` follows its window's `active`; pages with several `AppMenubar`s set the new `active` on the one in front. `AppMenubar` no longer takes `orientation`: it is always a row. `InformDialog` puts its primary action first on Windows and last on macOS, and starts the focus on it.
+
+- [#1071](https://github.com/atom63/atom63-design-system/pull/1071) [`23d3cb7`](https://github.com/atom63/atom63-design-system/commit/23d3cb78d6c4798121b39b5ba7c44a2ebd9263e5) Thanks [@atom63](https://github.com/atom63)! - Lists with `useListSelection` select with a dragged box: the drag is on wherever the hook is used, so draw the new `SelectionBox` with the hook's `selectionBox`, last in the list, and give the list `relative`. Page Up and Page Down go to an item on Windows; on macOS they, Home and End scroll and leave the selection. An arrow past the edge scrolls just enough to show the item.
+
 ## 0.2.0-beta.46
 
 ### Minor Changes
