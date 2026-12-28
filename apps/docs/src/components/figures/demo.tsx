@@ -1,5 +1,5 @@
 import { type CSSProperties, lazy, type ReactNode, Suspense, useEffect, useState } from 'react'
-import { PortalContainerProvider } from '@atom63/ui-react'
+import { cn, PortalContainerProvider } from '@atom63/ui-react'
 import { loadChunk } from '../../lib/load-chunk'
 import { type DemoComponent, demoLoaders } from './figure-data'
 import type { ComponentFigures, FigureScrim } from './figure-types'
@@ -52,7 +52,7 @@ export function OpenStage({
       {scrim ? (
         <div
           aria-hidden
-          className={`docs-open-scrim a63-${scrim}-backdrop`}
+          className={cn('docs-open-scrim', `a63-${scrim}-backdrop`)}
           data-slot={`${scrim.toLowerCase()}-backdrop`}
         />
       ) : null}
