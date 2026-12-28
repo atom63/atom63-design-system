@@ -209,7 +209,7 @@ describe('the menu bar from the keyboard on Windows', () => {
     await vi.waitFor(() => expect(focused()).toBe('File'))
     await userEvent.click(other)
     await userEvent.click(screen.getByRole('menuitem', { name: /File/ }))
-    await userEvent.click(screen.getByRole('menuitem', { name: 'New' }))
+    await userEvent.click(await screen.findByRole('menuitem', { name: 'New' }))
     await vi.waitFor(() => expect(screen.queryByRole('menu')).toBeNull())
     expect(document.activeElement).not.toBe(input)
     other.remove()
@@ -248,7 +248,10 @@ describe('the menu bar from the keyboard on Windows', () => {
       </DropdownMenu>
     )
     await userEvent.click(screen.getByRole('button', { name: 'More' }))
-    await vi.waitFor(() => expect(screen.getByRole('menu')).toBeVisible())
+    // The keys are the menu's once the focus is in it, a moment after it is drawn.
+    await vi.waitFor(() =>
+      expect(screen.getByRole('menu')).toContainElement(document.activeElement as HTMLElement)
+    )
     await userEvent.keyboard('{Alt}{Alt>}f{/Alt}')
     expect(screen.getAllByRole('menu')).toHaveLength(1)
     expect(underlined()).toEqual([])
