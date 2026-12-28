@@ -55,7 +55,8 @@ export const crossRendererContracts = [
       "opening-presents-a-modal-context",
       "background-interaction-is-blocked-while-open",
       "dismissal-returns-to-the-originating-context",
-      "orders-actions-by-system"
+      "orders-actions-by-system",
+      "a-non-modal-dialog-leaves-the-page-in-reach"
     ],
     "accessibilityOutcomes": [
       "exposes-modal-title",

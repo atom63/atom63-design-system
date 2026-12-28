@@ -185,6 +185,33 @@ describe('Command', () => {
     expect(await screen.findByRole('dialog')).not.toHaveAttribute('aria-modal')
   })
 
+  it('draws no backdrop and passes the page through when modal={false}', () => {
+    const { unmount } = render(
+      <CommandDialog modal={false} open>
+        <CommandDialogPopup>
+          <Fixture />
+        </CommandDialogPopup>
+      </CommandDialog>
+    )
+    expect(document.querySelector('[data-slot="command-dialog-backdrop"]')).toBeNull()
+    expect(document.querySelector('[data-slot="command-dialog-viewport"]')).toHaveAttribute(
+      'data-modal',
+      'false'
+    )
+    unmount()
+    render(
+      <CommandDialog open>
+        <CommandDialogPopup>
+          <Fixture />
+        </CommandDialogPopup>
+      </CommandDialog>
+    )
+    expect(document.querySelector('[data-slot="command-dialog-backdrop"]')).not.toBeNull()
+    expect(document.querySelector('[data-slot="command-dialog-viewport"]')).not.toHaveAttribute(
+      'data-modal'
+    )
+  })
+
   it('names the input by default, by `label`, or by aria-label', () => {
     const { unmount } = render(<Fixture />)
     expect(screen.getByRole('combobox', { name: 'Search commands' })).toBeInTheDocument()

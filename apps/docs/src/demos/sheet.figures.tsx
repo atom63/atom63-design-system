@@ -8,7 +8,7 @@ const FOCUS_CLOSE: object = { 'data-figure-target': 'composed' }
 
 function Panel({ focused }: { focused?: boolean }) {
   return (
-    <OpenStage height={240}>
+    <OpenStage height={240} scrim="Sheet">
       <Sheet modal={false} open>
         <SheetContent
           className="w-60"
@@ -27,7 +27,7 @@ function Panel({ focused }: { focused?: boolean }) {
 
 export const figures: ComponentFigures = {
   base: <Panel />,
-  open: { height: 480, props: { defaultOpen: true, modal: false } },
+  open: { height: 480, props: { defaultOpen: true, modal: false }, scrim: 'Sheet' },
   parts: {
     close: '[data-slot="sheet-footer"] button',
     'close-button': '.a63-Sheet-close-button',

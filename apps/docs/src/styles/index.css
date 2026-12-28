@@ -1183,3 +1183,8 @@ article :is(h1, h2, h3) {
   width: 100%;
   transform: translateZ(0);
 }
+
+/* The backdrop a figure draws leaves with the dialog it stands behind. */
+.docs-open-stage:not(:has([role='dialog'][data-open])) > .docs-open-scrim {
+  opacity: 0;
+}

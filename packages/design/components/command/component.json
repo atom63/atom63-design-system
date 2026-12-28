@@ -117,7 +117,7 @@
         "required": true
       },
       "open": {
-        "description": "The palette shows over the scrim with focus in its field.",
+        "description": "The palette shows with focus in its field; a modal one puts the page out of reach behind its scrim.",
         "drawn": "structure",
         "required": true
       },
@@ -167,7 +167,11 @@
     "palette": {
       "description": "As a palette, its trigger opens it over the page and Escape closes it, returning focus to the trigger.",
       "states": ["open", "starting", "ending", "closed"],
-      "outcomes": ["opens-and-closes-as-a-dialog", "names-its-dialog"]
+      "outcomes": [
+        "opens-and-closes-as-a-dialog",
+        "names-its-dialog",
+        "a-non-modal-palette-leaves-the-page-in-reach"
+      ]
     }
   },
   "outcomes": {
@@ -228,6 +232,17 @@
           "renderer": "react",
           "file": "packages/ui-react/src/components/command/command.test.tsx",
           "name": "marks a modal dialog aria-modal, and a non-modal one not"
+        }
+      ]
+    },
+    "a-non-modal-palette-leaves-the-page-in-reach": {
+      "kind": "shared",
+      "description": "With modal off it draws no scrim and the page behind takes input.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/command/command.test.tsx",
+          "name": "draws no backdrop and passes the page through when modal={false}"
         }
       ]
     }

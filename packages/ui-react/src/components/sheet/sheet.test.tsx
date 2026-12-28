@@ -119,6 +119,31 @@ describe('Sheet', () => {
     expect(document.querySelector('[data-slot="sheet-popup"]')).not.toHaveAttribute('aria-modal')
   })
 
+  it('draws no backdrop and passes the page through when modal={false}', () => {
+    const { unmount } = render(
+      <Sheet modal={false} open>
+        <SheetContent>
+          <SheetTitle>Menu</SheetTitle>
+        </SheetContent>
+      </Sheet>
+    )
+    expect(document.querySelector('[data-slot="sheet-backdrop"]')).toBeNull()
+    expect(document.querySelector('[data-slot="sheet-viewport"]')).toHaveAttribute(
+      'data-modal',
+      'false'
+    )
+    unmount()
+    render(
+      <Sheet open>
+        <SheetContent>
+          <SheetTitle>Menu</SheetTitle>
+        </SheetContent>
+      </Sheet>
+    )
+    expect(document.querySelector('[data-slot="sheet-backdrop"]')).not.toBeNull()
+    expect(document.querySelector('[data-slot="sheet-viewport"]')).not.toHaveAttribute('data-modal')
+  })
+
   it('lets closeProps replace the close icon', () => {
     render(
       <Sheet open>

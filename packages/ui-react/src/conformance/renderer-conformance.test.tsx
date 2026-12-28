@@ -75,8 +75,8 @@ import {
 } from './renderer-conformance'
 
 // The evidence this file verifies, kept by hand: a contract that adds a required state or outcome
-// fails here until a test below covers it (`orders-actions-by-system`: lib/action-order.test.tsx) and
-// the entry is updated. The published
+// fails here until a test below covers it (`orders-actions-by-system`: lib/action-order.test.tsx,
+// `a-non-modal-dialog-leaves-the-page-in-reach`: dialog.test.tsx) and the entry is updated. The published
 // `reactRendererConformance` is derived from the contracts and must equal this list.
 const verifiedEvidence = [
   {
@@ -109,6 +109,7 @@ const verifiedEvidence = [
       'background-interaction-is-blocked-while-open',
       'dismissal-returns-to-the-originating-context',
       'orders-actions-by-system',
+      'a-non-modal-dialog-leaves-the-page-in-reach',
     ],
     verifiedAccessibilityOutcomes: [
       'exposes-modal-title',

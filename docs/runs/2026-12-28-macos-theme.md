@@ -30,6 +30,12 @@ and the two marks go deeper.
 The beta with the round button took two tries: #1079 changed ui-foundation's generated theme list and its changeset did
 not name the package, which only the publish of #1081 noticed. CI's `packages` job now asks the same on the pull request.
 
+The sidebar button went out in #1084: styles beta.55, ui-react beta.72.
+
+OS63's Quick Look is a Dialog with `modal={false}`, and it still dimmed the desktop (#1089). Drawer had already settled
+what not modal means: no scrim, and the page takes input. Dialog, Sheet and the command palette now do the same (#1090).
+The docs open many dialogs at once by making them not modal, so their pictures add the scrim themselves.
+
 ## Below WCAG on purpose, in this theme only
 
 White on the system blue (3.4:1 light, 3.1:1 dark), the half-strength focus halo, the accent as a sidebar icon for a
@@ -70,4 +76,3 @@ takes a deeper blue and a solid ring, `prefers-reduced-transparency` solid menus
 - A tool that does not fit in a narrow window runs past its edge; there is no overflow menu yet.
 - Modern's `--a63-focus-ring` does not react to `prefers-contrast: more` at the root.
 - Windows 11 as a theme.
-- OS63 can take the theme now that the beta is out.

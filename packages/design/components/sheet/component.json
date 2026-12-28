@@ -93,7 +93,7 @@
         "required": true
       },
       "open": {
-        "description": "The panel sits against its edge over the scrim and holds focus; a modal sheet puts the page out of reach.",
+        "description": "The panel sits against its edge and takes focus; a modal sheet puts the page out of reach behind its scrim.",
         "drawn": "structure",
         "required": true
       },
@@ -122,7 +122,8 @@
         "opens-from-its-side",
         "opening-moves-focus-in",
         "is-modal-unless-asked-not-to",
-        "orders-actions-by-system"
+        "orders-actions-by-system",
+        "a-non-modal-sheet-leaves-the-page-in-reach"
       ],
       "transitions": [
         {
@@ -231,6 +232,17 @@
           "renderer": "react",
           "file": "packages/ui-react/src/lib/action-order.test.tsx",
           "name": "orders a sheet footer the same way"
+        }
+      ]
+    },
+    "a-non-modal-sheet-leaves-the-page-in-reach": {
+      "kind": "shared",
+      "description": "With modal off it draws no scrim and the page behind takes input.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/sheet/sheet.test.tsx",
+          "name": "draws no backdrop and passes the page through when modal={false}"
         }
       ]
     }

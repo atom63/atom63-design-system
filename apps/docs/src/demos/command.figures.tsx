@@ -96,7 +96,7 @@ function Palette({
 
 function OpenPalette({ height, parts }: { height: number; parts?: boolean }) {
   return (
-    <OpenStage height={height}>
+    <OpenStage height={height} scrim="Command">
       <CommandDialog modal={false} open>
         <CommandDialogPopup initialFocus={false}>
           <Palette highlight parts={parts} />
@@ -111,7 +111,7 @@ const inline = (palette: ReactNode) => <div className="w-full">{palette}</div>
 export const figures: ComponentFigures = {
   anatomy: <OpenPalette height={480} parts />,
   base: inline(<Palette />),
-  open: { height: 540, props: { defaultOpen: true, modal: false } },
+  open: { height: 540, props: { defaultOpen: true, modal: false }, scrim: 'Command' },
   // The empty message takes the place of the results.
   parts: { empty: null, placeholder: '.a63-Command-input' },
   stateLayout: 'pair',

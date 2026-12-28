@@ -177,8 +177,12 @@ export function SheetContent({
   const modal = React.useContext(SheetModalContext)
   return (
     <SheetPortal {...portalProps}>
-      <SheetOverlay />
-      <SheetViewport side={side} variant={variant}>
+      {modal === false ? null : <SheetOverlay />}
+      <SheetViewport
+        data-modal={modal === false ? 'false' : undefined}
+        side={side}
+        variant={variant}
+      >
         <SheetPrimitive.Popup
           aria-modal={modal === false ? undefined : true}
           className={cn('a63-Sheet-popup', className)}

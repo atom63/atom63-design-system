@@ -2,6 +2,8 @@ import { sheetContract, themes } from '@atom63/ui-foundation'
 import {
   Button,
   Sheet,
+  SheetOverlay,
+  SheetPortal,
   SheetClose,
   SheetContent,
   SheetDescription,
@@ -105,6 +107,10 @@ function StagedSheet({
       <OverlayStage style={stageStyle}>
         {container => (
           <Sheet defaultOpen modal={false}>
+            {/* Not modal, so many can stand open side by side; the scrim is a modal sheet's. */}
+            <SheetPortal container={container}>
+              <SheetOverlay />
+            </SheetPortal>
             <SheetContent
               closeProps={closeLabel ? { 'aria-label': closeLabel } : undefined}
               initialFocus={false}

@@ -1202,7 +1202,8 @@
           "names-its-field": "tested",
           "arrows-move-the-highlight-and-enter-picks": "tested",
           "opens-and-closes-as-a-dialog": "tested",
-          "names-its-dialog": "tested"
+          "names-its-dialog": "tested",
+          "a-non-modal-palette-leaves-the-page-in-reach": "tested"
         }
       },
       "rune": {
@@ -1219,7 +1220,8 @@
           "names-its-field": "untested",
           "arrows-move-the-highlight-and-enter-picks": "untested",
           "opens-and-closes-as-a-dialog": "untested",
-          "names-its-dialog": "untested"
+          "names-its-dialog": "untested",
+          "a-non-modal-palette-leaves-the-page-in-reach": "untested"
         }
       }
     },
@@ -1446,7 +1448,8 @@
           "exposes-modal-title": "tested",
           "keeps-assistive-focus-in-the-modal-context": "tested",
           "restores-access-to-the-originating-control": "tested",
-          "orders-actions-by-system": "tested"
+          "orders-actions-by-system": "tested",
+          "a-non-modal-dialog-leaves-the-page-in-reach": "tested"
         }
       },
       "rune": {
@@ -1471,7 +1474,8 @@
           "exposes-modal-title": "untested",
           "keeps-assistive-focus-in-the-modal-context": "untested",
           "restores-access-to-the-originating-control": "untested",
-          "orders-actions-by-system": "untested"
+          "orders-actions-by-system": "untested",
+          "a-non-modal-dialog-leaves-the-page-in-reach": "untested"
         }
       }
     },
@@ -4172,7 +4176,8 @@
           "is-modal-unless-asked-not-to": "tested",
           "escape-returns-focus": "tested",
           "closes-from-its-close-button": "tested",
-          "orders-actions-by-system": "tested"
+          "orders-actions-by-system": "tested",
+          "a-non-modal-sheet-leaves-the-page-in-reach": "tested"
         }
       },
       "rune": {
@@ -4193,7 +4198,8 @@
           "is-modal-unless-asked-not-to": "untested",
           "escape-returns-focus": "untested",
           "closes-from-its-close-button": "untested",
-          "orders-actions-by-system": "untested"
+          "orders-actions-by-system": "untested",
+          "a-non-modal-sheet-leaves-the-page-in-reach": "untested"
         }
       }
     },

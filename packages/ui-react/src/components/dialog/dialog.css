@@ -37,6 +37,15 @@
     max(var(--a63-space-4), var(--a63-safe-area-right, 0px));
 }
 
+/* With modal={false} the page behind stays in use: the full-screen viewport lets the pointer
+   through and only the popup takes it. */
+.a63-Dialog-viewport[data-modal='false'] {
+  pointer-events: none;
+}
+.a63-Dialog-viewport[data-modal='false'] .a63-Dialog-popup {
+  pointer-events: auto;
+}
+
 .a63-Dialog-popup {
   position: relative;
   grid-row-start: 2;

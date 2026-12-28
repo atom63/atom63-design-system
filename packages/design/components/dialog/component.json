@@ -97,7 +97,7 @@
         "required": true
       },
       "open": {
-        "description": "The popup shows over the backdrop and holds focus; the page behind is out of reach.",
+        "description": "The popup shows and holds focus; a modal dialog puts the page out of reach behind its backdrop.",
         "drawn": "structure",
         "required": true
       },
@@ -137,7 +137,8 @@
         "background-interaction-is-blocked-while-open",
         "exposes-modal-title",
         "keeps-assistive-focus-in-the-modal-context",
-        "orders-actions-by-system"
+        "orders-actions-by-system",
+        "a-non-modal-dialog-leaves-the-page-in-reach"
       ],
       "transitions": [
         {
@@ -264,6 +265,17 @@
           "renderer": "react",
           "file": "packages/ui-react/src/lib/action-order.test.tsx",
           "name": "turns three actions around and keeps a note in its place"
+        }
+      ]
+    },
+    "a-non-modal-dialog-leaves-the-page-in-reach": {
+      "kind": "shared",
+      "description": "With modal off it draws no scrim and the page behind takes input.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/dialog/dialog.test.tsx",
+          "name": "draws no backdrop and passes the page through when modal={false}"
         }
       ]
     }

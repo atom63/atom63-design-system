@@ -70,6 +70,8 @@ import {
   ConnectedPanelTrigger,
   DestinationIndicator,
   Dialog,
+  DialogOverlay,
+  DialogPortal,
   DialogHeader,
   DialogPanel,
   DialogContent,
@@ -607,6 +609,9 @@ function DialogPanelSpecimen() {
   return (
     <OverlayStage height={240}>
       <Dialog modal={false} open>
+        <DialogPortal>
+          <DialogOverlay />
+        </DialogPortal>
         <DialogContent initialFocus={false} mobilePlacement="center">
           <DialogHeader>
             <DialogTitle>Release notes</DialogTitle>
