@@ -139,8 +139,11 @@ export function AppMenubar({
           const accessKey = accessKeys.get(menu.id)
           return (
             <MenubarMenu key={menu.id} {...menuProps(menu.id)}>
-              <MenubarTrigger aria-keyshortcuts={accessKey && `Alt+${accessKey.toUpperCase()}`}>
-                <AccessLabel letter={accessKey} label={menu.label} />
+              <MenubarTrigger
+                aria-keyshortcuts={accessKey && `Alt+${accessKey.toUpperCase()}`}
+                aria-label={menu.title === undefined ? undefined : menu.label}
+              >
+                {menu.title ?? <AccessLabel letter={accessKey} label={menu.label} />}
               </MenubarTrigger>
               {/* A click in an open menu is not a click on the window the bar sits in. */}
               <MenubarContent

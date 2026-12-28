@@ -76,17 +76,17 @@ export const themeRegistry = [
       {
         lever: 'paint',
         note: 'White page and panels with near-black ink, one muted grey and a bright red; dark panels sit one step above the page.',
-        tokens: 27,
+        tokens: 28,
       },
       {
         lever: 'edge',
         note: 'One light hairline draws each surface; the segmented track has none.',
-        tokens: 10,
+        tokens: 11,
       },
       {
         lever: 'depth',
         note: 'Controls, fields and cards are flat; only floating surfaces cast a short, soft drop.',
-        tokens: 12,
+        tokens: 13,
       },
       {
         lever: 'material',
@@ -168,22 +168,22 @@ export const themeRegistry = [
       {
         lever: 'depth',
         note: 'Windows and menus float far above the desktop on a half-pixel hairline and a wide soft shadow; controls are flat.',
-        tokens: 29,
+        tokens: 30,
       },
       {
         lever: 'paint',
         note: 'Buttons and tracks are a veil of grey on a white or near-black window; what is chosen takes the accent, the system blue where the brand is blue.',
-        tokens: 84,
+        tokens: 87,
       },
       {
         lever: 'edge',
         note: 'Controls have no border; a field and a menu’s groups have one hairline.',
-        tokens: 26,
+        tokens: 27,
       },
       {
         lever: 'corner',
         note: 'Small corners on controls, rounder ones on menus and rounder still on windows; a selected cell fills its bar.',
-        tokens: 15,
+        tokens: 17,
       },
       {
         lever: 'type',
@@ -193,7 +193,7 @@ export const themeRegistry = [
       {
         lever: 'size',
         note: 'Controls and menu rows are 24px tall with 13px text at the default density; sidebar rows stay at 32px.',
-        tokens: 25,
+        tokens: 29,
       },
       {
         lever: 'focus',

@@ -3645,15 +3645,15 @@ export const themeRegistry: readonly [{
     readonly levers: readonly [{
         readonly lever: "paint";
         readonly note: "White page and panels with near-black ink, one muted grey and a bright red; dark panels sit one step above the page.";
-        readonly tokens: 27;
+        readonly tokens: 28;
     }, {
         readonly lever: "edge";
         readonly note: "One light hairline draws each surface; the segmented track has none.";
-        readonly tokens: 10;
+        readonly tokens: 11;
     }, {
         readonly lever: "depth";
         readonly note: "Controls, fields and cards are flat; only floating surfaces cast a short, soft drop.";
-        readonly tokens: 12;
+        readonly tokens: 13;
     }, {
         readonly lever: "material";
         readonly note: "Segments carry no gloss, and widget rims are drawn in the subtle border colour.";
@@ -3717,19 +3717,19 @@ export const themeRegistry: readonly [{
     }, {
         readonly lever: "depth";
         readonly note: "Windows and menus float far above the desktop on a half-pixel hairline and a wide soft shadow; controls are flat.";
-        readonly tokens: 29;
+        readonly tokens: 30;
     }, {
         readonly lever: "paint";
         readonly note: "Buttons and tracks are a veil of grey on a white or near-black window; what is chosen takes the accent, the system blue where the brand is blue.";
-        readonly tokens: 84;
+        readonly tokens: 87;
     }, {
         readonly lever: "edge";
         readonly note: "Controls have no border; a field and a menu’s groups have one hairline.";
-        readonly tokens: 26;
+        readonly tokens: 27;
     }, {
         readonly lever: "corner";
         readonly note: "Small corners on controls, rounder ones on menus and rounder still on windows; a selected cell fills its bar.";
-        readonly tokens: 15;
+        readonly tokens: 17;
     }, {
         readonly lever: "type";
         readonly note: "The reader’s own system face, which is San Francisco on a Mac.";
@@ -3737,7 +3737,7 @@ export const themeRegistry: readonly [{
     }, {
         readonly lever: "size";
         readonly note: "Controls and menu rows are 24px tall with 13px text at the default density; sidebar rows stay at 32px.";
-        readonly tokens: 25;
+        readonly tokens: 29;
     }, {
         readonly lever: "focus";
         readonly note: "A soft 4px halo in the accent at about half strength, solid under prefers-contrast: more; a highlighted menu row is its fill alone.";

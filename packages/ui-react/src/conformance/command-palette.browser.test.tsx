@@ -1,0 +1,120 @@
+// The highlighted Command row is the only mark of what Enter runs, so it must stand off the ground
+// under the rows in every theme and mode; and macOS draws the palette as Spotlight. Measured in a
+// browser.
+import '@atom63/styles'
+import '@atom63/styles/themes/aqua'
+import '@atom63/styles/themes/macos'
+import '@atom63/styles/themes/modern'
+import '@atom63/styles/themes/retro'
+import '@atom63/styles/themes/terminal'
+import '../styles/index.css'
+
+import { render } from '@testing-library/react'
+
+import {
+  Command,
+  CommandDialog,
+  CommandDialogPopup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+  CommandPanel,
+} from '../components/command'
+
+/** What a stack of fills paints, as sRGB channels from 0 to 255. */
+function painted(...fills: string[]): number[] {
+  const canvas = document.createElement('canvas')
+  canvas.width = 1
+  canvas.height = 1
+  const context = canvas.getContext('2d', { willReadFrequently: true })
+  if (!context) {
+    throw new Error('No 2d context')
+  }
+  for (const fill of fills) {
+    context.fillStyle = fill
+    context.fillRect(0, 0, 1, 1)
+  }
+  return [...context.getImageData(0, 0, 1, 1).data].slice(0, 3)
+}
+
+const fill = (element: Element) => getComputedStyle(element).backgroundColor
+
+const root = document.documentElement
+
+/** The palette mounts on the body, so the theme and mode go on the document. */
+async function palette(theme: string | undefined, mode: 'dark' | 'light') {
+  if (theme) {
+    root.dataset.a63Theme = theme
+  }
+  root.classList.add(mode)
+  const rows = ['Home', 'Work']
+  const { findByRole } = render(
+    <CommandDialog open>
+      <CommandDialogPopup>
+        <Command items={rows}>
+          <CommandInput placeholder="Search" />
+          <CommandPanel>
+            <CommandList>
+              {(row: string) => (
+                <CommandItem key={row} value={row}>
+                  {row}
+                </CommandItem>
+              )}
+            </CommandList>
+          </CommandPanel>
+        </Command>
+      </CommandDialogPopup>
+    </CommandDialog>
+  )
+  const popup = await findByRole('dialog')
+  const part = (slot: string) => {
+    const element = popup.querySelector<HTMLElement>(slot)
+    if (!element) {
+      throw new Error(`Nothing at ${slot}`)
+    }
+    return element
+  }
+  await expect.poll(() => popup.querySelector('.a63-Command-item[data-highlighted]')).toBeTruthy()
+  return { part, popup }
+}
+
+const themes = [undefined, 'aqua', 'macos', 'modern', 'retro', 'terminal']
+
+afterEach(() => {
+  delete root.dataset.a63Theme
+  root.classList.remove('dark', 'light')
+})
+
+describe.each(['light', 'dark'] as const)('Command in %s mode', mode => {
+  it.each(themes)('theme %s: the highlighted row stands off its ground', async theme => {
+    const { part, popup } = await palette(theme, mode)
+    const page = mode === 'dark' ? '#000' : '#fff'
+    const ground = [page, fill(popup), fill(part('.a63-Command-panel'))]
+    const row = part('.a63-Command-item[data-highlighted]')
+    const rest = painted(...ground)
+    const lit = painted(...ground, fill(row))
+    const step = Math.max(...lit.map((channel, index) => Math.abs(channel - (rest[index] ?? 0))))
+    expect(step).toBeGreaterThanOrEqual(8)
+  })
+  it('macOS: the palette is one sheet of glass with a field larger than its rows', async () => {
+    const { part, popup } = await palette('macos', mode)
+    const wrapper = part('.a63-Command-input-wrapper')
+    const clear = [
+      fill(part('.a63-Command-panel')),
+      getComputedStyle(wrapper, '::before').backgroundColor,
+    ]
+    for (const color of clear) {
+      expect(painted('#fff', color)).toEqual([255, 255, 255])
+    }
+    // What is behind shows through, blurred.
+    expect(painted('#f00', fill(popup))).not.toEqual(painted('#00f', fill(popup)))
+    expect(getComputedStyle(popup).backdropFilter).toContain('blur')
+
+    const size = (slot: string) => Number.parseFloat(getComputedStyle(part(slot)).fontSize)
+    expect(size('.a63-Command-input')).toBeGreaterThan(size('.a63-Command-item') * 1.5)
+    const start = (element: Element) => element.getBoundingClientRect().left
+    const row = part('.a63-Command-item')
+    const label = start(row) + Number.parseFloat(getComputedStyle(row).paddingLeft)
+    expect(start(part('.a63-Command-input-icon'))).toBeCloseTo(label, 0)
+  })
+})

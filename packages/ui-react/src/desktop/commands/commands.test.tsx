@@ -271,6 +271,39 @@ describe('app commands', () => {
     show('macos', <AppMenubar menus={menusWith({})} />)
     expect(screen.getByRole('menubar')).toHaveAttribute('data-variant', 'ghost')
   })
+
+  it('draws a title in the bar and keeps the label as its name', async () => {
+    const menus: AppMenu[] = [
+      {
+        id: 'system',
+        items: [{ id: 'about', label: 'About', run: vi.fn() }],
+        label: 'System',
+        title: <svg />,
+      },
+      {
+        id: 'app',
+        items: [{ id: 'hide', label: 'Hide', run: vi.fn() }],
+        label: 'Notes',
+        title: <b>Notes</b>,
+      },
+      ...menusWith({}),
+    ]
+    const { container } = show('macos', <AppMenubar menus={menus} />)
+    const system = screen.getByRole('menuitem', { name: 'System' })
+    expect(system.querySelector('svg')).not.toBeNull()
+    expect(system).toHaveTextContent('')
+    expect(screen.getByRole('menuitem', { name: 'Notes' }).querySelector('b')).not.toBeNull()
+    expect(await axe(container)).toHaveNoViolations()
+
+    // The drawn titles are menus of the bar like any other: the keyboard lands on the first, and an
+    // open menu hands over to the next.
+    press({ ctrlKey: true, key: 'F2' })
+    expect(system).toHaveFocus()
+    await userEvent.keyboard('{ArrowDown}')
+    expect(await screen.findByRole('menuitem', { name: 'About' })).toBeVisible()
+    await userEvent.keyboard('{ArrowRight}')
+    expect(await screen.findByRole('menuitem', { name: 'Hide' })).toBeVisible()
+  })
 })
 
 describe('listAppCommands', () => {

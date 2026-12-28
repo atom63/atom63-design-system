@@ -2286,6 +2286,69 @@
                 "$type": "color",
                 "$value": "{a63.text.danger}"
               }
+            },
+            "command": {
+              "popup-background": {
+                "$type": "color",
+                "$value": "{a63.menu.popup.background}",
+                "$description": "One sheet of glass, as a menu."
+              },
+              "popup-radius": {
+                "$type": "dimension",
+                "$value": "{a63.dialog.radius}"
+              },
+              "field-background": {
+                "$type": "color",
+                "$value": "{a63.surface.overlay}",
+                "$description": "The field is written on the glass, with no fill of its own.",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "keyword": "transparent"
+                  }
+                }
+              },
+              "panel-background": {
+                "$type": "color",
+                "$value": "{a63.surface.overlay}",
+                "$description": "The results lie on the same glass.",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "keyword": "transparent"
+                  }
+                }
+              },
+              "panel-border": {
+                "$type": "color",
+                "$value": "{a63.surface.overlay}",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "keyword": "transparent"
+                  }
+                }
+              },
+              "panel-radius": {
+                "$type": "dimension",
+                "$value": {
+                  "value": 0,
+                  "unit": "px"
+                },
+                "$description": "Square, so the line above the results is straight."
+              },
+              "field-padding-block": {
+                "$type": "dimension",
+                "$value": {
+                  "value": 12,
+                  "unit": "px"
+                }
+              },
+              "field-padding-inline": {
+                "$type": "dimension",
+                "$value": {
+                  "value": 25,
+                  "unit": "px"
+                },
+                "$description": "The search icon stands over the icons of the rows: 8px to the results, 8 to a row, 8 in it, and their 1px edge."
+              }
             }
           },
           "macos": {
@@ -4901,6 +4964,92 @@
                             }
                           }
                         ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "command": {
+              "panel-shadow": {
+                "$type": "shadow",
+                "$value": [
+                  {
+                    "color": {
+                      "colorSpace": "srgb",
+                      "components": [0, 0, 0],
+                      "alpha": 0.1
+                    },
+                    "offsetX": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "offsetY": {
+                      "value": 1,
+                      "unit": "px"
+                    },
+                    "blur": {
+                      "value": 3,
+                      "unit": "px"
+                    },
+                    "spread": {
+                      "value": 0,
+                      "unit": "px"
+                    }
+                  },
+                  {
+                    "color": {
+                      "colorSpace": "srgb",
+                      "components": [0, 0, 0],
+                      "alpha": 0.1
+                    },
+                    "offsetX": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "offsetY": {
+                      "value": 1,
+                      "unit": "px"
+                    },
+                    "blur": {
+                      "value": 2,
+                      "unit": "px"
+                    },
+                    "spread": {
+                      "value": -1,
+                      "unit": "px"
+                    }
+                  }
+                ],
+                "$description": "A hairline under the field, only while there are results.",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "shadow": {
+                      "x": 0,
+                      "y": {
+                        "dim": [-0.5, "px"]
+                      },
+                      "blur": 0,
+                      "spread": 0,
+                      "color": {
+                        "mix": {
+                          "space": "oklch",
+                          "stops": [
+                            {
+                              "color": {
+                                "keyword": "black"
+                              },
+                              "weight": {
+                                "dim": [14, "%"]
+                              }
+                            },
+                            {
+                              "color": {
+                                "keyword": "transparent"
+                              }
+                            }
+                          ]
+                        }
                       }
                     }
                   }
@@ -7571,6 +7720,91 @@
                 }
               }
             },
+            "command": {
+              "panel-shadow": {
+                "$type": "shadow",
+                "$value": [
+                  {
+                    "color": {
+                      "colorSpace": "srgb",
+                      "components": [0, 0, 0],
+                      "alpha": 0.1
+                    },
+                    "offsetX": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "offsetY": {
+                      "value": 1,
+                      "unit": "px"
+                    },
+                    "blur": {
+                      "value": 3,
+                      "unit": "px"
+                    },
+                    "spread": {
+                      "value": 0,
+                      "unit": "px"
+                    }
+                  },
+                  {
+                    "color": {
+                      "colorSpace": "srgb",
+                      "components": [0, 0, 0],
+                      "alpha": 0.1
+                    },
+                    "offsetX": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "offsetY": {
+                      "value": 1,
+                      "unit": "px"
+                    },
+                    "blur": {
+                      "value": 2,
+                      "unit": "px"
+                    },
+                    "spread": {
+                      "value": -1,
+                      "unit": "px"
+                    }
+                  }
+                ],
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "shadow": {
+                      "x": 0,
+                      "y": {
+                        "dim": [-0.5, "px"]
+                      },
+                      "blur": 0,
+                      "spread": 0,
+                      "color": {
+                        "mix": {
+                          "space": "oklch",
+                          "stops": [
+                            {
+                              "color": {
+                                "keyword": "white"
+                              },
+                              "weight": {
+                                "dim": [18, "%"]
+                              }
+                            },
+                            {
+                              "color": {
+                                "keyword": "transparent"
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
             "frame": {
               "panel": {
                 "shadow": {
@@ -8268,6 +8502,55 @@
                 }
               }
             },
+            "command": {
+              "field-font-size": {
+                "$type": "dimension",
+                "$value": "{a63.control.font-size.md}",
+                "$description": "22px beside 13px rows, a Mac’s first title size: a search starts here, so the field leads. It follows the type scale up to 24px.",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "fn": "min",
+                    "args": [
+                      {
+                        "op": "*",
+                        "args": [
+                          {
+                            "ref": "a63.control.font-size.md"
+                          },
+                          1.7
+                        ]
+                      },
+                      {
+                        "dim": [1.5, "rem"]
+                      }
+                    ]
+                  }
+                }
+              },
+              "field-icon-size": {
+                "$type": "dimension",
+                "$value": "{a63.control.font-size.md}",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "fn": "min",
+                    "args": [
+                      {
+                        "op": "*",
+                        "args": [
+                          {
+                            "ref": "a63.control.font-size.md"
+                          },
+                          1.7
+                        ]
+                      },
+                      {
+                        "dim": [1.5, "rem"]
+                      }
+                    ]
+                  }
+                }
+              }
+            },
             "menu": {
               "item": {
                 "font-size": {
@@ -8526,6 +8809,12 @@
                   "$description": "Again on a nested radius scope, so it follows the radius chosen there."
                 }
               }
+            },
+            "command": {
+              "popup-radius": {
+                "$type": "dimension",
+                "$value": "{a63.dialog.radius}"
+              }
             }
           }
         }
@@ -8642,6 +8931,12 @@
       "sources": [
         {
           "a63": {
+            "command": {
+              "popup-background": {
+                "$type": "color",
+                "$value": "{a63.surface.overlay}"
+              }
+            },
             "menu": {
               "popup": {
                 "background": {

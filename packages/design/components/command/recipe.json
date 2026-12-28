@@ -9,7 +9,7 @@
   },
   "rules": [
     {
-      "description": "The palette: a raised overlay panel as Dialog draws one (the overlay border in the subtle border colour, the overlay radius, the overlay fill, gloss, texture, backdrop and shadow) in primary text. Its rows and field take the lg control size, and its result tray the recessed surface, unless the theme sets the command levers.",
+      "description": "The palette: a raised overlay panel as Dialog draws one (the overlay border in the subtle border colour, the overlay radius, the overlay fill, gloss, texture, backdrop and shadow) in primary text. Its rows and field take the lg control size, and its result tray the recessed surface, unless the theme sets the command levers: a palette that is one surface clears the tray, and a search-first one sets a larger field.",
       "when": {},
       "slots": {
         "text-font-size": {
@@ -22,6 +22,12 @@
           "var": "--a63-command-panel-background",
           "fallback": {
             "var": "--a63-surface-recessed"
+          }
+        },
+        "field-font-size": {
+          "var": "--a63-command-field-font-size",
+          "fallback": {
+            "ref": "command.text-font-size"
           }
         }
       },
@@ -36,13 +42,19 @@
           "var": "--a63-border-subtle"
         },
         "border-radius": {
-          "var": "--a63-overlay-radius",
+          "var": "--a63-command-popup-radius",
           "fallback": {
-            "var": "--radius-2xl"
+            "var": "--a63-overlay-radius",
+            "fallback": {
+              "var": "--radius-2xl"
+            }
           }
         },
         "background-color": {
-          "var": "--a63-surface-overlay"
+          "var": "--a63-command-popup-background",
+          "fallback": {
+            "var": "--a63-surface-overlay"
+          }
         },
         "background-image": {
           "list": [
@@ -118,7 +130,7 @@
       }
     },
     {
-      "description": "The field row: the item gap between icon, field and end, 10px above and below and 14px at the sides, the control radius.",
+      "description": "The field row: the item gap between icon, field and end, 10px above and below and 14px at the sides unless the theme sets a larger field, the control radius.",
       "part": "input-wrapper",
       "when": {},
       "properties": {
@@ -126,10 +138,16 @@
           "var": "--a63-space-2"
         },
         "padding-block": {
-          "var": "--a63-space-2_5"
+          "var": "--a63-command-field-padding-block",
+          "fallback": {
+            "var": "--a63-space-2_5"
+          }
         },
         "padding-inline": {
-          "var": "--a63-space-3_5"
+          "var": "--a63-command-field-padding-inline",
+          "fallback": {
+            "var": "--a63-space-3_5"
+          }
         },
         "border-radius": {
           "var": "--a63-control-radius"
@@ -233,15 +251,21 @@
       }
     },
     {
-      "description": "The icon’s glyph, 18px, whoever supplies it.",
+      "description": "The icon’s glyph, 18px unless the theme sets a larger field, whoever supplies it.",
       "part": "input-icon-glyph",
       "when": {},
       "properties": {
         "width": {
-          "dim": [1.125, "rem"]
+          "var": "--a63-command-field-icon-size",
+          "fallback": {
+            "dim": [1.125, "rem"]
+          }
         },
         "height": {
-          "dim": [1.125, "rem"]
+          "var": "--a63-command-field-icon-size",
+          "fallback": {
+            "dim": [1.125, "rem"]
+          }
         }
       }
     },
@@ -259,7 +283,7 @@
       }
     },
     {
-      "description": "The field: primary text in the control face at the palette’s text size (never below the editable floor, so a phone does not zoom), on a 1.5 line.",
+      "description": "The field: primary text in the control face at the palette’s field size (never below the editable floor, so a phone does not zoom), on a 1.5 line.",
       "part": "input",
       "when": {},
       "properties": {
@@ -273,7 +297,7 @@
           "fn": "max",
           "args": [
             {
-              "ref": "command.text-font-size"
+              "ref": "command.field-font-size"
             },
             {
               "var": "--a63-editable-font-size-min",
@@ -337,18 +361,11 @@
           }
         },
         "border-radius": {
-          "var": "--a63-surface-radius",
+          "var": "--a63-command-panel-radius",
           "fallback": {
-            "calc": {
-              "op": "-",
-              "args": [
-                {
-                  "var": "--radius-2xl"
-                },
-                {
-                  "dim": [0.5, "rem"]
-                }
-              ]
+            "var": "--a63-surface-radius",
+            "fallback": {
+              "calc": { "op": "-", "args": [{ "var": "--radius-2xl" }, { "dim": [0.5, "rem"] }] }
             }
           }
         },
@@ -380,15 +397,8 @@
         },
         "box-shadow": {
           "list": [
-            {
-              "var": "--a63-surface-inner-shadow",
-              "fallback": {
-                "keyword": "none"
-              }
-            },
-            {
-              "var": "--a63-surface-shadow"
-            }
+            { "var": "--a63-surface-inner-shadow", "fallback": { "keyword": "none" } },
+            { "var": "--a63-command-panel-shadow", "fallback": { "var": "--a63-surface-shadow" } }
           ]
         }
       }
@@ -513,7 +523,7 @@
       }
     },
     {
-      "description": "The highlighted row (the one Enter runs): the menu’s highlight fill, gloss, shadow and foreground.",
+      "description": "The highlighted row (the one Enter runs): the menu’s highlight fill, gloss, shadow and foreground. With no highlight fill of the theme’s, a veil of the text colour, which shows on the tray as well as on the palette.",
       "part": "item",
       "when": {
         "state": "highlighted"
@@ -522,7 +532,22 @@
         "background-color": {
           "var": "--a63-menu-highlight-background",
           "fallback": {
-            "var": "--a63-surface-control-hover"
+            "mix": {
+              "space": "oklab",
+              "stops": [
+                {
+                  "color": {
+                    "var": "--a63-text-primary"
+                  },
+                  "weight": { "var": "--a63-mix-ink-wash" }
+                },
+                {
+                  "color": {
+                    "keyword": "transparent"
+                  }
+                }
+              ]
+            }
           }
         },
         "background-image": {
