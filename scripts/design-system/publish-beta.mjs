@@ -18,6 +18,7 @@
  * on it, its source must not have changed since its `<name>@<version>` tag.
  * Otherwise the new package would be built against code its published
  * dependency lacks (ui-react 0.2.0-beta.30 against ui-foundation beta.18).
+ * `--check` stops after this; CI runs it on every pull request that releases something.
  *
  * In the release workflow the publish runs in two steps, so a broken set never
  * reaches `beta` or `latest`. `--stage <tag>` publishes the new versions to a
@@ -31,7 +32,7 @@
  * time `beta` mixes old and new packages. A publish straight to `beta` keeps the
  * dependency order.
  *
- * Usage: node scripts/design-system/publish-beta.mjs [--dry-run] [--stage <tag> | --promote <tag>]
+ * Usage: node scripts/design-system/publish-beta.mjs [--dry-run] [--check | --stage <tag> | --promote <tag>]
  */
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -46,6 +47,7 @@ import { publishedPackageDirs } from './published-packages.mjs'
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const packageDirectories = publishedPackageDirs
 const dryRun = process.argv.includes('--dry-run')
+const checkOnly = process.argv.includes('--check')
 const flagValue = flag => {
   const index = process.argv.indexOf(flag)
   if (index === -1) return undefined
@@ -204,6 +206,13 @@ if (stale.length > 0) {
   throw new Error(
     `Refusing to publish:\n  ${[...new Set(stale)].join('\n  ')}\nAdd a changeset for the changed package so it gets a new version, then release again.`
   )
+}
+
+if (checkOnly) {
+  process.stdout.write(
+    'Every package this release leaves out is unchanged since its version on npm.\n'
+  )
+  process.exit(0)
 }
 
 const outDir = mkdtempSync(path.join(tmpdir(), 'atom63-publish-'))

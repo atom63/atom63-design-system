@@ -3721,7 +3721,7 @@ export const themeRegistry: readonly [{
     }, {
         readonly lever: "paint";
         readonly note: "Buttons and tracks are a veil of grey on a white or near-black window; what is chosen takes the accent, the system blue where the brand is blue.";
-        readonly tokens: 80;
+        readonly tokens: 82;
     }, {
         readonly lever: "edge";
         readonly note: "Controls have no border; a field and a menu’s groups have one hairline.";

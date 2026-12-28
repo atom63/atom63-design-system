@@ -173,7 +173,7 @@ export const themeRegistry = [
       {
         lever: 'paint',
         note: 'Buttons and tracks are a veil of grey on a white or near-black window; what is chosen takes the accent, the system blue where the brand is blue.',
-        tokens: 80,
+        tokens: 82,
       },
       {
         lever: 'edge',

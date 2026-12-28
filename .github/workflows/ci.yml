@@ -139,6 +139,12 @@ jobs:
           pnpm exec changeset version
           git diff --stat -- '**/package.json'
 
+      # The publish refuses a package whose dependency changed without a new version.
+      # Asking here names the missing changeset before the merge, not after the release.
+      - name: Check no changed package is left out of the release
+        if: steps.pending.outputs.release == 'true' || github.head_ref == 'changeset-release/main'
+        run: node scripts/design-system/publish-beta.mjs --check
+
       - name: Build packages
         run: |
           pnpm --filter @atom63/ui-foundation build
