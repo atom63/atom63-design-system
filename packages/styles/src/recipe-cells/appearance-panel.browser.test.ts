@@ -103,7 +103,7 @@ describe('AppearancePanel golden cells match Chromium', () => {
       const { backgroundColor, color } = getComputedStyle(elements['theme-sample'])
       return { backgroundColor, color }
     }
-    it.each(['aqua', 'retro', 'terminal'])('%s', async theme => {
+    it.each(['aqua', 'macos', 'retro', 'terminal'])('%s', async theme => {
       expect(await sample(theme)).toEqual(await sample('modern'))
     })
   })

@@ -64,7 +64,7 @@ Tokens are defined in [DTCG](https://www.designtokens.org/tr/2025.10/format/) fi
 - `tokens/*.resolver.json`: semantic roles per mode, the brand ramp and brand actions, and the
   surface palette (DTCG resolvers, one context per mode, brand or surface)
 - `contracts/*.tokens.json` and `*.resolver.json`: component contracts
-- `themes/*.resolver.json`: the four themes, light and dark
+- `themes/*.resolver.json`: the themes, light and dark
 
 A value that DTCG cannot type (a CSS keyword, a gradient, a `calc()`) lives in a `*.native.css`
 file next to its source and is listed with a reason in `tokens/native-values.json`.

@@ -353,7 +353,7 @@
   inset-inline-end: var(--a63-space-2);
   display: flex;
   aspect-ratio: 1 / 1;
-  width: var(--a63-control-min-size);
+  width: var(--a63-control-min-width, var(--a63-control-min-size));
   align-items: center;
   justify-content: center;
   padding: 0;
@@ -435,10 +435,14 @@
   width: 1rem;
   height: 1rem;
   flex-shrink: 0;
+  /* A theme may draw a row's icon in a colour of its own. */
+  color: var(--a63-sidebar-icon-color, inherit);
 }
 /* reserve room for a menu-action */
 .a63-Sidebar-menu-item:has([data-sidebar='menu-action']) .a63-Sidebar-menu-button {
-  padding-inline-end: calc(var(--a63-control-min-size) + var(--a63-space-1));
+  padding-inline-end: calc(
+    var(--a63-control-min-width, var(--a63-control-min-size)) + var(--a63-space-1)
+  );
 }
 /* collapsed icon rail: square the button + hide labels visually (they stay
    the button's accessible name). A static SidebarMenuRow collapses the same way. An avatar stays: in a `size="lg"` button
@@ -481,7 +485,7 @@
   inset-inline-end: 0;
   display: flex;
   aspect-ratio: 1 / 1;
-  width: var(--a63-control-min-size);
+  width: var(--a63-control-min-width, var(--a63-control-min-size));
   align-items: center;
   justify-content: center;
   padding: 0;
@@ -800,7 +804,7 @@
   border-radius: var(--radius-md);
   padding-inline: var(--a63-space-2);
   color: var(--a63-text-secondary);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--a63-sidebar-label-font-weight, var(--font-weight-medium));
   font-size: var(--a63-control-font-size-xs);
 }
 
@@ -840,11 +844,11 @@
 /* A row is a small-text button padded by space-2, its icon space-2 from its label, at the medium row height. */
 .a63-Sidebar-menu-button {
   gap: var(--a63-space-2);
-  border-radius: var(--radius-md);
+  border-radius: var(--a63-sidebar-row-radius, var(--radius-md));
   padding: var(--a63-space-2);
-  font-size: var(--a63-control-font-size-sm);
+  font-size: var(--a63-sidebar-font-size, var(--a63-control-font-size-sm));
   height: max(
-    calc(var(--a63-control-height-md) * var(--a63-density-scale, 1)),
+    calc(var(--a63-control-height-md) * var(--a63-sidebar-row-scale, var(--a63-density-scale, 1))),
     var(--a63-row-min-size, var(--a63-control-min-size))
   );
 }
@@ -852,11 +856,11 @@
 /* A static row is laid out as a row button is. */
 .a63-Sidebar-menu-row {
   gap: var(--a63-space-2);
-  border-radius: var(--radius-md);
+  border-radius: var(--a63-sidebar-row-radius, var(--radius-md));
   padding: var(--a63-space-2);
-  font-size: var(--a63-control-font-size-sm);
+  font-size: var(--a63-sidebar-font-size, var(--a63-control-font-size-sm));
   height: max(
-    calc(var(--a63-control-height-md) * var(--a63-density-scale, 1)),
+    calc(var(--a63-control-height-md) * var(--a63-sidebar-row-scale, var(--a63-density-scale, 1))),
     var(--a63-row-min-size, var(--a63-control-min-size))
   );
 }
@@ -907,25 +911,25 @@
 /* A medium row: the medium row height, small text. */
 .a63-Sidebar-menu-button[data-size='md'] {
   height: max(
-    calc(var(--a63-control-height-md) * var(--a63-density-scale, 1)),
+    calc(var(--a63-control-height-md) * var(--a63-sidebar-row-scale, var(--a63-density-scale, 1))),
     var(--a63-row-min-size, var(--a63-control-min-size))
   );
-  font-size: var(--a63-control-font-size-sm);
+  font-size: var(--a63-sidebar-font-size, var(--a63-control-font-size-sm));
 }
 
 /* A medium static row: the medium row height, small text. */
 .a63-Sidebar-menu-row[data-size='md'] {
   height: max(
-    calc(var(--a63-control-height-md) * var(--a63-density-scale, 1)),
+    calc(var(--a63-control-height-md) * var(--a63-sidebar-row-scale, var(--a63-density-scale, 1))),
     var(--a63-row-min-size, var(--a63-control-min-size))
   );
-  font-size: var(--a63-control-font-size-sm);
+  font-size: var(--a63-sidebar-font-size, var(--a63-control-font-size-sm));
 }
 
 /* A small row: the small row height, extra-small text. */
 .a63-Sidebar-menu-button[data-size='sm'] {
   height: max(
-    calc(var(--a63-control-height-sm) * var(--a63-density-scale, 1)),
+    calc(var(--a63-control-height-sm) * var(--a63-sidebar-row-scale, var(--a63-density-scale, 1))),
     var(--a63-row-min-size, var(--a63-control-min-size))
   );
   font-size: var(--a63-control-font-size-xs);
@@ -934,7 +938,7 @@
 /* A small static row: the small row height, extra-small text. */
 .a63-Sidebar-menu-row[data-size='sm'] {
   height: max(
-    calc(var(--a63-control-height-sm) * var(--a63-density-scale, 1)),
+    calc(var(--a63-control-height-sm) * var(--a63-sidebar-row-scale, var(--a63-density-scale, 1))),
     var(--a63-row-min-size, var(--a63-control-min-size))
   );
   font-size: var(--a63-control-font-size-xs);
@@ -943,19 +947,19 @@
 /* A large row: the large row height, small text. */
 .a63-Sidebar-menu-button[data-size='lg'] {
   height: max(
-    calc(var(--a63-control-height-lg) * var(--a63-density-scale, 1)),
+    calc(var(--a63-control-height-lg) * var(--a63-sidebar-row-scale, var(--a63-density-scale, 1))),
     var(--a63-row-min-size, var(--a63-control-min-size-lg, var(--a63-control-min-size)))
   );
-  font-size: var(--a63-control-font-size-sm);
+  font-size: var(--a63-sidebar-font-size, var(--a63-control-font-size-sm));
 }
 
 /* A large static row: the large row height, small text. */
 .a63-Sidebar-menu-row[data-size='lg'] {
   height: max(
-    calc(var(--a63-control-height-lg) * var(--a63-density-scale, 1)),
+    calc(var(--a63-control-height-lg) * var(--a63-sidebar-row-scale, var(--a63-density-scale, 1))),
     var(--a63-row-min-size, var(--a63-control-min-size-lg, var(--a63-control-min-size)))
   );
-  font-size: var(--a63-control-font-size-sm);
+  font-size: var(--a63-sidebar-font-size, var(--a63-control-font-size-sm));
 }
 
 /* A hovered outline row draws its hairline in the plate colour. */

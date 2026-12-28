@@ -7,7 +7,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 import manifest from '../../generated/atom63.tokens.json'
 import { root } from '../test/apply-styles'
 
-const THEMES = ['default', 'modern', 'aqua', 'retro', 'terminal'] as const
+const THEMES = ['default', 'modern', 'aqua', 'macos', 'retro', 'terminal'] as const
 const MODES = ['light', 'dark'] as const
 
 const canvas = document.createElement('canvas')

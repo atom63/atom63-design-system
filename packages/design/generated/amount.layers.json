@@ -5,6 +5,8 @@
   "default/blue/dark",
   "aqua/blue/light",
   "aqua/blue/dark",
+  "macos/blue/light",
+  "macos/blue/dark",
   "modern/blue/light",
   "modern/blue/dark",
   "retro/blue/light",
@@ -15,6 +17,8 @@
  "tokens": {},
  "values": {
   "--a63-type-display-font-size": [
+   "40px",
+   "40px",
    "40px",
    "40px",
    "40px",
@@ -36,9 +40,13 @@
    "44px",
    "44px",
    "44px",
+   "44px",
+   "44px",
    "44px"
   ],
   "--a63-type-display-font-weight": [
+   "600",
+   "600",
    "600",
    "600",
    "600",

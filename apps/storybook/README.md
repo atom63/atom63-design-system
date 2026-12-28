@@ -158,7 +158,7 @@ Vitest keys inline snapshots by call site and rejects one call site that sees di
 [Adding an accessibility pattern contract](../../CONTRIBUTING.md#adding-an-accessibility-pattern-contract).
 
 **Visual regression.** Every story is compared against a committed baseline screenshot in
-`visual/__screenshots__/`. Stories with a `Themes` story render all four themes in light and
+`visual/__screenshots__/`. Stories with a `Themes` story render every theme in light and
 dark, so those components get a full theme matrix; the few components without one have a `Dark`
 story that sets the `mode` global. Each capture is taken at 1:1 and at the story's full height:
 the test grows the viewport to the page before capturing. To keep screenshots deterministic, the

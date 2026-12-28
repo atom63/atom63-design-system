@@ -91,7 +91,7 @@ export function EnvironmentShell({ children }: { children: ReactNode }) {
 }
 
 /**
- * Theme probe — the same content across all four skins (modern/aqua/retro/
+ * Theme probe — the same content across every skin (modern/aqua/macos/retro/
  * terminal) x light/dark, each at its own radius (retro and terminal are square). Pass the component in a few
  * representative states as `children`.
  */

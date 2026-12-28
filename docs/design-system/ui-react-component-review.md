@@ -42,7 +42,7 @@ Review each `@atom63/ui-react` component from the visual design point of view an
 4. Check theme trait expression:
    - Does the base recipe expose enough hooks for themes to express the component's archetype?
    - Are visual traits implemented through theme token overrides in `@atom63/styles/themes/*` rather than hardcoded in the component recipe?
-   - Does the component look intentionally different in `modern`, `aqua`, `retro`, and `terminal` while preserving the same anatomy?
+   - Does the component look intentionally different in `modern`, `aqua`, `macos`, `retro`, and `terminal` while preserving the same anatomy?
    - Does a theme need an archetype token that does not exist yet, or can it use the current `control`, `field`, `track`, `segment`, `menu`, `overlay`, `surface`, `marker`, `action`, `toggle`, `choice`, or `trigger` contract?
 
    Current theme traits:

@@ -1,0 +1,17 @@
+{
+  "$schema": "../../../schema/theme.schema.json",
+  "name": "macOS",
+  "summary": "The Mac of today: glass menus over soft deep shadows, quiet grey controls and the system blue.",
+  "modeSplit": true,
+  "defining": ["material", "depth"],
+  "levers": {
+    "material": "Menus are blurred glass that lets the desktop show through, and a window’s lights brighten at the foot.",
+    "depth": "Windows and menus float far above the desktop on a half-pixel hairline and a wide soft shadow; controls are flat.",
+    "paint": "Buttons and tracks are a veil of grey on a white or near-black window; what is chosen takes the accent, the system blue where the brand is blue.",
+    "edge": "Controls have no border; a field and a menu’s groups have one hairline.",
+    "corner": "Small corners on controls, rounder ones on menus and rounder still on windows; a selected cell fills its bar.",
+    "type": "The reader’s own system face, which is San Francisco on a Mac.",
+    "size": "Controls and menu rows are 24px tall with 13px text at the default density; sidebar rows stay at 32px.",
+    "focus": "A soft 4px halo in the accent at about half strength, solid under prefers-contrast: more; a highlighted menu row is its fill alone."
+  }
+}

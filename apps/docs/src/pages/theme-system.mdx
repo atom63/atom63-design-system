@@ -54,7 +54,7 @@ Tailwind, compatibility aliases, and renderer recipes are opt-in consumer layers
 @source '../../../../packages/ui-react/src/**/*.{ts,tsx}';
 ```
 
-`@atom63/styles` already includes all four skins. Import a granular `@atom63/styles/themes/<id>` export only when building a deliberately partial bundle, not in addition to the default entry. `@source` registers Tailwind source files at build time; it is not a CSS cascade layer.
+`@atom63/styles` already includes every skin. Import a granular `@atom63/styles/themes/<id>` export only when building a deliberately partial bundle, not in addition to the default entry. `@source` registers Tailwind source files at build time; it is not a CSS cascade layer.
 
 ## Runtime stamping
 

@@ -6,6 +6,18 @@
       "sources": [
         {
           "a63": {
+            "environment": {
+              "desktop": {
+                "$type": "number",
+                "$value": 1,
+                "$description": "1 where the web's control sizes apply, 0 in the iOS design language and on a phone. A theme with sizes of its own scales them by it, so a phone keeps a phone's."
+              },
+              "phone": {
+                "$type": "number",
+                "$value": 0,
+                "$description": "1 on the phone form factor, whatever the design language."
+              }
+            },
             "density": {
               "scale": {
                 "$type": "number",
@@ -610,6 +622,7 @@
       "sources": [
         {
           "a63": {
+            "environment": { "desktop": { "$type": "number", "$value": 0 } },
             "control": {
               "min": {
                 "size": {
@@ -1543,6 +1556,10 @@
       "sources": [
         {
           "a63": {
+            "environment": {
+              "desktop": { "$type": "number", "$value": 0 },
+              "phone": { "$type": "number", "$value": 1 }
+            },
             "control": {
               "min": {
                 "size": {

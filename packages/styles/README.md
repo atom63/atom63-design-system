@@ -56,7 +56,7 @@ application CSS:
 
 ### Theming
 
-The default import includes the `modern`, `aqua`, `retro`, and `terminal`
+The default import includes the `modern`, `aqua`, `macos`, `retro`, and `terminal`
 themes. Set theme and mode on a shared ancestor, normally `<html>`:
 
 ```html
@@ -92,7 +92,7 @@ Tailwind/shadcn names are the day-to-day design surface. Shared-scale drift
 ## Resolved values for native renderers
 
 A renderer that cannot read the stylesheet (a SwiftUI or Android app, a GPU renderer) copies
-values from `@atom63/styles/themes/<theme>.json` (`default`, `modern`, `aqua`, `retro`,
+values from `@atom63/styles/themes/<theme>.json` (`default`, `modern`, `aqua`, `macos`, `retro`,
 `terminal`). Each file lists every public token resolved for that theme: `modes.light` and
 `modes.dark` for the default brand, and `brands.<brand>.<mode>` with only the tokens another brand
 changes. A colour carries sRGB hex (`#rrggbb`, or `#rrggbbaa` when translucent), Display P3

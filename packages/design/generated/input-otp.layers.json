@@ -5,6 +5,8 @@
   "default/blue/dark",
   "aqua/blue/light",
   "aqua/blue/dark",
+  "macos/blue/light",
+  "macos/blue/dark",
   "modern/blue/light",
   "modern/blue/dark",
   "retro/blue/light",
@@ -16,6 +18,8 @@
   "--a63-field-border-width": {
    "source": "native-css",
    "trees": [
+    null,
+    null,
     null,
     null,
     null,

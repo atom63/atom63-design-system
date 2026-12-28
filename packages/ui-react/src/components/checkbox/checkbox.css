@@ -117,7 +117,8 @@
 
 /* Indeterminate, the box stays outlined and neutral and the dash is primary text. */
 .a63-Checkbox[data-indeterminate] .a63-Checkbox-indicator {
-  color: var(--a63-text-primary);
+  color: var(--a63-choice-mixed-label, var(--a63-text-primary));
+  background-color: var(--a63-choice-mixed-background, transparent);
 }
 
 /* Keyboard focus draws the selection focus ring. */

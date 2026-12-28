@@ -311,6 +311,8 @@
     --a63-choice-dot-size: initial;
     --a63-choice-focus-ring-width: var(--a63-control-focus-ring-width);
     --a63-choice-indicator-gloss: none;
+    --a63-choice-mixed-background: initial;
+    --a63-choice-mixed-label: initial;
     --a63-choice-off-background: initial;
     --a63-choice-off-border: initial;
     --a63-choice-off-gloss: initial;
@@ -318,6 +320,7 @@
     --a63-choice-on-border: initial;
     --a63-choice-on-label: initial;
     --a63-choice-on-shadow: initial;
+    --a63-choice-switch-thumb-size: var(--a63-switch-thumb-size);
     --a63-choice-thumb: var(--a63-selection-thumb);
     --a63-command-field-background: initial;
     --a63-command-field-focus-shadow: initial;
@@ -333,6 +336,7 @@
     );
     --a63-control-ghost-hover-shadow: initial;
     --a63-control-gloss: none;
+    --a63-control-min-width: initial;
     --a63-control-outline-background: var(--a63-if-light, var(--a63-surface-panel))
       var(
         --a63-if-dark,
@@ -367,6 +371,7 @@
         var(--a63-control-well-background-deep)
       )
       var(--a63-if-dark, var(--a63-surface-muted));
+    --a63-density-scale: 1;
     --a63-dialog-action-animation: initial;
     --a63-dialog-action-pulse-background: initial;
     --a63-dialog-caption-background: initial;
@@ -387,6 +392,7 @@
     --a63-dialog-close-shadow-active: initial;
     --a63-dialog-close-size: initial;
     --a63-dialog-footer-background: initial;
+    --a63-dialog-radius: initial;
     --a63-elevation-1: var(--a63-surface-shadow);
     --a63-elevation-2: var(--a63-surface-raised-shadow);
     --a63-elevation-3: var(--a63-overlay-shadow);
@@ -420,9 +426,15 @@
     --a63-menu-highlight-background: initial;
     --a63-menu-highlight-foreground: initial;
     --a63-menu-highlight-gloss: none;
+    --a63-menu-highlight-primary-background: initial;
     --a63-menu-item-edge-inset: initial;
+    --a63-menu-item-font-size: var(--a63-control-font-size-md);
+    --a63-menu-item-font-weight: initial;
+    --a63-menu-item-icon: initial;
     --a63-menu-item-inset: calc(var(--a63-space-unit) * 8);
     --a63-menu-item-margin-inline: initial;
+    --a63-menu-open-background: initial;
+    --a63-menu-open-label: initial;
     --a63-menu-popup-background: initial;
     --a63-menu-popup-gloss: initial;
     --a63-menu-popup-padding: min(var(--a63-space-1), calc(1rem * var(--radius-multiplier)));
@@ -430,7 +442,10 @@
     --a63-menu-selected-indicator: initial;
     --a63-menu-separator: initial;
     --a63-menu-separator-height: initial;
+    --a63-menu-separator-margin-block: initial;
+    --a63-menu-separator-margin-inline: initial;
     --a63-menu-separator-shadow: initial;
+    --a63-menu-shortcut-font-size: initial;
     --a63-outline-shadow: initial;
     --a63-overlay-backdrop: var(--a63-panel-backdrop);
     --a63-overlay-border-width: 1px;
@@ -444,6 +459,7 @@
     --a63-overlay-gloss: none;
     --a63-overlay-highlight: none;
     --a63-overlay-highlight-opacity: 1;
+    --a63-overlay-inner-shadow: 0 0 #0000;
     --a63-overlay-radius: initial;
     --a63-overlay-shadow:
       0 8px 24px -6px color-mix(in oklch, black 22%, transparent),
@@ -469,6 +485,7 @@
     --a63-rating-on-background: initial;
     --a63-rating-on-color: initial;
     --a63-scrim: color-mix(in oklch, black 40%, transparent);
+    --a63-scrim-backdrop: blur(var(--blur-xs));
     --a63-scrollbar-margin: initial;
     --a63-scrollbar-size: initial;
     --a63-scrollbar-thumb-background: initial;
@@ -546,6 +563,11 @@
     --a63-selection-track-border: initial;
     --a63-selection-track-off: initial;
     --a63-separator-shadow: initial;
+    --a63-sidebar-font-size: initial;
+    --a63-sidebar-icon-color: initial;
+    --a63-sidebar-label-font-weight: initial;
+    --a63-sidebar-row-radius: initial;
+    --a63-sidebar-row-scale: initial;
     --a63-skeleton-base: var(--a63-surface-muted);
     --a63-slider-fill-background: initial;
     --a63-slider-fill-gloss: initial;
@@ -867,7 +889,20 @@
     --a63-widget-rim-image: none;
     --a63-widget-rim-width: 4px;
     --a63-widget-shadow: none;
+    --a63-window-close-color: initial;
+    --a63-window-controls-gap: initial;
+    --a63-window-inactive-shadow: initial;
+    --a63-window-light-gloss: initial;
+    --a63-window-light-inactive-background: initial;
+    --a63-window-light-inactive-shadow: initial;
+    --a63-window-light-shadow: initial;
+    --a63-window-maximize-color: initial;
+    --a63-window-minimize-color: initial;
+    --a63-window-radius: initial;
+    --a63-window-shadow: initial;
+    --a63-window-title-font-weight: initial;
     --aqua-overlay-drop: initial;
+    --macos-highlight: initial;
     --radius: calc(var(--corner-radius) * 0.8 * var(--radius-multiplier));
     --radius-2xl: calc(var(--corner-radius) * 1.8 * var(--radius-multiplier));
     --radius-2xs: calc(var(--corner-radius) * 0.2 * var(--radius-multiplier));

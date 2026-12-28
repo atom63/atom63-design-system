@@ -1,6 +1,6 @@
 import path from 'node:path'
 import { expect, type Page, test } from '@playwright/test'
-import { applySettings, EXTREMES, MODES, openSet, SETS } from './theme-review'
+import { applySettings, EXTREMES, MODES, openSet, SETS, SHOOT_TIMEOUT } from './theme-review'
 
 /*
  * The theme review page draws every component of every package in every theme. Its unit test finds
@@ -10,7 +10,7 @@ import { applySettings, EXTREMES, MODES, openSet, SETS } from './theme-review'
 
 /*
  * Text a box cuts off: a line that starts or ends past the edge of an ancestor that clips. The
- * widest face of the four themes is the one that runs out of room, and nobody looks at every row
+ * widest face of the themes is the one that runs out of room, and nobody looks at every row
  * in every theme. A row that scrolls or shows an ellipsis on purpose says so (`cuts`); a full screen is a small phone in a frame, where a list scrolls.
  */
 const FIND_CUT_TEXT = `(() => {
@@ -87,10 +87,16 @@ const FIND_LEAKING_LAYERS = `(() => {
   return [...leaking]
 })()`
 
+const FIND_CUT_SECTIONS = `[...document.querySelectorAll('section[id]:has([data-covers])')]
+  .filter(section => section.getBoundingClientRect().bottom > innerHeight || section.getBoundingClientRect().top < 0)
+  .map(section => section.id)`
+
 /** Each section of the set, against its baseline. */
 async function compareSections(page: Page, variant: string) {
   // Each frame's dialog focuses itself; which one ends up with the ring is a race.
   await page.evaluate('document.activeElement?.blur(); window.focus()')
+  // A section taller than the window would be recorded without its end, and compare as if whole.
+  expect.soft(await page.evaluate(FIND_CUT_SECTIONS), 'sections past the window').toEqual([])
   for (const section of await page.locator('section[id]:has([data-covers])').all()) {
     const id = await section.getAttribute('id')
     await expect.soft(section).toHaveScreenshot(`theme-review-${id}-${variant}.png`, {
@@ -117,7 +123,7 @@ async function expectNoCutText(page: Page) {
 for (const { title } of SETS) {
   for (const mode of MODES) {
     test(`${title}, ${mode.toLowerCase()}`, async ({ page }) => {
-      test.setTimeout(120_000)
+      test.setTimeout(SHOOT_TIMEOUT)
       await openSet(page, title, mode)
       await expectNoCutText(page)
       expect.soft(await page.evaluate(FIND_UNSIZED_ICONS), 'icons no stylesheet sizes').toEqual([])
@@ -131,7 +137,7 @@ for (const { title } of SETS) {
 
 for (const { mode, name, settings } of EXTREMES)
   test(`Components, ${name} settings`, async ({ page }) => {
-    test.setTimeout(120_000)
+    test.setTimeout(SHOOT_TIMEOUT)
     await openSet(page, 'Components', mode)
     await applySettings(page, settings)
     await expectNoCutText(page)

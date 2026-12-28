@@ -156,7 +156,7 @@ describe('scale order on every combination of axes', () => {
       element.remove()
       return order(label(combo), CONTROL_SIZES, heights, true)
     })
-    expect(combos.length).toBe(360)
+    expect(combos.length).toBe(432)
     expect(problems).toEqual([])
   })
 
@@ -185,7 +185,7 @@ describe('scale order on every combination of axes', () => {
         ...leading,
       ]
     })
-    expect(combos.length).toBe(150)
+    expect(combos.length).toBe(180)
     expect(problems).toEqual([])
   })
 

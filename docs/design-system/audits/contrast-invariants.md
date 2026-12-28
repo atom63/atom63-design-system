@@ -2,24 +2,24 @@
 
 Every text and graphic role meets its contrast floor on everything it may sit on, in every
 combination of the axes that change colour. Held by
-`packages/styles/src/tokens/contrast-invariants.browser.test.ts`; measured on 2026-12-07. The
+`packages/styles/src/tokens/contrast-invariants.browser.test.ts`; measured on 2026-12-07; macOS joined on 2026-12-28, with its own two lower floors (`floorIn`). The
 counterexamples are grouped by cause; each cause is an `it.todo` in the test and a row below. A
 colour change is YZ's call: causes 1, 2, 3, 9 and 11, and cause 10 on the page, were fixed on
 2026-12-07 (see Fixed).
 
 ## Domain
 
-56416 contexts:
+70520 contexts:
 
-- **Grid:** theme (modern, aqua, retro, terminal) × mode (light, dark) × brand (none, blue, orange, green, pink, violet, rose) ×
+- **Grid:** theme (modern, aqua, macos, retro, terminal) × mode (light, dark) × brand (none, blue, orange, green, pink, violet, rose) ×
   surface palette (none, gray, mauve, slate, sage, olive, sand) × `--a63-surface-tint` at every whole percent from 0 to 100. The
-  appearance slider writes integers, and the controller clamps them to 0–100. 39592 contexts.
+  appearance slider writes integers, and the controller clamps them to 0–100. 49490 contexts.
 - **Wallpaper ramps:** brand `auto` with no plate, using the ramp the personalization controller
   writes from a wallpaper (`applyAutoColorRamp`): the fallback colour, grey, and 12 hues ×
-  saturation 0.45 and 0.9. × theme × mode × surface palette × tint 0–100% in steps of 10. 16016
+  saturation 0.45 and 0.9. × theme × mode × surface palette × tint 0–100% in steps of 10. 20020
   contexts.
 - **Plate:** a plate scope (`data-a63-plate` with brand `auto`, the plate-scope test's fixture
-  palette) × theme × mode × every tint. 808 contexts.
+  palette) × theme × mode × every tint. 1010 contexts.
 
 The colour axes are the `data-a63-*` attributes in the scopes of the manifest's colour
 declarations. The test fails when a new axis or value appears. Density, radius, type scale, font,
@@ -103,7 +103,7 @@ so the rows below stay true.
 | 13 | the danger border on the hover plate under a wallpaper plate (light): the plate's hover fill steps 0.03 below the plate's own page tone so it stays apart from it, and the danger border falls just under 3:1 | 2 | 2 | 2.95 | aqua/light brand=auto surface=- tint=0% plate |
 | 5 | --a63-text-danger on the muted fill | 3 | 33 | 4.47 | aqua/light brand=rose surface=- tint=99% |
 | 6 | --a63-text-accent on the muted fill with a wallpaper ramp | 3 | 442 | 4.26 | modern/light brand=auto(h120 s0.9) surface=- tint=100% |
-| 7 | the sky, fuchsia and red chips: -subtle-foreground on its own wash over the page | 3 | 912 | 4.29 | modern/light brand=rose surface=- tint=99% |
+| 7 | the sky, fuchsia and red chips: -subtle-foreground on its own wash over the page | 3 | 1622 | 4.29 | modern/light brand=rose surface=- tint=99% |
 | 8 | the accent selection: its foreground on its wash, with a wallpaper ramp or the plate | 4 | 2038 | 4.08 | aqua/light brand=auto(h120 s0.9) surface=sage tint=0% |
 | 10 | --a63-text-tertiary on the muted fill, one of the surfaces its doc promises | 1 | 3 | 4.49 | aqua/light brand=violet surface=mauve tint=2% |
 
@@ -163,14 +163,14 @@ pinned, or more than 0.05 below its pinned worst.
 
 ## Domain
 
-共 56416 个上下文：
+共 70520 个上下文：
 
-- **网格**：theme（modern、aqua、retro、terminal）× mode（light、dark）× brand（无、blue、orange、green、pink、violet、rose）× surface 调色板（无、gray、mauve、slate、sage、olive、sand）×
-  `--a63-surface-tint` 从 0 到 100 的每个整数百分比。外观滑杆写入的是整数，controller 会把它夹在 0–100。共 39592 个。
+- **网格**：theme（modern、aqua、macos、retro、terminal）× mode（light、dark）× brand（无、blue、orange、green、pink、violet、rose）× surface 调色板（无、gray、mauve、slate、sage、olive、sand）×
+  `--a63-surface-tint` 从 0 到 100 的每个整数百分比。外观滑杆写入的是整数，controller 会把它夹在 0–100。共 49490 个。
 - **壁纸色阶**：没有 plate 时的 brand `auto`，用个性化 controller 根据壁纸写入的色阶（`applyAutoColorRamp`）：回落色、灰色，
-  以及 12 个色相 × 饱和度 0.45 和 0.9。再 × theme × mode × surface 调色板 × tint 0–100%（步长 10）。共 16016 个。
+  以及 12 个色相 × 饱和度 0.45 和 0.9。再 × theme × mode × surface 调色板 × tint 0–100%（步长 10）。共 20020 个。
 - **Plate**：一个 plate scope（`data-a63-plate` 加 brand `auto`，用 plate-scope 测试的 fixture 调色板）× theme × mode ×
-  每个 tint。共 808 个。
+  每个 tint。共 1010 个。
 
 颜色轴取自 manifest 里颜色声明 scope 中出现的 `data-a63-*` 属性；出现新的轴或取值时测试会失败。density、radius、type scale、
 font、input、form factor 不设置颜色角色。OS 轴会设置 Windows 标题栏颜色，但这些不在 manifest 里，本测试没有遍历（见任务里的 Later）。
@@ -235,7 +235,7 @@ font、input、form factor 不设置颜色角色。OS 轴会设置 Windows 标�
 | 13 | 壁纸 plate 下 hover 底板上的 danger 边框（浅色）：plate 的 hover 底比它自己的 page 色调暗 0.03 才分得开，danger 边框因此略低于 3:1 | 2 | 2 | 2.95 | aqua/light brand=auto surface=- tint=0% plate |
 | 5 | `--a63-text-danger` 放在 muted 底色上 | 3 | 33 | 4.47 | aqua/light brand=rose surface=- tint=99% |
 | 6 | `--a63-text-accent` 在壁纸色阶下放在 muted 底色上 | 3 | 442 | 4.26 | modern/light brand=auto(h120 s0.9) surface=- tint=100% |
-| 7 | sky、fuchsia、red 标签：-subtle-foreground 放在自己叠在 page 上的 wash 上 | 3 | 912 | 4.29 | modern/light brand=rose surface=- tint=99% |
+| 7 | sky、fuchsia、red 标签：-subtle-foreground 放在自己叠在 page 上的 wash 上 | 3 | 1622 | 4.29 | modern/light brand=rose surface=- tint=99% |
 | 8 | 强调色选中态：前景放在自己的 wash 上，出现在壁纸色阶或 plate 下 | 4 | 2038 | 4.08 | aqua/light brand=auto(h120 s0.9) surface=sage tint=0% |
 | 10 | `--a63-text-tertiary` 放在 muted 上（文档承诺的底色之一） | 1 | 3 | 4.49 | aqua/light brand=violet surface=mauve tint=2% |
 

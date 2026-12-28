@@ -12,7 +12,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 
 import { cssVar, root } from '../test/apply-styles'
 
-const THEMES = ['default', 'modern', 'aqua', 'retro', 'terminal'] as const
+const THEMES = ['default', 'modern', 'aqua', 'macos', 'retro', 'terminal'] as const
 const MODES = ['light', 'dark'] as const
 const TONES = [
   'clear-day',

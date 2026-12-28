@@ -1013,6 +1013,8 @@ function fillScopes(sources) {
     if (isTheme(sourcePath)) {
       for (const rule of rules) {
         if (rule.rescope) continue
+        // A value a theme declares wherever a brand is, not on its own scope, has nothing to reset.
+        if (!rule.selector.includes('data-a63-theme')) continue
         const theme = themeEntry(sourcePath, themeOf(rule.selector))
         theme.rules = rules
         // A rule under a media query applies on top of the mode pair, so it is no part of it.

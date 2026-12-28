@@ -142,9 +142,9 @@ export const personalizationAxes = {
       },
       {
         group: 'richer per-theme semantic re-skins',
-        tokens: 'aqua/terminal surface & text overrides',
+        tokens: 'aqua/macos/terminal surface & text overrides',
         status: 'partial',
-        note: 'aqua/terminal intentionally rewrite some semantic paint; inline material literals are deferred drift (docs/design-system/foundation-value-drift.md). control-shadow-active covered on modern/aqua/retro/terminal.',
+        note: 'aqua/macos/terminal intentionally rewrite some semantic paint; inline material literals are deferred drift (docs/design-system/foundation-value-drift.md). control-shadow-active covered on modern/aqua/retro/terminal.',
       },
     ],
   },

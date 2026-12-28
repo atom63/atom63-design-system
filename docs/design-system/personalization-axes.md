@@ -20,7 +20,7 @@ Attribute stamp map (canonical vs OS63/Storybook bridges):
 | --- | --- | --- | --- | --- |
 | Design language | `data-a63-design-language` | **web**, ios | platform | ✅ |
 | Mode | `data-a63-mode` | **light**, dark, system | appearance | ✅ |
-| Theme | `data-a63-theme` | **modern**, aqua, retro, terminal | appearance | ✅ |
+| Theme | `data-a63-theme` | **modern**, aqua, macos, retro, terminal | appearance | ✅ |
 | Brand | `data-a63-brand` | auto, **blue**, orange, green, pink, violet, rose | appearance | ✅ |
 | Input | `data-a63-input` | touch, **pointer**, keyboard | ergonomics | ✅ |
 | Density | `data-a63-density` | compact, **comfortable** | ergonomics | ✅ |
@@ -110,14 +110,14 @@ Status: ✅ built · 🟡 partial · 🔲 planned
 - ✅ nested scopes — every token built on the multiplier (the `--radius-*` ramp, `--a63-control-radius` and the slots that read it) is declared again on `[data-a63-radius]`, so a nested scope recomputes its corners; themes that set the control radius restate it there
 
 **Panel** — *solid or translucent panel and overlay fills.*
-- ✅ `--a63-surface-opacity` via `tokens/panel.css`: 1 when solid, 0.8 when translucent. It scales both stops of the `--a63-surface-panel` and `--a63-surface-overlay` mixes, so cards, menus, popovers and dialogs let what is behind them show through
+- ✅ `--a63-surface-opacity` via `tokens/panel.css`: 1 when solid, 0.8 when translucent. It scales both stops of the `--a63-surface-panel` and `--a63-surface-overlay` mixes, so cards, menus, popovers and dialogs let what is behind them show through. The macOS theme's menus are glass when solid too, and thinner when translucent
 - ✅ backdrop via `tokens/panel.native.css`: `--a63-panel-backdrop` blurs and saturates what shows through a translucent fill (none when solid); `--a63-surface-backdrop` and `--a63-overlay-backdrop` read it by default
 - ✅ nested scopes — `[data-a63-panel]` is a colour scope, so a nested scope recomputes its fills
 - A theme with its own surface material (aqua, terminal) declares its fills in the theme layer and scales them by the same opacity; it may keep a backdrop of its own
 
 **Font** — *UI type personality.*
 - ✅ font family mapping via `tokens/font.css`
-- ✅ `theme` (the default) follows the theme: the app takes the theme's face (`--a63-font-face`: Aqua's Lucida Grande, Retro's Tahoma, Terminal's mono) or sans, and controls take a face of their own where the theme sets one (`--a63-control-font-face`). `sans`, `serif`, `mono` and `pixel` are the user's choice (`--a63-font-choice`) and win over the theme on controls too
+- ✅ `theme` (the default) follows the theme: the app takes the theme's face (`--a63-font-face`: Aqua's Lucida Grande, macOS's own system face, Retro's Tahoma, Terminal's mono) or sans, and controls take a face of their own where the theme sets one (`--a63-control-font-face`). `sans`, `serif`, `mono` and `pixel` are the user's choice (`--a63-font-choice`) and win over the theme on controls too
 
 **OS** — *the system's habits and chrome frame (window controls, launcher geometry); peer of Theme.*
 - ✅ platform conventions — dialog action order and shortcuts, from `packages/design/policies/platforms.json` (`platformConventions`, `platformCommands`), read through `UIProvider os` or the personalization controller; unset, nothing changes

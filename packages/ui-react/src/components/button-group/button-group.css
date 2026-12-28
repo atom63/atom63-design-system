@@ -420,7 +420,7 @@
 
   flex: none;
   width: var(--button-group-member-size);
-  min-width: var(--button-group-member-size);
+  min-width: max(var(--button-group-member-size), var(--a63-control-min-width, 0px));
   height: var(--button-group-member-size);
   min-height: var(--button-group-member-size);
   padding-inline: 0;

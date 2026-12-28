@@ -140,7 +140,7 @@ const STATES = {
   motion: { Value: {} },
 }
 const THEME_STATES = Object.fromEntries(
-  ['default', 'aqua', 'modern', 'retro', 'terminal'].map(t => [
+  ['default', 'aqua', 'macos', 'modern', 'retro', 'terminal'].map(t => [
     t,
     t === 'default' ? {} : { attrs: { 'data-a63-theme': t } },
   ])

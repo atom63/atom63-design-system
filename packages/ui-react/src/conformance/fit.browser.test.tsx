@@ -1,6 +1,7 @@
 // Parts that keep to the room they are given, measured in a browser: jsdom lays nothing out.
 import '@atom63/styles'
 import '@atom63/styles/themes/aqua'
+import '@atom63/styles/themes/macos'
 import '@atom63/styles/themes/retro'
 import '@atom63/styles/themes/terminal'
 import '../styles/index.css'

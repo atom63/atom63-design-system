@@ -2556,7 +2556,7 @@ export const personalizationAxes: {
         readonly category: "appearance";
         readonly mechanism: "attribute";
         readonly attribute: "data-a63-theme";
-        readonly values: readonly ["modern", "aqua", "retro", "terminal"];
+        readonly values: readonly ["modern", "aqua", "macos", "retro", "terminal"];
         readonly default: "modern";
         readonly runtime: true;
         readonly owns: readonly [{
@@ -2576,9 +2576,9 @@ export const personalizationAxes: {
             readonly note: "one folder per theme in packages/design/tokens/themes; themeRegistry names each and its character";
         }, {
             readonly group: "richer per-theme semantic re-skins";
-            readonly tokens: "aqua/terminal surface & text overrides";
+            readonly tokens: "aqua/macos/terminal surface & text overrides";
             readonly status: "partial";
-            readonly note: "aqua/terminal intentionally rewrite some semantic paint; inline material literals are deferred drift (docs/design-system/foundation-value-drift.md). control-shadow-active covered on modern/aqua/retro/terminal.";
+            readonly note: "aqua/macos/terminal intentionally rewrite some semantic paint; inline material literals are deferred drift (docs/design-system/foundation-value-drift.md). control-shadow-active covered on modern/aqua/retro/terminal.";
         }];
     };
     readonly brand: {
@@ -3593,7 +3593,7 @@ export type TextTickerVariant = (typeof textTickerVariants)[number];
 export type Theme = (typeof themes)[number];
 
 // @public
-export const themeIds: readonly ["modern", "aqua", "retro", "terminal"];
+export const themeIds: readonly ["modern", "aqua", "macos", "retro", "terminal"];
 
 // @public
 export const themeLevers: readonly [{
@@ -3628,6 +3628,10 @@ export const themeLevers: readonly [{
     readonly id: "paint";
     readonly name: "Paint";
     readonly description: "Fills and text colours the theme sets itself rather than taking from the semantics, and how muted text blends with its fill.";
+}, {
+    readonly id: "size";
+    readonly name: "Size";
+    readonly description: "How tall controls and rows are and how large their text is, before the density and type-scale axes scale them.";
 }];
 
 // @public
@@ -3698,6 +3702,46 @@ export const themeRegistry: readonly [{
         readonly lever: "motion";
         readonly note: "The main button of a dialog pulses three times when it opens, then rests.";
         readonly tokens: 1;
+    }];
+}, {
+    readonly id: "macos";
+    readonly name: "macOS";
+    readonly summary: "The Mac of today: glass menus over soft deep shadows, quiet grey controls and the system blue.";
+    readonly default: false;
+    readonly modeSplit: true;
+    readonly defining: readonly ["material", "depth"];
+    readonly levers: readonly [{
+        readonly lever: "material";
+        readonly note: "Menus are blurred glass that lets the desktop show through, and a window’s lights brighten at the foot.";
+        readonly tokens: 8;
+    }, {
+        readonly lever: "depth";
+        readonly note: "Windows and menus float far above the desktop on a half-pixel hairline and a wide soft shadow; controls are flat.";
+        readonly tokens: 25;
+    }, {
+        readonly lever: "paint";
+        readonly note: "Buttons and tracks are a veil of grey on a white or near-black window; what is chosen takes the accent, the system blue where the brand is blue.";
+        readonly tokens: 77;
+    }, {
+        readonly lever: "edge";
+        readonly note: "Controls have no border; a field and a menu’s groups have one hairline.";
+        readonly tokens: 22;
+    }, {
+        readonly lever: "corner";
+        readonly note: "Small corners on controls, rounder ones on menus and rounder still on windows; a selected cell fills its bar.";
+        readonly tokens: 11;
+    }, {
+        readonly lever: "type";
+        readonly note: "The reader’s own system face, which is San Francisco on a Mac.";
+        readonly tokens: 1;
+    }, {
+        readonly lever: "size";
+        readonly note: "Controls and menu rows are 24px tall with 13px text at the default density; sidebar rows stay at 32px.";
+        readonly tokens: 23;
+    }, {
+        readonly lever: "focus";
+        readonly note: "A soft 4px halo in the accent at about half strength, solid under prefers-contrast: more; a highlighted menu row is its fill alone.";
+        readonly tokens: 3;
     }];
 }, {
     readonly id: "retro";
@@ -3774,7 +3818,7 @@ export const themeRegistry: readonly [{
 }];
 
 // @public (undocumented)
-export const themes: readonly ["modern", "aqua", "retro", "terminal"];
+export const themes: readonly ["modern", "aqua", "macos", "retro", "terminal"];
 
 // @public (undocumented)
 export const toasterContract: {

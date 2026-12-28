@@ -5,7 +5,7 @@ import path from 'node:path'
 import { blocksIn, pruneCss, themesIn } from './prune.js'
 import { speedUpCss } from './speed.js'
 
-const THEMES = ['modern', 'aqua', 'retro', 'terminal']
+const THEMES = ['modern', 'aqua', 'macos', 'retro', 'terminal']
 
 /** Raise it when this plugin writes other CSS from the same input, so chunks get new names too. */
 const OUTPUT_VERSION = 2

@@ -5,6 +5,8 @@
   "default/blue/dark",
   "aqua/blue/light",
   "aqua/blue/dark",
+  "macos/blue/light",
+  "macos/blue/dark",
   "modern/blue/light",
   "modern/blue/dark",
   "retro/blue/light",
@@ -47,6 +49,12 @@
        "var": "--blur-xs"
       }
      ]
+    },
+    {
+     "keyword": "none"
+    },
+    {
+     "keyword": "none"
     },
     {
      "fn": "blur",
@@ -101,6 +109,8 @@
  },
  "values": {
   "--blur-xs": [
+   "4px",
+   "4px",
    "4px",
    "4px",
    "4px",

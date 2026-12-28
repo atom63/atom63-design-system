@@ -47,6 +47,10 @@
 @layer a63.tokens {
   /* source: packages/design/tokens/contracts/environment.resolver.json#/sets/01-root */
   :root {
+    /* 1 where the web's control sizes apply, 0 in the iOS design language and on a phone. A theme with sizes of its own scales them by it, so a phone keeps a phone's. */
+    --a63-environment-desktop: 1;
+    /* 1 on the phone form factor, whatever the design language. */
+    --a63-environment-phone: 0;
     /* An extra multiplier recipes apply to control heights. It stays 1 in every density: density reaches sizes through --a63-space-unit, which the control heights are built on, so scaling them again would shrink controls twice. */
     --a63-density-scale: 1;
     --a63-editable-font-size-min: 0px;
@@ -237,6 +241,7 @@
           *
       )
     ) {
+    --a63-environment-desktop: 0;
     --a63-control-min-size: 2rem;
     --a63-control-min-size-lg: var(--a63-control-min-size);
     --a63-control-min-size-xl: var(--a63-control-min-size);
@@ -338,6 +343,7 @@
     --a63-row-padding-block-xs: round(nearest, var(--a63-space-2), 1px);
     --a63-row-padding-block-sm: round(nearest, var(--a63-space-2_5), 1px);
     --a63-row-padding-block-md: round(nearest, var(--a63-space-4), 1px);
+    --a63-environment-desktop: 1;
     --a63-control-min-size: 1.5rem;
     --a63-control-min-size-lg: var(--a63-control-min-size);
     --a63-control-min-size-xl: var(--a63-control-min-size);
@@ -393,6 +399,8 @@
   [data-a63-form-factor='phone'],
   [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]),
   [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language]) {
+    --a63-environment-desktop: 0;
+    --a63-environment-phone: 1;
     --a63-control-min-size: 2rem;
     --a63-control-min-size-lg: var(--a63-control-min-size);
     --a63-control-min-size-xl: var(--a63-control-min-size);

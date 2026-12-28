@@ -110,10 +110,6 @@
 
 /* ── Label, separator, shortcut ────────────────────────────────────────── */
 
-.a63-Menu-separator {
-  margin-block: 0;
-}
-
 .a63-Menu-shortcut {
   margin-inline-start: auto;
   /* A shortcut reads in its own direction: '⌘C' stays '⌘C' in a right-to-left
@@ -178,6 +174,7 @@
   );
   color: var(--dropdown-menu-foreground);
   font-size: var(--a63-menu-item-font-size, var(--a63-control-font-size-sm));
+  font-weight: var(--a63-menu-item-font-weight, var(--font-weight-normal));
 }
 
 /* A destructive row reads in the danger colour, and its highlight is a tenth of the danger action under the same colour. */
@@ -190,6 +187,18 @@
   --dropdown-menu-highlight-foreground: var(
     --a63-menu-destructive-foreground,
     var(--a63-text-danger)
+  );
+}
+
+/* A row whose submenu is open, once the pointer is in the submenu: a theme may set it back from the highlight. */
+.a63-Menu-item:where(.a63-Menu-sub-trigger)[data-popup-open]:where(:not([data-highlighted])) {
+  --dropdown-menu-highlight-background: var(
+    --a63-menu-open-background,
+    var(--a63-menu-highlight-background, var(--a63-surface-control-hover))
+  );
+  --dropdown-menu-highlight-foreground: var(
+    --a63-menu-open-label,
+    var(--a63-menu-highlight-foreground, var(--a63-text-primary))
   );
 }
 
@@ -241,6 +250,14 @@
   );
 }
 
+/* Its icons go back with it. */
+.a63-Menu-item:where(.a63-Menu-sub-trigger)[data-popup-open]:where(:not([data-highlighted])) svg {
+  color: var(
+    --a63-menu-open-label,
+    var(--a63-menu-highlight-accessory-color, var(--a63-menu-item-icon, var(--a63-text-secondary)))
+  );
+}
+
 /* In the accent highlight, the icons take the primary action’s foreground. */
 .a63-Menu-popup[data-tone='accent'] .a63-Menu-item[data-highlighted] svg,
 .a63-Menu-popup[data-tone='accent']
@@ -253,7 +270,7 @@
 .a63-Menu-item .a63-Menu-shortcut {
   padding-inline-start: var(--a63-space-4);
   color: var(--a63-menu-shortcut-foreground, var(--a63-text-secondary));
-  font-size: var(--a63-control-font-size-xs);
+  font-size: var(--a63-menu-shortcut-font-size, var(--a63-control-font-size-xs));
   letter-spacing: 0;
 }
 
@@ -302,9 +319,13 @@
 /* A separator: a subtle hairline across the panel, out over its padding. */
 .a63-Menu-separator {
   height: var(--a63-menu-separator-height, 1px);
-  margin-inline: calc(-1 * var(--a63-menu-popup-padding, 0.25rem));
+  margin-inline: var(
+    --a63-menu-separator-margin-inline,
+    calc(-1 * var(--a63-menu-popup-padding, 0.25rem))
+  );
   background-color: var(--a63-menu-separator, var(--a63-border-subtle));
   box-shadow: var(--a63-menu-separator-shadow, none);
+  margin-block: var(--a63-menu-separator-margin-block, 0px);
 }
 
 /* An inset row, and a checkbox or radio row, indent their start to the

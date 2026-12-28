@@ -5,6 +5,8 @@
   "default/blue/dark",
   "aqua/blue/light",
   "aqua/blue/dark",
+  "macos/blue/light",
+  "macos/blue/dark",
   "modern/blue/light",
   "modern/blue/dark",
   "retro/blue/light",
@@ -35,12 +37,20 @@
     null,
     {
      "keyword": ""
+    },
+    null,
+    {
+     "keyword": ""
     }
    ]
   },
   "--a63-if-dark": {
    "source": "native-css",
    "trees": [
+    {
+     "keyword": ""
+    },
+    null,
     {
      "keyword": ""
     },

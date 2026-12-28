@@ -105,10 +105,6 @@
 
 /* ── Label, separator, shortcut ────────────────────────────────────────── */
 
-.a63-Menu-separator {
-  margin-block: 0;
-}
-
 .a63-Menu-shortcut {
   margin-inline-start: auto;
   /* A shortcut reads in its own direction: '⌘C' stays '⌘C' in a right-to-left

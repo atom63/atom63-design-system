@@ -9,9 +9,12 @@
       "when": {},
       "slots": {
         "radius": {
-          "var": "--a63-overlay-radius",
+          "var": "--a63-dialog-radius",
           "fallback": {
-            "var": "--radius-2xl"
+            "var": "--a63-overlay-radius",
+            "fallback": {
+              "var": "--radius-2xl"
+            }
           }
         }
       },

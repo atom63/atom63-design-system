@@ -34,9 +34,12 @@
           }
         },
         "radius": {
-          "var": "--a63-overlay-radius",
+          "var": "--a63-dialog-radius",
           "fallback": {
-            "var": "--radius-xl"
+            "var": "--a63-overlay-radius",
+            "fallback": {
+              "var": "--radius-xl"
+            }
           }
         }
       },

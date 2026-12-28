@@ -50,6 +50,12 @@ export const themeLevers = [
     description:
       'Fills and text colours the theme sets itself rather than taking from the semantics, and how muted text blends with its fill.',
   },
+  {
+    id: 'size',
+    name: 'Size',
+    description:
+      'How tall controls and rows are and how large their text is, before the density and type-scale axes scale them.',
+  },
 ] as const
 
 /**
@@ -142,6 +148,57 @@ export const themeRegistry = [
         lever: 'motion',
         note: 'The main button of a dialog pulses three times when it opens, then rests.',
         tokens: 1,
+      },
+    ],
+  },
+  {
+    id: 'macos',
+    name: 'macOS',
+    summary:
+      'The Mac of today: glass menus over soft deep shadows, quiet grey controls and the system blue.',
+    default: false,
+    modeSplit: true,
+    defining: ['material', 'depth'],
+    levers: [
+      {
+        lever: 'material',
+        note: 'Menus are blurred glass that lets the desktop show through, and a window’s lights brighten at the foot.',
+        tokens: 8,
+      },
+      {
+        lever: 'depth',
+        note: 'Windows and menus float far above the desktop on a half-pixel hairline and a wide soft shadow; controls are flat.',
+        tokens: 25,
+      },
+      {
+        lever: 'paint',
+        note: 'Buttons and tracks are a veil of grey on a white or near-black window; what is chosen takes the accent, the system blue where the brand is blue.',
+        tokens: 77,
+      },
+      {
+        lever: 'edge',
+        note: 'Controls have no border; a field and a menu’s groups have one hairline.',
+        tokens: 22,
+      },
+      {
+        lever: 'corner',
+        note: 'Small corners on controls, rounder ones on menus and rounder still on windows; a selected cell fills its bar.',
+        tokens: 11,
+      },
+      {
+        lever: 'type',
+        note: 'The reader’s own system face, which is San Francisco on a Mac.',
+        tokens: 1,
+      },
+      {
+        lever: 'size',
+        note: 'Controls and menu rows are 24px tall with 13px text at the default density; sidebar rows stay at 32px.',
+        tokens: 23,
+      },
+      {
+        lever: 'focus',
+        note: 'A soft 4px halo in the accent at about half strength, solid under prefers-contrast: more; a highlighted menu row is its fill alone.',
+        tokens: 3,
       },
     ],
   },
@@ -239,7 +296,7 @@ export const themeRegistry = [
 ] as const
 
 /** The theme ids, the default first. */
-export const themeIds = ['modern', 'aqua', 'retro', 'terminal'] as const
+export const themeIds = ['modern', 'aqua', 'macos', 'retro', 'terminal'] as const
 
 /** The theme a scope gets when it names none. */
 export const defaultThemeId = 'modern'

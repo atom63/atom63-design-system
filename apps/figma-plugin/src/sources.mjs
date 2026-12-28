@@ -48,9 +48,10 @@ import s37 from '../../../packages/design/tokens/contracts/track.tokens.json' wi
 import s38 from '../../../packages/design/tokens/contracts/trigger.tokens.json' with { type: 'json' }
 import s39 from '../../../packages/design/tokens/contracts/widget.resolver.json' with { type: 'json' }
 import s40 from '../../../packages/design/tokens/themes/aqua/theme.resolver.json' with { type: 'json' }
-import s41 from '../../../packages/design/tokens/themes/modern/theme.resolver.json' with { type: 'json' }
-import s42 from '../../../packages/design/tokens/themes/retro/theme.resolver.json' with { type: 'json' }
-import s43 from '../../../packages/design/tokens/themes/terminal/theme.resolver.json' with { type: 'json' }
+import s41 from '../../../packages/design/tokens/themes/macos/theme.resolver.json' with { type: 'json' }
+import s42 from '../../../packages/design/tokens/themes/modern/theme.resolver.json' with { type: 'json' }
+import s43 from '../../../packages/design/tokens/themes/retro/theme.resolver.json' with { type: 'json' }
+import s44 from '../../../packages/design/tokens/themes/terminal/theme.resolver.json' with { type: 'json' }
 
 export const sources = [
   ['tokens/brand-action.resolver.json', s0],
@@ -94,7 +95,8 @@ export const sources = [
   ['contracts/trigger.tokens.json', s38],
   ['contracts/widget.resolver.json', s39],
   ['themes/aqua.resolver.json', s40],
-  ['themes/modern.resolver.json', s41],
-  ['themes/retro.resolver.json', s42],
-  ['themes/terminal.resolver.json', s43],
+  ['themes/macos.resolver.json', s41],
+  ['themes/modern.resolver.json', s42],
+  ['themes/retro.resolver.json', s43],
+  ['themes/terminal.resolver.json', s44],
 ]

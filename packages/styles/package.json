@@ -60,6 +60,7 @@
     "./tailwind/variants": "./src/tailwind/variants.css",
     "./themes": "./src/themes/index.css",
     "./themes/aqua": "./src/themes/aqua.css",
+    "./themes/macos": "./src/themes/macos.css",
     "./themes/modern": "./src/themes/modern.css",
     "./themes/retro": "./src/themes/retro.css",
     "./themes/terminal": "./src/themes/terminal.css",

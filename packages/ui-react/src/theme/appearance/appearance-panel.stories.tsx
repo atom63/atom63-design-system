@@ -119,6 +119,8 @@ export const Dark: Story = { ...Playground, globals: { mode: 'dark' } }
    the panel's cards. */
 export const Aqua: Story = { ...Playground, globals: { theme: 'aqua' } }
 export const AquaDark: Story = { ...Playground, globals: { theme: 'aqua', mode: 'dark' } }
+export const MacOS: Story = { ...Playground, globals: { theme: 'macos' } }
+export const MacOSDark: Story = { ...Playground, globals: { theme: 'macos', mode: 'dark' } }
 
 /* Retro and Terminal draw their edges with shadows, so a control that also has a border shows
    two edges here first. */
