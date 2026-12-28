@@ -6,6 +6,8 @@
 
 import { ReactElement } from 'react';
 import { ReactNode } from 'react';
+import { ToasterProps as ToasterProps_2 } from 'sonner';
+import { ToasterVariant } from '@atom63/ui-foundation';
 
 // @public
 export const APP_UPDATE_TOAST_ID = "a63-app-update";
@@ -43,6 +45,8 @@ export interface UseAppUpdateOptions extends Omit<WatchForUpdatesOptions, 'onUpd
     description?: string;
     enabled?: boolean;
     onUpdate?: (liveBuildId: string) => void;
+    // Warning: (ae-forgotten-export) The symbol "ToasterProps" needs to be exported by the entry point index.d.ts
+    position?: ToasterProps['position'];
     title?: string;
 }
 
@@ -61,12 +65,12 @@ export type UseInformResult = {
 
 // Warnings were encountered during analysis:
 //
-// dist/inform/react/index.d.ts:14:5 - (ae-forgotten-export) The symbol "InformSurface" needs to be exported by the entry point index.d.ts
-// dist/inform/react/index.d.ts:18:5 - (ae-forgotten-export) The symbol "InformFlyoutPlacement" needs to be exported by the entry point index.d.ts
-// dist/inform/react/index.d.ts:23:5 - (ae-forgotten-export) The symbol "InformRegistry" needs to be exported by the entry point index.d.ts
-// dist/inform/react/index.d.ts:24:5 - (ae-forgotten-export) The symbol "InformContext" needs to be exported by the entry point index.d.ts
-// dist/inform/react/index.d.ts:25:5 - (ae-forgotten-export) The symbol "DismissalStore" needs to be exported by the entry point index.d.ts
-// dist/inform/react/index.d.ts:32:5 - (ae-forgotten-export) The symbol "InformResolution" needs to be exported by the entry point index.d.ts
+// dist/inform/react/index.d.ts:17:5 - (ae-forgotten-export) The symbol "InformSurface" needs to be exported by the entry point index.d.ts
+// dist/inform/react/index.d.ts:21:5 - (ae-forgotten-export) The symbol "InformFlyoutPlacement" needs to be exported by the entry point index.d.ts
+// dist/inform/react/index.d.ts:26:5 - (ae-forgotten-export) The symbol "InformRegistry" needs to be exported by the entry point index.d.ts
+// dist/inform/react/index.d.ts:27:5 - (ae-forgotten-export) The symbol "InformContext" needs to be exported by the entry point index.d.ts
+// dist/inform/react/index.d.ts:28:5 - (ae-forgotten-export) The symbol "DismissalStore" needs to be exported by the entry point index.d.ts
+// dist/inform/react/index.d.ts:35:5 - (ae-forgotten-export) The symbol "InformResolution" needs to be exported by the entry point index.d.ts
 
 // (No @packageDocumentation comment for this package)
 
