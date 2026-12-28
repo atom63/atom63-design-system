@@ -23,6 +23,7 @@ export const windowSlots = [
   'window-controls',
   'window-control',
   'window-menu-bar',
+  'window-sidebar',
   'window-body',
 ] as const
 export const windowVisualArchetypes = ['surface'] as const satisfies readonly VisualArchetypeId[]

@@ -1,0 +1,46 @@
+# Today's macOS as a theme (2026-12-28)
+
+OS63 is to pass for a real Mac at first look (its `docs/INTENT.md`). That needed a theme the design system did not
+have. YZ, 2026-12-27: 「不过aqua是旧版本mac了」, so it is a theme of its own beside Aqua. Everything else below is the
+agent's choice, shown to YZ with screenshots.
+
+## Outcome
+
+- **The `macos` theme** (#1075): glass menus, wide soft window shadows, quiet grey controls 24px tall, the reader's
+  own system face, and the system blue as the accent. The personalization axes win over it.
+- **The tools in the title bar** (the pull request of this record): `WindowTitleBar variant="toolbar"` with `leading`,
+  `WindowSidebar` and `ToolbarButton pressed`. Whether the sidebar runs the height of the window is data in
+  `platforms.json` (`window.sidebar`), so it follows the system and not the theme.
+- Values were measured on Apple's macOS 27 UI kit in Figma. The kit's pictures were for comparing only: nothing of
+  Apple's is in the repository, and the face is called from the reader's Mac by name.
+
+## Below WCAG on purpose, in this theme only
+
+White on the system blue (3.4:1 light, 3.1:1 dark), the half-strength focus halo, the accent as a sidebar icon for a
+light brand, and small grey or red text of a glass menu over a window of the opposite mode. `prefers-contrast: more`
+takes a deeper blue and a solid ring, `prefers-reduced-transparency` solid menus.
+
+## Gotchas
+
+- A theme that lowers the floor of control heights can collapse the size steps: with a 24px floor xs, sm and md were one
+  size. The floor stays at 16px and `--a63-control-min-width` keeps the target 24px wide.
+- A bare `0` inside `max()` is invalid CSS; a recipe writes it as `{"dim": [0, "px"]}`.
+- `:has(> .part)` still matches a part that is `display: none`. The window's first column is `minmax(auto, 0)`, so it
+  closes with the sidebar, and a second one opens only as far as the lights reach past it.
+- An empty subgrid still holds its outer tracks open by its own padding. Put the inset on the child instead.
+- A `z-index` inside a component leaks into the page unless its root is isolated: a window behind drew its edge over the
+  one in front.
+- The docs' theme review draws every row once per theme. Recording a fifth theme went past the fixed two minutes, so the
+  time now follows the number of themes.
+- A row of the theme review that takes the focus scrolls the page. The window was measured against that scroll, so the
+  longest section was recorded without its end, at a height that changed from run to run. It is measured from the title
+  now, and a section past the window fails.
+- A new theme needs its own docs baselines from `visual.yml`, and that takes about 25 minutes.
+
+## Open
+
+- Compared with the UI kit, with Inter standing in for the system face on Linux. Not checked on a real Mac.
+- A tool that does not fit in a narrow window runs past its edge; there is no overflow menu yet.
+- Modern's `--a63-focus-ring` does not react to `prefers-contrast: more` at the root.
+- Windows 11 as a theme.
+- OS63 can take the theme after the next beta.

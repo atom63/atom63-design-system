@@ -168,22 +168,22 @@ export const themeRegistry = [
       {
         lever: 'depth',
         note: 'Windows and menus float far above the desktop on a half-pixel hairline and a wide soft shadow; controls are flat.',
-        tokens: 25,
+        tokens: 27,
       },
       {
         lever: 'paint',
         note: 'Buttons and tracks are a veil of grey on a white or near-black window; what is chosen takes the accent, the system blue where the brand is blue.',
-        tokens: 77,
+        tokens: 80,
       },
       {
         lever: 'edge',
         note: 'Controls have no border; a field and a menu’s groups have one hairline.',
-        tokens: 22,
+        tokens: 25,
       },
       {
         lever: 'corner',
         note: 'Small corners on controls, rounder ones on menus and rounder still on windows; a selected cell fills its bar.',
-        tokens: 11,
+        tokens: 14,
       },
       {
         lever: 'type',
@@ -193,7 +193,7 @@ export const themeRegistry = [
       {
         lever: 'size',
         note: 'Controls and menu rows are 24px tall with 13px text at the default density; sidebar rows stay at 32px.',
-        tokens: 23,
+        tokens: 26,
       },
       {
         lever: 'focus',
@@ -223,7 +223,7 @@ export const themeRegistry = [
       {
         lever: 'paint',
         note: 'One grey face per mode for the page, panes and controls, white fields, black checks, solid brand menu rows and yellow tooltips.',
-        tokens: 126,
+        tokens: 127,
       },
       {
         lever: 'material',
@@ -259,7 +259,7 @@ export const themeRegistry = [
       {
         lever: 'paint',
         note: 'The brand in three intensities on a dark tube, or as dark ink on a lit page. Chosen cells, menu rows, titles and tooltips are reverse video.',
-        tokens: 74,
+        tokens: 75,
       },
       {
         lever: 'depth',

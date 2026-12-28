@@ -561,12 +561,15 @@
       }
     },
     {
-      "description": "Rows sit 2px apart, as SidebarNavTree rows do.",
+      "description": "Rows sit 2px apart, as SidebarNavTree rows do, unless a theme closes them up.",
       "part": "menu",
       "when": {},
       "properties": {
         "gap": {
-          "var": "--a63-space-0_5"
+          "var": "--a63-sidebar-row-gap",
+          "fallback": {
+            "var": "--a63-space-0_5"
+          }
         }
       }
     },

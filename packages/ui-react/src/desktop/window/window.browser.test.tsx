@@ -1,0 +1,160 @@
+// Where the parts of a window land, which jsdom does not lay out.
+import '@atom63/styles'
+import '../../styles/index.css'
+import '../styles.css'
+
+import { render, screen } from '@testing-library/react'
+import { describe, expect, it } from 'vitest'
+
+import { UIProvider } from '../../provider'
+
+import {
+  Window,
+  WindowBody,
+  WindowSidebar,
+  WindowTitleBar,
+  type WindowTitleBarProps,
+} from './window'
+
+const noop = () => {}
+
+function boxes(os: 'macos' | 'windows') {
+  render(
+    <UIProvider os={os}>
+      <Window style={{ height: 300, width: 600 }}>
+        <WindowTitleBar
+          data-testid="bar"
+          onClose={noop}
+          onMinimize={noop}
+          title="Files"
+          variant="toolbar"
+        />
+        <WindowSidebar data-testid="sidebar" style={{ width: 200 }}>
+          <div style={{ height: 1000 }}>Places</div>
+        </WindowSidebar>
+        <WindowBody data-testid="body">Body</WindowBody>
+      </Window>
+    </UIProvider>
+  )
+  const box = (element: HTMLElement) => element.getBoundingClientRect()
+  return {
+    bar: box(screen.getByTestId('bar')),
+    body: box(screen.getByTestId('body')),
+    close: box(screen.getByRole('button', { name: 'Close' })),
+    places: box(screen.getByText('Places')),
+    sidebar: box(screen.getByTestId('sidebar')),
+    title: box(screen.getByText('Files')),
+    window: box(screen.getByRole('region', { name: 'Files' })),
+  }
+}
+
+describe('a window with a sidebar', () => {
+  it('runs the sidebar the height of the window on macOS', () => {
+    const { bar, body, close, places, sidebar, title, window } = boxes('macos')
+    expect(sidebar.top).toBeLessThanOrEqual(window.top + 1)
+    expect(sidebar.bottom).toBeGreaterThanOrEqual(window.bottom - 1)
+    // The lights are over the sidebar, its content starts under them, and the title starts with the body.
+    expect(close.right).toBeLessThan(sidebar.right)
+    expect(places.top).toBeCloseTo(bar.bottom, 0)
+    expect(body.left).toBeCloseTo(sidebar.right, 0)
+    expect(title.left).toBeGreaterThanOrEqual(body.left)
+    // The press lands on the light, not on the sidebar behind the bar.
+    const hit = document.elementFromPoint(close.x + close.width / 2, close.y + close.height / 2)
+    expect(hit?.closest('button')).toBe(screen.getByRole('button', { name: 'Close' }))
+  })
+
+  it('keeps the sidebar under the title bar on Windows', () => {
+    const { bar, body, close, places, sidebar, title, window } = boxes('windows')
+    expect(sidebar.top).toBeCloseTo(bar.bottom, 0)
+    expect(places.top).toBeCloseTo(sidebar.top, 0)
+    expect(sidebar.bottom).toBeGreaterThanOrEqual(window.bottom - 1)
+    expect(title.left).toBeLessThan(sidebar.right)
+    expect(close.right).toBeGreaterThan(body.right - 2)
+  })
+
+  const box = (element: HTMLElement) => element.getBoundingClientRect()
+
+  function macWindow(sidebar: React.CSSProperties, bar: Partial<WindowTitleBarProps> = {}) {
+    render(
+      <UIProvider os="macos">
+        <Window style={{ height: 300, width: 600 }}>
+          <WindowTitleBar
+            onClose={noop}
+            onMinimize={noop}
+            title="Files"
+            variant="toolbar"
+            {...bar}
+          />
+          <WindowSidebar style={sidebar}>Places</WindowSidebar>
+          <WindowBody data-testid="body">Body</WindowBody>
+        </Window>
+      </UIProvider>
+    )
+    return {
+      body: box(screen.getByTestId('body')),
+      lights: box(screen.getByRole('button', { name: 'Minimize' })),
+      title: box(screen.getByText('Files')),
+      window: box(screen.getByRole('region', { name: 'Files' })),
+    }
+  }
+
+  it('gives a hidden sidebar’s room to the body, and keeps the title clear of the lights', () => {
+    const { body, lights, title, window } = macWindow({ display: 'none' })
+    expect(body.left - window.left).toBeLessThanOrEqual(1)
+    expect(title.left).toBeGreaterThan(lights.right)
+  })
+
+  it('starts the body at a sidebar narrower than the lights', () => {
+    const { body, lights, title, window } = macWindow({ width: 48 })
+    expect(Math.abs(body.left - window.left - 48)).toBeLessThanOrEqual(1)
+    expect(title.left).toBeGreaterThan(lights.right)
+  })
+
+  it('keeps the actions of a plain title bar at the end of the window', () => {
+    const { window } = macWindow(
+      { width: 200 },
+      { children: <button type="button">Share</button>, variant: 'title' }
+    )
+    expect(window.right - box(screen.getByRole('button', { name: 'Share' })).right).toBeLessThan(20)
+  })
+})
+
+describe('a window among others', () => {
+  it('keeps its layers to itself, so a window in front covers all of it', () => {
+    render(
+      <UIProvider os="macos">
+        {['Back', 'Front'].map((name, index) => (
+          <Window
+            key={name}
+            style={{ height: 200, left: 100 * index, position: 'absolute', top: 0, width: 300 }}
+          >
+            <WindowTitleBar onClose={noop} title={name} variant="toolbar" />
+            <WindowSidebar style={{ width: 120 }}>Places</WindowSidebar>
+            <WindowBody>Body</WindowBody>
+          </Window>
+        ))}
+      </UIProvider>
+    )
+    const front = screen.getByRole('region', { name: 'Front' })
+    const { left, top } = front.getBoundingClientRect()
+    expect(front.contains(document.elementFromPoint(left + 100, top + 26))).toBe(true)
+  })
+
+  it('keeps its controls in reach when the tools do not fit', () => {
+    render(
+      <UIProvider os="windows">
+        <Window style={{ width: 320 }}>
+          <WindowTitleBar onClose={noop} onMinimize={noop} title="Files" variant="toolbar">
+            <div style={{ flex: 'none', width: 400 }}>Tools</div>
+          </WindowTitleBar>
+          <WindowBody>Body</WindowBody>
+        </Window>
+      </UIProvider>
+    )
+    const window = screen.getByRole('region', { name: 'Files' }).getBoundingClientRect()
+    const close = screen.getByRole('button', { name: 'Close' })
+    const { right, width, x, y } = close.getBoundingClientRect()
+    expect(right).toBeLessThanOrEqual(window.right)
+    expect(close.contains(document.elementFromPoint(x + width / 2, y + 10))).toBe(true)
+  })
+})

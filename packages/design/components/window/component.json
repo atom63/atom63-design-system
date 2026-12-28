@@ -23,14 +23,20 @@
       "Set `active` on the front window only, so people see which one takes the keyboard.",
       "Leave out the handler of a control the window does not support; its control is not drawn.",
       "Your window manager owns position, size and stacking; Window draws the frame.",
+      "Put an app’s main tools in the title bar with `variant=\"toolbar\"`: back and forward as `leading`, the rest as children, each group a `ToolbarGroup`.",
+      "Put the app’s places in a `WindowSidebar` between the title bar and the body, not in a sidebar of the body’s own, so the controls sit over it where the system draws them there.",
       "Define the app’s commands once: `WindowMenubar` or the desktop’s `AppMenubar` draws them, and `useAppShortcuts` answers their keys."
     ],
-    "related": ["dialog", "frame", "menubar"]
+    "related": ["dialog", "frame", "menubar", "sidebar", "toolbar"]
   },
   "anatomy": {
     "root": {
       "role": "The window: a region named by its title.",
       "presence": "always"
+    },
+    "edge": {
+      "role": "The inner edge of a theme’s window material, over the parts.",
+      "presence": "optional"
     },
     "title-bar": {
       "role": "The bar to drag the window by, with its controls and title.",
@@ -39,6 +45,30 @@
     "title": {
       "role": "The name of the app or document.",
       "presence": "always"
+    },
+    "heading": {
+      "role": "The app’s half of the title bar: its tools and the title. It starts where the body does when a sidebar runs behind the bar.",
+      "presence": "always"
+    },
+    "toolbar": {
+      "role": "The title bar with the app’s tools in it: taller, with the title at the start.",
+      "presence": "optional"
+    },
+    "tools": {
+      "role": "A group of tools in the title bar.",
+      "presence": "optional"
+    },
+    "tool": {
+      "role": "One tool of a group.",
+      "presence": "optional"
+    },
+    "tool-on": {
+      "role": "A tool that is on, such as the chosen view.",
+      "presence": "optional"
+    },
+    "field": {
+      "role": "A search field in the title bar.",
+      "presence": "optional"
     },
     "controls": {
       "role": "The window’s controls, at the end and in the order the system puts them.",
@@ -74,6 +104,14 @@
     },
     "menu-bar": {
       "role": "The app’s menus, under the title bar where the system keeps them in the window.",
+      "presence": "optional"
+    },
+    "sidebar": {
+      "role": "The app’s places, beside the body: the height of the window, behind the title bar, or under it, as the system does.",
+      "presence": "optional"
+    },
+    "content": {
+      "role": "The body under a title bar with tools, which starts with a hairline.",
       "presence": "optional"
     },
     "body": {
@@ -128,6 +166,16 @@
       "description": "Double-clicking the title bar maximizes or restores the window; on a control it does not.",
       "states": ["front", "maximized"],
       "outcomes": ["double-click-maximizes"]
+    },
+    "tools": {
+      "description": "A press on a tool is the tool’s own: it does not drag, fill or restore the window, and a secondary click on it does not open the window’s menu.",
+      "states": ["front", "inactive"],
+      "outcomes": ["tools-are-not-the-bar"]
+    },
+    "sidebar": {
+      "description": "The sidebar runs the height of the window with the controls over it, or sits under the title bar. Tab reaches the title bar, then the sidebar, then the body.",
+      "states": ["front", "inactive", "maximized"],
+      "outcomes": ["sidebar-follows-the-system"]
     },
     "menu": {
       "description": "Where the system has a window menu, the secondary click on the title bar opens Restore, Minimize, Maximize and Close. Move and Size are not in it, since the window manager owns position and size.",
@@ -202,6 +250,33 @@
           "renderer": "react",
           "file": "packages/ui-react/src/desktop/window/window.test.tsx",
           "name": "maximizes on a double click of the bar, not of a control"
+        }
+      ]
+    },
+    "tools-are-not-the-bar": {
+      "kind": "shared",
+      "description": "Tools before and after the title keep their presses from the bar.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/desktop/window/window.test.tsx",
+          "name": "leaves the presses of tools before and after the title out of the bar handlers"
+        }
+      ]
+    },
+    "sidebar-follows-the-system": {
+      "kind": "shared",
+      "description": "The controls sit over the sidebar on macOS and over the title bar’s end on Windows, and the title starts with the body on macOS.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/desktop/window/window.browser.test.tsx",
+          "name": "runs the sidebar the height of the window on macOS"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/desktop/window/window.browser.test.tsx",
+          "name": "keeps the sidebar under the title bar on Windows"
         }
       ]
     },
@@ -313,6 +388,7 @@
         "window-controls",
         "window-control",
         "window-menu-bar",
+        "window-sidebar",
         "window-body"
       ],
       "visualArchetypes": ["surface"]

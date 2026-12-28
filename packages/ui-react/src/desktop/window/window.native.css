@@ -7,11 +7,23 @@
  */
 
 .a63-Window {
+  position: relative;
+  isolation: isolate;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
   min-width: 0;
   overflow: clip;
+}
+
+/* The inner edge lies over the parts, so a sidebar or a filled body does not cover it. */
+.a63-Window::after {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  pointer-events: none;
+  content: '';
 }
 
 /* A caption bar a theme draws stays this far from the window's edge. */
@@ -25,19 +37,24 @@
   user-select: none;
 }
 
+/* The app's half of the bar. Its parts are laid out as the bar's own, unless a sidebar runs beside it. */
+.a63-Window-heading {
+  display: contents;
+}
+
 /* Equal sides centre the title on the window; the empty side gives way first when space is short. */
 .a63-Window-title-bar[data-title-align='center'] {
   display: grid;
   grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr);
 }
-.a63-Window-title-bar[data-title-align='center'] > .a63-Window-title {
+.a63-Window-title-bar[data-title-align='center'] .a63-Window-title {
   grid-column: 2;
 }
-.a63-Window-title-bar[data-title-align='center'] > .a63-Window-actions {
+.a63-Window-title-bar[data-title-align='center'] .a63-Window-actions {
   grid-column: 3;
   justify-self: end;
 }
-.a63-Window-title-bar[data-title-align='start'] > .a63-Window-title {
+.a63-Window-title-bar[data-title-align='start'] .a63-Window-title {
   flex: 1;
 }
 
@@ -48,9 +65,23 @@
   white-space: nowrap;
 }
 
+.a63-Window-leading,
 .a63-Window-actions {
   display: flex;
+  flex: none;
   align-items: center;
+}
+
+/* In a narrow window the tools give way, never the window's own controls. */
+.a63-Window-actions {
+  flex: initial;
+  min-width: 0;
+}
+
+/* One step between everything that stands on its own in the bar: groups of tools, and a field beside them. */
+.a63-Window-title-bar[data-variant='toolbar'] :is(.a63-Window-leading, .a63-Window-actions),
+.a63-Window .a63-Window-title-bar[data-variant='toolbar'] .a63-Toolbar:has(> .a63-Toolbar-group) {
+  gap: var(--a63-spacing-item);
 }
 
 .a63-Window-controls {
@@ -110,5 +141,95 @@
 @media (forced-colors: active) {
   .a63-Window[data-control-style='traffic'] .a63-Window-controls .a63-Window-light {
     color: ButtonText;
+  }
+}
+
+/* A sidebar sits beside the body, under the bars. The first column is the sidebar's and closes when it is hidden;
+   the second opens only as far as the lights over the sidebar reach past it, so the body never starts after them. */
+.a63-Window:has(> .a63-Window-sidebar) {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  grid-template-columns: minmax(auto, 0) max-content minmax(0, 1fr);
+}
+.a63-Window:has(> .a63-Window-sidebar) > :is(.a63-Window-title-bar, .a63-Window-menu-bar) {
+  grid-column: 1 / -1;
+}
+.a63-Window:has(> .a63-Window-sidebar) > .a63-Window-title-bar {
+  grid-row: 1;
+}
+.a63-Window:has(> .a63-Window-sidebar) > .a63-Window-menu-bar {
+  grid-row: 2;
+}
+.a63-Window:has(> .a63-Window-sidebar) > .a63-Window-body {
+  grid-row: 3;
+  grid-column: 2 / -1;
+}
+.a63-Window-sidebar {
+  box-sizing: border-box;
+  grid-row: 3;
+  grid-column: 1;
+  min-height: 0;
+}
+.a63-Window-sidebar-content {
+  height: 100%;
+  min-height: 0;
+  overflow: auto;
+}
+
+/* Or it runs the height of the window, behind the bar: the controls sit over it, its content starts under them and the app's half of the bar starts where the body does. */
+.a63-Window[data-sidebar='full-height'] > .a63-Window-sidebar {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-row: 1 / -1;
+}
+.a63-Window[data-sidebar='full-height'] > .a63-Window-sidebar > .a63-Window-sidebar-content {
+  grid-row: 3;
+}
+.a63-Window[data-sidebar='full-height']:has(> .a63-Window-sidebar) > .a63-Window-title-bar {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: subgrid;
+  gap: 0;
+  padding-inline: 0;
+}
+.a63-Window[data-sidebar='full-height']:has(> .a63-Window-sidebar)
+  > .a63-Window-title-bar
+  > .a63-Window-controls {
+  grid-column: 1 / 3;
+  min-width: 0;
+  /* The bar's own inset: as its padding it would hold the sidebar's column open. */
+  margin-inline-start: var(--a63-space-3);
+}
+.a63-Window[data-sidebar='full-height']:has(> .a63-Window-sidebar)
+  > .a63-Window-title-bar
+  > .a63-Window-heading {
+  display: flex;
+  grid-column: 3;
+  align-items: center;
+  min-width: 0;
+}
+.a63-Window[data-sidebar='full-height']:has(> .a63-Window-sidebar)
+  > .a63-Window-title-bar
+  .a63-Window-actions {
+  margin-inline-start: auto;
+}
+
+/* The tool that is on keeps the system's selection colours, which its own plate would replace. */
+@media (forced-colors: active) {
+  .a63-Window .a63-Window-title-bar[data-variant='toolbar'] .a63-Toolbar-button[data-pressed] {
+    background-color: Highlight;
+    color: HighlightText;
+  }
+}
+
+/* A theme can draw the edge of the window and of a field in its bar as a shadow only, which forced colors drop. */
+@media (forced-colors: active) {
+  .a63-Window .a63-Window-title-bar[data-variant='toolbar'] .a63-InputGroup {
+    border-width: 1px;
+  }
+  .a63-Window::after {
+    border: 1px solid CanvasText;
   }
 }

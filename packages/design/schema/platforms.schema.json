@@ -106,7 +106,7 @@
         "window": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["controls", "title", "titleBarMenu", "labels"],
+          "required": ["controls", "title", "sidebar", "titleBarMenu", "labels"],
           "properties": {
             "controls": {
               "type": "object",
@@ -136,6 +136,10 @@
             "title": {
               "description": "Where the title sits: centred on the window, or at the start of the bar.",
               "enum": ["center", "start"]
+            },
+            "sidebar": {
+              "description": "Whether a sidebar runs the height of the window, with the controls over it, or sits under the title bar.",
+              "enum": ["full-height", "under-title-bar"]
             },
             "titleBarMenu": {
               "description": "Whether the secondary click on the title bar opens the window's own menu (Restore, Minimize, Maximize, Close).",

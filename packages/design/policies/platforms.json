@@ -12,6 +12,7 @@
           "style": "traffic"
         },
         "title": "center",
+        "sidebar": "full-height",
         "titleBarMenu": false,
         "labels": {
           "close": "Close",
@@ -118,6 +119,7 @@
           "style": "caption"
         },
         "title": "start",
+        "sidebar": "under-title-bar",
         "titleBarMenu": true,
         "labels": {
           "close": "Close",

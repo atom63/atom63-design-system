@@ -16,6 +16,7 @@ import {
   DropdownMenuTrigger,
   UIProvider,
 } from '@atom63/ui-react'
+import { BrowserDemo } from '../../desktop/browser-demo'
 import { OverlayStage, Stack, type ThemeSpecimenGroup } from './kit'
 
 const noop = () => {}
@@ -42,6 +43,18 @@ function WindowSpecimen() {
           </UIProvider>
         ))
       )}
+    </Stack>
+  )
+}
+
+function WindowToolbarSpecimen() {
+  return (
+    <Stack>
+      {osSystems.map(os => (
+        <UIProvider key={os} os={os}>
+          <BrowserDemo place="Documents" />
+        </UIProvider>
+      ))}
     </Stack>
   )
 }
@@ -86,6 +99,7 @@ const groups: readonly ThemeSpecimenGroup[] = [
     title: 'Windows',
     specimens: [
       { covers: ['window'], label: 'Window', Specimen: WindowSpecimen },
+      { covers: ['window'], label: 'Window toolbar', Specimen: WindowToolbarSpecimen },
       { covers: ['selection-box'], label: 'Selection box', Specimen: SelectionBoxSpecimen },
       { covers: ['menubar'], label: 'App menus', Specimen: AppMenusSpecimen },
     ],

@@ -7,10 +7,38 @@ import {
   Window,
   WindowBody,
   WindowMenubar,
+  WindowSidebar,
   WindowTitleBar,
 } from '@atom63/ui-react/desktop'
-import { UIProvider } from '@atom63/ui-react'
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarProvider,
+  Toolbar,
+  ToolbarButton,
+  ToolbarGroup,
+  UIProvider,
+} from '@atom63/ui-react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import {
+  ChevronLeft,
+  ChevronRight,
+  Clock,
+  Columns3,
+  Download,
+  File,
+  Folder,
+  LayoutGrid,
+  List,
+  Share,
+  Tag,
+} from 'lucide-react'
 import { type ReactElement, useEffect, useState } from 'react'
 
 const meta = {
@@ -234,3 +262,104 @@ export const AccessKeys: Story = {
     </UIProvider>
   ),
 }
+
+const places = [
+  { icon: Clock, label: 'Recents' },
+  { icon: Folder, label: 'Desktop' },
+  { icon: File, label: 'Documents' },
+  { icon: Download, label: 'Downloads' },
+]
+
+/** A file browser: its tools are in the title bar and its places in a sidebar. */
+function Browser({ active, name }: { active: boolean; name: string }): ReactElement {
+  return (
+    <Window active={active} className="@container" style={{ blockSize: 300 }}>
+      <WindowTitleBar
+        leading={
+          <Toolbar aria-label={`${name}, history`}>
+            <ToolbarGroup aria-label="History">
+              <ToolbarButton aria-label="Back" size="icon">
+                <ChevronLeft />
+              </ToolbarButton>
+              <ToolbarButton aria-label="Forward" disabled size="icon">
+                <ChevronRight />
+              </ToolbarButton>
+            </ToolbarGroup>
+          </Toolbar>
+        }
+        onClose={noop}
+        onMaximize={noop}
+        onMinimize={noop}
+        title={name}
+        variant="toolbar"
+      >
+        <Toolbar aria-label={`${name}, view`} className="@max-md:hidden">
+          <ToolbarGroup aria-label="View">
+            <ToolbarButton aria-label="Icons" pressed size="icon">
+              <LayoutGrid />
+            </ToolbarButton>
+            <ToolbarButton aria-label="List" pressed={false} size="icon">
+              <List />
+            </ToolbarButton>
+            <ToolbarButton aria-label="Columns" pressed={false} size="icon">
+              <Columns3 />
+            </ToolbarButton>
+          </ToolbarGroup>
+          <ToolbarGroup aria-label="Actions">
+            <ToolbarButton aria-label="Share" size="icon">
+              <Share />
+            </ToolbarButton>
+            <ToolbarButton aria-label="Tags" size="icon">
+              <Tag />
+            </ToolbarButton>
+          </ToolbarGroup>
+        </Toolbar>
+      </WindowTitleBar>
+      <WindowSidebar className="@max-md:hidden">
+        <SidebarProvider style={{ minHeight: 0 }}>
+          <Sidebar role="none" collapsible="none" style={{ inlineSize: '100%' }}>
+            <SidebarContent>
+              <SidebarGroup>
+                <SidebarGroupLabel>Favorites</SidebarGroupLabel>
+                <SidebarGroupContent>
+                  <SidebarMenu>
+                    {places.map(({ icon: Icon, label }) => (
+                      <SidebarMenuItem key={label}>
+                        <SidebarMenuButton isActive={label === 'Documents'}>
+                          <Icon />
+                          <span>{label}</span>
+                        </SidebarMenuButton>
+                      </SidebarMenuItem>
+                    ))}
+                  </SidebarMenu>
+                </SidebarGroupContent>
+              </SidebarGroup>
+            </SidebarContent>
+          </Sidebar>
+        </SidebarProvider>
+      </WindowSidebar>
+      <WindowBody style={{ fontSize: 14, padding: 16 }}>Documents</WindowBody>
+    </Window>
+  )
+}
+
+function Browsers({ mode }: { mode: 'dark' | 'light' }): ReactElement {
+  return (
+    <div style={{ display: 'grid', gap: 12, inlineSize: 'min(45rem, 100vw - 2rem)' }}>
+      {themes.flatMap(theme =>
+        osSystems.map(os => (
+          <UIProvider key={theme + os} mode={mode} os={os} theme={theme}>
+            <div style={{ background: 'var(--a63-surface-page)', padding: 24 }}>
+              <Browser active name={`${theme} ${os}`} />
+            </div>
+          </UIProvider>
+        ))
+      )}
+    </div>
+  )
+}
+
+/** An app's tools share the title bar, and a sidebar runs beside its body: behind the bar on macOS, under it on Windows. */
+export const ToolsLight: Story = { render: () => <Browsers mode="light" /> }
+
+export const ToolsDark: Story = { render: () => <Browsers mode="dark" /> }

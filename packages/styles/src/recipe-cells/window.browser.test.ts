@@ -40,8 +40,27 @@ async function draw(id: string): Promise<Drawn> {
     })
   )
   const menuBar = element('div', 'menu-bar')
-  bar.append(controls, title)
-  root.append(bar, menuBar, probes.root)
+  const heading = element('div', 'heading')
+  bar.append(controls, title, heading)
+  const toolbar = element('div', 'title-bar')
+  toolbar.dataset.variant = 'toolbar'
+  const [tools, tool, toolOn, field] = [
+    'a63-Toolbar-group',
+    'a63-Toolbar-button',
+    'a63-Toolbar-button',
+    'a63-InputGroup',
+  ].map(name => {
+    const node = document.createElement('div')
+    node.className = name
+    return node
+  })
+  if (!tools || !tool || !toolOn || !field) throw new Error('no tools')
+  toolOn.dataset.pressed = ''
+  tools.append(tool, toolOn)
+  toolbar.append(tools, field)
+  const content = element('div', 'body')
+  const sidebar = element('div', 'sidebar')
+  root.append(bar, menuBar, toolbar, sidebar, content, probes.root)
   host.replaceChildren(root)
   // Close has fills of its own, so the plain control is Minimize.
   const pressed = [buttons.close, buttons.minimize]
@@ -56,6 +75,14 @@ async function draw(id: string): Promise<Drawn> {
       root,
       'title-bar': bar,
       'menu-bar': menuBar,
+      heading,
+      toolbar,
+      tools,
+      tool,
+      'tool-on': toolOn,
+      field,
+      content,
+      sidebar,
       title,
       controls,
       control: buttons.minimize,
@@ -64,6 +91,7 @@ async function draw(id: string): Promise<Drawn> {
       ...buttons,
     },
     probes,
+    pseudos: { edge: { element: root, pseudo: '::after' } },
   }
 }
 

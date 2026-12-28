@@ -49,6 +49,8 @@ Figma or iOS, the bullets here win.
 - **macOS and Windows habits (2026-12-27):** steps 1 to 3 of the first tier are merged (#1047, #1050, #1054): dialog
   action order, shortcuts, the window frame and an app's menus (`@atom63/ui-react/desktop`) follow the `os` axis. Record and what is next:
   [`docs/runs/2026-12-27-macos-windows-habits.md`](../runs/2026-12-27-macos-windows-habits.md).
+- **Today's macOS as a theme (2026-12-28):** `macos`, beside Aqua, with the tools in the window's title bar and a
+  full-height sidebar (#1075 and the pull request after it). Record: [`docs/runs/2026-12-28-macos-theme.md`](../runs/2026-12-28-macos-theme.md).
 - **Open:** lead-harness run outcomes and open questions are in "Outcomes and open questions" at the end.
 
 ## 已确认的前提

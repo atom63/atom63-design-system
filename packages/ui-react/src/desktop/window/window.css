@@ -12,11 +12,23 @@
  */
 
 .a63-Window {
+  position: relative;
+  isolation: isolate;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
   min-width: 0;
   overflow: clip;
+}
+
+/* The inner edge lies over the parts, so a sidebar or a filled body does not cover it. */
+.a63-Window::after {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  pointer-events: none;
+  content: '';
 }
 
 /* A caption bar a theme draws stays this far from the window's edge. */
@@ -30,19 +42,24 @@
   user-select: none;
 }
 
+/* The app's half of the bar. Its parts are laid out as the bar's own, unless a sidebar runs beside it. */
+.a63-Window-heading {
+  display: contents;
+}
+
 /* Equal sides centre the title on the window; the empty side gives way first when space is short. */
 .a63-Window-title-bar[data-title-align='center'] {
   display: grid;
   grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr);
 }
-.a63-Window-title-bar[data-title-align='center'] > .a63-Window-title {
+.a63-Window-title-bar[data-title-align='center'] .a63-Window-title {
   grid-column: 2;
 }
-.a63-Window-title-bar[data-title-align='center'] > .a63-Window-actions {
+.a63-Window-title-bar[data-title-align='center'] .a63-Window-actions {
   grid-column: 3;
   justify-self: end;
 }
-.a63-Window-title-bar[data-title-align='start'] > .a63-Window-title {
+.a63-Window-title-bar[data-title-align='start'] .a63-Window-title {
   flex: 1;
 }
 
@@ -53,9 +70,23 @@
   white-space: nowrap;
 }
 
+.a63-Window-leading,
 .a63-Window-actions {
   display: flex;
+  flex: none;
   align-items: center;
+}
+
+/* In a narrow window the tools give way, never the window's own controls. */
+.a63-Window-actions {
+  flex: initial;
+  min-width: 0;
+}
+
+/* One step between everything that stands on its own in the bar: groups of tools, and a field beside them. */
+.a63-Window-title-bar[data-variant='toolbar'] :is(.a63-Window-leading, .a63-Window-actions),
+.a63-Window .a63-Window-title-bar[data-variant='toolbar'] .a63-Toolbar:has(> .a63-Toolbar-group) {
+  gap: var(--a63-spacing-item);
 }
 
 .a63-Window-controls {
@@ -116,21 +147,29 @@
   background-color: var(--a63-surface-panel);
   background-image: var(--a63-overlay-gloss), var(--a63-overlay-texture-image);
   background-blend-mode: normal, var(--a63-overlay-texture-blend);
-  box-shadow:
-    var(--a63-overlay-inner-shadow, none), var(--a63-window-shadow, var(--a63-elevation-3));
+  box-shadow: var(--a63-window-shadow, var(--a63-elevation-3));
   color: var(--a63-text-primary);
 }
 
 /* Behind another window, it sits lower. */
 .a63-Window[data-inactive] {
-  box-shadow:
-    var(--a63-overlay-inner-shadow, none), var(--a63-window-inactive-shadow, var(--a63-elevation-2));
+  box-shadow: var(--a63-window-inactive-shadow, var(--a63-elevation-2));
 }
 
 /* Filling the screen, it has no corners, edge or shadow. */
 .a63-Window[data-maximized] {
   --window-radius: 0px;
   border-width: 0;
+  box-shadow: none;
+}
+
+/* The inner edge of the overlay material, over the parts. */
+.a63-Window::after {
+  box-shadow: var(--a63-overlay-inner-shadow, none);
+}
+
+/* Filling the screen, it has no inner edge either. */
+.a63-Window[data-maximized]::after {
   box-shadow: none;
 }
 
@@ -168,6 +207,72 @@
     var(--a63-dialog-caption-font-weight, var(--font-weight-medium))
   );
   line-height: 1.375;
+}
+
+/* The app’s half of the bar, where a full-height sidebar runs beside it: the bar’s own gap and end inset, and a group step after the sidebar. */
+.a63-Window .a63-Window-heading {
+  gap: var(--a63-spacing-item);
+  padding-inline-start: var(--a63-spacing-group);
+  padding-inline-end: var(--a63-space-2);
+}
+
+/* With the app’s tools in it, the bar is as tall as the system draws a toolbar. */
+.a63-Window .a63-Window-title-bar[data-variant='toolbar'] {
+  height: var(--a63-os-window-toolbar-height);
+  gap: var(--a63-spacing-item);
+}
+
+/* Beside lights the tools end as near the edge as they sit to the top. */
+.a63-Window[data-control-style='traffic'] .a63-Window-title-bar[data-variant='toolbar'] {
+  padding-inline-end: var(--a63-space-2);
+}
+
+/* A group of tools in the bar. It has no plate of its own unless the theme gives it one. */
+.a63-Window .a63-Window-title-bar[data-variant='toolbar'] .a63-Toolbar-group {
+  min-height: var(--a63-window-tools-height, 0);
+  padding-inline: var(--a63-window-tools-padding-inline, 0);
+  border-radius: var(--a63-window-tools-radius, var(--radius-md));
+  background-color: var(--a63-window-tools-background, transparent);
+  box-shadow: var(--a63-window-tools-shadow, none);
+}
+
+/* A tool in the bar keeps its own corner unless the theme rounds it to its capsule. */
+.a63-Window .a63-Window-title-bar[data-variant='toolbar'] .a63-Toolbar-button {
+  border-radius: var(--a63-window-tool-radius, var(--button-radius));
+}
+
+/* A tool that is on takes a plate that reads on its group’s, and stays level with the others. */
+.a63-Window .a63-Window-title-bar[data-variant='toolbar'] .a63-Toolbar-button[data-pressed] {
+  background-color: var(--a63-window-tool-on-background, var(--button-state-active-background));
+  transform: none;
+}
+
+/* A search field in the bar is a capsule of its own where groups of tools are, and a field of its variant elsewhere. */
+.a63-Window .a63-Window-title-bar[data-variant='toolbar'] .a63-InputGroup {
+  min-height: var(--a63-window-tools-height, 0px);
+  border-width: var(
+    --a63-window-field-border-width,
+    var(--a63-field-border-width, var(--a63-control-border-width))
+  );
+  border-radius: var(--a63-window-field-radius, var(--input-radius));
+  background-color: var(--a63-window-field-background, var(--input-background));
+  box-shadow: var(--a63-window-field-shadow, var(--input-shadow));
+}
+
+/* Under a toolbar the content starts with a hairline. */
+.a63-Window .a63-Window-title-bar[data-variant='toolbar'] ~ .a63-Window-body {
+  border-block-start-width: var(--a63-window-toolbar-border-width, var(--a63-control-border-width));
+  border-block-start-style: solid;
+  border-block-start-color: var(--a63-window-toolbar-border-color, var(--a63-border-subtle));
+}
+
+/* The sidebar: its own surface, with a hairline before the content. */
+.a63-Window .a63-Window-sidebar {
+  width: var(--a63-window-sidebar-width, 15rem);
+  background-color: var(--a63-surface-sidebar);
+  border-inline-end-width: var(--a63-window-sidebar-border-width, var(--a63-control-border-width));
+  border-inline-end-style: solid;
+  border-inline-end-color: var(--a63-border-subtle);
 }
 
 /* The bar of the app’s menus: half a step in from the start, so the first menu’s name lines up with the title. */
@@ -275,6 +380,11 @@
   color: var(--a63-text-secondary);
 }
 
+/* The tools go quiet with it. */
+.a63-Window[data-inactive] .a63-Window-title-bar[data-variant='toolbar'] .a63-Toolbar-button {
+  color: var(--a63-text-secondary);
+}
+
 /* Under the pointer a caption cell takes a quiet fill. */
 @media (hover: hover) {
   .a63-Window[data-control-style='caption'] .a63-Window-controls .a63-Window-control:hover {
@@ -330,5 +440,95 @@
 @media (forced-colors: active) {
   .a63-Window[data-control-style='traffic'] .a63-Window-controls .a63-Window-light {
     color: ButtonText;
+  }
+}
+
+/* A sidebar sits beside the body, under the bars. The first column is the sidebar's and closes when it is hidden;
+   the second opens only as far as the lights over the sidebar reach past it, so the body never starts after them. */
+.a63-Window:has(> .a63-Window-sidebar) {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  grid-template-columns: minmax(auto, 0) max-content minmax(0, 1fr);
+}
+.a63-Window:has(> .a63-Window-sidebar) > :is(.a63-Window-title-bar, .a63-Window-menu-bar) {
+  grid-column: 1 / -1;
+}
+.a63-Window:has(> .a63-Window-sidebar) > .a63-Window-title-bar {
+  grid-row: 1;
+}
+.a63-Window:has(> .a63-Window-sidebar) > .a63-Window-menu-bar {
+  grid-row: 2;
+}
+.a63-Window:has(> .a63-Window-sidebar) > .a63-Window-body {
+  grid-row: 3;
+  grid-column: 2 / -1;
+}
+.a63-Window-sidebar {
+  box-sizing: border-box;
+  grid-row: 3;
+  grid-column: 1;
+  min-height: 0;
+}
+.a63-Window-sidebar-content {
+  height: 100%;
+  min-height: 0;
+  overflow: auto;
+}
+
+/* Or it runs the height of the window, behind the bar: the controls sit over it, its content starts under them and the app's half of the bar starts where the body does. */
+.a63-Window[data-sidebar='full-height'] > .a63-Window-sidebar {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-row: 1 / -1;
+}
+.a63-Window[data-sidebar='full-height'] > .a63-Window-sidebar > .a63-Window-sidebar-content {
+  grid-row: 3;
+}
+.a63-Window[data-sidebar='full-height']:has(> .a63-Window-sidebar) > .a63-Window-title-bar {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: subgrid;
+  gap: 0;
+  padding-inline: 0;
+}
+.a63-Window[data-sidebar='full-height']:has(> .a63-Window-sidebar)
+  > .a63-Window-title-bar
+  > .a63-Window-controls {
+  grid-column: 1 / 3;
+  min-width: 0;
+  /* The bar's own inset: as its padding it would hold the sidebar's column open. */
+  margin-inline-start: var(--a63-space-3);
+}
+.a63-Window[data-sidebar='full-height']:has(> .a63-Window-sidebar)
+  > .a63-Window-title-bar
+  > .a63-Window-heading {
+  display: flex;
+  grid-column: 3;
+  align-items: center;
+  min-width: 0;
+}
+.a63-Window[data-sidebar='full-height']:has(> .a63-Window-sidebar)
+  > .a63-Window-title-bar
+  .a63-Window-actions {
+  margin-inline-start: auto;
+}
+
+/* The tool that is on keeps the system's selection colours, which its own plate would replace. */
+@media (forced-colors: active) {
+  .a63-Window .a63-Window-title-bar[data-variant='toolbar'] .a63-Toolbar-button[data-pressed] {
+    background-color: Highlight;
+    color: HighlightText;
+  }
+}
+
+/* A theme can draw the edge of the window and of a field in its bar as a shadow only, which forced colors drop. */
+@media (forced-colors: active) {
+  .a63-Window .a63-Window-title-bar[data-variant='toolbar'] .a63-InputGroup {
+    border-width: 1px;
+  }
+  .a63-Window::after {
+    border: 1px solid CanvasText;
   }
 }

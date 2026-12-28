@@ -191,6 +191,9 @@ export interface WindowProps extends React_2.ComponentProps<'section'> {
 }
 
 // @public
+export function WindowSidebar(input: React_2.ComponentProps<'div'>): React_2.ReactElement;
+
+// @public
 export function WindowTitleBar(input: WindowTitleBarProps): React_2.ReactElement;
 
 // @public (undocumented)
@@ -199,10 +202,12 @@ export interface WindowTitleBarProps extends Omit<React_2.ComponentProps<'div'>,
     // Warning: (ae-forgotten-export) The symbol "WindowIconName" needs to be exported by the entry point index.d.ts
     icons?: Partial<Record<WindowIconName, React_2.ReactNode>>;
     labels?: Partial<Record<WindowIconName, string>>;
+    leading?: React_2.ReactNode;
     onClose?: () => void;
     onMaximize?: () => void;
     onMinimize?: () => void;
     title: React_2.ReactNode;
+    variant?: 'title' | 'toolbar';
 }
 
 // (No @packageDocumentation comment for this package)

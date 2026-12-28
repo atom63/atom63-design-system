@@ -68,20 +68,10 @@
           ]
         },
         "box-shadow": {
-          "list": [
-            {
-              "var": "--a63-overlay-inner-shadow",
-              "fallback": {
-                "keyword": "none"
-              }
-            },
-            {
-              "var": "--a63-window-shadow",
-              "fallback": {
-                "var": "--a63-elevation-3"
-              }
-            }
-          ]
+          "var": "--a63-window-shadow",
+          "fallback": {
+            "var": "--a63-elevation-3"
+          }
         },
         "color": {
           "var": "--a63-text-primary"
@@ -95,20 +85,10 @@
       },
       "properties": {
         "box-shadow": {
-          "list": [
-            {
-              "var": "--a63-overlay-inner-shadow",
-              "fallback": {
-                "keyword": "none"
-              }
-            },
-            {
-              "var": "--a63-window-inactive-shadow",
-              "fallback": {
-                "var": "--a63-elevation-2"
-              }
-            }
-          ]
+          "var": "--a63-window-inactive-shadow",
+          "fallback": {
+            "var": "--a63-elevation-2"
+          }
         }
       }
     },
@@ -124,6 +104,31 @@
       },
       "properties": {
         "border-width": 0,
+        "box-shadow": {
+          "keyword": "none"
+        }
+      }
+    },
+    {
+      "description": "The inner edge of the overlay material, over the parts.",
+      "part": "edge",
+      "when": {},
+      "properties": {
+        "box-shadow": {
+          "var": "--a63-overlay-inner-shadow",
+          "fallback": {
+            "keyword": "none"
+          }
+        }
+      }
+    },
+    {
+      "description": "Filling the screen, it has no inner edge either.",
+      "part": "edge",
+      "when": {
+        "state": "maximized"
+      },
+      "properties": {
         "box-shadow": {
           "keyword": "none"
         }
@@ -236,6 +241,199 @@
           }
         },
         "line-height": 1.375
+      }
+    },
+    {
+      "description": "The app’s half of the bar, where a full-height sidebar runs beside it: the bar’s own gap and end inset, and a group step after the sidebar.",
+      "part": "heading",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-spacing-item"
+        },
+        "padding-inline-start": {
+          "var": "--a63-spacing-group"
+        },
+        "padding-inline-end": {
+          "var": "--a63-space-2"
+        }
+      }
+    },
+    {
+      "description": "With the app’s tools in it, the bar is as tall as the system draws a toolbar.",
+      "part": "toolbar",
+      "when": {},
+      "properties": {
+        "height": {
+          "var": "--a63-os-window-toolbar-height"
+        },
+        "gap": {
+          "var": "--a63-spacing-item"
+        }
+      }
+    },
+    {
+      "description": "Beside lights the tools end as near the edge as they sit to the top.",
+      "part": "toolbar",
+      "when": {
+        "controlStyle": "traffic"
+      },
+      "properties": {
+        "padding-inline-end": {
+          "var": "--a63-space-2"
+        }
+      }
+    },
+    {
+      "description": "A group of tools in the bar. It has no plate of its own unless the theme gives it one.",
+      "part": "tools",
+      "when": {},
+      "properties": {
+        "min-height": {
+          "var": "--a63-window-tools-height",
+          "fallback": 0
+        },
+        "padding-inline": {
+          "var": "--a63-window-tools-padding-inline",
+          "fallback": 0
+        },
+        "border-radius": {
+          "var": "--a63-window-tools-radius",
+          "fallback": {
+            "var": "--radius-md"
+          }
+        },
+        "background-color": {
+          "var": "--a63-window-tools-background",
+          "fallback": {
+            "keyword": "transparent"
+          }
+        },
+        "box-shadow": {
+          "var": "--a63-window-tools-shadow",
+          "fallback": {
+            "keyword": "none"
+          }
+        }
+      }
+    },
+    {
+      "description": "A tool in the bar keeps its own corner unless the theme rounds it to its capsule.",
+      "part": "tool",
+      "when": {},
+      "properties": {
+        "border-radius": {
+          "var": "--a63-window-tool-radius",
+          "fallback": {
+            "var": "--button-radius"
+          }
+        }
+      }
+    },
+    {
+      "description": "A tool that is on takes a plate that reads on its group’s, and stays level with the others.",
+      "part": "tool-on",
+      "when": {},
+      "properties": {
+        "background-color": {
+          "var": "--a63-window-tool-on-background",
+          "fallback": {
+            "var": "--button-state-active-background"
+          }
+        },
+        "transform": {
+          "keyword": "none"
+        }
+      }
+    },
+    {
+      "description": "A search field in the bar is a capsule of its own where groups of tools are, and a field of its variant elsewhere.",
+      "part": "field",
+      "when": {},
+      "properties": {
+        "min-height": {
+          "var": "--a63-window-tools-height",
+          "fallback": {
+            "dim": [0, "px"]
+          }
+        },
+        "border-width": {
+          "var": "--a63-window-field-border-width",
+          "fallback": {
+            "var": "--a63-field-border-width",
+            "fallback": {
+              "var": "--a63-control-border-width"
+            }
+          }
+        },
+        "border-radius": {
+          "var": "--a63-window-field-radius",
+          "fallback": {
+            "var": "--input-radius"
+          }
+        },
+        "background-color": {
+          "var": "--a63-window-field-background",
+          "fallback": {
+            "var": "--input-background"
+          }
+        },
+        "box-shadow": {
+          "var": "--a63-window-field-shadow",
+          "fallback": {
+            "var": "--input-shadow"
+          }
+        }
+      }
+    },
+    {
+      "description": "Under a toolbar the content starts with a hairline.",
+      "part": "content",
+      "when": {},
+      "properties": {
+        "border-block-start-width": {
+          "var": "--a63-window-toolbar-border-width",
+          "fallback": {
+            "var": "--a63-control-border-width"
+          }
+        },
+        "border-block-start-style": {
+          "keyword": "solid"
+        },
+        "border-block-start-color": {
+          "var": "--a63-window-toolbar-border-color",
+          "fallback": {
+            "var": "--a63-border-subtle"
+          }
+        }
+      }
+    },
+    {
+      "description": "The sidebar: its own surface, with a hairline before the content.",
+      "part": "sidebar",
+      "when": {},
+      "properties": {
+        "width": {
+          "var": "--a63-window-sidebar-width",
+          "fallback": {
+            "dim": [15, "rem"]
+          }
+        },
+        "background-color": {
+          "var": "--a63-surface-sidebar"
+        },
+        "border-inline-end-width": {
+          "var": "--a63-window-sidebar-border-width",
+          "fallback": {
+            "var": "--a63-control-border-width"
+          }
+        },
+        "border-inline-end-style": {
+          "keyword": "solid"
+        },
+        "border-inline-end-color": {
+          "var": "--a63-border-subtle"
+        }
       }
     },
     {
@@ -563,6 +761,18 @@
       "part": "control",
       "when": {
         "controlStyle": "caption",
+        "state": "inactive"
+      },
+      "properties": {
+        "color": {
+          "var": "--a63-text-secondary"
+        }
+      }
+    },
+    {
+      "description": "The tools go quiet with it.",
+      "part": "tool",
+      "when": {
         "state": "inactive"
       },
       "properties": {

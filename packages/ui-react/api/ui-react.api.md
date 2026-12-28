@@ -3558,7 +3558,9 @@ export function Toolbar(input: ToolbarProps): React$1.ReactElement;
 export function ToolbarButton(input: ToolbarButtonProps): React$1.ReactElement;
 
 // @public
-export type ToolbarButtonProps = Omit<ButtonProps, 'render'> & Pick<ToolbarPrimitive.Button.Props, 'focusableWhenDisabled'>;
+export type ToolbarButtonProps = Omit<ButtonProps, 'render'> & Pick<ToolbarPrimitive.Button.Props, 'focusableWhenDisabled'> & {
+    pressed?: boolean;
+};
 
 // @public (undocumented)
 export function ToolbarGroup(input: ToolbarPrimitive.Group.Props): React$1.ReactElement;

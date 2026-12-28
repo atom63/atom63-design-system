@@ -14,6 +14,8 @@
   :root,
   [data-a63-os='macos'] {
     --a63-os-window-titlebar-height: 2.75rem;
+    /* A title bar with the app’s tools in it. */
+    --a63-os-window-toolbar-height: 3.25rem;
     --a63-os-window-action-size: 1.5rem;
     --a63-os-window-action-width: 1.5rem;
     --a63-os-window-action-gap: 0rem;
@@ -31,6 +33,8 @@
   /* source: packages/design/tokens/os.resolver.json#/modifiers/os/contexts/windows */
   [data-a63-os='windows'] {
     --a63-os-window-titlebar-height: 2.75rem;
+    /* A title bar with the app’s tools in it. */
+    --a63-os-window-toolbar-height: 3rem;
     --a63-os-window-action-size: 2.75rem;
     --a63-os-window-action-width: 2.875rem;
     --a63-os-window-action-gap: 0rem;

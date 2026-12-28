@@ -62,12 +62,16 @@ export function ToolbarSeparator({
 
 /** A toolbar action: a Button, ghost and muted unless you say otherwise (rule 6). */
 export type ToolbarButtonProps = Omit<ButtonProps, 'render'> &
-  Pick<ToolbarPrimitive.Button.Props, 'focusableWhenDisabled'>
+  Pick<ToolbarPrimitive.Button.Props, 'focusableWhenDisabled'> & {
+    /** Makes the action a toggle, such as the view that is chosen, and says whether it is on. */
+    pressed?: boolean
+  }
 
 export function ToolbarButton({
   className,
   disabled,
   focusableWhenDisabled,
+  pressed,
   tone = 'muted',
   variant = 'ghost',
   ...props
@@ -78,7 +82,9 @@ export function ToolbarButton({
       focusableWhenDisabled={focusableWhenDisabled}
       render={
         <Button
+          aria-pressed={pressed}
           className={cn('a63-Toolbar-button', className)}
+          data-pressed={pressed ? '' : undefined}
           tone={tone}
           variant={variant}
           {...props}

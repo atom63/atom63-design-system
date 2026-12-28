@@ -72,6 +72,22 @@ describe('Toolbar', () => {
     expect(bold).toHaveAttribute('data-tone', 'muted')
   })
 
+  it('shows and says that a tool is on', () => {
+    render(
+      <Toolbar aria-label="View">
+        <ToolbarButton pressed>Icons</ToolbarButton>
+        <ToolbarButton pressed={false}>List</ToolbarButton>
+        <ToolbarButton>Share</ToolbarButton>
+      </Toolbar>
+    )
+    const icons = screen.getByRole('button', { name: 'Icons', pressed: true })
+    expect(icons).toHaveAttribute('data-pressed')
+    expect(screen.getByRole('button', { name: 'List', pressed: false })).not.toHaveAttribute(
+      'data-pressed'
+    )
+    expect(screen.getByRole('button', { name: 'Share' })).not.toHaveAttribute('aria-pressed')
+  })
+
   it('walks links with the arrow keys, as real links that look like its buttons', async () => {
     const user = userEvent.setup()
     render(

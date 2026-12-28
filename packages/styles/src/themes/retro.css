@@ -284,6 +284,8 @@
     --a63-rating-on-color: var(--retro-bevel-dark);
     --a63-rating-on-background: oklch(0.905 0.182 98.111) /* --color-yellow-300 */;
     --a63-avatar-radius-default: 0;
+    /* Tools on the title bar sit on a plate of the window’s own colour, or they would not read on the bar. */
+    --a63-window-tools-background: var(--a63-surface-panel);
     /* A push button: white and black outside, pale grey and mid grey inside, a pixel each. */
     --retro-bevel-raised:
       inset 1px 1px 0 var(--retro-bevel-light), inset -1px -1px 0 var(--retro-bevel-dark),
@@ -1311,6 +1313,7 @@
       var(--retro-bevel-outer-dark) var(--retro-bevel-outer-light);
     --a63-widget-shadow:
       inset 1px 1px 0 var(--retro-bevel-soft), inset -1px -1px 0 var(--retro-bevel-shade);
+    --a63-window-tools-background: var(--a63-surface-panel);
     --retro-bevel-dark: var(--a63-if-light, var(--surface-light-12)) var(--a63-if-dark, black);
     --retro-bevel-emboss: var(--a63-if-light, var(--retro-bevel-light))
       var(--a63-if-dark, var(--retro-bevel-outer-dark));

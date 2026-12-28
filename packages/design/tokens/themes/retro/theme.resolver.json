@@ -931,7 +931,10 @@
                 },
                 "height": {
                   "$type": "dimension",
-                  "$value": { "value": 1.75, "unit": "rem" },
+                  "$value": {
+                    "value": 1.75,
+                    "unit": "rem"
+                  },
                   "$description": "The height of a window’s title bar."
                 },
                 "padding": {
@@ -2385,6 +2388,15 @@
               "radius-default": {
                 "$type": "number",
                 "$value": 0
+              }
+            },
+            "window": {
+              "tools": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{a63.surface.panel}",
+                  "$description": "Tools on the title bar sit on a plate of the window’s own colour, or they would not read on the bar."
+                }
               }
             }
           },
@@ -3970,8 +3982,19 @@
                     "mix": {
                       "space": "oklab",
                       "stops": [
-                        { "color": { "ref": "surface.light.11" }, "weight": { "dim": [90, "%"] } },
-                        { "color": { "ref": "surface.light.12" } }
+                        {
+                          "color": {
+                            "ref": "surface.light.11"
+                          },
+                          "weight": {
+                            "dim": [90, "%"]
+                          }
+                        },
+                        {
+                          "color": {
+                            "ref": "surface.light.12"
+                          }
+                        }
                       ]
                     }
                   }
@@ -5053,10 +5076,18 @@
                               "space": "oklab",
                               "stops": [
                                 {
-                                  "color": { "ref": "surface.dark.7" },
-                                  "weight": { "dim": [100, "%"] }
+                                  "color": {
+                                    "ref": "surface.dark.7"
+                                  },
+                                  "weight": {
+                                    "dim": [100, "%"]
+                                  }
                                 },
-                                { "color": { "ref": "surface.dark.6" } }
+                                {
+                                  "color": {
+                                    "ref": "surface.dark.6"
+                                  }
+                                }
                               ]
                             }
                           },
@@ -5282,10 +5313,18 @@
                               "space": "oklab",
                               "stops": [
                                 {
-                                  "color": { "ref": "surface.dark.11" },
-                                  "weight": { "dim": [92, "%"] }
+                                  "color": {
+                                    "ref": "surface.dark.11"
+                                  },
+                                  "weight": {
+                                    "dim": [92, "%"]
+                                  }
                                 },
-                                { "color": { "ref": "surface.dark.12" } }
+                                {
+                                  "color": {
+                                    "ref": "surface.dark.12"
+                                  }
+                                }
                               ]
                             }
                           },
@@ -5360,8 +5399,19 @@
                     "mix": {
                       "space": "oklab",
                       "stops": [
-                        { "color": { "ref": "surface.dark.11" }, "weight": { "dim": [70, "%"] } },
-                        { "color": { "ref": "surface.dark.10" } }
+                        {
+                          "color": {
+                            "ref": "surface.dark.11"
+                          },
+                          "weight": {
+                            "dim": [70, "%"]
+                          }
+                        },
+                        {
+                          "color": {
+                            "ref": "surface.dark.10"
+                          }
+                        }
                       ]
                     }
                   }
@@ -6587,7 +6637,10 @@
                 "margin": {
                   "inline": {
                     "$type": "dimension",
-                    "$value": { "value": -0.125, "unit": "rem" },
+                    "$value": {
+                      "value": -0.125,
+                      "unit": "rem"
+                    },
                     "$description": "Again on a nested density scope, which changes the popup’s padding.",
                     "$extensions": {
                       "io.atom63.derive": {
@@ -6598,8 +6651,12 @@
                             {
                               "fn": "min",
                               "args": [
-                                { "dim": [0.125, "rem"] },
-                                { "ref": "a63.menu.popup.padding" }
+                                {
+                                  "dim": [0.125, "rem"]
+                                },
+                                {
+                                  "ref": "a63.menu.popup.padding"
+                                }
                               ]
                             }
                           ]
@@ -6633,7 +6690,9 @@
     {
       "$ref": "#/sets/04-data-a63-theme-retro-radius-scope"
     },
-    { "$ref": "#/sets/05-data-a63-theme-retro-density-scope" }
+    {
+      "$ref": "#/sets/05-data-a63-theme-retro-density-scope"
+    }
   ],
   "$extensions": {
     "io.atom63.css": {

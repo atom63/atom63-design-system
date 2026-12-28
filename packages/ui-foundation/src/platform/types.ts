@@ -28,6 +28,8 @@ export interface WindowConvention {
     readonly style: 'traffic' | 'caption'
   }
   readonly title: 'center' | 'start'
+  /** Whether a sidebar runs the height of the window, with the controls over it. */
+  readonly sidebar: 'full-height' | 'under-title-bar'
   /** Whether the secondary click on the title bar opens the window's own menu. */
   readonly titleBarMenu: boolean
   readonly labels: Readonly<Record<WindowAction | 'restore', string>>

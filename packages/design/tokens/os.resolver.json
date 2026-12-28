@@ -19,6 +19,16 @@
                       }
                     }
                   },
+                  "toolbar": {
+                    "height": {
+                      "$type": "dimension",
+                      "$value": {
+                        "value": 3.25,
+                        "unit": "rem"
+                      },
+                      "$description": "A title bar with the app’s tools in it."
+                    }
+                  },
                   "action": {
                     "size": {
                       "$type": "dimension",
@@ -129,6 +139,16 @@
                         "value": 2.75,
                         "unit": "rem"
                       }
+                    }
+                  },
+                  "toolbar": {
+                    "height": {
+                      "$type": "dimension",
+                      "$value": {
+                        "value": 3,
+                        "unit": "rem"
+                      },
+                      "$description": "A title bar with the app’s tools in it."
                     }
                   },
                   "action": {
