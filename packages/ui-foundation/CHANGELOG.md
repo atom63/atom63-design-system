@@ -1,5 +1,11 @@
 # @atom63/ui-foundation
 
+## 0.2.0-beta.48
+
+### Patch Changes
+
+- [#1082](https://github.com/atom63/atom63-design-system/pull/1082) [`ea74aa3`](https://github.com/atom63/atom63-design-system/commit/ea74aa3d115a5193464866a885c5386227b02ad6) Thanks [@atom63](https://github.com/atom63)! - The macOS entry of the generated theme list counts one token less: `--a63-window-tools-padding-inline` is gone.
+
 ## 0.2.0-beta.47
 
 ### Minor Changes

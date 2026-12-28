@@ -272,7 +272,7 @@
       "directory": "packages/ui-foundation",
       "manifestPath": "packages/ui-foundation/package.json",
       "name": "@atom63/ui-foundation",
-      "version": "0.2.0-beta.47",
+      "version": "0.2.0-beta.48",
       "private": false,
       "exports": {
         ".": {
@@ -301,7 +301,7 @@
       "directory": "packages/ui-react",
       "manifestPath": "packages/ui-react/package.json",
       "name": "@atom63/ui-react",
-      "version": "0.2.0-beta.70",
+      "version": "0.2.0-beta.71",
       "private": false,
       "exports": {
         ".": {
