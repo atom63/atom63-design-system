@@ -3717,19 +3717,19 @@ export const themeRegistry: readonly [{
     }, {
         readonly lever: "depth";
         readonly note: "Windows and menus float far above the desktop on a half-pixel hairline and a wide soft shadow; controls are flat.";
-        readonly tokens: 27;
+        readonly tokens: 29;
     }, {
         readonly lever: "paint";
         readonly note: "Buttons and tracks are a veil of grey on a white or near-black window; what is chosen takes the accent, the system blue where the brand is blue.";
-        readonly tokens: 82;
+        readonly tokens: 84;
     }, {
         readonly lever: "edge";
         readonly note: "Controls have no border; a field and a menu’s groups have one hairline.";
-        readonly tokens: 25;
+        readonly tokens: 26;
     }, {
         readonly lever: "corner";
         readonly note: "Small corners on controls, rounder ones on menus and rounder still on windows; a selected cell fills its bar.";
-        readonly tokens: 14;
+        readonly tokens: 15;
     }, {
         readonly lever: "type";
         readonly note: "The reader’s own system face, which is San Francisco on a Mac.";

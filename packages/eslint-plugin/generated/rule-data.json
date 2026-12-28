@@ -323,9 +323,15 @@
     "--a63-field-border",
     "--a63-field-border-width",
     "--a63-field-disabled-background",
+    "--a63-field-filled-background",
+    "--a63-field-filled-border-width",
+    "--a63-field-filled-shadow",
     "--a63-field-invalid-shadow",
     "--a63-field-radius",
+    "--a63-field-search-radius",
     "--a63-field-shadow",
+    "--a63-field-sidebar-background",
+    "--a63-field-sidebar-shadow",
     "--a63-field-slot-invalid-shadow",
     "--a63-focus-ring",
     "--a63-font-app",
@@ -2935,15 +2941,33 @@
     "--a63-field-disabled-background": {
       "tier": "internal"
     },
+    "--a63-field-filled-background": {
+      "tier": "internal"
+    },
+    "--a63-field-filled-border-width": {
+      "tier": "internal"
+    },
+    "--a63-field-filled-shadow": {
+      "tier": "internal"
+    },
     "--a63-field-invalid-shadow": {
       "tier": "internal"
     },
     "--a63-field-radius": {
       "tier": "internal"
     },
+    "--a63-field-search-radius": {
+      "tier": "internal"
+    },
     "--a63-field-shadow": {
       "tier": "public",
       "readOnly": true
+    },
+    "--a63-field-sidebar-background": {
+      "tier": "internal"
+    },
+    "--a63-field-sidebar-shadow": {
+      "tier": "internal"
     },
     "--a63-field-slot-invalid-shadow": {
       "tier": "internal"

@@ -36,6 +36,12 @@ OS63's Quick Look is a Dialog with `modal={false}`, and it still dimmed the desk
 what not modal means: no scrim, and the page takes input. Dialog, Sheet and the command palette now do the same (#1090).
 The docs open many dialogs at once by making them not modal, so their pictures add the scrim themselves.
 
+YZ on the search field in OS63's Settings: 「search bar的颜色」, 「ds的颜色？」 (2026-12-28). It was ours: a filled field on
+the sidebar was a 13% grey well, darker than the selected row. In Apple's kit it is glass: the grey behind it a hair
+brighter (233 on 230 in light, 40 on 22 in dark), a rim of light along the top and the foot, a hairline and a soft shadow, in
+a capsule 24px tall at the regular size (36px in a toolbar). So a theme can now draw a filled field differently on one
+ground. The kit has no Settings window, so the field was measured on the sidebar's grey.
+
 ## Below WCAG on purpose, in this theme only
 
 White on the system blue (3.4:1 light, 3.1:1 dark), the half-strength focus halo, the accent as a sidebar icon for a

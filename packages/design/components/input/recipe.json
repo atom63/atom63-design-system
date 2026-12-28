@@ -287,26 +287,41 @@
       }
     },
     {
-      "description": "Filled: a muted well with no shadow; the border keeps its width, transparent, so the field does not move.",
+      "description": "Filled: a muted well with no shadow; the border keeps its width, transparent, so the field does not move. A theme can draw it differently on one ground (--a63-field-filled-background, -shadow, -border-width).",
       "part": "control",
       "when": {
         "variant": "filled"
       },
       "slots": {
         "background": {
-          "var": "--a63-control-well-background"
+          "var": "--a63-field-filled-background",
+          "fallback": {
+            "var": "--a63-control-well-background"
+          }
         },
         "shadow": {
-          "shadow": {
-            "x": 0,
-            "y": 0,
-            "color": {
-              "hex": "#0000"
+          "var": "--a63-field-filled-shadow",
+          "fallback": {
+            "shadow": {
+              "x": 0,
+              "y": 0,
+              "color": {
+                "hex": "#0000"
+              }
             }
           }
         }
       },
       "properties": {
+        "border-width": {
+          "var": "--a63-field-filled-border-width",
+          "fallback": {
+            "var": "--a63-field-border-width",
+            "fallback": {
+              "var": "--a63-control-border-width"
+            }
+          }
+        },
         "border-block-start-color": {
           "keyword": "transparent"
         },
@@ -573,6 +588,12 @@
         }
       },
       "properties": {
+        "border-width": {
+          "var": "--a63-field-border-width",
+          "fallback": {
+            "var": "--a63-control-border-width"
+          }
+        },
         "border-block-start-color": {
           "ref": "input.border"
         },

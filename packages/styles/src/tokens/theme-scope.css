@@ -402,9 +402,15 @@
     --a63-field-border: initial;
     --a63-field-border-width: initial;
     --a63-field-disabled-background: initial;
+    --a63-field-filled-background: initial;
+    --a63-field-filled-border-width: initial;
+    --a63-field-filled-shadow: initial;
     --a63-field-invalid-shadow: initial;
     --a63-field-radius: initial;
+    --a63-field-search-radius: initial;
     --a63-field-shadow: inset 0 1px 2px color-mix(in oklch, black 6%, transparent);
+    --a63-field-sidebar-background: initial;
+    --a63-field-sidebar-shadow: initial;
     --a63-field-slot-invalid-shadow: initial;
     --a63-focus-ring: var(--a63-if-light, var(--a63-brand-600))
       var(--a63-if-dark, var(--a63-brand-400));

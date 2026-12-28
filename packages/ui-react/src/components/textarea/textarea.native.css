@@ -57,6 +57,13 @@
   --textarea-shadow: 0 0 #0000;
 }
 
+/* Forced colours drop shadows and fills, so a filled field a theme draws without a border gets it back. */
+@media (forced-colors: active) {
+  .a63-Textarea:not([data-unstyled])[data-variant='filled'] {
+    border-width: var(--a63-control-border-width);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .a63-Textarea:not([data-unstyled]) {
     transition: none;

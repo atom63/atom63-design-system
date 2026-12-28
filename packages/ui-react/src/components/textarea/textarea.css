@@ -116,10 +116,14 @@
   );
 }
 
-/* Filled: a muted well with no shadow; the border keeps its width, transparent, so the field does not move. */
+/* Filled: a muted well with no shadow; the border keeps its width, transparent, so the field does not move. A theme can draw it differently on one ground (--a63-field-filled-background, -shadow, -border-width). */
 .a63-Textarea:not([data-unstyled])[data-variant='filled'] {
-  --textarea-background: var(--a63-control-well-background);
-  --textarea-shadow: 0 0 #0000;
+  --textarea-background: var(--a63-field-filled-background, var(--a63-control-well-background));
+  --textarea-shadow: var(--a63-field-filled-shadow, 0 0 #0000);
+  border-width: var(
+    --a63-field-filled-border-width,
+    var(--a63-field-border-width, var(--a63-control-border-width))
+  );
   border-block-start-color: transparent;
   border-inline-end-color: transparent;
   border-block-end-color: transparent;
@@ -209,6 +213,7 @@
 .a63-Textarea:not([data-unstyled])[data-variant='filled']:has(
     > .a63-Textarea-field[aria-invalid='true']
   ) {
+  border-width: var(--a63-field-border-width, var(--a63-control-border-width));
   border-block-start-color: var(--textarea-border);
   border-inline-end-color: var(--textarea-border);
   border-block-end-color: var(--textarea-border);
@@ -233,6 +238,13 @@
    recipe, so it beats the box's own shadow slot. */
 .a63-Textarea[data-shadow='false']:not([data-unstyled]) {
   --textarea-shadow: 0 0 #0000;
+}
+
+/* Forced colours drop shadows and fills, so a filled field a theme draws without a border gets it back. */
+@media (forced-colors: active) {
+  .a63-Textarea:not([data-unstyled])[data-variant='filled'] {
+    border-width: var(--a63-control-border-width);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

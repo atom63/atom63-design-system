@@ -219,6 +219,14 @@
   --button-foreground: var(--a63-text-primary);
 }
 
+/* A search field takes a corner of its own where a theme gives it one (a capsule on a Mac). */
+.a63-SearchField {
+  --field-radius: var(
+    --a63-field-search-radius,
+    var(--a63-field-radius, var(--a63-control-radius))
+  );
+}
+
 /* @recipe: the generated recipe rules go here. */
 
 /* shadow={false}: no recessed shadow, for a field on translucent or flat chrome
@@ -227,6 +235,14 @@
 .a63-Input[data-shadow='false']:not([data-unstyled]),
 .a63-InputGroup[data-shadow='false'] {
   --input-shadow: 0 0 #0000;
+}
+
+/* Forced colours drop shadows and fills, so a filled field a theme draws without a border gets it back. */
+@media (forced-colors: active) {
+  .a63-Input:not([data-unstyled])[data-variant='filled'],
+  .a63-InputGroup[data-variant='filled'] {
+    border-width: var(--a63-control-border-width);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
