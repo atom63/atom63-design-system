@@ -248,7 +248,10 @@ describe('the menu bar from the keyboard on Windows', () => {
       </DropdownMenu>
     )
     await userEvent.click(screen.getByRole('button', { name: 'More' }))
-    await vi.waitFor(() => expect(screen.getByRole('menu')).toBeVisible())
+    // The keys are the menu's once the focus is in it, a moment after it is drawn.
+    await vi.waitFor(() =>
+      expect(screen.getByRole('menu')).toContainElement(document.activeElement as HTMLElement)
+    )
     await userEvent.keyboard('{Alt}{Alt>}f{/Alt}')
     expect(screen.getAllByRole('menu')).toHaveLength(1)
     expect(underlined()).toEqual([])
