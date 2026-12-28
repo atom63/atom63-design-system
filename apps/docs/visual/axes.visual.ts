@@ -71,6 +71,10 @@ const FIXED: Readonly<Record<string, Readonly<Record<string, Exception>>>> = {
       seenIn: 'MDX',
       why: 'the diagram is laid out around text of this size',
     },
+    '.a63-Select-value': {
+      seenIn: 'Full screen',
+      why: 'never under 16px on a narrow screen, where a phone zooms into a smaller field; the 13px of macOS meets that floor at both steps',
+    },
     [WIDGET]: { seenIn: 'Widgets', why: WIDGET_UNIT },
   },
 }
