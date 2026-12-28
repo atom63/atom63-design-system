@@ -25,11 +25,14 @@ export const SETS = [
 const THEMES_DIR = path.resolve(import.meta.dirname, '../../../packages/design/tokens/themes')
 export const SHOOT_TIMEOUT = readdirSync(THEMES_DIR).length * 60_000
 
-/** The docs scroll inside the window and a shot can't reach past it, so fit the window to the set. */
+/*
+ * The docs scroll inside the window and a shot can't reach past it, so fit the window to the set. A
+ * row that takes the focus scrolls the page to itself, so measure from the title, not the window.
+ */
 async function fitWindow(page: Page) {
   await page.evaluate('document.fonts.ready.then(() => true)')
   const height = await page.evaluate<number>(
-    `Math.ceil(document.querySelector('section[id]:last-of-type').getBoundingClientRect().bottom)`
+    `Math.ceil(document.querySelector('section[id]:last-of-type').getBoundingClientRect().bottom - document.querySelector('h1').getBoundingClientRect().top)`
   )
   await page.setViewportSize({ height: height + 500, width: 1600 })
 }

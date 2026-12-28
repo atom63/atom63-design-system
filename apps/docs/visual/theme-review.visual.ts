@@ -87,10 +87,16 @@ const FIND_LEAKING_LAYERS = `(() => {
   return [...leaking]
 })()`
 
+const FIND_CUT_SECTIONS = `[...document.querySelectorAll('section[id]:has([data-covers])')]
+  .filter(section => section.getBoundingClientRect().bottom > innerHeight || section.getBoundingClientRect().top < 0)
+  .map(section => section.id)`
+
 /** Each section of the set, against its baseline. */
 async function compareSections(page: Page, variant: string) {
   // Each frame's dialog focuses itself; which one ends up with the ring is a race.
   await page.evaluate('document.activeElement?.blur(); window.focus()')
+  // A section taller than the window would be recorded without its end, and compare as if whole.
+  expect.soft(await page.evaluate(FIND_CUT_SECTIONS), 'sections past the window').toEqual([])
   for (const section of await page.locator('section[id]:has([data-covers])').all()) {
     const id = await section.getAttribute('id')
     await expect.soft(section).toHaveScreenshot(`theme-review-${id}-${variant}.png`, {
