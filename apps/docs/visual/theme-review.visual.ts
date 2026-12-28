@@ -1,6 +1,6 @@
 import path from 'node:path'
 import { expect, type Page, test } from '@playwright/test'
-import { applySettings, EXTREMES, MODES, openSet, SETS } from './theme-review'
+import { applySettings, EXTREMES, MODES, openSet, SETS, SHOOT_TIMEOUT } from './theme-review'
 
 /*
  * The theme review page draws every component of every package in every theme. Its unit test finds
@@ -117,7 +117,7 @@ async function expectNoCutText(page: Page) {
 for (const { title } of SETS) {
   for (const mode of MODES) {
     test(`${title}, ${mode.toLowerCase()}`, async ({ page }) => {
-      test.setTimeout(120_000)
+      test.setTimeout(SHOOT_TIMEOUT)
       await openSet(page, title, mode)
       await expectNoCutText(page)
       expect.soft(await page.evaluate(FIND_UNSIZED_ICONS), 'icons no stylesheet sizes').toEqual([])
@@ -131,7 +131,7 @@ for (const { title } of SETS) {
 
 for (const { mode, name, settings } of EXTREMES)
   test(`Components, ${name} settings`, async ({ page }) => {
-    test.setTimeout(120_000)
+    test.setTimeout(SHOOT_TIMEOUT)
     await openSet(page, 'Components', mode)
     await applySettings(page, settings)
     await expectNoCutText(page)
