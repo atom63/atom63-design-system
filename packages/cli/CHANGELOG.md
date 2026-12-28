@@ -1,5 +1,11 @@
 # @atom63/cli
 
+## 0.1.0-beta.44
+
+### Patch Changes
+
+- [#1086](https://github.com/atom63/atom63-design-system/pull/1086) [`7303fa5`](https://github.com/atom63/atom63-design-system/commit/7303fa5d370e650927a90e0b6cdd5fcca9e8985d) Thanks [@atom63](https://github.com/atom63)! - The `useAppUpdate` toast has a close button, whatever the Toaster's setting, so it can be put off from the keyboard. Closing it no longer ends the watch: `watchForUpdates` calls `onUpdate` once for each new deploy instead of once in all, so the next deploy is offered and the one the reader closed is not. `useAppUpdate` takes a `position` for this toast alone, for a page whose Toaster sits over its header.
+
 ## 0.1.0-beta.43
 
 ### Patch Changes
