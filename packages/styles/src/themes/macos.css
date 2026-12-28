@@ -25,7 +25,7 @@
     /* 6px at the default radius: the corner of a regular Mac push button. */
     --a63-control-radius: var(--radius-sm);
     --a63-control-focus-ring-width: 4px;
-    /* The least width of an icon button, a toggle or a row action: wider than tall at the small sizes, as in a Mac toolbar. */
+    /* The least width of a segment, a toggle or a row action. */
     --a63-control-min-width: 24px;
     /* A field is its border on the surface, with no recess. */
     --a63-field-shadow: 0 0 #0000;
@@ -136,7 +136,6 @@
     --a63-window-tools-radius: calc(var(--radius-lg) * 1.8);
     /* A capsule of glass holds a group of tools. */
     --a63-window-tools-height: 36px;
-    --a63-window-tools-padding-inline: 4px;
     --a63-window-field-radius: calc(var(--radius-lg) * 1.8);
     --a63-window-field-border-width: 0px;
     --a63-window-field-background: var(--a63-window-tools-background);
@@ -1081,7 +1080,7 @@
     --a63-row-min-size: calc(2.75rem - (2.75rem - 1.5rem) * var(--a63-environment-desktop));
     /* A Mac’s controls are three quarters as tall as the web’s: 24px at the default density. The density axis still scales them, and a phone keeps its own sizes. */
     --a63-density-scale: calc(1 - (1 - 0.75) * var(--a63-environment-desktop));
-    /* A Mac draws its small controls under 24px, so every size stays a step of its own. The least width below keeps neighbours 24px apart, and the hit area grows by touch. */
+    /* A Mac draws its small controls under 24px, so every size stays a step of its own. An icon button stays square, and its hit area is 24px, more by touch. */
     --a63-control-min-size: calc(2rem - (2rem - 1rem) * var(--a63-environment-desktop));
     --a63-control-font-size-xs: calc(
       var(--typography-2xs-font-size) * var(--a63-environment-desktop) +

@@ -285,7 +285,7 @@
       }
     },
     {
-      "description": "A group of tools in the bar. It has no plate of its own unless the theme gives it one.",
+      "description": "A group of tools in the bar. It has no plate of its own unless the theme gives it one, and a plate is never narrower than tall: one icon on it makes a circle.",
       "part": "tools",
       "when": {},
       "properties": {
@@ -293,9 +293,12 @@
           "var": "--a63-window-tools-height",
           "fallback": 0
         },
-        "padding-inline": {
-          "var": "--a63-window-tools-padding-inline",
+        "min-width": {
+          "var": "--a63-window-tools-height",
           "fallback": 0
+        },
+        "justify-content": {
+          "keyword": "center"
         },
         "border-radius": {
           "var": "--a63-window-tools-radius",

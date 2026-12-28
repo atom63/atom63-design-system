@@ -87,7 +87,7 @@
                   "value": 24,
                   "unit": "px"
                 },
-                "$description": "The least width of an icon button, a toggle or a row action: wider than tall at the small sizes, as in a Mac toolbar."
+                "$description": "The least width of a segment, a toggle or a row action."
               }
             },
             "field": {
@@ -1346,13 +1346,6 @@
                     "unit": "px"
                   },
                   "$description": "A capsule of glass holds a group of tools."
-                },
-                "padding-inline": {
-                  "$type": "dimension",
-                  "$value": {
-                    "value": 4,
-                    "unit": "px"
-                  }
                 }
               },
               "field": {
@@ -7219,7 +7212,7 @@
                   "value": 0,
                   "unit": "px"
                 },
-                "$description": "A Mac draws its small controls under 24px, so every size stays a step of its own. The least width below keeps neighbours 24px apart, and the hit area grows by touch.",
+                "$description": "A Mac draws its small controls under 24px, so every size stays a step of its own. An icon button stays square, and its hit area is 24px, more by touch.",
                 "$extensions": {
                   "io.atom63.derive": {
                     "calc": {

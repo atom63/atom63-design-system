@@ -28,7 +28,12 @@ takes a deeper blue and a solid ring, `prefers-reduced-transparency` solid menus
 ## Gotchas
 
 - A theme that lowers the floor of control heights can collapse the size steps: with a 24px floor xs, sm and md were one
-  size. The floor stays at 16px and `--a63-control-min-width` keeps the target 24px wide.
+  size. The floor stays at 16px. `--a63-control-min-width` keeps a segment or a toggle 24px wide, but not an icon
+  button: a floor on one side only made the small ones 24 by 22px, and YZ saw the same fault in the toolbar the day it
+  shipped (YZ, 2026-12-28: 「有button不是1/1会不会奇怪？」). The hit area already reaches 24px, so the box stays square.
+  `icon-buttons.browser.test.tsx` measures every icon size in every theme, density and type scale.
+- A round plate with a fixed padding is a circle at one size only, because the type scale raises a button too. The tools
+  at a plate's ends take their inset from their own height.
 - A bare `0` inside `max()` is invalid CSS; a recipe writes it as `{"dim": [0, "px"]}`.
 - `:has(> .part)` still matches a part that is `display: none`. The window's first column is `minmax(auto, 0)`, so it
   closes with the sidebar, and a second one opens only as far as the lights reach past it.

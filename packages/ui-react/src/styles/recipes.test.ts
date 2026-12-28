@@ -205,10 +205,9 @@ describe('recipes.css cascade layering', () => {
     it('keeps icon buttons square at their effective rendered size', () => {
       const buttonCss = readRecipe('button')
       expect(buttonCss).toContain('width: var(--button-height)')
-      // Square by default: only a theme whose small sizes go under 24px sets a least width.
-      expect(buttonCss).toContain(
-        'min-width: max(var(--button-height), var(--a63-control-min-width, 0px))'
-      )
+      // Its height is its least width too: the hit area is what reaches 24px in a theme with smaller sizes.
+      expect(buttonCss).toContain('min-width: var(--button-height)')
+      expect(buttonCss).not.toContain('--a63-control-min-width')
       expect(buttonCss).toContain('min-height: var(--button-height)')
       expect(buttonCss).toContain('aspect-ratio: 1')
     })

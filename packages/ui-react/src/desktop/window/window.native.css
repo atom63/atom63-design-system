@@ -84,6 +84,28 @@
   gap: var(--a63-spacing-item);
 }
 
+/* On a plate the tools at its ends have as much room beside them as above, whatever their own size: they follow its round ends, and one icon alone sits in a circle. */
+.a63-Window .a63-Window-title-bar[data-variant='toolbar'] .a63-Toolbar-group > * {
+  --window-tool-inset: max(
+    0px,
+    calc(
+      (
+          var(--a63-window-tools-height, 0px) -
+            var(--button-height, calc(var(--a63-control-height-md) * var(--a63-density-scale, 1)))
+        ) /
+        2
+    )
+  );
+}
+
+.a63-Window .a63-Window-title-bar[data-variant='toolbar'] .a63-Toolbar-group > :first-child {
+  margin-inline-start: var(--window-tool-inset);
+}
+
+.a63-Window .a63-Window-title-bar[data-variant='toolbar'] .a63-Toolbar-group > :last-child {
+  margin-inline-end: var(--window-tool-inset);
+}
+
 .a63-Window-controls {
   display: flex;
   align-items: center;
