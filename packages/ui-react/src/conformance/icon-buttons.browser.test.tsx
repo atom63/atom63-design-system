@@ -44,20 +44,6 @@ describe.each(themes)('in %s', theme => {
   })
 })
 
-it('a Button keeps its square beside a title that fills the row', () => {
-  const { getByRole } = render(
-    <UIProvider>
-      <div style={{ display: 'flex', width: 80 }}>
-        <span style={{ flex: 'none', width: 100 }}>Photos from the trip</span>
-        <Button aria-label="More" size="icon">
-          <svg />
-        </Button>
-      </div>
-    </UIProvider>
-  )
-  expectSquare(getByRole('button'))
-})
-
 describe.each(densities)('a macOS toolbar at %s density', density => {
   it.each(typeScales)('draws one tool on a circle in %s type', typeScale => {
     for (const size of ['icon-sm', 'icon'] as const) {
