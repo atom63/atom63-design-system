@@ -70,8 +70,8 @@
   ],
   "summary": {
     "sourceFiles": 65,
-    "declarations": 4958,
-    "uniqueCssVariables": 1758,
+    "declarations": 4961,
+    "uniqueCssVariables": 1759,
     "publicCssVariables": 237
   },
   "publicTier": {
@@ -14641,6 +14641,44 @@
       "name": "a63-command-field-background",
       "cssVar": "--a63-command-field-background",
       "type": "color",
+      "value": "initial",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "source": "packages/design/tokens/theme-scope.resolver.json#/sets/theme-scope",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":where([data-a63-theme])"
+    },
+    {
+      "name": "a63-command-field-focus-caret",
+      "cssVar": "--a63-command-field-focus-caret",
+      "type": "string",
+      "value": "var(--a63-action-primary)",
+      "sourceFile": "packages/styles/src/themes/macos.css",
+      "source": "packages/design/tokens/themes/macos/theme.resolver.json#/sets/01-data-a63-theme-macos",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-action-primary"],
+      "scope": "[data-a63-theme='macos']"
+    },
+    {
+      "name": "a63-command-field-focus-caret",
+      "cssVar": "--a63-command-field-focus-caret",
+      "type": "string",
+      "value": "var(--a63-action-primary)",
+      "sourceFile": "packages/styles/src/themes/macos.css",
+      "source": "packages/design/tokens/themes/macos/theme.resolver.json#/$extensions/io.atom63.css/rescope",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-action-primary"],
+      "scope": "[data-a63-theme='macos'], [data-a63-theme='macos'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) * ), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not( [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) * )"
+    },
+    {
+      "name": "a63-command-field-focus-caret",
+      "cssVar": "--a63-command-field-focus-caret",
+      "type": "string",
       "value": "initial",
       "sourceFile": "packages/styles/src/tokens/theme-scope.css",
       "source": "packages/design/tokens/theme-scope.resolver.json#/sets/theme-scope",

@@ -323,6 +323,7 @@
     --a63-choice-switch-thumb-size: var(--a63-switch-thumb-size);
     --a63-choice-thumb: var(--a63-selection-thumb);
     --a63-command-field-background: initial;
+    --a63-command-field-focus-caret: initial;
     --a63-command-field-focus-shadow: initial;
     --a63-command-field-font-size: initial;
     --a63-command-field-icon-size: initial;

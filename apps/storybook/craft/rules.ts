@@ -463,6 +463,7 @@ const RING_PROPERTIES = [
 const PSEUDO_RING_PROPERTIES = [...RING_PROPERTIES, 'opacity', 'border-top-color'] as const
 const POPUP_ROW_SELECTOR =
   '[role="option"], [role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"]'
+const PALETTE_FIELD_SELECTOR = 'input[role="combobox"], input[role="searchbox"]'
 /** How far up a `:focus-within` ring may sit: a field wrapper, or the group around it. */
 const RING_ANCESTORS = 3
 
@@ -496,10 +497,13 @@ export function readFocusIndicator(element: Element, { ancestors = true } = {}):
     if (getComputedStyle(element, pseudo).content === 'none') continue
     add(`${pseudo} `, readRing(element, PSEUDO_RING_PROPERTIES, pseudo))
   }
-  // Editable comboboxes can show focus on the field surface while DOM focus
-  // stays on the input. The listbox's options still need their own indicator.
+  // A palette's field can show focus on the surface behind it, or by the caret
+  // alone (WCAG 2.4.7 accepts one in a text field). Only a caret that takes a
+  // colour of its own on focus counts, so a field that forgot its ring fails.
+  // The listbox's options still need their own indicator.
   const field = element.parentElement
-  if (ancestors && field && element.matches('input[role="combobox"]')) {
+  if (ancestors && field && element.matches(PALETTE_FIELD_SELECTOR)) {
+    add('caret ', readStyle(element, ['caret-color']))
     const fill = getComputedStyle(field, '::before')
     if (fill.content !== 'none' && fill.display !== 'none' && Number(fill.opacity) > 0) {
       add(

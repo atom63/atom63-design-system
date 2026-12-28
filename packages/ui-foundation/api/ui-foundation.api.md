@@ -3599,7 +3599,7 @@ export const themeIds: readonly ["modern", "aqua", "macos", "retro", "terminal"]
 export const themeLevers: readonly [{
     readonly id: "focus";
     readonly name: "Focus";
-    readonly description: "How the keyboard focus ring is drawn: its colour and width.";
+    readonly description: "How keyboard focus is drawn: the ring's colour and width, or the caret's colour in a field with no ring.";
 }, {
     readonly id: "corner";
     readonly name: "Corners";
@@ -3741,7 +3741,7 @@ export const themeRegistry: readonly [{
     }, {
         readonly lever: "focus";
         readonly note: "A soft 4px halo in the accent at about half strength, solid under prefers-contrast: more; a highlighted menu row is its fill alone.";
-        readonly tokens: 3;
+        readonly tokens: 4;
     }];
 }, {
     readonly id: "retro";

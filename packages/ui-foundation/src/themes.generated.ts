@@ -9,7 +9,8 @@ export const themeLevers = [
   {
     id: 'focus',
     name: 'Focus',
-    description: 'How the keyboard focus ring is drawn: its colour and width.',
+    description:
+      "How keyboard focus is drawn: the ring's colour and width, or the caret's colour in a field with no ring.",
   },
   {
     id: 'corner',
@@ -198,7 +199,7 @@ export const themeRegistry = [
       {
         lever: 'focus',
         note: 'A soft 4px halo in the accent at about half strength, solid under prefers-contrast: more; a highlighted menu row is its fill alone.',
-        tokens: 3,
+        tokens: 4,
       },
     ],
   },

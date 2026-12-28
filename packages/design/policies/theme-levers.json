@@ -4,8 +4,8 @@
     {
       "id": "focus",
       "name": "Focus",
-      "description": "How the keyboard focus ring is drawn: its colour and width.",
-      "match": ["focus-ring"]
+      "description": "How keyboard focus is drawn: the ring's colour and width, or the caret's colour in a field with no ring.",
+      "match": ["focus-ring", "focus-caret$"]
     },
     {
       "id": "corner",

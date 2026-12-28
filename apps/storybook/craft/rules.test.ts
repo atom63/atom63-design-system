@@ -214,6 +214,18 @@ describe('focus-visible', () => {
     ])
   })
 
+  it('accepts a caret that takes its own colour on focus, not a bare text field', async () => {
+    mount(
+      '<div><input role="searchbox" aria-label="Own caret" class="own"></div>' +
+        '<div><input role="searchbox" aria-label="Plain caret"></div>',
+      `input { outline: none; color: rgb(20, 20, 20); }
+       .own:focus-visible { caret-color: rgb(0, 100, 255); }`
+    )
+    expect((await checkFocusVisible(document, driver)).map(v => v.element)).toEqual([
+      'input[role=searchbox] "Plain caret"',
+    ])
+  })
+
   it('catches a ring drawn on :focus, which a pointer press shows too', async () => {
     mount(
       '<button class="probe">Save</button>',

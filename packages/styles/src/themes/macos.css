@@ -194,6 +194,8 @@
     /* One sheet of glass, as a menu. */
     --a63-command-popup-background: var(--a63-menu-popup-background);
     --a63-command-popup-radius: var(--a63-dialog-radius);
+    /* The insertion point is the accent, and all that marks focus in a field with no fill, as in Spotlight. */
+    --a63-command-field-focus-caret: var(--a63-action-primary);
     /* The field is written on the glass, with no fill of its own. */
     --a63-command-field-background: transparent;
     /* The results lie on the same glass. */
@@ -705,6 +707,7 @@
       var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-12) 13%, transparent));
     --a63-choice-off-border: transparent;
     --a63-command-field-background: transparent;
+    --a63-command-field-focus-caret: var(--a63-action-primary);
     --a63-command-panel-border: transparent;
     --a63-command-panel-shadow: var(
         --a63-if-light,

@@ -2297,6 +2297,11 @@
                 "$type": "dimension",
                 "$value": "{a63.dialog.radius}"
               },
+              "field-focus-caret": {
+                "$type": "color",
+                "$value": "{a63.action.primary}",
+                "$description": "The insertion point is the accent, and all that marks focus in a field with no fill, as in Spotlight."
+              },
               "field-background": {
                 "$type": "color",
                 "$value": "{a63.surface.overlay}",

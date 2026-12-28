@@ -212,7 +212,7 @@ export const Glass: Story = {
         padding: 32,
       }}
     >
-      <Card padding="none" style={{ width: 360 }} variant="glass">
+      <Card padding="none" style={{ maxWidth: 360 }} variant="glass">
         <CommandSearchField label="Search apps" placeholder="Search apps" />
         <CardContent>
           <CardDescription>

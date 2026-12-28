@@ -2,15 +2,18 @@
 // to one local placeholder, and wait for fonts and images before a story is
 // captured or measured.
 
-/** Freezes CSS motion so each story settles into one stable frame. */
-export function freezeMotion() {
+/**
+ * Freezes CSS motion so each story settles into one stable frame. A capture also hides the caret;
+ * the craft checks take no picture and read the caret's colour, so they keep it.
+ */
+export function freezeMotion({ hideCaret = true } = {}) {
   const freeze = document.createElement('style')
   freeze.textContent = `*, *::before, *::after {
   animation-delay: 0s !important;
   animation-duration: 0s !important;
   animation-iteration-count: 1 !important;
   transition: none !important;
-  caret-color: transparent !important;
+  ${hideCaret ? 'caret-color: transparent !important;' : ''}
   /* Forced colors repaint caret-color in a system colour, so the caret shows there and
      would blink between captures; a manual caret does not blink. */
   caret-animation: manual !important;

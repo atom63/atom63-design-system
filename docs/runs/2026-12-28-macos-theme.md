@@ -58,6 +58,10 @@ the one bar: an open menu hands over along it, and Control+F2 lands on the logo.
 OS63's Control Center and Apps panel had written the glass by hand, so it is a Card now (`variant="glass"`), and the
 palette's field stands alone as `CommandSearchField`: the Apps panel opens where Spotlight does and has to match it.
 
+The palette's field on macOS has no fill to deepen on focus and OS63 asked for no ring, so the caret takes the accent, as
+a Mac's does (`--a63-command-field-focus-caret`). The runtime craft check now reads a caret that takes its own colour on
+focus as an indicator, for a combobox or searchbox only; a field that changes nothing still fails.
+
 ## Below WCAG on purpose, in this theme only
 
 White on the system blue (3.4:1 light, 3.1:1 dark), the half-strength focus halo, the accent as a sidebar icon for a

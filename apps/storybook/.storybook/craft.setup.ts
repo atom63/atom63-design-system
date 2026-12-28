@@ -21,7 +21,7 @@ import { freezeMotion, pinRemoteImages, settleMedia } from './stable-media'
 // Freeze motion and pin remote images, as the visual project does, so a hover
 // or focus style is read at its end state and layout does not shift under the
 // measurements.
-freezeMotion()
+freezeMotion({ hideCaret: false })
 pinRemoteImages()
 
 // Force past Playwright's actionability checks: a disabled control may not

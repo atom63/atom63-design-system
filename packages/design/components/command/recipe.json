@@ -309,6 +309,21 @@
       }
     },
     {
+      "description": "Focus in a field with no fill to deepen: a theme can colour the caret instead, as a Mac does. The input inherits it from its row.",
+      "part": "input-wrapper",
+      "when": {
+        "state": "focus-visible"
+      },
+      "properties": {
+        "caret-color": {
+          "var": "--a63-command-field-focus-caret",
+          "fallback": {
+            "var": "--a63-text-primary"
+          }
+        }
+      }
+    },
+    {
       "description": "The placeholder, in tertiary text.",
       "part": "placeholder",
       "when": {},

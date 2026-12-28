@@ -285,6 +285,11 @@
   line-height: 1.5;
 }
 
+/* Focus in a field with no fill to deepen: a theme can colour the caret instead, as a Mac does. The input inherits it from its row. */
+.a63-Command-input-wrapper:where(:has(> .a63-Command-input:focus-visible)):focus-within {
+  caret-color: var(--a63-command-field-focus-caret, var(--a63-text-primary));
+}
+
 /* The placeholder, in tertiary text. */
 .a63-Command-input::placeholder {
   color: var(--a63-text-tertiary);

@@ -224,6 +224,7 @@
     "--a63-choice-thumb",
     "--a63-choice-thumb-fg",
     "--a63-command-field-background",
+    "--a63-command-field-focus-caret",
     "--a63-command-field-focus-shadow",
     "--a63-command-field-font-size",
     "--a63-command-field-icon-size",
@@ -2643,6 +2644,9 @@
       "tier": "internal"
     },
     "--a63-command-field-background": {
+      "tier": "internal"
+    },
+    "--a63-command-field-focus-caret": {
       "tier": "internal"
     },
     "--a63-command-field-focus-shadow": {
