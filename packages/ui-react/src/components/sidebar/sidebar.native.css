@@ -348,7 +348,7 @@
   inset-inline-end: var(--a63-space-2);
   display: flex;
   aspect-ratio: 1 / 1;
-  width: var(--a63-control-min-size);
+  width: var(--a63-control-min-width, var(--a63-control-min-size));
   align-items: center;
   justify-content: center;
   padding: 0;
@@ -435,7 +435,9 @@
 }
 /* reserve room for a menu-action */
 .a63-Sidebar-menu-item:has([data-sidebar='menu-action']) .a63-Sidebar-menu-button {
-  padding-inline-end: calc(var(--a63-control-min-size) + var(--a63-space-1));
+  padding-inline-end: calc(
+    var(--a63-control-min-width, var(--a63-control-min-size)) + var(--a63-space-1)
+  );
 }
 /* collapsed icon rail: square the button + hide labels visually (they stay
    the button's accessible name). A static SidebarMenuRow collapses the same way. An avatar stays: in a `size="lg"` button
@@ -478,7 +480,7 @@
   inset-inline-end: 0;
   display: flex;
   aspect-ratio: 1 / 1;
-  width: var(--a63-control-min-size);
+  width: var(--a63-control-min-width, var(--a63-control-min-size));
   align-items: center;
   justify-content: center;
   padding: 0;

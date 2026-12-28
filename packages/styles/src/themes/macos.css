@@ -25,6 +25,8 @@
     /* 6px at the default radius: the corner of a regular Mac push button. */
     --a63-control-radius: var(--radius-sm);
     --a63-control-focus-ring-width: 4px;
+    /* The least width of an icon button, a toggle or a row action: wider than tall at the small sizes, as in a Mac toolbar. */
+    --a63-control-min-width: 24px;
     /* A field is its border on the surface, with no recess. */
     --a63-field-shadow: 0 0 #0000;
     --a63-field-radius: var(--radius-sm);
@@ -1022,8 +1024,12 @@
         [data-a63-theme]:not([data-a63-theme='macos'])
         *
     ) {
+    /* A row keeps the 24px floor. */
+    --a63-row-min-size: calc(2.75rem - (2.75rem - 1.5rem) * var(--a63-environment-desktop));
     /* A Mac’s controls are three quarters as tall as the web’s: 24px at the default density. The density axis still scales them, and a phone keeps its own sizes. */
     --a63-density-scale: calc(1 - (1 - 0.75) * var(--a63-environment-desktop));
+    /* A Mac draws its small controls under 24px, so every size stays a step of its own. The least width below keeps neighbours 24px apart, and the hit area grows by touch. */
+    --a63-control-min-size: calc(2rem - (2rem - 1rem) * var(--a63-environment-desktop));
     --a63-control-font-size-xs: calc(
       var(--typography-2xs-font-size) * var(--a63-environment-desktop) +
         var(--typography-xs-font-size) *
@@ -1055,6 +1061,8 @@
         (1 - var(--a63-environment-desktop) - var(--a63-environment-phone)) +
         var(--typography-lg-font-size) * var(--a63-environment-phone)
     );
+    --a63-control-min-size-lg: var(--a63-control-min-size);
+    --a63-control-min-size-xl: var(--a63-control-min-size);
     /* A wide knob in a 54 by 24px track. */
     --a63-switch-thumb-size: calc(22px - (22px - 20px) * var(--a63-environment-desktop));
     --a63-switch-thumb-inset: calc(2px - (2px - 1px) * var(--a63-environment-desktop));
@@ -1220,6 +1228,8 @@
 
   /* source: packages/design/tokens/themes/macos/theme.resolver.json#/sets/12-other-theme */
   :where([data-a63-theme='macos']) :where([data-a63-theme]:not([data-a63-theme='macos'])) {
+    --a63-row-min-size: calc(2.75rem - (2.75rem - 1.5rem) * var(--a63-environment-desktop));
+    --a63-control-min-size: calc(2rem - (2rem - 1.5rem) * var(--a63-environment-desktop));
     /* Another theme inside this one takes its environment’s sizes back, at no specificity, so its own values win. */
     --a63-control-font-size-xs: var(--typography-xs-font-size);
     --a63-control-font-size-sm: calc(
@@ -1246,6 +1256,8 @@
         (1 - var(--a63-environment-desktop) - var(--a63-environment-phone)) +
         var(--typography-lg-font-size) * var(--a63-environment-phone)
     );
+    --a63-control-min-size-lg: var(--a63-control-min-size);
+    --a63-control-min-size-xl: var(--a63-control-min-size);
     --a63-menu-item-font-size: var(--a63-control-font-size-md);
     --a63-switch-thumb-size: calc(1.375rem - (1.375rem - 1rem) * var(--a63-environment-desktop));
     --a63-switch-thumb-inset: calc(2px - (2px - 0px) * var(--a63-environment-desktop));

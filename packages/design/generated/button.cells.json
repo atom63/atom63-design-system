@@ -73,9 +73,10 @@
     "--a63-control-icon-size-sm": "14px",
     "--a63-control-icon-size-xl": "20px",
     "--a63-control-icon-size-xs": "12px",
-    "--a63-control-min-size": "24px",
-    "--a63-control-min-size-lg": "24px",
-    "--a63-control-min-size-xl": "24px",
+    "--a63-control-min-size": ["24px","24px","24px","24px","16px","16px","24px","24px","24px","24px","24px","24px"],
+    "--a63-control-min-size-lg": ["24px","24px","24px","24px","16px","16px","24px","24px","24px","24px","24px","24px"],
+    "--a63-control-min-size-xl": ["24px","24px","24px","24px","16px","16px","24px","24px","24px","24px","24px","24px"],
+    "--a63-control-min-width": [null,null,null,null,"24px","24px",null,null,null,null,null,null],
     "--a63-control-outline-background": ["oklch(0.9911 0 none)","oklch(0.38 0 none / 0.32)","oklch(0.9762 0.0083 259.35)","oklch(0.38 0 none / 0.32)","oklch(1 0 none)","oklch(1 0 none / 0.045)","oklch(1 0 none)","oklch(1 0 none / 0.045)","oklch(0.8051 0 none)","oklch(0.3485 0 none)","oklch(0.9871 0.0064 213.1)","oklch(0.38 0.0723 249.81 / 0.32)"],
     "--a63-control-outline-hover-background": ["oklch(0.94 0 none / 0.6)","oklch(0.38 0 none / 0.64)","oklch(0.94 0 none / 0.6)","oklch(0.38 0 none / 0.64)","oklch(0.9551 0 none)","oklch(1 0 none / 0.075)","oklch(0.97 0 none)","oklch(1 0 none / 0.075)","oklch(0.861 0 none)","oklch(0.3777 0 none)","oklch(0.9355 0.0396 227.62 / 0.75)","oklch(0.38 0.0723 249.81 / 0.64)"],
     "--a63-control-outline-hover-border": ["oklch(0.931 0 none)","oklch(0.4017 0 none)","oklch(0.8693 0.0124 259.35)","oklch(0.4017 0 none)","oklch(0.922 0 none)","oklch(1 0 none / 0.15)","oklch(0.922 0 none)","oklch(1 0 none / 0.15)","oklch(0.5797 0 none)","oklch(0.4918 0 none)","oklch(0.3178 0.1413 261.44)","oklch(0.6052 0.0922 247.92)"],
@@ -830,7 +831,7 @@
         "slot:content-floor": "22px",
         "slot:content-lh": "18px",
         "slot:gap": "4px",
-        "slot:height": "24px",
+        "slot:height": ["24px","24px","24px","24px","22px","22px","24px","24px","24px","24px","24px","24px"],
         "slot:icon-size": "12px",
         "slot:outdent": "8px",
         "slot:padding-inline": "8px",
@@ -844,7 +845,7 @@
         "slot:content-floor": "22px",
         "slot:content-lh": "18px",
         "slot:gap": "4px",
-        "slot:height": ["28px","28px","28px","28px","24px","24px","28px","28px","28px","28px","28px","28px"],
+        "slot:height": ["28px","28px","28px","28px","22px","22px","28px","28px","28px","28px","28px","28px"],
         "slot:icon-size": "14px",
         "slot:radius": ["8px","8px","22.4px","22.4px","4.8px","4.8px","8px","8px","0px","0px","0px","0px"]
       }
@@ -852,7 +853,7 @@
     "default/lg/default/neutral/-/rest": {
       "root": {
         "property:line-height": "23px",
-        "property:min-width": "24px",
+        "property:min-width": ["24px","24px","24px","24px","16px","16px","24px","24px","24px","24px","24px","24px"],
         "slot:content-floor": "27px",
         "slot:content-lh": "23px",
         "slot:height": ["36px","36px","36px","36px","27px","27px","36px","36px","36px","36px","36px","36px"],
@@ -863,7 +864,7 @@
       "root": {
         "property:font-size": ["15px","15px","15px","15px","14px","14px","15px","15px","15px","15px","15px","15px"],
         "property:line-height": "24px",
-        "property:min-width": "24px",
+        "property:min-width": ["24px","24px","24px","24px","16px","16px","24px","24px","24px","24px","24px","24px"],
         "slot:content-floor": "28px",
         "slot:content-lh": "24px",
         "slot:height": ["40px","40px","40px","40px","30px","30px","40px","40px","40px","40px","40px","40px"],
@@ -891,29 +892,29 @@
     "default/icon-xs/default/neutral/-/rest": {
       "root": {
         "property:aspect-ratio": "1",
-        "property:min-height": "24px",
+        "property:min-height": ["24px","24px","24px","24px","22px","22px","24px","24px","24px","24px","24px","24px"],
         "property:min-width": "24px",
         "property:padding-inline": "0",
-        "property:width": "24px",
+        "property:width": ["24px","24px","24px","24px","22px","22px","24px","24px","24px","24px","24px","24px"],
         "slot:content-floor": "22px",
         "slot:content-lh": "18px",
-        "slot:height": "24px",
+        "slot:height": ["24px","24px","24px","24px","22px","22px","24px","24px","24px","24px","24px","24px"],
         "slot:icon-size": "14px",
-        "slot:outdent": "5px",
+        "slot:outdent": ["5px","5px","5px","5px","4px","4px","5px","5px","5px","5px","5px","5px"],
         "slot:radius": ["8px","8px","22.4px","22.4px","4.8px","4.8px","8px","8px","0px","0px","0px","0px"]
       }
     },
     "default/icon-sm/default/neutral/-/rest": {
       "root": {
         "property:aspect-ratio": "1",
-        "property:min-height": ["28px","28px","28px","28px","24px","24px","28px","28px","28px","28px","28px","28px"],
+        "property:min-height": ["28px","28px","28px","28px","22px","22px","28px","28px","28px","28px","28px","28px"],
         "property:min-width": ["28px","28px","28px","28px","24px","24px","28px","28px","28px","28px","28px","28px"],
         "property:padding-inline": "0",
-        "property:width": ["28px","28px","28px","28px","24px","24px","28px","28px","28px","28px","28px","28px"],
+        "property:width": ["28px","28px","28px","28px","22px","22px","28px","28px","28px","28px","28px","28px"],
         "slot:content-floor": "22px",
         "slot:content-lh": "18px",
-        "slot:height": ["28px","28px","28px","28px","24px","24px","28px","28px","28px","28px","28px","28px"],
-        "slot:outdent": ["6px","6px","6px","6px","4px","4px","6px","6px","6px","6px","6px","6px"],
+        "slot:height": ["28px","28px","28px","28px","22px","22px","28px","28px","28px","28px","28px","28px"],
+        "slot:outdent": ["6px","6px","6px","6px","3px","3px","6px","6px","6px","6px","6px","6px"],
         "slot:radius": ["8px","8px","22.4px","22.4px","4.8px","4.8px","8px","8px","0px","0px","0px","0px"]
       }
     },

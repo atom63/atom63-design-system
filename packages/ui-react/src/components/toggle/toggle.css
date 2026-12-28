@@ -118,7 +118,7 @@
   --toggle-radius: var(--a63-toggle-radius, var(--radius-md));
   --toggle-gloss: none;
   --toggle-shadow: 0 0 0 transparent;
-  min-width: var(--toggle-height);
+  min-width: max(var(--toggle-height), var(--a63-control-min-width, 0px));
   background-color: var(--toggle-background);
   background-image: var(--toggle-gloss);
   box-shadow: var(--toggle-shadow);

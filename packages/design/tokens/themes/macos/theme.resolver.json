@@ -80,6 +80,14 @@
                     }
                   }
                 }
+              },
+              "min-width": {
+                "$type": "dimension",
+                "$value": {
+                  "value": 24,
+                  "unit": "px"
+                },
+                "$description": "The least width of an icon button, a toggle or a row action: wider than tall at the small sizes, as in a Mac toolbar."
               }
             },
             "field": {
@@ -6569,6 +6577,47 @@
       "sources": [
         {
           "a63": {
+            "row": {
+              "min-size": {
+                "$type": "dimension",
+                "$value": {
+                  "value": 0,
+                  "unit": "px"
+                },
+                "$description": "A row keeps the 24px floor.",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "calc": {
+                      "op": "-",
+                      "args": [
+                        {
+                          "dim": [2.75, "rem"]
+                        },
+                        {
+                          "op": "*",
+                          "args": [
+                            {
+                              "op": "-",
+                              "args": [
+                                {
+                                  "dim": [2.75, "rem"]
+                                },
+                                {
+                                  "dim": [1.5, "rem"]
+                                }
+                              ]
+                            },
+                            {
+                              "ref": "a63.environment.desktop"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            },
             "density-scale": {
               "$type": "number",
               "$value": 0.75,
@@ -6597,6 +6646,45 @@
               }
             },
             "control": {
+              "min-size": {
+                "$type": "dimension",
+                "$value": {
+                  "value": 0,
+                  "unit": "px"
+                },
+                "$description": "A Mac draws its small controls under 24px, so every size stays a step of its own. The least width below keeps neighbours 24px apart, and the hit area grows by touch.",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "calc": {
+                      "op": "-",
+                      "args": [
+                        {
+                          "dim": [2, "rem"]
+                        },
+                        {
+                          "op": "*",
+                          "args": [
+                            {
+                              "op": "-",
+                              "args": [
+                                {
+                                  "dim": [2, "rem"]
+                                },
+                                {
+                                  "dim": [1, "rem"]
+                                }
+                              ]
+                            },
+                            {
+                              "ref": "a63.environment.desktop"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
               "font-size": {
                 "xs": {
                   "$type": "dimension",
@@ -6924,6 +7012,14 @@
                     }
                   }
                 }
+              },
+              "min-size-lg": {
+                "$type": "dimension",
+                "$value": "{a63.control.min.size}"
+              },
+              "min-size-xl": {
+                "$type": "dimension",
+                "$value": "{a63.control.min.size}"
               }
             },
             "switch": {
@@ -7325,7 +7421,85 @@
       "sources": [
         {
           "a63": {
+            "row": {
+              "min-size": {
+                "$type": "dimension",
+                "$value": {
+                  "value": 0,
+                  "unit": "px"
+                },
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "calc": {
+                      "op": "-",
+                      "args": [
+                        {
+                          "dim": [2.75, "rem"]
+                        },
+                        {
+                          "op": "*",
+                          "args": [
+                            {
+                              "op": "-",
+                              "args": [
+                                {
+                                  "dim": [2.75, "rem"]
+                                },
+                                {
+                                  "dim": [1.5, "rem"]
+                                }
+                              ]
+                            },
+                            {
+                              "ref": "a63.environment.desktop"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            },
             "control": {
+              "min-size": {
+                "$type": "dimension",
+                "$value": {
+                  "value": 0,
+                  "unit": "px"
+                },
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "calc": {
+                      "op": "-",
+                      "args": [
+                        {
+                          "dim": [2, "rem"]
+                        },
+                        {
+                          "op": "*",
+                          "args": [
+                            {
+                              "op": "-",
+                              "args": [
+                                {
+                                  "dim": [2, "rem"]
+                                },
+                                {
+                                  "dim": [1.5, "rem"]
+                                }
+                              ]
+                            },
+                            {
+                              "ref": "a63.environment.desktop"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
               "font-size": {
                 "xs": {
                   "$type": "dimension",
@@ -7592,6 +7766,14 @@
                     }
                   }
                 }
+              },
+              "min-size-lg": {
+                "$type": "dimension",
+                "$value": "{a63.control.min.size}"
+              },
+              "min-size-xl": {
+                "$type": "dimension",
+                "$value": "{a63.control.min.size}"
               }
             },
             "menu": {

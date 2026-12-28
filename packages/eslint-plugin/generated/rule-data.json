@@ -267,6 +267,7 @@
     "--a63-control-min-target",
     "--a63-control-min-target-lg",
     "--a63-control-min-target-xl",
+    "--a63-control-min-width",
     "--a63-control-outline-background",
     "--a63-control-outline-border-width",
     "--a63-control-outline-hover-background",
@@ -2746,6 +2747,9 @@
       "tier": "internal"
     },
     "--a63-control-min-target-xl": {
+      "tier": "internal"
+    },
+    "--a63-control-min-width": {
       "tier": "internal"
     },
     "--a63-control-outline-background": {

@@ -3,7 +3,7 @@
   "looks": ["default/blue/light","default/blue/dark","aqua/blue/light","aqua/blue/dark","macos/blue/light","macos/blue/dark","modern/blue/light","modern/blue/dark","retro/blue/light","retro/blue/dark","terminal/blue/light","terminal/blue/dark"],
   "tokens": {
     "--a63-control-height-md": "32px",
-    "--a63-control-min-size": "24px",
+    "--a63-control-min-size": ["24px","24px","24px","24px","16px","16px","24px","24px","24px","24px","24px","24px"],
     "--a63-control-padding-inline-md": "10px",
     "--a63-density-scale": ["1","1","1","1","0.75","0.75","1","1","1","1","1","1"],
     "--a63-space-0_5": "2px",

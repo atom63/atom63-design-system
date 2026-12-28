@@ -10,7 +10,7 @@
     "--a63-control-font-size-sm": ["13px","13px","13px","13px","12px","12px","13px","13px","13px","13px","13px","13px"],
     "--a63-control-font-size-xs": ["12px","12px","12px","12px","11px","11px","12px","12px","12px","12px","12px","12px"],
     "--a63-control-height-sm": "28px",
-    "--a63-control-min-size": "24px",
+    "--a63-control-min-size": ["24px","24px","24px","24px","16px","16px","24px","24px","24px","24px","24px","24px"],
     "--a63-density-scale": ["1","1","1","1","0.75","0.75","1","1","1","1","1","1"],
     "--a63-menu-destructive-foreground": null,
     "--a63-menu-destructive-highlight-background": null,

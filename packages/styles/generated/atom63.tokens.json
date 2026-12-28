@@ -70,8 +70,8 @@
   ],
   "summary": {
     "sourceFiles": 65,
-    "declarations": 4844,
-    "uniqueCssVariables": 1728,
+    "declarations": 4854,
+    "uniqueCssVariables": 1729,
     "publicCssVariables": 237
   },
   "publicTier": {
@@ -16482,6 +16482,32 @@
       "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])"
     },
     {
+      "name": "a63-control-min-size",
+      "cssVar": "--a63-control-min-size",
+      "type": "dimension",
+      "value": "calc(2rem - (2rem - 1.5rem) * var(--a63-environment-desktop))",
+      "sourceFile": "packages/styles/src/themes/macos.css",
+      "source": "packages/design/tokens/themes/macos/theme.resolver.json#/sets/12-other-theme",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-environment-desktop"],
+      "scope": ":where([data-a63-theme='macos']) :where([data-a63-theme]:not([data-a63-theme='macos']))"
+    },
+    {
+      "name": "a63-control-min-size",
+      "cssVar": "--a63-control-min-size",
+      "type": "dimension",
+      "value": "calc(2rem - (2rem - 1rem) * var(--a63-environment-desktop))",
+      "sourceFile": "packages/styles/src/themes/macos.css",
+      "source": "packages/design/tokens/themes/macos/theme.resolver.json#/sets/06-size",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-environment-desktop"],
+      "scope": "[data-a63-theme='macos'], [data-a63-theme='macos'] :is( [data-a63-design-language], [data-design-language], [data-a63-form-factor], [data-a63-type-scale], [data-window-size], [data-a63-density], [data-density] ):not( [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) * ), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] :is( [data-a63-design-language], [data-design-language], [data-a63-form-factor], [data-a63-type-scale], [data-window-size], [data-a63-density], [data-density] ):not( [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) * )"
+    },
+    {
       "name": "a63-control-min-size-lg",
       "cssVar": "--a63-control-min-size-lg",
       "type": "dimension",
@@ -16534,6 +16560,32 @@
       "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])"
     },
     {
+      "name": "a63-control-min-size-lg",
+      "cssVar": "--a63-control-min-size-lg",
+      "type": "dimension",
+      "value": "var(--a63-control-min-size)",
+      "sourceFile": "packages/styles/src/themes/macos.css",
+      "source": "packages/design/tokens/themes/macos/theme.resolver.json#/sets/12-other-theme",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-control-min-size"],
+      "scope": ":where([data-a63-theme='macos']) :where([data-a63-theme]:not([data-a63-theme='macos']))"
+    },
+    {
+      "name": "a63-control-min-size-lg",
+      "cssVar": "--a63-control-min-size-lg",
+      "type": "dimension",
+      "value": "var(--a63-control-min-size)",
+      "sourceFile": "packages/styles/src/themes/macos.css",
+      "source": "packages/design/tokens/themes/macos/theme.resolver.json#/sets/06-size",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-control-min-size"],
+      "scope": "[data-a63-theme='macos'], [data-a63-theme='macos'] :is( [data-a63-design-language], [data-design-language], [data-a63-form-factor], [data-a63-type-scale], [data-window-size], [data-a63-density], [data-density] ):not( [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) * ), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] :is( [data-a63-design-language], [data-design-language], [data-a63-form-factor], [data-a63-type-scale], [data-window-size], [data-a63-density], [data-density] ):not( [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) * )"
+    },
+    {
       "name": "a63-control-min-size-xl",
       "cssVar": "--a63-control-min-size-xl",
       "type": "dimension",
@@ -16584,6 +16636,32 @@
       "tier": "internal",
       "aliases": ["--a63-control-min-size"],
       "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])"
+    },
+    {
+      "name": "a63-control-min-size-xl",
+      "cssVar": "--a63-control-min-size-xl",
+      "type": "dimension",
+      "value": "var(--a63-control-min-size)",
+      "sourceFile": "packages/styles/src/themes/macos.css",
+      "source": "packages/design/tokens/themes/macos/theme.resolver.json#/sets/12-other-theme",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-control-min-size"],
+      "scope": ":where([data-a63-theme='macos']) :where([data-a63-theme]:not([data-a63-theme='macos']))"
+    },
+    {
+      "name": "a63-control-min-size-xl",
+      "cssVar": "--a63-control-min-size-xl",
+      "type": "dimension",
+      "value": "var(--a63-control-min-size)",
+      "sourceFile": "packages/styles/src/themes/macos.css",
+      "source": "packages/design/tokens/themes/macos/theme.resolver.json#/sets/06-size",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-control-min-size"],
+      "scope": "[data-a63-theme='macos'], [data-a63-theme='macos'] :is( [data-a63-design-language], [data-design-language], [data-a63-form-factor], [data-a63-type-scale], [data-window-size], [data-a63-density], [data-density] ):not( [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) * ), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] :is( [data-a63-design-language], [data-design-language], [data-a63-form-factor], [data-a63-type-scale], [data-window-size], [data-a63-density], [data-density] ):not( [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) * )"
     },
     {
       "name": "a63-control-min-target",
@@ -16722,6 +16800,30 @@
       "tier": "internal",
       "scope": ":root",
       "conditions": ["@media (pointer: coarse)"]
+    },
+    {
+      "name": "a63-control-min-width",
+      "cssVar": "--a63-control-min-width",
+      "type": "dimension",
+      "value": "24px",
+      "sourceFile": "packages/styles/src/themes/macos.css",
+      "source": "packages/design/tokens/themes/macos/theme.resolver.json#/sets/01-data-a63-theme-macos",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='macos']"
+    },
+    {
+      "name": "a63-control-min-width",
+      "cssVar": "--a63-control-min-width",
+      "type": "dimension",
+      "value": "initial",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "source": "packages/design/tokens/theme-scope.resolver.json#/sets/theme-scope",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":where([data-a63-theme])"
     },
     {
       "name": "a63-control-outline-background",
@@ -27841,6 +27943,32 @@
       "lifecycle": "preview",
       "tier": "internal",
       "scope": "[data-a63-form-factor='phone'], [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]), [data-a63-form-factor='phone'] :is([data-a63-design-language], [data-design-language])"
+    },
+    {
+      "name": "a63-row-min-size",
+      "cssVar": "--a63-row-min-size",
+      "type": "dimension",
+      "value": "calc(2.75rem - (2.75rem - 1.5rem) * var(--a63-environment-desktop))",
+      "sourceFile": "packages/styles/src/themes/macos.css",
+      "source": "packages/design/tokens/themes/macos/theme.resolver.json#/sets/12-other-theme",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-environment-desktop"],
+      "scope": ":where([data-a63-theme='macos']) :where([data-a63-theme]:not([data-a63-theme='macos']))"
+    },
+    {
+      "name": "a63-row-min-size",
+      "cssVar": "--a63-row-min-size",
+      "type": "dimension",
+      "value": "calc(2.75rem - (2.75rem - 1.5rem) * var(--a63-environment-desktop))",
+      "sourceFile": "packages/styles/src/themes/macos.css",
+      "source": "packages/design/tokens/themes/macos/theme.resolver.json#/sets/06-size",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-environment-desktop"],
+      "scope": "[data-a63-theme='macos'], [data-a63-theme='macos'] :is( [data-a63-design-language], [data-design-language], [data-a63-form-factor], [data-a63-type-scale], [data-window-size], [data-a63-density], [data-density] ):not( [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) * ), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] :is( [data-a63-design-language], [data-design-language], [data-a63-form-factor], [data-a63-type-scale], [data-window-size], [data-a63-density], [data-density] ):not( [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) * )"
     },
     {
       "name": "a63-row-min-target",

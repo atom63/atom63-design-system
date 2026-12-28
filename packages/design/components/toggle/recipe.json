@@ -143,7 +143,11 @@
       },
       "properties": {
         "min-width": {
-          "ref": "toggle.height"
+          "fn": "max",
+          "args": [
+            { "ref": "toggle.height" },
+            { "var": "--a63-control-min-width", "fallback": { "dim": [0, "px"] } }
+          ]
         },
         "background-color": {
           "ref": "toggle.background"

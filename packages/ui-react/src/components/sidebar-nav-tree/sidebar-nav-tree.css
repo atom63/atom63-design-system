@@ -218,7 +218,7 @@
 .a63-SidebarNavTree-toggle {
   position: relative;
   display: flex;
-  width: var(--a63-control-min-size);
+  width: var(--a63-control-min-width, var(--a63-control-min-size));
   height: var(--a63-control-min-size);
   flex-shrink: 0;
   align-items: center;

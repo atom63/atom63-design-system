@@ -15,8 +15,8 @@
     "--a63-control-icon-size-lg": "18px",
     "--a63-control-icon-size-md": "16px",
     "--a63-control-icon-size-sm": "14px",
-    "--a63-control-min-size": "24px",
-    "--a63-control-min-size-lg": "24px",
+    "--a63-control-min-size": ["24px","24px","24px","24px","16px","16px","24px","24px","24px","24px","24px","24px"],
+    "--a63-control-min-size-lg": ["24px","24px","24px","24px","16px","16px","24px","24px","24px","24px","24px","24px"],
     "--a63-control-padding-inline-lg": "10px",
     "--a63-control-padding-inline-sm": "10px",
     "--a63-control-radius": ["10px","10px","8px","8px","6px","6px","10px","10px","0px","0px","0px","0px"],
@@ -122,12 +122,12 @@
     "sm/default/rest": {
       "root": {
         "property:font-size": ["13px","13px","13px","13px","12px","12px","13px","13px","13px","13px","13px","13px"],
-        "property:height": ["28px","28px","28px","28px","24px","24px","28px","28px","28px","28px","28px","28px"],
-        "property:min-height": ["28px","28px","28px","28px","24px","24px","28px","28px","28px","28px","28px","28px"],
+        "property:height": ["28px","28px","28px","28px","22px","22px","28px","28px","28px","28px","28px","28px"],
+        "property:min-height": ["28px","28px","28px","28px","22px","22px","28px","28px","28px","28px","28px","28px"],
         "slot:content-floor": "22px",
         "slot:content-lh": "18px",
         "slot:font-size": ["13px","13px","13px","13px","12px","12px","13px","13px","13px","13px","13px","13px"],
-        "slot:height": ["28px","28px","28px","28px","24px","24px","28px","28px","28px","28px","28px","28px"],
+        "slot:height": ["28px","28px","28px","28px","22px","22px","28px","28px","28px","28px","28px","28px"],
         "slot:icon-size": "14px"
       },
       "icon-glyph": {

@@ -59,7 +59,7 @@
     "--a63-control-focus-ring-width": ["3px","3px","4px","4px","4px","4px","3px","3px","2px","2px","3px","3px"],
     "--a63-control-font-family": ["Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","\"Lucida Grande\", Go, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","\"Lucida Grande\", Go, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","system-ui, ui-sans-serif, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","system-ui, ui-sans-serif, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Tahoma, Verdana, Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Tahoma, Verdana, Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","\"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans Mono CJK SC\", \"WenQuanYi Zen Hei Mono\", monospace","\"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans Mono CJK SC\", \"WenQuanYi Zen Hei Mono\", monospace"],
     "--a63-control-font-size-xs": ["12px","12px","12px","12px","11px","11px","12px","12px","12px","12px","12px","12px"],
-    "--a63-control-min-size": "24px",
+    "--a63-control-min-size": ["24px","24px","24px","24px","16px","16px","24px","24px","24px","24px","24px","24px"],
     "--a63-control-radius": ["10px","10px","8px","8px","6px","6px","10px","10px","0px","0px","0px","0px"],
     "--a63-control-well-background": ["oklch(0.9551 0 none)","oklch(0.252 0 none)","oklch(0.9567 0.0145 259.35)","oklch(0.254 0.0207 259.35)","oklch(0.9551 0 none)","oklch(0.2635 0 none)","oklch(0.97 0 none)","oklch(0.2685 0 none)","oklch(0.9067 0 none)","oklch(0.4017 0 none)","oklch(0.959 0.0251 218.18)","oklch(0.2326 0.0392 257.28)"],
     "--a63-focus-ring": ["oklch(0.5081 0.1951 259.18)","oklch(0.7821 0.1176 246.45)","oklch(0.5081 0.1951 259.18)","oklch(0.7821 0.1176 246.45)","oklch(0.6321 0.2018 254.09 / 0.55)","oklch(0.6515 0.192 251.47 / 0.65)","oklch(0.5081 0.1951 259.18 / 0.5)","oklch(0.7821 0.1176 246.45 / 0.5)","oklch(0.3876 0.1723 261.44)","oklch(0.7821 0.1176 246.45)","oklch(0.5081 0.1951 259.18)","oklch(0.8556 0.0813 237.91)"],
@@ -103,17 +103,17 @@
     },
     "default/md/interactive": {
       "root": {
-        "property:margin": "2px"
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"]
       }
     },
     "default/md/focus-visible+interactive": {
       "root": {
-        "property:margin": "2px"
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"]
       }
     },
     "default/md/disabled+interactive": {
       "root": {
-        "property:margin": "2px",
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"],
         "property:opacity": "0.64"
       }
     },
@@ -127,17 +127,17 @@
     },
     "primary/md/interactive": {
       "root": {
-        "property:margin": "2px"
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"]
       }
     },
     "primary/md/focus-visible+interactive": {
       "root": {
-        "property:margin": "2px"
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"]
       }
     },
     "primary/md/disabled+interactive": {
       "root": {
-        "property:margin": "2px",
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"],
         "property:opacity": "0.64"
       }
     },
@@ -151,17 +151,17 @@
     },
     "secondary/md/interactive": {
       "root": {
-        "property:margin": "2px"
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"]
       }
     },
     "secondary/md/focus-visible+interactive": {
       "root": {
-        "property:margin": "2px"
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"]
       }
     },
     "secondary/md/disabled+interactive": {
       "root": {
-        "property:margin": "2px",
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"],
         "property:opacity": "0.64"
       }
     },
@@ -175,17 +175,17 @@
     },
     "destructive/md/interactive": {
       "root": {
-        "property:margin": "2px"
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"]
       }
     },
     "destructive/md/focus-visible+interactive": {
       "root": {
-        "property:margin": "2px"
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"]
       }
     },
     "destructive/md/disabled+interactive": {
       "root": {
-        "property:margin": "2px",
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"],
         "property:opacity": "0.64"
       }
     },
@@ -201,17 +201,17 @@
     },
     "outline/md/interactive": {
       "root": {
-        "property:margin": "2px"
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"]
       }
     },
     "outline/md/focus-visible+interactive": {
       "root": {
-        "property:margin": "2px"
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"]
       }
     },
     "outline/md/disabled+interactive": {
       "root": {
-        "property:margin": "2px",
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"],
         "property:opacity": "0.64"
       }
     },
@@ -227,17 +227,17 @@
     },
     "glass/md/interactive": {
       "root": {
-        "property:margin": "2px"
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"]
       }
     },
     "glass/md/focus-visible+interactive": {
       "root": {
-        "property:margin": "2px"
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"]
       }
     },
     "glass/md/disabled+interactive": {
       "root": {
-        "property:margin": "2px",
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"],
         "property:opacity": "0.64"
       }
     },
@@ -251,17 +251,17 @@
     },
     "muted/md/interactive": {
       "root": {
-        "property:margin": "2px"
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"]
       }
     },
     "muted/md/focus-visible+interactive": {
       "root": {
-        "property:margin": "2px"
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"]
       }
     },
     "muted/md/disabled+interactive": {
       "root": {
-        "property:margin": "2px",
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"],
         "property:opacity": "0.64"
       }
     },
@@ -275,17 +275,17 @@
     },
     "accent/md/interactive": {
       "root": {
-        "property:margin": "2px"
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"]
       }
     },
     "accent/md/focus-visible+interactive": {
       "root": {
-        "property:margin": "2px"
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"]
       }
     },
     "accent/md/disabled+interactive": {
       "root": {
-        "property:margin": "2px",
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"],
         "property:opacity": "0.64"
       }
     },
@@ -299,17 +299,17 @@
     },
     "error/md/interactive": {
       "root": {
-        "property:margin": "2px"
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"]
       }
     },
     "error/md/focus-visible+interactive": {
       "root": {
-        "property:margin": "2px"
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"]
       }
     },
     "error/md/disabled+interactive": {
       "root": {
-        "property:margin": "2px",
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"],
         "property:opacity": "0.64"
       }
     },
@@ -323,17 +323,17 @@
     },
     "info/md/interactive": {
       "root": {
-        "property:margin": "2px"
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"]
       }
     },
     "info/md/focus-visible+interactive": {
       "root": {
-        "property:margin": "2px"
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"]
       }
     },
     "info/md/disabled+interactive": {
       "root": {
-        "property:margin": "2px",
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"],
         "property:opacity": "0.64"
       }
     },
@@ -347,17 +347,17 @@
     },
     "success/md/interactive": {
       "root": {
-        "property:margin": "2px"
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"]
       }
     },
     "success/md/focus-visible+interactive": {
       "root": {
-        "property:margin": "2px"
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"]
       }
     },
     "success/md/disabled+interactive": {
       "root": {
-        "property:margin": "2px",
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"],
         "property:opacity": "0.64"
       }
     },
@@ -371,17 +371,17 @@
     },
     "warning/md/interactive": {
       "root": {
-        "property:margin": "2px"
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"]
       }
     },
     "warning/md/focus-visible+interactive": {
       "root": {
-        "property:margin": "2px"
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"]
       }
     },
     "warning/md/disabled+interactive": {
       "root": {
-        "property:margin": "2px",
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"],
         "property:opacity": "0.64"
       }
     },
@@ -395,17 +395,17 @@
     },
     "red/md/interactive": {
       "root": {
-        "property:margin": "2px"
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"]
       }
     },
     "red/md/focus-visible+interactive": {
       "root": {
-        "property:margin": "2px"
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"]
       }
     },
     "red/md/disabled+interactive": {
       "root": {
-        "property:margin": "2px",
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"],
         "property:opacity": "0.64"
       }
     },
@@ -419,17 +419,17 @@
     },
     "orange/md/interactive": {
       "root": {
-        "property:margin": "2px"
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"]
       }
     },
     "orange/md/focus-visible+interactive": {
       "root": {
-        "property:margin": "2px"
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"]
       }
     },
     "orange/md/disabled+interactive": {
       "root": {
-        "property:margin": "2px",
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"],
         "property:opacity": "0.64"
       }
     },
@@ -443,17 +443,17 @@
     },
     "amber/md/interactive": {
       "root": {
-        "property:margin": "2px"
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"]
       }
     },
     "amber/md/focus-visible+interactive": {
       "root": {
-        "property:margin": "2px"
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"]
       }
     },
     "amber/md/disabled+interactive": {
       "root": {
-        "property:margin": "2px",
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"],
         "property:opacity": "0.64"
       }
     },
@@ -467,17 +467,17 @@
     },
     "yellow/md/interactive": {
       "root": {
-        "property:margin": "2px"
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"]
       }
     },
     "yellow/md/focus-visible+interactive": {
       "root": {
-        "property:margin": "2px"
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"]
       }
     },
     "yellow/md/disabled+interactive": {
       "root": {
-        "property:margin": "2px",
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"],
         "property:opacity": "0.64"
       }
     },
@@ -491,17 +491,17 @@
     },
     "lime/md/interactive": {
       "root": {
-        "property:margin": "2px"
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"]
       }
     },
     "lime/md/focus-visible+interactive": {
       "root": {
-        "property:margin": "2px"
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"]
       }
     },
     "lime/md/disabled+interactive": {
       "root": {
-        "property:margin": "2px",
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"],
         "property:opacity": "0.64"
       }
     },
@@ -515,17 +515,17 @@
     },
     "green/md/interactive": {
       "root": {
-        "property:margin": "2px"
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"]
       }
     },
     "green/md/focus-visible+interactive": {
       "root": {
-        "property:margin": "2px"
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"]
       }
     },
     "green/md/disabled+interactive": {
       "root": {
-        "property:margin": "2px",
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"],
         "property:opacity": "0.64"
       }
     },
@@ -539,17 +539,17 @@
     },
     "emerald/md/interactive": {
       "root": {
-        "property:margin": "2px"
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"]
       }
     },
     "emerald/md/focus-visible+interactive": {
       "root": {
-        "property:margin": "2px"
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"]
       }
     },
     "emerald/md/disabled+interactive": {
       "root": {
-        "property:margin": "2px",
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"],
         "property:opacity": "0.64"
       }
     },
@@ -563,17 +563,17 @@
     },
     "teal/md/interactive": {
       "root": {
-        "property:margin": "2px"
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"]
       }
     },
     "teal/md/focus-visible+interactive": {
       "root": {
-        "property:margin": "2px"
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"]
       }
     },
     "teal/md/disabled+interactive": {
       "root": {
-        "property:margin": "2px",
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"],
         "property:opacity": "0.64"
       }
     },
@@ -587,17 +587,17 @@
     },
     "cyan/md/interactive": {
       "root": {
-        "property:margin": "2px"
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"]
       }
     },
     "cyan/md/focus-visible+interactive": {
       "root": {
-        "property:margin": "2px"
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"]
       }
     },
     "cyan/md/disabled+interactive": {
       "root": {
-        "property:margin": "2px",
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"],
         "property:opacity": "0.64"
       }
     },
@@ -611,17 +611,17 @@
     },
     "sky/md/interactive": {
       "root": {
-        "property:margin": "2px"
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"]
       }
     },
     "sky/md/focus-visible+interactive": {
       "root": {
-        "property:margin": "2px"
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"]
       }
     },
     "sky/md/disabled+interactive": {
       "root": {
-        "property:margin": "2px",
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"],
         "property:opacity": "0.64"
       }
     },
@@ -635,17 +635,17 @@
     },
     "blue/md/interactive": {
       "root": {
-        "property:margin": "2px"
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"]
       }
     },
     "blue/md/focus-visible+interactive": {
       "root": {
-        "property:margin": "2px"
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"]
       }
     },
     "blue/md/disabled+interactive": {
       "root": {
-        "property:margin": "2px",
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"],
         "property:opacity": "0.64"
       }
     },
@@ -659,17 +659,17 @@
     },
     "indigo/md/interactive": {
       "root": {
-        "property:margin": "2px"
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"]
       }
     },
     "indigo/md/focus-visible+interactive": {
       "root": {
-        "property:margin": "2px"
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"]
       }
     },
     "indigo/md/disabled+interactive": {
       "root": {
-        "property:margin": "2px",
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"],
         "property:opacity": "0.64"
       }
     },
@@ -683,17 +683,17 @@
     },
     "violet/md/interactive": {
       "root": {
-        "property:margin": "2px"
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"]
       }
     },
     "violet/md/focus-visible+interactive": {
       "root": {
-        "property:margin": "2px"
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"]
       }
     },
     "violet/md/disabled+interactive": {
       "root": {
-        "property:margin": "2px",
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"],
         "property:opacity": "0.64"
       }
     },
@@ -707,17 +707,17 @@
     },
     "purple/md/interactive": {
       "root": {
-        "property:margin": "2px"
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"]
       }
     },
     "purple/md/focus-visible+interactive": {
       "root": {
-        "property:margin": "2px"
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"]
       }
     },
     "purple/md/disabled+interactive": {
       "root": {
-        "property:margin": "2px",
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"],
         "property:opacity": "0.64"
       }
     },
@@ -731,17 +731,17 @@
     },
     "fuchsia/md/interactive": {
       "root": {
-        "property:margin": "2px"
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"]
       }
     },
     "fuchsia/md/focus-visible+interactive": {
       "root": {
-        "property:margin": "2px"
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"]
       }
     },
     "fuchsia/md/disabled+interactive": {
       "root": {
-        "property:margin": "2px",
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"],
         "property:opacity": "0.64"
       }
     },
@@ -755,17 +755,17 @@
     },
     "pink/md/interactive": {
       "root": {
-        "property:margin": "2px"
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"]
       }
     },
     "pink/md/focus-visible+interactive": {
       "root": {
-        "property:margin": "2px"
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"]
       }
     },
     "pink/md/disabled+interactive": {
       "root": {
-        "property:margin": "2px",
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"],
         "property:opacity": "0.64"
       }
     },
@@ -779,17 +779,17 @@
     },
     "rose/md/interactive": {
       "root": {
-        "property:margin": "2px"
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"]
       }
     },
     "rose/md/focus-visible+interactive": {
       "root": {
-        "property:margin": "2px"
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"]
       }
     },
     "rose/md/disabled+interactive": {
       "root": {
-        "property:margin": "2px",
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"],
         "property:opacity": "0.64"
       }
     },
@@ -803,17 +803,17 @@
     },
     "neutral/md/interactive": {
       "root": {
-        "property:margin": "2px"
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"]
       }
     },
     "neutral/md/focus-visible+interactive": {
       "root": {
-        "property:margin": "2px"
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"]
       }
     },
     "neutral/md/disabled+interactive": {
       "root": {
-        "property:margin": "2px",
+        "property:margin": ["2px","2px","2px","2px","0px","0px","2px","2px","2px","2px","2px","2px"],
         "property:opacity": "0.64"
       }
     },

@@ -71,6 +71,7 @@
       "match": [
         "(density|row)-scale$",
         "thumb-(size|aspect)$",
+        "min-(size|width)(-lg|-xl)?$",
         "font-size",
         "font-weight$",
         "-gap$",
