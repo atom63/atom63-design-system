@@ -13,6 +13,11 @@ agent's choice, shown to YZ with screenshots.
   `platforms.json` (`window.sidebar`), so it follows the system and not the theme.
 - Values were measured on Apple's macOS 27 UI kit in Figma. The kit's pictures were for comparing only: nothing of
   Apple's is in the repository, and the face is called from the reader's Mac by name.
+- **The beta** (#1072): styles beta.53, ui-react beta.69, ui-foundation beta.47, mdx beta.57, design beta.16.
+- **The apps on it**: atom63-vite #744, atom63/tools #84, atom63-creative #472 and harness #162. Screenshots of each app
+  before and after match, in light and dark, on a desktop and a phone. The one visible change is on atom63.io: its
+  Appearance panel offers macOS, with the theme cards three in a row. OS63 upgrades on its own, and atom63-learn is
+  paused.
 
 ## Below WCAG on purpose, in this theme only
 
@@ -36,6 +41,12 @@ takes a deeper blue and a solid ring, `prefers-reduced-transparency` solid menus
   longest section was recorded without its end, at a height that changed from run to run. It is measured from the title
   now, and a section past the window fails.
 - A new theme needs its own docs baselines from `visual.yml`, and that takes about 25 minutes.
+- `AppearancePanel` lists every theme in the registry and a host cannot leave one out, so a new theme reaches the visitors
+  of any site that shows the panel with its next upgrade. A site that keeps a theme list of its own (atom63.io's
+  personalization store) needs the new id there, and in its fonts per theme: without it, macOS kept Terminal's mono face.
+- `verify:phone-ui` in atom63/tools timed out once in CI, waiting for the English page after the language switch, and passed
+  on a rerun. Side by side with the old beta it passed three times out of three on both; several runs at once in one
+  checkout can fail.
 
 ## Open
 
@@ -43,4 +54,4 @@ takes a deeper blue and a solid ring, `prefers-reduced-transparency` solid menus
 - A tool that does not fit in a narrow window runs past its edge; there is no overflow menu yet.
 - Modern's `--a63-focus-ring` does not react to `prefers-contrast: more` at the root.
 - Windows 11 as a theme.
-- OS63 can take the theme after the next beta.
+- OS63 can take the theme now that the beta is out.
