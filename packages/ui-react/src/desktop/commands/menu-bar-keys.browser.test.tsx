@@ -209,7 +209,7 @@ describe('the menu bar from the keyboard on Windows', () => {
     await vi.waitFor(() => expect(focused()).toBe('File'))
     await userEvent.click(other)
     await userEvent.click(screen.getByRole('menuitem', { name: /File/ }))
-    await userEvent.click(screen.getByRole('menuitem', { name: 'New' }))
+    await userEvent.click(await screen.findByRole('menuitem', { name: 'New' }))
     await vi.waitFor(() => expect(screen.queryByRole('menu')).toBeNull())
     expect(document.activeElement).not.toBe(input)
     other.remove()
