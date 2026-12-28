@@ -18,6 +18,7 @@ import {
   CardMediaOverlayTopEnd,
   CardTags,
   CardTitle,
+  CommandSearchField,
   Dialog,
   DialogHeader,
   DialogPanel,
@@ -199,6 +200,28 @@ export const FilledAndElevated: Story = {
       }
     }
   },
+}
+
+/* The theme's menu material, for a panel over a picture or a desktop. */
+export const Glass: Story = {
+  render: () => (
+    <div
+      style={{
+        background:
+          'linear-gradient(120deg, var(--a63-category-blue), var(--a63-category-pink), var(--a63-category-orange))',
+        padding: 32,
+      }}
+    >
+      <Card padding="none" style={{ width: 360 }} variant="glass">
+        <CommandSearchField label="Search apps" placeholder="Search apps" />
+        <CardContent>
+          <CardDescription>
+            What is behind it shows through where the theme has glass.
+          </CardDescription>
+        </CardContent>
+      </Card>
+    </div>
+  ),
 }
 
 function OverlayCard({ title = 'Full-bleed media card' }: { title?: string }) {

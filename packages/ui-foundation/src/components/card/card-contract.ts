@@ -8,6 +8,7 @@ export const cardVariants = [
   'default',
   'filled',
   'elevated',
+  'glass',
   'ghost',
   'interactive',
   'overlay',

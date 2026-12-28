@@ -195,7 +195,6 @@
 .a63-Command-popup {
   --command-text-font-size: var(--a63-command-text-font-size, var(--a63-control-font-size-lg));
   --command-panel-background: var(--a63-command-panel-background, var(--a63-surface-recessed));
-  --command-field-font-size: var(--a63-command-field-font-size, var(--command-text-font-size));
   border-width: var(--a63-overlay-border-width);
   border-style: var(--a63-overlay-border-style);
   border-color: var(--a63-border-subtle);
@@ -276,7 +275,13 @@
 .a63-Command-input {
   color: var(--a63-text-primary);
   font-family: var(--a63-control-font-family);
-  font-size: max(var(--command-field-font-size), var(--a63-editable-font-size-min, 0px));
+  font-size: max(
+    var(
+      --a63-command-field-font-size,
+      var(--a63-command-text-font-size, var(--a63-control-font-size-lg))
+    ),
+    var(--a63-editable-font-size-min, 0px)
+  );
   line-height: 1.5;
 }
 

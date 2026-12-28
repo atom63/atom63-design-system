@@ -23,12 +23,6 @@
           "fallback": {
             "var": "--a63-surface-recessed"
           }
-        },
-        "field-font-size": {
-          "var": "--a63-command-field-font-size",
-          "fallback": {
-            "ref": "command.text-font-size"
-          }
         }
       },
       "properties": {
@@ -297,7 +291,11 @@
           "fn": "max",
           "args": [
             {
-              "ref": "command.field-font-size"
+              "var": "--a63-command-field-font-size",
+              "fallback": {
+                "var": "--a63-command-text-font-size",
+                "fallback": { "var": "--a63-control-font-size-lg" }
+              }
             },
             {
               "var": "--a63-editable-font-size-min",

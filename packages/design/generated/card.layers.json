@@ -15,6 +15,166 @@
   "terminal/blue/dark"
  ],
  "tokens": {
+  "--a63-overlay-backdrop": {
+   "source": "native-css",
+   "trees": [
+    {
+     "var": "--a63-panel-backdrop"
+    },
+    {
+     "var": "--a63-panel-backdrop"
+    },
+    {
+     "seq": [
+      {
+       "fn": "saturate",
+       "args": [
+        1.6
+       ]
+      },
+      {
+       "fn": "blur",
+       "args": [
+        {
+         "dim": [
+          20,
+          "px"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "seq": [
+      {
+       "fn": "saturate",
+       "args": [
+        1.6
+       ]
+      },
+      {
+       "fn": "blur",
+       "args": [
+        {
+         "dim": [
+          20,
+          "px"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "seq": [
+      {
+       "fn": "saturate",
+       "args": [
+        1.5
+       ]
+      },
+      {
+       "fn": "blur",
+       "args": [
+        {
+         "dim": [
+          25,
+          "px"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "seq": [
+      {
+       "fn": "saturate",
+       "args": [
+        1.5
+       ]
+      },
+      {
+       "fn": "brightness",
+       "args": [
+        0.7
+       ]
+      },
+      {
+       "fn": "blur",
+       "args": [
+        {
+         "dim": [
+          25,
+          "px"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "var": "--a63-panel-backdrop"
+    },
+    {
+     "var": "--a63-panel-backdrop"
+    },
+    {
+     "var": "--a63-panel-backdrop"
+    },
+    {
+     "var": "--a63-panel-backdrop"
+    },
+    {
+     "var": "--a63-panel-backdrop"
+    },
+    {
+     "var": "--a63-panel-backdrop"
+    }
+   ]
+  },
+  "--a63-overlay-texture-blend": {
+   "source": "native-css",
+   "trees": [
+    {
+     "keyword": "normal"
+    },
+    {
+     "keyword": "normal"
+    },
+    {
+     "keyword": "normal"
+    },
+    {
+     "keyword": "normal"
+    },
+    {
+     "keyword": "normal"
+    },
+    {
+     "keyword": "normal"
+    },
+    {
+     "keyword": "normal"
+    },
+    {
+     "keyword": "normal"
+    },
+    {
+     "keyword": "normal"
+    },
+    {
+     "keyword": "normal"
+    },
+    {
+     "keyword": "overlay"
+    },
+    {
+     "keyword": "overlay"
+    }
+   ]
+  },
   "--a63-surface-backdrop": {
    "source": "native-css",
    "trees": [

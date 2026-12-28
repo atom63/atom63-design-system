@@ -16,7 +16,8 @@ export {
   CommandItem,
   CommandList,
   CommandPanel,
+  CommandSearchField,
   CommandSeparator,
   CommandShortcut,
 } from './command'
-export type { CommandDialogPopupProps, CommandInputProps } from './command'
+export type { CommandDialogPopupProps, CommandInputProps, CommandSearchFieldProps } from './command'

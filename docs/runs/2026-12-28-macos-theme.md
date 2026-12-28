@@ -55,6 +55,9 @@ the 26px corner are inferred from the kit's titles and alerts, not measured.
 A Mac's menu bar starts with a logo and the app's name in bold. `AppMenu` takes a `title` for that, so both are menus of
 the one bar: an open menu hands over along it, and Control+F2 lands on the logo.
 
+OS63's Control Center and Apps panel had written the glass by hand, so it is a Card now (`variant="glass"`), and the
+palette's field stands alone as `CommandSearchField`: the Apps panel opens where Spotlight does and has to match it.
+
 ## Below WCAG on purpose, in this theme only
 
 White on the system blue (3.4:1 light, 3.1:1 dark), the half-strength focus halo, the accent as a sidebar icon for a

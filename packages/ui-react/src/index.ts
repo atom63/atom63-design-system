@@ -225,10 +225,15 @@ export {
   CommandItem,
   CommandList,
   CommandPanel,
+  CommandSearchField,
   CommandSeparator,
   CommandShortcut,
 } from './components/command'
-export type { CommandDialogPopupProps, CommandInputProps } from './components/command'
+export type {
+  CommandDialogPopupProps,
+  CommandInputProps,
+  CommandSearchFieldProps,
+} from './components/command'
 export {
   ConnectedPanel,
   ConnectedPanelBody,

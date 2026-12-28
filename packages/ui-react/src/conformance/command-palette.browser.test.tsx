@@ -11,6 +11,7 @@ import '../styles/index.css'
 
 import { render } from '@testing-library/react'
 
+import { Card } from '../components/card'
 import {
   Command,
   CommandDialog,
@@ -19,6 +20,7 @@ import {
   CommandItem,
   CommandList,
   CommandPanel,
+  CommandSearchField,
 } from '../components/command'
 
 /** What a stack of fills paints, as sRGB channels from 0 to 255. */
@@ -120,5 +122,25 @@ describe.each(['light', 'dark'] as const)('Command in %s mode', mode => {
       const inset = start(row) + Number.parseFloat(getComputedStyle(row).paddingLeft)
       expect(start(part('.a63-Command-input-icon')), density).toBeCloseTo(inset, 0)
     }
+  })
+
+  it('macOS: the field leads a glass Card as it leads the palette', async () => {
+    const { part, popup } = await palette('macos', mode)
+    const { container } = render(
+      <Card padding="none" variant="glass">
+        <CommandSearchField label="Search apps" />
+      </Card>
+    )
+    const card = container.querySelector('.a63-Card')
+    const field = container.querySelector('.a63-Command-input')
+    if (!card || !field) {
+      throw new Error('No card or field')
+    }
+    const look = (element: Element, names: (keyof CSSStyleDeclaration)[]) =>
+      names.map(name => getComputedStyle(element)[name])
+    const glass = ['backgroundColor', 'backdropFilter', 'boxShadow'] as const
+    expect(look(card, [...glass])).toEqual(look(popup, [...glass]))
+    expect(field.parentElement?.offsetHeight).toBe(part('.a63-Command-input-wrapper').offsetHeight)
+    expect(look(field, ['fontSize'])).toEqual(look(part('.a63-Command-input'), ['fontSize']))
   })
 })

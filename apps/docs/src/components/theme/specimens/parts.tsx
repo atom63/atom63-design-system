@@ -59,6 +59,7 @@ import {
   CommandItem,
   CommandList,
   CommandPanel,
+  CommandSearchField,
   CommandSeparator,
   CommandShortcut,
   ConnectedPanel,
@@ -666,6 +667,20 @@ function ConnectedPanelFooterSpecimen() {
   )
 }
 
+/** Glass shows only over something, so it floats on a picture's worth of colour. */
+function GlassPanelSpecimen() {
+  return (
+    <div className="bg-linear-to-br from-category-blue to-category-orange p-section">
+      <Card padding="none" variant="glass">
+        <CommandSearchField label="Search apps" placeholder="Search apps" />
+        <CardContent>
+          <CardDescription>Finder, Notes, Preview, Settings</CardDescription>
+        </CardContent>
+      </Card>
+    </div>
+  )
+}
+
 function CommandPartsSpecimen() {
   return (
     <Stack>
@@ -873,6 +888,7 @@ const groups: readonly ThemeSpecimenGroup[] = [
         label: 'Connected panel footer',
         Specimen: ConnectedPanelFooterSpecimen,
       },
+      { covers: ['card', 'command'], label: 'Glass panel', Specimen: GlassPanelSpecimen },
       { covers: ['command'], label: 'Command footer, empty', Specimen: CommandPartsSpecimen },
       {
         covers: ['breadcrumb', 'pagination', 'navigation-menu'],

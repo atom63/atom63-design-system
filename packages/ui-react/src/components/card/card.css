@@ -337,6 +337,18 @@
   box-shadow: var(--a63-surface-inner-shadow, none), var(--a63-surface-raised-shadow);
 }
 
+/* glass: the material of the theme’s menus, for a panel that floats over a picture or a desktop: the menu fill over the overlay backdrop, with the overlay edge, corner and shadow. A theme with solid menus draws it solid. */
+.a63-Card[data-variant='glass'] {
+  --card-radius: var(--a63-overlay-radius, var(--radius-2xl));
+  border-width: var(--a63-overlay-border-width);
+  border-style: var(--a63-overlay-border-style);
+  background-color: var(--a63-menu-popup-background, var(--a63-surface-overlay));
+  background-image: var(--a63-overlay-gloss), var(--a63-overlay-texture-image);
+  background-blend-mode: normal, var(--a63-overlay-texture-blend);
+  backdrop-filter: var(--a63-overlay-backdrop);
+  box-shadow: var(--a63-overlay-inner-shadow, none), var(--a63-overlay-shadow);
+}
+
 /* overlay: a step smaller corner. */
 .a63-Card[data-variant='overlay'] {
   --card-radius: var(--radius-2xl);
