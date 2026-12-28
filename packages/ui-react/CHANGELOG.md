@@ -1,5 +1,12 @@
 # @atom63/ui-react
 
+## 0.2.0-beta.71
+
+### Patch Changes
+
+- Updated dependencies [ea74aa3]
+  - @atom63/ui-foundation@0.2.0-beta.48
+
 ## 0.2.0-beta.70
 
 ### Patch Changes
