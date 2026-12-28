@@ -317,7 +317,7 @@ function Browser({ active, name }: { active: boolean; name: string }): ReactElem
       </WindowTitleBar>
       <WindowSidebar className="@max-md:hidden">
         <SidebarProvider style={{ minHeight: 0 }}>
-          <Sidebar collapsible="none" style={{ inlineSize: '100%' }}>
+          <Sidebar role="none" collapsible="none" style={{ inlineSize: '100%' }}>
             <SidebarContent>
               <SidebarGroup>
                 <SidebarGroupLabel>Favorites</SidebarGroupLabel>
