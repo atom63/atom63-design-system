@@ -70,7 +70,7 @@
   ],
   "summary": {
     "sourceFiles": 65,
-    "declarations": 4956,
+    "declarations": 4958,
     "uniqueCssVariables": 1758,
     "publicCssVariables": 237
   },
@@ -14767,13 +14767,27 @@
       "name": "a63-command-field-padding-block",
       "cssVar": "--a63-command-field-padding-block",
       "type": "dimension",
-      "value": "12px",
+      "value": "var(--a63-space-3)",
       "sourceFile": "packages/styles/src/themes/macos.css",
       "source": "packages/design/tokens/themes/macos/theme.resolver.json#/sets/01-data-a63-theme-macos",
       "layer": "theme",
       "lifecycle": "preview",
       "tier": "internal",
+      "aliases": ["--a63-space-3"],
       "scope": "[data-a63-theme='macos']"
+    },
+    {
+      "name": "a63-command-field-padding-block",
+      "cssVar": "--a63-command-field-padding-block",
+      "type": "dimension",
+      "value": "var(--a63-space-3)",
+      "sourceFile": "packages/styles/src/themes/macos.css",
+      "source": "packages/design/tokens/themes/macos/theme.resolver.json#/sets/09-density-scope",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-space-3"],
+      "scope": "[data-a63-theme='macos'] :is([data-a63-density], [data-density]):not( [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) * ), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] :is([data-a63-density], [data-density]):not( [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) * )"
     },
     {
       "name": "a63-command-field-padding-block",
@@ -14791,13 +14805,27 @@
       "name": "a63-command-field-padding-inline",
       "cssVar": "--a63-command-field-padding-inline",
       "type": "dimension",
-      "value": "25px",
+      "value": "calc(var(--a63-space-2) * 3 + 1px)",
       "sourceFile": "packages/styles/src/themes/macos.css",
       "source": "packages/design/tokens/themes/macos/theme.resolver.json#/sets/01-data-a63-theme-macos",
       "layer": "theme",
       "lifecycle": "preview",
       "tier": "internal",
+      "aliases": ["--a63-space-2"],
       "scope": "[data-a63-theme='macos']"
+    },
+    {
+      "name": "a63-command-field-padding-inline",
+      "cssVar": "--a63-command-field-padding-inline",
+      "type": "dimension",
+      "value": "calc(var(--a63-space-2) * 3 + 1px)",
+      "sourceFile": "packages/styles/src/themes/macos.css",
+      "source": "packages/design/tokens/themes/macos/theme.resolver.json#/sets/09-density-scope",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "aliases": ["--a63-space-2"],
+      "scope": "[data-a63-theme='macos'] :is([data-a63-density], [data-density]):not( [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) * ), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] :is([data-a63-density], [data-density]):not( [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) * )"
     },
     {
       "name": "a63-command-field-padding-inline",

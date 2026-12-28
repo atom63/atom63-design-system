@@ -81,6 +81,7 @@ async function palette(theme: string | undefined, mode: 'dark' | 'light') {
 const themes = [undefined, 'aqua', 'macos', 'modern', 'retro', 'terminal']
 
 afterEach(() => {
+  delete root.dataset.a63Density
   delete root.dataset.a63Theme
   root.classList.remove('dark', 'light')
 })
@@ -114,7 +115,10 @@ describe.each(['light', 'dark'] as const)('Command in %s mode', mode => {
     expect(size('.a63-Command-input')).toBeGreaterThan(size('.a63-Command-item') * 1.5)
     const start = (element: Element) => element.getBoundingClientRect().left
     const row = part('.a63-Command-item')
-    const label = start(row) + Number.parseFloat(getComputedStyle(row).paddingLeft)
-    expect(start(part('.a63-Command-input-icon'))).toBeCloseTo(label, 0)
+    for (const density of ['compact', 'comfortable']) {
+      root.dataset.a63Density = density
+      const inset = start(row) + Number.parseFloat(getComputedStyle(row).paddingLeft)
+      expect(start(part('.a63-Command-input-icon')), density).toBeCloseTo(inset, 0)
+    }
   })
 })

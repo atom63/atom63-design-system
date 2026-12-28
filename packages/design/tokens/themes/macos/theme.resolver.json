@@ -2336,18 +2336,33 @@
               },
               "field-padding-block": {
                 "$type": "dimension",
-                "$value": {
-                  "value": 12,
-                  "unit": "px"
-                }
+                "$value": "{a63.space.3}"
               },
               "field-padding-inline": {
                 "$type": "dimension",
-                "$value": {
-                  "value": 25,
-                  "unit": "px"
-                },
-                "$description": "The search icon stands over the icons of the rows: 8px to the results, 8 to a row, 8 in it, and their 1px edge."
+                "$value": "{a63.space.2}",
+                "$description": "The search icon stands over the icons of the rows: a step to the results, one to a row and one in it, and their 1px edge.",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "calc": {
+                      "op": "+",
+                      "args": [
+                        {
+                          "op": "*",
+                          "args": [
+                            {
+                              "ref": "a63.space.2"
+                            },
+                            3
+                          ]
+                        },
+                        {
+                          "dim": [1, "px"]
+                        }
+                      ]
+                    }
+                  }
+                }
               }
             }
           },
@@ -8829,6 +8844,38 @@
       "sources": [
         {
           "a63": {
+            "command": {
+              "field-padding-block": {
+                "$type": "dimension",
+                "$value": "{a63.space.3}"
+              },
+              "field-padding-inline": {
+                "$type": "dimension",
+                "$value": "{a63.space.2}",
+                "$description": "The search icon stands over the icons of the rows: a step to the results, one to a row and one in it, and their 1px edge.",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "calc": {
+                      "op": "+",
+                      "args": [
+                        {
+                          "op": "*",
+                          "args": [
+                            {
+                              "ref": "a63.space.2"
+                            },
+                            3
+                          ]
+                        },
+                        {
+                          "dim": [1, "px"]
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            },
             "menu": {
               "gap": {
                 "$type": "dimension",

@@ -22002,7 +22002,11 @@
    "values": [
     {
      "scope": "[data-a63-theme='macos']",
-     "value": "12px"
+     "value": "var(--a63-space-3)"
+    },
+    {
+     "scope": "[data-a63-theme='macos'] :is([data-a63-density], [data-density]):not( [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) * ), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] :is([data-a63-density], [data-density]):not( [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) * )",
+     "value": "var(--a63-space-3)"
     },
     {
      "scope": ":where([data-a63-theme])",
@@ -22019,7 +22023,11 @@
    "values": [
     {
      "scope": "[data-a63-theme='macos']",
-     "value": "25px"
+     "value": "calc(var(--a63-space-2) * 3 + 1px)"
+    },
+    {
+     "scope": "[data-a63-theme='macos'] :is([data-a63-density], [data-density]):not( [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) * ), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] :is([data-a63-density], [data-density]):not( [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) * )",
+     "value": "calc(var(--a63-space-2) * 3 + 1px)"
     },
     {
      "scope": ":where([data-a63-theme])",

@@ -201,9 +201,9 @@
     --a63-command-panel-border: transparent;
     /* Square, so the line above the results is straight. */
     --a63-command-panel-radius: 0px;
-    --a63-command-field-padding-block: 12px;
-    /* The search icon stands over the icons of the rows: 8px to the results, 8 to a row, 8 in it, and their 1px edge. */
-    --a63-command-field-padding-inline: 25px;
+    --a63-command-field-padding-block: var(--a63-space-3);
+    /* The search icon stands over the icons of the rows: a step to the results, one to a row and one in it, and their 1px edge. */
+    --a63-command-field-padding-inline: calc(var(--a63-space-2) * 3 + 1px);
     /* The accent as a menu draws it: deeper, so a white label reads 4.5:1 on it. */
     --macos-highlight: oklch(from var(--a63-action-primary) min(l, 0.53) calc(c * 1.15) h);
   }
@@ -1286,6 +1286,9 @@
         [data-a63-theme]:not([data-a63-theme='macos'])
         *
     ) {
+    --a63-command-field-padding-block: var(--a63-space-3);
+    /* The search icon stands over the icons of the rows: a step to the results, one to a row and one in it, and their 1px edge. */
+    --a63-command-field-padding-inline: calc(var(--a63-space-2) * 3 + 1px);
     /* Again on a nested density scope. */
     --a63-menu-gap: 0px;
     --a63-menu-popup-padding: min(5px, calc(1rem * var(--radius-multiplier)));

@@ -615,7 +615,7 @@ describe('state that survives forced colors', () => {
   it('fills the active Command result and preserves the search focus cue in forced colors', () => {
     const css = readRecipe('command')
     expect(css).toMatch(
-      /\.a63-Command-item\[data-highlighted\] \{[^}]*background-color: var\(--a63-menu-highlight-background,/
+      /\.a63-Command-item\[data-highlighted\] \{[^}]*background-color: var\(\s*--a63-menu-highlight-background,/
     )
     expect(css).not.toMatch(/\.a63-Command-item[^\n{]*\[data-highlighted\][^{]*\{[^}]*outline:/)
     expect(css).toMatch(
