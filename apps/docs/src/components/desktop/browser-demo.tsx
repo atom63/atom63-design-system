@@ -36,8 +36,8 @@ const places = [
   { icon: Download, label: 'Downloads' },
 ]
 
-/** A file browser: its tools are in the title bar and its places in a sidebar. */
-export function BrowserDemo() {
+/** A file browser: its tools are in the title bar and its places in a sidebar. `place` is the open folder. */
+export function BrowserDemo({ place }: { place: string }) {
   return (
     <Window className="@container h-72">
       <WindowTitleBar
@@ -56,7 +56,7 @@ export function BrowserDemo() {
         onClose={noop}
         onMaximize={noop}
         onMinimize={noop}
-        title="Documents"
+        title={place}
         variant="toolbar"
       >
         <Toolbar aria-label="View" className="@max-md:hidden">
@@ -83,7 +83,7 @@ export function BrowserDemo() {
       </WindowTitleBar>
       <WindowSidebar className="@max-md:hidden">
         <SidebarProvider className="min-h-0">
-          <Sidebar collapsible="none" className="w-full">
+          <Sidebar collapsible="none" className="w-full" role="none">
             <SidebarContent>
               <SidebarGroup>
                 <SidebarGroupLabel>Favorites</SidebarGroupLabel>
@@ -91,7 +91,7 @@ export function BrowserDemo() {
                   <SidebarMenu>
                     {places.map(({ icon: Icon, label }) => (
                       <SidebarMenuItem key={label}>
-                        <SidebarMenuButton isActive={label === 'Documents'}>
+                        <SidebarMenuButton isActive={label === place}>
                           <Icon />
                           <span>{label}</span>
                         </SidebarMenuButton>

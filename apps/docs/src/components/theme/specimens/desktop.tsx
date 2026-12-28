@@ -52,7 +52,7 @@ function WindowToolbarSpecimen() {
     <Stack>
       {osSystems.map(os => (
         <UIProvider key={os} os={os}>
-          <BrowserDemo />
+          <BrowserDemo place="Documents" />
         </UIProvider>
       ))}
     </Stack>

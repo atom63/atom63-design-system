@@ -167,13 +167,13 @@ An app's main tools share the title bar. Set `variant="toolbar"` for the taller 
 
 <ExampleContainer align="left">
   <UIProvider className="grid w-full grid-cols-1" os="macos">
-    <BrowserDemo />
+    <BrowserDemo place="Documents" />
   </UIProvider>
 </ExampleContainer>
 
 <ExampleContainer align="left">
   <UIProvider className="grid w-full grid-cols-1" os="windows">
-    <BrowserDemo />
+    <BrowserDemo place="Downloads" />
   </UIProvider>
 </ExampleContainer>
 
@@ -195,6 +195,7 @@ An app's main tools share the title bar. Set `variant="toolbar"` for the taller 
 
 - Leave the sidebar out while it is hidden. The title bar closes up around the controls.
 - `WindowSidebar` is 15rem wide. Set its width with a class or a style.
+- The window is a landmark already, so give a `Sidebar` inside it `role="none"`.
 - A press on a tool does not drag or fill the window.
 
 ## Commands, defined once
