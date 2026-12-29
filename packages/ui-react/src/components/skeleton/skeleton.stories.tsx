@@ -45,6 +45,74 @@ export const Shapes: Story = {
   ),
 }
 
+const copy = {
+  body: 'The boat leaves at 6:40. I put your ticket in the blue folder.',
+  title: 'Ines Duarte',
+}
+
+/* A line takes the height of the type it stands in, so the words replace it without moving
+   anything: each pair is the same height at every text size. */
+export const Lines: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: 24, maxWidth: '100%', width: 480 }}>
+      {['text-xs', 'text-sm', 'text-base', 'text-xl'].map(size => (
+        <div
+          className={size}
+          key={size}
+          style={{ display: 'grid', gap: 24, gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' }}
+        >
+          <div>
+            <div>
+              <Skeleton shape="line" style={{ width: '60%' }} />
+            </div>
+            <p style={{ margin: 0 }}>
+              <Skeleton shape="line" />
+              <Skeleton shape="line" style={{ width: '40%' }} />
+            </p>
+          </div>
+          <div>
+            <div>{copy.title}</div>
+            <p style={{ height: '2lh', margin: 0, overflow: 'hidden' }}>{copy.body}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  ),
+}
+
+/* On a coloured face: neutral, first, stands out as a patch; ink, second, draws from the text colour there. */
+export const Tones: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: 12, maxWidth: '100%', width: 320 }}>
+      {(['neutral', 'ink'] as const).map(tone => (
+        <div
+          className="bg-category-blue text-on-category-foreground"
+          key={tone}
+          style={{ borderRadius: 'var(--radius-lg)', display: 'flex', gap: 12, padding: 16 }}
+        >
+          <Skeleton shape="circle" style={{ height: 40, width: 40 }} tone={tone} />
+          <div style={{ flex: 1 }}>
+            <Skeleton shape="line" style={{ width: '60%' }} tone={tone} />
+            <Skeleton shape="line" style={{ width: '40%' }} tone={tone} />
+          </div>
+        </div>
+      ))}
+    </div>
+  ),
+}
+
+/* Many placeholders at once: still, so the board does not repaint every frame. */
+export const Still: Story = {
+  tags: ['no-visual'],
+  render: () => (
+    <div style={{ display: 'grid', gap: 12, gridTemplateColumns: 'repeat(4, 64px)' }}>
+      {Array.from({ length: 12 }, (_, index) => (
+        <Skeleton animated={false} key={index} style={{ height: 64 }} />
+      ))}
+    </div>
+  ),
+}
+
 /* The muted pulse resolves against each DS theme × mode surface. */
 export const Themes: Story = {
   tags: ['no-visual'],

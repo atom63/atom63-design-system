@@ -34,8 +34,12 @@ function PeopleSkeleton() {
             <Skeleton shape="circle" style={{ height: 32, width: 32 }} />
           </ItemMedia>
           <ItemContent>
-            <Skeleton shape="text" style={{ height: 14, width: '45%' }} />
-            <Skeleton shape="text" style={{ height: 12, width: '70%' }} />
+            <ItemTitle>
+              <Skeleton shape="line" style={{ width: '45%' }} />
+            </ItemTitle>
+            <ItemDescription>
+              <Skeleton shape="line" style={{ width: '70%' }} />
+            </ItemDescription>
           </ItemContent>
         </Item>
       ))}

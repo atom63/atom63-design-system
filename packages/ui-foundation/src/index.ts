@@ -274,7 +274,7 @@ export { skeletonContract } from './components/skeleton'
 export { sliderContract } from './components/slider'
 export { spinnerContract } from './components/spinner'
 export type { SliderTone } from './components/slider'
-export type { SkeletonShape } from './components/skeleton'
+export type { SkeletonShape, SkeletonTone } from './components/skeleton'
 export type { SidebarNavTreeTone } from './components/sidebar-nav-tree'
 export type {
   SidebarCollapsible,

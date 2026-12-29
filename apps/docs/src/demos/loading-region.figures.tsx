@@ -21,8 +21,12 @@ function Guest({ loading = false }: { loading?: boolean }) {
             <Skeleton className="size-8" shape="circle" />
           </ItemMedia>
           <ItemContent>
-            <Skeleton className="my-[0.1875rem] h-3.5 w-24" shape="text" />
-            <Skeleton className="my-1 h-3 w-32" shape="text" />
+            <ItemTitle>
+              <Skeleton className="w-24" shape="line" />
+            </ItemTitle>
+            <ItemDescription>
+              <Skeleton className="w-32" shape="line" />
+            </ItemDescription>
           </ItemContent>
         </Item>
       }

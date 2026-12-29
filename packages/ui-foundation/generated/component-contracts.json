@@ -4119,7 +4119,10 @@
       "source": "packages/design/components/skeleton/component.json",
       "exportName": "skeletonContract",
       "maturity": "stable",
-      "axes": [{ "name": "shapes", "values": ["block", "text", "circle"], "default": "block" }],
+      "axes": [
+        { "name": "shapes", "values": ["block", "text", "circle", "line"], "default": "block" },
+        { "name": "tones", "values": ["neutral", "ink"], "default": "neutral" }
+      ],
       "slots": ["skeleton"],
       "states": ["loading", "reduced-motion"],
       "tokenSlots": [],
