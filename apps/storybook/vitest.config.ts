@@ -15,7 +15,7 @@ const dirname = path.dirname(fileURLToPath(import.meta.url))
 
 // Playwright hides scrollbars, and so does a Mac with a trackpad. Windows shows them, and they take
 // room there, so the screenshots do too: a stray native scrollbar is seen before it ships.
-const showScrollbars = { ignoreDefaultArgs: process.env.VIS_HIDE ? [] : ['--hide-scrollbars'] }
+const showScrollbars = { ignoreDefaultArgs: ['--hide-scrollbars'] }
 
 // `storybook`: every story becomes a browser test that renders it (and runs
 // its play function, if any) in Chromium.
