@@ -90,7 +90,7 @@
     --a63-segment-card-track-border,
     var(--a63-segment-track-border, var(--a63-border-subtle))
   );
-  border-radius: var(--radius-xl);
+  border-radius: var(--a63-surface-radius, var(--radius-xl));
   background-color: var(
     --a63-segment-card-track-background,
     var(--a63-segment-track-background, var(--a63-control-well-background))
@@ -104,7 +104,10 @@
 
 /* The plate behind the chosen card: raised, in the selected segment treatment, its corners inside the inset. */
 .a63-VisualChoiceControl-plate {
-  border-radius: max(0px, calc(var(--radius-xl) - var(--a63-spacing-tight)));
+  border-radius: max(
+    0px,
+    calc(var(--a63-surface-radius, var(--radius-xl)) - var(--a63-spacing-tight))
+  );
   background-color: var(
     --a63-segment-card-selected-background,
     var(--a63-segment-selected-background, var(--a63-surface-overlay))
@@ -118,7 +121,10 @@
   gap: var(--a63-spacing-tight);
   padding-block: var(--a63-spacing-item);
   padding-inline: var(--a63-spacing-tight);
-  border-radius: max(0px, calc(var(--radius-xl) - var(--a63-spacing-tight)));
+  border-radius: max(
+    0px,
+    calc(var(--a63-surface-radius, var(--radius-xl)) - var(--a63-spacing-tight))
+  );
   color: var(
     --a63-segment-card-foreground,
     var(--a63-segment-foreground, var(--a63-text-secondary))

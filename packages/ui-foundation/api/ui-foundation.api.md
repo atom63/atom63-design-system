@@ -3696,7 +3696,7 @@ export const themeRegistry: readonly [{
     }, {
         readonly lever: "corner";
         readonly note: "Pill Buttons, medium controls, nearly square panes and menus, and segments and menu rows that run edge to edge.";
-        readonly tokens: 12;
+        readonly tokens: 13;
     }, {
         readonly lever: "focus";
         readonly note: "A wide 4px focus halo.";
@@ -3832,7 +3832,7 @@ export const themeRegistry: readonly [{
     readonly levers: readonly [{
         readonly lever: "edge";
         readonly note: "A button has a hairline and a firmer line at its foot, and a field stands on one strong line; empty choices are drawn in that same line.";
-        readonly tokens: 23;
+        readonly tokens: 24;
     }, {
         readonly lever: "material";
         readonly note: "Menus are acrylic: near opaque, with the desktop’s colour blurred through.";
@@ -3840,7 +3840,7 @@ export const themeRegistry: readonly [{
     }, {
         readonly lever: "paint";
         readonly note: "Cards and controls are a step lighter than the soft grey ground; the accent is a deep blue in light mode and a bright one with black text in dark.";
-        readonly tokens: 65;
+        readonly tokens: 72;
     }, {
         readonly lever: "depth";
         readonly note: "Menus cast a short shadow and windows a long one; what is on the page stays flat.";
@@ -3848,11 +3848,11 @@ export const themeRegistry: readonly [{
     }, {
         readonly lever: "corner";
         readonly note: "Small on everything in the page (4px) and larger (8px) on windows, menus and dialogs.";
-        readonly tokens: 12;
+        readonly tokens: 11;
     }, {
         readonly lever: "focus";
-        readonly note: "A solid 2px rectangle, black on light and white on dark.";
-        readonly tokens: 5;
+        readonly note: "A solid 2px rectangle, black on light and white on dark, or in the brand’s colour for a brand other than blue.";
+        readonly tokens: 7;
     }, {
         readonly lever: "type";
         readonly note: "The reader’s own Segoe UI Variable, with control labels in regular weight.";

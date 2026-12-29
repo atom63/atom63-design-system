@@ -254,6 +254,7 @@
     "--a63-control-font-size-xs",
     "--a63-control-font-weight",
     "--a63-control-font-weight-min",
+    "--a63-control-font-weight-scale",
     "--a63-control-gap",
     "--a63-control-ghost-hover-shadow",
     "--a63-control-gloss",
@@ -357,6 +358,7 @@
     "--a63-frame-muted-tray-background",
     "--a63-frame-panel-shadow",
     "--a63-glass-backdrop",
+    "--a63-glass-radius",
     "--a63-gradient-brand",
     "--a63-gradient-brand-fade",
     "--a63-gradient-brand-fade-dark-zone",
@@ -1771,6 +1773,8 @@
     "--typography-xs-line-height-unscaled",
     "--windows-accent-dark",
     "--windows-accent-light",
+    "--windows-focus-ring-dark",
+    "--windows-focus-ring-light",
     "--z-layer-base",
     "--z-layer-below",
     "--z-layer-chrome",
@@ -2753,6 +2757,9 @@
     "--a63-control-font-weight-min": {
       "tier": "internal"
     },
+    "--a63-control-font-weight-scale": {
+      "tier": "internal"
+    },
     "--a63-control-gap": {
       "tier": "internal"
     },
@@ -3066,6 +3073,10 @@
       "tier": "internal"
     },
     "--a63-glass-backdrop": {
+      "tier": "public",
+      "readOnly": true
+    },
+    "--a63-glass-radius": {
       "tier": "public",
       "readOnly": true
     },
@@ -7379,6 +7390,12 @@
       "tier": "internal"
     },
     "--windows-accent-light": {
+      "tier": "internal"
+    },
+    "--windows-focus-ring-dark": {
+      "tier": "internal"
+    },
+    "--windows-focus-ring-light": {
       "tier": "internal"
     },
     "--z-layer-base": {

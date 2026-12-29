@@ -133,7 +133,7 @@ export const themeRegistry = [
       {
         lever: 'corner',
         note: 'Pill Buttons, medium controls, nearly square panes and menus, and segments and menu rows that run edge to edge.',
-        tokens: 12,
+        tokens: 13,
       },
       {
         lever: 'focus',

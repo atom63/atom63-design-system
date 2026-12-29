@@ -52,6 +52,8 @@
       inset 0 -1px 0 color-mix(in oklch, white 60%, transparent);
     /* A Mac OS X text field is nearly square; the pills are the round things. */
     --a63-field-radius: var(--radius-xs);
+    /* Glass that floats on its own is as square as the windows and panels beside it. */
+    --a63-glass-radius: var(--radius-sm);
     /* A hairline, and the deep soft drop that lifted menus and sheets. */
     --a63-overlay-shadow:
       0 0 0 1px color-mix(in oklch, black 16%, transparent),
@@ -1509,6 +1511,8 @@
     --a63-select-radius: var(--a63-control-radius);
     /* Again on a nested radius scope, so it follows the radius chosen there. */
     --a63-overlay-radius: var(--radius-sm);
+    /* Again on a nested radius scope, so it follows the radius chosen there. */
+    --a63-glass-radius: var(--radius-sm);
     /* Again on a nested radius scope, whose menus may be square. */
     --a63-menu-item-margin-inline: calc(-1 * min(0.25rem, var(--a63-menu-popup-padding)));
     /* Again on a nested radius scope, so it follows the radius chosen there. */

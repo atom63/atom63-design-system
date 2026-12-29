@@ -218,6 +218,27 @@ describe('nested personalization scopes', () => {
     theme.remove()
   })
 
+  it('gives floating glass the corner of its theme, on nested theme and radius scopes too', () => {
+    const themed = document.createElement('div')
+    const scoped = document.createElement('div')
+    const probe = document.createElement('div')
+    probe.style.borderRadius = 'var(--a63-glass-radius)'
+    scoped.append(probe)
+    themed.append(scoped)
+    document.body.append(themed)
+    const corner = () => getComputedStyle(probe).borderTopLeftRadius
+    expect(corner()).toBe('22px')
+    themed.dataset.a63Theme = 'aqua'
+    expect(corner()).toBe('6px')
+    scoped.dataset.a63Radius = 'round'
+    expect(corner()).toBe('9px')
+    themed.dataset.a63Theme = 'macos'
+    expect(corner()).toBe('33px')
+    scoped.dataset.a63Radius = 'none'
+    expect(corner()).toBe('0px')
+    themed.remove()
+  })
+
   it('recomputes the type steps on a nested [data-a63-type-scale] scope', () => {
     const { probe, remove } = nested(
       { 'data-a63-type-scale': 'large' },
