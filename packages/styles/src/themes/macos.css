@@ -134,16 +134,9 @@
     /* Rows in a sidebar stay at 32px. */
     --a63-sidebar-row-scale: 1;
     --a63-window-title-font-weight: 700;
-    /* A full round on a 36px capsule. */
-    --a63-window-tools-radius: calc(var(--radius-lg) * 1.8);
-    /* A capsule of glass holds a group of tools. */
-    --a63-window-tools-height: 36px;
-    --a63-window-field-radius: calc(var(--radius-lg) * 1.8);
     --a63-window-field-border-width: 0px;
     --a63-window-field-background: var(--a63-window-tools-background);
     --a63-window-field-shadow: var(--a63-window-tools-shadow);
-    /* A tool is round inside its capsule. */
-    --a63-window-tool-radius: calc(var(--radius-lg) * 1.4);
     /* 16px, the corner of a window with a toolbar. */
     --a63-window-radius: calc(var(--radius-lg) * 1.6);
     /* A light is a little brighter at its foot. */
@@ -1217,6 +1210,20 @@
     /* A shortcut is as large as its command. */
     --a63-menu-shortcut-font-size: var(--a63-control-font-size-md);
     --a63-sidebar-font-size: var(--a63-control-font-size-md);
+    /* A full round on the capsule: 36px, and 44px on a phone. */
+    --a63-window-tools-radius: calc(
+      var(--radius-lg) * (1.8 + (2.2 - 1.8) * var(--a63-environment-phone))
+    );
+    /* A capsule of glass holds a group of tools. On a phone it is as tall as a touch target. */
+    --a63-window-tools-height: calc(36px + (44px - 36px) * var(--a63-environment-phone));
+    /* The same capsule. */
+    --a63-window-field-radius: calc(
+      var(--radius-lg) * (1.8 + (2.2 - 1.8) * var(--a63-environment-phone))
+    );
+    /* A tool is round inside its capsule: 24px in 36, and 36px in 44 on a phone. */
+    --a63-window-tool-radius: calc(
+      var(--radius-lg) * (1.4 + (1.8 - 1.4) * var(--a63-environment-phone))
+    );
   }
 
   /* source: packages/design/tokens/themes/macos/theme.resolver.json#/sets/08-radius-scope */
@@ -1248,11 +1255,17 @@
     /* Again on a nested radius scope, so it follows the radius chosen there. */
     --a63-overlay-radius: calc(var(--radius-lg) * 1.6);
     /* Again on a nested radius scope, so it follows the radius chosen there. */
-    --a63-window-tools-radius: calc(var(--radius-lg) * 1.8);
+    --a63-window-tools-radius: calc(
+      var(--radius-lg) * (1.8 + (2.2 - 1.8) * var(--a63-environment-phone))
+    );
     /* Again on a nested radius scope, so it follows the radius chosen there. */
-    --a63-window-field-radius: calc(var(--radius-lg) * 1.8);
+    --a63-window-field-radius: calc(
+      var(--radius-lg) * (1.8 + (2.2 - 1.8) * var(--a63-environment-phone))
+    );
     /* Again on a nested radius scope, so it follows the radius chosen there. */
-    --a63-window-tool-radius: calc(var(--radius-lg) * 1.4);
+    --a63-window-tool-radius: calc(
+      var(--radius-lg) * (1.4 + (1.8 - 1.4) * var(--a63-environment-phone))
+    );
     /* Again on a nested radius scope, so it follows the radius chosen there. */
     --a63-window-radius: calc(var(--radius-lg) * 1.6);
     /* Again on a nested radius scope, so it follows the radius chosen there. */

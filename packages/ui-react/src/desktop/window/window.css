@@ -95,17 +95,44 @@
   gap: var(--a63-spacing-item);
 }
 
-/* On a plate the tools at its ends have as much room beside them as above, whatever their own size: they follow its round ends, and one icon alone sits in a circle. */
+/* On a plate a tool leaves a tight step above and below it, so the plate shows around one that is on, and the tools at its ends have as much room beside them: they follow its round ends, and one icon alone sits in a circle. A tool that is as tall as the plate, on a phone, draws smaller and keeps its hit area. */
 .a63-Window .a63-Window-title-bar[data-variant='toolbar'] .a63-Toolbar-group > * {
+  --window-tool-full: var(
+    --button-height,
+    calc(var(--a63-control-height-md) * var(--a63-density-scale, 1))
+  );
+  --window-tool-size: min(
+    var(--window-tool-full),
+    calc(var(--a63-window-tools-height, 100vh) - 2 * var(--a63-spacing-tight))
+  );
   --window-tool-inset: max(
     0px,
-    calc(
-      (
-          var(--a63-window-tools-height, 0px) -
-            var(--button-height, calc(var(--a63-control-height-md) * var(--a63-density-scale, 1)))
-        ) /
-        2
-    )
+    calc((var(--a63-window-tools-height, 0px) - var(--window-tool-size)) / 2)
+  );
+}
+
+.a63-Window .a63-Window-title-bar[data-variant='toolbar'] .a63-Toolbar-group > .a63-Toolbar-button {
+  height: var(--window-tool-size);
+  min-height: var(--window-tool-size);
+}
+
+.a63-Window
+  .a63-Window-title-bar[data-variant='toolbar']
+  .a63-Toolbar-group
+  > .a63-Toolbar-button[data-size^='icon'] {
+  width: var(--window-tool-size);
+  min-width: var(--window-tool-size);
+}
+
+/* What a tool gives up goes between the tools, so their hit areas do not overlap. */
+.a63-Window
+  .a63-Window-title-bar[data-variant='toolbar']
+  .a63-Toolbar-group
+  > .a63-Toolbar-button
+  + .a63-Toolbar-button {
+  margin-inline-start: max(
+    0px,
+    calc(var(--window-tool-full) - var(--window-tool-size) - var(--a63-spacing-tight))
   );
 }
 

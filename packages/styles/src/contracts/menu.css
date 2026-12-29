@@ -60,4 +60,11 @@
     /* ── Disabled fade (foreground-only intent, like Button) ───────────────── */
     --a63-menu-disabled-opacity: 0.56;
   }
+
+  /* source: packages/design/tokens/contracts/menu.resolver.json#/sets/02-phone */
+  [data-a63-form-factor='phone'],
+  [data-a63-form-factor='phone'] :is([data-a63-density], [data-density]) {
+    /* A phone's menu rows are 44px tall, so their text sits a step further in. */
+    --a63-menu-item-padding-inline: var(--a63-space-3);
+  }
 }

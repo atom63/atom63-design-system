@@ -8,6 +8,7 @@ import { useState } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 import { userEvent } from 'vitest/browser'
 
+import { Toolbar, ToolbarButton, ToolbarGroup } from '../../components/toolbar'
 import { UIProvider } from '../../provider'
 
 import {
@@ -239,5 +240,59 @@ describe('a window among others', () => {
     const { right, width, x, y } = close.getBoundingClientRect()
     expect(right).toBeLessThanOrEqual(window.right)
     expect(close.contains(document.elementFromPoint(x + width / 2, y + 10))).toBe(true)
+  })
+})
+
+describe('a group of tools on a macOS plate', () => {
+  function tools(formFactor: 'phone' | undefined) {
+    render(
+      <UIProvider formFactor={formFactor} os="macos" theme="macos">
+        <Window style={{ height: 300, width: 390 }}>
+          <WindowTitleBar
+            leading={
+              <Toolbar aria-label="Files, view">
+                <ToolbarGroup aria-label="View" data-testid="plate">
+                  <ToolbarButton aria-label="Icons" pressed size="icon" />
+                  <ToolbarButton aria-label="List" pressed={false} size="icon" />
+                </ToolbarGroup>
+              </Toolbar>
+            }
+            title="Files"
+            variant="toolbar"
+          />
+          <WindowBody>Body</WindowBody>
+        </Window>
+      </UIProvider>
+    )
+    const measure = (element: HTMLElement) => {
+      const box = element.getBoundingClientRect()
+      const corner = Number.parseFloat(getComputedStyle(element).borderTopLeftRadius)
+      return { box, corner: Math.min(corner, box.height / 2, box.width / 2) }
+    }
+    return {
+      list: measure(screen.getByRole('button', { name: 'List' })),
+      on: measure(screen.getByRole('button', { name: 'Icons' })),
+      plate: measure(screen.getByTestId('plate')),
+    }
+  }
+
+  it.each([
+    { formFactor: undefined, inset: 6, plateHeight: 36 },
+    { formFactor: 'phone' as const, inset: 4, plateHeight: 44 },
+  ])(
+    'shows the plate evenly around the tool that is on, corner in corner ($plateHeight px)',
+    ({ formFactor, inset, plateHeight }) => {
+      const { on, plate } = tools(formFactor)
+      expect(plate.box.height).toBeCloseTo(plateHeight, 0)
+      expect(on.box.top - plate.box.top).toBeCloseTo(inset, 0)
+      expect(plate.box.bottom - on.box.bottom).toBeCloseTo(inset, 0)
+      expect(on.box.left - plate.box.left).toBeCloseTo(inset, 0)
+      expect(plate.corner - on.corner).toBeCloseTo(inset, 0)
+    }
+  )
+
+  it('keeps the tools a touch target apart on a phone', () => {
+    const { list, on } = tools('phone')
+    expect(list.box.left - on.box.left).toBeCloseTo(44, 0)
   })
 })

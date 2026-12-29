@@ -129,11 +129,36 @@
           "selector": ":root"
         }
       }
+    },
+    "02-phone": {
+      "sources": [
+        {
+          "a63": {
+            "menu": {
+              "item": {
+                "padding-inline": {
+                  "$type": "dimension",
+                  "$value": "{a63.space.3}",
+                  "$description": "A phone's menu rows are 44px tall, so their text sits a step further in."
+                }
+              }
+            }
+          }
+        }
+      ],
+      "$extensions": {
+        "io.atom63.css": {
+          "selector": "[data-a63-form-factor='phone'],\n[data-a63-form-factor='phone'] :is([data-a63-density], [data-density])"
+        }
+      }
     }
   },
   "resolutionOrder": [
     {
       "$ref": "#/sets/01-root"
+    },
+    {
+      "$ref": "#/sets/02-phone"
     }
   ]
 }
