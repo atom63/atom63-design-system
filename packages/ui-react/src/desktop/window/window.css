@@ -89,10 +89,17 @@
   min-width: 0;
 }
 
-/* One step between everything that stands on its own in the bar: groups of tools, and a field beside them. */
+/* One step between everything that stands on its own in the bar: groups of tools, and a field beside them. On a phone the tools without a plate show only their icons, so they all sit as far apart as the tools of one group; plates, whose icons stand as far apart inside one as the plates are tall, need a wider step to read as groups. */
+.a63-Window-title-bar[data-variant='toolbar'] {
+  --window-tools-gap: calc(
+    var(--a63-spacing-item) * (1 - var(--a63-environment-phone, 0)) +
+      clamp(var(--a63-spacing-tight), var(--a63-window-tools-height, 0px), var(--a63-space-3)) *
+      var(--a63-environment-phone, 0)
+  );
+}
 .a63-Window-title-bar[data-variant='toolbar'] :is(.a63-Window-leading, .a63-Window-actions),
 .a63-Window .a63-Window-title-bar[data-variant='toolbar'] .a63-Toolbar:has(> .a63-Toolbar-group) {
-  gap: var(--a63-spacing-item);
+  gap: var(--window-tools-gap);
 }
 
 /* On a plate a tool leaves a tight step above and below it, so the plate shows around one that is on, and the tools at its ends have as much room beside them: they follow its round ends, and one icon alone sits in a circle. A tool that is as tall as the plate, on a phone, draws smaller and keeps its hit area. */
@@ -489,6 +496,54 @@
   outline-width: var(--a63-control-focus-ring-width);
   outline-style: solid;
   outline-color: var(--a63-control-focus-ring-color, var(--a63-focus-ring));
+}
+
+.a63-Window .a63-Window-title-bar[data-variant='toolbar'] {
+  gap: var(--window-tools-gap);
+}
+
+/* On a phone a bar without the window's own controls keeps the page's margin at both ends: with the edge of a plate or, without one, with the icon, whose button then runs to the edge of the screen. */
+.a63-Window[data-control-style]
+  .a63-Window-title-bar[data-variant='toolbar']:not(:has(.a63-Window-controls)) {
+  --window-bar-plate: min(var(--a63-spacing-inset), var(--a63-window-tools-height, 0px));
+  /* Plates stand as far from the line under the bar as from each other. The menu bar above brings its own room. */
+  --window-bar-foot: calc(
+    min(var(--a63-spacing-item), var(--a63-window-tools-height, 0px)) *
+      var(--a63-environment-phone, 0)
+  );
+
+  box-sizing: border-box;
+  height: calc(var(--a63-os-window-toolbar-height) + var(--window-bar-foot));
+  padding-block-end: var(--window-bar-foot);
+
+  padding-inline: calc(
+      var(--window-bar-start, var(--a63-space-3)) * (1 - var(--a63-environment-phone, 0)) +
+        var(--window-bar-phone-start, var(--a63-spacing-inset)) * var(--a63-environment-phone, 0)
+    )
+    calc(
+      var(--window-bar-end, var(--a63-space-2)) * (1 - var(--a63-environment-phone, 0)) +
+        var(--window-bar-plate) * var(--a63-environment-phone, 0)
+    );
+}
+.a63-Window
+  .a63-Window-title-bar[data-variant='toolbar']:has(.a63-Window-sidebar-tool, .a63-Window-leading) {
+  --window-bar-phone-start: var(--window-bar-plate);
+}
+
+/* The title keeps its own step from the tools, which a theme can draw filled up to their edge. */
+.a63-Window-title-bar[data-variant='toolbar'] .a63-Window-leading + .a63-Window-title,
+.a63-Window-title-bar[data-variant='toolbar']
+  .a63-Window-start
+  + .a63-Window-heading
+  > .a63-Window-title:first-child {
+  margin-inline-start: max(0px, calc(var(--a63-spacing-item) - var(--window-tools-gap)));
+}
+.a63-Window-title-bar[data-variant='toolbar'] .a63-Window-title:has(+ .a63-Window-actions) {
+  margin-inline-end: max(0px, calc(var(--a63-spacing-item) - var(--window-tools-gap)));
+}
+.a63-Window[data-control-style='caption'] .a63-Window-title-bar {
+  --window-bar-start: var(--a63-space-4);
+  --window-bar-end: 0px;
 }
 
 /* Without a pointer that can hover, or without the lights' colours, the signs always show. */

@@ -7098,7 +7098,30 @@
                 "font-size": {
                   "$type": "dimension",
                   "$value": "{typography.xs.font-size}",
-                  "$description": "Caption size, 12px."
+                  "$description": "Caption size, 12px. A phone has room for the size its other titles have.",
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "+",
+                        "args": [
+                          { "ref": "typography.xs.font-size" },
+                          {
+                            "op": "*",
+                            "args": [
+                              {
+                                "op": "-",
+                                "args": [
+                                  { "ref": "typography.sm.font-size" },
+                                  { "ref": "typography.xs.font-size" }
+                                ]
+                              },
+                              { "ref": "a63.environment.phone" }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  }
                 }
               }
             }

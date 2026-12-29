@@ -1284,8 +1284,12 @@
     --a63-switch-thumb-inset: calc(2px - (2px - 3px) * var(--a63-environment-desktop));
     /* The knob crosses a 40px track. */
     --a63-switch-travel: calc(22px - (22px - 20px) * var(--a63-environment-desktop));
-    /* Caption size, 12px. */
-    --a63-window-title-font-size: var(--typography-xs-font-size);
+    /* Caption size, 12px. A phone has room for the size its other titles have. */
+    --a63-window-title-font-size: calc(
+      var(--typography-xs-font-size) +
+        (var(--typography-sm-font-size) - var(--typography-xs-font-size)) *
+        var(--a63-environment-phone)
+    );
   }
 
   /* source: packages/design/tokens/themes/windows/theme.resolver.json#/sets/08-radius-scope */
