@@ -36,6 +36,9 @@ YZ, after pointing out one small miss after another in OS63: 「另外此类的o
 
 - A clean report is only worth what it measured. An independent reviewer found that a wrong `--scope` or a 404 passed, that open
   dialogs were skipped and that buttons with words were never looked at. The first fails now; the others are measured.
+- `docs-visual` failed once on the toaster page with a cut figure: loading a page can use most of a test's 15 seconds on a
+  busy runner, so the toast was still sliding in. The clock for settling starts once the figures are there. CPU throttling
+  (`Emulation.setCPUThrottlingRate`) reproduces it.
 - The command opens a URL and cannot click. For an open menu or window, call `measureOptical` in a Playwright script.
 
 ## Open
