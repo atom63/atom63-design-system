@@ -275,6 +275,10 @@
           "description": "A fully round end at any height, whatever the theme.",
           "readOnly": true
         },
+        "--a63-glass-radius": {
+          "description": "The corner of a wide piece of glass that floats on its own: a dock, a control tile. The same as rounded-3xl, except where a theme draws it squarer (Aqua). Set border-radius from it, beside --a63-glass-backdrop.",
+          "readOnly": true
+        },
         "--a63-control-radius": {
           "description": "The corner of the controls in a scope: Button, Input, Textarea, Select, Badge, Tabs and the menu triggers read it on their own element, and the theme sets it (md in aqua, sm in retro and terminal). Read it for a control-like surface of your own (a search chip, a filter pill) so it rounds with the controls beside it; set it on a container to round the controls inside it."
         }

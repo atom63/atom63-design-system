@@ -25,7 +25,19 @@ standing word of 2026-12-13, 「自己自发loop去做」; YZ had not yet answer
   tiles above them, so it was taken back.
 - A slot of Combobox's `chip` prints as Badge's (`slotPrefix`), so the chip's corner is a slot of the frame.
 
+- Pictures of OS63 from a sandbox miss its icons: they load from Iconify's API, which the sandbox blocks. Serve them from
+  the `@iconify-json/*` packages before showing a shot to anyone.
+
+## Second pass: OS63 on a phone, in dark mode and in every theme (atom63/os63#42)
+
+- Light and dark draw the same corners, and nothing on a phone was rounder than its box. What drifted ignored the theme:
+  pills in Terminal and Retro, and a Settings group at 10px between pickers at 14px.
+- OS63 has its own check now, `pnpm test:corners`, in CI and nightly. It opens the built shell in five themes, on a desktop
+  and a phone. On the old build it reports eight faults.
+- The pickers' trays took a fixed step, so in Aqua they drew 14px beside an 8px `Card`. They read the surface corner now.
+
 ## Open
 
-- Dark mode and OS63 on a phone were not measured. The check runs in OS63 only through the design system's parts.
-- The palette's corner reaches OS63 with the next beta. Until then its Windows search panel stays 18px.
+- In Aqua, OS63's Dock and the Display tile of Control Center keep 22px beside 6px windows until OS63 takes the beta with
+  `--a63-glass-radius` and reads it.
+- OS63 lists the Aqua trays as waiting. After its next upgrade that entry fails the check and has to go.

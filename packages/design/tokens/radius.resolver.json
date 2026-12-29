@@ -22,6 +22,13 @@
                 "$type": "dimension",
                 "$value": "{radius.lg}"
               }
+            },
+            "glass": {
+              "radius": {
+                "$type": "dimension",
+                "$value": "{radius.3xl}",
+                "$description": "The corner of a wide piece of glass that floats on its own: a dock, a control tile."
+              }
             }
           }
         }

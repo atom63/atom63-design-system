@@ -3696,7 +3696,7 @@ export const themeRegistry: readonly [{
     }, {
         readonly lever: "corner";
         readonly note: "Pill Buttons, medium controls, nearly square panes and menus, and segments and menu rows that run edge to edge.";
-        readonly tokens: 12;
+        readonly tokens: 13;
     }, {
         readonly lever: "focus";
         readonly note: "A wide 4px focus halo.";

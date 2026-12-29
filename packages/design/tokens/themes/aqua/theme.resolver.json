@@ -971,6 +971,13 @@
                 "$description": "A Mac OS X text field is nearly square; the pills are the round things."
               }
             },
+            "glass": {
+              "radius": {
+                "$type": "dimension",
+                "$value": "{radius.sm}",
+                "$description": "Glass that floats on its own is as square as the windows and panels beside it."
+              }
+            },
             "overlay": {
               "shadow": {
                 "$type": "shadow",
@@ -10908,6 +10915,13 @@
               }
             },
             "overlay": {
+              "radius": {
+                "$type": "dimension",
+                "$value": "{radius.sm}",
+                "$description": "Again on a nested radius scope, so it follows the radius chosen there."
+              }
+            },
+            "glass": {
               "radius": {
                 "$type": "dimension",
                 "$value": "{radius.sm}",

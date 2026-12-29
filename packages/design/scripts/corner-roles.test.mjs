@@ -27,6 +27,17 @@ test('every dialog falls back to one corner', () => {
   assert.deepEqual([...new Set(Object.values(steps))], ['--radius-xl'], JSON.stringify(steps))
 })
 
+test('a tray of choices takes the corner of the Card it sits beside', () => {
+  const corner = name =>
+    read(name).rules.flatMap(rule => rule.properties?.['border-radius'] ?? [])[0]
+  for (const name of ['visual-choice-control', 'swatch-token-control'])
+    assert.deepEqual(
+      corner(name),
+      { var: '--a63-surface-radius', fallback: { var: '--radius-xl' } },
+      name
+    )
+})
+
 test('no recipe reads --a63-radius-control, which themes do not set', () => {
   const found = readdirSync(COMPONENTS).filter(name => {
     try {
