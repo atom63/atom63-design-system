@@ -67,12 +67,12 @@
   gap: var(--a63-space-3);
 }
 
-/* The badge: a 32px square rounded at the control radius, never rounder than its panel, on the page surface inside a subtle hairline, its number mono and extra-small in the secondary colour. */
+/* The badge: a 32px square rounded at the md radius, never rounder than its panel, on the page surface inside a subtle hairline, its number mono and extra-small in the secondary colour. */
 .mdx-layer-badge {
   inline-size: 2rem;
   block-size: 2rem;
   border-radius: min(
-    var(--a63-control-radius),
+    var(--radius-md),
     calc(var(--a63-surface-radius, var(--radius-2xl)) - var(--a63-space-1))
   );
   border-width: 1px;

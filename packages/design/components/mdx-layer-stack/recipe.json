@@ -109,7 +109,7 @@
       }
     },
     {
-      "description": "The badge: a 32px square rounded at the control radius, never rounder than its panel, on the page surface inside a subtle hairline, its number mono and extra-small in the secondary colour.",
+      "description": "The badge: a 32px square rounded at the md radius, never rounder than its panel, on the page surface inside a subtle hairline, its number mono and extra-small in the secondary colour.",
       "part": "badge",
       "when": {},
       "properties": {
@@ -122,13 +122,22 @@
         "border-radius": {
           "fn": "min",
           "args": [
-            { "var": "--a63-control-radius" },
+            {
+              "var": "--radius-md"
+            },
             {
               "calc": {
                 "op": "-",
                 "args": [
-                  { "var": "--a63-surface-radius", "fallback": { "var": "--radius-2xl" } },
-                  { "var": "--a63-space-1" }
+                  {
+                    "var": "--a63-surface-radius",
+                    "fallback": {
+                      "var": "--radius-2xl"
+                    }
+                  },
+                  {
+                    "var": "--a63-space-1"
+                  }
                 ]
               }
             }
