@@ -24499,14 +24499,15 @@
     {
       "name": "a63-menu-separator-margin-inline",
       "cssVar": "--a63-menu-separator-margin-inline",
-      "type": "dimension",
-      "value": "9px",
+      "type": "string",
+      "value": "calc(9px + (12px - 9px) * var(--a63-environment-phone))",
       "sourceFile": "packages/styles/src/themes/macos.css",
-      "source": "packages/design/tokens/themes/macos/theme.resolver.json#/sets/01-data-a63-theme-macos",
+      "source": "packages/design/tokens/themes/macos/theme.resolver.json#/sets/06-size",
       "layer": "theme",
       "lifecycle": "preview",
       "tier": "internal",
-      "scope": "[data-a63-theme='macos']"
+      "aliases": ["--a63-environment-phone"],
+      "scope": "[data-a63-theme='macos'], [data-a63-theme='macos'] :is( [data-a63-design-language], [data-design-language], [data-a63-form-factor], [data-a63-type-scale], [data-window-size], [data-a63-density], [data-density] ):not( [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) * ), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] :is( [data-a63-design-language], [data-design-language], [data-a63-form-factor], [data-a63-type-scale], [data-window-size], [data-a63-density], [data-density] ):not( [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) * )"
     },
     {
       "name": "a63-menu-separator-margin-inline",

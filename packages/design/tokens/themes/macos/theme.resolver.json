@@ -1264,13 +1264,6 @@
                     "value": 5,
                     "unit": "px"
                   }
-                },
-                "margin-inline": {
-                  "$type": "dimension",
-                  "$value": {
-                    "value": 9,
-                    "unit": "px"
-                  }
                 }
               },
               "selected-indicator": {
@@ -8520,6 +8513,47 @@
                   "$type": "dimension",
                   "$value": "{a63.control.font-size.md}",
                   "$description": "A shortcut is as large as its command."
+                }
+              },
+              "separator": {
+                "margin-inline": {
+                  "$type": "dimension",
+                  "$value": {
+                    "value": 9,
+                    "unit": "px"
+                  },
+                  "$description": "The hairline sits in from the panel, and on a phone it starts with the text of the rows.",
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "+",
+                        "args": [
+                          {
+                            "dim": [9, "px"]
+                          },
+                          {
+                            "op": "*",
+                            "args": [
+                              {
+                                "op": "-",
+                                "args": [
+                                  {
+                                    "dim": [12, "px"]
+                                  },
+                                  {
+                                    "dim": [9, "px"]
+                                  }
+                                ]
+                              },
+                              {
+                                "ref": "a63.environment.phone"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  }
                 }
               }
             },

@@ -26711,11 +26711,11 @@
    "layer": "theme",
    "tier": "internal",
    "lifecycle": "preview",
-   "type": "dimension",
+   "type": "string",
    "values": [
     {
-     "scope": "[data-a63-theme='macos']",
-     "value": "9px"
+     "scope": "[data-a63-theme='macos'], [data-a63-theme='macos'] :is( [data-a63-design-language], [data-design-language], [data-a63-form-factor], [data-a63-type-scale], [data-window-size], [data-a63-density], [data-density] ):not( [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) * ), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] :is( [data-a63-design-language], [data-design-language], [data-a63-form-factor], [data-a63-type-scale], [data-window-size], [data-a63-density], [data-density] ):not( [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']), [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) * )",
+     "value": "calc(9px + (12px - 9px) * var(--a63-environment-phone))"
     },
     {
      "scope": ":where([data-a63-theme])",

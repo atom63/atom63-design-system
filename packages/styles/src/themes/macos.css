@@ -117,7 +117,6 @@
     --a63-menu-highlight-primary-background: var(--macos-highlight);
     --a63-menu-open-label: var(--a63-text-primary);
     --a63-menu-separator-margin-block: 5px;
-    --a63-menu-separator-margin-inline: 9px;
     /* A plain check. */
     --a63-menu-selected-indicator: var(--a63-text-primary);
     /* The solid row is mark enough for the keyboard too. */
@@ -1209,6 +1208,8 @@
     --a63-menu-item-font-size: var(--a63-control-font-size-md);
     /* A shortcut is as large as its command. */
     --a63-menu-shortcut-font-size: var(--a63-control-font-size-md);
+    /* The hairline sits in from the panel, and on a phone it starts with the text of the rows. */
+    --a63-menu-separator-margin-inline: calc(9px + (12px - 9px) * var(--a63-environment-phone));
     --a63-sidebar-font-size: var(--a63-control-font-size-md);
     /* A full round on the capsule: 36px, and 44px on a phone. */
     --a63-window-tools-radius: calc(
