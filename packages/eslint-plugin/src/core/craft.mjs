@@ -81,6 +81,15 @@
  *   a `md:grid-cols-*` does not cover the base, which is the phone layout. A
  *   string of one word (`layout="grid"`) or with a capital letter
  *   (`'Layout grid'`) is a value or prose, not a class list.
+ * - `native-scroll`: what scrolls in an app is a ScrollArea. Flags the Tailwind
+ *   `overflow-auto`, `overflow-scroll` and their `-x`/`-y` forms, and a CSS rule
+ *   that sets `overflow` (or a longhand) to `auto` or `scroll`. Such a box shows
+ *   the browser's own scrollbar, which takes room from the content on Windows;
+ *   a Mac with a trackpad and a headless screenshot hide it, so nobody sees it
+ *   while building. A box that hides its bar passes (`scrollbar-none`,
+ *   `no-scrollbar`, `[scrollbar-width:none]`, `scrollbar-width: none` in the same
+ *   CSS rule), and so does one with `scrollbar-reveal`, which draws the
+ *   ScrollArea's bar where a ScrollArea does not fit.
  * - `raw-z-index`: elements stack on the public layers
  *   (`--a63-layer-raised` … `--a63-layer-max`), not on numbers each app picks.
  *   Flags a CSS `z-index` above 10 (or below -10), and the Tailwind `z-20`
@@ -238,8 +247,15 @@ const GRID_COLUMNS_PROPERTY = /^(?:grid-template-columns|grid-template|grid)$/
 const GRID_DISPLAY_UTILITY = /^(?:inline-)?grid$/
 const GRID_COLUMNS_UTILITY =
   /^(?:grid-cols-|grid-flow-col|\[grid-template-columns:|\[grid-template:|\[grid:)/
+const NATIVE_SCROLL_UTILITY =
+  /^(?:overflow-(?:[xy]-)?(?:auto|scroll)|\[overflow(?:-[xy])?:(?:auto|scroll)\])$/
+const OVERFLOW_PROPERTY = /^overflow(?:-(?:x|y|inline|block))?$/
+const SCROLLBAR_HANDLED =
+  /(?<![\w-])(?:scrollbar-none|no-scrollbar|scrollbar-reveal|\[scrollbar-width:none\])(?![\w-])/
 const CLASS_NAME = /^[!@\-[a-z0-9][^A-Z]*$/
-const CLASS_STRING = /(["'`])((?:(?!\1)[^\\]|\\.)*)\1/g
+// A quote right after a letter is an apostrophe (`Don't`), and a `'` string ends on its
+// own line; without both, prose in JSX pairs with the next class list's quote.
+const CLASS_STRING = /((?<!\w)(?!'[^'\n]*\n)["']|`)((?:(?!\1)[^\\]|\\.)*)\1/g
 // Strings that name something rather than style it: the value of an `id`,
 // `key` or `name` (an object property or a JSX attribute), and a key read out
 // of a map (`tokens['text-primary']`). They can look like utilities
@@ -469,10 +485,17 @@ export function scanCss(css, { knownTokens, tiers, literals = false } = {}) {
     ...internalPrimitives(src, tiers),
   ]
   const selectors = []
-  // Per open block: the line of a `display: grid` and whether it names columns.
-  const grids = []
-  const closeGrid = () => {
-    const block = grids.pop()
+  // Per open block: the line of a `display: grid` and whether it names columns, and of an
+  // `overflow` that scrolls and whether the block hides the scrollbar.
+  const blocks = []
+  const closeBlock = () => {
+    const block = blocks.pop()
+    // A nested `@media` or `@container` styles the same box as the block around it.
+    const box = [block]
+    while (box.at(-1)?.conditional) box.push(blocks.at(-box.length))
+    if (block?.scroll && !box.some(part => part?.hidesScrollbar)) {
+      found.push({ rule: 'native-scroll', match: block.scroll, line: block.scrollLine })
+    }
     if (block?.display && !block.columns) {
       found.push({ rule: 'grid-columns', match: `display: ${block.display}`, line: block.line })
     }
@@ -486,12 +509,12 @@ export function scanCss(css, { knownTokens, tiers, literals = false } = {}) {
     const text = body.trim()
     if (m[2] === '{') {
       selectors.push(text)
-      grids.push({})
+      blocks.push({ conditional: text.startsWith('@') })
     }
     if (!text) {
       if (m[2] === '}') {
         selectors.pop()
-        closeGrid()
+        closeBlock()
       }
       continue
     }
@@ -507,16 +530,32 @@ export function scanCss(css, { knownTokens, tiers, literals = false } = {}) {
     }
     // A declaration that ends its block (no trailing `;`) closes the block too.
     if (m[2] === '}') statement.lastIndex = m.index + body.length
+    if (text.startsWith('@apply') && !SCROLLBAR_HANDLED.test(text)) {
+      const applied = text
+        .split(/\s+/)
+        .find(name => NATIVE_SCROLL_UTILITY.test(name.split(':').at(-1)))
+      if (applied) found.push({ rule: 'native-scroll', match: applied, line })
+    }
     const colon = text.indexOf(':')
     if (colon === -1 || text.startsWith('@')) continue
     const property = text.slice(0, colon).trim()
     const value = text.slice(colon + 1).trim()
-    const grid = grids.at(-1)
+    const grid = blocks.at(-1)
     if (grid && property === 'display' && /^(?:inline-)?grid\b/.test(value)) {
       grid.display = value.replace(/\s*!important$/, '')
       grid.line = line
     }
     if (grid && GRID_COLUMNS_PROPERTY.test(property)) grid.columns = true
+    if (
+      grid &&
+      !grid.scroll &&
+      OVERFLOW_PROPERTY.test(property) &&
+      /\b(?:auto|scroll)\b/.test(value)
+    ) {
+      grid.scroll = `${property}: ${value.replace(/\s*!important$/, '')}`
+      grid.scrollLine = line
+    }
+    if (grid && property === 'scrollbar-width' && /^none\b/.test(value)) grid.hidesScrollbar = true
     const sided = selectors.some(selector => DATA_SIDE.test(selector))
     if (CSS_PHYSICAL_PROPERTY.test(property) && !sided) {
       found.push({ rule: 'physical-properties', match: property, line })
@@ -662,7 +701,7 @@ export function scanSource(source, { knownTokens, roles = {}, tiers, literals = 
       found.push({ rule: 'focus-ring-outline', match: raw, line: line() })
     }
   }
-  found.push(...gridColumns(classes))
+  found.push(...gridColumns(classes), ...nativeScroll(classes))
   return allowances(source)(found)
 }
 
@@ -683,6 +722,27 @@ function gridColumns(src) {
     if (!display) continue
     if (base.some(name => GRID_COLUMNS_UTILITY.test(name))) continue
     found.push({ rule: 'grid-columns', match: display, line: lineAt(src, match.index) })
+  }
+  return found
+}
+
+/**
+ * `native-scroll` violations in comment-blanked source: a utility that makes a box
+ * scroll, in a string that does not also hide or restyle the scrollbar.
+ * @param {string} src
+ */
+function nativeScroll(src) {
+  const handled = [...src.matchAll(CLASS_STRING)]
+    .filter(match => SCROLLBAR_HANDLED.test(match[2]))
+    .map(match => [match.index, match.index + match[0].length])
+  const found = []
+  for (const match of src.matchAll(/[^\s"'`{}]+/g)) {
+    const utility = match[0]
+      .replace(/^(?:.*:)?(?=!?(?:overflow-|\[overflow))/, '')
+      .replace(/^!|!$/g, '')
+    if (!NATIVE_SCROLL_UTILITY.test(utility)) continue
+    if (handled.some(([start, end]) => match.index >= start && match.index < end)) continue
+    found.push({ rule: 'native-scroll', match: match[0], line: lineAt(src, match.index) })
   }
   return found
 }

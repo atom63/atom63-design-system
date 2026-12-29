@@ -9,6 +9,13 @@ import { freezeMotion, pinRemoteImages, settleMedia } from './stable-media'
 freezeMotion()
 pinRemoteImages()
 
+/* The browser shows scrollbars, as Windows does (vitest.config.ts), with two exceptions: a phone's
+   lie over the content and fade out, and the page itself is captured at its full height, so it has none. */
+const scrollbars = document.createElement('style')
+scrollbars.textContent = `html { scrollbar-width: none !important; }
+@media (width <= 480px) { * { scrollbar-width: none !important; } }`
+document.head.append(scrollbars)
+
 /* Matches the `visual` project's instance viewport in vitest.config.ts. */
 const VIEWPORT = { width: 1280, height: 800 }
 /* The outer page height in vitest.config.ts; taller stories are cut here. */

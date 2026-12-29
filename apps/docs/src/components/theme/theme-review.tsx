@@ -87,7 +87,7 @@ function PaneStrip({
   return (
     <div
       className={clsx(
-        'relative flex snap-x snap-mandatory scroll-px-item items-start gap-item overflow-x-auto overflow-y-hidden rounded-xl bg-muted p-item @3xl:grid @3xl:grid-cols-2 @3xl:items-stretch @3xl:gap-x-item @3xl:gap-y-section @3xl:overflow-visible',
+        'scrollbar-reveal relative flex snap-x snap-mandatory scroll-px-item items-start gap-item overflow-x-auto overflow-y-hidden rounded-xl bg-muted p-item @3xl:grid @3xl:grid-cols-2 @3xl:items-stretch @3xl:gap-x-item @3xl:gap-y-section @3xl:overflow-visible',
         panes.length > 2 && '@6xl:grid-cols-3'
       )}
     >

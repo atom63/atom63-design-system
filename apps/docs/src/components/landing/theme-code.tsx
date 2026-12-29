@@ -7,6 +7,7 @@ import {
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
+  ScrollArea,
 } from '@atom63/ui-react'
 import {
   BRAND_OPTIONS,
@@ -127,22 +128,24 @@ export function ThemeCode() {
         </Button>
         <CopyButton aria-label="Copy the attributes" value={snippet(state)} />
       </figcaption>
-      <pre className="m-0 overflow-x-auto px-4 pt-1 pb-4 font-mono text-sm leading-7">
-        <code>
-          <span className="text-muted-foreground">&lt;html</span>
-          {LINES.map(line => (
-            <span className="block ps-4" key={line.axis}>
-              <span className="text-muted-foreground">{line.attribute}=</span>
-              <ValueMenu
-                line={line}
-                onChoose={value => choose(line.axis, value)}
-                value={String(state[line.axis])}
-              />
-            </span>
-          ))}
-          <span className="text-muted-foreground">&gt;</span>
-        </code>
-      </pre>
+      <ScrollArea orientation="horizontal">
+        <pre className="m-0 px-4 pt-1 pb-4 font-mono text-sm leading-7">
+          <code>
+            <span className="text-muted-foreground">&lt;html</span>
+            {LINES.map(line => (
+              <span className="block ps-4" key={line.axis}>
+                <span className="text-muted-foreground">{line.attribute}=</span>
+                <ValueMenu
+                  line={line}
+                  onChoose={value => choose(line.axis, value)}
+                  value={String(state[line.axis])}
+                />
+              </span>
+            ))}
+            <span className="text-muted-foreground">&gt;</span>
+          </code>
+        </pre>
+      </ScrollArea>
       <p className="m-0 px-4 pb-4 text-sm text-muted-foreground" id={hintId}>
         Change a value. This page and the rest of the site follow, because they run on the same
         attributes.

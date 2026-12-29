@@ -61,7 +61,6 @@
   "raw-motion | packages/ui-react/src/components/button/button.css | animation-duration: 1.6s": 1,
   "raw-radius | packages/mdx/src/blocks/image-compare/image-compare.css | border-radius: 9999px": 1,
   "raw-radius | packages/ui-react/src/components/calendar/calendar.css | border-radius: 9999px": 1,
-  "raw-radius | packages/ui-react/src/components/table/table.css | border-radius: 9999px": 2,
   "raw-radius | packages/ui-react/src/theme/appearance/appearance-panel.css | border-start-end-radius: 0.25rem": 1,
   "raw-radius | packages/ui-react/src/theme/appearance/appearance-panel.css | border-start-end-radius: 0.5625rem": 1,
   "raw-z-index | packages/mdx/src/blocks/image-compare/image-compare.css | z-index: 30": 1,

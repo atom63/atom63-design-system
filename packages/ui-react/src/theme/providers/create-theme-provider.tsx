@@ -7,6 +7,8 @@ import {
   useMemo,
   useState,
 } from 'react'
+
+import { useHostScrollbars } from '../../lib/use-host-scrollbars'
 import type { CreateThemeProviderOptions, ThemeContextValue, ThemeMode } from '../core/types'
 
 const DEFAULT_MODES = ['light', 'dark', 'system'] as const
@@ -77,6 +79,7 @@ export function createThemeProvider(options: CreateThemeProviderOptions) {
   const ThemeContext = createContext<ThemeContextValue | undefined>(undefined)
 
   function ThemeProvider({ children }: { children: ReactNode }) {
+    useHostScrollbars()
     const [theme, setThemeState] = useState<ThemeMode>(() =>
       readStoredTheme(storageKey, defaultTheme, allowedModes)
     )

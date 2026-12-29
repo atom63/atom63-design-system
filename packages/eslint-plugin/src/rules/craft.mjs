@@ -138,3 +138,10 @@ export const gridColumns = defineRule({
     '`{{match}}` has no base column template, so its one implicit column sizes to its content and a wide image or long word widens the page (WebKit on iPhone does this even with `max-width: 100%`). Add `grid-cols-1` (`minmax(0, 1fr)`) or another `grid-cols-*` at the base.',
   find: fromCraft('grid-columns'),
 })
+
+export const nativeScroll = defineRule({
+  description: "Scroll with ScrollArea, not with the browser's own scrollbar.",
+  message:
+    "`{{match}}` scrolls with the browser's own scrollbar, which takes room from the content on Windows and stays hidden on most Macs and in headless screenshots. Use `ScrollArea` (`atom63 component scroll-area`). Where it does not fit, add `scrollbar-reveal`, or `scrollbar-none` to a row that shows in another way that it scrolls, in the same class string.",
+  find: fromCraft('native-scroll'),
+})

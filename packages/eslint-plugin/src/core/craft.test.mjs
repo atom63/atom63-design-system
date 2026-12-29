@@ -218,6 +218,72 @@ const c = cn('grid min-w-0 gap-2', wide && 'grid-cols-2')`
   })
 })
 
+describe('native-scroll', () => {
+  it('flags a box that scrolls with the scrollbar of the browser', () => {
+    const source = `<div className="h-64 overflow-auto" />
+<div className="md:overflow-y-auto" />
+<div className="flex [scrollbar-width:none] overflow-x-auto" />
+<div className="scrollbar-reveal overflow-y-scroll" />
+<div className="overflow-hidden overflow-x-clip" />
+const c = cn('scrollbar-none', open && 'overflow-x-scroll')
+const style = \`p-2 \${open ? 'overflow-auto' : ''}\``
+    assert.deepEqual(rules(scanSource(source)), [
+      '1 native-scroll overflow-auto',
+      '2 native-scroll md:overflow-y-auto',
+      '6 native-scroll overflow-x-scroll',
+      '7 native-scroll overflow-auto',
+    ])
+  })
+
+  it('flags overflow: auto in a CSS block that does not hide the bar', () => {
+    const css = `
+      .a { overflow: auto; }
+      .b { overflow-x: auto; scrollbar-width: none; }
+      .c { scrollbar-width: none; overflow: auto hidden }
+      .d { overflow: hidden; }
+      .e { overflow-y: scroll !important }`
+    assert.deepEqual(rules(scanCss(css)), [
+      '2 native-scroll overflow: auto',
+      '6 native-scroll overflow-y: scroll',
+    ])
+  })
+
+  it('reads an apostrophe in JSX text as text, not as the start of a class list', () => {
+    const missed = `<p>Don't</p>
+<div className="overflow-y-auto" />
+<div className="scrollbar-none overflow-x-auto" />
+<b className={cn('x')} />
+<p>'Tis</p>
+<div className="overflow-auto" /><i className={cn('scrollbar-none')} />`
+    assert.deepEqual(rules(scanSource(missed)), [
+      '2 native-scroll overflow-y-auto',
+      '6 native-scroll overflow-auto',
+    ])
+    const handled = `<p>Don't</p>
+<b className={cn('flex', 'scrollbar-none overflow-x-auto')} />`
+    assert.deepEqual(rules(scanSource(handled)), [])
+  })
+
+  it('flags arbitrary overflow utilities and @apply', () => {
+    assert.deepEqual(rules(scanSource(`const a = 'p-2 md:[overflow:auto] [overflow:hidden]'`)), [
+      '1 native-scroll md:[overflow:auto]',
+    ])
+    const css = `.a { @apply p-2 md:overflow-auto; }
+.b { @apply scrollbar-none overflow-auto; }`
+    assert.deepEqual(rules(scanCss(css)), ['1 native-scroll md:overflow-auto'])
+  })
+
+  it('reads a nested condition as the same box, and a nested selector as another', () => {
+    const css = `.a { scrollbar-width: none; @media (width > 1px) { overflow: auto; } }
+.b { scrollbar-width: none; .c { overflow: auto; } }
+@media (width > 1px) { .d { overflow: auto; } }`
+    assert.deepEqual(rules(scanCss(css)), [
+      '2 native-scroll overflow: auto',
+      '3 native-scroll overflow: auto',
+    ])
+  })
+})
+
 describe('scanSource focus rings', () => {
   it('flags ring utilities under a focus variant, but not plain rings or outlines', () => {
     const source = `const a = 'focus-visible:ring-2 focus-visible:ring-[var(--a63-focus-ring)] group-focus-within:ring-inset'

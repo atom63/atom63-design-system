@@ -13,6 +13,7 @@ import type { Decorator, Preview } from '@storybook/react-vite'
 import { useEffect, type ReactNode } from 'react'
 import { MINIMAL_VIEWPORTS } from 'storybook/viewport'
 
+import { useHostScrollbars } from '../../../packages/ui-react/src/lib/use-host-scrollbars'
 import axeContrast from '../../../scripts/design-system/lib/axe-contrast.json'
 import './storybook.css'
 
@@ -80,6 +81,8 @@ interface Axes {
  * so every story follows the toolbar.
  */
 function PersonalizationShell({ axes, children }: { axes: Axes; children: ReactNode }) {
+  // As the providers of an app do, so a story that has none draws the same scrollbars.
+  useHostScrollbars()
   useEffect(() => {
     const root = document.documentElement
     root.setAttribute('data-a63-density', axes.density)

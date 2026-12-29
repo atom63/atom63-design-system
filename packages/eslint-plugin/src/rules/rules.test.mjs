@@ -140,6 +140,14 @@ run('grid-columns', {
   ],
 })
 
+run('native-scroll', {
+  valid: [
+    { code: "export const c = 'scrollbar-none overflow-x-auto'" },
+    { code: "export const c = 'overflow-hidden'" },
+  ],
+  invalid: [{ code: "export const c = 'h-64 overflow-auto'", errors: [{ messageId: 'finding' }] }],
+})
+
 run('focus-visible', {
   valid: [{ code: "export const c = 'focus-visible:outline-2'" }],
   invalid: [{ code: "export const c = 'focus:outline-2'", errors: [{ messageId: 'finding' }] }],
