@@ -30,6 +30,10 @@ const FIXED: Readonly<Record<string, Readonly<Record<string, Exception>>>> = {
     },
   },
   density: {
+    '.a63-ColorSlider .a63-Slider-control': {
+      seenIn: 'Panels',
+      why: 'half the thumb, which it travels in from each end, not a gap',
+    },
     '.a63-Command-viewport': {
       seenIn: 'Full screen',
       why: 'how far down the page the palette opens, not a gap inside it',
