@@ -46,7 +46,9 @@ async function draw(id: string): Promise<Drawn> {
   input.setAttribute('aria-label', 'Fruits')
   if (states.includes('disabled')) input.disabled = true
   list.append(chip, input)
-  chips.append(list)
+  // Reads the frame's slots: the corner its chips take.
+  const frameProbe = document.createElement('i')
+  chips.append(list, frameProbe)
   host.replaceChildren(chips)
   if (states.includes('hover')) await userEvent.hover(remove)
   if (states.includes('focus-visible')) await force([input, chip], ['focus', 'focus-visible'])
@@ -59,7 +61,7 @@ async function draw(id: string): Promise<Drawn> {
       'chip-remove': remove,
       'chip-remove-icon': icon,
     },
-    probes: { chip: probe },
+    probes: { chip: probe, chips: frameProbe },
   }
 }
 

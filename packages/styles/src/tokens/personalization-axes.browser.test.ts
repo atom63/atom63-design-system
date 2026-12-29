@@ -367,6 +367,26 @@ describe('os axis', () => {
     expect(cssVar('--a63-os-caption-close-foreground')).not.toBe('')
   })
 
+  it('gives every taskbar item one corner, Task View included', () => {
+    const el = root()
+    el.setAttribute('data-a63-os', 'windows')
+    const bar = document.createElement('div')
+    bar.dataset.slot = 'os-launcher'
+    bar.dataset.launcherVariant = 'taskbar'
+    const slots = ['os-launcher-item', 'os-launcher-task-view', 'os-launcher-widgets']
+    bar.append(
+      ...slots.map(slot => {
+        const item = document.createElement('button')
+        item.dataset.slot = slot
+        return item
+      })
+    )
+    document.body.append(bar)
+    const corners = Array.from(bar.children, item => getComputedStyle(item).borderTopLeftRadius)
+    bar.remove()
+    expect(new Set(corners)).toEqual(new Set(['6px']))
+  })
+
   it('restates macOS under [data-a63-os=macos]', () => {
     const el = root()
     el.setAttribute('data-a63-os', 'windows')
