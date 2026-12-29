@@ -48,6 +48,27 @@ describe('Skeleton', () => {
     expect(loading).toBeCloseTo(height(container.firstElementChild), 1)
   })
 
+  it.each([
+    [undefined, 1],
+    ['60%', 0.6],
+  ])('takes its share of the row in a title, with a width of %s', (width, share) => {
+    const { container } = render(
+      <div style={{ width: 400 }}>
+        <Item>
+          <ItemContent>
+            <ItemTitle>
+              <Skeleton shape="line" style={{ width }} />
+            </ItemTitle>
+          </ItemContent>
+        </Item>
+      </div>
+    )
+    const inlineSize = (slot: string) =>
+      container.querySelector(`[data-slot="${slot}"]`)?.getBoundingClientRect().width ?? 0
+    expect(inlineSize('item-content')).toBeGreaterThan(300)
+    expect(inlineSize('skeleton')).toBeCloseTo(inlineSize('item-content') * share, 0)
+  })
+
   it('draws no light when it is not animated', () => {
     const { container } = render(
       <>

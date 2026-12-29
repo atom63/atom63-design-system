@@ -19,9 +19,10 @@
 
 /* A line of type: as tall as the line it stands in, so the words that replace it move nothing. The
    bar is the middle 72% of that box, near the ink of a line of text; clipping, not sizing, draws it,
-   so the light and the corners are clipped with it. */
+   so the light and the corners are clipped with it. It fills its part until it is given a width. */
 .a63-Skeleton[data-shape='line'] {
   display: block;
+  inline-size: 100%;
   block-size: 1lh;
   clip-path: inset(0.14lh 0 round var(--radius-sm));
 }
