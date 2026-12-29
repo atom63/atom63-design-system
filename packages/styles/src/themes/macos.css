@@ -405,8 +405,8 @@
     --a63-window-toolbar-border-color: color-mix(in oklch, black 6%, transparent);
     /* The view that is on, as strong as on a Mac. */
     --a63-window-tool-on-background: color-mix(in oklch, black 13%, transparent);
-    /* A hairline under the field, only while there are results. */
-    --a63-command-panel-shadow: 0 -0.5px 0 0 color-mix(in oklch, black 14%, transparent);
+    /* A hairline under the field, only while there are results. Inside the panel, so a parent that clips it while it opens keeps the line. */
+    --a63-command-panel-shadow: inset 0 0.5px 0 0 color-mix(in oklch, black 14%, transparent);
     --a63-frame-panel-shadow: 0 0 #0000;
   }
 
@@ -588,7 +588,7 @@
       0 1px 8px color-mix(in oklch, black 30%, transparent);
     --a63-window-toolbar-border-color: color-mix(in oklch, white 9%, transparent);
     --a63-window-tool-on-background: color-mix(in oklch, white 18%, transparent);
-    --a63-command-panel-shadow: 0 -0.5px 0 0 color-mix(in oklch, white 18%, transparent);
+    --a63-command-panel-shadow: inset 0 0.5px 0 0 color-mix(in oklch, white 18%, transparent);
     /* A pane in a dark tray is one step of grey away, so a hairline parts them. */
     --a63-frame-panel-shadow: inset 0 0 0 1px color-mix(in oklch, white 8%, transparent);
   }
@@ -711,9 +711,9 @@
     --a63-command-panel-border: transparent;
     --a63-command-panel-shadow: var(
         --a63-if-light,
-        0 -0.5px 0 0 color-mix(in oklch, black 14%, transparent)
+        inset 0 0.5px 0 0 color-mix(in oklch, black 14%, transparent)
       )
-      var(--a63-if-dark, 0 -0.5px 0 0 color-mix(in oklch, white 18%, transparent));
+      var(--a63-if-dark, inset 0 0.5px 0 0 color-mix(in oklch, white 18%, transparent));
     --a63-command-popup-background: var(--a63-menu-popup-background);
     --a63-control-outline-background: var(--a63-if-light, var(--a63-surface-panel))
       var(--a63-if-dark, color-mix(in oklab, var(--a63-border-control) 30%, transparent));

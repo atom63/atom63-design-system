@@ -66,6 +66,10 @@ All of this is #1095 and went out in #1096: styles beta.57, ui-react beta.74. Tw
 round each: a story edit stales the agent index, and a changed contract stales ui-foundation's API report only once its
 `dist` is rebuilt.
 
+OS63 took it and found three things. A glass Card had a menu's corner, clearly smaller than Spotlight's, so it takes the
+palette's. The hairline over the results lay outside the panel and a clipping parent cut it, so it is inside now. And a
+Card has no width of its own in a parent that shrinks to fit, which its guidance says now.
+
 ## Below WCAG on purpose, in this theme only
 
 White on the system blue (3.4:1 light, 3.1:1 dark), the half-strength focus halo, the accent as a sidebar icon for a

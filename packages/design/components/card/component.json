@@ -24,6 +24,7 @@
       "Keep CardFooter’s default band for actions such as Cancel and Save, and pass variant=\"bare\" for a meta line such as a date.",
       "Unlike shadcn, CardHeader is a single row for a CardLabel and a CardAction, so a title placed there is squeezed and truncated.",
       "Use variant=\"glass\" only for a panel over a picture or a desktop. To fade it, change the card’s own opacity: a fading parent takes the blur away.",
+      "Give a card a width when its parent shrinks to fit, as a popover or a flex row does: a card is a size container, so its content gives it none.",
       "Do not make the whole card clickable when it also contains independent interactive controls.",
       "In a rounded panel you draw yourself, pass nested so the card’s corner stays inside the panel’s; in a Dialog, Sheet, Drawer, Popover or FramePanel it does so by itself.",
       "Pin an action over media with CardMediaOverlayTopEnd and CardMediaOverlayIconButton, a real overlay Button that needs an aria-label."

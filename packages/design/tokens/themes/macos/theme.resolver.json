@@ -5041,13 +5041,14 @@
                     }
                   }
                 ],
-                "$description": "A hairline under the field, only while there are results.",
+                "$description": "A hairline under the field, only while there are results. Inside the panel, so a parent that clips it while it opens keeps the line.",
                 "$extensions": {
                   "io.atom63.derive": {
                     "shadow": {
+                      "inset": true,
                       "x": 0,
                       "y": {
-                        "dim": [-0.5, "px"]
+                        "dim": [0.5, "px"]
                       },
                       "blur": 0,
                       "spread": 0,
@@ -7794,9 +7795,10 @@
                 "$extensions": {
                   "io.atom63.derive": {
                     "shadow": {
+                      "inset": true,
                       "x": 0,
                       "y": {
-                        "dim": [-0.5, "px"]
+                        "dim": [0.5, "px"]
                       },
                       "blur": 0,
                       "spread": 0,

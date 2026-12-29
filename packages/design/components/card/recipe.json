@@ -244,10 +244,13 @@
       }
     },
     {
-      "description": "glass: the material of the theme’s menus, for a panel that floats over a picture or a desktop: the menu fill over the overlay backdrop, with the overlay edge, corner and shadow. A theme with solid menus draws it solid.",
+      "description": "glass: the material of the theme’s menus, for a panel that floats over a picture or a desktop: the menu fill over the overlay backdrop, with the overlay edge and shadow and the command palette’s corner. A theme with solid menus draws it solid.",
       "when": { "variant": "glass" },
       "slots": {
-        "radius": { "var": "--a63-overlay-radius", "fallback": { "var": "--radius-2xl" } }
+        "radius": {
+          "var": "--a63-command-popup-radius",
+          "fallback": { "var": "--a63-overlay-radius", "fallback": { "var": "--radius-2xl" } }
+        }
       },
       "properties": {
         "border-width": { "var": "--a63-overlay-border-width" },
