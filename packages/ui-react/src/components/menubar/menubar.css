@@ -70,6 +70,7 @@
 
 /* The bar: its titles half a step apart, at least the small control height, in the control face. */
 .a63-Menubar {
+  --menubar-title-radius: var(--a63-control-radius);
   gap: var(--a63-space-0_5);
   min-height: max(
     calc(var(--a63-control-height-sm) * var(--a63-density-scale, 1)),
@@ -78,8 +79,18 @@
   font-family: var(--a63-control-font-family);
 }
 
-/* Outlined, the bar is the page surface with a subtle border at the control width and the surface radius, half a step in. */
+/* Outlined, the bar is the page surface with a subtle border at the control width and the surface radius, half a step in. Its titles take that corner less the edge and the padding, so the two corners stay concentric. */
 .a63-Menubar[data-variant='outline'] {
+  --menubar-title-radius: min(
+    var(--a63-control-radius),
+    max(
+      calc(
+        var(--a63-surface-radius, var(--radius-lg)) - var(--a63-control-border-width) -
+          var(--a63-space-0_5)
+      ),
+      min(var(--a63-surface-radius, var(--radius-lg)), var(--radius-xs))
+    )
+  );
   padding: var(--a63-space-0_5);
   border: var(--a63-control-border-width) solid var(--a63-border-subtle);
   border-radius: var(--a63-surface-radius, var(--radius-lg));
@@ -89,7 +100,7 @@
 /* A title: primary text at the small control size and the control weight on a 1.2 line, a step across and a tight step down, at the control radius, with no fill or border of its own. */
 .a63-Menubar-trigger {
   padding: var(--a63-space-1) var(--a63-space-2);
-  border-radius: var(--a63-control-radius);
+  border-radius: var(--menubar-title-radius);
   color: var(--a63-text-primary);
   font-size: var(--a63-control-font-size-sm);
   font-weight: var(--a63-control-font-weight);

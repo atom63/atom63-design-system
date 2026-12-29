@@ -653,12 +653,23 @@
       }
     },
     {
-      "description": "The action rounds like any control (Sonner gives it a fixed 4px corner), so a square theme squares it.",
+      "description": "The action rounds like any control, never more than the toast (Sonner gives it a fixed 4px corner), so a square theme squares it.",
       "part": "action",
       "when": {},
       "properties": {
         "border-radius": {
-          "var": "--a63-control-radius"
+          "fn": "min",
+          "args": [
+            {
+              "var": "--a63-control-radius"
+            },
+            {
+              "var": "--a63-overlay-radius",
+              "fallback": {
+                "var": "--radius-lg"
+              }
+            }
+          ]
         }
       }
     },

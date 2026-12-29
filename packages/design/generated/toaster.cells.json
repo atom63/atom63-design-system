@@ -67,7 +67,7 @@
         "property:color": ["oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.1827 0 none)","oklch(0.9695 0 none)","oklch(0.1461 0 none)","oklch(0.9847 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2016 0.0896 261.44)","oklch(0.9308 0.0424 229.08)"]
       },
       "action": {
-        "property:border-radius": ["10px","10px","8px","8px","6px","6px","10px","10px","0px","0px","0px","0px"]
+        "property:border-radius": ["10px","10px","6px","6px","6px","6px","10px","10px","0px","0px","0px","0px"]
       },
       "glyph": {
         "property:height": "16px",

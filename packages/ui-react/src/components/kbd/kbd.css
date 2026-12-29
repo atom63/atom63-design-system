@@ -27,7 +27,7 @@
 
 /* ── Recipe: packages/design/components/kbd/recipe.json ── */
 
-/* The md cap: 20px tall and at least as wide, a small corner (the control radius reads too round on a small cap), one boundary (the muted fill), the marker bevel, secondary text at the xs control size, medium weight. */
+/* The md cap: 20px tall and at least as wide, a small corner, never rounder than a small button (the control radius reads too round on a small cap), one boundary (the muted fill), the marker bevel, secondary text at the xs control size, medium weight. */
 .a63-Kbd {
   gap: var(--a63-space-1);
   height: 1.25rem;
@@ -36,7 +36,7 @@
   border-width: var(--a63-control-border-width);
   border-style: solid;
   border-color: transparent;
-  border-radius: var(--radius-sm);
+  border-radius: min(var(--radius-sm), calc(var(--a63-control-radius) * 0.8));
   background-color: var(--a63-control-well-background);
   box-shadow: var(--a63-marker-shadow);
   color: var(--a63-text-secondary);

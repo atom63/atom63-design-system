@@ -233,7 +233,7 @@
       }
     },
     {
-      "description": "The thumbnail: a space-6 × 2 square in the surface radius, on the muted surface while it loads.",
+      "description": "The thumbnail: a space-6 × 2 square in the surface radius, or the overlay radius where that is tighter, on the muted surface while it loads.",
       "part": "thumbnail",
       "when": {},
       "properties": {
@@ -260,10 +260,21 @@
           }
         },
         "border-radius": {
-          "var": "--a63-surface-radius",
-          "fallback": {
-            "var": "--radius-lg"
-          }
+          "fn": "min",
+          "args": [
+            {
+              "var": "--a63-surface-radius",
+              "fallback": {
+                "var": "--radius-lg"
+              }
+            },
+            {
+              "var": "--a63-overlay-radius",
+              "fallback": {
+                "var": "--radius-lg"
+              }
+            }
+          ]
         },
         "background-color": {
           "var": "--a63-surface-muted"
@@ -271,15 +282,26 @@
       }
     },
     {
-      "description": "The media plate: in the surface radius, on the muted surface while it loads.",
+      "description": "The media plate: in the surface radius, or the overlay radius where that is tighter, on the muted surface while it loads.",
       "part": "media",
       "when": {},
       "properties": {
         "border-radius": {
-          "var": "--a63-surface-radius",
-          "fallback": {
-            "var": "--radius-lg"
-          }
+          "fn": "min",
+          "args": [
+            {
+              "var": "--a63-surface-radius",
+              "fallback": {
+                "var": "--radius-lg"
+              }
+            },
+            {
+              "var": "--a63-overlay-radius",
+              "fallback": {
+                "var": "--radius-lg"
+              }
+            }
+          ]
         },
         "background-color": {
           "var": "--a63-surface-muted"

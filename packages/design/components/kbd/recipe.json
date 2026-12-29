@@ -5,7 +5,7 @@
   "axes": ["size"],
   "rules": [
     {
-      "description": "The md cap: 20px tall and at least as wide, a small corner (the control radius reads too round on a small cap), one boundary (the muted fill), the marker bevel, secondary text at the xs control size, medium weight.",
+      "description": "The md cap: 20px tall and at least as wide, a small corner, never rounder than a small button (the control radius reads too round on a small cap), one boundary (the muted fill), the marker bevel, secondary text at the xs control size, medium weight.",
       "when": {},
       "properties": {
         "gap": {
@@ -30,7 +30,23 @@
           "keyword": "transparent"
         },
         "border-radius": {
-          "var": "--radius-sm"
+          "fn": "min",
+          "args": [
+            {
+              "var": "--radius-sm"
+            },
+            {
+              "calc": {
+                "op": "*",
+                "args": [
+                  {
+                    "var": "--a63-control-radius"
+                  },
+                  0.8
+                ]
+              }
+            }
+          ]
         },
         "background-color": {
           "var": "--a63-control-well-background"

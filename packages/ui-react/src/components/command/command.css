@@ -198,7 +198,7 @@
   border-width: var(--a63-overlay-border-width);
   border-style: var(--a63-overlay-border-style);
   border-color: var(--a63-border-subtle);
-  border-radius: var(--a63-command-popup-radius, var(--a63-overlay-radius, var(--radius-2xl)));
+  border-radius: var(--a63-command-popup-radius, var(--a63-overlay-radius, var(--radius-xl)));
   background-color: var(--a63-command-popup-background, var(--a63-surface-overlay));
   background-image: var(--a63-overlay-gloss), var(--a63-overlay-texture-image);
   background-blend-mode: normal, var(--a63-overlay-texture-blend);
@@ -225,19 +225,43 @@
   opacity: 0;
 }
 
-/* The field row: the item gap between icon, field and end, 10px above and below and 14px at the sides unless the theme sets a larger field, the control radius. */
+/* The field row: the item gap between icon, field and end, 10px above and below and 14px at the sides unless the theme sets a larger field, the control radius, or the palette’s corner less the inset where that is tighter. */
 .a63-Command-input-wrapper {
   gap: var(--a63-space-2);
   padding-block: var(--a63-command-field-padding-block, var(--a63-space-2_5));
   padding-inline: var(--a63-command-field-padding-inline, var(--a63-space-3_5));
-  border-radius: var(--a63-control-radius);
+  border-radius: min(
+    var(--a63-control-radius),
+    max(
+      calc(
+        var(--a63-command-popup-radius, var(--a63-overlay-radius, var(--radius-xl))) -
+          var(--a63-space-2)
+      ),
+      min(
+        var(--a63-command-popup-radius, var(--a63-overlay-radius, var(--radius-xl))),
+        var(--radius-xs)
+      )
+    )
+  );
 }
 
 /* The field’s fill, inset from the row (4px above and below, 8px at the sides) so the icon, caret and text do not move: the control hover fill at the state-hover weight. */
 .a63-Command-input-wrapper::before {
   inset-block: var(--a63-space-1);
   inset-inline: var(--a63-space-2);
-  border-radius: var(--a63-control-radius);
+  border-radius: min(
+    var(--a63-control-radius),
+    max(
+      calc(
+        var(--a63-command-popup-radius, var(--a63-overlay-radius, var(--radius-xl))) -
+          var(--a63-space-2)
+      ),
+      min(
+        var(--a63-command-popup-radius, var(--a63-overlay-radius, var(--radius-xl))),
+        var(--radius-xs)
+      )
+    )
+  );
   background-color: var(
     --a63-command-field-background,
     color-mix(in oklab, var(--a63-surface-control-hover) var(--a63-mix-state-hover), transparent)
@@ -295,7 +319,7 @@
   color: var(--a63-text-tertiary);
 }
 
-/* The result tray: a surface panel inset 8px from the palette’s sides and bottom, its edge the subtle border at the faint-edge weight, the surface radius, the palette’s tray fill under the surface gloss, texture, backdrop and shadow. */
+/* The result tray: a surface panel inset 8px from the palette’s sides and bottom, its edge the subtle border at the faint-edge weight, the palette’s corner less that inset, the palette’s tray fill under the surface gloss, texture, backdrop and shadow. */
 .a63-Command-panel {
   margin-inline: var(--a63-space-2);
   margin-block-end: var(--a63-space-2);
@@ -307,7 +331,16 @@
   );
   border-radius: var(
     --a63-command-panel-radius,
-    var(--a63-surface-radius, calc(var(--radius-2xl) - 0.5rem))
+    max(
+      calc(
+        var(--a63-command-popup-radius, var(--a63-overlay-radius, var(--radius-xl))) -
+          var(--a63-space-2)
+      ),
+      min(
+        var(--a63-command-popup-radius, var(--a63-overlay-radius, var(--radius-xl))),
+        var(--radius-xs)
+      )
+    )
   );
   background-color: var(--command-panel-background);
   background-image: var(--a63-surface-gloss), var(--a63-surface-texture-image);
@@ -341,7 +374,7 @@
   font-weight: var(--font-weight-medium);
 }
 
-/* A result row: the md control height (the control floor on touch), an item step around and between, the menu item radius, no fill, the menu item colour in the control face at the palette’s text size. */
+/* A result row: the md control height (the control floor on touch), an item step around and between, the menu item radius, or the lg radius held to the palette’s corner less its inset, no fill, the menu item colour in the control face at the palette’s text size. */
 .a63-Command-item {
   gap: var(--a63-space-2);
   min-height: max(
@@ -349,7 +382,22 @@
     var(--a63-control-min-size)
   );
   padding: var(--a63-space-2);
-  border-radius: var(--a63-menu-item-radius, var(--a63-radius-control));
+  border-radius: var(
+    --a63-menu-item-radius,
+    min(
+      var(--radius-lg),
+      max(
+        calc(
+          var(--a63-command-popup-radius, var(--a63-overlay-radius, var(--radius-xl))) -
+            var(--a63-space-2)
+        ),
+        min(
+          var(--a63-command-popup-radius, var(--a63-overlay-radius, var(--radius-xl))),
+          var(--radius-xs)
+        )
+      )
+    )
+  );
   background-image: none;
   box-shadow: none;
   color: var(--a63-menu-item-foreground, var(--a63-text-primary));
@@ -404,8 +452,14 @@
   padding-block-start: var(--a63-space-2);
   padding-inline: var(--a63-space-5);
   padding-block-end: var(--a63-space-3);
-  border-end-start-radius: var(--radius-2xl);
-  border-end-end-radius: var(--radius-2xl);
+  border-end-start-radius: var(
+    --a63-command-popup-radius,
+    var(--a63-overlay-radius, var(--radius-xl))
+  );
+  border-end-end-radius: var(
+    --a63-command-popup-radius,
+    var(--a63-overlay-radius, var(--radius-xl))
+  );
   color: var(--a63-text-secondary);
   font-size: var(--a63-control-font-size-xs);
 }

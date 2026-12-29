@@ -6,6 +6,7 @@
     "--a63-dialog-caption-label": [null,null,null,null,null,null,null,null,"oklch(1 0 none)","oklch(1 0 none)","oklch(0.9823 0.0114 213.1)","oklch(0.1505 0.028 264.05)"],
     "--a63-focus-ring": ["oklch(0.5081 0.1951 259.18)","oklch(0.7821 0.1176 246.45)","oklch(0.5081 0.1951 259.18)","oklch(0.7821 0.1176 246.45)","oklch(0.6321 0.2018 254.09 / 0.55)","oklch(0.6515 0.192 251.47 / 0.65)","oklch(0.5081 0.1951 259.18 / 0.5)","oklch(0.7821 0.1176 246.45 / 0.5)","oklch(0.3876 0.1723 261.44)","oklch(0.7821 0.1176 246.45)","oklch(0.5081 0.1951 259.18)","oklch(0.8556 0.0813 237.91)"],
     "--a63-mix-tone-strong": "70%",
+    "--a63-overlay-radius": [null,null,"6px","6px","16px","16px",null,null,null,null,null,null],
     "--a63-space-1": "4px",
     "--a63-space-2": "8px",
     "--a63-space-3": "12px",
@@ -67,12 +68,12 @@
       "thumbnail": {
         "property:background-color": ["oklch(0.9551 0 none)","oklch(0.252 0 none)","oklch(0.9567 0.0145 259.35)","oklch(0.254 0.0207 259.35)","oklch(0.9551 0 none)","oklch(0.2635 0 none)","oklch(0.97 0 none)","oklch(0.2685 0 none)","oklch(0.9067 0 none)","oklch(0.4017 0 none)","oklch(0.959 0.0251 218.18)","oklch(0.2326 0.0392 257.28)"],
         "property:block-size": "48px",
-        "property:border-radius": ["10px","10px","8px","8px","10px","10px","10px","10px","0px","0px","0px","0px"],
+        "property:border-radius": ["10px","10px","6px","6px","10px","10px","10px","10px","0px","0px","0px","0px"],
         "property:inline-size": "48px"
       },
       "media": {
         "property:background-color": ["oklch(0.9551 0 none)","oklch(0.252 0 none)","oklch(0.9567 0.0145 259.35)","oklch(0.254 0.0207 259.35)","oklch(0.9551 0 none)","oklch(0.2635 0 none)","oklch(0.97 0 none)","oklch(0.2685 0 none)","oklch(0.9067 0 none)","oklch(0.4017 0 none)","oklch(0.959 0.0251 218.18)","oklch(0.2326 0.0392 257.28)"],
-        "property:border-radius": ["10px","10px","8px","8px","10px","10px","10px","10px","0px","0px","0px","0px"]
+        "property:border-radius": ["10px","10px","6px","6px","10px","10px","10px","10px","0px","0px","0px","0px"]
       }
     },
     "info/hover": {

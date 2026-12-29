@@ -21,7 +21,8 @@
     "--a63-surface-page": ["oklch(0.9821 0 none)","oklch(0.1776 0 none)","oklch(0.9712 0.0062 259.35)","oklch(0.1997 0.0103 259.35)","oklch(1 0 none)","oklch(0.2346 0 none)","oklch(1 0 none)","oklch(0.1439 0 none)","oklch(0.8051 0 none)","oklch(0.3485 0 none)","oklch(0.9823 0.0114 213.1)","oklch(0.1505 0.028 264.05)"],
     "--a63-surface-radius": [null,null,"8px","8px",null,null,null,null,null,null,null,null],
     "--a63-text-primary": ["oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.1827 0 none)","oklch(0.9695 0 none)","oklch(0.1461 0 none)","oklch(0.9847 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2016 0.0896 261.44)","oklch(0.9308 0.0424 229.08)"],
-    "--radius-lg": ["10px","10px","10px","10px","10px","10px","10px","10px","0px","0px","0px","0px"]
+    "--radius-lg": ["10px","10px","10px","10px","10px","10px","10px","10px","0px","0px","0px","0px"],
+    "--radius-xs": ["4px","4px","4px","4px","4px","4px","4px","4px","0px","0px","0px","0px"]
   },
   "base": "outline/rest",
   "cells": {
@@ -32,12 +33,13 @@
         "property:font-family": ["Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","\"Lucida Grande\", Go, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","\"Lucida Grande\", Go, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","system-ui, ui-sans-serif, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","system-ui, ui-sans-serif, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Tahoma, Verdana, Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Tahoma, Verdana, Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","\"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans Mono CJK SC\", \"WenQuanYi Zen Hei Mono\", monospace","\"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans Mono CJK SC\", \"WenQuanYi Zen Hei Mono\", monospace"],
         "property:gap": "2px",
         "property:min-height": ["28px","28px","28px","28px","21px","21px","28px","28px","28px","28px","28px","28px"],
-        "property:padding": "2px"
+        "property:padding": "2px",
+        "slot:title-radius": ["7px","7px","5px","5px","6px","6px","7px","7px","0px","0px","0px","0px"]
       },
       "trigger": {
         "property:background-color": "oklch(0 0 none / 0)",
         "property:border": "0",
-        "property:border-radius": ["10px","10px","8px","8px","6px","6px","10px","10px","0px","0px","0px","0px"],
+        "property:border-radius": ["7px","7px","5px","5px","6px","6px","7px","7px","0px","0px","0px","0px"],
         "property:color": ["oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.1827 0 none)","oklch(0.9695 0 none)","oklch(0.1461 0 none)","oklch(0.9847 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2016 0.0896 261.44)","oklch(0.9308 0.0424 229.08)"],
         "property:font-size": ["13px","13px","13px","13px","12px","12px","13px","13px","13px","13px","13px","13px"],
         "property:font-weight": "500",
@@ -67,7 +69,11 @@
       "root": {
         "property:background-color": null,
         "property:border-radius": null,
-        "property:padding": null
+        "property:padding": null,
+        "slot:title-radius": ["10px","10px","8px","8px","6px","6px","10px","10px","0px","0px","0px","0px"]
+      },
+      "trigger": {
+        "property:border-radius": ["10px","10px","8px","8px","6px","6px","10px","10px","0px","0px","0px","0px"]
       }
     },
     "ghost/closed": {},

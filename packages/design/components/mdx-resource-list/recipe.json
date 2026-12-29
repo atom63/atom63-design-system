@@ -118,7 +118,7 @@
       }
     },
     {
-      "description": "A row: at least space-8 tall, padded space-2 by space-3, lg radius, the favicon space-3 from the text.",
+      "description": "A row: at least space-8 tall, padded space-2 by space-3, the frame’s corner less its padding and the list’s inset, the favicon space-3 from the text.",
       "part": "row",
       "when": {},
       "properties": {
@@ -142,7 +142,55 @@
           "var": "--a63-space-3"
         },
         "border-radius": {
-          "var": "--radius-lg"
+          "fn": "min",
+          "args": [
+            {
+              "var": "--radius-lg"
+            },
+            {
+              "fn": "max",
+              "args": [
+                {
+                  "calc": {
+                    "op": "-",
+                    "args": [
+                      {
+                        "op": "-",
+                        "args": [
+                          {
+                            "var": "--a63-surface-radius",
+                            "fallback": {
+                              "var": "--radius-2xl"
+                            }
+                          },
+                          {
+                            "var": "--a63-space-1"
+                          }
+                        ]
+                      },
+                      {
+                        "var": "--a63-space-2"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "fn": "min",
+                  "args": [
+                    {
+                      "var": "--a63-surface-radius",
+                      "fallback": {
+                        "var": "--radius-2xl"
+                      }
+                    },
+                    {
+                      "var": "--radius-xs"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         },
         "background-color": {
           "keyword": "transparent"

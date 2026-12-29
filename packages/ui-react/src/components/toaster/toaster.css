@@ -352,9 +352,12 @@
   color: var(--a63-text-primary) !important;
 }
 
-/* The action rounds like any control (Sonner gives it a fixed 4px corner), so a square theme squares it. */
+/* The action rounds like any control, never more than the toast (Sonner gives it a fixed 4px corner), so a square theme squares it. */
 .a63-Toaster .a63-Toast [data-button] {
-  border-radius: var(--a63-control-radius) !important;
+  border-radius: min(
+    var(--a63-control-radius),
+    var(--a63-overlay-radius, var(--radius-lg))
+  ) !important;
 }
 
 /* The status glyph: 16px square, the icon size of a dense row. */

@@ -146,12 +146,18 @@
   );
 }
 
-/* A row: at least space-8 tall, padded space-2 by space-3, lg radius, the favicon space-3 from the text. */
+/* A row: at least space-8 tall, padded space-2 by space-3, the frame’s corner less its padding and the list’s inset, the favicon space-3 from the text. */
 .mdx-resource-row {
   min-block-size: calc(var(--a63-space-6) + var(--a63-space-2));
   padding-block: var(--a63-space-2);
   padding-inline: var(--a63-space-3);
-  border-radius: var(--radius-lg);
+  border-radius: min(
+    var(--radius-lg),
+    max(
+      calc(var(--a63-surface-radius, var(--radius-2xl)) - var(--a63-space-1) - var(--a63-space-2)),
+      min(var(--a63-surface-radius, var(--radius-2xl)), var(--radius-xs))
+    )
+  );
   background-color: transparent;
   gap: var(--a63-space-3);
 }

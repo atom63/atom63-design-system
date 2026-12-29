@@ -36,10 +36,15 @@
         "font-family": {
           "var": "--a63-control-font-family"
         }
+      },
+      "slots": {
+        "title-radius": {
+          "var": "--a63-control-radius"
+        }
       }
     },
     {
-      "description": "Outlined, the bar is the page surface with a subtle border at the control width and the surface radius, half a step in.",
+      "description": "Outlined, the bar is the page surface with a subtle border at the control width and the surface radius, half a step in. Its titles take that corner less the edge and the padding, so the two corners stay concentric.",
       "when": {
         "variant": "outline"
       },
@@ -69,6 +74,59 @@
         "background-color": {
           "var": "--a63-surface-page"
         }
+      },
+      "slots": {
+        "title-radius": {
+          "fn": "min",
+          "args": [
+            {
+              "var": "--a63-control-radius"
+            },
+            {
+              "fn": "max",
+              "args": [
+                {
+                  "calc": {
+                    "op": "-",
+                    "args": [
+                      {
+                        "op": "-",
+                        "args": [
+                          {
+                            "var": "--a63-surface-radius",
+                            "fallback": {
+                              "var": "--radius-lg"
+                            }
+                          },
+                          {
+                            "var": "--a63-control-border-width"
+                          }
+                        ]
+                      },
+                      {
+                        "var": "--a63-space-0_5"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "fn": "min",
+                  "args": [
+                    {
+                      "var": "--a63-surface-radius",
+                      "fallback": {
+                        "var": "--radius-lg"
+                      }
+                    },
+                    {
+                      "var": "--radius-xs"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
       }
     },
     {
@@ -87,7 +145,7 @@
           ]
         },
         "border-radius": {
-          "var": "--a63-control-radius"
+          "ref": "menubar.title-radius"
         },
         "color": {
           "var": "--a63-text-primary"

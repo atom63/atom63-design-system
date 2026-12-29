@@ -166,12 +166,20 @@
       }
     },
     {
-      "description": "The close button: an unfilled icon button at the control radius, in secondary text.",
+      "description": "The close button: an unfilled icon button at the control radius, never rounder than the popup, in secondary text.",
       "part": "close-button",
       "when": {},
       "properties": {
         "border-radius": {
-          "var": "--a63-radius-control"
+          "fn": "min",
+          "args": [
+            {
+              "var": "--a63-control-radius"
+            },
+            {
+              "ref": "dialog.radius"
+            }
+          ]
         },
         "background-color": {
           "var": "--a63-dialog-close-background",

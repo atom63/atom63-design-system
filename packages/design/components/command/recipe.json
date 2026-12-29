@@ -40,7 +40,7 @@
           "fallback": {
             "var": "--a63-overlay-radius",
             "fallback": {
-              "var": "--radius-2xl"
+              "var": "--radius-xl"
             }
           }
         },
@@ -124,7 +124,7 @@
       }
     },
     {
-      "description": "The field row: the item gap between icon, field and end, 10px above and below and 14px at the sides unless the theme sets a larger field, the control radius.",
+      "description": "The field row: the item gap between icon, field and end, 10px above and below and 14px at the sides unless the theme sets a larger field, the control radius, or the palette’s corner less the inset where that is tighter.",
       "part": "input-wrapper",
       "when": {},
       "properties": {
@@ -144,7 +144,53 @@
           }
         },
         "border-radius": {
-          "var": "--a63-control-radius"
+          "fn": "min",
+          "args": [
+            {
+              "var": "--a63-control-radius"
+            },
+            {
+              "fn": "max",
+              "args": [
+                {
+                  "calc": {
+                    "op": "-",
+                    "args": [
+                      {
+                        "var": "--a63-command-popup-radius",
+                        "fallback": {
+                          "var": "--a63-overlay-radius",
+                          "fallback": {
+                            "var": "--radius-xl"
+                          }
+                        }
+                      },
+                      {
+                        "var": "--a63-space-2"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "fn": "min",
+                  "args": [
+                    {
+                      "var": "--a63-command-popup-radius",
+                      "fallback": {
+                        "var": "--a63-overlay-radius",
+                        "fallback": {
+                          "var": "--radius-xl"
+                        }
+                      }
+                    },
+                    {
+                      "var": "--radius-xs"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         }
       }
     },
@@ -160,7 +206,53 @@
           "var": "--a63-space-2"
         },
         "border-radius": {
-          "var": "--a63-control-radius"
+          "fn": "min",
+          "args": [
+            {
+              "var": "--a63-control-radius"
+            },
+            {
+              "fn": "max",
+              "args": [
+                {
+                  "calc": {
+                    "op": "-",
+                    "args": [
+                      {
+                        "var": "--a63-command-popup-radius",
+                        "fallback": {
+                          "var": "--a63-overlay-radius",
+                          "fallback": {
+                            "var": "--radius-xl"
+                          }
+                        }
+                      },
+                      {
+                        "var": "--a63-space-2"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "fn": "min",
+                  "args": [
+                    {
+                      "var": "--a63-command-popup-radius",
+                      "fallback": {
+                        "var": "--a63-overlay-radius",
+                        "fallback": {
+                          "var": "--radius-xl"
+                        }
+                      }
+                    },
+                    {
+                      "var": "--radius-xs"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         },
         "background-color": {
           "var": "--a63-command-field-background",
@@ -294,7 +386,9 @@
               "var": "--a63-command-field-font-size",
               "fallback": {
                 "var": "--a63-command-text-font-size",
-                "fallback": { "var": "--a63-control-font-size-lg" }
+                "fallback": {
+                  "var": "--a63-control-font-size-lg"
+                }
               }
             },
             {
@@ -334,7 +428,7 @@
       }
     },
     {
-      "description": "The result tray: a surface panel inset 8px from the palette’s sides and bottom, its edge the subtle border at the faint-edge weight, the surface radius, the palette’s tray fill under the surface gloss, texture, backdrop and shadow.",
+      "description": "The result tray: a surface panel inset 8px from the palette’s sides and bottom, its edge the subtle border at the faint-edge weight, the palette’s corner less that inset, the palette’s tray fill under the surface gloss, texture, backdrop and shadow.",
       "part": "panel",
       "when": {},
       "properties": {
@@ -376,10 +470,45 @@
         "border-radius": {
           "var": "--a63-command-panel-radius",
           "fallback": {
-            "var": "--a63-surface-radius",
-            "fallback": {
-              "calc": { "op": "-", "args": [{ "var": "--radius-2xl" }, { "dim": [0.5, "rem"] }] }
-            }
+            "fn": "max",
+            "args": [
+              {
+                "calc": {
+                  "op": "-",
+                  "args": [
+                    {
+                      "var": "--a63-command-popup-radius",
+                      "fallback": {
+                        "var": "--a63-overlay-radius",
+                        "fallback": {
+                          "var": "--radius-xl"
+                        }
+                      }
+                    },
+                    {
+                      "var": "--a63-space-2"
+                    }
+                  ]
+                }
+              },
+              {
+                "fn": "min",
+                "args": [
+                  {
+                    "var": "--a63-command-popup-radius",
+                    "fallback": {
+                      "var": "--a63-overlay-radius",
+                      "fallback": {
+                        "var": "--radius-xl"
+                      }
+                    }
+                  },
+                  {
+                    "var": "--radius-xs"
+                  }
+                ]
+              }
+            ]
           }
         },
         "background-color": {
@@ -410,8 +539,18 @@
         },
         "box-shadow": {
           "list": [
-            { "var": "--a63-surface-inner-shadow", "fallback": { "keyword": "none" } },
-            { "var": "--a63-command-panel-shadow", "fallback": { "var": "--a63-surface-shadow" } }
+            {
+              "var": "--a63-surface-inner-shadow",
+              "fallback": {
+                "keyword": "none"
+              }
+            },
+            {
+              "var": "--a63-command-panel-shadow",
+              "fallback": {
+                "var": "--a63-surface-shadow"
+              }
+            }
           ]
         }
       }
@@ -477,7 +616,7 @@
       }
     },
     {
-      "description": "A result row: the md control height (the control floor on touch), an item step around and between, the menu item radius, no fill, the menu item colour in the control face at the palette’s text size.",
+      "description": "A result row: the md control height (the control floor on touch), an item step around and between, the menu item radius, or the lg radius held to the palette’s corner less its inset, no fill, the menu item colour in the control face at the palette’s text size.",
       "part": "item",
       "when": {},
       "properties": {
@@ -512,7 +651,53 @@
         "border-radius": {
           "var": "--a63-menu-item-radius",
           "fallback": {
-            "var": "--a63-radius-control"
+            "fn": "min",
+            "args": [
+              {
+                "var": "--radius-lg"
+              },
+              {
+                "fn": "max",
+                "args": [
+                  {
+                    "calc": {
+                      "op": "-",
+                      "args": [
+                        {
+                          "var": "--a63-command-popup-radius",
+                          "fallback": {
+                            "var": "--a63-overlay-radius",
+                            "fallback": {
+                              "var": "--radius-xl"
+                            }
+                          }
+                        },
+                        {
+                          "var": "--a63-space-2"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "fn": "min",
+                    "args": [
+                      {
+                        "var": "--a63-command-popup-radius",
+                        "fallback": {
+                          "var": "--a63-overlay-radius",
+                          "fallback": {
+                            "var": "--radius-xl"
+                          }
+                        }
+                      },
+                      {
+                        "var": "--radius-xs"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
           }
         },
         "background-image": {
@@ -552,7 +737,9 @@
                   "color": {
                     "var": "--a63-text-primary"
                   },
-                  "weight": { "var": "--a63-mix-ink-wash" }
+                  "weight": {
+                    "var": "--a63-mix-ink-wash"
+                  }
                 },
                 {
                   "color": {
@@ -682,10 +869,22 @@
           "var": "--a63-space-3"
         },
         "border-end-start-radius": {
-          "var": "--radius-2xl"
+          "var": "--a63-command-popup-radius",
+          "fallback": {
+            "var": "--a63-overlay-radius",
+            "fallback": {
+              "var": "--radius-xl"
+            }
+          }
         },
         "border-end-end-radius": {
-          "var": "--radius-2xl"
+          "var": "--a63-command-popup-radius",
+          "fallback": {
+            "var": "--a63-overlay-radius",
+            "fallback": {
+              "var": "--radius-xl"
+            }
+          }
         },
         "color": {
           "var": "--a63-text-secondary"

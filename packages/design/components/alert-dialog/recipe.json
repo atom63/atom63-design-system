@@ -13,7 +13,7 @@
           "fallback": {
             "var": "--a63-overlay-radius",
             "fallback": {
-              "var": "--radius-2xl"
+              "var": "--radius-xl"
             }
           }
         }
@@ -204,7 +204,7 @@
       }
     },
     {
-      "description": "The media chip: a 40px square at the control radius, the accent at the tone wash under a hairline of the accent at the tone edge, in the accent.",
+      "description": "The media chip: a 40px square at the control radius, never rounder than the popup, the accent at the tone wash under a hairline of the accent at the tone edge, in the accent.",
       "part": "media",
       "when": {},
       "properties": {
@@ -215,7 +215,15 @@
           "dim": [2.5, "rem"]
         },
         "border-radius": {
-          "var": "--a63-radius-control"
+          "fn": "min",
+          "args": [
+            {
+              "var": "--a63-control-radius"
+            },
+            {
+              "ref": "alert-dialog.radius"
+            }
+          ]
         },
         "border-width": {
           "var": "--a63-control-border-width"
