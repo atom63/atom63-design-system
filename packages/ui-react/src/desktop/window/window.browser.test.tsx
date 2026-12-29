@@ -291,6 +291,14 @@ describe('a group of tools on a macOS plate', () => {
     }
   )
 
+  it('sits as far from the end of the screen as the first control from its start, on a phone', () => {
+    tools('phone')
+    const { paddingInlineEnd, paddingInlineStart } = getComputedStyle(
+      screen.getByTestId('plate').closest('[data-slot=window-title-bar]') as Element
+    )
+    expect(paddingInlineEnd).toBe(paddingInlineStart)
+  })
+
   it('keeps the tools a touch target apart on a phone', () => {
     const { list, on } = tools('phone')
     expect(list.box.left - on.box.left).toBeCloseTo(44, 0)

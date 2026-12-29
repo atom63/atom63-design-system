@@ -268,7 +268,9 @@
 .a63-Window .a63-Window-heading {
   gap: var(--a63-spacing-item);
   padding-inline-start: var(--a63-spacing-group);
-  padding-inline-end: var(--a63-space-2);
+  padding-inline-end: calc(
+    var(--a63-space-2) + var(--a63-space-1) * var(--a63-environment-phone, 0)
+  );
 }
 
 /* With the app’s tools in it, the bar is as tall as the system draws a toolbar. */
@@ -277,9 +279,11 @@
   gap: var(--a63-spacing-item);
 }
 
-/* Beside lights the tools end as near the edge as they sit to the top. */
+/* Beside lights the tools end as near the edge as they sit to the top. On a phone, which has no lights, the bar’s ends match. */
 .a63-Window[data-control-style='traffic'] .a63-Window-title-bar[data-variant='toolbar'] {
-  padding-inline-end: var(--a63-space-2);
+  padding-inline-end: calc(
+    var(--a63-space-2) + var(--a63-space-1) * var(--a63-environment-phone, 0)
+  );
 }
 
 /* A group of tools in the bar. It has no plate of its own unless the theme gives it one, and a plate is never narrower than tall: one icon on it makes a circle. */

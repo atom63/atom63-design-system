@@ -255,7 +255,19 @@
           "var": "--a63-spacing-group"
         },
         "padding-inline-end": {
-          "var": "--a63-space-2"
+          "calc": {
+            "op": "+",
+            "args": [
+              { "var": "--a63-space-2" },
+              {
+                "op": "*",
+                "args": [
+                  { "var": "--a63-space-1" },
+                  { "var": "--a63-environment-phone", "fallback": 0 }
+                ]
+              }
+            ]
+          }
         }
       }
     },
@@ -273,14 +285,26 @@
       }
     },
     {
-      "description": "Beside lights the tools end as near the edge as they sit to the top.",
+      "description": "Beside lights the tools end as near the edge as they sit to the top. On a phone, which has no lights, the bar’s ends match.",
       "part": "toolbar",
       "when": {
         "controlStyle": "traffic"
       },
       "properties": {
         "padding-inline-end": {
-          "var": "--a63-space-2"
+          "calc": {
+            "op": "+",
+            "args": [
+              { "var": "--a63-space-2" },
+              {
+                "op": "*",
+                "args": [
+                  { "var": "--a63-space-1" },
+                  { "var": "--a63-environment-phone", "fallback": 0 }
+                ]
+              }
+            ]
+          }
         }
       }
     },
