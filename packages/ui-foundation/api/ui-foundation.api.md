@@ -3847,7 +3847,7 @@ export const themeRegistry: readonly [{
         readonly tokens: 19;
     }, {
         readonly lever: "corner";
-        readonly note: "Small on everything in the page (4px) and larger (8px) on windows, menus and dialogs.";
+        readonly note: "Small on controls (4px) and larger (8px) on cards, windows, menus and dialogs.";
         readonly tokens: 12;
     }, {
         readonly lever: "focus";
