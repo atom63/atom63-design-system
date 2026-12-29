@@ -80,6 +80,10 @@
   "axes": {
     "variant": "data-variant",
     "side": "data-side",
+    "insetScroll": {
+      "part": "inset-plate",
+      "attribute": "data-scroll"
+    },
     "staticVariant": {
       "part": "static",
       "attribute": "data-variant"
@@ -167,6 +171,10 @@
       {
         "part": "menu-sub-button",
         "selectors": [":focus-visible"]
+      },
+      {
+        "part": "inset",
+        "selectors": ["[data-scroll='region']:focus-visible"]
       }
     ],
     "disabled": [

@@ -101,7 +101,7 @@ test('a custom property a caller may set reads its default from the recipe', () 
   for (const alias of ['--sidebar-bg', '--sidebar-accent', '--sidebar-border', '--sidebar-ring'])
     assert.equal([table.tokens[alias]].flat().filter(v => v === null).length, 0, alias)
   // The menu-button's hover ring on an outline row is the accent plate, in each look.
-  const hover = 'sidebar/left/sidebar/outline/md/neutral/md/md/neutral/hover'
+  const hover = 'sidebar/left/document/sidebar/outline/md/neutral/md/md/neutral/hover'
   assert.ok(table.cells[hover]['menu-button']['property:box-shadow'])
   assert.ok(!Object.values(table.unevaluable).some(reason => /--sidebar-/.test(reason)))
 })

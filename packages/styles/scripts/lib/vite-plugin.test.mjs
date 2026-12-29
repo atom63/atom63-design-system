@@ -252,6 +252,34 @@ describe('atom63Styles in a Vite build', () => {
     assert.deepEqual([...asked].sort(), pruned.sort())
   })
 
+  it('ships the pruned stylesheets alone with `clientOnly`, and names no file that is gone', async () => {
+    const whole = await buildApp({ plugin: false })
+    const both = await buildApp()
+    const { files } = await buildApp({ options: { clientOnly: true } })
+    const gone = [...whole.files.keys()].filter(name => name.endsWith('.css'))
+    assert.equal(gone.length, 2)
+    const kept = [...both.files].filter(([name]) => !gone.includes(name))
+    assert.deepEqual([...files].sort(), kept.sort())
+    const text = [...files.values()].join()
+    for (const name of gone)
+      assert.ok(!text.includes(path.basename(name)), `${name} is still named`)
+    for (const [name] of text.matchAll(/assets\/[\w-]+\.css/g)) assert.ok(files.has(name), name)
+  })
+
+  it('stops a server build of an app that is `clientOnly`, and no other', async () => {
+    const server = options =>
+      build({
+        root,
+        configFile: false,
+        logLevel: 'silent',
+        plugins: [atom63Styles(options)],
+        build: { write: false, ssr: 'main.js' },
+      })
+    await buildApp()
+    await server()
+    await assert.rejects(server({ clientOnly: true }), /Remove `clientOnly`/)
+  })
+
   it('gives a file a new name whenever its content differs, so a cache cannot mix two builds', async () => {
     const seen = new Map()
     const builds = [
@@ -259,6 +287,7 @@ describe('atom63Styles in a Vite build', () => {
       {},
       { options: { themes: ['modern'] } },
       { options: { keep: ['Menu'] } },
+      { options: { clientOnly: true } },
       { entry: 'a63-Badge' },
       { lazy: 'a63-Badge' },
     ]

@@ -86,7 +86,7 @@ function WidgetErrorActions({
                 portalled Popover, which renders at document level where
                 `--widget-u` is not inherited. */}
             <p className="a63-WidgetErrorDetails-message">{description}</p>
-            <CopyButton label={labels.detailsTitle} size="sm" value={description} variant="outline">
+            <CopyButton size="sm" value={description} variant="outline">
               {labels.copyDetails}
             </CopyButton>
           </PopoverContent>

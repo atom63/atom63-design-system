@@ -26,6 +26,7 @@ export {
   useSidebar,
 } from './sidebar'
 export type {
+  SidebarInsetProps,
   SidebarContextProps,
   SidebarMenuButtonProps,
   SidebarMenuRowProps,

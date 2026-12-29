@@ -1,5 +1,6 @@
 import {
   sidebarContract,
+  type SidebarInsetScroll,
   type SidebarMenuButtonSize,
   type SidebarMenuButtonTone,
   type SidebarMenuButtonVariant,
@@ -55,8 +56,9 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-/** The root's props, plus the menu button axes the Playground passes to every menu button. */
+/** The root's props, plus the axes the Playground passes to the other parts. */
 type SidebarPlaygroundArgs = ComponentProps<typeof Sidebar> & {
+  insetScroll?: SidebarInsetScroll
   menuButtonSize?: SidebarMenuButtonSize
   menuButtonTone?: SidebarMenuButtonTone
   menuButtonVariant?: SidebarMenuButtonVariant
@@ -64,7 +66,14 @@ type SidebarPlaygroundArgs = ComponentProps<typeof Sidebar> & {
 }
 
 export const Playground: StoryObj<Meta<SidebarPlaygroundArgs>> = {
-  render: ({ menuButtonSize, menuButtonTone, menuButtonVariant, menuSubButtonSize, ...args }) => (
+  render: ({
+    insetScroll,
+    menuButtonSize,
+    menuButtonTone,
+    menuButtonVariant,
+    menuSubButtonSize,
+    ...args
+  }) => (
     <SidebarProvider>
       <Sidebar {...args}>
         <SidebarHeader>
@@ -130,7 +139,7 @@ export const Playground: StoryObj<Meta<SidebarPlaygroundArgs>> = {
           </SidebarMenu>
         </SidebarFooter>
       </Sidebar>
-      <SidebarInset>
+      <SidebarInset scroll={insetScroll}>
         <div style={{ padding: 16 }}>
           <SidebarTrigger />
           <p>Main content — toggle the sidebar with the button or Cmd/Ctrl+B.</p>
@@ -479,6 +488,44 @@ export const StickyInScroller: Story = {
       )
     }
   },
+}
+
+/*
+ * scroll="region": the content panel is as tall as the window and scrolls inside itself, with an
+ * edge where its content is cut. Below md the page scrolls.
+ */
+export const InsetScrollRegion: Story = {
+  parameters: { layout: 'fullscreen' },
+  render: () => (
+    <SidebarProvider>
+      <Sidebar variant="inset">
+        <SidebarContent>
+          <SidebarGroup>
+            <SidebarGroupLabel>Docs</SidebarGroupLabel>
+            <SidebarMenu>
+              {railItems.map(({ icon: Icon, label }, index) => (
+                <SidebarMenuItem key={label}>
+                  <SidebarMenuButton isActive={index === 0}>
+                    <Icon aria-hidden />
+                    <span>{label}</span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              ))}
+            </SidebarMenu>
+          </SidebarGroup>
+        </SidebarContent>
+      </Sidebar>
+      <SidebarInset scroll="region">
+        <div style={{ padding: 24 }}>
+          {Array.from({ length: 60 }, (_, line) => (
+            <p key={line} style={{ margin: 0 }}>
+              Line {line + 1} of a page longer than the window.
+            </p>
+          ))}
+        </div>
+      </SidebarInset>
+    </SidebarProvider>
+  ),
 }
 
 /** Turns on axe's `region` rule, which Storybook leaves off, so content outside a landmark fails. */

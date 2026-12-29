@@ -18,10 +18,14 @@ export interface UILabels {
   close: string
   /** ChatChange's button that shows how it was while it is held. */
   compare: string
-  /** CopyButton's name after a copy, and its toast. */
+  /** CopyButton's name after a copy when it is icon-only, and its toast. */
   copied: string
-  /** CopyButton's name. */
+  /** The words CopyButton shows after a copy, in place of its own text. */
+  copiedShort: string
+  /** CopyButton's name when it is icon-only. */
   copy: string
+  /** CopyButton's toast when the copy fails. */
+  copyFailed: string
   /** The time ChatStatus counts, from whole seconds: "8s", "1m 04s". */
   elapsed: (seconds: number) => string
   /** ChatConversation's button that scrolls back to the newest turn. */
@@ -91,7 +95,9 @@ export const defaultUILabels: UILabels = {
   close: 'Close',
   compare: 'Show before',
   copied: 'Copied to clipboard',
+  copiedShort: 'Copied!',
   copy: 'Copy',
+  copyFailed: 'Failed to copy to clipboard',
   elapsed: seconds =>
     seconds < 60
       ? `${seconds}s`

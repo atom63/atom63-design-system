@@ -13,9 +13,8 @@
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
+  /* The actions keep to the tile's bottom end, level across a row of tiles whose captions differ. */
   align-items: end;
-  /* A tile stretched to its row's height keeps its picture at the top, in line with its neighbours'. */
-  align-content: start;
   min-width: 0;
   transition: background-color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
 }
@@ -25,6 +24,9 @@
   grid-template-columns: minmax(0, 1fr);
   grid-column: 1 / -1;
   grid-row: 1;
+  /* Fills a tile stretched to its row, so the whole tile answers a press; its content stays at the top. */
+  align-self: stretch;
+  align-content: start;
   min-width: 0;
   margin: 0;
   border: 0;
@@ -94,6 +96,29 @@
   font-variant-numeric: tabular-nums;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* labelLines and descriptionLines above one: the text wraps, and ends in an ellipsis past its last line. */
+.a63-MediaTile-label[data-line-clamp],
+.a63-MediaTile-description[data-line-clamp] {
+  display: -webkit-box;
+  /* As tight as an Item's title, so the lines of one text read as one. */
+  line-height: 1.375;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  -webkit-box-orient: vertical;
+}
+
+.a63-MediaTile-label[data-line-clamp='2'],
+.a63-MediaTile-description[data-line-clamp='2'] {
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.a63-MediaTile-label[data-line-clamp='3'],
+.a63-MediaTile-description[data-line-clamp='3'] {
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
 }
 
 .a63-MediaTile-actions {

@@ -13,7 +13,8 @@
       }
     ],
     "guidance": [
-      "Mount one Toaster at the app root so copy outcomes are rendered as well as announced."
+      "Mount one Toaster at the app root so copy outcomes are rendered as well as announced.",
+      "Several copy buttons on one page each need a label that says what they copy. On a button with text, start it with the text shown."
     ],
     "related": ["button", "toaster", "tooltip"]
   },
@@ -78,7 +79,7 @@
     "copy": {
       "description": "A press copies the value, shows the check and a toast, and returns to rest after a moment.",
       "states": ["rest", "hover", "pressed", "copied"],
-      "outcomes": ["copies-and-confirms", "names-itself-by-its-label"],
+      "outcomes": ["copies-and-confirms", "names-itself-by-its-label", "speaks-the-apps-language"],
       "transitions": [
         {
           "on": {
@@ -114,10 +115,26 @@
         }
       ]
     },
+    "speaks-the-apps-language": {
+      "kind": "accessibility",
+      "description": "The words it shows and toasts after a copy, and after one that fails, come from the app's labels.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/copy-button/copy-button.test.tsx",
+          "name": "shows no English in a translated app, on success or failure"
+        }
+      ]
+    },
     "names-itself-by-its-label": {
       "kind": "accessibility",
-      "description": "Its name and title come from its label, never from the value it copies.",
+      "description": "Its name and title come from its label, with text beside the icon too, never from the value it copies; without a label its text names it.",
       "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/copy-button/copy-button.test.tsx",
+          "name": "takes its name from an explicit label with text too, and changes it after a copy"
+        },
         {
           "renderer": "react",
           "file": "packages/ui-react/src/components/copy-button/copy-button.test.tsx",

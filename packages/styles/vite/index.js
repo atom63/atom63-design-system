@@ -18,7 +18,7 @@ const OUTPUT_VERSION = 2
  * @param {import('./index.js').Atom63StylesOptions} [options]
  * @returns {import('vite').Plugin}
  */
-export default function atom63Styles({ themes, keep = [] } = {}) {
+export default function atom63Styles({ themes, keep = [], clientOnly = false } = {}) {
   if (themes?.length === 0) {
     throw new Error('atom63Styles: `themes` needs a theme; leave it out to keep them all.')
   }
@@ -31,7 +31,8 @@ export default function atom63Styles({ themes, keep = [] } = {}) {
     name: 'atom63:styles',
     apply: 'build',
     enforce: 'post',
-    applyToEnvironment: environment => environment.config.consumer === 'client',
+    applyToEnvironment: environment =>
+      environment.config.consumer === 'client' || (clientOnly && refuseServerBuild),
 
     transformIndexHtml: {
       order: 'pre',
@@ -94,8 +95,10 @@ export default function atom63Styles({ themes, keep = [] } = {}) {
             asset.source = source
           } else {
             // The whole stylesheet stays under its first name: a server build works that name out by
-            // itself (`import href from './app.css?url'`), and must not link a file that is gone.
+            // itself (`import href from './app.css?url'`), and must not link a file that is gone. This
+            // build cannot see whether there is one, so only the app can say (`clientOnly`).
             renamed.set(asset.fileName, fileName)
+            if (clientOnly) delete bundle[asset.fileName]
             this.emitFile({ type: 'asset', fileName, source })
           }
         }
@@ -103,6 +106,16 @@ export default function atom63Styles({ themes, keep = [] } = {}) {
       },
     },
   }
+}
+
+/** Stands in for the plugin in a server build of an app that said it has none. */
+const refuseServerBuild = {
+  name: 'atom63:styles:client-only',
+  buildStart() {
+    this.error(
+      'atom63Styles: `clientOnly` leaves out the whole stylesheet, which this server build may link. Remove `clientOnly`.'
+    )
+  },
 }
 
 const textOf = source =>

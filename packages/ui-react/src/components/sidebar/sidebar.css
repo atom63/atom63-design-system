@@ -281,6 +281,30 @@
     .a63-Sidebar-inset {
     margin-inline-start: var(--a63-space-2);
   }
+  /*
+   * scroll="region": the wrapper is the window's height (a caller may set its own), and the content
+   * area, which stretches to it less its margins, scrolls inside itself. A static column stretches
+   * too: at 100% its margins would push it past the wrapper.
+   */
+  .a63-Sidebar-wrapper:has(> .a63-Sidebar-inset[data-scroll='region']) {
+    height: 100svh;
+    min-height: 0;
+  }
+  .a63-Sidebar-wrapper:has(> .a63-Sidebar-inset[data-scroll='region']) > .a63-Sidebar--static {
+    height: auto;
+  }
+  .a63-Sidebar-inset[data-scroll='region'] {
+    overflow-y: auto;
+  }
+  /* Content is as tall as it is, not squeezed into the panel: a Card clips what a shrunk box loses. */
+  :where(.a63-Sidebar-inset[data-scroll='region']) > * {
+    flex-shrink: 0;
+  }
+  /* A scrollbar that takes room ends where the panel's round corners start, so they don't cut it. */
+  .a63-Sidebar-wrapper:has(> [data-slot='sidebar'][data-variant='inset'])
+    > .a63-Sidebar-inset[data-scroll='region']::-webkit-scrollbar-track {
+    margin-block: var(--a63-surface-radius, var(--radius-xl));
+  }
 }
 
 /* ── Input ───────────────────────────────────────────────────────────────── */
@@ -779,6 +803,24 @@
     backdrop-filter: var(--a63-surface-backdrop);
     box-shadow: var(--a63-surface-inner-shadow, none), var(--a63-surface-shadow);
   }
+}
+
+/* A plate that scrolls on its own draws the theme's surface edge, as a Card does: content is cut there, and a theme without a surface shadow would not show where. */
+@media (min-width: 48rem) {
+  .a63-Sidebar-wrapper:has([data-slot='sidebar'][data-variant='inset'])
+    .a63-Sidebar-inset[data-scroll='region'] {
+    border-width: var(--a63-surface-border-width);
+    border-style: var(--a63-surface-border-style);
+    border-color: var(--sidebar-border);
+  }
+}
+
+/* Focus draws the ring inside a content area that scrolls on its own, where the window's edge cannot cut it. */
+.a63-Sidebar-inset[data-scroll='region']:focus-visible {
+  outline-width: 2px;
+  outline-style: solid;
+  outline-color: var(--sidebar-ring);
+  outline-offset: -2px;
 }
 
 /* A search field in the column is a medium control on the page surface, with no shadow. */
