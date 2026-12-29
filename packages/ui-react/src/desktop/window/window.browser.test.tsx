@@ -337,6 +337,17 @@ describe('the ends of a bar on a phone', () => {
     expect(right - (group('Search')?.right ?? 0)).toBeCloseTo(PAGE_MARGIN, 0)
   })
 
+  it('leaves as much room under the plates as between them', () => {
+    const { group } = bar('macos', true)
+    const back = group('Back')
+    const line = screen.getByText('Body').closest('.a63-Window-body')?.getBoundingClientRect().top
+    expect((line ?? 0) - (back?.bottom ?? 0)).toBeCloseTo(12, 0)
+    expect(screen.getByText('Files').getBoundingClientRect().left - (back?.right ?? 0)).toBeCloseTo(
+      12,
+      0
+    )
+  })
+
   it('puts the icons there where the tools have no plate, as far in at both ends', () => {
     const { icon, left, right } = bar('windows', true)
     const start = icon('Back').left - left

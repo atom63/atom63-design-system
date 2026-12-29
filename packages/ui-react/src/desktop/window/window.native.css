@@ -84,15 +84,11 @@
   min-width: 0;
 }
 
-/* One step between everything that stands on its own in the bar: groups of tools, and a field beside them. On a phone the tools without a plate show only their icons, so they all sit as far apart as the tools of one group. */
+/* One step between everything that stands on its own in the bar: groups of tools, and a field beside them. On a phone the tools without a plate show only their icons, so they all sit as far apart as the tools of one group; plates, whose icons stand as far apart inside one as the plates are tall, need a wider step to read as groups. */
 .a63-Window-title-bar[data-variant='toolbar'] {
   --window-tools-gap: calc(
     var(--a63-spacing-item) * (1 - var(--a63-environment-phone, 0)) +
-      clamp(
-        var(--a63-spacing-tight),
-        var(--a63-window-tools-height, 0px),
-        var(--a63-spacing-item)
-      ) *
+      clamp(var(--a63-spacing-tight), var(--a63-window-tools-height, 0px), var(--a63-space-3)) *
       var(--a63-environment-phone, 0)
   );
 }
@@ -206,6 +202,15 @@
 .a63-Window[data-control-style]
   .a63-Window-title-bar[data-variant='toolbar']:not(:has(.a63-Window-controls)) {
   --window-bar-plate: min(var(--a63-spacing-inset), var(--a63-window-tools-height, 0px));
+  /* Plates stand as far from the line under the bar as from each other. The menu bar above brings its own room. */
+  --window-bar-foot: calc(
+    min(var(--a63-spacing-item), var(--a63-window-tools-height, 0px)) *
+      var(--a63-environment-phone, 0)
+  );
+
+  box-sizing: border-box;
+  height: calc(var(--a63-os-window-toolbar-height) + var(--window-bar-foot));
+  padding-block-end: var(--window-bar-foot);
 
   padding-inline: calc(
       var(--window-bar-start, var(--a63-space-3)) * (1 - var(--a63-environment-phone, 0)) +
@@ -227,10 +232,10 @@
   .a63-Window-start
   + .a63-Window-heading
   > .a63-Window-title:first-child {
-  margin-inline-start: calc(var(--a63-spacing-item) - var(--window-tools-gap));
+  margin-inline-start: max(0px, calc(var(--a63-spacing-item) - var(--window-tools-gap)));
 }
 .a63-Window-title-bar[data-variant='toolbar'] .a63-Window-title:has(+ .a63-Window-actions) {
-  margin-inline-end: calc(var(--a63-spacing-item) - var(--window-tools-gap));
+  margin-inline-end: max(0px, calc(var(--a63-spacing-item) - var(--window-tools-gap)));
 }
 .a63-Window[data-control-style='caption'] .a63-Window-title-bar {
   --window-bar-start: var(--a63-space-4);
