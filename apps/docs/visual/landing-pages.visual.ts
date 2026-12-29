@@ -42,7 +42,9 @@ for (const width of [320, 390]) {
     await page.locator('h1').first().waitFor()
     await expect.poll(() => page.evaluate(measureOptical, HEADER)).toEqual([])
     // `edge` reads the start of a row, not its end.
-    const icon = page.getByRole('button', { name: 'Toggle navigation' }).locator('span[aria-hidden]')
+    const icon = page
+      .getByRole('button', { name: 'Toggle navigation' })
+      .locator('span[aria-hidden]')
     const box = await icon.boundingBox()
     expect(width - (box ? box.x + box.width : 0)).toBeCloseTo(16, 0)
   })
