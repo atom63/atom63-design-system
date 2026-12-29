@@ -129,6 +129,22 @@ describe('phone form factor', () => {
     expect(web.getPropertyValue('--a63-inset-group-radius')).toBe('')
   })
 
+  it('keeps 1rem at 16px when html itself carries the phone form factor', () => {
+    root().setAttribute('data-a63-form-factor', 'phone')
+    const page = scope()
+    expect(getComputedStyle(document.documentElement).fontSize).toBe('16px')
+    expect(getComputedStyle(page).fontSize).toBe('17px')
+    // So a row is the 44px it says it is.
+    expect(height(page, '--a63-row-min-size')).toBe('44px')
+    expect(height(page, '--a63-menu-item-padding-inline')).toBe('12px')
+  })
+
+  it('sets the text of a menu row further in, on a phone only', () => {
+    const phone = scope({ 'data-a63-form-factor': 'phone' })
+    expect(height(phone, '--a63-menu-item-padding-inline')).toBe('12px')
+    expect(height(scope(), '--a63-menu-item-padding-inline')).toBe('6px')
+  })
+
   it('narrows the page gutter to the iOS layout margin on a phone', () => {
     expect(height(scope({ 'data-a63-form-factor': 'phone' }), '--a63-page-gutter')).toBe('16px')
     expect(height(scope(), '--a63-page-gutter')).toBe('24px')

@@ -1264,13 +1264,6 @@
                     "value": 5,
                     "unit": "px"
                   }
-                },
-                "margin-inline": {
-                  "$type": "dimension",
-                  "$value": {
-                    "value": 9,
-                    "unit": "px"
-                  }
                 }
               },
               "selected-indicator": {
@@ -1338,52 +1331,7 @@
                   "$value": 700
                 }
               },
-              "tools": {
-                "radius": {
-                  "$type": "dimension",
-                  "$value": "{radius.lg}",
-                  "$description": "A full round on a 36px capsule.",
-                  "$extensions": {
-                    "io.atom63.derive": {
-                      "calc": {
-                        "op": "*",
-                        "args": [
-                          {
-                            "ref": "radius.lg"
-                          },
-                          1.8
-                        ]
-                      }
-                    }
-                  }
-                },
-                "height": {
-                  "$type": "dimension",
-                  "$value": {
-                    "value": 36,
-                    "unit": "px"
-                  },
-                  "$description": "A capsule of glass holds a group of tools."
-                }
-              },
               "field": {
-                "radius": {
-                  "$type": "dimension",
-                  "$value": "{radius.lg}",
-                  "$extensions": {
-                    "io.atom63.derive": {
-                      "calc": {
-                        "op": "*",
-                        "args": [
-                          {
-                            "ref": "radius.lg"
-                          },
-                          1.8
-                        ]
-                      }
-                    }
-                  }
-                },
                 "border-width": {
                   "$type": "dimension",
                   "$value": {
@@ -1448,26 +1396,6 @@
                   "$extensions": {
                     "io.atom63.derive": {
                       "ref": "a63.window.tools.shadow"
-                    }
-                  }
-                }
-              },
-              "tool": {
-                "radius": {
-                  "$type": "dimension",
-                  "$value": "{radius.lg}",
-                  "$description": "A tool is round inside its capsule.",
-                  "$extensions": {
-                    "io.atom63.derive": {
-                      "calc": {
-                        "op": "*",
-                        "args": [
-                          {
-                            "ref": "radius.lg"
-                          },
-                          1.4
-                        ]
-                      }
                     }
                   }
                 }
@@ -8586,12 +8514,205 @@
                   "$value": "{a63.control.font-size.md}",
                   "$description": "A shortcut is as large as its command."
                 }
+              },
+              "separator": {
+                "margin-inline": {
+                  "$type": "dimension",
+                  "$value": {
+                    "value": 9,
+                    "unit": "px"
+                  },
+                  "$description": "The hairline sits in from the panel, and on a phone it starts with the text of the rows.",
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "+",
+                        "args": [
+                          {
+                            "dim": [9, "px"]
+                          },
+                          {
+                            "op": "*",
+                            "args": [
+                              {
+                                "op": "-",
+                                "args": [
+                                  {
+                                    "dim": [12, "px"]
+                                  },
+                                  {
+                                    "dim": [9, "px"]
+                                  }
+                                ]
+                              },
+                              {
+                                "ref": "a63.environment.phone"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
               }
             },
             "sidebar": {
               "font-size": {
                 "$type": "dimension",
                 "$value": "{a63.control.font-size.md}"
+              }
+            },
+            "window": {
+              "tools": {
+                "radius": {
+                  "$type": "dimension",
+                  "$value": "{radius.lg}",
+                  "$description": "A full round on the capsule: 36px, and 44px on a phone.",
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [
+                          {
+                            "ref": "radius.lg"
+                          },
+                          {
+                            "op": "+",
+                            "args": [
+                              1.8,
+                              {
+                                "op": "*",
+                                "args": [
+                                  {
+                                    "op": "-",
+                                    "args": [2.2, 1.8]
+                                  },
+                                  {
+                                    "ref": "a63.environment.phone"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                "height": {
+                  "$type": "dimension",
+                  "$value": {
+                    "value": 36,
+                    "unit": "px"
+                  },
+                  "$description": "A capsule of glass holds a group of tools. On a phone it is as tall as a touch target.",
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "+",
+                        "args": [
+                          {
+                            "dim": [36, "px"]
+                          },
+                          {
+                            "op": "*",
+                            "args": [
+                              {
+                                "op": "-",
+                                "args": [
+                                  {
+                                    "dim": [44, "px"]
+                                  },
+                                  {
+                                    "dim": [36, "px"]
+                                  }
+                                ]
+                              },
+                              {
+                                "ref": "a63.environment.phone"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "field": {
+                "radius": {
+                  "$type": "dimension",
+                  "$value": "{radius.lg}",
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [
+                          {
+                            "ref": "radius.lg"
+                          },
+                          {
+                            "op": "+",
+                            "args": [
+                              1.8,
+                              {
+                                "op": "*",
+                                "args": [
+                                  {
+                                    "op": "-",
+                                    "args": [2.2, 1.8]
+                                  },
+                                  {
+                                    "ref": "a63.environment.phone"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "$description": "The same capsule."
+                }
+              },
+              "tool": {
+                "radius": {
+                  "$type": "dimension",
+                  "$value": "{radius.lg}",
+                  "$description": "A tool is round inside its capsule: 24px in 36, and 36px in 44 on a phone.",
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "calc": {
+                        "op": "*",
+                        "args": [
+                          {
+                            "ref": "radius.lg"
+                          },
+                          {
+                            "op": "+",
+                            "args": [
+                              1.4,
+                              {
+                                "op": "*",
+                                "args": [
+                                  {
+                                    "op": "-",
+                                    "args": [1.8, 1.4]
+                                  },
+                                  {
+                                    "ref": "a63.environment.phone"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
               }
             }
           }
@@ -8673,7 +8794,24 @@
                           {
                             "ref": "radius.lg"
                           },
-                          1.8
+                          {
+                            "op": "+",
+                            "args": [
+                              1.8,
+                              {
+                                "op": "*",
+                                "args": [
+                                  {
+                                    "op": "-",
+                                    "args": [2.2, 1.8]
+                                  },
+                                  {
+                                    "ref": "a63.environment.phone"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
                         ]
                       }
                     }
@@ -8693,7 +8831,24 @@
                           {
                             "ref": "radius.lg"
                           },
-                          1.8
+                          {
+                            "op": "+",
+                            "args": [
+                              1.8,
+                              {
+                                "op": "*",
+                                "args": [
+                                  {
+                                    "op": "-",
+                                    "args": [2.2, 1.8]
+                                  },
+                                  {
+                                    "ref": "a63.environment.phone"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
                         ]
                       }
                     }
@@ -8713,7 +8868,24 @@
                           {
                             "ref": "radius.lg"
                           },
-                          1.4
+                          {
+                            "op": "+",
+                            "args": [
+                              1.4,
+                              {
+                                "op": "*",
+                                "args": [
+                                  {
+                                    "op": "-",
+                                    "args": [1.8, 1.4]
+                                  },
+                                  {
+                                    "ref": "a63.environment.phone"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
                         ]
                       }
                     }
