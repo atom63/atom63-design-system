@@ -165,6 +165,10 @@ the test grows the viewport to the page before capturing. To keep screenshots de
 test freezes CSS motion, loads the Geist fonts before capturing, and replaces remote images with
 one fixed placeholder.
 
+The captures show scrollbars, as Windows does, where Playwright and most Macs hide them: a box that
+scrolls with a native bar takes 12px from its content, and a grey track or an unexpected bar is in the
+picture. The page's own bar and those at phone width stay hidden.
+
 The comparison is the `visual` job of [CI](../../.github/workflows/ci.yml), so a failed comparison
 fails the required `ci-status` check and blocks the merge. Font rendering differs across operating
 systems, so only the Linux baselines produced by the

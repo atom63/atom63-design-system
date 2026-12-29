@@ -1,3 +1,4 @@
+import { ScrollArea } from '@atom63/ui-react'
 import { SquareTerminal } from 'lucide-react'
 import { useId, type ReactNode } from 'react'
 import { TRANSCRIPT } from './agent-transcript-data'
@@ -133,7 +134,9 @@ function Tool({ children, command }: { children: ReactNode; command: string }) {
         <SquareTerminal aria-hidden className="size-3.5 shrink-0 text-muted-foreground" />
         <code className="min-w-0 break-words">{command}</code>
       </div>
-      <div className="overflow-x-auto px-3 ps-[2.125rem] pb-3 text-foreground">{children}</div>
+      <ScrollArea orientation="horizontal">
+        <div className="px-3 ps-[2.125rem] pb-3 text-foreground">{children}</div>
+      </ScrollArea>
     </div>
   )
 }

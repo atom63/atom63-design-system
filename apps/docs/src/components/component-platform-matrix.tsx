@@ -1,3 +1,4 @@
+import { ScrollArea } from '@atom63/ui-react'
 import { Link } from '@tanstack/react-router'
 import {
   componentCatalogGroups,
@@ -30,7 +31,7 @@ export function ComponentPlatformMatrix() {
           <h2 className="m-0 text-base font-semibold" id={`platform-group-${group.id}`}>
             {group.title}
           </h2>
-          <div className="overflow-x-auto rounded-md border border-border">
+          <ScrollArea className="rounded-md border border-border" orientation="horizontal">
             <table className="w-full min-w-[20rem] border-collapse text-start text-sm">
               <thead className="bg-muted/50 text-xs text-muted-foreground">
                 <tr>
@@ -71,7 +72,7 @@ export function ComponentPlatformMatrix() {
                 })}
               </tbody>
             </table>
-          </div>
+          </ScrollArea>
         </section>
       ))}
     </div>

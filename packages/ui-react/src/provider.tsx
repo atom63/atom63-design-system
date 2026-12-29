@@ -20,6 +20,7 @@ import type { FormFactor } from './atom63-theme'
 import { UIEnvironmentContext } from './environment-context'
 import { type UILabels, UILabelsContext } from './labels'
 import { cn } from './lib/cn'
+import { useHostScrollbars } from './lib/use-host-scrollbars'
 
 const DARK_QUERY = '(prefers-color-scheme: dark)'
 
@@ -85,6 +86,7 @@ export function UIProvider({
   theme,
   ...props
 }: UIProviderProps): React.ReactElement {
+  useHostScrollbars()
   // Inherit un-passed dimensions from the nearest ancestor scope instead of
   // resetting them to defaults, so root/personalization theming (e.g. brand)
   // cascades through nested providers. A provider only stamps the data-a63-*

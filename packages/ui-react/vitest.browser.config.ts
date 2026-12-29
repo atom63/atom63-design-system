@@ -32,11 +32,13 @@ export default defineConfig({
       instances: [
         {
           browser: 'chromium',
-          provider: playwright(
-            process.env.PW_CHROMIUM
-              ? { launchOptions: { executablePath: process.env.PW_CHROMIUM } }
-              : undefined
-          ),
+          // Playwright hides scrollbars; showing them tests what Windows draws.
+          provider: playwright({
+            launchOptions: {
+              ignoreDefaultArgs: ['--hide-scrollbars'],
+              ...(process.env.PW_CHROMIUM && { executablePath: process.env.PW_CHROMIUM }),
+            },
+          }),
         },
         { browser: 'firefox' },
         { browser: 'webkit' },

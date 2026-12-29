@@ -24,27 +24,11 @@
   margin-block: calc(-1 * var(--table-bleed));
   padding-block: var(--table-bleed);
   overflow-x: auto;
-  scrollbar-width: thin;
 }
 /* Focusable only while it overflows (role="region", tabindex="0"). */
 .a63-Table-container:focus-visible {
   outline: var(--a63-control-focus-ring-width) solid var(--a63-focus-ring);
   outline-offset: calc(-1 * var(--a63-control-focus-ring-width));
-}
-.a63-Table-container::-webkit-scrollbar {
-  display: block;
-  height: 0.375rem;
-}
-.a63-Table-container::-webkit-scrollbar-track {
-  border-radius: 9999px;
-  background: var(--a63-surface-muted);
-}
-.a63-Table-container::-webkit-scrollbar-thumb {
-  border-radius: 9999px;
-  background: color-mix(in oklab, var(--a63-text-secondary) var(--a63-mix-ink-faint), transparent);
-}
-.a63-Table-container:hover::-webkit-scrollbar-thumb {
-  background: color-mix(in oklab, var(--a63-text-secondary) var(--a63-mix-ink-soft), transparent);
 }
 
 /* @recipe: the generated recipe rules go here. */

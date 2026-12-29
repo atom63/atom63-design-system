@@ -33,7 +33,7 @@ export function TimelinePage() {
             level={1}
             title="Timeline"
           />
-          <div className="mt-8 max-w-full overflow-x-auto">
+          <div className="mt-8 max-w-full scrollbar-none overflow-x-auto">
             <SegmentedControl
               aria-label="Show"
               items={filters}
