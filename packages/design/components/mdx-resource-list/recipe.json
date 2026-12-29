@@ -261,7 +261,7 @@
       }
     },
     {
-      "description": "The favicon: a tile two space-3 steps square, on a faint veil inside a faint edge.",
+      "description": "The favicon: a tile two space-3 steps square, on a faint veil inside a faint edge, never rounder than the panel.",
       "part": "favicon",
       "when": {},
       "properties": {
@@ -291,7 +291,28 @@
           "var": "--a63-space-1"
         },
         "border-radius": {
-          "var": "--radius-md"
+          "fn": "min",
+          "args": [
+            {
+              "var": "--radius-md"
+            },
+            {
+              "calc": {
+                "op": "-",
+                "args": [
+                  {
+                    "var": "--a63-surface-radius",
+                    "fallback": {
+                      "var": "--radius-2xl"
+                    }
+                  },
+                  {
+                    "var": "--a63-space-1"
+                  }
+                ]
+              }
+            }
+          ]
         },
         "background-color": {
           "mix": {
@@ -347,7 +368,7 @@
       }
     },
     {
-      "description": "With no favicon, or one that fails to load, the tile shows a dot of the primary action colour on a quiet muted fill.",
+      "description": "With no favicon, or one that fails to load, the tile shows a dot of the primary action colour on a quiet muted fill, never rounder than the panel.",
       "part": "favicon-fallback",
       "when": {},
       "properties": {
@@ -377,7 +398,28 @@
           "var": "--a63-space-1"
         },
         "border-radius": {
-          "var": "--radius-md"
+          "fn": "min",
+          "args": [
+            {
+              "var": "--radius-md"
+            },
+            {
+              "calc": {
+                "op": "-",
+                "args": [
+                  {
+                    "var": "--a63-surface-radius",
+                    "fallback": {
+                      "var": "--radius-2xl"
+                    }
+                  },
+                  {
+                    "var": "--a63-space-1"
+                  }
+                ]
+              }
+            }
+          ]
         },
         "background-color": {
           "mix": {
