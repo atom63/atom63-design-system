@@ -352,6 +352,7 @@
     "--a63-frame-muted-tray-background",
     "--a63-frame-panel-shadow",
     "--a63-glass-backdrop",
+    "--a63-glass-radius",
     "--a63-gradient-brand",
     "--a63-gradient-brand-fade",
     "--a63-gradient-brand-fade-dark-zone",
@@ -3037,6 +3038,10 @@
       "tier": "internal"
     },
     "--a63-glass-backdrop": {
+      "tier": "public",
+      "readOnly": true
+    },
+    "--a63-glass-radius": {
       "tier": "public",
       "readOnly": true
     },

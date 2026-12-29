@@ -38,6 +38,6 @@ standing word of 2026-12-13, 「自己自发loop去做」; YZ had not yet answer
 
 ## Open
 
-- In Aqua, OS63's Dock and the Display tile of Control Center keep 22px beside 6px windows. They need a public token for the
-  corner of a floating panel.
+- In Aqua, OS63's Dock and the Display tile of Control Center keep 22px beside 6px windows until OS63 takes the beta with
+  `--a63-glass-radius` and reads it.
 - OS63 lists the Aqua trays as waiting. After its next upgrade that entry fails the check and has to go.

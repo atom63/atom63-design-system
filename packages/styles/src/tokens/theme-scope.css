@@ -429,6 +429,7 @@
     --a63-frame-border-width: initial;
     --a63-frame-muted-tray-background: initial;
     --a63-frame-panel-shadow: initial;
+    --a63-glass-radius: var(--radius-3xl);
     --a63-gradient-brand-fade: linear-gradient(
       to bottom,
       var(--a63-brand-800),

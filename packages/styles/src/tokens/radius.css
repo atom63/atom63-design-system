@@ -26,6 +26,8 @@
   :root {
     --a63-avatar-radius: 50%;
     --a63-radius-control: var(--radius-lg);
+    /* The corner of a wide piece of glass that floats on its own: a dock, a control tile. */
+    --a63-glass-radius: var(--radius-3xl);
   }
 
   /* source: packages/design/tokens/radius.resolver.json#/sets/theme-scale */
@@ -89,6 +91,7 @@
     --radius-4xl: calc(var(--corner-radius) * 2.6 * var(--radius-multiplier));
     --radius-full: calc(var(--radius-xl) * 2);
     --a63-radius-control: var(--radius-lg);
+    --a63-glass-radius: var(--radius-3xl);
     --a63-control-radius: var(--a63-radius-control);
     --a63-menu-popup-padding: min(var(--a63-space-1), calc(1rem * var(--radius-multiplier)));
     --a63-menu-gap: min(var(--a63-space-0_5), calc(1rem * var(--radius-multiplier)));
