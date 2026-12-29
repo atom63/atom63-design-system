@@ -1,0 +1,8 @@
+---
+'@atom63/ui-react': patch
+'@atom63/styles': patch
+---
+
+On a phone, a window's toolbar keeps the page's 16px margin at both ends: a plate starts on it, and where
+the theme draws no plates the icon does, so the tools line up with the text under them. Tools without
+plates sit evenly apart there, and the Windows theme's title takes the size of the other themes' titles.

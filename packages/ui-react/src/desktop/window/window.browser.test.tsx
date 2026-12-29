@@ -291,16 +291,65 @@ describe('a group of tools on a macOS plate', () => {
     }
   )
 
-  it('sits as far from the end of the screen as the first control from its start, on a phone', () => {
-    tools('phone')
-    const { paddingInlineEnd, paddingInlineStart } = getComputedStyle(
-      screen.getByTestId('plate').closest('[data-slot=window-title-bar]') as Element
-    )
-    expect(paddingInlineEnd).toBe(paddingInlineStart)
-  })
-
   it('keeps the tools a touch target apart on a phone', () => {
     const { list, on } = tools('phone')
     expect(list.box.left - on.box.left).toBeCloseTo(44, 0)
+  })
+})
+
+describe('the ends of a bar on a phone', () => {
+  const PAGE_MARGIN = 16
+
+  function bar(os: 'macos' | 'windows', hasTool: boolean) {
+    const tool = (name: string) => (
+      <Toolbar aria-label={name}>
+        <ToolbarGroup>
+          <ToolbarButton aria-label={name} size="icon">
+            <svg data-testid={name} height="18" viewBox="0 0 24 24" width="18" />
+          </ToolbarButton>
+        </ToolbarGroup>
+      </Toolbar>
+    )
+    render(
+      <UIProvider formFactor="phone" os={os} theme={os}>
+        <Window data-testid="window" style={{ height: 300, width: 390 }}>
+          <WindowTitleBar
+            leading={hasTool ? tool('Back') : undefined}
+            title="Files"
+            variant="toolbar"
+          >
+            {tool('Search')}
+          </WindowTitleBar>
+          <WindowBody>Body</WindowBody>
+        </Window>
+      </UIProvider>
+    )
+    const { left, right } = screen.getByTestId('window').getBoundingClientRect()
+    const group = (name: string) =>
+      screen.getByRole('button', { name }).parentElement?.getBoundingClientRect()
+    const icon = (name: string) => screen.getByTestId(name).getBoundingClientRect()
+    return { group, icon, left, right }
+  }
+
+  it('puts the plates on the page margin at both ends', () => {
+    const { group, left, right } = bar('macos', true)
+    expect((group('Back')?.left ?? 0) - left).toBeCloseTo(PAGE_MARGIN, 0)
+    expect(right - (group('Search')?.right ?? 0)).toBeCloseTo(PAGE_MARGIN, 0)
+  })
+
+  it('puts the icons there where the tools have no plate, as far in at both ends', () => {
+    const { icon, left, right } = bar('windows', true)
+    const start = icon('Back').left - left
+    expect(right - icon('Search').right).toBeCloseTo(start, 0)
+    // The drawing starts about 2px inside the icon's box.
+    expect(Math.abs(start + 2 - PAGE_MARGIN)).toBeLessThanOrEqual(2)
+  })
+
+  it.each(['macos', 'windows'] as const)('starts a title without a tool there (%s)', os => {
+    const { left } = bar(os, false)
+    expect(screen.getByText('Files').getBoundingClientRect().left - left).toBeCloseTo(
+      PAGE_MARGIN,
+      0
+    )
   })
 })
