@@ -439,12 +439,18 @@ jobs:
   # landing page that once collapsed into a 300px column on large screens.
   # axes.visual.ts, in the same run, needs no baseline: it sets each
   # personalization axis on the theme review page and names every element that
-  # keeps a literal value in any theme.
+  # keeps a literal value in any theme. The theme review page draws every theme,
+  # so the tests run in two shards, each with its own build.
   docs-visual:
     needs: plan
     if: contains(fromJSON(needs.plan.outputs.jobs), 'docs-visual')
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
+    name: docs-visual (${{ matrix.shard }}/2)
     container: mcr.microsoft.com/playwright:v1.65.1-noble
 
     steps:
@@ -457,7 +463,7 @@ jobs:
       - name: Compare docs pages with baselines
         run: |
           pnpm --filter @atom63/docs build
-          pnpm --filter @atom63/docs test:visual
+          pnpm --filter @atom63/docs test:visual --shard=${{ matrix.shard }}/2
 
       # The report holds each failed page's expected, actual and diff images. A
       # page with no baseline yet fails too; run visual.yml on the branch to make one.
@@ -465,7 +471,7 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: docs-visual-results
+          name: docs-visual-results-${{ matrix.shard }}
           path: apps/docs/visual/__report__
           if-no-files-found: ignore
 

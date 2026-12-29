@@ -60,10 +60,11 @@ jobs:
       - name: Regenerate baselines
         run: pnpm --filter @atom63/storybook test:visual --update
 
+      # axes.visual.ts takes no screenshots, and a failure there would keep the baselines from landing.
       - name: Regenerate docs baselines
         run: |
           pnpm --filter @atom63/docs build
-          pnpm --filter @atom63/docs test:visual --update-snapshots
+          pnpm --filter @atom63/docs test:visual --update-snapshots --grep-invert 'axes reach'
 
       - name: Commit updated baselines
         run: |
