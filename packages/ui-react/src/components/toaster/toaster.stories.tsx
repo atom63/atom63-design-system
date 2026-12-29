@@ -263,6 +263,8 @@ export const Themes: Story = {
 
 export const ThemesDark: Story = {
   ...Themes,
+  // Storybook reads tags from the source, so a spread does not carry them.
+  tags: ['no-visual'],
   render: () => <ThemeStages id="themes" mode="dark" />,
 }
 
